@@ -50,6 +50,15 @@ describe("untap-during-others-untap-step (CR 502.3)", () => {
     expect([ring.tapped, bears.tapped]).toEqual([false, true]);
   });
 
+  it("F67: Unwinding Clock untaps Mana Vault in another player's untap step (it only doesn't untap in its controller's)", () => {
+    const b = new RealBoard();
+    b.play("Unwinding Clock", 0);
+    const vault = b.play("Mana Vault", 0);
+    vault.tapped = true;
+    untapStepOf(b, 1);
+    expect(vault.tapped).toBe(false);
+  });
+
   it("is listed as implemented", () => {
     expect(IMPLEMENTED_DUMMIES.has("untap-during-others-untap-step")).toBe(true);
   });

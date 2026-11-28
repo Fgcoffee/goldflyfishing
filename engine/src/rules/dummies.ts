@@ -87,7 +87,8 @@ export function untapDuringOthersUntapStep(game: Game, active: PlayerId): void {
       if (filter === null) continue;
       for (const obj of matchHooks().find(game, filter, { source: source.id, controller: p.id })) {
         if (!obj.tapped || obj.controller !== p.id) continue;
-        const blocked = prohibited(game, Act.UNTAP_DURING_UNTAP_STEP, { obj }) ?? prohibited(game, Act.UNTAP, { obj });
+        // F67: "doesn't untap during your untap step" (Mana Vault) doesn't stop this; only "doesn't untap" does.
+        const blocked = prohibited(game, Act.UNTAP, { obj });
         if (blocked !== null) continue;
         obj.tapped = false;
         logRecord(game, `${characteristicsOf(game, obj).name} untaps (${characteristicsOf(game, source).name})`, { kind: "untap", player: p.id });
