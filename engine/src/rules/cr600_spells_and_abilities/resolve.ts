@@ -89,7 +89,7 @@ import {
 import { moveObject, removeFromZone } from "../zones";
 import { chooseNewTargets, copyPermanent, copySpell, MAY_CHOOSE_NEW_TARGETS, transform } from "../cr700_additional_rules/faces";
 import { canPayCost, payCost } from "./paying";
-import { resolveDummy, withColourLimit } from "../dummies";
+import { protectionColour, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
 import { Act, registerStandingRequirement, requirement } from "../cr500_turn_structure/restrictions";
 import { commanderColorIdentity } from "../cr903_commander/color_identity";
 import { emit } from "../emit";
@@ -1575,6 +1575,11 @@ registerExecutor(ir("EffectKind.GOAD"), (resolution, effect) => {
 
 /** A dummy whose shape is carried out at resolution (rules/dummies.ts); any other does nothing, loudly. */
 registerExecutor(ir("EffectKind.DUMMY"), (resolution, effect) => {
+  if (effect.rule === "protection-chosen-colour") {
+    // Mother of Runes: the colour is chosen as it resolves; then an ordinary grant (CR 702.16).
+    registerContinuous(resolution, protectionGrant(effect, protectionColour(resolution.game, resolution.controller)));
+    return;
+  }
   if (resolveDummy(resolution.game, resolution.controller, effect, resolution.manaAdded, resolution.source)) return;
   logRecord(resolution.game, `Effect not executed (${num(effect.kind)}): ${str(effect.text) || "effect"}`, {
     kind: "unimplemented",

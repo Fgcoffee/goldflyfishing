@@ -9,8 +9,8 @@
 
 import type { Ability, Effect, ObjectFilter } from "../ir";
 import { CardType, Color, Duration, Zone } from "../kernel/enums";
-import { invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, type Game, type SpellRider } from "../kernel/game";
-import { addCounters } from "../kernel/gameobject";
+import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, type Game, type SpellRider } from "../kernel/game";
+import { addCounters, ObjectKind } from "../kernel/gameobject";
 import { exile, linkedObjects } from "./cr100_game_concepts/actions";
 import { couldProduce } from "./cr600_spells_and_abilities/mana_host";
 import { moveObject } from "./zones";
@@ -30,7 +30,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 const STATIC = ir("AbilityKind.STATIC") as number;
@@ -499,4 +499,51 @@ export function withColourLimit(game: Game, source: GameObject, controller: Play
     return { $: "Effect", kind: ir("EffectKind.NOTHING") as never, text: e.text };
   };
   return effects.map(rewrite);
+}
+
+// -- protection-chosen-colour -------------------------------------------------------------
+
+const COLOUR_ORDER: readonly number[] = [Color.WHITE, Color.BLUE, Color.BLACK, Color.RED, Color.GREEN];
+
+/**
+ * The colour chosen as Mother of Runes' ability resolves: the agent's, if it
+ * chooses colours; else the colour of the opponents' newest coloured spell
+ * or ability on the stack (what the protection is usually for), else the
+ * commonest colour among their permanents; ties in WUBRG order. White if
+ * nothing is coloured.
+ */
+export function protectionColour(game: Game, controller: PlayerId): number {
+  const agent = agentFor(game, controller) as { chooseQuality?(g: Game, p: PlayerId, kind: string): unknown } | null;
+  const picked = agent?.chooseQuality?.(game, controller, "color");
+  if (picked != null && COLOUR_ORDER.includes(Number(picked))) return Number(picked);
+  for (let i = game.stack.length - 1; i >= 0; i -= 1) {
+    const obj = game.objects.get(game.stack[i]!);
+    if (obj === undefined || obj.controller === controller) continue;
+    const from = obj.kind === ObjectKind.ABILITY ? game.objects.get(obj.source) ?? obj : obj;
+    const colours = characteristicsOf(game, from).colors as number;
+    const first = COLOUR_ORDER.find((c) => (colours & c) !== 0);
+    if (first !== undefined) return first;
+  }
+  const tally = new Map<number, number>(COLOUR_ORDER.map((c) => [c, 0]));
+  for (const obj of permanents(game)) {
+    if (obj.controller === controller) continue;
+    const colours = characteristicsOf(game, obj).colors as number;
+    for (const c of COLOUR_ORDER) if (colours & c) tally.set(c, tally.get(c)! + 1);
+  }
+  let best = Color.WHITE as number;
+  for (const c of COLOUR_ORDER) if (tally.get(c)! > tally.get(best)!) best = c;
+  return best;
+}
+
+/** The GRANT_ABILITY a protection-chosen-colour dummy stands for, once the colour is chosen (CR 702.16). */
+export function protectionGrant(effect: Effect, colour: number): Effect {
+  const word = { [Color.WHITE]: "white", [Color.BLUE]: "blue", [Color.BLACK]: "black", [Color.RED]: "red", [Color.GREEN]: "green" }[colour] ?? "white";
+  const protection = {
+    $: "Ability",
+    kind: STATIC,
+    keyword: "Protection",
+    quality: { $: "ObjectFilter", colors_any: colour },
+    text: `Protection from ${word}`,
+  } as unknown as Ability;
+  return { ...effect, kind: ir("EffectKind.GRANT_ABILITY") as never, rule: "", granted_abilities: [protection], text: `gains protection from ${word}` };
 }

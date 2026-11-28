@@ -1,0 +1,92 @@
+{
+ "ir_version": 2,
+ "oracle_id": "60433b48-d27f-413c-905c-43839b1943f1",
+ "name": "Mother of Runes",
+ "card_hash": "566b980b41577e2357978c033744b9da",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "60433b48-d27f-413c-905c-43839b1943f1",
+  "name": "Mother of Runes",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Mother of Runes",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Cleric"
+     ]
+    },
+    "oracle_text": "{T}: Target creature you control gains protection from the color of your choice until end of turn.",
+    "power": "1",
+    "toughness": "1",
+    "colors": 1
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 504,
+  "scryfall_uri": "https://scryfall.com/card/clb/702/mother-of-runes?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "60433b48-d27f-413c-905c-43839b1943f1",
+   "name": "Mother of Runes",
+   "face": 0,
+   "face_name": "Mother of Runes",
+   "card_hash": "566b980b41577e2357978c033744b9da",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "is_targeted": true,
+       "duration": 1,
+       "rule": "protection-chosen-colour",
+       "text": "gains protection from the color of your choice"
+      }
+     ],
+     "text": "{T}: Target creature you control gains protection from the color of your choice until end of turn.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

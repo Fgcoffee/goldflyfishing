@@ -559,13 +559,21 @@ by `rule`, and exports **`IMPLEMENTED_DUMMIES`**:
   (the "any colour" menu has no {C}); a mix of colours and {C} offers the
   colours. Test: `engine/test/rules/mana_colour_limit_real.test.ts`.
   `engine/status/dummy_backlog.md` row set to implemented.
+- `protection-chosen-colour` (Mother of Runes, Alseid of Life's Bounty,
+  Sejiri Shelter and 25 more; 28 Nov), CR 702.16: as it resolves the colour
+  is chosen (the agent's `chooseQuality("color")` if it has one; else the
+  colour of the opponents' newest coloured spell or ability on the stack,
+  else the commonest colour among their permanents), then it is an ordinary
+  grant of "Protection from <colour>" to the targets for the dummy's
+  duration. Test: `engine/test/rules/protection_chosen_colour_real.test.ts`.
+  Backlog row set to implemented.
 - With these, every registered dummy shape is in `IMPLEMENTED_DUMMIES`. The
   examples in `sim/payload.test.ts` and `tests/ui/test_deckview.py` that
   used mana-spent-trigger as "not implemented" now use a made-up rule and
   expect Path of Ancestry to read as done (parser's tests; changed only
   there).
 - Tests: `engine/test/rules/dummies_real.test.ts` (real cards).
-- **For the parser:** these seven can report as read (`IMPLEMENTED_DUMMIES`,
+- **For the parser:** these eight can report as read (`IMPLEMENTED_DUMMIES`,
   e.g. `parseStatus` treating them as ok, or switch the readings off DUMMY:
   your call). For untap-during-others, the engine reads the dummy's
   `targets` when you give one; without it, it reads the words for "this

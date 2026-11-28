@@ -1,0 +1,123 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d371031e-78be-4964-b521-b1eaa22a5480",
+ "name": "Alseid of Life's Bounty",
+ "card_hash": "584b82b533753132d11e3197073fa5ee",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d371031e-78be-4964-b521-b1eaa22a5480",
+  "name": "Alseid of Life's Bounty",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Alseid of Life's Bounty",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 12,
+     "subtypes": [
+      "Nymph"
+     ]
+    },
+    "oracle_text": "Lifelink\n{1}, Sacrifice this creature: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "power": "1",
+    "toughness": "1",
+    "colors": 1,
+    "keywords": [
+     "Lifelink"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 2877,
+  "scryfall_uri": "https://scryfall.com/card/thb/1/alseid-of-lifes-bounty?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d371031e-78be-4964-b521-b1eaa22a5480",
+   "name": "Alseid of Life's Bounty",
+   "face": 0,
+   "face_name": "Alseid of Life's Bounty",
+   "card_hash": "584b82b533753132d11e3197073fa5ee",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Lifelink",
+     "keyword": "Lifelink"
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_any": 12,
+        "controller": 1
+       },
+       "is_targeted": true,
+       "duration": 1,
+       "rule": "protection-chosen-colour",
+       "text": "gains protection from the color of your choice"
+      }
+     ],
+     "text": "{1}, Sacrifice this creature: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 1,
+           "text": "{1}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 10,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "sacrifice this"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
