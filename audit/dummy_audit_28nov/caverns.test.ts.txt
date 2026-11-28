@@ -1,0 +1,44 @@
+import "/home/user/goldflyfishing/engine/src/rules/match";
+import "/home/user/goldflyfishing/engine/src/rules/cr600_spells_and_abilities/replacement";
+import { describe, expect, it } from "vitest";
+import { faceAbilities, complete, type CardDocument } from "/home/user/goldflyfishing/engine/src/ir";
+import { createObject, newGame, player } from "/home/user/goldflyfishing/engine/src/kernel/game";
+import { Zone, Step, Phase } from "/home/user/goldflyfishing/engine/src/kernel/enums";
+import { newPlayer } from "/home/user/goldflyfishing/engine/src/rules/cr100_game_concepts/player";
+import { beginGameOnBattlefield } from "/home/user/goldflyfishing/engine/src/rules/dummies";
+import { DEFAULT_TURN_OPTIONS, turnBasedActions } from "/home/user/goldflyfishing/engine/src/rules/cr500_turn_structure/turn";
+import cavernsDoc from "/tmp/claude-0/-home-user-goldflyfishing/47acfcfa-993c-53d0-bd6f-a49534fa80b4/scratchpad/ir/Gemstone Caverns.json";
+import vaultDoc from "/tmp/claude-0/-home-user-goldflyfishing/47acfcfa-993c-53d0-bd6f-a49534fa80b4/scratchpad/ir/Mana Vault.json";
+import LEYLINE from "/home/user/goldflyfishing/schema/fixtures/f4e32fc1-1b8d-441e-8e76-71f19f98e925.json";
+import CLOCK from "/home/user/goldflyfishing/schema/fixtures/153fac93-5d2b-4348-a468-a5eef6a12da3.json";
+
+const DOCS = [cavernsDoc, vaultDoc, LEYLINE, CLOCK] as unknown as CardDocument[];
+const BY = new Map(DOCS.map((d) => [d.name, d]));
+const provider = { abilitiesFor(card: any, face: number) { const d = BY.get(card?.name); const f = d?.faces.find((x: any) => x.face === face); return f ? faceAbilities(f) : []; } };
+const make = () => newGame([newPlayer(0), newPlayer(1)], { abilityProvider: provider as any });
+const obj = (g: any, name: string, owner: number, zone: Zone) => createObject(g, complete(BY.get(name)!.card) as any, owner, zone);
+
+describe("audit repros", () => {
+  it("Gemstone Caverns exiling a Leyline: the Leyline must not also begin on the battlefield", () => {
+    const g = make();
+    g.activePlayer = 0; g.turnOrder = [0, 1];
+    obj(g, "Gemstone Caverns", 1, Zone.HAND);
+    obj(g, "Leyline of the Void", 1, Zone.HAND); // last card in hand: Caverns exiles it
+    beginGameOnBattlefield(g);
+    const names = (ids: number[]) => ids.map((id) => g.objects.get(id)!.card!.name);
+    console.log("battlefield", names(g.battlefield), "exile", names(player(g, 1).exile ?? (g as any).exile ?? []), "hand", names(player(g, 1).hand));
+    expect(names(g.battlefield)).not.toContain("Leyline of the Void");
+  });
+  it("Unwinding Clock untaps Mana Vault in another player's untap step", () => {
+    const g = make();
+    g.turnOrder = [0, 1];
+    obj(g, "Unwinding Clock", 0, Zone.BATTLEFIELD);
+    const v = obj(g, "Mana Vault", 0, Zone.BATTLEFIELD);
+    v.tapped = true;
+    const clock = g.objects.get(g.battlefield[0]!)!; clock.tapped = true;
+    g.activePlayer = 1; g.phase = Phase.BEGINNING; g.step = Step.UNTAP;
+    turnBasedActions(g, Step.UNTAP, DEFAULT_TURN_OPTIONS);
+    console.log("clock untapped (control):", !clock.tapped, "vault untapped:", !v.tapped);
+    expect(v.tapped).toBe(false);
+  });
+});

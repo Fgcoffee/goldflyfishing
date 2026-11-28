@@ -749,3 +749,32 @@ Rules fixes in the TypeScript engine (Python frozen). One line each: finding, co
   - in headless Chromium, 120 games of the user's decks in 56 s; Replay and reports OK.
 - The first pytest run errored on sqlite: xdist workers rebuilt the local card DB for the new snapshot at once. It passed after one rebuild.
 - The CR drift check was not run (magic.wizards.com is blocked).
+
+## Auditor's review of the 28 Nov batch (after PR #44; not yet merged to main)
+
+The full reports are in `audit/dummy_audit_28nov/`: the dummy audit, the parser review and the batch spot check. The Gemstone Caverns repro is `caverns.test.ts.txt`, renamed so Vitest doesn't run it.
+
+| # | Sev | Owner | Finding |
+|---|---|---|---|
+| F66 | **BLOCK** | rules | **Gemstone Caverns can leave a card in two zones.** `beginGameOnBattlefield` walks a stale snapshot of the hand. Caverns exiles the last card; if that card is a Leyline, the stale object is also put onto the battlefield (dummies.ts:137-153; the guard at :139 never fires because moveObject keeps the old object). Fix: skip `!isLive(card) \|\| card.zone !== Zone.HAND`. Reproduced. |
+| F67 | **BLOCK** | rules | **Untap during each other player's untap step ignores the "doesn't untap" act wrongly.** dummies.ts:90 checks `UNTAP_DURING_UNTAP_STEP`, which the parser emits for "doesn't untap during *your* untap step". Mana Vault, Grim Monolith and the like stay tapped under Seedborn Muse or Unwinding Clock in other players' untap steps, which the rulings say they untap in. Fix: keep only the `Act.UNTAP` check. Reproduced. |
+| F68 | WARN | rules | **A targeted CONDITIONAL overwrites `resolution.remembered`** for every targeted conditional, not only the new "target, then branch" shape, so an earlier "it" can be lost. |
+| F69 | WARN | rules | **Path of Ancestry's "shares a creature type with your commander"** counts every subtype of the commander and ignores changeling (dummies.ts:338). |
+| F70 | WARN | parser | **Benthic Explorers:** "that land could produce" is read as every land (`_note_mana_limit`), and the engine carries it out, so the card offers every colour. |
+| F71 | WARN | parser | **Utopia Sprawl** (and probably other "chosen colour" land auras) adds any colour, not the chosen one, while marked fully read. |
+| F72 | WARN | rules + AI | **The bot never activates abilities made only of implemented dummies** (`SimpleAgent.doesNothing` ignores `IMPLEMENTED_DUMMIES`): Mistrise Village, Archway of Innovation, Mother of Runes and others are never used. |
+| F73 | WARN | rules | **activation-cost-change scans only top-level effects,** so conditional reductions (Esquire of the King, Starport Security and others) never apply. Kami of Jealous Thirst's "{4}{B} less" reads as 5 generic. Every channel activation logs a spurious "unimplemented" entry. |
+| F74 | WARN | rules | **Pyromancer's Goggles and Primal Wellspring** copy by exact spell id, so no copy is made if the spell is countered in response. The rulings say the copy is still created. |
+
+Smaller items, in the reports:
+- the rider-undo splice;
+- `manaAdded` reading every player's pool;
+- payment ignoring spend riders;
+- Field of Ruin's zone path;
+- Bloodthirster's "untap it";
+- rule-number fixes: mana empties under CR 500.5, and spend riders are CR 106.6 and 106.6a.
+
+Checked and right:
+- the batch spot check: 24 of 30 cards right, 4 flagged partial;
+- all 20 target-then-branch cards, Living Death, the colour limits (except Benthic Explorers), protection-chosen-colour and the extra combats;
+- mana-not-lost.
