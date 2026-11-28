@@ -1,0 +1,94 @@
+{
+ "oracle_id": "c0d8fef4-65f4-4769-982d-b397d2b7e977",
+ "name": "Animate Dead",
+ "card_hash": "28594f47a1c1350c8a355b5bd4c95311",
+ "note": "Hand-built. Line 1 (Enchant creature card in a graveyard) and line 3 (Enchanted creature gets -1/-0) are the parser's own readings. Line 2 is all DUMMY: the enchant-quality swap, returning the ENCHANTED card and attaching this Aura to it, and the leaves-the-battlefield sacrifice by that creature's controller. The parser only reads a TARGETED return (which would pick any graveyard creature at resolution, with no attach, no -1/-0 and no sacrifice link: more than the card), and cannot read 'that creature's controller'.",
+ "faces": [
+  {
+   "abilities": [
+    {
+     "text": "Enchant creature card in a graveyard",
+     "as": null,
+     "ir": {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature card in a graveyard",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "zones": {
+        "$set": [
+         3
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "When this Aura enters, if it's on the battlefield, it loses \"enchant creature card in a graveyard\" and gains \"enchant creature put onto the battlefield with this Aura.\" Return enchanted creature card to the battlefield under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it.",
+     "as": "hand-built: whole-line DUMMY (static, no cost, three named dummies), as the parser's own 'whole' dummies do",
+     "ir": {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "animate-dead-swap-enchant-quality",
+        "text": "When this Aura enters, if it's on the battlefield, it loses \"enchant creature card in a graveyard\" and gains \"enchant creature put onto the battlefield with this Aura.\""
+       },
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "return-enchanted-graveyard-card-and-attach-this-aura",
+        "text": "Return enchanted creature card to the battlefield under your control and attach this Aura to it."
+       },
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "aura-leaves-that-creatures-controller-sacrifices-it",
+        "text": "When this Aura leaves the battlefield, that creature's controller sacrifices it."
+       }
+      ],
+      "text": "When this Aura enters, if it's on the battlefield, it loses \"enchant creature card in a graveyard\" and gains \"enchant creature put onto the battlefield with this Aura.\" Return enchanted creature card to the battlefield under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it."
+     }
+    },
+    {
+     "text": "Enchanted creature gets -1/-0.",
+     "as": null,
+     "ir": {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "duration": 0,
+        "text": "gets -1/-0"
+       }
+      ],
+      "text": "Enchanted creature gets -1/-0."
+     }
+    }
+   ]
+  }
+ ]
+}

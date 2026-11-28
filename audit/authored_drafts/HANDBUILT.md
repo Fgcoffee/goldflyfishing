@@ -43,3 +43,32 @@ Validation: `../hb/check.py` runs `mtgfish.tools.authored.problems()` with `stor
 ## Not done
 - #217 Animate Dead: out of time. It needs an ETB return-and-attach, a dummy for the enchant-quality swap, and an LTB sacrifice by "that creature's controller". It has several references the parser does not read, so it was not attempted.
 - #256 Sylvan Library: out of time, and there is a correctness concern. A real "may draw two cards" with the "pay 4 life or put back" part as a dummy would be strictly stronger than the card (free +2 cards every turn). It needs a real choose-and-pay-or-put-back effect, or a whole-ability dummy.
+
+## Second pass (built by `../hb/build2.py sylvan` / `../hb/build2.py animate`; build2.py reuses build.py's helpers)
+Validation after both: `../hb/check.py` gives **0 problems, 9 files**.
+
+## #256 Sylvan Library (92eed395-62ca-4293-882b-8565c40daab5)
+- Oracle: "At the beginning of your draw step, you may draw two additional cards. If you do, choose two cards in your hand drawn this turn. For each of those cards, pay 4 life or put the card on top of your library."
+- Real: the trigger only. It comes from the parser's reading of "At the beginning of your draw step, draw two cards." (kind 2, event 128, player you).
+- Dummy: the whole effect is one DUMMY `sylvan-library-draw-and-return` with the full Oracle text. The draw is NOT real: a real draw two with the pay-or-return part as a dummy would give more than the card.
+- Validation: OK. `explain`: "Whenever draw step (player: you), (recognised, not implemented yet: sylvan-library-draw-and-return)."
+- Confidence: high that it never gives more than the card. The card does nothing until the dummy is implemented. This is the first authored trigger whose only effect is a dummy. The checker accepts it, but an engine test should confirm that it resolves as a no-op.
+
+## #217 Animate Dead (c0d8fef4-65f4-4769-982d-b397d2b7e977)
+- Oracle: "Enchant creature card in a graveyard / When this Aura enters, if it's on the battlefield, it loses "enchant creature card in a graveyard" and gains "enchant creature put onto the battlefield with this Aura." Return enchanted creature card to the battlefield under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it. / Enchanted creature gets -1/-0."
+- Real: line 1 (Enchant keyword, quality = creature card in a graveyard) and line 3 (kind 140, -1/-0 to the creature this Aura is attached to) are the parser's own readings.
+- Dummy: line 2 is a whole-line static dummy (kind 3, no trigger, no cost, as with Idol of Oblivion). It has three named dummies:
+  - `animate-dead-swap-enchant-quality`
+  - `return-enchanted-graveyard-card-and-attach-this-aura`
+  - `aura-leaves-that-creatures-controller-sacrifices-it`
+- Why not partly real:
+  - The parser only reads a TARGETED return ("return target creature card from a graveyard", kind 33). That would pick any graveyard creature at resolution, with no attach, so no -1/-0 and no sacrifice link: a free permanent reanimation, which is more than the card.
+  - "return enchanted creature card ..." does not parse.
+  - "that creature's controller sacrifices it" fails with "'its controller' with no single antecedent".
+  - "sacrifice enchanted creature" parses (LTB, kind 31, LKI), but as "you sacrifice", and one oracle line maps to one Ability row, so the line's two triggers cannot be split. Since nothing is ever returned, a real LTB would have nothing to act on.
+  - So no correct partial combination exists for line 2.
+- Validation: OK. `explain`: "Has Enchant. / Continuously: (dummy x3) / Continuously: all object with object (this permanent itself) attached gets -1/+0."
+- Confidence: high that it never does more than the card. In effect the card does nothing: it can be cast onto a graveyard creature card and returns nothing.
+- Open questions for the engine:
+  - How does it handle an Aura on the battlefield attached to a card in a graveyard (functions_in {2,4})?
+  - `explain` prints "-1/+0" for the parser's -1/-0 reading. This is the parser's own line, unchanged, and it looks like a wording quirk (power -1, toughness unchanged).
