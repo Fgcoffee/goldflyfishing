@@ -10,6 +10,7 @@
  */
 
 import type { Effect } from "../ir";
+import { IMPLEMENTED_DUMMIES } from "../rules/dummies";
 import type { CardDef } from "../kernel/card";
 import { CardType, Phase, Step } from "../kernel/enums";
 import { nextPlayer, opponents, permanents, player, turnOrderFrom, type Game } from "../kernel/game";
@@ -203,13 +204,14 @@ export class SimpleAgent implements Agent, CombatAgent {
   /**
    * An ability whose only effects are dummies (recognised, not implemented
    * yet: mtgfish/parser/dummies.py) does nothing in a game, so paying its
-   * cost is a loss.
+   * cost is a loss. F72: one the engine carries out (IMPLEMENTED_DUMMIES)
+   * does something.
    */
   private doesNothing(game: Game, act: Action): boolean {
     const obj = game.objects.get(act.source);
     if (obj === undefined) return false;
     const effects = list(charsOf(game, obj).abilities[act.abilityIndex]?.effects);
-    return effects.length > 0 && effects.every((e) => num(e.kind) === DUMMY);
+    return effects.length > 0 && effects.every((e) => num(e.kind) === DUMMY && !IMPLEMENTED_DUMMIES.has(String(e.rule ?? "")));
   }
 
   private isMana(game: Game, act: Action): boolean {

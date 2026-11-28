@@ -40,7 +40,7 @@ describe("dummy abilities", () => {
     expect(isUsableManaAbility(mana as never)).toBe(true);
   });
 
-  it("a dummy on an activated ability keeps its cost; the bot doesn't pay for nothing", () => {
+  it("a dummy on an activated ability keeps its cost; the bot activates it once the engine carries it out (F72)", () => {
     const b = new RealBoard();
     b.game.activePlayer = 0;
     b.game.phase = Phase.PRECOMBAT_MAIN;
@@ -52,6 +52,12 @@ describe("dummy abilities", () => {
     expect(rider.kind).toBe(AK.ACTIVATED);
     expect(rider.cost?.components?.length).toBe(2); // {U}, {T}
     const activate = { kind: ActionKind.ACTIVATE_ABILITY, source: village.id, abilityIndex: index, targets: [], xValue: 0, faceIndex: 0, modeChoices: [], alternativeCost: -1, additionalCosts: [] } as unknown as Action;
+    // next-spell-rider is in IMPLEMENTED_DUMMIES: the ability does something now.
+    expect(new SimpleAgent({ lookahead: false }).chooseAction(b.game, 0, [activate])).toBe(activate);
+    // A shape the engine doesn't carry out still does nothing: the bot doesn't pay for it.
+    const unread = structuredClone(rider) as { effects: { rule?: string }[] };
+    unread.effects = unread.effects.map((e) => ({ ...e, rule: "some-future-shape" }));
+    (b.chars(village).abilities as unknown[])[index] = unread;
     expect(new SimpleAgent({ lookahead: false }).chooseAction(b.game, 0, [activate])).toBe(PASS);
   });
 });
