@@ -1,0 +1,123 @@
+{
+ "ir_version": 2,
+ "oracle_id": "c0adbddc-b070-4c5f-afe0-0474c72a9251",
+ "name": "Gemstone Caverns",
+ "card_hash": "3e1cb07978dbb1b914eed18f9a016f50",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "c0adbddc-b070-4c5f-afe0-0474c72a9251",
+  "name": "Gemstone Caverns",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Gemstone Caverns",
+    "mana_cost": {
+     "$": "ManaCost"
+    },
+    "has_mana_cost": false,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 16
+    },
+    "oracle_text": "If this card is in your opening hand and you're not the starting player, you may begin the game with Gemstone Caverns on the battlefield with a luck counter on it. If you do, exile a card from your hand.\n{T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.",
+    "produced_mana": [
+     "B",
+     "C",
+     "G",
+     "R",
+     "U",
+     "W"
+    ]
+   }
+  ],
+  "mana_value": 0,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 178,
+  "scryfall_uri": "https://scryfall.com/card/tsr/280/gemstone-caverns?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "c0adbddc-b070-4c5f-afe0-0474c72a9251",
+   "name": "Gemstone Caverns",
+   "face": 0,
+   "face_name": "Gemstone Caverns",
+   "card_hash": "3e1cb07978dbb1b914eed18f9a016f50",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "begin-game-on-battlefield",
+       "text": "If this card is in your opening hand and you're not the starting player, you may begin the game with this on the battlefield with a luck counter on it. If you do, exile a card from your hand."
+      }
+     ],
+     "text": "If this card is in your opening hand and you're not the starting player, you may begin the game with this on the battlefield with a luck counter on it. If you do, exile a card from your hand."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "mana_produced": [
+        "{C}"
+       ],
+       "text": "add {C}"
+      },
+      {
+       "$": "Effect",
+       "kind": 999,
+       "duration": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 120,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "colors": 31,
+         "text": "add mana of any color"
+        }
+       ],
+       "text": "if ... would ..., ... instead"
+      }
+     ],
+     "text": "{T}: Add {C}. If this has a luck counter on it, instead add one mana of any color.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

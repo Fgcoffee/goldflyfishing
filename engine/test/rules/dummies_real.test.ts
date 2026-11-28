@@ -92,6 +92,18 @@ describe("begin-game-on-battlefield (CR 103.6): the Leylines", () => {
     expect(now.controller).toBe(1);
     expect(bears.zone).toBe(Zone.HAND);
   });
+  it("F66: Gemstone Caverns exiling a Leyline (the last card): the Leyline doesn't also begin on the battlefield", () => {
+    const b = new RealBoard();
+    b.game.activePlayer = 0;
+    b.game.turnOrder = [0, 1];
+    b.hand("Gemstone Caverns", 1); // player 1 isn't starting: luck counter, exile a card
+    const leyline = b.hand("Leyline of the Void", 1);
+    beginGameOnBattlefield(b.game);
+    const names = b.game.battlefield.map((id) => (b.game.objects.get(id)!.card as { name: string }).name);
+    expect(names).toEqual(["Gemstone Caverns"]);
+    expect(b.game.objects.get(leyline.supersededBy)!.zone).toBe(Zone.EXILE);
+  });
+
   it("an agent may decline it", () => {
     const b = new RealBoard();
     b.game.agents.set(0, { chooseOptional: () => false } as never);

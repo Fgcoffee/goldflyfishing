@@ -10,7 +10,7 @@
 import type { Ability, Effect, ObjectFilter } from "../ir";
 import { CardType, Color, Duration, Zone } from "../kernel/enums";
 import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, type Game, type SpellRider } from "../kernel/game";
-import { addCounters, ObjectKind } from "../kernel/gameobject";
+import { addCounters, isLive, ObjectKind } from "../kernel/gameobject";
 import { exile, linkedObjects } from "./cr100_game_concepts/actions";
 import { couldProduce } from "./cr600_spells_and_abilities/mana_host";
 import { moveObject } from "./zones";
@@ -136,7 +136,8 @@ export function beginGameOnBattlefield(game: Game): void {
       const p = player(game, pid);
       for (const id of p.hand.slice()) {
         const card = game.objects.get(id);
-        if (card === undefined || card.zone === undefined) continue;
+        // F66: a card exiled by Gemstone Caverns' luck rider earlier in this loop is gone from the hand.
+        if (card === undefined || !isLive(card) || card.zone !== Zone.HAND) continue;
         for (const ability of printedCharacteristics(game, card).abilities as readonly Ability[]) {
           const effect = list(ability.effects).find((e) => num(e.kind) === DUMMY && e.rule === "begin-game-on-battlefield");
           if (effect === undefined) continue;
