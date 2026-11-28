@@ -1,0 +1,154 @@
+{
+ "oracle_id": "2549bc57-9ffb-4053-9f10-f2a5f792b845",
+ "name": "Myriad Landscape",
+ "card_hash": "1df7b8d2301bb8580d606e14fe13aee5",
+ "note": "Hand-built. 'that share a land type' has no ObjectFilter field; it is a DUMMY rider (search-cards-share-a-land-type), so the search can find two basics of different types until the engine implements it.",
+ "faces": [
+  {
+   "abilities": [
+    {
+     "text": "This land enters tapped.",
+     "as": null,
+     "ir": {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 70,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "duration": 0,
+        "text": "enters tapped"
+       }
+      ],
+      "text": "This land enters tapped."
+     }
+    },
+    {
+     "text": "{T}: Add {C}.",
+     "as": null,
+     "ir": {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 120,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "mana_produced": [
+         "{C}"
+        ],
+        "text": "add {C}"
+       }
+      ],
+      "text": "{T}: Add {C}.",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "is_mana_ability": true
+     }
+    },
+    {
+     "text": "{2}, {T}, Sacrifice this land: Search your library for up to two basic land cards that share a land type, put them onto the battlefield tapped, then shuffle.",
+     "as": "hand-built: search read from the paraphrase without 'that share a land type'; that restriction is a DUMMY rider",
+     "ir": {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 23,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 16,
+         "supertypes_all": 1,
+         "zones": {
+          "$set": []
+         },
+         "count": {
+          "$": "Value",
+          "constant": 2
+         },
+         "up_to": true
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "zone": 2,
+        "keywords": [
+         "tapped"
+        ],
+        "text": "search library"
+       },
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "search-cards-share-a-land-type",
+        "text": "that share a land type"
+       }
+      ],
+      "text": "{2}, {T}, Sacrifice this land: Search your library for up to two basic land cards that share a land type, put them onto the battlefield tapped, then shuffle.",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 2,
+            "text": "{2}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        },
+        {
+         "$": "CostComponent",
+         "kind": 10,
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "text": "sacrifice this"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

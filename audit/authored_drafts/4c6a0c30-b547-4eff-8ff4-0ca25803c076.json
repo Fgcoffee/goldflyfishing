@@ -1,0 +1,271 @@
+{
+ "oracle_id": "4c6a0c30-b547-4eff-8ff4-0ca25803c076",
+ "name": "Urza's Saga",
+ "card_hash": "1d93937d7a9fe4aa9699bd50629236ad",
+ "note": "Hand-built chapter II. Chapters I and III are the parser's own readings. Note: chapter III's parser reading uses mana value <= 1 for 'mana cost {0} or {1}', which also admits cards with no mana cost or an {X} cost (pre-existing parser reading, not changed here).",
+ "faces": [
+  {
+   "abilities": [
+    {
+     "text": "This Saga gains \"{T}: Add {C}.\"",
+     "as": null,
+     "ir": {
+      "$": "Ability",
+      "kind": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "kind": 1,
+          "effects": [
+           {
+            "$": "Effect",
+            "kind": 120,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "mana_produced": [
+             "{C}"
+            ],
+            "text": "add {C}"
+           }
+          ],
+          "text": "{T} : Add {C} .",
+          "cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "kind": 1,
+             "text": "{T}"
+            }
+           ]
+          },
+          "is_mana_ability": true
+         }
+        ],
+        "text": "gains {T} : Add {C} ."
+       }
+      ],
+      "text": "This Saga gains \"{T}: Add {C}.\"",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "chapter": 1,
+       "counter_kind": "lore",
+       "text": "lore counters reach 1"
+      },
+      "chapter": 1
+     }
+    },
+    {
+     "text": "This Saga gains \"{2}, {T}: Create a 0/0 colorless Construct artifact creature token with 'This token gets +1/+1 for each artifact you control.'\"",
+     "as": "hand-built: chapter I's grant structure at chapter 2, granting the Construct ability read (in an artifact's context) as '{2}, {T}: Create a 0/0 colorless Construct artifact creature token with \"This creature gets +1/+1 for each artifact you control.\"'",
+     "ir": {
+      "$": "Ability",
+      "kind": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "kind": 1,
+          "effects": [
+           {
+            "$": "Effect",
+            "kind": 35,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "token": {
+             "$": "TokenSpec",
+             "name": "Construct",
+             "types": 5,
+             "subtypes": [
+              "Construct"
+             ],
+             "abilities": [
+              {
+               "$": "Ability",
+               "kind": 3,
+               "effects": [
+                {
+                 "$": "Effect",
+                 "kind": 140,
+                 "targets": {
+                  "$": "ObjectFilter",
+                  "source_only": true
+                 },
+                 "amount": {
+                  "$": "Value",
+                  "kind": 2,
+                  "filter": {
+                   "$": "ObjectFilter",
+                   "types_all": 1,
+                   "controller": 1
+                  }
+                 },
+                 "amount2": {
+                  "$": "Value",
+                  "kind": 2,
+                  "filter": {
+                   "$": "ObjectFilter",
+                   "types_all": 1,
+                   "controller": 1
+                  }
+                 },
+                 "duration": 0,
+                 "text": "gets +1/+1"
+                }
+               ],
+               "text": "This creature gets +1/+1 for each artifact you control ."
+              }
+             ]
+            },
+            "text": "create token"
+           }
+          ],
+          "text": "{2}, {T}: Create a 0/0 colorless Construct artifact creature token with 'This token gets +1/+1 for each artifact you control.'",
+          "cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "kind": 0,
+             "mana": {
+              "$": "ManaCost",
+              "symbols": [
+               {
+                "$": "ManaSymbol",
+                "kind": 0,
+                "generic": 2,
+                "text": "{2}"
+               }
+              ]
+             }
+            },
+            {
+             "$": "CostComponent",
+             "kind": 1,
+             "text": "{T}"
+            }
+           ]
+          }
+         }
+        ],
+        "text": "gains {2}, {T}: Create a 0/0 colorless Construct artifact creature token with 'This token gets +1/+1 for each artifact you control.'"
+       }
+      ],
+      "text": "This Saga gains \"{2}, {T}: Create a 0/0 colorless Construct artifact creature token with 'This token gets +1/+1 for each artifact you control.'\"",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "chapter": 2,
+       "counter_kind": "lore",
+       "text": "lore counters reach 2"
+      },
+      "chapter": 2
+     }
+    },
+    {
+     "text": "Search your library for an artifact card with mana cost {0} or {1}, put it onto the battlefield, then shuffle.",
+     "as": null,
+     "ir": {
+      "$": "Ability",
+      "kind": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 23,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 1,
+         "zones": {
+          "$set": []
+         },
+         "mana_value": {
+          "$": "NumericConstraint",
+          "comparison": 3,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "count": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "zone": 2,
+        "text": "search library"
+       }
+      ],
+      "text": "Search your library for an artifact card with mana cost {0} or {1}, put it onto the battlefield, then shuffle.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "chapter": 3,
+       "counter_kind": "lore",
+       "text": "lore counters reach 3"
+      },
+      "chapter": 3
+     }
+    }
+   ]
+  }
+ ]
+}

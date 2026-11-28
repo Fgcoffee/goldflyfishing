@@ -1,0 +1,167 @@
+26	Myriad Landscape	2549bc57-9ffb-4053-9f10-f2a5f792b845		{2}, {T}, Sacrifice this land: Search your library for up to two basic land cards that share a land type, put 
+47	Arcane Denial	ab1cc360-b9de-48d9-9983-4dfe4a7d2a37		Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep.
+74	Esper Sentinel	5def9f38-0a0b-4e8d-9f9d-29dcb46520b4		
+111	Urza's Saga	4c6a0c30-b547-4eff-8ff4-0ca25803c076		This Saga gains "{2}, {T}: Create a 0/0 colorless Construct artifact creature token with 'This token gets +1/+
+115	Mana Drain	74d3277a-38e5-4732-afed-084a56148f20		Counter target spell. At the beginning of your next main phase, add an amount of {C} equal to that spell's man
+125	Victimize	240e85d3-e495-4877-8609-4b4056c402f7		Choose two target creature cards in your graveyard. Sacrifice a creature. If you do, return the chosen cards t
+157	Windfall	08becc07-28bc-4a2f-a6b0-28a2998d2f50		Each player discards their hand, then draws cards equal to the greatest number of cards a player discarded thi
+173	Gemstone Caverns	c0adbddc-b070-4c5f-afe0-0474c72a9251		
+185	Idol of Oblivion	c232d974-9c65-4bce-b045-e5a7cc0c62e0		{T}: Draw a card. Activate only if you created a token this turn.
+194	Mosswort Bridge	7cb9e29f-835f-4155-a2a5-4b778866c773		
+217	Animate Dead	c0d8fef4-65f4-4769-982d-b397d2b7e977		When this Aura enters, if it's on the battlefield, it loses "enchant creature card in a graveyard" and gains "
+218	Secluded Courtyard	79ba18fd-f184-43c1-86df-56ee18ce806c		{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type or activate a
+228	Malakir Rebirth // Malakir Mire	a731e87b-8d99-4b64-8ee3-8e540d652366		Choose target creature. You lose 2 life. Until end of turn, that creature gains "When this creature dies, retu
+244	Mox Diamond	f3c5978a-70fa-431f-933b-b954bd0db0ea		
+246	Everflowing Chalice	0a79237e-0811-4a8a-bd4d-db3ca91bff22		This artifact enters with a charge counter on it for each time it was kicked.
+256	Sylvan Library	92eed395-62ca-4293-882b-8565c40daab5		At the beginning of your draw step, you may draw two additional cards. If you do, choose two cards in your han
+259	Academy Manufactor	f36d1d8b-8303-44a9-ab56-531931641ea2		If you would create a Clue, Food, or Treasure token, instead create one of each.
+264	Orcish Bowmasters	ea5103f5-27e0-4eb1-902c-7f34652d6bf3		When this creature enters and whenever an opponent draws a card except the first one they draw in each of thei
+269	Force of Negation	ac2173f9-f223-440a-9231-fd98762bdc6f		Counter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its
+275	Bolas's Citadel	2bd111bb-ce02-414c-b5b7-e0e037d8d96b		You may play lands and cast spells from the top of your library. If you cast a spell this way, pay life equal 
+278	Etali, Primal Storm	078def07-ae5d-4591-8db6-d156834aab97		Whenever this attacks, exile the top card of each player's library, then you may cast any number of spells fro
+282	Reality Shift	70dc830e-d05b-4fc7-88dd-879e140b3fbf		Exile target creature. Its controller manifests the top card of their library.
+292	Finale of Devastation	69872a9a-fe54-4e58-940c-89395af71acd		Search your library and/or graveyard for a creature card with mana value X or less and put it onto the battlef
+294	Braids, Arisen Nightmare	e0445c80-fa53-4c3e-881e-940e9fce7f57		At the beginning of your end step, you may sacrifice an artifact, creature, enchantment, land, or planeswalker
+302	The Ozolith	1946ded1-5f53-409f-b0a6-5433bb0357d2		Whenever a creature you control leaves the battlefield, if it had counters on it, put those counters on this. || At the beginning of combat on your turn, if this has counters on it, you may move all counters from this onto 
+304	Flusterstorm	86bf58f2-7f25-4e10-b797-25e0e8e67769		
+316	Guardian Project	4f9e07ae-6341-4b46-9f77-f17ab659d266		Whenever a nontoken creature you control enters, if it doesn't have the same name as another creature you cont
+317	Rakdos Charm	5e62b51d-faec-4aa0-9504-cf2c282d08ea		Each creature deals 1 damage to its controller.
+335	Sevinne's Reclamation	1b9f9f5b-8712-4f00-90cb-1b7b9970eccc		Return target permanent card with mana value 3 or less from your graveyard to the battlefield. If this spell w
+341	Anger	eaabd151-2160-4bff-82c0-3fa88659be98		As long as this card is in your graveyard and you control a Mountain, creatures you control have haste.
+353	Dawn's Truce	37c06f89-db36-4937-9404-2b07cd22e1a6		You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you contr
+361	Shifting Woodland	7c2a4fe5-43e8-4e20-bef2-0278d18afc4b		{2}{G}{G}: This land becomes a copy of target permanent card in your graveyard until end of turn. Activate onl
+366	Arena of Glory	63dfe794-5f56-41ec-9883-5523b41cc3e0		{R}, {T}, Exert this land: Add {R}{R}. If any of that mana is spent on a creature spell, it gains haste until 
+369	Pact of Negation	f3e213a4-ba5a-468a-93b3-c0a34e1bd725		At the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game.
+371	Eiganjo, Seat of the Empire	7edb3d15-4f70-4ebe-8c5e-caf6a225076d		{2}{W}, Discard this card: It deals 4 damage to target attacking or blocking creature. This ability costs {1} 
+383	Underworld Breach	27e0948b-9916-473b-8d8c-a51bdfbc7457		Each nonland card in your graveyard has escape. The escape cost is equal to the card's mana cost plus exile th
+385	Helm of the Host	83b43aba-bf9c-4da2-967d-9daa632e97d2		At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token i
+391	Dauthi Voidwalker	f1c2dbe2-fbe0-4058-bdf1-91d1b1832786		If a card would be put into an opponent's graveyard from anywhere, instead exile it with a void counter on it. || {T}, Sacrifice this creature: Choose an exiled card an opponent owns with a void counter on it. You may play i
+392	Kutzil, Malamet Exemplar	3233af43-7826-4895-b67e-03c6102c2cd5		Whenever one or more creatures you control each with power greater than its base power deals combat damage to 
+398	Selvala, Heart of the Wilds	1d725121-e50c-42f0-9128-56802f07c89e		Whenever another creature enters, its controller may draw a card if its power is greater than each other creat
+401	Fanatic of Rhonas	7973820b-fdaf-46ec-9e3e-d4c0e77b5067		
+415	Cursed Mirror	4d67e2a7-4aa7-44cc-853b-500d7aac046d		As this artifact enters, you may have it become a copy of any creature on the battlefield until end of turn, e
+432	Cabal Ritual	5b5bf1fa-6502-4790-b66b-f0f8504ebc7c	AUTHORED	Add {B}{B}{B}{B}{B} instead if there are seven or more cards in your graveyard.
+442	Bident of Thassa	e1afaef7-9fa3-4662-a95f-adfb0da9fd11		{1}{U}, {T}: Creatures your opponents control attack this turn if able.
+460	Entish Restoration	736017e2-bc33-49e8-812d-1639443fdb51		
+465	Chandra's Ignition	f61680da-606e-4d16-b0a0-361aa5210901		Target creature you control deals damage equal to its power to each other creature and each opponent.
+466	Commander's Plate	cae166de-e681-40a0-83a8-3c17cf40e2fc		Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity.
+484	Adeline, Resplendent Cathar	38515f89-348b-4cf3-b7bd-1f6fe4ce2fba		Whenever you attack, for each opponent, create a 1/1 white Human creature token that's tapped and attacking th
+489	Maskwood Nexus	9b2cdbed-c733-409b-b0e4-2c8960c25111		Creatures you control are every creature type. The same is true for creature spells you control and creature c
+494	Field of the Dead	aa959340-c869-4caa-92c7-572bd8d23eef		Whenever this land or another land you control enters, if you control seven or more lands with different names
+500	Birgi, God of Storytelling // Harnfel, Horn of Bounty	fb81e4d3-1d8c-4779-be62-87cf49277e51		Creatures you control can boast twice during each of your turns rather than once.
+505	Terror of the Peaks	f8e17f4f-080d-4bba-bd05-ca27e94ccecc		Spells your opponents cast that target this creature cost an additional 3 life to cast.
+511	Valakut Awakening // Valakut Stoneforge	ff0ab867-b710-4b1a-baed-95fc3cf68f79		Put any number of cards from your hand on the bottom of your library, then draw that many cards plus one.
+517	Veil of Summer	002965be-a36f-4a09-9ce0-c6535bca1703		Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered thi
+523	Wishclaw Talisman	81c70ae7-3c18-4c9b-8505-e4db9e0e6518		{1}, {T}, Remove a wish counter from this artifact: Search your library for a card, put it into your hand, the
+527	The Reaver Cleaver	37a2a31d-51e6-4c07-b4c2-b206ad40eb42		Equipped creature gets +1/+1 and has trample and "Whenever this creature deals combat damage to a player or pl
+529	Ripples of Undeath	2acf8e34-9215-4a72-a24f-09d3bdd0083a		At the beginning of your first main phase, mill three cards. Then you may pay {1} and 3 life. If you do, put a
+546	Laboratory Maniac	aa286dd5-aa19-446d-9003-684d81eb57ca		
+550	Return the Favor	30377bd5-99ab-4888-9ea7-e5a069b527e8		+ {1} - Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new  || + {1} - Change the target of target spell or ability with a single target.
+554	Nesting Grounds	d27bb97d-286b-4947-8d7b-443e4df93319		{1}, {T}: Move a counter from target permanent you control onto a second target permanent. Activate only as a 
+562	Marionette Apprentice	726d9d2c-736a-4852-9938-a0f50d8fd89f		
+563	Brotherhood Regalia	d169738e-af0b-4488-a399-3aa1d1933aa1		Equipped creature has ward {2}, is an Assassin in addition to its other types, and can't be blocked.
+568	Conduit of Worlds	ed14be15-8f8d-4fe3-a147-f5da8ed873bf		{T}: Choose target nonland permanent card in your graveyard. If you haven't cast a spell this turn, you may ca
+570	Unbreakable Formation	97435e03-2fff-4fe0-8fa9-69ab0a046a33		If you cast this spell during your main phase, put a +1/+1 counter on each of those creatures and they gain vi
+571	Saw in Half	eea18c55-8695-4ba1-9b38-3e7638692f5f		Destroy target creature. If that creature dies this way, its controller creates two tokens that are copies of 
+579	Thespian's Stage	b01e698b-608a-4fc7-8073-b01d044743ec		{2}, {T}: This land becomes a copy of target land, except it has this ability.
+581	Teferi's Ageless Insight	1c9e1f75-73f0-4846-b53f-458a0984b1bb		
+582	Darksteel Mutation	05a4f8ff-49da-42af-add5-6248c4b0644b		Enchanted creature is an Insect artifact creature with base power and toughness 0/1 and has indestructible, an
+585	Champion of Lambholt	c549b0fd-1e08-4873-952e-a14dc45a0fd2		Creatures with power less than this creature's power can't block creatures you control.
+594	Tibalt's Trickery	6623cb85-fb1e-4561-8b21-0977c25096c2		Counter target spell. Choose 1, 2, or 3 at random. Its controller mills that many cards, then exiles cards fro
+597	Emry, Lurker of the Loch	da3e7d3d-2ca0-40c3-9602-fca37c92f507		{T}: Choose target artifact card in your graveyard. You may cast that card this turn.
+598	Opposition Agent	1f438b8f-fe23-4f3b-ab2e-f6c33676c462		You control your opponents while they're searching their libraries. || While an opponent is searching their library, they exile each card they find. You may play those cards for as 
+603	Hydroelectric Specimen // Hydroelectric Laboratory	573151f0-00d4-4a8a-8a09-745c5f376532		When this creature enters, you may change the target of target instant or sorcery spell with a single target t
+604	Mangara, the Diplomat	cbcb6d9a-6ae5-4bcd-8013-2b657553764a		Whenever an opponent attacks with creatures, if two or more of those creatures are attacking you and/or planes
+612	Trouble in Pairs	f349f58b-8cc8-45e4-9565-2b46fdf976c9		If an opponent would begin an extra turn, that player skips that turn instead. || Whenever an opponent attacks you with two or more creatures, draws their second card each turn, or casts their
+616	Tribute to the World Tree	72deedab-7c17-4505-aeca-4bc8596d80a5		Whenever a creature you control enters, draw a card if its power is 3 or greater. Otherwise, put two +1/+1 cou
+619	Ancient Copper Dragon	48daee9d-ddaf-410f-8c3a-12fa1064ab56		Whenever this creature deals combat damage to a player, roll a d20. You create a number of Treasure tokens equ
+621	Archdruid's Charm	3c1ef404-e2c6-486d-a5a2-d5779c71d498		Search your library for a creature or land card and reveal it. Put it onto the battlefield tapped if it's a la
+623	Torment of Hailfire	30a0a6c2-1fbb-4784-ab96-22611d57e62c		Repeat the following process X times. Each opponent loses 3 life unless that player sacrifices a nonland perma
+639	Incubation Druid	34428f42-03ac-4795-8286-6cbea796df2b		{T}: Add one mana of any type that a land you control could produce. If this creature has a +1/+1 counter on i
+642	Rite of Flame	8a2e53f9-8100-488f-8504-b59e9bd1cc29		Add {R}{R}, then add {R} for each card named this in each graveyard.
+658	Sea Gate Restoration // Sea Gate, Reborn	4a8d41fe-e04d-484b-a7d1-19be311e6ca7		Draw cards equal to the number of cards in your hand plus one. You have no maximum hand size for the rest of t
+659	Midnight Clock	c68faebc-b2cd-461b-b93e-e1fcd4816810		When the twelfth hour counter is put on this artifact, shuffle your hand and graveyard into your library, then
+662	Starting Town	d04e0975-f401-41b8-a9db-9bcf9cbbce66		This land enters tapped unless it's your first, second, or third turn of the game.
+663	Windbrisk Heights	3589bcfc-42b0-414a-adce-bc690dc631c8		
+666	Into the Flood Maw	8cb36a67-9206-4665-a03f-64f52ba559c4		
+682	Shared Animosity	a27445db-33f2-4571-98b5-83206b797484		Whenever a creature you control attacks, it gets +1/+0 until end of turn for each other attacking creature tha
+686	Curse of Opulence	ba0d3df2-3acf-46d7-8d64-8d67d1579adc		Whenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same.
+689	Opal Palace	aa6723a2-75da-49f5-a1ba-cbfa82c55301		{1}, {T}: Add one mana of any color in your commander's color identity. If you spend this mana to cast your co
+695	Fact or Fiction	437b2dab-15e0-4b9a-a204-58622d37a3b3		Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into
+698	Innkeeper's Talent	915b75d1-b5e3-4aca-a54c-beaccef0a2e4		If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of 
+701	Springheart Nantuko	8a3ad2ef-8bcb-40c0-85de-f03328c2b644		Whenever a land you control enters, you may pay {1}{G} if this permanent is attached to a creature you control
+704	Narset's Reversal	d55f6c70-321f-4fb4-bd33-0850ae1a7c36		Copy target instant or sorcery spell, then return it to its owner's hand. You may choose new targets for the c
+710	Whip of Erebos	53987a39-c18c-4c13-b1ea-fd1b2a369f9e		{2}{B}{B}, {T}: Return target creature card from your graveyard to the battlefield. It gains haste. Exile it a
+716	Castle Garenbrig	de75e5dd-8a52-406c-b55c-96d686885500		{2}{G}{G}, {T}: Add six {G}. Spend this mana only to cast creature spells or activate abilities of creatures.
+726	Veyran, Voice of Duality	d57a6b19-bd06-4b07-8ee1-0b45612ba9e4		If you casting or copying an instant or sorcery spell causes a triggered ability of a permanent you control to
+733	Terrasymbiosis	4ac94586-3ac7-4ade-af31-ad0d0e3ffc4a		Whenever you put one or more +1/+1 counters on a creature you control, you may draw that many cards. Do this o
+736	Lion's Eye Diamond	ee6099b0-fb1f-42f1-b862-7708c6e36d05		Discard your hand, Sacrifice this artifact: Add three mana of any one color. Activate only as an instant.
+737	Grapeshot	ebd2d760-5ad8-4027-b124-171822f3edfe		
+745	Loyal Apprentice	7f268b15-ac92-4e98-821b-78d15d9285d9		At the beginning of combat on your turn, if you control your commander, create a 1/1 colorless Thopter artifac
+759	Imprisoned in the Moon	339a7418-9a29-4eae-a3c2-ea590d175936		Enchant creature, land, or planeswalker || Enchanted permanent is a colorless land with "{T}: Add {C}" and loses all other card types and abilities.
+762	Elspeth, Sun's Champion	05e6b243-48a6-4a42-bc5f-413441de9c33		-7: You get an emblem with "Creatures you control get +2/+2 and have flying."
+763	Liliana, Dreadhorde General	5e958212-6a5b-4288-8d31-f1572619d7dc		-9: Each opponent chooses a permanent they control of each permanent type and sacrifices the rest.
+765	Bloodchief Ascension	d5ea905b-4bb6-48d0-9082-c472703db550		Whenever a card is put into an opponent's graveyard from anywhere, if this enchantment has three or more quest
+776	Brain Freeze	464c0150-3dbc-403b-9ada-fef25ab1f29d		
+784	Inkshield	da93264e-4e04-401a-9809-e4e1056cf604		Prevent all combat damage that would be dealt to you this turn. For each 1 damage prevented this way, create a
+788	Spinerock Knoll	690c7f8e-fea2-4920-afa7-02ff120701a1		{R}, {T}: You may play the exiled card without paying its mana cost if an opponent was dealt 7 or more damage 
+789	Urza, Lord High Artificer	e87906d2-db1a-4e19-b910-adb4eb339945		{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying i
+790	Peregrin Took	188da0ad-8524-4fb2-915e-1876dc9df89f		If one or more tokens would be created under your control, those tokens plus an additional Food token are crea
+794	High Tide	dc671205-f2fa-454f-9957-921a6069ad53		Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}.
+811	The Soul Stone	92cfba68-12f6-4f97-9187-0f6a39656a0f		∞ - At the beginning of your upkeep, return target creature card from your graveyard to the battlefield
+812	Etali, Primal Conqueror // Etali, Primal Sickness	7514e401-7aa1-405d-9f7a-312b4e630cc2		When this enters, each player exiles cards from the top of their library until they exile a nonland card. You 
+817	Mizzix's Mastery	40362fe0-a1a9-4d76-8c35-eac474b91af5		Exile target card that's an instant or sorcery from your graveyard. For each card exiled this way, copy it, an
+820	Buster Sword	5e060d58-4d6e-425c-b7d4-727669fcce5b		Whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your h
+824	Nature's Rhythm	0259f063-3e3f-4e07-9066-f748d4819829		
+827	Urza's Tower	32fbb638-ab14-4e8b-a07a-d4c44e3496f2		
+830	Wonder	232284f7-c623-4895-9ab9-8b1a39926830		As long as this card is in your graveyard and you control an Island, creatures you control have flying.
+833	Urza's Mine	33e85a8a-86df-4cdc-a9cc-8cbabe92c3c0		
+835	Urza's Power Plant	e11966cd-2ee3-4df4-b099-abf42dcdf0db		
+838	Ripples of Potential	45bcebd0-5e93-4433-b92f-b4c161d04bd6		Proliferate, then choose any number of permanents you control that had a counter put on them this way. Those p
+843	Gyre Sage	e3aa16cf-079b-4737-9ffd-7bfdffef0cb2		
+848	Evendo, Waking Haven	83161d59-2520-4741-9328-e2a4a8b5d5bc		12+ | {G}, {T}: Add {G} for each creature you control.
+849	Tear Asunder	610af0f7-b5e3-43fb-9d02-7c59bd99034c		Exile target artifact or enchantment. If this spell was kicked, exile target nonland permanent instead.
+854	Forsaken Monument	7777fab1-df3f-467f-b9e2-46dd2bd2166e		Whenever you tap a permanent for {C}, add an additional {C}.
+858	Delney, Streetwise Lookout	245d0ccf-87b6-460a-8b99-9e2079f2d375		Creatures you control with power 2 or less can't be blocked by creatures with power 3 or greater.
+861	Beseech the Mirror	cbbe535b-12d6-4e6c-8b26-9220f06a1604		Search your library for a card, exile it face down, then shuffle. If this spell was bargained, you may cast th
+866	Curse of the Swine	5669ea7c-c4fc-494c-896b-4bce9b494817		Exile X target creatures. For each creature exiled this way, its controller creates a 2/2 green Boar creature 
+869	Xorn	11d8fab8-93af-4291-80bd-cf9436e99f4b		If you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token
+870	Reconnaissance	32599d7c-243b-447b-9d5d-e8e29830ac61		{0}: Remove target attacking creature you control from combat and untap it.
+872	Breach the Multiverse	ebbd5b9c-07ff-4b42-81c2-ba09539f3a42		Each player mills ten cards. For each player, choose a creature or planeswalker card in that player's graveyar
+875	Blade of Selves	9c329f3d-4d0a-4012-8aa6-92afdd120a52		Equipped creature has myriad.
+877	Thousand-Year Elixir	4dc5726e-2f7e-4c2b-9616-c3301d212f78		You may activate abilities of creatures you control as though those creatures had haste.
+878	Rite of Replication	fb60739e-1dc3-481d-a056-ad72e665c680		Create a token that's a copy of target creature. If this spell was kicked, create five of those tokens instead
+882	Padeem, Consul of Innovation	0c7ba712-6a99-4d2f-9242-a2163a11f69c		At the beginning of your upkeep, if you control the artifact with the greatest mana value or tied for the grea
+883	Scrap Trawler	164f3f85-21fc-40b7-9871-4f303ba98428		Whenever this creature dies or another artifact you control is put into a graveyard from the battlefield, retu
+885	Tragic Slip	fa6e2a47-a8cb-4224-ae3e-f61c90477285		That creature gets -13/-13 until end of turn instead if a creature died this turn.
+894	Tempt with Discovery	4baa6145-216e-476b-b178-aaaa1e633701		Search your library for a land card and put it onto the battlefield. Each opponent may search their library fo
+896	Monument to Endurance	e69e8de4-b521-4888-8074-17f1efe2f345		Whenever you discard a card, choose one that hasn't been chosen this turn - || Whenever you discard a card, choose one that hasn't been chosen this turn -
+898	Tainted Pact	1a85ba2b-ae10-4917-954a-7709b75a9740		Exile the top card of your library. You may put that card into your hand unless it has the same name as anothe
+900	Burgeoning	88cf4c1a-5863-45fc-b76d-7ad33b175b2b		Whenever an opponent plays a land, you may put a land card from your hand onto the battlefield.
+908	Throne of Eldraine	5b9a2b81-a645-43be-8001-03817ac210ca		{3}, {T}: Draw two cards. Spend only mana of the chosen color to activate this ability.
+913	Sword of Hearth and Home	913e6182-706a-4872-8c8a-e146b0ae0738		Whenever equipped creature deals combat damage to a player, exile up to one target creature you own, then sear
+916	Promise of Loyalty	e1d294e8-67b1-4a4a-86b8-f98f28a327d9		Each player puts a vow counter on a creature they control and sacrifices the rest. Each of those creatures can
+920	Vesuva	4001b868-ada1-43f4-92e2-27ab0e80c913		You may have this land enter tapped as a copy of any land on the battlefield.
+922	Demonic Consultation	9a1412db-45ad-46ea-8f12-a85d203113d8		Choose a card name. Exile the top six cards of your library, then reveal cards from the top of your library un
+923	Myr Battlesphere	c53ba31a-ba27-4e17-9a92-311acb1cab29		Whenever this creature attacks, you may tap X untapped Myr you control. If you do, this creature gets +X/+0 un
+924	Krenko, Tin Street Kingpin	e8065e1d-e937-4b56-8011-78f0d07328a0		Whenever this attacks, put a +1/+1 counter on it, then create a number of 1/1 red Goblin creature tokens equal
+927	Metallic Mimic	1f91297a-ec2b-4ea8-9198-aa1daac20ff8		Each other creature you control of the chosen type enters with an additional +1/+1 counter on it.
+930	Excalibur, Sword of Eden	9fb6bd72-031b-40a1-83c5-8a1c82f84e12		This spell costs {X} less to cast, where X is the total mana value of historic permanents you control.
+934	Cyberdrive Awakener	126a5d0b-e7d6-458e-87af-47d845678014		When this creature enters, each noncreature artifact you control becomes a 4/4 artifact creature until end of 
+936	Desperate Ritual	3620ab8f-b693-4225-bb96-5ca3cb3fa465		Splice onto Arcane {1}{R}
+938	Blightsteel Colossus	e80772e2-8623-4094-81a2-70828b2b151c		If this would be put into a graveyard from anywhere, reveal this and shuffle it into its owner's library inste
+941	Cut a Deal	8b5cffd5-5db3-4151-9275-d91387554412		Each opponent draws a card, then you draw a card for each opponent who drew a card this way.
+945	Alhammarret's Archive	d5c4d36c-54b3-4149-906b-a57a670260fc		
+946	Approach of the Second Sun	e4125377-34c0-4b54-bdf8-4e88f5d24565		If this spell was cast from your hand and you've cast another spell named this this game, you win the game. Ot
+956	Moraug, Fury of Akoum	6288c0cb-cf32-4ae9-abf0-104ec71654fa		Whenever a land you control enters, if it's your main phase, there's an additional combat phase after this pha
+957	Devoted Druid	cb814e16-acf7-41d5-a357-1323dcc369f3		Put a -1/-1 counter on this creature: Untap this creature.
+958	Irenicus's Vile Duplication	a3faf698-1dac-45ef-9c43-c8cead489ffc		Create a token that's a copy of target creature you control, except the token has flying and it isn't legendar
+960	Agadeem's Awakening // Agadeem, the Undercrypt	562d71b9-1646-474e-9293-55da6947a758		Return from your graveyard to the battlefield any number of target creature cards that each have a different m
+961	Coat of Arms	5f7f133e-58ea-41ab-b1be-be4b400fac4c		Each creature gets +1/+1 for each other creature on the battlefield that shares at least one creature type wit
+962	Caged Sun	09b895ff-e729-48d1-bfc1-ea5fd7adda6a		Whenever a land's ability causes you to add one or more mana of the chosen color, add an additional one mana o
+968	Tataru Taru	70dd5013-f18f-4501-882f-70590c424e20		Whenever an opponent draws a card, if it isn't that player's turn, create a tapped Treasure token. This abilit
+973	Mechanized Production	39d8406a-90c3-460c-b4e8-0f590573db51		At the beginning of your upkeep, create a token that's a copy of enchanted artifact. Then if you control eight
+979	Dusk // Dawn	7bc3f92f-68a2-4934-afc4-89f6d0e8cf98		
+984	Narset, Parter of Veils	ab26fbe2-e808-48b9-8d0d-3fbb6c3d554f		Each opponent can't draw more than one card each turn.
+987	Chain of Vapor	2167ac25-d042-4b48-b770-8b94acc1a965		Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land of 
+995	Kardur, Doomscourge	bc14356c-3a1a-47af-9a6e-2b449de0331f		When this enters, until your next turn, creatures your opponents control attack each combat if able and attack

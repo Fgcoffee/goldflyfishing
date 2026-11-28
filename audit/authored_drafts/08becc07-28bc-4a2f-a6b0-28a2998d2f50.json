@@ -1,0 +1,46 @@
+{
+ "oracle_id": "08becc07-28bc-4a2f-a6b0-28a2998d2f50",
+ "name": "Windfall",
+ "card_hash": "0763c03f267a35743595dd7b96ffee66",
+ "note": "Hand-built. The discard is real; the draw equal to the greatest number discarded this way is a DUMMY (no Value for 'greatest number discarded this way').",
+ "faces": [
+  {
+   "abilities": [
+    {
+     "text": "Each player discards their hand, then draws cards equal to the greatest number of cards a player discarded this way.",
+     "as": "hand-built: 'Each player discards their hand.' + DUMMY for the draw",
+     "ir": {
+      "$": "Ability",
+      "kind": 0,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 21,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "amount": {
+         "$": "Value",
+         "kind": 7,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 2
+         }
+        },
+        "text": "discard your hand"
+       },
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "draw-equal-to-greatest-discarded-this-way",
+        "text": "then draws cards equal to the greatest number of cards a player discarded this way"
+       }
+      ],
+      "text": "Each player discards their hand, then draws cards equal to the greatest number of cards a player discarded this way."
+     }
+    }
+   ]
+  }
+ ]
+}
