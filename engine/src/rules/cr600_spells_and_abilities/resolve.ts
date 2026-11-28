@@ -89,7 +89,7 @@ import {
 import { moveObject, removeFromZone } from "../zones";
 import { chooseNewTargets, copyPermanent, copySpell, MAY_CHOOSE_NEW_TARGETS, transform } from "../cr700_additional_rules/faces";
 import { canPayCost, payCost } from "./paying";
-import { resolveDummy } from "../dummies";
+import { resolveDummy, withColourLimit } from "../dummies";
 import { Act, registerStandingRequirement, requirement } from "../cr500_turn_structure/restrictions";
 import { commanderColorIdentity } from "../cr903_commander/color_identity";
 import { emit } from "../emit";
@@ -760,7 +760,9 @@ export function resolveManaAbility(resolution: Resolution, effects: readonly Eff
   const game = resolution.game;
   const pool = player(game, resolution.controller).manaPool;
   const before = new Map(poolSnapshot(pool).map(([kind, n]) => [manaKindKey(kind), n]));
-  execute(resolution, effects);
+  const sourceObj = game.objects.get(resolution.source);
+  // mana-colour-limit (rules/dummies.ts): only the colours it allows.
+  execute(resolution, sourceObj === undefined ? effects : withColourLimit(game, sourceObj, resolution.controller, effects));
   if (!options.tapped) return;
   const produced = unique(
     poolSnapshot(pool)

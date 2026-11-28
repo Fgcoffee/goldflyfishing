@@ -44,6 +44,7 @@ import {
 } from "./resolve";
 import { resolveManaTriggers } from "./triggers";
 import { constantOf } from "./effect_props";
+import { withColourLimit } from "../dummies";
 
 const ADD_MANA: number = ir("EffectKind.ADD_MANA");
 const SEQUENCE: number = ir("EffectKind.SEQUENCE");
@@ -77,6 +78,25 @@ export const MANA_HOST: ManaPlanHost<Game> = {
     resolveManaTriggers(game);
   },
 };
+
+/**
+ * The colours (and whether colorless) this permanent's mana abilities could
+ * produce, costs and tapped state aside (CR 106.7: "could produce").
+ */
+export function couldProduce(game: Game, obj: GameObject, playerId: PlayerId): { colours: number; colorless: boolean } {
+  let colours = 0;
+  let colorless = false;
+  for (const ability of characteristicsOf(game, obj).abilities as readonly Ability[]) {
+    if (!flag(ability.is_mana_ability) || flag(ability.unparsed)) continue;
+    for (const [, , kinds] of outcomes(game, obj, ability, playerId)) {
+      for (const kind of kinds) {
+        if (kind.color === Color.NONE) colorless = true;
+        else colours |= kind.color;
+      }
+    }
+  }
+  return { colours, colorless };
+}
 
 /** Every untapped source the player could activate now, one list of alternatives each. */
 export function manaOptions(game: Game, playerId: PlayerId): ManaOption[][] {
@@ -142,7 +162,8 @@ function choosesColour(effects: readonly Effect[]): boolean {
 }
 
 /** (colour choice, mana) pairs for effects with no modes left; one "any colour" choice is branched on. */
-function produced(game: Game, obj: GameObject, effects: readonly Effect[], playerId: PlayerId): [Color, ManaKind[]][] {
+function produced(game: Game, obj: GameObject, effectsIn: readonly Effect[], playerId: PlayerId): [Color, ManaKind[]][] {
+  const effects = withColourLimit(game, obj, playerId, effectsIn); // mana-colour-limit (rules/dummies.ts)
   const adds = addManaEffects(effects);
   if (adds.length === 0) return [];
   if (choosesColour(effects) && adds.some((e) => flag(e.colors_chosen))) {

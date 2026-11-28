@@ -1,0 +1,126 @@
+{
+ "ir_version": 2,
+ "oracle_id": "0c23fefe-9891-4dd8-9bb1-eebdb3274e31",
+ "name": "Bloom Tender",
+ "card_hash": "e8db4867c8e9156312f5379f158bbaaf",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "0c23fefe-9891-4dd8-9bb1-eebdb3274e31",
+  "name": "Bloom Tender",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Bloom Tender",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Elf",
+      "Druid"
+     ]
+    },
+    "oracle_text": "Vivid — {T}: For each color among permanents you control, add one mana of that color.",
+    "power": "1",
+    "toughness": "1",
+    "colors": 16,
+    "keywords": [
+     "Vivid"
+    ],
+    "produced_mana": [
+     "B",
+     "G",
+     "R",
+     "U",
+     "W"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 247,
+  "scryfall_uri": "https://scryfall.com/card/ecl/166/bloom-tender?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "0c23fefe-9891-4dd8-9bb1-eebdb3274e31",
+   "name": "Bloom Tender",
+   "face": 0,
+   "face_name": "Bloom Tender",
+   "card_hash": "e8db4867c8e9156312f5379f158bbaaf",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 23,
+        "filter": {
+         "$": "ObjectFilter",
+         "controller": 1
+        }
+       },
+       "colors": 31,
+       "text": "one mana of each colour present"
+      },
+      {
+       "$": "Effect",
+       "kind": 998,
+       "targets": {
+        "$": "ObjectFilter",
+        "controller": 1
+       },
+       "keywords": [
+        "one-of-each-colour-among"
+       ],
+       "rule": "mana-colour-limit",
+       "text": "For each color among permanents you control , add one mana of that color"
+      }
+     ],
+     "text": "{T}: For each color among permanents you control, add one mana of that color.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

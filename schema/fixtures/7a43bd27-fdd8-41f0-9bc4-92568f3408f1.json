@@ -1,0 +1,108 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7a43bd27-fdd8-41f0-9bc4-92568f3408f1",
+ "name": "Mox Amber",
+ "card_hash": "3413211dacfb983eb9ab8f236890e321",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7a43bd27-fdd8-41f0-9bc4-92568f3408f1",
+  "name": "Mox Amber",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Mox Amber",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "text": "{0}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 1
+    },
+    "oracle_text": "{T}: Add one mana of any color among legendary creatures and planeswalkers you control.",
+    "produced_mana": [
+     "B",
+     "G",
+     "R",
+     "U",
+     "W"
+    ]
+   }
+  ],
+  "mana_value": 0,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 200,
+  "scryfall_uri": "https://scryfall.com/card/dom/224/mox-amber?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7a43bd27-fdd8-41f0-9bc4-92568f3408f1",
+   "name": "Mox Amber",
+   "face": 0,
+   "face_name": "Mox Amber",
+   "card_hash": "3413211dacfb983eb9ab8f236890e321",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "colors": 31,
+       "text": "add mana of any color"
+      },
+      {
+       "$": "Effect",
+       "kind": 998,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_any": 36,
+        "supertypes_all": 2,
+        "controller": 1
+       },
+       "keywords": [
+        "colours-among"
+       ],
+       "rule": "mana-colour-limit",
+       "text": "of any color among legendary creatures and planeswalkers you control"
+      }
+     ],
+     "text": "{T}: Add one mana of any color among legendary creatures and planeswalkers you control.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

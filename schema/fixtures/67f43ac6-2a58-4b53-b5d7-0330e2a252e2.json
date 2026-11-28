@@ -1,0 +1,99 @@
+{
+ "ir_version": 2,
+ "oracle_id": "67f43ac6-2a58-4b53-b5d7-0330e2a252e2",
+ "name": "Reflecting Pool",
+ "card_hash": "1b2c88e38ded0b762f16f942827afd7b",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "67f43ac6-2a58-4b53-b5d7-0330e2a252e2",
+  "name": "Reflecting Pool",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Reflecting Pool",
+    "mana_cost": {
+     "$": "ManaCost"
+    },
+    "has_mana_cost": false,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 16
+    },
+    "oracle_text": "{T}: Add one mana of any type that a land you control could produce.",
+    "produced_mana": [
+     "B",
+     "G",
+     "R",
+     "U",
+     "W"
+    ]
+   }
+  ],
+  "mana_value": 0,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 157,
+  "scryfall_uri": "https://scryfall.com/card/frc/23/reflecting-pool?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "67f43ac6-2a58-4b53-b5d7-0330e2a252e2",
+   "name": "Reflecting Pool",
+   "face": 0,
+   "face_name": "Reflecting Pool",
+   "card_hash": "1b2c88e38ded0b762f16f942827afd7b",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "colors": 31,
+       "text": "add mana of any color"
+      },
+      {
+       "$": "Effect",
+       "kind": 998,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 16,
+        "controller": 1
+       },
+       "keywords": [
+        "could-produce-type"
+       ],
+       "rule": "mana-colour-limit",
+       "text": "of any type that a land you control could produce"
+      }
+     ],
+     "text": "{T}: Add one mana of any type that a land you control could produce.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

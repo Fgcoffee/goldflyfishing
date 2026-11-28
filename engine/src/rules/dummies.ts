@@ -11,7 +11,8 @@ import type { Ability, Effect, ObjectFilter } from "../ir";
 import { CardType, Color, Duration, Zone } from "../kernel/enums";
 import { invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, type Game, type SpellRider } from "../kernel/game";
 import { addCounters } from "../kernel/gameobject";
-import { exile } from "./cr100_game_concepts/actions";
+import { exile, linkedObjects } from "./cr100_game_concepts/actions";
+import { couldProduce } from "./cr600_spells_and_abilities/mana_host";
 import { moveObject } from "./zones";
 import { printedCharacteristics } from "./cr600_spells_and_abilities/layers";
 import type { GameObject } from "../kernel/gameobject";
@@ -29,7 +30,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 const STATIC = ir("AbilityKind.STATIC") as number;
@@ -205,6 +206,7 @@ export function resolveDummy(
   source: ObjectId = NO_OBJECT,
 ): boolean {
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
+  if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   if (effect.rule === "mana-spent-trigger") return tagSpentRider(game, effect, manaAdded, source);
   if (effect.rule !== "next-spell-rider") return false;
   const read = spellRiderOf(effect);
@@ -404,4 +406,97 @@ export function manaSpentOn(game: Game, payer: PlayerId, spell: GameObject, ride
   for (let i = 0; i < amount; i += 1) {
     game.pendingTriggers.push(pendingTrigger(rider.source, ability, event(EventKind.MANA_SPENT, { player: payer, objectId: spell.id }), payer));
   }
+}
+
+// -- mana-colour-limit --------------------------------------------------------------------
+
+const ADD_MANA = ir("EffectKind.ADD_MANA") as number;
+const SEQUENCE = ir("EffectKind.SEQUENCE") as number;
+const ALL_COLOURS = Color.WHITE | Color.BLUE | Color.BLACK | Color.RED | Color.GREEN;
+const COLOUR_SYMBOLS: readonly [number, string][] = [
+  [Color.WHITE, "{W}"],
+  [Color.BLUE, "{U}"],
+  [Color.BLACK, "{B}"],
+  [Color.RED, "{R}"],
+  [Color.GREEN, "{G}"],
+];
+
+/** Objects being asked what they could produce: one asked again is skipped (CR 106.7, two Exotic Orchards). */
+const asking = new Set<ObjectId>();
+
+function limitDummy(effects: readonly Effect[]): Effect | null {
+  for (const e of effects) {
+    if (num(e.kind) === DUMMY && e.rule === "mana-colour-limit") return e;
+    if (num(e.kind) === SEQUENCE) {
+      const inner = limitDummy(list(e.children));
+      if (inner !== null) return inner;
+    }
+  }
+  return null;
+}
+
+/**
+ * The colours (and whether colorless) a mana-colour-limit allows, by its
+ * keyword (CR 106.7): what the named permanents could produce (Exotic
+ * Orchard, Fellwar Stone; Reflecting Pool's "type" includes colorless), the
+ * colours among them (Mox Amber, Bloom Tender) or the exiled card's (Chrome
+ * Mox's imprint).
+ */
+export function colourLimit(game: Game, source: GameObject, controller: PlayerId, dummy: Effect): { colours: number; colorless: boolean } {
+  const how = String(list(dummy.keywords)[0] ?? "");
+  if (how === "exiled-card") {
+    let colours = 0;
+    for (const card of linkedObjects(game, source.id)) colours |= characteristicsOf(game, card).colors as number;
+    return { colours: colours & ALL_COLOURS, colorless: false };
+  }
+  const filter = dummy.targets == null ? null : ({ ...dummy.targets, count: null } as ObjectFilter);
+  const named = filter === null ? [] : matchHooks().find(game, filter, { source: source.id, controller });
+  if (how === "colours-among" || how === "one-of-each-colour-among") {
+    let colours = 0;
+    for (const obj of named) colours |= characteristicsOf(game, obj).colors as number;
+    return { colours: colours & ALL_COLOURS, colorless: false };
+  }
+  // could-produce, could-produce-type
+  let colours = 0;
+  let colorless = false;
+  asking.add(source.id);
+  try {
+    for (const obj of named) {
+      if (asking.has(obj.id)) continue;
+      const made = couldProduce(game, obj, obj.controller);
+      colours |= made.colours;
+      colorless ||= made.colorless;
+    }
+  } finally {
+    asking.delete(source.id);
+  }
+  return { colours: colours & ALL_COLOURS, colorless: how === "could-produce-type" && colorless };
+}
+
+/**
+ * A mana ability's effects with its colour limit applied: the ADD_MANA
+ * offers only the allowed colours; Bloom Tender's adds one of each; with
+ * none allowed it adds nothing (colorless if only that is, Reflecting Pool).
+ * Effects with no limit come back as they are.
+ */
+export function withColourLimit(game: Game, source: GameObject, controller: PlayerId, effects: readonly Effect[]): readonly Effect[] {
+  const dummy = limitDummy(effects);
+  if (dummy === null) return effects;
+  const limit = colourLimit(game, source, controller, dummy);
+  const eachColour = String(list(dummy.keywords)[0] ?? "") === "one-of-each-colour-among";
+  const rewrite = (e: Effect): Effect => {
+    if (num(e.kind) === SEQUENCE) return { ...e, children: list(e.children).map(rewrite) };
+    if (num(e.kind) !== ADD_MANA || list(e.mana_produced).length > 0 || !num(e.colors)) return e;
+    if (eachColour) {
+      const symbols = COLOUR_SYMBOLS.filter(([c]) => (limit.colours & c) !== 0).map(([, sym]) => sym);
+      return symbols.length > 0
+        ? { ...e, mana_produced: symbols, amount: { $: "Value", constant: 1 }, colors: 0 as never }
+        : { $: "Effect", kind: ir("EffectKind.NOTHING") as never, text: e.text };
+    }
+    const colours = num(e.colors) & limit.colours;
+    if (colours) return { ...e, colors: colours as never };
+    if (limit.colorless) return { ...e, mana_produced: ["{C}"], colors: 0 as never };
+    return { $: "Effect", kind: ir("EffectKind.NOTHING") as never, text: e.text };
+  };
+  return effects.map(rewrite);
 }
