@@ -185,3 +185,9 @@ anyone does, and refreshing their golden entries is then expected.
 - Chaos Warp (24). The reveal reads from the owner's library (`owner: 4`).
 - Ash Barrens (201). The landcycling search has no zone, which the engine
   sends to the hand (`_do_search_library`).
+
+### From the auditor's spot check of the 28 Nov batch (30 most-played of 106 changed cards: 24 right, 4 honestly partial)
+
+- **Utopia Sprawl (350): wrong, and marked fully read.** The trigger adds one mana of any colour (`colors: 31`, no `colors_chosen`). The card adds an additional mana of the colour chosen as it entered. Likely cause: in `mtgfish/parser/clauses.py` (~2742-2751), "an additional one mana of the chosen color" never reaches `_chosen_colour_mana`, because "one" isn't consumed before the chosen-colour check. Check the other 9 land auras from 5973aa5 too.
+- **Field of Ruin (929), minor.** The search puts each basic land into the hand (`zone: 1`) before moving it to the battlefield; the card puts it straight onto the battlefield. The board ends up the same, but the zone path is wrong (zone-change triggers).
+- **Bloodthirster (2657), unsure.** "Untap it" in its combat-damage trigger reads as `targets: {remembered: true}`, not the creature itself (`source_only`); nothing is remembered yet at that point. Confirm it untaps.
