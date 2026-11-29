@@ -6,6 +6,7 @@
  * "Time Lord" stays one creature type while "Urza's Mine" is two land types.
  */
 
+import { NON_CREATURE_SUBTYPES } from "./non_creature_subtypes";
 import {
   CARD_TYPE_NAMES,
   CARD_TYPE_ORDER,
@@ -181,8 +182,16 @@ export function isPermanentType(line: TypeLine): boolean {
   return (line.types & PERMANENT_TYPES) !== 0;
 }
 
-/** Subtypes that are creature types (CR 205.3k). */
+/**
+ * Subtypes that are creature types (CR 205.3k). On a creature or kindred
+ * card (CR 205.3d) that is every subtype not of another card type
+ * (Equipment on a kindred artifact isn't one); otherwise the registry,
+ * installed only when a catalog provides it, is asked.
+ */
 export function creatureTypesOf(line: TypeLine, registry: SubtypeRegistry = ACTIVE_REGISTRY): string[] {
+  if ((line.types & (CardType.CREATURE | CardType.KINDRED)) !== 0) {
+    return line.subtypes.filter((s) => registry.isCreatureType(s) || !NON_CREATURE_SUBTYPES.has(s));
+  }
   return line.subtypes.filter((s) => registry.isCreatureType(s));
 }
 

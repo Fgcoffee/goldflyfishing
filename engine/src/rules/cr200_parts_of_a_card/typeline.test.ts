@@ -47,6 +47,13 @@ describe("type lines (CR 205)", () => {
     expect(reg.known("Elf")).toBe(false);
   });
 
+  it("with no catalog registry, a creature's subtypes are its creature types, other types' subtypes aside (CR 205.3d)", () => {
+    const empty = new SubtypeRegistry();
+    expect(creatureTypesOf(parseTypeLine("Creature — Bear"), empty)).toEqual(["Bear"]);
+    expect(creatureTypesOf(parseTypeLine("Artifact Creature — Equipment Lizard"), empty)).toEqual(["Lizard"]);
+    expect(creatureTypesOf(parseTypeLine("Legendary Planeswalker — Ajani"), empty)).toEqual([]);
+  });
+
   it("adds and removes types without disturbing the rest (CR 205.1b, 613.1d)", () => {
     const bears = parseTypeLine("Creature — Bear");
     const added = addingTypes(bears, { types: CardType.ARTIFACT, subtypes: ["Bear", "Golem"] });

@@ -22,6 +22,7 @@ import { Act, prohibited } from "./cr500_turn_structure/restrictions";
 import { characteristicsOf, layerFor } from "./cr600_spells_and_abilities/layers";
 import { allocateTimestamp, NO_OBJECT, type ObjectId } from "../kernel/ids";
 import { hasKeyword, hasType } from "./cr200_parts_of_a_card/characteristics";
+import { creatureTypesOf } from "./cr200_parts_of_a_card/typeline";
 import { addMana, manaOfKind, removeMana, type ManaKind, type ManaRider } from "./mana/pool";
 import { increasedBy, parseCost, reducedBy, reducedByMana, type ManaCost } from "./mana/cost";
 import { pendingTrigger } from "./cr600_spells_and_abilities/triggers";
@@ -368,10 +369,7 @@ function tagSpentRider(game: Game, effect: Effect, manaAdded: readonly [PlayerId
 /** Creature types of an object's characteristics; changeling is every one (CR 702.73a). Null means all. */
 function creatureTypesFor(c: ReturnType<typeof characteristicsOf>): Set<string> | null {
   if (hasKeyword(c, "Changeling")) return null;
-  // CR 205.3d: a creature's or kindred card's subtypes are creature types; a planeswalker's aren't.
-  // (The subtype registry isn't installed from the catalog, so it can't be asked.)
-  if (!hasType(c, CardType.CREATURE) && !hasType(c, CardType.KINDRED)) return new Set();
-  return new Set(c.typeLine.subtypes);
+  return new Set(creatureTypesOf(c.typeLine));
 }
 
 /** F69: only the commander's creature types count (a planeswalker's "Ajani" isn't one); null when changeling. */
