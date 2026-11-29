@@ -23,6 +23,7 @@ import { characteristicsOf, layerFor } from "./cr600_spells_and_abilities/layers
 import { allocateTimestamp, NO_OBJECT, type ObjectId } from "../kernel/ids";
 import { hasType } from "./cr200_parts_of_a_card/characteristics";
 import { addMana, manaOfKind, removeMana, type ManaKind, type ManaRider } from "./mana/pool";
+import { increasedBy, parseCost, reducedBy, reducedByMana, type ManaCost } from "./mana/cost";
 import { pendingTrigger } from "./cr600_spells_and_abilities/triggers";
 import { MAY_CHOOSE_NEW_TARGETS } from "./cr700_additional_rules/faces";
 import { event, EventKind } from "../kernel/events";
@@ -34,6 +35,8 @@ export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-o
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 const STATIC = ir("AbilityKind.STATIC") as number;
+const SEQUENCE = ir("EffectKind.SEQUENCE") as number;
+const CONDITIONAL = ir("EffectKind.CONDITIONAL") as number;
 
 /** Each static ability's dummy effects of one shape, with the object that has them. */
 function staticDummies(game: Game, rule: string, controller?: PlayerId): [GameObject, Effect][] {
@@ -103,13 +106,36 @@ export function untapDuringOthersUntapStep(game: Game, active: PlayerId): void {
  * activation's own dummy rider takes off (negative) or adds (positive),
  * evaluated for the source and its controller.
  */
-export function activationCostChange(game: Game, source: GameObject, ability: Ability): number {
-  let total = 0;
-  for (const effect of list(ability.effects)) {
-    if (num(effect.kind) !== DUMMY || effect.rule !== "activation-cost-change" || effect.amount == null) continue;
-    total += matchHooks().evaluate(game, effect.amount, { source: source.id, controller: source.controller });
-  }
-  return total;
+export function activationCostChange(game: Game, source: GameObject, ability: Ability, mana: ManaCost): ManaCost {
+  const scope = { source: source.id, controller: source.controller };
+  let out = mana;
+  // F73: a conditional reduction (Esquire of the King, Kami of Jealous Thirst) sits in a CONDITIONAL.
+  const walk = (effects: readonly Effect[]): void => {
+    for (const effect of effects) {
+      const kind = num(effect.kind);
+      if (kind === CONDITIONAL) {
+        if (effect.condition == null || matchHooks().holds(game, effect.condition, scope)) walk(list(effect.children));
+        continue;
+      }
+      if (kind === SEQUENCE) {
+        walk(list(effect.children));
+        continue;
+      }
+      if (kind !== DUMMY || effect.rule !== "activation-cost-change" || effect.amount == null) continue;
+      const amount = matchHooks().evaluate(game, effect.amount, scope);
+      // "costs {4}{B} less": coloured symbols come off as mana, not as generic (F73, Kami).
+      const symbols = /costs ((?:\{[^}]+\}\s*)+)less/i.exec(String(effect.text ?? ""))?.[1]?.match(/\{[^}]+\}/g) ?? [];
+      if (amount < 0 && symbols.some((sym) => !/^\{\d+\}$/.test(sym))) {
+        out = reducedByMana(out, parseCost(symbols.join("")));
+      } else if (amount < 0) {
+        out = reducedBy(out, -amount);
+      } else if (amount > 0) {
+        out = increasedBy(out, amount);
+      }
+    }
+  };
+  walk(list(ability.effects));
+  return out;
 }
 
 /** An agent that may decline a Leyline (CR 103.6 says "may"); without one, yes. */
@@ -209,6 +235,8 @@ export function resolveDummy(
 ): boolean {
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
+  // Done elsewhere, not at resolution: nothing to log (F73).
+  if (effect.rule === "activation-cost-change" || effect.rule === "untap-during-others-untap-step" || effect.rule === "begin-game-on-battlefield") return true;
   if (effect.rule === "mana-spent-trigger") return tagSpentRider(game, effect, manaAdded, source);
   if (effect.rule !== "next-spell-rider") return false;
   const read = spellRiderOf(effect);
@@ -413,7 +441,6 @@ export function manaSpentOn(game: Game, payer: PlayerId, spell: GameObject, ride
 // -- mana-colour-limit --------------------------------------------------------------------
 
 const ADD_MANA = ir("EffectKind.ADD_MANA") as number;
-const SEQUENCE = ir("EffectKind.SEQUENCE") as number;
 const ALL_COLOURS = Color.WHITE | Color.BLUE | Color.BLACK | Color.RED | Color.GREEN;
 const COLOUR_SYMBOLS: readonly [number, string][] = [
   [Color.WHITE, "{W}"],

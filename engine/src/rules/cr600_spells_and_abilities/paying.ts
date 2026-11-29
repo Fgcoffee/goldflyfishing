@@ -599,9 +599,7 @@ function poweredUp(game: Game, source: GameObject, ability: Ability, mana: ManaC
 
 /** The activation's own "costs {1} less to activate for each ..." (rules/dummies.ts), on the generic part. */
 function withCostChange(game: Game, source: GameObject, ability: Ability, mana: ManaCost): ManaCost {
-  const change = activationCostChange(game, source, ability);
-  if (change === 0) return mana;
-  return change < 0 ? reducedBy(mana, -change) : increasedBy(mana, change);
+  return activationCostChange(game, source, ability, mana);
 }
 
 /** Whether an ability's cost could be paid now, for an announced X (CR 107.3a). */

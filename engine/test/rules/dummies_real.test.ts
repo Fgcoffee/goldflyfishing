@@ -11,7 +11,12 @@ import { legalActions } from "../../src/rules/legality";
 import { DEFAULT_TURN_OPTIONS, turnBasedActions } from "../../src/rules/cr500_turn_structure/turn";
 import { beginGameOnBattlefield, IMPLEMENTED_DUMMIES } from "../../src/rules/dummies";
 import { Zone } from "../../src/kernel/enums";
-import { RealBoard } from "./real_cards";
+import { realCard, RealBoard } from "./real_cards";
+import type { Ability } from "../../src/ir";
+import { createObject } from "../../src/kernel/game";
+import { draw } from "../../src/rules/cr100_game_concepts/actions";
+import { activationManaCost } from "../../src/rules/cr600_spells_and_abilities/paying";
+import { costText } from "../../src/rules/mana/cost";
 
 function untapStepOf(b: RealBoard, active: number): void {
   b.game.activePlayer = active;
@@ -86,6 +91,28 @@ describe("activation-cost-change (CR 601.2f): the channel lands", () => {
   it("and isn't affordable with one mana without one", () => {
     const [b, boseiju] = setUp(false);
     expect(channel(b, boseiju)).toHaveLength(0);
+  });
+});
+
+describe("activation-cost-change, conditional (F73)", () => {
+  const costOf = (b: RealBoard, obj: ReturnType<RealBoard["play"]>) => {
+    const ability = (b.chars(obj).abilities as readonly Ability[]).find((a) => JSON.stringify(a).includes("activation-cost-change"))!;
+    return costText(activationManaCost(b.game, obj, ability));
+  };
+  it("Esquire of the King: {4}{W}, and {2}{W} with a legendary creature", () => {
+    const b = new RealBoard();
+    const esquire = b.play("Esquire of the King", 0);
+    expect(costOf(b, esquire)).toBe("{4}{W}");
+    b.play("Kenrith, the Returned King", 0);
+    expect(costOf(b, esquire)).toBe("{2}{W}");
+  });
+  it("Kami of Jealous Thirst: {4}{B} less, the {B} included, after three draws", () => {
+    const b = new RealBoard();
+    const kami = b.play("Kami of Jealous Thirst", 0);
+    for (let i = 0; i < 3; i += 1) createObject(b.game, realCard("Forest"), 0, Zone.LIBRARY);
+    expect(costOf(b, kami)).toBe("{4}{B}");
+    draw(b.game, 0, 3);
+    expect(costOf(b, kami)).toBe("");
   });
 });
 

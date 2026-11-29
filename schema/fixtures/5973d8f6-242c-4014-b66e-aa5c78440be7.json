@@ -1,0 +1,178 @@
+{
+ "ir_version": 2,
+ "oracle_id": "5973d8f6-242c-4014-b66e-aa5c78440be7",
+ "name": "Kami of Jealous Thirst",
+ "card_hash": "0e9aeebed08a33a1bbf2b29f45b4a468",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "5973d8f6-242c-4014-b66e-aa5c78440be7",
+  "name": "Kami of Jealous Thirst",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Kami of Jealous Thirst",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Spirit"
+     ]
+    },
+    "oracle_text": "Deathtouch\n{4}{B}: Each opponent loses 2 life and you gain 2 life. This ability costs {4}{B} less to activate if you've drawn three or more cards this turn. Activate only once each turn.",
+    "power": "1",
+    "toughness": "3",
+    "colors": 4,
+    "keywords": [
+     "Deathtouch"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 20308,
+  "scryfall_uri": "https://scryfall.com/card/mh3/98/kami-of-jealous-thirst?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "5973d8f6-242c-4014-b66e-aa5c78440be7",
+   "name": "Kami of Jealous Thirst",
+   "face": 0,
+   "face_name": "Kami of Jealous Thirst",
+   "card_hash": "0e9aeebed08a33a1bbf2b29f45b4a468",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Deathtouch",
+     "keyword": "Deathtouch"
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 3
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "text": "lose life"
+      },
+      {
+       "$": "Effect",
+       "kind": 51,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "text": "gain life"
+      },
+      {
+       "$": "Effect",
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 8,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 3
+         }
+        },
+        "counter_type": "count",
+        "event_kinds": [
+         {
+          "$int": 80
+         }
+        ],
+        "text": "drawn ... this turn"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 998,
+         "amount": {
+          "$": "Value",
+          "constant": -5
+         },
+         "rule": "activation-cost-change",
+         "text": "This ability costs {4} {B} less to activate"
+        }
+       ],
+       "text": "if ..."
+      },
+      {
+       "$": "Effect",
+       "text": "activate only ..."
+      }
+     ],
+     "text": "{4}{B}: Each opponent loses 2 life and you gain 2 life. This ability costs {4}{B} less to activate if you've drawn three or more cards this turn. Activate only once each turn.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 4,
+           "text": "{4}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 4,
+           "text": "{B}"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "once_each_turn": true
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
