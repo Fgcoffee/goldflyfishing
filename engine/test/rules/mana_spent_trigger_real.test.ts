@@ -89,6 +89,20 @@ describe("mana-spent-trigger", () => {
     expect(b.game.players.reduce((t, p) => t + p.life, 0)).toBe(80 - 6);
   });
 
+  it("F74: the Goggles' copy is still made when the Bolt is countered in response", () => {
+    const b = board();
+    b.play("Pyromancer's Goggles", 0);
+    const bolt = cast(b, 0, b.hand("Lightning Bolt", 0));
+    expect(b.game.stack).toHaveLength(2); // the Bolt, the copy trigger on top
+    const counter = b.hand("Counterspell", 1);
+    addMana(player(b.game, 1).manaPool, manaKind(Color.BLUE), 2);
+    const act = legalActions(b.game, 1).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === counter.id)!;
+    expect(perform(b.game, 1, { ...act, targets: [[bolt.id]] })).toBe(true);
+    resolveAll(b);
+    expect(now(b.game, bolt).zone).toBe(Zone.GRAVEYARD); // the Bolt itself was countered
+    expect(b.game.players.reduce((t, p) => t + p.life, 0)).toBe(80 - 3); // the copy still dealt 3
+  });
+
   it("Boseiju, Who Shelters All: its {C} spent on a sorcery makes it uncounterable", () => {
     const b = board();
     const boseiju = b.play("Boseiju, Who Shelters All", 0);

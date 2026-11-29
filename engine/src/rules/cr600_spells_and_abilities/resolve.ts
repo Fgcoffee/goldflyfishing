@@ -1535,10 +1535,21 @@ registerExecutor(ir("EffectKind.COPY_PERMANENT"), (resolution, effect) => {
 });
 
 /** CR 707.10: a copy on the stack, never cast; "the copy" is what's remembered. */
+/** A copy made from the spell as it last existed if it has left the stack (Pyromancer's Goggles' rulings; F74). */
+export const COPY_LAST_KNOWN = "copy-from-last-known-information";
+
 registerExecutor(ir("EffectKind.COPY_SPELL"), (resolution, effect) => {
   const count = countOf(resolution, effect);
   const made: ObjectId[] = [];
-  for (const original of objectsOf(resolution, effect)) {
+  let originals = objectsOf(resolution, effect);
+  if (originals.length === 0 && list(effect.keywords).includes(COPY_LAST_KNOWN)) {
+    // Countered in response: the old object keeps what it was on the stack (CR 608.2h-style last-known information).
+    originals = list(effect.targets?.specific).flatMap((id) => {
+      const obj = resolution.game.objects.get(id);
+      return obj !== undefined && obj.zone === Zone.STACK ? [obj] : [];
+    });
+  }
+  for (const original of originals) {
     let copier: PlayerId | null = resolution.controller;
     if (effect.players != null && num(effect.players.scope) === PS.OPPONENT) {
       copier = chooseCopyingOpponent(resolution, original); // CR 702.144a

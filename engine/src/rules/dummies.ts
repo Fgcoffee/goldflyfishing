@@ -423,7 +423,7 @@ export function manaSpentOn(game: Game, payer: PlayerId, spell: GameObject, ride
         kind: ir("EffectKind.COPY_SPELL"),
         targets: { $: "ObjectFilter", specific: [spell.id], zones: { $set: [Zone.STACK] } },
         amount: { $: "Value", constant: 1 },
-        keywords: [MAY_CHOOSE_NEW_TARGETS],
+        keywords: [MAY_CHOOSE_NEW_TARGETS, "copy-from-last-known-information"],
         text: "copy that spell",
       };
   const ability = {
