@@ -20,6 +20,7 @@ import {
   baseToughness,
   charsManaValue,
   hasKeyword,
+  hasSubtype,
   hasType,
   type Characteristics,
 } from "../cr200_parts_of_a_card/characteristics";
@@ -131,13 +132,13 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
     if (supertypesNone && supertypes & supertypesNone) return false;
   }
 
-  const subtypes = chars.typeLine.subtypes;
+  // hasSubtype: changeling is every creature type (CR 702.73a).
   const subtypesAll = strs(spec.subtypes_all);
-  if (subtypesAll.length > 0 && !subtypesAll.every((s) => subtypes.includes(s))) return false;
+  if (subtypesAll.length > 0 && !subtypesAll.every((s) => hasSubtype(chars, s))) return false;
   const subtypesAny = strs(spec.subtypes_any);
-  if (subtypesAny.length > 0 && !subtypesAny.some((s) => subtypes.includes(s))) return false;
+  if (subtypesAny.length > 0 && !subtypesAny.some((s) => hasSubtype(chars, s))) return false;
   const subtypesNone = strs(spec.subtypes_none);
-  if (subtypesNone.length > 0 && subtypesNone.some((s) => subtypes.includes(s))) return false;
+  if (subtypesNone.length > 0 && subtypesNone.some((s) => hasSubtype(chars, s))) return false;
 
   if (!colorsMatch(chars.colors, spec)) return false;
   if (spec.shares_color_with_source && !sharesAColor(game, chars, source)) return false;
@@ -243,8 +244,8 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
     const chooser = game.objects.get(source);
     if (chooser === undefined) return false;
     const wanted = chooser.chosenType;
-    if (spec.of_chosen_type && (!wanted || !subtypes.includes(wanted))) return false;
-    if (spec.not_of_chosen_type && wanted && subtypes.includes(wanted)) return false;
+    if (spec.of_chosen_type && (!wanted || !hasSubtype(chars, wanted))) return false;
+    if (spec.not_of_chosen_type && wanted && hasSubtype(chars, wanted)) return false;
     if (spec.of_chosen_color && !(chars.colors & chooser.chosenColor)) return false;
     // CR 201.4: a chosen name matching nothing in the game is not a failure of the choice.
     if (spec.of_chosen_name && (!chooser.chosenName || chars.name !== chooser.chosenName)) return false;

@@ -7,6 +7,7 @@
  * defining ability (CR 208.2a), never zero.
  */
 
+import { NON_CREATURE_SUBTYPES } from "./non_creature_subtypes";
 import type { Ability, ManaCost } from "../../ir";
 import { num, str } from "../ir_read";
 import { CardType, Color, Supertype } from "../../kernel/enums";
@@ -78,8 +79,10 @@ export function hasType(c: Characteristics, cardType: CardType): boolean {
   return (c.typeLine.types & cardType) !== 0;
 }
 
+/** CR 702.73a: changeling is every creature type, in every zone; another card type's subtype it isn't. */
 export function hasSubtype(c: Characteristics, subtype: string): boolean {
-  return c.typeLine.subtypes.includes(subtype);
+  if (c.typeLine.subtypes.includes(subtype)) return true;
+  return !NON_CREATURE_SUBTYPES.has(subtype) && hasKeyword(c, "Changeling");
 }
 
 export function hasSupertype(c: Characteristics, supertype: Supertype): boolean {
