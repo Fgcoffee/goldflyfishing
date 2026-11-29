@@ -117,6 +117,40 @@ parallel" below.**
 - [x] *(web, new cloud session; 9217363, 137c3c7)* **Restore Cut lab and Recs** from PR #28 (`worktree-cut-lab-recs`), merged into the current code on the server engine as before. A browser-engine version can follow.
 - [x] *(parser, after the two above)* **Reports,** as in the Reports section below, **plus a generic "Report a problem" button** (ad96101, 2f60213; what's left is listed under Reports) on every page: free text, the page, the current run or deck if any, and an optional screenshot-free description. Stored with the others and shown on the admin review page.
 
+## The week of 29 Nov to 5 Dec: every card represented, then placeholders filled in
+
+The user has given the agents up to 70% of the week's usage, until midnight UK time on 5 Dec. The goal is that every ability of every card is either real IR or a named dummy with its parameters, never silently unread, most-played first. The rules engine fills in dummies from the top of the backlog as they land.
+
+Each ability is at one of four levels:
+- **L0, unread.**
+- **L1, catch-all dummy:** tracked by failure cluster, not understood.
+- **L2, specific dummy:** understood, with the parameters the engine needs, but not yet executable.
+- **L3, real IR:** executes.
+
+Baseline on 29 Nov: 44,840 of 63,494 abilities read (70.6%); cards fully read 17,635 of 33,032 (53.4%); top 1,000: 829; top 5,000: 2,854. 5,570 failure clusters.
+
+Who does what (one owner per file area, so agents don't collide):
+- [ ] **parser (lead):** effects and statics (`clauses.py`, `nouns.py`).
+  - A catch-all first, so that no ability stays L0: an unread ability becomes an L1 dummy named by its cluster, so the backlog covers the whole pool.
+  - Then turn clusters into L2/L3 by play-weighted impact; "As long as", "you may have", "Until end of turn" and so on.
+  - Owns the lock and the dummy registry.
+- [ ] **parser-2 (new cloud session):** keywords, costs, trigger conditions and activation restrictions: `costs.py`, `triggers.py`, `compile.py`, and the keyword builders in `mtgfish/rules/cr700_additional_rules/`. Biggest clusters: 1,021 inert keyword abilities (Fabricate, Evolve, modal "Choose one"), 331 costs, 228 keywords, 178 activation restrictions, 113 "Whenever this creature" triggers.
+- [ ] **authored-A and authored-B (new cloud sessions):** authored readings, with dummies for any part the engine can't do. A takes one-off wordings in play ranks 1-2,500, B ranks 2,501-5,000. One file per card; reviewed drafts from `audit/authored_drafts/` first.
+- [ ] **rules:** the dummy backlog from the top (L2 to L3), and the audit gaps (F68, F69, F73, F74).
+- [ ] **correctness (cloud):**
+  - review every authored reading and every implemented dummy on real cards;
+  - spot-check 30 changed cards per batch;
+  - grow the golden set.
+- [ ] **auditor:**
+  - coordinate; keep the agents busy;
+  - verify and release to the live site every one to two days;
+  - audits with helper agents;
+  - pace usage against the 70% budget.
+
+Rules for everyone this week:
+- On a rebase conflict in `schema/readings.lock`, regenerate it with the tool; never edit it by hand.
+- Every batch: a census before and after, tests green, numbers in your status file.
+
 ## Top priority from 16 Nov: the card database read to nearly 100% (parser)
 
 The user's plan: the parser reads every card into the static database (the IR export, rebuilt at every deploy). We sample what's broken, fix the parser, and repeat until only tiny classes of cards stay unread (stickers and the like). Anything the parser recognises but the engine can't yet do becomes a named **dummy ability**, logged so the rules session can flesh it out later.
