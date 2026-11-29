@@ -786,6 +786,8 @@ interface ResolutionAgent {
 const agentOf = (game: Game, playerId: PlayerId) => agentFor(game, playerId) as ResolutionAgent | null;
 
 registerExecutor(ir("EffectKind.CONDITIONAL"), (resolution, effect) => {
+  const earlier = resolution.remembered;
+  let mine: ObjectId[] | null = null;
   if (isTargeted(effect) && !flag(effect.same_target)) {
     // "Target creature gets +2/+2. If this spell was kicked, that creature gets
     // +5/+5 instead": one target, chosen as the spell is cast (CR 601.2c), and
@@ -793,12 +795,16 @@ registerExecutor(ir("EffectKind.CONDITIONAL"), (resolution, effect) => {
     // slot; each branch acts on it (same_target), and "that creature" in the
     // condition is it.
     const chosen = targetsFor(resolution, effect).filter((id) => id >= 0) as ObjectId[];
-    resolution.remembered = chosen.filter((id) => {
+    mine = chosen.filter((id) => {
       const obj = resolution.game.objects.get(id);
       return obj !== undefined && (effect.targets == null || matchHooks().matches(resolution.game, obj, effect.targets, { source: resolution.source, controller: resolution.controller }));
     });
+    resolution.remembered = mine;
   }
   execute(resolution, conditionHolds(resolution, effect) ? list(effect.children) : list(effect.otherwise));
+  // F68: the target was "it" for this conditional only; an earlier "it" is back for what follows,
+  // unless the branch itself acted on something new.
+  if (mine !== null && resolution.remembered === mine && earlier.length > 0) resolution.remembered = earlier;
 });
 
 registerExecutor(ir("EffectKind.REPEAT"), (resolution, effect) => {
