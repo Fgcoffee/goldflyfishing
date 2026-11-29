@@ -1618,7 +1618,11 @@ registerExecutor(ir("EffectKind.COUNTER_SPELL"), (resolution, effect) => {
       removeFromZone(game, obj);
       game.objects.delete(obj.id);
     } else {
-      moveObject(game, obj, Zone.GRAVEYARD, { toPlayer: obj.owner });
+      // "If that spell is countered this way, exile it / put it on top of its owner's library instead"
+      // (CR 701.6a, 614.1a): the counter's own destination, `effect.zone`; else the graveyard.
+      const zone = effect.zone == null ? Zone.GRAVEYARD : num(effect.zone);
+      const bottom = list(effect.keywords).includes("bottom");
+      moveObject(game, obj, zone, { toPlayer: obj.owner, ...(zone === Zone.LIBRARY && !bottom ? { toTop: true } : {}) });
     }
   }
 });
