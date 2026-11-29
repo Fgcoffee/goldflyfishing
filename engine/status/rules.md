@@ -497,6 +497,28 @@ things, which I haven't started (for the auditor to decide):
    (attacks, counters, zone changes), and trust anthems whose filter reads
    types only. Games 70, 119 and 123 are nearly all full recomputes.
 
+## Week of 29 Nov: audit gaps and the grammar proposals' engine half
+
+- F73 (c48b80c), F74, F69, F68 fixed; each logged under "TS fixes" in
+  audit/AUDIT_LOG.md with its test. F69 found two wider gaps (not fixed):
+  the subtype registry is never installed from the catalog, and changeling
+  isn't applied in the layers.
+- **Counter into exile:** COUNTER_SPELL honours `effect.zone` (exile; the
+  library on top, or bottom with keyword "bottom"); no zone = graveyard.
+  Test: `counter_destination.test.ts`. **For the parser:** emit
+  `zone=EXILE` on the COUNTER_SPELL for "countered this way, exile it
+  instead" as proposed; the engine is ready.
+- **PLAYER_LOSES** has an executor already; nothing to do.
+- **Pact upkeep:** the engine runs the proposed IR as it is
+  (DELAYED_TRIGGER[PAY_COST, IF_YOU_DONT[PLAYER_LOSES]]): pays on my next
+  upkeep if able, else I lose; not on the opponent's upkeep. Test:
+  `pact_upkeep.test.ts` (real turns). **For the parser:** the delayed
+  trigger must carry `players` (YOU) for "your next upkeep". Without it,
+  it fires at the next upkeep of anyone (I checked: the Pact player then
+  loses on the opponent's upkeep). Today "your next upkeep" reads with no
+  `players` (Casey Jones, Vigilante: "at the next upkeep"), so those cards
+  already fire a turn early in multiplayer or on the opponent's turn.
+
 ## Dummy abilities carried out (28 Nov): cbfb1b9, ff7df0e
 
 `engine/src/rules/dummies.ts` gives behaviour to the parser's DUMMY effects

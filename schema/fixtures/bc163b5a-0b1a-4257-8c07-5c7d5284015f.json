@@ -1,0 +1,138 @@
+{
+ "ir_version": 2,
+ "oracle_id": "bc163b5a-0b1a-4257-8c07-5c7d5284015f",
+ "name": "Casey Jones, Vigilante",
+ "card_hash": "93294ae950ee22a09e38f57fd4a85393",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "bc163b5a-0b1a-4257-8c07-5c7d5284015f",
+  "name": "Casey Jones, Vigilante",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Casey Jones, Vigilante",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Berserker"
+     ]
+    },
+    "oracle_text": "When Casey Jones enters, draw three cards. At the beginning of your next upkeep, discard three cards at random.",
+    "power": "4",
+    "toughness": "3",
+    "colors": 8
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 18580,
+  "scryfall_uri": "https://scryfall.com/card/tmt/88/casey-jones-vigilante?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "bc163b5a-0b1a-4257-8c07-5c7d5284015f",
+   "name": "Casey Jones, Vigilante",
+   "face": 0,
+   "face_name": "Casey Jones, Vigilante",
+   "card_hash": "93294ae950ee22a09e38f57fd4a85393",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "text": "draw"
+      },
+      {
+       "$": "Effect",
+       "kind": 213,
+       "trigger": {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          127
+         ]
+        },
+        "text": "at the next upkeep"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 21,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 3
+         },
+         "keywords": [
+          "at random"
+         ],
+         "text": "discard"
+        }
+       ],
+       "text": "later"
+      }
+     ],
+     "text": "When this enters, draw three cards. At the beginning of your next upkeep, discard three cards at random.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
