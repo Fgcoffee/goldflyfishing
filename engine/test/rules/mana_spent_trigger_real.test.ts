@@ -78,6 +78,17 @@ describe("mana-spent-trigger", () => {
     expect(b.game.stack).toEqual([spell.id]);
   });
 
+  it("F69: a changeling spell shares a creature type with any commander that has one", () => {
+    const b = board();
+    commander(b, "Kenrith, the Returned King"); // Human Noble
+    const path = b.play("Path of Ancestry", 0);
+    createObject(b.game, realCard("Forest"), 0, Zone.LIBRARY);
+    const automaton = b.hand("Universal Automaton", 0); // {1}, changeling
+    cast(b, 0, automaton);
+    expect(path.tapped).toBe(true);
+    expect(b.game.stack).toHaveLength(2); // the Automaton and Path's scry trigger
+  });
+
   it("Pyromancer's Goggles: its {R} spent on Lightning Bolt copies it", () => {
     const b = board();
     b.play("Pyromancer's Goggles", 0);

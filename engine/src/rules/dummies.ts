@@ -21,7 +21,7 @@ import type { PlayerId } from "../kernel/ids";
 import { Act, prohibited } from "./cr500_turn_structure/restrictions";
 import { characteristicsOf, layerFor } from "./cr600_spells_and_abilities/layers";
 import { allocateTimestamp, NO_OBJECT, type ObjectId } from "../kernel/ids";
-import { hasType } from "./cr200_parts_of_a_card/characteristics";
+import { hasKeyword, hasType } from "./cr200_parts_of_a_card/characteristics";
 import { addMana, manaOfKind, removeMana, type ManaKind, type ManaRider } from "./mana/pool";
 import { increasedBy, parseCost, reducedBy, reducedByMana, type ManaCost } from "./mana/cost";
 import { pendingTrigger } from "./cr600_spells_and_abilities/triggers";
@@ -365,13 +365,24 @@ function tagSpentRider(game: Game, effect: Effect, manaAdded: readonly [PlayerId
   return true;
 }
 
-function commanderCreatureTypes(game: Game, playerId: PlayerId): Set<string> {
+/** Creature types of an object's characteristics; changeling is every one (CR 702.73a). Null means all. */
+function creatureTypesFor(c: ReturnType<typeof characteristicsOf>): Set<string> | null {
+  if (hasKeyword(c, "Changeling")) return null;
+  // CR 205.3d: a creature's or kindred card's subtypes are creature types; a planeswalker's aren't.
+  // (The subtype registry isn't installed from the catalog, so it can't be asked.)
+  if (!hasType(c, CardType.CREATURE) && !hasType(c, CardType.KINDRED)) return new Set();
+  return new Set(c.typeLine.subtypes);
+}
+
+/** F69: only the commander's creature types count (a planeswalker's "Ajani" isn't one); null when changeling. */
+function commanderCreatureTypes(game: Game, playerId: PlayerId): Set<string> | null {
   const out = new Set<string>();
   for (const id of player(game, playerId).commanders) {
     const obj = game.objects.get(commanderIdentity(game, id)) ?? game.objects.get(id);
     if (obj === undefined || obj.card === null) continue;
-    const c = printedCharacteristics(game, obj);
-    if (hasType(c, CardType.CREATURE) || c.typeLine.subtypes.length > 0) for (const t of c.typeLine.subtypes) out.add(t);
+    const types = creatureTypesFor(characteristicsOf(game, obj));
+    if (types === null) return null;
+    for (const t of types) out.add(t);
   }
   return out;
 }
@@ -384,7 +395,11 @@ function spentRiderFits(game: Game, spell: GameObject, payer: PlayerId, read: No
   if (read.quality === "multicolored" && countBits(c.colors) < 2) return false;
   if (read.sharesCommander) {
     const theirs = commanderCreatureTypes(game, payer);
-    if (!c.typeLine.subtypes.some((t) => theirs.has(t))) return false;
+    const mine = creatureTypesFor(c);
+    if (theirs === null || mine === null) {
+      // Changeling on either side: shares a type whenever the other has any (CR 702.73a).
+      if ((theirs === null ? mine === null || mine.size > 0 : theirs.size > 0) === false) return false;
+    } else if (![...mine].some((t) => theirs.has(t))) return false;
   }
   return true;
 }
