@@ -500,9 +500,11 @@ things, which I haven't started (for the auditor to decide):
 ## Week of 29 Nov: audit gaps and the grammar proposals' engine half
 
 - F73 (c48b80c), F74, F69, F68 fixed; each logged under "TS fixes" in
-  audit/AUDIT_LOG.md with its test. F69 found two wider gaps (not fixed):
-  the subtype registry is never installed from the catalog, and changeling
-  isn't applied in the layers.
+  audit/AUDIT_LOG.md with its test. F69 found two wider gaps, both fixed
+  since: creature types without a catalog (a creature's or kindred card's
+  subtypes, other card types' aside; amplify and the shared-type combat
+  check matched nothing before) and changeling (every creature type in
+  `hasSubtype` and filters).
 - **Counter into exile:** COUNTER_SPELL honours `effect.zone` (exile; the
   library on top, or bottom with keyword "bottom"); no zone = graveyard.
   Test: `counter_destination.test.ts`. **For the parser:** emit
