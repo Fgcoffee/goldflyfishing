@@ -22,6 +22,8 @@ from mtgfish.rules.cr700_additional_rules.cr702_keyword_impl import (
 )
 from mtgfish.rules.kernel.enums import CardType, Zone
 from mtgfish.rules.kernel.ids import PlayerId
+from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
+from mtgfish.rules.kernel.query import Value
 
 
 @pytest.fixture
@@ -412,14 +414,18 @@ def test_a_persisted_creature_does_not_persist_a_second_time(board):
 
 
 @pytest.mark.parametrize("name", sorted(MISBUILT_KEYWORDS))
-def test_a_misbuilt_keyword_is_inert_until_it_has_a_faithful_builder(name):
+def test_a_misbuilt_keyword_is_a_named_dummy_until_it_has_a_faithful_builder(name):
     """Annihilator made the defending player sacrifice every permanent,
     Exploit sacrificed every creature, Living weapon made no Germ. A card
     that looks understood and plays differently is worse than one that says
-    it is not understood, so each is built inert - and its card reports
-    honestly - until it has a builder that does what the rule says."""
-    from mtgfish.parser.compile import understood
+    it is not understood, so each does nothing - built as its named dummy
+    (L2: recognised, not implemented yet) with its parameter - until it has a
+    builder that does what the rule says."""
+    from mtgfish.rules.cr700_additional_rules.cr702_keyword_impl import keyword_dummy_rule
 
     abilities = build(KeywordInstance(name.title(), amount=2))
     assert abilities
-    assert not any(understood(ability) for ability in abilities)
+    nodes = [n for ability in abilities for e in ability.effects for n in e.walk()]
+    assert [n.kind for n in nodes] == [EffectKind.DUMMY]
+    assert nodes[0].rule == keyword_dummy_rule(name)
+    assert nodes[0].amount == Value.of(2)

@@ -55,7 +55,14 @@ def casts(board, name):
              "Desperate Ritual"],
 )
 def test_the_misbuilt_keyword_is_not_read(card_db, name):
-    assert not parse_card(card_db.lookup(name)).fully_parsed
+    """Not read, or read only as its named dummy, which does nothing."""
+    from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
+
+    parsed = parse_card(card_db.lookup(name))
+    if parsed.fully_parsed:
+        rules = [n.rule for f in parsed.faces for a in f.abilities for e in a.effects
+                 for n in e.walk() if n.kind is EffectKind.DUMMY]
+        assert any(r.startswith("keyword-") for r in rules)
 
 
 def test_embalm_does_not_recast_the_card_from_the_graveyard(board):

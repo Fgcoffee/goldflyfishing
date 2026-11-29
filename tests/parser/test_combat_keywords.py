@@ -72,10 +72,12 @@ def test_flanking_triggers_once_per_blocker_and_shrinks_the_blocker(card_db):
     assert effect.amount.constant == -1 and effect.amount2.constant == -1
 
 
-def test_an_unimplemented_combat_keyword_is_still_unread(card_db):
-    """Owner's rule 1: a keyword with no faithful builder reports as unread."""
+def test_an_unimplemented_combat_keyword_is_a_named_dummy(card_db):
+    """Owner's rule 1: a keyword with no faithful builder does nothing; it is
+    a named dummy (L2), never a stand-in."""
     (ability,) = _keyword_abilities(card_db, "Goldlust Triad", "Myriad")
-    assert [e.kind for e in ability.effects] == [EffectKind.UNPARSED]
+    assert [e.kind for e in ability.effects] == [EffectKind.DUMMY]
+    assert ability.effects[0].rule == "keyword-myriad"
 
 
 def test_provoke_is_an_optional_targeted_attack_trigger(card_db):

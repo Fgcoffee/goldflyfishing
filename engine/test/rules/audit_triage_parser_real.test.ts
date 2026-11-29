@@ -127,11 +127,11 @@ describe("fixed: the reading matches the card", () => {
     expect((detain.targets as { count?: { constant?: number }; up_to?: boolean }).count?.constant).toBe(2);
   });
 
-  it("F34 embalm stays unread (Sacred Cat) rather than misbuilt, and the card says so", () => {
+  it("F34 embalm is a named dummy (Sacred Cat) rather than misbuilt: it does nothing, and the card says so", () => {
     const embalm = ability("Sacred Cat", "Embalm");
-    expect(effects(embalm).map((e) => e.kind)).toEqual([EK.UNPARSED]);
-    // The face isn't "fully read" with an unread placeholder in it (codec.py _unread).
-    expect(doc("Sacred Cat").faces[0]!.fully_read).toBe(false);
+    expect(effects(embalm).map((e) => e.kind)).toEqual([EK.DUMMY]);
+    // L2: recognised, not implemented yet; the engine skips it (parser-2's keyword dummies).
+    expect(effects(embalm).map((e) => e.rule)).toEqual(["keyword-embalm"]);
   });
 
 });

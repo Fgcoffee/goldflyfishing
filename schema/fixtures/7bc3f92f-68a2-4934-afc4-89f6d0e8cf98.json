@@ -134,7 +134,7 @@
    "face": 1,
    "face_name": "Dawn",
    "card_hash": "75a03ebff5fc025cf5b10fe02fe39b02",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -142,7 +142,8 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
+       "kind": 998,
+       "rule": "keyword-aftermath",
        "text": "Aftermath"
       }
      ],

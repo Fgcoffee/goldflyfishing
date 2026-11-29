@@ -101,7 +101,12 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
+       "kind": 998,
+       "amount": {
+        "$": "Value",
+        "constant": 4
+       },
+       "rule": "keyword-annihilator",
        "text": "Annihilator 4"
       }
      ],

@@ -92,10 +92,12 @@ def test_granted_ward_is_the_real_ward_trigger():
     assert not any(node.is_unparsed for effect in ability.effects for node in effect.walk())
 
 
-def test_a_combat_keyword_the_engine_cannot_run_is_not_granted():
+def test_a_combat_keyword_the_engine_cannot_run_is_granted_as_a_dummy():
     """Myriad makes attacking token copies (CR 702.116a). Until it has a
-    builder, granting it must fail rather than grant a stand-in."""
-    assert _read("Equipped creature has myriad.") is None
+    builder, it is granted as its named dummy, never as a stand-in."""
+    effects = _read("Equipped creature has myriad.")
+    granted = [a for e in effects for n in e.walk() for a in n.granted_abilities]
+    assert [n.rule for a in granted for e in a.effects for n in e.walk()] == ["keyword-myriad"]
 
 
 # -- losing named keywords -------------------------------------------------------

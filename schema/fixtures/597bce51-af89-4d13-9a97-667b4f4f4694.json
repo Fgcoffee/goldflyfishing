@@ -53,7 +53,7 @@
    "face": 0,
    "face_name": "Ulamog's Crusher",
    "card_hash": "c31fd4ea66c516f413b2d8f88e8fd046",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -61,7 +61,12 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
+       "kind": 998,
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "rule": "keyword-annihilator",
        "text": "Annihilator 2"
       }
      ],

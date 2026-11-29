@@ -33,8 +33,9 @@ def test_a_card_with_nothing_to_read_is_not_a_gap(card_db):
 
 
 def test_a_half_read_card_is_partial_not_blank(card_db):
-    """Flying works and Plot does not: a card that still attacks and blocks."""
-    status = parse_status(card_db.lookup("Djinn of Fool's Fall"))
+    """Deathtouch works and its ward (collect evidence) does not: a card that
+    still attacks and blocks."""
+    status = parse_status(card_db.lookup("Axebane Ferox"))
     assert status["status"] == "partial"
     assert 0 < status["understood"] < status["abilities"]
     assert status["unread"]

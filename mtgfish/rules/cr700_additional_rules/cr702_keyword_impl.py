@@ -192,8 +192,99 @@ def _names_a_quality_beyond(instance: KeywordInstance, plain: str) -> bool:
     return bool(rest) and not rest.startswith(("{", "—", "-")) and not rest[0].isdigit()
 
 
+#: Keywords the parser reads whole - the name and its parameter - that the
+#: engine can't carry out yet (L2 on the roadmap's scale). Each is built as a
+#: static ability whose only effect is a ``DUMMY`` named
+#: ``keyword_dummy_rule(name)``, carrying the parameter: ``amount`` (the
+#: number, "Annihilator 2"), ``pay_cost`` (the keyword's cost, "Encore
+#: {3}{R}") and ``targets`` (its quality, "Gift a card"). The dummy does
+#: nothing in a game, exactly as the inert placeholder before it, but the
+#: card reports "recognised" and the keyword is on the rules session's
+#: backlog (``parser/dummies.py`` registers every entry). Value: (what the
+#: engine needs, CR section).
+KEYWORD_DUMMIES: dict[str, tuple[str, str]] = {
+    "annihilator": ("whenever this attacks, the defending player sacrifices `amount` permanents", "702.86a"),
+    "exploit": ("when this enters, you may sacrifice a creature (the card's exploit trigger reads 'when this exploits')", "702.110a"),
+    "champion": ("when this enters, exile another `targets` you control or sacrifice this; return it when this leaves", "702.72a"),
+    "living weapon": ("when this Equipment enters, create a 0/0 black Phyrexian Germ creature token and attach this to it", "702.92a"),
+    "for mirrodin!": ("when this Equipment enters, create a 2/2 red Rebel creature token and attach this to it", "702.163a"),
+    "harmonize": ("cast this card from your graveyard for `pay_cost`, tapping a creature to reduce it by that creature's power; exile it afterwards", "702.180a"),
+    "job select": ("when this Equipment enters, create a 1/1 colorless Hero creature token and attach this to it", "702.182a"),
+    "specialize": ("a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)", ""),
+    "boast": ("an activated ability (`pay_cost`, the printed effect) activatable only if this attacked this turn, once per turn", "702.142a"),
+    "devour": ("as this enters, sacrifice any number of `targets` (creatures); it enters with `amount` +1/+1 counters per creature sacrificed", "702.82a"),
+    "backup": ("when this enters, put `amount` +1/+1 counters on target creature; if it's another creature, it gains this creature's other abilities until end of turn", "702.165a"),
+    "fabricate": ("when this enters, put `amount` +1/+1 counters on it or create `amount` 1/1 colorless Servo artifact creature tokens", "702.123a"),
+    "graft": ("enters with `amount` +1/+1 counters; whenever another creature enters, you may move a +1/+1 counter from this onto it", "702.58a"),
+    "sunburst": ("enters with a +1/+1 counter (charge counter if not a creature) for each colour of mana spent to cast it", "702.44a"),
+    "soulbond": ("pair this with another unpaired creature you control when either enters; the card's 'as long as paired' text applies to both", "702.95a"),
+    "compleated": ("enters with two fewer loyalty counters for each Phyrexian mana symbol paid with life", "702.150a"),
+    "recover": ("when a creature card is put into your graveyard from the battlefield, you may pay `pay_cost` to return this from your graveyard to your hand; otherwise exile this", "702.59a"),
+    "hideaway": ("when this enters, look at the top `amount` cards, exile one face down (you may look at it), put the rest on the bottom in a random order", "702.75a"),
+    "storm": ("when you cast this spell, copy it for each other spell cast before it this turn; you may choose new targets", "702.40a"),
+    "gravestorm": ("when you cast this spell, copy it for each permanent put into a graveyard this turn", "702.69a"),
+    "ripple": ("when you cast this spell, reveal the top `amount` cards; you may cast any with the same name without paying their mana costs; the rest go on the bottom", "702.60a"),
+    "dethrone": ("whenever this attacks the player with the most life or tied for most life, put a +1/+1 counter on it", "702.105a"),
+    "evolve": ("whenever another creature you control enters, if it has greater power or toughness than this, put a +1/+1 counter on this", "702.100a"),
+    "gift": ("an optional additional cost: choose an opponent to give the gift (`keywords[0]`: a card, a Treasure, a Food, a tapped Fish, an extra turn...); the card's 'if the gift was promised' text checks it", "702.174a"),
+    "spree": ("choose one or more modes, paying each chosen mode's additional cost (the '+ {cost}' on the mode)", "702.172a"),
+    "impending": ("an alternative cost `pay_cost`: enters with `amount` time counters, isn't a creature while it has one, and removes one at the beginning of your end step", "702.176a"),
+    "aftermath": ("this half can be cast only from your graveyard, and is exiled if it would leave the stack", "702.127a"),
+    "encore": ("exile this card from your graveyard and pay `pay_cost`: for each opponent, create a token copy that attacks that opponent this turn if able, gains haste, and is sacrificed at the next end step (sorcery speed)", "702.141a"),
+    "training": ("whenever this attacks with another creature with greater power, put a +1/+1 counter on this", "702.149a"),
+    "miracle": ("when you draw this card, if it's the first card you drew this turn, you may reveal it and cast it for `pay_cost`", "702.94a"),
+    "splice": ("as you cast a spell of the quality (`targets`, e.g. Arcane), you may reveal this card from your hand and pay `pay_cost` to add its text to that spell", "702.47a"),
+    "embalm": ("exile this card from your graveyard and pay `pay_cost`: create a token copy of it, white Zombie with no mana cost (sorcery speed)", "702.128a"),
+    "eternalize": ("exile this card from your graveyard and pay `pay_cost`: create a token copy of it, a 4/4 black Zombie with no mana cost (sorcery speed)", "702.129a"),
+    "myriad": ("whenever this attacks, for each other opponent, create a token copy tapped and attacking that player (or their planeswalker); exile the tokens at end of combat", "702.116a"),
+    "double team": ("a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team", ""),
+    "teamwork": ("an optional additional cost: tap untapped creatures you control with total power `amount` or more for the card's bonus", "702.194a"),
+    "intensity": ("a digital mechanic: this has a starting intensity of `amount`, which the card's 'intensify' text raises", ""),
+    "plot": ("during your main phase with the stack empty, exile this card from your hand and pay `pay_cost`; on a later turn you may cast it as a sorcery without paying its mana cost", "702.170a"),
+    "beam me up": ("a Star Trek (Universes Beyond) keyword: `pay_cost`, the printed effect", ""),
+}
+
+
+def keyword_dummy_rule(key: str) -> str:
+    """The ``rule`` of a keyword's dummy: "keyword-for-mirrodin" for "For Mirrodin!"."""
+    slug = "".join(ch if ch.isalnum() else "-" for ch in key.lower())
+    return "keyword-" + "-".join(part for part in slug.split("-") if part)
+
+
+def keyword_dummy(instance: KeywordInstance) -> Ability:
+    """The L2 dummy for a keyword in ``KEYWORD_DUMMIES``, with its parameter."""
+    return Ability(
+        AbilityKind.STATIC,
+        effects=(
+            Effect(
+                EffectKind.DUMMY,
+                rule=keyword_dummy_rule(instance.key),
+                amount=Value.of(instance.amount) if instance.amount else Value.of(0),
+                pay_cost=instance.cost,
+                targets=instance.filter,
+                keywords=_gift_argument(instance),
+                text=instance.text or instance.name,
+            ),
+        ),
+        keyword=instance.name,
+        text=instance.text or instance.name,
+    )
+
+
+def _gift_argument(instance: KeywordInstance) -> tuple[str, ...]:
+    """What a gift gives, as printed ("a card", "a tapped Fish", "an extra
+    turn"), for the gift dummy's ``keywords``; nothing for other keywords."""
+    text = (instance.text or "").strip().rstrip(".")
+    if instance.key != "gift" or not text.lower().startswith("gift "):
+        return ()
+    return (text[len("gift "):].strip().lower(),)
+
+
 def _inert_keyword(instance: KeywordInstance) -> Ability:
-    """An inert placeholder for a keyword in ``MISBUILT_KEYWORDS``."""
+    """A placeholder for a keyword in ``MISBUILT_KEYWORDS``: its dummy, or an
+    inert ability for one that has none."""
+    if instance.key in KEYWORD_DUMMIES:
+        return keyword_dummy(instance)
     return Ability(
         AbilityKind.STATIC,
         effects=(Effect(EffectKind.UNPARSED, text=instance.text or instance.name),),
@@ -211,6 +302,8 @@ def build(instance: KeywordInstance) -> tuple[Ability, ...]:
     """
     builder = BUILDERS.get(instance.key)
     if builder is None:
+        if instance.key in KEYWORD_DUMMIES:
+            return (keyword_dummy(instance),)
         return (Ability.unreadable(instance.text or instance.name),)
     if instance.key in MISBUILT_KEYWORDS:
         return (_inert_keyword(instance),)
@@ -2082,15 +2175,8 @@ UNIMPLEMENTED_COMBAT_KEYWORDS = {
 
 @register("Myriad", "Double team", "Teamwork", "Intensity")
 def _unimplemented_combat(instance: KeywordInstance) -> tuple[Ability, ...]:
-    """An inert placeholder: see ``UNIMPLEMENTED_COMBAT_KEYWORDS``."""
-    return (
-        Ability(
-            AbilityKind.STATIC,
-            effects=(Effect(EffectKind.UNPARSED, text=instance.text or instance.name),),
-            keyword=instance.name,
-            text=instance.text or instance.name,
-        ),
-    )
+    """A dummy: see ``UNIMPLEMENTED_COMBAT_KEYWORDS`` and ``KEYWORD_DUMMIES``."""
+    return (_inert_keyword(instance),)
 
 
 # ---------------------------------------------------------------------------

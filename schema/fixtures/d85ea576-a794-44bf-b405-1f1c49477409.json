@@ -55,7 +55,7 @@
    "face": 0,
    "face_name": "Sacred Cat",
    "card_hash": "e27eb7c17ea7296cff96cd4ca9962eae",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -69,7 +69,28 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
+       "kind": 998,
+       "pay_cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 1,
+             "text": "{W}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "rule": "keyword-embalm",
        "text": "Embalm {W}"
       }
      ],

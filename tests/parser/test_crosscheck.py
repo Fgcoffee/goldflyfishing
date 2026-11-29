@@ -90,11 +90,12 @@ def test_an_ability_that_parses_into_nothing_is_not_fully_parsed(card_db):
     A keyword whose builder produces an UNPARSED effect leaves no failure
     behind: the shape was built and every token was consumed. Counting that as
     understood is how Djinn of Fool's Fall - flying, plus a Plot ability that
-    does nothing at all - scored as a fully-read card.
+    did nothing at all - scored as a fully-read card. (Plot is a named dummy
+    now; ward with a cost the builder can't charge is still hollow.)
     """
     from mtgfish.parser import parse_card
 
-    card = card_db.lookup("Djinn of Fool's Fall")
+    card = card_db.lookup("Axebane Ferox")
     if card is None:
         pytest.skip("card not in this snapshot")
 

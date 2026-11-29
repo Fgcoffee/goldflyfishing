@@ -119,6 +119,21 @@ DUMMIES: tuple[Dummy, ...] = (
 )
 
 
+def _keyword_dummies() -> tuple[Dummy, ...]:
+    """One dummy per keyword the keyword builders read but the engine can't do
+    yet (``cr702_keyword_impl.KEYWORD_DUMMIES``, parser-2's registry): the
+    keyword's amount, cost and quality ride on the effect."""
+    from ..rules.cr700_additional_rules.cr702_keyword_impl import KEYWORD_DUMMIES, keyword_dummy_rule
+
+    return tuple(
+        Dummy(keyword_dummy_rule(key), "keyword: " + needs, rule, grammar=True)
+        for key, (needs, rule) in KEYWORD_DUMMIES.items()
+    )
+
+
+DUMMIES = DUMMIES + _keyword_dummies()
+
+
 def _norm(text: str) -> str:
     text = text.strip().lower().replace("’", "'")
     text = re.sub(r"\s+", " ", text)
