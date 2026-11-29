@@ -15,10 +15,10 @@ import { isUsableManaAbility } from "../../src/rules/cr200_parts_of_a_card/chara
 import { RealBoard, REAL_ABILITIES } from "./real_cards";
 
 describe("dummy abilities", () => {
-  it("a DUMMY effect is logged as unimplemented and skipped", () => {
+  it("a DUMMY effect the engine does not carry out is logged as unimplemented and skipped", () => {
     const game = newGame([newPlayer(0), newPlayer(1)], { logEnabled: true, abilityProvider: REAL_ABILITIES });
     const before = game.players.map((p) => p.life);
-    const dummy = { $: "Effect", kind: EK.DUMMY, rule: "untap-during-others-untap-step", text: "Untap all permanents you control during each other player's untap step." } as unknown as Effect;
+    const dummy = { $: "Effect", kind: EK.DUMMY, rule: "some-future-shape", text: "Untap all permanents you control during each other player's untap step." } as unknown as Effect;
     expect(() => execute(newResolution(game, 0, 0), [dummy])).not.toThrow();
     const logged = game.log.entries.filter((e) => e.kind === "unimplemented");
     expect(logged).toHaveLength(1);
