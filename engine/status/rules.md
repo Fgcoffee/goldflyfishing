@@ -613,6 +613,10 @@ by `rule`, and exports **`IMPLEMENTED_DUMMIES`**:
   again on resolution, a +1/+1 counter. Fabricate N (702.123a): N +1/+1
   counters; **Servo tokens aren't offered yet** (no agent choice).
   Test: `engine/test/rules/evolve_fabricate_real.test.ts`.
+- `keyword-annihilator` (Kozilek, Butcher of Truth, Artisan of Kozilek,
+  Ulamog's Crusher and 11 more; 30 Nov), CR 702.86a: whenever it attacks,
+  the defending player sacrifices N permanents (an ordinary per-player
+  sacrifice; the cheapest by default). Test: `annihilator_real.test.ts`.
 - **`keyword-gift`: not done, on purpose.** The cards' own "if the gift was
   promised" text doesn't read (Dawn's Truce, Into the Flood Maw: unparsed),
   so carrying out the gift alone would only help the opponent. The engine

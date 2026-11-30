@@ -33,7 +33,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 const STATIC = ir("AbilityKind.STATIC") as number;
@@ -666,6 +666,10 @@ const pt = (game: Game, obj: GameObject): [number, number] => {
  * toughness (checked again on resolution, 702.100b).
  */
 export function putHideawayTriggers(game: Game, e: { kind: number; objectId: ObjectId }): void {
+  if (e.kind === EventKind.ATTACKS) {
+    putAnnihilatorTriggers(game, e.objectId);
+    return;
+  }
   if (e.kind !== EventKind.ENTERS_BATTLEFIELD) return;
   const obj = game.objects.get(e.objectId);
   if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
@@ -741,4 +745,39 @@ function hideaway(game: Game, source: ObjectId, controller: PlayerId, effect: Ef
   player(game, controller).library.splice(0, player(game, controller).library.length, ...remaining, ...rest);
   logRecord(game, `Hideaway: ${characteristicsOf(game, chosen).name} is exiled; ${rest.length} to the bottom`, { kind: "effect", player: controller });
   return true;
+}
+
+// -- keyword-annihilator ------------------------------------------------------------------
+
+const PERMANENT_TYPES = CardType.ARTIFACT | CardType.CREATURE | CardType.ENCHANTMENT | CardType.LAND | CardType.PLANESWALKER | CardType.BATTLE;
+
+/**
+ * CR 702.86a: "Whenever this creature attacks, defending player sacrifices
+ * N permanents" - an ordinary per-player sacrifice, each instance on its own.
+ */
+function putAnnihilatorTriggers(game: Game, attacker: ObjectId): void {
+  const obj = game.objects.get(attacker);
+  if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
+  for (const effect of dummiesOf(game, obj, new Set(["keyword-annihilator"]))) {
+    const n = effect.amount == null ? 1 : Math.max(0, matchHooks().evaluate(game, effect.amount, { source: obj.id, controller: obj.controller }));
+    if (n <= 0) continue;
+    const ability = {
+      $: "Ability",
+      kind: ir("AbilityKind.TRIGGERED"),
+      trigger: { $: "TriggerCondition", event_kinds: { $set: [EventKind.ATTACKS] }, text: "whenever this creature attacks" },
+      effects: [
+        {
+          $: "Effect",
+          kind: ir("EffectKind.SACRIFICE"),
+          players: { $: "PlayerFilter", scope: ir("PlayerScope.DEFENDING_PLAYER") },
+          // How many: the filter's count, as the parser writes "sacrifices two permanents".
+          targets: { $: "ObjectFilter", types_any: PERMANENT_TYPES, controller: ir("ControllerRelation.SPECIFIC"), count: { $: "Value", constant: n } },
+          text: `defending player sacrifices ${n} permanents`,
+        },
+      ],
+      keyword: "Annihilator",
+      text: String(effect.text ?? `Annihilator ${n}`),
+    } as unknown as Ability;
+    game.pendingTriggers.push(pendingTrigger(obj.id, ability, event(EventKind.ATTACKS, { objectId: obj.id, player: obj.controller }), obj.controller));
+  }
 }
