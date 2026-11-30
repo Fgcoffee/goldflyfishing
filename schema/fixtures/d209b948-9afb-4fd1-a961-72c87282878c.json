@@ -272,6 +272,7 @@
        },
        "is_targeted": true,
        "zone": 2,
+       "under_owners_control": true,
        "text": "put onto the battlefield"
       }
      ],

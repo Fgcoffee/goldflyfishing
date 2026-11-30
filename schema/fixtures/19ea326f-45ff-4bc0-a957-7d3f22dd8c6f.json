@@ -1,0 +1,90 @@
+{
+ "ir_version": 2,
+ "oracle_id": "19ea326f-45ff-4bc0-a957-7d3f22dd8c6f",
+ "name": "Flicker",
+ "card_hash": "92e762abe8f4a8f40c3584087ade4e2b",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "19ea326f-45ff-4bc0-a957-7d3f22dd8c6f",
+  "name": "Flicker",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Flicker",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Exile target nontoken permanent, then return it to the battlefield under its owner's control.",
+    "colors": 1
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 10239,
+  "scryfall_uri": "https://scryfall.com/card/uds/9/flicker?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "19ea326f-45ff-4bc0-a957-7d3f22dd8c6f",
+   "name": "Flicker",
+   "face": 0,
+   "face_name": "Flicker",
+   "card_hash": "92e762abe8f4a8f40c3584087ade4e2b",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 30,
+       "targets": {
+        "$": "ObjectFilter",
+        "is_token": false
+       },
+       "is_targeted": true,
+       "text": "exile"
+      },
+      {
+       "$": "Effect",
+       "kind": 33,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "zone": 2,
+       "under_owners_control": true,
+       "text": "return"
+      }
+     ],
+     "text": "Exile target nontoken permanent, then return it to the battlefield under its owner's control."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

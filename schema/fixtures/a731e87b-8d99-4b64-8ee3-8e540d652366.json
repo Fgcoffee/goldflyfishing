@@ -1,0 +1,215 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a731e87b-8d99-4b64-8ee3-8e540d652366",
+ "name": "Malakir Rebirth // Malakir Mire",
+ "card_hash": "84422069b26f21a7f6196dfb3f7a1878",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a731e87b-8d99-4b64-8ee3-8e540d652366",
+  "name": "Malakir Rebirth // Malakir Mire",
+  "layout": 4,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Malakir Rebirth",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Choose target creature. You lose 2 life. Until end of turn, that creature gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\"",
+    "colors": 4,
+    "produced_mana": [
+     "B"
+    ]
+   },
+   {
+    "$": "FaceDef",
+    "name": "Malakir Mire",
+    "mana_cost": {
+     "$": "ManaCost"
+    },
+    "has_mana_cost": false,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 16
+    },
+    "oracle_text": "This land enters tapped.\n{T}: Add {B}.",
+    "produced_mana": [
+     "B"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 233,
+  "scryfall_uri": "https://scryfall.com/card/znr/111/malakir-rebirth-malakir-mire?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a731e87b-8d99-4b64-8ee3-8e540d652366",
+   "name": "Malakir Rebirth // Malakir Mire",
+   "face": 0,
+   "face_name": "Malakir Rebirth",
+   "card_hash": "84422069b26f21a7f6196dfb3f7a1878",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "text": "lose life"
+      },
+      {
+       "$": "Effect",
+       "kind": 0,
+       "duration": 1,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 143,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 4
+         },
+         "is_targeted": true,
+         "duration": 1,
+         "granted_abilities": [
+          {
+           "$": "Ability",
+           "kind": 2,
+           "effects": [
+            {
+             "$": "Effect",
+             "kind": 33,
+             "targets": {
+              "$": "ObjectFilter",
+              "remembered": true
+             },
+             "zone": 2,
+             "under_owners_control": true,
+             "keywords": [
+              "tapped"
+             ],
+             "text": "return"
+            }
+           ],
+           "text": "When this creature dies , return it to the battlefield tapped under its owner's control .",
+           "trigger": {
+            "$": "TriggerCondition",
+            "event_kinds": {
+             "$set": [
+              3
+             ]
+            },
+            "subject": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "uses_last_known_information": true,
+            "text": "when this dies"
+           }
+          }
+         ],
+         "text": "gains When this creature dies , return it to the battlefield tapped under its owner's control ."
+        }
+       ],
+       "text": "for a duration"
+      }
+     ],
+     "text": "Choose target creature. You lose 2 life. Until end of turn, that creature gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\""
+    }
+   ],
+   "failures": [],
+   "authored": true
+  },
+  {
+   "ir_version": 2,
+   "oracle_id": "a731e87b-8d99-4b64-8ee3-8e540d652366",
+   "name": "Malakir Rebirth // Malakir Mire",
+   "face": 1,
+   "face_name": "Malakir Mire",
+   "card_hash": "84422069b26f21a7f6196dfb3f7a1878",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 70,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "duration": 0,
+       "text": "enters tapped"
+      }
+     ],
+     "text": "This land enters tapped."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "mana_produced": [
+        "{B}"
+       ],
+       "colors": 4,
+       "text": "add {B}"
+      }
+     ],
+     "text": "{T}: Add {B}.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    }
+   ],
+   "failures": [],
+   "authored": true
+  }
+ ],
+ "bracket": []
+}

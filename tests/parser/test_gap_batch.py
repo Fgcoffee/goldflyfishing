@@ -646,3 +646,25 @@ def test_an_additional_phase_names_the_phase(card_db, name, phases):
     face = parse_card(card_db.lookup(name)).faces[0]
     found = [n.amount.constant for a in face.abilities for e in a.effects for n in e.walk() if n.kind is EffectKind.EXTRA_PHASE]
     assert found == phases
+
+
+def test_its_your_main_phase_is_your_turn_in_a_main_phase():
+    from mtgfish.parser.clauses import parse_condition_text
+    from mtgfish.rules.kernel.query import ConditionKind
+
+    condition = parse_condition_text(Stream.of("it's your main phase"))
+    assert condition.kind is ConditionKind.AND
+    assert {c.kind for c in condition.operands} == {ConditionKind.IS_YOUR_TURN, ConditionKind.IS_MAIN_PHASE}
+
+
+@pytest.mark.parametrize("name", ["Flicker", "Ephemerate", "Worldgorger Dragon"])
+def test_under_its_owners_control_is_kept(card_db, name):
+    """"Return it to the battlefield under its owner's control" was consumed as
+    the default, but the engines return a permanent under the resolving
+    ability's controller unless told otherwise: a blinked opponent's creature
+    came back to the caster."""
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup(name)).faces[0]
+    returns = [n for a in face.abilities for e in a.effects for n in e.walk() if n.kind is EffectKind.PUT_ONTO_BATTLEFIELD]
+    assert returns and all(n.under_owners_control for n in returns)

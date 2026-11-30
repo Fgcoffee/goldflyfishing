@@ -629,4 +629,51 @@ describe("cards that didn't read (roadmap: cards that don't read yet)", () => {
     // Popped last first: the combat runs, then the main phase.
     expect([...b.game.extraPhases].reverse()).toEqual([Phase.COMBAT, Phase.POSTCOMBAT_MAIN]);
   });
+
+  it("Flicker: 'return it to the battlefield under its owner's control' gives an opponent's creature back to them", () => {
+    // The phrase was consumed as the default, and the engine returned it under the caster's control.
+    const b = new RealBoard();
+    b.game.activePlayer = 0;
+    b.game.phase = Phase.PRECOMBAT_MAIN;
+    b.game.step = Step.MAIN;
+    const theirs = b.play("Grizzly Bears", 1);
+    const flicker = b.hand("Flicker");
+    addMana(player(b.game, 0).manaPool, manaKind(Color.WHITE), 1);
+    addMana(player(b.game, 0).manaPool, manaKind(Color.NONE), 1);
+    const cast = legalActions(b.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === flicker.id)!;
+    expect(perform(b.game, 0, { ...cast, targets: [[theirs.id]] })).toBe(true);
+    settle(b.game);
+    while (b.game.stack.length > 0) {
+      resolveTop(b.game);
+      settle(b.game);
+    }
+    const back = [...b.game.battlefield].map((id) => b.game.objects.get(id)!).filter((o) => o.card?.name === "Grizzly Bears");
+    expect(back.map((o) => o.controller)).toEqual([1]);
+  });
+
+  it("Malakir Rebirth (authored): the creature that dies this turn comes back tapped", () => {
+    const b = new RealBoard();
+    b.game.activePlayer = 0;
+    b.game.phase = Phase.PRECOMBAT_MAIN;
+    b.game.step = Step.MAIN;
+    const bears = b.play("Grizzly Bears", 0);
+    const rebirth = b.hand("Malakir Rebirth // Malakir Mire");
+    addMana(player(b.game, 0).manaPool, manaKind(Color.BLACK), 1);
+    const cast = legalActions(b.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === rebirth.id && a.faceIndex === 0)!;
+    expect(perform(b.game, 0, { ...cast, targets: [[bears.id]] })).toBe(true);
+    settle(b.game);
+    while (b.game.stack.length > 0) {
+      resolveTop(b.game);
+      settle(b.game);
+    }
+    expect(destroy(b.game, b.game.objects.get(bears.id)!)).toBe(true);
+    settle(b.game);
+    while (b.game.stack.length > 0) {
+      resolveTop(b.game);
+      settle(b.game);
+    }
+    const back = [...b.game.battlefield].map((id) => b.game.objects.get(id)!).filter((o) => o.card?.name === "Grizzly Bears");
+    expect(back.length).toBe(1);
+    expect(back[0]!.tapped).toBe(true);
+  });
 });

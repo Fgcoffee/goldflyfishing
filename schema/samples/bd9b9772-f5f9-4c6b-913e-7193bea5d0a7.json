@@ -102,6 +102,7 @@
         }
        },
        "zone": 2,
+       "under_owners_control": true,
        "text": "return"
       }
      ],

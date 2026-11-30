@@ -346,7 +346,10 @@ def _effect_run(stream: Stream, *, allow_or: bool, joins: list[str] | None = Non
         # and its "at the beginning of the next end step", so leaving it for
         # last put it in front of the delayed-trigger reader and every blink
         # in the format failed on its own timing clause.
-        _under_control(stream)
+        if _under_control(stream) == "owner" and effects[-1].kind in (
+            EffectKind.PUT_ONTO_BATTLEFIELD, EffectKind.MOVE_ZONE,
+        ):
+            effects[-1] = replace(effects[-1], under_owners_control=True)
         # Some clauses modify the effect just read rather than following it.
         # Read as siblings, "draw a card unless that player pays {1}" became
         # "draw a card" *and* something else entirely - which is how Rhystic
@@ -365,7 +368,10 @@ def _effect_run(stream: Stream, *, allow_or: bool, joins: list[str] | None = Non
             changed = modifier(stream, effects[-1])
             if changed is not None:
                 effects[-1] = changed
-        _under_control(stream)
+        if _under_control(stream) == "owner" and effects[-1].kind in (
+            EffectKind.PUT_ONTO_BATTLEFIELD, EffectKind.MOVE_ZONE,
+        ):
+            effects[-1] = replace(effects[-1], under_owners_control=True)
     if not effects:
         return None
     if allow_or and not used_or:
@@ -3252,23 +3258,27 @@ def _in_any_order_tail(stream: Stream, effect: Effect) -> Effect | None:
     return replace(effect, keywords=(*effect.keywords, *order))
 
 
-def _under_control(stream: Stream) -> None:
+def _under_control(stream: Stream) -> str | None:
     """A trailing "under its owner's control" / "under your control".
 
-    Consumed rather than modelled: a permanent returns to its owner unless
-    something says otherwise, so the phrase is the default spelled out.
+    "your" and "its controller's" are the default (CR 110.2a: whoever puts
+    it there controls it). "Its owner's" is not: the engines put a permanent
+    under the resolving ability's controller unless the effect says
+    ``under_owners_control``, so a stolen creature returned "under its
+    owner's control" came back to the thief. Returns ``"owner"`` for that
+    phrase, for the caller to set the flag.
     """
     mark = stream.mark()
     if not stream.accept("under"):
-        return
-    if (
-        stream.accept_phrase("its owner's control")
-        or stream.accept_phrase("their owner's control")
-        or stream.accept_phrase("your control")
-        or stream.accept_phrase("its controller's control")
+        return None
+    if stream.accept_phrase("its owner's control") or stream.accept_phrase("their owner's control") or (
+        stream.accept_phrase("their owners' control")
     ):
-        return
+        return "owner"
+    if stream.accept_phrase("your control") or stream.accept_phrase("its controller's control"):
+        return "default"
     stream.reset(mark)
+    return None
 
 
 def _duration(stream: Stream) -> Duration:
@@ -4707,7 +4717,7 @@ def _return_from_graveyard(stream: Stream) -> Effect | None:
     # The put-onto-the-battlefield clause already read this tail and this one
     # did not, so mass reanimation arrived untapped and ready to attack.
     tapped = stream.accept("tapped")
-    _under_control(stream)
+    owners = _under_control(stream) == "owner"
     if targets.source_only:
         # "Return this card from your graveyard to your hand" looks for the
         # card where the sentence says it is. Left on the battlefield, the
@@ -4721,6 +4731,7 @@ def _return_from_graveyard(stream: Stream) -> Effect | None:
         zone=destination,
         is_targeted=targeted,
         keywords=("tapped",) if tapped else (),
+        under_owners_control=owners and destination is Zone.BATTLEFIELD,
         text="return from a zone",
     )
 
@@ -4747,13 +4758,14 @@ def _put_onto_battlefield(stream: Stream) -> Effect | None:
     if not stream.accept_phrase("onto the battlefield"):
         return None
     tapped = stream.accept("tapped")
-    _under_control(stream)
+    owners = _under_control(stream) == "owner"
     return Effect(
         EffectKind.PUT_ONTO_BATTLEFIELD,
         targets=targets,
         from_zone=origin,
         zone=Zone.BATTLEFIELD,
         is_targeted=targeted,
+        under_owners_control=owners,
         keywords=("tapped",) if tapped else (),
         text="put onto the battlefield",
     )
@@ -5155,6 +5167,18 @@ def _single_condition(stream: Stream):
 
     if stream.accept_phrase("it's your turn"):
         return Condition(kind=ConditionKind.IS_YOUR_TURN, text="it's your turn")
+
+    if stream.accept_phrase("it's your main phase"):
+        # "If it's your main phase, there is an additional combat phase after
+        # this phase" (Moraug, All-Out Assault): your turn, in a main phase.
+        return Condition(
+            kind=ConditionKind.AND,
+            operands=(
+                Condition(kind=ConditionKind.IS_YOUR_TURN, text="it's your turn"),
+                Condition(kind=ConditionKind.IS_MAIN_PHASE, text="it's a main phase"),
+            ),
+            text="it's your main phase",
+        )
 
     if stream.accept_phrase("it's not your turn"):
         # The Force cycle's window. Written as its own branch rather than by
@@ -9035,6 +9059,9 @@ def _extra_phase(stream: Stream) -> Effect | None:
         stream.accept("phase", "phases")
         phases.append(Phase.COMBAT if word == "combat" else Phase.POSTCOMBAT_MAIN)
         look = stream.mark()
+        # "an additional combat phase *after this phase* followed by an
+        # additional main phase" (All-Out Assault): the timing mid-list.
+        stream.accept_phrase("after this phase")
         if stream.accept_phrase("followed by"):
             stream.accept("an", "a")
             stream.accept("additional")

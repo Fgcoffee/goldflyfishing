@@ -106,6 +106,7 @@
                 "remembered": true
                },
                "zone": 2,
+               "under_owners_control": true,
                "keywords": [
                 "tapped"
                ],

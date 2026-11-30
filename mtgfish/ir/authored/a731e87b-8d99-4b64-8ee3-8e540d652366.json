@@ -1,0 +1,154 @@
+{
+ "oracle_id": "a731e87b-8d99-4b64-8ee3-8e540d652366",
+ "name": "Malakir Rebirth // Malakir Mire",
+ "card_hash": "84422069b26f21a7f6196dfb3f7a1878",
+ "note": "'Choose target creature ... that creature gains' is one sentence the grammar has no reader for; the paraphrase targets the creature where the gain is (same single target, chosen on cast), loses the life, and grants the same returning dies trigger. Top 1,000 (modal DFC).",
+ "faces": [
+  {
+   "abilities": [
+    {
+     "text": "Choose target creature. You lose 2 life. Until end of turn, that creature gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\"",
+     "as": "You lose 2 life. Until end of turn, target creature gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\"",
+     "ir": {
+      "$": "Ability",
+      "kind": 0,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 52,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "text": "lose life"
+       },
+       {
+        "$": "Effect",
+        "kind": 0,
+        "duration": 1,
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "is_targeted": true,
+          "duration": 1,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "kind": 2,
+            "effects": [
+             {
+              "$": "Effect",
+              "kind": 33,
+              "targets": {
+               "$": "ObjectFilter",
+               "remembered": true
+              },
+              "zone": 2,
+              "under_owners_control": true,
+              "keywords": [
+               "tapped"
+              ],
+              "text": "return"
+             }
+            ],
+            "text": "When this creature dies , return it to the battlefield tapped under its owner's control .",
+            "trigger": {
+             "$": "TriggerCondition",
+             "event_kinds": {
+              "$set": [
+               3
+              ]
+             },
+             "subject": {
+              "$": "ObjectFilter",
+              "source_only": true
+             },
+             "uses_last_known_information": true,
+             "text": "when this dies"
+            }
+           }
+          ],
+          "text": "gains When this creature dies , return it to the battlefield tapped under its owner's control ."
+         }
+        ],
+        "text": "for a duration"
+       }
+      ],
+      "text": "Choose target creature. You lose 2 life. Until end of turn, that creature gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\""
+     }
+    }
+   ]
+  },
+  {
+   "abilities": [
+    {
+     "text": "This land enters tapped.",
+     "as": null,
+     "ir": {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 70,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "duration": 0,
+        "text": "enters tapped"
+       }
+      ],
+      "text": "This land enters tapped."
+     }
+    },
+    {
+     "text": "{T}: Add {B}.",
+     "as": null,
+     "ir": {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 120,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "mana_produced": [
+         "{B}"
+        ],
+        "colors": 4,
+        "text": "add {B}"
+       }
+      ],
+      "text": "{T}: Add {B}.",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "is_mana_ability": true
+     }
+    }
+   ]
+  }
+ ]
+}
