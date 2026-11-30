@@ -523,6 +523,19 @@ things, which I haven't started (for the auditor to decide):
   activated (Sol Ring's mana ability isn't offered), replacement (Leyline of
   the Void doesn't exile), nested in a granted ability (Tannuk), bonus
   (Sol Ring still taps for mana).
+- **Bench, before and after** (the same build with the switch-off made a
+  no-op, on today's IR: the stored setups' 14-15 Nov IR has no placeholders
+  at all, so I re-exported their 427 cards). Cards losing an ability: Legion
+  Loyalty, Goldlust Triad, Corporeal Projection, Blade of Selves (myriad),
+  Pentad Prism (sunburst); every one was placeholder-only.
+  - 200 bench games (runSeed 20261114): 0 of 200 digests differ; decided
+    182 / hero wins 71 / stalls 7 / runaways 11 / errors 0, both.
+  - The user's games: 208 of the 1,000 ran on both (restarts kept cutting
+    the full run; games 0-43, 250-303, 500-555, 750-803): hero wins 47,
+    stalls 0, runaways 0, errors 0, both. 16 digests differ (decks 2 and 3
+    hold those four cards): in 15 only the work count differs (fewer
+    abilities scanned); in one (537) the winner changed, a different line
+    once Blade of Selves' placeholder-only grant is gone.
 - `keyword-aftermath` marked built: the engine already did aftermath from
   the keyword (casting only from the graveyard; exiled as it leaves); its
   tests (audit_triage_real F6/F7) failed once the keyword ability was
