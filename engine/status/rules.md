@@ -596,6 +596,16 @@ by `rule`, and exports **`IMPLEMENTED_DUMMIES`**:
   spell cast before it this turn (all players' spells; counted then), new
   targets allowed; each Storm instance triggers. Test:
   `engine/test/rules/storm_real.test.ts`. Backlog row set to implemented.
+- `keyword-hideaway` (Mosswort Bridge, Windbrisk Heights, Spinerock Knoll
+  and 12 more; 30 Nov), CR 702.75a: as the permanent enters, a trigger
+  looks at the top N, exiles one linked to it (the costliest nonland card;
+  no agent chooses yet), the rest to the bottom in a random order. Exiled
+  face up: a face-down card has no characteristics here, so it couldn't be
+  played later. "The exiled card" reads as `remembered` in exile; with
+  nothing remembered the engine now uses what the source exiled (CR 607.2).
+  **For the parser:** `linked_to_source` there would be the exact reading.
+  Test: `engine/test/rules/hideaway_real.test.ts` (enters, exiles Hill
+  Giant, then plays it free at power 10). Backlog row set to implemented.
 - With these, every registered dummy shape is in `IMPLEMENTED_DUMMIES`. The
   examples in `sim/payload.test.ts` and `tests/ui/test_deckview.py` that
   used mana-spent-trigger as "not implemented" now use a made-up rule and

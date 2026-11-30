@@ -21,7 +21,8 @@ import type { PlayerId } from "../kernel/ids";
 import { Act, prohibited } from "./cr500_turn_structure/restrictions";
 import { characteristicsOf, layerFor } from "./cr600_spells_and_abilities/layers";
 import { allocateTimestamp, NO_OBJECT, type ObjectId } from "../kernel/ids";
-import { hasKeyword, hasType } from "./cr200_parts_of_a_card/characteristics";
+import { charsManaValue, hasKeyword, hasType } from "./cr200_parts_of_a_card/characteristics";
+import { shuffle } from "../kernel/random";
 import { creatureTypesOf } from "./cr200_parts_of_a_card/typeline";
 import { addMana, manaOfKind, removeMana, type ManaKind, type ManaRider } from "./mana/pool";
 import { increasedBy, parseCost, reducedBy, reducedByMana, type ManaCost } from "./mana/cost";
@@ -32,7 +33,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 const STATIC = ir("AbilityKind.STATIC") as number;
@@ -236,6 +237,7 @@ export function resolveDummy(
 ): boolean {
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
+  if (effect.rule === "keyword-hideaway") return hideaway(game, source, controller, effect);
   // Done elsewhere, not at resolution: nothing to log (F73).
   if (effect.rule === "activation-cost-change" || effect.rule === "untap-during-others-untap-step" || effect.rule === "begin-game-on-battlefield") return true;
   if (effect.rule === "mana-spent-trigger") return tagSpentRider(game, effect, manaAdded, source);
@@ -624,4 +626,53 @@ export function putStormTriggers(game: Game, spell: GameObject): void {
   for (let i = 0; i < instances; i += 1) {
     game.pendingTriggers.push(pendingTrigger(spell.id, ability, event(EventKind.CAST_SPELL, { objectId: spell.id, player: spell.controller }), spell.controller));
   }
+}
+
+// -- keyword-hideaway ---------------------------------------------------------------------
+
+/** CR 702.75a: Hideaway's "when this enters" trigger, the dummy itself as its effect (it resolves in resolveDummy). */
+export function putHideawayTriggers(game: Game, e: { kind: number; objectId: ObjectId }): void {
+  if (e.kind !== EventKind.ENTERS_BATTLEFIELD) return;
+  const obj = game.objects.get(e.objectId);
+  if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
+  for (const ability of characteristicsOf(game, obj).abilities as readonly Ability[]) {
+    const effect = list(ability.effects).find((x) => num(x.kind) === DUMMY && x.rule === "keyword-hideaway");
+    if (effect === undefined) continue;
+    const trigger = {
+      $: "Ability",
+      kind: ir("AbilityKind.TRIGGERED"),
+      trigger: { $: "TriggerCondition", event_kinds: { $set: [EventKind.ENTERS_BATTLEFIELD] }, text: "when this enters" },
+      effects: [effect],
+      keyword: "Hideaway",
+      text: String(effect.text ?? "Hideaway"),
+    } as unknown as Ability;
+    game.pendingTriggers.push(pendingTrigger(obj.id, trigger, event(EventKind.ENTERS_BATTLEFIELD, { objectId: obj.id, player: obj.controller }), obj.controller));
+  }
+}
+
+/**
+ * CR 702.75a: look at the top N cards, exile one (linked to this, so "the
+ * exiled card" finds it), the rest on the bottom in a random order. The
+ * card exiled is the costliest nonland one (no agent chooses yet), and it is
+ * exiled face up: a face-down card has no characteristics in this engine, so
+ * it couldn't be played later; nothing here hides information anyway.
+ */
+function hideaway(game: Game, source: ObjectId, controller: PlayerId, effect: Effect): boolean {
+  const n = effect.amount == null ? 4 : Math.max(0, matchHooks().evaluate(game, effect.amount, { source, controller }));
+  const library = player(game, controller).library;
+  const seen = library.slice(0, n).map((id) => game.objects.get(id)!).filter((o) => o !== undefined);
+  if (seen.length === 0) return true;
+  const value = (o: GameObject): number => {
+    const c = characteristicsOf(game, o);
+    return hasType(c, CardType.LAND) ? -1 : charsManaValue(c);
+  };
+  const chosen = seen.reduce((best, o) => (value(o) > value(best) ? o : best), seen[0]!);
+  const rest = seen.filter((o) => o !== chosen).map((o) => o.id);
+  exile(game, chosen, { source });
+  // The rest to the bottom, in a random order (deterministic from the game's seed).
+  const remaining = player(game, controller).library.filter((id) => !rest.includes(id));
+  shuffle(game.rng, rest);
+  player(game, controller).library.splice(0, player(game, controller).library.length, ...remaining, ...rest);
+  logRecord(game, `Hideaway: ${characteristicsOf(game, chosen).name} is exiled; ${rest.length} to the bottom`, { kind: "effect", player: controller });
+  return true;
 }

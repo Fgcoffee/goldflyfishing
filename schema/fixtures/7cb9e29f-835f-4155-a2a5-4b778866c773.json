@@ -1,0 +1,207 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7cb9e29f-835f-4155-a2a5-4b778866c773",
+ "name": "Mosswort Bridge",
+ "card_hash": "c285825c4f8934988c5abb66d0f857d4",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7cb9e29f-835f-4155-a2a5-4b778866c773",
+  "name": "Mosswort Bridge",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Mosswort Bridge",
+    "mana_cost": {
+     "$": "ManaCost"
+    },
+    "has_mana_cost": false,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 16
+    },
+    "oracle_text": "Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)\nThis land enters tapped.\n{T}: Add {G}.\n{G}, {T}: You may play the exiled card without paying its mana cost if creatures you control have total power 10 or greater.",
+    "keywords": [
+     "Hideaway"
+    ],
+    "produced_mana": [
+     "G"
+    ]
+   }
+  ],
+  "mana_value": 0,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 199,
+  "scryfall_uri": "https://scryfall.com/card/trc/541/mosswort-bridge?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7cb9e29f-835f-4155-a2a5-4b778866c773",
+   "name": "Mosswort Bridge",
+   "face": 0,
+   "face_name": "Mosswort Bridge",
+   "card_hash": "c285825c4f8934988c5abb66d0f857d4",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "amount": {
+        "$": "Value",
+        "constant": 4
+       },
+       "rule": "keyword-hideaway",
+       "text": "Hideaway 4"
+      }
+     ],
+     "text": "Hideaway 4",
+     "keyword": "Hideaway"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 70,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "duration": 0,
+       "text": "enters tapped"
+      }
+     ],
+     "text": "This land enters tapped."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "mana_produced": [
+        "{G}"
+       ],
+       "colors": 16,
+       "text": "add {G}"
+      }
+     ],
+     "text": "{T}: Add {G}.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 2003,
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 10
+         }
+        },
+        "text": "a value comparison",
+        "value": {
+         "$": "Value",
+         "kind": 27,
+         "filter": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "controller": 1
+         },
+         "operands": [
+          {
+           "$": "Value",
+           "kind": 3,
+           "of_affected": true
+          }
+         ]
+        }
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 103,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "zones": {
+           "$set": [
+            5
+           ]
+          }
+         },
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "text": "you may play it"
+        }
+       ],
+       "text": "if ..."
+      }
+     ],
+     "text": "{G}, {T}: You may play the exiled card without paying its mana cost if creatures you control have total power 10 or greater.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 16,
+           "text": "{G}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

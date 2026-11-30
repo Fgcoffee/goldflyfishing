@@ -87,6 +87,7 @@ import {
   untap,
 } from "../cr100_game_concepts/actions";
 import { moveObject, removeFromZone } from "../zones";
+import { linkedObjects } from "../cr100_game_concepts/actions";
 import { chooseNewTargets, copyPermanent, copySpell, MAY_CHOOSE_NEW_TARGETS, transform } from "../cr700_additional_rules/faces";
 import { canPayCost, payCost } from "./paying";
 import { protectionColour, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
@@ -339,6 +340,10 @@ export function objectsOf(resolution: Resolution, effect: Effect, chosen: readon
       const obj = latestObject(game.objects, id);
       if (obj !== undefined) found.push(obj);
     }
+    // "The exiled card" read as remembered, with nothing remembered yet: what this
+    // source exiled (CR 607.2; Hideaway's lands). Only for a filter in exile alone.
+    const zones = list((spec.zones as { $set?: number[] } | undefined)?.$set ?? []);
+    if (found.length === 0 && zones.length === 1 && zones[0] === Zone.EXILE) return linkedObjects(game, resolution.source);
     return found;
   }
   if (spec != null && flag(spec.trigger_source)) {

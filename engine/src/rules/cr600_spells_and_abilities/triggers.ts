@@ -12,6 +12,7 @@
  * ability would trigger and again as it resolves.
  */
 
+import { putHideawayTriggers } from "../dummies";
 import type { Ability, Condition, Effect, ObjectFilter, TriggerCondition } from "../../ir";
 import { Zone } from "../../kernel/enums";
 import { event, EventKind, looksBackInTime, withAmount, type GameEvent } from "../../kernel/events";
@@ -141,6 +142,8 @@ export function collectTriggers(game: Game, e: GameEvent): void {
     if (!conditionMet(game, obj, trigger, e)) continue;
     found.push([obj, ability]);
   }
+
+  putHideawayTriggers(game, e); // keyword-hideaway (rules/dummies.ts)
 
   if (looksBackInTime(e)) {
     collectDepartedToken(game, e, found);
