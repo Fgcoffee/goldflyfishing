@@ -960,6 +960,7 @@ def _activated(line: Line, result: ParsedFace) -> list[Ability]:
             is_mana_ability=not loyalty and _is_mana_ability(body),
             is_loyalty_ability=loyalty,
             once_each_turn=loyalty or activation.once_each_turn,
+            only_once=activation.only_once,
             functions_in=zones,
             activation_condition=activation.condition,
             text=line.text,
@@ -1040,6 +1041,16 @@ def _puts_this_card_into_graveyard(node) -> bool:
 #: if you control a Forest." Everything up to the full stop is the restriction.
 _ONLY_RE = re.compile(r"activate (?:this ability )?only ([^.]*)", re.IGNORECASE)
 
+#: "Activate only during the declare blockers step": the step, any player's.
+_STEP_ONLY = {
+    "during any upkeep step": 1,
+    "during an upkeep step": 1,
+    "during the declare attackers step": 5,
+    "during the declare blockers step": 6,
+    "during the end of combat step": 9,
+    "during the end step": 10,
+}
+
 #: Restrictions that are the ability's *timing*, read off the line separately.
 _TIMING_ONLY = frozenset({"as a sorcery", "any time you could cast a sorcery"})
 
@@ -1056,6 +1067,8 @@ class _Activation:
     condition: object
     once_each_turn: bool = False
     understood: bool = True
+    #: "Activate only once" - ever, for this object (CR 602.5b).
+    only_once: bool = False
 
 
 def _activation_condition(effect_text: str) -> _Activation:
@@ -1078,13 +1091,16 @@ def _activation_condition(effect_text: str) -> _Activation:
     is quietly faster than the deck.
     """
     from ..rules.kernel.enums import Step
+    from ..rules.kernel.events import EventKind
     from ..rules.kernel.query import (
         ALWAYS,
+        Comparison,
         Condition,
         ConditionKind,
         NumericConstraint,
         PlayerFilter,
         PlayerScope,
+        Value,
     )
     from .clauses import parse_condition_text
 
@@ -1095,7 +1111,32 @@ def _activation_condition(effect_text: str) -> _Activation:
     restriction = match.group(1).strip()
     conditions: list[object] = []
     once_each_turn = False
+    only_once = False
     understood = True
+
+    def step(comparison, which, players=None, text=""):
+        return Condition(
+            kind=ConditionKind.IS_STEP,
+            players=players,
+            constraint=NumericConstraint(comparison, Value.of(int(which))),
+            text=text,
+        )
+
+    def before_attackers(whose):
+        # "Before attackers are declared": the declare-attackers event (sent
+        # even when nobody attacks) hasn't happened yet this turn.
+        return Condition(
+            kind=ConditionKind.NOT,
+            operands=(
+                Condition(
+                    kind=ConditionKind.EVENT_THIS_TURN,
+                    event_kinds=(EventKind.ATTACKERS_DECLARED,),
+                    players=whose,
+                    text="attackers were declared this turn",
+                ),
+            ),
+            text="before attackers are declared",
+        )
 
     for part in re.split(r"\band only\b", restriction, flags=re.IGNORECASE):
         # Compared in lower case, but *parsed* in the case it was printed: the
@@ -1123,6 +1164,21 @@ def _activation_condition(effect_text: str) -> _Activation:
             )
         elif lowered == "once each turn":
             once_each_turn = True
+        elif lowered == "once":
+            only_once = True
+        elif lowered == "as an instant":
+            pass  # the default timing of an activated ability (CR 602.1)
+        elif lowered in ("during your turn, before attackers are declared",
+                         "during your turn before attackers are declared"):
+            conditions.append(Condition(kind=ConditionKind.IS_YOUR_TURN, text="only during your turn"))
+            conditions.append(before_attackers(PlayerFilter(PlayerScope.YOU)))
+        elif lowered == "before attackers are declared":
+            conditions.append(before_attackers(PlayerFilter(PlayerScope.ACTIVE_PLAYER)))
+        elif lowered == "during combat":
+            conditions.append(step(Comparison.GE, Step.BEGINNING_OF_COMBAT, text="during combat"))
+            conditions.append(step(Comparison.LE, Step.END_OF_COMBAT, text="during combat"))
+        elif lowered in _STEP_ONLY:
+            conditions.append(step(Comparison.EQ, _STEP_ONLY[lowered], text="only " + lowered))
         elif lowered.startswith("if "):
             stream = Stream.of(part[3:])
             parsed = parse_condition_text(stream)
@@ -1140,9 +1196,9 @@ def _activation_condition(effect_text: str) -> _Activation:
             understood=False,
         )
     if not conditions:
-        return _Activation(ALWAYS, once_each_turn=once_each_turn)
+        return _Activation(ALWAYS, once_each_turn=once_each_turn, only_once=only_once)
     if len(conditions) == 1:
-        return _Activation(conditions[0], once_each_turn=once_each_turn)
+        return _Activation(conditions[0], once_each_turn=once_each_turn, only_once=only_once)
     return _Activation(
         Condition(
             kind=ConditionKind.AND,
@@ -1150,6 +1206,7 @@ def _activation_condition(effect_text: str) -> _Activation:
             text="activate only " + restriction,
         ),
         once_each_turn=once_each_turn,
+        only_once=only_once,
     )
 
 

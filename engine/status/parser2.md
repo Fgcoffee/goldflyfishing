@@ -63,6 +63,20 @@ Area: keywords, costs, trigger conditions and activation restrictions
   0 lost; Octomancer's reading changed (the dummy became the gift).
   Explain phrases GIVE_GIFT.
 
+- **Batch 4: activation timing (L3).** "Activate only during your turn,
+  before attackers are declared" (26 cards: Alaborn Veteran...), "before
+  attackers are declared", "during combat", "during the declare blockers /
+  end of combat / declare attackers / end step", "during any upkeep step",
+  "as an instant" (the default) and "only once" (`Ability.only_once`, which
+  the engine already keeps). "Before attackers are declared" is NOT(the
+  ATTACKERS_DECLARED event this turn): the engine sends it even when nobody
+  attacks, so it's exact; step numbers alone can't tell the two main phases
+  apart (both Step.MAIN). Census: +31 cards, 0 lost, 0 changed. Tests:
+  `tests/parser/test_activation_timing.py`. What's left of the cluster (118)
+  is mostly "only if <condition>" the condition grammar can't read
+  (clauses.py's `parse_condition_text`: card types in graveyard, a creature
+  died this turn, poison counters...), so the lead's.
+
 ## Numbers (census, format pool)
 
 | | 29 Nov baseline | after batch 1 | after batch 2 |
@@ -72,6 +86,9 @@ Area: keywords, costs, trigger conditions and activation restrictions
 | top 100 | 97 | 97 | 97 |
 | top 1,000 | 829 | 840 | 842 |
 | top 5,000 | 2,854 | 2,928 | 2,948 |
+
+After batch 4: abilities 45,745 / 63,545 (71.99%); cards 18,136; top 1,000:
+843; top 5,000: 2,950.
 
 (Batch 2 splits station boxes into their own abilities, so the total grew.)
 
@@ -84,7 +101,6 @@ Area: keywords, costs, trigger conditions and activation restrictions
    CostKind; for now they stay unread (safe: never activatable).
 2. `[keyword]` cluster (228): cumulative upkeep with non-mana costs, ward
    with non-mana costs, perpetual.
-3. `[activation-restriction]` (178).
 4. "Whenever this creature" trigger shapes (113).
 5. L3 upgrades of the keyword dummies where the engine already has the
    effect kind (annihilator, fabricate, living weapon...).
