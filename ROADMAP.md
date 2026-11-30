@@ -117,6 +117,48 @@ parallel" below.**
 - [x] *(web, new cloud session; 9217363, 137c3c7)* **Restore Cut lab and Recs** from PR #28 (`worktree-cut-lab-recs`), merged into the current code on the server engine as before. A browser-engine version can follow.
 - [x] *(parser, after the two above)* **Reports,** as in the Reports section below, **plus a generic "Report a problem" button** (ad96101, 2f60213; what's left is listed under Reports) on every page: free text, the page, the current run or deck if any, and an optional screenshot-free description. Stored with the others and shown on the admin review page.
 
+## Parsed vs working: placeholders that stay inactive until the engine builds them (from 30 Nov, top priority)
+
+The user's model:
+- the parser reads the outline of every ability (its kind, when it fires, its cost, what it targets);
+- any part with no engine support yet is a **placeholder**: fully read, shipped in the build, but doing nothing;
+- an ability containing an unbuilt placeholder is **inactive for the game**: it never fires, can't be activated and has no effect, exactly like an unread card;
+- when the rules engine builds that placeholder's kind, every card waiting on it starts working at once, with no re-parsing.
+
+Two numbers everywhere: **parsed** (every part understood, placeholders included) and **working** (every part plays).
+
+How the loop runs:
+1. Parsers group unread wordings by shape ("200 cards with storm"). They make the shape a placeholder kind, so those cards become parsed.
+2. For the cards still not parsed, they look at what else is missing ("50 need prowess"), add that kind, and so on.
+3. Rules builds kinds in order of how many cards each one would make fully working.
+
+Items:
+- [ ] *(parser-2)* **Keep the outline when the body fails.** In `compile.py`, an ability whose kind, trigger condition and cost read, but whose body doesn't, keeps its outline with a placeholder body carrying the unread words and its cluster key, instead of being thrown away. About 15,000 of the 17,700 unread abilities have a readable outline.
+- [ ] *(rules)* **Inactive by default.** At game build, an ability containing any placeholder whose kind isn't in `IMPLEMENTED_DUMMIES` is switched off: no trigger, no activation, no static effect, no replacement. The one exception is a placeholder kind explicitly marked `bonus` (only adds a benefit, like Path of Ancestry's scry); it's skipped while the rest runs.
+- [ ] *(rules and parser)* **Unlock ranking.** For each placeholder kind, count the cards for which it is the *only* missing kind, weighted by play rate. Rules builds in that order. `dummy_backlog.md` shows the count.
+- [ ] *(parser and web)* **Parsed and working reported separately:** census, status files and the site (the deck line "87% of abilities understood" becomes parsed and working).
+
+Safeguards:
+1. **Never stronger than printed.** Inactive is safe only for abilities that help their controller. A placeholder that is a **drawback** gets a `drawback` flag, decided by the parser and reviewed. Examples:
+   - enters tapped; doesn't untap; can't attack or block;
+   - sacrifice it at end of turn; upkeep costs; echo; cumulative upkeep;
+   - life loss to you; "opponents may…".
+
+   Switching it off would make the card stronger than printed, so a card with an unbuilt drawback is listed on the deck and in Results as "plays stronger than printed". A deck with many such cards gets a warning banner.
+2. **Costs:** an ability with any unread or placeholder cost component can never be activated.
+3. **Replacement and prevention** ("If … would …, instead …", "prevent …") with a placeholder are never applied, so nothing gets swallowed.
+4. **Approximate parts are placeholders too:**
+   - a trigger condition or target filter read only partly ("enters from anywhere other than a graveyard") is a placeholder kind of its own (`approximate-trigger`, `approximate-target`);
+   - the ability stays inactive until that kind is built, even if its effect is built.
+5. **Building a kind turns on many cards at once,** so before it's marked built:
+   - real-card tests on 2-3 cards;
+   - the bench and the user's 1,000 games, with no crashes or new runaways;
+   - the census of newly working cards;
+   - a correctness spot check of 30 of them.
+6. **Replays stay exact:** `IMPLEMENTED_DUMMIES` is part of the engine source, so the engine build fingerprint changes whenever a kind is built. Old runs replay on their build, and shared statistics are grouped by build.
+7. **Placeholder readings are checked like real ones:** the readings lock and census for every change, golden tests for top cards, and correctness spot checks of placeholder parameters (a placeholder with the wrong parameters turns on wrong).
+8. **The AI never sees inactive abilities**, by construction.
+
 ## The week of 29 Nov to 5 Dec: every card represented, then placeholders filled in
 
 The user has given the agents up to 70% of the week's usage, until midnight UK time on 5 Dec. The goal is that every ability of every card is either real IR or a named dummy with its parameters, never silently unread, most-played first. The rules engine fills in dummies from the top of the backlog as they land.
