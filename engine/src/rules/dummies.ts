@@ -32,7 +32,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 const STATIC = ir("AbilityKind.STATIC") as number;
@@ -588,4 +588,40 @@ export function protectionGrant(effect: Effect, colour: number): Effect {
     text: `Protection from ${word}`,
   } as unknown as Ability;
   return { ...effect, kind: ir("EffectKind.GRANT_ABILITY") as never, rule: "", granted_abilities: [protection], text: `gains protection from ${word}` };
+}
+
+// -- keyword-storm ------------------------------------------------------------------------
+
+/**
+ * CR 702.40a: "When you cast this spell, copy it for each other spell that
+ * was cast before it this turn. You may choose new targets for the copies."
+ * Counted as the trigger is made (CR 702.40b); each storm instance triggers
+ * on its own. Called as the spell is cast (rules/casting.ts).
+ */
+export function putStormTriggers(game: Game, spell: GameObject): void {
+  const instances = (characteristicsOf(game, spell).abilities as readonly Ability[]).filter((a) =>
+    list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "keyword-storm"),
+  ).length;
+  const before = Math.max(0, game.spellsCastThisTurn - 1);
+  if (instances === 0 || before === 0) return;
+  const ability = {
+    $: "Ability",
+    kind: ir("AbilityKind.TRIGGERED"),
+    trigger: { $: "TriggerCondition", event_kinds: { $set: [EventKind.CAST_SPELL] }, functions_in: { $set: [Zone.STACK] }, text: "when you cast this spell" },
+    effects: [
+      {
+        $: "Effect",
+        kind: ir("EffectKind.COPY_SPELL"),
+        targets: { $: "ObjectFilter", specific: [spell.id], zones: { $set: [Zone.STACK] } },
+        amount: { $: "Value", constant: before },
+        keywords: [MAY_CHOOSE_NEW_TARGETS, "copy-from-last-known-information"],
+        text: `copy it ${before} time(s)`,
+      },
+    ],
+    keyword: "Storm",
+    text: "Storm",
+  } as unknown as Ability;
+  for (let i = 0; i < instances; i += 1) {
+    game.pendingTriggers.push(pendingTrigger(spell.id, ability, event(EventKind.CAST_SPELL, { objectId: spell.id, player: spell.controller }), spell.controller));
+  }
 }

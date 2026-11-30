@@ -54,7 +54,7 @@ import {
 import { chosenAlternativeCost, computeTotalCost, recordAlternativeCost, recordedPayments } from "./total_cost";
 import { targetOptional } from "./effect_props";
 import { pendingTrigger, resolveManaTriggers } from "./triggers";
-import { takeSpellRiders } from "../dummies";
+import { putStormTriggers, takeSpellRiders } from "../dummies";
 
 export { CastError } from "./cast_error";
 export { activationManaCost, canPayActivation, payActivation } from "./paying";
@@ -179,6 +179,7 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action): GameObje
   emit(game, event(EventKind.CAST_SPELL, { objectId: spell.id, player: playerId }));
   putCastTriggers(game, spell); // CR 702.56a, 702.78a
   for (const rider of riders.taken) if (rider.rider === "cascade") putRiderCascade(game, spell);
+  putStormTriggers(game, spell); // keyword-storm (rules/dummies.ts)
   return spell;
 }
 

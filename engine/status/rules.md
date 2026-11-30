@@ -591,6 +591,11 @@ by `rule`, and exports **`IMPLEMENTED_DUMMIES`**:
   grant of "Protection from <colour>" to the targets for the dummy's
   duration. Test: `engine/test/rules/protection_chosen_colour_real.test.ts`.
   Backlog row set to implemented.
+- `keyword-storm` (Grapeshot, Brain Freeze, Flusterstorm and 32 more; 30
+  Nov), CR 702.40a: as the spell is cast, a trigger copies it once for each
+  spell cast before it this turn (all players' spells; counted then), new
+  targets allowed; each Storm instance triggers. Test:
+  `engine/test/rules/storm_real.test.ts`. Backlog row set to implemented.
 - With these, every registered dummy shape is in `IMPLEMENTED_DUMMIES`. The
   examples in `sim/payload.test.ts` and `tests/ui/test_deckview.py` that
   used mana-spent-trigger as "not implemented" now use a made-up rule and
