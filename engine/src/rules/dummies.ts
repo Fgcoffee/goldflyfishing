@@ -33,7 +33,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 const STATIC = ir("AbilityKind.STATIC") as number;
@@ -238,6 +238,8 @@ export function resolveDummy(
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   if (effect.rule === "keyword-hideaway") return hideaway(game, source, controller, effect);
+  if (effect.rule === "keyword-evolve") return evolve(game, source, effect);
+  if (effect.rule === "keyword-fabricate") return fabricate(game, source, controller, effect);
   // Done elsewhere, not at resolution: nothing to log (F73).
   if (effect.rule === "activation-cost-change" || effect.rule === "untap-during-others-untap-step" || effect.rule === "begin-game-on-battlefield") return true;
   if (effect.rule === "mana-spent-trigger") return tagSpentRider(game, effect, manaAdded, source);
@@ -630,24 +632,88 @@ export function putStormTriggers(game: Game, spell: GameObject): void {
 
 // -- keyword-hideaway ---------------------------------------------------------------------
 
-/** CR 702.75a: Hideaway's "when this enters" trigger, the dummy itself as its effect (it resolves in resolveDummy). */
+const ENTERS_TRIGGER_RULES = new Set(["keyword-hideaway", "keyword-fabricate"]);
+
+function entersTrigger(effect: Effect, keyword: string): Ability {
+  return {
+    $: "Ability",
+    kind: ir("AbilityKind.TRIGGERED"),
+    trigger: { $: "TriggerCondition", event_kinds: { $set: [EventKind.ENTERS_BATTLEFIELD] }, text: "when this enters" },
+    effects: [effect],
+    keyword,
+    text: String(effect.text ?? keyword),
+  } as unknown as Ability;
+}
+
+function dummiesOf(game: Game, obj: GameObject, rules: ReadonlySet<string>): Effect[] {
+  const out: Effect[] = [];
+  for (const ability of characteristicsOf(game, obj).abilities as readonly Ability[]) {
+    for (const e of list(ability.effects)) if (num(e.kind) === DUMMY && rules.has(String(e.rule))) out.push(e);
+  }
+  return out;
+}
+
+const pt = (game: Game, obj: GameObject): [number, number] => {
+  const c = characteristicsOf(game, obj);
+  return [c.power ?? 0, c.toughness ?? 0];
+};
+
+/**
+ * "When this enters" keyword triggers, each with the dummy itself as its
+ * effect (it resolves in resolveDummy): Hideaway (CR 702.75a) and Fabricate
+ * (702.123a) of the entering permanent; Evolve (702.100a) of each other
+ * creature its controller has, when the newcomer is bigger in power or
+ * toughness (checked again on resolution, 702.100b).
+ */
 export function putHideawayTriggers(game: Game, e: { kind: number; objectId: ObjectId }): void {
   if (e.kind !== EventKind.ENTERS_BATTLEFIELD) return;
   const obj = game.objects.get(e.objectId);
   if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
-  for (const ability of characteristicsOf(game, obj).abilities as readonly Ability[]) {
-    const effect = list(ability.effects).find((x) => num(x.kind) === DUMMY && x.rule === "keyword-hideaway");
-    if (effect === undefined) continue;
-    const trigger = {
-      $: "Ability",
-      kind: ir("AbilityKind.TRIGGERED"),
-      trigger: { $: "TriggerCondition", event_kinds: { $set: [EventKind.ENTERS_BATTLEFIELD] }, text: "when this enters" },
-      effects: [effect],
-      keyword: "Hideaway",
-      text: String(effect.text ?? "Hideaway"),
-    } as unknown as Ability;
-    game.pendingTriggers.push(pendingTrigger(obj.id, trigger, event(EventKind.ENTERS_BATTLEFIELD, { objectId: obj.id, player: obj.controller }), obj.controller));
+  const enters = event(EventKind.ENTERS_BATTLEFIELD, { objectId: obj.id, player: obj.controller });
+  for (const effect of dummiesOf(game, obj, ENTERS_TRIGGER_RULES)) {
+    const keyword = effect.rule === "keyword-hideaway" ? "Hideaway" : "Fabricate";
+    game.pendingTriggers.push(pendingTrigger(obj.id, entersTrigger(effect, keyword), enters, obj.controller));
   }
+  if (!hasType(characteristicsOf(game, obj), CardType.CREATURE)) return;
+  const [p, t] = pt(game, obj);
+  for (const other of permanents(game, obj.controller)) {
+    if (other.id === obj.id || !hasType(characteristicsOf(game, other), CardType.CREATURE)) continue;
+    for (const effect of dummiesOf(game, other, new Set(["keyword-evolve"]))) {
+      const [op, ot] = pt(game, other);
+      if (p <= op && t <= ot) continue;
+      const aimed = { ...effect, targets: { $: "ObjectFilter", specific: [obj.id] } } as Effect;
+      game.pendingTriggers.push(pendingTrigger(other.id, entersTrigger(aimed, "Evolve"), enters, other.controller));
+    }
+  }
+}
+
+/** CR 702.100a-b: still bigger (the newcomer as it is now, or as it last existed): a +1/+1 counter on this. */
+function evolve(game: Game, source: ObjectId, effect: Effect): boolean {
+  const self = game.objects.get(source);
+  const newcomer = game.objects.get(list(effect.targets?.specific)[0] ?? -1);
+  if (self === undefined || newcomer === undefined || self.zone !== Zone.BATTLEFIELD) return true;
+  const [p, t] = pt(game, newcomer);
+  const [sp, st] = pt(game, self);
+  if (p <= sp && t <= st) return true;
+  addCounters(self, "+1/+1", 1);
+  invalidateObjects(game, [self.id]);
+  logRecord(game, `${characteristicsOf(game, self).name} evolves`, { kind: "effect", player: self.controller });
+  return true;
+}
+
+/**
+ * CR 702.123a: N +1/+1 counters on it, or N 1/1 Servo tokens. The counters
+ * are chosen (no agent chooses yet; Servo tokens aren't made).
+ */
+function fabricate(game: Game, source: ObjectId, controller: PlayerId, effect: Effect): boolean {
+  const self = game.objects.get(source);
+  if (self === undefined || self.zone !== Zone.BATTLEFIELD) return true;
+  const n = effect.amount == null ? 1 : Math.max(0, matchHooks().evaluate(game, effect.amount, { source, controller }));
+  if (n <= 0) return true;
+  addCounters(self, "+1/+1", n);
+  invalidateObjects(game, [self.id]);
+  logRecord(game, `${characteristicsOf(game, self).name}: fabricate ${n} (counters)`, { kind: "effect", player: controller });
+  return true;
 }
 
 /**

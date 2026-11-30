@@ -1,0 +1,142 @@
+{
+ "ir_version": 2,
+ "oracle_id": "28c7f2b6-ba67-4ccf-9e1b-99c89a9d1f72",
+ "name": "Angel of Invention",
+ "card_hash": "a7afc93d5d12da4138378b9e81c369ad",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "28c7f2b6-ba67-4ccf-9e1b-99c89a9d1f72",
+  "name": "Angel of Invention",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Angel of Invention",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Angel"
+     ]
+    },
+    "oracle_text": "Flying, vigilance, lifelink\nFabricate 2 (When this creature enters, put two +1/+1 counters on it or create two 1/1 colorless Servo artifact creature tokens.)\nOther creatures you control get +1/+1.",
+    "power": "2",
+    "toughness": "1",
+    "colors": 1,
+    "keywords": [
+     "Flying",
+     "Lifelink",
+     "Vigilance",
+     "Fabricate"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 4238,
+  "scryfall_uri": "https://scryfall.com/card/tdc/109/angel-of-invention?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "28c7f2b6-ba67-4ccf-9e1b-99c89a9d1f72",
+   "name": "Angel of Invention",
+   "face": 0,
+   "face_name": "Angel of Invention",
+   "card_hash": "a7afc93d5d12da4138378b9e81c369ad",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "vigilance",
+     "keyword": "vigilance"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "lifelink",
+     "keyword": "lifelink"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "rule": "keyword-fabricate",
+       "text": "Fabricate 2"
+      }
+     ],
+     "text": "Fabricate 2",
+     "keyword": "Fabricate"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "other_than_source": true,
+        "controller": 1
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "amount2": {
+        "$": "Value",
+        "constant": 1
+       },
+       "duration": 0,
+       "text": "gets +1/+1"
+      }
+     ],
+     "text": "Other creatures you control get +1/+1."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

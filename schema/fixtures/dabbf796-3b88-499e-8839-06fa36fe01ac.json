@@ -1,0 +1,135 @@
+{
+ "ir_version": 2,
+ "oracle_id": "dabbf796-3b88-499e-8839-06fa36fe01ac",
+ "name": "Marionette Master",
+ "card_hash": "685c79aa00cf7b095f5e16cdb0170f5d",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "dabbf796-3b88-499e-8839-06fa36fe01ac",
+  "name": "Marionette Master",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Marionette Master",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Artificer"
+     ]
+    },
+    "oracle_text": "Fabricate 3 (When this creature enters, put three +1/+1 counters on it or create three 1/1 colorless Servo artifact creature tokens.)\nWhenever an artifact you control is put into a graveyard from the battlefield, target opponent loses life equal to this creature's power.",
+    "power": "1",
+    "toughness": "3",
+    "colors": 4,
+    "keywords": [
+     "Fabricate"
+    ]
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 1616,
+  "scryfall_uri": "https://scryfall.com/card/afc/102/marionette-master?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "dabbf796-3b88-499e-8839-06fa36fe01ac",
+   "name": "Marionette Master",
+   "face": 0,
+   "face_name": "Marionette Master",
+   "card_hash": "685c79aa00cf7b095f5e16cdb0170f5d",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "rule": "keyword-fabricate",
+       "text": "Fabricate 3"
+      }
+     ],
+     "text": "Fabricate 3",
+     "keyword": "Fabricate"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 5
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 3
+       },
+       "is_targeted": true,
+       "text": "lose life"
+      }
+     ],
+     "text": "Whenever an artifact you control is put into a graveyard from the battlefield, target opponent loses life equal to this creature's power.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        3
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 1,
+       "controller": 1,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "uses_last_known_information": true,
+      "text": "whenever something is put into a graveyard"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

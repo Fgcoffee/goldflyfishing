@@ -1,0 +1,127 @@
+{
+ "ir_version": 2,
+ "oracle_id": "e3aa16cf-079b-4737-9ffd-7bfdffef0cb2",
+ "name": "Gyre Sage",
+ "card_hash": "0befa35fef3ce3f622ee2a049c7538c2",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "e3aa16cf-079b-4737-9ffd-7bfdffef0cb2",
+  "name": "Gyre Sage",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Gyre Sage",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Elf",
+      "Druid"
+     ]
+    },
+    "oracle_text": "Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)\n{T}: Add {G} for each +1/+1 counter on this creature.",
+    "power": "1",
+    "toughness": "2",
+    "colors": 16,
+    "keywords": [
+     "Evolve"
+    ],
+    "produced_mana": [
+     "G"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 851,
+  "scryfall_uri": "https://scryfall.com/card/moc/300/gyre-sage?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "e3aa16cf-079b-4737-9ffd-7bfdffef0cb2",
+   "name": "Gyre Sage",
+   "face": 0,
+   "face_name": "Gyre Sage",
+   "card_hash": "0befa35fef3ce3f622ee2a049c7538c2",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "keyword-evolve",
+       "text": "Evolve"
+      }
+     ],
+     "text": "Evolve",
+     "keyword": "Evolve"
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "amount2": {
+        "$": "Value",
+        "kind": 10,
+        "counter_type": "+1/+1"
+       },
+       "mana_produced": [
+        "{G}"
+       ],
+       "colors": 16,
+       "text": "add {G}"
+      }
+     ],
+     "text": "{T}: Add {G} for each +1/+1 counter on this creature.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

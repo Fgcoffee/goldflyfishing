@@ -1,0 +1,128 @@
+{
+ "ir_version": 2,
+ "oracle_id": "37c06f89-db36-4937-9404-2b07cd22e1a6",
+ "name": "Dawn's Truce",
+ "card_hash": "19da6f2dde58d8125d3f46e15713a504",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "37c06f89-db36-4937-9404-2b07cd22e1a6",
+  "name": "Dawn's Truce",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Dawn's Truce",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)\nYou and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you control also gain indestructible until end of turn.",
+    "colors": 1,
+    "keywords": [
+     "Gift"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 358,
+  "scryfall_uri": "https://scryfall.com/card/blb/9/dawns-truce?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "37c06f89-db36-4937-9404-2b07cd22e1a6",
+   "name": "Dawn's Truce",
+   "face": 0,
+   "face_name": "Dawn's Truce",
+   "card_hash": "19da6f2dde58d8125d3f46e15713a504",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "keywords": [
+        "a card"
+       ],
+       "rule": "keyword-gift",
+       "text": "Gift a card"
+      }
+     ],
+     "text": "Gift a card",
+     "keyword": "Gift"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 999,
+       "text": "You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you control also gain indestructible until end of turn."
+      }
+     ],
+     "text": "You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you control also gain indestructible until end of turn.",
+     "unparsed": true
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you control also gain indestructible until end of turn.",
+     "reason": "not fully consumed",
+     "consumed": 12,
+     "remaining": [
+      "If",
+      "the",
+      "gift",
+      "was",
+      "promised",
+      ",",
+      "permanents",
+      "you",
+      "control",
+      "also",
+      "gain",
+      "indestructible",
+      "until",
+      "end",
+      "of",
+      "turn",
+      "."
+     ],
+     "rule": "plain"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

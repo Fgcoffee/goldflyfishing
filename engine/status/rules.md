@@ -606,7 +606,23 @@ by `rule`, and exports **`IMPLEMENTED_DUMMIES`**:
   **For the parser:** `linked_to_source` there would be the exact reading.
   Test: `engine/test/rules/hideaway_real.test.ts` (enters, exiles Hill
   Giant, then plays it free at power 10). Backlog row set to implemented.
-- With these, every registered dummy shape is in `IMPLEMENTED_DUMMIES`. The
+- `keyword-evolve` (Gyre Sage and 22 more) and `keyword-fabricate` (Angel
+  of Invention, Marionette Master and 14 more; 30 Nov): "enters" triggers
+  with the dummy as their effect. Evolve (CR 702.100a-b): when another
+  creature of its controller's enters bigger in power or toughness, checked
+  again on resolution, a +1/+1 counter. Fabricate N (702.123a): N +1/+1
+  counters; **Servo tokens aren't offered yet** (no agent choice).
+  Test: `engine/test/rules/evolve_fabricate_real.test.ts`.
+- **`keyword-gift`: not done, on purpose.** The cards' own "if the gift was
+  promised" text doesn't read (Dawn's Truce, Into the Flood Maw: unparsed),
+  so carrying out the gift alone would only help the opponent. The engine
+  already has the machinery: the gift as an additional cost with keyword
+  "gift" (`promiseGift` chooses the opponent), `GIVE_GIFT` (the gift, with
+  that opponent as "that player") and the paid-cost check. **For the
+  parser:** read Gift that way (an AdditionalCost "gift", a GIVE_GIFT
+  first, and "if the gift was promised" as the paid-cost condition) rather
+  than as a dummy; then it works.
+- Before the keyword batch, every registered dummy shape was in `IMPLEMENTED_DUMMIES`. The
   examples in `sim/payload.test.ts` and `tests/ui/test_deckview.py` that
   used mana-spent-trigger as "not implemented" now use a made-up rule and
   expect Path of Ancestry to read as done (parser's tests; changed only

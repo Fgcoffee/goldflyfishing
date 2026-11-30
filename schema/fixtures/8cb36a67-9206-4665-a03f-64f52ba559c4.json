@@ -1,0 +1,117 @@
+{
+ "ir_version": 2,
+ "oracle_id": "8cb36a67-9206-4665-a03f-64f52ba559c4",
+ "name": "Into the Flood Maw",
+ "card_hash": "96600a460f3bb7f24149a0985eaa0547",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "8cb36a67-9206-4665-a03f-64f52ba559c4",
+  "name": "Into the Flood Maw",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Into the Flood Maw",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Gift a tapped Fish (You may promise an opponent a gift as you cast this spell. If you do, they create a tapped 1/1 blue Fish creature token before its other effects.)\nReturn target creature an opponent controls to its owner's hand. If the gift was promised, instead return target nonland permanent an opponent controls to its owner's hand.",
+    "colors": 2,
+    "keywords": [
+     "Gift"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 671,
+  "scryfall_uri": "https://scryfall.com/card/blb/52/into-the-flood-maw?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "8cb36a67-9206-4665-a03f-64f52ba559c4",
+   "name": "Into the Flood Maw",
+   "face": 0,
+   "face_name": "Into the Flood Maw",
+   "card_hash": "96600a460f3bb7f24149a0985eaa0547",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "keywords": [
+        "a tapped fish"
+       ],
+       "rule": "keyword-gift",
+       "text": "Gift a tapped Fish"
+      }
+     ],
+     "text": "Gift a tapped Fish",
+     "keyword": "Gift"
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 32,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 2
+       },
+       "is_targeted": true,
+       "text": "return to hand"
+      },
+      {
+       "$": "Effect",
+       "kind": 999,
+       "duration": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 32,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_none": 16,
+          "controller": 2
+         },
+         "is_targeted": true,
+         "text": "return to hand"
+        }
+       ],
+       "text": "if ... would ..., ... instead"
+      }
+     ],
+     "text": "Return target creature an opponent controls to its owner's hand. If the gift was promised, instead return target nonland permanent an opponent controls to its owner's hand."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
