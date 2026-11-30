@@ -55,6 +55,7 @@ _BULLET = re.compile(r"^\s*[•*]\s*")
 #: "Level up {2}" and the level bands beneath it, and Saga chapter symbols,
 #: are structural glyphs rather than sentences (CR 711, 714).
 _LEVEL = re.compile(r"^LEVEL\s+\d+(-\d+)?\+?", re.I)
+_STATION = re.compile(r"^(\d+)\+\s*\|\s*")
 _CHAPTER = re.compile(r"^([IVX]+(,\s*[IVX]+)*)\s*[-:]")
 
 
@@ -68,6 +69,10 @@ class Line:
     #: all. Unlike an ability word - which is pure flavour and is stripped -
     #: dropping this would make the ability work from turn one.
     max_speed: bool = False
+    #: CR 721.2a: "12+ | Flying" on a Spacecraft or Planet - the ability
+    #: functions only while the permanent has that many charge counters on it
+    #: (its station threshold). Zero: no threshold.
+    station: int = 0
     #: For modal abilities, the individual modes.
     modes: tuple[str, ...] = ()
     #: For Saga chapters, which chapters this line covers.
@@ -98,6 +103,10 @@ def split_abilities(text: str, *, is_permanent: bool = True) -> list[Line]:
     lines: list[Line] = []
     paragraphs = [p.strip() for p in text.split("\n") if p.strip()]
     index = 0
+    # "N+ |" is a station threshold only on a card with station (CR 721.2a);
+    # elsewhere it is a row of a die-roll table ("15+ | ...").
+    has_station = any(re.match(r"station\b", p, re.I) for p in paragraphs)
+    threshold = 0
 
     while index < len(paragraphs):
         paragraph = paragraphs[index]
@@ -113,6 +122,23 @@ def split_abilities(text: str, *, is_permanent: bool = True) -> list[Line]:
             numbers = _roman_list(chapter.group(1))
             body = paragraph[chapter.end() :].strip()
             lines.append(Line(body, LineKind.TRIGGERED, chapters=numbers))
+            index += 1
+            continue
+
+        station = _STATION.match(paragraph) if has_station else None
+        if station:
+            threshold = int(station.group(1))
+            paragraph = paragraph[station.end():].strip()
+        if threshold:
+            # The paragraphs after "12+ | Flying" are the rest of that
+            # station box, until the next threshold (The Seriema: "7+ |
+            # Flying" then "Other tapped legendary creatures you control
+            # have indestructible", both at 7+).
+            lines.extend(
+                Line(line.text, line.kind, max_speed=line.max_speed, station=threshold,
+                     modes=line.modes, chapters=line.chapters)
+                for line in _classify_paragraph(paragraph, is_permanent=is_permanent)
+            )
             index += 1
             continue
 

@@ -384,9 +384,57 @@ def _parse_line(
     line: Line, result: ParsedFace, *, is_permanent: bool
 ) -> list[Ability]:
     abilities = _parse_line_body(line, result, is_permanent=is_permanent)
+    if line.station:
+        abilities = [_gate_on_station(ability, line.station) for ability in abilities]
     if not line.max_speed:
         return abilities
     return [_gate_on_max_speed(ability) for ability in abilities]
+
+
+def _gate_on_station(ability: Ability, threshold: int) -> Ability:
+    """CR 721.2a: "12+ | ..." on a Spacecraft or Planet - the ability
+    functions only while this permanent has ``threshold`` or more charge
+    counters on it. Gated as max speed is: an intervening-if on a triggered
+    ability, a static condition on anything else (an activated ability can't
+    be activated without it)."""
+    from dataclasses import replace
+
+    from ..rules.kernel.query import Condition, ConditionKind, NumericConstraint, ObjectFilter
+
+    if ability.unparsed:
+        return ability
+    gate = Condition(
+        kind=ConditionKind.COUNTER_COUNT,
+        filter=ObjectFilter(source_only=True),
+        counter_type="charge",
+        constraint=NumericConstraint.at_least(threshold),
+        text=f"this has {threshold} or more charge counters on it",
+    )
+    def both(written):
+        if written is None or written.is_always:
+            return gate
+        return Condition(kind=ConditionKind.AND, operands=(gate, written), text=f"{gate.text} and {written.text}")
+
+    if ability.kind is AbilityKind.TRIGGERED and ability.trigger is not None:
+        return replace(ability, trigger=replace(ability.trigger, intervening_if=both(ability.trigger.intervening_if)))
+    if ability.kind is AbilityKind.ACTIVATED:
+        # Asked when it is activated (CR 602.5b), as "Activate only if".
+        return replace(ability, activation_condition=both(ability.activation_condition))
+    if ability.keyword and ability.kind is AbilityKind.STATIC:
+        # A keyword is had or not had: the engine asks for "flying" by name
+        # and never reads a condition on the keyword itself, so a gated one
+        # is a grant to this permanent while the gate holds, as "As long as
+        # this creature is equipped, it has double strike" is read.
+        from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
+
+        grant = Effect(
+            EffectKind.GRANT_ABILITY,
+            targets=ObjectFilter(source_only=True),
+            granted_abilities=(ability,),
+            text="gains " + ability.keyword,
+        )
+        return Ability.static(grant, condition=gate, text=ability.text)
+    return replace(ability, static_condition=both(ability.static_condition))
 
 
 def _gate_on_max_speed(ability: Ability) -> Ability:

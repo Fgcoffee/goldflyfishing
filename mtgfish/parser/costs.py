@@ -33,7 +33,11 @@ def parse_cost(text: str) -> tuple[Cost | None, str]:
         stream.skip_punct(",")
         if stream.done:
             break
-        component = _pronoun_for_this(stream, components) or _component(stream)
+        component = (
+            _pronoun_for_this(stream, components)
+            or _component(stream)
+            or _sacrifice_continued(stream, components)
+        )
         if component is None:
             return None, f"unreadable cost component at {stream.peek().text!r}"
         components.append(component)
@@ -86,6 +90,12 @@ def _skip_keyword_prefix(stream: Stream) -> None:
         if stream.peek().text in ("-", "--"):
             stream.next()
             return
+    # "Descend 8 - {T}, Exile this artifact": an ability word with a number
+    # (CR 207.2c); the ability spells out its own restriction.
+    stream.reset(mark)
+    if stream.accept("descend") and stream.accept_number() is not None and stream.peek().text in ("-", "--"):
+        stream.next()
+        return
     stream.reset(mark)
 
 
@@ -99,7 +109,11 @@ def _component(stream: Stream) -> CostComponent | None:
         or _sacrifice(stream)
         or _discard(stream)
         or _pay_life(stream)
+        or _pay_energy(stream)
         or _pay_mana(stream)
+        or _waterbend(stream)
+        or _mill(stream)
+        or _put_counters(stream)
         or _remove_counters(stream)
         or _exile_self(stream)
         or _exile_from_zone(stream)
@@ -486,4 +500,117 @@ def _return_to_hand(stream: Stream) -> CostComponent | None:
         filter=spec,
         amount=spec.count if spec.count is not None else Value.of(1),
         text="return to hand",
+    )
+
+
+def _sacrifice_continued(stream: Stream, components: list[CostComponent]) -> CostComponent | None:
+    """The second and later objects of one "sacrifice": "Sacrifice a Swamp
+    and a Forest", "Sacrifice this and a legendary artifact" (Mount Doom),
+    "Sacrifice a green creature, a white creature, and a blue creature",
+    "Sacrifice two lands and this artifact". Each object is a sacrifice of
+    its own; read with no verb, the cost stopped at the first and the whole
+    ability was unread. Only straight after a sacrifice, so a list after any
+    other verb is never charged as a sacrifice."""
+    last = components[-1] if components else None
+    if last is None or last.kind is not CostKind.SACRIFICE:
+        return None
+    mark = stream.mark()
+    if stream.accept("this"):
+        stream.accept(*_SELF_NOUNS)
+        return CostComponent(
+            CostKind.SACRIFICE, filter=SELF, amount=Value.of(1), text="sacrifice this"
+        )
+    spec = parse_object_filter(stream)
+    if spec is None or chosen_count(spec) or _uncounted(spec) or spec.source_only:
+        stream.reset(mark)
+        return None
+    return CostComponent(
+        CostKind.SACRIFICE,
+        filter=spec,
+        amount=spec.count if spec.count is not None else Value.of(1),
+        text="sacrifice",
+    )
+
+
+def _pay_energy(stream: Stream) -> CostComponent | None:
+    """"Pay {E}{E}", "Pay eight {E}", "Pay X {E}" (CR 107.14): energy
+    counters taken from the player. Not mana, so the mana reader refused the
+    {E} symbol and every energy cost was unread."""
+    mark = stream.mark()
+    if not stream.accept("pay"):
+        return None
+    amount: Value | None = None
+    if stream.accept("x"):
+        amount = Value(ValueKind.X)
+    else:
+        number = stream.accept_number()
+        if number is not None:
+            amount = Value.of(number)
+    count = 0
+    while stream.peek().text == "{E}":
+        stream.next()
+        count += 1
+    if count == 0 or (amount is not None and count != 1):
+        stream.reset(mark)
+        return None
+    return CostComponent(
+        CostKind.PAY_ENERGY, amount=amount if amount is not None else Value.of(count), text="pay energy"
+    )
+
+
+def _waterbend(stream: Stream) -> CostComponent | None:
+    """"Waterbend {4}": a mana cost that the payer may help pay by tapping
+    untapped artifacts and creatures they control, each paying for {1}.
+    Charged as the mana it also is - the conservative half, as exert is
+    charged as the tap: the ability costs what it says and is never cheaper,
+    only less flexible to pay until the engine knows the tapping."""
+    mark = stream.mark()
+    if not stream.accept("waterbend"):
+        return None
+    component = _mana(stream)
+    if component is None:
+        stream.reset(mark)
+        return None
+    from dataclasses import replace
+
+    return replace(component, text="waterbend")
+
+
+def _mill(stream: Stream) -> CostComponent | None:
+    """"Mill a card", "Mill two cards" (Millikin, Deranged Assistant)."""
+    mark = stream.mark()
+    if not stream.accept("mill"):
+        return None
+    number = stream.accept_number()
+    if number is None or not stream.accept("card", "cards"):
+        stream.reset(mark)
+        return None
+    return CostComponent(CostKind.MILL, amount=Value.of(number), text="mill")
+
+
+def _put_counters(stream: Stream) -> CostComponent | None:
+    """"Put a -1/-1 counter on this creature" (Devoted Druid), "Put a page
+    counter on this artifact" (Mazemind Tome): counters on the source. On
+    another permanent ("on a creature you control") the engine has nowhere
+    to put them, so that stays unread."""
+    mark = stream.mark()
+    if not stream.accept("put"):
+        return None
+    number = stream.accept_number()
+    token = stream.peek()
+    if number is None or token.kind not in (TokenKind.PT, TokenKind.WORD):
+        stream.reset(mark)
+        return None
+    stream.next()
+    counter = token.text if token.kind is TokenKind.PT else token.lower
+    if not stream.accept("counter", "counters") or not stream.accept("on") or not stream.accept("this"):
+        stream.reset(mark)
+        return None
+    stream.accept(*SELF_NOUNS)
+    return CostComponent(
+        CostKind.PUT_COUNTERS,
+        counter_type=counter,
+        amount=Value.of(number),
+        filter=SELF,
+        text="put counters",
     )

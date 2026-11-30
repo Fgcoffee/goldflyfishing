@@ -12,10 +12,15 @@ def test_replicate_on_a_targeted_spell_is_read(card_db):
     replicate copies carry that permission (CR 707.10c), so Pyromatics
     ("Replicate {1}{R}", 1 damage to any target) is read.
 
-    Not Reiterating Bolt: its "Replicate - Pay {E}{E}{E}" cost cannot be read,
-    and read as a bare "Replicate" it copied for nothing."""
+    Reiterating Bolt too, now that its "Replicate - Pay {E}{E}{E}" cost is
+    read as energy (read as a bare "Replicate", it once copied for nothing)."""
+    from mtgfish.rules.cr100_game_concepts.cr118_costs import CostKind
+
     assert parse_card(card_db.lookup("Pyromatics")).fully_parsed
-    assert not parse_card(card_db.lookup("Reiterating Bolt")).fully_parsed
+    bolt = parse_card(card_db.lookup("Reiterating Bolt"))
+    assert bolt.fully_parsed
+    replicate = next(a for a in bolt.faces[0].abilities if a.keyword == "Replicate")
+    assert [c.kind for c in replicate.additional_cost.cost.components] == [CostKind.PAY_ENERGY]
 
 
 def test_warp_casts_from_hand_only():
