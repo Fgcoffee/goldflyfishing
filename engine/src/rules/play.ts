@@ -13,6 +13,7 @@
 
 // Installed once, here, for every game (the parser's note): the matching,
 // values and conditions hooks, and the replacement hooks.
+import { activeAbilities, playsStrongerThanPrinted } from "./dummies";
 import "./match";
 import "./cr600_spells_and_abilities/replacement";
 
@@ -100,7 +101,7 @@ function prepare(setup: RunSetup): Prepared {
       let found = abilities.get(key);
       if (found === undefined) {
         const face = setup.cards[oracleId]?.faces.find((f) => f.face === faceIndex);
-        found = face === undefined ? [] : faceAbilities(face);
+        found = face === undefined ? [] : activeAbilities(faceAbilities(face)); // parsed vs working
         abilities.set(key, found);
       }
       return found;
@@ -111,6 +112,19 @@ function prepare(setup: RunSetup): Prepared {
   const prepared: Prepared = { decks: setup.decks.map(deckOf), provider, byName };
   PREPARED.set(setup, prepared);
   return prepared;
+}
+
+/**
+ * The cards in a run that play stronger than printed: an ability is switched
+ * off because of an unbuilt drawback placeholder (ROADMAP "Parsed vs working",
+ * safeguard 1). Names, sorted; for the deck page and Results.
+ */
+export function strongerThanPrinted(setup: RunSetup): string[] {
+  const out: string[] = [];
+  for (const doc of Object.values(setup.cards)) {
+    if (playsStrongerThanPrinted(doc.faces.map((face) => faceAbilities(face)))) out.push(doc.name);
+  }
+  return out.sort();
 }
 
 /** Play game `index` of a run with `seed`, and return its record. */

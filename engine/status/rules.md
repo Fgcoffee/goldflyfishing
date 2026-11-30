@@ -497,6 +497,37 @@ things, which I haven't started (for the auditor to decide):
    (attacks, counters, zone changes), and trust anthems whose filter reads
    types only. Games 70, 119 and 123 are nearly all full recomputes.
 
+## Parsed vs working: placeholders inactive until built (30 Nov; ROADMAP "Parsed vs working")
+
+- **Inactive by default** (`rules/dummies.ts` `activeAbilities`, applied by
+  every ability provider: play.ts, the sandbox, the tests' real cards): an
+  ability holding a placeholder (a DUMMY effect anywhere in it, its granted
+  abilities included, or a CostComponent with a `rule`) whose kind isn't in
+  `IMPLEMENTED_DUMMIES` isn't given to the game at all: no trigger,
+  activation, static or continuous effect, replacement or prevention, and
+  the AI never sees it. `approximate-trigger` / `approximate-target` are
+  ordinary kinds: inactive until built. A cost that didn't read already
+  blocked activation (CostKind.UNPARSED).
+- **Bonus and drawback:** `BONUS_DUMMIES` (skipped, the rest of the ability
+  runs) and `DRAWBACK_DUMMIES` (the card plays stronger than printed) are
+  per kind, empty today. **For parser-2:** mirror the registry's flags into
+  these two sets, as for `IMPLEMENTED_DUMMIES` (or say if you'd rather flag
+  each DUMMY effect; I'll read either).
+- **For the web side:** `strongerThanPrinted(setup): string[]` in
+  `engine/src/rules/play.ts`: the names of a run's cards with an ability
+  switched off by an unbuilt drawback placeholder. Empty until the parser
+  flags drawbacks.
+- Tests: `engine/test/rules/parsed_vs_working.test.ts`, real cards with one
+  placeholder put in (today's unbuilt placeholders are all static keyword
+  ones): triggered (Blood Artist doesn't trigger; the control does),
+  activated (Sol Ring's mana ability isn't offered), replacement (Leyline of
+  the Void doesn't exile), nested in a granted ability (Tannuk), bonus
+  (Sol Ring still taps for mana).
+- `keyword-aftermath` marked built: the engine already did aftermath from
+  the keyword (casting only from the graveyard; exiled as it leaves); its
+  tests (audit_triage_real F6/F7) failed once the keyword ability was
+  switched off, which is how this showed.
+
 ## Week of 29 Nov: audit gaps and the grammar proposals' engine half
 
 - F73 (c48b80c), F74, F69, F68 fixed; each logged under "TS fixes" in

@@ -6,7 +6,7 @@
 import "../../src/rules/match";
 import "../../src/rules/cr600_spells_and_abilities/replacement";
 import { describe, expect, it } from "vitest";
-import { complete, type Ability, type Effect } from "../../src/ir";
+import { complete, faceAbilities, type Ability, type Effect } from "../../src/ir";
 import { AbilityKindValues as AK, CostKindValues as CK, EffectKindValues as EK, PlayerScopeValues as PS, ValueKindValues as VK, ZoneValues as Z } from "../../src/ir/types";
 import { CardType, Color, Phase, Step, Zone } from "../../src/kernel/enums";
 import { createObject, invalidateAllCharacteristics, player } from "../../src/kernel/game";
@@ -23,7 +23,8 @@ import { moveObject } from "../../src/rules/zones";
 import { RealBoard, REAL_ABILITIES, realCard, realDocument as doc } from "./real_cards";
 
 /** A card's abilities as the engine reads them (face 0), defaults filled in. */
-const abilities = (name: string): Ability[] => REAL_ABILITIES.abilitiesFor(realCard(name), 0).map((a) => complete(a) as Ability);
+// The reading itself (every ability, inactive ones included), not what a game sees.
+const abilities = (name: string): Ability[] => faceAbilities(doc(name).faces[0]!).map((a) => complete(a) as Ability);
 const ability = (name: string, text: string): Ability => {
   const found = abilities(name).find((a) => (a.text ?? "").includes(text));
   if (found === undefined) throw new Error(`${name}: no ability with "${text}"`);
@@ -132,6 +133,8 @@ describe("fixed: the reading matches the card", () => {
     expect(effects(embalm).map((e) => e.kind)).toEqual([EK.DUMMY]);
     // L2: recognised, not implemented yet; the engine skips it (parser-2's keyword dummies).
     expect(effects(embalm).map((e) => e.rule)).toEqual(["keyword-embalm"]);
+    // Parsed vs working: in a game the ability is switched off until embalm is built.
+    expect(REAL_ABILITIES.abilitiesFor(realCard("Sacred Cat"), 0).some((a) => (a.text ?? "").includes("Embalm"))).toBe(false);
   });
 
 });

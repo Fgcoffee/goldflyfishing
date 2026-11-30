@@ -18,6 +18,7 @@
 
 // Installed by import, as rules/play.ts does: filter matching (rules/match)
 // and the replacement-effect hooks the engine calls through kernel/hooks.ts.
+import { activeAbilities } from "../rules/dummies";
 import "../rules/match";
 import "../rules/cr600_spells_and_abilities/replacement";
 import { complete, faceAbilities, type CardDocument } from "../ir";
@@ -179,7 +180,7 @@ export class Sandbox {
         let found = this.abilityCache.get(key);
         if (found === undefined) {
           const face = this.cards.get(oracleId)?.faces.find((f) => f.face === faceIndex);
-          found = face === undefined ? [] : faceAbilities(face);
+          found = face === undefined ? [] : activeAbilities(faceAbilities(face)); // parsed vs working
           this.abilityCache.set(key, found);
         }
         return found;

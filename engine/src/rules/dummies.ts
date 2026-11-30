@@ -33,9 +33,73 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
+/**
+ * Placeholder kinds that only add a benefit (Path of Ancestry's scry): while
+ * unbuilt, the placeholder is skipped and the rest of its ability runs. The
+ * parser's registry decides (mtgfish/parser/dummies.py); mirrored here.
+ */
+export const BONUS_DUMMIES: ReadonlySet<string> = new Set<string>([]);
+
+/**
+ * Placeholder kinds that are drawbacks (enters tapped, upkeep costs, "sacrifice
+ * it at end of turn"): switching their ability off makes the card stronger
+ * than printed, so such cards are listed (`strongerThanPrinted`). The parser's
+ * registry decides; mirrored here.
+ */
+export const DRAWBACK_DUMMIES: ReadonlySet<string> = new Set<string>([]);
+
+/** The unbuilt placeholder kinds anywhere in an ability (effects, costs, granted abilities), bonus ones aside. */
+export function unbuiltPlaceholders(ability: Ability): string[] {
+  const out: string[] = [];
+  const seen = new Set<unknown>();
+  const walk = (node: unknown): void => {
+    if (node === null || typeof node !== "object" || seen.has(node)) return;
+    seen.add(node);
+    if (Array.isArray(node)) {
+      for (const item of node) walk(item);
+      return;
+    }
+    const obj = node as Record<string, unknown>;
+    if (obj.$ === "Effect" && num(obj.kind as never) === DUMMY) {
+      const rule = String(obj.rule ?? "");
+      if (!IMPLEMENTED_DUMMIES.has(rule) && !BONUS_DUMMIES.has(rule)) out.push(rule);
+    }
+    // A placeholder cost component (a `rule` on it), when the parser writes one.
+    if (obj.$ === "CostComponent" && typeof obj.rule === "string" && obj.rule !== "" && !IMPLEMENTED_DUMMIES.has(obj.rule)) out.push(obj.rule);
+    for (const value of Object.values(obj)) walk(value);
+  };
+  walk(ability);
+  return out;
+}
+
+const INACTIVE = new WeakMap<Ability, boolean>();
+
+/**
+ * Parsed vs working (ROADMAP "Parsed vs working"): an ability holding a
+ * placeholder the engine hasn't built is switched off for the game - no
+ * trigger, activation, static or continuous effect, replacement or
+ * prevention, and the AI never sees it - as if the card had no such
+ * ability. A bonus placeholder is skipped instead (the rest runs).
+ */
+export function isInactive(ability: Ability): boolean {
+  let known = INACTIVE.get(ability);
+  if (known === undefined) INACTIVE.set(ability, (known = unbuiltPlaceholders(ability).length > 0));
+  return known;
+}
+
+/** A face's abilities as the game sees them: the inactive ones left out. */
+export function activeAbilities(abilities: readonly Ability[]): readonly Ability[] {
+  return abilities.some(isInactive) ? abilities.filter((a) => !isInactive(a)) : abilities;
+}
+
+/** Whether a card's faces have an inactive ability because of an unbuilt drawback placeholder. */
+export function playsStrongerThanPrinted(faces: readonly (readonly Ability[])[]): boolean {
+  return faces.some((abilities) => abilities.some((a) => unbuiltPlaceholders(a).some((rule) => DRAWBACK_DUMMIES.has(rule))));
+}
+
 const STATIC = ir("AbilityKind.STATIC") as number;
 const SEQUENCE = ir("EffectKind.SEQUENCE") as number;
 const CONDITIONAL = ir("EffectKind.CONDITIONAL") as number;
@@ -758,7 +822,7 @@ const PERMANENT_TYPES = CardType.ARTIFACT | CardType.CREATURE | CardType.ENCHANT
 function putAnnihilatorTriggers(game: Game, attacker: ObjectId): void {
   const obj = game.objects.get(attacker);
   if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
-  for (const effect of dummiesOf(game, obj, new Set(["keyword-annihilator"]))) {
+  for (const effect of dummiesOf(game, obj, new Set(["keyword-annihilator", "keyword-aftermath"]))) {
     const n = effect.amount == null ? 1 : Math.max(0, matchHooks().evaluate(game, effect.amount, { source: obj.id, controller: obj.controller }));
     if (n <= 0) continue;
     const ability = {

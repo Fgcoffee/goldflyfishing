@@ -7,6 +7,7 @@
 
 import type { CardDocument } from "../../src/ir";
 import { complete, faceAbilities } from "../../src/ir";
+import { activeAbilities } from "../../src/rules/dummies";
 import type { Ability } from "../../src/ir";
 import type { CardDef } from "../../src/kernel/card";
 import { Zone } from "../../src/kernel/enums";
@@ -44,7 +45,7 @@ export const REAL_ABILITIES: AbilityProvider = {
   abilitiesFor(card: unknown, faceIndex: number): readonly Ability[] {
     const name = (card as CardDef | null)?.name;
     const face = name === undefined ? undefined : BY_NAME.get(name)?.faces.find((f) => f.face === faceIndex);
-    return face === undefined ? [] : faceAbilities(face);
+    return face === undefined ? [] : activeAbilities(faceAbilities(face)); // as play.ts: parsed vs working
   },
 };
 
