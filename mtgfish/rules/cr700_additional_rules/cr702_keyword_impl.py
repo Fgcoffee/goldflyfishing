@@ -242,6 +242,7 @@ KEYWORD_DUMMIES: dict[str, tuple[str, str]] = {
     "teamwork": ("an optional additional cost: tap untapped creatures you control with total power `amount` or more for the card's bonus", "702.194a"),
     "intensity": ("a digital mechanic: this has a starting intensity of `amount`, which the card's 'intensify' text raises", ""),
     "plot": ("during your main phase with the stack empty, exile this card from your hand and pay `pay_cost`; on a later turn you may cast it as a sorcery without paying its mana cost", "702.170a"),
+    "partner with": ("when this enters, target player may search their library for the card named `keywords[0]`, reveal it, put it into their hand, then shuffle (and the deck-building pairing)", "702.124"),
     "beam me up": ("a Star Trek (Universes Beyond) keyword: `pay_cost`, the printed effect", ""),
 }
 
@@ -263,7 +264,7 @@ def keyword_dummy(instance: KeywordInstance) -> Ability:
                 amount=Value.of(instance.amount) if instance.amount else Value.of(0),
                 pay_cost=instance.cost,
                 targets=instance.filter,
-                keywords=_gift_argument(instance),
+                keywords=_gift_argument(instance) or _dummy_argument(instance),
                 text=instance.text or instance.name,
             ),
         ),
@@ -279,6 +280,26 @@ def _gift_argument(instance: KeywordInstance) -> tuple[str, ...]:
     if instance.key != "gift" or not text.lower().startswith("gift "):
         return ()
     return (text[len("gift "):].strip().lower(),)
+
+
+def _dummy_argument(instance: KeywordInstance) -> tuple[str, ...]:
+    """The words after a dummy keyword's name that its other fields don't
+    hold - "onto Arcane" (splice), "Alphinaud Leveilleur" (partner with),
+    "land" (devour land 3) - as printed, for the dummy's ``keywords``."""
+    import re as _re
+
+    text = (instance.text or "").strip().rstrip(".")
+    if not text.lower().startswith(instance.name.lower()):
+        return ()
+    rest = text[len(instance.name):].strip().lstrip("-—").strip()
+    # The cost and the number are the dummy's own fields: cut at the first
+    # dash or mana symbol ("Impending 4 - {1}{U}{U}", "Splice onto Arcane -
+    # Exile four cards ..."), then drop a trailing number ("Devour land 3").
+    rest = _re.split(r"\s+[-—]\s*|\{", rest, maxsplit=1)[0].strip().rstrip(",")
+    rest = _re.sub(r"\s*\b\d+$", "", rest).strip()
+    if not rest or rest.isdigit():
+        return ()
+    return (rest,)
 
 
 def _inert_keyword(instance: KeywordInstance) -> Ability:
@@ -308,6 +329,10 @@ def build(instance: KeywordInstance) -> tuple[Ability, ...]:
         return (Ability.unreadable(instance.text or instance.name),)
     if instance.key in MISBUILT_KEYWORDS:
         return (_inert_keyword(instance),)
+    if instance.key == "partner with":
+        # The deck-building half is the keyword itself (decks/model.py reads
+        # it by name); the enters tutor (CR 702.124) is the dummy.
+        return (keyword_dummy(instance),)
 
     # The keyword's name is stamped here rather than in each builder. Around a
     # fifth of them used ``Ability.static(...)`` and never set it, so anything

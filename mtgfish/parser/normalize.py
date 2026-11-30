@@ -42,7 +42,10 @@ _REMINDER = re.compile(r"\s*\([^)]*\)")
 #: Ability words - "Landfall", "Metalcraft", "Delirium" - are flavour. CR
 #: 207.2c: they have no rules meaning and are italicised followed by a long
 #: dash. Removing them leaves the real ability behind.
-_ABILITY_WORD = re.compile(r"^[A-Z][A-Za-z' ]{2,30} - (?=[A-Z{])")
+#: "Descend 4 - " carries a number (CR 207.2c); after the name of the card
+#: becomes "this", the ability can start in lower case ("Domain - its power
+#: is ..."). Only a word on the ability-word list is ever dropped.
+_ABILITY_WORD = re.compile(r"^[A-Z][A-Za-z' ]{2,30}(?: \d+)? - (?=[A-Za-z{])")
 
 
 def normalize(
@@ -113,7 +116,7 @@ def _strip_ability_word(line: str) -> str:
     match = _ABILITY_WORD.match(line)
     if not match:
         return line
-    word = line[: match.end()].split(" - ")[0].strip()
+    word = re.sub(r" \d+$", "", line[: match.end()].split(" - ")[0].strip())
     if word.lower() not in ABILITY_WORDS:
         return line
     return line[match.end() :].strip()

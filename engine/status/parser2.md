@@ -77,6 +77,26 @@ Area: keywords, costs, trigger conditions and activation restrictions
   (clauses.py's `parse_condition_text`: card types in graveyard, a creature
   died this turn, poison counters...), so the lead's.
 
+- **Batch 5: keyword lines.**
+  - Ability words with a number or a lower-case ability are stripped
+    (`normalize._ABILITY_WORD`): "Descend 4 - ...", "Domain - its power ...",
+    Converge, Threshold, Radiance, Vivid, "Strange new worlds". Only words on
+    the ability-word list.
+  - "Solved - [ability]" and "∞ - [ability]" read the ability after the dash
+    as a line of its own and gate it (`solved_ability`, the ∞ builder).
+    "To solve - [condition]" is `to_solve` (CR 719.3a) with `players=YOU`
+    added (the builder named no player, so it would check at every end step).
+  - "Partner - Friends forever / Character select / Father & son" and
+    "Companion - [deck rule]" read as the bare keyword; "Partner with [name]"
+    is a new dummy `keyword-partner-with` (the enters tutor; `keywords[0]` =
+    the name; the deck model still sees keyword "Partner with").
+  - Dummy keywords with a quality the argument reader refused now build
+    their dummy with the words in `keywords[0]` and any trailing mana as
+    `pay_cost`: "Splice onto Arcane {1}{R}", "Devour land 3". Every keyword
+    dummy now carries leftover words ("Champion a Goblin" -> "a Goblin").
+  - Census: +51 cards (+103 abilities), 0 lost; 12 changed (dummies gaining
+    their quality words). Tests: `tests/parser/test_keyword_lines.py`.
+
 ## Numbers (census, format pool)
 
 | | 29 Nov baseline | after batch 1 | after batch 2 |
@@ -89,6 +109,8 @@ Area: keywords, costs, trigger conditions and activation restrictions
 
 After batch 4: abilities 45,745 / 63,545 (71.99%); cards 18,136; top 1,000:
 843; top 5,000: 2,950.
+After batch 5: abilities 45,862 / 63,545 (72.17%); cards 18,196 of 33,032
+(55.09%); top 100: 97; top 1,000: 845; top 5,000: 2,956.
 
 (Batch 2 splits station boxes into their own abilities, so the total grew.)
 

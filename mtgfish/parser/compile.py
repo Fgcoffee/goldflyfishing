@@ -472,6 +472,8 @@ def _gate_on_max_speed(ability: Ability) -> Ability:
 def _parse_line_body(
     line: Line, result: ParsedFace, *, is_permanent: bool
 ) -> list[Ability]:
+    if line.text.lower().startswith(("to solve - ", "to solve -- ")):
+        return _to_solve(line, result)
     if line.kind is LineKind.KEYWORD:
         return _keyword(line, result, is_permanent=is_permanent)
     if line.kind is LineKind.TRIGGERED:
@@ -507,10 +509,14 @@ def _keyword(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> li
     if name.lower() in _BODY_KEYWORDS:
         return [_keyword_with_body(name, argument, line, result)]
 
+    if name.lower() in _WRAPPING_KEYWORDS:
+        return _keyword_around_abilities(name, argument, line, result, is_permanent=is_permanent)
+
     if name.lower() in ("protection", "hexproof from"):
         return _protection_keyword(name, argument, line, result)
 
     instance = _keyword_instance(name, argument, line.text)
+    instance = _keyword_fallback(name, argument, line.text, instance)
     if instance is None:
         result.failures.append(
             ParseFailure(line.text, "a keyword argument that cannot be read whole", rule="keyword")
@@ -521,6 +527,38 @@ def _keyword(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> li
 
         instance = replace(instance, permanent=False)
     return list(build(instance))
+
+
+#: Keywords whose argument is deck-building text or a variant's name
+#: ("Partner - Friends forever", "Companion - Each permanent card in your
+#: starting deck has mana value 2 or less"): read as the bare keyword, the
+#: argument kept as the ability's text.
+_DECK_BUILDING_KEYWORDS = frozenset({"partner", "companion"})
+
+
+def _keyword_fallback(name: str, argument: str, text: str, instance):
+    """A keyword whose argument the reader refused, when it is one of these:
+    a deck-building keyword (bare), "Partner with [name]" (its dummy, with
+    the name), or another keyword dummy (with any trailing mana as its cost
+    and the rest of the words in the dummy) - "Splice onto Arcane {1}{R}",
+    "Devour land 3". Anything else stays refused."""
+    from dataclasses import replace
+
+    from ..rules.cr700_additional_rules.cr702_keyword_impl import KEYWORD_DUMMIES, KeywordInstance
+
+    key = name.lower()
+    if key == "partner with":
+        return KeywordInstance(name, text=text, filter=None)
+    if instance is not None:
+        return instance
+    if key in _DECK_BUILDING_KEYWORDS:
+        return KeywordInstance(name, text=text)
+    if key not in KEYWORD_DUMMIES:
+        return None
+    symbols = re.search(r"((?:\{[^}]+\})+)\s*$", argument)
+    cost = _keyword_cost(symbols.group(1)) if symbols else None
+    number = re.search(r"(\d+)\s*$", argument.strip())
+    return KeywordInstance(name, text=text, cost=cost, amount=int(number.group(1)) if number else 0)
 
 
 def _protection_keyword(name: str, argument: str, line: Line, result: ParsedFace) -> list[Ability]:
@@ -556,6 +594,57 @@ def _protection_keyword(name: str, argument: str, line: Line, result: ParsedFace
 #: Keywords whose argument is ordinary effect text rather than a number, a
 #: cost or a quality. CR 702.159a: "Visit - [Effect]".
 _BODY_KEYWORDS = frozenset({"visit"})
+
+
+def _to_solve(line: Line, result: ParsedFace) -> list[Ability]:
+    """CR 719.3a: "To solve - [Condition]" means "At the beginning of your end
+    step, if [condition] and this Case is not solved, this Case becomes
+    solved" (``to_solve``). The condition goes through the condition grammar
+    whole, or the line is unread."""
+    from ..rules.cr300_card_types.cr300_card_types import to_solve
+    from .clauses import parse_condition_text
+
+    text = line.text.split("-", 1)[1].lstrip("-").strip()
+    stream = Stream.of(text)
+    condition = parse_condition_text(stream)
+    stream.accept(".")
+    if condition is None or not stream.done:
+        result.failures.append(ParseFailure(line.text, "an unreadable solve condition", rule="keyword"))
+        return [Ability.unreadable(line.text)]
+    from dataclasses import replace
+
+    from ..rules.kernel.query import PlayerFilter, PlayerScope
+
+    ability = to_solve(condition, text=line.text)
+    # "At the beginning of *your* end step": ``to_solve`` names no player, so
+    # it would check at every player's end step.
+    return [replace(ability, trigger=replace(ability.trigger, players=PlayerFilter(PlayerScope.YOU)))]
+
+
+#: Keywords wrapped around whole abilities: "Solved - [ability]" (CR
+#: 702.169a), "∞ - [ability]" (CR 702.186b). The ability after the dash is
+#: read as a line of its own and the keyword gates it.
+_WRAPPING_KEYWORDS = frozenset({"solved", "∞"})
+
+
+def _keyword_around_abilities(
+    name: str, argument: str, line: Line, result: ParsedFace, *, is_permanent: bool
+) -> list[Ability]:
+    from ..rules.cr300_card_types.cr300_card_types import solved_ability
+    from ..rules.cr700_additional_rules.cr702_keyword_impl import KeywordInstance, build
+    from .split import split_abilities
+
+    body = argument.strip()
+    if body.startswith("-"):
+        body = body[1:].strip()
+    inner: list[Ability] = []
+    for sub in split_abilities(body, is_permanent=is_permanent):
+        inner.extend(_parse_line(sub, result, is_permanent=is_permanent))
+    if not inner or any(a.unparsed for a in inner):
+        return inner or [Ability.unreadable(line.text)]
+    if name.lower() == "solved":
+        return list(solved_ability(*inner))
+    return list(build(KeywordInstance(name, abilities=tuple(inner), text=line.text)))
 
 
 def _keyword_with_body(name: str, argument: str, line: Line, result: ParsedFace) -> Ability:
