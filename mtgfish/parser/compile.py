@@ -473,7 +473,7 @@ def _parse_line_body(
     line: Line, result: ParsedFace, *, is_permanent: bool
 ) -> list[Ability]:
     if line.kind is LineKind.KEYWORD:
-        return _keyword(line, result)
+        return _keyword(line, result, is_permanent=is_permanent)
     if line.kind is LineKind.TRIGGERED:
         return _triggered(line, result)
     if line.kind is LineKind.ACTIVATED:
@@ -488,7 +488,7 @@ def _parse_line_body(
 # ---------------------------------------------------------------------------
 
 
-def _keyword(line: Line, result: ParsedFace) -> list[Ability]:
+def _keyword(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> list[Ability]:
     """A keyword ability, expanded by the registry the engine already owns.
 
     The parser does not implement keywords - it recognises them and hands the
@@ -516,6 +516,10 @@ def _keyword(line: Line, result: ParsedFace) -> list[Ability]:
             ParseFailure(line.text, "a keyword argument that cannot be read whole", rule="keyword")
         )
         return [Ability.unreadable(line.text)]
+    if not is_permanent:
+        from dataclasses import replace
+
+        instance = replace(instance, permanent=False)
     return list(build(instance))
 
 

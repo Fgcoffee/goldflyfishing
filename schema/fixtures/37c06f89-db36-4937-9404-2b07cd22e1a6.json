@@ -60,22 +60,68 @@
     {
      "$": "Ability",
      "kind": 3,
+     "text": "Gift a card",
+     "functions_in": {
+      "$set": [
+       1,
+       4
+      ]
+     },
+     "keyword": "Gift",
+     "additional_cost": {
+      "$": "AdditionalCost",
+      "cost": {
+       "$": "Cost"
+      },
+      "optional": true,
+      "keyword": "Gift",
+      "text": "Gift a card"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "amount": {
-        "$": "Value",
-        "constant": 1
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 14,
+        "keyword": "gift",
+        "text": "if the gift was promised"
        },
-       "keywords": [
-        "a card"
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 301,
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 20,
+           "players": {
+            "$": "PlayerFilter",
+            "scope": 12
+           },
+           "amount": {
+            "$": "Value",
+            "constant": 1
+           },
+           "text": "the chosen player draws a card"
+          }
+         ],
+         "text": "give the gift"
+        }
        ],
-       "rule": "keyword-gift",
-       "text": "Gift a card"
+       "text": "if the gift was promised, give the gift"
       }
      ],
-     "text": "Gift a card",
+     "text": "Gift a card (the gift)",
+     "functions_in": {
+      "$set": [
+       4
+      ]
+     },
      "keyword": "Gift"
     },
     {

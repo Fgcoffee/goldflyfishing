@@ -91,6 +91,9 @@ class KeywordInstance:
     #: At the beginning of your upkeep, ..." (CR 702.186a) - the ability the
     #: parser read after the dash.
     abilities: tuple[Ability, ...] = ()
+    #: Whether the card is a permanent - for keywords whose second ability
+    #: differs on an instant or sorcery (gift, CR 702.174b).
+    permanent: bool = True
 
     @property
     def key(self) -> str:
@@ -153,8 +156,6 @@ MISBUILT_KEYWORDS: dict[str, str] = {
     # The rules session built the engine pieces (REPEAT_PER_PAYMENT,
     # TokenSpec.copy_of, GIVE_GIFT, combat-damage records); each comes out
     # with a builder on them and a board test.
-    "gift": "CR 702.174a: an optional additional cost giving an opponent a gift;"
-    " was built as an alternative cost",
     "spree": "CR 702.172a: an additional cost per chosen mode; was one free"
     " optional cost",
     "impending": "CR 702.176a: enters with N time counters and is not a creature"
@@ -4989,3 +4990,64 @@ def _paradigm(instance: KeywordInstance) -> tuple[Ability, ...]:
             text=instance.text or instance.name,
         ),
     )
+
+
+def _gift_effect(what: str) -> Effect | None:
+    """What "the chosen player" gets for "Gift [what]" (CR 702.174a: "the [something] listed"), or
+    None for a gift this doesn't know."""
+    from ..kernel.enums import Color as _Color
+
+    chosen = PlayerFilter(PlayerScope.THAT_PLAYER)
+
+    def token(spec: TokenSpec, text: str) -> Effect:
+        return Effect(EffectKind.CREATE_TOKEN, token=spec, players=chosen, amount=Value.of(1), text=text)
+
+    if what == "a card":
+        return Effect(EffectKind.DRAW, players=chosen, amount=Value.of(1), text="the chosen player draws a card")
+    if what == "a food":
+        return token(TokenSpec(name="Food", types=CardType.ARTIFACT, subtypes=("Food",)), "the chosen player creates a Food token")
+    if what == "a treasure":
+        return token(TokenSpec(name="Treasure", types=CardType.ARTIFACT, subtypes=("Treasure",)), "the chosen player creates a Treasure token")
+    if what == "a tapped fish":
+        return token(
+            TokenSpec(name="Fish", types=CardType.CREATURE, subtypes=("Fish",), colors=_Color.BLUE,
+                      power=Value.of(1), toughness=Value.of(1), enters_tapped=True),
+            "the chosen player creates a tapped 1/1 blue Fish creature token",
+        )
+    if what == "an octopus":
+        return token(
+            TokenSpec(name="Octopus", types=CardType.CREATURE, subtypes=("Octopus",), colors=_Color.BLUE,
+                      power=Value.of(8), toughness=Value.of(8)),
+            "the chosen player creates an 8/8 blue Octopus creature token",
+        )
+    if what == "an extra turn":
+        return Effect(EffectKind.EXTRA_TURN, players=chosen, amount=Value.of(1),
+                      text="the chosen player takes an extra turn after this one")
+    return None
+
+
+@register("Gift")
+def _gift(instance: KeywordInstance) -> tuple[Ability, ...]:
+    """CR 702.174a-b: "As an additional cost to cast this spell, you may
+    choose an opponent" (the engine's ``promiseGift`` makes the choice when
+    the cost is paid), then the gift: on a permanent, "When this permanent
+    enters, if its gift cost was paid, [effect]"; on an instant or sorcery,
+    "If this spell's gift cost was paid, [effect]", before the spell's other
+    abilities (the keyword line comes first). The effect is
+    given inside GIVE_GIFT, which makes the chosen opponent "that player"
+    and is the gift-given event (CR 702.174c). A gift this doesn't know
+    stays the keyword's dummy."""
+    (what,) = _gift_argument(instance) or ("",)
+    effect = _gift_effect(what)
+    if effect is None:
+        return (keyword_dummy(instance),)
+    give = Effect(EffectKind.GIVE_GIFT, children=(effect,), text="give the gift")
+    cost = _optional_cost(instance, Cost(()))
+    if instance.permanent:
+        return (cost, _if_paid_enters(instance, give))
+    paid = Condition(ConditionKind.WAS_KICKED, keyword="gift", text="if the gift was promised")
+    spell = Ability.spell(
+        Effect(EffectKind.CONDITIONAL, condition=paid, children=(give,), text="if the gift was promised, give the gift"),
+        text=f"{instance.text or instance.name} (the gift)",
+    )
+    return (cost, spell)

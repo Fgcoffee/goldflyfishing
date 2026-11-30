@@ -66,8 +66,39 @@ def test_impending_carries_both_its_counters_and_its_cost(card_db):
     assert str(node.pay_cost.mana_component) == "{1}{G}{G}"
 
 
-def test_gift_carries_what_is_given(card_db):
-    node = _dummy(card_db, "Dawn's Truce", "Gift")
-    assert node.rule == "keyword-gift"
-    assert node.keywords == ("a card",)
-    assert _dummy(card_db, "Into the Flood Maw", "Gift").keywords == ("a tapped fish",)
+def _abilities(card_db, name):
+    from mtgfish.parser.compile import parse_card
+
+    return [a for face in parse_card(card_db.lookup(name)).faces for a in face.abilities]
+
+
+def test_gift_on_a_spell_is_an_optional_cost_then_the_gift_first(card_db):
+    """CR 702.174a-b, j: Dawn's Truce - "if this spell's gift cost was
+    paid, the chosen player draws a card", before the spell's other text."""
+    from mtgfish.rules.kernel.query import ConditionKind, PlayerScope
+
+    abilities = _abilities(card_db, "Dawn's Truce")
+    cost, gift = abilities[0], abilities[1]
+    assert cost.additional_cost.optional and cost.additional_cost.keyword == "Gift"
+    (conditional,) = gift.effects
+    assert conditional.kind is EffectKind.CONDITIONAL
+    assert conditional.condition.kind is ConditionKind.WAS_KICKED and conditional.condition.keyword == "gift"
+    (give,) = conditional.children
+    assert give.kind is EffectKind.GIVE_GIFT
+    (draw,) = give.children
+    assert draw.kind is EffectKind.DRAW and draw.players.scope is PlayerScope.THAT_PLAYER
+
+
+def test_gift_on_a_permanent_is_an_enters_trigger(card_db):
+    from mtgfish.rules.cr600_spells_and_abilities.abilities import AbilityKind
+
+    trigger = next(a for a in _abilities(card_db, "Octomancer") if a.kind is AbilityKind.TRIGGERED
+                   and a.effects[0].kind is EffectKind.GIVE_GIFT)
+    (token,) = trigger.effects[0].children
+    assert token.token.name == "Octopus" and token.token.power == Value.of(8)
+
+
+def test_a_tapped_fish_enters_tapped(card_db):
+    gift = _abilities(card_db, "Into the Flood Maw")[1]
+    (token,) = gift.effects[0].children[0].children
+    assert token.token.name == "Fish" and token.token.enters_tapped

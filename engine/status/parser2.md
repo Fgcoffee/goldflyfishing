@@ -49,6 +49,20 @@ Area: keywords, costs, trigger conditions and activation restrictions
     sacrifices (its "stays unread" case removed).
   - Tests: `tests/parser/test_costs_batch2.py`.
 
+- **Batch 3: Gift as real IR (L3), the rules session's request.** "Gift a
+  card / a Food / a Treasure / a tapped Fish / an Octopus / an extra turn"
+  (CR 702.174) is an optional additional cost (keyword "gift", empty cost;
+  `promiseGift` picks the opponent) plus the gift: on an instant or sorcery a
+  SPELL ability first, `CONDITIONAL[WAS_KICKED "gift"] -> GIVE_GIFT[effect]`;
+  on a permanent "when this enters, if its gift cost was paid, GIVE_GIFT[...]".
+  The effect's player is THAT_PLAYER (the recipient GIVE_GIFT binds). The
+  builder needs to know permanent vs spell: `KeywordInstance.permanent`, set by
+  `compile._keyword`. 27 cards; no card is fully read yet, because each card's
+  own "if the gift was promised" text is the lead's (clauses.py): **lead**,
+  read it as `Condition(WAS_KICKED, keyword="gift")`. Census: 0 gained,
+  0 lost; Octomancer's reading changed (the dummy became the gift).
+  Explain phrases GIVE_GIFT.
+
 ## Numbers (census, format pool)
 
 | | 29 Nov baseline | after batch 1 | after batch 2 |
@@ -75,6 +89,14 @@ Area: keywords, costs, trigger conditions and activation restrictions
 5. L3 upgrades of the keyword dummies where the engine already has the
    effect kind (annihilator, fabricate, living weapon...).
 
-## Questions
+## Questions / requests
 
-- None yet.
+- **Lead (clauses.py `_delayed_trigger`), for the rules session's Pact
+  request:** "at the beginning of *your* next upkeep" drops "your", so the
+  delayed trigger fires on anyone's upkeep (Pact of Negation loses on the
+  opponent's upkeep). Proposed patch: `yours = stream.accept("your")` in
+  place of `stream.accept("the", "your")` (keep accepting "the"), and
+  `players=PlayerFilter(PlayerScope.YOU) if yours else None` on the
+  TriggerCondition. It's your file, so I haven't touched it.
+- **Lead:** "If the gift was promised" -> `Condition(ConditionKind.WAS_KICKED,
+  keyword="gift")` (27 gift cards wait on it; the keyword side is done).

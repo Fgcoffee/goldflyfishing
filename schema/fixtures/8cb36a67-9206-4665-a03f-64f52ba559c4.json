@@ -54,22 +54,85 @@
     {
      "$": "Ability",
      "kind": 3,
+     "text": "Gift a tapped Fish",
+     "functions_in": {
+      "$set": [
+       1,
+       4
+      ]
+     },
+     "keyword": "Gift",
+     "additional_cost": {
+      "$": "AdditionalCost",
+      "cost": {
+       "$": "Cost"
+      },
+      "optional": true,
+      "keyword": "Gift",
+      "text": "Gift a tapped Fish"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "amount": {
-        "$": "Value",
-        "constant": 1
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 14,
+        "keyword": "gift",
+        "text": "if the gift was promised"
        },
-       "keywords": [
-        "a tapped fish"
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 301,
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 35,
+           "players": {
+            "$": "PlayerFilter",
+            "scope": 12
+           },
+           "amount": {
+            "$": "Value",
+            "constant": 1
+           },
+           "token": {
+            "$": "TokenSpec",
+            "name": "Fish",
+            "subtypes": [
+             "Fish"
+            ],
+            "colors": 2,
+            "power": {
+             "$": "Value",
+             "constant": 1
+            },
+            "toughness": {
+             "$": "Value",
+             "constant": 1
+            },
+            "enters_tapped": true
+           },
+           "text": "the chosen player creates a tapped 1/1 blue Fish creature token"
+          }
+         ],
+         "text": "give the gift"
+        }
        ],
-       "rule": "keyword-gift",
-       "text": "Gift a tapped Fish"
+       "text": "if the gift was promised, give the gift"
       }
      ],
-     "text": "Gift a tapped Fish",
+     "text": "Gift a tapped Fish (the gift)",
+     "functions_in": {
+      "$set": [
+       4
+      ]
+     },
      "keyword": "Gift"
     },
     {

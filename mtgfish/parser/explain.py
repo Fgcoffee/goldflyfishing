@@ -467,6 +467,9 @@ def _control_flow(effect: Effect) -> str | None:
         # CR 702.33d, 702.157a: once for each time the cost was paid.
         cost = effect.keywords[0] if effect.keywords else "its optional cost"
         return f"for each time {cost} was paid: {_effects(effect.children)}"
+    if kind is EffectKind.GIVE_GIFT:
+        # CR 702.174b: the chosen opponent ("that player") gets the gift.
+        return f"give the gift: {_effects(effect.children)}"
     if kind is EffectKind.DUMMY:
         # Recognised, not implemented yet (mtgfish.parser.dummies).
         from .dummies import ENGINE_IMPLEMENTED
