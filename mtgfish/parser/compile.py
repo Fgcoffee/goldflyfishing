@@ -488,7 +488,7 @@ def _parse_line_body(
     if line.kind is LineKind.KEYWORD:
         return _keyword(line, result, is_permanent=is_permanent)
     if line.kind is LineKind.TRIGGERED:
-        return _triggered(line, result)
+        return _triggered(line, result, is_permanent=is_permanent)
     if line.kind is LineKind.ACTIVATED:
         return _activated(line, result)
     if line.kind is LineKind.MODAL:
@@ -938,7 +938,7 @@ def _opens_with_a_back_reference(effects) -> bool:
     return False
 
 
-def _triggered(line: Line, result: ParsedFace) -> list[Ability]:
+def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> list[Ability]:
     if line.chapters:
         return _chapter(line, result)
     stream = Stream.of(line.text)
@@ -952,7 +952,12 @@ def _triggered(line: Line, result: ParsedFace) -> list[Ability]:
                 rule="trigger",
             )
         )
-        return [Ability.unreadable(line.text)]
+        # On an instant or sorcery, or "your *next* upkeep", the words are a
+        # delayed trigger the spell creates (CR 603.7), not an ability of the
+        # card: no outline, unread as before.
+        if not is_permanent or re.search(r"\bnext\b", line.text.partition(",")[0], re.I):
+            return [Ability.unreadable(line.text)]
+        return [_unread_trigger_outline(line)]
 
     # The trigger reader returns at the first point it can stop; read whole,
     # it ends on its comma. If it stopped short ("whenever you cast" + "a
@@ -980,6 +985,37 @@ def _triggered(line: Line, result: ParsedFace) -> list[Ability]:
         approximate=None if whole_trigger else "approximate-trigger",
     )
     return [ability]
+
+
+def _unread_trigger_outline(line: Line) -> Ability:
+    """A triggered ability whose trigger condition can't be read (ROADMAP
+    "Parsed vs working"): its outline is a trigger watching no event, so it
+    never fires, with an ``unread-trigger-<first words>`` placeholder first
+    in its body - followed by the body itself when that reads whole after
+    the trigger's comma, so building the trigger is all it waits on."""
+    from ..rules.cr600_spells_and_abilities.abilities import TriggerCondition
+    from .dummies import UNREAD_PREFIX, placeholder_flags
+
+    head, comma, rest = line.text.partition(",")
+    words = [w.lower().replace("'", "") for w in re.findall(r"[A-Za-z][A-Za-z']*", head)][1:4]
+    placeholder = Effect(
+        EffectKind.DUMMY,
+        rule=UNREAD_PREFIX + "-".join(["trigger", *words]),
+        text=head.strip(),
+        keywords=placeholder_flags(line.text),
+    )
+    body: tuple[Effect, ...] = ()
+    if comma and not line.modes:
+        stream = Stream.of(rest.strip())
+        effects = parse_effects(stream)
+        if effects is not None and stream.done and pile_references_ok(effects):
+            body = tuple(effects)
+    return Ability(
+        AbilityKind.TRIGGERED,
+        effects=(placeholder, *body),
+        trigger=TriggerCondition(text=head.strip()),
+        text=line.text,
+    )
 
 
 def _trigger_zones(trigger, effects):

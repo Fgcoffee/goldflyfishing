@@ -153,6 +153,15 @@ Area: keywords, costs, trigger conditions and activation restrictions
     (logged), an outline activated ability is skipped by the bot (F72), and a
     placeholder cost is never payable.
 
+- **Batch 8: unread triggers keep an outline.** A triggered ability whose
+  trigger condition can't be read (1,159 abilities) is now a triggered ability
+  whose trigger watches no event (never fires), with an `unread-trigger-<first
+  words>` placeholder first in its body and the body itself after it when that
+  reads whole (`_unread_trigger_outline`): building the trigger is then all it
+  waits on. Not on an instant or sorcery, and not for "your *next* ..." (a
+  delayed trigger the spell creates: Pact of Negation stays unread).
+  Census: parsed 98.15% of cards (32,421 of 33,032), 0 lost, 0 changed.
+
 ## Numbers (census, format pool)
 
 | | 29 Nov baseline | after batch 1 | after batch 2 |
@@ -174,11 +183,14 @@ After batch 6: abilities 45,924 (72.27%); cards 18,242 (55.23%); top 1,000:
 
 | | parsed | working | fully read (old) |
 |---|---|---|---|
-| cards, whole pool | 31,362 of 33,032 (94.94%) | 18,007 (54.51%) | 18,249 |
-| abilities | 61,731 of 63,591 (97.08%) | 45,468 (71.50%) | 45,932 |
+| cards, whole pool | 32,421 of 33,032 (98.15%) | 18,047 (54.63%) | 18,302 |
+| abilities | 62,832 of 63,591 (98.81%) | 45,544 (71.62%) | 45,996 |
 | top 100 | 100 | 97 | 97 |
-| top 1,000 | 985 | 844 | 846 |
-| top 5,000 | 4,744 | 2,940 | 2,970 |
+| top 1,000 | 993 | 845 | 846 |
+| top 5,000 | 4,893 | 2,941 | 2,972 |
+
+(After batch 8, 1 Dec. Batch 7 alone: parsed 31,362 cards, top 1,000 985,
+top 5,000 4,744.)
 
 (Working counts a built or bonus placeholder; fully read counts every named
 dummy as read, built or not, so it's a little above working.)

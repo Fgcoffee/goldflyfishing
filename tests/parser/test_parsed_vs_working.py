@@ -91,3 +91,21 @@ def test_a_trigger_read_only_partly_is_approximate(card_db):
     (dummy,) = ability.effects
     assert dummy.rule == "approximate-trigger"
     assert has_unread_placeholder(ability) and not understood(ability) and not working(ability)
+
+
+def test_an_unread_trigger_keeps_an_outline_that_never_fires(card_db):
+    """Kutzil: the trigger can't be read, the body can. The outline watches
+    no event (never fires) and waits on its unread-trigger-* placeholder."""
+    _, ability = _ability(card_db, "Kutzil, Malamet Exemplar", "Whenever one or more")
+    assert ability.kind is AbilityKind.TRIGGERED and not ability.trigger.event_kinds
+    first, *body = ability.effects
+    assert first.kind is EffectKind.DUMMY and first.rule == "unread-trigger-one-or-more"
+    assert [e.kind for e in body] == [EffectKind.DRAW]
+    assert parsed(ability) and not understood(ability) and not working(ability)
+
+
+def test_a_delayed_trigger_on_a_spell_stays_unread(card_db):
+    """Pact of Negation's upkeep line is a delayed trigger the spell makes,
+    not a triggered ability of the card: no outline."""
+    _, ability = _ability(card_db, "Pact of Negation", "At the beginning")
+    assert ability.unparsed
