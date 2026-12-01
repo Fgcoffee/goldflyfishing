@@ -9,8 +9,8 @@ the rules session builds from the top. Status: `recognised` (inactive), `impleme
 plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
-Parsed:     cards 32419 of 33032 (98.14%); abilities 62830 of 63591 (98.80%)
-Working:    cards 18152 of 33032 (54.95%); abilities 45664 of 63591 (71.81%)
+Parsed:     cards 32419 of 33032 (98.14%); abilities 62971 of 63626 (98.97%)
+Working:    cards 18152 of 33032 (54.95%); abilities 45664 of 63626 (71.77%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 992, working 846
 Top  5000: parsed 4892, working 2950
@@ -77,7 +77,7 @@ Top  5000: parsed 4892, working 2950
 | `return-enchanted-graveyard-card-and-attach-this-aura` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | Animate Dead: return the enchanted creature card to the battlefield under your control and attach this Aura to it (CR 303.4) |
 | `sylvan-library-draw-and-return` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | Sylvan Library: may draw two more; then for each of two cards drawn this turn, pay 4 life or put it on top of your library (CR 603) |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 4917)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 5043)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.

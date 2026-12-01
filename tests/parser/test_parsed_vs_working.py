@@ -109,3 +109,14 @@ def test_a_delayed_trigger_on_a_spell_stays_unread(card_db):
     not a triggered ability of the card: no outline."""
     _, ability = _ability(card_db, "Pact of Negation", "At the beginning")
     assert ability.unparsed
+
+
+def test_an_unreadable_mode_is_a_placeholder_mode(card_db):
+    """Rakdos Charm: the header and the readable modes are kept; the third
+    mode is an unread-modal-* placeholder (the spell is inactive until built)."""
+    _, ability = _ability(card_db, "Rakdos Charm", "Choose one")
+    (modal,) = ability.effects
+    assert modal.kind is EffectKind.CHOOSE_MODE and len(modal.children) == 3
+    (dummy,) = modal.children[2].children
+    assert dummy.rule == "unread-modal-each-creature-deals"
+    assert parsed(ability) and not understood(ability)

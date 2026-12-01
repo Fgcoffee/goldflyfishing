@@ -987,6 +987,20 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
     return [ability]
 
 
+def _unread_placeholder(rule: str, remaining, text: str) -> Effect:
+    """An ``unread-<rule>-<first words>`` placeholder for unread words."""
+    from .dummies import UNREAD_PREFIX, placeholder_flags
+
+    tokens = list(remaining)
+    words = [w.lower().replace("'", "") for w in tokens if re.fullmatch(r"[A-Za-z][A-Za-z']*", w)][:3]
+    return Effect(
+        EffectKind.DUMMY,
+        rule=UNREAD_PREFIX + "-".join([rule, *words]),
+        text=" ".join(tokens) or text,
+        keywords=placeholder_flags(text),
+    )
+
+
 def _unread_trigger_outline(line: Line) -> Ability:
     """A triggered ability whose trigger condition can't be read (ROADMAP
     "Parsed vs working"): its outline is a trigger watching no event, so it
@@ -1622,7 +1636,10 @@ def _modal(line: Line, result: ParsedFace) -> list[Ability]:
                     rule="modal",
                 )
             )
-            return [Ability.unreadable(line.text)]
+            # ROADMAP "Parsed vs working": the mode is a placeholder, the
+            # header and the other modes are kept; the spell is inactive
+            # until the placeholder is built.
+            effects = [_unread_placeholder("modal", stream.remaining() or (mode,), mode)]
         children.append(
             Effect(EffectKind.SEQUENCE, children=tuple(effects), text=mode)
         )

@@ -162,6 +162,14 @@ Area: keywords, costs, trigger conditions and activation restrictions
   delayed trigger the spell creates: Pact of Negation stays unread).
   Census: parsed 98.15% of cards (32,421 of 33,032), 0 lost, 0 changed.
 
+- **Batch 9: unreadable modes are placeholder modes.** A modal spell whose
+  header reads keeps it and its readable modes; an unreadable mode is an
+  `unread-modal-*` placeholder (`_unread_placeholder`). Census: 0 lost, 0
+  changed. **Lead, a misreading this made visible** (harmless while the spell
+  is inactive): Rakdos Charm's first mode, "Exile all cards from target
+  player's graveyard", reads as "exile all cards in graveyards" (the target
+  player is dropped).
+
 ## Numbers (census, format pool)
 
 | | 29 Nov baseline | after batch 1 | after batch 2 |
