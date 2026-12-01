@@ -1,0 +1,171 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d64687e4-ec37-4db2-9e60-4626c7a3b011",
+ "name": "Winternight Stories",
+ "card_hash": "33e98f70145a8a1d5e632e0795ca9b00",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d64687e4-ec37-4db2-9e60-4626c7a3b011",
+  "name": "Winternight Stories",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Winternight Stories",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Draw three cards. Then discard two cards unless you discard a creature card.\nHarmonize {4}{U} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)",
+    "colors": 2,
+    "keywords": [
+     "Harmonize"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 5739,
+  "scryfall_uri": "https://scryfall.com/card/tdm/67/winternight-stories?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d64687e4-ec37-4db2-9e60-4626c7a3b011",
+   "name": "Winternight Stories",
+   "face": 0,
+   "face_name": "Winternight Stories",
+   "card_hash": "33e98f70145a8a1d5e632e0795ca9b00",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "text": "draw"
+      },
+      {
+       "$": "Effect",
+       "kind": 6,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "pay_cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 11,
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "filter": {
+           "$": "ObjectFilter",
+           "types_all": 4,
+           "zones": {
+            "$set": []
+           },
+           "count": {
+            "$": "Value",
+            "constant": 1
+           }
+          },
+          "text": "discard 1 creature"
+         }
+        ]
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 21,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 2
+         },
+         "text": "discard"
+        }
+       ],
+       "text": "unless you pays discard 1 creature"
+      }
+     ],
+     "text": "Draw three cards. Then discard two cards unless you discard a creature card."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "pay_cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "kind": 0,
+             "generic": 4,
+             "text": "{4}"
+            },
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 2,
+             "text": "{U}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "rule": "keyword-harmonize",
+       "text": "Harmonize {4}{U}"
+      }
+     ],
+     "text": "Harmonize {4}{U}",
+     "keyword": "Harmonize"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -4,7 +4,7 @@ import "../../src/rules/match";
 import "../../src/rules/cr600_spells_and_abilities/replacement";
 import { describe, expect, it } from "vitest";
 import { Color, Phase, Step, Zone } from "../../src/kernel/enums";
-import { player } from "../../src/kernel/game";
+import { createObject, player } from "../../src/kernel/game";
 import { counterCount } from "../../src/kernel/gameobject";
 import { addMana, manaKind } from "../../src/rules/cr100_game_concepts/mana_pool";
 import { ActionKind, PassingAgent, perform, settle } from "../../src/rules/cr100_game_concepts/priority";
@@ -12,7 +12,7 @@ import { declareAttackers } from "../../src/rules/cr500_turn_structure/combat";
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
 import { IMPLEMENTED_DUMMIES } from "../../src/rules/dummies";
 import { legalActions } from "../../src/rules/legality";
-import { RealBoard } from "./real_cards";
+import { realCard, RealBoard } from "./real_cards";
 
 function resolveAll(b: RealBoard): void {
   settle(b.game);
@@ -40,6 +40,18 @@ describe("living weapon: Nettlecyst", () => {
     expect(germ).toBeDefined();
     expect(equipment.attachedTo).toBe(germ!.id);
     expect(germ!.zone).toBe(Zone.BATTLEFIELD); // a 1/1 with Nettlecyst (one artifact), so it lives
+  });
+});
+
+describe("regression: living weapon and dethrone aren't graveyard activations", () => {
+  it("Nettlecyst and Treasonous Ogre in the graveyard offer no ability", () => {
+    const b = new RealBoard();
+    b.game.activePlayer = 0;
+    b.game.phase = Phase.PRECOMBAT_MAIN;
+    b.game.step = Step.MAIN;
+    addMana(player(b.game, 0).manaPool, manaKind(Color.NONE), 9);
+    const ids = ["Nettlecyst", "Treasonous Ogre"].map((n) => createObject(b.game, realCard(n), 0, Zone.GRAVEYARD).id);
+    expect(legalActions(b.game, 0).filter((a) => a.kind === ActionKind.ACTIVATE_ABILITY && ids.includes(a.source))).toEqual([]);
   });
 });
 

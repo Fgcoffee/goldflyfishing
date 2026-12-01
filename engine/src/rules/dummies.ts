@@ -35,7 +35,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -95,10 +95,38 @@ export function isInactive(ability: Ability): boolean {
 /** A face's abilities as the game sees them: the inactive ones left out, built keyword placeholders expanded. */
 export function activeAbilities(abilities: readonly Ability[]): readonly Ability[] {
   const kept = abilities.some(isInactive) ? abilities.filter((a) => !isInactive(a)) : abilities;
-  return kept.some(isGraveyardKeyword) ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : a)) : kept;
+  return kept.some(isExpanded) ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : a)) : kept;
 }
 
-const GRAVEYARD_KEYWORDS = new Set(["keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone"]);
+const isHarmonize = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "keyword-harmonize");
+const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a);
+
+/**
+ * Harmonize (CR 702.180a) as the alternative cost it is: cast from the
+ * graveyard for its harmonize cost, exiled as it leaves the stack (zones.ts
+ * knows "harmonize"). Not yet: tapping a creature to reduce the cost by its
+ * power (an optional saving, so the card is never stronger than printed).
+ */
+function harmonizeCost(a: Ability): Ability {
+  let out = EXPANDED.get(a);
+  if (out !== undefined) return out;
+  const effect = list(a.effects).find((e) => num(e.kind) === DUMMY && e.rule === "keyword-harmonize")!;
+  out = {
+    ...a,
+    effects: [],
+    alternative_cost: {
+      $: "AlternativeCost",
+      cost: effect.pay_cost ?? { $: "Cost", components: [] },
+      from_zone: Zone.GRAVEYARD,
+      keyword: "Harmonize",
+      text: String(effect.text ?? "Harmonize"),
+    },
+  } as unknown as Ability;
+  EXPANDED.set(a, out);
+  return out;
+}
+
+const GRAVEYARD_KEYWORDS = new Set(["keyword-eternalize", "keyword-embalm"]);
 const isGraveyardKeyword = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && GRAVEYARD_KEYWORDS.has(String(e.rule)));
 const EXPANDED = new WeakMap<Ability, Ability>();
 
@@ -861,7 +889,7 @@ const PERMANENT_TYPES = CardType.ARTIFACT | CardType.CREATURE | CardType.ENCHANT
 function putAnnihilatorTriggers(game: Game, attacker: ObjectId): void {
   const obj = game.objects.get(attacker);
   if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
-  for (const effect of dummiesOf(game, obj, new Set(["keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone"]))) {
+  for (const effect of dummiesOf(game, obj, new Set(["keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize"]))) {
     const n = effect.amount == null ? 1 : Math.max(0, matchHooks().evaluate(game, effect.amount, { source: obj.id, controller: obj.controller }));
     if (n <= 0) continue;
     const ability = {

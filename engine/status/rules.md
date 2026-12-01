@@ -554,6 +554,12 @@ things, which I haven't started (for the auditor to decide):
   +1/+1 counter (Marchesa, Treasonous Ogre). Test:
   `living_weapon_dethrone_real.test.ts`. Unlock review: newly working 17 and
   6 cards; none in the bench or the user's decks.
+- **Built 1 Dec: `keyword-harmonize`** (Winternight Stories, Nature's
+  Rhythm, Wild Ride...): the placeholder becomes an alternative cost from
+  the graveyard, keyword "Harmonize" (exiled as it leaves the stack, as
+  zones.ts already did). **Not yet:** tapping a creature to reduce the cost
+  by its power (a saving only; the card costs its full harmonize cost).
+  Test: `harmonize_real.test.ts`. Not in the bench or the user's decks.
 - **`keyword-spree`: the parser's.** Its modes don't read ("+ {1} - ..."
   unparsed). The engine already does spree from IR: a CHOOSE_MODE whose
   `mode_costs` gives each mode's added cost (at least one mode, CR
