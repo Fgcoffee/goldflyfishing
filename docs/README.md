@@ -21,6 +21,7 @@ Written by a tool. Do not edit them by hand: run the tool again.
 | File | Made by | What it is |
 |---|---|---|
 | [engine-gaps.md](engine-gaps.md), [engine-gaps.csv](engine-gaps.csv) | `python -m mtgfish.tools.engine_gaps` | Every format-legal card that does not work, and whether the fault is in the rules engine or in how the parser wired it. The CSV is the same data, one row per card. |
+| [PLACEHOLDERS.md](PLACEHOLDERS.md) | `python -m mtgfish.tools.placeholder_guide --run --write` | Every placeholder kind (a part of a card the parser read but the engine can't do yet): what it means, the cards waiting on it, how many it would switch on, and how to build one. Start here to write engine rules. |
 | [cr-index.txt](cr-index.txt) | `python -m mtgfish.tools.rules index --only-cited --out docs/cr-index.txt` | The Comprehensive Rules by number, with the code that cites each rule. |
 
 ## Spot checks

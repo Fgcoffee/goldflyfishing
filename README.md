@@ -260,6 +260,8 @@ been built, so a fresh clone can still run the pure-rules suite.
 * [DEPLOY.md](DEPLOY.md) - running the web app, in a container or behind a
   proxy, and what to settle before it is public.
 * [docs/parser-gaps.md](docs/parser-gaps.md) - what the parser cannot read yet.
+* [docs/PLACEHOLDERS.md](docs/PLACEHOLDERS.md) - the placeholders: abilities the parser has
+  read but the engine can't do yet, and how to build them. Start here to help with the rules.
 * [docs/README.md](docs/README.md) - every other document in `docs/`, and
   which of them are written by hand and which are generated.
 * [audit/AUDIT_LOG.md](audit/AUDIT_LOG.md) - open findings against the parser
