@@ -1,0 +1,167 @@
+{
+ "ir_version": 2,
+ "oracle_id": "30377bd5-99ab-4888-9ea7-e5a069b527e8",
+ "name": "Return the Favor",
+ "card_hash": "eeea5736db1cbe5d8f71b4177d274a76",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "30377bd5-99ab-4888-9ea7-e5a069b527e8",
+  "name": "Return the Favor",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Return the Favor",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Spree (Choose one or more additional costs.)\n+ {1} — Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy.\n+ {1} — Change the target of target spell or ability with a single target.",
+    "colors": 8,
+    "keywords": [
+     "Spree"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 555,
+  "scryfall_uri": "https://scryfall.com/card/otj/142/return-the-favor?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "30377bd5-99ab-4888-9ea7-e5a069b527e8",
+   "name": "Return the Favor",
+   "face": 0,
+   "face_name": "Return the Favor",
+   "card_hash": "eeea5736db1cbe5d8f71b4177d274a76",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "keyword-spree",
+       "text": "Spree"
+      }
+     ],
+     "text": "Spree",
+     "keyword": "Spree"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 999,
+       "text": "+ {1} - Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy."
+      }
+     ],
+     "text": "+ {1} - Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy.",
+     "unparsed": true
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 999,
+       "text": "+ {1} - Change the target of target spell or ability with a single target."
+      }
+     ],
+     "text": "+ {1} - Change the target of target spell or ability with a single target.",
+     "unparsed": true
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "+ {1} - Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "+",
+      "{1}",
+      "-",
+      "Copy",
+      "target",
+      "instant",
+      "spell",
+      ",",
+      "sorcery",
+      "spell",
+      ",",
+      "activated",
+      "ability",
+      ",",
+      "or",
+      "triggered",
+      "ability",
+      ".",
+      "You",
+      "may",
+      "choose",
+      "new",
+      "targets",
+      "for",
+      "the",
+      "copy",
+      "."
+     ],
+     "rule": "plain"
+    },
+    {
+     "$": "ParseFailure",
+     "text": "+ {1} - Change the target of target spell or ability with a single target.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "+",
+      "{1}",
+      "-",
+      "Change",
+      "the",
+      "target",
+      "of",
+      "target",
+      "spell",
+      "or",
+      "ability",
+      "with",
+      "a",
+      "single",
+      "target",
+      "."
+     ],
+     "rule": "plain"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

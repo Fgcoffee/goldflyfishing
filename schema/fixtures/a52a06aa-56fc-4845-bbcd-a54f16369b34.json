@@ -1,0 +1,158 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a52a06aa-56fc-4845-bbcd-a54f16369b34",
+ "name": "Timeless Witness",
+ "card_hash": "df28edfc036e40a35bc87f561eb5e595",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a52a06aa-56fc-4845-bbcd-a54f16369b34",
+  "name": "Timeless Witness",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Timeless Witness",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Shaman"
+     ]
+    },
+    "oracle_text": "When this creature enters, return target card from your graveyard to your hand.\nEternalize {5}{G}{G} ({5}{G}{G}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a 4/4 black Zombie Human Shaman with no mana cost. Eternalize only as a sorcery.)",
+    "power": "2",
+    "toughness": "1",
+    "colors": 16,
+    "keywords": [
+     "Eternalize"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 1335,
+  "scryfall_uri": "https://scryfall.com/card/tdc/274/timeless-witness?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a52a06aa-56fc-4845-bbcd-a54f16369b34",
+   "name": "Timeless Witness",
+   "face": 0,
+   "face_name": "Timeless Witness",
+   "card_hash": "df28edfc036e40a35bc87f561eb5e595",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 32,
+       "targets": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": [
+          3
+         ]
+        },
+        "owner": 1
+       },
+       "is_targeted": true,
+       "text": "return to hand"
+      }
+     ],
+     "text": "When this creature enters, return target card from your graveyard to your hand.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "pay_cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "kind": 0,
+             "generic": 5,
+             "text": "{5}"
+            },
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 16,
+             "text": "{G}"
+            },
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 16,
+             "text": "{G}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "rule": "keyword-eternalize",
+       "text": "Eternalize {5}{G}{G}"
+      }
+     ],
+     "text": "Eternalize {5}{G}{G}",
+     "keyword": "Eternalize"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

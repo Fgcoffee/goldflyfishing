@@ -1,0 +1,176 @@
+{
+ "ir_version": 2,
+ "oracle_id": "282dfeaa-6243-4f92-838a-5cb54fa85184",
+ "name": "Three Steps Ahead",
+ "card_hash": "c30bfb44efdc2b2ca22f51a174783663",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "282dfeaa-6243-4f92-838a-5cb54fa85184",
+  "name": "Three Steps Ahead",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Three Steps Ahead",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Spree (Choose one or more additional costs.)\n+ {1}{U} — Counter target spell.\n+ {3} — Create a token that's a copy of target artifact or creature you control.\n+ {2} — Draw two cards, then discard a card.",
+    "colors": 2,
+    "keywords": [
+     "Spree"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 1055,
+  "scryfall_uri": "https://scryfall.com/card/otj/75/three-steps-ahead?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "282dfeaa-6243-4f92-838a-5cb54fa85184",
+   "name": "Three Steps Ahead",
+   "face": 0,
+   "face_name": "Three Steps Ahead",
+   "card_hash": "c30bfb44efdc2b2ca22f51a174783663",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "keyword-spree",
+       "text": "Spree"
+      }
+     ],
+     "text": "Spree",
+     "keyword": "Spree"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 999,
+       "text": "+ {1}{U} - Counter target spell."
+      }
+     ],
+     "text": "+ {1}{U} - Counter target spell.",
+     "unparsed": true
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 999,
+       "text": "+ {3} - Create a token that's a copy of target artifact or creature you control."
+      }
+     ],
+     "text": "+ {3} - Create a token that's a copy of target artifact or creature you control.",
+     "unparsed": true
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 999,
+       "text": "+ {2} - Draw two cards, then discard a card."
+      }
+     ],
+     "text": "+ {2} - Draw two cards, then discard a card.",
+     "unparsed": true
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "+ {1}{U} - Counter target spell.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "+",
+      "{1}",
+      "{U}",
+      "-",
+      "Counter",
+      "target",
+      "spell",
+      "."
+     ],
+     "rule": "plain"
+    },
+    {
+     "$": "ParseFailure",
+     "text": "+ {3} - Create a token that's a copy of target artifact or creature you control.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "+",
+      "{3}",
+      "-",
+      "Create",
+      "a",
+      "token",
+      "that's",
+      "a",
+      "copy",
+      "of",
+      "target",
+      "artifact",
+      "or",
+      "creature",
+      "you",
+      "control",
+      "."
+     ],
+     "rule": "plain"
+    },
+    {
+     "$": "ParseFailure",
+     "text": "+ {2} - Draw two cards, then discard a card.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "+",
+      "{2}",
+      "-",
+      "Draw",
+      "two",
+      "cards",
+      ",",
+      "then",
+      "discard",
+      "a",
+      "card",
+      "."
+     ],
+     "rule": "plain"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

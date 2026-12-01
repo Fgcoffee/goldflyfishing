@@ -128,13 +128,14 @@ describe("fixed: the reading matches the card", () => {
     expect((detain.targets as { count?: { constant?: number }; up_to?: boolean }).count?.constant).toBe(2);
   });
 
-  it("F34 embalm is a named dummy (Sacred Cat) rather than misbuilt: it does nothing, and the card says so", () => {
+  it("F34 embalm is a named dummy (Sacred Cat) rather than misbuilt; the engine builds it from the dummy", () => {
     const embalm = ability("Sacred Cat", "Embalm");
     expect(effects(embalm).map((e) => e.kind)).toEqual([EK.DUMMY]);
     // L2: recognised, not implemented yet; the engine skips it (parser-2's keyword dummies).
     expect(effects(embalm).map((e) => e.rule)).toEqual(["keyword-embalm"]);
-    // Parsed vs working: in a game the ability is switched off until embalm is built.
-    expect(REAL_ABILITIES.abilitiesFor(realCard("Sacred Cat"), 0).some((a) => (a.text ?? "").includes("Embalm"))).toBe(false);
+    // Embalm is built (rules/dummies.ts): in a game it is an activated ability from the graveyard.
+    const inGame = REAL_ABILITIES.abilitiesFor(realCard("Sacred Cat"), 0).find((a) => (a.text ?? "").includes("Embalm"))!;
+    expect(inGame.kind).toBe(AK.ACTIVATED);
   });
 
 });
@@ -647,7 +648,7 @@ describe("cards that didn't read (roadmap: cards that don't read yet)", () => {
       resolveTop(b.game);
       settle(b.game);
     }
-    const back = [...b.game.battlefield].map((id) => b.game.objects.get(id)!).filter((o) => o.card?.name === "Grizzly Bears");
+    const back = [...b.game.battlefield].map((id) => b.game.objects.get(id)!).filter((o) => (o.card as { name?: string } | null)?.name === "Grizzly Bears");
     expect(back.map((o) => o.controller)).toEqual([1]);
   });
 
@@ -672,7 +673,7 @@ describe("cards that didn't read (roadmap: cards that don't read yet)", () => {
       resolveTop(b.game);
       settle(b.game);
     }
-    const back = [...b.game.battlefield].map((id) => b.game.objects.get(id)!).filter((o) => o.card?.name === "Grizzly Bears");
+    const back = [...b.game.battlefield].map((id) => b.game.objects.get(id)!).filter((o) => (o.card as { name?: string } | null)?.name === "Grizzly Bears");
     expect(back.length).toBe(1);
     expect(back[0]!.tapped).toBe(true);
   });

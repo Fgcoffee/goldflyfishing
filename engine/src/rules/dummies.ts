@@ -12,6 +12,7 @@ import { CardType, Color, Duration, Zone } from "../kernel/enums";
 import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, type Game, type SpellRider } from "../kernel/game";
 import { addCounters, isLive, ObjectKind } from "../kernel/gameobject";
 import { exile, linkedObjects } from "./cr100_game_concepts/actions";
+import { copyTokenCard, createTokens } from "./cr100_game_concepts/tokens";
 import { couldProduce } from "./cr600_spells_and_abilities/mana_host";
 import { moveObject } from "./zones";
 import { printedCharacteristics } from "./cr600_spells_and_abilities/layers";
@@ -33,7 +34,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -90,9 +91,42 @@ export function isInactive(ability: Ability): boolean {
   return known;
 }
 
-/** A face's abilities as the game sees them: the inactive ones left out. */
+/** A face's abilities as the game sees them: the inactive ones left out, built keyword placeholders expanded. */
 export function activeAbilities(abilities: readonly Ability[]): readonly Ability[] {
-  return abilities.some(isInactive) ? abilities.filter((a) => !isInactive(a)) : abilities;
+  const kept = abilities.some(isInactive) ? abilities.filter((a) => !isInactive(a)) : abilities;
+  return kept.some(isGraveyardKeyword) ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : a)) : kept;
+}
+
+const GRAVEYARD_KEYWORDS = new Set(["keyword-eternalize", "keyword-embalm"]);
+const isGraveyardKeyword = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && GRAVEYARD_KEYWORDS.has(String(e.rule)));
+const EXPANDED = new WeakMap<Ability, Ability>();
+
+/**
+ * Eternalize (CR 702.129a) and embalm (702.128a) as the activated abilities
+ * they are: from the graveyard, as a sorcery, "[cost], exile this card from
+ * your graveyard: create a token copy of it, except ...". The placeholder is
+ * the effect, carried out in resolveDummy (zombieCopy).
+ */
+function graveyardActivation(a: Ability): Ability {
+  let out = EXPANDED.get(a);
+  if (out !== undefined) return out;
+  const effect = list(a.effects).find((e) => num(e.kind) === DUMMY && GRAVEYARD_KEYWORDS.has(String(e.rule)))!;
+  out = {
+    ...a,
+    kind: ir("AbilityKind.ACTIVATED"),
+    functions_in: { $set: [Zone.GRAVEYARD] },
+    timing: ir("Timing.SORCERY"),
+    cost: {
+      $: "Cost",
+      components: [
+        ...list(effect.pay_cost?.components),
+        { $: "CostComponent", kind: ir("CostKind.EXILE_FROM_GRAVEYARD"), filter: { $: "ObjectFilter", source_only: true, zones: { $set: [Zone.GRAVEYARD] } }, amount: { $: "Value", constant: 1 }, text: "exile this card from your graveyard" },
+      ],
+    },
+    effects: [effect],
+  } as unknown as Ability;
+  EXPANDED.set(a, out);
+  return out;
 }
 
 /** Whether a card's faces have an inactive ability because of an unbuilt drawback placeholder. */
@@ -303,6 +337,7 @@ export function resolveDummy(
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   if (effect.rule === "keyword-hideaway") return hideaway(game, source, controller, effect);
   if (effect.rule === "keyword-evolve") return evolve(game, source, effect);
+  if (effect.rule === "keyword-eternalize" || effect.rule === "keyword-embalm") return zombieCopy(game, source, controller, effect.rule === "keyword-eternalize");
   if (effect.rule === "keyword-fabricate") return fabricate(game, source, controller, effect);
   // Done elsewhere, not at resolution: nothing to log (F73).
   if (effect.rule === "activation-cost-change" || effect.rule === "untap-during-others-untap-step" || effect.rule === "begin-game-on-battlefield") return true;
@@ -822,7 +857,7 @@ const PERMANENT_TYPES = CardType.ARTIFACT | CardType.CREATURE | CardType.ENCHANT
 function putAnnihilatorTriggers(game: Game, attacker: ObjectId): void {
   const obj = game.objects.get(attacker);
   if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
-  for (const effect of dummiesOf(game, obj, new Set(["keyword-annihilator", "keyword-aftermath"]))) {
+  for (const effect of dummiesOf(game, obj, new Set(["keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm"]))) {
     const n = effect.amount == null ? 1 : Math.max(0, matchHooks().evaluate(game, effect.amount, { source: obj.id, controller: obj.controller }));
     if (n <= 0) continue;
     const ability = {
@@ -844,4 +879,37 @@ function putAnnihilatorTriggers(game: Game, attacker: ObjectId): void {
     } as unknown as Ability;
     game.pendingTriggers.push(pendingTrigger(obj.id, ability, event(EventKind.ATTACKS, { objectId: obj.id, player: obj.controller }), obj.controller));
   }
+}
+
+// -- keyword-eternalize, keyword-embalm ---------------------------------------------------
+
+/**
+ * The token copy (CR 707.2) of the exiled card, as it last existed: eternalize
+ * makes it a black 4/4, embalm white; both have no mana cost and are Zombies
+ * in addition to their other types (CR 702.129a, 702.128a).
+ */
+function zombieCopy(game: Game, source: ObjectId, controller: PlayerId, eternalize: boolean): boolean {
+  const original = game.objects.get(source);
+  if (original === undefined || original.card === null) return true;
+  const card = copyTokenCard(game, original, { $: "TokenSpec" });
+  const face = card.faces[0]!;
+  const subtypes = face.type_line.subtypes.includes("Zombie") ? face.type_line.subtypes : [...face.type_line.subtypes, "Zombie"];
+  const changed = {
+    ...card,
+    faces: [
+      {
+        ...face,
+        mana_cost: { $: "ManaCost", symbols: [] },
+        has_mana_cost: false,
+        type_line: { ...face.type_line, subtypes },
+        colors: eternalize ? Color.BLACK : Color.WHITE,
+        color_indicator: eternalize ? Color.BLACK : Color.WHITE,
+        ...(eternalize ? { power: "4", toughness: "4" } : {}),
+      },
+    ],
+    mana_value: 0,
+  };
+  createTokens(game, { $: "TokenSpec" }, controller, 1, { source, card: changed });
+  logRecord(game, `${face.name}: ${eternalize ? "eternalized" : "embalmed"}`, { kind: "effect", player: controller });
+  return true;
 }

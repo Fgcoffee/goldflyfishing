@@ -536,6 +536,21 @@ things, which I haven't started (for the auditor to decide):
     hold those four cards): in 15 only the work count differs (fewer
     abilities scanned); in one (537) the winner changed, a different line
     once Blade of Selves' placeholder-only grant is gone.
+- **Built 1 Dec: `keyword-eternalize` and `keyword-embalm`** (Fanatic of
+  Rhonas, Timeless Witness, Sacred Cat, Angel of Sanctions...): the keyword
+  placeholder becomes the activated ability it is (from the graveyard, as a
+  sorcery; its cost plus exiling the card) and the placeholder resolves as
+  the token copy: eternalize a black 4/4, embalm white; both no mana cost,
+  Zombie in addition (CR 702.129a, 702.128a). Test:
+  `eternalize_embalm_real.test.ts`. **Unlock review:** newly working cards
+  (census, fully read with no other unbuilt kind): eternalize 11 (Fanatic
+  of Rhonas in the top 1,000), embalm 12, aftermath 15 (Dusk // Dawn). No
+  card in the bench or the user's decks uses them, so those runs can't
+  change; a correctness spot check of 30 is for the correctness agent.
+- **`keyword-spree`: the parser's.** Its modes don't read ("+ {1} - ..."
+  unparsed). The engine already does spree from IR: a CHOOSE_MODE whose
+  `mode_costs` gives each mode's added cost (at least one mode, CR
+  702.172a; total_cost.ts, modes.ts). Read it that way and it works.
 - `keyword-aftermath` marked built: the engine already did aftermath from
   the keyword (casting only from the graveyard; exiled as it leaves); its
   tests (audit_triage_real F6/F7) failed once the keyword ability was

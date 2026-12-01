@@ -1,0 +1,222 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7973820b-fdaf-46ec-9e3e-d4c0e77b5067",
+ "name": "Fanatic of Rhonas",
+ "card_hash": "855ee5ec4f6ed6898546cf9f17ba5717",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7973820b-fdaf-46ec-9e3e-d4c0e77b5067",
+  "name": "Fanatic of Rhonas",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Fanatic of Rhonas",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Snake",
+      "Druid"
+     ]
+    },
+    "oracle_text": "{T}: Add {G}.\nFerocious — {T}: Add {G}{G}{G}{G}. Activate only if you control a creature with power 4 or greater.\nEternalize {2}{G}{G} ({2}{G}{G}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a 4/4 black Zombie Snake Druid with no mana cost. Eternalize only as a sorcery.)",
+    "power": "1",
+    "toughness": "4",
+    "colors": 16,
+    "keywords": [
+     "Ferocious",
+     "Eternalize"
+    ],
+    "produced_mana": [
+     "G"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 406,
+  "scryfall_uri": "https://scryfall.com/card/mh3/152/fanatic-of-rhonas?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7973820b-fdaf-46ec-9e3e-d4c0e77b5067",
+   "name": "Fanatic of Rhonas",
+   "face": 0,
+   "face_name": "Fanatic of Rhonas",
+   "card_hash": "855ee5ec4f6ed6898546cf9f17ba5717",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "mana_produced": [
+        "{G}"
+       ],
+       "colors": 16,
+       "text": "add {G}"
+      }
+     ],
+     "text": "{T}: Add {G}.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 4
+       },
+       "mana_produced": [
+        "{G}",
+        "{G}",
+        "{G}",
+        "{G}"
+       ],
+       "colors": 16,
+       "text": "add {G}{G}{G}{G}"
+      },
+      {
+       "$": "Effect",
+       "text": "activate only ..."
+      }
+     ],
+     "text": "{T}: Add {G}{G}{G}{G}. Activate only if you control a creature with power 4 or greater.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true,
+     "activation_condition": {
+      "$": "Condition",
+      "kind": 5,
+      "filter": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "controller": 1,
+       "power": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 4
+        }
+       }
+      },
+      "constraint": {
+       "$": "NumericConstraint",
+       "comparison": 5,
+       "value": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "text": "you control ..."
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "pay_cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "kind": 0,
+             "generic": 2,
+             "text": "{2}"
+            },
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 16,
+             "text": "{G}"
+            },
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 16,
+             "text": "{G}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "rule": "keyword-eternalize",
+       "text": "Eternalize {2}{G}{G}"
+      }
+     ],
+     "text": "Eternalize {2}{G}{G}",
+     "keyword": "Eternalize"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
