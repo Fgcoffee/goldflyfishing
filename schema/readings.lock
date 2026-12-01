@@ -113,7 +113,7 @@
 00d11662-9d10-4915-b80c-c1ad54b4e71b	read	fc3e4006d035d233	Half-Elf Monk
 00d1596a-c3e2-4109-86da-388934a0c652	read	48b80091e7fb3697	Coeurl
 00d3fcdf-6959-4437-9bad-93a8625510a1	read	66d0b3ba6cd29e8f	Guul Draz Vampire
-00d8efa6-a2d9-4249-8da7-b45173675329	read	f049720118021fc8	Utopia Sprawl
+00d8efa6-a2d9-4249-8da7-b45173675329	read	5871550c5ba095b8	Utopia Sprawl
 00de57d2-7cb6-4337-9bc6-f6711e4dfabf	read	dd9c4d69523e4a88	Game Trail
 00e0b103-892c-49b3-836d-867fff197bbd	partial	14b51f715a71b916	Puppeteer Clique
 00e25126-b807-4753-ba63-9a533755e5ce	partial	f962189381081213	Lantern of Revealing
@@ -6217,7 +6217,7 @@
 307421ed-aa59-4518-a0eb-689c60d7b709	read	475bbce7fb77fd07	Dawn Elemental
 3075dadd-240f-4455-9286-9f1d48f53a3f	partial	78966e9ec1462d35	Jar of Eyeballs
 307813c5-c3a8-46c5-8ed4-3b244dd169dc	partial	3bd1e368ecd20159	Season of the Witch
-307be184-176a-40a8-944c-48aa00cfdd29	read	61caac9dfb510ef4	Radiant Lotus
+307be184-176a-40a8-944c-48aa00cfdd29	partial	136b5d1eb663f9a4	Radiant Lotus
 307d20fd-a9c9-4da9-b990-26c653054640	read	891abe14c4d2b080	Savage Gorger
 307e68e0-5095-474c-af02-bfcb2e463763	partial	fb455679bfbfae63	Spelltwine
 30812870-87c0-469c-95a5-811d5a181e72	partial	29800e6c4a644222	Biogenic Upgrade
@@ -11858,7 +11858,7 @@
 5b919920-b1b6-499b-a7fe-c630778a7831	partial	5700b65685516ac2	Valley Rally
 5b932be0-4dac-41b9-9c59-f79e4cecc31a	read	2c372d1bac0600a0	Sheltering Landscape
 5b95a5ed-a6b2-4044-9273-2021d27794e9	read	6662e2da09ed4c48	Blight Sickle
-5b9a2b81-a645-43be-8001-03817ac210ca	partial	3b0a0912640ed6e8	Throne of Eldraine
+5b9a2b81-a645-43be-8001-03817ac210ca	partial	78cd0fbd02fdbc4f	Throne of Eldraine
 5ba04e0d-a3eb-448d-8a97-08c155ef9694	read	bafa1ed50544a424	Breaching Hippocamp
 5ba1595a-6578-459d-96fe-fdfb84ac34d5	read	fd45b1b97dce5e73	Silt Crawler
 5ba19dbe-9dbb-4cc9-81a3-18c26f27bd0f	partial	1e022dba5f36692f	Teapot Slinger
@@ -24396,7 +24396,7 @@ bbfdb5eb-2140-4d50-a667-1b4ac75d03a5	read	b4f84ec6def44ee3	Azorius Skyguard
 bbfee53c-30a6-4ed0-beef-5c254be75fc5	read	c749dce1df47f733	Jewel-Eyed Cobra
 bc00f29a-e9d2-4b86-bb22-33b686ac4365	read	783340b9563b8fdc	Bestial Incursion
 bc01d36b-dea3-47d4-afdf-0dbbba7ca7b2	read	52617677087ba327	Shivan Raptor
-bc0518fc-d34b-474a-92c5-2cb013828396	read	428cdf1545c874fe	Benthic Explorers
+bc0518fc-d34b-474a-92c5-2cb013828396	partial	83af15774e18cdde	Benthic Explorers
 bc08ac66-969c-4905-a2d6-16ff565be475	read	b8df1707c71a1733	Eldrazi Devastator
 bc0da02c-2b85-4ddc-9ce0-63934dd14164	read	c073e6649b7ff443	Sozin's Comet
 bc0daba2-c51c-44b0-a4a3-806f2acd9aa6	partial	a9884376d24905da	Displaced Dinosaurs
@@ -25722,7 +25722,7 @@ c62c8006-5650-43cb-8247-da097aa42376	partial	1b14a4acb8014b2a	Magnetic Web
 c631887c-e157-4a95-8a59-08a44854d07f	read	4c71bde6fe7d0488	Metathran Zombie
 c6321de2-80b0-4679-93cf-97df75344e97	partial	2dccd8ebaa8a1da7	Relic Ward
 c6331ce3-21f7-4784-80fe-df1f541a4c46	read	b0939f7a094510cb	Sword of Forge and Frontier
-c63402b2-1f8c-4004-82d8-48ea26bfe3fc	partial	15c03e9b79ceaea4	Shimmerwilds Growth
+c63402b2-1f8c-4004-82d8-48ea26bfe3fc	partial	4481dd27bb1f0439	Shimmerwilds Growth
 c637fedc-b7b9-4da8-bab4-0488e7c1fac1	partial	8e37e86d538c35dc	Noggin Whack
 c638957f-88bf-40c2-834c-2be39d73bf41	partial	2606e2feb8a07f13	Ob Nixilis's Cruelty
 c63a17b8-d183-48c7-bb04-edbfffba1e03	partial	30cd033e92191d86	Greenbelt Rampager

@@ -2750,6 +2750,11 @@ def _add_mana(stream: Stream) -> Effect | None:
     # again here before the adjective.
     stream.accept("a", "an", "one")
     stream.accept("additional")
+    # "an additional *one* mana of the chosen color" (Utopia Sprawl): the
+    # count again after the adjective. Missed, the chosen-colour reader
+    # failed on "one" and the any-colour reader took the phrase as any
+    # colour (F70's sibling, F71).
+    stream.accept("one")
 
     # "one mana of the chosen color", "four mana of the chosen color" - the
     # colour was picked as the permanent entered and is recorded on it, so
@@ -2995,6 +3000,8 @@ def _mana_colour_source(stream: Stream):
             # is recorded as a mana-colour-limit dummy so the overstatement
             # is tracked (``_note_mana_limit``).
             produce_start = stream.mark()
+            if _back_reference_source(stream):
+                return None
             produced = could_produce_tail(stream)
             among_start = stream.mark()
             among = colour_among_tail(stream)
@@ -3005,6 +3012,9 @@ def _mana_colour_source(stream: Stream):
     if stream.accept_phrase("of any color") or stream.accept_phrase("of any type"):
         typed = stream.tokens[mark + 2].lower == "type" if mark + 2 < len(stream.tokens) else False
         produce_start = stream.mark()
+        if _back_reference_source(stream):
+            stream.reset(mark)
+            return None
         produced = could_produce_tail(stream)
         among_start = stream.mark()
         among = (not produced) and colour_among_tail(stream)
@@ -3016,6 +3026,21 @@ def _mana_colour_source(stream: Stream):
             return _any_colour()
         stream.reset(mark)
     return None
+
+
+def _back_reference_source(stream: Stream) -> bool:
+    """"any type *that land* could produce" (Benthic Explorers): "that land"
+    is the land the cost untapped, not every land. Read as a filter it
+    limited by all lands, so the card offered every colour (F70). Nothing
+    binds it yet, so the ability is left unread."""
+    tokens = stream.tokens
+    i = stream.mark()
+    return (
+        i + 2 < len(tokens)
+        and tokens[i].lower in ("that", "which")
+        and tokens[i + 1].lower not in ("a", "an", "one", "any", "your", "each")
+        and any(t.lower == "could" for t in tokens[i + 1 : i + 6])
+    )
 
 
 #: The fixed colour phrases that are limits, not free choices, and which
@@ -6994,6 +7019,13 @@ def _add_any_colour(stream: Stream) -> Effect | None:
     if amount is None:
         return None
     if not stream.accept("mana"):
+        return None
+    if (
+        stream.at_phrase("of the chosen color")
+        or stream.at_phrase("of the chosen colour")
+        or stream.at_phrase("of that color")
+    ):
+        # One recorded colour, not a menu: the chosen-colour reader's (F71).
         return None
 
     # CR 903.4: "in your commander's color identity" narrows the menu, and

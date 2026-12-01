@@ -134,3 +134,24 @@ def test_protection_from_the_colour_of_your_choice_carries_its_target(card_db, n
     assert dummy.rule == "protection-chosen-colour"
     assert dummy.is_targeted is targeted and dummy.targets is not None
     assert dummy.duration is Duration.END_OF_TURN
+
+
+def test_that_land_is_not_every_land(card_db):
+    """F70 (Benthic Explorers): "any type that land could produce" read
+    "land" as every land, so the limit allowed every colour. "That land" is
+    the land the cost untapped; nothing binds it yet, so it's unread."""
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup("Benthic Explorers")).faces[0]
+    mana = next(a for a in face.abilities if "could produce" in a.text)
+    assert mana.unparsed
+
+
+@pytest.mark.parametrize("name", ["Utopia Sprawl", "Shimmerwilds Growth"])
+def test_an_additional_one_mana_of_the_chosen_color(card_db, name):
+    """F71: "an additional one mana of the chosen color" was read as any colour."""
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup(name)).faces[0]
+    add = next(e for a in face.abilities if "tapped for mana" in a.text for e in a.effects if e.kind is EffectKind.ADD_MANA)
+    assert add.colors_chosen

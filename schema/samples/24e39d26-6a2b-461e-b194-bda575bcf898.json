@@ -58,7 +58,7 @@
    "face": 0,
    "face_name": "Legion Loyalty",
    "card_hash": "0b976d25928c9aca7a81b0cef26eb999",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -66,33 +66,37 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "Creatures you control have myriad."
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "duration": 0,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "effects": [
+          {
+           "$": "Effect",
+           "kind": 998,
+           "rule": "keyword-myriad",
+           "text": "myriad"
+          }
+         ],
+         "text": "myriad",
+         "keyword": "myriad"
+        }
+       ],
+       "text": "gains myriad"
       }
      ],
-     "text": "Creatures you control have myriad.",
-     "unparsed": true
+     "text": "Creatures you control have myriad."
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Creatures you control have myriad.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "Creatures",
-      "you",
-      "control",
-      "have",
-      "myriad",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }
