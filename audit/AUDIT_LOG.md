@@ -790,3 +790,5 @@ Checked and right:
 - the batch spot check: 24 of 30 cards right, 4 flagged partial;
 - all 20 target-then-branch cards, Living Death, the colour limits (except Benthic Explorers), protection-chosen-colour and the extra combats;
 - mana-not-lost.
+
+- 1 Dec (parser): "As long as" readers: paired (soulbond pair body), monstrous, renowned, "enchanted permanent is a <type>". 53 cards newly read (2 in the top 5,000). Declined on purpose: "if this <source> is a <type>, it ..." (the "it" referent problem; Figure of Destiny stays partial, with a test). Soulbond statics are parsed but inert until `keyword-soulbond` is implemented.

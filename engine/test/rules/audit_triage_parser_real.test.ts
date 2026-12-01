@@ -20,6 +20,8 @@ import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
 import { legalActions } from "../../src/rules/legality";
 import { amountOfColor } from "../../src/rules/mana/pool";
 import { moveObject } from "../../src/rules/zones";
+import { hasKeyword } from "../../src/rules/cr200_parts_of_a_card/characteristics";
+import { pair } from "../../src/rules/cr700_additional_rules/soulbond";
 import { RealBoard, REAL_ABILITIES, realCard, realDocument as doc } from "./real_cards";
 
 /** A card's abilities as the engine reads them (face 0), defaults filled in. */
@@ -676,5 +678,37 @@ describe("cards that didn't read (roadmap: cards that don't read yet)", () => {
     const back = [...b.game.battlefield].map((id) => b.game.objects.get(id)!).filter((o) => (o.card as { name?: string } | null)?.name === "Grizzly Bears");
     expect(back.length).toBe(1);
     expect(back[0]!.tapped).toBe(true);
+  });
+  it("Wolfir Silverheart: while paired, both creatures get +4/+4 (CR 702.95b)", () => {
+    const b = new RealBoard();
+    const wolfir = b.play("Wolfir Silverheart", 0);
+    const bears = b.play("Grizzly Bears", 0);
+    const other = b.play("Grizzly Bears", 0);
+    expect(b.chars(bears).power).toBe(2);
+    expect(pair(b.game, wolfir, bears, 0)).toBe(true);
+    invalidateAllCharacteristics(b.game);
+    expect(b.chars(wolfir).power).toBe(8);
+    expect(b.chars(bears).power).toBe(6);
+    expect(b.chars(other).power).toBe(2);
+  });
+
+  it("Fleecemane Lion: hexproof and indestructible only once monstrous", () => {
+    const b = new RealBoard();
+    const lion = b.play("Fleecemane Lion", 0);
+    expect(hasKeyword(characteristicsOf(b.game, lion), "Hexproof")).toBe(false);
+    lion.counters.set("monstrous", 1);
+    invalidateAllCharacteristics(b.game);
+    expect(hasKeyword(characteristicsOf(b.game, lion), "Hexproof")).toBe(true);
+    expect(hasKeyword(characteristicsOf(b.game, lion), "Indestructible")).toBe(true);
+  });
+
+  it("Akki War Paint: +2/+1 on an enchanted creature", () => {
+    const b = new RealBoard();
+    const bears = b.play("Grizzly Bears", 0);
+    const paint = b.play("Akki War Paint", 0);
+    attach(b.game, paint, bears);
+    invalidateAllCharacteristics(b.game);
+    expect(b.chars(bears).power).toBe(4);
+    expect(b.chars(bears).toughness).toBe(3);
   });
 });

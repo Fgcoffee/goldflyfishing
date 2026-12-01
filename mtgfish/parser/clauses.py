@@ -4839,13 +4839,20 @@ def _as_long_as(stream: Stream) -> Effect | None:
     separates it from a one-shot. It is attached to the effect rather than to
     the ability so that a sentence with two clauses keeps them independent.
     """
+    from ..rules.kernel.query import ConditionKind as _Kind
+
     if not stream.accept_phrase("as long as"):
         return None
     condition = _condition(stream)
     if condition is None:
         return None
     stream.skip_punct(",")
-    inner = parse_effects(stream)
+    paired = condition.kind is _Kind.IS_PAIRED
+    stream.pair_context = paired
+    try:
+        inner = parse_effects(stream)
+    finally:
+        stream.pair_context = False
     if inner is None:
         return None
     return Effect(
@@ -5835,6 +5842,8 @@ _SELF_NOUNS_FOR_COUNTERS = (
 
 def _state_condition(stream: Stream):
     """"<something> is tapped / untapped / attacking / blocking"."""
+    from ..rules.kernel.query import Condition, ConditionKind
+
     mark = stream.mark()
     subject = parse_object_filter(stream)
     if subject is None:
@@ -5859,6 +5868,37 @@ def _state_condition(stream: Stream):
     elif stream.accept("enchanted"):
         # "As long as this is enchanted" (CR 303.4): an Aura is attached.
         narrowed = replace(subject, has_attached=ObjectFilter(subtypes_any=("Aura",)))
+    elif stream.accept("monstrous"):
+        # CR 701.37b: monstrosity marks it with a "monstrous" counter, which
+        # both engines read (resolve's MONSTROSITY executor).
+        narrowed = replace(subject, has_counter="monstrous")
+    elif subject.source_only and stream.accept("renowned"):
+        # CR 702.112b.
+        return Condition(kind=ConditionKind.IS_RENOWNED, text="it is renowned")
+    elif subject.source_only and stream.accept_phrase("paired with another creature"):
+        # CR 702.95b: soulbond.
+        return Condition(kind=ConditionKind.IS_PAIRED, text="it is paired")
+    elif not subject.source_only and stream.at("a", "an"):
+        # Not "if this creature is a Spirit, it becomes ..." (Figure of
+        # Destiny): there "it" would read as the remembered object, which an
+        # activated ability has none of. "As long as enchanted permanent is a creature, it gets +2/+1" (Akki
+        # War Paint, the Runes): a card type or subtype the object has.
+        stream.next()
+        kind = parse_object_filter(stream)
+        bare = kind is not None and kind == ObjectFilter(
+            types_all=kind.types_all, types_any=kind.types_any, subtypes_any=kind.subtypes_any,
+            subtypes_all=kind.subtypes_all, zones=kind.zones,
+        )
+        if not bare:
+            stream.reset(mark)
+            return None
+        narrowed = replace(
+            subject,
+            types_all=subject.types_all | kind.types_all,
+            types_any=kind.types_any or subject.types_any,
+            subtypes_any=kind.subtypes_any or subject.subtypes_any,
+            subtypes_all=subject.subtypes_all + kind.subtypes_all,
+        )
     else:
         stream.reset(mark)
         return None

@@ -162,6 +162,10 @@ class Stream:
     #: ``(end position, kind, ObjectFilter | None, words)``, picked up by
     #: ``parse_effects`` as a ``mana-colour-limit`` dummy beside the mana.
     mana_limit: object = None
+    #: Set while reading the body of "as long as this creature is paired with
+    #: another creature, ..." (soulbond, CR 702.95b): there "both creatures"
+    #: and "each of those creatures" are the pair (``nouns``).
+    pair_context: bool = False
 
     @classmethod
     def of(cls, text: str) -> Stream:

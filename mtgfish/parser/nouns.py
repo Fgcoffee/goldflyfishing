@@ -416,6 +416,11 @@ def _self_or_attached(stream: Stream) -> ObjectFilter | None:
         return ObjectFilter(remembered=True, zones=frozenset({Zone.STACK}))
     if stream.accept_phrase("that token") or stream.accept_phrase("those tokens"):
         return ObjectFilter(remembered=True)
+    if getattr(stream, "pair_context", False) and (
+        stream.accept_phrase("both creatures") or stream.accept_phrase("each of those creatures")
+    ):
+        # Soulbond (CR 702.95b): this creature and the one it's paired with.
+        return ObjectFilter(in_pair_with_source=True)
 
     if stream.accept("enchanted", "equipped", "fortified"):
         # "Equipped creature" is the permanent this Equipment is attached

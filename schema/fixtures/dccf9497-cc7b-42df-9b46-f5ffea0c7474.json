@@ -1,0 +1,121 @@
+{
+ "ir_version": 2,
+ "oracle_id": "dccf9497-cc7b-42df-9b46-f5ffea0c7474",
+ "name": "Wolfir Silverheart",
+ "card_hash": "ebd09db95bf087b7e35f4a7cc12fe236",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "dccf9497-cc7b-42df-9b46-f5ffea0c7474",
+  "name": "Wolfir Silverheart",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Wolfir Silverheart",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Wolf",
+      "Warrior"
+     ]
+    },
+    "oracle_text": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\nAs long as this creature is paired with another creature, each of those creatures gets +4/+4.",
+    "power": "4",
+    "toughness": "4",
+    "colors": 16,
+    "keywords": [
+     "Soulbond"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 13834,
+  "scryfall_uri": "https://scryfall.com/card/avr/206/wolfir-silverheart?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "dccf9497-cc7b-42df-9b46-f5ffea0c7474",
+   "name": "Wolfir Silverheart",
+   "face": 0,
+   "face_name": "Wolfir Silverheart",
+   "card_hash": "ebd09db95bf087b7e35f4a7cc12fe236",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "keyword-soulbond",
+       "text": "Soulbond"
+      }
+     ],
+     "text": "Soulbond",
+     "keyword": "Soulbond"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "in_pair_with_source": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 4
+       },
+       "amount2": {
+        "$": "Value",
+        "constant": 4
+       },
+       "duration": 0,
+       "text": "gets +4/+4"
+      }
+     ],
+     "text": "As long as this creature is paired with another creature, each of those creatures gets +4/+4.",
+     "static_condition": {
+      "$": "Condition",
+      "kind": 87,
+      "text": "it is paired"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

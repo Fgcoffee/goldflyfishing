@@ -1,0 +1,167 @@
+{
+ "ir_version": 2,
+ "oracle_id": "e3c8cdf7-a26a-45eb-9498-99b618cfba99",
+ "name": "Fleecemane Lion",
+ "card_hash": "ec251ad7aac6ff813bc611a9625713a0",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "e3c8cdf7-a26a-45eb-9498-99b618cfba99",
+  "name": "Fleecemane Lion",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Fleecemane Lion",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Cat"
+     ]
+    },
+    "oracle_text": "{3}{G}{W}: Monstrosity 1. (If this creature isn't monstrous, put a +1/+1 counter on it and it becomes monstrous.)\nAs long as this creature is monstrous, it has hexproof and indestructible.",
+    "power": "3",
+    "toughness": "3",
+    "colors": 17,
+    "keywords": [
+     "Monstrosity"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 17,
+  "commander_legal": true,
+  "edhrec_rank": 9023,
+  "scryfall_uri": "https://scryfall.com/card/afc/185/fleecemane-lion?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "e3c8cdf7-a26a-45eb-9498-99b618cfba99",
+   "name": "Fleecemane Lion",
+   "face": 0,
+   "face_name": "Fleecemane Lion",
+   "card_hash": "ec251ad7aac6ff813bc611a9625713a0",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 86,
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "Monstrosity"
+      }
+     ],
+     "text": "{3}{G}{W}: Monstrosity 1.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 3,
+           "text": "{3}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 16,
+           "text": "{G}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 1,
+           "text": "{W}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "duration": 0,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "hexproof",
+         "keyword": "hexproof"
+        },
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "indestructible",
+         "keyword": "indestructible"
+        }
+       ],
+       "text": "gains hexproof, indestructible"
+      }
+     ],
+     "text": "As long as this creature is monstrous, it has hexproof and indestructible.",
+     "static_condition": {
+      "$": "Condition",
+      "kind": 5,
+      "filter": {
+       "$": "ObjectFilter",
+       "source_only": true,
+       "has_counter": "monstrous"
+      },
+      "constraint": {
+       "$": "NumericConstraint",
+       "comparison": 5,
+       "value": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "text": "a state condition"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

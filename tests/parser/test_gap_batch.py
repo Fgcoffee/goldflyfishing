@@ -668,3 +668,41 @@ def test_under_its_owners_control_is_kept(card_db, name):
     face = parse_card(card_db.lookup(name)).faces[0]
     returns = [n for a in face.abilities for e in a.effects for n in e.walk() if n.kind is EffectKind.PUT_ONTO_BATTLEFIELD]
     assert returns and all(n.under_owners_control for n in returns)
+
+
+@pytest.mark.parametrize("name", ["Wolfir Silverheart", "Silverblade Paladin"])
+def test_soulbond_pair_body_is_the_pair(card_db, name):
+    """"As long as this creature is paired with another creature, both
+    creatures / each of those creatures ..." (CR 702.95b): IS_PAIRED, and the
+    body applies to the pair, not to remembered objects."""
+    from mtgfish.parser.compile import parse_card
+    from mtgfish.rules.kernel.query import ConditionKind
+
+    face = parse_card(card_db.lookup(name)).faces[0]
+    ability = face.abilities[1]
+    assert ability.static_condition.kind is ConditionKind.IS_PAIRED
+    assert all(e.targets.in_pair_with_source for e in ability.effects)
+
+
+def test_each_of_those_creatures_outside_a_pair_is_not_the_pair():
+    found = parse_object_filter(Stream.of("each of those creatures"))
+    assert not (found and found.in_pair_with_source)
+
+
+def test_as_long_as_monstrous_and_enchanted_permanent_is_a_creature(card_db):
+    from mtgfish.parser.compile import parse_card
+
+    lion = parse_card(card_db.lookup("Fleecemane Lion")).faces[0].abilities[-1]
+    assert lion.static_condition.filter.has_counter == "monstrous"
+    paint = parse_card(card_db.lookup("Akki War Paint")).faces[0].abilities[1]
+    assert CardType.CREATURE in paint.static_condition.filter.types_all
+
+
+def test_if_this_is_a_type_then_it_stays_unread(card_db):
+    """"If this creature is a Spirit, it becomes ..." would bind "it" to the
+    remembered object; declined until the source is the referent."""
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup("Figure of Destiny")).faces[0]
+    assert _unread(face.abilities[1])
