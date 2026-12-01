@@ -547,6 +547,13 @@ things, which I haven't started (for the auditor to decide):
   of Rhonas in the top 1,000), embalm 12, aftermath 15 (Dusk // Dawn). No
   card in the bench or the user's decks uses them, so those runs can't
   change; a correctness spot check of 30 is for the correctness agent.
+- **Built 1 Dec: `keyword-living-weapon` and `keyword-dethrone`.** Living
+  weapon (CR 702.92a): an enters trigger makes a 0/0 black Phyrexian Germ
+  and attaches the Equipment to it (Nettlecyst, Kaldra Compleat, Bitterthorn).
+  Dethrone (702.105a): attacking the player with the most life (or tied), a
+  +1/+1 counter (Marchesa, Treasonous Ogre). Test:
+  `living_weapon_dethrone_real.test.ts`. Unlock review: newly working 17 and
+  6 cards; none in the bench or the user's decks.
 - **`keyword-spree`: the parser's.** Its modes don't read ("+ {1} - ..."
   unparsed). The engine already does spree from IR: a CHOOSE_MODE whose
   `mode_costs` gives each mode's added cost (at least one mode, CR

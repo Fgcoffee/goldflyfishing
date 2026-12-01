@@ -1,0 +1,126 @@
+{
+ "ir_version": 2,
+ "oracle_id": "826d4279-1576-4898-a1c2-26fd547fb0d0",
+ "name": "Treasonous Ogre",
+ "card_hash": "4223b7931eaf65f7fa7c30bc4251c9c5",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "826d4279-1576-4898-a1c2-26fd547fb0d0",
+  "name": "Treasonous Ogre",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Treasonous Ogre",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Ogre",
+      "Shaman"
+     ]
+    },
+    "oracle_text": "Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)\nPay 3 life: Add {R}.",
+    "power": "2",
+    "toughness": "3",
+    "colors": 8,
+    "keywords": [
+     "Dethrone"
+    ],
+    "produced_mana": [
+     "R"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 2257,
+  "scryfall_uri": "https://scryfall.com/card/cns/36/treasonous-ogre?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "826d4279-1576-4898-a1c2-26fd547fb0d0",
+   "name": "Treasonous Ogre",
+   "face": 0,
+   "face_name": "Treasonous Ogre",
+   "card_hash": "4223b7931eaf65f7fa7c30bc4251c9c5",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "keyword-dethrone",
+       "text": "Dethrone"
+      }
+     ],
+     "text": "Dethrone",
+     "keyword": "Dethrone"
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "mana_produced": [
+        "{R}"
+       ],
+       "colors": 8,
+       "text": "add {R}"
+      }
+     ],
+     "text": "Pay 3 life: Add {R}.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 30,
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "text": "pay life"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

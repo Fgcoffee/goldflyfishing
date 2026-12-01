@@ -1,0 +1,154 @@
+{
+ "ir_version": 2,
+ "oracle_id": "04c7f4fe-2098-4311-866d-6733c08d5178",
+ "name": "Nettlecyst",
+ "card_hash": "a7530dcb5ab082cd2576de8513634c0b",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "04c7f4fe-2098-4311-866d-6733c08d5178",
+  "name": "Nettlecyst",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Nettlecyst",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1,
+     "subtypes": [
+      "Equipment"
+     ]
+    },
+    "oracle_text": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\nEquipped creature gets +1/+1 for each artifact and/or enchantment you control.\nEquip {2}",
+    "keywords": [
+     "Equip",
+     "Living weapon"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 1024,
+  "scryfall_uri": "https://scryfall.com/card/mkc/233/nettlecyst?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "04c7f4fe-2098-4311-866d-6733c08d5178",
+   "name": "Nettlecyst",
+   "face": 0,
+   "face_name": "Nettlecyst",
+   "card_hash": "a7530dcb5ab082cd2576de8513634c0b",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "keyword-living-weapon",
+       "text": "Living weapon"
+      }
+     ],
+     "text": "Living weapon",
+     "keyword": "Living weapon"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 2,
+        "filter": {
+         "$": "ObjectFilter",
+         "types_any": 9,
+         "controller": 1
+        }
+       },
+       "amount2": {
+        "$": "Value",
+        "kind": 2,
+        "filter": {
+         "$": "ObjectFilter",
+         "types_any": 9,
+         "controller": 1
+        }
+       },
+       "duration": 0,
+       "text": "gets +1/+1"
+      }
+     ],
+     "text": "Equipped creature gets +1/+1 for each artifact and/or enchantment you control."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 75,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "is_targeted": true,
+       "text": "attach to target creature you control"
+      }
+     ],
+     "text": "Equip {2}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 2,
+           "text": "{2}"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "timing": 0,
+     "keyword": "Equip"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

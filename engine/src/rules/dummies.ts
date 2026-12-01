@@ -11,7 +11,8 @@ import type { Ability, Effect, ObjectFilter } from "../ir";
 import { CardType, Color, Duration, Zone } from "../kernel/enums";
 import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, type Game, type SpellRider } from "../kernel/game";
 import { addCounters, isLive, ObjectKind } from "../kernel/gameobject";
-import { exile, linkedObjects } from "./cr100_game_concepts/actions";
+import { attach, exile, linkedObjects } from "./cr100_game_concepts/actions";
+import { attackers } from "./cr500_turn_structure/combat";
 import { copyTokenCard, createTokens } from "./cr100_game_concepts/tokens";
 import { couldProduce } from "./cr600_spells_and_abilities/mana_host";
 import { moveObject } from "./zones";
@@ -34,7 +35,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -97,7 +98,7 @@ export function activeAbilities(abilities: readonly Ability[]): readonly Ability
   return kept.some(isGraveyardKeyword) ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : a)) : kept;
 }
 
-const GRAVEYARD_KEYWORDS = new Set(["keyword-eternalize", "keyword-embalm"]);
+const GRAVEYARD_KEYWORDS = new Set(["keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone"]);
 const isGraveyardKeyword = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && GRAVEYARD_KEYWORDS.has(String(e.rule)));
 const EXPANDED = new WeakMap<Ability, Ability>();
 
@@ -337,6 +338,8 @@ export function resolveDummy(
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   if (effect.rule === "keyword-hideaway") return hideaway(game, source, controller, effect);
   if (effect.rule === "keyword-evolve") return evolve(game, source, effect);
+  if (effect.rule === "keyword-living-weapon") return livingWeapon(game, source, controller);
+  if (effect.rule === "keyword-dethrone") return dethrone(game, source);
   if (effect.rule === "keyword-eternalize" || effect.rule === "keyword-embalm") return zombieCopy(game, source, controller, effect.rule === "keyword-eternalize");
   if (effect.rule === "keyword-fabricate") return fabricate(game, source, controller, effect);
   // Done elsewhere, not at resolution: nothing to log (F73).
@@ -731,7 +734,7 @@ export function putStormTriggers(game: Game, spell: GameObject): void {
 
 // -- keyword-hideaway ---------------------------------------------------------------------
 
-const ENTERS_TRIGGER_RULES = new Set(["keyword-hideaway", "keyword-fabricate"]);
+const ENTERS_TRIGGER_RULES = new Set(["keyword-hideaway", "keyword-fabricate", "keyword-living-weapon"]);
 
 function entersTrigger(effect: Effect, keyword: string): Ability {
   return {
@@ -767,6 +770,7 @@ const pt = (game: Game, obj: GameObject): [number, number] => {
 export function putHideawayTriggers(game: Game, e: { kind: number; objectId: ObjectId }): void {
   if (e.kind === EventKind.ATTACKS) {
     putAnnihilatorTriggers(game, e.objectId);
+    putDethroneTriggers(game, e.objectId);
     return;
   }
   if (e.kind !== EventKind.ENTERS_BATTLEFIELD) return;
@@ -774,7 +778,7 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
   if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
   const enters = event(EventKind.ENTERS_BATTLEFIELD, { objectId: obj.id, player: obj.controller });
   for (const effect of dummiesOf(game, obj, ENTERS_TRIGGER_RULES)) {
-    const keyword = effect.rule === "keyword-hideaway" ? "Hideaway" : "Fabricate";
+    const keyword = effect.rule === "keyword-hideaway" ? "Hideaway" : effect.rule === "keyword-living-weapon" ? "Living weapon" : "Fabricate";
     game.pendingTriggers.push(pendingTrigger(obj.id, entersTrigger(effect, keyword), enters, obj.controller));
   }
   if (!hasType(characteristicsOf(game, obj), CardType.CREATURE)) return;
@@ -857,7 +861,7 @@ const PERMANENT_TYPES = CardType.ARTIFACT | CardType.CREATURE | CardType.ENCHANT
 function putAnnihilatorTriggers(game: Game, attacker: ObjectId): void {
   const obj = game.objects.get(attacker);
   if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
-  for (const effect of dummiesOf(game, obj, new Set(["keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm"]))) {
+  for (const effect of dummiesOf(game, obj, new Set(["keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone"]))) {
     const n = effect.amount == null ? 1 : Math.max(0, matchHooks().evaluate(game, effect.amount, { source: obj.id, controller: obj.controller }));
     if (n <= 0) continue;
     const ability = {
@@ -911,5 +915,64 @@ function zombieCopy(game: Game, source: ObjectId, controller: PlayerId, eternali
   };
   createTokens(game, { $: "TokenSpec" }, controller, 1, { source, card: changed });
   logRecord(game, `${face.name}: ${eternalize ? "eternalized" : "embalmed"}`, { kind: "effect", player: controller });
+  return true;
+}
+
+// -- keyword-living-weapon, keyword-dethrone -----------------------------------------------
+
+/** CR 702.92a: create a 0/0 black Phyrexian Germ creature token, then attach this Equipment to it. */
+function livingWeapon(game: Game, source: ObjectId, controller: PlayerId): boolean {
+  const equipment = game.objects.get(source);
+  const [germ] = createTokens(
+    game,
+    {
+      $: "TokenSpec",
+      name: "Phyrexian Germ",
+      types: CardType.CREATURE as never,
+      subtypes: ["Phyrexian", "Germ"],
+      colors: Color.BLACK as never,
+      power: { $: "Value", constant: 0 },
+      toughness: { $: "Value", constant: 0 },
+    },
+    controller,
+    1,
+    { source },
+  );
+  if (germ !== undefined && equipment !== undefined && equipment.zone === Zone.BATTLEFIELD) attach(game, equipment, germ);
+  return true;
+}
+
+/**
+ * CR 702.105a: "Whenever this creature attacks the player with the most
+ * life or tied for most life, put a +1/+1 counter on it." Checked as it
+ * attacks; the dummy resolves as the counter.
+ */
+function putDethroneTriggers(game: Game, attacker: ObjectId): void {
+  const obj = game.objects.get(attacker);
+  if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
+  const effects = dummiesOf(game, obj, new Set(["keyword-dethrone"]));
+  if (effects.length === 0) return;
+  const defender = attackers(game).get(obj.id);
+  const living = game.players.filter((p) => !p.hasLost);
+  const most = Math.max(...living.map((p) => p.life));
+  if (defender === undefined || !living.some((p) => p.id === defender && p.life === most)) return;
+  for (const effect of effects) {
+    const ability = {
+      $: "Ability",
+      kind: ir("AbilityKind.TRIGGERED"),
+      trigger: { $: "TriggerCondition", event_kinds: { $set: [EventKind.ATTACKS] }, text: "whenever this creature attacks the player with the most life" },
+      effects: [effect],
+      keyword: "Dethrone",
+      text: "Dethrone",
+    } as unknown as Ability;
+    game.pendingTriggers.push(pendingTrigger(obj.id, ability, event(EventKind.ATTACKS, { objectId: obj.id, player: obj.controller }), obj.controller));
+  }
+}
+
+function dethrone(game: Game, source: ObjectId): boolean {
+  const obj = game.objects.get(source);
+  if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return true;
+  addCounters(obj, "+1/+1", 1);
+  invalidateObjects(game, [obj.id]);
   return true;
 }
