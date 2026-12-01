@@ -97,6 +97,17 @@ Area: keywords, costs, trigger conditions and activation restrictions
   - Census: +51 cards (+103 abilities), 0 lost; 12 changed (dummies gaining
     their quality words). Tests: `tests/parser/test_keyword_lines.py`.
 
+- **Batch 6: trigger conditions (L3).** "Whenever a player / an opponent /
+  you play(s) a land" and "When you play another land" (LAND_PLAYED, the land
+  as subject: Burgeoning, City of Traitors, Horn of Greed); "commit(s) a
+  crime" (CRIME_COMMITTED: Magda, Patrolling Peacemaker); "Whenever you
+  attack with two or more creatures" (ATTACKERS_DECLARED + an intervening-if
+  counting your attacking creatures, which differs from the printed trigger
+  only if attackers leave combat before it resolves: Firemane Commando,
+  Twenty-Toed Toad); "deals combat damage to an opponent / to you"
+  (Coastal Piracy, Questing Beast). Census: +46 cards, 0 lost, 0 changed.
+  Tests: `tests/parser/test_trigger_batch6.py`.
+
 ## Numbers (census, format pool)
 
 | | 29 Nov baseline | after batch 1 | after batch 2 |
@@ -111,6 +122,12 @@ After batch 4: abilities 45,745 / 63,545 (71.99%); cards 18,136; top 1,000:
 843; top 5,000: 2,950.
 After batch 5: abilities 45,862 / 63,545 (72.17%); cards 18,196 of 33,032
 (55.09%); top 100: 97; top 1,000: 845; top 5,000: 2,956.
+After batch 6: abilities 45,924 (72.27%); cards 18,242 (55.23%); top 1,000:
+846; top 5,000: 2,968.
+
+Next (from 1 Dec, the auditor's top priority, ROADMAP "Parsed vs working"):
+outlines kept when the body fails, the safety rules, drawback/bonus flags,
+and the parsed and working numbers.
 
 (Batch 2 splits station boxes into their own abilities, so the total grew.)
 

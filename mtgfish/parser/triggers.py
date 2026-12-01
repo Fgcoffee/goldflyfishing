@@ -78,6 +78,27 @@ _PHASES: dict[str, frozenset[int]] = {
 _ANY_DAMAGE = frozenset({EventKind.DAMAGE_DEALT, EventKind.COMBAT_DAMAGE_DEALT})
 
 
+def _combat_damage_to_players(stream: Stream, source) -> TriggerCondition | None:
+    """"deals combat damage to an opponent / to you / to one of your
+    opponents": the recipient is a kind of player, read as "to a player" is
+    (``to_player``) with the players it names, as ``_deals_damage`` does for
+    any damage. Anything else after "to" is left for the other readers."""
+    mark = stream.mark()
+    if not (stream.accept_phrase("deals combat damage to") or stream.accept_phrase("deal combat damage to")):
+        return None
+    players, _ = parse_player_filter(stream)
+    if players is None or stream.peek().kind is not TokenKind.PUNCT:
+        stream.reset(mark)
+        return None
+    return TriggerCondition(
+        event_kinds=frozenset({EventKind.COMBAT_DAMAGE_DEALT}),
+        source=source,
+        players=players,
+        to_player=True,
+        text="whenever something deals combat damage to a player",
+    )
+
+
 def _deals_damage(stream: Stream, source, text: str) -> TriggerCondition:
     """"[source] deals damage", optionally "to a player", "to an opponent",
     "to a creature". The recipient narrows the trigger; it was read and
@@ -597,6 +618,9 @@ def _self_event(stream: Stream) -> TriggerCondition | None:
             to_player=True,
             text="when this deals combat damage to a player",
         )
+    combat = _combat_damage_to_players(stream, SELF)
+    if combat is not None:
+        return combat
     if stream.accept_phrase("deals damage"):
         # "deals damage to a player", "deals damage to an opponent", or with
         # nothing after it at all. The recipient narrows the trigger, so it is
@@ -780,6 +804,9 @@ def _subject_event(stream: Stream, subject: ObjectFilter) -> TriggerCondition | 
             to_player=True,
             text="whenever something deals combat damage to a player",
         )
+    combat = _combat_damage_to_players(stream, subject)
+    if combat is not None:
+        return combat
     if stream.accept_phrase("deals damage"):
         return _deals_damage(stream, subject, "whenever something deals damage")
 
@@ -1429,6 +1456,33 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         stream.reset(look)
 
     look = stream.mark()
+    if stream.accept("play", "plays"):
+        # "Whenever an opponent plays a land" (Burgeoning), "When you play
+        # another land" (City of Traitors): CR 305.1's special action, its
+        # own event, with the land as its object.
+        land, batched = _event_subject(stream)
+        if land is None or land is _UNREADABLE or batched or not (land.types_all & CardType.LAND or land.types_any & CardType.LAND):
+            stream.reset(look)
+        else:
+            return TriggerCondition(
+                event_kinds=frozenset({EventKind.LAND_PLAYED}),
+                subject=land,
+                players=players,
+                text="whenever a player plays a land",
+            )
+    if stream.accept_phrase("commit a crime") or stream.accept_phrase("commits a crime"):
+        # CR 700.13: targeting an opponent, their stuff, or their graveyard's
+        # cards; the engine sends CRIME_COMMITTED for the criminal.
+        return TriggerCondition(
+            event_kinds=frozenset({EventKind.CRIME_COMMITTED}),
+            players=players,
+            text="whenever a player commits a crime",
+        )
+    if players.scope is PlayerScope.YOU and stream.accept_phrase("attack with"):
+        threshold = _attack_threshold(stream)
+        if threshold is not None:
+            return threshold
+        stream.reset(look)
     if stream.accept("attack", "attacks"):
         # "Whenever you attack" (CR 506.2, as templated) means the declaration
         # happened, not that any particular creature did - so the trigger
@@ -1537,6 +1591,35 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             text="whenever a player casts a spell",
         )
     return None
+
+
+def _attack_threshold(stream: Stream) -> TriggerCondition | None:
+    """"Whenever you attack with two or more creatures" (Firemane Commando,
+    Twenty-Toed Toad): the declaration (CR 508.1), once, when at least that
+    many of your creatures attack. The declaration event carries no filter
+    on what attacked, so the count is an intervening-if on your attacking
+    creatures, checked as the declaration happens (and again on
+    resolution, which differs only if attackers leave combat first)."""
+    number = stream.accept_number()
+    if number is None or number < 2 or not stream.accept_phrase("or more"):
+        return None
+    spec = parse_object_filter(stream)
+    if spec is None or spec.source_only or stream.peek().kind is not TokenKind.PUNCT:
+        return None
+    from dataclasses import replace
+
+    attacking = replace(spec, count=None, up_to=False, attacking=True, controller=ControllerRelation.YOU)
+    return TriggerCondition(
+        event_kinds=frozenset({EventKind.ATTACKERS_DECLARED}),
+        players=YOU,
+        intervening_if=Condition(
+            kind=ConditionKind.OBJECT_COUNT,
+            filter=attacking,
+            constraint=NumericConstraint.at_least(number),
+            text=f"{number} or more of them attack",
+        ),
+        text=f"whenever you attack with {number} or more",
+    )
 
 
 def _intervening_if(stream: Stream) -> Condition | None:
