@@ -82,12 +82,15 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "If an opponent would search a library, that player searches the top four cards of that library instead."
+       "kind": 998,
+       "keywords": [
+        "replacement"
+       ],
+       "rule": "unread-plain-if-an-opponent",
+       "text": "If an opponent would search a library , that player searches the top four cards of that library instead ."
       }
      ],
-     "text": "If an opponent would search a library, that player searches the top four cards of that library instead.",
-     "unparsed": true
+     "text": "If an opponent would search a library, that player searches the top four cards of that library instead."
     }
    ],
    "failures": [

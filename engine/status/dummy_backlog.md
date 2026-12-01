@@ -9,20 +9,19 @@ the rules session builds from the top. Status: `recognised` (inactive), `impleme
 plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
-Parsed:     cards 31360 of 33032 (94.94%); abilities 61729 of 63591 (97.07%)
-Working:    cards 18037 of 33032 (54.60%); abilities 45532 of 63591 (71.60%)
+Parsed:     cards 31358 of 33032 (94.93%); abilities 61727 of 63591 (97.07%)
+Working:    cards 18130 of 33032 (54.89%); abilities 45634 of 63591 (71.76%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 985, working 844
-Top  5000: parsed 4744, working 2940
+Top  1000: parsed 984, working 845
+Top  5000: parsed 4743, working 2949
 ```
 
 ## Named kinds
 
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
-| `approximate-trigger` | recognised | - | 4 / 87 / 867 | 5 | 115 | 1051 | Orcish Bowmasters, The Ozolith, Helm of the Host | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
+| `approximate-trigger` | recognised | - | 4 / 87 / 863 | 5 | 115 | 1046 | Orcish Bowmasters, The Ozolith, Helm of the Host | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
 | `keyword-splice` | recognised | - | 1 / 1 / 22 | 1 | 1 | 30 | Desperate Ritual, Goryo's Vengeance, Fell Beast's Shriek | keyword: as you cast a spell of the quality (`targets`, e.g. Arcane), you may reveal this card from your hand and pay `pay_cost` to add its text to that spell (CR 702.47a) |
-| `keyword-harmonize` | implemented | - | 1 / 1 / 10 | 1 | 1 | 12 | Nature's Rhythm, Winternight Stories, Wild Ride | keyword: cast this card from your graveyard for `pay_cost`, tapping a creature to reduce it by that creature's power; exile it afterwards (CR 702.180a) |
 | `keyword-myriad` | recognised | - | 0 / 7 / 18 | 0 | 9 | 23 | Battle Angels of Tyr, Goldlust Triad, Scion of Calamity | keyword: whenever this attacks, for each other opponent, create a token copy tapped and attacking that player (or their planeswalker); exile the tokens at end of combat (CR 702.116a) |
 | `keyword-encore` | recognised | - | 0 / 4 / 18 | 0 | 4 | 26 | Impulsive Pilferer, Angel of Indemnity, Phyrexian Triniform | keyword: exile this card from your graveyard and pay `pay_cost`: for each opponent, create a token copy that attacks that opponent this turn if able, gains haste, and is sacrificed at the next end step (sorcery speed) (CR 702.141a) |
 | `keyword-impending` | recognised | - | 0 / 4 / 4 | 0 | 5 | 6 | Overlord of the Hauntwoods, Overlord of the Balemurk, Overlord of the Floodpits | keyword: an alternative cost `pay_cost`: enters with `amount` time counters, isn't a creature while it has one, and removes one at the beginning of your end step (CR 702.176a) |
@@ -59,6 +58,7 @@ Top  5000: parsed 4744, working 2940
 | `mana-not-lost` | implemented | - | 0 / 0 / 0 | 1 | 3 | 13 | Birgi, God of Storytelling // Harnfel, Horn of Bounty, Savage Ventmaw, Klauth, Unrivaled Ancient | mana that isn't lost as steps and phases end (Birgi) (CR 500.4) |
 | `keyword-aftermath` | implemented | - | 0 / 0 / 0 | 1 | 2 | 27 | Dusk // Dawn, Commit // Memory, Insult // Injury | keyword: this half can be cast only from your graveyard, and is exiled if it would leave the stack (CR 702.127a) |
 | `keyword-eternalize` | implemented | - | 0 / 0 / 0 | 1 | 2 | 12 | Fanatic of Rhonas, Timeless Witness, Adorned Pouncer | keyword: exile this card from your graveyard and pay `pay_cost`: create a token copy of it, a 4/4 black Zombie with no mana cost (sorcery speed) (CR 702.129a) |
+| `keyword-harmonize` | implemented | - | 0 / 0 / 0 | 1 | 1 | 12 | Nature's Rhythm, Winternight Stories, Wild Ride | keyword: cast this card from your graveyard for `pay_cost`, tapping a creature to reduce it by that creature's power; exile it afterwards (CR 702.180a) |
 | `keyword-annihilator` | implemented | - | 0 / 0 / 0 | 0 | 10 | 14 | Kozilek, Butcher of Truth, Artisan of Kozilek, Ulamog, the Infinite Gyre | keyword: whenever this attacks, the defending player sacrifices `amount` permanents (CR 702.86a) |
 | `keyword-job-select` | recognised | - | 0 / 0 / 0 | 0 | 3 | 19 | Black Mage's Rod, Dancer's Chakrams, Machinist's Arsenal | keyword: when this Equipment enters, create a 1/1 colorless Hero creature token and attach this to it (CR 702.182a) |
 | `keyword-living-weapon` | implemented | - | 0 / 0 / 0 | 0 | 3 | 19 | Nettlecyst, Kaldra Compleat, Bitterthorn, Nissa's Animus | keyword: when this Equipment enters, create a 0/0 black Phyrexian Germ creature token and attach this to it (CR 702.92a) |
@@ -71,7 +71,7 @@ Top  5000: parsed 4744, working 2940
 | `approximate-target` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | a target filter read only partly (CR 115) |
 | `keyword-intensity` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | keyword: a digital mechanic: this has a starting intensity of `amount`, which the card's 'intensify' text raises |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 4647)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 4653)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.
@@ -82,12 +82,10 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-plain-creatures-you-control` | 3 / 12 / 43 | 3 | 20 | 68 | Maskwood Nexus, Birgi, God of Storytelling // Harnfel, Horn of Bounty, Champion of Lambholt |
 | `unread-plain-as-long-as` | 2 / 24 / 188 | 2 | 31 | 238 | Anger, Wonder, The Reality Chip |
 | `unread-plain-if-this-spell` | 2 / 5 / 19 | 2 | 6 | 22 | Sevinne's Reclamation, Approach of the Second Sun, Ultimate Magic: Holy |
-| `unread-plain-you-may-have` | 2 / 4 / 19 | 2 | 5 | 22 | Cursed Mirror, Vesuva, Invasion of Ikoria // Zilortha, Apex of Ikoria |
 | `unread-triggered-that-shares-a` | 2 / 4 / 7 | 2 | 4 | 7 | Braids, Arisen Nightmare, Shared Animosity, Descendants' Path |
 | `unread-triggered-from-the-top` | 1 / 15 / 48 | 1 | 16 | 53 | Etali, Primal Conqueror // Etali, Primal Sickness, Plargg and Nassari, The Regalia |
 | `unread-activated-you-get-an` | 1 / 12 / 40 | 1 | 26 | 80 | Elspeth, Sun's Champion, Tezzeret, Cruel Captain, Chandra, Torch of Defiance |
-| `unread-triggered-you-may-have` | 1 / 11 / 119 | 1 | 13 | 128 | Bloodchief Ascension, Suture Priest, Duelist's Heritage |
-| `unread-plain-until-end-of` | 1 / 11 / 69 | 1 | 12 | 79 | High Tide, Not Dead After All, Legion Leadership // Legion Stronghold |
+| `unread-plain-until-end-of` | 1 / 11 / 68 | 1 | 12 | 78 | High Tide, Not Dead After All, Legion Leadership // Legion Stronghold |
 | `unread-triggered-create-a-number` | 1 / 7 / 24 | 1 | 9 | 31 | Krenko, Tin Street Kingpin, Goldvein Hydra, Threefold Thunderhulk |
 | `unread-activated-activate-abilities-of` | 1 / 7 / 13 | 1 | 7 | 17 | Castle Garenbrig, Eldrazi Temple, Gwenna, Eyes of Gaea |
 | `unread-plain-if-the-gift` | 1 / 7 / 12 | 1 | 7 | 12 | Dawn's Truce, Parting Gust, Starfall Invocation |
@@ -119,6 +117,7 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-triggered-if-it-isnt` | 1 / 2 / 3 | 1 | 2 | 5 | Tataru Taru, Verity Circle, Gruff Triplets |
 | `unread-activated-the-top-card` | 1 / 2 / 3 | 1 | 2 | 4 | Urza, Lord High Artificer, Eladamri, Korvecdal, Fire Lord Ozai |
 | `unread-activated-choose-target-artifact` | 1 / 2 / 3 | 1 | 2 | 3 | Emry, Lurker of the Loch, Goblin Welder, Daretti, Ingenious Iconoclast |
+| `unread-plain-as-a-copy` | 1 / 2 / 3 | 1 | 2 | 3 | Vesuva, Echoing Deeps, Callidus Assassin |
 | `unread-triggered-if-its-power` | 1 / 2 / 3 | 1 | 2 | 3 | Selvala, Heart of the Wilds, Amalia Benavides Aguirre, Jason Bright, Glowing Prophet |
 | `unread-activated-remove-target-attacking` | 1 / 2 / 2 | 1 | 2 | 2 | Reconnaissance, Labyrinth of Skophos |
 | `unread-plain-its-controller-manifests` | 1 / 2 / 2 | 1 | 2 | 2 | Reality Shift, Unwanted Remake |
@@ -126,6 +125,7 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-plain-by-creatures-with` | 1 / 1 / 44 | 1 | 4 | 62 | Delney, Streetwise Lookout, Questing Beast, Locke, Treasure Hunter |
 | `unread-triggered-if-this-permanent` | 1 / 1 / 19 | 1 | 1 | 19 | Springheart Nantuko, Hidden Gibbons, Hidden Spider |
 | `unread-triggered-if-you-control` | 1 / 1 / 17 | 1 | 2 | 19 | Padeem, Consul of Innovation, Thickest in the Thicket, Auntie Ool, Cursewretch |
+| `unread-plain-you-may-have` | 1 / 1 / 14 | 1 | 2 | 16 | Cursed Mirror, Invasion of Ikoria // Zilortha, Apex of Ikoria, Change of Plans |
 | `unread-plain-choose-a-card` | 1 / 1 / 14 | 1 | 1 | 21 | Demonic Consultation, Pithing Needle, Disruptor Flute |
 | `unread-triggered-with-the-same` | 1 / 1 / 14 | 1 | 1 | 18 | Mechanized Production, Boxing Ring, Inventive Iteration // Living Breakthrough |
 | `unread-triggered-at-the-beginning` | 1 / 1 / 12 | 1 | 2 | 17 | Moraug, Fury of Akoum, Astarion, the Decadent, Captive Audience |

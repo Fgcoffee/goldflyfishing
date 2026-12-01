@@ -131,16 +131,53 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 1,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "{3}{R}{R}, {T}: If you both own and control this land and a creature named Hanweir Garrison, exile them, then meld them into Hanweir, the Writhing Township."
+       "kind": 998,
+       "rule": "unread-activated-if-you-both",
+       "text": "If you both own and control this land and a creature named Hanweir Garrison , exile them , then meld them into Hanweir , the Writhing Township ."
       }
      ],
      "text": "{3}{R}{R}, {T}: If you both own and control this land and a creature named Hanweir Garrison, exile them, then meld them into Hanweir, the Writhing Township.",
-     "unparsed": true
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 3,
+           "text": "{3}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 8,
+           "text": "{R}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 8,
+           "text": "{R}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     }
     }
    ],
    "failures": [

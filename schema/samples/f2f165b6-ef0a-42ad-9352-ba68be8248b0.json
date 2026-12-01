@@ -133,29 +133,63 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 1,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "-3: Put target nonland permanent into its owner's library third from the top."
+       "kind": 998,
+       "rule": "unread-activated-third-from-the",
+       "text": "third from the top ."
       }
      ],
      "text": "-3: Put target nonland permanent into its owner's library third from the top.",
-     "unparsed": true
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -3
+        },
+        "text": "-3"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 1,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "-8: You get an emblem with \"Whenever you draw a card, exile target permanent an opponent controls.\""
+       "kind": 998,
+       "rule": "unread-activated-you-get-an",
+       "text": "You get an emblem with \" Whenever you draw a card , exile target permanent an opponent controls . \""
       }
      ],
      "text": "-8: You get an emblem with \"Whenever you draw a card, exile target permanent an opponent controls.\"",
-     "unparsed": true
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -8
+        },
+        "text": "-8"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
     }
    ],
    "failures": [

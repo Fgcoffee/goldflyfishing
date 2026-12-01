@@ -59,44 +59,8 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "duration": 0,
-       "children": [
-        {
-         "$": "Effect",
-         "kind": 219,
-         "children": [
-          {
-           "$": "Effect",
-           "kind": 33,
-           "targets": {
-            "$": "ObjectFilter",
-            "source_only": true
-           },
-           "zone": 2,
-           "text": "put onto the battlefield"
-          },
-          {
-           "$": "Effect",
-           "kind": 201,
-           "children": [
-            {
-             "$": "Effect",
-             "kind": 28,
-             "targets": {
-              "$": "ObjectFilter",
-              "remembered": true
-             },
-             "zone": 3,
-             "text": "put into a zone"
-            }
-           ],
-           "text": "if you don't"
-          }
-         ],
-         "text": "if you do"
-        }
-       ],
+       "kind": 998,
+       "rule": "unread-inert-if-would-instead",
        "text": "if ... would ..., ... instead"
       }
      ],

@@ -71,12 +71,12 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "Each opponent can't draw more than one card each turn."
+       "kind": 998,
+       "rule": "unread-plain-more-than-one",
+       "text": "more than one card each turn ."
       }
      ],
-     "text": "Each opponent can't draw more than one card each turn.",
-     "unparsed": true
+     "text": "Each opponent can't draw more than one card each turn."
     },
     {
      "$": "Ability",

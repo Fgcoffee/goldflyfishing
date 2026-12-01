@@ -60,12 +60,12 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "Players skip their untap steps."
+       "kind": 998,
+       "rule": "unread-plain-players-skip-their",
+       "text": "Players skip their untap steps ."
       }
      ],
-     "text": "Players skip their untap steps.",
-     "unparsed": true
+     "text": "Players skip their untap steps."
     },
     {
      "$": "Ability",

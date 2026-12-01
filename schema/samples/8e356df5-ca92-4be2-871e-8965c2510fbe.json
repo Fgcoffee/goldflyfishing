@@ -58,16 +58,19 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "Create X 1/1 red Elemental creature tokens with haste. Each opponent may create X 1/1 red Elemental creature tokens with haste. For each opponent who does, create X 1/1 red Elemental creature tokens with haste."
+       "kind": 998,
+       "keywords": [
+        "drawback"
+       ],
+       "rule": "unread-plain-who-does-create",
+       "text": "who does , create X 1/1 red Elemental creature tokens with haste ."
       }
      ],
-     "text": "Create X 1/1 red Elemental creature tokens with haste. Each opponent may create X 1/1 red Elemental creature tokens with haste. For each opponent who does, create X 1/1 red Elemental creature tokens with haste.",
-     "unparsed": true
+     "text": "Create X 1/1 red Elemental creature tokens with haste. Each opponent may create X 1/1 red Elemental creature tokens with haste. For each opponent who does, create X 1/1 red Elemental creature tokens with haste."
     }
    ],
    "failures": [

@@ -62,16 +62,29 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 2,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "When this enchantment enters, you may exile target nonland permanent not named this and all other permanents with the same name as that permanent."
+       "kind": 998,
+       "rule": "unread-triggered-not-named-this",
+       "text": "not named this and all other permanents with the same name as that permanent ."
       }
      ],
      "text": "When this enchantment enters, you may exile target nonland permanent not named this and all other permanents with the same name as that permanent.",
-     "unparsed": true
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
     },
     {
      "$": "Ability",

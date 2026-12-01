@@ -67,12 +67,12 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "Each opponent can't cast noncreature spells with mana value greater than the number of lands that player controls."
+       "kind": 998,
+       "rule": "unread-plain-each-opponent-cant",
+       "text": "Each opponent can't cast noncreature spells with mana value greater than the number of lands that player controls ."
       }
      ],
-     "text": "Each opponent can't cast noncreature spells with mana value greater than the number of lands that player controls.",
-     "unparsed": true
+     "text": "Each opponent can't cast noncreature spells with mana value greater than the number of lands that player controls."
     },
     {
      "$": "Ability",

@@ -53,12 +53,12 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "Each creature gets +1/+1 for each other creature on the battlefield that shares at least one creature type with it."
+       "kind": 998,
+       "rule": "unread-plain-that-shares-at",
+       "text": "that shares at least one creature type with it ."
       }
      ],
-     "text": "Each creature gets +1/+1 for each other creature on the battlefield that shares at least one creature type with it.",
-     "unparsed": true
+     "text": "Each creature gets +1/+1 for each other creature on the battlefield that shares at least one creature type with it."
     }
    ],
    "failures": [

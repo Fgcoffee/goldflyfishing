@@ -130,16 +130,29 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 2,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "At the beginning of each player's upkeep, that player taps an untapped artifact, creature, or land they control for each fade counter on this artifact."
+       "kind": 998,
+       "rule": "unread-triggered-that-player-taps",
+       "text": "that player taps an untapped artifact , creature , or land they control for each fade counter on this artifact ."
       }
      ],
      "text": "At the beginning of each player's upkeep, that player taps an untapped artifact, creature, or land they control for each fade counter on this artifact.",
-     "unparsed": true
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        127
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 2
+      },
+      "text": "at the beginning of upkeep"
+     }
     }
    ],
    "failures": [

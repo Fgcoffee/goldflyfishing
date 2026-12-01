@@ -62,16 +62,16 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "Exile all attacking creatures target player controls. That player may search their library for that many basic land cards, put those cards onto the battlefield tapped, then shuffle."
+       "kind": 998,
+       "rule": "unread-plain-that-player-may",
+       "text": "That player may search their library for that many basic land cards , put those cards onto the battlefield tapped , then shuffle ."
       }
      ],
-     "text": "Exile all attacking creatures target player controls. That player may search their library for that many basic land cards, put those cards onto the battlefield tapped, then shuffle.",
-     "unparsed": true
+     "text": "Exile all attacking creatures target player controls. That player may search their library for that many basic land cards, put those cards onto the battlefield tapped, then shuffle."
     }
    ],
    "failures": [

@@ -76,16 +76,34 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 2,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "Whenever a creature you control attacks, this creature deals 1 damage to the player or planeswalker it's attacking."
+       "kind": 998,
+       "rule": "unread-triggered-this-creature-deals",
+       "text": "this creature deals 1 damage to the player or planeswalker it's attacking ."
       }
      ],
      "text": "Whenever a creature you control attacks, this creature deals 1 damage to the player or planeswalker it's attacking.",
-     "unparsed": true
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "controller": 1,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "text": "whenever something attacks"
+     }
     }
    ],
    "failures": [

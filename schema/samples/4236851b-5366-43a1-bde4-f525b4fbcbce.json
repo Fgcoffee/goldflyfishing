@@ -119,20 +119,8 @@
       },
       {
        "$": "Effect",
-       "kind": 999,
-       "duration": 0,
-       "children": [
-        {
-         "$": "Effect",
-         "kind": 29,
-         "targets": {
-          "$": "ObjectFilter",
-          "types_any": 36
-         },
-         "is_targeted": true,
-         "text": "destroy"
-        }
-       ],
+       "kind": 998,
+       "rule": "unread-inert-if-would-instead",
        "text": "if ... would ..., ... instead"
       }
      ],

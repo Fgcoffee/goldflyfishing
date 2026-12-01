@@ -163,12 +163,12 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "As long as the top card of your library is a Goblin card, this creature has all activated abilities of that card."
+       "kind": 998,
+       "rule": "unread-plain-this-creature-has",
+       "text": "this creature has all activated abilities of that card ."
       }
      ],
-     "text": "As long as the top card of your library is a Goblin card, this creature has all activated abilities of that card.",
-     "unparsed": true
+     "text": "As long as the top card of your library is a Goblin card, this creature has all activated abilities of that card."
     }
    ],
    "failures": [

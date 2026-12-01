@@ -708,3 +708,28 @@ def test_if_this_is_a_type_then_it_stays_unread(card_db):
 
     face = parse_card(card_db.lookup("Figure of Destiny")).faces[0]
     assert _unread(face.abilities[1])
+
+
+@pytest.mark.parametrize(
+    "text, kind",
+    [
+        ("you may have this creature deal 1 damage to target player or planeswalker", EffectKind.DAMAGE),
+        ("you may have it fight target creature you don't control", EffectKind.FIGHT),
+        ("you may have that player lose 1 life", EffectKind.LOSE_LIFE),
+        ("you may have target creature get +2/+0 until end of turn", EffectKind.MODIFY_PT),
+    ],
+)
+def test_you_may_have_is_an_option_over_the_plain_sentence(text, kind):
+    """"You may have X <verb>" (CR 608.2d): the controller chooses; the effect
+    is the sentence with the bare verb."""
+    stream = Stream.of(text)
+    found = parse_effects(stream)
+    assert stream.done and len(found) == 1
+    assert found[0].kind is EffectKind.OPTIONAL and found[0].children[0].kind is kind
+
+
+def test_you_may_have_this_enter_as_a_copy_is_still_the_copy():
+    stream = Stream.of("you may have this creature enter as a copy of any creature on the battlefield")
+    found = parse_effects(stream)
+    assert stream.done and len(found) == 1
+    assert any(n.kind is EffectKind.COPY_PERMANENT for n in found[0].walk())

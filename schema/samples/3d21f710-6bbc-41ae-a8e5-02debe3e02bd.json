@@ -81,12 +81,12 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "Creatures entering or dying don't cause abilities to trigger."
+       "kind": 998,
+       "rule": "unread-plain-creatures-entering-or",
+       "text": "Creatures entering or dying don't cause abilities to trigger ."
       }
      ],
-     "text": "Creatures entering or dying don't cause abilities to trigger.",
-     "unparsed": true
+     "text": "Creatures entering or dying don't cause abilities to trigger."
     }
    ],
    "failures": [

@@ -3973,6 +3973,18 @@ def _you_may(stream: Stream) -> Effect | None:
     if not stream.accept("may"):
         stream.reset(mark)
         return None
+    # "You may have this creature deal 1 damage to target player", "you may
+    # have it fight target creature", "you may have target player mill X
+    # cards": the controller chooses whether the named object or player does
+    # it (CR 608.2d), and what is done is the plain sentence, with the bare
+    # verb the clauses already read.
+    if players.scope is PlayerScope.YOU and stream.at("have"):
+        causative = stream.mark()
+        stream.next()
+        inner = parse_effect(stream)
+        if inner is not None:
+            return Effect(EffectKind.OPTIONAL, children=(inner,), players=players, text="may have")
+        stream.reset(causative)
     body = stream.mark()
     inner = parse_effect(stream)
     if inner is None:

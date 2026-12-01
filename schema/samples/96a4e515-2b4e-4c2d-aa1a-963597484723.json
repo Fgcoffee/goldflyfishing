@@ -85,12 +85,15 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "Each land with an activated ability that isn't a mana ability doesn't untap during its controller's untap step."
+       "kind": 998,
+       "keywords": [
+        "drawback"
+       ],
+       "rule": "unread-plain-each-land-with",
+       "text": "Each land with an activated ability that isn't a mana ability doesn't untap during its controller's untap step ."
       }
      ],
-     "text": "Each land with an activated ability that isn't a mana ability doesn't untap during its controller's untap step.",
-     "unparsed": true
+     "text": "Each land with an activated ability that isn't a mana ability doesn't untap during its controller's untap step."
     }
    ],
    "failures": [

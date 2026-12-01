@@ -74,12 +74,12 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "Each player can't cast more than one spell each turn."
+       "kind": 998,
+       "rule": "unread-plain-more-than-one",
+       "text": "more than one spell each turn ."
       }
      ],
-     "text": "Each player can't cast more than one spell each turn.",
-     "unparsed": true
+     "text": "Each player can't cast more than one spell each turn."
     },
     {
      "$": "Ability",

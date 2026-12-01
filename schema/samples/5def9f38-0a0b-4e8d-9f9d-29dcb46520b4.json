@@ -60,7 +60,8 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
+       "kind": 998,
+       "rule": "unread-inert-where-x-is",
        "text": "where X is (unbound X)"
       }
      ],

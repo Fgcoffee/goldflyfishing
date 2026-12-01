@@ -82,30 +82,8 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "duration": 0,
-       "children": [
-        {
-         "$": "Effect",
-         "kind": 35,
-         "players": {
-          "$": "PlayerFilter"
-         },
-         "amount": {
-          "$": "Value",
-          "constant": 1
-         },
-         "token": {
-          "$": "TokenSpec",
-          "name": "Treasure",
-          "types": 1,
-          "subtypes": [
-           "Treasure"
-          ]
-         },
-         "text": "create token"
-        }
-       ],
+       "kind": 998,
+       "rule": "unread-inert-if-would-instead",
        "text": "if ... would ..., ... instead"
       }
      ],

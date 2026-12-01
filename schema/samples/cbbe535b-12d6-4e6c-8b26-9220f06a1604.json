@@ -132,16 +132,16 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "Search your library for a card, exile it face down, then shuffle. If this spell was bargained, you may cast the exiled card without paying its mana cost if that spell's mana value is 4 or less. Put the exiled card into your hand if it wasn't cast this way."
+       "kind": 998,
+       "rule": "unread-plain-face-down-then",
+       "text": "face down , then shuffle . If this spell was bargained , you may cast the exiled card without paying its mana cost if that spell's mana value is 4 or less . Put the exiled card into your hand if it wasn't cast this way ."
       }
      ],
-     "text": "Search your library for a card, exile it face down, then shuffle. If this spell was bargained, you may cast the exiled card without paying its mana cost if that spell's mana value is 4 or less. Put the exiled card into your hand if it wasn't cast this way.",
-     "unparsed": true
+     "text": "Search your library for a card, exile it face down, then shuffle. If this spell was bargained, you may cast the exiled card without paying its mana cost if that spell's mana value is 4 or less. Put the exiled card into your hand if it wasn't cast this way."
     }
    ],
    "failures": [

@@ -81,12 +81,12 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "Activated abilities of creatures your opponents control can't be activated."
+       "kind": 998,
+       "rule": "unread-plain-activated-abilities-of",
+       "text": "Activated abilities of creatures your opponents control can't be activated ."
       }
      ],
-     "text": "Activated abilities of creatures your opponents control can't be activated.",
-     "unparsed": true
+     "text": "Activated abilities of creatures your opponents control can't be activated."
     }
    ],
    "failures": [

@@ -77,16 +77,29 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 2,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "When this creature enters, it deals 1 damage to each opponent and each creature and planeswalker they control."
+       "kind": 998,
+       "rule": "unread-triggered-each-creature-and",
+       "text": "each creature and planeswalker they control ."
       }
      ],
      "text": "When this creature enters, it deals 1 damage to each opponent and each creature and planeswalker they control.",
-     "unparsed": true
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
     }
    ],
    "failures": [

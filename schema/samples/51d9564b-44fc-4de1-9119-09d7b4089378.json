@@ -65,16 +65,29 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 2,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "Whenever this creature attacks, defending player reveals the top card of their library. If it's a land card, that player puts it into their hand."
+       "kind": 998,
+       "rule": "unread-triggered-defending-player-reveals",
+       "text": "defending player reveals the top card of their library . If it's a land card , that player puts it into their hand ."
       }
      ],
      "text": "Whenever this creature attacks, defending player reveals the top card of their library. If it's a land card, that player puts it into their hand.",
-     "unparsed": true
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this attacks"
+     }
     }
    ],
    "failures": [

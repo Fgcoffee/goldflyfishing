@@ -160,16 +160,33 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 1,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "-7: You get an emblem with \"Creatures you control get +2/+2 and have flying.\""
+       "kind": 998,
+       "rule": "unread-activated-you-get-an",
+       "text": "You get an emblem with \" Creatures you control get +2/+2 and have flying . \""
       }
      ],
      "text": "-7: You get an emblem with \"Creatures you control get +2/+2 and have flying.\"",
-     "unparsed": true
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -7
+        },
+        "text": "-7"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
     }
    ],
    "failures": [

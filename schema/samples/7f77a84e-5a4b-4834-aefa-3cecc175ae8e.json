@@ -67,16 +67,33 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 1,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "+2: Look at the top card of target player's library. You may put that card on the bottom of that player's library."
+       "kind": 998,
+       "rule": "unread-activated-you-may-put",
+       "text": "You may put that card on the bottom of that player's library ."
       }
      ],
      "text": "+2: Look at the top card of target player's library. You may put that card on the bottom of that player's library.",
-     "unparsed": true
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "text": "+2"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
     },
     {
      "$": "Ability",
@@ -167,16 +184,33 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 1,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "-12: Exile all cards from target player's library, then that player shuffles their hand into their library."
+       "kind": 998,
+       "rule": "unread-activated-from-target-players",
+       "text": "from target player's library , then that player shuffles their hand into their library ."
       }
      ],
      "text": "-12: Exile all cards from target player's library, then that player shuffles their hand into their library.",
-     "unparsed": true
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -12
+        },
+        "text": "-12"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
     }
    ],
    "failures": [

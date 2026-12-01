@@ -103,16 +103,35 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 2,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "At the beginning of combat on your turn, create a 1/1 red Goblin creature token. That token gains haste until end of turn and attacks this combat if able."
+       "kind": 998,
+       "rule": "approximate-trigger",
+       "text": "attacks this combat if able ."
       }
      ],
      "text": "At the beginning of combat on your turn, create a 1/1 red Goblin creature token. That token gains haste until end of turn and attacks this combat if able.",
-     "unparsed": true
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        121
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "phases": {
+       "$set": [
+        {
+         "$int": 2
+        }
+       ]
+      },
+      "text": "at the beginning of combat"
+     }
     }
    ],
    "failures": [

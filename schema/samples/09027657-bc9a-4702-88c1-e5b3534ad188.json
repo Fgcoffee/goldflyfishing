@@ -86,41 +86,8 @@
       },
       {
        "$": "Effect",
-       "kind": 999,
-       "duration": 0,
-       "children": [
-        {
-         "$": "Effect",
-         "kind": 23,
-         "targets": {
-          "$": "ObjectFilter",
-          "zones": {
-           "$set": []
-          },
-          "count": {
-           "$": "Value",
-           "constant": 2
-          }
-         },
-         "players": {
-          "$": "PlayerFilter"
-         },
-         "amount": {
-          "$": "Value",
-          "constant": 2
-         },
-         "zone": 1,
-         "text": "search library"
-        },
-        {
-         "$": "Effect",
-         "kind": 24,
-         "players": {
-          "$": "PlayerFilter"
-         },
-         "text": "shuffle"
-        }
-       ],
+       "kind": 998,
+       "rule": "unread-inert-if-would-instead",
        "text": "if ... would ..., ... instead"
       }
      ],

@@ -56,16 +56,16 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard."
+       "kind": 998,
+       "rule": "unread-plain-an-opponent-separates",
+       "text": "An opponent separates those cards into two piles . Put one pile into your hand and the other into your graveyard ."
       }
      ],
-     "text": "Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.",
-     "unparsed": true
+     "text": "Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard."
     }
    ],
    "failures": [

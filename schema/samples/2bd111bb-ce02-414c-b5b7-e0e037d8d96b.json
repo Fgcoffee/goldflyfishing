@@ -119,12 +119,12 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "You may play lands and cast spells from the top of your library. If you cast a spell this way, pay life equal to its mana value rather than pay its mana cost."
+       "kind": 998,
+       "rule": "unread-plain-if-you-cast",
+       "text": "If you cast a spell this way , pay life equal to its mana value rather than pay its mana cost ."
       }
      ],
-     "text": "You may play lands and cast spells from the top of your library. If you cast a spell this way, pay life equal to its mana value rather than pay its mana cost.",
-     "unparsed": true
+     "text": "You may play lands and cast spells from the top of your library. If you cast a spell this way, pay life equal to its mana value rather than pay its mana cost."
     },
     {
      "$": "Ability",
