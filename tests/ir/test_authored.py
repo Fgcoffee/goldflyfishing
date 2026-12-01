@@ -49,7 +49,7 @@ def test_each_paraphrase_still_reads_as_its_stored_ir(card_db):
         card = card_db.by_oracle_id(oracle_id)
         for f, face in enumerate(data["faces"]):
             for item in face["abilities"]:
-                if not item["as"]:
+                if not item["as"] or item["as"].startswith("hand-built:"):
                     continue
                 import dataclasses
 

@@ -1,0 +1,70 @@
+{
+ "oracle_id": "240e85d3-e495-4877-8609-4b4056c402f7",
+ "name": "Victimize",
+ "card_hash": "ef542d58e520e6d259b34563e7a90ade",
+ "note": "The 'choose two target ... the chosen cards' split (targets named before the sacrifice that gates them) is unique among the top 1,000; the paraphrase names the two targets inside the 'if you do' clause, which the parser reads as targets chosen on cast, as the Oracle text has them. If no creature is sacrificed, nothing returns.",
+ "faces": [
+  {
+   "abilities": [
+    {
+     "text": "Choose two target creature cards in your graveyard. Sacrifice a creature. If you do, return the chosen cards to the battlefield tapped.",
+     "as": "Sacrifice a creature. If you do, return two target creature cards from your graveyard to the battlefield tapped.",
+     "ir": {
+      "$": "Ability",
+      "kind": 0,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 31,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "count": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "sacrifice"
+       },
+       {
+        "$": "Effect",
+        "kind": 219,
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 33,
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4,
+           "zones": {
+            "$set": [
+             3
+            ]
+           },
+           "owner": 1,
+           "count": {
+            "$": "Value",
+            "constant": 2
+           }
+          },
+          "is_targeted": true,
+          "zone": 2,
+          "keywords": [
+           "tapped"
+          ],
+          "text": "return"
+         }
+        ],
+        "text": "if you do"
+       }
+      ],
+      "text": "Choose two target creature cards in your graveyard. Sacrifice a creature. If you do, return the chosen cards to the battlefield tapped."
+     }
+    }
+   ]
+  }
+ ]
+}

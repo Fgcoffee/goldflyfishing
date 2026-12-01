@@ -794,3 +794,5 @@ Checked and right:
 
 - 1 Dec (parser): "As long as" readers: paired (soulbond pair body), monstrous, renowned, "enchanted permanent is a <type>". 53 cards newly read (2 in the top 5,000). Declined on purpose: "if this <source> is a <type>, it ..." (the "it" referent problem; Figure of Destiny stays partial, with a test). Soulbond statics are parsed but inert until `keyword-soulbond` is implemented.
 - 1 Dec (parser, second batch): "you may have X <verb>" as OPTIONAL over the plain sentence; 83 cards newly read (8 in the top 5,000). Unsure, for checking: Portent's "look at the top three cards of target player's library" (players = the library's owner).
+- 1 Dec (parser, third batch): authored drafts reviewed: Victimize, Mana Drain, Idol of Oblivion, Sylvan Library, Animate Dead in the store; Myriad Landscape, Arcane Denial, Windfall held until the placeholder gate; Urza's Saga held (KNOWN: "mana cost {0} or {1}" read as mana value, admits no-cost and {X} artifacts).
+

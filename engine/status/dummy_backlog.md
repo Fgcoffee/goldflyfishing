@@ -10,10 +10,10 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32419 of 33032 (98.14%); abilities 62830 of 63591 (98.80%)
-Working:    cards 18130 of 33032 (54.89%); abilities 45634 of 63591 (71.76%)
+Working:    cards 18152 of 33032 (54.95%); abilities 45664 of 63591 (71.81%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 992, working 845
-Top  5000: parsed 4892, working 2949
+Top  1000: parsed 992, working 846
+Top  5000: parsed 4892, working 2950
 ```
 
 ## Named kinds
@@ -21,7 +21,6 @@ Top  5000: parsed 4892, working 2949
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
 | `approximate-trigger` | recognised | - | 4 / 87 / 863 | 5 | 115 | 1046 | Orcish Bowmasters, The Ozolith, Helm of the Host | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
-| `keyword-splice` | implemented | - | 1 / 1 / 22 | 1 | 1 | 30 | Desperate Ritual, Goryo's Vengeance, Fell Beast's Shriek | keyword: as you cast a spell of the quality (`targets`, e.g. Arcane), you may reveal this card from your hand and pay `pay_cost` to add its text to that spell (CR 702.47a) |
 | `keyword-myriad` | recognised | - | 0 / 7 / 18 | 0 | 9 | 23 | Battle Angels of Tyr, Goldlust Triad, Scion of Calamity | keyword: whenever this attacks, for each other opponent, create a token copy tapped and attacking that player (or their planeswalker); exile the tokens at end of combat (CR 702.116a) |
 | `keyword-encore` | recognised | - | 0 / 4 / 18 | 0 | 4 | 26 | Impulsive Pilferer, Angel of Indemnity, Phyrexian Triniform | keyword: exile this card from your graveyard and pay `pay_cost`: for each opponent, create a token copy that attacks that opponent this turn if able, gains haste, and is sacrificed at the next end step (sorcery speed) (CR 702.141a) |
 | `keyword-impending` | recognised | - | 0 / 4 / 4 | 0 | 5 | 6 | Overlord of the Hauntwoods, Overlord of the Balemurk, Overlord of the Floodpits | keyword: an alternative cost `pay_cost`: enters with `amount` time counters, isn't a creature while it has one, and removes one at the beginning of your end step (CR 702.176a) |
@@ -58,6 +57,7 @@ Top  5000: parsed 4892, working 2949
 | `mana-not-lost` | implemented | - | 0 / 0 / 0 | 1 | 3 | 13 | Birgi, God of Storytelling // Harnfel, Horn of Bounty, Savage Ventmaw, Klauth, Unrivaled Ancient | mana that isn't lost as steps and phases end (Birgi) (CR 500.4) |
 | `keyword-aftermath` | implemented | - | 0 / 0 / 0 | 1 | 2 | 27 | Dusk // Dawn, Commit // Memory, Insult // Injury | keyword: this half can be cast only from your graveyard, and is exiled if it would leave the stack (CR 702.127a) |
 | `keyword-eternalize` | implemented | - | 0 / 0 / 0 | 1 | 2 | 12 | Fanatic of Rhonas, Timeless Witness, Adorned Pouncer | keyword: exile this card from your graveyard and pay `pay_cost`: create a token copy of it, a 4/4 black Zombie with no mana cost (sorcery speed) (CR 702.129a) |
+| `keyword-splice` | implemented | - | 0 / 0 / 0 | 1 | 1 | 30 | Desperate Ritual, Goryo's Vengeance, Fell Beast's Shriek | keyword: as you cast a spell of the quality (`targets`, e.g. Arcane), you may reveal this card from your hand and pay `pay_cost` to add its text to that spell (CR 702.47a) |
 | `keyword-harmonize` | implemented | - | 0 / 0 / 0 | 1 | 1 | 12 | Nature's Rhythm, Winternight Stories, Wild Ride | keyword: cast this card from your graveyard for `pay_cost`, tapping a creature to reduce it by that creature's power; exile it afterwards (CR 702.180a) |
 | `keyword-annihilator` | implemented | - | 0 / 0 / 0 | 0 | 10 | 14 | Kozilek, Butcher of Truth, Artisan of Kozilek, Ulamog, the Infinite Gyre | keyword: whenever this attacks, the defending player sacrifices `amount` permanents (CR 702.86a) |
 | `keyword-job-select` | recognised | - | 0 / 0 / 0 | 0 | 3 | 19 | Black Mage's Rod, Dancer's Chakrams, Machinist's Arsenal | keyword: when this Equipment enters, create a 1/1 colorless Hero creature token and attach this to it (CR 702.182a) |
@@ -68,8 +68,14 @@ Top  5000: parsed 4892, working 2949
 | `keyword-embalm` | implemented | - | 0 / 0 / 0 | 0 | 1 | 15 | Vizier of Many Faces, Sacred Cat, Angel of Sanctions | keyword: exile this card from your graveyard and pay `pay_cost`: create a token copy of it, white Zombie with no mana cost (sorcery speed) (CR 702.128a) |
 | `keyword-teamwork` | recognised | - | 0 / 0 / 0 | 0 | 0 | 17 | HULK SMASH!, We Say Thee Nay!, Earth's Mightiest Heroes | keyword: an optional additional cost: tap untapped creatures you control with total power `amount` or more for the card's bonus (CR 702.194a) |
 | `keyword-gift` | recognised | - | 0 / 0 / 0 | 0 | 0 | 1 | Archival Whorl | keyword: an optional additional cost: choose an opponent to give the gift (`keywords[0]`: a card, a Treasure, a Food, a tapped Fish, an extra turn...); the card's 'if the gift was promised' text checks it (CR 702.174a) |
+| `activate-only-if-you-created-a-token-this-turn` | recognised | drawback | 0 / 0 / 0 | 0 | 0 | 0 |  | Idol of Oblivion: {T}: draw a card, only if you created a token this turn (a TOKEN_CREATED this-turn condition) (CR 602.5b) |
+| `animate-dead-swap-enchant-quality` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | Animate Dead: loses "enchant creature card in a graveyard", gains "enchant creature put onto the battlefield with this Aura" (CR 303.4) |
 | `approximate-target` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | a target filter read only partly (CR 115) |
+| `aura-leaves-that-creatures-controller-sacrifices-it` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | Animate Dead: when this Aura leaves the battlefield, that creature's controller sacrifices it (CR 603.6c) |
+| `delayed-mana-equal-to-countered-spell-mana-value` | recognised | bonus | 0 / 0 / 0 | 0 | 0 | 0 |  | Mana Drain: at the beginning of your next main phase, add {C} equal to the countered spell's mana value (CR 603.7) |
 | `keyword-intensity` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | keyword: a digital mechanic: this has a starting intensity of `amount`, which the card's 'intensify' text raises |
+| `return-enchanted-graveyard-card-and-attach-this-aura` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | Animate Dead: return the enchanted creature card to the battlefield under your control and attach this Aura to it (CR 303.4) |
+| `sylvan-library-draw-and-return` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | Sylvan Library: may draw two more; then for each of two cards drawn this turn, pay 4 life or put it on top of your library (CR 603) |
 
 ## Unread outlines (`unread-*`: the body didn't read; top 60 of 4917)
 

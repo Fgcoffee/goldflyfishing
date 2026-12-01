@@ -715,4 +715,32 @@ describe("cards that didn't read (roadmap: cards that don't read yet)", () => {
     expect(b.chars(bears).power).toBe(4);
     expect(b.chars(bears).toughness).toBe(3);
   });
+  it("Victimize (authored): two creature cards chosen on cast come back tapped after the sacrifice", () => {
+    const b = new RealBoard();
+    b.game.activePlayer = 0;
+    b.game.phase = Phase.PRECOMBAT_MAIN;
+    b.game.step = Step.MAIN;
+    b.play("Grizzly Bears", 0);
+    const one = b.graveyard("Wolfir Silverheart", 0);
+    const two = b.graveyard("Fleecemane Lion", 0);
+    const spell = b.hand("Victimize");
+    addMana(player(b.game, 0).manaPool, manaKind(Color.BLACK), 1);
+    addMana(player(b.game, 0).manaPool, manaKind(Color.NONE), 2);
+    const cast = legalActions(b.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === spell.id)!;
+    expect(cast).toBeDefined();
+    expect(perform(b.game, 0, { ...cast, targets: [[one.id, two.id]] })).toBe(true);
+    settle(b.game);
+    while (b.game.stack.length > 0) {
+      resolveTop(b.game);
+      settle(b.game);
+    }
+    const names = [...b.game.battlefield].map((id) => b.game.objects.get(id)!).filter((o) => o.tapped).map((o) => o.card?.name).sort();
+    expect(names).toEqual(["Fleecemane Lion", "Wolfir Silverheart"]);
+  });
+
+  it("Mana Drain (authored): counters; the delayed mana is a placeholder", () => {
+    const counter = ofKind(abilities("Mana Drain")[0]!, EK.COUNTER_SPELL!);
+    expect(counter.length).toBe(1);
+    expect(counter[0]!.is_targeted).toBe(true);
+  });
 });

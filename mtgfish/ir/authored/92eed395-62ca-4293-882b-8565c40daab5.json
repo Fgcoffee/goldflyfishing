@@ -1,0 +1,41 @@
+{
+ "oracle_id": "92eed395-62ca-4293-882b-8565c40daab5",
+ "name": "Sylvan Library",
+ "card_hash": "a10f22e8ee8d57c7e5131795cd8ed0ad",
+ "note": "Hand-built. The trigger is real; the entire effect (optional draw two, choose two cards drawn this turn, pay 4 life or put each back on top) is a single DUMMY (sylvan-library-draw-and-return), so the card does nothing until the engine implements it. A real draw with a dummy pay-or-return would give more than the card.",
+ "faces": [
+  {
+   "abilities": [
+    {
+     "text": "At the beginning of your draw step, you may draw two additional cards. If you do, choose two cards in your hand drawn this turn. For each of those cards, pay 4 life or put the card on top of your library.",
+     "as": "hand-built: real trigger (beginning of your draw step, kind 2, event 128, player you); the whole effect is one DUMMY",
+     "ir": {
+      "$": "Ability",
+      "kind": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "sylvan-library-draw-and-return",
+        "text": "At the beginning of your draw step, you may draw two additional cards. If you do, choose two cards in your hand drawn this turn. For each of those cards, pay 4 life or put the card on top of your library."
+       }
+      ],
+      "text": "At the beginning of your draw step, you may draw two additional cards. If you do, choose two cards in your hand drawn this turn. For each of those cards, pay 4 life or put the card on top of your library.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         128
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of draw step"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

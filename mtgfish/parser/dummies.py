@@ -135,6 +135,20 @@ DUMMIES = DUMMIES + _keyword_dummies() + (
     Dummy("approximate-trigger", "the trigger condition was read only partly (the reader stopped before its"
           " comma; the rest is in the placeholder's text): read it whole, then the body", "603", grammar=True),
     Dummy("approximate-target", "a target filter read only partly", "115", grammar=True),
+    # Kinds used only by authored readings (mtgfish/ir/authored/), from the
+    # auditor's drafts of 28 Nov (audit/authored_drafts/).
+    Dummy("delayed-mana-equal-to-countered-spell-mana-value", "Mana Drain: at the beginning of your next"
+          " main phase, add {C} equal to the countered spell's mana value", "603.7", grammar=True),
+    Dummy("activate-only-if-you-created-a-token-this-turn", "Idol of Oblivion: {T}: draw a card, only if"
+          " you created a token this turn (a TOKEN_CREATED this-turn condition)", "602.5b", grammar=True),
+    Dummy("sylvan-library-draw-and-return", "Sylvan Library: may draw two more; then for each of two cards"
+          " drawn this turn, pay 4 life or put it on top of your library", "603", grammar=True),
+    Dummy("return-enchanted-graveyard-card-and-attach-this-aura", "Animate Dead: return the enchanted"
+          " creature card to the battlefield under your control and attach this Aura to it", "303.4", grammar=True),
+    Dummy("animate-dead-swap-enchant-quality", "Animate Dead: loses \"enchant creature card in a graveyard\","
+          " gains \"enchant creature put onto the battlefield with this Aura\"", "303.4", grammar=True),
+    Dummy("aura-leaves-that-creatures-controller-sacrifices-it", "Animate Dead: when this Aura leaves the"
+          " battlefield, that creature's controller sacrifices it", "603.6c", grammar=True),
 )
 
 
@@ -234,6 +248,10 @@ FLAGS: dict[str, frozenset[str]] = {
     "keyword-champion": frozenset({DRAWBACK}),
     "keyword-compleated": frozenset({DRAWBACK}),
     "keyword-spree": frozenset({DRAWBACK}),
+    # Mana Drain's mana is a pure benefit; Idol of Oblivion's is a
+    # restriction on a draw (the draw without it is more than the card).
+    "delayed-mana-equal-to-countered-spell-mana-value": frozenset({BONUS}),
+    "activate-only-if-you-created-a-token-this-turn": frozenset({DRAWBACK}),
 }
 
 _DRAWBACK_WORDS = re.compile(

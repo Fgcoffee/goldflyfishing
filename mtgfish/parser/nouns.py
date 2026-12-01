@@ -2291,10 +2291,14 @@ def _basic_land_type(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
 def _printed_mana_cost(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
     """"with mana cost {0} or {1}", "with mana cost {2}".
 
-    Generic-only costs are the only ones read: for those the printed cost and
-    the mana value are the same question, and the filter can already ask the
-    second. A coloured cost would need a constraint the matcher does not
-    have, so it is left alone and the ability fails honestly.
+    Generic-only costs are the only ones read, as a mana value. That is
+    wider than the card in two cases (KNOWN, flagged in engine/status/
+    parser.md): a card with no mana cost (an artifact land, mana value 0)
+    and one with {X} in its cost (mana value 0 off the stack) pass "mana cost
+    {0} or {1}", though neither has that printed cost (CR 202.1, 202.3). The
+    filter has no "has a mana cost, without X" field yet. A coloured cost
+    would need a constraint the matcher does not have, so it is left alone
+    and the ability fails honestly.
     """
     mark = stream.mark()
     if not stream.accept("with"):

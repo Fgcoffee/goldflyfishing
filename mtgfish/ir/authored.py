@@ -19,7 +19,11 @@ one card. For those, a reading is written by hand, reviewed, and committed in
     }
 
 An ability whose ``ir`` is ``null`` (``as`` empty) is folded into another
-line's paraphrase. ``as`` is the reviewer's check: a wording the parser already reads that
+line's paraphrase. An ``as`` that starts ``hand-built:`` is a note for the
+reviewer, not a paraphrase: the IR was assembled by hand from read fragments
+and named placeholders (``audit/authored_drafts/HANDBUILT.md``), so the drift
+test can't re-derive it; the checks that it decodes and holds no unread node
+still apply. ``as`` is the reviewer's check: a wording the parser already reads that
 means what the Oracle line means. ``ir`` is what that paraphrase parsed to
 (``python -m mtgfish.tools.authored``), kept so the reading doesn't move when
 the grammar does; the readings lock still records it.

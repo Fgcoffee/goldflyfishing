@@ -1,0 +1,105 @@
+{
+ "oracle_id": "c232d974-9c65-4bce-b045-e5a7cc0c62e0",
+ "name": "Idol of Oblivion",
+ "card_hash": "092c6f989db143243718edc1173cf067",
+ "note": "Hand-built. The activation restriction 'only if you created a token this turn' has no Condition; keeping '{T}: Draw a card' real without it would let it draw every turn, so the whole ability is a DUMMY. The 10/10 line is the parser's own reading.",
+ "faces": [
+  {
+   "abilities": [
+    {
+     "text": "{T}: Draw a card. Activate only if you created a token this turn.",
+     "as": "hand-built: whole-ability DUMMY (static, no cost), as the parser's own 'whole' dummies do",
+     "ir": {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "activate-only-if-you-created-a-token-this-turn",
+        "text": "{T}: Draw a card. Activate only if you created a token this turn."
+       }
+      ],
+      "text": "{T}: Draw a card. Activate only if you created a token this turn."
+     }
+    },
+    {
+     "text": "{8}, {T}, Sacrifice this artifact: Create a 10/10 colorless Eldrazi creature token.",
+     "as": null,
+     "ir": {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "token": {
+         "$": "TokenSpec",
+         "name": "Eldrazi",
+         "subtypes": [
+          "Eldrazi"
+         ],
+         "power": {
+          "$": "Value",
+          "constant": 10
+         },
+         "toughness": {
+          "$": "Value",
+          "constant": 10
+         }
+        },
+        "text": "create token"
+       }
+      ],
+      "text": "{8}, {T}, Sacrifice this artifact: Create a 10/10 colorless Eldrazi creature token.",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 8,
+            "text": "{8}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        },
+        {
+         "$": "CostComponent",
+         "kind": 10,
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "text": "sacrifice this"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

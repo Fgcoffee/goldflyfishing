@@ -4672,7 +4672,7 @@
 240a33a8-23a0-4cb2-a9fd-1a2a21966bb8	partial	887a32190b448af8	Monastery Siege
 240a349a-79f8-4e11-9a05-a78148e70a62	read	fb5b37f3063e133c	Hapless Researcher
 240d650b-97ea-40ad-8c1b-fe1ea52d861f	partial	48684233980faf9b	Blessing of Frost
-240e85d3-e495-4877-8609-4b4056c402f7	partial	a7a6a13b58368194	Victimize
+240e85d3-e495-4877-8609-4b4056c402f7	authored	484ac78d4a252b6b	Victimize
 240f0835-36af-4ad8-9336-d6d3d816d293	read	c2cdba52dbbff5f5	The Wind Crystal
 24108160-e72b-4451-b1b1-b2b3ac3ede85	partial	a18bab5d1d191cd2	Threats Undetected
 241117a0-8305-48bb-9cb9-9b01e86e08f7	read	9ad42aafa1f17c02	Space-Time Anomaly
@@ -15161,7 +15161,7 @@
 74cbe86b-cc8c-4a5f-93c3-f4eaced50393	partial	cec0a828f24afda4	Patchwork Crawler
 74cd099c-8476-4f75-bc1a-8b166f696163	read	d85a239f86be5b33	Ultramarines Honour Guard
 74d31e99-ab48-483a-a62e-5b424b27d017	read	f8deef373e4c4568	Rune-Sealed Wall
-74d3277a-38e5-4732-afed-084a56148f20	partial	7a7840f234592ebc	Mana Drain
+74d3277a-38e5-4732-afed-084a56148f20	authored	be8fb2594e170208	Mana Drain
 74d85903-6404-41d9-bc00-81c6b2f61bb0	read	95217d11ce8574c7	Armored Skaab
 74d9331b-832b-420b-9249-f2a58253a361	read	5a5858063245f398	Interdisciplinary Mascot
 74dcff4f-c126-4bbb-b6f0-3f3315bc95fe	read	8160831854596421	Wind-Kin Raiders
@@ -19135,7 +19135,7 @@
 92ea750e-62b7-4422-a527-ddf435759d08	read	c09fc5d71eb38e24	Many Partings
 92eae6af-b915-4eb8-93c4-527f732bb712	partial	dedfb5b0a2ba2bb0	Shattered Seraph
 92eb07ca-ec57-48c3-98ce-9e878bd968c1	read	ad97cca81915f7e7	Emrakul's Influence
-92eed395-62ca-4293-882b-8565c40daab5	partial	6d989e09b2a3bef0	Sylvan Library
+92eed395-62ca-4293-882b-8565c40daab5	authored	4d1605ee237396d1	Sylvan Library
 92eeedc6-a331-445f-af56-c91dac69412b	read	3ca3b0ba738bebf4	Boss Uramon, Shadow's Reach
 92f0677f-64d8-4c83-abad-ffa2a37f88c1	partial	dbac9179ffa44ac8	Celestial Convergence
 92f2a27d-3ec6-445c-9962-96b099f793ee	partial	e60aa58066015dc1	Mercurial Kite
@@ -25044,7 +25044,7 @@ c0d20e66-deb6-4a20-a2c1-8a79514e3792	read	f867047ef9f5e9a9	Black Tom Cassidy
 c0d2bdd9-1e68-4d3a-83f8-ec2ba440a494	partial	a4781c39b1637234	The Enigma Jewel // Locus of Enlightenment
 c0d3dfc0-1ff2-4ac3-98eb-32eaa5b84c05	read	e133f1b56ec6f6d7	Evincar's Justice
 c0d51f49-383b-40f1-9192-5925db1cdd1b	read	8c8526d263637a39	Greater Forgeling
-c0d8fef4-65f4-4769-982d-b397d2b7e977	partial	8ae33d60d374ce6e	Animate Dead
+c0d8fef4-65f4-4769-982d-b397d2b7e977	authored	596a515c04247ae7	Animate Dead
 c0dda0d0-1fae-4777-ba86-9fe7990bf3a8	partial	50de5173b7a0838d	Secrets of the Golden City
 c0e6ae0f-6cf7-48ca-acb8-73d4c38b9005	notext	cf1cbb66a638b486	Gorilla Warrior
 c0ea83ab-f62e-43ee-b7ad-ddbbc8916632	read	9400c8a10eb378c3	Myr Mindservant
@@ -25213,7 +25213,7 @@ c22b5968-adea-4f74-877d-8ac2ee452769	read	bb14e69f975b1c29	Scent of Brine
 c22cc70a-9533-4bfc-b3ce-b2d43a73f0c1	read	b20d75060bba5533	Bladewing the Risen
 c22e5fc6-9b4e-4197-b472-70d168eb4330	partial	6cc92ae271d36de4	Redemption Arc
 c231698b-c584-4047-9668-5322e4b0065b	partial	dec2b334181594b0	Grixis Illusionist
-c232d974-9c65-4bce-b045-e5a7cc0c62e0	partial	79494a00e917147d	Idol of Oblivion
+c232d974-9c65-4bce-b045-e5a7cc0c62e0	authored	1af306b5b2b8bddd	Idol of Oblivion
 c234d2ab-21d5-41a9-9ab8-47a8bd53a686	read	62976543e7e51ed2	Forge Boss
 c235015e-a7a9-4f8d-bf4a-cf68b3847f83	partial	2b782d2491b6b604	Scapeshift
 c23543b7-f637-4a7c-9b72-ec411cd5488e	read	dcea62beefd8b1f8	Fire Ants
