@@ -7,6 +7,8 @@ regressing.
 
 from __future__ import annotations
 
+from mtgfish.parser.compile import understood as _understood
+
 import pytest
 
 from mtgfish.parser.clauses import parse_effects
@@ -167,7 +169,7 @@ def test_an_unreadable_mode_fails_the_whole_ability():
         "* Flumox the wibble."
     )
     assert parsed.failures
-    assert all(a.unparsed for a in parsed.abilities)
+    assert not any(_understood(a) for a in parsed.abilities)
 
 
 # ---------------------------------------------------------------------------

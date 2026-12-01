@@ -25,7 +25,7 @@ from .tokens import Stream
 from .triggers import parse_trigger
 
 
-def understood(ability: Ability) -> bool:
+def understood(ability: Ability, *, placeholders: bool = False) -> bool:
     """Whether an ability will actually do what its card says.
 
     Three ways it can fail, and only the first used to be checked:
@@ -48,9 +48,19 @@ def understood(ability: Ability) -> bool:
     """
     if ability.unparsed:
         return False
-    for condition in (ability.static_condition, ability.activation_condition):
-        if condition is not None and condition.is_unparsed:
+    if not placeholders and has_unread_placeholder(ability):
+        # An outline kept around an unread body is parsed, not read.
+        return False
+    if _unread_cost(ability):
+        # A placeholder cost (never payable) or an unread activation
+        # restriction (never holds): parsed with placeholders, never read.
+        if not placeholders:
             return False
+    elif ability.activation_condition is not None and ability.activation_condition.is_unparsed:
+        if not placeholders:
+            return False
+    if ability.static_condition is not None and ability.static_condition.is_unparsed:
+        return False
     trigger = ability.trigger
     if trigger is not None:
         gate = getattr(trigger, "intervening_if", None)
@@ -138,7 +148,7 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
     for line in split_abilities(text, is_permanent=is_permanent):
         failed = len(result.failures)
         ability = _parse_line(line, result, is_permanent=is_permanent)
-        if len(ability) == 1 and ability[0].unparsed:
+        if len(ability) == 1 and (ability[0].unparsed or has_unread_placeholder(ability[0])):
             recognised = _dummy(line, is_permanent=is_permanent)
             if recognised is not None:
                 # Recognised, not implemented: no longer a parse failure.
@@ -147,6 +157,7 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
         abilities.extend(ability)
 
     abilities = [_on_the_stack(_bind_it(ability, result)) for ability in abilities]
+    abilities = [_inert_to_placeholders(ability) for ability in abilities]
     result.abilities = tuple(_refuse_borrowed_kicker(abilities, result))
     return result
 
@@ -640,7 +651,7 @@ def _keyword_around_abilities(
     inner: list[Ability] = []
     for sub in split_abilities(body, is_permanent=is_permanent):
         inner.extend(_parse_line(sub, result, is_permanent=is_permanent))
-    if not inner or any(a.unparsed for a in inner):
+    if not inner or any(a.unparsed or has_unread_placeholder(a) for a in inner):
         return inner or [Ability.unreadable(line.text)]
     if name.lower() == "solved":
         return list(solved_ability(*inner))
@@ -943,6 +954,10 @@ def _triggered(line: Line, result: ParsedFace) -> list[Ability]:
         )
         return [Ability.unreadable(line.text)]
 
+    # The trigger reader returns at the first point it can stop; read whole,
+    # it ends on its comma. If it stopped short ("whenever you cast" + "a
+    # noncreature or Otter spell"), its condition is only partly read.
+    whole_trigger = stream.mark() > 0 and stream.tokens[stream.mark() - 1].text == ","
     effects = _modal_effects(line, stream, result) if line.modes else parse_effects(stream)
     if effects is not None and _has_once_each_turn(effects):
         # CR 603.2f: the limit belongs to the trigger, not to the effect that
@@ -962,6 +977,7 @@ def _triggered(line: Line, result: ParsedFace) -> list[Ability]:
             trigger=_trigger_zones(trigger, body),
             text=line.text,
         ),
+        approximate=None if whole_trigger else "approximate-trigger",
     )
     return [ability]
 
@@ -1008,7 +1024,12 @@ def _activated(line: Line, result: ParsedFace) -> list[Ability]:
         result.failures.append(
             ParseFailure(line.text, cost_failure or "unreadable cost", rule="cost")
         )
-        return [Ability.unreadable(line.text)]
+        # ROADMAP safeguard 2: the cost is a placeholder component the engine
+        # can never pay (CostKind.UNPARSED), so the ability is never
+        # activated; the rest is still read, for its outline.
+        from ..rules.cr100_game_concepts.cr118_costs import Cost, CostComponent
+
+        cost = Cost((CostComponent(CostKind.UNPARSED, text=cost_text.strip()),))
 
     stream = Stream.of(effect_text)
     # CR 606.3: loyalty abilities are sorcery-speed and once per turn per
@@ -1031,7 +1052,9 @@ def _activated(line: Line, result: ParsedFace) -> list[Ability]:
                 rule="activation-restriction",
             )
         )
-        return [Ability.unreadable(line.text)]
+        # Kept as an outline whose activation condition is the unread
+        # restriction: an UNPARSED condition never holds, so it can't be
+        # activated (ROADMAP safeguard 2's reasoning).
 
     effects = _modal_effects(line, stream, result) if line.modes else parse_effects(stream)
 
@@ -1930,6 +1953,7 @@ def _finish(
     *,
     rule: str,
     build,
+    approximate: str | None = None,
 ) -> Ability:
     """The only way an ability leaves this module.
 
@@ -1948,7 +1972,7 @@ def _finish(
                 rule=rule,
             )
         )
-        return Ability.unreadable(text)
+        return _outline(text, stream, rule, build, approximate=approximate)
     if not pile_references_ok(effects):
         # "The rest" with nothing looked at, or on only one branch of an "if
         # you don't": every word was read, and the sentences do not fit
@@ -1958,6 +1982,104 @@ def _finish(
         )
         return Ability.unreadable(text)
     return _bound(text, build(effects), result, rule=rule)
+
+
+def _outline(text: str, stream: Stream, rule: str, build, *, approximate: str | None = None) -> Ability:
+    """An ability whose kind, trigger and cost read but whose body didn't
+    (ROADMAP "Parsed vs working"): the outline is kept, with a placeholder
+    body - a DUMMY named ``unread-<rule>-<first words unread>`` (the census
+    cluster), the unread words as its text and its flags as keywords. The
+    failure stays recorded, so the ability is still not read (``understood``
+    is False), only parsed; the engine never runs it while the placeholder
+    is unbuilt. Unreadable if the outline itself can't be built."""
+    from .dummies import UNREAD_PREFIX, placeholder_flags
+
+    remaining = list(stream.unreached())
+    words = [w.lower() for w in remaining if re.fullmatch(r"[A-Za-z][A-Za-z']*", w)][:3]
+    key = UNREAD_PREFIX + "-".join([rule or "ability", *[w.replace("'", "") for w in words]])
+    if approximate:
+        # ROADMAP safeguard 4: a part read only partly (the trigger
+        # condition) is a placeholder kind of its own, whatever the body.
+        key = approximate
+    unread = " ".join(remaining) or text
+    placeholder = Effect(EffectKind.DUMMY, rule=key, text=unread, keywords=placeholder_flags(text))
+    try:
+        ability = build((placeholder,))
+    except Exception:  # noqa: BLE001 - an outline that can't be built is unread
+        return Ability.unreadable(text)
+    if ability is None or ability.unparsed:
+        return Ability.unreadable(text)
+    return ability
+
+
+def _inert_to_placeholders(ability: Ability) -> Ability:
+    """An UNPARSED node inside an ability that otherwise read (an inert
+    keyword expansion, a clause wrapped as unread) becomes an ``unread-inert-*``
+    placeholder in its place: the ability keeps its outline and the rest of
+    its body, and stays inactive until the placeholder is built. An
+    unreadable ability as a whole is left as it is."""
+    from dataclasses import replace
+
+    from .dummies import UNREAD_PREFIX, placeholder_flags
+
+    if ability.unparsed or not any(n.kind is EffectKind.UNPARSED for e in ability.effects for n in e.walk()):
+        return ability
+
+    def swap(effect: Effect) -> Effect:
+        if effect.kind is EffectKind.UNPARSED:
+            words = [w.lower() for w in re.findall(r"[A-Za-z][A-Za-z']*", effect.text or "")][:3]
+            key = UNREAD_PREFIX + "-".join(["inert", *[w.replace("'", "") for w in words]])
+            return Effect(EffectKind.DUMMY, rule=key, text=effect.text, keywords=placeholder_flags(effect.text or ability.text))
+        if not effect.children and not effect.otherwise:
+            return effect
+        return replace(
+            effect,
+            children=tuple(swap(c) for c in effect.children),
+            otherwise=tuple(swap(c) for c in effect.otherwise),
+        )
+
+    return replace(ability, effects=tuple(swap(e) for e in ability.effects))
+
+
+def _unread_cost(ability: Ability) -> bool:
+    from ..rules.cr100_game_concepts.cr118_costs import CostKind
+
+    cost = getattr(ability, "cost", None)
+    return cost is not None and any(c.kind is CostKind.UNPARSED for c in cost.components)
+
+
+def has_unread_placeholder(ability: Ability) -> bool:
+    """Whether an ability is an outline kept around an unread body."""
+    from .dummies import is_unread_placeholder
+
+    for effect in ability.effects:
+        for node in effect.walk():
+            if node.kind is EffectKind.DUMMY and is_unread_placeholder(node.rule):
+                return True
+            if any(has_unread_placeholder(granted) for granted in node.granted_abilities
+                   if isinstance(granted, Ability)):
+                return True
+    return False
+
+
+def parsed(ability: Ability) -> bool:
+    """Every part understood, placeholders included (ROADMAP: "parsed")."""
+    return understood(ability, placeholders=True)
+
+
+def working(ability: Ability) -> bool:
+    """Parsed, and every placeholder in it built by the engine or a bonus
+    (ROADMAP: "working")."""
+    from .dummies import is_working
+
+    if _unread_cost(ability) or (ability.activation_condition is not None and ability.activation_condition.is_unparsed):
+        return False
+    return parsed(ability) and all(
+        is_working(node.rule, node.keywords)
+        for effect in ability.effects
+        for node in effect.walk()
+        if node.kind is EffectKind.DUMMY
+    )
 
 
 def _share_targets(effects):

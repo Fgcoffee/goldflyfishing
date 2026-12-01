@@ -11,6 +11,8 @@ catches that.
 
 from __future__ import annotations
 
+from mtgfish.parser.compile import understood as _understood
+
 import pytest
 from harness import Board, make_board
 
@@ -207,7 +209,7 @@ def test_an_unparsed_card_is_inert_rather_than_wrong(oracle, card_db):
     abilities = abilities_of(oracle, obj)
     # Some ability is present and marked unreadable, rather than absent or -
     # far worse - present and wrong.
-    assert any(a.unparsed for a in abilities) or abilities == ()
+    assert any(not _understood(a) for a in abilities) or abilities == ()
 
 
 def test_the_provider_reports_what_it_could_not_read(oracle, card_db):

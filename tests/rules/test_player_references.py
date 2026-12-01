@@ -14,6 +14,8 @@ The parser now binds each reference to a scope the resolution can answer
 
 from __future__ import annotations
 
+from mtgfish.parser.compile import understood as _understood
+
 import pytest
 
 from mtgfish.parser.compile import parse_card
@@ -466,7 +468,7 @@ def test_a_possessive_about_another_object_is_refused(box, name, text_part):
         for ability in face.abilities
         if text_part in ability.text
     ]
-    assert abilities and all(ability.unparsed for ability in abilities)
+    assert abilities and not any(_understood(ability) for ability in abilities)
 
 
 # ---------------------------------------------------------------------------

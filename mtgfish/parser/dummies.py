@@ -131,7 +131,11 @@ def _keyword_dummies() -> tuple[Dummy, ...]:
     )
 
 
-DUMMIES = DUMMIES + _keyword_dummies()
+DUMMIES = DUMMIES + _keyword_dummies() + (
+    Dummy("approximate-trigger", "the trigger condition was read only partly (the reader stopped before its"
+          " comma; the rest is in the placeholder's text): read it whole, then the body", "603", grammar=True),
+    Dummy("approximate-target", "a target filter read only partly", "115", grammar=True),
+)
 
 
 def _norm(text: str) -> str:
@@ -184,3 +188,87 @@ def rider(text: str) -> tuple[Dummy, str, str] | None:
 
 def by_name(name: str) -> Dummy | None:
     return next((d for d in DUMMIES if d.name == name), None)
+
+
+# ---------------------------------------------------------------------------
+# Placeholders: parsed vs working (ROADMAP "Parsed vs working", from 30 Nov)
+# ---------------------------------------------------------------------------
+
+#: An ability whose kind, trigger and cost read but whose body didn't keeps
+#: its outline with a placeholder body: a DUMMY whose ``rule`` starts with
+#: this, followed by the failing rule and the first words where the grammar
+#: stopped (the census cluster), e.g. ``unread-plain-as-long-as``. The
+#: unread words are its ``text``; its ``keywords`` are its flags.
+UNREAD_PREFIX = "unread-"
+
+#: Flags (ROADMAP safeguards 1 and 3):
+#: - ``drawback``: switching it off makes the card stronger than printed
+#:   (enters tapped, doesn't untap, can't attack or block, sacrifice it,
+#:   upkeep costs, echo, cumulative upkeep, life loss to you, "opponents
+#:   may"); the site lists such a card as "plays stronger than printed".
+#: - ``bonus``: a pure benefit, whose absence only makes the card weaker
+#:   (Path of Ancestry's scry); an ability whose only unbuilt placeholders
+#:   are bonuses still runs, without them. Conservative: when unsure, not.
+#: - ``replacement``: a replacement or prevention ("if ... would ...,
+#:   instead", "prevent") that must never be applied while it's a
+#:   placeholder (inactive anyway; the flag says why it matters).
+DRAWBACK, BONUS, REPLACEMENT = "drawback", "bonus", "replacement"
+
+#: ROADMAP safeguard 4: a trigger condition or target filter read only partly
+#: is a placeholder kind of its own; the ability stays inactive whatever its
+#: body. Like ``unread-*`` ones, these mean "not read" (only parsed).
+APPROXIMATE = frozenset({"approximate-trigger", "approximate-target"})
+
+
+def is_unread_placeholder(rule: str) -> bool:
+    """An outline's placeholder: an unread body or a partly read part."""
+    return rule.startswith(UNREAD_PREFIX) or rule in APPROXIMATE
+
+#: Registered kinds' fixed flags. Rules session: mirror these for the gate.
+FLAGS: dict[str, frozenset[str]] = {
+    "mana-spent-trigger": frozenset({BONUS}),
+    "mana-colour-limit": frozenset({DRAWBACK}),
+    # Champion: without it, the creature stays with nothing exiled or
+    # sacrificed (CR 702.72a); compleated: full loyalty however paid (CR
+    # 702.150a); spree: the modes would be chosen without their costs.
+    "keyword-champion": frozenset({DRAWBACK}),
+    "keyword-compleated": frozenset({DRAWBACK}),
+    "keyword-spree": frozenset({DRAWBACK}),
+}
+
+_DRAWBACK_WORDS = re.compile(
+    r"enters? (?:the battlefield )?tapped|doesn't untap|don't untap|can't attack|can't block"
+    r"|can't be blocked except|sacrifice (?:it|this|that|him|her)\b|sacrifice [a-z]+ (?:creature|permanent|land)s? (?:you control|of your choice)"
+    r"|at the beginning of your upkeep, [^.]*\b(?:pay|sacrifice|lose)|\becho\b|cumulative upkeep"
+    r"|you lose \w+ life|you lose life|deals? \w+ damage to you\b|damage to you and|opponents? may|each opponent may"
+    r"|skip your|discard (?:a|your|two|three) |exile (?:it|this) at|return (?:it|this) to (?:its|your) owner's hand at"
+    r"|loses? all abilities|you can't|your opponents? (?:draw|gain|create)|target opponent (?:draws|gains|creates)"
+    r"|an opponent (?:draws|gains|creates|gains control)|gains? control of (?:it|this)",
+    re.IGNORECASE,
+)
+_REPLACEMENT_WORDS = re.compile(r"\bwould\b[^.]*\binstead\b|\bprevent\b|\bif [^.]* would\b", re.IGNORECASE)
+
+
+def placeholder_flags(text: str) -> tuple[str, ...]:
+    """The flags of an ``unread-*`` placeholder, from its words (never
+    ``bonus``: nothing unread is known to be a pure benefit)."""
+    out = []
+    if _DRAWBACK_WORDS.search(text or ""):
+        out.append(DRAWBACK)
+    if _REPLACEMENT_WORDS.search(text or ""):
+        out.append(REPLACEMENT)
+    return tuple(out)
+
+
+def flags_of(rule: str, keywords: tuple[str, ...] = ()) -> frozenset[str]:
+    """A placeholder's flags: the registry's for a named kind, its own
+    (``keywords``) for an ``unread-*`` one."""
+    if is_unread_placeholder(rule):
+        return frozenset(k for k in keywords if k in (DRAWBACK, BONUS, REPLACEMENT))
+    return FLAGS.get(rule, frozenset())
+
+
+def is_working(rule: str, keywords: tuple[str, ...] = ()) -> bool:
+    """Whether a placeholder lets its ability play: built by the engine, or
+    a bonus (skipped while the rest runs)."""
+    return rule in ENGINE_IMPLEMENTED or BONUS in flags_of(rule, keywords)

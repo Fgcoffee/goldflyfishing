@@ -153,16 +153,33 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 1,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "-8: this deals 10 damage to target player or planeswalker and each creature that player or that planeswalker's controller controls."
+       "kind": 998,
+       "rule": "unread-activated-that-player-or",
+       "text": "that player or that planeswalker's controller controls ."
       }
      ],
      "text": "-8: this deals 10 damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.",
-     "unparsed": true
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -8
+        },
+        "text": "-8"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
     }
    ],
    "failures": [

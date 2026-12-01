@@ -14,6 +14,8 @@ say a card does not work than to invent a rule for it.
 
 from __future__ import annotations
 
+from mtgfish.parser.compile import understood as _understood
+
 import pytest
 
 from mtgfish.parser.clauses import parse_effects
@@ -198,7 +200,7 @@ def test_an_unreadable_activation_restriction_fails_the_whole_ability():
     made, failures = abilities_of(
         "{2}: Draw a card. Activate only during combat before blockers are declared."
     )
-    assert made[0].unparsed
+    assert not _understood(made[0])
     assert failures and failures[0].rule == "activation-restriction"
 
 

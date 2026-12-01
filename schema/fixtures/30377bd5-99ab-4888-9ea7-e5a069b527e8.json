@@ -73,29 +73,29 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "+ {1} - Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy."
+       "kind": 998,
+       "rule": "unread-plain-copy-target-instant",
+       "text": "+ {1} - Copy target instant spell , sorcery spell , activated ability , or triggered ability . You may choose new targets for the copy ."
       }
      ],
-     "text": "+ {1} - Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy.",
-     "unparsed": true
+     "text": "+ {1} - Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy."
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "+ {1} - Change the target of target spell or ability with a single target."
+       "kind": 998,
+       "rule": "unread-plain-change-the-target",
+       "text": "+ {1} - Change the target of target spell or ability with a single target ."
       }
      ],
-     "text": "+ {1} - Change the target of target spell or ability with a single target.",
-     "unparsed": true
+     "text": "+ {1} - Change the target of target spell or ability with a single target."
     }
    ],
    "failures": [

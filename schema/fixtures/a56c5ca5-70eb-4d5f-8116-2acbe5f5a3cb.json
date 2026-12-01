@@ -188,16 +188,36 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 1,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "-8: You get an emblem with \"You may cast instant and sorcery spells from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead.\""
+       "kind": 998,
+       "keywords": [
+        "replacement"
+       ],
+       "rule": "unread-activated-you-get-an",
+       "text": "You get an emblem with \" You may cast instant and sorcery spells from your graveyard . If a spell cast this way would be put into your graveyard , exile it instead . \""
       }
      ],
      "text": "-8: You get an emblem with \"You may cast instant and sorcery spells from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead.\"",
-     "unparsed": true
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -8
+        },
+        "text": "-8"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
     }
    ],
    "failures": [

@@ -14,6 +14,8 @@ opponent" meant every opponent. "Exile up to one other target creature"
 
 from __future__ import annotations
 
+from mtgfish.parser.compile import understood as _understood
+
 from dataclasses import replace
 
 import pytest
@@ -482,7 +484,7 @@ def _readable(db, name, fragment):
     for face in parse_card(db.lookup(name)).faces:
         for ability in face.abilities:
             if fragment in ability.text:
-                return not ability.unparsed
+                return _understood(ability)
     raise AssertionError(f"{name} has no ability with {fragment!r}")
 
 

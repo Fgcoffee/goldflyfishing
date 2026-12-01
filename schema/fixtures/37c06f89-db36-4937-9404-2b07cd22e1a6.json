@@ -126,16 +126,16 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you control also gain indestructible until end of turn."
+       "kind": 998,
+       "rule": "unread-plain-if-the-gift",
+       "text": "If the gift was promised , permanents you control also gain indestructible until end of turn ."
       }
      ],
-     "text": "You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you control also gain indestructible until end of turn.",
-     "unparsed": true
+     "text": "You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you control also gain indestructible until end of turn."
     }
    ],
    "failures": [

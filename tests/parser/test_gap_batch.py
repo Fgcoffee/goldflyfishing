@@ -8,6 +8,8 @@ category regressing is much harder to notice than a card regressing.
 
 from __future__ import annotations
 
+from mtgfish.parser.compile import understood as _understood
+
 import pytest
 
 from mtgfish.parser.clauses import parse_effects
@@ -545,7 +547,7 @@ def test_cast_this_spell_only_during_is_not_an_instruction(card_db):
 
     face = parse_card(card_db.lookup("Delirium")).faces[0]
     line = next(a for a in face.abilities if a.text.startswith("Cast this spell only"))
-    assert line.unparsed
+    assert not _understood(line)
 
 
 @pytest.mark.parametrize("name", ["Purphoros, God of the Forge", "Xenagos, God of Revels"])

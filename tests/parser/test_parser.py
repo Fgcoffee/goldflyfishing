@@ -11,6 +11,8 @@ Everything else here is ordinary correctness. Those two are load-bearing.
 
 from __future__ import annotations
 
+from mtgfish.parser.compile import understood as _understood
+
 import pytest
 
 from mtgfish.parser import parse_card, parse_face
@@ -55,7 +57,7 @@ def test_leftover_tokens_fail_the_whole_ability(card_db):
         is_permanent=False,
     )
     assert len(abilities) == 1
-    assert abilities[0].unparsed
+    assert not _understood(abilities[0])
     assert result.failures
     assert result.failures[0].reason == "not fully consumed"
 

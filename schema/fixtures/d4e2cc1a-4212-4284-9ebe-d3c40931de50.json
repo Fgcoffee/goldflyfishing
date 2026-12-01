@@ -86,16 +86,31 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 2,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "At the beginning of your upkeep, sacrifice this enchantment unless any player pays {3}."
+       "kind": 998,
+       "keywords": [
+        "drawback"
+       ],
+       "rule": "unread-triggered-unless-any-player",
+       "text": "unless any player pays {3} ."
       }
      ],
      "text": "At the beginning of your upkeep, sacrifice this enchantment unless any player pays {3}.",
-     "unparsed": true
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        127
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "at the beginning of upkeep"
+     }
     },
     {
      "$": "Ability",

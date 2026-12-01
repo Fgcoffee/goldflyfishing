@@ -61,16 +61,35 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 2,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "At the beginning of combat on your turn, choose up to one target Vehicle you control. Until end of turn, it becomes an artifact creature and gains haste."
+       "kind": 998,
+       "rule": "approximate-trigger",
+       "text": "target Vehicle you control . Until end of turn , it becomes an artifact creature and gains haste ."
       }
      ],
      "text": "At the beginning of combat on your turn, choose up to one target Vehicle you control. Until end of turn, it becomes an artifact creature and gains haste.",
-     "unparsed": true
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        121
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "phases": {
+       "$set": [
+        {
+         "$int": 2
+        }
+       ]
+      },
+      "text": "at the beginning of combat"
+     }
     },
     {
      "$": "Ability",
@@ -165,29 +184,59 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 1,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "0: Create a 3/2 colorless Vehicle artifact token with crew 1."
+       "kind": 998,
+       "rule": "unread-activated",
+       "text": "1 ."
       }
      ],
      "text": "0: Create a 3/2 colorless Vehicle artifact token with crew 1.",
-     "unparsed": true
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "text": "+0"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 1,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "-7: You get an emblem with \"Whenever an artifact you control enters, this emblem deals 3 damage to any target.\""
+       "kind": 998,
+       "rule": "unread-activated-you-get-an",
+       "text": "You get an emblem with \" Whenever an artifact you control enters , this emblem deals 3 damage to any target . \""
       }
      ],
      "text": "-7: You get an emblem with \"Whenever an artifact you control enters, this emblem deals 3 damage to any target.\"",
-     "unparsed": true
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -7
+        },
+        "text": "-7"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
     }
    ],
    "failures": [

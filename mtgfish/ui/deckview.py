@@ -19,6 +19,7 @@ from __future__ import annotations
 from ..data.cards import CardDef
 from ..data.db import CardDatabase
 from ..parser import parse_card
+from ..parser.compile import understood
 from ..rules.cr100_game_concepts.cr106_mana import ManaSymbolKind
 from ..rules.cr600_spells_and_abilities.effects import EffectKind
 from ..rules.kernel.enums import COLOR_LETTERS, COLOR_ORDER, CardType, Color, color_letters
@@ -86,14 +87,13 @@ def parse_status(card: CardDef, verdicts=None) -> dict:
         ability.text or ability.kind.name
         for face in parsed.faces
         for ability in face.abilities
-        if ability.unparsed
-        or any(node.is_unparsed for effect in ability.effects for node in effect.walk())
+        if not understood(ability)
     ]
     # Recognised, not implemented yet (mtgfish.parser.dummies): the parser
     # knows the shape, the engine skips it. Counted as read, so a card whose
     # only gaps are these is "ok"; the site says so separately. The same
     # list the browser engine's parseStatus gives (engine/src/sim/payload.ts).
-    from ..parser.dummies import ENGINE_IMPLEMENTED
+    from ..parser.dummies import ENGINE_IMPLEMENTED, is_unread_placeholder
 
     recognised = sorted(
         {
@@ -103,6 +103,8 @@ def parse_status(card: CardDef, verdicts=None) -> dict:
             for effect in ability.effects
             for node in effect.walk()
             if node.kind is EffectKind.DUMMY and node.rule and node.rule not in ENGINE_IMPLEMENTED
+            # An outline around an unread body is unread, not recognised.
+            and not is_unread_placeholder(node.rule)
         }
     )
     if total == 0:

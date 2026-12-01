@@ -49,7 +49,7 @@
    "face": 0,
    "face_name": "Into the Flood Maw",
    "card_hash": "96600a460f3bb7f24149a0985eaa0547",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -152,21 +152,8 @@
       },
       {
        "$": "Effect",
-       "kind": 999,
-       "duration": 0,
-       "children": [
-        {
-         "$": "Effect",
-         "kind": 32,
-         "targets": {
-          "$": "ObjectFilter",
-          "types_none": 16,
-          "controller": 2
-         },
-         "is_targeted": true,
-         "text": "return to hand"
-        }
-       ],
+       "kind": 998,
+       "rule": "unread-inert-if-would-instead",
        "text": "if ... would ..., ... instead"
       }
      ],

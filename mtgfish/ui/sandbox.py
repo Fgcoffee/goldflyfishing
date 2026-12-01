@@ -31,7 +31,7 @@ from dataclasses import dataclass, field, fields, replace
 
 from ..data.db import CardDatabase
 from ..parser import parse_card
-from ..parser.compile import OracleAbilities
+from ..parser.compile import OracleAbilities, understood
 from ..parser.explain import explain_ability
 from ..parser.verdicts import Verdict, VerdictStore
 from ..rules.cr100_game_concepts.cr117_priority import Action, ActionKind
@@ -375,7 +375,7 @@ class Sandbox:
                             # the opcodes. Read this against the oracle text
                             # above it: that comparison is the review.
                             "understood": explain_ability(ability),
-                            "unparsed": ability.unparsed,
+                            "unparsed": not understood(ability),
                             "keyword": ability.keyword,
                             "effects": [
                                 node.kind.name
@@ -856,10 +856,10 @@ class Sandbox:
             "summoning_sick": obj.summoning_sick,
             "keywords": sorted(k for k in chars.keywords if k),
             "abilities": [
-                {"text": a.text or str(a), "unparsed": a.unparsed}
+                {"text": a.text or str(a), "unparsed": not understood(a)}
                 for a in chars.abilities
             ],
-            "unreadable": any(a.unparsed for a in chars.abilities),
+            "unreadable": any(not understood(a) for a in chars.abilities),
         }
 
     def _name(self, obj: GameObject | None) -> str:

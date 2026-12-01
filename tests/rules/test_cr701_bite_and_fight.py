@@ -12,6 +12,8 @@ creature told to fight is an illegal target, neither deals damage.
 
 from __future__ import annotations
 
+from mtgfish.parser.compile import understood as _understood
+
 from dataclasses import replace
 
 import pytest
@@ -199,7 +201,7 @@ def test_another_target_creature_must_differ_from_the_biter(box):
 def test_bites_the_engine_cannot_place_stay_unread(box, name):
     _need(box, name)
     face = parse_card(box.db.lookup(name)).faces[0]
-    assert any(a.unparsed for a in face.abilities)
+    assert any(not _understood(a) for a in face.abilities)
 
 
 # ---------------------------------------------------------------------------
@@ -278,7 +280,7 @@ def test_primal_might_with_no_creature_to_fight_still_pumps(box):
 def test_fights_the_engine_cannot_place_stay_unread(box, name):
     _need(box, name)
     face = parse_card(box.db.lookup(name)).faces[0]
-    assert any(a.unparsed for a in face.abilities)
+    assert any(not _understood(a) for a in face.abilities)
 
 
 def test_this_creature_fights_names_the_source(box):

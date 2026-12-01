@@ -67,42 +67,45 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "+ {1}{U} - Counter target spell."
+       "kind": 998,
+       "rule": "unread-plain-counter-target-spell",
+       "text": "+ {1} {U} - Counter target spell ."
       }
      ],
-     "text": "+ {1}{U} - Counter target spell.",
-     "unparsed": true
+     "text": "+ {1}{U} - Counter target spell."
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "+ {3} - Create a token that's a copy of target artifact or creature you control."
+       "kind": 998,
+       "rule": "unread-plain-create-a-token",
+       "text": "+ {3} - Create a token that's a copy of target artifact or creature you control ."
       }
      ],
-     "text": "+ {3} - Create a token that's a copy of target artifact or creature you control.",
-     "unparsed": true
+     "text": "+ {3} - Create a token that's a copy of target artifact or creature you control."
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "+ {2} - Draw two cards, then discard a card."
+       "kind": 998,
+       "keywords": [
+        "drawback"
+       ],
+       "rule": "unread-plain-draw-two-cards",
+       "text": "+ {2} - Draw two cards , then discard a card ."
       }
      ],
-     "text": "+ {2} - Draw two cards, then discard a card.",
-     "unparsed": true
+     "text": "+ {2} - Draw two cards, then discard a card."
     }
    ],
    "failures": [

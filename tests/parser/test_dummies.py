@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from mtgfish.parser.compile import understood as _understood
+
 import pytest
 
 from mtgfish.parser import dummies
@@ -144,7 +146,7 @@ def test_that_land_is_not_every_land(card_db):
 
     face = parse_card(card_db.lookup("Benthic Explorers")).faces[0]
     mana = next(a for a in face.abilities if "could produce" in a.text)
-    assert mana.unparsed
+    assert not _understood(mana)
 
 
 @pytest.mark.parametrize("name", ["Utopia Sprawl", "Shimmerwilds Growth"])

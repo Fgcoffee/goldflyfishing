@@ -115,16 +115,30 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 2,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "When this is put into a graveyard from anywhere, its owner shuffles their graveyard into their library."
+       "kind": 998,
+       "rule": "unread-triggered-graveyard-into-their",
+       "text": "graveyard into their library ."
       }
      ],
      "text": "When this is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.",
-     "unparsed": true
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        4
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "uses_last_known_information": true,
+      "text": "whenever something is put into a graveyard"
+     }
     }
    ],
    "failures": [

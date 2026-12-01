@@ -155,12 +155,12 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "Creatures you control can boast twice during each of your turns rather than once."
+       "kind": 998,
+       "rule": "unread-plain-creatures-you-control",
+       "text": "Creatures you control can boast twice during each of your turns rather than once ."
       }
      ],
-     "text": "Creatures you control can boast twice during each of your turns rather than once.",
-     "unparsed": true
+     "text": "Creatures you control can boast twice during each of your turns rather than once."
     }
    ],
    "failures": [

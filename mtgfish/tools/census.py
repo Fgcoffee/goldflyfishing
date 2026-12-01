@@ -127,7 +127,10 @@ def _inert_extent(ability) -> dict:
 
 def _census_one(card) -> dict:
     from ..parser import parse_card
+    from ..parser.compile import parsed as parsed_ability
+    from ..parser.dummies import is_unread_placeholder
     from ..parser.compile import understood
+    from ..parser.compile import working as working_ability
     from ..parser.explain import explain_ability
 
     parsed = parse_card(card)
@@ -143,7 +146,19 @@ def _census_one(card) -> dict:
                 "text": ability.text,
                 "ok": ok,
                 "kind": ability.kind.name,
+                # ROADMAP "Parsed vs working": every part understood with
+                # placeholders allowed; and every placeholder built or a bonus.
+                "parsed": parsed_ability(ability),
+                "working": working_ability(ability),
             }
+            dummies = [
+                [node.rule, list(node.keywords) if is_unread_placeholder(node.rule) else []]
+                for effect in ability.effects
+                for node in effect.walk()
+                if node.kind.name == "DUMMY"
+            ]
+            if dummies:
+                row["dummies"] = dummies
             try:
                 row["ir"] = explain_ability(ability)
             except Exception as exc:  # noqa: BLE001 - a census must finish
@@ -184,6 +199,8 @@ def _census_one(card) -> dict:
                         "face": face_index,
                         "text": failure.text,
                         "ok": False,
+                        "parsed": False,
+                        "working": False,
                         "kind": "NONE",
                         "reason": failure.reason,
                         "rule": failure.rule,
@@ -333,6 +350,44 @@ def summary(records: list[dict]) -> str:
         if head:
             ok = sum(1 for r in head if r["status"] == "ok")
             lines.append(f"Top {top:>5} by play rate: {ok}/{len(head)} fully read")
+    if any("parsed" in a for a in abilities):
+        lines.append(parsed_working(records))
+    return "\n".join(lines)
+
+
+def card_parsed(record: dict) -> bool:
+    """Every ability parsed, placeholders included (an older census has no field)."""
+    rows = record["abilities"]
+    return bool(rows) and all(a.get("parsed", a["ok"]) for a in rows)
+
+
+def card_working(record: dict) -> bool:
+    """Every ability working: read, and no unbuilt placeholder but bonuses."""
+    rows = record["abilities"]
+    return bool(rows) and all(a.get("working", a["ok"]) and a.get("parsed", a["ok"]) for a in rows)
+
+
+def parsed_working(records: list[dict]) -> str:
+    """ROADMAP "Parsed vs working": both numbers, whole pool and by play rate."""
+    texted = [r for r in records if r["status"] in ("ok", "failed")]
+    abilities = [a for r in texted for a in r["abilities"]]
+
+    def pct(n, d):
+        return f"{n} of {d} ({100.0 * n / d:.2f}%)" if d else "0"
+
+    lines = [
+        f"Parsed:     cards {pct(sum(map(card_parsed, texted)), len(texted))};"
+        f" abilities {pct(sum(1 for a in abilities if a.get('parsed')), len(abilities))}",
+        f"Working:    cards {pct(sum(map(card_working, texted)), len(texted))};"
+        f" abilities {pct(sum(1 for a in abilities if a.get('working') and a.get('parsed')), len(abilities))}",
+    ]
+    ranked = sorted((r for r in texted if r.get("rank") is not None), key=lambda r: r["rank"])
+    for top in (100, 1000, 5000):
+        head = ranked[:top]
+        if head:
+            lines.append(
+                f"Top {top:>5}: parsed {sum(map(card_parsed, head))}, working {sum(map(card_working, head))}"
+            )
     return "\n".join(lines)
 
 

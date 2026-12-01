@@ -79,16 +79,29 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 2,
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
-       "text": "At the beginning of enchanted player's upkeep, this Aura deals 1 damage to that player or a planeswalker that player controls."
+       "kind": 998,
+       "rule": "unread-triggered-a-planeswalker-that",
+       "text": "a planeswalker that player controls ."
       }
      ],
      "text": "At the beginning of enchanted player's upkeep, this Aura deals 1 damage to that player or a planeswalker that player controls.",
-     "unparsed": true
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        127
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 14001
+      },
+      "text": "at the beginning of upkeep"
+     }
     }
    ],
    "failures": [

@@ -108,6 +108,51 @@ Area: keywords, costs, trigger conditions and activation restrictions
   (Coastal Piracy, Questing Beast). Census: +46 cards, 0 lost, 0 changed.
   Tests: `tests/parser/test_trigger_batch6.py`.
 
+- **Batch 7: parsed vs working (ROADMAP "Parsed vs working", the auditor's
+  top priority from 1 Dec).**
+  - **Outlines kept** (`compile._outline`): an ability whose kind, trigger,
+    cost and restrictions read but whose body doesn't keeps its outline, with
+    a DUMMY body named `unread-<rule>-<first words unread>` (the census
+    cluster, e.g. `unread-plain-as-long-as`), the unread words as `text` and
+    its flags as `keywords`. The ParseFailure stays recorded, so "fully read",
+    the readings of every read card and the "not read" tests are unchanged;
+    such an ability is *parsed* (`compile.parsed`), not read (`understood`).
+  - **Inert nodes:** an UNPARSED node inside an otherwise read ability becomes
+    an `unread-inert-*` placeholder in place (`_inert_to_placeholders`).
+  - **Safeguard 2, costs:** an unreadable cost becomes one `CostKind.UNPARSED`
+    component (the engine already refuses to pay it: never activatable) and
+    the rest of the ability is still read; an unreadable activation
+    restriction is kept as the UNPARSED activation condition (never holds).
+  - **Safeguards 1 and 3, flags** (`dummies.py`): `drawback`, `bonus`,
+    `replacement`. Named kinds in `FLAGS` (bonus: mana-spent-trigger;
+    drawback: mana-colour-limit, keyword-champion, keyword-compleated,
+    keyword-spree); `unread-*` placeholders get theirs from their words
+    (`placeholder_flags`: enters tapped, doesn't untap, can't attack/block,
+    sacrifice it, upkeep payments, echo, cumulative upkeep, life loss or
+    damage to you, opponents may...; would...instead / prevent ->
+    `replacement`), never `bonus`. `is_working(rule, keywords)`: built
+    (ENGINE_IMPLEMENTED) or bonus.
+  - **Numbers:** the census prints Parsed and Working (cards and abilities,
+    whole pool and top 100/1,000/5,000); `dummy_backlog.md` carries them, an
+    **unlock** column (cards for which the kind is the only missing kind, top
+    1,000 / 5,000 / all) and is sorted by it, and lists the top 60 `unread-*`
+    kinds separately.
+  - Census against the pushed head: 0 gained, 0 lost, 0 changed; the ability
+    count grows by 46 (a Saga line covering several chapters now gives one
+    outline per chapter instead of one unreadable ability).
+  - **Safeguard 4:** `approximate-trigger` (registered): when the trigger
+    reader stopped before the comma (Harnesser of Storms: "whenever you cast"
+    + an unread "a noncreature or Otter spell"), the outline's placeholder is
+    `approximate-trigger` whatever the body, so a wider trigger is never kept
+    as if read. `approximate-target` is registered; nothing emits it yet.
+    Wholly unread triggers stay unread (no outline without a trigger).
+  - **Rules session:** the gate reads `rule.startswith("unread-")` placeholders'
+    flags from `keywords`, named kinds' from `dummies.FLAGS` (mirror it as you
+    did IMPLEMENTED_DUMMIES). Until the gate lands the engine skips and logs
+    every placeholder as before; an outline trigger now fires and does nothing
+    (logged), an outline activated ability is skipped by the bot (F72), and a
+    placeholder cost is never payable.
+
 ## Numbers (census, format pool)
 
 | | 29 Nov baseline | after batch 1 | after batch 2 |
@@ -124,6 +169,19 @@ After batch 5: abilities 45,862 / 63,545 (72.17%); cards 18,196 of 33,032
 (55.09%); top 100: 97; top 1,000: 845; top 5,000: 2,956.
 After batch 6: abilities 45,924 (72.27%); cards 18,242 (55.23%); top 1,000:
 846; top 5,000: 2,968.
+
+**Parsed vs working (after batch 7, 1 Dec):**
+
+| | parsed | working | fully read (old) |
+|---|---|---|---|
+| cards, whole pool | 31,362 of 33,032 (94.94%) | 18,007 (54.51%) | 18,249 |
+| abilities | 61,731 of 63,591 (97.08%) | 45,468 (71.50%) | 45,932 |
+| top 100 | 100 | 97 | 97 |
+| top 1,000 | 985 | 844 | 846 |
+| top 5,000 | 4,744 | 2,940 | 2,970 |
+
+(Working counts a built or bonus placeholder; fully read counts every named
+dummy as read, built or not, so it's a little above working.)
 
 Next (from 1 Dec, the auditor's top priority, ROADMAP "Parsed vs working"):
 outlines kept when the body fails, the safety rules, drawback/bonus flags,
