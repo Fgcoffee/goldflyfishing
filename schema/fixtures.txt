@@ -148,7 +148,6 @@ Mistrise Village
 Mystic Sanctuary
 The Great Henge
 Teysa Karlov
-Blood Artist
 Soul Warden
 Purphoros, God of the Forge
 How to Start a Riot
@@ -162,14 +161,11 @@ Stronghold Discipline
 Mistblade Shinobi
 Living Death
 Caustic Wasps
-Seedborn Muse
 Leyline of the Void
-Boseiju, Who Endures
 Unwinding Clock
 Cabal Ritual
 Archway of Innovation
 Birgi, God of Storytelling // Harnfel, Horn of Bounty
-Living Death
 Pyromancer's Goggles
 Boseiju, Who Shelters All
 Hall of the Bandit Lord
