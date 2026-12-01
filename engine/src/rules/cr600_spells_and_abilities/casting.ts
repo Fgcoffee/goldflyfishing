@@ -54,7 +54,9 @@ import {
 import { chosenAlternativeCost, computeTotalCost, recordAlternativeCost, recordedPayments } from "./total_cost";
 import { targetOptional } from "./effect_props";
 import { pendingTrigger, resolveManaTriggers } from "./triggers";
-import { putStormTriggers, takeSpellRiders } from "../dummies";
+import { putStormTriggers, spliceOnto, takeSpellRiders } from "../dummies";
+import { fromIR } from "../mana/cost";
+import { payCost } from "./paying";
 
 export { CastError } from "./cast_error";
 export { activationManaCost, canPayActivation, payActivation } from "./paying";
@@ -121,6 +123,8 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action): GameObje
   invalidateAllCharacteristics(game);
   // "The next spell you cast this turn has ..." (rules/dummies.ts): from now, before its cost.
   const riders = takeSpellRiders(game, playerId, spell);
+  // Splice onto Arcane (rules/dummies.ts): the added text is the spell's before targets; its costs after the spell's own.
+  const spliced = spliceOnto(game, playerId, spell, fromIR(characteristicsOf(game, spell).manaCost));
   // CR 702.36a, 708.2: a morph spell is face down from the moment it is on the stack.
   if (isFaceDownCast(game, spell, act)) {
     spell.faceDown = true;
@@ -156,12 +160,14 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action): GameObje
       total.unpayable = false;
     }
     pay(game, playerId, total, spell);
+    for (const cost of spliced.costs) if (!payCost(game, playerId, cost)) throw new CastError("cannot pay the splice cost");
     if (spell.castWithoutPaying) spell.manaSpent = 0;
     recordAlternativeCost(game, spell, act);
   } catch (e) {
     if (!(e instanceof CastError)) throw e;
     restoreManaCheckpoint(game, playerId, checkpoint);
     riders.undo();
+    spliced.undo();
     logRecord(game, "Cast rewound; the game state is unchanged", { kind: "rewind" });
     moveObject(game, spell, originZone, { toPlayer: cardObject.owner });
     throw e;

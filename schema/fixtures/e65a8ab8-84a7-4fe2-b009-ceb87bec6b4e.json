@@ -1,0 +1,133 @@
+{
+ "ir_version": 2,
+ "oracle_id": "e65a8ab8-84a7-4fe2-b009-ceb87bec6b4e",
+ "name": "Glacial Ray",
+ "card_hash": "563ee32159a948b32c95dd2d51a86a43",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "e65a8ab8-84a7-4fe2-b009-ceb87bec6b4e",
+  "name": "Glacial Ray",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Glacial Ray",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64,
+     "subtypes": [
+      "Arcane"
+     ]
+    },
+    "oracle_text": "Glacial Ray deals 2 damage to any target.\nSplice onto Arcane {1}{R} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+    "colors": 8,
+    "keywords": [
+     "Splice"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 21296,
+  "scryfall_uri": "https://scryfall.com/card/mma/115/glacial-ray?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "e65a8ab8-84a7-4fe2-b009-ceb87bec6b4e",
+   "name": "Glacial Ray",
+   "face": 0,
+   "face_name": "Glacial Ray",
+   "card_hash": "563ee32159a948b32c95dd2d51a86a43",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 50,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_any": 38,
+        "includes_players": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "is_targeted": true,
+       "text": "deal damage to any target"
+      }
+     ],
+     "text": "this deals 2 damage to any target."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "pay_cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "kind": 0,
+             "generic": 1,
+             "text": "{1}"
+            },
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 8,
+             "text": "{R}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "keywords": [
+        "onto Arcane"
+       ],
+       "rule": "keyword-splice",
+       "text": "Splice onto Arcane {1}{R}"
+      }
+     ],
+     "text": "Splice onto Arcane {1}{R}",
+     "keyword": "Splice"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

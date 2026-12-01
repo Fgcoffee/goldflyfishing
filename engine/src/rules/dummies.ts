@@ -7,7 +7,7 @@
  * Not a Python port: Python had no such abilities.
  */
 
-import type { Ability, Effect, ObjectFilter } from "../ir";
+import type { Ability, Cost, Effect, ObjectFilter } from "../ir";
 import { CardType, Color, Duration, Zone } from "../kernel/enums";
 import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, type Game, type SpellRider } from "../kernel/game";
 import { addCounters, isLive, ObjectKind } from "../kernel/gameobject";
@@ -27,7 +27,8 @@ import { charsManaValue, hasKeyword, hasType } from "./cr200_parts_of_a_card/cha
 import { shuffle } from "../kernel/random";
 import { creatureTypesOf } from "./cr200_parts_of_a_card/typeline";
 import { addMana, manaOfKind, removeMana, type ManaKind, type ManaRider } from "./mana/pool";
-import { increasedBy, parseCost, reducedBy, reducedByMana, type ManaCost } from "./mana/cost";
+import { fromIR, increasedBy, parseCost, plus, reducedBy, reducedByMana, type ManaCost } from "./mana/cost";
+import { canProduceFor } from "./cr600_spells_and_abilities/mana_host";
 import { pendingTrigger } from "./cr600_spells_and_abilities/triggers";
 import { MAY_CHOOSE_NEW_TARGETS } from "./cr700_additional_rules/faces";
 import { event, EventKind } from "../kernel/events";
@@ -35,7 +36,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -1003,4 +1004,52 @@ function dethrone(game: Game, source: ObjectId): boolean {
   addCounters(obj, "+1/+1", 1);
   invalidateObjects(game, [obj.id]);
   return true;
+}
+
+// -- keyword-splice -----------------------------------------------------------------------
+
+/**
+ * CR 702.47a-b: as a spell of the named subtype (Arcane) is cast, each other
+ * card in hand with "Splice onto <subtype>" may be revealed and its splice
+ * cost paid; the spell gets that card's text (its spell abilities), the
+ * spliced card stays in hand. Each card once (CR 702.47c). Spliced now, before
+ * targets (601.2b), so the added text's targets are chosen with the rest.
+ * Spliced when the spell's mana cost plus every splice cost so far can be
+ * paid (no agent choice: `chooseSplice` may decline). Returns the costs to
+ * pay after the spell's own, and how to take it back on a rewind.
+ */
+export function spliceOnto(game: Game, playerId: PlayerId, spell: GameObject, spellCost: ManaCost): { costs: Cost[]; undo: () => void } {
+  const c = characteristicsOf(game, spell);
+  const effectsBefore = game.continuousEffects.length;
+  const costs: Cost[] = [];
+  let total = spellCost;
+  const agent = agentFor(game, playerId) as { chooseSplice?(g: Game, p: PlayerId, card: GameObject): boolean } | null;
+  for (const id of player(game, playerId).hand) {
+    const card = game.objects.get(id);
+    if (card === undefined || card.id === spell.id) continue;
+    const chars = characteristicsOf(game, card);
+    for (const effect of dummiesOf(game, card, new Set(["keyword-splice"]))) {
+      const onto = /^onto (.+)$/i.exec(String(list(effect.keywords)[0] ?? ""))?.[1];
+      if (onto === undefined || !c.typeLine.subtypes.includes(onto) || effect.pay_cost == null) continue;
+      const mana = fromIR(list(effect.pay_cost.components).find((x) => num(x.kind) === 0)?.mana);
+      const next = plus(total, mana);
+      if (!canProduceFor(game, playerId, next)) continue;
+      if (agent?.chooseSplice !== undefined && !agent.chooseSplice(game, playerId, card)) continue;
+      const text = (chars.abilities as readonly Ability[]).filter((a) => num(a.kind) === ir("AbilityKind.SPELL"));
+      grantToSpell(game, spell, playerId, text, `spliced: ${chars.name}`);
+      costs.push(effect.pay_cost);
+      total = next;
+      logRecord(game, `${chars.name} is spliced onto ${c.name}`, { kind: "effect", player: playerId });
+      break;
+    }
+  }
+  return {
+    costs,
+    undo: () => {
+      if (game.continuousEffects.length > effectsBefore) {
+        game.continuousEffects.splice(effectsBefore);
+        invalidateAllCharacteristics(game);
+      }
+    },
+  };
 }

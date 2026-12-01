@@ -560,6 +560,16 @@ things, which I haven't started (for the auditor to decide):
   zones.ts already did). **Not yet:** tapping a creature to reduce the cost
   by its power (a saving only; the card costs its full harmonize cost).
   Test: `harmonize_real.test.ts`. Not in the bench or the user's decks.
+- **Built 1 Dec: `keyword-splice`** (Desperate Ritual, Glacial Ray and 20
+  more; unlock 22 by the backlog): as an Arcane spell is cast, each other
+  splice card in hand is spliced once if the spell's cost plus the splice
+  costs can be paid (an agent's `chooseSplice` may decline); its spell text
+  is granted to the spell before targets are chosen, the splice costs are
+  paid after the spell's own, and a failed payment rewinds it all. Test:
+  `splice_real.test.ts` (two Desperate Rituals: six red from four).
+  Not in the bench or the user's decks.
+- **`approximate-trigger` (unlock 863) is the parser's:** "read the trigger
+  condition whole" is a reading, not something the engine builds.
 - **`keyword-spree`: the parser's.** Its modes don't read ("+ {1} - ..."
   unparsed). The engine already does spree from IR: a CHOOSE_MODE whose
   `mode_costs` gives each mode's added cost (at least one mode, CR
