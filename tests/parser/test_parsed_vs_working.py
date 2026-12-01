@@ -26,9 +26,9 @@ def test_an_unread_body_keeps_its_outline(card_db):
 
 
 def test_a_static_outline(card_db):
-    _, ability = _ability(card_db, "Akki War Paint", "As long as")
+    _, ability = _ability(card_db, "Twenty-Toed Toad", "Your maximum hand size")
     assert ability.kind is AbilityKind.STATIC and has_unread_placeholder(ability)
-    assert ability.effects[0].rule == "unread-plain-as-long-as"
+    assert ability.effects[0].rule == "unread-plain-your-maximum-hand"
 
 
 def test_an_unreadable_cost_is_a_placeholder_that_can_never_be_paid(card_db):

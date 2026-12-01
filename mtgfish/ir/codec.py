@@ -380,6 +380,12 @@ def _unread(ability) -> bool:
     the coverage report says so."""
     if getattr(ability, "unparsed", False):
         return True
+    # An outline kept around an unread body (ROADMAP "Parsed vs working") is
+    # parsed, not read.
+    from ..parser.compile import has_unread_placeholder
+
+    if has_unread_placeholder(ability):
+        return True
     for effect in getattr(ability, "effects", None) or ():
         walk = getattr(effect, "walk", None)
         if walk is not None and any(getattr(node, "is_unparsed", False) for node in walk()):

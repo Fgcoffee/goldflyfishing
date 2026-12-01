@@ -49,7 +49,7 @@
    "face": 0,
    "face_name": "Into the Flood Maw",
    "card_hash": "96600a460f3bb7f24149a0985eaa0547",
-   "fully_read": true,
+   "fully_read": false,
    "abilities": [
     {
      "$": "Ability",
