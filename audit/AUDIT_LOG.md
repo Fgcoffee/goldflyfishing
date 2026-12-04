@@ -800,7 +800,7 @@ Checked and right:
 
 ## Auditor's review of the 4 Dec batch
 
-Rules: myriad, encore, plot, impending, champion, compleated (de47ab0..72790e8). Parser: approximate triggers (7979064), "if ..., instead", one of each and per-item list qualifiers (d248806). At 72790e8, engine 1,055 tests, web app 44 and full pytest (3,858) pass, and tsc is clean; the re-run on d248806 is in progress. Working cards went from 18,152 to 18,333; fully read went from 18,385 to 18,496.
+Rules: myriad, encore, plot, impending, champion, compleated (de47ab0..72790e8). Parser: approximate triggers (7979064), "if ..., instead", one of each and per-item list qualifiers (d248806). At 72790e8, engine 1,055 tests, web app 44 and full pytest (3,858) pass, and tsc is clean; at d248806 they pass again (pytest 3,864). Working cards went from 18,152 to 18,333; fully read went from 18,385 to 18,496.
 
 | # | Sev | Owner | Finding |
 |---|---|---|---|
