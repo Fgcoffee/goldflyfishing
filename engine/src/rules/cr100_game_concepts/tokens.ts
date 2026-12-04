@@ -256,7 +256,8 @@ export function createEmblem(
     if (a.effects !== undefined) out.effects = a.effects;
     if (a.text !== undefined) out.text = a.text;
     if (a.cost !== undefined) out.cost = a.cost;
-    if (a.trigger !== undefined) out.trigger = a.trigger;
+    // Triggers read the zone from their condition (triggers.ts functionsIn): an emblem's work in the command zone.
+    if (a.trigger !== undefined && a.trigger !== null) out.trigger = { ...a.trigger, functions_in: { $set: [Zone.COMMAND] } };
     if (a.static_condition !== undefined) out.static_condition = a.static_condition;
     if (a.keyword !== undefined) out.keyword = a.keyword;
     return out;

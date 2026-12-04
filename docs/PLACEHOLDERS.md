@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 853/1000 fully read
 Top  5000 by play rate: 3013/5000 fully read
 Parsed:     cards 32420 of 33032 (98.15%); abilities 62973 of 63627 (98.97%)
-Working:    cards 18344 of 33032 (55.53%); abilities 45958 of 63627 (72.23%)
+Working:    cards 18375 of 33032 (55.63%); abilities 46018 of 63627 (72.32%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 992, working 852
-Top  5000: parsed 4892, working 2991
+Top  1000: parsed 992, working 853
+Top  5000: parsed 4892, working 3001
 ```
 
 ## How placeholders work
@@ -50,7 +50,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
-| [`create-emblem`](#create-emblem) | not built | - | 1 / 10 / 32 | 1 / 21 / 61 | 114.1 |
 | [`keyword-miracle`](#keyword-miracle) | not built | - | 0 / 3 / 11 | 0 / 5 / 17 | 702.94a |
 | [`keyword-soulbond`](#keyword-soulbond) | not built | - | 0 / 2 / 23 | 0 / 2 / 25 | 702.95a |
 | [`keyword-devour`](#keyword-devour) | not built | - | 0 / 2 / 12 | 0 / 3 / 23 | 702.82a |
@@ -87,6 +86,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`begin-game-on-battlefield`](#begin-game-on-battlefield) | built | - | 0 / 0 / 0 | 2 / 8 / 18 | 103.6 |
 | [`protection-chosen-colour`](#protection-chosen-colour) | built | - | 0 / 0 / 0 | 2 / 5 / 29 | 702.16 |
 | [`next-spell-rider`](#next-spell-rider) | built | - | 0 / 0 / 0 | 2 / 3 / 8 |  |
+| [`create-emblem`](#create-emblem) | built | - | 0 / 0 / 0 | 1 / 21 / 61 | 114.1 |
 | [`mana-spent-trigger`](#mana-spent-trigger) | built | bonus | 0 / 0 / 0 | 1 / 6 / 8 | 106.12 |
 | [`keyword-evolve`](#keyword-evolve) | built | - | 0 / 0 / 0 | 1 / 4 / 23 | 702.100a |
 | [`keyword-fabricate`](#keyword-fabricate) | built | - | 0 / 0 / 0 | 1 / 4 / 16 | 702.123a |
@@ -107,27 +107,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-champion`](#keyword-champion) | built | drawback | 0 / 0 / 0 | 0 / 0 / 13 | 702.72a |
 
 ## Each kind
-
-### create-emblem
-
-- **Status:** not built. **Flags:** -. **CR:** 114.1
-- **What the engine needs:** create an emblem in its controller's command zone with the abilities in granted_abilities, read in full (doCreateEmblem in resolve.ts already does it; it needs an effect kind or this rule wired to it)
-- **Cards using it:** 1 in the top 1,000, 21 in the top 5,000, 61 in all.
-- **Unlock:** building it makes 32 cards fully working (1 in the top 1,000, 10 in the top 5,000).
-- **Cards it would switch on:** Elspeth, Sun's Champion, Chandra, Torch of Defiance, Ral, Crackling Wit, Garruk, Cursed Huntsman, Kaito, Cunning Infiltrator, Vivien Reid, Koth, Fire of Resistance, Tyvar Kell
-
-Examples (most played first):
-
-- **Elspeth, Sun's Champion** (#767): -7: You get an emblem with "Creatures you control get +2/+2 and have flying."
-  - parser's reading: Pay -7 (sorcery speed only) (once each turn): (recognised, not implemented yet: create-emblem).
-- **Chandra, Torch of Defiance** (#1416): -7: You get an emblem with "Whenever you cast a spell, this emblem deals 5 damage to any target."
-  - parser's reading: Pay -7 (sorcery speed only) (once each turn): (recognised, not implemented yet: create-emblem).
-- **Nissa, Who Shakes the World** (#1701): -8: You get an emblem with "Lands you control have indestructible." Search your library for any number of Forest cards, put them onto the battlefield tapped, then shuffle.
-  - parser's reading: Pay -8 (sorcery speed only) (once each turn): (recognised, not implemented yet: create-emblem), then you searches their library for any number of Forest and puts it into battlefield tapped.
-- **Daretti, Scrap Savant** (#2063): -10: You get an emblem with "Whenever an artifact is put into your graveyard from the battlefield, return that card to the battlefield at the beginning of the next end step."
-  - parser's reading: Pay -10 (sorcery speed only) (once each turn): (recognised, not implemented yet: create-emblem).
-- **Chandra, Awakened Inferno** (#3374): +2: Each opponent gets an emblem with "At the beginning of your upkeep, this emblem deals 1 damage to you."
-  - parser's reading: Pay +2 (sorcery speed only) (once each turn): (recognised, not implemented yet: create-emblem).
 
 ### keyword-miracle
 
@@ -303,7 +282,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Skanos, Dragon Vassal, Jaheira, Harper Emissary, Lae'zel, Githyanki Warrior, Rasaad, Monk of Selûne, Sarevok the Usurper, Vhal, Eager Scholar, Wilson, Bear Comrade, Viconia, Nightsinger's Disciple
+- **Cards it would switch on:** Vhal, Eager Scholar, Gale, Conduit of the Arcane, Sarevok the Usurper, Klement, Novice Acolyte, Ambergris, Citadel Agent, Jaheira, Harper Emissary, Wilson, Bear Comrade, Skanos, Dragon Vassal
 
 Examples (most played first):
 
@@ -324,7 +303,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Ranger Squadron, Moradin's Disciples, Giant Fire Beetles, Amber-Plate Ainok, Warriors of Tiamat, Terrors of the Track, Lizardfolk Librarians, Tiefling Outcasts
+- **Cards it would switch on:** Giant Fire Beetles, Amber-Plate Ainok, Lizardfolk Librarians, Terrors of the Track, Soldiers of the Watch, Warriors of Tiamat, Tiefling Outcasts, Dragonblood Twins
 
 Examples (most played first):
 
@@ -755,6 +734,26 @@ Examples (most played first):
   - parser's reading: Pay {T}: (recognised, done by the engine: next-spell-rider).
 - **Dark Apostle** (#12278): Gift of Chaos - {3}, {T}: The next noncreature spell you cast this turn has cascade.
   - parser's reading: Pay {3}, {T}: (recognised, done by the engine: next-spell-rider).
+
+### create-emblem
+
+- **Status:** built. **Flags:** -. **CR:** 114.1
+- **What the engine needs:** create an emblem in its controller's command zone with the abilities in granted_abilities, read in full (doCreateEmblem in resolve.ts already does it; it needs an effect kind or this rule wired to it)
+- **Cards using it:** 1 in the top 1,000, 21 in the top 5,000, 61 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Elspeth, Sun's Champion** (#767): -7: You get an emblem with "Creatures you control get +2/+2 and have flying."
+  - parser's reading: Pay -7 (sorcery speed only) (once each turn): (recognised, done by the engine: create-emblem).
+- **Chandra, Torch of Defiance** (#1416): -7: You get an emblem with "Whenever you cast a spell, this emblem deals 5 damage to any target."
+  - parser's reading: Pay -7 (sorcery speed only) (once each turn): (recognised, done by the engine: create-emblem).
+- **Nissa, Who Shakes the World** (#1701): -8: You get an emblem with "Lands you control have indestructible." Search your library for any number of Forest cards, put them onto the battlefield tapped, then shuffle.
+  - parser's reading: Pay -8 (sorcery speed only) (once each turn): (recognised, done by the engine: create-emblem), then you searches their library for any number of Forest and puts it into battlefield tapped.
+- **Daretti, Scrap Savant** (#2063): -10: You get an emblem with "Whenever an artifact is put into your graveyard from the battlefield, return that card to the battlefield at the beginning of the next end step."
+  - parser's reading: Pay -10 (sorcery speed only) (once each turn): (recognised, done by the engine: create-emblem).
+- **Chandra, Awakened Inferno** (#3374): +2: Each opponent gets an emblem with "At the beginning of your upkeep, this emblem deals 1 damage to you."
+  - parser's reading: Pay +2 (sorcery speed only) (once each turn): (recognised, done by the engine: create-emblem).
 
 ### mana-spent-trigger
 

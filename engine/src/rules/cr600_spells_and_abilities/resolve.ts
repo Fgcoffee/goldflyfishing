@@ -1597,6 +1597,11 @@ registerExecutor(ir("EffectKind.GOAD"), (resolution, effect) => {
 
 /** A dummy whose shape is carried out at resolution (rules/dummies.ts); any other does nothing, loudly. */
 registerExecutor(ir("EffectKind.DUMMY"), (resolution, effect) => {
+  if (effect.rule === "create-emblem") {
+    // "You get an emblem with ...": the emblem's abilities are the placeholder's granted_abilities (CR 114.1).
+    doCreateEmblem(resolution, effect);
+    return;
+  }
   if (effect.rule === "protection-chosen-colour") {
     // Mother of Runes: the colour is chosen as it resolves; then an ordinary grant (CR 702.16).
     registerContinuous(resolution, protectionGrant(effect, protectionColour(resolution.game, resolution.controller)));

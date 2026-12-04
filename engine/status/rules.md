@@ -611,6 +611,13 @@ things, which I haven't started (for the auditor to decide):
   created a token this turn") and unread placeholders flagged drawback feed
   `strongerThanPrinted`. Unlock review of this batch: 208 user and 200 bench
   games identical, 0 errors.
+- **Built 4 Dec (afternoon): `create-emblem`** (31 fully read cards: Elspeth,
+  Sun's Champion, Chandra, Torch of Defiance...): the placeholder's
+  `granted_abilities` become an emblem (doCreateEmblem). With it, emblems'
+  triggered abilities trigger at all (they were looked for on the
+  battlefield). F75 fixed (impending only when cast for impending). Tests:
+  `emblem_real.test.ts`, `impending_real.test.ts`. Unlock review: 208 user
+  and 200 bench games identical.
 - **Stopped 4 Dec at the auditor's usage cap** (4 batches: encore + myriad,
   plot, impending, champion + compleated). Next: miracle (casts from inside a
   trigger's resolution), then soulbond, devour, backup, sunburst, graft,

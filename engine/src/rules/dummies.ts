@@ -36,7 +36,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -1244,7 +1244,8 @@ function impendingEnters(game: Game, obj: GameObject): void {
 /** "At the beginning of your end step, remove a time counter from it": each such permanent of the active player. */
 function putImpendingTriggers(game: Game): void {
   for (const obj of permanents(game, game.activePlayer)) {
-    if (counterCount(obj, "time") === 0) continue;
+    // F75: only a permanent cast for its impending cost (CR 702.176a), not any with time counters.
+    if (counterCount(obj, "time") === 0 || obj.alternativeCostPaid !== "Impending") continue;
     const effect = dummiesOf(game, obj, new Set(["keyword-impending"]))[0];
     if (effect === undefined) continue;
     const ability = {

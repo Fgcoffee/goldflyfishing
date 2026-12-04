@@ -1301,7 +1301,8 @@ function applyBestowed(state: Board, byId: Map<ObjectId, GameObject>): void {
 /** CR 702.176a: impending, it isn't a creature while it has a time counter on it. */
 function applyImpending(state: Board, byId: Map<ObjectId, GameObject>): void {
   for (const [id, obj] of byId) {
-    if (obj.zone !== Zone.BATTLEFIELD || counterCount(obj, "time") === 0) continue;
+    // F75: only if its impending cost was paid (CR 702.176a).
+    if (obj.zone !== Zone.BATTLEFIELD || obj.alternativeCostPaid !== "Impending" || counterCount(obj, "time") === 0) continue;
     const chars = state.get(id) as Characteristics;
     if (!(chars.typeLine.types & CardType.CREATURE) || !chars.abilities.some((a) => a.keyword === "Impending")) continue;
     state.set(id, replaceCharacteristics(chars, { typeLine: { ...chars.typeLine, types: chars.typeLine.types & ~CardType.CREATURE } }));

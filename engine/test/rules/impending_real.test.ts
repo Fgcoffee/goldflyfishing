@@ -7,7 +7,7 @@ import "../../src/rules/cr600_spells_and_abilities/replacement";
 import { describe, expect, it } from "vitest";
 import { CardType, Color, Phase, Step, Zone } from "../../src/kernel/enums";
 import { createObject, invalidateAllCharacteristics, player, type Game } from "../../src/kernel/game";
-import { counterCount, removeCounters, type GameObject } from "../../src/kernel/gameobject";
+import { addCounters, counterCount, removeCounters, type GameObject } from "../../src/kernel/gameobject";
 import { event, EventKind } from "../../src/kernel/events";
 import { emit } from "../../src/rules/emit";
 import { addMana, manaKind } from "../../src/rules/cr100_game_concepts/mana_pool";
@@ -63,6 +63,18 @@ describe("impending: Overlord of the Floodpits", () => {
     removeCounters(overlord, "time", 3);
     invalidateAllCharacteristics(b.game);
     expect(isCreature(b, overlord)).toBe(true);
+  });
+
+  it("F75: time counters from elsewhere on one cast normally: still a creature, and no end-step tick", () => {
+    const [b, overlord] = castOverlord(false);
+    addCounters(overlord, "time", 2);
+    invalidateAllCharacteristics(b.game);
+    expect(isCreature(b, overlord)).toBe(true);
+    b.game.phase = Phase.ENDING;
+    b.game.step = Step.END_STEP;
+    emit(b.game, event(EventKind.END_STEP, { player: 0 }));
+    resolveAll(b.game);
+    expect(counterCount(overlord, "time")).toBe(2);
   });
 
   it("cast normally for {3}{U}{U}: a creature at once, no counters", () => {
