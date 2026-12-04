@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 846/1000 fully read
 Top  5000 by play rate: 2980/5000 fully read
 Parsed:     cards 32419 of 33032 (98.14%); abilities 62971 of 63626 (98.97%)
-Working:    cards 18152 of 33032 (54.95%); abilities 45664 of 63626 (71.77%)
+Working:    cards 18188 of 33032 (55.06%); abilities 45714 of 63626 (71.85%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 992, working 846
-Top  5000: parsed 4892, working 2950
+Top  5000: parsed 4892, working 2961
 ```
 
 ## How placeholders work
@@ -50,8 +50,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
-| [`keyword-myriad`](#keyword-myriad) | not built | - | 0 / 7 / 18 | 0 / 9 / 23 | 702.116a |
-| [`keyword-encore`](#keyword-encore) | not built | - | 0 / 4 / 18 | 0 / 4 / 26 | 702.141a |
 | [`keyword-impending`](#keyword-impending) | not built | - | 0 / 4 / 4 | 0 / 5 / 6 | 702.176a |
 | [`keyword-plot`](#keyword-plot) | not built | - | 0 / 3 / 21 | 0 / 3 / 33 | 702.170a |
 | [`keyword-miracle`](#keyword-miracle) | not built | - | 0 / 3 / 11 | 0 / 5 / 17 | 702.94a |
@@ -101,53 +99,13 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-splice`](#keyword-splice) | built | - | 0 / 0 / 0 | 1 / 1 / 30 | 702.47a |
 | [`keyword-harmonize`](#keyword-harmonize) | built | - | 0 / 0 / 0 | 1 / 1 / 12 | 702.180a |
 | [`keyword-annihilator`](#keyword-annihilator) | built | - | 0 / 0 / 0 | 0 / 10 / 14 | 702.86a |
+| [`keyword-myriad`](#keyword-myriad) | built | - | 0 / 0 / 0 | 0 / 9 / 23 | 702.116a |
+| [`keyword-encore`](#keyword-encore) | built | - | 0 / 0 / 0 | 0 / 4 / 26 | 702.141a |
 | [`keyword-living-weapon`](#keyword-living-weapon) | built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.92a |
 | [`keyword-dethrone`](#keyword-dethrone) | built | - | 0 / 0 / 0 | 0 / 3 / 9 | 702.105a |
 | [`keyword-embalm`](#keyword-embalm) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.128a |
 
 ## Each kind
-
-### keyword-myriad
-
-- **Status:** not built. **Flags:** -. **CR:** 702.116a
-- **What the engine needs:** keyword: whenever this attacks, for each other opponent, create a token copy tapped and attacking that player (or their planeswalker); exile the tokens at end of combat
-- **Cards using it:** 0 in the top 1,000, 9 in the top 5,000, 23 in all.
-- **Unlock:** building it makes 18 cards fully working (0 in the top 1,000, 7 in the top 5,000).
-- **Cards it would switch on:** Goldlust Triad, Scion of Calamity, Scurry of Squirrels, Wizards of Thay, Chittering Dispatcher, Elturel Survivors, Hammers of Moradin, Dalek Squadron
-
-Examples (most played first):
-
-- **Battle Angels of Tyr** (#1797): myriad
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-myriad).
-- **Goldlust Triad** (#1807): Myriad
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-myriad).
-- **Scion of Calamity** (#3370): Myriad
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-myriad).
-- **Scurry of Squirrels** (#3382): Myriad
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-myriad).
-- **The Master, Multiplied** (#3778): Myriad
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-myriad).
-
-### keyword-encore
-
-- **Status:** not built. **Flags:** -. **CR:** 702.141a
-- **What the engine needs:** keyword: exile this card from your graveyard and pay `pay_cost`: for each opponent, create a token copy that attacks that opponent this turn if able, gains haste, and is sacrificed at the next end step (sorcery speed)
-- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 26 in all.
-- **Unlock:** building it makes 18 cards fully working (0 in the top 1,000, 4 in the top 5,000).
-- **Cards it would switch on:** Impulsive Pilferer, Angel of Indemnity, Phyrexian Triniform, Amphin Mutineer, Jubilation, Mist Dancer, Lamentation, Subterfuge
-
-Examples (most played first):
-
-- **Impulsive Pilferer** (#1753): Encore {3}{R}
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-encore).
-- **Angel of Indemnity** (#3151): Encore {6}{W}{W}
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-encore).
-- **Phyrexian Triniform** (#3256): Encore {12}
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-encore).
-- **Amphin Mutineer** (#3633): Encore {4}{U}{U}
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-encore).
-- **Jubilation** (#5472): Encore {7}{G}{G}
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-encore).
 
 ### keyword-impending
 
@@ -365,7 +323,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Gale, Conduit of the Arcane, Jaheira, Harper Emissary, Sarevok the Usurper, Vhal, Eager Scholar, Wilson, Bear Comrade, Klement, Novice Acolyte, Lae'zel, Githyanki Warrior, Rasaad, Monk of Selûne
+- **Cards it would switch on:** Sarevok the Usurper, Alora, Rogue Companion, Ambergris, Citadel Agent, Vhal, Eager Scholar, Wilson, Bear Comrade, Rasaad, Monk of Selûne, Skanos, Dragon Vassal, Viconia, Nightsinger's Disciple
 
 Examples (most played first):
 
@@ -386,7 +344,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Dragonblood Twins, Soldiers of the Watch, Terrors of the Track, Giant Fire Beetles, Moradin's Disciples, Lizardfolk Librarians, Ranger Squadron, Tiefling Outcasts
+- **Cards it would switch on:** Lizardfolk Librarians, Terrors of the Track, Amber-Plate Ainok, Ranger Squadron, Dragonblood Twins, Moradin's Disciples, Tiefling Outcasts, Warriors of Tiamat
 
 Examples (most played first):
 
@@ -1038,6 +996,46 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-annihilator).
 - **Pathrazer of Ulamog** (#2380): Annihilator 3
   - parser's reading: Continuously: (recognised, done by the engine: keyword-annihilator).
+
+### keyword-myriad
+
+- **Status:** built. **Flags:** -. **CR:** 702.116a
+- **What the engine needs:** keyword: whenever this attacks, for each other opponent, create a token copy tapped and attacking that player (or their planeswalker); exile the tokens at end of combat
+- **Cards using it:** 0 in the top 1,000, 9 in the top 5,000, 23 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Battle Angels of Tyr** (#1797): myriad
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-myriad).
+- **Goldlust Triad** (#1807): Myriad
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-myriad).
+- **Scion of Calamity** (#3370): Myriad
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-myriad).
+- **Scurry of Squirrels** (#3382): Myriad
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-myriad).
+- **The Master, Multiplied** (#3778): Myriad
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-myriad).
+
+### keyword-encore
+
+- **Status:** built. **Flags:** -. **CR:** 702.141a
+- **What the engine needs:** keyword: exile this card from your graveyard and pay `pay_cost`: for each opponent, create a token copy that attacks that opponent this turn if able, gains haste, and is sacrificed at the next end step (sorcery speed)
+- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 26 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Impulsive Pilferer** (#1753): Encore {3}{R}
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-encore).
+- **Angel of Indemnity** (#3151): Encore {6}{W}{W}
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-encore).
+- **Phyrexian Triniform** (#3256): Encore {12}
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-encore).
+- **Amphin Mutineer** (#3633): Encore {4}{U}{U}
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-encore).
+- **Jubilation** (#5472): Encore {7}{G}{G}
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-encore).
 
 ### keyword-living-weapon
 

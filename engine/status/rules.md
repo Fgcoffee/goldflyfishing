@@ -568,6 +568,18 @@ things, which I haven't started (for the auditor to decide):
   paid after the spell's own, and a failed payment rewinds it all. Test:
   `splice_real.test.ts` (two Desperate Rituals: six red from four).
   Not in the bench or the user's decks.
+- **Built 4 Dec: `keyword-encore` and `keyword-myriad`.** Encore (CR
+  702.141a; Impulsive Pilferer, Angel of Indemnity): from the graveyard as a
+  sorcery (its cost, exile it), a hasty token copy for each opponent,
+  sacrificed at the next end step; "attacks that opponent if able" isn't
+  enforced. Myriad (702.116a; Goldlust Triad, Battle Angels of Tyr): as it
+  attacks, a token copy tapped and attacking each other opponent (players,
+  not planeswalkers), exiled at end of combat. Test:
+  `encore_myriad_real.test.ts` (four players). **Unlock review:** the user's
+  deck 2 has three myriad cards: 208 user games (the same as before), 0
+  errors, 0 runaways, max 7.4 s, 64 digests differ, hero wins 47 -> 45 (deck
+  2 got its myriad); 200 bench games identical (Legion Loyalty grants myriad
+  but no game reached it), 0 new runaways. Guide and backlog regenerated.
 - **`approximate-trigger` (unlock 863) is the parser's:** "read the trigger
   condition whole" is a reading, not something the engine builds.
 - **`keyword-spree`: the parser's.** Its modes don't read ("+ {1} - ..."

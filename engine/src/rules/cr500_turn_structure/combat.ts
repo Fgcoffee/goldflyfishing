@@ -435,7 +435,7 @@ export function defendingPlayer(game: Game, attacked: GameObject): PlayerId {
  * noncreature, a creature not the attacking player's, or one headed for
  * something gone, enters but never attacks. Returns whether it attacks.
  */
-export function enterAttacking(game: Game, permanent: GameObject, options: { like?: readonly ObjectId[] } = {}): boolean {
+export function enterAttacking(game: Game, permanent: GameObject, options: { like?: readonly ObjectId[]; defender?: PlayerId } = {}): boolean {
   if (game.phase !== Phase.COMBAT || !isPermanent(permanent)) return false;
   if (!isCreature(charsOf(game, permanent))) return false;
   if (permanent.controller !== game.activePlayer) return false;
@@ -456,6 +456,7 @@ export function enterAttacking(game: Game, permanent: GameObject, options: { lik
       break;
     }
   }
+  if (defender === null && options.defender !== undefined) defender = options.defender; // myriad: that player
   if (defender === null) {
     const others = opponents(game, permanent.controller);
     if (others.length === 0) return false;

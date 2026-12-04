@@ -734,7 +734,7 @@ describe("cards that didn't read (roadmap: cards that don't read yet)", () => {
       resolveTop(b.game);
       settle(b.game);
     }
-    const names = [...b.game.battlefield].map((id) => b.game.objects.get(id)!).filter((o) => o.tapped).map((o) => o.card?.name).sort();
+    const names = [...b.game.battlefield].map((id) => b.game.objects.get(id)!).filter((o) => o.tapped).map((o) => (o.card as { name?: string } | null)?.name).sort();
     expect(names).toEqual(["Fleecemane Lion", "Wolfir Silverheart"]);
   });
 

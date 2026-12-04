@@ -1,0 +1,118 @@
+{
+ "ir_version": 2,
+ "oracle_id": "e7aee670-e6ac-4b3a-b3d1-7b7013db8f3d",
+ "name": "Sneak Attack",
+ "card_hash": "407d6df7fe087b534c61847a73325b49",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "e7aee670-e6ac-4b3a-b3d1-7b7013db8f3d",
+  "name": "Sneak Attack",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Sneak Attack",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "{R}: You may put a creature card from your hand onto the battlefield. That creature gains haste. Sacrifice the creature at the beginning of the next end step.",
+    "colors": 8
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 1508,
+  "scryfall_uri": "https://scryfall.com/card/dmr/139/sneak-attack?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "e7aee670-e6ac-4b3a-b3d1-7b7013db8f3d",
+   "name": "Sneak Attack",
+   "face": 0,
+   "face_name": "Sneak Attack",
+   "card_hash": "407d6df7fe087b534c61847a73325b49",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-activated-the-creature-at",
+       "text": "the creature at the beginning of the next end step ."
+      }
+     ],
+     "text": "{R}: You may put a creature card from your hand onto the battlefield. That creature gains haste. Sacrifice the creature at the beginning of the next end step.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 8,
+           "text": "{R}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "{R}: You may put a creature card from your hand onto the battlefield. That creature gains haste. Sacrifice the creature at the beginning of the next end step.",
+     "reason": "not fully consumed",
+     "consumed": 19,
+     "remaining": [
+      "the",
+      "creature",
+      "at",
+      "the",
+      "beginning",
+      "of",
+      "the",
+      "next",
+      "end",
+      "step",
+      "."
+     ],
+     "rule": "activated"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

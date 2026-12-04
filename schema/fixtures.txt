@@ -214,3 +214,6 @@ Glacial Ray
 Victimize
 Sylvan Library
 Mana Drain
+Sneak Attack
+Impulsive Pilferer
+Goldlust Triad

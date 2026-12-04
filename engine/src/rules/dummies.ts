@@ -8,11 +8,11 @@
  */
 
 import type { Ability, Cost, Effect, ObjectFilter } from "../ir";
-import { CardType, Color, Duration, Zone } from "../kernel/enums";
+import { CardType, Color, Duration, Step, Zone } from "../kernel/enums";
 import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, type Game, type SpellRider } from "../kernel/game";
 import { addCounters, isLive, ObjectKind } from "../kernel/gameobject";
 import { attach, exile, linkedObjects } from "./cr100_game_concepts/actions";
-import { attackers } from "./cr500_turn_structure/combat";
+import { attackers, enterAttacking } from "./cr500_turn_structure/combat";
 import { copyTokenCard, createTokens } from "./cr100_game_concepts/tokens";
 import { couldProduce } from "./cr600_spells_and_abilities/mana_host";
 import { moveObject } from "./zones";
@@ -29,14 +29,14 @@ import { creatureTypesOf } from "./cr200_parts_of_a_card/typeline";
 import { addMana, manaOfKind, removeMana, type ManaKind, type ManaRider } from "./mana/pool";
 import { fromIR, increasedBy, parseCost, plus, reducedBy, reducedByMana, type ManaCost } from "./mana/cost";
 import { canProduceFor } from "./cr600_spells_and_abilities/mana_host";
-import { pendingTrigger } from "./cr600_spells_and_abilities/triggers";
+import { delayedTrigger, pendingTrigger } from "./cr600_spells_and_abilities/triggers";
 import { MAY_CHOOSE_NEW_TARGETS } from "./cr700_additional_rules/faces";
 import { event, EventKind } from "../kernel/events";
 import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -127,7 +127,7 @@ function harmonizeCost(a: Ability): Ability {
   return out;
 }
 
-const GRAVEYARD_KEYWORDS = new Set(["keyword-eternalize", "keyword-embalm"]);
+const GRAVEYARD_KEYWORDS = new Set(["keyword-eternalize", "keyword-embalm", "keyword-encore"]);
 const isGraveyardKeyword = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && GRAVEYARD_KEYWORDS.has(String(e.rule)));
 const EXPANDED = new WeakMap<Ability, Ability>();
 
@@ -370,6 +370,8 @@ export function resolveDummy(
   if (effect.rule === "keyword-living-weapon") return livingWeapon(game, source, controller);
   if (effect.rule === "keyword-dethrone") return dethrone(game, source);
   if (effect.rule === "keyword-eternalize" || effect.rule === "keyword-embalm") return zombieCopy(game, source, controller, effect.rule === "keyword-eternalize");
+  if (effect.rule === "keyword-encore") return encore(game, source, controller);
+  if (effect.rule === "keyword-myriad") return myriad(game, source, controller);
   if (effect.rule === "keyword-fabricate") return fabricate(game, source, controller, effect);
   // Done elsewhere, not at resolution: nothing to log (F73).
   if (effect.rule === "activation-cost-change" || effect.rule === "untap-during-others-untap-step" || effect.rule === "begin-game-on-battlefield") return true;
@@ -799,6 +801,7 @@ const pt = (game: Game, obj: GameObject): [number, number] => {
 export function putHideawayTriggers(game: Game, e: { kind: number; objectId: ObjectId }): void {
   if (e.kind === EventKind.ATTACKS) {
     putAnnihilatorTriggers(game, e.objectId);
+    putMyriadTriggers(game, e.objectId);
     putDethroneTriggers(game, e.objectId);
     return;
   }
@@ -1052,4 +1055,84 @@ export function spliceOnto(game: Game, playerId: PlayerId, spell: GameObject, sp
       }
     },
   };
+}
+
+// -- keyword-encore, keyword-myriad -------------------------------------------------------
+
+/** A token copy of `original` as it last existed, with haste if asked; the token. */
+function tokenCopy(game: Game, original: GameObject, controller: PlayerId, haste: boolean): GameObject | undefined {
+  const card = copyTokenCard(game, original, { $: "TokenSpec" });
+  const withHaste = haste ? { ...card, abilities: [...card.abilities, { $: "Ability", kind: STATIC, keyword: "Haste", text: "Haste" } as unknown as Ability] } : card;
+  return createTokens(game, { $: "TokenSpec" }, controller, 1, { source: original.id, card: withHaste })[0];
+}
+
+/** "At <when>, <sacrifice | exile> them": a delayed trigger on the tokens (CR 603.7). */
+function laterRemove(game: Game, controller: PlayerId, source: ObjectId, tokens: readonly ObjectId[], when: "end step" | "end of combat", kind: "SACRIFICE" | "EXILE"): void {
+  if (tokens.length === 0) return;
+  const trigger =
+    when === "end step"
+      ? { $: "TriggerCondition", event_kinds: { $set: [EventKind.END_STEP] }, text: "at the beginning of the next end step" }
+      : { $: "TriggerCondition", event_kinds: { $set: [EventKind.STEP_BEGAN] }, steps: { $set: [Step.END_OF_COMBAT] }, text: "at end of combat" };
+  const effect = { $: "Effect", kind: ir(`EffectKind.${kind}`), targets: { $: "ObjectFilter", remembered: true }, text: kind === "EXILE" ? "exile them" : "sacrifice them" };
+  game.delayedTriggers.push(delayedTrigger(trigger as never, [effect as unknown as Effect], controller, source, { remembered: tokens }));
+}
+
+/**
+ * CR 702.141a: encore (from the graveyard, as a sorcery: its cost, exile it):
+ * for each opponent, a token copy with haste that attacks that opponent this
+ * turn if able; sacrifice them at the beginning of the next end step. "Attacks
+ * that opponent if able" isn't enforced: the bot attacks with haste creatures
+ * anyway, and may pick another defender.
+ */
+function encore(game: Game, source: ObjectId, controller: PlayerId): boolean {
+  const original = game.objects.get(source);
+  if (original === undefined || original.card === null) return true;
+  const made: ObjectId[] = [];
+  for (const opponent of game.players) {
+    if (opponent.id === controller || opponent.hasLost) continue;
+    const token = tokenCopy(game, original, controller, true);
+    if (token !== undefined) made.push(token.id);
+  }
+  laterRemove(game, controller, source, made, "end step", "SACRIFICE");
+  logRecord(game, `Encore: ${made.length} token cop${made.length === 1 ? "y" : "ies"}`, { kind: "effect", player: controller });
+  return true;
+}
+
+/**
+ * CR 702.116a: "Whenever this creature attacks, for each opponent other than
+ * defending player, you may create a token that's a copy of this creature
+ * that's tapped and attacking that player. Exile the tokens at end of
+ * combat." (Each player, not a planeswalker: the copies attack players.)
+ */
+function putMyriadTriggers(game: Game, attacker: ObjectId): void {
+  const obj = game.objects.get(attacker);
+  if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
+  for (const effect of dummiesOf(game, obj, new Set(["keyword-myriad"]))) {
+    const ability = {
+      $: "Ability",
+      kind: ir("AbilityKind.TRIGGERED"),
+      trigger: { $: "TriggerCondition", event_kinds: { $set: [EventKind.ATTACKS] }, text: "whenever this creature attacks" },
+      effects: [effect],
+      keyword: "Myriad",
+      text: "Myriad",
+    } as unknown as Ability;
+    game.pendingTriggers.push(pendingTrigger(obj.id, ability, event(EventKind.ATTACKS, { objectId: obj.id, player: obj.controller }), obj.controller));
+  }
+}
+
+function myriad(game: Game, source: ObjectId, controller: PlayerId): boolean {
+  const obj = game.objects.get(source);
+  if (obj === undefined) return true;
+  const defender = attackers(game).get(obj.id);
+  const made: ObjectId[] = [];
+  for (const opponent of game.players) {
+    if (opponent.id === controller || opponent.hasLost || opponent.id === defender) continue;
+    const token = tokenCopy(game, obj, controller, false);
+    if (token === undefined) continue;
+    token.tapped = true;
+    enterAttacking(game, token, { defender: opponent.id });
+    made.push(token.id);
+  }
+  laterRemove(game, controller, source, made, "end of combat", "EXILE");
+  return true;
 }
