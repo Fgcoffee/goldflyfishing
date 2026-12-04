@@ -11,7 +11,7 @@ import type { Ability, Cost, Effect, ObjectFilter } from "../ir";
 import { CardType, Color, Duration, Step, Zone } from "../kernel/enums";
 import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, type Game, type SpellRider } from "../kernel/game";
 import { addCounters, counterCount, isLive, ObjectKind, removeCounters } from "../kernel/gameobject";
-import { attach, exile, linkedObjects } from "./cr100_game_concepts/actions";
+import { attach, exile, linkedObjects, sacrifice } from "./cr100_game_concepts/actions";
 import { attackers, enterAttacking } from "./cr500_turn_structure/combat";
 import { copyTokenCard, createTokens } from "./cr100_game_concepts/tokens";
 import { couldProduce } from "./cr600_spells_and_abilities/mana_host";
@@ -23,7 +23,7 @@ import type { PlayerId } from "../kernel/ids";
 import { Act, prohibited } from "./cr500_turn_structure/restrictions";
 import { characteristicsOf, layerFor } from "./cr600_spells_and_abilities/layers";
 import { allocateTimestamp, NO_OBJECT, type ObjectId } from "../kernel/ids";
-import { charsManaValue, hasKeyword, hasType } from "./cr200_parts_of_a_card/characteristics";
+import { charsManaValue, hasKeyword, hasSubtype, hasType } from "./cr200_parts_of_a_card/characteristics";
 import { shuffle } from "../kernel/random";
 import { creatureTypesOf } from "./cr200_parts_of_a_card/typeline";
 import { addMana, manaOfKind, removeMana, type ManaKind, type ManaRider } from "./mana/pool";
@@ -31,12 +31,12 @@ import { fromIR, increasedBy, parseCost, plus, reducedBy, reducedByMana, type Ma
 import { canProduceFor } from "./cr600_spells_and_abilities/mana_host";
 import { delayedTrigger, pendingTrigger } from "./cr600_spells_and_abilities/triggers";
 import { MAY_CHOOSE_NEW_TARGETS } from "./cr700_additional_rules/faces";
-import { event, EventKind } from "../kernel/events";
+import { event, EventKind, LEAVE_BATTLEFIELD_KINDS } from "../kernel/events";
 import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -44,7 +44,7 @@ const DUMMY = ir("EffectKind.DUMMY") as number;
  * unbuilt, the placeholder is skipped and the rest of its ability runs. The
  * parser's registry decides (mtgfish/parser/dummies.py); mirrored here.
  */
-export const BONUS_DUMMIES: ReadonlySet<string> = new Set<string>([]);
+export const BONUS_DUMMIES: ReadonlySet<string> = new Set<string>(["mana-spent-trigger", "delayed-mana-equal-to-countered-spell-mana-value"]);
 
 /**
  * Placeholder kinds that are drawbacks (enters tapped, upkeep costs, "sacrifice
@@ -52,10 +52,30 @@ export const BONUS_DUMMIES: ReadonlySet<string> = new Set<string>([]);
  * than printed, so such cards are listed (`strongerThanPrinted`). The parser's
  * registry decides; mirrored here.
  */
-export const DRAWBACK_DUMMIES: ReadonlySet<string> = new Set<string>([]);
+export const DRAWBACK_DUMMIES: ReadonlySet<string> = new Set<string>([
+  "mana-colour-limit",
+  "keyword-champion",
+  "keyword-compleated",
+  "keyword-spree",
+  "activate-only-if-you-created-a-token-this-turn",
+]);
+
+/** An unread-* or approximate placeholder carries its own flags in `keywords` (mtgfish/parser/dummies.py flags_of). */
+const ownFlags = (rule: string): boolean => rule.startsWith("unread-") || rule === "approximate-trigger" || rule === "approximate-target";
+function placeholderFlags(effect: Record<string, unknown>): Set<string> {
+  const rule = String(effect.rule ?? "");
+  const out = new Set<string>();
+  if (ownFlags(rule)) {
+    for (const k of list(effect.keywords as never) as unknown[]) if (k === "drawback" || k === "bonus" || k === "replacement") out.add(String(k));
+  } else {
+    if (BONUS_DUMMIES.has(rule)) out.add("bonus");
+    if (DRAWBACK_DUMMIES.has(rule)) out.add("drawback");
+  }
+  return out;
+}
 
 /** The unbuilt placeholder kinds anywhere in an ability (effects, costs, granted abilities), bonus ones aside. */
-export function unbuiltPlaceholders(ability: Ability): string[] {
+export function unbuiltPlaceholders(ability: Ability, wantFlag = ""): string[] {
   const out: string[] = [];
   const seen = new Set<unknown>();
   const walk = (node: unknown): void => {
@@ -68,7 +88,8 @@ export function unbuiltPlaceholders(ability: Ability): string[] {
     const obj = node as Record<string, unknown>;
     if (obj.$ === "Effect" && num(obj.kind as never) === DUMMY) {
       const rule = String(obj.rule ?? "");
-      if (!IMPLEMENTED_DUMMIES.has(rule) && !BONUS_DUMMIES.has(rule)) out.push(rule);
+      const flags = placeholderFlags(obj);
+      if (!IMPLEMENTED_DUMMIES.has(rule) && !flags.has("bonus") && (wantFlag === "" || flags.has(wantFlag))) out.push(rule);
     }
     // A placeholder cost component (a `rule` on it), when the parser writes one.
     if (obj.$ === "CostComponent" && typeof obj.rule === "string" && obj.rule !== "" && !IMPLEMENTED_DUMMIES.has(obj.rule)) out.push(obj.rule);
@@ -200,7 +221,7 @@ function graveyardActivation(a: Ability): Ability {
 
 /** Whether a card's faces have an inactive ability because of an unbuilt drawback placeholder. */
 export function playsStrongerThanPrinted(faces: readonly (readonly Ability[])[]): boolean {
-  return faces.some((abilities) => abilities.some((a) => unbuiltPlaceholders(a).some((rule) => DRAWBACK_DUMMIES.has(rule))));
+  return faces.some((abilities) => abilities.some((a) => unbuiltPlaceholders(a, "drawback").length > 0));
 }
 
 const STATIC = ir("AbilityKind.STATIC") as number;
@@ -412,6 +433,7 @@ export function resolveDummy(
   if (effect.rule === "keyword-encore") return encore(game, source, controller);
   if (effect.rule === "keyword-plot") return plot(game, source, controller);
   if (effect.rule === "keyword-impending") return impendingTick(game, source);
+  if (effect.rule === "keyword-champion") return list(effect.keywords).includes("return") ? championReturns(game, source) : champion(game, source, controller, effect);
   if (effect.rule === "keyword-myriad") return myriad(game, source, controller);
   if (effect.rule === "keyword-fabricate") return fabricate(game, source, controller, effect);
   // Done elsewhere, not at resolution: nothing to log (F73).
@@ -806,7 +828,7 @@ export function putStormTriggers(game: Game, spell: GameObject): void {
 
 // -- keyword-hideaway ---------------------------------------------------------------------
 
-const ENTERS_TRIGGER_RULES = new Set(["keyword-hideaway", "keyword-fabricate", "keyword-living-weapon"]);
+const ENTERS_TRIGGER_RULES = new Set(["keyword-hideaway", "keyword-fabricate", "keyword-living-weapon", "keyword-champion"]);
 
 function entersTrigger(effect: Effect, keyword: string): Ability {
   return {
@@ -850,13 +872,18 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
     putImpendingTriggers(game);
     return;
   }
+  if (LEAVE_BATTLEFIELD_KINDS.has(e.kind as never)) {
+    putChampionReturn(game, e.objectId);
+    return;
+  }
   if (e.kind !== EventKind.ENTERS_BATTLEFIELD) return;
   const obj = game.objects.get(e.objectId);
   if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
   impendingEnters(game, obj);
   const enters = event(EventKind.ENTERS_BATTLEFIELD, { objectId: obj.id, player: obj.controller });
   for (const effect of dummiesOf(game, obj, ENTERS_TRIGGER_RULES)) {
-    const keyword = effect.rule === "keyword-hideaway" ? "Hideaway" : effect.rule === "keyword-living-weapon" ? "Living weapon" : "Fabricate";
+    const keyword =
+      effect.rule === "keyword-hideaway" ? "Hideaway" : effect.rule === "keyword-living-weapon" ? "Living weapon" : effect.rule === "keyword-champion" ? "Champion" : "Fabricate";
     game.pendingTriggers.push(pendingTrigger(obj.id, entersTrigger(effect, keyword), enters, obj.controller));
   }
   if (!hasType(characteristicsOf(game, obj), CardType.CREATURE)) return;
@@ -1238,4 +1265,69 @@ function impendingTick(game: Game, source: ObjectId): boolean {
   removeCounters(obj, "time", 1);
   invalidateObjects(game, [obj.id]);
   return true;
+}
+
+// -- keyword-champion, keyword-compleated -------------------------------------------------
+
+/** "Champion a Faerie" / "a creature": the kind named after "a(n)". */
+function championFilter(effect: Effect): (c: ReturnType<typeof characteristicsOf>) => boolean {
+  const kind = /^an? (.+)$/i.exec(String(list(effect.keywords)[0] ?? "a creature"))?.[1] ?? "creature";
+  if (kind.toLowerCase() === "creature") return (c) => hasType(c, CardType.CREATURE);
+  return (c) => hasSubtype(c, kind.charAt(0).toUpperCase() + kind.slice(1));
+}
+
+/**
+ * CR 702.72a: "When this enters, sacrifice it unless you exile another
+ * [kind] you control" (the cheapest; no agent chooses yet); the exiled card
+ * is linked to it, for its return.
+ */
+function champion(game: Game, source: ObjectId, controller: PlayerId, effect: Effect): boolean {
+  const self = game.objects.get(source);
+  if (self === undefined || self.zone !== Zone.BATTLEFIELD) return true;
+  const fits = championFilter(effect);
+  const candidates = permanents(game, controller).filter((o) => o.id !== self.id && fits(characteristicsOf(game, o)));
+  if (candidates.length === 0) {
+    sacrifice(game, self, { source });
+    return true;
+  }
+  const cheapest = candidates.reduce((a, b) => (charsManaValue(characteristicsOf(game, b)) < charsManaValue(characteristicsOf(game, a)) ? b : a));
+  exile(game, cheapest, { source });
+  return true;
+}
+
+/** CR 702.72a: "When this leaves the battlefield, return the exiled card to the battlefield under its owner's control." */
+function putChampionReturn(game: Game, left: ObjectId): void {
+  const old = game.objects.get(left);
+  if (old === undefined || linkedObjects(game, old.id).length === 0) return;
+  const effect = dummiesOf(game, old, new Set(["keyword-champion"]))[0];
+  if (effect === undefined) return;
+  const ability = {
+    $: "Ability",
+    kind: ir("AbilityKind.TRIGGERED"),
+    trigger: { $: "TriggerCondition", event_kinds: { $set: [EventKind.LEAVES_BATTLEFIELD] }, text: "when this leaves the battlefield" },
+    effects: [{ ...effect, keywords: ["return"] }],
+    keyword: "Champion",
+    text: "return the championed card",
+  } as unknown as Ability;
+  game.pendingTriggers.push(pendingTrigger(old.id, ability, event(EventKind.LEAVES_BATTLEFIELD, { objectId: old.id, player: old.controller }), old.controller));
+}
+
+function championReturns(game: Game, source: ObjectId): boolean {
+  for (const card of linkedObjects(game, source)) {
+    if (card.zone !== Zone.EXILE) continue;
+    moveObject(game, card, Zone.BATTLEFIELD, { toPlayer: card.owner });
+  }
+  return true;
+}
+
+/**
+ * CR 702.150a: compleated, it enters with two fewer loyalty counters for each
+ * Phyrexian mana symbol paid with life. Called once its loyalty counters are
+ * on (rules/stack.ts).
+ */
+export function compleatedEnters(game: Game, permanent: GameObject): void {
+  if (permanent.phyrexianPaidWithLife <= 0) return;
+  if (dummiesOf(game, permanent, new Set(["keyword-compleated"])).length === 0) return;
+  removeCounters(permanent, "loyalty", 2 * permanent.phyrexianPaidWithLife);
+  invalidateObjects(game, [permanent.id]);
 }

@@ -6,6 +6,7 @@
  * its targets have become illegal; otherwise it does what it can.
  */
 
+import { compleatedEnters } from "../dummies";
 import type { Ability, Effect } from "../../ir";
 import { CardType, Zone } from "../../kernel/enums";
 import { event, EventKind, type GameEvent } from "../../kernel/events";
@@ -184,6 +185,7 @@ function resolveSpell(game: Game, obj: GameObject): void {
     carryLinks(game, obj.id, permanent.id); // CR 607.2q
     permanent.xValue = obj.xValue;
     applyEntersWithCounters(game, permanent);
+    compleatedEnters(game, permanent); // CR 702.150a (rules/dummies.ts)
     attachAuraOnEntry(game, obj, permanent);
     recordResolution(game, obj, chars);
     if (obj.entersTappedAndAttacking) {

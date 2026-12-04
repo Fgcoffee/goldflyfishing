@@ -1,0 +1,165 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d1946f91-0653-4647-b3de-95d78b9597c4",
+ "name": "Mistbind Clique",
+ "card_hash": "acc8e5fc869bcdccae9acc6547e2c346",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d1946f91-0653-4647-b3de-95d78b9597c4",
+  "name": "Mistbind Clique",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Mistbind Clique",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Faerie",
+      "Wizard"
+     ]
+    },
+    "oracle_text": "Flash\nFlying\nChampion a Faerie (When this enters, sacrifice it unless you exile another Faerie you control. When this leaves the battlefield, that card returns to the battlefield.)\nWhen a Faerie is championed with this creature, tap all lands target player controls.",
+    "power": "4",
+    "toughness": "4",
+    "colors": 2,
+    "keywords": [
+     "Flying",
+     "Champion",
+     "Flash"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 10332,
+  "scryfall_uri": "https://scryfall.com/card/lrw/75/mistbind-clique?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d1946f91-0653-4647-b3de-95d78b9597c4",
+   "name": "Mistbind Clique",
+   "face": 0,
+   "face_name": "Mistbind Clique",
+   "card_hash": "acc8e5fc869bcdccae9acc6547e2c346",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flash",
+     "keyword": "Flash"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "keywords": [
+        "a Faerie"
+       ],
+       "rule": "keyword-champion",
+       "text": "Champion a Faerie"
+      }
+     ],
+     "text": "Champion a Faerie",
+     "keyword": "Champion"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-trigger-a-faerie-is",
+       "text": "When a Faerie is championed with this creature"
+      },
+      {
+       "$": "Effect",
+       "kind": 70,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 16,
+        "controller": 4
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 4
+       },
+       "is_targeted": true,
+       "text": "tap/untap"
+      }
+     ],
+     "text": "When a Faerie is championed with this creature, tap all lands target player controls.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "text": "When a Faerie is championed with this creature"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "When a Faerie is championed with this creature, tap all lands target player controls.",
+     "reason": "unreadable trigger condition",
+     "remaining": [
+      "When",
+      "a",
+      "Faerie",
+      "is",
+      "championed",
+      "with",
+      "this",
+      "creature",
+      ",",
+      "tap",
+      "all",
+      "lands",
+      "target",
+      "player",
+      "controls",
+      "."
+     ],
+     "rule": "trigger"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

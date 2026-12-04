@@ -1,0 +1,280 @@
+{
+ "ir_version": 2,
+ "oracle_id": "05d09c55-f551-4cb4-a8d2-4811dccc848d",
+ "name": "Vraska, Betrayal's Sting",
+ "card_hash": "c5e06a0292ba4bb68a8e11103c240ea5",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "05d09c55-f551-4cb4-a8d2-4811dccc848d",
+  "name": "Vraska, Betrayal's Sting",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Vraska, Betrayal's Sting",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 7,
+       "colors": 4,
+       "text": "{B/P}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 32,
+     "subtypes": [
+      "Vraska"
+     ]
+    },
+    "oracle_text": "Compleated ({B/P} can be paid with {B} or 2 life. If life was paid, this planeswalker enters with two fewer loyalty counters.)\n0: You draw a card and lose 1 life. Proliferate.\n−2: Target creature becomes a Treasure artifact with \"{T}, Sacrifice this artifact: Add one mana of any color\" and loses all other card types and abilities.\n−9: If target player has fewer than nine poison counters, they get a number of poison counters equal to the difference.",
+    "loyalty": "6",
+    "colors": 4,
+    "keywords": [
+     "Proliferate",
+     "Compleated"
+    ],
+    "produced_mana": [
+     "B",
+     "G",
+     "R",
+     "U",
+     "W"
+    ]
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 1246,
+  "scryfall_uri": "https://scryfall.com/card/ecc/88/vraska-betrayals-sting?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "05d09c55-f551-4cb4-a8d2-4811dccc848d",
+   "name": "Vraska, Betrayal's Sting",
+   "face": 0,
+   "face_name": "Vraska, Betrayal's Sting",
+   "card_hash": "c5e06a0292ba4bb68a8e11103c240ea5",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "keyword-compleated",
+       "text": "Compleated"
+      }
+     ],
+     "text": "Compleated",
+     "keyword": "Compleated"
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      },
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "lose life"
+      },
+      {
+       "$": "Effect",
+       "kind": 74,
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "Proliferate"
+      }
+     ],
+     "text": "0: You draw a card and lose 1 life. Proliferate.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "text": "+0"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "keywords": [
+        "drawback"
+       ],
+       "rule": "unread-activated-with-sacrifice-this",
+       "text": "with \" {T} , Sacrifice this artifact : Add one mana of any color \" and loses all other card types and abilities ."
+      }
+     ],
+     "text": "-2: Target creature becomes a Treasure artifact with \"{T}, Sacrifice this artifact: Add one mana of any color\" and loses all other card types and abilities.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -2
+        },
+        "text": "-2"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-activated-if-target-player",
+       "text": "If target player has fewer than nine poison counters , they get a number of poison counters equal to the difference ."
+      }
+     ],
+     "text": "-9: If target player has fewer than nine poison counters, they get a number of poison counters equal to the difference.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -9
+        },
+        "text": "-9"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "-2: Target creature becomes a Treasure artifact with \"{T}, Sacrifice this artifact: Add one mana of any color\" and loses all other card types and abilities.",
+     "reason": "not fully consumed",
+     "consumed": 6,
+     "remaining": [
+      "with",
+      "\"",
+      "{T}",
+      ",",
+      "Sacrifice",
+      "this",
+      "artifact",
+      ":",
+      "Add",
+      "one",
+      "mana",
+      "of",
+      "any",
+      "color",
+      "\"",
+      "and",
+      "loses",
+      "all",
+      "other",
+      "card",
+      "types",
+      "and",
+      "abilities",
+      "."
+     ],
+     "rule": "activated"
+    },
+    {
+     "$": "ParseFailure",
+     "text": "-9: If target player has fewer than nine poison counters, they get a number of poison counters equal to the difference.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "If",
+      "target",
+      "player",
+      "has",
+      "fewer",
+      "than",
+      "nine",
+      "poison",
+      "counters",
+      ",",
+      "they",
+      "get",
+      "a",
+      "number",
+      "of",
+      "poison",
+      "counters",
+      "equal",
+      "to",
+      "the",
+      "difference",
+      "."
+     ],
+     "rule": "activated"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

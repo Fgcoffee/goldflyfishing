@@ -597,6 +597,24 @@ things, which I haven't started (for the auditor to decide):
   `impending_real.test.ts` (Overlord of the Floodpits). Unlock review: 208
   user and 200 bench games identical. **Miracle next after the drawbacks**:
   it casts from inside a trigger's resolution, a bigger piece.
+- **Built 4 Dec: `keyword-champion` and `keyword-compleated` (drawbacks).**
+  Champion (CR 702.72a; Changeling Hero, Mistbind Clique): as it enters,
+  exile another creature of the named kind you control (the cheapest),
+  linked, or sacrifice it; when it leaves, the exiled card returns under its
+  owner's control. Compleated (702.150a): two fewer loyalty counters for each
+  Phyrexian symbol paid with life, once its loyalty is on (stack.ts). Test:
+  `champion_compleated_real.test.ts`.
+- **Flags mirrored from the parser's registry** (`FLAGS` and each unread
+  placeholder's own `keywords`): `BONUS_DUMMIES` (mana-spent-trigger, Mana
+  Drain's delayed mana) are skipped while the ability runs; `DRAWBACK_DUMMIES`
+  (mana-colour-limit, champion, compleated, spree, "activate only if you
+  created a token this turn") and unread placeholders flagged drawback feed
+  `strongerThanPrinted`. Unlock review of this batch: 208 user and 200 bench
+  games identical, 0 errors.
+- **Stopped 4 Dec at the auditor's usage cap** (4 batches: encore + myriad,
+  plot, impending, champion + compleated). Next: miracle (casts from inside a
+  trigger's resolution), then soulbond, devour, backup, sunburst, graft,
+  partner-with, training; spree still waits on the parser reading its modes.
 - **`approximate-trigger` (unlock 863) is the parser's:** "read the trigger
   condition whole" is a reading, not something the engine builds.
 - **`keyword-spree`: the parser's.** Its modes don't read ("+ {1} - ..."

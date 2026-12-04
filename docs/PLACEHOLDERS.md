@@ -12,7 +12,7 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 846/1000 fully read
 Top  5000 by play rate: 2980/5000 fully read
 Parsed:     cards 32419 of 33032 (98.14%); abilities 62971 of 63626 (98.97%)
-Working:    cards 18213 of 33032 (55.14%); abilities 45753 of 63626 (71.91%)
+Working:    cards 18222 of 33032 (55.16%); abilities 45773 of 63626 (71.94%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 992, working 846
 Top  5000: parsed 4892, working 2968
@@ -55,13 +55,12 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-devour`](#keyword-devour) | not built | - | 0 / 2 / 12 | 0 / 3 / 23 | 702.82a |
 | [`keyword-backup`](#keyword-backup) | not built | - | 0 / 1 / 19 | 0 / 2 / 25 | 702.165a |
 | [`keyword-sunburst`](#keyword-sunburst) | not built | - | 0 / 1 / 13 | 0 / 1 / 15 | 702.44a |
+| [`keyword-partner-with`](#keyword-partner-with) | not built | - | 0 / 1 / 11 | 0 / 2 / 25 | 702.124 |
 | [`keyword-graft`](#keyword-graft) | not built | - | 0 / 1 / 11 | 0 / 1 / 13 | 702.58a |
-| [`keyword-partner-with`](#keyword-partner-with) | not built | - | 0 / 1 / 10 | 0 / 2 / 25 | 702.124 |
 | [`keyword-training`](#keyword-training) | not built | - | 0 / 1 / 8 | 0 / 1 / 11 | 702.149a |
 | [`keyword-specialize`](#keyword-specialize) | not built | - | 0 / 0 / 12 | 0 / 0 / 15 |  |
 | [`keyword-double-team`](#keyword-double-team) | not built | - | 0 / 0 / 10 | 0 / 0 / 19 |  |
 | [`keyword-for-mirrodin`](#keyword-for-mirrodin) | not built | - | 0 / 0 / 9 | 0 / 1 / 15 | 702.163a |
-| [`keyword-champion`](#keyword-champion) | not built | drawback | 0 / 0 / 9 | 0 / 0 / 13 | 702.72a |
 | [`keyword-beam-me-up`](#keyword-beam-me-up) | not built | - | 0 / 0 / 9 | 0 / 0 / 10 |  |
 | [`keyword-recover`](#keyword-recover) | not built | - | 0 / 0 / 7 | 0 / 0 / 7 | 702.59a |
 | [`keyword-ripple`](#keyword-ripple) | not built | - | 0 / 0 / 5 | 0 / 0 / 5 | 702.60a |
@@ -70,7 +69,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-spree`](#keyword-spree) | not built | drawback | 0 / 0 / 0 | 1 / 8 / 21 | 702.172a |
 | [`keyword-job-select`](#keyword-job-select) | not built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.182a |
 | [`keyword-exploit`](#keyword-exploit) | not built | - | 0 / 0 / 0 | 0 / 2 / 23 | 702.110a |
-| [`keyword-compleated`](#keyword-compleated) | not built | drawback | 0 / 0 / 0 | 0 / 2 / 7 | 702.150a |
 | [`keyword-teamwork`](#keyword-teamwork) | not built | - | 0 / 0 / 0 | 0 / 0 / 17 | 702.194a |
 | [`keyword-gift`](#keyword-gift) | not built | - | 0 / 0 / 0 | 0 / 0 / 1 | 702.174a |
 | [`activate-only-if-you-created-a-token-this-turn`](#activate-only-if-you-created-a-token-this-turn) | not built | drawback | 0 / 0 / 0 | 0 / 0 / 0 | 602.5b |
@@ -103,7 +101,9 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-plot`](#keyword-plot) | built | - | 0 / 0 / 0 | 0 / 3 / 33 | 702.170a |
 | [`keyword-living-weapon`](#keyword-living-weapon) | built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.92a |
 | [`keyword-dethrone`](#keyword-dethrone) | built | - | 0 / 0 / 0 | 0 / 3 / 9 | 702.105a |
+| [`keyword-compleated`](#keyword-compleated) | built | drawback | 0 / 0 / 0 | 0 / 2 / 7 | 702.150a |
 | [`keyword-embalm`](#keyword-embalm) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.128a |
+| [`keyword-champion`](#keyword-champion) | built | drawback | 0 / 0 / 0 | 0 / 0 / 13 | 702.72a |
 
 ## Each kind
 
@@ -212,6 +212,27 @@ Examples (most played first):
 - **Clearwater Goblet** (#17646): Sunburst
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-sunburst).
 
+### keyword-partner-with
+
+- **Status:** not built. **Flags:** -. **CR:** 702.124
+- **What the engine needs:** keyword: when this enters, target player may search their library for the card named `keywords[0]`, reveal it, put it into their hand, then shuffle (and the deck-building pairing)
+- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 25 in all.
+- **Unlock:** building it makes 11 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Alphinaud Leveilleur, Chakram Retriever, Silvar, Devourer of the Free, Ley Weaver, Lore Weaver, Blaring Recruiter, Blaring Captain, Chakram Slinger
+
+Examples (most played first):
+
+- **Alisaie Leveilleur** (#3442): Partner with Alphinaud Leveilleur
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
+- **Alphinaud Leveilleur** (#3976): Partner with Alisaie Leveilleur
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
+- **Chakram Retriever** (#6068): Partner with Chakram Slinger
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
+- **Evie Frye** (#7059): Partner with Jacob Frye
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
+- **Virtus the Veiled** (#7941): Partner with Gorm the Great
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
+
 ### keyword-graft
 
 - **Status:** not built. **Flags:** -. **CR:** 702.58a
@@ -232,27 +253,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-graft).
 - **Aquastrand Spider** (#17865): Graft 2
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-graft).
-
-### keyword-partner-with
-
-- **Status:** not built. **Flags:** -. **CR:** 702.124
-- **What the engine needs:** keyword: when this enters, target player may search their library for the card named `keywords[0]`, reveal it, put it into their hand, then shuffle (and the deck-building pairing)
-- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 25 in all.
-- **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Alphinaud Leveilleur, Chakram Retriever, Ley Weaver, Lore Weaver, Blaring Recruiter, Blaring Captain, Chakram Slinger, Impetuous Protege
-
-Examples (most played first):
-
-- **Alisaie Leveilleur** (#3442): Partner with Alphinaud Leveilleur
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
-- **Alphinaud Leveilleur** (#3976): Partner with Alisaie Leveilleur
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
-- **Chakram Retriever** (#6068): Partner with Chakram Slinger
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
-- **Evie Frye** (#7059): Partner with Jacob Frye
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
-- **Virtus the Veiled** (#7941): Partner with Gorm the Great
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
 
 ### keyword-training
 
@@ -281,7 +281,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Ambergris, Citadel Agent, Sarevok the Usurper, Viconia, Nightsinger's Disciple, Wilson, Bear Comrade, Rasaad, Monk of Selûne, Klement, Novice Acolyte, Gale, Conduit of the Arcane, Alora, Rogue Companion
+- **Cards it would switch on:** Jaheira, Harper Emissary, Alora, Rogue Companion, Ambergris, Citadel Agent, Wilson, Bear Comrade, Viconia, Nightsinger's Disciple, Gale, Conduit of the Arcane, Sarevok the Usurper, Klement, Novice Acolyte
 
 Examples (most played first):
 
@@ -302,7 +302,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Giant Fire Beetles, Ranger Squadron, Terrors of the Track, Lizardfolk Librarians, Moradin's Disciples, Dragonblood Twins, Amber-Plate Ainok, Warriors of Tiamat
+- **Cards it would switch on:** Soldiers of the Watch, Lizardfolk Librarians, Amber-Plate Ainok, Ranger Squadron, Warriors of Tiamat, Terrors of the Track, Moradin's Disciples, Giant Fire Beetles
 
 Examples (most played first):
 
@@ -337,27 +337,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-for-mirrodin).
 - **Kemba's Banner** (#10427): For Mirrodin!
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-for-mirrodin).
-
-### keyword-champion
-
-- **Status:** not built. **Flags:** drawback. **CR:** 702.72a
-- **What the engine needs:** keyword: when this enters, exile another `targets` you control or sacrifice this; return it when this leaves
-- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 13 in all.
-- **Unlock:** building it makes 9 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Wren's Run Packmaster, Changeling Berserker, Lightning Crafter, Boggart Mob, Unstoppable Ash, Changeling Titan, Changeling Hero, Nova Chaser
-
-Examples (most played first):
-
-- **Wanderwine Prophets** (#9622): Champion a Merfolk
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-champion).
-- **Mistbind Clique** (#10332): Champion a Faerie
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-champion).
-- **Wren's Run Packmaster** (#12071): Champion an Elf
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-champion).
-- **Changeling Berserker** (#13844): Champion a creature
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-champion).
-- **Lightning Crafter** (#14083): Champion a Goblin or Shaman
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-champion).
 
 ### keyword-beam-me-up
 
@@ -513,26 +492,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-exploit).
 - **Repository Skaab** (#14109): Exploit
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-exploit).
-
-### keyword-compleated
-
-- **Status:** not built. **Flags:** drawback. **CR:** 702.150a
-- **What the engine needs:** keyword: enters with two fewer loyalty counters for each Phyrexian mana symbol paid with life
-- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 7 in all.
-- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-
-Examples (most played first):
-
-- **Vraska, Betrayal's Sting** (#1246): Compleated
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-compleated).
-- **Nissa, Ascended Animist** (#3842): Compleated
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-compleated).
-- **Jace, the Perfected Mind** (#5450): Compleated
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-compleated).
-- **Ajani, Sleeper Agent** (#6698): Compleated
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-compleated).
-- **Tamiyo, Compleated Sage** (#9177): Compleated
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-compleated).
 
 ### keyword-teamwork
 
@@ -1075,6 +1034,26 @@ Examples (most played first):
 - **Marchesa's Infiltrator** (#22681): Dethrone
   - parser's reading: Continuously: (recognised, done by the engine: keyword-dethrone).
 
+### keyword-compleated
+
+- **Status:** built. **Flags:** drawback. **CR:** 702.150a
+- **What the engine needs:** keyword: enters with two fewer loyalty counters for each Phyrexian mana symbol paid with life
+- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 7 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Vraska, Betrayal's Sting** (#1246): Compleated
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-compleated).
+- **Nissa, Ascended Animist** (#3842): Compleated
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-compleated).
+- **Jace, the Perfected Mind** (#5450): Compleated
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-compleated).
+- **Ajani, Sleeper Agent** (#6698): Compleated
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-compleated).
+- **Tamiyo, Compleated Sage** (#9177): Compleated
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-compleated).
+
 ### keyword-embalm
 
 - **Status:** built. **Flags:** -. **CR:** 702.128a
@@ -1094,6 +1073,26 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-embalm).
 - **Anointer Priest** (#11439): Embalm {3}{W}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-embalm).
+
+### keyword-champion
+
+- **Status:** built. **Flags:** drawback. **CR:** 702.72a
+- **What the engine needs:** keyword: when this enters, exile another `targets` you control or sacrifice this; return it when this leaves
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 13 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Wanderwine Prophets** (#9622): Champion a Merfolk
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-champion).
+- **Mistbind Clique** (#10332): Champion a Faerie
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-champion).
+- **Wren's Run Packmaster** (#12071): Champion an Elf
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-champion).
+- **Changeling Berserker** (#13844): Champion a creature
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-champion).
+- **Lightning Crafter** (#14083): Champion a Goblin or Shaman
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-champion).
 
 ## Outline-only placeholders (`unread-...`): parser work, not engine work
 
