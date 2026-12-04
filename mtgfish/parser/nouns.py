@@ -836,6 +836,20 @@ def _noun(stream: Stream, spec: ObjectFilter) -> tuple[ObjectFilter, bool]:
             saw = True
             continue
 
+        # "a historic spell", "historic permanents you control" (the glossary's "Historic"):
+        # artifacts, legendaries and Sagas, a disjunction across fields.
+        if base == "historic" and not negated and not spec.any_of:
+            stream.next()
+            spec = replace(
+                spec,
+                any_of=(
+                    ObjectFilter(types_all=CardType.ARTIFACT, zones=frozenset()),
+                    ObjectFilter(supertypes_all=Supertype.LEGENDARY, zones=frozenset()),
+                    ObjectFilter(subtypes_any=("Saga",), zones=frozenset()),
+                ),
+            )
+            continue
+
         # "a commander", "your commanders" (CR 903.3). A designation rather
         # than a card type, which is why it is not in TYPE_WORDS - but it is
         # the head noun of the phrase and without it the free-spell cycle,

@@ -743,4 +743,29 @@ describe("cards that didn't read (roadmap: cards that don't read yet)", () => {
     expect(counter.length).toBe(1);
     expect(counter[0]!.is_targeted).toBe(true);
   });
+  it("Jhoira, Weatherlight Captain: a historic spell draws (artifact yes, plain creature no)", () => {
+    const b = new RealBoard();
+    b.game.activePlayer = 0;
+    b.game.phase = Phase.PRECOMBAT_MAIN;
+    b.game.step = Step.MAIN;
+    b.play("Jhoira, Weatherlight Captain", 0);
+    const castAndResolve = (name: string, mana: number) => {
+      const card = b.hand(name);
+      addMana(player(b.game, 0).manaPool, manaKind(Color.GREEN), mana);
+      const cast = legalActions(b.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === card.id)!;
+      expect(perform(b.game, 0, cast)).toBe(true);
+      settle(b.game);
+      while (b.game.stack.length > 0) {
+        resolveTop(b.game);
+        settle(b.game);
+      }
+    };
+    for (let i = 0; i < 3; i++) moveObject(b.game, b.hand("Grizzly Bears"), Zone.LIBRARY);
+    const library = () => player(b.game, 0).library.length;
+    expect(library()).toBe(3);
+    castAndResolve("Grizzly Bears", 2);
+    expect(library()).toBe(3);
+    castAndResolve("Sol Ring", 1);
+    expect(library()).toBe(2);
+  });
 });

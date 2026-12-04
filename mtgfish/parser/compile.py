@@ -963,6 +963,15 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
     # it ends on its comma. If it stopped short ("whenever you cast" + "a
     # noncreature or Otter spell"), its condition is only partly read.
     whole_trigger = stream.mark() > 0 and stream.tokens[stream.mark() - 1].text == ","
+    from ..rules.kernel.query import PlayerScope
+
+    if not whole_trigger and trigger.players is not None and trigger.players.scope is PlayerScope.YOU:
+        # "At the beginning of combat on your turn, ...": the trigger reader
+        # records the owner and leaves "on your turn" for the effect grammar
+        # (triggers.py); with only those words before the comma the trigger
+        # is read whole.
+        rest = [t.lower for t in stream.tokens[stream.mark() : stream.mark() + 4]]
+        whole_trigger = rest == ["on", "your", "turn", ","]
     effects = _modal_effects(line, stream, result) if line.modes else parse_effects(stream)
     if effects is not None and _has_once_each_turn(effects):
         # CR 603.2f: the limit belongs to the trigger, not to the effect that

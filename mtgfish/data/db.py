@@ -227,6 +227,12 @@ class CardDatabase:
             grouped: dict[CardType, list[str]] = {}
             for row in rows:
                 card_type = CARD_TYPE_NAMES.get(row["card_type"])
+                if row["card_type"] == "spell":
+                    # Arcane, Lesson, Adventure, Trap...: instants and
+                    # sorceries share one list of subtypes (CR 205.3k).
+                    # Dropped, "a Spirit or Arcane spell" and "a Lesson card"
+                    # were unreadable.
+                    card_type = CardType.INSTANT | CardType.SORCERY
                 if card_type is not None:
                     grouped.setdefault(card_type, []).append(row["subtype"])
             for card_type, names in grouped.items():

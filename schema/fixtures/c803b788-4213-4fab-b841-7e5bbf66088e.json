@@ -1,0 +1,144 @@
+{
+ "ir_version": 2,
+ "oracle_id": "c803b788-4213-4fab-b841-7e5bbf66088e",
+ "name": "Jhoira, Weatherlight Captain",
+ "card_hash": "dafb63659cd1f52e5747d3afa02d97ef",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "c803b788-4213-4fab-b841-7e5bbf66088e",
+  "name": "Jhoira, Weatherlight Captain",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Jhoira, Weatherlight Captain",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Artificer"
+     ]
+    },
+    "oracle_text": "Whenever you cast a historic spell, draw a card. (Artifacts, legendaries, and Sagas are historic.)",
+    "power": "3",
+    "toughness": "3",
+    "colors": 10
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 10,
+  "commander_legal": true,
+  "edhrec_rank": 1060,
+  "scryfall_uri": "https://scryfall.com/card/eoc/118/jhoira-weatherlight-captain?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "c803b788-4213-4fab-b841-7e5bbf66088e",
+   "name": "Jhoira, Weatherlight Captain",
+   "face": 0,
+   "face_name": "Jhoira, Weatherlight Captain",
+   "card_hash": "dafb63659cd1f52e5747d3afa02d97ef",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "Whenever you cast a historic spell, draw a card.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       },
+       "any_of": [
+        {
+         "$": "ObjectFilter",
+         "types_all": 1,
+         "zones": {
+          "$set": []
+         }
+        },
+        {
+         "$": "ObjectFilter",
+         "supertypes_all": 2,
+         "zones": {
+          "$set": []
+         }
+        },
+        {
+         "$": "ObjectFilter",
+         "subtypes_any": [
+          "Saga"
+         ],
+         "zones": {
+          "$set": []
+         }
+        }
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -733,3 +733,27 @@ def test_you_may_have_this_enter_as_a_copy_is_still_the_copy():
     found = parse_effects(stream)
     assert stream.done and len(found) == 1
     assert any(n.kind is EffectKind.COPY_PERMANENT for n in found[0].walk())
+
+
+def test_spell_subtypes_are_known(card_db):
+    """Arcane, Lesson, Adventure: the instant/sorcery subtypes (CR 205.3k)
+    were dropped from the registry, so "a Spirit or Arcane spell" failed."""
+    found = parse_object_filter(Stream.of("a Spirit or Arcane spell"))
+    assert set(found.subtypes_any) == {"Spirit", "Arcane"}
+    assert parse_object_filter(Stream.of("a Lesson card")).subtypes_all == ("Lesson",)
+
+
+def test_historic_is_artifact_legendary_or_saga(card_db):
+    """Historic: artifact, legendary or Saga (the glossary)."""
+    found = parse_object_filter(Stream.of("a historic spell"))
+    assert len(found.any_of) == 3
+
+
+def test_combat_on_your_turn_trigger_is_whole(card_db):
+    """"At the beginning of combat on your turn, <unread body>" is a plain
+    outline, not an approximate trigger: the owner is already read."""
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup("Admiral Brass, Unsinkable")).faces[0]
+    rules = [n.rule for a in face.abilities for e in a.effects for n in e.walk() if n.kind is EffectKind.DUMMY]
+    assert rules and "approximate-trigger" not in rules

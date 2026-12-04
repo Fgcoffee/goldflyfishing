@@ -108,7 +108,7 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "approximate-trigger",
+       "rule": "unread-triggered-attacks-this-combat",
        "text": "attacks this combat if able ."
       }
      ],
