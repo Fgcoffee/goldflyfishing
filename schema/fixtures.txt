@@ -232,3 +232,5 @@ Urza's Power Plant
 Banishing Slash
 Elspeth, Sun's Champion
 Chandra, Torch of Defiance
+Reforge the Soul
+Temporal Mastery

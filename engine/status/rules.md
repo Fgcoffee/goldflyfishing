@@ -618,6 +618,13 @@ things, which I haven't started (for the auditor to decide):
   battlefield). F75 fixed (impending only when cast for impending). Tests:
   `emblem_real.test.ts`, `impending_real.test.ts`. Unlock review: 208 user
   and 200 bench games identical.
+- **Built 4 Dec: `keyword-miracle`** (Reforge the Soul, Temporal Mastery,
+  Metamorphosis Fanatic...; CR 702.94a): drawn as its owner's first card
+  this turn, a trigger; as it resolves the card is cast for its miracle cost
+  if it can be paid (an agent's `chooseMiracle` may decline). The miracle
+  cost is an alternative cost legality offers only during that resolution.
+  Test: `miracle_real.test.ts`. Unlock review: 208 user and 200 bench games
+  identical.
 - **Stopped 4 Dec at the auditor's usage cap** (4 batches: encore + myriad,
   plot, impending, champion + compleated). Next: miracle (casts from inside a
   trigger's resolution), then soulbond, devour, backup, sunburst, graft,

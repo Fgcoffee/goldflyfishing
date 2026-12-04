@@ -1,0 +1,146 @@
+{
+ "ir_version": 2,
+ "oracle_id": "5c58b8e6-c572-461e-893e-a8c05f20ba17",
+ "name": "Temporal Mastery",
+ "card_hash": "7f3d30e96a6913f10bde14577fd5caaf",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "5c58b8e6-c572-461e-893e-a8c05f20ba17",
+  "name": "Temporal Mastery",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Temporal Mastery",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 5,
+       "text": "{5}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Take an extra turn after this one. Exile Temporal Mastery.\nMiracle {1}{U} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+    "colors": 2,
+    "keywords": [
+     "Miracle"
+    ]
+   }
+  ],
+  "mana_value": 7,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 2687,
+  "scryfall_uri": "https://scryfall.com/card/inr/90/temporal-mastery?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "5c58b8e6-c572-461e-893e-a8c05f20ba17",
+   "name": "Temporal Mastery",
+   "face": 0,
+   "face_name": "Temporal Mastery",
+   "card_hash": "7f3d30e96a6913f10bde14577fd5caaf",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-plain-take-an-extra",
+       "text": "Take an extra turn after this one . Exile this ."
+      }
+     ],
+     "text": "Take an extra turn after this one. Exile this."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "pay_cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "kind": 0,
+             "generic": 1,
+             "text": "{1}"
+            },
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 2,
+             "text": "{U}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "rule": "keyword-miracle",
+       "text": "Miracle {1}{U}"
+      }
+     ],
+     "text": "Miracle {1}{U}",
+     "keyword": "Miracle"
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Take an extra turn after this one. Exile this.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "Take",
+      "an",
+      "extra",
+      "turn",
+      "after",
+      "this",
+      "one",
+      ".",
+      "Exile",
+      "this",
+      "."
+     ],
+     "rule": "plain"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

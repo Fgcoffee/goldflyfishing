@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 853/1000 fully read
 Top  5000 by play rate: 3013/5000 fully read
 Parsed:     cards 32420 of 33032 (98.15%); abilities 62973 of 63627 (98.97%)
-Working:    cards 18375 of 33032 (55.63%); abilities 46018 of 63627 (72.32%)
+Working:    cards 18386 of 33032 (55.66%); abilities 46035 of 63627 (72.35%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 992, working 853
-Top  5000: parsed 4892, working 3001
+Top  5000: parsed 4892, working 3004
 ```
 
 ## How placeholders work
@@ -50,7 +50,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
-| [`keyword-miracle`](#keyword-miracle) | not built | - | 0 / 3 / 11 | 0 / 5 / 17 | 702.94a |
 | [`keyword-soulbond`](#keyword-soulbond) | not built | - | 0 / 2 / 23 | 0 / 2 / 25 | 702.95a |
 | [`keyword-devour`](#keyword-devour) | not built | - | 0 / 2 / 12 | 0 / 3 / 23 | 702.82a |
 | [`keyword-backup`](#keyword-backup) | not built | - | 0 / 1 / 19 | 0 / 2 / 25 | 702.165a |
@@ -97,6 +96,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-harmonize`](#keyword-harmonize) | built | - | 0 / 0 / 0 | 1 / 1 / 12 | 702.180a |
 | [`keyword-annihilator`](#keyword-annihilator) | built | - | 0 / 0 / 0 | 0 / 10 / 14 | 702.86a |
 | [`keyword-myriad`](#keyword-myriad) | built | - | 0 / 0 / 0 | 0 / 9 / 23 | 702.116a |
+| [`keyword-miracle`](#keyword-miracle) | built | - | 0 / 0 / 0 | 0 / 5 / 17 | 702.94a |
 | [`keyword-impending`](#keyword-impending) | built | - | 0 / 0 / 0 | 0 / 5 / 6 | 702.176a |
 | [`keyword-encore`](#keyword-encore) | built | - | 0 / 0 / 0 | 0 / 4 / 26 | 702.141a |
 | [`keyword-plot`](#keyword-plot) | built | - | 0 / 0 / 0 | 0 / 3 / 33 | 702.170a |
@@ -107,27 +107,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-champion`](#keyword-champion) | built | drawback | 0 / 0 / 0 | 0 / 0 / 13 | 702.72a |
 
 ## Each kind
-
-### keyword-miracle
-
-- **Status:** not built. **Flags:** -. **CR:** 702.94a
-- **What the engine needs:** keyword: when you draw this card, if it's the first card you drew this turn, you may reveal it and cast it for `pay_cost`
-- **Cards using it:** 0 in the top 1,000, 5 in the top 5,000, 17 in all.
-- **Unlock:** building it makes 11 cards fully working (0 in the top 1,000, 3 in the top 5,000).
-- **Cards it would switch on:** Reforge the Soul, Redress Fate, Devastation Tide, Entreat the Angels, Zephyrim, Entreat the Dead, Sister Repentia, Banishing Stroke
-
-Examples (most played first):
-
-- **Reforge the Soul** (#1704): Miracle {1}{R}
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-miracle).
-- **Temporal Mastery** (#2687): Miracle {1}{U}
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-miracle).
-- **Metamorphosis Fanatic** (#2931): Miracle {1}{B}
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-miracle).
-- **Redress Fate** (#3943): Miracle {3}{W}
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-miracle).
-- **Devastation Tide** (#4115): Miracle {1}{U}
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-miracle).
 
 ### keyword-soulbond
 
@@ -282,7 +261,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Vhal, Eager Scholar, Gale, Conduit of the Arcane, Sarevok the Usurper, Klement, Novice Acolyte, Ambergris, Citadel Agent, Jaheira, Harper Emissary, Wilson, Bear Comrade, Skanos, Dragon Vassal
+- **Cards it would switch on:** Alora, Rogue Companion, Jaheira, Harper Emissary, Rasaad, Monk of Selûne, Klement, Novice Acolyte, Vhal, Eager Scholar, Gale, Conduit of the Arcane, Wilson, Bear Comrade, Skanos, Dragon Vassal
 
 Examples (most played first):
 
@@ -303,7 +282,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Giant Fire Beetles, Amber-Plate Ainok, Lizardfolk Librarians, Terrors of the Track, Soldiers of the Watch, Warriors of Tiamat, Tiefling Outcasts, Dragonblood Twins
+- **Cards it would switch on:** Moradin's Disciples, Ranger Squadron, Lizardfolk Librarians, Terrors of the Track, Tiefling Outcasts, Soldiers of the Watch, Warriors of Tiamat, Giant Fire Beetles
 
 Examples (most played first):
 
@@ -954,6 +933,26 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-myriad).
 - **The Master, Multiplied** (#3778): Myriad
   - parser's reading: Continuously: (recognised, done by the engine: keyword-myriad).
+
+### keyword-miracle
+
+- **Status:** built. **Flags:** -. **CR:** 702.94a
+- **What the engine needs:** keyword: when you draw this card, if it's the first card you drew this turn, you may reveal it and cast it for `pay_cost`
+- **Cards using it:** 0 in the top 1,000, 5 in the top 5,000, 17 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Reforge the Soul** (#1704): Miracle {1}{R}
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-miracle).
+- **Temporal Mastery** (#2687): Miracle {1}{U}
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-miracle).
+- **Metamorphosis Fanatic** (#2931): Miracle {1}{B}
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-miracle).
+- **Redress Fate** (#3943): Miracle {3}{W}
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-miracle).
+- **Devastation Tide** (#4115): Miracle {1}{U}
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-miracle).
 
 ### keyword-impending
 

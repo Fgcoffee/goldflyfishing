@@ -4,6 +4,7 @@
  * the same list in the same order for the same state.
  */
 
+import { miracleOpenFor } from "./dummies";
 import type { Ability, AlternativeCost } from "../ir";
 import type { CardDef } from "../kernel/card";
 import { CardType, Phase, Timing, Zone } from "../kernel/enums";
@@ -180,6 +181,9 @@ function alternativeAvailableNow(
   sorcerySpeed: boolean,
 ): boolean {
   if (alternative.condition != null && !matchHooks().holds(game, alternative.condition, { source: obj.id, controller: playerId })) return false;
+  // Miracle: only while its trigger resolves (rules/dummies.ts).
+  if (str(alternative.keyword) === "Miracle") return miracleOpenFor(obj);
+  if (miracleOpenFor(obj)) return false;
   if (sorcerySpeed || flag(alternative.instant_speed)) return true;
   let chars = charsIn;
   // CR 708.4: cast face down, it is judged as the 2/2 it will be.

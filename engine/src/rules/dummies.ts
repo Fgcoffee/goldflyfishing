@@ -12,6 +12,10 @@ import { CardType, Color, Duration, Step, Zone } from "../kernel/enums";
 import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, type Game, type SpellRider } from "../kernel/game";
 import { addCounters, counterCount, isLive, ObjectKind, removeCounters } from "../kernel/gameobject";
 import { attach, exile, linkedObjects, sacrifice } from "./cr100_game_concepts/actions";
+import { legalActions } from "./legality";
+import { ActionKind } from "./cr100_game_concepts/priority";
+import { castSpell } from "./cr600_spells_and_abilities/casting";
+import { CastError } from "./cr600_spells_and_abilities/cast_error";
 import { attackers, enterAttacking } from "./cr500_turn_structure/combat";
 import { copyTokenCard, createTokens } from "./cr100_game_concepts/tokens";
 import { couldProduce } from "./cr600_spells_and_abilities/mana_host";
@@ -36,7 +40,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -118,14 +122,32 @@ export function isInactive(ability: Ability): boolean {
 export function activeAbilities(abilities: readonly Ability[]): readonly Ability[] {
   const kept = abilities.some(isInactive) ? abilities.filter((a) => !isInactive(a)) : abilities;
   return kept.some(isExpanded)
-    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isPlot(a) ? plotActivation(a) : a))
+    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : a))
     : kept;
 }
 
 const isHarmonize = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "keyword-harmonize");
 const isPlot = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "keyword-plot");
 const isImpending = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "keyword-impending");
-const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a);
+const isMiracle = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "keyword-miracle");
+const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a);
+
+/** Miracle (CR 702.94a) as an alternative cost, only while its trigger resolves (`miracleOpenFor`); the dummy stays for the trigger. */
+function miracleCost(a: Ability): Ability {
+  let out = EXPANDED.get(a);
+  if (out !== undefined) return out;
+  const effect = list(a.effects).find((e) => num(e.kind) === DUMMY && e.rule === "keyword-miracle")!;
+  out = {
+    ...a,
+    alternative_cost: { $: "AlternativeCost", cost: effect.pay_cost ?? { $: "Cost", components: [] }, keyword: "Miracle", instant_speed: true, text: String(effect.text ?? "Miracle") },
+  } as unknown as Ability;
+  EXPANDED.set(a, out);
+  return out;
+}
+
+/** The card whose miracle trigger is resolving: its miracle cost may be chosen now and only now. */
+let miracleWindow: ObjectId = NO_OBJECT;
+export const miracleOpenFor = (obj: GameObject): boolean => miracleWindow !== NO_OBJECT && obj.id === miracleWindow;
 
 /** Impending (CR 702.176a) as the alternative cost it is, from the hand; the keyword (and its N) stay on the ability. */
 function impendingCost(a: Ability): Ability {
@@ -433,6 +455,7 @@ export function resolveDummy(
   if (effect.rule === "keyword-encore") return encore(game, source, controller);
   if (effect.rule === "keyword-plot") return plot(game, source, controller);
   if (effect.rule === "keyword-impending") return impendingTick(game, source);
+  if (effect.rule === "keyword-miracle") return miracle(game, source, controller);
   if (effect.rule === "keyword-champion") return list(effect.keywords).includes("return") ? championReturns(game, source) : champion(game, source, controller, effect);
   if (effect.rule === "keyword-myriad") return myriad(game, source, controller);
   if (effect.rule === "keyword-fabricate") return fabricate(game, source, controller, effect);
@@ -870,6 +893,10 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
   }
   if (e.kind === EventKind.END_STEP) {
     putImpendingTriggers(game);
+    return;
+  }
+  if (e.kind === EventKind.DREW_CARD) {
+    putMiracleTrigger(game, e.objectId);
     return;
   }
   if (LEAVE_BATTLEFIELD_KINDS.has(e.kind as never)) {
@@ -1331,4 +1358,45 @@ export function compleatedEnters(game: Game, permanent: GameObject): void {
   if (dummiesOf(game, permanent, new Set(["keyword-compleated"])).length === 0) return;
   removeCounters(permanent, "loyalty", 2 * permanent.phyrexianPaidWithLife);
   invalidateObjects(game, [permanent.id]);
+}
+
+// -- keyword-miracle ----------------------------------------------------------------------
+
+/** CR 702.94a: drawn as its owner's first card this turn, the miracle trigger (the dummy is its effect). */
+function putMiracleTrigger(game: Game, drawn: ObjectId): void {
+  const card = game.objects.get(drawn);
+  if (card === undefined || card.zone !== Zone.HAND || player(game, card.owner).cardsDrawnThisTurn !== 1) return;
+  const effect = dummiesOf(game, card, new Set(["keyword-miracle"]))[0];
+  if (effect === undefined) return;
+  const ability = {
+    $: "Ability",
+    kind: ir("AbilityKind.TRIGGERED"),
+    trigger: { $: "TriggerCondition", event_kinds: { $set: [EventKind.DREW_CARD] }, functions_in: { $set: [Zone.HAND] }, text: "when you draw this card" },
+    effects: [effect],
+    keyword: "Miracle",
+    text: "Miracle",
+  } as unknown as Ability;
+  game.pendingTriggers.push(pendingTrigger(card.id, ability, event(EventKind.DREW_CARD, { objectId: card.id, player: card.owner }), card.owner));
+}
+
+/**
+ * As the trigger resolves, its owner may cast the card (still in hand) for
+ * its miracle cost: cast if it can be paid (an agent's `chooseMiracle` may
+ * decline).
+ */
+function miracle(game: Game, source: ObjectId, controller: PlayerId): boolean {
+  const card = game.objects.get(source);
+  if (card === undefined || card.zone !== Zone.HAND) return true;
+  const agent = agentFor(game, controller) as { chooseMiracle?(g: Game, p: PlayerId, c: GameObject): boolean } | null;
+  if (agent?.chooseMiracle !== undefined && !agent.chooseMiracle(game, controller, card)) return true;
+  miracleWindow = card.id;
+  try {
+    const act = legalActions(game, controller).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === card.id && a.alternativeCost >= 0);
+    if (act !== undefined) castSpell(game, controller, act);
+  } catch (e) {
+    if (!(e instanceof CastError)) throw e;
+  } finally {
+    miracleWindow = NO_OBJECT;
+  }
+  return true;
 }
