@@ -2087,8 +2087,66 @@ export const DUNGEONS: readonly DungeonDef[] = [
     "effects": [
      {
       "$": "Effect",
-      "kind": 999,
-      "text": "You get an emblem with \"Creatures you control get +2/+2 and have trample.\""
+      "kind": 998,
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "granted_abilities": [
+       {
+        "$": "Ability",
+        "kind": 3,
+        "effects": [
+         {
+          "$": "Effect",
+          "kind": 0,
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 140,
+            "targets": {
+             "$": "ObjectFilter",
+             "types_all": 4,
+             "controller": 1
+            },
+            "amount": {
+             "$": "Value",
+             "constant": 2
+            },
+            "amount2": {
+             "$": "Value",
+             "constant": 2
+            },
+            "duration": 0,
+            "text": "gets +2/+2"
+           },
+           {
+            "$": "Effect",
+            "kind": 143,
+            "targets": {
+             "$": "ObjectFilter",
+             "types_all": 4,
+             "controller": 1
+            },
+            "duration": 0,
+            "granted_abilities": [
+             {
+              "$": "Ability",
+              "kind": 3,
+              "text": "trample",
+              "keyword": "trample"
+             }
+            ],
+            "text": "and has trample"
+           }
+          ],
+          "text": "gets P/T and gains abilities"
+         }
+        ],
+        "text": "Creatures you control get +2/+2 and have trample ."
+       }
+      ],
+      "rule": "create-emblem",
+      "text": "get an emblem"
      }
     ],
     "text": "Steel Watch Foundry — You get an emblem with \"Creatures you control get +2/+2 and have trample.\"",

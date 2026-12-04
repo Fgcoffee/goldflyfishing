@@ -63,7 +63,7 @@
    "face": 0,
    "face_name": "Elspeth, Sun's Champion",
    "card_hash": "f6cd2b7c3ea7db7e79266c866fb15c47",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -165,8 +165,65 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-activated-you-get-an",
-       "text": "You get an emblem with \" Creatures you control get +2/+2 and have flying . \""
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "effects": [
+          {
+           "$": "Effect",
+           "kind": 0,
+           "children": [
+            {
+             "$": "Effect",
+             "kind": 140,
+             "targets": {
+              "$": "ObjectFilter",
+              "types_all": 4,
+              "controller": 1
+             },
+             "amount": {
+              "$": "Value",
+              "constant": 2
+             },
+             "amount2": {
+              "$": "Value",
+              "constant": 2
+             },
+             "duration": 0,
+             "text": "gets +2/+2"
+            },
+            {
+             "$": "Effect",
+             "kind": 143,
+             "targets": {
+              "$": "ObjectFilter",
+              "types_all": 4,
+              "controller": 1
+             },
+             "duration": 0,
+             "granted_abilities": [
+              {
+               "$": "Ability",
+               "kind": 3,
+               "text": "flying",
+               "keyword": "flying"
+              }
+             ],
+             "text": "and has flying"
+            }
+           ],
+           "text": "gets P/T and gains abilities"
+          }
+         ],
+         "text": "Creatures you control get +2/+2 and have flying ."
+        }
+       ],
+       "rule": "create-emblem",
+       "text": "get an emblem"
       }
      ],
      "text": "-7: You get an emblem with \"Creatures you control get +2/+2 and have flying.\"",
@@ -189,35 +246,8 @@
      "once_each_turn": true
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "-7: You get an emblem with \"Creatures you control get +2/+2 and have flying.\"",
-     "reason": "not fully consumed",
-     "remaining": [
-      "You",
-      "get",
-      "an",
-      "emblem",
-      "with",
-      "\"",
-      "Creatures",
-      "you",
-      "control",
-      "get",
-      "+2/+2",
-      "and",
-      "have",
-      "flying",
-      ".",
-      "\""
-     ],
-     "rule": "activated"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

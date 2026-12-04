@@ -135,6 +135,9 @@ DUMMIES = DUMMIES + _keyword_dummies() + (
     Dummy("approximate-trigger", "the trigger condition was read only partly (the reader stopped before its"
           " comma; the rest is in the placeholder's text): read it whole, then the body", "603", grammar=True),
     Dummy("approximate-target", "a target filter read only partly", "115", grammar=True),
+    Dummy("create-emblem", "create an emblem in its controller's command zone with the abilities in"
+          " granted_abilities, read in full (doCreateEmblem in resolve.ts already does it; it needs an"
+          " effect kind or this rule wired to it)", "114.1", grammar=True),
     # Kinds used only by authored readings (mtgfish/ir/authored/), from the
     # auditor's drafts of 28 Nov (audit/authored_drafts/).
     Dummy("delayed-mana-equal-to-countered-spell-mana-value", "Mana Drain: at the beginning of your next"

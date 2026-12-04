@@ -797,6 +797,7 @@ Checked and right:
 - 1 Dec (parser, third batch): authored drafts reviewed: Victimize, Mana Drain, Idol of Oblivion, Sylvan Library, Animate Dead in the store; Myriad Landscape, Arcane Denial, Windfall held until the placeholder gate; Urza's Saga held (KNOWN: "mana cost {0} or {1}" read as mana value, admits no-cost and {X} artifacts).
 - 4 Dec (parser, batch 1): combat-on-your-turn outlines no longer approximate (197); spell subtypes registered (CR 205.3k); "historic" read. 96 cards newly read, no read card changed.
 - 4 Dec (parser, batch 2): Urza lands, "If X, instead ...", "played a land this turn". Misread fixed: list qualifiers pooled across Oxford-comma lists (Banishing Slash, Boseiju) and dropped when repeated (Nahiri). 15 newly read; 6 read cards changed, all checked.
+- 4 Dec (parser, batch 3): monarch effect read; emblems as named kind `create-emblem` with their abilities. 42 newly read, no read card changed. Stopped at the usage cap.
 
 ## Auditor's review of the 4 Dec batch
 

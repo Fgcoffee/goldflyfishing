@@ -168,8 +168,42 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-activated-you-get-an",
-       "text": "You get an emblem with \" Whenever you draw a card , exile target permanent an opponent controls . \""
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 2,
+         "effects": [
+          {
+           "$": "Effect",
+           "kind": 30,
+           "targets": {
+            "$": "ObjectFilter",
+            "controller": 2
+           },
+           "is_targeted": true,
+           "text": "exile"
+          }
+         ],
+         "text": "Whenever you draw a card , exile target permanent an opponent controls .",
+         "trigger": {
+          "$": "TriggerCondition",
+          "event_kinds": {
+           "$set": [
+            80
+           ]
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "whenever a player draws"
+         }
+        }
+       ],
+       "rule": "create-emblem",
+       "text": "get an emblem"
       }
      ],
      "text": "-8: You get an emblem with \"Whenever you draw a card, exile target permanent an opponent controls.\"",
@@ -204,34 +238,6 @@
       "the",
       "top",
       "."
-     ],
-     "rule": "activated"
-    },
-    {
-     "$": "ParseFailure",
-     "text": "-8: You get an emblem with \"Whenever you draw a card, exile target permanent an opponent controls.\"",
-     "reason": "not fully consumed",
-     "remaining": [
-      "You",
-      "get",
-      "an",
-      "emblem",
-      "with",
-      "\"",
-      "Whenever",
-      "you",
-      "draw",
-      "a",
-      "card",
-      ",",
-      "exile",
-      "target",
-      "permanent",
-      "an",
-      "opponent",
-      "controls",
-      ".",
-      "\""
      ],
      "rule": "activated"
     }

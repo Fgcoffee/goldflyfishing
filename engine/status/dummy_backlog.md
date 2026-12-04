@@ -9,18 +9,19 @@ the rules session builds from the top. Status: `recognised` (inactive), `impleme
 plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
-Parsed:     cards 32421 of 33032 (98.15%); abilities 62974 of 63627 (98.97%)
-Working:    cards 18333 of 33032 (55.50%); abilities 45909 of 63627 (72.15%)
+Parsed:     cards 32420 of 33032 (98.15%); abilities 62973 of 63627 (98.97%)
+Working:    cards 18344 of 33032 (55.53%); abilities 45958 of 63627 (72.23%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 992, working 852
-Top  5000: parsed 4892, working 2989
+Top  5000: parsed 4892, working 2991
 ```
 
 ## Named kinds
 
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
-| `approximate-trigger` | recognised | - | 2 / 62 / 664 | 2 | 85 | 798 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
+| `approximate-trigger` | recognised | - | 2 / 63 / 667 | 2 | 85 | 798 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
+| `create-emblem` | recognised | - | 1 / 10 / 32 | 1 | 21 | 61 | Elspeth, Sun's Champion, Chandra, Torch of Defiance, Nissa, Who Shakes the World | create an emblem in its controller's command zone with the abilities in granted_abilities, read in full (doCreateEmblem in resolve.ts already does it; it needs an effect kind or this rule wired to it) (CR 114.1) |
 | `keyword-miracle` | recognised | - | 0 / 3 / 11 | 0 | 5 | 17 | Reforge the Soul, Temporal Mastery, Metamorphosis Fanatic | keyword: when you draw this card, if it's the first card you drew this turn, you may reveal it and cast it for `pay_cost` (CR 702.94a) |
 | `keyword-soulbond` | recognised | - | 0 / 2 / 23 | 0 | 2 | 25 | Deadeye Navigator, Tandem Lookout, Mirage Phalanx | keyword: pair this with another unpaired creature you control when either enters; the card's 'as long as paired' text applies to both (CR 702.95a) |
 | `keyword-devour` | recognised | - | 0 / 2 / 12 | 0 | 3 | 23 | Mycoloth, Famished Worldsire, Feasting Hobbit | keyword: as this enters, sacrifice any number of `targets` (creatures); it enters with `amount` +1/+1 counters per creature sacrificed (CR 702.82a) |
@@ -77,23 +78,22 @@ Top  5000: parsed 4892, working 2989
 | `return-enchanted-graveyard-card-and-attach-this-aura` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | Animate Dead: return the enchanted creature card to the battlefield under your control and attach this Aura to it (CR 303.4) |
 | `sylvan-library-draw-and-return` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | Sylvan Library: may draw two more; then for each of two cards drawn this turn, pay 4 life or put it on top of your library (CR 603) |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 5058)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 5051)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.
 
 | placeholder | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples |
 |---|---|---|---|---|---|
-| `unread-inert-if-would-instead` | 5 / 27 / 179 | 5 | 32 | 212 | Mox Diamond, Laboratory Maniac, Teferi's Ageless Insight |
+| `unread-inert-if-would-instead` | 5 / 28 / 181 | 5 | 32 | 212 | Mox Diamond, Laboratory Maniac, Teferi's Ageless Insight |
 | `unread-plain-creatures-you-control` | 3 / 12 / 43 | 3 | 20 | 68 | Maskwood Nexus, Birgi, God of Storytelling // Harnfel, Horn of Bounty, Champion of Lambholt |
-| `unread-plain-as-long-as` | 2 / 24 / 186 | 2 | 31 | 235 | Anger, Wonder, The Reality Chip |
+| `unread-plain-as-long-as` | 2 / 24 / 189 | 2 | 31 | 235 | Anger, Wonder, The Reality Chip |
 | `unread-triggered-if-you-control` | 2 / 5 / 25 | 2 | 6 | 27 | Loyal Apprentice, Padeem, Consul of Innovation, Siege-Gang Lieutenant |
 | `unread-plain-if-this-spell` | 2 / 5 / 19 | 2 | 6 | 22 | Sevinne's Reclamation, Approach of the Second Sun, Ultimate Magic: Holy |
 | `unread-triggered-that-shares-a` | 2 / 4 / 7 | 2 | 4 | 7 | Braids, Arisen Nightmare, Shared Animosity, Descendants' Path |
 | `unread-triggered-from-the-top` | 1 / 15 / 49 | 1 | 16 | 54 | Etali, Primal Conqueror // Etali, Primal Sickness, Plargg and Nassari, The Regalia |
-| `unread-activated-you-get-an` | 1 / 12 / 41 | 1 | 26 | 80 | Elspeth, Sun's Champion, Tezzeret, Cruel Captain, Chandra, Torch of Defiance |
 | `unread-plain-until-end-of` | 1 / 11 / 68 | 1 | 12 | 78 | High Tide, Not Dead After All, Legion Leadership // Legion Stronghold |
-| `unread-trigger-one-or-more` | 1 / 8 / 30 | 1 | 14 | 51 | Kutzil, Malamet Exemplar, Laelia, the Blade Reforged, Emet-Selch of the Third Seat |
+| `unread-trigger-one-or-more` | 1 / 8 / 31 | 1 | 14 | 51 | Kutzil, Malamet Exemplar, Laelia, the Blade Reforged, Emet-Selch of the Third Seat |
 | `unread-triggered-create-a-number` | 1 / 7 / 24 | 1 | 9 | 31 | Krenko, Tin Street Kingpin, Goldvein Hydra, Threefold Thunderhulk |
 | `unread-trigger-you-put-one` | 1 / 7 / 14 | 1 | 9 | 22 | Terrasymbiosis, Exemplar of Light, All Will Be One |
 | `unread-activated-activate-abilities-of` | 1 / 7 / 13 | 1 | 7 | 17 | Castle Garenbrig, Eldrazi Temple, Gwenna, Eyes of Gaea |
@@ -107,13 +107,13 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-plain-search-your-library` | 1 / 4 / 22 | 1 | 7 | 27 | Finale of Devastation, Insatiable Avarice, Scapeshift |
 | `unread-plain-if-an-opponent` | 1 / 4 / 19 | 2 | 5 | 24 | Veil of Summer, Trouble in Pairs, Aven Mindcensor |
 | `unread-plain-enchanted-creature-is` | 1 / 4 / 9 | 1 | 4 | 11 | Darksteel Mutation, Lignify, Eye of Nidhogg |
+| `unread-trigger-an-opponent-attacks` | 1 / 4 / 7 | 2 | 6 | 10 | Mangara, the Diplomat, Trouble in Pairs, Cunning Rhetoric |
 | `unread-activated-except-it-has` | 1 / 4 / 6 | 1 | 4 | 7 | Thespian's Stage, Kiki-Jiki, Mirror Breaker, Fable of the Mirror-Breaker // Reflection of Kiki-Jiki |
 | `unread-trigger-enchanted-player-is` | 1 / 4 / 6 | 1 | 4 | 6 | Curse of Opulence, Grievous Wound, Curse of Verbosity |
 | `unread-plain-of-putting-it` | 1 / 3 / 25 | 1 | 3 | 26 | Force of Negation, Delay, Syncopate |
 | `unread-triggered-at-the-beginning` | 1 / 3 / 22 | 1 | 4 | 28 | Moraug, Fury of Akoum, Shadrix Silverquill, Astarion, the Decadent |
 | `unread-plain-spells-your-opponents` | 1 / 3 / 8 | 1 | 6 | 15 | Terror of the Peaks, Aven Interrupter, Esior, Wardwing Familiar |
 | `unread-plain-equal-to-the` | 1 / 3 / 8 | 1 | 4 | 10 | Windfall, Whispering Madness, Soul's Majesty |
-| `unread-trigger-an-opponent-attacks` | 1 / 3 / 6 | 2 | 6 | 10 | Mangara, the Diplomat, Trouble in Pairs, Cunning Rhetoric |
 | `unread-plain-you-may-activate` | 1 / 3 / 4 | 1 | 6 | 9 | Thousand-Year Elixir, Forge Anew, Teferi, Master of Time |
 | `unread-plain-for-each-time` | 1 / 2 / 14 | 1 | 2 | 17 | Everflowing Chalice, Joraga Warcaller, Commander's Insignia |
 | `unread-plain-named-this-in` | 1 / 2 / 13 | 1 | 2 | 13 | Rite of Flame, Ancestral Anger, Accumulated Knowledge |
@@ -144,3 +144,4 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-activated-it-deals-damage` | 1 / 1 / 9 | 1 | 1 | 10 | Eiganjo, Seat of the Empire, Myojin of Roaring Blades, Gideon's Memorial |
 | `unread-inert-where-x-is` | 1 / 1 / 9 | 1 | 1 | 10 | Esper Sentinel, Mausoleum Wanderer, Spell Rupture |
 | `unread-activated-if-this-creature` | 1 / 1 / 9 | 1 | 1 | 9 | Incubation Druid, Ascendant Spirit, Figure of Destiny |
+| `unread-triggered-with-mana-value` | 1 / 1 / 8 | 1 | 1 | 10 | Buster Sword, Glamdring, Dimension X Pizzasaur |

@@ -793,3 +793,22 @@ def test_each_list_item_keeps_its_own_qualifier(card_db, text, tapped):
     """Banishing Slash, Nahiri: "tapped" belongs to its own item."""
     found = parse_object_filter(Stream.of(text))
     assert [alt.tapped for alt in found.any_of] == tapped
+
+
+def test_you_become_the_monarch():
+    stream = Stream.of("you become the monarch")
+    found = parse_effects(stream)
+    assert stream.done and found[0].kind is EffectKind.BECOME_MONARCH
+
+
+def test_an_emblem_is_a_named_placeholder_with_its_abilities(card_db):
+    """CR 114: no emblem effect kind yet; ``create-emblem`` carries the
+    emblem's abilities, read in full."""
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup("Elspeth, Sun's Champion")).faces[0]
+    ability = next(a for a in face.abilities if "emblem" in a.text)
+    dummy = next(n for e in ability.effects for n in e.walk() if n.kind is EffectKind.DUMMY)
+    assert dummy.rule == "create-emblem" and len(dummy.granted_abilities) == 1
+    assert not _unread(dummy.granted_abilities[0])

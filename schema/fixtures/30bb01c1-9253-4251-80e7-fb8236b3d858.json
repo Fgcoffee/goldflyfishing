@@ -215,8 +215,53 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-activated-you-get-an",
-       "text": "You get an emblem with \" Whenever an artifact you control enters , this emblem deals 3 damage to any target . \""
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 2,
+         "effects": [
+          {
+           "$": "Effect",
+           "kind": 50,
+           "targets": {
+            "$": "ObjectFilter",
+            "types_any": 38,
+            "includes_players": true
+           },
+           "amount": {
+            "$": "Value",
+            "constant": 3
+           },
+           "is_targeted": true,
+           "text": "deal damage to any target"
+          }
+         ],
+         "text": "Whenever an artifact you control enters , this emblem deals 3 damage to any target .",
+         "trigger": {
+          "$": "TriggerCondition",
+          "event_kinds": {
+           "$set": [
+            1
+           ]
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "types_all": 1,
+           "controller": 1,
+           "count": {
+            "$": "Value",
+            "constant": 1
+           }
+          },
+          "text": "whenever something enters"
+         }
+        }
+       ],
+       "rule": "create-emblem",
+       "text": "get an emblem"
       }
      ],
      "text": "-7: You get an emblem with \"Whenever an artifact you control enters, this emblem deals 3 damage to any target.\"",
@@ -276,37 +321,6 @@
      "remaining": [
       "1",
       "."
-     ],
-     "rule": "activated"
-    },
-    {
-     "$": "ParseFailure",
-     "text": "-7: You get an emblem with \"Whenever an artifact you control enters, this emblem deals 3 damage to any target.\"",
-     "reason": "not fully consumed",
-     "remaining": [
-      "You",
-      "get",
-      "an",
-      "emblem",
-      "with",
-      "\"",
-      "Whenever",
-      "an",
-      "artifact",
-      "you",
-      "control",
-      "enters",
-      ",",
-      "this",
-      "emblem",
-      "deals",
-      "3",
-      "damage",
-      "to",
-      "any",
-      "target",
-      ".",
-      "\""
      ],
      "rule": "activated"
     }

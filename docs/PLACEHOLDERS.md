@@ -6,16 +6,16 @@
 
 ```
 Cards:      33399  (367 with no text, 0 unrepresentable, 0 crashed)
-Fully read: 18496 of 33032  (55.99%)
-Abilities:  46222 of 63627  (72.65%)
+Fully read: 18538 of 33032  (56.12%)
+Abilities:  46331 of 63627  (72.82%)
 Top   100 by play rate: 97/100 fully read
-Top  1000 by play rate: 852/1000 fully read
-Top  5000 by play rate: 3001/5000 fully read
-Parsed:     cards 32421 of 33032 (98.15%); abilities 62974 of 63627 (98.97%)
-Working:    cards 18333 of 33032 (55.50%); abilities 45909 of 63627 (72.15%)
+Top  1000 by play rate: 853/1000 fully read
+Top  5000 by play rate: 3013/5000 fully read
+Parsed:     cards 32420 of 33032 (98.15%); abilities 62973 of 63627 (98.97%)
+Working:    cards 18344 of 33032 (55.53%); abilities 45958 of 63627 (72.23%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 992, working 852
-Top  5000: parsed 4892, working 2989
+Top  5000: parsed 4892, working 2991
 ```
 
 ## How placeholders work
@@ -50,6 +50,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
+| [`create-emblem`](#create-emblem) | not built | - | 1 / 10 / 32 | 1 / 21 / 61 | 114.1 |
 | [`keyword-miracle`](#keyword-miracle) | not built | - | 0 / 3 / 11 | 0 / 5 / 17 | 702.94a |
 | [`keyword-soulbond`](#keyword-soulbond) | not built | - | 0 / 2 / 23 | 0 / 2 / 25 | 702.95a |
 | [`keyword-devour`](#keyword-devour) | not built | - | 0 / 2 / 12 | 0 / 3 / 23 | 702.82a |
@@ -106,6 +107,27 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-champion`](#keyword-champion) | built | drawback | 0 / 0 / 0 | 0 / 0 / 13 | 702.72a |
 
 ## Each kind
+
+### create-emblem
+
+- **Status:** not built. **Flags:** -. **CR:** 114.1
+- **What the engine needs:** create an emblem in its controller's command zone with the abilities in granted_abilities, read in full (doCreateEmblem in resolve.ts already does it; it needs an effect kind or this rule wired to it)
+- **Cards using it:** 1 in the top 1,000, 21 in the top 5,000, 61 in all.
+- **Unlock:** building it makes 32 cards fully working (1 in the top 1,000, 10 in the top 5,000).
+- **Cards it would switch on:** Elspeth, Sun's Champion, Chandra, Torch of Defiance, Ral, Crackling Wit, Garruk, Cursed Huntsman, Kaito, Cunning Infiltrator, Vivien Reid, Koth, Fire of Resistance, Tyvar Kell
+
+Examples (most played first):
+
+- **Elspeth, Sun's Champion** (#767): -7: You get an emblem with "Creatures you control get +2/+2 and have flying."
+  - parser's reading: Pay -7 (sorcery speed only) (once each turn): (recognised, not implemented yet: create-emblem).
+- **Chandra, Torch of Defiance** (#1416): -7: You get an emblem with "Whenever you cast a spell, this emblem deals 5 damage to any target."
+  - parser's reading: Pay -7 (sorcery speed only) (once each turn): (recognised, not implemented yet: create-emblem).
+- **Nissa, Who Shakes the World** (#1701): -8: You get an emblem with "Lands you control have indestructible." Search your library for any number of Forest cards, put them onto the battlefield tapped, then shuffle.
+  - parser's reading: Pay -8 (sorcery speed only) (once each turn): (recognised, not implemented yet: create-emblem), then you searches their library for any number of Forest and puts it into battlefield tapped.
+- **Daretti, Scrap Savant** (#2063): -10: You get an emblem with "Whenever an artifact is put into your graveyard from the battlefield, return that card to the battlefield at the beginning of the next end step."
+  - parser's reading: Pay -10 (sorcery speed only) (once each turn): (recognised, not implemented yet: create-emblem).
+- **Chandra, Awakened Inferno** (#3374): +2: Each opponent gets an emblem with "At the beginning of your upkeep, this emblem deals 1 damage to you."
+  - parser's reading: Pay +2 (sorcery speed only) (once each turn): (recognised, not implemented yet: create-emblem).
 
 ### keyword-miracle
 
@@ -281,7 +303,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Lae'zel, Githyanki Warrior, Alora, Rogue Companion, Sarevok the Usurper, Gale, Conduit of the Arcane, Klement, Novice Acolyte, Skanos, Dragon Vassal, Rasaad, Monk of Selûne, Vhal, Eager Scholar
+- **Cards it would switch on:** Skanos, Dragon Vassal, Jaheira, Harper Emissary, Lae'zel, Githyanki Warrior, Rasaad, Monk of Selûne, Sarevok the Usurper, Vhal, Eager Scholar, Wilson, Bear Comrade, Viconia, Nightsinger's Disciple
 
 Examples (most played first):
 
@@ -302,7 +324,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Dragonblood Twins, Ranger Squadron, Warriors of Tiamat, Amber-Plate Ainok, Terrors of the Track, Lizardfolk Librarians, Giant Fire Beetles, Tiefling Outcasts
+- **Cards it would switch on:** Ranger Squadron, Moradin's Disciples, Giant Fire Beetles, Amber-Plate Ainok, Warriors of Tiamat, Terrors of the Track, Lizardfolk Librarians, Tiefling Outcasts
 
 Examples (most played first):
 
@@ -1103,11 +1125,9 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `approximate-trigger` | 2 / 85 / 798 | Amulet of Vigor: Whenever a permanent you control enters tapped, untap it. |
 | `unread-inert-if-would-instead` | 5 / 32 / 212 | Alhammarret's Archive: If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead. |
 | `unread-plain-as-long-as` | 2 / 31 / 235 | Anger: As long as this card is in your graveyard and you control a Mountain, creatures you control have haste. |
-| `unread-activated-you-get-an` | 1 / 26 / 80 | Elspeth, Sun's Champion: -7: You get an emblem with "Creatures you control get +2/+2 and have flying." |
 | `unread-plain-creatures-you-control` | 3 / 20 / 68 | Birgi, God of Storytelling // Harnfel, Horn of Bounty: Creatures you control can boast twice during each of your turns rather than once. |
 | `unread-activated-until-end-of` | 0 / 19 / 117 | Arcane Lighthouse: {1}, {T}: Until end of turn, creatures your opponents control lose hexproof and shroud and can't have hexproof |
 | `unread-triggered-from-the-top` | 1 / 16 / 54 | Etali, Primal Conqueror // Etali, Primal Sickness: When this enters, each player exiles cards from the top of their library until they exile a nonland card. You  |
-| `unread-triggered-you-become-the` | 0 / 16 / 42 | Court of Grace: When this enchantment enters, you become the monarch. |
 | `unread-trigger-one-or-more` | 1 / 14 / 51 | Kutzil, Malamet Exemplar: Whenever one or more creatures you control each with power greater than its base power deals combat damage to  |
 | `unread-plain-until-end-of` | 1 / 12 / 78 | High Tide: Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}. |
 | `unread-plain-if-you-would` | 1 / 10 / 20 | Innkeeper's Talent: If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of  |
@@ -1131,6 +1151,7 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-plain-if-the-gift` | 1 / 7 / 12 | Dawn's Truce: You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you contr |
 | `unread-triggered-if-there-are` | 0 / 7 / 32 | Malcolm, Alluring Scoundrel: Whenever this deals combat damage to a player, put a chorus counter on it. Draw a card, then discard a card. I |
 | `unread-triggered-if-you-have` | 0 / 7 / 30 | Ocelot Pride: At the beginning of your end step, if you gained life this turn, create a 1/1 white Cat creature token. Then i |
+| `unread-activated-you-get-an` | 0 / 7 / 21 | Tezzeret, Cruel Captain: -7: You get an emblem with "At the beginning of combat on your turn, put three +1/+1 counters on target artifa |
 | `unread-trigger-you-attack-a` | 0 / 7 / 10 | Horizon Explorer: Whenever you attack a player, create a Lander token. |
 | `unread-triggered-if-you-control` | 2 / 6 / 27 | Loyal Apprentice: At the beginning of combat on your turn, if you control your commander, create a 1/1 colorless Thopter artifac |
 | `unread-plain-if-this-spell` | 2 / 6 / 22 | Sevinne's Reclamation: Return target permanent card with mana value 3 or less from your graveyard to the battlefield. If this spell w |
@@ -1160,5 +1181,6 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-plain-from-the-top` | 0 / 5 / 26 | Open the Way: Reveal cards from the top of your library until you reveal X land cards. Put those land cards onto the battlef |
 | `unread-plain-starting-with-you` | 0 / 5 / 25 | Expropriate: Starting with you, each player votes for time or money. For each time vote, take an extra turn after this one. |
 | `unread-plain-rather-than-pay` | 0 / 5 / 21 | Forge Anew: You may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your tur |
+| `unread-triggered-attacking` | 0 / 5 / 19 | Hero of Bladehold: Whenever this creature attacks, create two 1/1 white Soldier creature tokens that are tapped and attacking. |
 
-5059 outline-only clusters in all.
+5052 outline-only clusters in all.

@@ -1474,6 +1474,48 @@ def _lose_life(stream: Stream) -> Effect | None:
     )
 
 
+@clause("become-monarch")
+def _become_monarch(stream: Stream) -> Effect | None:
+    """"You become the monarch." (CR 724). The monarch's draw at end step and
+    the steal on combat damage are the rules' own; both engines carry them
+    out (engine/src/rules/cr700_additional_rules/designations.ts)."""
+    players, targeted = parse_player_filter(stream)
+    if not stream.accept("become", "becomes"):
+        return None
+    if not stream.accept_phrase("the monarch"):
+        return None
+    return Effect(
+        EffectKind.BECOME_MONARCH,
+        players=players or YOU,
+        is_targeted=targeted,
+        text="become the monarch",
+    )
+
+
+@clause("create-emblem")
+def _create_emblem(stream: Stream) -> Effect | None:
+    """"You get an emblem with "<ability>"." (CR 114). There is no emblem
+    effect kind yet, so this is the named placeholder ``create-emblem``
+    carrying the emblem's abilities, read in full, as ``granted_abilities``:
+    the engine's ``doCreateEmblem`` (resolve.ts) takes exactly that."""
+    players, targeted = parse_player_filter(stream)
+    if not stream.accept("get", "gets"):
+        return None
+    if not stream.accept_phrase("an emblem with"):
+        return None
+    granted = _quoted_run(stream)
+    if not granted:
+        return None
+    return Effect(
+        EffectKind.DUMMY,
+        rule="create-emblem",
+        players=players or YOU,
+        is_targeted=targeted,
+        granted_abilities=tuple(granted),
+        text="get an emblem",
+    )
+
+
 @clause("take-initiative")
 def _take_initiative(stream: Stream) -> Effect | None:
     """"You take the initiative." (CR 726). What taking it sets off - the
