@@ -226,3 +226,7 @@ Jhoira, Weatherlight Captain
 Changeling Hero
 Mistbind Clique
 Vraska, Betrayal's Sting
+Urza's Tower
+Urza's Mine
+Urza's Power Plant
+Banishing Slash

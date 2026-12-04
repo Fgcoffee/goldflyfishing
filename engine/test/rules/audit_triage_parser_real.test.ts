@@ -768,4 +768,23 @@ describe("cards that didn't read (roadmap: cards that don't read yet)", () => {
     castAndResolve("Sol Ring", 1);
     expect(library()).toBe(2);
   });
+  it("Urza's Tower: {C}{C}{C} with a Mine and a Power Plant, {C} without", () => {
+    const tap = (withRest: boolean) => {
+      const b = new RealBoard();
+      b.game.activePlayer = 0;
+      b.game.phase = Phase.PRECOMBAT_MAIN;
+      b.game.step = Step.MAIN;
+      const tower = b.play("Urza's Tower", 0);
+      if (withRest) {
+        b.play("Urza's Mine", 0);
+        b.play("Urza's Power Plant", 0);
+      }
+      const act = legalActions(b.game, 0).find((a) => a.kind === ActionKind.ACTIVATE_MANA_ABILITY && a.source === tower.id)!;
+      expect(perform(b.game, 0, act)).toBe(true);
+      return amountOfColor(player(b.game, 0).manaPool, Color.NONE);
+    };
+    expect(tap(true)).toBe(3);
+    expect(tap(false)).toBe(1);
+  });
+
 });

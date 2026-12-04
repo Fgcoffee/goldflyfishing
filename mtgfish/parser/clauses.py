@@ -4885,6 +4885,22 @@ def _if_condition(stream: Stream) -> Effect | None:
     if condition is None:
         return None
     stream.skip_punct(",")
+    if stream.at("instead"):
+        # "If this has a luck counter on it, instead add one mana of any
+        # color" (Gemstone Caverns): the same replacement, "instead" in front.
+        look = stream.mark()
+        stream.next()
+        inner = parse_effects(stream)
+        if inner is None:
+            stream.reset(look)
+            return None
+        return Effect(
+            EffectKind.CONDITIONAL,
+            condition=condition,
+            children=tuple(inner),
+            keywords=("instead",),
+            text="if ... instead",
+        )
     instead = _instead_end(stream)
     if instead is not None:
         # "If this spell was kicked, draw three cards instead." The effect is
@@ -5063,7 +5079,7 @@ def _condition(stream: Stream):
     - "as long as this card is in your graveyard and you control a Mountain"
     - failed on the conjunction.
     """
-    from ..rules.kernel.query import Condition, ConditionKind
+    from ..rules.kernel.query import Condition, ConditionKind, NumericConstraint
 
     first = _single_condition(stream)
     if first is None:
@@ -5087,6 +5103,17 @@ def _condition(stream: Stream):
             stream.reset(mark)
             break
         nxt = _single_condition(stream)
+        if (
+            nxt is None
+            and joined is ConditionKind.AND
+            and operands[-1].kind is ConditionKind.CONTROLS_MATCHING
+            and operands[-1].constraint == NumericConstraint.at_least(1)
+            and stream.at("a", "an")
+        ):
+            # "If you control an Urza's Mine and an Urza's Power-Plant" (the
+            # Urza lands): the second noun phrase shares "you control", one
+            # of each.
+            nxt = _shared_control(stream, operands[-1])
         if nxt is None:
             stream.reset(mark)
             break
@@ -5099,6 +5126,24 @@ def _condition(stream: Stream):
         kind=kind,
         operands=tuple(operands),
         text=" and ".join(str(each) for each in operands),
+    )
+
+
+def _shared_control(stream: Stream, previous):
+    """"... and an Urza's Tower": a CONTROLS_MATCHING like ``previous`` over
+    the next noun phrase, or ``None``."""
+    from dataclasses import replace as _replace
+
+    mark = stream.mark()
+    stream.next()
+    spec = parse_object_filter(stream)
+    if spec is None or spec.count is not None or spec.controller is not ControllerRelation.ANY:
+        stream.reset(mark)
+        return None
+    return _replace(
+        previous,
+        filter=_replace(spec, controller=ControllerRelation.YOU),
+        text="you control ...",
     )
 
 
@@ -5949,6 +5994,9 @@ _THIS_TURN_EVENTS: tuple[tuple[tuple[str, ...], str, bool, tuple[str, ...]], ...
     (("attacked with",), "ATTACKS", True, ("creature", "creatures")),
     (("sacrificed",), "SACRIFICED", True, ("permanent", "permanents")),
     (("discarded",), "DISCARDED", True, ("card", "cards")),
+    # "if you played a land this turn" (River of Tears): the engine tallies
+    # LAND_PLAYED per player like every event it emits.
+    (("played",), "LAND_PLAYED", True, ("land", "lands")),
     # "if you attacked this turn" (raid): one attack event per attacking
     # creature, so having attacked at all is a count of at least one.
     (("attacked",), "ATTACKS", True, ()),

@@ -106,14 +106,17 @@ def test_an_alternative_may_carry_a_qualifier():
     stream = Stream.of("artifact, enchantment, or nonbasic land")
     spec = parse_object_filter(stream)
     assert spec is not None and stream.done
-    assert spec.types_any & CardType.LAND
+    # Each item keeps its own qualifier: "nonbasic" is the land's alone.
+    lands = [alt for alt in spec.any_of if alt.types_all & CardType.LAND]
+    assert lands and lands[0].supertypes_none
+    assert all(not alt.supertypes_none for alt in spec.any_of if not alt.types_all & CardType.LAND)
 
 
 def test_an_alternative_may_carry_a_negated_type():
     stream = Stream.of("noncreature artifact or noncreature enchantment")
     spec = parse_object_filter(stream)
     assert spec is not None and stream.done
-    assert spec.types_none & CardType.CREATURE
+    assert spec.any_of and all(alt.types_none & CardType.CREATURE for alt in spec.any_of)
 
 
 def test_a_disjunction_may_span_a_player_and_an_object():

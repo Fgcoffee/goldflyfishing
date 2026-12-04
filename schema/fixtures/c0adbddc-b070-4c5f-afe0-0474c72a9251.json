@@ -46,7 +46,7 @@
    "face": 0,
    "face_name": "Gemstone Caverns",
    "card_hash": "3e1cb07978dbb1b914eed18f9a016f50",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -67,24 +67,58 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 120,
-       "players": {
-        "$": "PlayerFilter"
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 11,
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "counter_type": "luck",
+        "text": "a counter condition"
        },
-       "amount": {
-        "$": "Value",
-        "constant": 1
-       },
-       "mana_produced": [
-        "{C}"
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 120,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "colors": 31,
+         "text": "add mana of any color"
+        }
        ],
-       "text": "add {C}"
-      },
-      {
-       "$": "Effect",
-       "kind": 998,
-       "rule": "unread-inert-if-would-instead",
-       "text": "if ... would ..., ... instead"
+       "otherwise": [
+        {
+         "$": "Effect",
+         "kind": 120,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "mana_produced": [
+          "{C}"
+         ],
+         "text": "add {C}"
+        }
+       ],
+       "text": "if ... instead"
       }
      ],
      "text": "{T}: Add {C}. If this has a luck counter on it, instead add one mana of any color.",

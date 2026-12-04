@@ -6,16 +6,16 @@
 
 ```
 Cards:      33399  (367 with no text, 0 unrepresentable, 0 crashed)
-Fully read: 18385 of 33032  (55.66%)
-Abilities:  46086 of 63626  (72.43%)
+Fully read: 18496 of 33032  (55.99%)
+Abilities:  46222 of 63627  (72.65%)
 Top   100 by play rate: 97/100 fully read
-Top  1000 by play rate: 846/1000 fully read
-Top  5000 by play rate: 2980/5000 fully read
-Parsed:     cards 32419 of 33032 (98.14%); abilities 62971 of 63626 (98.97%)
-Working:    cards 18222 of 33032 (55.16%); abilities 45773 of 63626 (71.94%)
+Top  1000 by play rate: 852/1000 fully read
+Top  5000 by play rate: 3001/5000 fully read
+Parsed:     cards 32421 of 33032 (98.15%); abilities 62974 of 63627 (98.97%)
+Working:    cards 18333 of 33032 (55.50%); abilities 45909 of 63627 (72.15%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 992, working 846
-Top  5000: parsed 4892, working 2968
+Top  1000: parsed 992, working 852
+Top  5000: parsed 4892, working 2989
 ```
 
 ## How placeholders work
@@ -84,7 +84,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-hideaway`](#keyword-hideaway) | built | - | 0 / 0 / 0 | 3 / 7 / 15 | 702.75a |
 | [`untap-during-others-untap-step`](#untap-during-others-untap-step) | built | - | 0 / 0 / 0 | 3 / 6 / 8 | 502.3 |
 | [`begin-game-on-battlefield`](#begin-game-on-battlefield) | built | - | 0 / 0 / 0 | 2 / 8 / 18 | 103.6 |
-| [`protection-chosen-colour`](#protection-chosen-colour) | built | - | 0 / 0 / 0 | 2 / 5 / 28 | 702.16 |
+| [`protection-chosen-colour`](#protection-chosen-colour) | built | - | 0 / 0 / 0 | 2 / 5 / 29 | 702.16 |
 | [`next-spell-rider`](#next-spell-rider) | built | - | 0 / 0 / 0 | 2 / 3 / 8 |  |
 | [`mana-spent-trigger`](#mana-spent-trigger) | built | bonus | 0 / 0 / 0 | 1 / 6 / 8 | 106.12 |
 | [`keyword-evolve`](#keyword-evolve) | built | - | 0 / 0 / 0 | 1 / 4 / 23 | 702.100a |
@@ -281,7 +281,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Jaheira, Harper Emissary, Alora, Rogue Companion, Ambergris, Citadel Agent, Wilson, Bear Comrade, Viconia, Nightsinger's Disciple, Gale, Conduit of the Arcane, Sarevok the Usurper, Klement, Novice Acolyte
+- **Cards it would switch on:** Lae'zel, Githyanki Warrior, Alora, Rogue Companion, Sarevok the Usurper, Gale, Conduit of the Arcane, Klement, Novice Acolyte, Skanos, Dragon Vassal, Rasaad, Monk of Selûne, Vhal, Eager Scholar
 
 Examples (most played first):
 
@@ -302,7 +302,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Soldiers of the Watch, Lizardfolk Librarians, Amber-Plate Ainok, Ranger Squadron, Warriors of Tiamat, Terrors of the Track, Moradin's Disciples, Giant Fire Beetles
+- **Cards it would switch on:** Dragonblood Twins, Ranger Squadron, Warriors of Tiamat, Amber-Plate Ainok, Terrors of the Track, Lizardfolk Librarians, Giant Fire Beetles, Tiefling Outcasts
 
 Examples (most played first):
 
@@ -604,7 +604,7 @@ Examples (most played first):
 Examples (most played first):
 
 - **Boseiju, Who Endures** (#78): {1}{G}, Discard this card: Destroy target artifact, enchantment, or nonbasic land an opponent controls. That player may search their library for a land card with a basic land type, put it onto the battlefield, then shuffle. This ability costs {1} less to activate for each legendary creature you control.
-  - parser's reading: Pay {1}{G}, discard this card (from hand): destroy target nonbasic artifact or enchantment or land an opponent controls, then the controller of that object may you searches their library for 1 Plains or Island or Swamp or Mountain or Forest land and puts it into battlefield, then (recognised, done by the engine: activation-cost-change).
+  - parser's reading: Pay {1}{G}, discard this card (from hand): destroy target object an opponent controls that is artifact or enchantment or nonbasic land, then the controller of that object may you searches their library for 1 Plains or Island or Swamp or Mountain or Forest land and puts it into battlefield, then (recognised, done by the engine: activation-cost-change).
 - **Otawara, Soaring City** (#90): {3}{U}, Discard this card: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control.
   - parser's reading: Pay {3}{U}, discard this card (from hand): return to hand target artifact or creature or enchantment or planeswalker, then (recognised, done by the engine: activation-cost-change).
 - **Takenuma, Abandoned Mire** (#246): {3}{B}, Discard this card: Mill three cards, then return a creature or planeswalker card from your graveyard to your hand. This ability costs {1} less to activate for each legendary creature you control.
@@ -698,7 +698,7 @@ Examples (most played first):
 
 - **Status:** built. **Flags:** -. **CR:** 702.16
 - **What the engine needs:** the targets (or the objects targets names, if not targeted) gain protection from a colour chosen as it resolves, for the effect's duration (Mother of Runes)
-- **Cards using it:** 2 in the top 1,000, 5 in the top 5,000, 28 in all.
+- **Cards using it:** 2 in the top 1,000, 5 in the top 5,000, 29 in all.
 - **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
 
 Examples (most played first):
@@ -1100,20 +1100,20 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 
 | cluster | cards (top 1,000 / 5,000 / all) | example |
 |---|---|---|
-| `approximate-trigger` | 5 / 115 / 1046 | Amulet of Vigor: Whenever a permanent you control enters tapped, untap it. |
-| `unread-inert-if-would-instead` | 10 / 42 / 239 | Alhammarret's Archive: If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead. |
-| `unread-plain-as-long-as` | 2 / 31 / 238 | Anger: As long as this card is in your graveyard and you control a Mountain, creatures you control have haste. |
+| `approximate-trigger` | 2 / 85 / 798 | Amulet of Vigor: Whenever a permanent you control enters tapped, untap it. |
+| `unread-inert-if-would-instead` | 5 / 32 / 212 | Alhammarret's Archive: If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead. |
+| `unread-plain-as-long-as` | 2 / 31 / 235 | Anger: As long as this card is in your graveyard and you control a Mountain, creatures you control have haste. |
 | `unread-activated-you-get-an` | 1 / 26 / 80 | Elspeth, Sun's Champion: -7: You get an emblem with "Creatures you control get +2/+2 and have flying." |
 | `unread-plain-creatures-you-control` | 3 / 20 / 68 | Birgi, God of Storytelling // Harnfel, Horn of Bounty: Creatures you control can boast twice during each of your turns rather than once. |
 | `unread-activated-until-end-of` | 0 / 19 / 117 | Arcane Lighthouse: {1}, {T}: Until end of turn, creatures your opponents control lose hexproof and shroud and can't have hexproof |
-| `unread-triggered-from-the-top` | 1 / 16 / 53 | Etali, Primal Conqueror // Etali, Primal Sickness: When this enters, each player exiles cards from the top of their library until they exile a nonland card. You  |
+| `unread-triggered-from-the-top` | 1 / 16 / 54 | Etali, Primal Conqueror // Etali, Primal Sickness: When this enters, each player exiles cards from the top of their library until they exile a nonland card. You  |
 | `unread-triggered-you-become-the` | 0 / 16 / 42 | Court of Grace: When this enchantment enters, you become the monarch. |
 | `unread-trigger-one-or-more` | 1 / 14 / 51 | Kutzil, Malamet Exemplar: Whenever one or more creatures you control each with power greater than its base power deals combat damage to  |
 | `unread-plain-until-end-of` | 1 / 12 / 78 | High Tide: Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}. |
 | `unread-plain-if-you-would` | 1 / 10 / 20 | Innkeeper's Talent: If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of  |
 | `unread-trigger-the-beginning-of` | 0 / 10 / 46 | Neheb, the Eternal: At the beginning of each of your postcombat main phases, add {R} for each 1 life your opponents have lost this |
+| `unread-triggered-if-this-is` | 0 / 10 / 33 | Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel: Whenever another creature dies, target opponent loses 1 life and you gain 1 life. If this is the fourth time t |
 | `unread-plain-activated-abilities-of` | 0 / 10 / 32 | Training Grounds: Activated abilities of creatures you control cost {2} less to activate. This effect can't reduce the mana in t |
-| `unread-triggered-if-this-is` | 0 / 10 / 32 | Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel: Whenever another creature dies, target opponent loses 1 life and you gain 1 life. If this is the fourth time t |
 | `unread-triggered-create-a-number` | 1 / 9 / 31 | Krenko, Tin Street Kingpin: Whenever this attacks, put a +1/+1 counter on it, then create a number of 1/1 red Goblin creature tokens equal |
 | `unread-trigger-you-put-one` | 1 / 9 / 22 | Terrasymbiosis: Whenever you put one or more +1/+1 counters on a creature you control, you may draw that many cards. Do this o |
 | `unread-plain` | 0 / 9 / 116 | Copycrook: You may have this creature enter as a copy of any creature on the battlefield, except it has "Whenever this cr |
@@ -1126,13 +1126,13 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-activated-this-land-becomes` | 0 / 8 / 24 | Mutavault: {1}: This land becomes a 2/2 creature with all creature types until end of turn. It's still a land. |
 | `unread-plain-take-an-extra` | 0 / 8 / 20 | Final Fortune: Take an extra turn after this one. At the beginning of that turn's end step, you lose the game. |
 | `unread-triggered-if-youre-the` | 0 / 8 / 15 | Kazuul, Tyrant of the Cliffs: Whenever a creature an opponent controls attacks, if you're the defending player, create a 3/3 red Ogre creatu |
-| `unread-plain-where-x-is` | 1 / 7 / 54 | Excalibur, Sword of Eden: This spell costs {X} less to cast, where X is the total mana value of historic permanents you control. |
-| `unread-plain-search-your-library` | 1 / 7 / 29 | Finale of Devastation: Search your library and/or graveyard for a creature card with mana value X or less and put it onto the battlef |
+| `unread-plain-search-your-library` | 1 / 7 / 27 | Finale of Devastation: Search your library and/or graveyard for a creature card with mana value X or less and put it onto the battlef |
 | `unread-activated-activate-abilities-of` | 1 / 7 / 17 | Castle Garenbrig: {2}{G}{G}, {T}: Add six {G}. Spend this mana only to cast creature spells or activate abilities of creatures. |
 | `unread-plain-if-the-gift` | 1 / 7 / 12 | Dawn's Truce: You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you contr |
 | `unread-triggered-if-there-are` | 0 / 7 / 32 | Malcolm, Alluring Scoundrel: Whenever this deals combat damage to a player, put a chorus counter on it. Draw a card, then discard a card. I |
-| `unread-triggered-if-you-have` | 0 / 7 / 25 | Ocelot Pride: At the beginning of your end step, if you gained life this turn, create a 1/1 white Cat creature token. Then i |
+| `unread-triggered-if-you-have` | 0 / 7 / 30 | Ocelot Pride: At the beginning of your end step, if you gained life this turn, create a 1/1 white Cat creature token. Then i |
 | `unread-trigger-you-attack-a` | 0 / 7 / 10 | Horizon Explorer: Whenever you attack a player, create a Lander token. |
+| `unread-triggered-if-you-control` | 2 / 6 / 27 | Loyal Apprentice: At the beginning of combat on your turn, if you control your commander, create a 1/1 colorless Thopter artifac |
 | `unread-plain-if-this-spell` | 2 / 6 / 22 | Sevinne's Reclamation: Return target permanent card with mana value 3 or less from your graveyard to the battlefield. If this spell w |
 | `unread-trigger-an-opponent-attacks` | 2 / 6 / 10 | Mangara, the Diplomat: Whenever an opponent attacks with creatures, if two or more of those creatures are attacking you and/or planes |
 | `unread-plain-choose-target-creature` | 1 / 6 / 49 | Malakir Rebirth // Malakir Mire: Choose target creature. You lose 2 life. Until end of turn, that creature gains "When this creature dies, retu |
@@ -1140,12 +1140,13 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-plain-spells-your-opponents` | 1 / 6 / 15 | Terror of the Peaks: Spells your opponents cast that target this creature cost an additional 3 life to cast. |
 | `unread-plain-more-than-one` | 1 / 6 / 14 | Narset, Parter of Veils: Each opponent can't draw more than one card each turn. |
 | `unread-plain-you-may-activate` | 1 / 6 / 9 | Thousand-Year Elixir: You may activate abilities of creatures you control as though those creatures had haste. |
+| `unread-plain-where-x-is` | 0 / 6 / 53 | Cavern-Hoard Dragon: This spell costs {X} less to cast, where X is the greatest number of artifacts an opponent controls. |
 | `unread-trigger-you-cycle-this` | 0 / 6 / 33 | Shark Typhoon: When you cycle this card, create an X/X blue Shark creature token with flying. |
+| `unread-triggered` | 0 / 6 / 32 | Dreadhorde Invasion: At the beginning of your upkeep, you lose 1 life and amass Zombies 1. |
 | `unread-plain-cant-be-blocked` | 0 / 6 / 31 | Wrecking Ball Arm: Equipped creature has base power and toughness 7/7 and can't be blocked by creatures with power 2 or less. |
-| `unread-triggered` | 0 / 6 / 31 | Dreadhorde Invasion: At the beginning of your upkeep, you lose 1 life and amass Zombies 1. |
 | `unread-triggered-any-number-of` | 0 / 6 / 25 | Brass's Tunnel-Grinder // Tecutlan, the Searing Rift: When this enters, discard any number of cards, then draw that many cards plus one. |
+| `unread-triggered-up-to-one` | 0 / 6 / 24 | Skyclave Apparition: When this creature enters, exile up to one target nonland, nontoken permanent you don't control with mana valu |
 | `unread-plain-each-player-chooses` | 0 / 6 / 23 | Patriarch's Bidding: Each player chooses a creature type. Each player returns all creature cards of a type chosen this way from the |
-| `unread-triggered-up-to-one` | 0 / 6 / 21 | Skyclave Apparition: When this creature enters, exile up to one target nonland, nontoken permanent you don't control with mana valu |
 | `unread-activated-roll-a-d` | 0 / 6 / 14 | Wand of Wonder: {4}, {T}: Roll a d20. Each opponent exiles cards from the top of their library until they exile an instant or  |
 | `unread-plain-spells-you-cast` | 0 / 6 / 13 | Semblance Anvil: Spells you cast that share a card type with the exiled card cost {2} less to cast. |
 | `unread-triggered-if-its-the` | 0 / 6 / 9 | Genji Glove: Whenever equipped creature attacks, if it's the first combat phase of the turn, untap it. After this phase, th |
@@ -1159,6 +1160,5 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-plain-from-the-top` | 0 / 5 / 26 | Open the Way: Reveal cards from the top of your library until you reveal X land cards. Put those land cards onto the battlef |
 | `unread-plain-starting-with-you` | 0 / 5 / 25 | Expropriate: Starting with you, each player votes for time or money. For each time vote, take an extra turn after this one. |
 | `unread-plain-rather-than-pay` | 0 / 5 / 21 | Forge Anew: You may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your tur |
-| `unread-triggered-attacking` | 0 / 5 / 19 | Hero of Bladehold: Whenever this creature attacks, create two 1/1 white Soldier creature tokens that are tapped and attacking. |
 
-5044 outline-only clusters in all.
+5059 outline-only clusters in all.

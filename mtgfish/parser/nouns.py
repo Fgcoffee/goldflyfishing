@@ -982,7 +982,14 @@ def _alternatives(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
         # bare type word meant an alternative with any adjective at all ended
         # the list one item early.
         before_qualifiers = spec
+        # This item's own qualifiers, read on a fresh filter: a diff against
+        # the pooled one missed a qualifier an earlier item already set
+        # ("tapped artifact, or *tapped* creature", Nahiri).
+        q_start = stream.mark()
+        own_spec = _qualifiers(stream, _PLAIN)
+        stream.reset(q_start)
         spec = _qualifiers(stream, spec)
+        own_fresh = _qualifier_diff(_PLAIN, own_spec)
 
         # "noncreature artifact or *noncreature* enchantment" - the negation
         # is repeated on each alternative, and it is a type rather than a
@@ -998,7 +1005,7 @@ def _alternatives(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
             stream.next()
             collected |= TYPE_WORDS[token.lower]
             matched = True
-            own = _qualifier_diff(before_qualifiers, spec)
+            own = own_fresh
             late_qualified = late_qualified or bool(own)
             alternatives.append(
                 ObjectFilter(types_all=TYPE_WORDS[token.lower], zones=frozenset(), **own)
@@ -1012,7 +1019,7 @@ def _alternatives(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
                 stream.next()
                 subtypes.append(name)
                 matched = True
-                own = _qualifier_diff(before_qualifiers, spec)
+                own = own_fresh
                 late_qualified = late_qualified or bool(own)
                 alternatives.append(
                     ObjectFilter(subtypes_any=(name,), zones=frozenset(), **own)
@@ -1032,7 +1039,10 @@ def _alternatives(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
         stream.reset(mark)
         return spec
 
-    if late_qualified and before_comma is None and (entry.types_all or entry.subtypes_all):
+    # A comma list that had a conjunction ("artifact, enchantment, or
+    # *tapped* creature", Banishing Slash) is as much a list as "A or B": its
+    # last item's qualifier is its own. Pooled, every item had to be tapped.
+    if late_qualified and (before_comma is None or joined_once) and (entry.types_all or entry.subtypes_all):
         # One alternative per item, each with only its own qualifiers; what
         # was read before the first item (and everything after the list -
         # "cards in your hand") stays on the whole phrase.

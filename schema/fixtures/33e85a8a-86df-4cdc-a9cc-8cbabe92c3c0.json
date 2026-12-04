@@ -1,0 +1,161 @@
+{
+ "ir_version": 2,
+ "oracle_id": "33e85a8a-86df-4cdc-a9cc-8cbabe92c3c0",
+ "name": "Urza's Mine",
+ "card_hash": "07bc8e10c919a2aa78d3a3b00d10e269",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "33e85a8a-86df-4cdc-a9cc-8cbabe92c3c0",
+  "name": "Urza's Mine",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Urza's Mine",
+    "mana_cost": {
+     "$": "ManaCost"
+    },
+    "has_mana_cost": false,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 16,
+     "subtypes": [
+      "Urza's",
+      "Mine"
+     ]
+    },
+    "oracle_text": "{T}: Add {C}. If you control an Urza's Power-Plant and an Urza's Tower, add {C}{C} instead.",
+    "produced_mana": [
+     "C"
+    ]
+   }
+  ],
+  "mana_value": 0,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 841,
+  "scryfall_uri": "https://scryfall.com/card/cmm/1051/urzas-mine?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "33e85a8a-86df-4cdc-a9cc-8cbabe92c3c0",
+   "name": "Urza's Mine",
+   "face": 0,
+   "face_name": "Urza's Mine",
+   "card_hash": "07bc8e10c919a2aa78d3a3b00d10e269",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 20,
+        "operands": [
+         {
+          "$": "Condition",
+          "kind": 5,
+          "filter": {
+           "$": "ObjectFilter",
+           "subtypes_all": [
+            "Urza's",
+            "Power-Plant"
+           ],
+           "controller": 1
+          },
+          "constraint": {
+           "$": "NumericConstraint",
+           "comparison": 5,
+           "value": {
+            "$": "Value",
+            "constant": 1
+           }
+          },
+          "text": "you control ..."
+         },
+         {
+          "$": "Condition",
+          "kind": 5,
+          "filter": {
+           "$": "ObjectFilter",
+           "subtypes_all": [
+            "Urza's",
+            "Tower"
+           ],
+           "controller": 1
+          },
+          "constraint": {
+           "$": "NumericConstraint",
+           "comparison": 5,
+           "value": {
+            "$": "Value",
+            "constant": 1
+           }
+          },
+          "text": "you control ..."
+         }
+        ],
+        "text": "you control at least 1 Urza's Power-Plant and you control at least 1 Urza's Tower"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 120,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 2
+         },
+         "mana_produced": [
+          "{C}",
+          "{C}"
+         ],
+         "text": "add {C}{C}"
+        }
+       ],
+       "otherwise": [
+        {
+         "$": "Effect",
+         "kind": 120,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "mana_produced": [
+          "{C}"
+         ],
+         "text": "add {C}"
+        }
+       ],
+       "text": "if ... instead"
+      }
+     ],
+     "text": "{T}: Add {C}. If you control an Urza's Power-Plant and an Urza's Tower, add {C}{C} instead.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

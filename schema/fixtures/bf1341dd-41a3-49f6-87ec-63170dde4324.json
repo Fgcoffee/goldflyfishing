@@ -89,9 +89,31 @@
        "kind": 29,
        "targets": {
         "$": "ObjectFilter",
-        "types_any": 25,
-        "supertypes_none": 1,
-        "controller": 2
+        "controller": 2,
+        "any_of": [
+         {
+          "$": "ObjectFilter",
+          "types_all": 1,
+          "zones": {
+           "$set": []
+          }
+         },
+         {
+          "$": "ObjectFilter",
+          "types_all": 8,
+          "zones": {
+           "$set": []
+          }
+         },
+         {
+          "$": "ObjectFilter",
+          "types_all": 16,
+          "supertypes_none": 1,
+          "zones": {
+           "$set": []
+          }
+         }
+        ]
        },
        "is_targeted": true,
        "text": "destroy"

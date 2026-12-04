@@ -1,0 +1,188 @@
+{
+ "ir_version": 2,
+ "oracle_id": "2800830c-73c6-4097-be7b-d698c6813c38",
+ "name": "Banishing Slash",
+ "card_hash": "d0a07c3aca12abc3f760c2521e7cc4b1",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "2800830c-73c6-4097-be7b-d698c6813c38",
+  "name": "Banishing Slash",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Banishing Slash",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Destroy up to one target artifact, enchantment, or tapped creature. Then if you control an artifact and an enchantment, create a 2/2 white Samurai creature token with vigilance.",
+    "colors": 1
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 12067,
+  "scryfall_uri": "https://scryfall.com/card/neo/3/banishing-slash?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "2800830c-73c6-4097-be7b-d698c6813c38",
+   "name": "Banishing Slash",
+   "face": 0,
+   "face_name": "Banishing Slash",
+   "card_hash": "d0a07c3aca12abc3f760c2521e7cc4b1",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 29,
+       "targets": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "up_to": true,
+        "any_of": [
+         {
+          "$": "ObjectFilter",
+          "types_all": 1,
+          "zones": {
+           "$set": []
+          }
+         },
+         {
+          "$": "ObjectFilter",
+          "types_all": 8,
+          "zones": {
+           "$set": []
+          }
+         },
+         {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "zones": {
+           "$set": []
+          },
+          "tapped": true
+         }
+        ]
+       },
+       "is_targeted": true,
+       "text": "destroy"
+      },
+      {
+       "$": "Effect",
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 20,
+        "operands": [
+         {
+          "$": "Condition",
+          "kind": 5,
+          "filter": {
+           "$": "ObjectFilter",
+           "types_all": 1,
+           "controller": 1
+          },
+          "constraint": {
+           "$": "NumericConstraint",
+           "comparison": 5,
+           "value": {
+            "$": "Value",
+            "constant": 1
+           }
+          },
+          "text": "you control ..."
+         },
+         {
+          "$": "Condition",
+          "kind": 5,
+          "filter": {
+           "$": "ObjectFilter",
+           "types_all": 8,
+           "controller": 1
+          },
+          "constraint": {
+           "$": "NumericConstraint",
+           "comparison": 5,
+           "value": {
+            "$": "Value",
+            "constant": 1
+           }
+          },
+          "text": "you control ..."
+         }
+        ],
+        "text": "you control at least 1 artifact and you control at least 1 enchantment"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 35,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "token": {
+          "$": "TokenSpec",
+          "name": "Samurai",
+          "subtypes": [
+           "Samurai"
+          ],
+          "colors": 1,
+          "power": {
+           "$": "Value",
+           "constant": 2
+          },
+          "toughness": {
+           "$": "Value",
+           "constant": 2
+          },
+          "keywords": [
+           "vigilance"
+          ]
+         },
+         "text": "create token"
+        }
+       ],
+       "text": "if"
+      }
+     ],
+     "text": "Destroy up to one target artifact, enchantment, or tapped creature. Then if you control an artifact and an enchantment, create a 2/2 white Samurai creature token with vigilance."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

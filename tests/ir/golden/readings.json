@@ -258,7 +258,7 @@
   },
   {
    "oracle": "{1}{G}, Discard this card: Destroy target artifact, enchantment, or nonbasic land an opponent controls. That player may search their library for a land card with a basic land type, put it onto the battlefield, then shuffle. This ability costs {1} less to activate for each legendary creature you control.",
-   "understood": "Pay {1}{G}, discard this card (from hand): destroy target nonbasic artifact or enchantment or land an opponent controls, then the controller of that object may you searches their library for 1 Plains or Island or Swamp or Mountain or Forest land and puts it into battlefield, then (recognised, done by the engine: activation-cost-change)."
+   "understood": "Pay {1}{G}, discard this card (from hand): destroy target object an opponent controls that is artifact or enchantment or nonbasic land, then the controller of that object may you searches their library for 1 Plains or Island or Swamp or Mountain or Forest land and puts it into battlefield, then (recognised, done by the engine: activation-cost-change)."
   }
  ],
  "Bountiful Promenade": [

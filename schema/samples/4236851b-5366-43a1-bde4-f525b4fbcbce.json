@@ -101,34 +101,35 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 29,
-       "targets": {
-        "$": "ObjectFilter",
-        "types_any": 36,
-        "mana_value": {
-         "$": "NumericConstraint",
-         "comparison": 3,
-         "value": {
-          "$": "Value",
-          "constant": 2
-         }
-        }
-       },
-       "is_targeted": true,
-       "text": "destroy"
-      },
-      {
-       "$": "Effect",
        "kind": 998,
-       "rule": "unread-inert-if-would-instead",
-       "text": "if ... would ..., ... instead"
+       "rule": "unread-plain-instead-destroy-target",
+       "text": "instead destroy target creature or planeswalker ."
       }
      ],
      "text": "Destroy target creature or planeswalker with mana value 2 or less. If this spell was kicked, instead destroy target creature or planeswalker."
     }
    ],
-   "failures": []
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Destroy target creature or planeswalker with mana value 2 or less. If this spell was kicked, instead destroy target creature or planeswalker.",
+     "reason": "not fully consumed",
+     "consumed": 18,
+     "remaining": [
+      "instead",
+      "destroy",
+      "target",
+      "creature",
+      "or",
+      "planeswalker",
+      "."
+     ],
+     "rule": "plain"
+    }
+   ]
   }
  ],
- "bracket": []
+ "bracket": [
+  "unread"
+ ]
 }

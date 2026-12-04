@@ -757,3 +757,39 @@ def test_combat_on_your_turn_trigger_is_whole(card_db):
     face = parse_card(card_db.lookup("Admiral Brass, Unsinkable")).faces[0]
     rules = [n.rule for a in face.abilities for e in a.effects for n in e.walk() if n.kind is EffectKind.DUMMY]
     assert rules and "approximate-trigger" not in rules
+
+
+def test_you_control_a_and_b_is_one_of_each(card_db):
+    from mtgfish.parser.clauses import parse_condition_text
+    from mtgfish.rules.kernel.query import ConditionKind
+
+    stream = Stream.of("you control an Urza's Mine and an Urza's Power-Plant")
+    condition = parse_condition_text(stream)
+    assert stream.done and condition.kind is ConditionKind.AND
+    assert [c.kind for c in condition.operands] == [ConditionKind.CONTROLS_MATCHING] * 2
+
+
+@pytest.mark.parametrize("name", ["Gemstone Caverns", "River of Tears", "Entish Restoration"])
+def test_if_then_instead_reads_with_its_otherwise(card_db, name):
+    """"If X, instead <effect>" and "If you played a land this turn, add {B}
+    instead": the earlier effect is the otherwise branch."""
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup(name)).faces[0]
+    ability = next(a for a in face.abilities if "instead" in a.text)
+    assert not _unread(ability)
+    assert any(n.kind is EffectKind.CONDITIONAL and n.otherwise for e in ability.effects for n in e.walk())
+
+
+@pytest.mark.parametrize(
+    "text, tapped",
+    [
+        ("target artifact, enchantment, or tapped creature", [None, None, True]),
+        ("target enchantment, tapped artifact, or tapped creature", [None, True, True]),
+    ],
+)
+def test_each_list_item_keeps_its_own_qualifier(card_db, text, tapped):
+    """Banishing Slash, Nahiri: "tapped" belongs to its own item."""
+    found = parse_object_filter(Stream.of(text))
+    assert [alt.tapped for alt in found.any_of] == tapped
