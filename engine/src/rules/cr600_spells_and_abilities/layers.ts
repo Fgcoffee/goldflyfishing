@@ -18,7 +18,7 @@ import { CardType, Color, Layer, Layout, Supertype, Zone } from "../../kernel/en
 import type { CardTypeLine, FaceDef } from "../../kernel/card";
 import { printedNumber } from "../../kernel/card";
 import type { ContinuousEffect, Game } from "../../kernel/game";
-import { isLive, ObjectKind, type GameObject } from "../../kernel/gameobject";
+import { counterCount, isLive, ObjectKind, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { flag, ir, irEqual, irIncludes, isEnum, list, num, numSet, str, strs } from "../ir_read";
@@ -602,7 +602,10 @@ function applyLayer(
     for (const [id, obj] of byId) if (obj.faceDown) state.set(id, faceDownCharacteristics(obj));
     return;
   }
-  if (layer === Layer.TYPE) applyBestowed(state, byId);
+  if (layer === Layer.TYPE) {
+    applyBestowed(state, byId);
+    applyImpending(state, byId);
+  }
   if (layer === Layer.ABILITY) {
     for (const [id, obj] of byId) state.set(id, applyKeywordCounters(obj, state.get(id) as Characteristics));
   }
@@ -1292,6 +1295,16 @@ function applyBestowed(state: Board, byId: Map<ObjectId, GameObject>): void {
       typeLine: { supertypes: chars.typeLine.supertypes, types: CardType.ENCHANTMENT, subtypes: ["Aura"] },
       abilities: [...chars.abilities, ENCHANT_CREATURE],
     }));
+  }
+}
+
+/** CR 702.176a: impending, it isn't a creature while it has a time counter on it. */
+function applyImpending(state: Board, byId: Map<ObjectId, GameObject>): void {
+  for (const [id, obj] of byId) {
+    if (obj.zone !== Zone.BATTLEFIELD || counterCount(obj, "time") === 0) continue;
+    const chars = state.get(id) as Characteristics;
+    if (!(chars.typeLine.types & CardType.CREATURE) || !chars.abilities.some((a) => a.keyword === "Impending")) continue;
+    state.set(id, replaceCharacteristics(chars, { typeLine: { ...chars.typeLine, types: chars.typeLine.types & ~CardType.CREATURE } }));
   }
 }
 

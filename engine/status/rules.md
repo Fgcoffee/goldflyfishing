@@ -589,6 +589,14 @@ things, which I haven't started (for the auditor to decide):
   skipped), which it hadn't for any free-cast permission. Test:
   `plot_real.test.ts`. Unlock review: 208 user games and 200 bench games
   identical (0 digests differ, 0 errors, no new runaways).
+- **Built 4 Dec: `keyword-impending`** (the Overlords; CR 702.176a): an
+  alternative cost from the hand; cast that way it enters with N time
+  counters; while it has one and the Impending keyword it isn't a creature
+  (layers.ts `applyImpending`, the type layer, beside bestow); at the
+  beginning of its controller's end step a counter comes off. Test:
+  `impending_real.test.ts` (Overlord of the Floodpits). Unlock review: 208
+  user and 200 bench games identical. **Miracle next after the drawbacks**:
+  it casts from inside a trigger's resolution, a bigger piece.
 - **`approximate-trigger` (unlock 863) is the parser's:** "read the trigger
   condition whole" is a reading, not something the engine builds.
 - **`keyword-spree`: the parser's.** Its modes don't read ("+ {1} - ..."

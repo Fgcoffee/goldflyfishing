@@ -10,7 +10,7 @@
 import type { Ability, Cost, Effect, ObjectFilter } from "../ir";
 import { CardType, Color, Duration, Step, Zone } from "../kernel/enums";
 import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, type Game, type SpellRider } from "../kernel/game";
-import { addCounters, isLive, ObjectKind } from "../kernel/gameobject";
+import { addCounters, counterCount, isLive, ObjectKind, removeCounters } from "../kernel/gameobject";
 import { attach, exile, linkedObjects } from "./cr100_game_concepts/actions";
 import { attackers, enterAttacking } from "./cr500_turn_structure/combat";
 import { copyTokenCard, createTokens } from "./cr100_game_concepts/tokens";
@@ -36,7 +36,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -97,13 +97,27 @@ export function isInactive(ability: Ability): boolean {
 export function activeAbilities(abilities: readonly Ability[]): readonly Ability[] {
   const kept = abilities.some(isInactive) ? abilities.filter((a) => !isInactive(a)) : abilities;
   return kept.some(isExpanded)
-    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isPlot(a) ? plotActivation(a) : a))
+    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isPlot(a) ? plotActivation(a) : a))
     : kept;
 }
 
 const isHarmonize = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "keyword-harmonize");
 const isPlot = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "keyword-plot");
-const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a);
+const isImpending = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "keyword-impending");
+const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a);
+
+/** Impending (CR 702.176a) as the alternative cost it is, from the hand; the keyword (and its N) stay on the ability. */
+function impendingCost(a: Ability): Ability {
+  let out = EXPANDED.get(a);
+  if (out !== undefined) return out;
+  const effect = list(a.effects).find((e) => num(e.kind) === DUMMY && e.rule === "keyword-impending")!;
+  out = {
+    ...a,
+    alternative_cost: { $: "AlternativeCost", cost: effect.pay_cost ?? { $: "Cost", components: [] }, keyword: "Impending", text: String(effect.text ?? "Impending") },
+  } as unknown as Ability;
+  EXPANDED.set(a, out);
+  return out;
+}
 
 /**
  * Plot (CR 702.170a-b) from the hand, as a sorcery, for its plot cost; on
@@ -397,6 +411,7 @@ export function resolveDummy(
   if (effect.rule === "keyword-eternalize" || effect.rule === "keyword-embalm") return zombieCopy(game, source, controller, effect.rule === "keyword-eternalize");
   if (effect.rule === "keyword-encore") return encore(game, source, controller);
   if (effect.rule === "keyword-plot") return plot(game, source, controller);
+  if (effect.rule === "keyword-impending") return impendingTick(game, source);
   if (effect.rule === "keyword-myriad") return myriad(game, source, controller);
   if (effect.rule === "keyword-fabricate") return fabricate(game, source, controller, effect);
   // Done elsewhere, not at resolution: nothing to log (F73).
@@ -831,9 +846,14 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
     putDethroneTriggers(game, e.objectId);
     return;
   }
+  if (e.kind === EventKind.END_STEP) {
+    putImpendingTriggers(game);
+    return;
+  }
   if (e.kind !== EventKind.ENTERS_BATTLEFIELD) return;
   const obj = game.objects.get(e.objectId);
   if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
+  impendingEnters(game, obj);
   const enters = event(EventKind.ENTERS_BATTLEFIELD, { objectId: obj.id, player: obj.controller });
   for (const effect of dummiesOf(game, obj, ENTERS_TRIGGER_RULES)) {
     const keyword = effect.rule === "keyword-hideaway" ? "Hideaway" : effect.rule === "keyword-living-weapon" ? "Living weapon" : "Fabricate";
@@ -1174,5 +1194,48 @@ function plot(game: Game, source: ObjectId, controller: PlayerId): boolean {
   plotted.playableFromTurn = game.turn + 1;
   plotted.castWithoutPaying = true;
   logRecord(game, `${characteristicsOf(game, plotted).name} is plotted`, { kind: "effect", player: controller });
+  return true;
+}
+
+// -- keyword-impending --------------------------------------------------------------------
+
+function impendingN(game: Game, obj: GameObject): number {
+  const effect = dummiesOf(game, obj, new Set(["keyword-impending"]))[0];
+  if (effect === undefined) return 0;
+  return effect.amount == null ? 0 : Math.max(0, matchHooks().evaluate(game, effect.amount, { source: obj.id, controller: obj.controller }));
+}
+
+/** CR 702.176a: cast for its impending cost, it enters with N time counters (and so isn't a creature: layers.ts). */
+function impendingEnters(game: Game, obj: GameObject): void {
+  if (obj.alternativeCostPaid !== "Impending") return;
+  const n = impendingN(game, obj);
+  if (n <= 0) return;
+  addCounters(obj, "time", n);
+  invalidateObjects(game, [obj.id]);
+}
+
+/** "At the beginning of your end step, remove a time counter from it": each such permanent of the active player. */
+function putImpendingTriggers(game: Game): void {
+  for (const obj of permanents(game, game.activePlayer)) {
+    if (counterCount(obj, "time") === 0) continue;
+    const effect = dummiesOf(game, obj, new Set(["keyword-impending"]))[0];
+    if (effect === undefined) continue;
+    const ability = {
+      $: "Ability",
+      kind: ir("AbilityKind.TRIGGERED"),
+      trigger: { $: "TriggerCondition", event_kinds: { $set: [EventKind.END_STEP] }, text: "at the beginning of your end step" },
+      effects: [effect],
+      keyword: "Impending",
+      text: "remove a time counter",
+    } as unknown as Ability;
+    game.pendingTriggers.push(pendingTrigger(obj.id, ability, event(EventKind.END_STEP, { player: obj.controller }), obj.controller));
+  }
+}
+
+function impendingTick(game: Game, source: ObjectId): boolean {
+  const obj = game.objects.get(source);
+  if (obj === undefined || obj.zone !== Zone.BATTLEFIELD || counterCount(obj, "time") === 0) return true;
+  removeCounters(obj, "time", 1);
+  invalidateObjects(game, [obj.id]);
   return true;
 }

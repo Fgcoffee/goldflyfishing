@@ -1,0 +1,179 @@
+{
+ "ir_version": 2,
+ "oracle_id": "31196f0b-33ee-4981-ac97-24226e8b405f",
+ "name": "Overlord of the Floodpits",
+ "card_hash": "4203f0299a579ac32ecc88d1448316c5",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "31196f0b-33ee-4981-ac97-24226e8b405f",
+  "name": "Overlord of the Floodpits",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Overlord of the Floodpits",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 12,
+     "subtypes": [
+      "Avatar",
+      "Horror"
+     ]
+    },
+    "oracle_text": "Impending 4—{1}{U}{U} (If you cast this spell for its impending cost, it enters with four time counters and isn't a creature until the last is removed. At the beginning of your end step, remove a time counter from it.)\nFlying\nWhenever this permanent enters or attacks, draw two cards, then discard a card.",
+    "power": "5",
+    "toughness": "3",
+    "colors": 2,
+    "keywords": [
+     "Flying",
+     "Impending"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 3060,
+  "scryfall_uri": "https://scryfall.com/card/dsk/68/overlord-of-the-floodpits?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "31196f0b-33ee-4981-ac97-24226e8b405f",
+   "name": "Overlord of the Floodpits",
+   "face": 0,
+   "face_name": "Overlord of the Floodpits",
+   "card_hash": "4203f0299a579ac32ecc88d1448316c5",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "amount": {
+        "$": "Value",
+        "constant": 4
+       },
+       "pay_cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "kind": 0,
+             "generic": 1,
+             "text": "{1}"
+            },
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 2,
+             "text": "{U}"
+            },
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 2,
+             "text": "{U}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "rule": "keyword-impending",
+       "text": "Impending 4 - {1}{U}{U}"
+      }
+     ],
+     "text": "Impending 4 - {1}{U}{U}",
+     "keyword": "Impending"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "text": "draw"
+      },
+      {
+       "$": "Effect",
+       "kind": 21,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "discard"
+      }
+     ],
+     "text": "Whenever this permanent enters or attacks, draw two cards, then discard a card.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1,
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this does one of two things"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
