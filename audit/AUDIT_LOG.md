@@ -798,3 +798,15 @@ Checked and right:
 - 4 Dec (parser, batch 1): combat-on-your-turn outlines no longer approximate (197); spell subtypes registered (CR 205.3k); "historic" read. 96 cards newly read, no read card changed.
 - 4 Dec (parser, batch 2): Urza lands, "If X, instead ...", "played a land this turn". Misread fixed: list qualifiers pooled across Oxford-comma lists (Banishing Slash, Boseiju) and dropped when repeated (Nahiri). 15 newly read; 6 read cards changed, all checked.
 
+## Auditor's review of the 4 Dec batch
+
+Rules: myriad, encore, plot, impending, champion, compleated (de47ab0..72790e8). Parser: approximate triggers (7979064), "if ..., instead", one of each and per-item list qualifiers (d248806). At 72790e8, engine 1,055 tests, web app 44 and full pytest (3,858) pass, and tsc is clean; the re-run on d248806 is in progress. Working cards went from 18,152 to 18,333; fully read went from 18,385 to 18,496.
+
+| # | Sev | Owner | Finding |
+|---|---|---|---|
+| F75 | NOTE | rules | **Impending ignores whether its cost was paid** once the card is on the battlefield. `applyImpending` (layers.ts) and `putImpendingTriggers` (dummies.ts) act on any Impending permanent with a time counter. CR 702.176a only applies while "this permanent's impending cost was paid", so an Overlord cast normally that later gets time counters from another effect wrongly stops being a creature. This is rare; the fix is to key both off `alternativeCostPaid === "Impending"`. |
+
+Checked and right:
+- plot's "without paying its mana cost", which skips only the mana cost (legality.ts, CR 118.5);
+- myriad's defender choice;
+- compleated: two fewer loyalty per Phyrexian symbol paid with life.
