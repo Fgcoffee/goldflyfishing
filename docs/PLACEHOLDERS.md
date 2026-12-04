@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 846/1000 fully read
 Top  5000 by play rate: 2980/5000 fully read
 Parsed:     cards 32419 of 33032 (98.14%); abilities 62971 of 63626 (98.97%)
-Working:    cards 18188 of 33032 (55.06%); abilities 45714 of 63626 (71.85%)
+Working:    cards 18209 of 33032 (55.13%); abilities 45747 of 63626 (71.90%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 992, working 846
-Top  5000: parsed 4892, working 2961
+Top  5000: parsed 4892, working 2964
 ```
 
 ## How placeholders work
@@ -51,7 +51,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
 | [`keyword-impending`](#keyword-impending) | not built | - | 0 / 4 / 4 | 0 / 5 / 6 | 702.176a |
-| [`keyword-plot`](#keyword-plot) | not built | - | 0 / 3 / 21 | 0 / 3 / 33 | 702.170a |
 | [`keyword-miracle`](#keyword-miracle) | not built | - | 0 / 3 / 11 | 0 / 5 / 17 | 702.94a |
 | [`keyword-soulbond`](#keyword-soulbond) | not built | - | 0 / 2 / 23 | 0 / 2 / 25 | 702.95a |
 | [`keyword-devour`](#keyword-devour) | not built | - | 0 / 2 / 12 | 0 / 3 / 23 | 702.82a |
@@ -101,6 +100,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-annihilator`](#keyword-annihilator) | built | - | 0 / 0 / 0 | 0 / 10 / 14 | 702.86a |
 | [`keyword-myriad`](#keyword-myriad) | built | - | 0 / 0 / 0 | 0 / 9 / 23 | 702.116a |
 | [`keyword-encore`](#keyword-encore) | built | - | 0 / 0 / 0 | 0 / 4 / 26 | 702.141a |
+| [`keyword-plot`](#keyword-plot) | built | - | 0 / 0 / 0 | 0 / 3 / 33 | 702.170a |
 | [`keyword-living-weapon`](#keyword-living-weapon) | built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.92a |
 | [`keyword-dethrone`](#keyword-dethrone) | built | - | 0 / 0 / 0 | 0 / 3 / 9 | 702.105a |
 | [`keyword-embalm`](#keyword-embalm) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.128a |
@@ -127,27 +127,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-impending).
 - **Overlord of the Boilerbilges** (#4690): Impending 4 - {2}{R}{R}
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-impending).
-
-### keyword-plot
-
-- **Status:** not built. **Flags:** -. **CR:** 702.170a
-- **What the engine needs:** keyword: during your main phase with the stack empty, exile this card from your hand and pay `pay_cost`; on a later turn you may cast it as a sorcery without paying its mana cost
-- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 33 in all.
-- **Unlock:** building it makes 21 cards fully working (0 in the top 1,000, 3 in the top 5,000).
-- **Cards it would switch on:** Railway Brawler, Outcaster Trailblazer, Highway Robbery, Pitiless Carnage, Demonic Ruckus, Visage Bandit, Slickshot Show-Off, Pyretic Charge
-
-Examples (most played first):
-
-- **Railway Brawler** (#2568): Plot {3}{G}
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-plot).
-- **Outcaster Trailblazer** (#2870): Plot {2}{G}
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-plot).
-- **Highway Robbery** (#4320): Plot {1}{R}
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-plot).
-- **Pitiless Carnage** (#6543): Plot {1}{B}{B}
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-plot).
-- **Lock and Load** (#6573): Plot {3}{U}
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-plot).
 
 ### keyword-miracle
 
@@ -323,7 +302,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Sarevok the Usurper, Alora, Rogue Companion, Ambergris, Citadel Agent, Vhal, Eager Scholar, Wilson, Bear Comrade, Rasaad, Monk of Selûne, Skanos, Dragon Vassal, Viconia, Nightsinger's Disciple
+- **Cards it would switch on:** Alora, Rogue Companion, Skanos, Dragon Vassal, Jaheira, Harper Emissary, Ambergris, Citadel Agent, Lae'zel, Githyanki Warrior, Wilson, Bear Comrade, Rasaad, Monk of Selûne, Klement, Novice Acolyte
 
 Examples (most played first):
 
@@ -344,7 +323,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Lizardfolk Librarians, Terrors of the Track, Amber-Plate Ainok, Ranger Squadron, Dragonblood Twins, Moradin's Disciples, Tiefling Outcasts, Warriors of Tiamat
+- **Cards it would switch on:** Warriors of Tiamat, Amber-Plate Ainok, Terrors of the Track, Giant Fire Beetles, Dragonblood Twins, Moradin's Disciples, Soldiers of the Watch, Lizardfolk Librarians
 
 Examples (most played first):
 
@@ -1036,6 +1015,26 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-encore).
 - **Jubilation** (#5472): Encore {7}{G}{G}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-encore).
+
+### keyword-plot
+
+- **Status:** built. **Flags:** -. **CR:** 702.170a
+- **What the engine needs:** keyword: during your main phase with the stack empty, exile this card from your hand and pay `pay_cost`; on a later turn you may cast it as a sorcery without paying its mana cost
+- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 33 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Railway Brawler** (#2568): Plot {3}{G}
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-plot).
+- **Outcaster Trailblazer** (#2870): Plot {2}{G}
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-plot).
+- **Highway Robbery** (#4320): Plot {1}{R}
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-plot).
+- **Pitiless Carnage** (#6543): Plot {1}{B}{B}
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-plot).
+- **Lock and Load** (#6573): Plot {3}{U}
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-plot).
 
 ### keyword-living-weapon
 

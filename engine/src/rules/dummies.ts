@@ -36,7 +36,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -96,11 +96,36 @@ export function isInactive(ability: Ability): boolean {
 /** A face's abilities as the game sees them: the inactive ones left out, built keyword placeholders expanded. */
 export function activeAbilities(abilities: readonly Ability[]): readonly Ability[] {
   const kept = abilities.some(isInactive) ? abilities.filter((a) => !isInactive(a)) : abilities;
-  return kept.some(isExpanded) ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : a)) : kept;
+  return kept.some(isExpanded)
+    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isPlot(a) ? plotActivation(a) : a))
+    : kept;
 }
 
 const isHarmonize = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "keyword-harmonize");
-const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a);
+const isPlot = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "keyword-plot");
+const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a);
+
+/**
+ * Plot (CR 702.170a-b) from the hand, as a sorcery, for its plot cost; on
+ * resolution the card is exiled and may be cast on a later turn without
+ * paying its mana cost, as a sorcery. A special action in the rules (no
+ * stack); here an activated ability, so it can be responded to.
+ */
+function plotActivation(a: Ability): Ability {
+  let out = EXPANDED.get(a);
+  if (out !== undefined) return out;
+  const effect = list(a.effects).find((e) => num(e.kind) === DUMMY && e.rule === "keyword-plot")!;
+  out = {
+    ...a,
+    kind: ir("AbilityKind.ACTIVATED"),
+    functions_in: { $set: [Zone.HAND] },
+    timing: ir("Timing.SORCERY"),
+    cost: effect.pay_cost ?? { $: "Cost", components: [] },
+    effects: [effect],
+  } as unknown as Ability;
+  EXPANDED.set(a, out);
+  return out;
+}
 
 /**
  * Harmonize (CR 702.180a) as the alternative cost it is: cast from the
@@ -371,6 +396,7 @@ export function resolveDummy(
   if (effect.rule === "keyword-dethrone") return dethrone(game, source);
   if (effect.rule === "keyword-eternalize" || effect.rule === "keyword-embalm") return zombieCopy(game, source, controller, effect.rule === "keyword-eternalize");
   if (effect.rule === "keyword-encore") return encore(game, source, controller);
+  if (effect.rule === "keyword-plot") return plot(game, source, controller);
   if (effect.rule === "keyword-myriad") return myriad(game, source, controller);
   if (effect.rule === "keyword-fabricate") return fabricate(game, source, controller, effect);
   // Done elsewhere, not at resolution: nothing to log (F73).
@@ -1134,5 +1160,19 @@ function myriad(game: Game, source: ObjectId, controller: PlayerId): boolean {
     made.push(token.id);
   }
   laterRemove(game, controller, source, made, "end of combat", "EXILE");
+  return true;
+}
+
+// -- keyword-plot -------------------------------------------------------------------------
+
+/** CR 702.170a-d: exiled plotted; castable from a later turn on, free, as a sorcery (castable() reads the permission). */
+function plot(game: Game, source: ObjectId, controller: PlayerId): boolean {
+  const card = game.objects.get(source);
+  if (card === undefined || card.zone !== Zone.HAND) return true;
+  const plotted = exile(game, card, { source });
+  plotted.playableFromHereBy = controller;
+  plotted.playableFromTurn = game.turn + 1;
+  plotted.castWithoutPaying = true;
+  logRecord(game, `${characteristicsOf(game, plotted).name} is plotted`, { kind: "effect", player: controller });
   return true;
 }

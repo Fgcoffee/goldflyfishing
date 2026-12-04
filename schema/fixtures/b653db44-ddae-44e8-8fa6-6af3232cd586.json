@@ -1,0 +1,175 @@
+{
+ "ir_version": 2,
+ "oracle_id": "b653db44-ddae-44e8-8fa6-6af3232cd586",
+ "name": "Railway Brawler",
+ "card_hash": "bcd2444517be0c41dd9eda21c3aa509c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "b653db44-ddae-44e8-8fa6-6af3232cd586",
+  "name": "Railway Brawler",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Railway Brawler",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Rhino",
+      "Warrior"
+     ]
+    },
+    "oracle_text": "Reach, trample\nWhenever another creature you control enters, put X +1/+1 counters on it, where X is its power.\nPlot {3}{G} (You may pay {3}{G} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)",
+    "power": "5",
+    "toughness": "5",
+    "colors": 16,
+    "keywords": [
+     "Reach",
+     "Plot",
+     "Trample"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 2568,
+  "scryfall_uri": "https://scryfall.com/card/otj/175/railway-brawler?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "b653db44-ddae-44e8-8fa6-6af3232cd586",
+   "name": "Railway Brawler",
+   "face": 0,
+   "face_name": "Railway Brawler",
+   "card_hash": "bcd2444517be0c41dd9eda21c3aa509c",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Reach",
+     "keyword": "Reach"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "trample",
+     "keyword": "trample"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 3,
+        "filter": {
+         "$": "ObjectFilter",
+         "remembered": true
+        }
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever another creature you control enters, put X +1/+1 counters on it, where X is its power.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "other_than_source": true,
+       "controller": 1,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "text": "whenever something enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "pay_cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "kind": 0,
+             "generic": 3,
+             "text": "{3}"
+            },
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 16,
+             "text": "{G}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "rule": "keyword-plot",
+       "text": "Plot {3}{G}"
+      }
+     ],
+     "text": "Plot {3}{G}",
+     "keyword": "Plot"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -258,7 +258,8 @@ function affordable(
 ): boolean {
   const p = player(game, playerId);
   const chars = charsIn ?? characteristicsOf(game, obj);
-  let cost = fromIR(chars.manaCost);
+  // CR 118.5: "without paying its mana cost" (a plotted card) skips only the mana cost.
+  let cost = obj.castWithoutPaying ? fromIR(null) : fromIR(chars.manaCost);
   // CR 601.2h: a mandatory additional cost is paid with the rest.
   const additional = additionalCosts(chars) as { optional?: boolean; cost: never }[];
   for (let index = 0; index < additional.length; index += 1) {

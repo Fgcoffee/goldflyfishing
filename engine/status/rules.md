@@ -580,6 +580,15 @@ things, which I haven't started (for the auditor to decide):
   errors, 0 runaways, max 7.4 s, 64 digests differ, hero wins 47 -> 45 (deck
   2 got its myriad); 200 bench games identical (Legion Loyalty grants myriad
   but no game reached it), 0 new runaways. Guide and backlog regenerated.
+- **Built 4 Dec: `keyword-plot`** (Highway Robbery, Railway Brawler,
+  Outcaster Trailblazer...; CR 702.170a-d): from the hand as a sorcery for
+  the plot cost, the card is exiled plotted and may be cast from a later turn
+  on without paying its mana cost. A special action in the rules; here an
+  activated ability (it can be responded to). With it, legality's cost check
+  honours "without paying its mana cost" (CR 118.5: only the mana cost is
+  skipped), which it hadn't for any free-cast permission. Test:
+  `plot_real.test.ts`. Unlock review: 208 user games and 200 bench games
+  identical (0 digests differ, 0 errors, no new runaways).
 - **`approximate-trigger` (unlock 863) is the parser's:** "read the trigger
   condition whole" is a reading, not something the engine builds.
 - **`keyword-spree`: the parser's.** Its modes don't read ("+ {1} - ..."

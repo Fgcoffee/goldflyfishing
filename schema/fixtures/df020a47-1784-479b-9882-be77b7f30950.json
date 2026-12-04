@@ -1,0 +1,179 @@
+{
+ "ir_version": 2,
+ "oracle_id": "df020a47-1784-479b-9882-be77b7f30950",
+ "name": "Highway Robbery",
+ "card_hash": "909abc69c84f83e9e21de7302d2b60cd",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "df020a47-1784-479b-9882-be77b7f30950",
+  "name": "Highway Robbery",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Highway Robbery",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "You may discard a card or sacrifice a land. If you do, draw two cards.\nPlot {1}{R} (You may pay {1}{R} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)",
+    "colors": 8,
+    "keywords": [
+     "Plot"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 4320,
+  "scryfall_uri": "https://scryfall.com/card/otj/129/highway-robbery?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "df020a47-1784-479b-9882-be77b7f30950",
+   "name": "Highway Robbery",
+   "face": 0,
+   "face_name": "Highway Robbery",
+   "card_hash": "909abc69c84f83e9e21de7302d2b60cd",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 3,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 21,
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "amount": {
+            "$": "Value",
+            "constant": 1
+           },
+           "text": "discard"
+          },
+          {
+           "$": "Effect",
+           "kind": 31,
+           "targets": {
+            "$": "ObjectFilter",
+            "types_all": 16,
+            "count": {
+             "$": "Value",
+             "constant": 1
+            }
+           },
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "text": "sacrifice"
+          }
+         ],
+         "text": "one of several"
+        }
+       ],
+       "text": "may"
+      },
+      {
+       "$": "Effect",
+       "kind": 219,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 20,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 2
+         },
+         "text": "draw"
+        }
+       ],
+       "text": "if you do"
+      }
+     ],
+     "text": "You may discard a card or sacrifice a land. If you do, draw two cards."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "pay_cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "kind": 0,
+             "generic": 1,
+             "text": "{1}"
+            },
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 8,
+             "text": "{R}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "rule": "keyword-plot",
+       "text": "Plot {1}{R}"
+      }
+     ],
+     "text": "Plot {1}{R}",
+     "keyword": "Plot"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

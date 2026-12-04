@@ -1,0 +1,173 @@
+{
+ "ir_version": 2,
+ "oracle_id": "4669e8c7-fc37-4b97-9cb7-8d29b43d9176",
+ "name": "Overlord of the Hauntwoods",
+ "card_hash": "a79ee27f116420df465f9b26ae508044",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "4669e8c7-fc37-4b97-9cb7-8d29b43d9176",
+  "name": "Overlord of the Hauntwoods",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Overlord of the Hauntwoods",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 12,
+     "subtypes": [
+      "Avatar",
+      "Horror"
+     ]
+    },
+    "oracle_text": "Impending 4—{1}{G}{G} (If you cast this spell for its impending cost, it enters with four time counters and isn't a creature until the last is removed. At the beginning of your end step, remove a time counter from it.)\nWhenever this permanent enters or attacks, create a tapped colorless land token named Everywhere that is every basic land type.",
+    "power": "6",
+    "toughness": "5",
+    "colors": 16,
+    "keywords": [
+     "Impending"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 1764,
+  "scryfall_uri": "https://scryfall.com/card/dsk/194/overlord-of-the-hauntwoods?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "4669e8c7-fc37-4b97-9cb7-8d29b43d9176",
+   "name": "Overlord of the Hauntwoods",
+   "face": 0,
+   "face_name": "Overlord of the Hauntwoods",
+   "card_hash": "a79ee27f116420df465f9b26ae508044",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "amount": {
+        "$": "Value",
+        "constant": 4
+       },
+       "pay_cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "kind": 0,
+             "generic": 1,
+             "text": "{1}"
+            },
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 16,
+             "text": "{G}"
+            },
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 16,
+             "text": "{G}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "rule": "keyword-impending",
+       "text": "Impending 4 - {1}{G}{G}"
+      }
+     ],
+     "text": "Impending 4 - {1}{G}{G}",
+     "keyword": "Impending"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-that-is-every",
+       "text": "that is every basic land type ."
+      }
+     ],
+     "text": "Whenever this permanent enters or attacks, create a tapped colorless land token named Everywhere that is every basic land type.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1,
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this does one of two things"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever this permanent enters or attacks, create a tapped colorless land token named Everywhere that is every basic land type.",
+     "reason": "not fully consumed",
+     "consumed": 15,
+     "remaining": [
+      "that",
+      "is",
+      "every",
+      "basic",
+      "land",
+      "type",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}
