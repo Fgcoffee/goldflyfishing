@@ -5391,6 +5391,16 @@ def _counted_filter(stream: Stream):
     something a condition says.
     """
     mark = stream.mark()
+    if stream.at_phrase("your commander"):
+        # "As long as you control your commander" (CR 903.3): at least one
+        # commander you own, on the battlefield under your control.
+        spec = parse_object_filter(stream)
+        if spec is not None and spec.is_commander and spec.count is None:
+            from ..rules.kernel.query import NumericConstraint
+
+            return NumericConstraint.at_least(1), spec
+        stream.reset(mark)
+        return None, None
     another = stream.at("another")
     constraint = _condition_quantity(stream)
     if constraint is None:
@@ -5967,6 +5977,17 @@ def _state_condition(stream: Stream):
     elif stream.accept("enchanted"):
         # "As long as this is enchanted" (CR 303.4): an Aura is attached.
         narrowed = replace(subject, has_attached=ObjectFilter(subtypes_any=("Aura",)))
+    elif subject.source_only and stream.accept_phrase("attached to"):
+        # Only "this ... is attached to": "if enchanted Equipment is attached
+        # to a creature, destroy that creature" (Artificer's Hex) would need
+        # "that creature" to be the host, which nothing binds yet.
+        # "As long as this Equipment is attached to a creature" (Conqueror's
+        # Flail, The Aetherspark): what it's attached to (CR 301.5, 303.4).
+        host = parse_object_filter(stream)
+        if host is None or host.up_to or (host.count is not None and host.count != Value.of(1)):
+            stream.reset(mark)
+            return None
+        narrowed = replace(subject, attached_to=replace(host, count=None))
     elif stream.accept("monstrous"):
         # CR 701.37b: monstrosity marks it with a "monstrous" counter, which
         # both engines read (resolve's MONSTROSITY executor).

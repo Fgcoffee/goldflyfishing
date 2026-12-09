@@ -812,3 +812,34 @@ def test_an_emblem_is_a_named_placeholder_with_its_abilities(card_db):
     dummy = next(n for e in ability.effects for n in e.walk() if n.kind is EffectKind.DUMMY)
     assert dummy.rule == "create-emblem" and len(dummy.granted_abilities) == 1
     assert not _unread(dummy.granted_abilities[0])
+
+
+def test_as_long_as_you_control_your_commander(card_db):
+    from mtgfish.parser.clauses import parse_condition_text
+    from mtgfish.rules.kernel.query import ConditionKind
+
+    stream = Stream.of("you control your commander")
+    condition = parse_condition_text(stream)
+    assert stream.done and condition.kind is ConditionKind.CONTROLS_MATCHING
+    assert condition.filter.is_commander
+
+
+def test_this_is_attached_to_a_creature_but_not_another_objects_host(card_db):
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_card
+
+    flail = parse_card(card_db.lookup("Conqueror's Flail")).faces[0]
+    assert not _unread(next(a for a in flail.abilities if "attached to" in a.text))
+    hex_ = parse_card(card_db.lookup("Artificer's Hex")).faces[0]
+    assert _unread(next(a for a in hex_.abilities if "attached to" in a.text))
+
+
+def test_a_pile_reference_failure_keeps_the_outline(card_db):
+    """Chandra, Dressed to Kill's -7 lost its outline once its emblem read
+    and only the pile check failed."""
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup("Chandra, Dressed to Kill")).faces[0]
+    ability = next(a for a in face.abilities if a.text.startswith("-7"))
+    assert not ability.unparsed
+    assert any(n.rule == "unread-activated-pile-reference" for e in ability.effects for n in e.walk())
