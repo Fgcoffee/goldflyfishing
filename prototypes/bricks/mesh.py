@@ -223,6 +223,17 @@ def units_of(sentence: str) -> list[tuple]:
             chunk.extend(words)
             continue
         if (
+            role == "seq"
+            and words[-1] == "and"
+            and i < len(toks)
+            and (toks[i] == "toughness" or toks[i].startswith("@quote="))
+        ):
+            # "power and toughness" is one noun, and a quoted ability ending a list
+            # ("with flying, haste, and "When ...") belongs to what has it: neither
+            # "and" joins two instructions
+            chunk.extend(words)
+            continue
+        if (
             role == "cond"
             and name == "DID"
             and (units or chunk or i >= len(toks) or toks[i] != "," or m.group("who") == "it")
