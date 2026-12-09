@@ -184,6 +184,13 @@ Reading every placeholder for real is the long route to 100%. The one-stretch ph
 
 **More wordings (9 Dec, evening).** "Also" before a verb is dropped ("that creature also gains trample"). A card's "he" or "him" is the card ("he connives"). "Gets +1/+0, has …" is read as "gets +1/+0 and has …", but not when an item carries its own condition: on Aurelia ("gets +2/+0, gains trample if it's red") the "and" would stretch the condition over the +2/+0. That gave 33 more cards read with named placeholders (the Vows, Angelic Destiny, Black Mage's Rod), none lost.
 
+Later the same evening:
+- **"Create a tapped 2/2 … token"** is read as "… token that's tapped" (`enters_tapped`). That gave 45 more cards fully read (Diregraf Colossus, Kuja), none lost.
+- **"You lose the game"** is read as the winning and then made the losing. The IR and the engine have `PLAYER_LOSES`; the old parser never made it. With **"shuffle it into its owner's library"** read as "its owner shuffles it into their library", that gave 8 more fully read (Door to Nothingness, Archfiend of the Dross).
+- **"Investigate X times"** is a REPEAT X times, with X bound by the old parser's own "where X is" pass (Tromell, Expansion Algorithm).
+
+Each of these is a wording the old parser should learn itself; the mesh says it in the form the old parser knows until then.
+
 The 98% target is met only in the second sense. It is close to the old parser's "parsed" (98.3% in the census): the trigger, cost and conditions are read, and the instructions are named but unread. The real gap is the 6,243 cards stopped only by an ability whose every instruction is a placeholder. `reports/whole_body.tsv` lists their phrases, by pattern, and `reports/families.txt` groups them. It is a tail of near-singletons, not a few big shapes. That is the vocabulary tail: verbs the old parser doesn't know ("connives"), one-sentence statics ("enters with a charge counter on it for each time it was kicked"), and temporary triggers ("Until end of turn, whenever a player taps an Island …").
 
 Next, by size:
