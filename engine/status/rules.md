@@ -642,7 +642,11 @@ things, which I haven't started (for the auditor to decide):
   `exile_top_of_library_real.test.ts`, `sunburst_training_mirrodin_real.test.ts`.
   Unlock review: 208 user games 0 errors, 0 runaways, hero wins 45 = 45, 26
   digests differ (deck 3's Pentad Prism and F78); 200 bench identical.
-  Stopped at the user's 17:00 UTC limit; next: graft, soulbond, partner-with.
+  **Also built: `keyword-graft`** (702.58a; Plaxcaster Frogling): enters
+  with N +1/+1 counters; the "may move a counter" onto a creature entering
+  happens only when an agent's `chooseGraft` says so. Test:
+  `graft_real.test.ts`; no graft card in the bench or the user's decks.
+  Stopped at the user's 17:00 UTC limit; next: soulbond, partner-with.
 - **Stopped 4 Dec at the auditor's usage cap** (4 batches: encore + myriad,
   plot, impending, champion + compleated). Next: miracle (casts from inside a
   trigger's resolution), then soulbond, devour, backup, sunburst, graft,

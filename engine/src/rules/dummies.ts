@@ -40,7 +40,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -914,6 +914,7 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
   impendingEnters(game, obj);
   devourEnters(game, obj);
   sunburstEnters(game, obj);
+  graftEnters(game, obj);
   putBackupTrigger(game, obj);
   const enters = event(EventKind.ENTERS_BATTLEFIELD, { objectId: obj.id, player: obj.controller });
   for (const effect of dummiesOf(game, obj, ENTERS_TRIGGER_RULES)) {
@@ -1538,4 +1539,33 @@ function forMirrodin(game: Game, source: ObjectId, controller: PlayerId): boolea
   );
   if (rebel !== undefined && equipment !== undefined && equipment.zone === Zone.BATTLEFIELD) attach(game, equipment, rebel);
   return true;
+}
+
+// -- keyword-graft ------------------------------------------------------------------------
+
+/**
+ * CR 702.58a: it enters with N +1/+1 counters; "whenever another creature
+ * enters, you may move a +1/+1 counter from this onto it" - moved only when
+ * an agent's `chooseGraft` says so (a "may": by default, not; the card is
+ * never stronger than printed).
+ */
+function graftEnters(game: Game, obj: GameObject): void {
+  const own = dummiesOf(game, obj, new Set(["keyword-graft"]))[0];
+  if (own !== undefined) {
+    const n = own.amount == null ? 0 : Math.max(0, matchHooks().evaluate(game, own.amount, { source: obj.id, controller: obj.controller }));
+    if (n > 0) {
+      addCounters(obj, "+1/+1", n);
+      invalidateObjects(game, [obj.id]);
+    }
+  }
+  if (!hasType(characteristicsOf(game, obj), CardType.CREATURE)) return;
+  for (const grafter of permanents(game)) {
+    if (grafter.id === obj.id || counterCount(grafter, "+1/+1") === 0) continue;
+    if (dummiesOf(game, grafter, new Set(["keyword-graft"])).length === 0) continue;
+    const agent = agentFor(game, grafter.controller) as { chooseGraft?(g: Game, p: PlayerId, from: GameObject, to: GameObject): boolean } | null;
+    if (agent?.chooseGraft === undefined || !agent.chooseGraft(game, grafter.controller, grafter, obj)) continue;
+    removeCounters(grafter, "+1/+1", 1);
+    addCounters(obj, "+1/+1", 1);
+    invalidateObjects(game, [grafter.id, obj.id]);
+  }
 }

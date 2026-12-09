@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 855/1000 fully read
 Top  5000 by play rate: 3033/5000 fully read
 Parsed:     cards 32536 of 33032 (98.50%); abilities 63090 of 63627 (99.16%)
-Working:    cards 18605 of 33032 (56.32%); abilities 46325 of 63627 (72.81%)
+Working:    cards 18615 of 33032 (56.35%); abilities 46338 of 63627 (72.83%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 855
-Top  5000: parsed 4918, working 3029
+Top  5000: parsed 4918, working 3030
 ```
 
 ## How placeholders work
@@ -52,7 +52,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 |---|---|---|---|---|---|
 | [`keyword-soulbond`](#keyword-soulbond) | not built | - | 0 / 2 / 23 | 0 / 2 / 25 | 702.95a |
 | [`keyword-partner-with`](#keyword-partner-with) | not built | - | 0 / 1 / 12 | 0 / 2 / 25 | 702.124 |
-| [`keyword-graft`](#keyword-graft) | not built | - | 0 / 1 / 11 | 0 / 1 / 13 | 702.58a |
 | [`keyword-specialize`](#keyword-specialize) | not built | - | 0 / 0 / 12 | 0 / 0 / 15 |  |
 | [`keyword-double-team`](#keyword-double-team) | not built | - | 0 / 0 / 10 | 0 / 0 / 19 |  |
 | [`keyword-beam-me-up`](#keyword-beam-me-up) | not built | - | 0 / 0 / 9 | 0 / 0 / 10 |  |
@@ -104,6 +103,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-embalm`](#keyword-embalm) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.128a |
 | [`keyword-for-mirrodin`](#keyword-for-mirrodin) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.163a |
 | [`keyword-sunburst`](#keyword-sunburst) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.44a |
+| [`keyword-graft`](#keyword-graft) | built | - | 0 / 0 / 0 | 0 / 1 / 13 | 702.58a |
 | [`keyword-training`](#keyword-training) | built | - | 0 / 0 / 0 | 0 / 1 / 11 | 702.149a |
 | [`keyword-champion`](#keyword-champion) | built | drawback | 0 / 0 / 0 | 0 / 0 / 13 | 702.72a |
 
@@ -151,34 +151,13 @@ Examples (most played first):
 - **Virtus the Veiled** (#7941): Partner with Gorm the Great
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
 
-### keyword-graft
-
-- **Status:** not built. **Flags:** -. **CR:** 702.58a
-- **What the engine needs:** keyword: enters with `amount` +1/+1 counters; whenever another creature enters, you may move a +1/+1 counter from this onto it
-- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 13 in all.
-- **Unlock:** building it makes 11 cards fully working (0 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Llanowar Reborn, Plaxcaster Frogling, Vigean Graftmage, Aquastrand Spider, Cytoplast Root-Kin, Sporeback Troll, Novijen Sages, Helium Squirter
-
-Examples (most played first):
-
-- **Llanowar Reborn** (#2462): Graft 1
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-graft).
-- **Plaxcaster Frogling** (#6660): Graft 3
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-graft).
-- **Vigean Graftmage** (#13265): Graft 2
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-graft).
-- **Cytoplast Manipulator** (#13949): Graft 2
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-graft).
-- **Aquastrand Spider** (#17865): Graft 2
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-graft).
-
 ### keyword-specialize
 
 - **Status:** not built. **Flags:** -. **CR:** -
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Sarevok the Usurper, Vhal, Eager Scholar, Wilson, Bear Comrade, Lae'zel, Githyanki Warrior, Jaheira, Harper Emissary, Rasaad, Monk of Selûne, Alora, Rogue Companion, Skanos, Dragon Vassal
+- **Cards it would switch on:** Wilson, Bear Comrade, Vhal, Eager Scholar, Jaheira, Harper Emissary, Sarevok the Usurper, Skanos, Dragon Vassal, Klement, Novice Acolyte, Viconia, Nightsinger's Disciple, Gale, Conduit of the Arcane
 
 Examples (most played first):
 
@@ -199,7 +178,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Tiefling Outcasts, Dragonblood Twins, Warriors of Tiamat, Moradin's Disciples, Soldiers of the Watch, Amber-Plate Ainok, Terrors of the Track, Lizardfolk Librarians
+- **Cards it would switch on:** Giant Fire Beetles, Moradin's Disciples, Dragonblood Twins, Terrors of the Track, Ranger Squadron, Tiefling Outcasts, Warriors of Tiamat, Soldiers of the Watch
 
 Examples (most played first):
 
@@ -1089,6 +1068,26 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-sunburst).
 - **Clearwater Goblet** (#17646): Sunburst
   - parser's reading: Continuously: (recognised, done by the engine: keyword-sunburst).
+
+### keyword-graft
+
+- **Status:** built. **Flags:** -. **CR:** 702.58a
+- **What the engine needs:** keyword: enters with `amount` +1/+1 counters; whenever another creature enters, you may move a +1/+1 counter from this onto it
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 13 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Llanowar Reborn** (#2462): Graft 1
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-graft).
+- **Plaxcaster Frogling** (#6660): Graft 3
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-graft).
+- **Vigean Graftmage** (#13265): Graft 2
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-graft).
+- **Cytoplast Manipulator** (#13949): Graft 2
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-graft).
+- **Aquastrand Spider** (#17865): Graft 2
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-graft).
 
 ### keyword-training
 
