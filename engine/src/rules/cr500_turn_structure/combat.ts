@@ -11,7 +11,7 @@
  * (CR 510.4), checked at that moment. Blocked stays blocked (CR 509.1h).
  */
 
-import { hasPlaceholder } from "../dummies";
+import { attackConditionHolds, hasPlaceholder } from "../dummies";
 import type { Ability, Effect } from "../../ir";
 import { CardType, Color, Duration, Phase, Step } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -321,6 +321,7 @@ export function canAttack(game: Game, obj: GameObject): boolean {
   if (obj.summoningSick && !hasKeyword(chars, "Haste") && ruleIsSuspended(game, Rule.SUMMONING_SICKNESS, { obj }) === null) return false;
   // CR 702.3b
   if (hasKeyword(chars, "Defender")) return false;
+  if (!attackConditionHolds(game, obj)) return false; // Dandân (rules/dummies.ts)
   // CR 101.2: any "can't attack" beats every permission.
   return prohibited(game, Act.ATTACK, { obj }) === null;
 }

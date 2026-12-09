@@ -12,7 +12,7 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 855/1000 fully read
 Top  5000 by play rate: 3049/5000 fully read
 Parsed:     cards 32536 of 33032 (98.50%); abilities 63090 of 63627 (99.16%)
-Working:    cards 18696 of 33032 (56.60%); abilities 46478 of 63627 (73.05%)
+Working:    cards 18710 of 33032 (56.64%); abilities 46507 of 63627 (73.09%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 855
 Top  5000: parsed 4918, working 3045
@@ -52,7 +52,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 |---|---|---|---|---|---|
 | [`prepared`](#prepared) | not built | - | 0 / 2 / 29 | 0 / 4 / 41 |  |
 | [`keyword-soulbond`](#keyword-soulbond) | not built | - | 0 / 2 / 23 | 0 / 2 / 25 | 702.95a |
-| [`attack-only-if-defender-controls`](#attack-only-if-defender-controls) | not built | - | 0 / 0 / 14 | 0 / 0 / 29 | 508.1 |
 | [`keyword-specialize`](#keyword-specialize) | not built | - | 0 / 0 / 12 | 0 / 0 / 15 |  |
 | [`keyword-double-team`](#keyword-double-team) | not built | - | 0 / 0 / 10 | 0 / 0 / 19 |  |
 | [`keyword-beam-me-up`](#keyword-beam-me-up) | not built | - | 0 / 0 / 9 | 0 / 0 / 10 |  |
@@ -110,6 +109,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-sunburst`](#keyword-sunburst) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.44a |
 | [`keyword-graft`](#keyword-graft) | built | - | 0 / 0 / 0 | 0 / 1 / 13 | 702.58a |
 | [`keyword-training`](#keyword-training) | built | - | 0 / 0 / 0 | 0 / 1 / 11 | 702.149a |
+| [`attack-only-if-defender-controls`](#attack-only-if-defender-controls) | built | - | 0 / 0 / 0 | 0 / 0 / 29 | 508.1 |
 | [`keyword-champion`](#keyword-champion) | built | drawback | 0 / 0 / 0 | 0 / 0 / 13 | 702.72a |
 | [`keyword-recover`](#keyword-recover) | built | - | 0 / 0 / 0 | 0 / 0 / 7 | 702.59a |
 | [`cast-only-during-declare-attackers`](#cast-only-during-declare-attackers) | built | - | 0 / 0 / 0 | 0 / 0 / 2 | 307.5 |
@@ -158,34 +158,13 @@ Examples (most played first):
 - **Breathkeeper Seraph** (#8533): soulbond
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-soulbond).
 
-### attack-only-if-defender-controls
-
-- **Status:** not built. **Flags:** -. **CR:** 508.1
-- **What the engine needs:** this can't attack unless the defending player controls a permanent of the named kind (an attack restriction with a condition on the defending player)
-- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 29 in all.
-- **Unlock:** building it makes 14 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Serpent of the Endless Sea, Sealock Monster, Hammerhead Shark, Slipstream Eel, Sea Monster, Floodchaser, Zhou Yu, Chief Commander, Armored Galleon
-
-Examples (most played first):
-
-- **Dandân** (#21936): This creature can't attack unless defending player controls an Island.
-  - parser's reading: Continuously: (recognised, not implemented yet: attack-only-if-defender-controls).
-- **Pirate Ship** (#22137): This creature can't attack unless defending player controls an Island.
-  - parser's reading: Continuously: (recognised, not implemented yet: attack-only-if-defender-controls).
-- **Serpent of the Endless Sea** (#22201): This creature can't attack unless defending player controls an Island.
-  - parser's reading: Continuously: (recognised, not implemented yet: attack-only-if-defender-controls).
-- **Sealock Monster** (#23242): This creature can't attack unless defending player controls an Island.
-  - parser's reading: Continuously: (recognised, not implemented yet: attack-only-if-defender-controls).
-- **Manta Ray** (#25304): This creature can't attack unless defending player controls an Island.
-  - parser's reading: Continuously: (recognised, not implemented yet: attack-only-if-defender-controls).
-
 ### keyword-specialize
 
 - **Status:** not built. **Flags:** -. **CR:** -
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Vhal, Eager Scholar, Skanos, Dragon Vassal, Rasaad, Monk of Selûne, Klement, Novice Acolyte, Gale, Conduit of the Arcane, Ambergris, Citadel Agent, Lae'zel, Githyanki Warrior, Jaheira, Harper Emissary
+- **Cards it would switch on:** Gale, Conduit of the Arcane, Ambergris, Citadel Agent, Vhal, Eager Scholar, Rasaad, Monk of Selûne, Wilson, Bear Comrade, Klement, Novice Acolyte, Skanos, Dragon Vassal, Sarevok the Usurper
 
 Examples (most played first):
 
@@ -206,7 +185,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Giant Fire Beetles, Terrors of the Track, Lizardfolk Librarians, Dragonblood Twins, Ranger Squadron, Soldiers of the Watch, Moradin's Disciples, Amber-Plate Ainok
+- **Cards it would switch on:** Dragonblood Twins, Soldiers of the Watch, Terrors of the Track, Tiefling Outcasts, Ranger Squadron, Warriors of Tiamat, Moradin's Disciples, Giant Fire Beetles
 
 Examples (most played first):
 
@@ -1216,6 +1195,26 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-training).
 - **Vikya, Scorching Stalwart** (#18598): Training
   - parser's reading: Continuously: (recognised, done by the engine: keyword-training).
+
+### attack-only-if-defender-controls
+
+- **Status:** built. **Flags:** -. **CR:** 508.1
+- **What the engine needs:** this can't attack unless the defending player controls a permanent of the named kind (an attack restriction with a condition on the defending player)
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 29 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Dandân** (#21936): This creature can't attack unless defending player controls an Island.
+  - parser's reading: Continuously: (recognised, done by the engine: attack-only-if-defender-controls).
+- **Pirate Ship** (#22137): This creature can't attack unless defending player controls an Island.
+  - parser's reading: Continuously: (recognised, done by the engine: attack-only-if-defender-controls).
+- **Serpent of the Endless Sea** (#22201): This creature can't attack unless defending player controls an Island.
+  - parser's reading: Continuously: (recognised, done by the engine: attack-only-if-defender-controls).
+- **Sealock Monster** (#23242): This creature can't attack unless defending player controls an Island.
+  - parser's reading: Continuously: (recognised, done by the engine: attack-only-if-defender-controls).
+- **Manta Ray** (#25304): This creature can't attack unless defending player controls an Island.
+  - parser's reading: Continuously: (recognised, done by the engine: attack-only-if-defender-controls).
 
 ### keyword-champion
 

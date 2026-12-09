@@ -80,3 +80,17 @@ describe("can-be-your-commander: Daretti, Scrap Savant", () => {
     expect(["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander"].every((k) => IMPLEMENTED_DUMMIES.has(k))).toBe(true);
   });
 });
+
+describe("attack-only-if-defender-controls: Dandân", () => {
+  it("can't attack while no opponent controls an Island; can once one does", async () => {
+    const { canAttack } = await import("../../src/rules/cr500_turn_structure/combat");
+    const b = new RealBoard();
+    b.game.activePlayer = 0;
+    const dandan = b.play("Dandân", 0);
+    b.play("Island", 0); // mine doesn't count
+    expect(canAttack(b.game, dandan)).toBe(false);
+    b.play("Island", 1);
+    expect(canAttack(b.game, dandan)).toBe(true);
+    expect(IMPLEMENTED_DUMMIES.has("attack-only-if-defender-controls")).toBe(true);
+  });
+});
