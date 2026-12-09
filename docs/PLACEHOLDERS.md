@@ -6,16 +6,16 @@
 
 ```
 Cards:      33399  (367 with no text, 0 unrepresentable, 0 crashed)
-Fully read: 18697 of 33032  (56.60%)
-Abilities:  46576 of 63627  (73.20%)
+Fully read: 18807 of 33032  (56.94%)
+Abilities:  46768 of 63627  (73.50%)
 Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 855/1000 fully read
-Top  5000 by play rate: 3033/5000 fully read
+Top  5000 by play rate: 3049/5000 fully read
 Parsed:     cards 32536 of 33032 (98.50%); abilities 63090 of 63627 (99.16%)
-Working:    cards 18634 of 33032 (56.41%); abilities 46370 of 63627 (72.88%)
+Working:    cards 18564 of 33032 (56.20%); abilities 46265 of 63627 (72.71%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 855
-Top  5000: parsed 4918, working 3031
+Top  5000: parsed 4918, working 3033
 ```
 
 ## How placeholders work
@@ -50,12 +50,27 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
+| [`prepared`](#prepared) | not built | - | 0 / 2 / 29 | 0 / 4 / 41 |  |
 | [`keyword-soulbond`](#keyword-soulbond) | not built | - | 0 / 2 / 23 | 0 / 2 / 25 | 702.95a |
+| [`self-exile-instead-of-graveyard`](#self-exile-instead-of-graveyard) | not built | - | 0 / 2 / 16 | 0 / 3 / 24 | 614.1a |
+| [`keyword-devour`](#keyword-devour) | not built | - | 0 / 2 / 12 | 0 / 3 / 23 | 702.82a |
+| [`can-be-your-commander`](#can-be-your-commander) | not built | - | 0 / 2 / 8 | 0 / 9 / 32 | 903.3 |
+| [`keyword-backup`](#keyword-backup) | not built | - | 0 / 1 / 21 | 0 / 2 / 25 | 702.165a |
+| [`max-one-blocker`](#max-one-blocker) | not built | - | 0 / 1 / 15 | 0 / 1 / 19 | 509.1b |
+| [`keyword-sunburst`](#keyword-sunburst) | not built | - | 0 / 1 / 13 | 0 / 1 / 15 | 702.44a |
+| [`keyword-partner-with`](#keyword-partner-with) | not built | - | 0 / 1 / 11 | 0 / 2 / 25 | 702.124 |
+| [`keyword-graft`](#keyword-graft) | not built | - | 0 / 1 / 11 | 0 / 1 / 13 | 702.58a |
+| [`keyword-training`](#keyword-training) | not built | - | 0 / 1 / 8 | 0 / 1 / 11 | 702.149a |
+| [`attack-only-if-defender-controls`](#attack-only-if-defender-controls) | not built | - | 0 / 0 / 14 | 0 / 0 / 29 | 508.1 |
 | [`keyword-specialize`](#keyword-specialize) | not built | - | 0 / 0 / 12 | 0 / 0 / 15 |  |
 | [`keyword-double-team`](#keyword-double-team) | not built | - | 0 / 0 / 10 | 0 / 0 / 19 |  |
+| [`keyword-for-mirrodin`](#keyword-for-mirrodin) | not built | - | 0 / 0 / 9 | 0 / 1 / 15 | 702.163a |
 | [`keyword-beam-me-up`](#keyword-beam-me-up) | not built | - | 0 / 0 / 9 | 0 / 0 / 10 |  |
+| [`keyword-recover`](#keyword-recover) | not built | - | 0 / 0 / 7 | 0 / 0 / 7 | 702.59a |
+| [`must-be-blocked-if-able`](#must-be-blocked-if-able) | not built | - | 0 / 0 / 6 | 0 / 0 / 14 | 509.1c |
 | [`keyword-ripple`](#keyword-ripple) | not built | - | 0 / 0 / 5 | 0 / 0 / 5 | 702.60a |
 | [`keyword-gravestorm`](#keyword-gravestorm) | not built | - | 0 / 0 / 2 | 0 / 0 / 3 | 702.69a |
+| [`cast-only-during-declare-attackers`](#cast-only-during-declare-attackers) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 307.5 |
 | [`keyword-boast`](#keyword-boast) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 702.142a |
 | [`keyword-spree`](#keyword-spree) | not built | drawback | 0 / 0 / 0 | 1 / 8 / 21 | 702.172a |
 | [`keyword-job-select`](#keyword-job-select) | not built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.182a |
@@ -93,21 +108,34 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-impending`](#keyword-impending) | built | - | 0 / 0 / 0 | 0 / 5 / 6 | 702.176a |
 | [`keyword-encore`](#keyword-encore) | built | - | 0 / 0 / 0 | 0 / 4 / 26 | 702.141a |
 | [`keyword-plot`](#keyword-plot) | built | - | 0 / 0 / 0 | 0 / 3 / 33 | 702.170a |
-| [`keyword-devour`](#keyword-devour) | built | - | 0 / 0 / 0 | 0 / 3 / 23 | 702.82a |
 | [`keyword-living-weapon`](#keyword-living-weapon) | built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.92a |
 | [`keyword-dethrone`](#keyword-dethrone) | built | - | 0 / 0 / 0 | 0 / 3 / 9 | 702.105a |
-| [`keyword-backup`](#keyword-backup) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.165a |
-| [`keyword-partner-with`](#keyword-partner-with) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.124 |
 | [`keyword-compleated`](#keyword-compleated) | built | drawback | 0 / 0 / 0 | 0 / 2 / 7 | 702.150a |
 | [`keyword-embalm`](#keyword-embalm) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.128a |
-| [`keyword-for-mirrodin`](#keyword-for-mirrodin) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.163a |
-| [`keyword-sunburst`](#keyword-sunburst) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.44a |
-| [`keyword-graft`](#keyword-graft) | built | - | 0 / 0 / 0 | 0 / 1 / 13 | 702.58a |
-| [`keyword-training`](#keyword-training) | built | - | 0 / 0 / 0 | 0 / 1 / 11 | 702.149a |
 | [`keyword-champion`](#keyword-champion) | built | drawback | 0 / 0 / 0 | 0 / 0 / 13 | 702.72a |
-| [`keyword-recover`](#keyword-recover) | built | - | 0 / 0 / 0 | 0 / 0 / 7 | 702.59a |
 
 ## Each kind
+
+### prepared
+
+- **Status:** not built. **Flags:** -. **CR:** -
+- **What the engine needs:** the prepared designation: "this enters prepared" / "this becomes prepared" marks the permanent so its prepared ability (the card's other face) can be used
+- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 41 in all.
+- **Unlock:** building it makes 29 cards fully working (0 in the top 1,000, 2 in the top 5,000).
+- **Cards it would switch on:** Studious First-Year // Rampant Growth, Blazing Firesinger // Seething Song, Sanar, Unfinished Genius // Wild Idea, Vastlands Scavenger // Bind to Life, Skycoach Conductor // All Aboard, Goblin Glasswright // Craft with Pride, Jadzi, Steward of Fate // Oracle's Gift, Elite Interceptor // Rejoinder
+
+Examples (most played first):
+
+- **Studious First-Year // Rampant Growth** (#2569): This creature enters prepared.
+  - parser's reading: Continuously: (recognised, not implemented yet: prepared).
+- **Emeritus of Woe // Demonic Tutor** (#2653): This creature enters prepared.
+  - parser's reading: Continuously: (recognised, not implemented yet: prepared).
+- **Blazing Firesinger // Seething Song** (#4702): This creature enters prepared.
+  - parser's reading: Continuously: (recognised, not implemented yet: prepared).
+- **Emeritus of Ideation // Ancestral Recall** (#4963): This creature enters prepared.
+  - parser's reading: Continuously: (recognised, not implemented yet: prepared).
+- **Emeritus of Abundance // Regrowth** (#5315): This creature enters prepared.
+  - parser's reading: Continuously: (recognised, not implemented yet: prepared).
 
 ### keyword-soulbond
 
@@ -130,13 +158,223 @@ Examples (most played first):
 - **Breathkeeper Seraph** (#8533): soulbond
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-soulbond).
 
+### self-exile-instead-of-graveyard
+
+- **Status:** not built. **Flags:** -. **CR:** 614.1a
+- **What the engine needs:** if this would be put into a graveyard from anywhere, exile it instead (a replacement on the card itself)
+- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 24 in all.
+- **Unlock:** building it makes 16 cards fully working (0 in the top 1,000, 2 in the top 5,000).
+- **Cards it would switch on:** Lunarch Veteran // Luminous Phantom, Malevolent Hermit // Benevolent Geist, Mischievous Catgeist // Catlike Curiosity, Twinblade Geist // Twinblade Invocation, Lantern Bearer // Lanterns' Lift, Chaplain of Alms // Chapel Shieldgeist, Kindly Ancestor // Ancestor's Embrace, Distracting Geist // Clever Distraction
+
+Examples (most played first):
+
+- **Lunarch Veteran // Luminous Phantom** (#3252): If this would be put into a graveyard from anywhere, exile it instead.
+  - parser's reading: Continuously: (recognised, not implemented yet: self-exile-instead-of-graveyard).
+- **Mirrorhall Mimic // Ghastly Mimicry** (#4195): If this would be put into a graveyard from anywhere, exile it instead.
+  - parser's reading: Continuously: (recognised, not implemented yet: self-exile-instead-of-graveyard).
+- **Malevolent Hermit // Benevolent Geist** (#4487): If this would be put into a graveyard from anywhere, exile it instead.
+  - parser's reading: Continuously: (recognised, not implemented yet: self-exile-instead-of-graveyard).
+- **Katilda, Dawnhart Martyr // Katilda's Rising Dawn** (#6165): If this would be put into a graveyard from anywhere, exile it instead.
+  - parser's reading: Continuously: (recognised, not implemented yet: self-exile-instead-of-graveyard).
+- **Faithbound Judge // Sinner's Judgment** (#11603): If this would be put into a graveyard from anywhere, exile it instead.
+  - parser's reading: Continuously: (recognised, not implemented yet: self-exile-instead-of-graveyard).
+
+### keyword-devour
+
+- **Status:** not built. **Flags:** -. **CR:** 702.82a
+- **What the engine needs:** keyword: as this enters, sacrifice any number of `targets` (creatures); it enters with `amount` +1/+1 counters per creature sacrificed
+- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 23 in all.
+- **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 2 in the top 5,000).
+- **Cards it would switch on:** Mycoloth, Famished Worldsire, Fell Beast of Mordor, Gluttonous Slime, Preyseizer Dragon, Feaster of Fools, Predator Dragon, Caldera Hellion
+
+Examples (most played first):
+
+- **Mycoloth** (#2118): Devour 2
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-devour).
+- **Famished Worldsire** (#3555): Devour land 3
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-devour).
+- **Feasting Hobbit** (#4037): Devour Food 3
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-devour).
+- **Ravenous Tyrannosaurus** (#5022): Devour 3
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-devour).
+- **Ribtruss Roaster** (#6744): Devour 1
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-devour).
+
+### can-be-your-commander
+
+- **Status:** not built. **Flags:** -. **CR:** 903.3
+- **What the engine needs:** deck construction only: this card may be chosen as a commander (nothing to do during play)
+- **Cards using it:** 0 in the top 1,000, 9 in the top 5,000, 32 in all.
+- **Unlock:** building it makes 8 cards fully working (0 in the top 1,000, 2 in the top 5,000).
+- **Cards it would switch on:** Daretti, Scrap Savant, Freyalise, Llanowar's Fury, Commodore Guff, Lord Windgrace, Quintorius, History Chaser, Ob Nixilis of the Black Oath, Sifa Grent, Dyfed, the Guiding Hand
+
+Examples (most played first):
+
+- **Daretti, Scrap Savant** (#2063): this can be your commander.
+  - parser's reading: Continuously: (recognised, not implemented yet: can-be-your-commander).
+- **Freyalise, Llanowar's Fury** (#2710): this can be your commander.
+  - parser's reading: Continuously: (recognised, not implemented yet: can-be-your-commander).
+- **Dihada, Binder of Wills** (#3490): this can be your commander.
+  - parser's reading: Continuously: (recognised, not implemented yet: can-be-your-commander).
+- **Teferi, Temporal Archmage** (#3878): this can be your commander.
+  - parser's reading: Continuously: (recognised, not implemented yet: can-be-your-commander).
+- **Tevesh Szat, Doom of Fools** (#3941): this can be your commander.
+  - parser's reading: Continuously: (recognised, not implemented yet: can-be-your-commander).
+
+### keyword-backup
+
+- **Status:** not built. **Flags:** -. **CR:** 702.165a
+- **What the engine needs:** keyword: when this enters, put `amount` +1/+1 counters on target creature; if it's another creature, it gains this creature's other abilities until end of turn
+- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 25 in all.
+- **Unlock:** building it makes 21 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Guardian Scalelord, Emergent Woodwurm, Conclave Sledge-Captain, Boon-Bringer Valkyrie, Scorn-Blade Berserker, Bright-Palm, Soul Awakener, Saiba Cryptomancer, Voldaren Thrillseeker
+
+Examples (most played first):
+
+- **Archpriest of Shadows** (#3343): Backup 1
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-backup).
+- **Guardian Scalelord** (#4701): Backup 1
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-backup).
+- **Emergent Woodwurm** (#7091): Backup 3
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-backup).
+- **Conclave Sledge-Captain** (#7866): Backup 1
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-backup).
+- **Boon-Bringer Valkyrie** (#9443): Backup 1
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-backup).
+
+### max-one-blocker
+
+- **Status:** not built. **Flags:** -. **CR:** 509.1b
+- **What the engine needs:** this can't be blocked by more than one creature (a limit on the number of blockers)
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 19 in all.
+- **Unlock:** building it makes 15 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Hungering Hydra, Sunder Shaman, Safewright Cavalry, Outland Colossus, Professional Wrestler, Vigorspore Wurm, Kessig Prowler // Sinuous Predator, Bristling Boar
+
+Examples (most played first):
+
+- **Hungering Hydra** (#3678): This creature can't be blocked by more than one creature.
+  - parser's reading: Continuously: (recognised, not implemented yet: max-one-blocker).
+- **The Foretold Soldier** (#10151): This creature can't be blocked by more than one creature.
+  - parser's reading: Continuously: (recognised, not implemented yet: max-one-blocker).
+- **Sunder Shaman** (#13100): This creature can't be blocked by more than one creature.
+  - parser's reading: Continuously: (recognised, not implemented yet: max-one-blocker).
+- **Battlefront Krushok** (#15907): This creature can't be blocked by more than one creature.
+  - parser's reading: Continuously: (recognised, not implemented yet: max-one-blocker).
+- **Tahngarth, First Mate** (#16094): this can't be blocked by more than one creature.
+  - parser's reading: Continuously: (recognised, not implemented yet: max-one-blocker).
+
+### keyword-sunburst
+
+- **Status:** not built. **Flags:** -. **CR:** 702.44a
+- **What the engine needs:** keyword: enters with a +1/+1 counter (charge counter if not a creature) for each colour of mana spent to cast it
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 15 in all.
+- **Unlock:** building it makes 13 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Pentad Prism, Etched Oracle, Engineered Explosives, Suntouched Myr, Clearwater Goblet, Solarion, Suncrusher, Infused Arrows
+
+Examples (most played first):
+
+- **Pentad Prism** (#4036): Sunburst
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-sunburst).
+- **Etched Oracle** (#8835): Sunburst
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-sunburst).
+- **Engineered Explosives** (#12791): Sunburst
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-sunburst).
+- **Suntouched Myr** (#15623): Sunburst
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-sunburst).
+- **Clearwater Goblet** (#17646): Sunburst
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-sunburst).
+
+### keyword-partner-with
+
+- **Status:** not built. **Flags:** -. **CR:** 702.124
+- **What the engine needs:** keyword: when this enters, target player may search their library for the card named `keywords[0]`, reveal it, put it into their hand, then shuffle (and the deck-building pairing)
+- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 25 in all.
+- **Unlock:** building it makes 11 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Alphinaud Leveilleur, Chakram Retriever, Silvar, Devourer of the Free, Ley Weaver, Lore Weaver, Blaring Recruiter, Blaring Captain, Chakram Slinger
+
+Examples (most played first):
+
+- **Alisaie Leveilleur** (#3442): Partner with Alphinaud Leveilleur
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
+- **Alphinaud Leveilleur** (#3976): Partner with Alisaie Leveilleur
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
+- **Chakram Retriever** (#6068): Partner with Chakram Slinger
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
+- **Evie Frye** (#7059): Partner with Jacob Frye
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
+- **Virtus the Veiled** (#7941): Partner with Gorm the Great
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
+
+### keyword-graft
+
+- **Status:** not built. **Flags:** -. **CR:** 702.58a
+- **What the engine needs:** keyword: enters with `amount` +1/+1 counters; whenever another creature enters, you may move a +1/+1 counter from this onto it
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 13 in all.
+- **Unlock:** building it makes 11 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Llanowar Reborn, Plaxcaster Frogling, Vigean Graftmage, Aquastrand Spider, Cytoplast Root-Kin, Sporeback Troll, Novijen Sages, Helium Squirter
+
+Examples (most played first):
+
+- **Llanowar Reborn** (#2462): Graft 1
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-graft).
+- **Plaxcaster Frogling** (#6660): Graft 3
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-graft).
+- **Vigean Graftmage** (#13265): Graft 2
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-graft).
+- **Cytoplast Manipulator** (#13949): Graft 2
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-graft).
+- **Aquastrand Spider** (#17865): Graft 2
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-graft).
+
+### keyword-training
+
+- **Status:** not built. **Flags:** -. **CR:** 702.149a
+- **What the engine needs:** keyword: whenever this attacks with another creature with greater power, put a +1/+1 counter on this
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 11 in all.
+- **Unlock:** building it makes 8 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Torens, Fist of the Angels, Hopeful Initiate, Cloaked Cadet, Parish-Blade Trainee, Apprentice Sharpshooter, Gryff Rider, Gryffwing Cavalry, Rural Recruit
+
+Examples (most played first):
+
+- **Torens, Fist of the Angels** (#4605): Training
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-training).
+- **Hopeful Initiate** (#5425): Training
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-training).
+- **Jenny Flint** (#16291): Training
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-training).
+- **Savior of Ollenbock** (#18326): Training
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-training).
+- **Vikya, Scorching Stalwart** (#18598): Training
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-training).
+
+### attack-only-if-defender-controls
+
+- **Status:** not built. **Flags:** -. **CR:** 508.1
+- **What the engine needs:** this can't attack unless the defending player controls a permanent of the named kind (an attack restriction with a condition on the defending player)
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 29 in all.
+- **Unlock:** building it makes 14 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Serpent of the Endless Sea, Sealock Monster, Hammerhead Shark, Slipstream Eel, Sea Monster, Floodchaser, Zhou Yu, Chief Commander, Armored Galleon
+
+Examples (most played first):
+
+- **Dandân** (#21936): This creature can't attack unless defending player controls an Island.
+  - parser's reading: Continuously: (recognised, not implemented yet: attack-only-if-defender-controls).
+- **Pirate Ship** (#22137): This creature can't attack unless defending player controls an Island.
+  - parser's reading: Continuously: (recognised, not implemented yet: attack-only-if-defender-controls).
+- **Serpent of the Endless Sea** (#22201): This creature can't attack unless defending player controls an Island.
+  - parser's reading: Continuously: (recognised, not implemented yet: attack-only-if-defender-controls).
+- **Sealock Monster** (#23242): This creature can't attack unless defending player controls an Island.
+  - parser's reading: Continuously: (recognised, not implemented yet: attack-only-if-defender-controls).
+- **Manta Ray** (#25304): This creature can't attack unless defending player controls an Island.
+  - parser's reading: Continuously: (recognised, not implemented yet: attack-only-if-defender-controls).
+
 ### keyword-specialize
 
 - **Status:** not built. **Flags:** -. **CR:** -
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Ambergris, Citadel Agent, Viconia, Nightsinger's Disciple, Gale, Conduit of the Arcane, Vhal, Eager Scholar, Klement, Novice Acolyte, Jaheira, Harper Emissary, Lae'zel, Githyanki Warrior, Alora, Rogue Companion
+- **Cards it would switch on:** Lae'zel, Githyanki Warrior, Alora, Rogue Companion, Wilson, Bear Comrade, Gale, Conduit of the Arcane, Rasaad, Monk of Selûne, Viconia, Nightsinger's Disciple, Skanos, Dragon Vassal, Jaheira, Harper Emissary
 
 Examples (most played first):
 
@@ -157,7 +395,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Ranger Squadron, Terrors of the Track, Dragonblood Twins, Tiefling Outcasts, Warriors of Tiamat, Moradin's Disciples, Amber-Plate Ainok, Soldiers of the Watch
+- **Cards it would switch on:** Tiefling Outcasts, Warriors of Tiamat, Amber-Plate Ainok, Dragonblood Twins, Lizardfolk Librarians, Soldiers of the Watch, Giant Fire Beetles, Ranger Squadron
 
 Examples (most played first):
 
@@ -171,6 +409,27 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-double-team).
 - **Enduring Friendship** (unranked): Double team
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-double-team).
+
+### keyword-for-mirrodin
+
+- **Status:** not built. **Flags:** -. **CR:** 702.163a
+- **What the engine needs:** keyword: when this Equipment enters, create a 2/2 red Rebel creature token and attach this to it
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 15 in all.
+- **Unlock:** building it makes 9 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Hexgold Halberd, Kemba's Banner, Dragonwing Glider, Barbed Batterfist, Mirran Bardiche, Vulshok Splitter, Goldwarden's Helm, Sylvok Battle-Chair
+
+Examples (most played first):
+
+- **Hexplate Wallbreaker** (#3743): For Mirrodin!
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-for-mirrodin).
+- **Glimmer Lens** (#5576): For Mirrodin!
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-for-mirrodin).
+- **Bladehold War-Whip** (#6032): For Mirrodin!
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-for-mirrodin).
+- **Hexgold Halberd** (#9799): For Mirrodin!
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-for-mirrodin).
+- **Kemba's Banner** (#10427): For Mirrodin!
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-for-mirrodin).
 
 ### keyword-beam-me-up
 
@@ -192,6 +451,48 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-beam-me-up).
 - **Energize** (#31350): Beam me up {3}{U}
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-beam-me-up).
+
+### keyword-recover
+
+- **Status:** not built. **Flags:** -. **CR:** 702.59a
+- **What the engine needs:** keyword: when a creature card is put into your graveyard from the battlefield, you may pay `pay_cost` to return this from your graveyard to your hand; otherwise exile this
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 7 in all.
+- **Unlock:** building it makes 7 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Garza's Assassin, Grim Harvest, Icefall, Controvert, Resize, Sun's Bounty, Krovikan Rot
+
+Examples (most played first):
+
+- **Garza's Assassin** (#19368): Recover - Pay half your life, rounded up
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-recover).
+- **Grim Harvest** (#20592): Recover {2}{B}
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-recover).
+- **Icefall** (#22812): Recover {R}{R}
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-recover).
+- **Controvert** (#26226): Recover {2}{U}{U}
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-recover).
+- **Resize** (#27931): Recover {1}{G}
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-recover).
+
+### must-be-blocked-if-able
+
+- **Status:** not built. **Flags:** -. **CR:** 509.1c
+- **What the engine needs:** this must be blocked if able (a blocking requirement: at least one creature blocks it)
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 14 in all.
+- **Unlock:** building it makes 6 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Vinebred Brawler, Fear of Being Hunted, Riveteers Decoy, Gaea's Protector, Inescapable Brute, Goblin Fire Fiend
+
+Examples (most played first):
+
+- **The Foretold Soldier** (#10151): This creature must be blocked if able.
+  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
+- **Maarika, Brutal Gladiator** (#10863): this must be blocked if able.
+  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
+- **Raphael, Ninja Destroyer** (#14178): this must be blocked if able.
+  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
+- **Jurin, Leading the Charge** (#16244): this must be blocked if able.
+  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
+- **Vinebred Brawler** (#16660): This creature must be blocked if able.
+  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
 
 ### keyword-ripple
 
@@ -230,6 +531,21 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-gravestorm).
 - **Bitter Ordeal** (#13448): Gravestorm
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-gravestorm).
+
+### cast-only-during-declare-attackers
+
+- **Status:** not built. **Flags:** -. **CR:** 307.5
+- **What the engine needs:** a timing restriction: this spell can be cast only during the declare attackers step
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 2 in all.
+- **Unlock:** building it makes 2 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Tears of Rage, Teleport
+
+Examples (most played first):
+
+- **Tears of Rage** (#19495): Cast this spell only during the declare attackers step.
+  - parser's reading: Continuously: (recognised, not implemented yet: cast-only-during-declare-attackers).
+- **Teleport** (#29115): Cast this spell only during the declare attackers step.
+  - parser's reading: Continuously: (recognised, not implemented yet: cast-only-during-declare-attackers).
 
 ### keyword-boast
 
@@ -867,26 +1183,6 @@ Examples (most played first):
 - **Lock and Load** (#6573): Plot {3}{U}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-plot).
 
-### keyword-devour
-
-- **Status:** built. **Flags:** -. **CR:** 702.82a
-- **What the engine needs:** keyword: as this enters, sacrifice any number of `targets` (creatures); it enters with `amount` +1/+1 counters per creature sacrificed
-- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 23 in all.
-- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-
-Examples (most played first):
-
-- **Mycoloth** (#2118): Devour 2
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-devour).
-- **Famished Worldsire** (#3555): Devour land 3
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-devour).
-- **Feasting Hobbit** (#4037): Devour Food 3
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-devour).
-- **Ravenous Tyrannosaurus** (#5022): Devour 3
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-devour).
-- **Ribtruss Roaster** (#6744): Devour 1
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-devour).
-
 ### keyword-living-weapon
 
 - **Status:** built. **Flags:** -. **CR:** 702.92a
@@ -926,46 +1222,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-dethrone).
 - **Marchesa's Infiltrator** (#22681): Dethrone
   - parser's reading: Continuously: (recognised, done by the engine: keyword-dethrone).
-
-### keyword-backup
-
-- **Status:** built. **Flags:** -. **CR:** 702.165a
-- **What the engine needs:** keyword: when this enters, put `amount` +1/+1 counters on target creature; if it's another creature, it gains this creature's other abilities until end of turn
-- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 25 in all.
-- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-
-Examples (most played first):
-
-- **Archpriest of Shadows** (#3343): Backup 1
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-backup).
-- **Guardian Scalelord** (#4701): Backup 1
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-backup).
-- **Emergent Woodwurm** (#7091): Backup 3
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-backup).
-- **Conclave Sledge-Captain** (#7866): Backup 1
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-backup).
-- **Boon-Bringer Valkyrie** (#9443): Backup 1
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-backup).
-
-### keyword-partner-with
-
-- **Status:** built. **Flags:** -. **CR:** 702.124
-- **What the engine needs:** keyword: when this enters, target player may search their library for the card named `keywords[0]`, reveal it, put it into their hand, then shuffle (and the deck-building pairing)
-- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 25 in all.
-- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-
-Examples (most played first):
-
-- **Alisaie Leveilleur** (#3442): Partner with Alphinaud Leveilleur
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-partner-with).
-- **Alphinaud Leveilleur** (#3976): Partner with Alisaie Leveilleur
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-partner-with).
-- **Chakram Retriever** (#6068): Partner with Chakram Slinger
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-partner-with).
-- **Evie Frye** (#7059): Partner with Jacob Frye
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-partner-with).
-- **Virtus the Veiled** (#7941): Partner with Gorm the Great
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-partner-with).
 
 ### keyword-compleated
 
@@ -1007,86 +1263,6 @@ Examples (most played first):
 - **Anointer Priest** (#11439): Embalm {3}{W}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-embalm).
 
-### keyword-for-mirrodin
-
-- **Status:** built. **Flags:** -. **CR:** 702.163a
-- **What the engine needs:** keyword: when this Equipment enters, create a 2/2 red Rebel creature token and attach this to it
-- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 15 in all.
-- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-
-Examples (most played first):
-
-- **Hexplate Wallbreaker** (#3743): For Mirrodin!
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-for-mirrodin).
-- **Glimmer Lens** (#5576): For Mirrodin!
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-for-mirrodin).
-- **Bladehold War-Whip** (#6032): For Mirrodin!
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-for-mirrodin).
-- **Hexgold Halberd** (#9799): For Mirrodin!
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-for-mirrodin).
-- **Kemba's Banner** (#10427): For Mirrodin!
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-for-mirrodin).
-
-### keyword-sunburst
-
-- **Status:** built. **Flags:** -. **CR:** 702.44a
-- **What the engine needs:** keyword: enters with a +1/+1 counter (charge counter if not a creature) for each colour of mana spent to cast it
-- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 15 in all.
-- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-
-Examples (most played first):
-
-- **Pentad Prism** (#4036): Sunburst
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-sunburst).
-- **Etched Oracle** (#8835): Sunburst
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-sunburst).
-- **Engineered Explosives** (#12791): Sunburst
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-sunburst).
-- **Suntouched Myr** (#15623): Sunburst
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-sunburst).
-- **Clearwater Goblet** (#17646): Sunburst
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-sunburst).
-
-### keyword-graft
-
-- **Status:** built. **Flags:** -. **CR:** 702.58a
-- **What the engine needs:** keyword: enters with `amount` +1/+1 counters; whenever another creature enters, you may move a +1/+1 counter from this onto it
-- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 13 in all.
-- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-
-Examples (most played first):
-
-- **Llanowar Reborn** (#2462): Graft 1
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-graft).
-- **Plaxcaster Frogling** (#6660): Graft 3
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-graft).
-- **Vigean Graftmage** (#13265): Graft 2
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-graft).
-- **Cytoplast Manipulator** (#13949): Graft 2
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-graft).
-- **Aquastrand Spider** (#17865): Graft 2
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-graft).
-
-### keyword-training
-
-- **Status:** built. **Flags:** -. **CR:** 702.149a
-- **What the engine needs:** keyword: whenever this attacks with another creature with greater power, put a +1/+1 counter on this
-- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 11 in all.
-- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-
-Examples (most played first):
-
-- **Torens, Fist of the Angels** (#4605): Training
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-training).
-- **Hopeful Initiate** (#5425): Training
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-training).
-- **Jenny Flint** (#16291): Training
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-training).
-- **Savior of Ollenbock** (#18326): Training
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-training).
-- **Vikya, Scorching Stalwart** (#18598): Training
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-training).
-
 ### keyword-champion
 
 - **Status:** built. **Flags:** drawback. **CR:** 702.72a
@@ -1107,26 +1283,6 @@ Examples (most played first):
 - **Lightning Crafter** (#14083): Champion a Goblin or Shaman
   - parser's reading: Continuously: (recognised, done by the engine: keyword-champion).
 
-### keyword-recover
-
-- **Status:** built. **Flags:** -. **CR:** 702.59a
-- **What the engine needs:** keyword: when a creature card is put into your graveyard from the battlefield, you may pay `pay_cost` to return this from your graveyard to your hand; otherwise exile this
-- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 7 in all.
-- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-
-Examples (most played first):
-
-- **Garza's Assassin** (#19368): Recover - Pay half your life, rounded up
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-recover).
-- **Grim Harvest** (#20592): Recover {2}{B}
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-recover).
-- **Icefall** (#22812): Recover {R}{R}
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-recover).
-- **Controvert** (#26226): Recover {2}{U}{U}
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-recover).
-- **Resize** (#27931): Recover {1}{G}
-  - parser's reading: Continuously: (recognised, done by the engine: keyword-recover).
-
 ## Outline-only placeholders (`unread-...`): parser work, not engine work
 
 The parser read these abilities' outlines (kind, timing, cost) but not their words. Each name is the wording cluster. They need a wording rule (or a named kind above) before the engine can do anything with them. `approximate-trigger` and `approximate-target` mark a trigger or target the parser read only roughly; the ability stays off until the reading is exact. The biggest clusters, by cards in the top 5,000:
@@ -1134,14 +1290,13 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | cluster | cards (top 1,000 / 5,000 / all) | example |
 |---|---|---|
 | `approximate-trigger` | 2 / 85 / 798 | Amulet of Vigor: Whenever a permanent you control enters tapped, untap it. |
-| `unread-inert-if-would-instead` | 5 / 32 / 212 | Alhammarret's Archive: If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead. |
+| `unread-inert-if-would-instead` | 5 / 32 / 213 | Alhammarret's Archive: If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead. |
 | `unread-plain-as-long-as` | 2 / 23 / 223 | Anger: As long as this card is in your graveyard and you control a Mountain, creatures you control have haste. |
 | `unread-plain-creatures-you-control` | 3 / 20 / 68 | Birgi, God of Storytelling // Harnfel, Horn of Bounty: Creatures you control can boast twice during each of your turns rather than once. |
 | `unread-activated-until-end-of` | 0 / 19 / 117 | Arcane Lighthouse: {1}, {T}: Until end of turn, creatures your opponents control lose hexproof and shroud and can't have hexproof |
 | `unread-triggered-from-the-top` | 1 / 16 / 54 | Etali, Primal Conqueror // Etali, Primal Sickness: When this enters, each player exiles cards from the top of their library until they exile a nonland card. You  |
 | `unread-trigger-one-or-more` | 1 / 14 / 51 | Kutzil, Malamet Exemplar: Whenever one or more creatures you control each with power greater than its base power deals combat damage to  |
 | `unread-plain-until-end-of` | 1 / 12 / 78 | High Tide: Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}. |
-| `unread-static-it` | 0 / 12 / 74 | Gisa, Glorious Resurrector: If a creature an opponent controls would die, exile it instead. |
 | `unread-plain-if-you-would` | 1 / 10 / 20 | Innkeeper's Talent: If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of  |
 | `unread-trigger-the-beginning-of` | 0 / 10 / 46 | Neheb, the Eternal: At the beginning of each of your postcombat main phases, add {R} for each 1 life your opponents have lost this |
 | `unread-plain-activated-abilities-of` | 0 / 10 / 33 | Training Grounds: Activated abilities of creatures you control cost {2} less to activate. This effect can't reduce the mana in t |
@@ -1149,14 +1304,13 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-triggered-create-a-number` | 1 / 9 / 31 | Krenko, Tin Street Kingpin: Whenever this attacks, put a +1/+1 counter on it, then create a number of 1/1 red Goblin creature tokens equal |
 | `unread-trigger-you-put-one` | 1 / 9 / 22 | Terrasymbiosis: Whenever you put one or more +1/+1 counters on a creature you control, you may draw that many cards. Do this o |
 | `unread-plain` | 0 / 9 / 116 | Copycrook: You may have this creature enter as a copy of any creature on the battlefield, except it has "Whenever this cr |
+| `unread-static-it` | 0 / 9 / 51 | Liesa, Forgotten Archangel: If a creature an opponent controls would die, exile it instead. |
 | `unread-triggered-for-as-long` | 0 / 9 / 45 | Valakut Exploration: Whenever a land you control enters, exile the top card of your library. You may play that card for as long as  |
 | `unread-triggered-create-a-tapped` | 0 / 9 / 39 | Diregraf Colossus: Whenever you cast a Zombie spell, create a tapped 2/2 black Zombie creature token. |
-| `unread-plain-this-can-be` | 0 / 9 / 33 | Daretti, Scrap Savant: this can be your commander. |
 | `unread-plain-until-the-end` | 0 / 9 / 21 | Light Up the Stage: Exile the top two cards of your library. Until the end of your next turn, you may play those cards. |
 | `unread-triggered-you-may-put` | 0 / 8 / 53 | Sepulchral Primordial: When this creature enters, for each opponent, you may put up to one target creature card from that player's gr |
 | `unread-plain-once-during-each` | 0 / 8 / 27 | Exploration Broodship: Once during each of your turns, you may cast a permanent spell from your graveyard by sacrificing a land in ad |
 | `unread-activated-this-land-becomes` | 0 / 8 / 24 | Mutavault: {1}: This land becomes a 2/2 creature with all creature types until end of turn. It's still a land. |
-| `unread-plain-take-an-extra` | 0 / 8 / 20 | Final Fortune: Take an extra turn after this one. At the beginning of that turn's end step, you lose the game. |
 | `unread-triggered-if-youre-the` | 0 / 8 / 15 | Kazuul, Tyrant of the Cliffs: Whenever a creature an opponent controls attacks, if you're the defending player, create a 3/3 red Ogre creatu |
 | `unread-triggered-pile-reference` | 1 / 7 / 27 | Etali, Primal Storm: Whenever this attacks, exile the top card of each player's library, then you may cast any number of spells fro |
 | `unread-plain-search-your-library` | 1 / 7 / 27 | Finale of Devastation: Search your library and/or graveyard for a creature card with mana value X or less and put it onto the battlef |
@@ -1184,14 +1338,16 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-plain-spells-you-cast` | 0 / 6 / 13 | Semblance Anvil: Spells you cast that share a card type with the exiled card cost {2} less to cast. |
 | `unread-triggered-if-its-the` | 0 / 6 / 9 | Genji Glove: Whenever equipped creature attacks, if it's the first combat phase of the turn, untap it. After this phase, th |
 | `unread-triggered-it-deals-that` | 0 / 6 / 9 | Kediss, Emberclaw Familiar: Whenever a commander you control deals combat damage to an opponent, it deals that much damage to each other o |
-| `unread-plain-if-an-opponent` | 2 / 5 / 24 | Veil of Summer: Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered thi |
+| `unread-plain-if-an-opponent` | 2 / 5 / 25 | Veil of Summer: Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered thi |
 | `unread-plain-each-other-creature` | 1 / 5 / 18 | Metallic Mimic: Each other creature you control of the chosen type enters with an additional +1/+1 counter on it. |
 | `unread-plain-if-one-or` | 1 / 5 / 12 | Peregrin Took: If one or more tokens would be created under your control, those tokens plus an additional Food token are crea |
-| `unread-plain-this-creature-enters` | 0 / 5 / 52 | Emeritus of Woe // Demonic Tutor: This creature enters prepared. |
 | `unread-plain-each-creature-you` | 0 / 5 / 30 | Brave the Sands: Each creature you control can block an additional creature each combat. |
 | `unread-trigger-you-unlock-this` | 0 / 5 / 26 | Walk-In Closet // Forgotten Cellar: When you unlock this door, you may cast spells from your graveyard this turn, and if a card would be put into  |
 | `unread-plain-from-the-top` | 0 / 5 / 26 | Open the Way: Reveal cards from the top of your library until you reveal X land cards. Put those land cards onto the battlef |
 | `unread-plain-starting-with-you` | 0 / 5 / 25 | Expropriate: Starting with you, each player votes for time or money. For each time vote, take an extra turn after this one. |
 | `unread-plain-rather-than-pay` | 0 / 5 / 21 | Forge Anew: You may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your tur |
+| `unread-triggered-attacking` | 0 / 5 / 19 | Hero of Bladehold: Whenever this creature attacks, create two 1/1 white Soldier creature tokens that are tapped and attacking. |
+| `unread-plain-all-damage-that` | 0 / 5 / 17 | Pariah: All damage that would be dealt to you is dealt to enchanted creature instead. |
+| `unread-triggered-put-a-number` | 0 / 5 / 17 | Canopy Gargantuan: At the beginning of your upkeep, put a number of +1/+1 counters on each other creature you control equal to th |
 
-5027 outline-only clusters in all.
+5023 outline-only clusters in all.

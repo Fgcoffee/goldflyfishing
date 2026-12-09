@@ -61,7 +61,7 @@
    "face": 0,
    "face_name": "Temporal Mastery",
    "card_hash": "7f3d30e96a6913f10bde14577fd5caaf",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -69,9 +69,20 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-plain-take-an-extra",
-       "text": "Take an extra turn after this one . Exile this ."
+       "kind": 170,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "take an extra turn"
+      },
+      {
+       "$": "Effect",
+       "kind": 30,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "exile"
       }
      ],
      "text": "Take an extra turn after this one. Exile this."
@@ -117,30 +128,10 @@
      "keyword": "Miracle"
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Take an extra turn after this one. Exile this.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "Take",
-      "an",
-      "extra",
-      "turn",
-      "after",
-      "this",
-      "one",
-      ".",
-      "Exile",
-      "this",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
  "bracket": [
-  "unread"
+  "extra_turn"
  ]
 }

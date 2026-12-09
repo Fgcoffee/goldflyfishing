@@ -66,6 +66,57 @@ DUMMIES: tuple[Dummy, ...] = (
         ),
     ),
     Dummy(
+        "prepared",
+        "the prepared designation: \"this enters prepared\" / \"this becomes prepared\" marks the"
+        " permanent so its prepared ability (the card's other face) can be used",
+        "",
+        whole=(
+            r"this (?:creature )?enters prepared\.",
+            r"this (?:creature )?becomes prepared\.",
+        ),
+    ),
+    Dummy(
+        "can-be-your-commander",
+        "deck construction only: this card may be chosen as a commander (nothing to do during play)",
+        "903.3",
+        whole=(r"this (?:card )?can be your commander\.",),
+    ),
+    Dummy(
+        "attack-only-if-defender-controls",
+        "this can't attack unless the defending player controls a permanent of the named kind"
+        " (an attack restriction with a condition on the defending player)",
+        "508.1",
+        whole=(
+            r"this (?:creature )?can't attack unless defending player controls an? [a-z]+\.",
+        ),
+    ),
+    Dummy(
+        "self-exile-instead-of-graveyard",
+        "if this would be put into a graveyard from anywhere, exile it instead (a replacement on the"
+        " card itself)",
+        "614.1a",
+        whole=(r"if this (?:card |creature |permanent )?would be put into a graveyard from anywhere,"
+               r" exile it instead\.",),
+    ),
+    Dummy(
+        "max-one-blocker",
+        "this can't be blocked by more than one creature (a limit on the number of blockers)",
+        "509.1b",
+        whole=(r"this (?:creature )?can't be blocked by more than one creature\.",),
+    ),
+    Dummy(
+        "must-be-blocked-if-able",
+        "this must be blocked if able (a blocking requirement: at least one creature blocks it)",
+        "509.1c",
+        whole=(r"this (?:creature )?must be blocked if able\.",),
+    ),
+    Dummy(
+        "cast-only-during-declare-attackers",
+        "a timing restriction: this spell can be cast only during the declare attackers step",
+        "307.5",
+        whole=(r"cast this (?:spell )?only during the declare attackers step\.",),
+    ),
+    Dummy(
         "may-choose-not-to-untap",
         "its controller may choose not to untap this during their untap step (the untap step asks"
         " instead of untapping it; the card's \"for as long as this remains tapped\" abilities rely"

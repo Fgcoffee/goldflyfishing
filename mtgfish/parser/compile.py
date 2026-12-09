@@ -218,6 +218,18 @@ def _bind_it(ability: Ability, result: ParsedFace) -> Ability:
         # "deals 1 damage to them" (the player the trigger is about), "a
         # token copy of it" inside a for-each: the engine binds those.
         return ability
+    from . import dummies as _dummies
+
+    named = _dummies.whole(ability.text) if ability.kind is AbilityKind.STATIC else None
+    if named is not None:
+        # A registered whole-ability kind ("if this would be put into a
+        # graveyard from anywhere, exile it instead"): the shape the rules
+        # session builds, as if the grammar hadn't read the words at all.
+        return Ability(
+            AbilityKind.STATIC,
+            effects=(Effect(EffectKind.DUMMY, rule=named.name, text=ability.text),),
+            text=ability.text,
+        )
     result.failures.append(
         ParseFailure(ability.text, '"it" names nothing here', rule="static-it")
     )

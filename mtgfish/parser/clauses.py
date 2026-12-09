@@ -1474,6 +1474,23 @@ def _lose_life(stream: Stream) -> Effect | None:
     )
 
 
+@clause("extra-turn")
+def _extra_turn(stream: Stream) -> Effect | None:
+    """"Take an extra turn after this one." (CR 500.7). One turn: both
+    engines add one per execution ("two extra turns" is not read)."""
+    players, targeted = parse_player_filter(stream)
+    if not stream.accept("take", "takes"):
+        return None
+    if not stream.accept_phrase("an extra turn after this one"):
+        return None
+    return Effect(
+        EffectKind.EXTRA_TURN,
+        players=players or YOU,
+        is_targeted=targeted,
+        text="take an extra turn",
+    )
+
+
 @clause("become-monarch")
 def _become_monarch(stream: Stream) -> Effect | None:
     """"You become the monarch." (CR 724). The monarch's draw at end step and

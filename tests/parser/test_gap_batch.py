@@ -904,3 +904,36 @@ def test_target_player_searches_is_targeted(card_db):
     stream = Stream.of("target player searches their library for a basic land card, puts it onto the battlefield tapped, then shuffles")
     found = parse_effects(stream)
     assert stream.done and found[0].is_targeted
+
+
+def test_take_an_extra_turn_after_this_one():
+    stream = Stream.of("take an extra turn after this one")
+    found = parse_effects(stream)
+    assert stream.done and found[0].kind is EffectKind.EXTRA_TURN
+
+
+@pytest.mark.parametrize(
+    "name, rule",
+    [
+        ("Dandân", "attack-only-if-defender-controls"),
+        ("Hungering Hydra", "max-one-blocker"),
+        ("Tears of Rage", "cast-only-during-declare-attackers"),
+        ("Daretti, Scrap Savant", "can-be-your-commander"),
+    ],
+)
+def test_whole_ability_kinds_are_registered(card_db, name, rule):
+    from mtgfish.parser.compile import parse_card
+
+    rules = {n.rule for f in parse_card(card_db.lookup(name)).faces for a in f.abilities for e in a.effects for n in e.walk()}
+    assert rule in rules
+
+
+def test_a_refused_static_takes_a_registered_whole_kind(card_db):
+    """Luminous Phantom: the grammar read the replacement, the "it" check
+    refused it, and the registered kind is used instead."""
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_face
+
+    face = parse_face(card_db.lookup("Lunarch Veteran // Luminous Phantom"), 1)
+    ability = next(a for a in face.abilities if "from anywhere" in a.text)
+    assert not _unread(ability) and ability.effects[0].rule == "self-exile-instead-of-graveyard"
