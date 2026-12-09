@@ -1050,7 +1050,7 @@
 07d40173-53e7-4328-a3b0-6214d93855b6	partial	614864c71390f393	Master of Waves
 07d7f9d2-5414-4aaf-b6f2-1fedf16c3af7	read	ada3877083ab3aa3	Recuperate
 07d830a7-f0a2-4d46-9a53-101dca681603	read	fd2ab4bf4b4233e2	Nightdrinker Moroii
-07db0374-3297-49c3-886d-a6bb42f7bb18	partial	49487f19b3551d41	Avatar of Growth
+07db0374-3297-49c3-886d-a6bb42f7bb18	partial	555d704ed33be3b2	Avatar of Growth
 07e15387-f346-4fa0-b556-d1c52d4acc07	partial	cb834a86b70630fc	Sab-Sunen, Luxa Embodied
 07e5f59e-3a98-4e01-a368-0be60e0463ba	partial	77e350a93148576f	Acquisitions Expert
 07eb70cf-e6af-4924-a00d-bdf2c6ba78e1	partial	c32cd2adde1158d1	Angel of Fury
@@ -4410,7 +4410,7 @@
 21edfe1a-2c53-44b3-b0d1-3dba8fb3346d	read	5ca7645ebc5b8485	Daru Lancer
 21eea63f-72b2-4155-bfad-f9937a8f8614	read	47adee33b4ffb2fa	Falcon Abomination
 21efa6f2-3e7c-4576-b5a3-0b75b2843442	partial	e500b5cf929f86a5	Wrath of the Skies
-21f1c6d7-8289-44b2-b88f-c09e202be200	partial	2da66003dcbdf876	Fertilid
+21f1c6d7-8289-44b2-b88f-c09e202be200	read	01aaa1a8439cc6f4	Fertilid
 21f45043-5419-4019-8b6c-e5294bd5f549	read	5560a689a9a2a59b	Acidic Slime
 21f507fd-6a26-455c-879a-f838e0aa2a43	partial	b4777ab508d9fdf4	Grixis Sojourners
 21fa2442-6eac-4dce-a9cc-76f0053fdb8f	partial	d6f8638a3a842e70	Peer into the Abyss
@@ -13561,7 +13561,7 @@
 68b038ef-71c4-4ca5-9821-57bf85831bb7	partial	b367e7311cd7f7e7	Barrin's Spite
 68b06917-7f83-47d4-a466-4e6698cae56d	partial	9af336f028451221	Cloak of Invisibility
 68b26aeb-4952-4ca1-9b4a-82bdca16461b	read	31239820fd7f2ec9	Kumena's Speaker
-68b41a04-8cb0-4edf-b488-a219494453ae	partial	b51d252dbf08ac57	Varragoth, Bloodsky Sire
+68b41a04-8cb0-4edf-b488-a219494453ae	read	fcd7ea879331c55f	Varragoth, Bloodsky Sire
 68b51d58-7566-4a26-8c31-8da32799bea7	partial	dfbe2820e1d76e92	Thief of Sanity
 68b8bfac-63f7-4dbd-bb2e-4ad394c77335	partial	9f3063bb0dce0819	Nivix Cyclops
 68bb76af-f933-430a-a66a-fe4a7d6be4e0	partial	25e176eee91bda6b	Surgical Suite // Hospital Room
@@ -29525,7 +29525,7 @@ e2ce99b9-7098-4de1-95bf-609bd448848d	partial	ca2b25f6ea6bb87c	Skarrgan Pit-Skulk
 e2cfbaf5-903c-49fa-b7bf-2c55087f1ffa	read	1a04cfc22a44b53c	Olivia's Bloodsworn
 e2d21635-182f-4ebf-a6f5-d4c1fd7f9705	partial	349e1180b3bf59a8	Flamehold Grappler
 e2d54c59-7722-4520-adca-cd02a0871ab2	partial	3ef331583fa567ad	Elephant Resurgence
-e2da8c3e-6ffc-41dd-a68a-62e64f7e9c60	partial	d25cd851db4ea1b7	Fertilid's Favor
+e2da8c3e-6ffc-41dd-a68a-62e64f7e9c60	read	5c38033cb34002cb	Fertilid's Favor
 e2dd05d5-312e-47f1-873e-c0741ee6ef4a	read	b1e7a5e966ff56d7	The Autonomous Furnace
 e2e44d46-9df4-46f8-acf7-5581b2257620	read	ca6a6b4e3339c6a3	Lookout's Dispersal
 e2ea1901-68ac-4afc-adc2-ac6bc7465311	partial	274855b40ded3994	Medomai's Prophecy
@@ -32349,7 +32349,7 @@ f8219a99-1620-40aa-a257-fc3dfb239d51	read	d73eab0617a1601f	Chapel Geist
 f82265fd-e772-4347-a27f-37b00ccd416b	read	5adb123c5131b4cc	Zealous Lorecaster
 f823b122-94ac-42ba-b511-9e54d64db112	read	c732a286d26a02b2	Mindwhisker
 f8252564-3e61-4ed5-bef1-6ec22882854b	partial	96122152c3cab276	Desperate Stand
-f825c98f-a327-440b-8c0d-ebe02e23bfb7	read	a0ffb6e04318fbfa	Field of Ruin
+f825c98f-a327-440b-8c0d-ebe02e23bfb7	read	e71545df86a0f363	Field of Ruin
 f8263274-8cb4-4eab-b541-c7655b555830	read	a8588d3314dd9fd5	Nightshade Dryad
 f826ac35-7dde-414c-94ec-0bdfe04327b4	read	e110fce3b03732b2	Thunderous Snapper
 f8273146-f2e5-40ec-ba96-c0a4192caec8	read	108ff541cd6779c5	Alaborn Cavalier

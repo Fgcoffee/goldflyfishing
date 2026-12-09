@@ -6,16 +6,16 @@
 
 ```
 Cards:      33399  (367 with no text, 0 unrepresentable, 0 crashed)
-Fully read: 18694 of 33032  (56.59%)
-Abilities:  46573 of 63627  (73.20%)
+Fully read: 18697 of 33032  (56.60%)
+Abilities:  46576 of 63627  (73.20%)
 Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 855/1000 fully read
-Top  5000 by play rate: 3031/5000 fully read
-Parsed:     cards 32534 of 33032 (98.49%); abilities 63088 of 63627 (99.15%)
-Working:    cards 18540 of 33032 (56.13%); abilities 46231 of 63627 (72.66%)
+Top  5000 by play rate: 3033/5000 fully read
+Parsed:     cards 32536 of 33032 (98.50%); abilities 63090 of 63627 (99.16%)
+Working:    cards 18543 of 33032 (56.14%); abilities 46234 of 63627 (72.66%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 855
-Top  5000: parsed 4917, working 3022
+Top  5000: parsed 4918, working 3024
 ```
 
 ## How placeholders work
@@ -262,7 +262,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Ambergris, Citadel Agent, Skanos, Dragon Vassal, Gale, Conduit of the Arcane, Vhal, Eager Scholar, Klement, Novice Acolyte, Wilson, Bear Comrade, Alora, Rogue Companion, Sarevok the Usurper
+- **Cards it would switch on:** Rasaad, Monk of Selûne, Gale, Conduit of the Arcane, Wilson, Bear Comrade, Sarevok the Usurper, Viconia, Nightsinger's Disciple, Vhal, Eager Scholar, Ambergris, Citadel Agent, Klement, Novice Acolyte
 
 Examples (most played first):
 
@@ -283,7 +283,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Lizardfolk Librarians, Terrors of the Track, Amber-Plate Ainok, Giant Fire Beetles, Soldiers of the Watch, Moradin's Disciples, Dragonblood Twins, Ranger Squadron
+- **Cards it would switch on:** Soldiers of the Watch, Dragonblood Twins, Tiefling Outcasts, Terrors of the Track, Warriors of Tiamat, Ranger Squadron, Amber-Plate Ainok, Lizardfolk Librarians
 
 Examples (most played first):
 
@@ -1202,4 +1202,4 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-plain-starting-with-you` | 0 / 5 / 25 | Expropriate: Starting with you, each player votes for time or money. For each time vote, take an extra turn after this one. |
 | `unread-plain-rather-than-pay` | 0 / 5 / 21 | Forge Anew: You may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your tur |
 
-5028 outline-only clusters in all.
+5027 outline-only clusters in all.
