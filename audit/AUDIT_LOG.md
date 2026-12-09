@@ -822,6 +822,7 @@ Parser: 119bad1 (pile check keeps outlines; "as long as you control your command
 |---|---|---|---|
 | F76 | NOTE | parser | **46de9e2 raises "parsed" (+73), not "read".** The 72 "'it' names nothing" abilities keep an outline whose whole body is one `unread-static-it` placeholder. It is safe (never runs), but it is not progress on the mesh's goal, which counts only abilities with real instructions read. Liesa's "exile it instead" still needs the replacement's "it" bound to the dying creature. |
 | F77 | NOTE | ui | **`explain_ability` drops or garbles some readings that are right in the IR.** Questing Beast shows "can't be blocked by." with no filter, although the engine test shows the power filter works. Grasp of Fate shows "the number of None times", although the count is the number of opponents: a COUNT over each opponent with no object filter. |
+| F78 | MAJOR | rules | **"<player> exiles the top N cards of their library" may exile the source.** Reported by the parser agent (5cbf390, engine/status/parser.md). The shape is EXILE with `players`, `amount`, `from_zone: LIBRARY` and no `targets`. `objectsOf` (resolve.ts, about line 385) falls back to the resolving source when `targets` is null; that much is verified here. The agent reports that no executor branch handles the shape first. Eight cards read and counted working use it: Ulamog, the Ceaseless Hunger; Oona, Queen of the Fae; Thought Harvester; Fathom Feeder; Knacksaw Clique; Ornate Kanzashi; Malboro; Dimensional Infiltrator. Needs an engine test (Ulamog attacks: twenty cards from the defending player's library, not Ulamog). |
 
 Checked and right:
 - Banishing Light and Oblivion Ring read and working (exile until this leaves; the return on leaving);
@@ -829,3 +830,5 @@ Checked and right:
 - the census diffs in the commit messages; no fully read card changed.
 
 The 04:30 check-in failed to fire ("access denied"), so this review was done at 13:40 instead. Its one-shot trigger had rescheduled itself for 10 Dec 04:30, and is now disabled.
+
+Then 5cbf390 (13:48): "target player searches ..., then shuffles and puts that card on top" (Varragoth), the third-person search steps (Fertilid, Fertilid's Favor), and "target player searches" keeping its target. Field of Ruin's basics now go onto the battlefield, a correction to a read card, as the audit's zone-path note asked. Checked: the readings of Field of Ruin, Varragoth and Fertilid; tests/parser/test_gap_batch.py (124 passed); the census diff (fully read +3, working +3). Left refused, with reasons: searching an opponent's library (Praetor's Grasp, Bribery; the search effect has no separate library owner) and F78's shape.
