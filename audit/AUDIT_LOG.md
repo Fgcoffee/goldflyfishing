@@ -813,3 +813,19 @@ Checked and right:
 - plot's "without paying its mana cost", which skips only the mana cost (legality.ts, CR 118.5);
 - myriad's defender choice;
 - compleated: two fewer loyalty per Phyrexian symbol paid with life.
+
+## Auditor's review of the 9 Dec parser batches
+
+Parser: 119bad1 (pile check keeps outlines; "as long as you control your commander"; "this Equipment is attached to"), 64c3cd3 (until this <type> leaves; "can't be blocked by <filter>"; may-choose-not-to-untap), 46de9e2 (the static-it refusal keeps an `unread-static-it` outline). Python suite at 7c73138: 3,877 passed, 1 skipped, 5 xfailed.
+
+| # | Sev | Owner | Finding |
+|---|---|---|---|
+| F76 | NOTE | parser | **46de9e2 raises "parsed" (+73), not "read".** The 72 "'it' names nothing" abilities keep an outline whose whole body is one `unread-static-it` placeholder. It is safe (never runs), but it is not progress on the mesh's goal, which counts only abilities with real instructions read. Liesa's "exile it instead" still needs the replacement's "it" bound to the dying creature. |
+| F77 | NOTE | ui | **`explain_ability` drops or garbles some readings that are right in the IR.** Questing Beast shows "can't be blocked by." with no filter, although the engine test shows the power filter works. Grasp of Fate shows "the number of None times", although the count is the number of opponents: a COUNT over each opponent with no object filter. |
+
+Checked and right:
+- Banishing Light and Oblivion Ring read and working (exile until this leaves; the return on leaving);
+- Sneaky Homunculus's filter on both blocking and being blocked;
+- the census diffs in the commit messages; no fully read card changed.
+
+The 04:30 check-in failed to fire ("access denied"), so this review was done at 13:40 instead. Its one-shot trigger had rescheduled itself for 10 Dec 04:30, and is now disabled.
