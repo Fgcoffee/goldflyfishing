@@ -841,3 +841,12 @@ Then 5cbf390 (13:48): "target player searches ..., then shuffles and puts that c
 - **F78 is fixed in the TypeScript engine.** Before the null-target fallback, the EXILE executor now takes the top N of each named player's library (`library[0]` is the top, as the draw code has it). Ulamog's test passes: 20 cards from the defending player, and Ulamog stays. **The Python engine has the same fallback (23da63c). It is frozen, so the agent left it; that is your decision.**
 - **Engine suite: 1,076 passed** (1,064 this morning).
 - **Checked working on real cards:** Etched Oracle, Plaxcaster Frogling, Alphinaud Leveilleur, Icefall, Mycoloth and Ulamog. Hopeful Initiate, Archpriest of Shadows and Bladehold War-Whip are working in the built ability; another of their abilities is still unread.
+
+## Auditor's review of the 9 Dec afternoon parser batch
+
+5ba721e and 0abd98c: "take an extra turn after this one" read as EXTRA_TURN, and seven named whole-ability kinds. The kinds are prepared, can-be-your-commander, attack-only-if-defender-controls, self-exile-instead-of-graveyard, max-one-blocker, must-be-blocked-if-able and cast-only-during-declare-attackers. A static refused by the "it" check takes a named kind when its words match one. 110 cards newly read (census: fully read 18,697 → 18,807; working 18,543 → 18,564).
+
+Checked and right:
+- each new kind's patterns are anchored, full-sentence matches, with a needs line and a CR section ("prepared" has none yet; it is a new mechanic);
+- tests/parser/test_gap_batch.py: 130 passed;
+- every kind came from the top of prototypes/bricks/reports/whole_body.tsv, and the mesh now uses named kinds wherever a placeholder's words match one.
