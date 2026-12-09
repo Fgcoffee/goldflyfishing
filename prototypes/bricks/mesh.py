@@ -176,6 +176,19 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
         if once is not None and len(once) == 1 and not once[0].children:
             return [once[0], once[0]]
         return None
+    m = re.fullmatch(r"(?P<act>.+?),? X times\.?", words.strip())
+    if m:
+        # "investigate X times", "proliferate X times": the instruction repeated X
+        # times (REPEAT, which the engine carries out); X as the old parser reads it
+        once = old_read_rephrased(m.group("act"))
+        x = old_read("draw X cards")
+        if once is not None and len(once) == 1 and not once[0].children and x:
+            return [
+                Effect(
+                    kind=EffectKind.REPEAT, amount=x[0].amount, children=(once[0],), text="X times"
+                )
+            ]
+        return None
     changed, fixes = words, []
     for rx, repl, fix in _REPHRASE:
         new = rx.sub(repl, changed)
