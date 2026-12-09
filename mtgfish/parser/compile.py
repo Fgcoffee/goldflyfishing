@@ -221,7 +221,18 @@ def _bind_it(ability: Ability, result: ParsedFace) -> Ability:
     result.failures.append(
         ParseFailure(ability.text, '"it" names nothing here', rule="static-it")
     )
-    return Ability.unreadable(ability.text)
+    # Still not read; the outline (kind, condition, trigger) is kept with one
+    # placeholder for the whole body, as for an unread body, so the ability
+    # is parsed and named (``unread-static-it``) rather than lost.
+    from .dummies import UNREAD_PREFIX, placeholder_flags
+
+    placeholder = Effect(
+        EffectKind.DUMMY,
+        rule=UNREAD_PREFIX + "static-it",
+        text=ability.text,
+        keywords=placeholder_flags(ability.text),
+    )
+    return _replace(ability, effects=(placeholder,))
 
 
 def _one_object(condition):

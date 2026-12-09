@@ -871,3 +871,15 @@ def test_cant_be_blocked_by_more_than_one_is_not_a_filter():
     stream = Stream.of("this can't be blocked by more than one creature")
     found = parse_effects(stream)
     assert not (found and stream.done)
+
+
+def test_static_it_refusal_keeps_an_outline_and_stays_unread(card_db):
+    """Liesa: "it" names nothing in a static ability; the ability stays
+    unread but keeps its outline with ``unread-static-it``."""
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup("Liesa, Forgotten Archangel")).faces[0]
+    ability = next(a for a in face.abilities if "would" in a.text)
+    assert _unread(ability) and not ability.unparsed
+    assert ability.effects[0].rule == "unread-static-it"

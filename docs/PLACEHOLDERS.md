@@ -11,11 +11,11 @@ Abilities:  46573 of 63627  (73.20%)
 Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 855/1000 fully read
 Top  5000 by play rate: 3031/5000 fully read
-Parsed:     cards 32461 of 33032 (98.27%); abilities 63014 of 63627 (99.04%)
+Parsed:     cards 32534 of 33032 (98.49%); abilities 63088 of 63627 (99.15%)
 Working:    cards 18540 of 33032 (56.13%); abilities 46231 of 63627 (72.66%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 855
-Top  5000: parsed 4905, working 3022
+Top  5000: parsed 4917, working 3022
 ```
 
 ## How placeholders work
@@ -262,7 +262,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Jaheira, Harper Emissary, Viconia, Nightsinger's Disciple, Alora, Rogue Companion, Lae'zel, Githyanki Warrior, Wilson, Bear Comrade, Klement, Novice Acolyte, Gale, Conduit of the Arcane, Skanos, Dragon Vassal
+- **Cards it would switch on:** Ambergris, Citadel Agent, Skanos, Dragon Vassal, Gale, Conduit of the Arcane, Vhal, Eager Scholar, Klement, Novice Acolyte, Wilson, Bear Comrade, Alora, Rogue Companion, Sarevok the Usurper
 
 Examples (most played first):
 
@@ -283,7 +283,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Dragonblood Twins, Soldiers of the Watch, Giant Fire Beetles, Warriors of Tiamat, Terrors of the Track, Amber-Plate Ainok, Tiefling Outcasts, Ranger Squadron
+- **Cards it would switch on:** Lizardfolk Librarians, Terrors of the Track, Amber-Plate Ainok, Giant Fire Beetles, Soldiers of the Watch, Moradin's Disciples, Dragonblood Twins, Ranger Squadron
 
 Examples (most played first):
 
@@ -1149,6 +1149,7 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-triggered-from-the-top` | 1 / 16 / 54 | Etali, Primal Conqueror // Etali, Primal Sickness: When this enters, each player exiles cards from the top of their library until they exile a nonland card. You  |
 | `unread-trigger-one-or-more` | 1 / 14 / 51 | Kutzil, Malamet Exemplar: Whenever one or more creatures you control each with power greater than its base power deals combat damage to  |
 | `unread-plain-until-end-of` | 1 / 12 / 78 | High Tide: Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}. |
+| `unread-static-it` | 0 / 12 / 74 | Gisa, Glorious Resurrector: If a creature an opponent controls would die, exile it instead. |
 | `unread-plain-if-you-would` | 1 / 10 / 20 | Innkeeper's Talent: If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of  |
 | `unread-trigger-the-beginning-of` | 0 / 10 / 46 | Neheb, the Eternal: At the beginning of each of your postcombat main phases, add {R} for each 1 life your opponents have lost this |
 | `unread-plain-activated-abilities-of` | 0 / 10 / 33 | Training Grounds: Activated abilities of creatures you control cost {2} less to activate. This effect can't reduce the mana in t |
@@ -1200,6 +1201,5 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-plain-from-the-top` | 0 / 5 / 26 | Open the Way: Reveal cards from the top of your library until you reveal X land cards. Put those land cards onto the battlef |
 | `unread-plain-starting-with-you` | 0 / 5 / 25 | Expropriate: Starting with you, each player votes for time or money. For each time vote, take an extra turn after this one. |
 | `unread-plain-rather-than-pay` | 0 / 5 / 21 | Forge Anew: You may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your tur |
-| `unread-triggered-attacking` | 0 / 5 / 19 | Hero of Bladehold: Whenever this creature attacks, create two 1/1 white Soldier creature tokens that are tapped and attacking. |
 
-5027 outline-only clusters in all.
+5028 outline-only clusters in all.

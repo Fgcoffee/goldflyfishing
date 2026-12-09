@@ -79,12 +79,15 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 999,
+       "kind": 998,
+       "keywords": [
+        "replacement"
+       ],
+       "rule": "unread-static-it",
        "text": "If a card would be put into an opponent's graveyard from anywhere, exile it instead."
       }
      ],
-     "text": "If a card would be put into an opponent's graveyard from anywhere, exile it instead.",
-     "unparsed": true
+     "text": "If a card would be put into an opponent's graveyard from anywhere, exile it instead."
     }
    ],
    "failures": [
