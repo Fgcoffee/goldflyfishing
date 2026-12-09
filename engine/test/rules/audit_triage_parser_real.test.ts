@@ -816,9 +816,9 @@ describe("cards that didn't read (roadmap: cards that don't read yet)", () => {
       }
     };
     run();
-    const bearsOnField = () => [...b.game.battlefield].map((id) => b.game.objects.get(id)!).filter((o) => o.card?.name === "Grizzly Bears").length;
+    const bearsOnField = () => [...b.game.battlefield].map((id) => b.game.objects.get(id)!).filter((o) => (o.card as { name?: string } | null)?.name === "Grizzly Bears").length;
     expect(bearsOnField()).toBe(0);
-    const onField = [...b.game.battlefield].map((id) => b.game.objects.get(id)!).find((o) => o.card?.name === "Banishing Light")!;
+    const onField = [...b.game.battlefield].map((id) => b.game.objects.get(id)!).find((o) => (o.card as { name?: string } | null)?.name === "Banishing Light")!;
     expect(destroy(b.game, onField)).toBe(true);
     run();
     expect(bearsOnField()).toBe(1);
