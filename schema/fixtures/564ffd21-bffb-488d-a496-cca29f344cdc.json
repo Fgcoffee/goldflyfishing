@@ -1,0 +1,138 @@
+{
+ "ir_version": 2,
+ "oracle_id": "564ffd21-bffb-488d-a496-cca29f344cdc",
+ "name": "Tears of Rage",
+ "card_hash": "cb742322330c17afd6527436dcbcaa0c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "564ffd21-bffb-488d-a496-cca29f344cdc",
+  "name": "Tears of Rage",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Tears of Rage",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Cast this spell only during the declare attackers step.\nAttacking creatures you control get +X/+0 until end of turn, where X is the number of attacking creatures. Sacrifice those creatures at the beginning of the next end step.",
+    "colors": 8
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 19495,
+  "scryfall_uri": "https://scryfall.com/card/dst/70/tears-of-rage?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "564ffd21-bffb-488d-a496-cca29f344cdc",
+   "name": "Tears of Rage",
+   "face": 0,
+   "face_name": "Tears of Rage",
+   "card_hash": "cb742322330c17afd6527436dcbcaa0c",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "cast-only-during-declare-attackers",
+       "text": "Cast this spell only during the declare attackers step."
+      }
+     ],
+     "text": "Cast this spell only during the declare attackers step."
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1,
+        "attacking": true
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 2,
+        "filter": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "attacking": true
+        }
+       },
+       "duration": 1,
+       "text": "gets +X/+0"
+      },
+      {
+       "$": "Effect",
+       "kind": 213,
+       "trigger": {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          129
+         ]
+        },
+        "text": "at the next end step"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 31,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "remembered": true
+         },
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "text": "sacrifice"
+        }
+       ],
+       "text": "later"
+      }
+     ],
+     "text": "Attacking creatures you control get +X/+0 until end of turn, where X is the number of attacking creatures. Sacrifice those creatures at the beginning of the next end step."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

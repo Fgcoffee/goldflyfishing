@@ -142,6 +142,25 @@ _REPHRASE = (
     (re.compile(r"\b(draws?) (\S+) additional cards\b"), r"\1 \2 cards", None),
     # "until the end of your next turn" lasts one turn longer than "until your next turn"
     (re.compile(r"\buntil the end of your next turn\b"), "until your next turn", _end_of_next_turn),
+    # "that creature also gains trample": "also" only says there was something before
+    (re.compile(r"\balso (gets?|gains?|has|have|loses?|deals?)\b"), r"\1", None),
+    # "he connives", "damage that would be dealt to him": a card's pronoun is the card
+    (re.compile(r"\b(?:he|she|him)\b", re.IGNORECASE), "this", None),
+    # "equipped creature gets +1/+0, has "...": a list, as "gets ... and has ..." - not
+    # when an item has its own condition ("gets +2/+0, gains trample if it's red"),
+    # which the "and" would stretch over the whole list
+    (
+        re.compile(r"^(?!.*\b(?:if|unless|as long as)\b)(.*?)\b(gets? [+-]\S+), (has|gains?) "),
+        r"\1\2 and \3 ",
+        None,
+    ),
+    # "create a number of Treasure tokens equal to its power" is "create X Treasure
+    # tokens, where X is its power" - unless the words already have an X of their own
+    (
+        re.compile(r"^(?!.*\b[xX]\b)(.*?)\ba number of (.+?) equal to (.+)$"),
+        r"\1X \2, where X is \3",
+        None,
+    ),
 )
 
 
@@ -220,6 +239,17 @@ def units_of(sentence: str) -> list[tuple]:
         if role not in GLUE or (role == "duration" and words == ["this", "turn"]):
             # "this turn" qualifies as often as it lasts ("for each other spell cast
             # this turn"): the old parser decides
+            chunk.extend(words)
+            continue
+        if (
+            role == "seq"
+            and words[-1] == "and"
+            and i < len(toks)
+            and (toks[i] == "toughness" or toks[i].startswith("@quote="))
+        ):
+            # "power and toughness" is one noun, and a quoted ability ending a list
+            # ("with flying, haste, and "When ...") belongs to what has it: neither
+            # "and" joins two instructions
             chunk.extend(words)
             continue
         if (
@@ -527,6 +557,25 @@ def mesh_text(text: str, mode: str, reading: Reading) -> list[Effect]:
     return finish(read_sentences(sentences, quotes, mode, reading), unfuzz(s, quotes), reading)
 
 
+#: "Otherwise, ..." opening a sentence
+_OTHERWISE = re.compile(r"^otherwise ,? ")
+
+
+def _otherwise_split(sentences: list[list[tuple]], k: int):
+    """For an "if" sentence at ``k``: the sentences between it and an "Otherwise,"
+    sentence, that sentence's units without the "Otherwise,", and the sentences
+    after it. None when there is no such sentence, or another condition comes
+    first (the "Otherwise" would be that condition's)."""
+    for j in range(k + 1, len(sentences)):
+        text = " ".join(u[3] for u in sentences[j])
+        if _OTHERWISE.match(text):
+            rest = _OTHERWISE.sub("", text, count=1).strip(" ,")
+            return sentences[k + 1 : j], units_of_sentence(rest), sentences[j + 1 :]
+        if any(u[0] == "cond" for u in sentences[j]) or " if " in f" {text} ":
+            return None
+    return None
+
+
 def read_sentences(
     sentences: list[list[tuple]], quotes, mode: str, reading: Reading
 ) -> list[Effect]:
@@ -556,25 +605,47 @@ def read_sentences(
             # old parser these cover the rest of the ability ("... return it to the
             # battlefield. It's an enchantment.")
             slots = first[0][2]
-            body = read_sentences([first[1:]] + sentences[k + 1 :], quotes, mode, reading)
+            split = _otherwise_split(sentences, k) if opener in ("IF", "DID") else None
+            if split is not None:
+                # "If it's a land card, put it onto the battlefield. Otherwise, put it
+                # into your hand.": the "Otherwise" sentence is the other branch, and
+                # what follows it comes after both
+                mid, else_units, after = split
+                body = read_sentences([first[1:]] + mid, quotes, mode, reading)
+                otherwise = read_sentences([else_units], quotes, mode, reading)
+                after = read_sentences(after, quotes, mode, reading) if after else []
+                reading.glued["otherwise"] += 1
+            else:
+                body = read_sentences([first[1:]] + sentences[k + 1 :], quotes, mode, reading)
+                otherwise, after = [], []
             if opener == "DID":
                 before = out[-1] if out else None
                 if before is not None and before.kind is EffectKind.UNLESS_PAYS:
                     raise Gap("glue: 'if they do' after 'unless they pay'")
                 done = slots["neg"] in ("do", "does", "did")
-                reflexive = Effect(
-                    kind=EffectKind.REFLEXIVE_TRIGGER if done else EffectKind.IF_YOU_DONT,
-                    children=tuple(body),
+                reflexive = (
+                    Effect(
+                        kind=EffectKind.REFLEXIVE_TRIGGER if done else EffectKind.IF_YOU_DONT,
+                        children=tuple(body),
+                    ),
                 )
+                if otherwise:
+                    # "If you do, A. Otherwise, B.": B is "if you don't, B" (and the reverse)
+                    reflexive += (
+                        Effect(
+                            kind=EffectKind.IF_YOU_DONT if done else EffectKind.REFLEXIVE_TRIGGER,
+                            children=tuple(otherwise),
+                        ),
+                    )
                 reading.glued["if you do / don't"] += 1
                 if before is not None and before.kind is EffectKind.DELAYED_TRIGGER:
                     # "At the beginning of your next upkeep, return it. If you do, ...":
                     # what was or wasn't done happens in the delayed trigger, so the
                     # "if you do" is part of it (the old parser has it so too)
-                    out[-1] = dataclasses.replace(before, children=before.children + (reflexive,))
-                    return out
-                out.append(reflexive)
-                return out
+                    out[-1] = dataclasses.replace(before, children=before.children + reflexive)
+                    return out + after
+                out.extend(reflexive)
+                return out + after
             if opener == "FRAME":
                 try:
                     condition = frame_condition(slots["lead"], quotes)
@@ -600,10 +671,11 @@ def read_sentences(
                     kind=EffectKind.CONDITIONAL,
                     condition=condition,
                     children=tuple(body),
+                    otherwise=tuple(otherwise),
                     text="if",
                 )
             )
-            return out
+            return out + after
         if mode == "split":
             m = k
             while m < len(sentences) and not any(u[0] in TESTED_GLUE for u in sentences[m]):

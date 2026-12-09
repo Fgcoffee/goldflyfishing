@@ -11,6 +11,7 @@
  * (CR 510.4), checked at that moment. Blocked stays blocked (CR 509.1h).
  */
 
+import { attackConditionHolds, hasPlaceholder } from "../dummies";
 import type { Ability, Effect } from "../../ir";
 import { CardType, Color, Duration, Phase, Step } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -320,6 +321,7 @@ export function canAttack(game: Game, obj: GameObject): boolean {
   if (obj.summoningSick && !hasKeyword(chars, "Haste") && ruleIsSuspended(game, Rule.SUMMONING_SICKNESS, { obj }) === null) return false;
   // CR 702.3b
   if (hasKeyword(chars, "Defender")) return false;
+  if (!attackConditionHolds(game, obj)) return false; // Dandân (rules/dummies.ts)
   // CR 101.2: any "can't attack" beats every permission.
   return prohibited(game, Act.ATTACK, { obj }) === null;
 }
@@ -550,6 +552,7 @@ export function declareBlockers(game: Game): void {
   }
 
   enforceMenace(game, combat);
+  enforceMaxOneBlocker(game, combat);
 
   for (const [attackerId, blockers] of combat.blockers) {
     if (blockers.length === 0) continue;
@@ -641,6 +644,24 @@ function enforceMenace(game: Game, combat: Combat): void {
       }
       combat.blockers.set(attackerId, []);
     }
+  }
+}
+
+/**
+ * CR 509.1b: "This creature can't be blocked by more than one creature"
+ * (Hungering Hydra): an illegal block of two or more; the first blocker
+ * declared stays, the others' blocks of it are removed.
+ */
+function enforceMaxOneBlocker(game: Game, combat: Combat): void {
+  for (const [attackerId, blockers] of [...combat.blockers]) {
+    const attacker = game.objects.get(attackerId);
+    if (attacker === undefined || blockers.length < 2 || !hasPlaceholder(game, attacker, "max-one-blocker")) continue;
+    for (const blockerId of blockers.slice(1)) {
+      const blocked = combat.blocking.get(blockerId) ?? [];
+      removeFirst(blocked, attackerId);
+      if (blocked.length === 0) combat.blocking.delete(blockerId);
+    }
+    combat.blockers.set(attackerId, blockers.slice(0, 1));
   }
 }
 

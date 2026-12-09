@@ -1,0 +1,133 @@
+{
+ "ir_version": 2,
+ "oracle_id": "88929373-b2c8-4a81-a809-fed87fd5b0d7",
+ "name": "Dandân",
+ "card_hash": "d55886099e404223e00c210f0d853c1d",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "88929373-b2c8-4a81-a809-fed87fd5b0d7",
+  "name": "Dandân",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Dandân",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Fish"
+     ]
+    },
+    "oracle_text": "This creature can't attack unless defending player controls an Island.\nWhen you control no Islands, sacrifice this creature.",
+    "power": "4",
+    "toughness": "1",
+    "colors": 2
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 21936,
+  "scryfall_uri": "https://scryfall.com/card/tsb/19/dand%C3%A2n?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "88929373-b2c8-4a81-a809-fed87fd5b0d7",
+   "name": "Dandân",
+   "face": 0,
+   "face_name": "Dandân",
+   "card_hash": "d55886099e404223e00c210f0d853c1d",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "attack-only-if-defender-controls",
+       "text": "This creature can't attack unless defending player controls an Island."
+      }
+     ],
+     "text": "This creature can't attack unless defending player controls an Island."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "keywords": [
+        "drawback"
+       ],
+       "rule": "unread-trigger-you-control-no",
+       "text": "When you control no Islands"
+      },
+      {
+       "$": "Effect",
+       "kind": 31,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "sacrifice"
+      }
+     ],
+     "text": "When you control no Islands, sacrifice this creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "text": "When you control no Islands"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "When you control no Islands, sacrifice this creature.",
+     "reason": "unreadable trigger condition",
+     "remaining": [
+      "When",
+      "you",
+      "control",
+      "no",
+      "Islands",
+      ",",
+      "sacrifice",
+      "this",
+      "creature",
+      "."
+     ],
+     "rule": "trigger"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

@@ -658,6 +658,27 @@ things, which I haven't started (for the auditor to decide):
   recover card there triggers: pay and return it to hand, else exile it.
   Test: `recover_real.test.ts`. Neither in the bench nor the user's decks.
   Stopped at the user's 17:00 UTC limit; next: soulbond.
+- **9 Dec evening: four of the parser's new named kinds built**, read where
+  they apply (`hasPlaceholder`): `max-one-blocker` (CR 509.1b; Hungering
+  Hydra: of two or more blockers the first stays), `self-exile-instead-of-
+  graveyard` (614.1a; Luminous Phantom: moveObject sends it to exile),
+  `cast-only-during-declare-attackers` (307.5; Tears of Rage) and
+  `can-be-your-commander` (903.3; deck construction only: the engine takes
+  the commanders a deck names and checks nothing, so in play it's a no-op).
+  Also `attack-only-if-defender-controls` (508.1c; Dandân): it can't attack
+  unless an opponent controls a permanent of the kind its words name; which
+  opponent it then attacks isn't checked (multiplayer). And
+  `must-be-blocked-if-able` (509.1c; The Foretold Soldier): a "be blocked"
+  obligation (any blocker) in `blockObligations` (restrictions.ts), so the
+  requirement solver makes some creature able to block it do so.
+  Test: `static_rules_real.test.ts`. Unlock review: 208 user and 200 bench
+  games identical.
+- **Built: `prepared`** (9 Dec; CR 722; Studious First-Year // Rampant Growth).
+  A permanent with "this enters prepared" becomes prepared as it enters (the
+  ENTERS hook in `dummies.ts` calls `becomePrepared`), and a "becomes
+  prepared" effect does the same on resolution, so the copy of its other face
+  waits in exile to be cast. Test: `prepared_real.test.ts`. Unlock review: 208
+  user games, 0 errors, 0 digests differ.
 - **Stopped 4 Dec at the auditor's usage cap** (4 batches: encore + myriad,
   plot, impending, champion + compleated). Next: miracle (casts from inside a
   trigger's resolution), then soulbond, devour, backup, sunburst, graft,

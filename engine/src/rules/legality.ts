@@ -4,10 +4,10 @@
  * the same list in the same order for the same state.
  */
 
-import { miracleOpenFor } from "./dummies";
+import { hasPlaceholder, miracleOpenFor } from "./dummies";
 import type { Ability, AlternativeCost } from "../ir";
 import type { CardDef } from "../kernel/card";
-import { CardType, Phase, Timing, Zone } from "../kernel/enums";
+import { CardType, Phase, Step, Timing, Zone } from "../kernel/enums";
 import { permanents, player, type Game } from "../kernel/game";
 import type { GameObject } from "../kernel/gameobject";
 import { matchHooks } from "../kernel/hooks";
@@ -124,6 +124,8 @@ function castable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Action
       if (obj.playableFromHereBy !== NO_PLAYER && faceIndex !== obj.playableFace) continue;
       const chars = asItWouldBeCast(game, obj, faceCharacteristics(game, obj, faceIndex)); // CR 601.2a-b
       if (isLand(chars)) continue;
+      // CR 307.5: "Cast this spell only during the declare attackers step" (Tears of Rage).
+      if (hasPlaceholder(game, obj, "cast-only-during-declare-attackers") && game.step !== Step.DECLARE_ATTACKERS) continue;
       if (spellTiming(chars) === Timing.SORCERY && !sorcerySpeed) {
         if (permitted(game, Act.CAST_AS_THOUGH_FLASH, { obj, player: playerId }) === null) continue; // CR 113.6
       }

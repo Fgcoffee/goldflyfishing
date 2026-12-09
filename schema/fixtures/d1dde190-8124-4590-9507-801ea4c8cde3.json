@@ -1,0 +1,131 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d1dde190-8124-4590-9507-801ea4c8cde3",
+ "name": "Hungering Hydra",
+ "card_hash": "f9cb25785d9a66dc32eeec91c3390d0d",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d1dde190-8124-4590-9507-801ea4c8cde3",
+  "name": "Hungering Hydra",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Hungering Hydra",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 1,
+       "text": "{X}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Hydra"
+     ]
+    },
+    "oracle_text": "This creature enters with X +1/+1 counters on it.\nThis creature can't be blocked by more than one creature.\nWhenever this creature is dealt damage, put that many +1/+1 counters on it. (It must survive the damage to get the counters.)",
+    "power": "0",
+    "toughness": "0",
+    "colors": 16
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 3678,
+  "scryfall_uri": "https://scryfall.com/card/c20/177/hungering-hydra?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d1dde190-8124-4590-9507-801ea4c8cde3",
+   "name": "Hungering Hydra",
+   "face": 0,
+   "face_name": "Hungering Hydra",
+   "card_hash": "f9cb25785d9a66dc32eeec91c3390d0d",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "amount": {
+        "$": "Value",
+        "kind": 1
+       },
+       "counter_type": "+1/+1",
+       "text": "enters with counters"
+      }
+     ],
+     "text": "This creature enters with X +1/+1 counters on it."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "max-one-blocker",
+       "text": "This creature can't be blocked by more than one creature."
+      }
+     ],
+     "text": "This creature can't be blocked by more than one creature."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 25
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever this creature is dealt damage, put that many +1/+1 counters on it.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        60,
+        61
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this has something happen to it"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
