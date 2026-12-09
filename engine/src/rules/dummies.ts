@@ -40,7 +40,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -444,6 +444,7 @@ export function resolveDummy(
   effect: Effect,
   manaAdded: readonly [PlayerId, ManaKind, number][] = [],
   source: ObjectId = NO_OBJECT,
+  remembered: readonly ObjectId[] = [],
 ): boolean {
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
@@ -456,6 +457,7 @@ export function resolveDummy(
   if (effect.rule === "keyword-plot") return plot(game, source, controller);
   if (effect.rule === "keyword-impending") return impendingTick(game, source);
   if (effect.rule === "keyword-miracle") return miracle(game, source, controller);
+  if (effect.rule === "keyword-backup") return backupGrant(game, source, controller, remembered);
   if (effect.rule === "keyword-champion") return list(effect.keywords).includes("return") ? championReturns(game, source) : champion(game, source, controller, effect);
   if (effect.rule === "keyword-myriad") return myriad(game, source, controller);
   if (effect.rule === "keyword-fabricate") return fabricate(game, source, controller, effect);
@@ -907,6 +909,8 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
   const obj = game.objects.get(e.objectId);
   if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
   impendingEnters(game, obj);
+  devourEnters(game, obj);
+  putBackupTrigger(game, obj);
   const enters = event(EventKind.ENTERS_BATTLEFIELD, { objectId: obj.id, player: obj.controller });
   for (const effect of dummiesOf(game, obj, ENTERS_TRIGGER_RULES)) {
     const keyword =
@@ -1398,5 +1402,82 @@ function miracle(game: Game, source: ObjectId, controller: PlayerId): boolean {
   } finally {
     miracleWindow = NO_OBJECT;
   }
+  return true;
+}
+
+// -- keyword-devour, keyword-backup -------------------------------------------------------
+
+/**
+ * CR 702.82a: as it enters, sacrifice any number of creatures; it enters with
+ * N +1/+1 counters for each. The creatures sacrificed: its controller's
+ * creature tokens (no agent chooses yet; a real card isn't eaten).
+ */
+function devourEnters(game: Game, obj: GameObject): void {
+  const effect = dummiesOf(game, obj, new Set(["keyword-devour"]))[0];
+  if (effect === undefined) return;
+  const n = effect.amount == null ? 1 : Math.max(0, matchHooks().evaluate(game, effect.amount, { source: obj.id, controller: obj.controller }));
+  const food = permanents(game, obj.controller).filter(
+    (o) => o.id !== obj.id && o.kind === ObjectKind.TOKEN && hasType(characteristicsOf(game, o), CardType.CREATURE),
+  );
+  let eaten = 0;
+  for (const token of food) if (sacrifice(game, token, { source: obj.id })) eaten += 1;
+  if (eaten > 0 && n > 0) {
+    addCounters(obj, "+1/+1", n * eaten);
+    invalidateObjects(game, [obj.id]);
+    logRecord(game, `${characteristicsOf(game, obj).name} devours ${eaten}`, { kind: "effect", player: obj.controller });
+  }
+}
+
+/**
+ * CR 702.165a: "When this creature enters, put N +1/+1 counters on target
+ * creature. If that's another creature, it gains [this creature's other
+ * abilities] until end of turn." The counters are an ordinary targeted
+ * ADD_COUNTERS; the grant follows (backupGrant).
+ */
+function putBackupTrigger(game: Game, obj: GameObject): void {
+  const effect = dummiesOf(game, obj, new Set(["keyword-backup"]))[0];
+  if (effect === undefined) return;
+  const ability = {
+    $: "Ability",
+    kind: ir("AbilityKind.TRIGGERED"),
+    trigger: { $: "TriggerCondition", event_kinds: { $set: [EventKind.ENTERS_BATTLEFIELD] }, text: "when this creature enters" },
+    effects: [
+      {
+        $: "Effect",
+        kind: ir("EffectKind.ADD_COUNTERS"),
+        targets: { $: "ObjectFilter", types_all: CardType.CREATURE },
+        is_targeted: true,
+        counter_type: "+1/+1",
+        amount: effect.amount ?? { $: "Value", constant: 1 },
+        text: "put +1/+1 counters on target creature",
+      },
+      { ...effect, keywords: ["grant"] },
+    ],
+    keyword: "Backup",
+    text: String(effect.text ?? "Backup"),
+  } as unknown as Ability;
+  game.pendingTriggers.push(pendingTrigger(obj.id, ability, event(EventKind.ENTERS_BATTLEFIELD, { objectId: obj.id, player: obj.controller }), obj.controller));
+}
+
+function backupGrant(game: Game, source: ObjectId, controller: PlayerId, remembered: readonly ObjectId[]): boolean {
+  const self = game.objects.get(source);
+  const target = remembered.length > 0 ? game.objects.get(remembered[0]!) : undefined;
+  if (self === undefined || target === undefined || target.id === self.id || target.zone !== Zone.BATTLEFIELD) return true;
+  const others = (characteristicsOf(game, self).abilities as readonly Ability[]).filter(
+    (a) => !list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "keyword-backup"),
+  );
+  if (others.length === 0) return true;
+  const grant = {
+    $: "Effect",
+    kind: ir("EffectKind.GRANT_ABILITY"),
+    targets: { $: "ObjectFilter", specific: [target.id], zones: { $set: [Zone.BATTLEFIELD] } },
+    granted_abilities: others,
+    text: "backup",
+  } as unknown as Effect;
+  game.continuousEffects.push({
+    effect: grant, source, controller, timestamp: allocateTimestamp(game.ids), layer: layerFor(grant),
+    duration: Duration.END_OF_TURN, createdTurn: game.turn, ability: null, fromStaticAbility: false, isCda: false, expired: false,
+  } as never);
+  invalidateObjects(game, [target.id]);
   return true;
 }

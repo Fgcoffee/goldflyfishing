@@ -625,6 +625,13 @@ things, which I haven't started (for the auditor to decide):
   cost is an alternative cost legality offers only during that resolution.
   Test: `miracle_real.test.ts`. Unlock review: 208 user and 200 bench games
   identical.
+- **Built 4 Dec (pushed 9 Dec): `keyword-devour` and `keyword-backup`.**
+  Devour N (CR 702.82a; Mycoloth): as it enters, its controller's creature
+  tokens are sacrificed (no agent chooses yet; real cards aren't eaten) and
+  it gets N +1/+1 counters for each. Backup N (702.165a; Guardian Scalelord):
+  an enters trigger puts N +1/+1 counters on target creature; if that's
+  another creature it gains this one's other abilities until end of turn.
+  Test: `devour_backup_real.test.ts`. Not in the bench or the user's decks.
 - **Stopped 4 Dec at the auditor's usage cap** (4 batches: encore + myriad,
   plot, impending, champion + compleated). Next: miracle (casts from inside a
   trigger's resolution), then soulbond, devour, backup, sunburst, graft,

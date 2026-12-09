@@ -236,3 +236,6 @@ Reforge the Soul
 Temporal Mastery
 Questing Beast
 Banishing Light
+Mycoloth
+Archpriest of Shadows
+Guardian Scalelord

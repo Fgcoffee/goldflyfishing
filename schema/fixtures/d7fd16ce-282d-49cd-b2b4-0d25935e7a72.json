@@ -1,0 +1,142 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d7fd16ce-282d-49cd-b2b4-0d25935e7a72",
+ "name": "Mycoloth",
+ "card_hash": "d1c8b5189fa19fc31ff42e00f45577a5",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d7fd16ce-282d-49cd-b2b4-0d25935e7a72",
+  "name": "Mycoloth",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Mycoloth",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Fungus"
+     ]
+    },
+    "oracle_text": "Devour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)\nAt the beginning of your upkeep, create a 1/1 green Saproling creature token for each +1/+1 counter on this creature.",
+    "power": "4",
+    "toughness": "4",
+    "colors": 16,
+    "keywords": [
+     "Devour"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 2118,
+  "scryfall_uri": "https://scryfall.com/card/soc/276/mycoloth?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d7fd16ce-282d-49cd-b2b4-0d25935e7a72",
+   "name": "Mycoloth",
+   "face": 0,
+   "face_name": "Mycoloth",
+   "card_hash": "d1c8b5189fa19fc31ff42e00f45577a5",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "rule": "keyword-devour",
+       "text": "Devour 2"
+      }
+     ],
+     "text": "Devour 2",
+     "keyword": "Devour"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 10,
+        "counter_type": "+1/+1"
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Saproling",
+        "subtypes": [
+         "Saproling"
+        ],
+        "colors": 16,
+        "power": {
+         "$": "Value",
+         "constant": 1
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "At the beginning of your upkeep, create a 1/1 green Saproling creature token for each +1/+1 counter on this creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        127
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "at the beginning of upkeep"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
