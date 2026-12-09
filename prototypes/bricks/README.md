@@ -155,13 +155,13 @@ Reading every placeholder for real is the long route to 100%. The one-stretch ph
 |---|---|---|
 | | whole pool (32,220) | top 5,000 | top 1,000 |
 |---|---|---|---|
-| old parser, fully read | 18,606 (57.7%) | 3,043 (61.1%) | 848 (85.7%) |
-| mesh, fully read, no placeholders | 18,925 (58.7%) | 3,097 (62.1%) | 850 (85.9%) |
-| mesh, working | 18,830 (58.4%) | 3,089 (62.0%) | 850 (85.9%) |
-| **mesh, read with named placeholders** | **25,574 (79.4%)** | **4,011 (80.5%)** | **931 (94.1%)** |
-| mesh, the same, counting abilities whose instructions are all placeholders | 31,770 (98.6%) | 4,921 (98.7%) | 983 (99.4%) |
+| old parser, fully read | 18,763 (58.2%) | 3,050 (61.2%) | 849 (85.8%) |
+| mesh, fully read, no placeholders | 19,132 (59.4%) | 3,110 (62.4%) | 851 (86.0%) |
+| mesh, working | 19,016 (59.0%) | 3,105 (62.3%) | 851 (86.0%) |
+| **mesh, read with named placeholders** | **25,733 (79.9%)** | **4,020 (80.7%)** | **931 (94.1%)** |
+| mesh, the same, counting abilities whose instructions are all placeholders | 31,765 (98.6%) | 4,921 (98.7%) | 983 (99.4%) |
 
-(Cards ranked by play rate. Run of 9 Dec at 22:12 on dbaa451, with the rules session's builds up to c2370b4. The strict share went 78.2% → 78.4% (absorb retry) → 78.6% (rephrasings) → 79.1% (the parser's named kinds, 16:38) → 79.4% (the evening's wordings and "Otherwise"). Fully read went 58.4% → 58.7% and working 57.9% → 58.4% in the evening. The loose share lost 6 cards to the "and" cut fix, all wrong readings before.)
+(Cards ranked by play rate. Last run of 9 Dec at 22:42, on everything merged that night: the mesh's evening work, the parser session's 4e90f1f and the rules session's builds up to 4c85045. The strict share went 78.2% → 78.4% (absorb retry) → 78.6% (rephrasings) → 79.1% (the parser's named kinds, 16:38) → 79.9% (the evening's wordings, "Otherwise", tapped tokens, losing the game, and the parser's "attacking or blocking" and "at end of combat"). In the evening, fully read went 58.4% → 59.4% and working 57.9% → 59.0%. The loose share lost 11 cards to the "and" cut fix, all wrong readings before.)
 
 **The absorb retry.** About 300 abilities are refused after the instructions because a placeholder holds what a later phrase points back to: in Praetor's Grasp, the unread search holds the opponent that "that player" names. Such an ability is read once more. After the first placeholder, any stretch that points back ("that player", "its controller", "this way", "it") becomes a placeholder too, and what is read before the hole stays read. This frees 90 cards, among them Chain of Vapor.
 
@@ -191,7 +191,7 @@ Later the same evening:
 
 Each of these is a wording the old parser should learn itself; the mesh says it in the form the old parser knows until then.
 
-The 98% target is met only in the second sense. It is close to the old parser's "parsed" (98.3% in the census): the trigger, cost and conditions are read, and the instructions are named but unread. The real gap is the 6,243 cards stopped only by an ability whose every instruction is a placeholder. `reports/whole_body.tsv` lists their phrases, by pattern, and `reports/families.txt` groups them. It is a tail of near-singletons, not a few big shapes. That is the vocabulary tail: verbs the old parser doesn't know ("connives"), one-sentence statics ("enters with a charge counter on it for each time it was kicked"), and temporary triggers ("Until end of turn, whenever a player taps an Island …").
+The 98% target is met only in the second sense. It is close to the old parser's "parsed" (98.3% in the census): the trigger, cost and conditions are read, and the instructions are named but unread. The real gap is the 6,080 cards stopped only by an ability whose every instruction is a placeholder. `reports/whole_body.tsv` lists their phrases, by pattern, and `reports/families.txt` groups them. It is a tail of near-singletons, not a few big shapes. That is the vocabulary tail: verbs the old parser doesn't know ("connives"), one-sentence statics ("enters with a charge counter on it for each time it was kicked"), and temporary triggers ("Until end of turn, whenever a player taps an Island …").
 
 Next, by size:
 

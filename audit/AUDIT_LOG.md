@@ -867,3 +867,14 @@ Checked and right:
 | F81 | MINOR | rules | **Dandân (c2370b4) checks only that some opponent controls an Island, not the player it attacks.** CR 508.1c makes the restriction per defending player. In a multiplayer game it can attack an opponent with no Island while another opponent has one. The code comment says so. The fix is to filter the legal defenders in the attack declaration, not to answer yes or no for the creature as a whole. The kind is also read back from the placeholder's text with a regex at run time, which works for "an Island" / "a Swamp" but is fragile. |
 
 Then 3cccf04 (prepared, CR 722.3a) and 1973aa0 (must-be-blocked-if-able, CR 509.1c). The "prepared" kind matches only "this (creature) enters/becomes prepared." It is anchored, so Codie's "each creature you control becomes prepared" stays an unread placeholder rather than preparing only Codie. The checked "it becomes prepared" cards (Woodwork Prodigy, Encouraging Aviator) all mean the card itself. "Must be blocked if able" is added as a block requirement on the attacker, beside the existing ones.
+
+**Parser, 4e90f1f and 493482a.** These read "target attacking or blocking creature" (an any_of of attacking and blocking), make "doesn't untap during its controller's next untap step" the named kind doesnt-untap-next-untap-step (CR 502.3), and make "at end of combat" a delayed trigger on the end of combat step (CR 511.1). 157 cards newly read (census: fully read 18,807 → 18,964).
+
+Checked and right:
+- **The untap kind is never the permanent "doesn't untap" lock.** The agent left it unflagged because it is a drawback on your own lands (Rhonas's Last Stand) and a bonus on an opponent's creatures.
+- **"At end of combat" is refused in the two unsafe cases.** One is a body with its own target (Silent Assassin: the target is chosen on activation, not when the trigger fires). The other is a body pointing back at "it" with nothing remembered (Clockwork Dragon). Tests cover both.
+- **The any_of change is safe.** A type word after alternatives of qualifiers only now qualifies them whole, with "historic" kept apart. The readings lock shows no read card changed.
+
+Then 4c85045, gravestorm (CR 702.69a): copies for each DIES event this turn across all players. In this engine that is every move from the battlefield to a graveyard, tokens included, as the rule counts them. It shares the copy-trigger code with storm.
+
+Both sessions stopped on time: the rules session at 22:25 and the parser session at 22:32. Evening totals: all seven of the parser's afternoon named kinds are now built, plus gravestorm; engine suite 1,086 passed.
