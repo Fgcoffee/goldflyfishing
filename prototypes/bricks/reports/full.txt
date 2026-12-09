@@ -1,13 +1,13 @@
 top 100000 cards:
   cards with text: 32,220 (100.0%)
-  old parser: fully read: 18,497 (57.4%)
-  mesh: fully read, no placeholders: 18,690 (58.0%)
-  mesh: working: 18,591 (57.7%)
+  old parser: fully read: 18,606 (57.7%)
+  mesh: fully read, no placeholders: 18,819 (58.4%)
+  mesh: working: 18,668 (57.9%)
   mesh: read with named placeholders, whole-body placeholders counted: 31,776 (98.6%)
-  mesh: read with named placeholders: 25,321 (78.6%)
+  mesh: read with named placeholders: 25,490 (79.1%)
 
 named placeholders, by part:
-   15,475  phrase-effect
+   15,233  phrase-effect
     1,708  phrase-condition
       370  phrase-amount
       247  phrase-glue-for_each
@@ -20,10 +20,10 @@ named placeholders, by part:
         9  phrase-unless
         4  phrase-glue-unless_pay
 
-wrote 6,802 whole-body patterns to /tmp/claude-0/-home-user-goldflyfishing/47acfcfa-993c-53d0-bd6f-a49534fa80b4/scratchpad/whole_body5.tsv
+wrote 6,777 whole-body patterns to reports/whole_body.tsv
 
 cards not read even with named placeholders, by blocker (a card can have several):
-    6,503  every instruction a placeholder
+    6,332  every instruction a placeholder
              e.g. Esper Sentinel: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player p
              e.g. Everflowing Chalice: This artifact enters with a charge counter on it for each time it was kicked.
              e.g. Academy Manufactor: If you would create a Clue, Food, or Treasure token, instead create one of each.
@@ -163,6 +163,3 @@ cards not read even with named placeholders, by blocker (a card can have several
         1  refused whole: triggered: 'other target' after another target
              e.g. Rhino, Terrible Trampler: When this enters, destroy target artifact or land. Distribute three +1/+1 counters among up to three
 
-real	18m53.404s
-user	18m45.055s
-sys	0m0.959s

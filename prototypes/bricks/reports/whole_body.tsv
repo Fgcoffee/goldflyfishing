@@ -1,26 +1,16 @@
 abilities	cards blocked only by such abilities	pattern	example card	example words
 40	40	@quote=0	There and Back Again	"When Smaug dies, create fourteen Treasure tokens."
-40	39	this enters prepared	Studious First-Year // Rampant Growth	this enters prepared
 34	34	roll a d20	Ancient Copper Dragon	roll a d20
-32	32	this can be your commander	Daretti, Scrap Savant	this can be your commander
 28	26	you control enchanted @type=creature	Corrupted Conscience	you control enchanted creature
 27	27	toughness	Tifa's Limit Break	toughness
-26	26	this can't attack unless defending player controls an @sub=island	Dandân	this can't attack unless defending player controls an Island
-24	24	if this would be put into a graveyard from anywhere , exile it instead	Lunarch Veteran // Luminous Phantom	if this would be put into a graveyard from anywhere, exile it instead
-21	21	take an extra turn after this @n=1	Final Fortune	take an extra turn after this one
 21	21	it enters with @n=2 @pt=+1/+1 counters on it	Gnarlid Colony	it enters with two +1/+1 counters on it
 20	19	its power	Malignus	its power
-19	19	this becomes prepared	Emeritus of Woe // Demonic Tutor	this becomes prepared
-19	19	this can't be blocked by more than @n=1 @type=creature	Hungering Hydra	this can't be blocked by more than one creature
-16	16	cast this only during the declare attackers step	Tears of Rage	cast this only during the declare attackers step
 15	15	choose target @type=creature you control	Hunter's Insight	choose target creature you control
 15	15	once during each of your turns	Exploration Broodship	once during each of your turns
 15	15	equal to its toughness rather than its power	Assault Formation	equal to its toughness rather than its power
-15	15	flip a coin	Tavern Scoundrel	flip a coin
 14	14	equal to its power	Goldvein Hydra	equal to its power
-14	13	this must be blocked if able	The Foretold Soldier	this must be blocked if able
+14	14	flip a coin	Tavern Scoundrel	flip a coin
 14	14	put a sticker on a @nontype=land permanent you own	Ticketomaton	put a sticker on a nonland permanent you own
-14	14	only if you've been attacked this step	Harsh Justice	only if you've been attacked this step
 13	13	has @quote=0	The Aetherspark	has "Whenever equipped creature deals combat damage during your turn, put that many loyalty counters on CARDNAME."
 13	13	it enters with a @pt=+1/+1 counter on it	Myriad Construct	it enters with a +1/+1 counter on it
 13	13	this can block an additional @type=creature each combat	Ghastbark Twins	this can block an additional creature each combat
@@ -284,7 +274,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 3	3	you may play cards exiled with this	Valgavoth, Terror Eater	you may play cards exiled with this
 3	3	round up each time	Peer into the Abyss	round up each time
 3	3	counter target spell that targets a permanent you control	Rebuff the Wicked	counter target spell that targets a permanent you control
-3	3	at the beginning of that turn 's end step , you lose the game	Final Fortune	at the beginning of that turn's end step, you lose the game
 3	3	sacrifice it unless it escaped	Uro, Titan of Nature's Wrath	sacrifice it unless it escaped
 3	3	this escapes with @n=2 @pt=+1/+1 counters on it	Woe Strider	this escapes with two +1/+1 counters on it
 3	3	equal to your devotion to @color=white	Daxos, Blessed by the Sun	equal to your devotion to white
@@ -502,7 +491,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 2	2	you may spend mana as though it were mana of any color to activate those abilities	Drana and Linvala	you may spend mana as though it were mana of any color to activate those abilities
 2	2	this can't attack a player it has already attacked this turn	Port Razer	this can't attack a player it has already attacked this turn
 2	2	each opponent loses life equal to the life they lost this turn	Wound Reflection	each opponent loses life equal to the life they lost this turn
-2	2	target player takes an extra turn after this @n=1	Time Warp	target player takes an extra turn after this one
 2	2	exchange control of target @type=artifact or @type=creature you control	Oko, Thief of Crowns	exchange control of target artifact or creature you control
 2	2	equip @mana={4}	Dragonfire Blade	equip {4}
 2	2	libraries can't enter the battlefield	Grafdigger's Cage	libraries can't enter the battlefield
@@ -1723,8 +1711,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	@type=creature cards you own that aren't on the battlefield have @kw=flash	Teferi, Mage of Zhalfir	creature cards you own that aren't on the battlefield have flash
 1	1	put that many @pt=+1/+1 counters on him	Anti-Venom, Horrifying Healer	put that many +1/+1 counters on him
 1	1	return target @type=creature card with lesser mana value from your graveyard to the battlefield tapped	Riveteers Ascendancy	return target creature card with lesser mana value from your graveyard to the battlefield tapped
-1	1	create @n=x @pt=1/1 @color=black @sub=faerie @sub=rogue @type=creature tokens with @kw=flying , where @n=x is the damage dealt to your opponents this turn	Notorious Throng	create X 1/1 black Faerie Rogue creature tokens with flying, where X is the damage dealt to your opponents this turn
-1	1	where @n=x is the damage dealt to your opponents this turn	Notorious Throng	where X is the damage dealt to your opponents this turn
 1	1	create that many tapped @pt=2/2 @color=black @sub=zombie @type=creature tokens	Cryptcaller Chariot	create that many tapped 2/2 black Zombie creature tokens
 1	1	choose a counter on target permanent or suspended card	Clockspinning	choose a counter on target permanent or suspended card
 1	1	remove that counter from that permanent or card or put another of those counters on it	Clockspinning	remove that counter from that permanent or card or put another of those counters on it
@@ -2466,7 +2452,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	create a @color=white aura @type=enchantment token named contract attached to target @type=creature an opponent controls	Scriv, the Obligator	create a white aura enchantment token named contract attached to target creature an opponent controls
 1	1	the token has enchant @type=creature	Scriv, the Obligator	the token has enchant creature
 1	1	target opponent exiles cards from the top of their library until they exile a @type=land card	Umbris, Fear Manifest	target opponent exiles cards from the top of their library until they exile a land card
-1	1	if this would be put into a graveyard from the battlefield , instead exile it	Ugin's Nexus	if this would be put into a graveyard from the battlefield, instead exile it
 1	1	the @quote=0 doesn't apply to @sub=spiders you control	Spider-Verse	the "legend rule" doesn't apply to Spiders you control
 1	1	return @n=1 of them to its owner 's hand	Kaito, Dancing Shadow	return one of them to its owner's hand
 1	1	you may activate loyalty abilities of this twice this turn rather than only once	Kaito, Dancing Shadow	you may activate loyalty abilities of this twice this turn rather than only once
@@ -2749,7 +2734,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	choose target card exiled with this	Quintorius, Loremaster	choose target card exiled with this
 1	1	you may cast that card this turn without paying its mana cost	Quintorius, Loremaster	you may cast that card this turn without paying its mana cost
 1	1	@kw=flashback @mana={8}{r}{r}	Visions of Ruin	flashback {8}{R}{R}
-1	1	skip the untap step of that turn	Savor the Moment	skip the untap step of that turn
 1	1	this is a @pt=4/4 @sub=human @sub=soldier @type=creature with @kw=indestructible that 's still a @type=planeswalker	Gideon Blackblade	this is a 4/4 Human Soldier creature with indestructible that's still a planeswalker
 1	1	up to @n=1 other target @type=creature you control gains your choice of @kw=vigilance , @kw=lifelink , or @kw=indestructible	Gideon Blackblade	up to one other target creature you control gains your choice of vigilance, lifelink, or indestructible
 1	1	this costs @mana={2} less to cast if a player 's life total is less than or equal to half their starting life total	Game Over	this costs {2} less to cast if a player's life total is less than or equal to half their starting life total
@@ -3198,9 +3182,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	roll @n=2 d8	Arcane Endeavor	roll two d8
 1	1	draw cards equal to that result	Arcane Endeavor	draw cards equal to that result
 1	1	you may cast an @type=instant or @type=sorcery spell with mana value less than or equal to the other result from your hand without paying its mana cost	Arcane Endeavor	you may cast an instant or sorcery spell with mana value less than or equal to the other result from your hand without paying its mana cost
-1	1	during that turn , damage can't be prevented	Alchemist's Gambit	during that turn, damage can't be prevented
-1	1	[at the beginning of that turn 's end step , you lose the game	Alchemist's Gambit	[at the beginning of that turn's end step, you lose the game
-1	1	]	Alchemist's Gambit	]
 1	1	choose new targets for any number of other spells and/or abilities	Boltbender	choose new targets for any number of other spells and/or abilities
 1	1	@sub=moonfolk @kw=offering	Patron of the Moon	Moonfolk offering
 1	1	enchanted @type=land is snow	Glittering Frost	enchanted land is snow
@@ -3921,8 +3902,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	@sub=dinosaurs you control other than this get @pt=+1/+1	Triceraton Commander	Dinosaurs you control other than this get +1/+1
 1	1	this deals @n=4 damage to target @color=white or @color=blue @type=creature	Rending Volley	this deals 4 damage to target white or blue creature
 1	1	each player 's life total becomes the highest life total among all players	Arbiter of Knollridge	each player's life total becomes the highest life total among all players
-1	1	target opponent takes an extra turn after this @n=1	Eon Frolicker	target opponent takes an extra turn after this one
-1	1	until your next turn , you and @types=planeswalker you control gain @kw=protection from that player	Eon Frolicker	until your next turn, you and planeswalkers you control gain protection from that player
 1	1	other nontoken @type=artifact @types=creature	Blaster, Combat DJ // Blaster, Morale Booster	other nontoken artifact creatures
 1	1	vehicles you control have @kw=modular @n=1	Blaster, Combat DJ // Blaster, Morale Booster	vehicles you control have modular 1
 1	1	counter target spell if its controller is poisoned	Corrupted Resolve	counter target spell if its controller is poisoned
@@ -5448,7 +5427,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	this becomes a @pt=2/2 @color=white @sub=spirit @type=artifact @type=creature with @kw=flying	Thunder Totem	this becomes a 2/2 white Spirit artifact creature with flying
 1	1	this becomes a @pt=3/3 @sub=construct @type=artifact @type=creature with @kw=flying	Iron Suitcase	this becomes a 3/3 Construct artifact creature with flying
 1	1	you skip your next turn	Wormfang Manta	you skip your next turn
-1	1	you take an extra turn after this @n=1	Wormfang Manta	you take an extra turn after this one
 1	1	destroy target nonbasic @type=land unless its controller has this deal @n=6 damage to them	Lava Blister	destroy target nonbasic land unless its controller has this deal 6 damage to them
 1	1	collect evidence @n=6 : @self becomes an @type=artifact @type=creature	Kylox's Voltstrider	collect evidence 6 : this vehicle becomes an artifact creature
 1	1	you may cast an @type=instant or @type=sorcery spell from among cards exiled with it	Kylox's Voltstrider	you may cast an instant or sorcery spell from among cards exiled with it
@@ -6066,7 +6044,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	return @n=2 target @type=creature cards from your graveyard to your hand unless any player pays @mana={x}	Soul Strings	return two target creature cards from your graveyard to your hand unless any player pays {X}
 1	1	this has @kw=vigilance as long as you control a stickered permanent	Grabby Tabby	this has vigilance as long as you control a stickered permanent
 1	1	this deals @n=2 damage to target @type=creature and each other @type=creature that shares a color with it	Cleansing Beam	this deals 2 damage to target creature and each other creature that shares a color with it
-1	1	this can't attack unless defending player controls a @sub=forest	Gorilla Pack	this can't attack unless defending player controls a Forest
 1	1	all @color=white auras you own attached to it to their owners' hands	Word of Undoing	all white auras you own attached to it to their owners' hands
 1	1	create a @sub=giant @sub=badger token	Greensleeves	create a Giant Badger token
 1	1	prevent all combat damage another target @type=creature would deal this turn	Falling Timber	prevent all combat damage another target creature would deal this turn
@@ -6581,7 +6558,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	this becomes a @pt=4/4 @sub=spirit @type=artifact @type=creature	Jade Idol	this becomes a 4/4 Spirit artifact creature
 1	1	return target @color=white or @color=black @type=creature you control to its owner 's hand	Escape Routes	return target white or black creature you control to its owner's hand
 1	1	this becomes a @pt=4/4 @sub=illusion @type=creature with @kw=flying in addition to its other types	Halcyon Glaze	this becomes a 4/4 Illusion creature with flying in addition to its other types
-1	1	this can't attack unless defending player controls a @sub=swamp	Bog Serpent	this can't attack unless defending player controls a Swamp
 1	1	unless you sacrifice an @sub=island , sacrifice this and it deals @n=6 damage to you	Elder Spawn	unless you sacrifice an Island, sacrifice this and it deals 6 damage to you
 1	1	it becomes a @pt=2/2 @sub=soldier @type=creature	Opal Caryatid	it becomes a 2/2 Soldier creature
 1	1	look at any unopened booster pack in the draft or any booster pack not being looked at by another player	Whispergear Sneak	look at any unopened booster pack in the draft or any booster pack not being looked at by another player
@@ -6629,7 +6605,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	cast this only before blockers are declared	Rapid Fire	cast this only before blockers are declared
 1	1	all damage that would be dealt to you this turn by target attacking @type=creature is dealt to this instead	Shimian Night Stalker	all damage that would be dealt to you this turn by target attacking creature is dealt to this instead
 1	1	this doesn't untap during your untap step if it attacked during your last turn	Goblin Rock Sled	this doesn't untap during your untap step if it attacked during your last turn
-1	1	this can't attack unless defending player controls a @sub=mountain	Goblin Rock Sled	this can't attack unless defending player controls a Mountain
 1	1	this deals damage to any target equal to the number of @color=red mana symbols in the sacrificed @type=creature 's mana cost	Fiery Bombardment	this deals damage to any target equal to the number of red mana symbols in the sacrificed creature's mana cost
 1	1	change the target of target spell or ability that targets only this	Silver Wyvern	change the target of target spell or ability that targets only this
 1	1	the new target must be a @type=creature	Silver Wyvern	the new target must be a creature

@@ -155,17 +155,21 @@ Reading every placeholder for real is the long route to 100%. The one-stretch ph
 |---|---|---|
 | | whole pool (32,220) | top 5,000 | top 1,000 |
 |---|---|---|---|
-| old parser, fully read | 18,494 (57.4%) | 3,025 (60.7%) | 848 (85.7%) |
-| mesh, fully read, no placeholders | 18,610 (57.8%) | 3,045 (61.1%) | 849 (85.8%) |
-| mesh, working | 18,478 (57.3%) | 3,036 (60.9%) | 849 (85.8%) |
-| **mesh, read with named placeholders** | **25,274 (78.4%)** | **3,969 (79.6%)** | **930 (94.0%)** |
-| mesh, the same, counting abilities whose instructions are all placeholders | 31,776 (98.6%) | 4,920 (98.7%) | 983 (99.4%) |
+| old parser, fully read | 18,606 (57.7%) | 3,043 (61.1%) | 848 (85.7%) |
+| mesh, fully read, no placeholders | 18,819 (58.4%) | 3,081 (61.8%) | 849 (85.8%) |
+| mesh, working | 18,668 (57.9%) | 3,067 (61.5%) | 849 (85.8%) |
+| **mesh, read with named placeholders** | **25,490 (79.1%)** | **3,998 (80.2%)** | **931 (94.1%)** |
+| mesh, the same, counting abilities whose instructions are all placeholders | 31,776 (98.6%) | 4,922 (98.8%) | 983 (99.4%) |
 
-(Cards ranked by play rate. These numbers include the absorb retry, described below.)
+(Cards ranked by play rate. Final run of 9 Dec at 16:38, on everything merged that day: the absorb retry and the rephrasings below, and the parser session's named kinds and extra turn. The strict share went 78.2% → 78.4% (absorb retry) → 78.6% (rephrasings) → 79.1% (the parser's named kinds).)
 
 **The absorb retry.** About 300 abilities are refused after the instructions because a placeholder holds what a later phrase points back to: in Praetor's Grasp, the unread search holds the opponent that "that player" names. Such an ability is read once more. After the first placeholder, any stretch that points back ("that player", "its controller", "this way", "it") becomes a placeholder too, and what is read before the hole stays read. This frees 90 cards, among them Chain of Vapor.
 
-The 98% target is met only in the second sense. It is close to the old parser's "parsed" (98.3% in the census): the trigger, cost and conditions are read, and the instructions are named but unread. The real gap is the 6,550 cards stopped only by an ability whose every instruction is a placeholder. `reports/whole_body.tsv` lists their phrases, by pattern. There are 6,864 patterns, and the commonest covers 40 cards ("this enters prepared", "roll a d20", "this can be your commander", "you control enchanted creature"). It is a tail of near-singletons, not a few big shapes. That is the vocabulary tail: verbs the old parser doesn't know ("connives"), one-sentence statics ("enters with a charge counter on it for each time it was kicked"), and temporary triggers ("Until end of turn, whenever a player taps an Island …").
+**Brick blame (9 Dec, afternoon).** For each whole-body phrase, `analysis/brick_blame.py` finds the shortest stretch (1–4 words) whose removal lets the old parser read the rest. That stretch is the brick nobody has taught it. `reports/brick_blame.txt` ranks them: "attacking or blocking" (124 abilities), "prepared" (67), "each get" (54), keyword X and level up (50 each), "at end of combat" (35), "until the end of your next turn" (33), "attacks this turn if able" (32), "twice" (22). No hidden big brick turned up. The list is a ranked worklist of small ones. About 6,900 abilities have no 1–4 word blame: each needs a new clause, not a word.
+
+**Rephrasings.** When a stretch won't read as written, the mesh tries a wording the old parser knows. "Target creatures each get" becomes "get". "Draw two additional cards" becomes "draw two cards". "X twice" becomes X, X. "Until the end of your next turn" becomes "until your next turn", with the duration moved to the end of that turn. The parser session turned "prepared", "can be your commander", "can't be blocked by more than one creature", "must be blocked if able" and three more into named kinds ("read, waiting on rules"), and taught the old parser "take an extra turn after this one".
+
+The 98% target is met only in the second sense. It is close to the old parser's "parsed" (98.3% in the census): the trigger, cost and conditions are read, and the instructions are named but unread. The real gap is the 6,332 cards stopped only by an ability whose every instruction is a placeholder. `reports/whole_body.tsv` lists their phrases, by pattern. There are 6,777 patterns. The commonest are a quoted ability cut loose by the "and" cut (40 cards, see Known limits), "roll a d20" (34), "you control enchanted creature" (26) and the "toughness" / "its power" fragments, also from the "and" cut (46). It is a tail of near-singletons, not a few big shapes. That is the vocabulary tail: verbs the old parser doesn't know ("connives"), one-sentence statics ("enters with a charge counter on it for each time it was kicked"), and temporary triggers ("Until end of turn, whenever a player taps an Island …").
 
 Next, by size:
 
