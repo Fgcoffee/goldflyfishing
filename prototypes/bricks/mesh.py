@@ -154,6 +154,9 @@ _REPHRASE = (
         r"\1\2 and \3 ",
         None,
     ),
+    # "create a tapped 2/2 black Zombie creature token" is "... token that's tapped"
+    (re.compile(r"\bcreate (a|an) tapped (.+? token)\b"), r"create \1 \2 that's tapped", None),
+    (re.compile(r"\bcreate (\S+) tapped (.+? tokens)\b"), r"create \1 \2 that are tapped", None),
     # "create a number of Treasure tokens equal to its power" is "create X Treasure
     # tokens, where X is its power" - unless the words already have an X of their own
     (
