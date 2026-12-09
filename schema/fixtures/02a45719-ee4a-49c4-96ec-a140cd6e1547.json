@@ -1,0 +1,189 @@
+{
+ "ir_version": 2,
+ "oracle_id": "02a45719-ee4a-49c4-96ec-a140cd6e1547",
+ "name": "The Foretold Soldier",
+ "card_hash": "4fafe30ca7a1d0f1a5d61f604c7d5184",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "02a45719-ee4a-49c4-96ec-a140cd6e1547",
+  "name": "The Foretold Soldier",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "The Foretold Soldier",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Alien",
+      "Zombie",
+      "Soldier"
+     ]
+    },
+    "oracle_text": "This creature must be blocked if able.\nThis creature can't be blocked by more than one creature.\nWhenever this creature deals damage, exile it face down. It becomes foretold.\nForetell {1}{G} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)",
+    "power": "6",
+    "toughness": "6",
+    "colors": 16,
+    "keywords": [
+     "Foretell"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 10151,
+  "scryfall_uri": "https://scryfall.com/card/who/102/the-foretold-soldier?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "02a45719-ee4a-49c4-96ec-a140cd6e1547",
+   "name": "The Foretold Soldier",
+   "face": 0,
+   "face_name": "The Foretold Soldier",
+   "card_hash": "4fafe30ca7a1d0f1a5d61f604c7d5184",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "must-be-blocked-if-able",
+       "text": "This creature must be blocked if able."
+      }
+     ],
+     "text": "This creature must be blocked if able."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "max-one-blocker",
+       "text": "This creature can't be blocked by more than one creature."
+      }
+     ],
+     "text": "This creature can't be blocked by more than one creature."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-it-becomes-foretold",
+       "text": "It becomes foretold ."
+      }
+     ],
+     "text": "Whenever this creature deals damage, exile it face down. It becomes foretold.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        60,
+        61
+       ]
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this deals damage"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Foretell {1}{G}",
+     "functions_in": {
+      "$set": [
+       1
+      ]
+     },
+     "keyword": "Foretell",
+     "alternative_cost": {
+      "$": "AlternativeCost",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 1,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "kind": 2,
+            "colors": 16,
+            "text": "{G}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "keyword": "Foretell",
+      "text": "Foretell {1}{G}"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever this creature deals damage, exile it face down. It becomes foretold.",
+     "reason": "not fully consumed",
+     "consumed": 11,
+     "remaining": [
+      "It",
+      "becomes",
+      "foretold",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

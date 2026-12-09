@@ -1,0 +1,287 @@
+{
+ "ir_version": 2,
+ "oracle_id": "ea9f4de3-fc35-435a-8dff-a5657d14a9bd",
+ "name": "Daretti, Scrap Savant",
+ "card_hash": "50a75edb968a3dc61df1fb51cc0f07aa",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "ea9f4de3-fc35-435a-8dff-a5657d14a9bd",
+  "name": "Daretti, Scrap Savant",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Daretti, Scrap Savant",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 32,
+     "subtypes": [
+      "Daretti"
+     ]
+    },
+    "oracle_text": "+2: Discard up to two cards, then draw that many cards.\n−2: Sacrifice an artifact. If you do, return target artifact card from your graveyard to the battlefield.\n−10: You get an emblem with \"Whenever an artifact is put into your graveyard from the battlefield, return that card to the battlefield at the beginning of the next end step.\"\nDaretti, Scrap Savant can be your commander.",
+    "loyalty": "3",
+    "colors": 8
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 2063,
+  "scryfall_uri": "https://scryfall.com/card/cmm/213/daretti-scrap-savant?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "ea9f4de3-fc35-435a-8dff-a5657d14a9bd",
+   "name": "Daretti, Scrap Savant",
+   "face": 0,
+   "face_name": "Daretti, Scrap Savant",
+   "card_hash": "50a75edb968a3dc61df1fb51cc0f07aa",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 21,
+       "targets": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": []
+        },
+        "count": {
+         "$": "Value",
+         "constant": 2
+        },
+        "up_to": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "Discard"
+      },
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 25
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "+2: Discard up to two cards, then draw that many cards.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "text": "+2"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 31,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "sacrifice"
+      },
+      {
+       "$": "Effect",
+       "kind": 219,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 33,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 1,
+          "zones": {
+           "$set": [
+            3
+           ]
+          },
+          "owner": 1
+         },
+         "is_targeted": true,
+         "zone": 2,
+         "text": "return"
+        }
+       ],
+       "text": "if you do"
+      }
+     ],
+     "text": "-2: Sacrifice an artifact. If you do, return target artifact card from your graveyard to the battlefield.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -2
+        },
+        "text": "-2"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 2,
+         "effects": [
+          {
+           "$": "Effect",
+           "kind": 213,
+           "trigger": {
+            "$": "TriggerCondition",
+            "event_kinds": {
+             "$set": [
+              129
+             ]
+            },
+            "text": "at the next end step"
+           },
+           "children": [
+            {
+             "$": "Effect",
+             "kind": 33,
+             "targets": {
+              "$": "ObjectFilter",
+              "remembered": true
+             },
+             "zone": 2,
+             "text": "return"
+            }
+           ],
+           "text": "later"
+          }
+         ],
+         "text": "Whenever an artifact is put into your graveyard from the battlefield , return that card to the battlefield at the beginning of the next end step .",
+         "trigger": {
+          "$": "TriggerCondition",
+          "event_kinds": {
+           "$set": [
+            3
+           ]
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "types_all": 1,
+           "owner": 1,
+           "count": {
+            "$": "Value",
+            "constant": 1
+           }
+          },
+          "uses_last_known_information": true,
+          "text": "whenever something is put into a graveyard"
+         }
+        }
+       ],
+       "rule": "create-emblem",
+       "text": "get an emblem"
+      }
+     ],
+     "text": "-10: You get an emblem with \"Whenever an artifact is put into your graveyard from the battlefield, return that card to the battlefield at the beginning of the next end step.\"",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -10
+        },
+        "text": "-10"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "can-be-your-commander",
+       "text": "this can be your commander."
+      }
+     ],
+     "text": "this can be your commander."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
