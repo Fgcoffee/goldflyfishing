@@ -671,6 +671,12 @@ things, which I haven't started (for the auditor to decide):
   `must-be-blocked-if-able` (a block requirement for the requirement solver).
   Test: `static_rules_real.test.ts`. Unlock review: 208 user and 200 bench
   games identical.
+- **Built: `prepared`** (9 Dec; CR 722; Studious First-Year // Rampant Growth).
+  A permanent with "this enters prepared" becomes prepared as it enters (the
+  ENTERS hook in `dummies.ts` calls `becomePrepared`), and a "becomes
+  prepared" effect does the same on resolution, so the copy of its other face
+  waits in exile to be cast. Test: `prepared_real.test.ts`. Unlock review: 208
+  user games, 0 errors, 0 digests differ.
 - **Stopped 4 Dec at the auditor's usage cap** (4 batches: encore + myriad,
   plot, impending, champion + compleated). Next: miracle (casts from inside a
   trigger's resolution), then soulbond, devour, backup, sunburst, graft,

@@ -1,0 +1,158 @@
+{
+ "ir_version": 2,
+ "oracle_id": "58b0c737-0a84-4f9a-b3b7-300c5de43874",
+ "name": "Studious First-Year // Rampant Growth",
+ "card_hash": "76bc253685949f89ebc4524a07b10f08",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "58b0c737-0a84-4f9a-b3b7-300c5de43874",
+  "name": "Studious First-Year // Rampant Growth",
+  "layout": 25,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Studious First-Year",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Bear",
+      "Wizard"
+     ]
+    },
+    "oracle_text": "This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)",
+    "power": "1",
+    "toughness": "1",
+    "colors": 16,
+    "keywords": [
+     "Prepared"
+    ]
+   },
+   {
+    "$": "FaceDef",
+    "name": "Rampant Growth",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+    "power": "1",
+    "toughness": "1",
+    "colors": 16,
+    "keywords": [
+     "Prepared"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 2569,
+  "scryfall_uri": "https://scryfall.com/card/sos/162/studious-first-year-rampant-growth?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "58b0c737-0a84-4f9a-b3b7-300c5de43874",
+   "name": "Studious First-Year // Rampant Growth",
+   "face": 0,
+   "face_name": "Studious First-Year",
+   "card_hash": "76bc253685949f89ebc4524a07b10f08",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "prepared",
+       "text": "This creature enters prepared."
+      }
+     ],
+     "text": "This creature enters prepared."
+    }
+   ],
+   "failures": []
+  },
+  {
+   "ir_version": 2,
+   "oracle_id": "58b0c737-0a84-4f9a-b3b7-300c5de43874",
+   "name": "Studious First-Year // Rampant Growth",
+   "face": 1,
+   "face_name": "Rampant Growth",
+   "card_hash": "76bc253685949f89ebc4524a07b10f08",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 23,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 16,
+        "supertypes_all": 1,
+        "zones": {
+         "$set": []
+        },
+        "count": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "zone": 2,
+       "keywords": [
+        "tapped"
+       ],
+       "text": "search library"
+      }
+     ],
+     "text": "Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
