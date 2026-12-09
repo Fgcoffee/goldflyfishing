@@ -12,7 +12,7 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 855/1000 fully read
 Top  5000 by play rate: 3049/5000 fully read
 Parsed:     cards 32536 of 33032 (98.50%); abilities 63090 of 63627 (99.16%)
-Working:    cards 18738 of 33032 (56.73%); abilities 46548 of 63627 (73.16%)
+Working:    cards 18744 of 33032 (56.74%); abilities 46562 of 63627 (73.18%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 855
 Top  5000: parsed 4918, working 3047
@@ -54,7 +54,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-specialize`](#keyword-specialize) | not built | - | 0 / 0 / 12 | 0 / 0 / 15 |  |
 | [`keyword-double-team`](#keyword-double-team) | not built | - | 0 / 0 / 10 | 0 / 0 / 19 |  |
 | [`keyword-beam-me-up`](#keyword-beam-me-up) | not built | - | 0 / 0 / 9 | 0 / 0 / 10 |  |
-| [`must-be-blocked-if-able`](#must-be-blocked-if-able) | not built | - | 0 / 0 / 6 | 0 / 0 / 14 | 509.1c |
 | [`keyword-ripple`](#keyword-ripple) | not built | - | 0 / 0 / 5 | 0 / 0 / 5 | 702.60a |
 | [`keyword-gravestorm`](#keyword-gravestorm) | not built | - | 0 / 0 / 2 | 0 / 0 / 3 | 702.69a |
 | [`keyword-boast`](#keyword-boast) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 702.142a |
@@ -110,6 +109,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-graft`](#keyword-graft) | built | - | 0 / 0 / 0 | 0 / 1 / 13 | 702.58a |
 | [`keyword-training`](#keyword-training) | built | - | 0 / 0 / 0 | 0 / 1 / 11 | 702.149a |
 | [`attack-only-if-defender-controls`](#attack-only-if-defender-controls) | built | - | 0 / 0 / 0 | 0 / 0 / 29 | 508.1 |
+| [`must-be-blocked-if-able`](#must-be-blocked-if-able) | built | - | 0 / 0 / 0 | 0 / 0 / 14 | 509.1c |
 | [`keyword-champion`](#keyword-champion) | built | drawback | 0 / 0 / 0 | 0 / 0 / 13 | 702.72a |
 | [`keyword-recover`](#keyword-recover) | built | - | 0 / 0 / 0 | 0 / 0 / 7 | 702.59a |
 | [`cast-only-during-declare-attackers`](#cast-only-during-declare-attackers) | built | - | 0 / 0 / 0 | 0 / 0 / 2 | 307.5 |
@@ -143,7 +143,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Vhal, Eager Scholar, Klement, Novice Acolyte, Skanos, Dragon Vassal, Sarevok the Usurper, Gale, Conduit of the Arcane, Wilson, Bear Comrade, Jaheira, Harper Emissary, Lae'zel, Githyanki Warrior
+- **Cards it would switch on:** Sarevok the Usurper, Gale, Conduit of the Arcane, Alora, Rogue Companion, Ambergris, Citadel Agent, Klement, Novice Acolyte, Viconia, Nightsinger's Disciple, Skanos, Dragon Vassal, Vhal, Eager Scholar
 
 Examples (most played first):
 
@@ -164,7 +164,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Moradin's Disciples, Giant Fire Beetles, Ranger Squadron, Warriors of Tiamat, Dragonblood Twins, Terrors of the Track, Soldiers of the Watch, Lizardfolk Librarians
+- **Cards it would switch on:** Ranger Squadron, Terrors of the Track, Moradin's Disciples, Amber-Plate Ainok, Warriors of Tiamat, Tiefling Outcasts, Dragonblood Twins, Soldiers of the Watch
 
 Examples (most played first):
 
@@ -199,27 +199,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-beam-me-up).
 - **Energize** (#31350): Beam me up {3}{U}
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-beam-me-up).
-
-### must-be-blocked-if-able
-
-- **Status:** not built. **Flags:** -. **CR:** 509.1c
-- **What the engine needs:** this must be blocked if able (a blocking requirement: at least one creature blocks it)
-- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 14 in all.
-- **Unlock:** building it makes 6 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Vinebred Brawler, Fear of Being Hunted, Riveteers Decoy, Gaea's Protector, Inescapable Brute, Goblin Fire Fiend
-
-Examples (most played first):
-
-- **The Foretold Soldier** (#10151): This creature must be blocked if able.
-  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
-- **Maarika, Brutal Gladiator** (#10863): this must be blocked if able.
-  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
-- **Raphael, Ninja Destroyer** (#14178): this must be blocked if able.
-  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
-- **Jurin, Leading the Charge** (#16244): this must be blocked if able.
-  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
-- **Vinebred Brawler** (#16660): This creature must be blocked if able.
-  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
 
 ### keyword-ripple
 
@@ -1214,6 +1193,26 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: attack-only-if-defender-controls).
 - **Manta Ray** (#25304): This creature can't attack unless defending player controls an Island.
   - parser's reading: Continuously: (recognised, done by the engine: attack-only-if-defender-controls).
+
+### must-be-blocked-if-able
+
+- **Status:** built. **Flags:** -. **CR:** 509.1c
+- **What the engine needs:** this must be blocked if able (a blocking requirement: at least one creature blocks it)
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 14 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **The Foretold Soldier** (#10151): This creature must be blocked if able.
+  - parser's reading: Continuously: (recognised, done by the engine: must-be-blocked-if-able).
+- **Maarika, Brutal Gladiator** (#10863): this must be blocked if able.
+  - parser's reading: Continuously: (recognised, done by the engine: must-be-blocked-if-able).
+- **Raphael, Ninja Destroyer** (#14178): this must be blocked if able.
+  - parser's reading: Continuously: (recognised, done by the engine: must-be-blocked-if-able).
+- **Jurin, Leading the Charge** (#16244): this must be blocked if able.
+  - parser's reading: Continuously: (recognised, done by the engine: must-be-blocked-if-able).
+- **Vinebred Brawler** (#16660): This creature must be blocked if able.
+  - parser's reading: Continuously: (recognised, done by the engine: must-be-blocked-if-able).
 
 ### keyword-champion
 

@@ -11,6 +11,7 @@
  * search) is at the end.
  */
 
+import { hasPlaceholder } from "../dummies";
 import { ActValues, PlayerScopeValues } from "../../ir";
 import type { Ability, Condition, Effect, ObjectFilter, Restriction } from "../../ir";
 import { CardType, Zone } from "../../kernel/enums";
@@ -390,6 +391,12 @@ export function blockObligations(game: Game, combat: CombatAttacks, defender: Pl
           ? { blockers: [subjectId], attackers: others ?? [], text: r.text }
           : { blockers: others ?? [], attackers: [subjectId], text: r.text },
       );
+    }
+  }
+  // "This must be blocked if able" read as a placeholder (CR 509.1c).
+  for (const attacker of attackers) {
+    if (hasPlaceholder(game, attacker, "must-be-blocked-if-able")) {
+      out.push({ blockers: [], attackers: [attacker.id], text: "must be blocked if able" });
     }
   }
   return out;

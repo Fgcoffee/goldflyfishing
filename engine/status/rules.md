@@ -667,8 +667,10 @@ things, which I haven't started (for the auditor to decide):
   the commanders a deck names and checks nothing, so in play it's a no-op).
   Also `attack-only-if-defender-controls` (508.1c; Dandân): it can't attack
   unless an opponent controls a permanent of the kind its words name; which
-  opponent it then attacks isn't checked (multiplayer). Not yet:
-  `must-be-blocked-if-able` (a block requirement for the requirement solver).
+  opponent it then attacks isn't checked (multiplayer). And
+  `must-be-blocked-if-able` (509.1c; The Foretold Soldier): a "be blocked"
+  obligation (any blocker) in `blockObligations` (restrictions.ts), so the
+  requirement solver makes some creature able to block it do so.
   Test: `static_rules_real.test.ts`. Unlock review: 208 user and 200 bench
   games identical.
 - **Built: `prepared`** (9 Dec; CR 722; Studious First-Year // Rampant Growth).

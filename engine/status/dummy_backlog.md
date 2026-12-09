@@ -10,7 +10,7 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32536 of 33032 (98.50%); abilities 63090 of 63627 (99.16%)
-Working:    cards 18738 of 33032 (56.73%); abilities 46548 of 63627 (73.16%)
+Working:    cards 18744 of 33032 (56.74%); abilities 46562 of 63627 (73.18%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 855
 Top  5000: parsed 4918, working 3047
@@ -25,7 +25,6 @@ Top  5000: parsed 4918, working 3047
 | `keyword-specialize` | recognised | - | 0 / 0 / 12 | 0 | 0 | 15 | Alora, Rogue Companion, Ambergris, Citadel Agent, Gale, Conduit of the Arcane | keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed) |
 | `keyword-double-team` | recognised | - | 0 / 0 / 10 | 0 | 0 | 19 | Amber-Plate Ainok, Champions of Tyr, Dragonblood Twins | keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team |
 | `keyword-beam-me-up` | recognised | - | 0 / 0 / 9 | 0 | 0 | 10 | Federation Resupply, Final Frontier, Open Communications | keyword: a Star Trek (Universes Beyond) keyword: `pay_cost`, the printed effect |
-| `must-be-blocked-if-able` | recognised | - | 0 / 0 / 6 | 0 | 0 | 14 | The Foretold Soldier, Maarika, Brutal Gladiator, Raphael, Ninja Destroyer | this must be blocked if able (a blocking requirement: at least one creature blocks it) (CR 509.1c) |
 | `keyword-ripple` | recognised | - | 0 / 0 / 5 | 0 | 0 | 5 | Surging Dementia, Surging Aether, Surging Flame | keyword: when you cast this spell, reveal the top `amount` cards; you may cast any with the same name without paying their mana costs; the rest go on the bottom (CR 702.60a) |
 | `keyword-gravestorm` | recognised | - | 0 / 0 / 2 | 0 | 0 | 3 | Ominous Harvest, Follow the Bodies, Bitter Ordeal | keyword: when you cast this spell, copy it for each permanent put into a graveyard this turn (CR 702.69a) |
 | `keyword-boast` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | Broadside Bombardiers, Baron Helmut Zemo | keyword: an activated ability (`pay_cost`, the printed effect) activatable only if this attacked this turn, once per turn (CR 702.142a) |
@@ -73,6 +72,7 @@ Top  5000: parsed 4918, working 3047
 | `may-choose-not-to-untap` | recognised | - | 0 / 0 / 0 | 0 | 0 | 46 | Vedalken Shackles, Coffin Queen, Immovable Rod | its controller may choose not to untap this during their untap step (the untap step asks instead of untapping it; the card's "for as long as this remains tapped" abilities rely on it) (CR 502.3) |
 | `attack-only-if-defender-controls` | implemented | - | 0 / 0 / 0 | 0 | 0 | 29 | Dandân, Pirate Ship, Serpent of the Endless Sea | this can't attack unless the defending player controls a permanent of the named kind (an attack restriction with a condition on the defending player) (CR 508.1) |
 | `keyword-teamwork` | recognised | - | 0 / 0 / 0 | 0 | 0 | 17 | HULK SMASH!, We Say Thee Nay!, Earth's Mightiest Heroes | keyword: an optional additional cost: tap untapped creatures you control with total power `amount` or more for the card's bonus (CR 702.194a) |
+| `must-be-blocked-if-able` | implemented | - | 0 / 0 / 0 | 0 | 0 | 14 | The Foretold Soldier, Maarika, Brutal Gladiator, Raphael, Ninja Destroyer | this must be blocked if able (a blocking requirement: at least one creature blocks it) (CR 509.1c) |
 | `keyword-champion` | implemented | drawback | 0 / 0 / 0 | 0 | 0 | 13 | Wanderwine Prophets, Mistbind Clique, Wren's Run Packmaster | keyword: when this enters, exile another `targets` you control or sacrifice this; return it when this leaves (CR 702.72a) |
 | `keyword-recover` | implemented | - | 0 / 0 / 0 | 0 | 0 | 7 | Garza's Assassin, Grim Harvest, Icefall | keyword: when a creature card is put into your graveyard from the battlefield, you may pay `pay_cost` to return this from your graveyard to your hand; otherwise exile this (CR 702.59a) |
 | `cast-only-during-declare-attackers` | implemented | - | 0 / 0 / 0 | 0 | 0 | 2 | Tears of Rage, Teleport | a timing restriction: this spell can be cast only during the declare attackers step (CR 307.5) |
