@@ -66,6 +66,16 @@ DUMMIES: tuple[Dummy, ...] = (
         ),
     ),
     Dummy(
+        "may-choose-not-to-untap",
+        "its controller may choose not to untap this during their untap step (the untap step asks"
+        " instead of untapping it; the card's \"for as long as this remains tapped\" abilities rely"
+        " on it)",
+        "502.3",
+        whole=(
+            r"you may choose not to untap (?:this|it)(?: [a-z]+)? during your untap step\.",
+        ),
+    ),
+    Dummy(
         "begin-game-on-battlefield",
         "a card in the opening hand may start the game on the battlefield (the Leylines)",
         "103.6",

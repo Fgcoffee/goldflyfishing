@@ -234,3 +234,5 @@ Elspeth, Sun's Champion
 Chandra, Torch of Defiance
 Reforge the Soul
 Temporal Mastery
+Questing Beast
+Banishing Light

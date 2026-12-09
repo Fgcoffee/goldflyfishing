@@ -3781,6 +3781,26 @@ def _cant(stream: Stream) -> Effect | None:
                         protected_by_act[Act.ATTACK_PLANESWALKER] = walkers
         elif stream.accept_phrase("be blocked"):
             acts.append(Act.BE_BLOCKED)
+            # "can't be blocked by creatures with power 2 or less" (Questing
+            # Beast), "... by Walls": the blockers it can't be blocked by, the
+            # counterpart both engines ask with (CR 509.1b). Not "by more than
+            # one creature" (a limit on the number, a different rule) or
+            # "except by" (the filter has no negation).
+            look = stream.mark()
+            if stream.accept("by") and not stream.at("more", "two"):
+                blockers = parse_object_filter(stream)
+                if blockers is None or blockers.up_to or (blockers.count is not None and blockers.count != Value.of(1)):
+                    stream.reset(look)
+                else:
+                    protected_by_act[Act.BE_BLOCKED] = replace(blockers, count=None)
+                    if Act.BLOCK in acts:
+                        # "can't block or be blocked by creatures with power
+                        # 2 or greater" (Sneaky Homunculus): the "by" phrase
+                        # covers both acts; the attacker is BLOCK's
+                        # counterpart. Without it, it couldn't block at all.
+                        protected_by_act[Act.BLOCK] = replace(blockers, count=None)
+            else:
+                stream.reset(look)
         elif stream.accept_phrase("be countered"):
             acts.append(Act.BE_COUNTERED)
         elif stream.accept_phrase("be regenerated"):
@@ -3863,6 +3883,10 @@ def _cant_restriction(act, subject, protected_by_act):
         return Restriction(
             act=act, subject=subject, players=protected, text="can't attack you"
         )
+    if act is Act.BLOCK and protected is not None:
+        return Restriction(act=act, subject=subject, counterpart=protected, text="can't block")
+    if act is Act.BE_BLOCKED and protected is not None:
+        return Restriction(act=act, subject=subject, counterpart=protected, text="can't be blocked by")
     if act is Act.ATTACK_PLANESWALKER:
         return Restriction(
             act=act,
@@ -4865,11 +4889,13 @@ def _exile_until(stream: Stream) -> Effect | None:
         return None
     if not stream.accept("until"):
         return None
-    if not (
-        stream.accept_phrase("this creature leaves the battlefield")
-        or stream.accept_phrase("this permanent leaves the battlefield")
-        or stream.accept_phrase("this leaves the battlefield")
-    ):
+    # "until this enchantment / artifact / creature / Equipment leaves the
+    # battlefield" (Banishing Light, Portable Hole, Cast Out): any name for
+    # the source itself.
+    if not stream.accept("this"):
+        return None
+    stream.accept(*SELF_NOUNS)
+    if not stream.accept_phrase("leaves the battlefield"):
         return None
     return Effect(
         EffectKind.EXILE,
@@ -5391,6 +5417,16 @@ def _counted_filter(stream: Stream):
     something a condition says.
     """
     mark = stream.mark()
+    if stream.at_phrase("your commander"):
+        # "As long as you control your commander" (CR 903.3): at least one
+        # commander you own, on the battlefield under your control.
+        spec = parse_object_filter(stream)
+        if spec is not None and spec.is_commander and spec.count is None:
+            from ..rules.kernel.query import NumericConstraint
+
+            return NumericConstraint.at_least(1), spec
+        stream.reset(mark)
+        return None, None
     another = stream.at("another")
     constraint = _condition_quantity(stream)
     if constraint is None:
@@ -5967,6 +6003,17 @@ def _state_condition(stream: Stream):
     elif stream.accept("enchanted"):
         # "As long as this is enchanted" (CR 303.4): an Aura is attached.
         narrowed = replace(subject, has_attached=ObjectFilter(subtypes_any=("Aura",)))
+    elif subject.source_only and stream.accept_phrase("attached to"):
+        # Only "this ... is attached to": "if enchanted Equipment is attached
+        # to a creature, destroy that creature" (Artificer's Hex) would need
+        # "that creature" to be the host, which nothing binds yet.
+        # "As long as this Equipment is attached to a creature" (Conqueror's
+        # Flail, The Aetherspark): what it's attached to (CR 301.5, 303.4).
+        host = parse_object_filter(stream)
+        if host is None or host.up_to or (host.count is not None and host.count != Value.of(1)):
+            stream.reset(mark)
+            return None
+        narrowed = replace(subject, attached_to=replace(host, count=None))
     elif stream.accept("monstrous"):
         # CR 701.37b: monstrosity marks it with a "monstrous" counter, which
         # both engines read (resolve's MONSTROSITY executor).

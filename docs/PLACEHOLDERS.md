@@ -6,16 +6,16 @@
 
 ```
 Cards:      33399  (367 with no text, 0 unrepresentable, 0 crashed)
-Fully read: 18538 of 33032  (56.12%)
-Abilities:  46331 of 63627  (72.82%)
+Fully read: 18694 of 33032  (56.59%)
+Abilities:  46573 of 63627  (73.20%)
 Top   100 by play rate: 97/100 fully read
-Top  1000 by play rate: 853/1000 fully read
-Top  5000 by play rate: 3013/5000 fully read
-Parsed:     cards 32420 of 33032 (98.15%); abilities 62973 of 63627 (98.97%)
-Working:    cards 18386 of 33032 (55.66%); abilities 46035 of 63627 (72.35%)
+Top  1000 by play rate: 855/1000 fully read
+Top  5000 by play rate: 3031/5000 fully read
+Parsed:     cards 32461 of 33032 (98.27%); abilities 63014 of 63627 (99.04%)
+Working:    cards 18540 of 33032 (56.13%); abilities 46231 of 63627 (72.66%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 992, working 853
-Top  5000: parsed 4892, working 3004
+Top  1000: parsed 993, working 855
+Top  5000: parsed 4905, working 3022
 ```
 
 ## How placeholders work
@@ -52,7 +52,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 |---|---|---|---|---|---|
 | [`keyword-soulbond`](#keyword-soulbond) | not built | - | 0 / 2 / 23 | 0 / 2 / 25 | 702.95a |
 | [`keyword-devour`](#keyword-devour) | not built | - | 0 / 2 / 12 | 0 / 3 / 23 | 702.82a |
-| [`keyword-backup`](#keyword-backup) | not built | - | 0 / 1 / 19 | 0 / 2 / 25 | 702.165a |
+| [`keyword-backup`](#keyword-backup) | not built | - | 0 / 1 / 21 | 0 / 2 / 25 | 702.165a |
 | [`keyword-sunburst`](#keyword-sunburst) | not built | - | 0 / 1 / 13 | 0 / 1 / 15 | 702.44a |
 | [`keyword-partner-with`](#keyword-partner-with) | not built | - | 0 / 1 / 11 | 0 / 2 / 25 | 702.124 |
 | [`keyword-graft`](#keyword-graft) | not built | - | 0 / 1 / 11 | 0 / 1 / 13 | 702.58a |
@@ -68,6 +68,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-spree`](#keyword-spree) | not built | drawback | 0 / 0 / 0 | 1 / 8 / 21 | 702.172a |
 | [`keyword-job-select`](#keyword-job-select) | not built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.182a |
 | [`keyword-exploit`](#keyword-exploit) | not built | - | 0 / 0 / 0 | 0 / 2 / 23 | 702.110a |
+| [`may-choose-not-to-untap`](#may-choose-not-to-untap) | not built | - | 0 / 0 / 0 | 0 / 0 / 46 | 502.3 |
 | [`keyword-teamwork`](#keyword-teamwork) | not built | - | 0 / 0 / 0 | 0 / 0 / 17 | 702.194a |
 | [`keyword-gift`](#keyword-gift) | not built | - | 0 / 0 / 0 | 0 / 0 / 1 | 702.174a |
 | [`activate-only-if-you-created-a-token-this-turn`](#activate-only-if-you-created-a-token-this-turn) | not built | drawback | 0 / 0 / 0 | 0 / 0 / 0 | 602.5b |
@@ -155,8 +156,8 @@ Examples (most played first):
 - **Status:** not built. **Flags:** -. **CR:** 702.165a
 - **What the engine needs:** keyword: when this enters, put `amount` +1/+1 counters on target creature; if it's another creature, it gains this creature's other abilities until end of turn
 - **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 25 in all.
-- **Unlock:** building it makes 19 cards fully working (0 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Guardian Scalelord, Emergent Woodwurm, Conclave Sledge-Captain, Boon-Bringer Valkyrie, Scorn-Blade Berserker, Saiba Cryptomancer, Voldaren Thrillseeker, Death-Greeter's Champion
+- **Unlock:** building it makes 21 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Guardian Scalelord, Emergent Woodwurm, Conclave Sledge-Captain, Boon-Bringer Valkyrie, Scorn-Blade Berserker, Bright-Palm, Soul Awakener, Saiba Cryptomancer, Voldaren Thrillseeker
 
 Examples (most played first):
 
@@ -261,7 +262,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Alora, Rogue Companion, Jaheira, Harper Emissary, Rasaad, Monk of Selûne, Klement, Novice Acolyte, Vhal, Eager Scholar, Gale, Conduit of the Arcane, Wilson, Bear Comrade, Skanos, Dragon Vassal
+- **Cards it would switch on:** Jaheira, Harper Emissary, Viconia, Nightsinger's Disciple, Alora, Rogue Companion, Lae'zel, Githyanki Warrior, Wilson, Bear Comrade, Klement, Novice Acolyte, Gale, Conduit of the Arcane, Skanos, Dragon Vassal
 
 Examples (most played first):
 
@@ -282,7 +283,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Moradin's Disciples, Ranger Squadron, Lizardfolk Librarians, Terrors of the Track, Tiefling Outcasts, Soldiers of the Watch, Warriors of Tiamat, Giant Fire Beetles
+- **Cards it would switch on:** Dragonblood Twins, Soldiers of the Watch, Giant Fire Beetles, Warriors of Tiamat, Terrors of the Track, Amber-Plate Ainok, Tiefling Outcasts, Ranger Squadron
 
 Examples (most played first):
 
@@ -472,6 +473,26 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-exploit).
 - **Repository Skaab** (#14109): Exploit
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-exploit).
+
+### may-choose-not-to-untap
+
+- **Status:** not built. **Flags:** -. **CR:** 502.3
+- **What the engine needs:** its controller may choose not to untap this during their untap step (the untap step asks instead of untapping it; the card's "for as long as this remains tapped" abilities rely on it)
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 46 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Coffin Queen** (#12836): You may choose not to untap this creature during your untap step.
+  - parser's reading: Continuously: (recognised, not implemented yet: may-choose-not-to-untap).
+- **Immovable Rod** (#13288): You may choose not to untap this artifact during your untap step.
+  - parser's reading: Continuously: (recognised, not implemented yet: may-choose-not-to-untap).
+- **Helm of Possession** (#15175): You may choose not to untap this artifact during your untap step.
+  - parser's reading: Continuously: (recognised, not implemented yet: may-choose-not-to-untap).
+- **Callous Oppressor** (#16000): You may choose not to untap this creature during your untap step.
+  - parser's reading: Continuously: (recognised, not implemented yet: may-choose-not-to-untap).
+- **Bottomless Vault** (#16721): You may choose not to untap this land during your untap step.
+  - parser's reading: Continuously: (recognised, not implemented yet: may-choose-not-to-untap).
 
 ### keyword-teamwork
 
@@ -1122,7 +1143,7 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 |---|---|---|
 | `approximate-trigger` | 2 / 85 / 798 | Amulet of Vigor: Whenever a permanent you control enters tapped, untap it. |
 | `unread-inert-if-would-instead` | 5 / 32 / 212 | Alhammarret's Archive: If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead. |
-| `unread-plain-as-long-as` | 2 / 31 / 235 | Anger: As long as this card is in your graveyard and you control a Mountain, creatures you control have haste. |
+| `unread-plain-as-long-as` | 2 / 23 / 223 | Anger: As long as this card is in your graveyard and you control a Mountain, creatures you control have haste. |
 | `unread-plain-creatures-you-control` | 3 / 20 / 68 | Birgi, God of Storytelling // Harnfel, Horn of Bounty: Creatures you control can boast twice during each of your turns rather than once. |
 | `unread-activated-until-end-of` | 0 / 19 / 117 | Arcane Lighthouse: {1}, {T}: Until end of turn, creatures your opponents control lose hexproof and shroud and can't have hexproof |
 | `unread-triggered-from-the-top` | 1 / 16 / 54 | Etali, Primal Conqueror // Etali, Primal Sickness: When this enters, each player exiles cards from the top of their library until they exile a nonland card. You  |
@@ -1130,8 +1151,8 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-plain-until-end-of` | 1 / 12 / 78 | High Tide: Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}. |
 | `unread-plain-if-you-would` | 1 / 10 / 20 | Innkeeper's Talent: If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of  |
 | `unread-trigger-the-beginning-of` | 0 / 10 / 46 | Neheb, the Eternal: At the beginning of each of your postcombat main phases, add {R} for each 1 life your opponents have lost this |
+| `unread-plain-activated-abilities-of` | 0 / 10 / 33 | Training Grounds: Activated abilities of creatures you control cost {2} less to activate. This effect can't reduce the mana in t |
 | `unread-triggered-if-this-is` | 0 / 10 / 33 | Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel: Whenever another creature dies, target opponent loses 1 life and you gain 1 life. If this is the fourth time t |
-| `unread-plain-activated-abilities-of` | 0 / 10 / 32 | Training Grounds: Activated abilities of creatures you control cost {2} less to activate. This effect can't reduce the mana in t |
 | `unread-triggered-create-a-number` | 1 / 9 / 31 | Krenko, Tin Street Kingpin: Whenever this attacks, put a +1/+1 counter on it, then create a number of 1/1 red Goblin creature tokens equal |
 | `unread-trigger-you-put-one` | 1 / 9 / 22 | Terrasymbiosis: Whenever you put one or more +1/+1 counters on a creature you control, you may draw that many cards. Do this o |
 | `unread-plain` | 0 / 9 / 116 | Copycrook: You may have this creature enter as a copy of any creature on the battlefield, except it has "Whenever this cr |
@@ -1144,6 +1165,7 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-activated-this-land-becomes` | 0 / 8 / 24 | Mutavault: {1}: This land becomes a 2/2 creature with all creature types until end of turn. It's still a land. |
 | `unread-plain-take-an-extra` | 0 / 8 / 20 | Final Fortune: Take an extra turn after this one. At the beginning of that turn's end step, you lose the game. |
 | `unread-triggered-if-youre-the` | 0 / 8 / 15 | Kazuul, Tyrant of the Cliffs: Whenever a creature an opponent controls attacks, if you're the defending player, create a 3/3 red Ogre creatu |
+| `unread-triggered-pile-reference` | 1 / 7 / 27 | Etali, Primal Storm: Whenever this attacks, exile the top card of each player's library, then you may cast any number of spells fro |
 | `unread-plain-search-your-library` | 1 / 7 / 27 | Finale of Devastation: Search your library and/or graveyard for a creature card with mana value X or less and put it onto the battlef |
 | `unread-activated-activate-abilities-of` | 1 / 7 / 17 | Castle Garenbrig: {2}{G}{G}, {T}: Add six {G}. Spend this mana only to cast creature spells or activate abilities of creatures. |
 | `unread-plain-if-the-gift` | 1 / 7 / 12 | Dawn's Truce: You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you contr |
@@ -1151,7 +1173,6 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-triggered-if-you-have` | 0 / 7 / 30 | Ocelot Pride: At the beginning of your end step, if you gained life this turn, create a 1/1 white Cat creature token. Then i |
 | `unread-activated-you-get-an` | 0 / 7 / 21 | Tezzeret, Cruel Captain: -7: You get an emblem with "At the beginning of combat on your turn, put three +1/+1 counters on target artifa |
 | `unread-trigger-you-attack-a` | 0 / 7 / 10 | Horizon Explorer: Whenever you attack a player, create a Lander token. |
-| `unread-triggered-if-you-control` | 2 / 6 / 27 | Loyal Apprentice: At the beginning of combat on your turn, if you control your commander, create a 1/1 colorless Thopter artifac |
 | `unread-plain-if-this-spell` | 2 / 6 / 22 | Sevinne's Reclamation: Return target permanent card with mana value 3 or less from your graveyard to the battlefield. If this spell w |
 | `unread-trigger-an-opponent-attacks` | 2 / 6 / 10 | Mangara, the Diplomat: Whenever an opponent attacks with creatures, if two or more of those creatures are attacking you and/or planes |
 | `unread-plain-choose-target-creature` | 1 / 6 / 49 | Malakir Rebirth // Malakir Mire: Choose target creature. You lose 2 life. Until end of turn, that creature gains "When this creature dies, retu |
@@ -1181,4 +1202,4 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-plain-rather-than-pay` | 0 / 5 / 21 | Forge Anew: You may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your tur |
 | `unread-triggered-attacking` | 0 / 5 / 19 | Hero of Bladehold: Whenever this creature attacks, create two 1/1 white Soldier creature tokens that are tapped and attacking. |
 
-5052 outline-only clusters in all.
+5027 outline-only clusters in all.

@@ -1,0 +1,215 @@
+{
+ "ir_version": 2,
+ "oracle_id": "b685757b-521e-4353-a233-97052359723d",
+ "name": "Questing Beast",
+ "card_hash": "7c67bec0c182f7de3468321ec5e20d4d",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "b685757b-521e-4353-a233-97052359723d",
+  "name": "Questing Beast",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Questing Beast",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Beast"
+     ]
+    },
+    "oracle_text": "Vigilance, deathtouch, haste\nQuesting Beast can't be blocked by creatures with power 2 or less.\nCombat damage that would be dealt by creatures you control can't be prevented.\nWhenever Questing Beast deals combat damage to an opponent, it deals that much damage to target planeswalker that player controls.",
+    "power": "4",
+    "toughness": "4",
+    "colors": 16,
+    "keywords": [
+     "Vigilance",
+     "Haste",
+     "Deathtouch"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 2686,
+  "scryfall_uri": "https://scryfall.com/card/eld/171/questing-beast?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "b685757b-521e-4353-a233-97052359723d",
+   "name": "Questing Beast",
+   "face": 0,
+   "face_name": "Questing Beast",
+   "card_hash": "7c67bec0c182f7de3468321ec5e20d4d",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Vigilance",
+     "keyword": "Vigilance"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "deathtouch",
+     "keyword": "deathtouch"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "haste",
+     "keyword": "haste"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 150,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "duration": 0,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 24,
+         "subject": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "counterpart": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "power": {
+           "$": "NumericConstraint",
+           "comparison": 3,
+           "value": {
+            "$": "Value",
+            "constant": 2
+           }
+          }
+         },
+         "text": "can't be blocked by"
+        }
+       ],
+       "text": "can't"
+      }
+     ],
+     "text": "this can't be blocked by creatures with power 2 or less."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-plain-combat-damage-that",
+       "text": "Combat damage that would be dealt by creatures you control can't be prevented ."
+      }
+     ],
+     "text": "Combat damage that would be dealt by creatures you control can't be prevented."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 50,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 32,
+        "controller": 4
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 25
+       },
+       "is_targeted": true,
+       "text": "deal damage"
+      }
+     ],
+     "text": "Whenever this deals combat damage to an opponent, it deals that much damage to target planeswalker that player controls.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        61
+       ]
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 1
+      },
+      "to_player": true,
+      "text": "whenever something deals combat damage to a player"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Combat damage that would be dealt by creatures you control can't be prevented.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "Combat",
+      "damage",
+      "that",
+      "would",
+      "be",
+      "dealt",
+      "by",
+      "creatures",
+      "you",
+      "control",
+      "can't",
+      "be",
+      "prevented",
+      "."
+     ],
+     "rule": "plain"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

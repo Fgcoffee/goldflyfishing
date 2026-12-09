@@ -2042,7 +2042,13 @@ def _finish(
         result.failures.append(
             ParseFailure(text, "pile reference without a pile", rule=rule)
         )
-        return Ability.unreadable(text)
+        # The outline is kept as for an unread body (Chandra, Dressed to
+        # Kill lost its outline once its emblem sentence read and only this
+        # check failed): one placeholder for the whole body.
+        return _outline(
+            text, stream, rule, build,
+            approximate=approximate or f"unread-{rule or 'ability'}-pile-reference",
+        )
     return _bound(text, build(effects), result, rule=rule)
 
 
