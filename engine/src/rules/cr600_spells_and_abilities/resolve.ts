@@ -922,6 +922,20 @@ registerExecutor(ir("EffectKind.EXILE"), (resolution, effect) => {
   const keywords = list(effect.keywords);
   // CR 406.3: "exile it face down".
   const faceDown = keywords.includes("face down");
+  // F78: "<player> exiles the top N cards of their library" names no object: the cards are
+  // each such player's top N (CR 406.3, 401), never the source the empty filter falls back to.
+  if (effect.targets == null && effect.players != null && effect.from_zone != null && num(effect.from_zone) === Zone.LIBRARY) {
+    const exiled: ObjectId[] = [];
+    for (const pid of playersOf(resolution, effect)) {
+      const n = Math.max(0, amountOf(resolution, effect));
+      for (const id of player(game, pid).library.slice(0, n)) {
+        const obj = game.objects.get(id);
+        if (obj !== undefined) exiled.push(exile(game, obj, { source: resolution.source, linkId: linkOf(resolution), faceDown }).id);
+      }
+    }
+    if (exiled.length > 0) resolution.remembered = exiled;
+    return;
+  }
   for (const obj of objectsOf(resolution, effect)) {
     const exiled = exile(game, obj, { source: resolution.source, linkId: linkOf(resolution), faceDown });
     if (untilSourceLeaves) returning.push(exiled.id);
