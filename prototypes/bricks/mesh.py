@@ -142,6 +142,13 @@ _REPHRASE = (
     (re.compile(r"\b(draws?) (\S+) additional cards\b"), r"\1 \2 cards", None),
     # "until the end of your next turn" lasts one turn longer than "until your next turn"
     (re.compile(r"\buntil the end of your next turn\b"), "until your next turn", _end_of_next_turn),
+    # "create a number of Treasure tokens equal to its power" is "create X Treasure
+    # tokens, where X is its power" - unless the words already have an X of their own
+    (
+        re.compile(r"^(?!.*\b[xX]\b)(.*?)\ba number of (.+?) equal to (.+)$"),
+        r"\1X \2, where X is \3",
+        None,
+    ),
 )
 
 
