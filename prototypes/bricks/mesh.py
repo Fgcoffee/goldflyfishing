@@ -132,6 +132,12 @@ def _end_of_next_turn(e):
     return e
 
 
+def _loses_the_game(e):
+    if e.kind is EffectKind.PLAYER_WINS:
+        return dataclasses.replace(e, kind=EffectKind.PLAYER_LOSES, text="loses the game")
+    return e
+
+
 #: Wordings the old parser doesn't know that say exactly what one it knows says,
 #: and how to turn the reading of the one into the reading of the other.
 _REPHRASE = (
@@ -152,6 +158,20 @@ _REPHRASE = (
     (
         re.compile(r"^(?!.*\b(?:if|unless|as long as)\b)(.*?)\b(gets? [+-]\S+), (has|gains?) "),
         r"\1\2 and \3 ",
+        None,
+    ),
+    # "you lose the game": the old parser reads only the winning; the engine has both
+    (
+        re.compile(r"\b(lose|loses) the game\b"),
+        lambda m: ("win" if m.group(1) == "lose" else "wins") + " the game",
+        _loses_the_game,
+    ),
+    # "shuffle it into its owner's library" is "its owner shuffles it into their library"
+    (
+        re.compile(
+            r"\bshuffle (it|this|that card|that creature|that permanent) into its owner's library\b"
+        ),
+        r"its owner shuffles \1 into their library",
         None,
     ),
     # "create a tapped 2/2 black Zombie creature token" is "... token that's tapped"
