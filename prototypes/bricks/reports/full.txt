@@ -1,18 +1,18 @@
 top 100000 cards:
   cards with text: 32,220 (100.0%)
   old parser: fully read: 18,494 (57.4%)
-  mesh: fully read, no placeholders: 18,609 (57.8%)
-  mesh: working: 18,477 (57.3%)
-  mesh: read with named placeholders, whole-body placeholders counted: 31,730 (98.5%)
-  mesh: read with named placeholders: 25,184 (78.2%)
+  mesh: fully read, no placeholders: 18,610 (57.8%)
+  mesh: working: 18,478 (57.3%)
+  mesh: read with named placeholders, whole-body placeholders counted: 31,776 (98.6%)
+  mesh: read with named placeholders: 25,274 (78.4%)
 
 named placeholders, by part:
-   15,331  phrase-effect
-    1,691  phrase-condition
-      367  phrase-amount
-      244  phrase-glue-for_each
+   15,652  phrase-effect
+    1,708  phrase-condition
+      370  phrase-amount
+      247  phrase-glue-for_each
       199  phrase-glue-until_eot
-      192  phrase-glue-equal_to
+      193  phrase-glue-equal_to
        87  phrase-glue-while
        43  phrase-glue-control
        25  phrase-glue-except
@@ -20,15 +20,13 @@ named placeholders, by part:
         9  phrase-unless
         4  phrase-glue-unless_pay
 
+wrote 6,864 whole-body patterns to prototypes/bricks/reports/whole_body.tsv
+
 cards not read even with named placeholders, by blocker (a card can have several):
-    6,595  every instruction a placeholder
+    6,550  every instruction a placeholder
              e.g. Esper Sentinel: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player p
              e.g. Everflowing Chalice: This artifact enters with a charge counter on it for each time it was kicked.
              e.g. Sylvan Library: At the beginning of your draw step, you may draw two additional cards. If you do, choose two cards i
-       73  refused whole: plain: 'that player' with no single antecedent
-             e.g. Chain of Vapor: Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice 
-             e.g. Praetor's Grasp: Search target opponent's library for a card and exile it face down. Then that player shuffles. You m
-             e.g. Bribery: Search target opponent's library for a creature card and put that card onto the battlefield under yo
        60  refused whole: keyword: a keyword argument that cannot be read whole
              e.g. Knuckles the Echidna: Treasure Hunter - At the beginning of your upkeep, if you control thirty or more artifacts, you win 
              e.g. Emrakul, the World Anew: protection from spells and from permanents that were cast this turn
@@ -37,30 +35,34 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Pact of Negation: At the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game.
              e.g. Decree of Pain: When you cycle this card, all creatures get -2/-2 until end of turn.
              e.g. Fractured Sanity: Each opponent mills fourteen cards.
-       33  refused whole: plain: 'its controller' with no single antecedent
+       53  refused whole: plain: 'that player' with no single antecedent
+             e.g. Chain of Vapor: Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice 
+             e.g. Praetor's Grasp: Search target opponent's library for a card and exile it face down. Then that player shuffles. You m
+             e.g. Bribery: Search target opponent's library for a creature card and put that card onto the battlefield under yo
+       32  refused whole: plain: 'its controller' with no single antecedent
              e.g. Curse of the Swine: Exile X target creatures. For each creature exiled this way, its controller creates a 2/2 green Boar
              e.g. Deflecting Palm: The next time a source of your choice would deal damage to you this turn, prevent that damage. If da
              e.g. Killing Wave: For each creature, its controller sacrifices it unless they pay X life.
-       31  refused whole: triggered: 'that player' with no single antecedent
+       27  refused whole: triggered: 'that player' with no single antecedent
              e.g. Bloodchief Ascension: Whenever a card is put into an opponent's graveyard from anywhere, if this enchantment has three or 
-             e.g. Combustible Gearhulk: When this creature enters, target opponent may have you draw three cards. If the player doesn't, you
-             e.g. Palantír of Orthanc: At the beginning of your end step, put an influence counter on this and scry 2. Then target opponent
+             e.g. Court of Ambition: At the beginning of your upkeep, each opponent loses 3 life unless they discard a card. If you're th
+             e.g. Thunderbreak Regent: Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, this cr
        27  refused whole: triggered: characteristic of an object it cannot name
              e.g. Skyclave Apparition: When this creature enters, exile up to one target nonland, nontoken permanent you don't control with
              e.g. Sunbird's Invocation: Whenever you cast a spell from your hand, reveal the top X cards of your library, where X is that sp
              e.g. Halana and Alena, Partners: At the beginning of combat on your turn, put X +1/+1 counters on another target creature you control
-       25  refused whole: plain: characteristic of an object it cannot name
+       24  refused whole: plain: characteristic of an object it cannot name
              e.g. Mana Drain: Counter target spell. At the beginning of your next main phase, add an amount of {C} equal to that s
              e.g. Mana Sculpt: Counter target spell. If you control a Wizard, add an amount of {C} equal to the amount of mana spen
              e.g. Titan's Presence: Exile target creature if its power is less than or equal to the revealed card's power.
-       20  refused whole: triggered: 'its controller' with no single antecedent
-             e.g. Ertai Resurrected: When this enters, choose up to one -
-             e.g. Diffusion Sliver: Whenever a Sliver creature you control becomes the target of a spell or ability an opponent controls
-             e.g. Star Athlete: Whenever this creature attacks, choose up to one target nonland permanent. Its controller may sacrif
-       18  refused whole: activated: 'that player' with no single antecedent
+       17  refused whole: activated: 'that player' with no single antecedent
              e.g. Varragoth, Bloodsky Sire: Boast - {1}{B}: Target player searches their library for a card, then shuffles and puts that card on
              e.g. Professor Onyx: -3: Each opponent sacrifices a creature with the greatest power among creatures that player controls
              e.g. Fertilid: {1}{G}, Remove a +1/+1 counter from this creature: Target player searches their library for a basic 
+       17  refused whole: triggered: 'its controller' with no single antecedent
+             e.g. Diffusion Sliver: Whenever a Sliver creature you control becomes the target of a spell or ability an opponent controls
+             e.g. Star Athlete: Whenever this creature attacks, choose up to one target nonland permanent. Its controller may sacrif
+             e.g. Oft-Nabbed Goat: When this creature dies, if it had one or more -1/-1 counters on it, its owner draws that many cards
        15  refused whole: activated: 'its controller' with no single antecedent
              e.g. Xantcha, Sleeper Agent: this enters under the control of an opponent of your choice.
              e.g. Frontline Medic: Sacrifice this creature: Counter target spell with {X} in its mana cost unless its controller pays {
@@ -69,7 +71,7 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Flame of Anor: Choose one. If you control a Wizard as you cast this spell, you may choose two instead.
              e.g. See Double: This spell can't be copied.
              e.g. Let's Play a Game: Choose one. If there are four or more card types among cards in your graveyard, choose one or more i
-       13  refused whole: triggered: player reference on EXILE
+       12  refused whole: triggered: player reference on EXILE
              e.g. Fallen Shinobi: Whenever this creature deals combat damage to a player, that player exiles the top two cards of thei
              e.g. Mind's Dilation: Whenever an opponent casts their first spell each turn, that player exiles the top card of their lib
              e.g. Sire of Stagnation: Whenever a land an opponent controls enters, that player exiles the top two cards of their library a
@@ -81,18 +83,18 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Thousand-Year Storm: Whenever you cast an instant or sorcery spell, copy it for each other instant and sorcery spell you'
              e.g. Krark, the Thumbless: Whenever you cast an instant or sorcery spell, flip a coin. If you lose the flip, return that spell 
              e.g. Ulalek, Fused Atrocity: Whenever you cast an Eldrazi spell, you may pay {C}{C}. If you do, copy all spells you control, then
-        9  refused whole: activated: characteristic of an object it cannot name
+        8  refused whole: activated: characteristic of an object it cannot name
              e.g. Shadowheart, Dark Justiciar: {1}{B}, {T}, Sacrifice another creature: Draw X cards, where X is that creature's power.
              e.g. Ayara, Widow of the Realm // Ayara, Furnace Queen: {T}, Sacrifice another creature or artifact: this deals X damage to target opponent or battle and yo
              e.g. Vivien on the Hunt: +2: You may sacrifice a creature. If you do, search your library for a creature card with mana value
-        9  refused whole: triggered: player reference on REVEAL
-             e.g. Biting-Palm Ninja: Whenever this creature deals combat damage to a player, you may remove a menace counter from it. Whe
-             e.g. Walker of Secret Ways: Whenever this creature deals combat damage to a player, look at that player's hand.
-             e.g. Crosis, the Purger: Whenever this deals combat damage to a player, you may pay {2}{B}. If you do, choose a color, then t
         8  refused whole
              e.g. Skittering Invasion: Create five 0/1 colorless Eldrazi Spawn creature tokens. They have "Sacrifice this token: Add {C}."
              e.g. Hobbit Hole: Halflingcycling {4}
              e.g. Call the Scions: Create two 1/1 colorless Eldrazi Scion creature tokens. They have "Sacrifice this token: Add {C}."
+        8  refused whole: triggered: player reference on REVEAL
+             e.g. Biting-Palm Ninja: Whenever this creature deals combat damage to a player, you may remove a menace counter from it. Whe
+             e.g. Walker of Secret Ways: Whenever this creature deals combat damage to a player, look at that player's hand.
+             e.g. Crosis, the Purger: Whenever this deals combat damage to a player, you may pay {2}{B}. If you do, choose a color, then t
         7  refused whole: keyword: a protection quality that cannot be read
              e.g. Volatile Stormdrake: hexproof from activated and triggered abilities
              e.g. Emrakul, the World Anew: protection from spells and from permanents that were cast this turn
@@ -101,14 +103,6 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Case of the Ransacked Lab: To solve - You've cast four or more instant and sorcery spells this turn.
              e.g. Case of the Stashed Skeleton: To solve - You control no suspected Skeletons.
              e.g. Case of the Shattered Pact: To solve - There are five colors among permanents you control.
-        5  refused whole: static-it: "it" names nothing here
-             e.g. Honored Hierarch: As long as this creature is renowned, it has vigilance and "{T}: Add one mana of any color."
-             e.g. Goblin Glory Chaser: As long as this creature is renowned, it has menace.
-             e.g. Homicidal Seclusion: As long as you control exactly one creature, that creature gets +3/+1 and has lifelink.
-        4  refused whole: plain: a copy's 'choose new targets' is not carried onto 
-             e.g. Narset's Reversal: Copy target instant or sorcery spell, then return it to its owner's hand. You may choose new targets
-             e.g. Wyll's Reversal: Choose target spell or ability with one or more targets. Roll a d20 and add the greatest power among
-             e.g. Increasing Vengeance: Copy target instant or sorcery spell you control. If this spell was cast from a graveyard, copy that
         4  refused whole: plain: a standing prohibition on whatever was just referr
              e.g. Varchild, Betrayer of Kjeldor: Survivors your opponents control can't block, and they can't attack you or planeswalkers you control
              e.g. Psychic Paper: As this Equipment becomes attached to a creature, choose a creature card name and a creature type.
@@ -121,10 +115,6 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Summon: Yojimbo: Until your next turn, creatures can't attack you unless their controller pays {2} for each of those 
              e.g. The Phasing of Zhalfir: Destroy all creatures. For each creature destroyed this way, its controller creates a 2/2 black Phyr
              e.g. Unification: The owner of up to one target creature draws two cards, then shuffles that creature into their libra
-        3  refused whole: chapter: 'that player' with no single antecedent
-             e.g. The Rise of Sozin // Fire Lord Sozin: Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with 
-             e.g. The Long Reach of Night // Animus of Night's Reach: Each opponent sacrifices a creature of their choice unless they discard a card.
-             e.g. Braids's Frightful Return: Target opponent may sacrifice a nonland, nontoken permanent of their choice. If they don't, they los
         3  refused whole: chapter: refers back to another chapter
              e.g. The Creation of Avacyn: You may put the exiled card onto the battlefield if it's a creature card. If you don't put it onto t
              e.g. The Princess Takes Flight: Return the exiled card to the battlefield under its owner's control.
@@ -137,6 +127,9 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Leviathan: This creature can't attack unless you sacrifice two Islands.
              e.g. Floodtide Serpent: This creature can't attack unless you return an enchantment you control to its owner's hand.
              e.g. Exalted Dragon: This creature can't attack unless you sacrifice a land.
+        2  refused whole: plain: a copy's 'choose new targets' is not carried onto 
+             e.g. Narset's Reversal: Copy target instant or sorcery spell, then return it to its owner's hand. You may choose new targets
+             e.g. Increasing Vengeance: Copy target instant or sorcery spell you control. If this spell was cast from a graveyard, copy that
         2  refused whole: condition: 'it was kicked' names another spell; this card has
              e.g. Thieving Skydiver: Kicker {X}. X can't be 0.
              e.g. Ertai's Trickery: Counter target spell if it was kicked.
@@ -146,9 +139,9 @@ cards not read even with named placeholders, by blocker (a card can have several
         2  refused whole: plain: the one who acts was named under a condition
              e.g. Ancient Animus: Put a +1/+1 counter on target creature you control if it's legendary. Then it fights target creature
              e.g. Savage Swipe: Target creature you control gets +2/+2 until end of turn if its power is 2. Then it fights target cr
-        2  refused whole: modal: 'that player' with no single antecedent
-             e.g. Mishra's Command: Choose two -
-             e.g. Auditore Ambush: Choose one or both -
+        2  refused whole: chapter: 'that player' with no single antecedent
+             e.g. The Rise of Sozin // Fire Lord Sozin: Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with 
+             e.g. The Long Reach of Night // Animus of Night's Reach: Each opponent sacrifices a creature of their choice unless they discard a card.
         2  refused whole: triggered: unbound player reference
              e.g. Curse of Obsession: At the beginning of enchanted player's draw step, that player draws two additional cards.
              e.g. Nicol Bolas: Whenever this deals damage to an opponent, that player discards their hand.
@@ -158,8 +151,6 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Megaton's Fate: Choose one -
         1  refused whole: plain: a combat cost scaled by something the engine canno
              e.g. Elephant Grass: Nonblack creatures can't attack you unless their controller pays {2} for each creature they control 
-        1  refused whole: cost: unreadable cost component at 'Exile'
-             e.g. Synthesis Pod: {1}{U/P}, {T}, Exile a spell you control: Target opponent reveals cards from the top of their librar
         1  refused whole: plain: a cost lifting a restriction other than attacking 
              e.g. Awesome Presence: Enchanted creature can't be blocked unless defending player pays {3} for each creature they control 
         1  refused whole: modal: 'its controller' with no single antecedent
@@ -168,11 +159,7 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Markov Retribution: Choose one or both -
         1  refused whole: triggered: 'other target' after another target
              e.g. Rhino, Terrible Trampler: When this enters, destroy target artifact or land. Distribute three +1/+1 counters among up to three
-        1  refused whole: activated: player reference on REVEAL
-             e.g. Rakdos Augermage: {T}: Reveal your hand and discard a card of target opponent's choice. Then that player reveals their
-        1  refused whole: plain: player reference on EXILE
-             e.g. Specter's Shriek: Target opponent reveals their hand. You may choose a nonland card from it. If you do, that player ex
 
-real	16m1.268s
-user	15m52.258s
-sys	0m1.062s
+real	17m28.511s
+user	17m19.931s
+sys	0m0.746s

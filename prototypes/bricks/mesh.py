@@ -272,14 +272,34 @@ def delayed_trigger(words: str):
     raise Gap(f"old parser can't read the delay: {words}")
 
 
+#: Words that point back at something named earlier (CR 608.2c's "that player",
+#: piles "exiled this way", pronouns): after a placeholder, the thing named may
+#: be inside it, and the passes after the instructions refuse the reading
+_REFERS_BACK = re.compile(
+    r" (?:that|those|the) (?:player|players|card|cards|creature|creatures|permanent|permanents|spell|opponent)s? "
+    r"| (?:its|their) (?:controller|owner)s? | this way | the (?:exiled|revealed|chosen) | the rest "
+    r"| (?:it|them|they|their|its) "
+)
+
+
 class Reading:
     """What one call of the glue did, for the report."""
 
-    def __init__(self, partial: bool = False):
+    def __init__(self, partial: bool = False, absorb: bool = False):
         self.glued = Counter()
         #: keep going past a stretch the old parser can't read, noting it
         self.partial = partial
+        #: after the first placeholder, a stretch that refers back ("that player",
+        #: "this way") is a placeholder too: what it names may be in the hole
+        self.absorb = absorb
         self.unread: list[str] = []
+
+    @property
+    def holed(self) -> bool:
+        return bool(self.unread)
+
+    def refers_back(self, words: str) -> bool:
+        return self.absorb and self.holed and bool(_REFERS_BACK.search(f" {words} "))
 
 
 def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> list[Effect]:
@@ -295,6 +315,8 @@ def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> li
             if mode == "split" and any(u[0] in TESTED_GLUE for u in run):
                 continue
             if run[0][0] in GLUE - {"duration"} and len(run) == 1:
+                continue
+            if reading.refers_back(unfuzz(" ".join(u[3] for u in run), quotes)):
                 continue
             effects = old_read(unfuzz(" ".join(u[3] for u in run), quotes))
             if effects is not None:
@@ -447,9 +469,10 @@ def read_sentences(
         first = sentences[k]
         opener = first[0][1] if first and first[0][0] == "cond" else None
         if opener and mode == "mesh":
-            rest = old_read(
-                unfuzz(" . ".join(" ".join(u[3] for u in sent) for sent in sentences[k:]), quotes)
+            whole = unfuzz(
+                " . ".join(" ".join(u[3] for u in sent) for sent in sentences[k:]), quotes
             )
+            rest = None if reading.refers_back(whole) else old_read(whole)
             if rest is not None:
                 return out + rest
         if opener and opener not in ("DID", "FRAME", "IF") and reading.partial:
@@ -615,7 +638,7 @@ def _clean_start(stream: Stream, start: int) -> bool:
 def _hooked(stream: Stream):
     start = stream.mark()
     key = stream.text()
-    meshing = _STATE["mode"] in ("mesh", "deep", "full")
+    meshing = _STATE["mode"] in ("mesh", "deep", "full", "absorb")
     if meshing:
         effects = _ORIGINAL(stream)
         if effects is not None and stream.done and not _bad(effects):
@@ -637,11 +660,15 @@ def _hooked(stream: Stream):
     except Gap as gap:
         _STATE["why"][key] = str(gap)
         if meshing:
-            holes = Reading(partial=True)
+            holes = Reading(partial=True, absorb=_STATE["mode"] == "absorb")
             try:
                 placed = mesh_text(_rest(stream, start), "mesh", holes)
                 _STATE["holes"][key] = holes.unread
-                if _STATE["mode"] == "full" and not _bad(placed) and not _search_split(placed):
+                if (
+                    _STATE["mode"] in ("full", "absorb")
+                    and not _bad(placed)
+                    and not _search_split(placed)
+                ):
                     # every stretch the old parser can't read is a named placeholder
                     stream.reset(len(stream.tokens))
                     return placed
@@ -828,12 +855,29 @@ def parse_full(card):
     old = parse_card(card)
     with meshed("full") as state:
         full = parse_card(card)
+    retry = None
+    if any(
+        not understood(o) and not placeheld(f)
+        for fo, ff in zip(old.faces, full.faces)
+        if len(fo.abilities) == len(ff.abilities)
+        for o, f in zip(fo.abilities, ff.abilities)
+    ):
+        # refused after the instructions, often because a placeholder holds what a
+        # later "that player" names: once more, with such stretches placeholders too
+        with meshed("absorb"):
+            retry = parse_card(card)
     faces = []
-    for fo, ff in zip(old.faces, full.faces):
+    for n, (fo, ff) in enumerate(zip(old.faces, full.faces)):
         if len(fo.abilities) != len(ff.abilities):
             faces.append(fo)
             continue
-        abilities = tuple(o if understood(o) else f for o, f in zip(fo.abilities, ff.abilities))
+        fr = retry.faces[n].abilities if retry is not None else ff.abilities
+        if len(fr) != len(ff.abilities):
+            fr = ff.abilities
+        abilities = tuple(
+            o if understood(o) else (f if placeheld(f) or not placeheld(r) else r)
+            for o, f, r in zip(fo.abilities, ff.abilities, fr)
+        )
         kept = {a.text for a in abilities}
         failures = tuple(
             x
@@ -844,7 +888,7 @@ def parse_full(card):
     return old, dataclasses.replace(old, faces=tuple(faces)), state
 
 
-def full_report(top: int, examples: int = 2) -> None:
+def full_report(top: int, examples: int = 2, queue: str | None = None) -> None:
     """What the mesh, with every unread stretch a named placeholder, actually
     reads - not a projection: the placeholders go through every pass after the
     instructions, as the old parser's readings do."""
@@ -855,6 +899,9 @@ def full_report(top: int, examples: int = 2) -> None:
     db.registry()
     cards, blockers, parts = Counter(), Counter(), Counter()
     eg: dict[str, list] = {}
+    #: the phrases of abilities whose every instruction is a placeholder, by
+    #: pattern: what to read next, and how many cards each would free
+    whole, whole_cards, whole_eg = Counter(), Counter(), {}
     for i, card in enumerate(db.iter_by_play_rate()):
         if i >= top:
             break
@@ -895,6 +942,16 @@ def full_report(top: int, examples: int = 2) -> None:
                     bad.append("an unparsed instruction")
                 elif placeheld(a, outlines=True):
                     bad.append("every instruction a placeholder")
+                    for e in a.effects:
+                        for n in e.walk():
+                            if (
+                                n.kind is EffectKind.DUMMY
+                                and n.rule.startswith(PHRASE_PREFIX)
+                                and n.text
+                            ):
+                                pattern = normalise(n.text, card.name)[0]
+                                whole[pattern] += 1
+                                whole_eg.setdefault(pattern, (card.name, n.text))
                 else:
                     k = Stream.of(a.text).text()
                     why = next(
@@ -907,6 +964,17 @@ def full_report(top: int, examples: int = 2) -> None:
         if not bad:
             cards["mesh: read with named placeholders"] += 1
             continue
+        if set(bad) == {"every instruction a placeholder"}:
+            for a in f_abs:
+                if not placeheld(a):
+                    for e in a.effects:
+                        for n in e.walk():
+                            if (
+                                n.kind is EffectKind.DUMMY
+                                and n.rule.startswith(PHRASE_PREFIX)
+                                and n.text
+                            ):
+                                whole_cards[normalise(n.text, card.name)[0]] += 1
         for b in set(bad):
             blockers[b] += 1
             eg.setdefault(b, [])
@@ -921,6 +989,15 @@ def full_report(top: int, examples: int = 2) -> None:
     print("\nnamed placeholders, by part:")
     for k, v in parts.most_common():
         print(f"  {v:7,}  {k}")
+    if queue:
+        lines = [
+            "abilities\tcards blocked only by such abilities\tpattern\texample card\texample words"
+        ]
+        for pattern, count in whole.most_common():
+            name, words = whole_eg[pattern]
+            lines.append(f"{count}\t{whole_cards[pattern]}\t{pattern}\t{name}\t{words}")
+        Path(queue).write_text("\n".join(lines) + "\n")
+        print(f"\nwrote {len(whole):,} whole-body patterns to {queue}")
     print("\ncards not read even with named placeholders, by blocker (a card can have several):")
     for k, v in blockers.most_common():
         print(f"  {v:7,}  {k}")
@@ -1088,6 +1165,10 @@ def main() -> int:
         help="only count cards read if every hole were a placeholder",
     )
     ap.add_argument(
+        "--queue",
+        help="with --full: write the phrases of abilities whose every instruction is a placeholder, by pattern",
+    )
+    ap.add_argument(
         "--full",
         action="store_true",
         help="count what the mesh reads with every unread stretch a named placeholder",
@@ -1097,7 +1178,7 @@ def main() -> int:
         project(args.top, args.show)
         return 0
     if args.full:
-        full_report(args.top, args.show)
+        full_report(args.top, args.show, args.queue)
         return 0
     from mtgfish.data.db import CardDatabase
     from mtgfish.parser import parse_card
