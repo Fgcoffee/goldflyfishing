@@ -107,13 +107,34 @@ There are three modes:
 |---|---|---|---|
 | old parser | 18,338 | 18,209 | 129 |
 | mesh | 18,390 | 18,261 | 129 |
-| mesh, one-stretch holes as placeholders | 24,772 | 18,261 | 6,511 |
-| mesh, every hole as a placeholder | 26,512 | 18,261 | 8,251 |
+| mesh, one-stretch holes as placeholders | 24,882 (77%) | 18,261 | 6,621 |
+| mesh, every hole as a placeholder | 26,866 (83%) | 18,261 | 8,605 |
 
 This is an upper bound:
 
 - The hole readings have not been through the passes after `parse_effects`.
 - Some holes are cut in the wrong place ("attacking", "that died"). Those need a better cut, not a placeholder of their own.
+
+### What stops the other 5,354 cards
+
+These 17% stay unread even with every hole a placeholder, because the problem is outside the instructions the mesh reads. The table counts cards by blocker. "Alone" means it is the only thing between the card and fully read; 324 cards have more than one blocker.
+
+| blocker | cards (alone) | e.g. |
+|---|---|---|
+| the trigger: unreadable (968) or read short (719, "approximate-trigger"), or refused (52) | 1,739 | Kutzil, Orcish Bowmasters, Field of the Dead |
+| an "if …," condition the condition reader can't read | 1,436 | Animate Dead ("if it's on the battlefield"), Mangara, Arena of Glory |
+| glue the mesh lacks: "for each" 224, a leading "until end of turn," 183, "for as long as" 79, a trailing "if you control" 41, "at the beginning of the next end step" 38, "except" 23, "until … leaves" 11, "unless" 13 | 616 | Sylvan Library, High Tide, Kellogg, Stubborn Denial |
+| an amount: "where X is …" 319, "equal to …" 178 | 497 | Spymaster's Vault, Chandra's Ignition |
+| a cost (178) or an activation restriction (108) | 286 | Tekuthal, Sunforger, Idol of Oblivion |
+| refused whole by the later passes: "it", "that player" or "its controller" with nothing to name, a pile with no pile, a characteristic of an object it can't name | 240 | Liesa, Etali, Skyclave Apparition, Mana Drain |
+| keyword arguments, modal headers, Saga chapters, Case solve conditions | 78 | Flame of Anor, Case of the Ransacked Lab |
+| mode lines, readings that never reach the glue ("choose one that hasn't been chosen"), other | 138 | Restoration Magic, Monument to Endurance |
+
+Also, 187 cards have a line that made no ability at all (an unreadable mode). That line is never the only blocker.
+
+Most of this is the same problem as the holes: vocabulary, here in the trigger, condition, amount and cost readers rather than in the instructions. The same treatment would work. A named placeholder for an unread trigger, condition, amount or cost covers 3,958 more cards (about 96%), and the missing glue another 616 (about 98%). Each placeholder only gets the card read; it does not put the card on the engine. An unread trigger is the weakest of these, because the engine can't know when to fire it. The ~240 whole refusals are deliberate. Each needs the referent pass taught the case, not a placeholder.
+
+Reading every placeholder for real is the long route to 100%. The one-stretch phrases have a long tail: 3,785 distinct phrases, of which 2,671 appear once. The top 100 cover a quarter of the 8,219 one-stretch abilities, the top 500 half and the top 1,000 two thirds.
 
 ### What the old parser's code holds that glue must copy
 

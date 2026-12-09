@@ -70,13 +70,20 @@ def unfuzz(text: str, quotes: list[str]) -> str:
     t = re.sub(r"@sub=(\S+)", lambda m: m.group(1).capitalize(), t)
     t = re.sub(r"@mana=(\S+)", lambda m: m.group(1).upper(), t)
     t = re.sub(r"@(?:n|pt)=(\S+)", r"\1", t)
-    t = re.sub(r"(?<![{\w])x\b", "X", t)  # the brick text is lower case; X is a name to the old parser
+    t = re.sub(
+        r"(?<![{\w])x\b", "X", t
+    )  # the brick text is lower case; X is a name to the old parser
     return t.replace("@self", "this").replace("@tap", "{T}").replace(" 's", "'s").replace(" ,", ",")
 
 
 GLUE = {"cond", "may", "unless", "duration", "delayed", "exception", "amount", "foreach", "seq"}
 #: glue the old parser must not be handed in split mode: the glue under test
-TESTED_GLUE = {"cond", "may", "unless", "foreach"}  # "cond" covers "if you do" and "if <condition>,"
+TESTED_GLUE = {
+    "cond",
+    "may",
+    "unless",
+    "foreach",
+}  # "cond" covers "if you do" and "if <condition>,"
 
 
 def _bad(effects) -> bool:
@@ -84,7 +91,9 @@ def _bad(effects) -> bool:
     from mtgfish.parser.dummies import is_unread_placeholder
 
     for e in effects:
-        if e.kind == EffectKind.UNPARSED or (e.kind == EffectKind.DUMMY and is_unread_placeholder(getattr(e, "rule", "") or "")):
+        if e.kind == EffectKind.UNPARSED or (
+            e.kind == EffectKind.DUMMY and is_unread_placeholder(getattr(e, "rule", "") or "")
+        ):
             return True
         if _bad(e.children):
             return True
@@ -101,7 +110,9 @@ def old_read(words: str) -> list[Effect] | None:
             effects = parse_effects(stream)
         except Exception:  # noqa: BLE001
             effects = None
-        _CACHE[words] = effects if effects is not None and stream.done and not _bad(effects) else None
+        _CACHE[words] = (
+            effects if effects is not None and stream.done and not _bad(effects) else None
+        )
     return _CACHE[words]
 
 
@@ -146,15 +157,18 @@ def units_of(sentence: str) -> list[tuple]:
             i += 1
             continue
         n, role, name, m = best
-        words = toks[i:i + n]
+        words = toks[i : i + n]
         i += n
         if role not in GLUE or (role == "duration" and words == ["this", "turn"]):
             # "this turn" qualifies as often as it lasts ("for each other spell cast
             # this turn"): the old parser decides
             chunk.extend(words)
             continue
-        if role == "cond" and name == "DID" and (units or chunk or i >= len(toks) or toks[i] != ","
-                                                 or m.group("who") == "it"):
+        if (
+            role == "cond"
+            and name == "DID"
+            and (units or chunk or i >= len(toks) or toks[i] != "," or m.group("who") == "it")
+        ):
             # "if you do," opens a sentence; "if you didn't cast a spell this turn" is a
             # condition, and "if it doesn't" means "otherwise" - both for the old parser
             chunk.extend(words)
@@ -173,7 +187,12 @@ def units_of(sentence: str) -> list[tuple]:
         units.append(("chunk", None, {}, " ".join(chunk)))
     merged = []
     for k, u in enumerate(units):
-        if u[0] == "may" and k + 1 < len(units) and units[k + 1][0] == "chunk" and _PERMISSION.match(units[k + 1][3]):
+        if (
+            u[0] == "may"
+            and k + 1 < len(units)
+            and units[k + 1][0] == "chunk"
+            and _PERMISSION.match(units[k + 1][3])
+        ):
             units[k + 1] = ("chunk", None, {}, u[3].lstrip(", ") + " " + units[k + 1][3])
             continue
         merged.append(u)
@@ -181,20 +200,28 @@ def units_of(sentence: str) -> list[tuple]:
 
 
 #: "If <condition>, <instructions>." - not "if you do" (the DID brick), not a replacement ("would")
-_IF = re.compile(r"^(?:then )?if (?!(?:you|they|that player|the player|it) (?:do|does|did|don't|doesn't|didn't)\b)(?P<cond>.+?) , (?P<rest>.+)$")
+_IF = re.compile(
+    r"^(?:then )?if (?!(?:you|they|that player|the player|it) (?:do|does|did|don't|doesn't|didn't)\b)(?P<cond>.+?) , (?P<rest>.+)$"
+)
 
 
 #: "On your turn, ...", "During an opponent's turn, ...": what's left of a trigger for the effect grammar
-_FRAME = re.compile(r"^(?P<lead>(?:on|during) (?:your|an opponent 's|each opponent 's|each of your) turns?) , (?P<rest>.+)$")
+_FRAME = re.compile(
+    r"^(?P<lead>(?:on|during) (?:your|an opponent 's|each opponent 's|each of your) turns?) , (?P<rest>.+)$"
+)
 
 
 def units_of_sentence(sentence: str) -> list[tuple]:
     m = _FRAME.match(sentence)
     if m:
-        return [("cond", "FRAME", {"lead": m.group("lead")}, f"{m.group('lead')} ,")] + units_of_sentence(m.group("rest"))
+        return [
+            ("cond", "FRAME", {"lead": m.group("lead")}, f"{m.group('lead')} ,")
+        ] + units_of_sentence(m.group("rest"))
     m = _IF.match(sentence)
     if m and " would " not in f" {m.group('cond')} " and " instead" not in f" {sentence} ":
-        return [("cond", "IF", {"cond": m.group("cond")}, m.group(0)[: m.start("rest")].strip())] + units_of(m.group("rest"))
+        return [
+            ("cond", "IF", {"cond": m.group("cond")}, m.group(0)[: m.start("rest")].strip())
+        ] + units_of(m.group("rest"))
     return units_of(sentence)
 
 
@@ -202,8 +229,13 @@ def frame_condition(lead: str, quotes):
     """The condition the old parser makes of a leading frame, found by handing it
     the frame in front of an instruction it surely reads."""
     probe = old_read(unfuzz(lead, quotes) + ", draw a card")
-    if probe and len(probe) == 1 and probe[0].kind is EffectKind.CONDITIONAL and len(probe[0].children) == 1 \
-            and probe[0].children[0].kind is EffectKind.DRAW:
+    if (
+        probe
+        and len(probe) == 1
+        and probe[0].kind is EffectKind.CONDITIONAL
+        and len(probe[0].children) == 1
+        and probe[0].children[0].kind is EffectKind.DRAW
+    ):
         return probe[0].condition
     raise Gap(f"old parser can't read the frame: {unfuzz(lead, quotes)}")
 
@@ -251,10 +283,15 @@ def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> li
                 # tapped", "... at the beginning of the next end step": the condition or
                 # the delay goes outside the choice, as the old parser has it
                 first = effects[0]
-                hoist = first.kind in (EffectKind.CONDITIONAL, EffectKind.DELAYED_TRIGGER) and len(first.children) == 1 \
+                hoist = (
+                    first.kind in (EffectKind.CONDITIONAL, EffectKind.DELAYED_TRIGGER)
+                    and len(first.children) == 1
                     and not first.otherwise
+                )
                 inner = first.children[0] if hoist else first
-                wrapped = Effect(kind=EffectKind.OPTIONAL, players=scope_of(may, quotes), children=(inner,))
+                wrapped = Effect(
+                    kind=EffectKind.OPTIONAL, players=scope_of(may, quotes), children=(inner,)
+                )
                 out.append(dataclasses.replace(first, children=(wrapped,)) if hoist else wrapped)
                 out.extend(effects[1:])
                 reading.glued["may"] += 1
@@ -266,7 +303,13 @@ def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> li
         if role == "chunk":
             if reading.partial:
                 reading.unread.append(unfuzz(text, quotes))
-                out.append(Effect(kind=EffectKind.UNPARSED, text=unfuzz(text, quotes)))
+                hole = Effect(kind=EffectKind.UNPARSED, text=unfuzz(text, quotes))
+                if may is not None:
+                    hole = Effect(
+                        kind=EffectKind.OPTIONAL, players=PlayerFilter(), children=(hole,)
+                    )
+                    may = None
+                out.append(hole)
                 i += 1
                 continue
             raise Gap(f"old parser can't read: {unfuzz(text, quotes)}")
@@ -278,7 +321,12 @@ def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> li
             cost, rest = parse_cost(unfuzz(slots["cost"], quotes))
             if cost is None or rest.strip():
                 raise Gap("unless cost")
-            out[-1] = Effect(kind=EffectKind.UNLESS_PAYS, players=scope_of(slots["who"], quotes), pay_cost=cost, children=(out[-1],))
+            out[-1] = Effect(
+                kind=EffectKind.UNLESS_PAYS,
+                players=scope_of(slots["who"], quotes),
+                pay_cost=cost,
+                children=(out[-1],),
+            )
             reading.glued["unless"] += 1
         elif role == "amount" and name == "WHERE_X":
             pass  # bound over the whole reading by ``finish``, as the old parser does
@@ -299,9 +347,12 @@ def mesh_text(text: str, mode: str, reading: Reading) -> list[Effect]:
     Sentences with no glue under test go to the old parser together, so a
     sentence that leans on the one before ("Spend this mana only ...") is read
     with it."""
-    text = re.sub(r"\bthis\b(?! (?:turn|way|ability|emblem|game|combat|phase|step|mana|spell|creature|"
-                  r"artifact|enchantment|land|planeswalker|card|permanent|token|aura|equipment|vehicle|saga)\b)",
-                  "CARDNAME", text)
+    text = re.sub(
+        r"\bthis\b(?! (?:turn|way|ability|emblem|game|combat|phase|step|mana|spell|creature|"
+        r"artifact|enchantment|land|planeswalker|card|permanent|token|aura|equipment|vehicle|saga)\b)",
+        "CARDNAME",
+        text,
+    )
     s, quotes = normalise(text, "CARDNAME", keep_words=True)
     s = re.sub(r"^[a-z' -]+ — (?!.*@kw)", "", s)
     sentences = [units_of_sentence(x.strip(" ,.")) for x in s.split(" . ") if x.strip(" .,")]
@@ -310,14 +361,18 @@ def mesh_text(text: str, mode: str, reading: Reading) -> list[Effect]:
     return finish(read_sentences(sentences, quotes, mode, reading), unfuzz(s, quotes))
 
 
-def read_sentences(sentences: list[list[tuple]], quotes, mode: str, reading: Reading) -> list[Effect]:
+def read_sentences(
+    sentences: list[list[tuple]], quotes, mode: str, reading: Reading
+) -> list[Effect]:
     out: list[Effect] = []
     k = 0
     while k < len(sentences):
         first = sentences[k]
         opener = first[0][1] if first and first[0][0] == "cond" else None
         if opener and mode == "mesh":
-            rest = old_read(unfuzz(" . ".join(" ".join(u[3] for u in sent) for sent in sentences[k:]), quotes))
+            rest = old_read(
+                unfuzz(" . ".join(" ".join(u[3] for u in sent) for sent in sentences[k:]), quotes)
+            )
             if rest is not None:
                 return out + rest
         if opener:
@@ -325,13 +380,16 @@ def read_sentences(sentences: list[list[tuple]], quotes, mode: str, reading: Rea
             # old parser these cover the rest of the ability ("... return it to the
             # battlefield. It's an enchantment.")
             slots = first[0][2]
-            body = read_sentences([first[1:]] + sentences[k + 1:], quotes, mode, reading)
+            body = read_sentences([first[1:]] + sentences[k + 1 :], quotes, mode, reading)
             if opener == "DID":
                 before = out[-1] if out else None
                 if before is not None and before.kind is EffectKind.UNLESS_PAYS:
                     raise Gap("glue: 'if they do' after 'unless they pay'")
                 done = slots["neg"] in ("do", "does", "did")
-                reflexive = Effect(kind=EffectKind.REFLEXIVE_TRIGGER if done else EffectKind.IF_YOU_DONT, children=tuple(body))
+                reflexive = Effect(
+                    kind=EffectKind.REFLEXIVE_TRIGGER if done else EffectKind.IF_YOU_DONT,
+                    children=tuple(body),
+                )
                 reading.glued["if you do / don't"] += 1
                 if before is not None and before.kind is EffectKind.DELAYED_TRIGGER:
                     # "At the beginning of your next upkeep, return it. If you do, ...":
@@ -348,18 +406,31 @@ def read_sentences(sentences: list[list[tuple]], quotes, mode: str, reading: Rea
                 words = Stream.of(normalize(unfuzz(slots["cond"], quotes)))
                 condition = parse_condition_text(words)
                 if condition is None or not words.done:
-                    raise Gap(f"old parser can't read the condition: {unfuzz(slots['cond'], quotes)}")
+                    raise Gap(
+                        f"old parser can't read the condition: {unfuzz(slots['cond'], quotes)}"
+                    )
                 reading.glued["if <condition>"] += 1
             else:
                 raise Gap(f"glue: {opener}")
-            out.append(Effect(kind=EffectKind.CONDITIONAL, condition=condition, children=tuple(body), text="if"))
+            out.append(
+                Effect(
+                    kind=EffectKind.CONDITIONAL,
+                    condition=condition,
+                    children=tuple(body),
+                    text="if",
+                )
+            )
             return out
         if mode == "split":
             m = k
             while m < len(sentences) and not any(u[0] in TESTED_GLUE for u in sentences[m]):
                 m += 1
             if m > k + 1:
-                together = old_read(unfuzz(" . ".join(" ".join(u[3] for u in sent) for sent in sentences[k:m]), quotes))
+                together = old_read(
+                    unfuzz(
+                        " . ".join(" ".join(u[3] for u in sent) for sent in sentences[k:m]), quotes
+                    )
+                )
                 if together is not None:
                     out.extend(together)
                     k = m
@@ -392,7 +463,7 @@ def finish(effects: list[Effect], words: str) -> list[Effect]:
 
 _ORIGINAL = compile_mod.parse_effects
 _SOURCE: dict[int, tuple] = {}
-_STATE = {"mode": None, "why": {}, "glued": {}, "holes": {}}
+_STATE = {"mode": None, "why": {}, "glued": {}, "holes": {}, "holes_why": {}}
 _original_of = Stream.of.__func__
 
 
@@ -429,7 +500,7 @@ def _clean_start(stream: Stream, start: int) -> bool:
         # not after "•": a mode line ("• Dragons - At the beginning of your upkeep, ...")
         # is the modal reader's to make sense of, not an instruction to carry out
         return True
-    return [t.lower for t in stream.tokens[start:start + 4]] == ["on", "your", "turn", ","]
+    return [t.lower for t in stream.tokens[start : start + 4]] == ["on", "your", "turn", ","]
 
 
 def _hooked(stream: Stream):
@@ -451,7 +522,9 @@ def _hooked(stream: Stream):
     reading = Reading()
     _MESHING[0] += 1
     try:
-        mine = mesh_text(_rest(stream, start), "split" if _STATE["mode"] == "split" else "mesh", reading)
+        mine = mesh_text(
+            _rest(stream, start), "split" if _STATE["mode"] == "split" else "mesh", reading
+        )
     except Gap as gap:
         _STATE["why"][key] = str(gap)
         if meshing:
@@ -459,8 +532,9 @@ def _hooked(stream: Stream):
             try:
                 mesh_text(_rest(stream, start), "mesh", holes)
                 _STATE["holes"][key] = holes.unread
-            except Gap:
-                pass
+            except Gap as stuck:
+                # even reading on past unread stretches, something else stops it
+                _STATE["holes_why"][key] = str(stuck)
         return effects if meshing else None
     finally:
         _MESHING[0] -= 1
@@ -510,8 +584,12 @@ def _inner_hook(stream: Stream):
 
 def _search_split(effects) -> bool:
     for a, b in itertools.pairwise(effects):
-        if a.kind is EffectKind.SEARCH_LIBRARY and b.kind in (EffectKind.PUT_ONTO_BATTLEFIELD, EffectKind.MOVE_ZONE,
-                                                             EffectKind.RETURN_TO_HAND, EffectKind.REVEAL):
+        if a.kind is EffectKind.SEARCH_LIBRARY and b.kind in (
+            EffectKind.PUT_ONTO_BATTLEFIELD,
+            EffectKind.MOVE_ZONE,
+            EffectKind.RETURN_TO_HAND,
+            EffectKind.REVEAL,
+        ):
             return True
     return any(_search_split(e.children) for e in effects)
 
@@ -520,7 +598,7 @@ def _search_split(effects) -> bool:
 def meshed(mode: str):
     """Within this, ``parse_card`` reads with the mesh (``mode`` "mesh" or "split")."""
     global _STATE
-    _STATE = {"mode": mode, "why": {}, "glued": {}, "holes": {}}
+    _STATE = {"mode": mode, "why": {}, "glued": {}, "holes": {}, "holes_why": {}}
     Stream.of = classmethod(_of)
     compile_mod.parse_effects = _hooked
     if mode == "deep":
@@ -548,31 +626,75 @@ def canon(effects) -> str:
 
 
 def kinds(effects) -> str:
-    return " ".join(f"{e.kind.name}" + (f"[{kinds(e.children)}]" if e.children else "") for e in effects)
+    return " ".join(
+        f"{e.kind.name}" + (f"[{kinds(e.children)}]" if e.children else "") for e in effects
+    )
 
 
-def project(top: int) -> None:
+def _why_category(why: str) -> str:
+    """A glue failure's reason without its particular words."""
+    for prefix, label in (
+        ("old parser can't read the condition", "an 'if ...,' condition the old parser can't read"),
+        ("old parser can't read the frame", "an 'on your turn,' frame the old parser can't read"),
+        ("old parser can't read the X", "a 'where X is' the old parser can't read"),
+        (
+            "old parser can't read",
+            "a stretch the old parser can't read (in a sentence the glue can't cut)",
+        ),
+        ("chooser/payer", "a chooser or payer the old parser can't read"),
+    ):
+        if why.startswith(prefix):
+            return label
+    return why
+
+
+def project(top: int, examples: int = 3) -> None:
     """Cards fully read, and working, if each stretch the mesh can't read became a
-    named placeholder (read, not built by the engine) - with one stretch per
-    ability, and with any number."""
+    named placeholder (read, not built by the engine) - and, for the cards that
+    still aren't, what stops them."""
     from mtgfish.data.db import CardDatabase
     from mtgfish.parser import parse_card
-    from mtgfish.parser.compile import understood, working
+    from mtgfish.parser.compile import _unread_cost, understood, working
+    from mtgfish.parser.dummies import APPROXIMATE, UNREAD_PREFIX
 
-    def holes_of(state, ab):
+    def lookup(table, ab):
         k = Stream.of(ab.text).text()
-        found = state["holes"].get(k)
+        found = table.get(k)
         if found is None:
-            found = next((v for kk, v in state["holes"].items() if k.endswith(kk)), None)
+            found = next((v for kk, v in table.items() if k.endswith(kk)), None)
         return found
 
-    def rest_read(ab) -> bool:
-        """Everything but the instructions read: kind, trigger, cost, conditions."""
-        return not ab.unparsed and understood(dataclasses.replace(ab, effects=()))
+    def outside(ab, failures) -> str | None:
+        """What, other than the instructions, the old parser can't read."""
+        if ab.unparsed:
+            f = failures.get(ab.text)
+            return f"refused whole: {f.rule}: {f.reason[:50]}" if f else "refused whole"
+        rules = [n.rule for e in ab.effects for n in e.walk() if n.kind is EffectKind.DUMMY]
+        if any(
+            r.startswith(UNREAD_PREFIX + "trigger-") for r in rules
+        ):  # not "unread-triggered-", a body
+            return "trigger: can't be read"
+        if any(r in APPROXIMATE for r in rules):
+            return (
+                "trigger or other part: read short ("
+                + next(r for r in rules if r in APPROXIMATE)
+                + ")"
+            )
+        if _unread_cost(ab):
+            return "cost: can't be read"
+        if ab.activation_condition is not None and ab.activation_condition.is_unparsed:
+            return "activation restriction: can't be read"
+        if ab.static_condition is not None and ab.static_condition.is_unparsed:
+            return "static condition: can't be read"
+        gate = getattr(ab.trigger, "intervening_if", None) if ab.trigger is not None else None
+        if gate is not None and gate.is_unparsed:
+            return "trigger's 'if': can't be read"
+        return None
 
     db = CardDatabase()
     db.registry()
-    cards, abilities_by = Counter(), Counter()
+    cards, abilities_by, alone, touched = Counter(), Counter(), Counter(), Counter()
+    eg: dict[str, list] = {}
     for i, card in enumerate(db.iter_by_play_rate()):
         if i >= top:
             break
@@ -581,57 +703,113 @@ def project(top: int) -> None:
             mesh = parse_card(card)
         statuses = []
         for fo, fm in zip(old.faces, mesh.faces):
-            pairs = list(zip(fo.abilities, fm.abilities)) if len(fo.abilities) == len(fm.abilities) else \
-                [(a, a) for a in fo.abilities]
+            pairs = (
+                list(zip(fo.abilities, fm.abilities))
+                if len(fo.abilities) == len(fm.abilities)
+                else [(a, a) for a in fo.abilities]
+            )
+            failures = {f.text: f for f in fo.failures}
             texts = {a.text for a in fo.abilities}
-            statuses += ["unread"] * sum(1 for f in fo.failures if f.text not in texts)
+            for f in fo.failures:
+                if f.text not in texts:
+                    statuses.append(
+                        ("blocked", f"line made no ability: {f.rule}: {f.reason[:40]}", f.text)
+                    )
             for ao, am in pairs:
                 if understood(ao):
-                    statuses.append("working" if working(ao) else "read")
-                elif understood(am):
-                    statuses.append("working" if working(am) else "read")
+                    statuses.append(("working" if working(ao) else "read", None, ao.text))
+                    continue
+                if understood(am):
+                    statuses.append(("working" if working(am) else "read", None, ao.text))
                     abilities_by["newly read by the mesh"] += 1
-                else:
-                    holes = holes_of(state, ao)
-                    if holes and rest_read(ao):
-                        statuses.append(f"holes{min(len(holes), 3)}")
-                        abilities_by[f"unread: {min(len(holes), 3)}{'+' if len(holes) >= 3 else ''} stretch(es) short"] += 1
-                    else:
-                        statuses.append("unread")
-                        abilities_by["unread: more than stretches (or outside the instructions)"] += 1
+                    continue
+                problem = outside(ao, failures)
+                if problem is None:
+                    holes = lookup(state["holes"], ao)
+                    if holes:
+                        n = min(len(holes), 3)
+                        statuses.append((f"holes{n}", None, ao.text))
+                        abilities_by[
+                            f"instructions: {n}{'+' if n == 3 else ''} stretch(es) short"
+                        ] += 1
+                        continue
+                    why = lookup(state["holes_why"], ao) or lookup(state["why"], ao)
+                    problem = "instructions: " + (
+                        _why_category(why) if why else "never reached the glue"
+                    )
+                statuses.append(("blocked", problem, ao.text))
+                abilities_by[problem] += 1
         if not statuses:
             continue
         cards["cards with text"] += 1
-        for label, allowed in (("old parser", None), ("mesh", {"working", "read"}),
-                               ("mesh + one-stretch holes as placeholders", {"working", "read", "holes1"}),
-                               ("mesh + every hole as a placeholder", {"working", "read", "holes1", "holes2", "holes3"})):
+        for label, allowed in (
+            ("old parser", None),
+            ("mesh", {"working", "read"}),
+            ("mesh + one-stretch holes as placeholders", {"working", "read", "holes1"}),
+            (
+                "mesh + every hole as a placeholder",
+                {"working", "read", "holes1", "holes2", "holes3"},
+            ),
+        ):
             if allowed is None:
                 full = old.fully_parsed
                 work = full and all(working(a) for f in old.faces for a in f.abilities)
             else:
-                full = all(st in allowed for st in statuses)
-                work = all(st == "working" for st in statuses)
+                full = all(st in allowed for st, _, _ in statuses)
+                work = all(st == "working" for st, _, _ in statuses)
             if full:
                 cards[f"{label}: fully read"] += 1
-                cards[f"{label}: read but not on the engine" if not work else f"{label}: working"] += 1
+                cards[
+                    f"{label}: read but not on the engine" if not work else f"{label}: working"
+                ] += 1
+        blockers = {problem for st, problem, _ in statuses if st == "blocked"}
+        if blockers:
+            cards["not fully read even with every hole a placeholder"] += 1
+            for b in blockers:
+                touched[b] += 1
+            if len(blockers) == 1:
+                b = next(iter(blockers))
+                alone[b] += 1
+                eg.setdefault(b, [])
+                if len(eg[b]) < examples:
+                    eg[b].append((card.name, next(t for st, pr, t in statuses if pr == b)))
     print(f"top {top} cards:")
     for k, v in cards.items():
         print(f"  {k}: {v:,}")
-    print("abilities the old parser doesn't fully read:")
-    for k, v in sorted(abilities_by.items()):
-        print(f"  {k}: {v:,}")
+    print("\nabilities the old parser doesn't fully read, by what stops them:")
+    for k, v in abilities_by.most_common():
+        print(f"  {v:6,}  {k}")
+    print("\ncards still not fully read (with every hole a placeholder), by blocker:")
+    print(
+        "  alone = the only thing between the card and fully read; touched = cards it blocks at all"
+    )
+    print(f"  {'alone':>6} {'touched':>8}  blocker")
+    for k, v in sorted(touched.items(), key=lambda kv: -alone[kv[0]]):
+        if alone[k] or v >= 50:
+            print(f"  {alone[k]:6,} {v:8,}  {k}")
+            for name, text in eg.get(k, []):
+                print(f"{'':20}e.g. {name}: {text[:90]}")
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--top", type=int, default=5000, help="the most played N cards")
     ap.add_argument("--show", type=int, default=12, help="examples of each outcome to print")
-    ap.add_argument("--dump", help="write every newly read ability, with its reading explained, to this file")
-    ap.add_argument("--holes", help="write every 'one stretch short' phrase, with its count and examples, to this file")
-    ap.add_argument("--project", action="store_true", help="only count cards read if every hole were a placeholder")
+    ap.add_argument(
+        "--dump", help="write every newly read ability, with its reading explained, to this file"
+    )
+    ap.add_argument(
+        "--holes",
+        help="write every 'one stretch short' phrase, with its count and examples, to this file",
+    )
+    ap.add_argument(
+        "--project",
+        action="store_true",
+        help="only count cards read if every hole were a placeholder",
+    )
     args = ap.parse_args()
     if args.project:
-        project(args.top)
+        project(args.top, args.show)
         return 0
     from mtgfish.data.db import CardDatabase
     from mtgfish.parser import parse_card
@@ -646,7 +824,9 @@ def main() -> int:
 
     def why_of(state, k):
         """The glue's reason, recorded under the effect's own words (after a cost or trigger)."""
-        return state["why"].get(k) or next((v for kk, v in state["why"].items() if k.endswith(kk)), None)
+        return state["why"].get(k) or next(
+            (v for kk, v in state["why"].items() if k.endswith(kk)), None
+        )
 
     db = CardDatabase()
     db.registry()
@@ -674,7 +854,9 @@ def main() -> int:
         split_state = runs["split"][1]
         faces = zip(old.faces, runs["split"][0].faces, runs["mesh"][0].faces, runs["deep"][0].faces)
         for fo, fs, fm, fd in faces:
-            if not (len(fo.abilities) == len(fs.abilities) == len(fm.abilities) == len(fd.abilities)):
+            if not (
+                len(fo.abilities) == len(fs.abilities) == len(fm.abilities) == len(fd.abilities)
+            ):
                 tally["(ability count differs; face skipped)"] += 1
                 continue
             refused = {Stream.of(f.text).text(): f"{f.rule}: {f.reason}" for f in fs.failures}
@@ -686,11 +868,17 @@ def main() -> int:
                     for label, a in (("mesh", am), ("deep", ad)):
                         if canon(a.effects) != canon(ao.effects) or not ok(a):
                             tally[f"old reads, {label.upper()} CHANGES IT"] += 1
-                            examples["changed"].append((label, name, ao.text, kinds(ao.effects), kinds(a.effects)))
-                    glued = split_state["glued"].get(k) or next((v for kk, v in split_state["glued"].items() if k.endswith(kk)), None)
+                            examples["changed"].append(
+                                (label, name, ao.text, kinds(ao.effects), kinds(a.effects))
+                            )
+                    glued = split_state["glued"].get(k) or next(
+                        (v for kk, v in split_state["glued"].items() if k.endswith(kk)), None
+                    )
                     if not ok(as_):
                         tally["glue check: glue can't split it"] += 1
-                        why = why_of(split_state, k) or "refused after the glue: " + refused.get(k, "?")
+                        why = why_of(split_state, k) or "refused after the glue: " + refused.get(
+                            k, "?"
+                        )
                         gaps[why[:70]] += 1
                     elif not glued:
                         tally["glue check: no glue in it (trivially the same)"] += 1
@@ -700,10 +888,20 @@ def main() -> int:
                             tally["glue check, glue used: identical"] += 1
                         elif kinds(as_.effects) == kinds(ao.effects):
                             tally["glue check, glue used: same shape, details differ"] += 1
-                            examples["differ"].append((name, ao.text, kinds(as_.effects), canon(as_.effects)[:300], canon(ao.effects)[:300]))
+                            examples["differ"].append(
+                                (
+                                    name,
+                                    ao.text,
+                                    kinds(as_.effects),
+                                    canon(as_.effects)[:300],
+                                    canon(ao.effects)[:300],
+                                )
+                            )
                         else:
                             tally["glue check, glue used: different shape"] += 1
-                            examples["differ"].append((name, ao.text, kinds(as_.effects), kinds(ao.effects), ""))
+                            examples["differ"].append(
+                                (name, ao.text, kinds(as_.effects), kinds(ao.effects), "")
+                            )
                     continue
                 for label, a, st in (("mesh", am, runs["mesh"][1]), ("deep", ad, runs["deep"][1])):
                     if ok(a):
@@ -714,15 +912,25 @@ def main() -> int:
                     else:
                         tally[f"old can't read: {label} can't either"] += 1
                         if label == "mesh":
-                            holes = st["holes"].get(k) or next((v for kk, v in st["holes"].items() if k.endswith(kk)), None)
+                            holes = st["holes"].get(k) or next(
+                                (v for kk, v in st["holes"].items() if k.endswith(kk)), None
+                            )
                             if holes is not None:
-                                tally[f"old can't read: mesh reads all but {min(len(holes), 3)}{'+' if len(holes) >= 3 else ''} stretch(es)"] += 1
+                                tally[
+                                    f"old can't read: mesh reads all but {min(len(holes), 3)}{'+' if len(holes) >= 3 else ''} stretch(es)"
+                                ] += 1
                                 if len(holes) == 1:
                                     one_short[" ".join(holes[0].split()[:5])] += 1
-                                    one_short_eg.setdefault(" ".join(holes[0].split()[:5]), (name, holes[0]))
-                                    one_short_all.setdefault(" ".join(holes[0].split()[:5]), []).append((name, holes[0]))
+                                    one_short_eg.setdefault(
+                                        " ".join(holes[0].split()[:5]), (name, holes[0])
+                                    )
+                                    one_short_all.setdefault(
+                                        " ".join(holes[0].split()[:5]), []
+                                    ).append((name, holes[0]))
                         why = why_of(st, k)
-                        gaps_new[label][why[:60] if why else "outside the effects (trigger, cost, referents)"] += 1
+                        gaps_new[label][
+                            why[:60] if why else "outside the effects (trigger, cost, referents)"
+                        ] += 1
     if args.dump:
         Path(args.dump).write_text("\n".join(dump))
     if args.holes:
@@ -736,8 +944,10 @@ def main() -> int:
         print(f"  {k}: {v:,}")
     used = sum(v for k, v in tally.items() if k.startswith("glue check, glue used"))
     if used:
-        print(f"  -> where the glue did the joining, it matches the old parser exactly on "
-              f"{tally['glue check, glue used: identical'] / used:.1%} ({tally['glue check, glue used: identical']:,} of {used:,})")
+        print(
+            f"  -> where the glue did the joining, it matches the old parser exactly on "
+            f"{tally['glue check, glue used: identical'] / used:.1%} ({tally['glue check, glue used: identical']:,} of {used:,})"
+        )
     print("  glue used in those: " + ", ".join(f"{k} {v}" for k, v in glue_used.most_common()))
     print("\ncards:")
     for k, v in sorted(cards.items()):
@@ -760,7 +970,10 @@ def main() -> int:
         print(f"  [{label}] {name}: {text[:110]}\n     old: {k}\n     now: {k2}")
     print("\nwhere split and old differ (sample):")
     for e in examples["differ"][: args.show]:
-        print(f"  {e[0]}: {e[1][:110]}\n     mesh: {e[2]}\n     old:  {e[3]}" + (f"\n     old:  {e[4]}" if e[4] else ""))
+        print(
+            f"  {e[0]}: {e[1][:110]}\n     mesh: {e[2]}\n     old:  {e[3]}"
+            + (f"\n     old:  {e[4]}" if e[4] else "")
+        )
     return 0
 
 
