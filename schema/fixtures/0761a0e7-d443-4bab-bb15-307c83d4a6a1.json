@@ -1,0 +1,244 @@
+{
+ "ir_version": 2,
+ "oracle_id": "0761a0e7-d443-4bab-bb15-307c83d4a6a1",
+ "name": "Lunarch Veteran // Luminous Phantom",
+ "card_hash": "f76f356a4cd72f290d4b84a5ffa3d381",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "0761a0e7-d443-4bab-bb15-307c83d4a6a1",
+  "name": "Lunarch Veteran // Luminous Phantom",
+  "layout": 3,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Lunarch Veteran",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Cleric"
+     ]
+    },
+    "oracle_text": "Whenever another creature you control enters, you gain 1 life.\nDisturb {1}{W} (You may cast this card from your graveyard transformed for its disturb cost.)",
+    "power": "1",
+    "toughness": "1",
+    "colors": 1,
+    "keywords": [
+     "Flying",
+     "Transform",
+     "Disturb"
+    ]
+   },
+   {
+    "$": "FaceDef",
+    "name": "Luminous Phantom",
+    "mana_cost": {
+     "$": "ManaCost"
+    },
+    "has_mana_cost": false,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Spirit",
+      "Cleric"
+     ]
+    },
+    "oracle_text": "Flying\nWhenever another creature you control leaves the battlefield, you gain 1 life.\nIf Luminous Phantom would be put into a graveyard from anywhere, exile it instead.",
+    "power": "1",
+    "toughness": "1",
+    "colors": 1,
+    "color_indicator": 1,
+    "keywords": [
+     "Flying",
+     "Transform",
+     "Disturb"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 3252,
+  "scryfall_uri": "https://scryfall.com/card/inr/32/lunarch-veteran-luminous-phantom?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "0761a0e7-d443-4bab-bb15-307c83d4a6a1",
+   "name": "Lunarch Veteran // Luminous Phantom",
+   "face": 0,
+   "face_name": "Lunarch Veteran",
+   "card_hash": "f76f356a4cd72f290d4b84a5ffa3d381",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 51,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "gain life"
+      }
+     ],
+     "text": "Whenever another creature you control enters, you gain 1 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "other_than_source": true,
+       "controller": 1,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "text": "whenever something enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Disturb {1}{W}",
+     "functions_in": {
+      "$set": [
+       3
+      ]
+     },
+     "keyword": "Disturb",
+     "alternative_cost": {
+      "$": "AlternativeCost",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 1,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "kind": 2,
+            "colors": 1,
+            "text": "{W}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "from_zone": 3,
+      "keyword": "Disturb",
+      "text": "Disturb {1}{W}"
+     }
+    }
+   ],
+   "failures": []
+  },
+  {
+   "ir_version": 2,
+   "oracle_id": "0761a0e7-d443-4bab-bb15-307c83d4a6a1",
+   "name": "Lunarch Veteran // Luminous Phantom",
+   "face": 1,
+   "face_name": "Luminous Phantom",
+   "card_hash": "f76f356a4cd72f290d4b84a5ffa3d381",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 51,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "gain life"
+      }
+     ],
+     "text": "Whenever another creature you control leaves the battlefield, you gain 1 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        2
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "other_than_source": true,
+       "controller": 1,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "uses_last_known_information": true,
+      "text": "whenever something leaves the battlefield"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "self-exile-instead-of-graveyard",
+       "text": "If this would be put into a graveyard from anywhere, exile it instead."
+      }
+     ],
+     "text": "If this would be put into a graveyard from anywhere, exile it instead."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

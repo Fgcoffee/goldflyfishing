@@ -10,6 +10,7 @@
  * cr600_spells_and_abilities/replacement_hooks.ts until cr614 is ported.
  */
 
+import { hasPlaceholder } from "./dummies";
 import { carryPerpetual } from "./cr700_additional_rules/digital_mechanics";
 import { CardType, Layout, Zone, zoneName } from "../kernel/enums";
 import type { CardDef } from "../kernel/card";
@@ -57,6 +58,10 @@ const PERSISTS_ON_BATTLEFIELD: ReadonlySet<number> = new Set([CAST_MODE_PROTOTYP
  * the object may not go there. Callers must not keep using the old one.
  */
 export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options: MoveOptions = {}): GameObject {
+  // CR 614.1a: "If this would be put into a graveyard from anywhere, exile it instead" (Lunarch Veteran's back face).
+  if (toZoneIn === Zone.GRAVEYARD && obj.zone !== Zone.GRAVEYARD && obj.card !== null && hasPlaceholder(game, obj, "self-exile-instead-of-graveyard")) {
+    toZoneIn = Zone.EXILE;
+  }
   const fromZone = obj.zone;
   const owner = obj.owner;
   const hooks = replacementHooks();
