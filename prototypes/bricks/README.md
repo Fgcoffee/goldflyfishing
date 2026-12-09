@@ -156,12 +156,12 @@ Reading every placeholder for real is the long route to 100%. The one-stretch ph
 | | whole pool (32,220) | top 5,000 | top 1,000 |
 |---|---|---|---|
 | old parser, fully read | 18,606 (57.7%) | 3,043 (61.1%) | 848 (85.7%) |
-| mesh, fully read, no placeholders | 18,819 (58.4%) | 3,081 (61.8%) | 849 (85.8%) |
-| mesh, working | 18,668 (57.9%) | 3,067 (61.5%) | 849 (85.8%) |
-| **mesh, read with named placeholders** | **25,490 (79.1%)** | **3,998 (80.2%)** | **931 (94.1%)** |
-| mesh, the same, counting abilities whose instructions are all placeholders | 31,776 (98.6%) | 4,922 (98.8%) | 983 (99.4%) |
+| mesh, fully read, no placeholders | 18,925 (58.7%) | 3,097 (62.1%) | 850 (85.9%) |
+| mesh, working | 18,830 (58.4%) | 3,089 (62.0%) | 850 (85.9%) |
+| **mesh, read with named placeholders** | **25,574 (79.4%)** | **4,011 (80.5%)** | **931 (94.1%)** |
+| mesh, the same, counting abilities whose instructions are all placeholders | 31,770 (98.6%) | 4,921 (98.7%) | 983 (99.4%) |
 
-(Cards ranked by play rate. Final run of 9 Dec at 16:38, on everything merged that day: the absorb retry and the rephrasings below, and the parser session's named kinds and extra turn. The strict share went 78.2% → 78.4% (absorb retry) → 78.6% (rephrasings) → 79.1% (the parser's named kinds).)
+(Cards ranked by play rate. Run of 9 Dec at 22:12 on dbaa451, with the rules session's builds up to c2370b4. The strict share went 78.2% → 78.4% (absorb retry) → 78.6% (rephrasings) → 79.1% (the parser's named kinds, 16:38) → 79.4% (the evening's wordings and "Otherwise"). Fully read went 58.4% → 58.7% and working 57.9% → 58.4% in the evening. The loose share lost 6 cards to the "and" cut fix, all wrong readings before.)
 
 **The absorb retry.** About 300 abilities are refused after the instructions because a placeholder holds what a later phrase points back to: in Praetor's Grasp, the unread search holds the opponent that "that player" names. Such an ability is read once more. After the first placeholder, any stretch that points back ("that player", "its controller", "this way", "it") becomes a placeholder too, and what is read before the hole stays read. This frees 90 cards, among them Chain of Vapor.
 
@@ -169,13 +169,33 @@ Reading every placeholder for real is the long route to 100%. The one-stretch ph
 
 **Rephrasings.** When a stretch won't read as written, the mesh tries a wording the old parser knows. "Target creatures each get" becomes "get". "Draw two additional cards" becomes "draw two cards". "X twice" becomes X, X. "Until the end of your next turn" becomes "until your next turn", with the duration moved to the end of that turn. The parser session turned "prepared", "can be your commander", "can't be blocked by more than one creature", "must be blocked if able" and three more into named kinds ("read, waiting on rules"), and taught the old parser "take an extra turn after this one".
 
-The 98% target is met only in the second sense. It is close to the old parser's "parsed" (98.3% in the census): the trigger, cost and conditions are read, and the instructions are named but unread. The real gap is the 6,332 cards stopped only by an ability whose every instruction is a placeholder. `reports/whole_body.tsv` lists their phrases, by pattern. There are 6,777 patterns. The commonest are a quoted ability cut loose by the "and" cut (40 cards, see Known limits), "roll a d20" (34), "you control enchanted creature" (26) and the "toughness" / "its power" fragments, also from the "and" cut (46). It is a tail of near-singletons, not a few big shapes. That is the vocabulary tail: verbs the old parser doesn't know ("connives"), one-sentence statics ("enters with a charge counter on it for each time it was kicked"), and temporary triggers ("Until end of turn, whenever a player taps an Island …").
+**Families (9 Dec, evening).** `analysis/holes.py` dumps every phrase placeholder in the pool (4 processes, about 3 minutes). `analysis/families.py` groups the ones that still block a card by their first three words, with numbers, mana and the subject normalised. `reports/families.txt` is the result. No single brick covers hundreds of cards. The largest families are:
+
+| family | cards blocked | what it needs |
+|---|---|---|
+| leading "as long as …" | 195 | conditions the old parser can't read, a long tail ("this is untapped", "this is in your graveyard", "N or more cards in your graveyard", an enduring story, …) |
+| "deals N …" variants | 187 | damage shapes: divided, "N times X", "to each of up to X targets" |
+| "enters with … counters" | 140 | kicked, "for each", "a number of": the parser's list |
+| "may cast …" permissions | 126 | casting from exile ("from among", "without paying", "any number of") |
+| "as this enters" | 99 | not glue yet, and no IR for "as this enters, choose …" |
+| "becomes a …" (animation, copies) | 86, or 220 counting every "becomes … creature" hole | **a brick nobody had noticed**: the old parser has no reading for "this land becomes a 3/3 … creature until end of turn", and the IR has no effect for it. Mutavault, Celestial Colonnade, Raging Ravine and the other creature-lands are unread placeholders today. It needs an effect kind (type, colour and P/T setting, with a duration) and an engine executor. |
+| replacements ("if you would", "if a source would", "if a creature would") | about 110 | replacement effects |
+| "the next time … this turn" | 72 | one-shot replacements and preventions |
+
+**More wordings (9 Dec, evening).** "Also" before a verb is dropped ("that creature also gains trample"). A card's "he" or "him" is the card ("he connives"). "Gets +1/+0, has …" is read as "gets +1/+0 and has …", but not when an item carries its own condition: on Aurelia ("gets +2/+0, gains trample if it's red") the "and" would stretch the condition over the +2/+0. That gave 33 more cards read with named placeholders (the Vows, Angelic Destiny, Black Mage's Rod), none lost.
+
+The 98% target is met only in the second sense. It is close to the old parser's "parsed" (98.3% in the census): the trigger, cost and conditions are read, and the instructions are named but unread. The real gap is the 6,243 cards stopped only by an ability whose every instruction is a placeholder. `reports/whole_body.tsv` lists their phrases, by pattern, and `reports/families.txt` groups them. It is a tail of near-singletons, not a few big shapes. That is the vocabulary tail: verbs the old parser doesn't know ("connives"), one-sentence statics ("enters with a charge counter on it for each time it was kicked"), and temporary triggers ("Until end of turn, whenever a player taps an Island …").
 
 Next, by size:
 
 - **Read the commonest whole-body phrases for real.** `reports/full.txt` lists the blockers, and `reports/one_stretch_short.tsv` the phrases.
 - **Refusals where a placeholder hides what a later phrase points back to (about 300 cards).** In Praetor's Grasp, the unread search is the antecedent of "that player". Each needs that phrase read, or the case taught by hand.
-- **Glue still read as placeholders:** "for each" (244), a leading "until end of turn," (199), "equal to" (192), "for as long as" (87).
+- **Glue still read as placeholders:** "for each" (202 holes), a leading "until end of turn," (129), "equal to" (158), "for as long as" (46). Checked on 9 Dec, evening, what each needs:
+  - **Leading "until end of turn,"**: moving it to the end gains nothing. Of 129 holes, the old parser reads none of them moved, because it already reads the leading form whenever it reads what follows. What follows is the problem: creature-lands and animation ("this land becomes a 3/3 … creature"), temporary triggers ("until end of turn, whenever a player taps an Island …") and mana that doesn't empty.
+  - **"For each" before an instruction** ("for each of them, create a token that's a copy of it"; "for each opponent who doesn't, …"): the IR has no loop over objects or players, so this needs an effect kind and an engine executor, not glue. A trailing "for each" is the old parser's own and already read.
+  - **"Equal to"**: where the old parser reads the same thing with "X … where X is …", the mesh now says it so ("create a number of Treasure tokens equal to its power"; 8 more cards fully read). The rest are mostly "equal to its power" after an instruction the old parser can't read.
+  - **"Otherwise, …"** after an "if" sentence is now the conditional's other branch, which the engine already carries out. After "if you do" it is "if you don't". Not when another condition comes between, and not after "as long as". This made 31 more cards fully read (Call of the Wild, Charnel Troll, Behold the Unspeakable); one is refused by a later pass (Thought-Stalker Warlock).
+  - **"For as long as you control this"**: the IR has no duration for it (the old parser's `WHILE_SOURCE_PERSISTS` means until the source leaves, which is narrower). That needs a rules decision. Read as "until it leaves", Kellogg would keep control after the source changed hands.
 
 **Never run a placeheld reading in the engine as it is.** The placeholders do nothing, so what is read around them can be wrong in play. Kellogg would gain control for good, because its "for as long as you control this" is a placeholder. These abilities are "read, not working", and the engine plays only working ones.
 
@@ -197,7 +217,7 @@ The old parser also reads some fragments wrongly when they are handed to it alon
 ### Known limits
 
 - **Some text is lost on the way back.** The brick text is lower case with slots, and the words handed back to the old parser are rebuilt from it ("Wolves" and similar can come back wrong). This only costs readings; the old parser refuses what it can't read.
-- **The "and" cut splits some noun pairs and lists.** "Double target creature's power and toughness" comes out as two pieces ("… power", "toughness"), and so does a quoted ability at the end of a keyword list ("with flying, haste, and "When … dies, …""). The queue then shows fragments ("toughness", "its power", a bare quote). A fix that kept them whole cost 14 cards and doubled the full run's time, so it was reverted until the slow case is found.
+- **The "and" cut no longer splits "power and toughness" or a quoted ability ending a list** (fixed 9 Dec, evening, at the cut itself: no slowdown). On the 459 cards with either shape it costs two readings that were wrong: Druid Class read "becomes a creature with haste" without its power/toughness ability (a 0/0), and Honest Work lost its granted mana ability. The queue now shows whole phrases.
 - **"For each", "as this enters" and leading "as long as"** are not glue yet. They are the commonest reasons the glue can't split an ability the old parser reads.
 
 ## The analysis behind it

@@ -10,7 +10,7 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32537 of 33032 (98.50%); abilities 63090 of 63625 (99.16%)
-Working:    cards 18825 of 33032 (56.99%); abilities 46647 of 63625 (73.32%)
+Working:    cards 18827 of 33032 (57.00%); abilities 46650 of 63625 (73.32%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 856
 Top  5000: parsed 4918, working 3051
@@ -27,7 +27,6 @@ Top  5000: parsed 4918, working 3051
 | `keyword-double-team` | recognised | - | 0 / 0 / 10 | 0 | 0 | 19 | Amber-Plate Ainok, Champions of Tyr, Dragonblood Twins | keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team |
 | `keyword-beam-me-up` | recognised | - | 0 / 0 / 9 | 0 | 0 | 10 | Federation Resupply, Final Frontier, Open Communications | keyword: a Star Trek (Universes Beyond) keyword: `pay_cost`, the printed effect |
 | `keyword-ripple` | recognised | - | 0 / 0 / 5 | 0 | 0 | 5 | Surging Dementia, Surging Aether, Surging Flame | keyword: when you cast this spell, reveal the top `amount` cards; you may cast any with the same name without paying their mana costs; the rest go on the bottom (CR 702.60a) |
-| `keyword-gravestorm` | recognised | - | 0 / 0 / 2 | 0 | 0 | 3 | Ominous Harvest, Follow the Bodies, Bitter Ordeal | keyword: when you cast this spell, copy it for each permanent put into a graveyard this turn (CR 702.69a) |
 | `keyword-boast` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | Broadside Bombardiers, Baron Helmut Zemo | keyword: an activated ability (`pay_cost`, the printed effect) activatable only if this attacked this turn, once per turn (CR 702.142a) |
 | `mana-colour-limit` | implemented | drawback | 0 / 0 / 0 | 8 | 14 | 20 | Exotic Orchard, Fellwar Stone, Chrome Mox | limit the colours a mana ability makes (it makes any colour until then, an overstatement): keywords[0] says how - could-produce (colours the targets permanents could produce), could-produce-type (the same, colorless included), colours-among (colours among the targets permanents), exiled-card (the colours of the card exiled with this), one-of-each-colour-among (one mana of each colour among the targets permanents) (CR 106.7) |
 | `activation-cost-change` | implemented | - | 0 / 0 / 0 | 5 | 6 | 29 | Boseiju, Who Endures, Otawara, Soaring City, Takenuma, Abandoned Mire | an ability that costs less (or more) to activate, per something counted (the channel lands) (CR 601.2f) |
@@ -76,6 +75,7 @@ Top  5000: parsed 4918, working 3051
 | `must-be-blocked-if-able` | implemented | - | 0 / 0 / 0 | 0 | 0 | 14 | The Foretold Soldier, Maarika, Brutal Gladiator, Raphael, Ninja Destroyer | this must be blocked if able (a blocking requirement: at least one creature blocks it) (CR 509.1c) |
 | `keyword-champion` | implemented | drawback | 0 / 0 / 0 | 0 | 0 | 13 | Wanderwine Prophets, Mistbind Clique, Wren's Run Packmaster | keyword: when this enters, exile another `targets` you control or sacrifice this; return it when this leaves (CR 702.72a) |
 | `keyword-recover` | implemented | - | 0 / 0 / 0 | 0 | 0 | 7 | Garza's Assassin, Grim Harvest, Icefall | keyword: when a creature card is put into your graveyard from the battlefield, you may pay `pay_cost` to return this from your graveyard to your hand; otherwise exile this (CR 702.59a) |
+| `keyword-gravestorm` | implemented | - | 0 / 0 / 0 | 0 | 0 | 3 | Ominous Harvest, Follow the Bodies, Bitter Ordeal | keyword: when you cast this spell, copy it for each permanent put into a graveyard this turn (CR 702.69a) |
 | `cast-only-during-declare-attackers` | implemented | - | 0 / 0 / 0 | 0 | 0 | 2 | Tears of Rage, Teleport | a timing restriction: this spell can be cast only during the declare attackers step (CR 307.5) |
 | `keyword-gift` | recognised | - | 0 / 0 / 0 | 0 | 0 | 1 | Archival Whorl | keyword: an optional additional cost: choose an opponent to give the gift (`keywords[0]`: a card, a Treasure, a Food, a tapped Fish, an extra turn...); the card's 'if the gift was promised' text checks it (CR 702.174a) |
 | `activate-only-if-you-created-a-token-this-turn` | recognised | drawback | 0 / 0 / 0 | 0 | 0 | 0 |  | Idol of Oblivion: {T}: draw a card, only if you created a token this turn (a TOKEN_CREATED this-turn condition) (CR 602.5b) |

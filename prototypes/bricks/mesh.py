@@ -132,6 +132,12 @@ def _end_of_next_turn(e):
     return e
 
 
+def _loses_the_game(e):
+    if e.kind is EffectKind.PLAYER_WINS:
+        return dataclasses.replace(e, kind=EffectKind.PLAYER_LOSES, text="loses the game")
+    return e
+
+
 #: Wordings the old parser doesn't know that say exactly what one it knows says,
 #: and how to turn the reading of the one into the reading of the other.
 _REPHRASE = (
@@ -154,6 +160,23 @@ _REPHRASE = (
         r"\1\2 and \3 ",
         None,
     ),
+    # "you lose the game": the old parser reads only the winning; the engine has both
+    (
+        re.compile(r"\b(lose|loses) the game\b"),
+        lambda m: ("win" if m.group(1) == "lose" else "wins") + " the game",
+        _loses_the_game,
+    ),
+    # "shuffle it into its owner's library" is "its owner shuffles it into their library"
+    (
+        re.compile(
+            r"\bshuffle (it|this|that card|that creature|that permanent) into its owner's library\b"
+        ),
+        r"its owner shuffles \1 into their library",
+        None,
+    ),
+    # "create a tapped 2/2 black Zombie creature token" is "... token that's tapped"
+    (re.compile(r"\bcreate (a|an) tapped (.+? token)\b"), r"create \1 \2 that's tapped", None),
+    (re.compile(r"\bcreate (\S+) tapped (.+? tokens)\b"), r"create \1 \2 that are tapped", None),
     # "create a number of Treasure tokens equal to its power" is "create X Treasure
     # tokens, where X is its power" - unless the words already have an X of their own
     (
@@ -175,6 +198,19 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
         once = old_read_rephrased(m.group("act"))
         if once is not None and len(once) == 1 and not once[0].children:
             return [once[0], once[0]]
+        return None
+    m = re.fullmatch(r"(?P<act>.+?),? X times\.?", words.strip())
+    if m:
+        # "investigate X times", "proliferate X times": the instruction repeated X
+        # times (REPEAT, which the engine carries out); X as the old parser reads it
+        once = old_read_rephrased(m.group("act"))
+        x = old_read("draw X cards")
+        if once is not None and len(once) == 1 and not once[0].children and x:
+            return [
+                Effect(
+                    kind=EffectKind.REPEAT, amount=x[0].amount, children=(once[0],), text="X times"
+                )
+            ]
         return None
     changed, fixes = words, []
     for rx, repl, fix in _REPHRASE:

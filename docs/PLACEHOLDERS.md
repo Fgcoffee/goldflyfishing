@@ -12,7 +12,7 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 856/1000 fully read
 Top  5000 by play rate: 3056/5000 fully read
 Parsed:     cards 32537 of 33032 (98.50%); abilities 63090 of 63625 (99.16%)
-Working:    cards 18825 of 33032 (56.99%); abilities 46647 of 63625 (73.32%)
+Working:    cards 18827 of 33032 (57.00%); abilities 46650 of 63625 (73.32%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 856
 Top  5000: parsed 4918, working 3051
@@ -56,7 +56,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-double-team`](#keyword-double-team) | not built | - | 0 / 0 / 10 | 0 / 0 / 19 |  |
 | [`keyword-beam-me-up`](#keyword-beam-me-up) | not built | - | 0 / 0 / 9 | 0 / 0 / 10 |  |
 | [`keyword-ripple`](#keyword-ripple) | not built | - | 0 / 0 / 5 | 0 / 0 / 5 | 702.60a |
-| [`keyword-gravestorm`](#keyword-gravestorm) | not built | - | 0 / 0 / 2 | 0 / 0 / 3 | 702.69a |
 | [`keyword-boast`](#keyword-boast) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 702.142a |
 | [`keyword-spree`](#keyword-spree) | not built | drawback | 0 / 0 / 0 | 1 / 8 / 21 | 702.172a |
 | [`keyword-job-select`](#keyword-job-select) | not built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.182a |
@@ -113,6 +112,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`must-be-blocked-if-able`](#must-be-blocked-if-able) | built | - | 0 / 0 / 0 | 0 / 0 / 14 | 509.1c |
 | [`keyword-champion`](#keyword-champion) | built | drawback | 0 / 0 / 0 | 0 / 0 / 13 | 702.72a |
 | [`keyword-recover`](#keyword-recover) | built | - | 0 / 0 / 0 | 0 / 0 / 7 | 702.59a |
+| [`keyword-gravestorm`](#keyword-gravestorm) | built | - | 0 / 0 / 0 | 0 / 0 / 3 | 702.69a |
 | [`cast-only-during-declare-attackers`](#cast-only-during-declare-attackers) | built | - | 0 / 0 / 0 | 0 / 0 / 2 | 307.5 |
 
 ## Each kind
@@ -165,7 +165,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Jaheira, Harper Emissary, Ambergris, Citadel Agent, Lae'zel, Githyanki Warrior, Alora, Rogue Companion, Wilson, Bear Comrade, Viconia, Nightsinger's Disciple, Klement, Novice Acolyte, Gale, Conduit of the Arcane
+- **Cards it would switch on:** Skanos, Dragon Vassal, Viconia, Nightsinger's Disciple, Lae'zel, Githyanki Warrior, Klement, Novice Acolyte, Ambergris, Citadel Agent, Gale, Conduit of the Arcane, Sarevok the Usurper, Alora, Rogue Companion
 
 Examples (most played first):
 
@@ -186,7 +186,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Moradin's Disciples, Terrors of the Track, Amber-Plate Ainok, Lizardfolk Librarians, Dragonblood Twins, Giant Fire Beetles, Soldiers of the Watch, Warriors of Tiamat
+- **Cards it would switch on:** Dragonblood Twins, Ranger Squadron, Moradin's Disciples, Soldiers of the Watch, Amber-Plate Ainok, Giant Fire Beetles, Warriors of Tiamat, Terrors of the Track
 
 Examples (most played first):
 
@@ -242,23 +242,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-ripple).
 - **Surging Might** (#32592): Ripple 4
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-ripple).
-
-### keyword-gravestorm
-
-- **Status:** not built. **Flags:** -. **CR:** 702.69a
-- **What the engine needs:** keyword: when you cast this spell, copy it for each permanent put into a graveyard this turn
-- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 3 in all.
-- **Unlock:** building it makes 2 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Ominous Harvest, Follow the Bodies
-
-Examples (most played first):
-
-- **Ominous Harvest** (#10045): Gravestorm
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-gravestorm).
-- **Follow the Bodies** (#13036): Gravestorm
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-gravestorm).
-- **Bitter Ordeal** (#13448): Gravestorm
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-gravestorm).
 
 ### keyword-boast
 
@@ -1275,6 +1258,22 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-recover).
 - **Resize** (#27931): Recover {1}{G}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-recover).
+
+### keyword-gravestorm
+
+- **Status:** built. **Flags:** -. **CR:** 702.69a
+- **What the engine needs:** keyword: when you cast this spell, copy it for each permanent put into a graveyard this turn
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 3 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Ominous Harvest** (#10045): Gravestorm
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-gravestorm).
+- **Follow the Bodies** (#13036): Gravestorm
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-gravestorm).
+- **Bitter Ordeal** (#13448): Gravestorm
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-gravestorm).
 
 ### cast-only-during-declare-attackers
 
