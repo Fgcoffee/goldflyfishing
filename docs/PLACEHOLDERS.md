@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 856/1000 fully read
 Top  5000 by play rate: 3056/5000 fully read
 Parsed:     cards 32537 of 33032 (98.50%); abilities 63090 of 63625 (99.16%)
-Working:    cards 18736 of 33032 (56.72%); abilities 46486 of 63625 (73.06%)
+Working:    cards 18825 of 33032 (56.99%); abilities 46647 of 63625 (73.32%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 856
-Top  5000: parsed 4918, working 3044
+Top  5000: parsed 4918, working 3051
 ```
 
 ## How placeholders work
@@ -51,19 +51,12 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
 | [`doesnt-untap-next-untap-step`](#doesnt-untap-next-untap-step) | not built | - | 0 / 3 / 76 | 0 / 4 / 91 | 502.3 |
-| [`prepared`](#prepared) | not built | - | 0 / 2 / 29 | 0 / 4 / 41 |  |
 | [`keyword-soulbond`](#keyword-soulbond) | not built | - | 0 / 2 / 23 | 0 / 2 / 25 | 702.95a |
-| [`self-exile-instead-of-graveyard`](#self-exile-instead-of-graveyard) | not built | - | 0 / 2 / 16 | 0 / 3 / 24 | 614.1a |
-| [`can-be-your-commander`](#can-be-your-commander) | not built | - | 0 / 2 / 8 | 0 / 9 / 32 | 903.3 |
-| [`max-one-blocker`](#max-one-blocker) | not built | - | 0 / 1 / 15 | 0 / 1 / 19 | 509.1b |
-| [`attack-only-if-defender-controls`](#attack-only-if-defender-controls) | not built | - | 0 / 0 / 14 | 0 / 0 / 29 | 508.1 |
 | [`keyword-specialize`](#keyword-specialize) | not built | - | 0 / 0 / 12 | 0 / 0 / 15 |  |
 | [`keyword-double-team`](#keyword-double-team) | not built | - | 0 / 0 / 10 | 0 / 0 / 19 |  |
 | [`keyword-beam-me-up`](#keyword-beam-me-up) | not built | - | 0 / 0 / 9 | 0 / 0 / 10 |  |
-| [`must-be-blocked-if-able`](#must-be-blocked-if-able) | not built | - | 0 / 0 / 6 | 0 / 0 / 14 | 509.1c |
 | [`keyword-ripple`](#keyword-ripple) | not built | - | 0 / 0 / 5 | 0 / 0 / 5 | 702.60a |
 | [`keyword-gravestorm`](#keyword-gravestorm) | not built | - | 0 / 0 / 2 | 0 / 0 / 3 | 702.69a |
-| [`cast-only-during-declare-attackers`](#cast-only-during-declare-attackers) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 307.5 |
 | [`keyword-boast`](#keyword-boast) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 702.142a |
 | [`keyword-spree`](#keyword-spree) | not built | drawback | 0 / 0 / 0 | 1 / 8 / 21 | 702.172a |
 | [`keyword-job-select`](#keyword-job-select) | not built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.182a |
@@ -96,24 +89,31 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-splice`](#keyword-splice) | built | - | 0 / 0 / 0 | 1 / 1 / 30 | 702.47a |
 | [`keyword-harmonize`](#keyword-harmonize) | built | - | 0 / 0 / 0 | 1 / 1 / 12 | 702.180a |
 | [`keyword-annihilator`](#keyword-annihilator) | built | - | 0 / 0 / 0 | 0 / 10 / 14 | 702.86a |
+| [`can-be-your-commander`](#can-be-your-commander) | built | - | 0 / 0 / 0 | 0 / 9 / 32 | 903.3 |
 | [`keyword-myriad`](#keyword-myriad) | built | - | 0 / 0 / 0 | 0 / 9 / 23 | 702.116a |
 | [`keyword-miracle`](#keyword-miracle) | built | - | 0 / 0 / 0 | 0 / 5 / 17 | 702.94a |
 | [`keyword-impending`](#keyword-impending) | built | - | 0 / 0 / 0 | 0 / 5 / 6 | 702.176a |
+| [`prepared`](#prepared) | built | - | 0 / 0 / 0 | 0 / 4 / 41 |  |
 | [`keyword-encore`](#keyword-encore) | built | - | 0 / 0 / 0 | 0 / 4 / 26 | 702.141a |
 | [`keyword-plot`](#keyword-plot) | built | - | 0 / 0 / 0 | 0 / 3 / 33 | 702.170a |
+| [`self-exile-instead-of-graveyard`](#self-exile-instead-of-graveyard) | built | - | 0 / 0 / 0 | 0 / 3 / 24 | 614.1a |
 | [`keyword-devour`](#keyword-devour) | built | - | 0 / 0 / 0 | 0 / 3 / 23 | 702.82a |
 | [`keyword-living-weapon`](#keyword-living-weapon) | built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.92a |
 | [`keyword-dethrone`](#keyword-dethrone) | built | - | 0 / 0 / 0 | 0 / 3 / 9 | 702.105a |
 | [`keyword-backup`](#keyword-backup) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.165a |
 | [`keyword-partner-with`](#keyword-partner-with) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.124 |
 | [`keyword-compleated`](#keyword-compleated) | built | drawback | 0 / 0 / 0 | 0 / 2 / 7 | 702.150a |
+| [`max-one-blocker`](#max-one-blocker) | built | - | 0 / 0 / 0 | 0 / 1 / 19 | 509.1b |
 | [`keyword-embalm`](#keyword-embalm) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.128a |
 | [`keyword-for-mirrodin`](#keyword-for-mirrodin) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.163a |
 | [`keyword-sunburst`](#keyword-sunburst) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.44a |
 | [`keyword-graft`](#keyword-graft) | built | - | 0 / 0 / 0 | 0 / 1 / 13 | 702.58a |
 | [`keyword-training`](#keyword-training) | built | - | 0 / 0 / 0 | 0 / 1 / 11 | 702.149a |
+| [`attack-only-if-defender-controls`](#attack-only-if-defender-controls) | built | - | 0 / 0 / 0 | 0 / 0 / 29 | 508.1 |
+| [`must-be-blocked-if-able`](#must-be-blocked-if-able) | built | - | 0 / 0 / 0 | 0 / 0 / 14 | 509.1c |
 | [`keyword-champion`](#keyword-champion) | built | drawback | 0 / 0 / 0 | 0 / 0 / 13 | 702.72a |
 | [`keyword-recover`](#keyword-recover) | built | - | 0 / 0 / 0 | 0 / 0 / 7 | 702.59a |
+| [`cast-only-during-declare-attackers`](#cast-only-during-declare-attackers) | built | - | 0 / 0 / 0 | 0 / 0 / 2 | 307.5 |
 
 ## Each kind
 
@@ -138,27 +138,6 @@ Examples (most played first):
 - **Frost Titan** (#10092): Whenever this creature enters or attacks, tap target permanent. It doesn't untap during its controller's next untap step.
   - parser's reading: Whenever this permanent attacks/enters battlefield, tap target object, then (recognised, not implemented yet: doesnt-untap-next-untap-step).
 
-### prepared
-
-- **Status:** not built. **Flags:** -. **CR:** -
-- **What the engine needs:** the prepared designation: "this enters prepared" / "this becomes prepared" marks the permanent so its prepared ability (the card's other face) can be used
-- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 41 in all.
-- **Unlock:** building it makes 29 cards fully working (0 in the top 1,000, 2 in the top 5,000).
-- **Cards it would switch on:** Studious First-Year // Rampant Growth, Blazing Firesinger // Seething Song, Sanar, Unfinished Genius // Wild Idea, Vastlands Scavenger // Bind to Life, Skycoach Conductor // All Aboard, Goblin Glasswright // Craft with Pride, Jadzi, Steward of Fate // Oracle's Gift, Elite Interceptor // Rejoinder
-
-Examples (most played first):
-
-- **Studious First-Year // Rampant Growth** (#2569): This creature enters prepared.
-  - parser's reading: Continuously: (recognised, not implemented yet: prepared).
-- **Emeritus of Woe // Demonic Tutor** (#2653): This creature enters prepared.
-  - parser's reading: Continuously: (recognised, not implemented yet: prepared).
-- **Blazing Firesinger // Seething Song** (#4702): This creature enters prepared.
-  - parser's reading: Continuously: (recognised, not implemented yet: prepared).
-- **Emeritus of Ideation // Ancestral Recall** (#4963): This creature enters prepared.
-  - parser's reading: Continuously: (recognised, not implemented yet: prepared).
-- **Emeritus of Abundance // Regrowth** (#5315): This creature enters prepared.
-  - parser's reading: Continuously: (recognised, not implemented yet: prepared).
-
 ### keyword-soulbond
 
 - **Status:** not built. **Flags:** -. **CR:** 702.95a
@@ -180,97 +159,13 @@ Examples (most played first):
 - **Breathkeeper Seraph** (#8533): soulbond
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-soulbond).
 
-### self-exile-instead-of-graveyard
-
-- **Status:** not built. **Flags:** -. **CR:** 614.1a
-- **What the engine needs:** if this would be put into a graveyard from anywhere, exile it instead (a replacement on the card itself)
-- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 24 in all.
-- **Unlock:** building it makes 16 cards fully working (0 in the top 1,000, 2 in the top 5,000).
-- **Cards it would switch on:** Lunarch Veteran // Luminous Phantom, Malevolent Hermit // Benevolent Geist, Mischievous Catgeist // Catlike Curiosity, Twinblade Geist // Twinblade Invocation, Lantern Bearer // Lanterns' Lift, Chaplain of Alms // Chapel Shieldgeist, Kindly Ancestor // Ancestor's Embrace, Distracting Geist // Clever Distraction
-
-Examples (most played first):
-
-- **Lunarch Veteran // Luminous Phantom** (#3252): If this would be put into a graveyard from anywhere, exile it instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: self-exile-instead-of-graveyard).
-- **Mirrorhall Mimic // Ghastly Mimicry** (#4195): If this would be put into a graveyard from anywhere, exile it instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: self-exile-instead-of-graveyard).
-- **Malevolent Hermit // Benevolent Geist** (#4487): If this would be put into a graveyard from anywhere, exile it instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: self-exile-instead-of-graveyard).
-- **Katilda, Dawnhart Martyr // Katilda's Rising Dawn** (#6165): If this would be put into a graveyard from anywhere, exile it instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: self-exile-instead-of-graveyard).
-- **Faithbound Judge // Sinner's Judgment** (#11603): If this would be put into a graveyard from anywhere, exile it instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: self-exile-instead-of-graveyard).
-
-### can-be-your-commander
-
-- **Status:** not built. **Flags:** -. **CR:** 903.3
-- **What the engine needs:** deck construction only: this card may be chosen as a commander (nothing to do during play)
-- **Cards using it:** 0 in the top 1,000, 9 in the top 5,000, 32 in all.
-- **Unlock:** building it makes 8 cards fully working (0 in the top 1,000, 2 in the top 5,000).
-- **Cards it would switch on:** Daretti, Scrap Savant, Freyalise, Llanowar's Fury, Commodore Guff, Lord Windgrace, Quintorius, History Chaser, Ob Nixilis of the Black Oath, Sifa Grent, Dyfed, the Guiding Hand
-
-Examples (most played first):
-
-- **Daretti, Scrap Savant** (#2063): this can be your commander.
-  - parser's reading: Continuously: (recognised, not implemented yet: can-be-your-commander).
-- **Freyalise, Llanowar's Fury** (#2710): this can be your commander.
-  - parser's reading: Continuously: (recognised, not implemented yet: can-be-your-commander).
-- **Dihada, Binder of Wills** (#3490): this can be your commander.
-  - parser's reading: Continuously: (recognised, not implemented yet: can-be-your-commander).
-- **Teferi, Temporal Archmage** (#3878): this can be your commander.
-  - parser's reading: Continuously: (recognised, not implemented yet: can-be-your-commander).
-- **Tevesh Szat, Doom of Fools** (#3941): this can be your commander.
-  - parser's reading: Continuously: (recognised, not implemented yet: can-be-your-commander).
-
-### max-one-blocker
-
-- **Status:** not built. **Flags:** -. **CR:** 509.1b
-- **What the engine needs:** this can't be blocked by more than one creature (a limit on the number of blockers)
-- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 19 in all.
-- **Unlock:** building it makes 15 cards fully working (0 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Hungering Hydra, Sunder Shaman, Safewright Cavalry, Outland Colossus, Professional Wrestler, Vigorspore Wurm, Kessig Prowler // Sinuous Predator, Bristling Boar
-
-Examples (most played first):
-
-- **Hungering Hydra** (#3678): This creature can't be blocked by more than one creature.
-  - parser's reading: Continuously: (recognised, not implemented yet: max-one-blocker).
-- **The Foretold Soldier** (#10151): This creature can't be blocked by more than one creature.
-  - parser's reading: Continuously: (recognised, not implemented yet: max-one-blocker).
-- **Sunder Shaman** (#13100): This creature can't be blocked by more than one creature.
-  - parser's reading: Continuously: (recognised, not implemented yet: max-one-blocker).
-- **Battlefront Krushok** (#15907): This creature can't be blocked by more than one creature.
-  - parser's reading: Continuously: (recognised, not implemented yet: max-one-blocker).
-- **Tahngarth, First Mate** (#16094): this can't be blocked by more than one creature.
-  - parser's reading: Continuously: (recognised, not implemented yet: max-one-blocker).
-
-### attack-only-if-defender-controls
-
-- **Status:** not built. **Flags:** -. **CR:** 508.1
-- **What the engine needs:** this can't attack unless the defending player controls a permanent of the named kind (an attack restriction with a condition on the defending player)
-- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 29 in all.
-- **Unlock:** building it makes 14 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Serpent of the Endless Sea, Sealock Monster, Hammerhead Shark, Slipstream Eel, Sea Monster, Floodchaser, Zhou Yu, Chief Commander, Armored Galleon
-
-Examples (most played first):
-
-- **Dandân** (#21936): This creature can't attack unless defending player controls an Island.
-  - parser's reading: Continuously: (recognised, not implemented yet: attack-only-if-defender-controls).
-- **Pirate Ship** (#22137): This creature can't attack unless defending player controls an Island.
-  - parser's reading: Continuously: (recognised, not implemented yet: attack-only-if-defender-controls).
-- **Serpent of the Endless Sea** (#22201): This creature can't attack unless defending player controls an Island.
-  - parser's reading: Continuously: (recognised, not implemented yet: attack-only-if-defender-controls).
-- **Sealock Monster** (#23242): This creature can't attack unless defending player controls an Island.
-  - parser's reading: Continuously: (recognised, not implemented yet: attack-only-if-defender-controls).
-- **Manta Ray** (#25304): This creature can't attack unless defending player controls an Island.
-  - parser's reading: Continuously: (recognised, not implemented yet: attack-only-if-defender-controls).
-
 ### keyword-specialize
 
 - **Status:** not built. **Flags:** -. **CR:** -
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Jaheira, Harper Emissary, Rasaad, Monk of Selûne, Alora, Rogue Companion, Wilson, Bear Comrade, Lae'zel, Githyanki Warrior, Ambergris, Citadel Agent, Klement, Novice Acolyte, Skanos, Dragon Vassal
+- **Cards it would switch on:** Jaheira, Harper Emissary, Ambergris, Citadel Agent, Lae'zel, Githyanki Warrior, Alora, Rogue Companion, Wilson, Bear Comrade, Viconia, Nightsinger's Disciple, Klement, Novice Acolyte, Gale, Conduit of the Arcane
 
 Examples (most played first):
 
@@ -291,7 +186,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Dragonblood Twins, Soldiers of the Watch, Ranger Squadron, Warriors of Tiamat, Moradin's Disciples, Terrors of the Track, Amber-Plate Ainok, Tiefling Outcasts
+- **Cards it would switch on:** Moradin's Disciples, Terrors of the Track, Amber-Plate Ainok, Lizardfolk Librarians, Dragonblood Twins, Giant Fire Beetles, Soldiers of the Watch, Warriors of Tiamat
 
 Examples (most played first):
 
@@ -326,27 +221,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-beam-me-up).
 - **Energize** (#31350): Beam me up {3}{U}
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-beam-me-up).
-
-### must-be-blocked-if-able
-
-- **Status:** not built. **Flags:** -. **CR:** 509.1c
-- **What the engine needs:** this must be blocked if able (a blocking requirement: at least one creature blocks it)
-- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 14 in all.
-- **Unlock:** building it makes 6 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Vinebred Brawler, Fear of Being Hunted, Riveteers Decoy, Gaea's Protector, Inescapable Brute, Goblin Fire Fiend
-
-Examples (most played first):
-
-- **The Foretold Soldier** (#10151): This creature must be blocked if able.
-  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
-- **Maarika, Brutal Gladiator** (#10863): this must be blocked if able.
-  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
-- **Raphael, Ninja Destroyer** (#14178): this must be blocked if able.
-  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
-- **Jurin, Leading the Charge** (#16244): this must be blocked if able.
-  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
-- **Vinebred Brawler** (#16660): This creature must be blocked if able.
-  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
 
 ### keyword-ripple
 
@@ -385,21 +259,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-gravestorm).
 - **Bitter Ordeal** (#13448): Gravestorm
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-gravestorm).
-
-### cast-only-during-declare-attackers
-
-- **Status:** not built. **Flags:** -. **CR:** 307.5
-- **What the engine needs:** a timing restriction: this spell can be cast only during the declare attackers step
-- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 2 in all.
-- **Unlock:** building it makes 2 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Tears of Rage, Teleport
-
-Examples (most played first):
-
-- **Tears of Rage** (#19495): Cast this spell only during the declare attackers step.
-  - parser's reading: Continuously: (recognised, not implemented yet: cast-only-during-declare-attackers).
-- **Teleport** (#29115): Cast this spell only during the declare attackers step.
-  - parser's reading: Continuously: (recognised, not implemented yet: cast-only-during-declare-attackers).
 
 ### keyword-boast
 
@@ -937,6 +796,26 @@ Examples (most played first):
 - **Pathrazer of Ulamog** (#2380): Annihilator 3
   - parser's reading: Continuously: (recognised, done by the engine: keyword-annihilator).
 
+### can-be-your-commander
+
+- **Status:** built. **Flags:** -. **CR:** 903.3
+- **What the engine needs:** deck construction only: this card may be chosen as a commander (nothing to do during play)
+- **Cards using it:** 0 in the top 1,000, 9 in the top 5,000, 32 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Daretti, Scrap Savant** (#2063): this can be your commander.
+  - parser's reading: Continuously: (recognised, done by the engine: can-be-your-commander).
+- **Freyalise, Llanowar's Fury** (#2710): this can be your commander.
+  - parser's reading: Continuously: (recognised, done by the engine: can-be-your-commander).
+- **Dihada, Binder of Wills** (#3490): this can be your commander.
+  - parser's reading: Continuously: (recognised, done by the engine: can-be-your-commander).
+- **Teferi, Temporal Archmage** (#3878): this can be your commander.
+  - parser's reading: Continuously: (recognised, done by the engine: can-be-your-commander).
+- **Tevesh Szat, Doom of Fools** (#3941): this can be your commander.
+  - parser's reading: Continuously: (recognised, done by the engine: can-be-your-commander).
+
 ### keyword-myriad
 
 - **Status:** built. **Flags:** -. **CR:** 702.116a
@@ -997,6 +876,26 @@ Examples (most played first):
 - **Overlord of the Boilerbilges** (#4690): Impending 4 - {2}{R}{R}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-impending).
 
+### prepared
+
+- **Status:** built. **Flags:** -. **CR:** -
+- **What the engine needs:** the prepared designation: "this enters prepared" / "this becomes prepared" marks the permanent so its prepared ability (the card's other face) can be used
+- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 41 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Studious First-Year // Rampant Growth** (#2569): This creature enters prepared.
+  - parser's reading: Continuously: (recognised, done by the engine: prepared).
+- **Emeritus of Woe // Demonic Tutor** (#2653): This creature enters prepared.
+  - parser's reading: Continuously: (recognised, done by the engine: prepared).
+- **Blazing Firesinger // Seething Song** (#4702): This creature enters prepared.
+  - parser's reading: Continuously: (recognised, done by the engine: prepared).
+- **Emeritus of Ideation // Ancestral Recall** (#4963): This creature enters prepared.
+  - parser's reading: Continuously: (recognised, done by the engine: prepared).
+- **Emeritus of Abundance // Regrowth** (#5315): This creature enters prepared.
+  - parser's reading: Continuously: (recognised, done by the engine: prepared).
+
 ### keyword-encore
 
 - **Status:** built. **Flags:** -. **CR:** 702.141a
@@ -1036,6 +935,26 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-plot).
 - **Lock and Load** (#6573): Plot {3}{U}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-plot).
+
+### self-exile-instead-of-graveyard
+
+- **Status:** built. **Flags:** -. **CR:** 614.1a
+- **What the engine needs:** if this would be put into a graveyard from anywhere, exile it instead (a replacement on the card itself)
+- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 24 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Lunarch Veteran // Luminous Phantom** (#3252): If this would be put into a graveyard from anywhere, exile it instead.
+  - parser's reading: Continuously: (recognised, done by the engine: self-exile-instead-of-graveyard).
+- **Mirrorhall Mimic // Ghastly Mimicry** (#4195): If this would be put into a graveyard from anywhere, exile it instead.
+  - parser's reading: Continuously: (recognised, done by the engine: self-exile-instead-of-graveyard).
+- **Malevolent Hermit // Benevolent Geist** (#4487): If this would be put into a graveyard from anywhere, exile it instead.
+  - parser's reading: Continuously: (recognised, done by the engine: self-exile-instead-of-graveyard).
+- **Katilda, Dawnhart Martyr // Katilda's Rising Dawn** (#6165): If this would be put into a graveyard from anywhere, exile it instead.
+  - parser's reading: Continuously: (recognised, done by the engine: self-exile-instead-of-graveyard).
+- **Faithbound Judge // Sinner's Judgment** (#11603): If this would be put into a graveyard from anywhere, exile it instead.
+  - parser's reading: Continuously: (recognised, done by the engine: self-exile-instead-of-graveyard).
 
 ### keyword-devour
 
@@ -1157,6 +1076,26 @@ Examples (most played first):
 - **Tamiyo, Compleated Sage** (#9177): Compleated
   - parser's reading: Continuously: (recognised, done by the engine: keyword-compleated).
 
+### max-one-blocker
+
+- **Status:** built. **Flags:** -. **CR:** 509.1b
+- **What the engine needs:** this can't be blocked by more than one creature (a limit on the number of blockers)
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 19 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Hungering Hydra** (#3678): This creature can't be blocked by more than one creature.
+  - parser's reading: Continuously: (recognised, done by the engine: max-one-blocker).
+- **The Foretold Soldier** (#10151): This creature can't be blocked by more than one creature.
+  - parser's reading: Continuously: (recognised, done by the engine: max-one-blocker).
+- **Sunder Shaman** (#13100): This creature can't be blocked by more than one creature.
+  - parser's reading: Continuously: (recognised, done by the engine: max-one-blocker).
+- **Battlefront Krushok** (#15907): This creature can't be blocked by more than one creature.
+  - parser's reading: Continuously: (recognised, done by the engine: max-one-blocker).
+- **Tahngarth, First Mate** (#16094): this can't be blocked by more than one creature.
+  - parser's reading: Continuously: (recognised, done by the engine: max-one-blocker).
+
 ### keyword-embalm
 
 - **Status:** built. **Flags:** -. **CR:** 702.128a
@@ -1257,6 +1196,46 @@ Examples (most played first):
 - **Vikya, Scorching Stalwart** (#18598): Training
   - parser's reading: Continuously: (recognised, done by the engine: keyword-training).
 
+### attack-only-if-defender-controls
+
+- **Status:** built. **Flags:** -. **CR:** 508.1
+- **What the engine needs:** this can't attack unless the defending player controls a permanent of the named kind (an attack restriction with a condition on the defending player)
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 29 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Dandân** (#21936): This creature can't attack unless defending player controls an Island.
+  - parser's reading: Continuously: (recognised, done by the engine: attack-only-if-defender-controls).
+- **Pirate Ship** (#22137): This creature can't attack unless defending player controls an Island.
+  - parser's reading: Continuously: (recognised, done by the engine: attack-only-if-defender-controls).
+- **Serpent of the Endless Sea** (#22201): This creature can't attack unless defending player controls an Island.
+  - parser's reading: Continuously: (recognised, done by the engine: attack-only-if-defender-controls).
+- **Sealock Monster** (#23242): This creature can't attack unless defending player controls an Island.
+  - parser's reading: Continuously: (recognised, done by the engine: attack-only-if-defender-controls).
+- **Manta Ray** (#25304): This creature can't attack unless defending player controls an Island.
+  - parser's reading: Continuously: (recognised, done by the engine: attack-only-if-defender-controls).
+
+### must-be-blocked-if-able
+
+- **Status:** built. **Flags:** -. **CR:** 509.1c
+- **What the engine needs:** this must be blocked if able (a blocking requirement: at least one creature blocks it)
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 14 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **The Foretold Soldier** (#10151): This creature must be blocked if able.
+  - parser's reading: Continuously: (recognised, done by the engine: must-be-blocked-if-able).
+- **Maarika, Brutal Gladiator** (#10863): this must be blocked if able.
+  - parser's reading: Continuously: (recognised, done by the engine: must-be-blocked-if-able).
+- **Raphael, Ninja Destroyer** (#14178): this must be blocked if able.
+  - parser's reading: Continuously: (recognised, done by the engine: must-be-blocked-if-able).
+- **Jurin, Leading the Charge** (#16244): this must be blocked if able.
+  - parser's reading: Continuously: (recognised, done by the engine: must-be-blocked-if-able).
+- **Vinebred Brawler** (#16660): This creature must be blocked if able.
+  - parser's reading: Continuously: (recognised, done by the engine: must-be-blocked-if-able).
+
 ### keyword-champion
 
 - **Status:** built. **Flags:** drawback. **CR:** 702.72a
@@ -1296,6 +1275,20 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-recover).
 - **Resize** (#27931): Recover {1}{G}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-recover).
+
+### cast-only-during-declare-attackers
+
+- **Status:** built. **Flags:** -. **CR:** 307.5
+- **What the engine needs:** a timing restriction: this spell can be cast only during the declare attackers step
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 2 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Tears of Rage** (#19495): Cast this spell only during the declare attackers step.
+  - parser's reading: Continuously: (recognised, done by the engine: cast-only-during-declare-attackers).
+- **Teleport** (#29115): Cast this spell only during the declare attackers step.
+  - parser's reading: Continuously: (recognised, done by the engine: cast-only-during-declare-attackers).
 
 ## Outline-only placeholders (`unread-...`): parser work, not engine work
 
