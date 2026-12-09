@@ -193,6 +193,7 @@ The old parser also reads some fragments wrongly when they are handed to it alon
 ### Known limits
 
 - **Some text is lost on the way back.** The brick text is lower case with slots, and the words handed back to the old parser are rebuilt from it ("Wolves" and similar can come back wrong). This only costs readings; the old parser refuses what it can't read.
+- **The "and" cut splits some noun pairs and lists.** "Double target creature's power and toughness" comes out as two pieces ("… power", "toughness"), and so does a quoted ability at the end of a keyword list ("with flying, haste, and "When … dies, …""). The queue then shows fragments ("toughness", "its power", a bare quote). A fix that kept them whole cost 14 cards and doubled the full run's time, so it was reverted until the slow case is found.
 - **"For each", "as this enters" and leading "as long as"** are not glue yet. They are the commonest reasons the glue can't split an ability the old parser reads.
 
 ## The analysis behind it
