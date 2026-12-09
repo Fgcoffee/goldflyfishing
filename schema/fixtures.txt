@@ -245,3 +245,5 @@ Bladehold War-Whip
 Plaxcaster Frogling
 Alisaie Leveilleur
 Alphinaud Leveilleur
+Grim Harvest
+Icefall

@@ -653,6 +653,10 @@ things, which I haven't started (for the auditor to decide):
   **Python and F78:** Python's `_objects` has the same fallback (no targets:
   the source), so Ulamog exiles itself there too. Not changed: the user's
   standing rule keeps Python frozen; the user decides whether to lift it.
+  **Also built: `keyword-recover`** (702.59a; Icefall, Grim Harvest): when a
+  creature is put into its owner's graveyard from the battlefield, each
+  recover card there triggers: pay and return it to hand, else exile it.
+  Test: `recover_real.test.ts`. Neither in the bench nor the user's decks.
   Stopped at the user's 17:00 UTC limit; next: soulbond.
 - **Stopped 4 Dec at the auditor's usage cap** (4 batches: encore + myriad,
   plot, impending, champion + compleated). Next: miracle (casts from inside a

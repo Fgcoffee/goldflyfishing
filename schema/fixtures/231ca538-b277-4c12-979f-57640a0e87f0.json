@@ -1,0 +1,128 @@
+{
+ "ir_version": 2,
+ "oracle_id": "231ca538-b277-4c12-979f-57640a0e87f0",
+ "name": "Grim Harvest",
+ "card_hash": "529af4f1da72d2ce121c308b5c27f150",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "231ca538-b277-4c12-979f-57640a0e87f0",
+  "name": "Grim Harvest",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Grim Harvest",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Return target creature card from your graveyard to your hand.\nRecover {2}{B} (When a creature is put into your graveyard from the battlefield, you may pay {2}{B}. If you do, return this card from your graveyard to your hand. Otherwise, exile this card.)",
+    "colors": 4,
+    "keywords": [
+     "Recover"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 20592,
+  "scryfall_uri": "https://scryfall.com/card/csp/58/grim-harvest?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "231ca538-b277-4c12-979f-57640a0e87f0",
+   "name": "Grim Harvest",
+   "face": 0,
+   "face_name": "Grim Harvest",
+   "card_hash": "529af4f1da72d2ce121c308b5c27f150",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 32,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "zones": {
+         "$set": [
+          3
+         ]
+        },
+        "owner": 1
+       },
+       "is_targeted": true,
+       "text": "return to hand"
+      }
+     ],
+     "text": "Return target creature card from your graveyard to your hand."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "pay_cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "kind": 0,
+             "generic": 2,
+             "text": "{2}"
+            },
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 4,
+             "text": "{B}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "rule": "keyword-recover",
+       "text": "Recover {2}{B}"
+      }
+     ],
+     "text": "Recover {2}{B}",
+     "keyword": "Recover"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
