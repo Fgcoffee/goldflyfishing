@@ -216,7 +216,13 @@ def parse_object_filter(stream: Stream) -> ObjectFilter | None:
         if not first and stream.peek().text == ",":
             break
         first = False
-        had_alternatives = bool(spec.any_of)
+        # Alternatives that name types ("Saga or enchantment"): a type word
+        # after them is ambiguous. Alternatives of qualifiers only
+        # ("attacking or blocking", "historic") are qualified by it whole.
+        had_alternatives = any(
+            alt.types_all or alt.types_any or alt.subtypes_all or alt.subtypes_any or alt.supertypes_all
+            for alt in spec.any_of
+        ) and not _historic(spec.any_of)
         spec, saw = _noun(stream, spec)
         saw_noun = saw_noun or saw
         if had_alternatives and (spec.types_all or spec.subtypes_all):
@@ -788,6 +794,18 @@ def _qualifiers(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
             continue
         if base == "attacking":
             stream.next()
+            if not negated and not spec.any_of and stream.at_phrase("or blocking"):
+                # "target attacking or blocking creature" (Steer Clear,
+                # Razorgrass Ambush): either, a disjunction across fields.
+                stream.accept_phrase("or blocking")
+                spec = replace(
+                    spec,
+                    any_of=(
+                        ObjectFilter(attacking=True, zones=frozenset()),
+                        ObjectFilter(blocking=True, zones=frozenset()),
+                    ),
+                )
+                continue
             spec = replace(spec, attacking=not negated)
             continue
         if base == "blocking":
@@ -2140,6 +2158,14 @@ _IDENTITY_FIELDS = {
     "colors_any": Color.NONE,
     "must_be_colorless": False,
 }
+
+
+def _historic(alternatives) -> bool:
+    """Whether ``alternatives`` is the "historic" disjunction (artifact,
+    legendary, Saga), which a following type word qualifies whole."""
+    return len(alternatives) == 3 and any(alt.subtypes_any == ("Saga",) for alt in alternatives) and any(
+        alt.supertypes_all for alt in alternatives
+    )
 
 
 def _any_of_halves(spec: ObjectFilter, other: ObjectFilter) -> ObjectFilter | None:

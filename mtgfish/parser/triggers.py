@@ -173,6 +173,17 @@ def parse_delayed_when(stream: Stream) -> TriggerCondition | None:
     "the next", which is what makes it delayed rather than recurring.
     """
     mark = stream.mark()
+    if stream.accept_phrase("at end of combat") or stream.accept_phrase("at the end of combat"):
+        # "Sacrifice it at end of combat", "destroy that creature at end of
+        # combat" (CR 511.1): the end of combat step, which both engines
+        # mark with a STEP_BEGAN event carrying the step.
+        from ..rules.kernel.enums import Step
+
+        return TriggerCondition(
+            event_kinds=frozenset({EventKind.STEP_BEGAN}),
+            steps=frozenset({Step.END_OF_COMBAT}),
+            text="at end of combat",
+        )
     if not stream.accept_phrase("at the beginning of"):
         stream.reset(mark)
         return None

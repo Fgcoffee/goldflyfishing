@@ -117,6 +117,13 @@ DUMMIES: tuple[Dummy, ...] = (
         whole=(r"cast this (?:spell )?only during the declare attackers step\.",),
     ),
     Dummy(
+        "doesnt-untap-next-untap-step",
+        "the targets (targets) don't untap during their controller's next untap step only: a"
+        " one-turn freeze ending after that player's next untap step",
+        "502.3",
+        grammar=True,
+    ),
+    Dummy(
         "may-choose-not-to-untap",
         "its controller may choose not to untap this during their untap step (the untap step asks"
         " instead of untapping it; the card's \"for as long as this remains tapped\" abilities rely"
@@ -316,6 +323,8 @@ FLAGS: dict[str, frozenset[str]] = {
     # restriction on a draw (the draw without it is more than the card).
     "delayed-mana-equal-to-countered-spell-mana-value": frozenset({BONUS}),
     "activate-only-if-you-created-a-token-this-turn": frozenset({DRAWBACK}),
+    # (doesnt-untap-next-untap-step has no flag: on an opponent's creatures
+    # it is a bonus, on your own lands - Rhonas's Last Stand - a drawback.)
 }
 
 _DRAWBACK_WORDS = re.compile(
