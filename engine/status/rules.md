@@ -679,6 +679,12 @@ things, which I haven't started (for the auditor to decide):
   prepared" effect does the same on resolution, so the copy of its other face
   waits in exile to be cast. Test: `prepared_real.test.ts`. Unlock review: 208
   user games, 0 errors, 0 digests differ.
+- **Built: `keyword-gravestorm`** (9 Dec; CR 702.69a; Follow the Bodies). As
+  the spell is cast, a storm-style trigger copies it once for each permanent
+  put into a graveyard from the battlefield this turn (the DIES tally in
+  `turnHistory`, every player's). Shares `putCopyTriggers` with storm in
+  `dummies.ts`. Test: `gravestorm_real.test.ts`. Unlock review: 208 user
+  games, 0 errors, 0 digests differ.
 - **Stopped 4 Dec at the auditor's usage cap** (4 batches: encore + myriad,
   plot, impending, champion + compleated). Next: miracle (casts from inside a
   trigger's resolution), then soulbond, devour, backup, sunburst, graft,

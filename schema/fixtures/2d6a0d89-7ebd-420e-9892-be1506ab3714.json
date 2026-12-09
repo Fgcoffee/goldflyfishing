@@ -1,0 +1,107 @@
+{
+ "ir_version": 2,
+ "oracle_id": "2d6a0d89-7ebd-420e-9892-be1506ab3714",
+ "name": "Follow the Bodies",
+ "card_hash": "292475836878d62472323d04f2b84105",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "2d6a0d89-7ebd-420e-9892-be1506ab3714",
+  "name": "Follow the Bodies",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Follow the Bodies",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Gravestorm (When you cast this spell, copy it for each permanent put into a graveyard from the battlefield this turn.)\nInvestigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+    "colors": 2,
+    "keywords": [
+     "Gravestorm",
+     "Investigate"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 13036,
+  "scryfall_uri": "https://scryfall.com/card/mkc/23/follow-the-bodies?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "2d6a0d89-7ebd-420e-9892-be1506ab3714",
+   "name": "Follow the Bodies",
+   "face": 0,
+   "face_name": "Follow the Bodies",
+   "card_hash": "292475836878d62472323d04f2b84105",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "keyword-gravestorm",
+       "text": "Gravestorm"
+      }
+     ],
+     "text": "Gravestorm",
+     "keyword": "Gravestorm"
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Clue",
+        "types": 1,
+        "subtypes": [
+         "Clue"
+        ]
+       },
+       "text": "Investigate"
+      }
+     ],
+     "text": "Investigate."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

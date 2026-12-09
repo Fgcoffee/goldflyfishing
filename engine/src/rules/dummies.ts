@@ -9,7 +9,7 @@
 
 import type { Ability, Cost, Effect, ObjectFilter } from "../ir";
 import { CardType, Color, Duration, Step, Zone } from "../kernel/enums";
-import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, type Game, type SpellRider } from "../kernel/game";
+import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, turnHistoryCountKey, type Game, type SpellRider } from "../kernel/game";
 import { addCounters, counterCount, isLive, ObjectKind, removeCounters } from "../kernel/gameobject";
 import { attach, exile, linkedObjects, sacrifice } from "./cr100_game_concepts/actions";
 import { legalActions } from "./legality";
@@ -42,7 +42,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -838,10 +838,17 @@ export function protectionGrant(effect: Effect, colour: number): Effect {
  * on its own. Called as the spell is cast (rules/casting.ts).
  */
 export function putStormTriggers(game: Game, spell: GameObject): void {
+  putCopyTriggers(game, spell, "keyword-storm", "Storm", Math.max(0, game.spellsCastThisTurn - 1));
+  // CR 702.69a gravestorm: "copy it for each permanent put into a graveyard
+  // this turn" (DIES is every battlefield-to-graveyard move, rules/zones.ts).
+  const died = game.players.reduce((n, p) => n + (game.turnHistory.get(turnHistoryCountKey(EventKind.DIES, p.id)) ?? 0), 0);
+  putCopyTriggers(game, spell, "keyword-gravestorm", "Gravestorm", died);
+}
+
+function putCopyTriggers(game: Game, spell: GameObject, rule: string, keyword: string, before: number): void {
   const instances = (characteristicsOf(game, spell).abilities as readonly Ability[]).filter((a) =>
-    list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "keyword-storm"),
+    list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === rule),
   ).length;
-  const before = Math.max(0, game.spellsCastThisTurn - 1);
   if (instances === 0 || before === 0) return;
   const ability = {
     $: "Ability",
@@ -857,8 +864,8 @@ export function putStormTriggers(game: Game, spell: GameObject): void {
         text: `copy it ${before} time(s)`,
       },
     ],
-    keyword: "Storm",
-    text: "Storm",
+    keyword,
+    text: keyword,
   } as unknown as Ability;
   for (let i = 0; i < instances; i += 1) {
     game.pendingTriggers.push(pendingTrigger(spell.id, ability, event(EventKind.CAST_SPELL, { objectId: spell.id, player: spell.controller }), spell.controller));
