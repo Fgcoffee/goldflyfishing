@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 855/1000 fully read
 Top  5000 by play rate: 3049/5000 fully read
 Parsed:     cards 32536 of 33032 (98.50%); abilities 63090 of 63627 (99.16%)
-Working:    cards 18710 of 33032 (56.64%); abilities 46507 of 63627 (73.09%)
+Working:    cards 18746 of 33032 (56.75%); abilities 46565 of 63627 (73.18%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 855
-Top  5000: parsed 4918, working 3045
+Top  5000: parsed 4918, working 3047
 ```
 
 ## How placeholders work
@@ -50,14 +50,11 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
-| [`prepared`](#prepared) | not built | - | 0 / 2 / 29 | 0 / 4 / 41 |  |
 | [`keyword-soulbond`](#keyword-soulbond) | not built | - | 0 / 2 / 23 | 0 / 2 / 25 | 702.95a |
 | [`keyword-specialize`](#keyword-specialize) | not built | - | 0 / 0 / 12 | 0 / 0 / 15 |  |
 | [`keyword-double-team`](#keyword-double-team) | not built | - | 0 / 0 / 10 | 0 / 0 / 19 |  |
 | [`keyword-beam-me-up`](#keyword-beam-me-up) | not built | - | 0 / 0 / 9 | 0 / 0 / 10 |  |
-| [`must-be-blocked-if-able`](#must-be-blocked-if-able) | not built | - | 0 / 0 / 6 | 0 / 0 / 14 | 509.1c |
 | [`keyword-ripple`](#keyword-ripple) | not built | - | 0 / 0 / 5 | 0 / 0 / 5 | 702.60a |
-| [`keyword-gravestorm`](#keyword-gravestorm) | not built | - | 0 / 0 / 2 | 0 / 0 / 3 | 702.69a |
 | [`keyword-boast`](#keyword-boast) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 702.142a |
 | [`keyword-spree`](#keyword-spree) | not built | drawback | 0 / 0 / 0 | 1 / 8 / 21 | 702.172a |
 | [`keyword-job-select`](#keyword-job-select) | not built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.182a |
@@ -94,6 +91,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-myriad`](#keyword-myriad) | built | - | 0 / 0 / 0 | 0 / 9 / 23 | 702.116a |
 | [`keyword-miracle`](#keyword-miracle) | built | - | 0 / 0 / 0 | 0 / 5 / 17 | 702.94a |
 | [`keyword-impending`](#keyword-impending) | built | - | 0 / 0 / 0 | 0 / 5 / 6 | 702.176a |
+| [`prepared`](#prepared) | built | - | 0 / 0 / 0 | 0 / 4 / 41 |  |
 | [`keyword-encore`](#keyword-encore) | built | - | 0 / 0 / 0 | 0 / 4 / 26 | 702.141a |
 | [`keyword-plot`](#keyword-plot) | built | - | 0 / 0 / 0 | 0 / 3 / 33 | 702.170a |
 | [`self-exile-instead-of-graveyard`](#self-exile-instead-of-graveyard) | built | - | 0 / 0 / 0 | 0 / 3 / 24 | 614.1a |
@@ -110,32 +108,13 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-graft`](#keyword-graft) | built | - | 0 / 0 / 0 | 0 / 1 / 13 | 702.58a |
 | [`keyword-training`](#keyword-training) | built | - | 0 / 0 / 0 | 0 / 1 / 11 | 702.149a |
 | [`attack-only-if-defender-controls`](#attack-only-if-defender-controls) | built | - | 0 / 0 / 0 | 0 / 0 / 29 | 508.1 |
+| [`must-be-blocked-if-able`](#must-be-blocked-if-able) | built | - | 0 / 0 / 0 | 0 / 0 / 14 | 509.1c |
 | [`keyword-champion`](#keyword-champion) | built | drawback | 0 / 0 / 0 | 0 / 0 / 13 | 702.72a |
 | [`keyword-recover`](#keyword-recover) | built | - | 0 / 0 / 0 | 0 / 0 / 7 | 702.59a |
+| [`keyword-gravestorm`](#keyword-gravestorm) | built | - | 0 / 0 / 0 | 0 / 0 / 3 | 702.69a |
 | [`cast-only-during-declare-attackers`](#cast-only-during-declare-attackers) | built | - | 0 / 0 / 0 | 0 / 0 / 2 | 307.5 |
 
 ## Each kind
-
-### prepared
-
-- **Status:** not built. **Flags:** -. **CR:** -
-- **What the engine needs:** the prepared designation: "this enters prepared" / "this becomes prepared" marks the permanent so its prepared ability (the card's other face) can be used
-- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 41 in all.
-- **Unlock:** building it makes 29 cards fully working (0 in the top 1,000, 2 in the top 5,000).
-- **Cards it would switch on:** Studious First-Year // Rampant Growth, Blazing Firesinger // Seething Song, Sanar, Unfinished Genius // Wild Idea, Vastlands Scavenger // Bind to Life, Skycoach Conductor // All Aboard, Goblin Glasswright // Craft with Pride, Jadzi, Steward of Fate // Oracle's Gift, Elite Interceptor // Rejoinder
-
-Examples (most played first):
-
-- **Studious First-Year // Rampant Growth** (#2569): This creature enters prepared.
-  - parser's reading: Continuously: (recognised, not implemented yet: prepared).
-- **Emeritus of Woe // Demonic Tutor** (#2653): This creature enters prepared.
-  - parser's reading: Continuously: (recognised, not implemented yet: prepared).
-- **Blazing Firesinger // Seething Song** (#4702): This creature enters prepared.
-  - parser's reading: Continuously: (recognised, not implemented yet: prepared).
-- **Emeritus of Ideation // Ancestral Recall** (#4963): This creature enters prepared.
-  - parser's reading: Continuously: (recognised, not implemented yet: prepared).
-- **Emeritus of Abundance // Regrowth** (#5315): This creature enters prepared.
-  - parser's reading: Continuously: (recognised, not implemented yet: prepared).
 
 ### keyword-soulbond
 
@@ -164,7 +143,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Gale, Conduit of the Arcane, Ambergris, Citadel Agent, Vhal, Eager Scholar, Rasaad, Monk of Selûne, Wilson, Bear Comrade, Klement, Novice Acolyte, Skanos, Dragon Vassal, Sarevok the Usurper
+- **Cards it would switch on:** Klement, Novice Acolyte, Gale, Conduit of the Arcane, Skanos, Dragon Vassal, Lae'zel, Githyanki Warrior, Rasaad, Monk of Selûne, Alora, Rogue Companion, Sarevok the Usurper, Jaheira, Harper Emissary
 
 Examples (most played first):
 
@@ -185,7 +164,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Dragonblood Twins, Soldiers of the Watch, Terrors of the Track, Tiefling Outcasts, Ranger Squadron, Warriors of Tiamat, Moradin's Disciples, Giant Fire Beetles
+- **Cards it would switch on:** Ranger Squadron, Dragonblood Twins, Warriors of Tiamat, Lizardfolk Librarians, Giant Fire Beetles, Soldiers of the Watch, Terrors of the Track, Amber-Plate Ainok
 
 Examples (most played first):
 
@@ -221,27 +200,6 @@ Examples (most played first):
 - **Energize** (#31350): Beam me up {3}{U}
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-beam-me-up).
 
-### must-be-blocked-if-able
-
-- **Status:** not built. **Flags:** -. **CR:** 509.1c
-- **What the engine needs:** this must be blocked if able (a blocking requirement: at least one creature blocks it)
-- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 14 in all.
-- **Unlock:** building it makes 6 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Vinebred Brawler, Fear of Being Hunted, Riveteers Decoy, Gaea's Protector, Inescapable Brute, Goblin Fire Fiend
-
-Examples (most played first):
-
-- **The Foretold Soldier** (#10151): This creature must be blocked if able.
-  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
-- **Maarika, Brutal Gladiator** (#10863): this must be blocked if able.
-  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
-- **Raphael, Ninja Destroyer** (#14178): this must be blocked if able.
-  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
-- **Jurin, Leading the Charge** (#16244): this must be blocked if able.
-  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
-- **Vinebred Brawler** (#16660): This creature must be blocked if able.
-  - parser's reading: Continuously: (recognised, not implemented yet: must-be-blocked-if-able).
-
 ### keyword-ripple
 
 - **Status:** not built. **Flags:** -. **CR:** 702.60a
@@ -262,23 +220,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-ripple).
 - **Surging Might** (#32592): Ripple 4
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-ripple).
-
-### keyword-gravestorm
-
-- **Status:** not built. **Flags:** -. **CR:** 702.69a
-- **What the engine needs:** keyword: when you cast this spell, copy it for each permanent put into a graveyard this turn
-- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 3 in all.
-- **Unlock:** building it makes 2 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Ominous Harvest, Follow the Bodies
-
-Examples (most played first):
-
-- **Ominous Harvest** (#10045): Gravestorm
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-gravestorm).
-- **Follow the Bodies** (#13036): Gravestorm
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-gravestorm).
-- **Bitter Ordeal** (#13448): Gravestorm
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-gravestorm).
 
 ### keyword-boast
 
@@ -896,6 +837,26 @@ Examples (most played first):
 - **Overlord of the Boilerbilges** (#4690): Impending 4 - {2}{R}{R}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-impending).
 
+### prepared
+
+- **Status:** built. **Flags:** -. **CR:** -
+- **What the engine needs:** the prepared designation: "this enters prepared" / "this becomes prepared" marks the permanent so its prepared ability (the card's other face) can be used
+- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 41 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Studious First-Year // Rampant Growth** (#2569): This creature enters prepared.
+  - parser's reading: Continuously: (recognised, done by the engine: prepared).
+- **Emeritus of Woe // Demonic Tutor** (#2653): This creature enters prepared.
+  - parser's reading: Continuously: (recognised, done by the engine: prepared).
+- **Blazing Firesinger // Seething Song** (#4702): This creature enters prepared.
+  - parser's reading: Continuously: (recognised, done by the engine: prepared).
+- **Emeritus of Ideation // Ancestral Recall** (#4963): This creature enters prepared.
+  - parser's reading: Continuously: (recognised, done by the engine: prepared).
+- **Emeritus of Abundance // Regrowth** (#5315): This creature enters prepared.
+  - parser's reading: Continuously: (recognised, done by the engine: prepared).
+
 ### keyword-encore
 
 - **Status:** built. **Flags:** -. **CR:** 702.141a
@@ -1216,6 +1177,26 @@ Examples (most played first):
 - **Manta Ray** (#25304): This creature can't attack unless defending player controls an Island.
   - parser's reading: Continuously: (recognised, done by the engine: attack-only-if-defender-controls).
 
+### must-be-blocked-if-able
+
+- **Status:** built. **Flags:** -. **CR:** 509.1c
+- **What the engine needs:** this must be blocked if able (a blocking requirement: at least one creature blocks it)
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 14 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **The Foretold Soldier** (#10151): This creature must be blocked if able.
+  - parser's reading: Continuously: (recognised, done by the engine: must-be-blocked-if-able).
+- **Maarika, Brutal Gladiator** (#10863): this must be blocked if able.
+  - parser's reading: Continuously: (recognised, done by the engine: must-be-blocked-if-able).
+- **Raphael, Ninja Destroyer** (#14178): this must be blocked if able.
+  - parser's reading: Continuously: (recognised, done by the engine: must-be-blocked-if-able).
+- **Jurin, Leading the Charge** (#16244): this must be blocked if able.
+  - parser's reading: Continuously: (recognised, done by the engine: must-be-blocked-if-able).
+- **Vinebred Brawler** (#16660): This creature must be blocked if able.
+  - parser's reading: Continuously: (recognised, done by the engine: must-be-blocked-if-able).
+
 ### keyword-champion
 
 - **Status:** built. **Flags:** drawback. **CR:** 702.72a
@@ -1255,6 +1236,22 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-recover).
 - **Resize** (#27931): Recover {1}{G}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-recover).
+
+### keyword-gravestorm
+
+- **Status:** built. **Flags:** -. **CR:** 702.69a
+- **What the engine needs:** keyword: when you cast this spell, copy it for each permanent put into a graveyard this turn
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 3 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Ominous Harvest** (#10045): Gravestorm
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-gravestorm).
+- **Follow the Bodies** (#13036): Gravestorm
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-gravestorm).
+- **Bitter Ordeal** (#13448): Gravestorm
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-gravestorm).
 
 ### cast-only-during-declare-attackers
 

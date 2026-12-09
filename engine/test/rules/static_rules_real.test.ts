@@ -94,3 +94,21 @@ describe("attack-only-if-defender-controls: Dandân", () => {
     expect(IMPLEMENTED_DUMMIES.has("attack-only-if-defender-controls")).toBe(true);
   });
 });
+
+describe("must-be-blocked-if-able: The Foretold Soldier", () => {
+  it("no blocks declared: a creature able to block it must", () => {
+    const b = new RealBoard();
+    b.game.activePlayer = 0;
+    b.game.phase = Phase.COMBAT;
+    b.game.step = Step.DECLARE_ATTACKERS;
+    const soldier = b.play("The Foretold Soldier", 0);
+    const bears = b.play("Grizzly Bears", 1);
+    b.game.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map([[soldier.id, 1]]) }));
+    b.game.agents.set(1, Object.assign(new PassingAgent(), { declareBlockers: () => new Map() }));
+    declareAttackers(b.game);
+    b.game.step = Step.DECLARE_BLOCKERS;
+    declareBlockers(b.game);
+    expect((b.game.combat as { blockers: Map<number, number[]> }).blockers.get(soldier.id)).toEqual([bears.id]);
+    expect(IMPLEMENTED_DUMMIES.has("must-be-blocked-if-able")).toBe(true);
+  });
+});
