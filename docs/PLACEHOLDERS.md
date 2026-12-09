@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 855/1000 fully read
 Top  5000 by play rate: 3033/5000 fully read
 Parsed:     cards 32536 of 33032 (98.50%); abilities 63090 of 63627 (99.16%)
-Working:    cards 18615 of 33032 (56.35%); abilities 46338 of 63627 (72.83%)
+Working:    cards 18627 of 33032 (56.39%); abilities 46363 of 63627 (72.87%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 855
-Top  5000: parsed 4918, working 3030
+Top  5000: parsed 4918, working 3031
 ```
 
 ## How placeholders work
@@ -51,7 +51,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
 | [`keyword-soulbond`](#keyword-soulbond) | not built | - | 0 / 2 / 23 | 0 / 2 / 25 | 702.95a |
-| [`keyword-partner-with`](#keyword-partner-with) | not built | - | 0 / 1 / 12 | 0 / 2 / 25 | 702.124 |
 | [`keyword-specialize`](#keyword-specialize) | not built | - | 0 / 0 / 12 | 0 / 0 / 15 |  |
 | [`keyword-double-team`](#keyword-double-team) | not built | - | 0 / 0 / 10 | 0 / 0 / 19 |  |
 | [`keyword-beam-me-up`](#keyword-beam-me-up) | not built | - | 0 / 0 / 9 | 0 / 0 / 10 |  |
@@ -99,6 +98,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-living-weapon`](#keyword-living-weapon) | built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.92a |
 | [`keyword-dethrone`](#keyword-dethrone) | built | - | 0 / 0 / 0 | 0 / 3 / 9 | 702.105a |
 | [`keyword-backup`](#keyword-backup) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.165a |
+| [`keyword-partner-with`](#keyword-partner-with) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.124 |
 | [`keyword-compleated`](#keyword-compleated) | built | drawback | 0 / 0 / 0 | 0 / 2 / 7 | 702.150a |
 | [`keyword-embalm`](#keyword-embalm) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.128a |
 | [`keyword-for-mirrodin`](#keyword-for-mirrodin) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.163a |
@@ -130,34 +130,13 @@ Examples (most played first):
 - **Breathkeeper Seraph** (#8533): soulbond
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-soulbond).
 
-### keyword-partner-with
-
-- **Status:** not built. **Flags:** -. **CR:** 702.124
-- **What the engine needs:** keyword: when this enters, target player may search their library for the card named `keywords[0]`, reveal it, put it into their hand, then shuffle (and the deck-building pairing)
-- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 25 in all.
-- **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Alphinaud Leveilleur, Chakram Retriever, Silvar, Devourer of the Free, Ley Weaver, Jenny Flint, Lore Weaver, Blaring Recruiter, Blaring Captain
-
-Examples (most played first):
-
-- **Alisaie Leveilleur** (#3442): Partner with Alphinaud Leveilleur
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
-- **Alphinaud Leveilleur** (#3976): Partner with Alisaie Leveilleur
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
-- **Chakram Retriever** (#6068): Partner with Chakram Slinger
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
-- **Evie Frye** (#7059): Partner with Jacob Frye
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
-- **Virtus the Veiled** (#7941): Partner with Gorm the Great
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-partner-with).
-
 ### keyword-specialize
 
 - **Status:** not built. **Flags:** -. **CR:** -
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Wilson, Bear Comrade, Vhal, Eager Scholar, Jaheira, Harper Emissary, Sarevok the Usurper, Skanos, Dragon Vassal, Klement, Novice Acolyte, Viconia, Nightsinger's Disciple, Gale, Conduit of the Arcane
+- **Cards it would switch on:** Wilson, Bear Comrade, Viconia, Nightsinger's Disciple, Sarevok the Usurper, Vhal, Eager Scholar, Skanos, Dragon Vassal, Jaheira, Harper Emissary, Alora, Rogue Companion, Klement, Novice Acolyte
 
 Examples (most played first):
 
@@ -178,7 +157,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Giant Fire Beetles, Moradin's Disciples, Dragonblood Twins, Terrors of the Track, Ranger Squadron, Tiefling Outcasts, Warriors of Tiamat, Soldiers of the Watch
+- **Cards it would switch on:** Lizardfolk Librarians, Terrors of the Track, Dragonblood Twins, Ranger Squadron, Soldiers of the Watch, Moradin's Disciples, Amber-Plate Ainok, Tiefling Outcasts
 
 Examples (most played first):
 
@@ -988,6 +967,26 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-backup).
 - **Boon-Bringer Valkyrie** (#9443): Backup 1
   - parser's reading: Continuously: (recognised, done by the engine: keyword-backup).
+
+### keyword-partner-with
+
+- **Status:** built. **Flags:** -. **CR:** 702.124
+- **What the engine needs:** keyword: when this enters, target player may search their library for the card named `keywords[0]`, reveal it, put it into their hand, then shuffle (and the deck-building pairing)
+- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 25 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Alisaie Leveilleur** (#3442): Partner with Alphinaud Leveilleur
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-partner-with).
+- **Alphinaud Leveilleur** (#3976): Partner with Alisaie Leveilleur
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-partner-with).
+- **Chakram Retriever** (#6068): Partner with Chakram Slinger
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-partner-with).
+- **Evie Frye** (#7059): Partner with Jacob Frye
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-partner-with).
+- **Virtus the Veiled** (#7941): Partner with Gorm the Great
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-partner-with).
 
 ### keyword-compleated
 

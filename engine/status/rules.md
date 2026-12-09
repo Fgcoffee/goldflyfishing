@@ -646,7 +646,14 @@ things, which I haven't started (for the auditor to decide):
   with N +1/+1 counters; the "may move a counter" onto a creature entering
   happens only when an agent's `chooseGraft` says so. Test:
   `graft_real.test.ts`; no graft card in the bench or the user's decks.
-  Stopped at the user's 17:00 UTC limit; next: soulbond, partner-with.
+  **Also built: `keyword-partner-with`** (702.124j; Alphinaud and Alisaie
+  Leveilleur): as it enters, its controller searches their library for the
+  named partner and puts it into their hand, then shuffles. Test:
+  `partner_with_real.test.ts`.
+  **Python and F78:** Python's `_objects` has the same fallback (no targets:
+  the source), so Ulamog exiles itself there too. Not changed: the user's
+  standing rule keeps Python frozen; the user decides whether to lift it.
+  Stopped at the user's 17:00 UTC limit; next: soulbond.
 - **Stopped 4 Dec at the auditor's usage cap** (4 batches: encore + myriad,
   plot, impending, champion + compleated). Next: miracle (casts from inside a
   trigger's resolution), then soulbond, devour, backup, sunburst, graft,

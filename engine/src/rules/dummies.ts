@@ -40,7 +40,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -452,6 +452,7 @@ export function resolveDummy(
   if (effect.rule === "keyword-evolve") return evolve(game, source, effect);
   if (effect.rule === "keyword-living-weapon") return livingWeapon(game, source, controller);
   if (effect.rule === "keyword-for-mirrodin") return forMirrodin(game, source, controller);
+  if (effect.rule === "keyword-partner-with") return partnerWith(game, controller, effect);
   if (effect.rule === "keyword-training") return dethrone(game, source); // the same: a +1/+1 counter on it
   if (effect.rule === "keyword-dethrone") return dethrone(game, source);
   if (effect.rule === "keyword-eternalize" || effect.rule === "keyword-embalm") return zombieCopy(game, source, controller, effect.rule === "keyword-eternalize");
@@ -855,7 +856,7 @@ export function putStormTriggers(game: Game, spell: GameObject): void {
 
 // -- keyword-hideaway ---------------------------------------------------------------------
 
-const ENTERS_TRIGGER_RULES = new Set(["keyword-hideaway", "keyword-fabricate", "keyword-living-weapon", "keyword-champion", "keyword-for-mirrodin"]);
+const ENTERS_TRIGGER_RULES = new Set(["keyword-hideaway", "keyword-fabricate", "keyword-living-weapon", "keyword-champion", "keyword-for-mirrodin", "keyword-partner-with"]);
 
 function entersTrigger(effect: Effect, keyword: string): Ability {
   return {
@@ -919,7 +920,7 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
   const enters = event(EventKind.ENTERS_BATTLEFIELD, { objectId: obj.id, player: obj.controller });
   for (const effect of dummiesOf(game, obj, ENTERS_TRIGGER_RULES)) {
     const keyword =
-      effect.rule === "keyword-hideaway" ? "Hideaway" : effect.rule === "keyword-living-weapon" ? "Living weapon" : effect.rule === "keyword-champion" ? "Champion" : effect.rule === "keyword-for-mirrodin" ? "For Mirrodin!" : "Fabricate";
+      effect.rule === "keyword-hideaway" ? "Hideaway" : effect.rule === "keyword-living-weapon" ? "Living weapon" : effect.rule === "keyword-champion" ? "Champion" : effect.rule === "keyword-for-mirrodin" ? "For Mirrodin!" : effect.rule === "keyword-partner-with" ? "Partner with" : "Fabricate";
     game.pendingTriggers.push(pendingTrigger(obj.id, entersTrigger(effect, keyword), enters, obj.controller));
   }
   if (!hasType(characteristicsOf(game, obj), CardType.CREATURE)) return;
@@ -1568,4 +1569,25 @@ function graftEnters(game: Game, obj: GameObject): void {
     addCounters(obj, "+1/+1", 1);
     invalidateObjects(game, [grafter.id, obj.id]);
   }
+}
+
+// -- keyword-partner-with -----------------------------------------------------------------
+
+/**
+ * CR 702.124j: "When this enters, target player may search their library for
+ * a card named [the partner], reveal it, put it into their hand, then
+ * shuffle." The player is its controller (no other is chosen yet); they do.
+ * The deck-building half (two commanders) is the deck's, not the game's.
+ */
+function partnerWith(game: Game, controller: PlayerId, effect: Effect): boolean {
+  const wanted = String(list(effect.keywords)[0] ?? "");
+  if (wanted === "") return true;
+  const p = player(game, controller);
+  const id = p.library.find((x) => characteristicsOf(game, game.objects.get(x)!).name === wanted);
+  if (id !== undefined) {
+    moveObject(game, game.objects.get(id)!, Zone.HAND, { toPlayer: controller });
+    logRecord(game, `${wanted} is put into ${p.name}'s hand (partner with)`, { kind: "effect", player: controller });
+  }
+  shuffle(game.rng, p.library);
+  return true;
 }
