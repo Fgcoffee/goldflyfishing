@@ -668,6 +668,12 @@ def _delayed_tail(stream: Stream, effect: Effect) -> Effect | None:
     if trigger is None:
         stream.reset(mark)
         return None
+    if trigger.text == "at end of combat" and any(n.is_targeted for n in effect.walk()):
+        # "Destroy target blocking creature at end of combat" (Silent
+        # Assassin): the target is chosen as the ability is activated, not
+        # when the delayed trigger fires. Not read.
+        stream.reset(mark)
+        return None
     return Effect(
         EffectKind.DELAYED_TRIGGER,
         trigger=trigger,
@@ -3943,9 +3949,28 @@ def _doesnt_untap(stream: Stream) -> Effect | None:
     subject, _ = parse_target(stream)
     if subject is None:
         return None
-    if not (stream.accept("doesn't") or stream.accept_phrase("does not")):
+    plural = stream.at("don't")
+    if not (stream.accept("doesn't", "don't") or stream.accept_phrase("does not")):
         return None
     if not stream.accept("untap"):
+        return None
+    if any(
+        stream.accept_phrase(f"during {whose} next untap step")
+        for whose in ("its controller's", "their controller's", "that player's", "your")
+    ):
+        # One turn of freeze (Frost Breath's second sentence): no Duration
+        # ends at a player's next untap step, so it is the named kind
+        # ``doesnt-untap-next-untap-step``, unflagged (a bonus on an
+        # opponent's creatures, a drawback on your own lands). Never the
+        # permanent restriction (see above).
+        return Effect(
+            EffectKind.DUMMY,
+            rule="doesnt-untap-next-untap-step",
+            targets=subject,
+            text="doesn't untap during its controller's next untap step",
+        )
+    if plural:
+        # "Those creatures don't untap during ..." without "next": not read.
         return None
     if not (
         stream.accept_phrase("during its controller's untap step")

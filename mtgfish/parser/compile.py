@@ -2058,6 +2058,13 @@ def _finish(
             )
         )
         return _outline(text, stream, rule, build, approximate=approximate)
+    if _end_of_combat_names_nothing(effects):
+        # "Whenever this attacks, remove a +1/+1 counter from it at end of
+        # combat" (Clockwork Dragon): the delayed trigger is the first thing
+        # done, so "it" has nothing remembered to carry, and the counter would
+        # never come off.
+        result.failures.append(ParseFailure(text, "'it' at end of combat names nothing", rule=rule))
+        return _outline(text, stream, rule, build, approximate=approximate or f"unread-{rule or 'ability'}-end-of-combat-it")
     if not pile_references_ok(effects):
         # "The rest" with nothing looked at, or on only one branch of an "if
         # you don't": every word was read, and the sentences do not fit
@@ -2073,6 +2080,15 @@ def _finish(
             approximate=approximate or f"unread-{rule or 'ability'}-pile-reference",
         )
     return _bound(text, build(effects), result, rule=rule)
+
+
+def _end_of_combat_names_nothing(effects) -> bool:
+    first = effects[0] if effects else None
+    if first is None or first.kind is not EffectKind.DELAYED_TRIGGER or first.trigger is None:
+        return False
+    if first.trigger.text != "at end of combat":
+        return False
+    return any(n.targets is not None and n.targets.remembered for c in first.children for n in c.walk())
 
 
 def _outline(text: str, stream: Stream, rule: str, build, *, approximate: str | None = None) -> Ability:

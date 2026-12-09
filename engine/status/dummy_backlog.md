@@ -9,11 +9,11 @@ the rules session builds from the top. Status: `recognised` (inactive), `impleme
 plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
-Parsed:     cards 32536 of 33032 (98.50%); abilities 63090 of 63627 (99.16%)
-Working:    cards 18655 of 33032 (56.48%); abilities 46401 of 63627 (72.93%)
+Parsed:     cards 32537 of 33032 (98.50%); abilities 63090 of 63625 (99.16%)
+Working:    cards 18736 of 33032 (56.72%); abilities 46486 of 63625 (73.06%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 855
-Top  5000: parsed 4918, working 3040
+Top  1000: parsed 993, working 856
+Top  5000: parsed 4918, working 3044
 ```
 
 ## Named kinds
@@ -21,6 +21,7 @@ Top  5000: parsed 4918, working 3040
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
 | `approximate-trigger` | recognised | - | 2 / 64 / 676 | 2 | 85 | 798 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
+| `doesnt-untap-next-untap-step` | recognised | - | 0 / 3 / 76 | 0 | 4 | 91 | Vorinclex, Voice of Hunger, Junk Winder, Tamiyo, Field Researcher | the targets (targets) don't untap during their controller's next untap step only: a one-turn freeze ending after that player's next untap step (CR 502.3) |
 | `prepared` | recognised | - | 0 / 2 / 29 | 0 | 4 | 41 | Studious First-Year // Rampant Growth, Emeritus of Woe // Demonic Tutor, Blazing Firesinger // Seething Song | the prepared designation: "this enters prepared" / "this becomes prepared" marks the permanent so its prepared ability (the card's other face) can be used |
 | `keyword-soulbond` | recognised | - | 0 / 2 / 23 | 0 | 2 | 25 | Deadeye Navigator, Tandem Lookout, Mirage Phalanx | keyword: pair this with another unpaired creature you control when either enters; the card's 'as long as paired' text applies to both (CR 702.95a) |
 | `self-exile-instead-of-graveyard` | recognised | - | 0 / 2 / 16 | 0 | 3 | 24 | Lunarch Veteran // Luminous Phantom, Mirrorhall Mimic // Ghastly Mimicry, Malevolent Hermit // Benevolent Geist | if this would be put into a graveyard from anywhere, exile it instead (a replacement on the card itself) (CR 614.1a) |
@@ -36,7 +37,7 @@ Top  5000: parsed 4918, working 3040
 | `cast-only-during-declare-attackers` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | Tears of Rage, Teleport | a timing restriction: this spell can be cast only during the declare attackers step (CR 307.5) |
 | `keyword-boast` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | Broadside Bombardiers, Baron Helmut Zemo | keyword: an activated ability (`pay_cost`, the printed effect) activatable only if this attacked this turn, once per turn (CR 702.142a) |
 | `mana-colour-limit` | implemented | drawback | 0 / 0 / 0 | 8 | 14 | 20 | Exotic Orchard, Fellwar Stone, Chrome Mox | limit the colours a mana ability makes (it makes any colour until then, an overstatement): keywords[0] says how - could-produce (colours the targets permanents could produce), could-produce-type (the same, colorless included), colours-among (colours among the targets permanents), exiled-card (the colours of the card exiled with this), one-of-each-colour-among (one mana of each colour among the targets permanents) (CR 106.7) |
-| `activation-cost-change` | implemented | - | 0 / 0 / 0 | 4 | 5 | 28 | Boseiju, Who Endures, Otawara, Soaring City, Takenuma, Abandoned Mire | an ability that costs less (or more) to activate, per something counted (the channel lands) (CR 601.2f) |
+| `activation-cost-change` | implemented | - | 0 / 0 / 0 | 5 | 6 | 29 | Boseiju, Who Endures, Otawara, Soaring City, Takenuma, Abandoned Mire | an ability that costs less (or more) to activate, per something counted (the channel lands) (CR 601.2f) |
 | `keyword-storm` | implemented | - | 0 / 0 / 0 | 3 | 10 | 35 | Flusterstorm, Grapeshot, Brain Freeze | keyword: when you cast this spell, copy it for each other spell cast before it this turn; you may choose new targets (CR 702.40a) |
 | `keyword-hideaway` | implemented | - | 0 / 0 / 0 | 3 | 7 | 15 | Mosswort Bridge, Windbrisk Heights, Spinerock Knoll | keyword: when this enters, look at the top `amount` cards, exile one face down (you may look at it), put the rest on the bottom in a random order (CR 702.75a) |
 | `untap-during-others-untap-step` | implemented | - | 0 / 0 / 0 | 3 | 6 | 8 | Seedborn Muse, Bender's Waterskin, Unwinding Clock | untap permanents during each other player's untap step (Seedborn Muse) (CR 502.3) |
@@ -86,14 +87,14 @@ Top  5000: parsed 4918, working 3040
 | `return-enchanted-graveyard-card-and-attach-this-aura` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | Animate Dead: return the enchanted creature card to the battlefield under your control and attach this Aura to it (CR 303.4) |
 | `sylvan-library-draw-and-return` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | Sylvan Library: may draw two more; then for each of two cards drawn this turn, pay 4 life or put it on top of your library (CR 603) |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 5022)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 4992)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.
 
 | placeholder | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples |
 |---|---|---|---|---|---|
-| `unread-inert-if-would-instead` | 5 / 29 / 183 | 5 | 32 | 213 | Mox Diamond, Laboratory Maniac, Teferi's Ageless Insight |
+| `unread-inert-if-would-instead` | 5 / 29 / 184 | 5 | 32 | 215 | Mox Diamond, Laboratory Maniac, Teferi's Ageless Insight |
 | `unread-plain-creatures-you-control` | 3 / 12 / 44 | 3 | 20 | 68 | Maskwood Nexus, Birgi, God of Storytelling // Harnfel, Horn of Bounty, Champion of Lambholt |
 | `unread-plain-as-long-as` | 2 / 16 / 179 | 2 | 23 | 223 | Anger, Wonder, Tendershoot Dryad |
 | `unread-plain-if-this-spell` | 2 / 5 / 19 | 2 | 6 | 22 | Sevinne's Reclamation, Approach of the Second Sun, Ultimate Magic: Holy |
@@ -128,10 +129,10 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-plain-for-each-time` | 1 / 2 / 14 | 1 | 2 | 17 | Everflowing Chalice, Joraga Warcaller, Commander's Insignia |
 | `unread-plain-named-this-in` | 1 / 2 / 13 | 1 | 2 | 13 | Rite of Flame, Ancestral Anger, Accumulated Knowledge |
 | `unread-activated-activate-an-ability` | 1 / 2 / 10 | 1 | 3 | 12 | Secluded Courtyard, Eclipsed Realms, Jasmine Dragon Tea Shop |
+| `unread-plain-instead` | 1 / 2 / 8 | 1 | 2 | 8 | Tear Asunder, Galadriel's Dismissal, Firebending Lesson |
 | `unread-plain-choose-any-number` | 1 / 2 / 7 | 1 | 4 | 12 | Ripples of Potential, Twinflame, Call the Coppercoats |
 | `unread-plain-during-your-main` | 1 / 2 / 7 | 1 | 2 | 9 | Unbreakable Formation, Return to Dust, Contractual Safeguard |
 | `unread-plain-if-you-cast` | 1 / 2 / 7 | 1 | 2 | 8 | Bolas's Citadel, Thundermane Dragon, Elsha of the Infinite |
-| `unread-plain-instead` | 1 / 2 / 7 | 1 | 2 | 7 | Tear Asunder, Galadriel's Dismissal, Firebending Lesson |
 | `unread-plain-instead-if-there` | 1 / 2 / 7 | 1 | 2 | 7 | Cabal Ritual, Stitch Together, Accumulate Wisdom |
 | `unread-triggered-if-it-isnt` | 1 / 2 / 4 | 1 | 2 | 6 | Tataru Taru, Verity Circle, Gruff Triplets |
 | `unread-plain-create-those-tokens` | 1 / 2 / 3 | 1 | 3 | 4 | Xorn, Worldwalker Helm, Jolene, the Plunder Queen |
@@ -149,7 +150,7 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-triggered-with-the-same` | 1 / 1 / 14 | 1 | 1 | 18 | Mechanized Production, Boxing Ring, Inventive Iteration // Living Breakthrough |
 | `unread-plain-if-that-creature` | 1 / 1 / 12 | 1 | 1 | 12 | Saw in Half, Full Bore, Compleat Devotion |
 | `unread-plain-target-creature-you` | 1 / 1 / 11 | 1 | 1 | 14 | Chandra's Ignition, Self-Destruct, Waltz of Rage |
-| `unread-activated-it-deals-damage` | 1 / 1 / 9 | 1 | 1 | 10 | Eiganjo, Seat of the Empire, Myojin of Roaring Blades, Gideon's Memorial |
 | `unread-inert-where-x-is` | 1 / 1 / 9 | 1 | 1 | 10 | Esper Sentinel, Mausoleum Wanderer, Spell Rupture |
 | `unread-activated-if-this-creature` | 1 / 1 / 9 | 1 | 1 | 9 | Incubation Druid, Ascendant Spirit, Figure of Destiny |
 | `unread-triggered-with-mana-value` | 1 / 1 / 8 | 1 | 1 | 10 | Buster Sword, Glamdring, Dimension X Pizzasaur |
+| `unread-plain-for-each-damage` | 1 / 1 / 7 | 1 | 1 | 7 | Inkshield, Brace for Impact, Scars of the Veteran |

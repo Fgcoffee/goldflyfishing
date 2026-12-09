@@ -937,3 +937,42 @@ def test_a_refused_static_takes_a_registered_whole_kind(card_db):
     face = parse_face(card_db.lookup("Lunarch Veteran // Luminous Phantom"), 1)
     ability = next(a for a in face.abilities if "from anywhere" in a.text)
     assert not _unread(ability) and ability.effects[0].rule == "self-exile-instead-of-graveyard"
+
+
+def test_attacking_or_blocking_is_either(card_db):
+    found = parse_object_filter(Stream.of("target attacking or blocking creature"))
+    assert [(a.attacking, a.blocking) for a in found.any_of] == [(True, None), (None, True)]
+    assert found.types_all & CardType.CREATURE
+    assert parse_object_filter(Stream.of("a Saga or enchantment creature")) is None
+
+
+@pytest.mark.parametrize("name", ["Frost Breath", "Rhonas's Last Stand"])
+def test_next_untap_step_is_a_named_kind_never_the_permanent_lock(card_db, name):
+    from mtgfish.parser.compile import parse_card
+    from mtgfish.parser.dummies import flags_of
+
+    face = parse_card(card_db.lookup(name)).faces[0]
+    nodes = [n for a in face.abilities for e in a.effects for n in e.walk()]
+    assert any(n.rule == "doesnt-untap-next-untap-step" for n in nodes)
+    assert not any(n.kind is EffectKind.RESTRICTION for n in nodes)
+    assert flags_of("doesnt-untap-next-untap-step") == frozenset()
+
+
+def test_at_end_of_combat_is_a_delayed_trigger_on_that_step():
+    from mtgfish.rules.kernel.enums import Step
+
+    stream = Stream.of("sacrifice it at end of combat")
+    found = parse_effects(stream)
+    assert stream.done and found[0].kind is EffectKind.DELAYED_TRIGGER
+    assert found[0].trigger.steps == frozenset({Step.END_OF_COMBAT})
+
+
+@pytest.mark.parametrize("name", ["Silent Assassin", "Clockwork Dragon"])
+def test_end_of_combat_with_a_target_or_nothing_remembered_stays_unread(card_db, name):
+    """Silent Assassin's target is chosen on activation; Clockwork Dragon's
+    "it" has nothing remembered when the delayed trigger is the first act."""
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup(name)).faces[0]
+    assert _unread(next(a for a in face.abilities if "end of combat" in a.text))

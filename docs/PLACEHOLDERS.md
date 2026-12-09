@@ -6,16 +6,16 @@
 
 ```
 Cards:      33399  (367 with no text, 0 unrepresentable, 0 crashed)
-Fully read: 18807 of 33032  (56.94%)
-Abilities:  46768 of 63627  (73.50%)
+Fully read: 18964 of 33032  (57.41%)
+Abilities:  46936 of 63625  (73.77%)
 Top   100 by play rate: 97/100 fully read
-Top  1000 by play rate: 855/1000 fully read
-Top  5000 by play rate: 3049/5000 fully read
-Parsed:     cards 32536 of 33032 (98.50%); abilities 63090 of 63627 (99.16%)
-Working:    cards 18655 of 33032 (56.48%); abilities 46401 of 63627 (72.93%)
+Top  1000 by play rate: 856/1000 fully read
+Top  5000 by play rate: 3056/5000 fully read
+Parsed:     cards 32537 of 33032 (98.50%); abilities 63090 of 63625 (99.16%)
+Working:    cards 18736 of 33032 (56.72%); abilities 46486 of 63625 (73.06%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 855
-Top  5000: parsed 4918, working 3040
+Top  1000: parsed 993, working 856
+Top  5000: parsed 4918, working 3044
 ```
 
 ## How placeholders work
@@ -50,6 +50,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
+| [`doesnt-untap-next-untap-step`](#doesnt-untap-next-untap-step) | not built | - | 0 / 3 / 76 | 0 / 4 / 91 | 502.3 |
 | [`prepared`](#prepared) | not built | - | 0 / 2 / 29 | 0 / 4 / 41 |  |
 | [`keyword-soulbond`](#keyword-soulbond) | not built | - | 0 / 2 / 23 | 0 / 2 / 25 | 702.95a |
 | [`self-exile-instead-of-graveyard`](#self-exile-instead-of-graveyard) | not built | - | 0 / 2 / 16 | 0 / 3 / 24 | 614.1a |
@@ -78,7 +79,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`return-enchanted-graveyard-card-and-attach-this-aura`](#return-enchanted-graveyard-card-and-attach-this-aura) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 303.4 |
 | [`sylvan-library-draw-and-return`](#sylvan-library-draw-and-return) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 603 |
 | [`mana-colour-limit`](#mana-colour-limit) | built | drawback | 0 / 0 / 0 | 8 / 14 / 20 | 106.7 |
-| [`activation-cost-change`](#activation-cost-change) | built | - | 0 / 0 / 0 | 4 / 5 / 28 | 601.2f |
+| [`activation-cost-change`](#activation-cost-change) | built | - | 0 / 0 / 0 | 5 / 6 / 29 | 601.2f |
 | [`keyword-storm`](#keyword-storm) | built | - | 0 / 0 / 0 | 3 / 10 / 35 | 702.40a |
 | [`keyword-hideaway`](#keyword-hideaway) | built | - | 0 / 0 / 0 | 3 / 7 / 15 | 702.75a |
 | [`untap-during-others-untap-step`](#untap-during-others-untap-step) | built | - | 0 / 0 / 0 | 3 / 6 / 8 | 502.3 |
@@ -115,6 +116,27 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-recover`](#keyword-recover) | built | - | 0 / 0 / 0 | 0 / 0 / 7 | 702.59a |
 
 ## Each kind
+
+### doesnt-untap-next-untap-step
+
+- **Status:** not built. **Flags:** -. **CR:** 502.3
+- **What the engine needs:** the targets (targets) don't untap during their controller's next untap step only: a one-turn freeze ending after that player's next untap step
+- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 91 in all.
+- **Unlock:** building it makes 76 cards fully working (0 in the top 1,000, 3 in the top 5,000).
+- **Cards it would switch on:** Vorinclex, Voice of Hunger, Junk Winder, Kiora Bests the Sea God, Kefnet's Monument, Tamiyo, the Moon Sage, Tangle, Sleep, Icebreaker Kraken
+
+Examples (most played first):
+
+- **Junk Winder** (#1893): Whenever a token you control enters, tap target nonland permanent an opponent controls. It doesn't untap during its controller's next untap step.
+  - parser's reading: Whenever 1 object you control token enters battlefield, tap target nonland an opponent controls, then (recognised, not implemented yet: doesnt-untap-next-untap-step).
+- **Kiora Bests the Sea God** (#4718): Tap all nonland permanents target opponent controls. They don't untap during their controller's next untap step.
+  - parser's reading: Chapter 2: when lore counters put on this Saga bring it from fewer than 2 to 2 or more, tap all nonland that player controls, then (recognised, not implemented yet: doesnt-untap-next-untap-step).
+- **Kefnet's Monument** (#5072): Whenever you cast a creature spell, target creature an opponent controls doesn't untap during its controller's next untap step.
+  - parser's reading: Whenever 1 creature that is a spell in stack cast spell (player: you), (recognised, not implemented yet: doesnt-untap-next-untap-step).
+- **Icebreaker Kraken** (#7752): When this creature enters, artifacts and creatures target opponent controls don't untap during that player's next untap step.
+  - parser's reading: Whenever this permanent enters battlefield, (recognised, not implemented yet: doesnt-untap-next-untap-step).
+- **Frost Titan** (#10092): Whenever this creature enters or attacks, tap target permanent. It doesn't untap during its controller's next untap step.
+  - parser's reading: Whenever this permanent attacks/enters battlefield, tap target object, then (recognised, not implemented yet: doesnt-untap-next-untap-step).
 
 ### prepared
 
@@ -248,7 +270,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Rasaad, Monk of Selûne, Viconia, Nightsinger's Disciple, Ambergris, Citadel Agent, Wilson, Bear Comrade, Klement, Novice Acolyte, Alora, Rogue Companion, Gale, Conduit of the Arcane, Lae'zel, Githyanki Warrior
+- **Cards it would switch on:** Jaheira, Harper Emissary, Rasaad, Monk of Selûne, Alora, Rogue Companion, Wilson, Bear Comrade, Lae'zel, Githyanki Warrior, Ambergris, Citadel Agent, Klement, Novice Acolyte, Skanos, Dragon Vassal
 
 Examples (most played first):
 
@@ -269,7 +291,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Moradin's Disciples, Terrors of the Track, Lizardfolk Librarians, Dragonblood Twins, Warriors of Tiamat, Amber-Plate Ainok, Tiefling Outcasts, Ranger Squadron
+- **Cards it would switch on:** Dragonblood Twins, Soldiers of the Watch, Ranger Squadron, Warriors of Tiamat, Moradin's Disciples, Terrors of the Track, Amber-Plate Ainok, Tiefling Outcasts
 
 Examples (most played first):
 
@@ -579,7 +601,7 @@ Examples (most played first):
 
 - **Status:** built. **Flags:** -. **CR:** 601.2f
 - **What the engine needs:** an ability that costs less (or more) to activate, per something counted (the channel lands)
-- **Cards using it:** 4 in the top 1,000, 5 in the top 5,000, 28 in all.
+- **Cards using it:** 5 in the top 1,000, 6 in the top 5,000, 29 in all.
 - **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
 
 Examples (most played first):
@@ -590,10 +612,10 @@ Examples (most played first):
   - parser's reading: Pay {3}{U}, discard this card (from hand): return to hand target artifact or creature or enchantment or planeswalker, then (recognised, done by the engine: activation-cost-change).
 - **Takenuma, Abandoned Mire** (#246): {3}{B}, Discard this card: Mill three cards, then return a creature or planeswalker card from your graveyard to your hand. This ability costs {1} less to activate for each legendary creature you control.
   - parser's reading: Pay {3}{B}, discard this card (from hand): you mills 3 card(s), then return to hand 1 creature or planeswalker you own in graveyard, then (recognised, done by the engine: activation-cost-change).
+- **Eiganjo, Seat of the Empire** (#376): {2}{W}, Discard this card: It deals 4 damage to target attacking or blocking creature. This ability costs {1} less to activate for each legendary creature you control.
+  - parser's reading: Pay {2}{W}, discard this card (from hand): deal 4 damage to target creature that is object attacking or object blocking, then (recognised, done by the engine: activation-cost-change).
 - **Sokenzan, Crucible of Defiance** (#990): {3}{R}, Discard this card: Create two 1/1 colorless Spirit creature tokens. They gain haste until end of turn. This ability costs {1} less to activate for each legendary creature you control.
   - parser's reading: Pay {3}{R}, discard this card (from hand): you creates 2 1/1 Spirit token(s), then object (whatever was just referred to) gains haste until end of turn, then (recognised, done by the engine: activation-cost-change).
-- **Voldaren Estate** (#2527): {5}, {T}: Create a Blood token. This ability costs {1} less to activate for each Vampire you control.
-  - parser's reading: Pay {5}, {T}: you creates 1 Blood token(s), then (recognised, done by the engine: activation-cost-change).
 
 ### keyword-storm
 
@@ -1282,7 +1304,7 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | cluster | cards (top 1,000 / 5,000 / all) | example |
 |---|---|---|
 | `approximate-trigger` | 2 / 85 / 798 | Amulet of Vigor: Whenever a permanent you control enters tapped, untap it. |
-| `unread-inert-if-would-instead` | 5 / 32 / 213 | Alhammarret's Archive: If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead. |
+| `unread-inert-if-would-instead` | 5 / 32 / 215 | Alhammarret's Archive: If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead. |
 | `unread-plain-as-long-as` | 2 / 23 / 223 | Anger: As long as this card is in your graveyard and you control a Mountain, creatures you control have haste. |
 | `unread-plain-creatures-you-control` | 3 / 20 / 68 | Birgi, God of Storytelling // Harnfel, Horn of Bounty: Creatures you control can boast twice during each of your turns rather than once. |
 | `unread-activated-until-end-of` | 0 / 19 / 117 | Arcane Lighthouse: {1}, {T}: Until end of turn, creatures your opponents control lose hexproof and shroud and can't have hexproof |
@@ -1324,7 +1346,7 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-triggered` | 0 / 6 / 32 | Dreadhorde Invasion: At the beginning of your upkeep, you lose 1 life and amass Zombies 1. |
 | `unread-plain-cant-be-blocked` | 0 / 6 / 31 | Wrecking Ball Arm: Equipped creature has base power and toughness 7/7 and can't be blocked by creatures with power 2 or less. |
 | `unread-triggered-any-number-of` | 0 / 6 / 25 | Brass's Tunnel-Grinder // Tecutlan, the Searing Rift: When this enters, discard any number of cards, then draw that many cards plus one. |
-| `unread-triggered-up-to-one` | 0 / 6 / 24 | Skyclave Apparition: When this creature enters, exile up to one target nonland, nontoken permanent you don't control with mana valu |
+| `unread-triggered-up-to-one` | 0 / 6 / 23 | Skyclave Apparition: When this creature enters, exile up to one target nonland, nontoken permanent you don't control with mana valu |
 | `unread-plain-each-player-chooses` | 0 / 6 / 23 | Patriarch's Bidding: Each player chooses a creature type. Each player returns all creature cards of a type chosen this way from the |
 | `unread-activated-roll-a-d` | 0 / 6 / 14 | Wand of Wonder: {4}, {T}: Roll a d20. Each opponent exiles cards from the top of their library until they exile an instant or  |
 | `unread-plain-spells-you-cast` | 0 / 6 / 13 | Semblance Anvil: Spells you cast that share a card type with the exiled card cost {2} less to cast. |
@@ -1342,4 +1364,4 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-plain-all-damage-that` | 0 / 5 / 17 | Pariah: All damage that would be dealt to you is dealt to enchanted creature instead. |
 | `unread-triggered-put-a-number` | 0 / 5 / 17 | Canopy Gargantuan: At the beginning of your upkeep, put a number of +1/+1 counters on each other creature you control equal to th |
 
-5023 outline-only clusters in all.
+4993 outline-only clusters in all.
