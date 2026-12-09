@@ -551,13 +551,88 @@ def kinds(effects) -> str:
     return " ".join(f"{e.kind.name}" + (f"[{kinds(e.children)}]" if e.children else "") for e in effects)
 
 
+def project(top: int) -> None:
+    """Cards fully read, and working, if each stretch the mesh can't read became a
+    named placeholder (read, not built by the engine) - with one stretch per
+    ability, and with any number."""
+    from mtgfish.data.db import CardDatabase
+    from mtgfish.parser import parse_card
+    from mtgfish.parser.compile import understood, working
+
+    def holes_of(state, ab):
+        k = Stream.of(ab.text).text()
+        found = state["holes"].get(k)
+        if found is None:
+            found = next((v for kk, v in state["holes"].items() if k.endswith(kk)), None)
+        return found
+
+    def rest_read(ab) -> bool:
+        """Everything but the instructions read: kind, trigger, cost, conditions."""
+        return not ab.unparsed and understood(dataclasses.replace(ab, effects=()))
+
+    db = CardDatabase()
+    db.registry()
+    cards, abilities_by = Counter(), Counter()
+    for i, card in enumerate(db.iter_by_play_rate()):
+        if i >= top:
+            break
+        old = parse_card(card)
+        with meshed("mesh") as state:
+            mesh = parse_card(card)
+        statuses = []
+        for fo, fm in zip(old.faces, mesh.faces):
+            pairs = list(zip(fo.abilities, fm.abilities)) if len(fo.abilities) == len(fm.abilities) else \
+                [(a, a) for a in fo.abilities]
+            texts = {a.text for a in fo.abilities}
+            statuses += ["unread"] * sum(1 for f in fo.failures if f.text not in texts)
+            for ao, am in pairs:
+                if understood(ao):
+                    statuses.append("working" if working(ao) else "read")
+                elif understood(am):
+                    statuses.append("working" if working(am) else "read")
+                    abilities_by["newly read by the mesh"] += 1
+                else:
+                    holes = holes_of(state, ao)
+                    if holes and rest_read(ao):
+                        statuses.append(f"holes{min(len(holes), 3)}")
+                        abilities_by[f"unread: {min(len(holes), 3)}{'+' if len(holes) >= 3 else ''} stretch(es) short"] += 1
+                    else:
+                        statuses.append("unread")
+                        abilities_by["unread: more than stretches (or outside the instructions)"] += 1
+        if not statuses:
+            continue
+        cards["cards with text"] += 1
+        for label, allowed in (("old parser", None), ("mesh", {"working", "read"}),
+                               ("mesh + one-stretch holes as placeholders", {"working", "read", "holes1"}),
+                               ("mesh + every hole as a placeholder", {"working", "read", "holes1", "holes2", "holes3"})):
+            if allowed is None:
+                full = old.fully_parsed
+                work = full and all(working(a) for f in old.faces for a in f.abilities)
+            else:
+                full = all(st in allowed for st in statuses)
+                work = all(st == "working" for st in statuses)
+            if full:
+                cards[f"{label}: fully read"] += 1
+                cards[f"{label}: read but not on the engine" if not work else f"{label}: working"] += 1
+    print(f"top {top} cards:")
+    for k, v in cards.items():
+        print(f"  {k}: {v:,}")
+    print("abilities the old parser doesn't fully read:")
+    for k, v in sorted(abilities_by.items()):
+        print(f"  {k}: {v:,}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--top", type=int, default=5000, help="the most played N cards")
     ap.add_argument("--show", type=int, default=12, help="examples of each outcome to print")
     ap.add_argument("--dump", help="write every newly read ability, with its reading explained, to this file")
     ap.add_argument("--holes", help="write every 'one stretch short' phrase, with its count and examples, to this file")
+    ap.add_argument("--project", action="store_true", help="only count cards read if every hole were a placeholder")
     args = ap.parse_args()
+    if args.project:
+        project(args.top)
+        return 0
     from mtgfish.data.db import CardDatabase
     from mtgfish.parser import parse_card
     from mtgfish.parser.compile import has_unread_placeholder, parsed, working

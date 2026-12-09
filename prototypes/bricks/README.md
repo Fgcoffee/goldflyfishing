@@ -99,6 +99,22 @@ There are three modes:
     - "you may choose not to untap this" (46);
     - "this costs {2} less to cast as long as …" (44).
 
+### If every hole were a placeholder
+
+`python prototypes/bricks/mesh.py --top 100000 --project` counts cards, not abilities. It treats each stretch the mesh can't read as a named placeholder: read, but not built by the engine. It counts only abilities whose kind, trigger, cost and conditions the old parser already reads. Of 32,220 cards with text:
+
+| | fully read | working | read but not on the engine |
+|---|---|---|---|
+| old parser | 18,338 | 18,209 | 129 |
+| mesh | 18,390 | 18,261 | 129 |
+| mesh, one-stretch holes as placeholders | 24,772 | 18,261 | 6,511 |
+| mesh, every hole as a placeholder | 26,512 | 18,261 | 8,251 |
+
+This is an upper bound:
+
+- The hole readings have not been through the passes after `parse_effects`.
+- Some holes are cut in the wrong place ("attacking", "that died"). Those need a better cut, not a placeholder of their own.
+
 ### What the old parser's code holds that glue must copy
 
 The old parser refuses readings inside its clause code, not only in the passes after it. Glue that skips those refusals turns refusals into wrong readings. The full-pool runs found these, and the mesh now copies each:
