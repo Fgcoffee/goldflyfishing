@@ -246,6 +246,15 @@ PHRASE_PREFIX = "phrase-"
 
 
 def placeholder(part: str, words: str) -> Effect:
+    """A stretch the old parser can't read. If its words are a kind the parser has
+    named ("roll a d20", "this can be your commander"), it is that kind: read,
+    waiting on the rules engine. The old parser looks for named kinds only in a
+    whole ability or its last sentences; the mesh finds them anywhere."""
+    from mtgfish.parser import dummies
+
+    named = dummies.whole(words)
+    if named is not None:
+        return Effect(kind=EffectKind.DUMMY, rule=named.name, text=words)
     return Effect(kind=EffectKind.DUMMY, rule=PHRASE_PREFIX + part, text=words)
 
 

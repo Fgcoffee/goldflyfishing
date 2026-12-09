@@ -1,0 +1,152 @@
+# abilities	cards	the unknown brick (the shortest stretch whose removal lets the old parser read the rest)	examples
+patterns 6864, abilities with no 1-4 word blame: 6895
+124	123	'or'	Steer Clear: this deals 2 damage to target attacking or blocking creature | Razorgrass Ambush // Razorgrass Field: this deals 3 damage to target attacking or blocking creature
+54	54	'each'	The Huntsman's Redemption: up to two target creatures each get +2/+2 | Blades of Velis Vel: up to two target creatures each get +2/+0
+50	49	'x'	Hydra Broodmaster: monstrosity X | The Boulder, Ready to Rumble: earthbend X
+40	39	'enters'	Studious First-Year // Rampant Growth: this enters prepared
+35	35	'at end of combat'	Dorothea, Vengeful Victim // Dorothea's Retribution: sacrifice it at end of combat | Ohran Viper: destroy that creature at end of combat
+33	33	'the'	The Madcap Jester: you may play those cards until the end of your next turn | Treasure Nabber: gain control of that artifact until the end of your next turn
+32	32	'this turn'	Basandra, Battle Seraph: target creature attacks this turn if able | Bident of Thassa: creatures your opponents control attack this turn if able
+27	27	'becomes'	Emeritus of Woe // Demonic Tutor: this becomes prepared | Woodwork Prodigy // Soul Tether: it becomes prepared
+27	27	'next'	Frostwalk Bastion: tap that creature and it doesn't untap during its controller's next untap step | Sleeper Dart: target creature doesn't untap during its controller's next untap step
+25	25	'more than'	Hungering Hydra: this can't be blocked by more than one creature | Flopsie, Bumi's Buddy: each creature you control with power 4 or greater can't be blocked by more than one creatu
+25	25	'+'	Coralhelm Commander: level 4 + | Enclave Cryptologist: level 3 +
+25	25	'-N'	Enclave Cryptologist: level 1 -2 | Joraga Treespeaker: level 1 -4
+23	22	'to'	Spirit Water Revival: as an additional cost to cast this | Smoke Shroud: return this from your graveyard to the battlefield attached to that creature
+22	22	'control of'	Gilded Drake: exchange control of this | Oko, Thief of Crowns: exchange control of target artifact or creature you control
+22	22	'twice'	Wavesifter: investigate twice | Contagion Engine: proliferate twice
+22	22	'except'	Signal Pest: this can't be blocked except by creatures with flying or reach | Silhana Ledgewalker: this can't be blocked except by creatures with flying
+22	22	'exiled with this'	Gustha's Scepter: put all cards exiled with this into their owner's graveyard | Profane Procession // Tomb of the Dusk Rose: put a creature card exiled with this onto the battlefield under your control
+21	21	'the rest'	Liliana, Dreadhorde General: sacrifices the rest | Divine Reckoning: destroy the rest
+21	21	'alone'	Loyal Pegasus: this can't attack or block alone | Bonded Construct: this can't attack alone
+20	20	'unless'	Torment of Hailfire: each opponent loses 3 life unless that player sacrifices a nonland permanent of their choi | Balduvian Horde: sacrifice it unless you discard a card at random
+20	20	'a'	Relic of Progenitus: target player exiles a card from their graveyard | Skullcap Snail: target opponent exiles a card from their hand
+19	19	'number of'	Brass's Tunnel-Grinder // Tecutlan, the Searing Rift: discard any number of cards | Bone Devourer: this enters with a number of +1/+1 counters on it
+19	17	'N'	Sylvan Library: draw two additional cards | Font of Mythos: that player draws two additional cards
+18	18	'types among'	Gnarlwood Dryad: this gets +2/+2 as long as there are four or more card types among cards in your graveyard | Desperate Sentry: this gets +3/+0 as long as there are four or more card types among cards in your graveyard
+17	17	'once'	Exploration Broodship: once during each of your turns | Wojek Investigator: investigate once
+17	17	'single'	Unlicensed Hearse: exile up to two target cards from a single graveyard | Scarab Feast: exile up to three target cards from a single graveyard
+17	17	'orcs'	Treason of Isengard: amass Orcs 2 | Sauron, the Dark Lord: amass Orcs 1
+17	17	"opponent's"	General Kudro of Drannith: exile target card from an opponent's graveyard | Memory Plunder: you may cast target instant or sorcery card from an opponent's graveyard without paying it
+17	17	'with flying'	Squallmonger: this deals 1 damage to each creature with flying and each player | Warden of Evos Isle: creature spells with flying you cast cost {1} less to cast
+17	17	'that player'	Risky Move: that player gains control of this | Mana Breach: that player returns a land they control to its owner's hand
+17	17	'instead'	Cabal Ritual: add {B}{B}{B}{B}{B} instead if there are seven or more cards in your graveyard | Stubborn Denial: if you control a creature with power 4 or greater, counter that spell instead
+16	16	'zombies'	Lazotep Plating: amass Zombies 1 | Eternal Skylord: amass Zombies 2
+16	16	'this'	Kozilek's Pathfinder: target creature can't block this this turn | Rakdos, Lord of Riots: you can't cast this unless an opponent lost life this turn
+16	16	'target opponent'	Jinxed Idol: target opponent gains control of this | Harmless Offering: target opponent gains control of target permanent you control
+15	15	'you'	Heroic Return: this costs {2} less to cast if a creature is attacking you | Breena, the Demagogue: you put two +1/+1 counters on a creature you control
+15	15	'+ {N} -'	Return the Favor: + {1} - change the target of target spell or ability with a single target | Three Steps Ahead: + {3} - create a token that's a copy of target artifact or creature you control
+14	14	'each player'	Fall of the Thran: each player returns two land cards from their graveyard to the battlefield | Psychic Battle: each player reveals the top card of their library
+14	14	'your choice of'	Orcish Medicine: target creature gains your choice of lifelink or indestructible | Steel Seraph: target creature you control gains your choice of flying, vigilance, or lifelink
+13	13	'at random'	Haunted Fengraf: return a creature card at random from your graveyard to your hand | Exalted Flamer of Tzeentch: return an instant or sorcery card at random from your graveyard to your hand
+13	13	'the chosen'	V.A.T.S.: destroy the chosen creatures | Doomsday: put the chosen cards on top of your library in any order
+12	12	'it'	Feasting Hobbit: creatures with power less than this's power can't block it | Silumgar Assassin: creatures with power greater than this's power can't block it
+12	12	'that'	Blackmail: that player discards that card | Lightning, Army of One: until your next turn, if a source would deal damage to that player or a permanent that pla
+12	12	'goblins'	Bothersome Noisemaker: amass Goblins 1 | Rage into the Valley: amass Goblins 2
+12	12	'each of'	Heroic Feast: put a +1/+1 counter on each of them | Comet Storm: this deals X damage to each of them
+12	12	"that player's"	Ink-Eyes, Servant of Oni: put target creature card from that player's graveyard onto the battlefield under your cont | Wrexial, the Risen Deep: you may cast target instant or sorcery card from that player's graveyard without paying it
+12	12	'otherwise ,'	Bre of Clan Stoutarm: otherwise, put it into your hand | Shape of the Wiitigo: otherwise, remove a +1/+1 counter from it
+12	12	'enchanted'	Estrid, the Masked: untap each enchanted permanent you control | Greater Auramancy: enchanted creatures you control have shroud
+11	11	'this as you draft'	Paliano, the High City: reveal this as you draft it
+11	11	'other'	Kediss, Emberclaw Familiar: it deals that much damage to each other opponent | Screaming Nemesis: it deals that much damage to any other target
+11	11	'from your hand'	Myojin of Cryptic Dreams: this enters with an indestructible counter on it if you cast it from your hand | Myojin of Life's Web: this enters with a divinity counter on it if you cast it from your hand
+11	11	'also'	Jetmir, Nexus of Revels: creatures you control also get +1/+0 | Temur Battle Rage: that creature also gains trample
+11	11	'N/N'	Tough Cookie: until end of turn, target noncreature artifact you control becomes a 4/4 artifact creature | Pendelhaven: target 1/1 creature gets +1/+2
+11	11	'named this'	Gary Clone: each creature you control named this gets +1/+0 | Flame Burst: this deals X damage to any target, where X is 2 plus the number of cards named this in all
+11	11	'other than this'	Rosie Cotton of South Lane: put a +1/+1 counter on target creature you control other than this | Admonition Angel: exile target nonland permanent other than this
+10	10	'its power'	Two-Handed Axe // Sweeping Cleave: double its power | Serene Master: exchange its power
+10	10	'pay {N} more to'	Saproling Symbiosis: you may cast this as though it had flash if you pay {2} more to cast it | Risen Executioner: you may cast this from your graveyard if you pay {1} more to cast it
+10	9	','	Shriekmaw: destroy target nonartifact, nonblack creature | Skyclave Apparition: exile up to one target nonland, nontoken permanent you don't control with mana value 4 or 
+10	10	'gets +N/+N ,'	Black Mage's Rod: equipped creature gets +1/+0, has "Whenever you cast a noncreature spell, this creature de | White Mage's Staff: equipped creature gets +1/+1, has "Whenever this creature attacks, you gain 1 life,"
+10	10	'equipped'	Stone Haven Outfitter: equipped creatures you control get +1/+1 | Firion, Wild Rose Warrior: equipped creatures you control have haste
+10	10	'target'	Dazzling Reflection: you gain life equal to target creature's power | Fell the Mighty: destroy all creatures with power greater than target creature's power
+10	10	'each opponent and'	Delayed Blast Fireball: this deals 2 damage to each opponent and each creature they control | End the Festivities: this deals 1 damage to each opponent and each creature and planeswalker they control
+9	9	"it into its owner's"	Vigor: shuffle it into its owner's library
+9	9	'that target this'	Charix, the Raging Isle: spells your opponents cast that target this cost {2} more to cast | Accursed Witch // Infectious Curse: spells your opponents cast that target this cost {1} less to cast
+9	9	'from the chosen color'	Flickering Ward: enchanted creature has protection from the chosen color | Voice of All: this has protection from the chosen color
+9	9	', N ,'	Ajani, Mentor of Heroes: distribute three +1/+1 counters among one, two, or three target creatures you control | Bounty of the Hunt: distribute three +1/+1 counters among one, two, or three target creatures
+9	9	'their graveyard into'	Clear the Mind: target player shuffles their graveyard into their library | Kozilek, Butcher of Truth: its owner shuffles their graveyard into their library
+9	9	'he'	Norman Osborn // Green Goblin: he connives | Morlun, Devourer of Spiders: he deals X damage to target opponent
+9	9	'with the chosen name'	Alhammarret, High Arbiter: your opponents can't cast spells with the chosen name | Disruptor Flute: spells with the chosen name cost {3} more to cast
+9	9	'for each aura'	Strong Back: enchanted creature gets +2/+2 for each aura | Mantle of the Ancients: enchanted creature gets +1/+1 for each aura
+9	9	'face-down'	Obscuring Aether: face-down creature spells you cast cost {1} less to cast | Hauntwoods Shrieker: reveal target face-down permanent
+9	9	'total'	Beacon Bolt: this deals damage to target creature equal to the total number of instant and sorcery card | Scout for Survivors: return up to three target creature cards with total mana value 3 or less from your graveya
+9	9	'target player'	Blackmail: target player reveals three cards from their hand | Echocasting Symposium: target player creates a token that's a copy of target creature you control
+8	8	'you get an experience'	Meren of Clan Nel Toth: you get an experience counter
+8	8	'equal to the difference'	Kozilek, the Great Distortion: draw cards equal to the difference
+8	8	'aura attached to'	Kor Spiritdancer: this gets +2/+2 for each aura attached to it | Auramancer's Guise: enchanted creature gets +2/+2 for each aura attached to it
+8	7	'only during combat'	Mandate of Peace: cast this only during combat | Take the Bait: cast this only during combat on an opponent's turn
+8	8	'that many'	Sphinx of the Revelation: you get that many {E} | Lich-Knights' Conquest: return that many creature cards from your graveyard to the battlefield
+8	8	'x times'	Tromell, Seymour's Butler: proliferate X times | Ethereal Investigator: investigate X times
+8	8	'exiled with'	Admonition Angel: return all cards exiled with it to the battlefield under their owners' control | Prowling Geistcatcher: return each card exiled with it to the battlefield under your control
+8	8	'whenever you'	Showdown of the Skalds: whenever you cast a spell this turn, put a +1/+1 counter on target creature you control | Nightmares and Daydreams: until your next turn, whenever you cast an instant or sorcery spell, target player mills c
+8	8	'differently named'	All-Fates Scroll: draw X cards, where X is the number of differently named lands you control | Fungal Colossus: this costs {X} less to cast, where X is the number of differently named lands you control
+7	7	'as it attacks'	Glorybringer: exert this as it attacks
+7	7	'to him'	Gideon, Ally of Zendikar: prevent all damage that would be dealt to him this turn
+7	7	'your graveyard into'	Gaea's Blessing: shuffle your graveyard into your library | Tamiyo Meets the Story Circle: shuffle up to three target cards from your graveyard into your library
+7	7	'cards exiled with'	Valgavoth, Terror Eater: you may play cards exiled with this | Rogue Class: you may play cards exiled with this class
+7	7	'that targets a'	Rebuff the Wicked: counter target spell that targets a permanent you control | Confound: counter target spell that targets a creature
+7	7	'+N/+N'	Badgermole: creatures you control with +1/+1 counters on them have trample | Herald of Secret Streams: creatures you control with +1/+1 counters on them can't be blocked
+7	7	'basic'	Thran Portal: as this enters, choose a basic land type | Elsewhere Flask: choose a basic land type
+7	7	'target aura attached to'	Kitsune Mystic // Autumn-Tail, Kitsune Sage: attach target aura attached to a creature to another creature | Pyramids: destroy target aura attached to a land
+7	7	'tapped'	Vesuva: have this enter tapped as a copy of any land on the battlefield | Skyclave Relic: create two tapped tokens that are copies of this
+6	6	'plus N'	Brass's Tunnel-Grinder // Tecutlan, the Searing Rift: draw that many cards plus one | Khorvath's Fury: draws that many cards plus one
+6	6	'ability'	Unsettled Mariner: counter that spell or ability | Radiant Performer: copy that spell or ability
+6	6	'activated or'	Stifle: counter target activated or triggered ability | Tishana's Tidebinder: counter up to one target activated or triggered ability
+6	6	"can't"	Platinum Angel: your opponents can't win the game | Abyssal Persecutor: you can't win the game
+6	6	'-N/+N'	Endling: this gets +1/-1 or -1/+1 | Pemmin's Aura: enchanted creature gets +1/-1 or -1/+1
+6	6	'this turn except'	Gingerbrute: this can't be blocked this turn except by creatures with haste | Tin Street Dodger: this can't be blocked this turn except by creatures with defender
+6	6	'a copy of'	Sakashima's Will: each other creature you control becomes a copy of that creature | Nanogene Conversion: each other creature becomes a copy of that creature
+6	6	'has flying'	Vow of Flight: enchanted creature gets +2/+2, has flying | Demonic Embrace: enchanted creature gets +3/+1, has flying
+6	6	'up to'	Truce: draw up to two cards | Shah of Naar Isle: draw up to three cards
+6	6	'this and'	Giant Trap Door Spider: exile this and target creature without flying that's attacking you | Ajani, Strength of the Pride: exile this and each artifact and creature your opponents control
+6	6	'creatures you control'	Champion of Lambholt: creatures with power less than this's power can't block creatures you control | Bower Passage: creatures with flying can't block creatures you control
+6	6	'equipment attached to'	Bruenor Battlehammer: each creature you control gets +2/+0 for each equipment attached to it | Golem-Skin Gauntlets: equipped creature gets +1/+0 for each equipment attached to it
+6	6	'they'	Gluntch, the Bestower: they put two +1/+1 counters on a creature they control | Urabrask, Heretic Praetor: they may play it this turn
+6	6	'N/N construct'	The Mechanist, Aerial Artisan: until end of turn, target artifact token you control becomes a 3/1 Construct artifact crea | Vronos, Masked Inquisitor: target artifact you control becomes a 9/9 Construct artifact creature
+6	6	'she'	Chandra, Fire Artisan: she deals that much damage to target opponent or planeswalker | Ghost-Spider, Gwen Stacy: she deals X damage to defending player
+6	6	'unless you'	Magmatic Sprinter: return this to its owner's hand unless you remove two oil counters from it | Anurid Scavenger: sacrifice this unless you put a card from your graveyard on the bottom of your library
+5	5	'from your opening hand'	Sphinx of Foresight: reveal this from your opening hand
+5	5	'that are enchanted'	Infiltrator's Magemark: creatures you control that are enchanted get +1/+1
+5	5	"target creature's power"	Bulk Up: double target creature's power | Legion Leadership // Legion Stronghold: until end of turn, double target creature's power and it gains first strike
+5	5	"each opponent's"	Brainstealer Dragon: exile the top card of each opponent's library | Mindleecher: exile the top card of each opponent's library face down
+5	5	'with power'	Karn, Silver Golem: target noncreature artifact becomes an artifact creature with power | Karn, the Great Creator: until your next turn, up to one target noncreature artifact becomes an artifact creature w
+5	5	'anywhere other than'	Fortune Teller's Talent: spells you cast from anywhere other than your hand cost {2} less to cast | Savvy Trader: spells you cast from anywhere other than your hand cost {1} less to cast
+5	5	'on him'	The Duke, Rebel Sentry: this enters with a +1/+1 counter on him | Morlun, Devourer of Spiders: this enters with X +1/+1 counters on him
+5	5	'N minus'	The Rack: this deals X damage to that player, where X is 3 minus the number of cards in their hand | Natural Balance: put them onto the battlefield, where X is five minus the number of lands they control
+5	5	'second from the top'	Isolation at Orthanc: put target creature into its owner's library second from the top | Commit // Memory: put target spell or nonland permanent into its owner's library second from the top
+5	5	'target activated ability from'	Brown Ouphe: counter target activated ability from an artifact source | Interdict: counter target activated ability from an artifact, creature, enchantment, or land
+5	5	"except it isn't legendary"	Quantum Misalignment: create a token that's a copy of target creature you control, except it isn't legendary | Impostor Syndrome: create a token that's a copy of it, except it isn't legendary
+5	5	'another'	Focus the Mind: this costs {2} less to cast if you've cast another spell this turn | Jhoira's Timebug: remove a time counter from it or put another time counter on it
+5	5	'many'	Phyrexian Negator: sacrifice that many permanents | Phyrexian Obliterator: that source's controller sacrifices that many permanents of their choice
+5	5	'any number of times'	Primal Adversary: pay {1}{G} any number of times | Intrepid Adversary: pay {1}{W} any number of times
+5	5	'those'	Gomazoa: those players shuffle | Gruesome Discovery: that player discards those cards
+5	5	"it's"	Wall of Shadows: prevent all damage that would be dealt to this by creatures it's blocking | Tinder Wall: it deals 2 damage to target creature it's blocking
+5	5	'for'	Promise of Loyalty: each of those creatures can't attack you or planeswalkers you control for as long as it ha | Obsidian Fireheart: for as long as that land has a blaze counter on it, it has "At the beginning of your upkee
+5	5	'copy of'	Saheeli, Sublime Artificer: target artifact you control becomes a copy of another target artifact or creature you cont | March from Velis Vel: each land you control of that type becomes a copy of target creature you control
+5	5	'N of'	Oviya, Automech Artisan: each creature that's attacking one of your opponents has trample | Martial Impetus: each other creature that's attacking one of your opponents gets +1/+1
+5	5	"target player's"	Jace, the Mind Sculptor: exile all cards from target player's library | Shadow of the Enemy: exile all creature cards from target player's graveyard
+5	5	'third from the top'	Riptide Gearhulk: for each opponent, put up to one target nonland permanent that player controls into its ow | Teferi, Hero of Dominaria: put target nonland permanent into its owner's library third from the top
+5	5	'historic'	Bayek of Siwa: other historic creatures you control have double strike | The Eighth Doctor: you may play a historic land or cast a historic permanent spell from your graveyard
+5	5	'activated abilities of'	Mutagen Man, Living Ooze: activated abilities of artifact tokens you control cost {1} less to activate | Convergence of Dominion: as long as you control your commander, activated abilities of cards in your graveyard cost
+5	5	'chosen at random'	Chaos Defiler: destroy one of them chosen at random | Knight Rampager: it deals 4 damage to target opponent chosen at random
+5	5	'this combat'	Suppressor Skyguard: prevent all combat damage that would be dealt to you this combat | Boros Battleshaper: up to one target creature can't attack or block this combat
+5	5	'colors among'	Shinestriker: draw cards equal to the number of colors among permanents you control | Moonveil Regent: it deals X damage to any target, where X is the number of colors among permanents you cont
+5	5	'has reach'	Rope: equipped creature gets +1/+2, has reach | Bard's Bow: equipped creature gets +2/+2, has reach
+5	5	'stickered'	Croakid Amphibonaut: this has flying as long as you control a stickered permanent | Grabby Tabby: this has vigilance as long as you control a stickered permanent
+4	4	'put a +N/+N'	Elspeth Resplendent: put a +1/+1 counter
+4	4	'those votes are'	Mob Verdict: those votes are revealed
+4	4	'other than wall'	Unnatural Selection: choose a creature type other than Wall
+4	4	'this becomes the color'	Spiritmonger: this becomes the color of your choice
+4	4	'is black'	Possessed Aven: as long as there are seven or more cards in your graveyard, this gets +1/+1, is black
+4	4	'is'	Ghoulish Impetus: is goaded | The Sound of Drums: enchanted creature is goaded
+4	4	'with greater power'	Locke, Treasure Hunter: this can't be blocked by creatures with greater power | Éowyn, Fearless Knight: exile target creature an opponent controls with greater power
+4	4	'additional time'	Tivit, Seller of Secrets: vote an additional time | Erdwal Illuminator: investigate an additional time
+4	4	'your hand'	Atemsis, All-Seeing: reveal your hand | Harness Infinity: exchange your hand
+4	4	'of creatures'	Training Grounds: activated abilities of creatures you control cost {2} less to activate | Heartstone: activated abilities of creatures cost {1} less to activate
+4	4	'noncombat'	Crystal Barricade: prevent all noncombat damage that would be dealt to other creatures you control | Magebane Armor: prevent all noncombat damage that would be dealt to equipped creature
+4	4	"can't cause you to"	Sigarda, Host of Herons: abilities your opponents control can't cause you to sacrifice permanents | The Master, Multiplied: triggered abilities you control can't cause you to sacrifice or exile creature tokens you 
+4	4	'half the'	Fraying Omnipotence: discards half the cards in their hand | Fraying Omnipotence: sacrifices half the creatures they control of their choice
+4	4	'when you next'	Summon: Brynhildr: when you next cast a creature spell this turn, it gains haste | Narset Transcendent: when you next cast an instant or sorcery spell from your hand this turn, it gains rebound
+4	4	'chosen this way'	The Horus Heresy: destroy each creature chosen this way | Druid of Purification: destroy each permanent chosen this way
+4	4	'mana values among'	Aven Heartstabber: as long as there are five or more mana values among cards in your graveyard, this gets +2/ | Graveyard Shift: this has flash as long as there are five or more mana values among cards in your graveyard
