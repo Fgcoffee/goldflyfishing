@@ -1,0 +1,255 @@
+top 100000 cards:
+  cards with text: 32,220
+  old parser: fully read: 18,338
+  old parser: working: 18,209
+  mesh: fully read: 18,390
+  mesh: working: 18,261
+  mesh + one-stretch holes as placeholders: fully read: 24,882
+  mesh + one-stretch holes as placeholders: working: 18,261
+  mesh + every hole as a placeholder: fully read: 26,866
+  mesh + every hole as a placeholder: working: 18,261
+  mesh + one-stretch holes as placeholders: read but not on the engine: 6,621
+  mesh + every hole as a placeholder: read but not on the engine: 8,605
+  not fully read even with every hole a placeholder: 5,354
+  old parser: read but not on the engine: 129
+  mesh: read but not on the engine: 129
+
+abilities the old parser doesn't fully read, by what stops them:
+   8,203  instructions: 1 stretch(es) short
+   1,699  instructions: 2 stretch(es) short
+   1,579  instructions: an 'if ...,' condition the old parser can't read
+   1,061  trigger: can't be read
+     762  trigger or other part: read short (approximate-trigger)
+     492  instructions: 3+ stretch(es) short
+     336  instructions: a 'where X is' the old parser can't read
+     248  instructions: never reached the glue
+     243  instructions: glue: FOR_EACH
+     196  instructions: glue: UNTIL_EOT
+     189  instructions: glue: EQUAL_TO
+     189  cost: can't be read
+     154  instructions: a mode line
+     111  activation restriction: can't be read
+      86  instructions: glue: WHILE
+      72  refused whole: static-it: "it" names nothing here
+      67  newly read by the mesh
+      60  refused whole: keyword: a keyword argument that cannot be read whole
+      54  refused whole: trigger: unreadable trigger condition
+      43  instructions: glue: CONTROL
+      39  instructions: glue: NEXT_END_STEP
+      27  refused whole: triggered: pile reference without a pile
+      23  instructions: glue: EXCEPT
+      17  refused whole: triggered: characteristic of an object it cannot name
+      16  refused whole: triggered: 'that player' with no single antecedent
+      15  refused whole: plain: characteristic of an object it cannot name
+      14  refused whole: modal: unreadable modal header
+      12  instructions: glue: UNTIL_LEAVES
+      11  refused whole: plain: 'its controller' with no single antecedent
+      11  refused whole: triggered: 'its controller' with no single antecedent
+      10  refused whole: plain: pile reference without a pile
+       9  refused whole
+       9  refused whole: activated: 'its controller' with no single antecedent
+       9  instructions: unless cost
+       9  refused whole: plain: 'that player' with no single antecedent
+       7  instructions: glue reading has an unread piece
+       7  refused whole: keyword: a protection quality that cannot be read
+       7  refused whole: plain: 'other target' after another target
+       6  refused whole: triggered: player reference on EXILE
+       6  refused whole: keyword: an unreadable solve condition
+       6  refused whole: activated: 'that player' with no single antecedent
+       5  refused whole: activated: characteristic of an object it cannot name
+       4  refused whole: activated: pile reference without a pile
+       4  refused whole: plain: unbound player reference
+       4  instructions: glue: 'if they do' after 'unless they pay'
+       4  instructions: glue: UNLESS_PAY
+       3  instructions: a search read apart from where the card goes
+       3  refused whole: triggered: a copy's 'choose new targets' is not carried onto 
+       3  refused whole: chapter: refers back to another chapter
+       3  refused whole: plain: a combat cost other than mana
+       2  refused whole: plain: a copy's 'choose new targets' is not carried onto 
+       2  refused whole: chapter: 'its controller' with no single antecedent
+       2  refused whole: condition: 'it was kicked' names another spell; this card has
+       2  refused whole: keyword: unknown keyword
+       2  refused whole: plain: the one who acts was named under a condition
+       2  refused whole: triggered: unbound player reference
+       2  refused whole: triggered: player reference on REVEAL
+       1  refused whole: plain: a standing prohibition on whatever was just referr
+       1  refused whole: plain: a combat cost scaled by something the engine canno
+       1  instructions: a chooser or payer the old parser can't read
+       1  refused whole: chapter: 'that player' with no single antecedent
+       1  refused whole: modal: 'other target' after another target
+       1  refused whole: triggered: 'other target' after another target
+
+cards still not fully read (with every hole a placeholder), by blocker:
+  alone = the only thing between the card and fully read; touched = cards it blocks at all
+   alone  touched  blocker
+   1,436    1,501  instructions: an 'if ...,' condition the old parser can't read
+                    e.g. Animate Dead: When this Aura enters, if it's on the battlefield, it loses "enchant creature card in a gr
+                    e.g. Bolas's Citadel: You may play lands and cast spells from the top of your library. If you cast a spell this 
+     968    1,032  trigger: can't be read
+                    e.g. Kutzil, Malamet Exemplar: Whenever one or more creatures you control each with power greater than its base power dea
+                    e.g. Mangara, the Diplomat: Whenever an opponent attacks with creatures, if two or more of those creatures are attacki
+     719      750  trigger or other part: read short (approximate-trigger)
+                    e.g. Orcish Bowmasters: When this creature enters and whenever an opponent draws a card except the first one they 
+                    e.g. Field of the Dead: Whenever this land or another land you control enters, if you control seven or more lands 
+     319      335  instructions: a 'where X is' the old parser can't read
+                    e.g. Well of Lost Dreams: Whenever you gain life, you may pay {X}, where X is less than or equal to the amount of li
+                    e.g. Spymaster's Vault: {B}, {T}: Target creature you control connives X, where X is the number of creatures that 
+     224      241  instructions: glue: FOR_EACH
+                    e.g. Sylvan Library: At the beginning of your draw step, you may draw two additional cards. If you do, choose t
+                    e.g. Braids, Arisen Nightmare: At the beginning of your end step, you may sacrifice an artifact, creature, enchantment, l
+     183      193  instructions: glue: UNTIL_EOT
+                    e.g. High Tide: Until end of turn, whenever a player taps an Island for mana, that player adds an addition
+                    e.g. Not Dead After All: Until end of turn, target creature you control gains "When this creature dies, return it t
+     178      189  instructions: glue: EQUAL_TO
+                    e.g. Chandra's Ignition: Target creature you control deals damage equal to its power to each other creature and eac
+                    e.g. Krenko, Tin Street Kingpin: Whenever this attacks, put a +1/+1 counter on it, then create a number of 1/1 red Goblin c
+     178      186  cost: can't be read
+                    e.g. Tekuthal, Inquiry Dominus: {1}{U/P}{U/P}, Remove three counters from among other artifacts, creatures, and planeswalk
+                    e.g. Sunforger: {R}{W}, Unattach this Equipment: Search your library for a red or white instant card with 
+     108      111  activation restriction: can't be read
+                    e.g. Idol of Oblivion: {T}: Draw a card. Activate only if you created a token this turn.
+                    e.g. Shifting Woodland: {2}{G}{G}: This land becomes a copy of target permanent card in your graveyard until end o
+      79       84  instructions: glue: WHILE
+                    e.g. There and Back Again: Up to one target creature can't block for as long as you control this Saga. The Ring tempt
+                    e.g. Kellogg, Dangerous Mind: Sacrifice five Treasures: Gain control of target creature for as long as you control this.
+      68       74  instructions: a mode line
+                    e.g. Restoration Magic: • Cure - {0} - Target permanent gains hexproof and indestructible until end of turn.
+                    e.g. Windcrag Siege: • Mardu - If a creature attacking causes a triggered ability of a permanent you control to
+      63       72  refused whole: static-it: "it" names nothing here
+                    e.g. The Darkness Crystal: If a nontoken creature an opponent controls would die, instead exile it and you gain 2 lif
+                    e.g. Liesa, Forgotten Archangel: If a creature an opponent controls would die, exile it instead.
+      59      248  instructions: never reached the glue
+                    e.g. Monument to Endurance: Whenever you discard a card, choose one that hasn't been chosen this turn -
+                    e.g. Silent Hallcreeper: Whenever this creature deals combat damage to a player, choose one that hasn't been chosen
+      52       53  refused whole: trigger: unreadable trigger condition
+                    e.g. Pact of Negation: At the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game.
+                    e.g. Decree of Pain: When you cycle this card, all creatures get -2/-2 until end of turn.
+      46       60  refused whole: keyword: a keyword argument that cannot be read whole
+                    e.g. Knuckles the Echidna: Treasure Hunter - At the beginning of your upkeep, if you control thirty or more artifacts
+                    e.g. Malevolent Rumble: Reveal the top four cards of your library. You may put a permanent card from among them in
+      41       43  instructions: glue: CONTROL
+                    e.g. Temur Battle Rage: That creature also gains trample until end of turn if you control a creature with power 4 
+                    e.g. Stubborn Denial: If you control a creature with power 4 or greater, counter that spell instead.
+      38       39  instructions: glue: NEXT_END_STEP
+                    e.g. Nezahal, Primal Tide: Discard three cards: Exile this. Return it to the battlefield tapped under its owner's con
+                    e.g. Sneak Attack: {R}: You may put a creature card from your hand onto the battlefield. That creature gains 
+      26       27  refused whole: triggered: pile reference without a pile
+                    e.g. Etali, Primal Storm: Whenever this attacks, exile the top card of each player's library, then you may cast any 
+                    e.g. Colossal Grave-Reaver: Whenever one or more creature cards are put into your graveyard from your library, put one
+      23       23  instructions: glue: EXCEPT
+                    e.g. Cursed Mirror: As this artifact enters, you may have it become a copy of any creature on the battlefield 
+                    e.g. Kiki-Jiki, Mirror Breaker: {T}: Create a token that's a copy of target nonlegendary creature you control, except it h
+      16       17  refused whole: triggered: characteristic of an object it cannot name
+                    e.g. Skyclave Apparition: When this creature leaves the battlefield, the exiled card's owner creates an X/X blue Ill
+                    e.g. Sunbird's Invocation: Whenever you cast a spell from your hand, reveal the top X cards of your library, where X 
+      15       16  refused whole: triggered: 'that player' with no single antecedent
+                    e.g. Bloodchief Ascension: Whenever a card is put into an opponent's graveyard from anywhere, if this enchantment has
+                    e.g. Court of Ambition: At the beginning of your upkeep, each opponent loses 3 life unless they discard a card. If
+      14       14  refused whole: modal: unreadable modal header
+                    e.g. Flame of Anor: Choose one. If you control a Wizard as you cast this spell, you may choose two instead.
+                    e.g. See Double: Choose one. If an opponent has eight or more cards in their graveyard, you may choose both
+      13       15  refused whole: plain: characteristic of an object it cannot name
+                    e.g. Mana Drain: Counter target spell. At the beginning of your next main phase, add an amount of {C} equal
+                    e.g. Mana Sculpt: Counter target spell. If you control a Wizard, add an amount of {C} equal to the amount of
+      11       11  refused whole: plain: 'its controller' with no single antecedent
+                    e.g. Curse of the Swine: Exile X target creatures. For each creature exiled this way, its controller creates a 2/2 
+                    e.g. Rampage of the Clans: Destroy all artifacts and enchantments. For each permanent destroyed this way, its control
+      11       12  instructions: glue: UNTIL_LEAVES
+                    e.g. Oubliette: When this enchantment enters, target creature phases out until this enchantment leaves the
+                    e.g. Out of Time: When this enchantment enters, untap all creatures, then those creatures phase out until th
+      11       11  refused whole: triggered: 'its controller' with no single antecedent
+                    e.g. Oft-Nabbed Goat: When this creature dies, if it had one or more -1/-1 counters on it, its owner draws that 
+                    e.g. Reality Acid: When this Aura leaves the battlefield, enchanted permanent's controller sacrifices it.
+       9       10  refused whole: plain: pile reference without a pile
+                    e.g. Planar Genesis: Look at the top four cards of your library. You may put a land card from among them onto t
+                    e.g. Villainous Wealth: Target opponent exiles the top X cards of their library. You may cast any number of spells
+       9        9  instructions: unless cost
+                    e.g. Rush of Inspiration // Crackling Falls: Draw two cards. Then discard a card at random unless you pay {E}{E}.
+                    e.g. Killing Wave: For each creature, its controller sacrifices it unless they pay X life.
+       9        9  refused whole: plain: 'that player' with no single antecedent
+                    e.g. Fertilid's Favor: Target player searches their library for a basic land card, puts it onto the battlefield t
+                    e.g. Rest for the Weary: If you had a land enter the battlefield under your control this turn, that player gains 8 
+       8        8  refused whole
+                    e.g. Skittering Invasion: Create five 0/1 colorless Eldrazi Spawn creature tokens. They have "Sacrifice this token: 
+                    e.g. Hobbit Hole: Halflingcycling {4}
+       8        9  refused whole: activated: 'its controller' with no single antecedent
+                    e.g. Pendant of Prosperity: {2}, {T}: Draw a card, then you may put a land card from your hand onto the battlefield. T
+                    e.g. Arcum Dagsson: {T}: Target artifact creature's controller sacrifices it. That player may search their lib
+       7        7  instructions: glue reading has an unread piece
+                    e.g. Esper Sentinel: Whenever an opponent casts their first noncreature spell each turn, draw a card unless tha
+                    e.g. Mausoleum Wanderer: Sacrifice this creature: Counter target instant or sorcery spell unless its controller pay
+       7        7  refused whole: plain: 'other target' after another target
+                    e.g. Hidden Strings: You may tap or untap target permanent, then you may tap or untap another target permanent.
+                    e.g. Urborg Repossession: Return target creature card from your graveyard to your hand. You gain 2 life. If this spe
+       6        7  refused whole: keyword: a protection quality that cannot be read
+                    e.g. Volatile Stormdrake: hexproof from activated and triggered abilities
+                    e.g. Geyadrone Dihada: Protection from permanents with corruption counters on them
+       6        6  refused whole: triggered: player reference on EXILE
+                    e.g. Fallen Shinobi: Whenever this creature deals combat damage to a player, that player exiles the top two car
+                    e.g. Mind's Dilation: Whenever an opponent casts their first spell each turn, that player exiles the top card of
+       6        6  refused whole: keyword: an unreadable solve condition
+                    e.g. Case of the Ransacked Lab: To solve - You've cast four or more instant and sorcery spells this turn.
+                    e.g. Case of the Stashed Skeleton: To solve - You control no suspected Skeletons.
+       6        6  refused whole: activated: 'that player' with no single antecedent
+                    e.g. Fertilid: {1}{G}, Remove a +1/+1 counter from this creature: Target player searches their library fo
+                    e.g. Ob Nixilis, the Adversary: +1: Each opponent loses 2 life unless they discard a card. If you control a Demon or Devil
+       5        5  refused whole: activated: characteristic of an object it cannot name
+                    e.g. Shadowheart, Dark Justiciar: {1}{B}, {T}, Sacrifice another creature: Draw X cards, where X is that creature's power.
+                    e.g. Ayara, Widow of the Realm // Ayara, Furnace Queen: {T}, Sacrifice another creature or artifact: this deals X damage to target opponent or bat
+       4        4  refused whole: activated: pile reference without a pile
+                    e.g. Tezzeret, Master of the Bridge: -8: Exile the top ten cards of your library. Put all artifact cards from among them onto t
+                    e.g. Xenagos, the Reveler: -6: Exile the top seven cards of your library. You may put any number of creature and/or l
+       4        4  refused whole: plain: unbound player reference
+                    e.g. Alms Collector: If an opponent would draw two or more cards, instead you and that player each draw a card.
+                    e.g. Undead Alchemist: If a Zombie you control would deal combat damage to a player, instead that player mills th
+       4        4  instructions: glue: 'if they do' after 'unless they pay'
+                    e.g. Don't Make a Sound: Counter target spell unless its controller pays {2}. If they do, surveil 2.
+                    e.g. Divert Disaster: Counter target spell unless its controller pays {2}. If they do, you create a Lander token
+       4        4  instructions: glue: UNLESS_PAY
+                    e.g. Demonic Hordes: At the beginning of your upkeep, unless you pay {B}{B}{B}, tap this creature and sacrifice
+                    e.g. Scarwood Bandits: {2}{G}, {T}: Unless an opponent pays {2}, gain control of target artifact for as long as t
+       3        3  instructions: a search read apart from where the card goes
+                    e.g. Viewpoint Synchronization: Search your library for up to three basic land cards and reveal them. Put two of them onto
+                    e.g. Restorative Technique: Target player gains 2 life, then searches their library for a basic land card, puts it ont
+       3        3  refused whole: triggered: a copy's 'choose new targets' is not carried onto 
+                    e.g. Tomb of Horrors Adventurer: Whenever you cast your second spell each turn, copy it. If you've completed a dungeon, cop
+                    e.g. Mica, Reader of Ruins: Whenever you cast an instant or sorcery spell, you may sacrifice an artifact. If you do, c
+       3        3  refused whole: chapter: refers back to another chapter
+                    e.g. The Creation of Avacyn: You may put the exiled card onto the battlefield if it's a creature card. If you don't put
+                    e.g. The Princess Takes Flight: Return the exiled card to the battlefield under its owner's control.
+       3        3  refused whole: plain: a combat cost other than mana
+                    e.g. Leviathan: This creature can't attack unless you sacrifice two Islands.
+                    e.g. Floodtide Serpent: This creature can't attack unless you return an enchantment you control to its owner's han
+       2        2  refused whole: plain: a copy's 'choose new targets' is not carried onto 
+                    e.g. Narset's Reversal: Copy target instant or sorcery spell, then return it to its owner's hand. You may choose n
+                    e.g. Increasing Vengeance: Copy target instant or sorcery spell you control. If this spell was cast from a graveyard,
+       2        2  refused whole: condition: 'it was kicked' names another spell; this card has
+                    e.g. Thieving Skydiver: When this creature enters, if it was kicked, gain control of target artifact with mana val
+                    e.g. Ertai's Trickery: Counter target spell if it was kicked.
+       2        2  refused whole: keyword: unknown keyword
+                    e.g. Reaver Titan: Void Shields - Protection from mana value 3 or less
+                    e.g. Monk of the Open Hand: Flurry of Blows - Whenever you cast your second spell each turn, put a +1/+1 counter on th
+       2        2  refused whole: plain: the one who acts was named under a condition
+                    e.g. Ancient Animus: Put a +1/+1 counter on target creature you control if it's legendary. Then it fights targe
+                    e.g. Savage Swipe: Target creature you control gets +2/+2 until end of turn if its power is 2. Then it fights
+       2        2  refused whole: triggered: unbound player reference
+                    e.g. Curse of Obsession: At the beginning of enchanted player's end step, that player discards their hand.
+                    e.g. Nicol Bolas: Whenever this deals damage to an opponent, that player discards their hand.
+       2        2  refused whole: triggered: player reference on REVEAL
+                    e.g. Walker of Secret Ways: Whenever this creature deals combat damage to a player, look at that player's hand.
+                    e.g. Crosis, the Purger: Whenever this deals combat damage to a player, you may pay {2}{B}. If you do, choose a col
+       1        1  refused whole: plain: a standing prohibition on whatever was just referr
+                    e.g. Varchild, Betrayer of Kjeldor: Survivors your opponents control can't block, and they can't attack you or planeswalkers y
+       1        1  refused whole: plain: a combat cost scaled by something the engine canno
+                    e.g. Elephant Grass: Nonblack creatures can't attack you unless their controller pays {2} for each creature the
+       1        1  instructions: a chooser or payer the old parser can't read
+                    e.g. Gate to the Aether: At the beginning of each player's upkeep, that player reveals the top card of their librar
+       1        1  refused whole: modal: 'other target' after another target
+                    e.g. Markov Retribution: Choose one or both -
+       1        1  refused whole: triggered: 'other target' after another target
+                    e.g. Rhino, Terrible Trampler: When this enters, destroy target artifact or land. Distribute three +1/+1 counters among u
+       0      187  line made no ability: modal: unreadable mode
+
+real	9m40.561s
+user	9m38.765s
+sys	0m0.348s
