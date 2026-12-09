@@ -883,3 +883,24 @@ def test_static_it_refusal_keeps_an_outline_and_stays_unread(card_db):
     ability = next(a for a in face.abilities if "would" in a.text)
     assert _unread(ability) and not ability.unparsed
     assert ability.effects[0].rule == "unread-static-it"
+
+
+@pytest.mark.parametrize(
+    "text, zone",
+    [
+        ("target player searches their library for a card, then shuffles and puts that card on top", "LIBRARY"),
+        ("each player searches their library for a basic land card, puts it onto the battlefield, then shuffles", "BATTLEFIELD"),
+    ],
+)
+def test_another_player_searching_reads_its_steps(card_db, text, zone):
+    """Varragoth, Field of Ruin: the search steps in the third person."""
+    stream = Stream.of(text)
+    found = parse_effects(stream)
+    assert stream.done and len(found) == 1
+    assert found[0].kind is EffectKind.SEARCH_LIBRARY and found[0].zone.name == zone
+
+
+def test_target_player_searches_is_targeted(card_db):
+    stream = Stream.of("target player searches their library for a basic land card, puts it onto the battlefield tapped, then shuffles")
+    found = parse_effects(stream)
+    assert stream.done and found[0].is_targeted

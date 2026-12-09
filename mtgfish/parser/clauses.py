@@ -4416,6 +4416,17 @@ _SEARCH_STEPS: tuple[tuple[str, "Zone | None"], ...] = (
 _SEARCH_SPLIT = "put one onto the battlefield tapped and the other into your hand"
 
 
+def _third_person(phrase: str) -> str:
+    """A search step as written when another player searches: "target player
+    searches their library ..., then shuffles and puts that card on top"
+    (Varragoth). The verb takes an s and "your" becomes "their"."""
+    words = phrase.split()
+    verb = words[0]
+    if verb in ("put", "shuffle", "exile", "reveal"):
+        words[0] = verb + "s"
+    return " ".join("their" if w == "your" else w for w in words)
+
+
 def _search_tail(stream: Stream) -> tuple[Zone, bool, bool] | None:
     """Where a search puts what it finds, whether it arrives tapped, and
     whether the found cards are split between the battlefield and the hand.
@@ -4445,7 +4456,7 @@ def _search_tail(stream: Stream) -> tuple[Zone, bool, bool] | None:
             destination, tapped, split = Zone.BATTLEFIELD, True, True
             continue
         for phrase, zone in _SEARCH_STEPS:
-            if not stream.accept_phrase(phrase):
+            if not (stream.accept_phrase(phrase) or stream.accept_phrase(_third_person(phrase))):
                 continue
             if zone is not None:
                 if zone is Zone.LIBRARY and not shuffled:
@@ -4468,7 +4479,7 @@ def _search_tail(stream: Stream) -> tuple[Zone, bool, bool] | None:
 @clause("search")
 def _search(stream: Stream) -> Effect | None:
     """"Search your library for a basic land card, put it onto the battlefield"."""
-    players, _ = parse_player_filter(stream)
+    players, targeted = parse_player_filter(stream)
     if not stream.accept("search", "searches"):
         return None
     stream.accept("your", "their", "his", "her")
@@ -4498,6 +4509,9 @@ def _search(stream: Stream) -> Effect | None:
     return Effect(
         EffectKind.SEARCH_LIBRARY,
         players=players or YOU,
+        # "Target player searches their library" (Varragoth, Fertilid): the
+        # player is a target (CR 115.1); dropped, nobody was targeted.
+        is_targeted=targeted,
         targets=spec,
         zone=destination,
         # "Up to two basic land cards" finds up to two: the count is the
