@@ -665,6 +665,10 @@ things, which I haven't started (for the auditor to decide):
   `cast-only-during-declare-attackers` (307.5; Tears of Rage) and
   `can-be-your-commander` (903.3; deck construction only: the engine takes
   the commanders a deck names and checks nothing, so in play it's a no-op).
+  Also `attack-only-if-defender-controls` (508.1c; Dandân): it can't attack
+  unless an opponent controls a permanent of the kind its words name; which
+  opponent it then attacks isn't checked (multiplayer). Not yet:
+  `must-be-blocked-if-able` (a block requirement for the requirement solver).
   Test: `static_rules_real.test.ts`. Unlock review: 208 user and 200 bench
   games identical.
 - **Stopped 4 Dec at the auditor's usage cap** (4 batches: encore + myriad,
