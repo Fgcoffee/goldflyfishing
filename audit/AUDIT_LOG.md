@@ -850,3 +850,20 @@ Checked and right:
 - each new kind's patterns are anchored, full-sentence matches, with a needs line and a CR section ("prepared" has none yet; it is a new mechanic);
 - tests/parser/test_gap_batch.py: 130 passed;
 - every kind came from the top of prototypes/bricks/reports/whole_body.tsv, and the mesh now uses named kinds wherever a placeholder's words match one.
+
+## Auditor's review of the 9 Dec evening batches (window until 23:00)
+
+**Rules, 006b96a.** It builds four of the parser's new named kinds: max-one-blocker, self-exile-instead-of-graveyard, cast-only-during-declare-attackers and can-be-your-commander. All four are read where they apply, through a new `hasPlaceholder` (combat, `moveObject`, castability, and nothing at resolution).
+
+Checked and right:
+- **The exile replacement reads the object's current characteristics.** So it applies only while Luminous Phantom's back face is up, as CR 711 has it. Its test checks that the front face still goes to the graveyard.
+- **Tears of Rage** is castable in the declare attackers step and not in a main phase (test).
+- **The unlock review:** 208 user games and 200 bench games are identical.
+
+| # | Severity | Area | Finding |
+|---|---|---|---|
+| F79 | NOTE | rules | **max-one-blocker keeps the first blocker declared.** The defender doesn't choose a legal block (CR 509.1b). This is the same simplification menace already uses. It matters only when two blockers are declared on Hungering Hydra and the AI would rather keep the second. |
+| F80 | NOTE | rules | **can-be-your-commander is a no-op in play.** That is right, but the engine checks no deck's commanders at all, so "working" here means only that play is unaffected. Deck legality is checked nowhere in the TypeScript engine. |
+| F81 | MINOR | rules | **Dandân (c2370b4) checks only that some opponent controls an Island, not the player it attacks.** CR 508.1c makes the restriction per defending player. In a multiplayer game it can attack an opponent with no Island while another opponent has one. The code comment says so. The fix is to filter the legal defenders in the attack declaration, not to answer yes or no for the creature as a whole. The kind is also read back from the placeholder's text with a regex at run time, which works for "an Island" / "a Swamp" but is fragile. |
+
+Then 3cccf04 (prepared, CR 722.3a) and 1973aa0 (must-be-blocked-if-able, CR 509.1c). The "prepared" kind matches only "this (creature) enters/becomes prepared." It is anchored, so Codie's "each creature you control becomes prepared" stays an unread placeholder rather than preparing only Codie. The checked "it becomes prepared" cards (Woodwork Prodigy, Encouraging Aviator) all mean the card itself. "Must be blocked if able" is added as a block requirement on the attacker, beside the existing ones.

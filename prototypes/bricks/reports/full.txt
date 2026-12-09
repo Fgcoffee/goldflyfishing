@@ -1,29 +1,29 @@
 top 100000 cards:
   cards with text: 32,220 (100.0%)
   old parser: fully read: 18,606 (57.7%)
-  mesh: fully read, no placeholders: 18,819 (58.4%)
-  mesh: working: 18,668 (57.9%)
-  mesh: read with named placeholders, whole-body placeholders counted: 31,776 (98.6%)
-  mesh: read with named placeholders: 25,490 (79.1%)
+  mesh: fully read, no placeholders: 18,925 (58.7%)
+  mesh: working: 18,830 (58.4%)
+  mesh: read with named placeholders, whole-body placeholders counted: 31,770 (98.6%)
+  mesh: read with named placeholders: 25,574 (79.4%)
 
 named placeholders, by part:
-   15,233  phrase-effect
-    1,708  phrase-condition
+   14,779  phrase-effect
+    1,707  phrase-condition
       370  phrase-amount
-      247  phrase-glue-for_each
+      245  phrase-glue-for_each
       197  phrase-glue-until_eot
-      193  phrase-glue-equal_to
+      160  phrase-glue-equal_to
        87  phrase-glue-while
-       43  phrase-glue-control
+       41  phrase-glue-control
        25  phrase-glue-except
        12  phrase-glue-until_leaves
         9  phrase-unless
         4  phrase-glue-unless_pay
 
-wrote 6,777 whole-body patterns to reports/whole_body.tsv
+wrote 6,599 whole-body patterns to reports/whole_body.tsv
 
 cards not read even with named placeholders, by blocker (a card can have several):
-    6,332  every instruction a placeholder
+    6,243  every instruction a placeholder
              e.g. Esper Sentinel: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player p
              e.g. Everflowing Chalice: This artifact enters with a charge counter on it for each time it was kicked.
              e.g. Academy Manufactor: If you would create a Clue, Food, or Treasure token, instead create one of each.
@@ -39,15 +39,15 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Chain of Vapor: Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice 
              e.g. Praetor's Grasp: Search target opponent's library for a card and exile it face down. Then that player shuffles. You m
              e.g. Bribery: Search target opponent's library for a creature card and put that card onto the battlefield under yo
-       32  refused whole: plain: 'its controller' with no single antecedent
+       34  refused whole: plain: 'its controller' with no single antecedent
              e.g. Curse of the Swine: Exile X target creatures. For each creature exiled this way, its controller creates a 2/2 green Boar
              e.g. Deflecting Palm: The next time a source of your choice would deal damage to you this turn, prevent that damage. If da
              e.g. Killing Wave: For each creature, its controller sacrifices it unless they pay X life.
-       27  refused whole: triggered: 'that player' with no single antecedent
+       28  refused whole: triggered: 'that player' with no single antecedent
              e.g. Bloodchief Ascension: Whenever a card is put into an opponent's graveyard from anywhere, if this enchantment has three or 
              e.g. Court of Ambition: At the beginning of your upkeep, each opponent loses 3 life unless they discard a card. If you're th
              e.g. Thunderbreak Regent: Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, this cr
-       27  refused whole: triggered: characteristic of an object it cannot name
+       28  refused whole: triggered: characteristic of an object it cannot name
              e.g. Skyclave Apparition: When this creature enters, exile up to one target nonland, nontoken permanent you don't control with
              e.g. Sunbird's Invocation: Whenever you cast a spell from your hand, reveal the top X cards of your library, where X is that sp
              e.g. Halana and Alena, Partners: At the beginning of combat on your turn, put X +1/+1 counters on another target creature you control
@@ -142,6 +142,9 @@ cards not read even with named placeholders, by blocker (a card can have several
         2  refused whole: chapter: 'that player' with no single antecedent
              e.g. The Rise of Sozin // Fire Lord Sozin: Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with 
              e.g. The Long Reach of Night // Animus of Night's Reach: Each opponent sacrifices a creature of their choice unless they discard a card.
+        2  refused whole: chapter: characteristic of an object it cannot name
+             e.g. The Aesir Escape Valhalla: Put a number of +1/+1 counters on target creature you control equal to the mana value of the exiled 
+             e.g. The Parting of the Ways: Exile the top five cards of your library. For each nonland card exiled this way, put a number of tim
         2  refused whole: triggered: unbound player reference
              e.g. Curse of Obsession: At the beginning of enchanted player's end step, that player discards their hand.
              e.g. Nicol Bolas: Whenever this deals damage to an opponent, that player discards their hand.
