@@ -21,6 +21,7 @@ import { legalActions } from "../../src/rules/legality";
 import { amountOfColor } from "../../src/rules/mana/pool";
 import { moveObject } from "../../src/rules/zones";
 import { hasKeyword } from "../../src/rules/cr200_parts_of_a_card/characteristics";
+import { canBlock } from "../../src/rules/cr500_turn_structure/combat";
 import { pair } from "../../src/rules/cr700_additional_rules/soulbond";
 import { RealBoard, REAL_ABILITIES, realCard, realDocument as doc } from "./real_cards";
 
@@ -785,6 +786,43 @@ describe("cards that didn't read (roadmap: cards that don't read yet)", () => {
     };
     expect(tap(true)).toBe(3);
     expect(tap(false)).toBe(1);
+  });
+
+  it("Questing Beast: can't be blocked by power 2 or less, can by power 3 or more (CR 509.1b)", () => {
+    const b = new RealBoard();
+    const beast = b.play("Questing Beast", 0);
+    const bears = b.play("Grizzly Bears", 1);
+    const big = b.play("Wolfir Silverheart", 1);
+    expect(canBlock(b.game, bears, beast)).toBe(false);
+    expect(canBlock(b.game, big, beast)).toBe(true);
+  });
+
+  it("Banishing Light: exiles until this enchantment leaves, then returns it", () => {
+    const b = new RealBoard();
+    b.game.activePlayer = 0;
+    b.game.phase = Phase.PRECOMBAT_MAIN;
+    b.game.step = Step.MAIN;
+    const theirs = b.play("Grizzly Bears", 1);
+    const light = b.hand("Banishing Light");
+    addMana(player(b.game, 0).manaPool, manaKind(Color.WHITE), 1);
+    addMana(player(b.game, 0).manaPool, manaKind(Color.NONE), 2);
+    const cast = legalActions(b.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === light.id)!;
+    expect(perform(b.game, 0, cast)).toBe(true);
+    const run = () => {
+      settle(b.game);
+      while (b.game.stack.length > 0) {
+        resolveTop(b.game);
+        settle(b.game);
+      }
+    };
+    run();
+    const bearsOnField = () => [...b.game.battlefield].map((id) => b.game.objects.get(id)!).filter((o) => o.card?.name === "Grizzly Bears").length;
+    expect(bearsOnField()).toBe(0);
+    const onField = [...b.game.battlefield].map((id) => b.game.objects.get(id)!).find((o) => o.card?.name === "Banishing Light")!;
+    expect(destroy(b.game, onField)).toBe(true);
+    run();
+    expect(bearsOnField()).toBe(1);
+    expect(theirs.id).toBeDefined();
   });
 
 });

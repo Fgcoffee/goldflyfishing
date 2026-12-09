@@ -1,0 +1,94 @@
+{
+ "ir_version": 2,
+ "oracle_id": "f28b21a6-f7ce-437a-8c5b-0423cb55cefb",
+ "name": "Banishing Light",
+ "card_hash": "5c17d4593bb8ab6180700a58c7be1844",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "f28b21a6-f7ce-437a-8c5b-0423cb55cefb",
+  "name": "Banishing Light",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Banishing Light",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.",
+    "colors": 1
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 2395,
+  "scryfall_uri": "https://scryfall.com/card/hoc/161/banishing-light?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "f28b21a6-f7ce-437a-8c5b-0423cb55cefb",
+   "name": "Banishing Light",
+   "face": 0,
+   "face_name": "Banishing Light",
+   "card_hash": "5c17d4593bb8ab6180700a58c7be1844",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 30,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_none": 16,
+        "controller": 2
+       },
+       "is_targeted": true,
+       "duration": 5,
+       "text": "exile until this leaves"
+      }
+     ],
+     "text": "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

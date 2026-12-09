@@ -843,3 +843,31 @@ def test_a_pile_reference_failure_keeps_the_outline(card_db):
     ability = next(a for a in face.abilities if a.text.startswith("-7"))
     assert not ability.unparsed
     assert any(n.rule == "unread-activated-pile-reference" for e in ability.effects for n in e.walk())
+
+
+@pytest.mark.parametrize("noun", ["enchantment", "artifact", "creature", ""])
+def test_exile_until_this_type_leaves(noun):
+    text = f"exile target creature until this {noun} leaves the battlefield".replace("  ", " ")
+    stream = Stream.of(text)
+    found = parse_effects(stream)
+    assert stream.done and found[0].kind is EffectKind.EXILE
+
+
+def test_cant_be_blocked_by_a_filter_is_the_counterpart(card_db):
+    """Questing Beast (CR 509.1b): the blockers it can't be blocked by."""
+    stream = Stream.of("this can't be blocked by creatures with power 2 or less")
+    restriction = parse_effects(stream)[0].restrictions[0]
+    assert stream.done and restriction.counterpart.power is not None
+
+
+def test_cant_block_or_be_blocked_by_covers_both_acts(card_db):
+    """Sneaky Homunculus: not "can't block" at all."""
+    stream = Stream.of("this creature can't block or be blocked by creatures with power 2 or greater")
+    restrictions = parse_effects(stream)[0].restrictions
+    assert all(r.counterpart is not None for r in restrictions)
+
+
+def test_cant_be_blocked_by_more_than_one_is_not_a_filter():
+    stream = Stream.of("this can't be blocked by more than one creature")
+    found = parse_effects(stream)
+    assert not (found and stream.done)
