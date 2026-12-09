@@ -142,6 +142,18 @@ _REPHRASE = (
     (re.compile(r"\b(draws?) (\S+) additional cards\b"), r"\1 \2 cards", None),
     # "until the end of your next turn" lasts one turn longer than "until your next turn"
     (re.compile(r"\buntil the end of your next turn\b"), "until your next turn", _end_of_next_turn),
+    # "that creature also gains trample": "also" only says there was something before
+    (re.compile(r"\balso (gets?|gains?|has|have|loses?|deals?)\b"), r"\1", None),
+    # "he connives", "damage that would be dealt to him": a card's pronoun is the card
+    (re.compile(r"\b(?:he|she|him)\b", re.IGNORECASE), "this", None),
+    # "equipped creature gets +1/+0, has "...": a list, as "gets ... and has ..." - not
+    # when an item has its own condition ("gets +2/+0, gains trample if it's red"),
+    # which the "and" would stretch over the whole list
+    (
+        re.compile(r"^(?!.*\b(?:if|unless|as long as)\b)(.*?)\b(gets? [+-]\S+), (has|gains?) "),
+        r"\1\2 and \3 ",
+        None,
+    ),
     # "create a number of Treasure tokens equal to its power" is "create X Treasure
     # tokens, where X is its power" - unless the words already have an X of their own
     (
