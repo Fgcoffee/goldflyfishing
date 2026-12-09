@@ -833,3 +833,11 @@ Checked and right:
 The 04:30 check-in failed to fire ("access denied"), so this review was done at 13:40 instead. Its one-shot trigger had rescheduled itself for 10 Dec 04:30, and is now disabled.
 
 Then 5cbf390 (13:48): "target player searches ..., then shuffles and puts that card on top" (Varragoth), the third-person search steps (Fertilid, Fertilid's Favor), and "target player searches" keeping its target. Field of Ruin's basics now go onto the battlefield, a correction to a read card, as the audit's zone-path note asked. Checked: the readings of Field of Ruin, Varragoth and Fertilid; tests/parser/test_gap_batch.py (124 passed); the census diff (fully read +3, working +3). Left refused, with reasons: searching an opponent's library (Praetor's Grasp, Bribery; the search effect has no separate library owner) and F78's shape.
+
+## Auditor's review of the 9 Dec afternoon rules batch
+
+8456e4c (F78, TypeScript engine), then builds: keyword-devour, keyword-backup (the 4 Dec work, now pushed), keyword-sunburst, keyword-training, keyword-for-mirrodin, keyword-graft, keyword-partner-with and keyword-recover.
+
+- **F78 is fixed in the TypeScript engine.** Before the null-target fallback, the EXILE executor now takes the top N of each named player's library (`library[0]` is the top, as the draw code has it). Ulamog's test passes: 20 cards from the defending player, and Ulamog stays. **The Python engine has the same fallback (23da63c). It is frozen, so the agent left it; that is your decision.**
+- **Engine suite: 1,076 passed** (1,064 this morning).
+- **Checked working on real cards:** Etched Oracle, Plaxcaster Frogling, Alphinaud Leveilleur, Icefall, Mycoloth and Ulamog. Hopeful Initiate, Archpriest of Shadows and Bladehold War-Whip are working in the built ability; another of their abilities is still unread.
