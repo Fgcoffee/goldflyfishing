@@ -1,0 +1,693 @@
+"""Mesh: the old parser's pipeline, with the brick glue reading the effects it can't.
+
+The old parser reads an ability in two halves. ``compile.py`` works out what kind
+of ability it is and reads its trigger, cost or static condition; then
+``parse_effects`` reads the instructions, and passes over the whole ability
+settle "that player", "its controller" and "it" (``referents``,
+``object_referents``). The mesh changes only the middle step:
+
+1. **Old first.** ``parse_effects`` reads the instructions when it can, and its
+   reading stands.
+2. **Glue where it can't.** The brick layer finds the glue in each sentence
+   ("X may", "unless X pays", "if you do", "then", "until end of turn") and the
+   stretches of words between it. The old parser reads each stretch (the
+   longest it can), and its player reader reads each "X" in the glue.
+3. **Wrapped the old parser's way.** "may" -> OPTIONAL (whoever chooses carries
+   it out as "you", CR 608.2d), "unless X pays" -> UNLESS_PAYS around it, "if
+   you do" -> REFLEXIVE_TRIGGER, "if they don't" -> IF_YOU_DONT.
+
+Everything after (binding pronouns, lifting a static condition, the checks that
+refuse a reading) runs on the mesh's reading exactly as on the old one.
+
+``split`` mode makes the glue do its job even where the old parser could read
+the sentence whole, so the two can be compared on abilities both read:
+
+    python prototypes/bricks/mesh.py --top 5000
+"""
+
+from __future__ import annotations
+
+import argparse
+import dataclasses
+import itertools
+import json
+import re
+import sys
+from collections import Counter
+from contextlib import contextmanager
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from bricks import BRICK_RX, PLURALS, normalise
+
+import mtgfish.parser.compile as compile_mod
+from mtgfish.parser.clauses import parse_condition_text, parse_effects
+from mtgfish.parser.costs import parse_cost
+from mtgfish.parser.normalize import normalize
+from mtgfish.parser.nouns import parse_player_filter
+from mtgfish.parser.tokens import Stream, TokenKind
+from mtgfish.rules.cr600_spells_and_abilities.effects import Effect, EffectKind
+from mtgfish.rules.kernel.enums import Duration
+from mtgfish.rules.kernel.query import PlayerFilter
+
+_PLURAL_OF = {v: k for k, v in PLURALS.items()}
+
+
+class Gap(Exception):
+    """Something the glue can't express yet; the reading fails rather than guess."""
+
+
+def unfuzz(text: str, quotes: list[str]) -> str:
+    """Brick text back to words the old parser reads."""
+    t = re.sub(r"@quote=(\d+)", lambda m: '"' + quotes[int(m.group(1))] + '"', text)
+    t = re.sub(r"@types=(\S+)", lambda m: _PLURAL_OF.get(m.group(1), m.group(1) + "s"), t)
+    t = re.sub(r"@noncolor=(\S+)|@nontype=(\S+)", lambda m: "non" + (m.group(1) or m.group(2)), t)
+    t = re.sub(r"@(?:type|color)=(\S+)", r"\1", t)
+    t = re.sub(r"@kw=(\S+)", lambda m: m.group(1).replace("_", " "), t)
+    t = re.sub(r"@sub=(\S+)", lambda m: m.group(1).capitalize(), t)
+    t = re.sub(r"@mana=(\S+)", lambda m: m.group(1).upper(), t)
+    t = re.sub(r"@(?:n|pt)=(\S+)", r"\1", t)
+    t = re.sub(r"(?<![{\w])x\b", "X", t)  # the brick text is lower case; X is a name to the old parser
+    return t.replace("@self", "this").replace("@tap", "{T}").replace(" 's", "'s").replace(" ,", ",")
+
+
+GLUE = {"cond", "may", "unless", "duration", "delayed", "exception", "amount", "foreach", "seq"}
+#: glue the old parser must not be handed in split mode: the glue under test
+TESTED_GLUE = {"cond", "may", "unless", "foreach"}  # "cond" covers "if you do" and "if <condition>,"
+
+
+def _bad(effects) -> bool:
+    """An unparsed bit, or an outline placeholder, anywhere in the tree."""
+    from mtgfish.parser.dummies import is_unread_placeholder
+
+    for e in effects:
+        if e.kind == EffectKind.UNPARSED or (e.kind == EffectKind.DUMMY and is_unread_placeholder(getattr(e, "rule", "") or "")):
+            return True
+        if _bad(e.children):
+            return True
+    return False
+
+
+_CACHE: dict[str, list | None] = {}
+
+
+def old_read(words: str) -> list[Effect] | None:
+    if words not in _CACHE:
+        stream = Stream.of(normalize(words))
+        try:
+            effects = parse_effects(stream)
+        except Exception:  # noqa: BLE001
+            effects = None
+        _CACHE[words] = effects if effects is not None and stream.done and not _bad(effects) else None
+    return _CACHE[words]
+
+
+def scope_of(who: str | None, quotes) -> PlayerFilter:
+    """The chooser or payer, read by the old parser's player reader (left
+    unbound - "that player" - for the referents pass to settle)."""
+    if who in (None, "you"):
+        return PlayerFilter()
+    stream = Stream.of(unfuzz(who, quotes))
+    found, _ = parse_player_filter(stream)
+    if found is None or not stream.done:
+        raise Gap(f"chooser/payer {who}")
+    return found
+
+
+#: "you may play that card this turn" is a permission (PLAY_FROM_ZONE), not a choice
+_PERMISSION = re.compile(r"^(?:play|cast|spend|look at|activate)\b")
+
+
+def units_of(sentence: str) -> list[tuple]:
+    """Glue bricks, and the stretches of words between them ('chunk').
+
+    Bricks are matched longest first, as the brick layer does, so a brick that
+    holds a glue word ("you may choose not to untap") keeps it; but only glue
+    becomes a unit, and no word is dropped. A comma before glue goes with the
+    glue (", you may"), and one after it too ("if you do ,")."""
+    toks = sentence.split()
+    units: list[tuple] = []
+    chunk: list[str] = []
+    i = 0
+    while i < len(toks):
+        rest = " ".join(toks[i:])
+        best = None
+        for role, name, rx in BRICK_RX:
+            m = rx.match(rest)
+            if m and m.end() > 0 and (m.end() == len(rest) or rest[m.end()] == " "):
+                n = len(rest[: m.end()].split())
+                if best is None or n > best[0]:
+                    best = (n, role, name, m)
+        if best is None:
+            chunk.append(toks[i])
+            i += 1
+            continue
+        n, role, name, m = best
+        words = toks[i:i + n]
+        i += n
+        if role not in GLUE or (role == "duration" and words == ["this", "turn"]):
+            # "this turn" qualifies as often as it lasts ("for each other spell cast
+            # this turn"): the old parser decides
+            chunk.extend(words)
+            continue
+        if role == "cond" and name == "DID" and (units or chunk or i >= len(toks) or toks[i] != ","
+                                                 or m.group("who") == "it"):
+            # "if you do," opens a sentence; "if you didn't cast a spell this turn" is a
+            # condition, and "if it doesn't" means "otherwise" - both for the old parser
+            chunk.extend(words)
+            continue
+        if chunk and chunk[-1] == ",":
+            words = [","] + words
+            chunk.pop()
+        if chunk:
+            units.append(("chunk", None, {}, " ".join(chunk)))
+            chunk = []
+        if i < len(toks) and toks[i] == ",":
+            words = words + [","]
+            i += 1
+        units.append((role, name, {k: v for k, v in m.groupdict().items() if v}, " ".join(words)))
+    if chunk:
+        units.append(("chunk", None, {}, " ".join(chunk)))
+    merged = []
+    for k, u in enumerate(units):
+        if u[0] == "may" and k + 1 < len(units) and units[k + 1][0] == "chunk" and _PERMISSION.match(units[k + 1][3]):
+            units[k + 1] = ("chunk", None, {}, u[3].lstrip(", ") + " " + units[k + 1][3])
+            continue
+        merged.append(u)
+    return merged
+
+
+#: "If <condition>, <instructions>." - not "if you do" (the DID brick), not a replacement ("would")
+_IF = re.compile(r"^(?:then )?if (?!(?:you|they|that player|the player|it) (?:do|does|did|don't|doesn't|didn't)\b)(?P<cond>.+?) , (?P<rest>.+)$")
+
+
+#: "On your turn, ...", "During an opponent's turn, ...": what's left of a trigger for the effect grammar
+_FRAME = re.compile(r"^(?P<lead>(?:on|during) (?:your|an opponent 's|each opponent 's|each of your) turns?) , (?P<rest>.+)$")
+
+
+def units_of_sentence(sentence: str) -> list[tuple]:
+    m = _FRAME.match(sentence)
+    if m:
+        return [("cond", "FRAME", {"lead": m.group("lead")}, f"{m.group('lead')} ,")] + units_of_sentence(m.group("rest"))
+    m = _IF.match(sentence)
+    if m and " would " not in f" {m.group('cond')} " and " instead" not in f" {sentence} ":
+        return [("cond", "IF", {"cond": m.group("cond")}, m.group(0)[: m.start("rest")].strip())] + units_of(m.group("rest"))
+    return units_of(sentence)
+
+
+def frame_condition(lead: str, quotes):
+    """The condition the old parser makes of a leading frame, found by handing it
+    the frame in front of an instruction it surely reads."""
+    probe = old_read(unfuzz(lead, quotes) + ", draw a card")
+    if probe and len(probe) == 1 and probe[0].kind is EffectKind.CONDITIONAL and len(probe[0].children) == 1 \
+            and probe[0].children[0].kind is EffectKind.DRAW:
+        return probe[0].condition
+    raise Gap(f"old parser can't read the frame: {unfuzz(lead, quotes)}")
+
+
+class Reading:
+    """What one call of the glue did, for the report."""
+
+    def __init__(self, partial: bool = False):
+        self.glued = Counter()
+        #: keep going past a stretch the old parser can't read, noting it
+        self.partial = partial
+        self.unread: list[str] = []
+
+
+def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> list[Effect]:
+    """The old parser takes the longest run of units it can read; the glue handles the rest."""
+    out: list[Effect] = []
+    may = None
+    i = 0
+    while i < len(units):
+        role, name, slots, text = units[i]
+        best = None
+        for j in range(len(units), i, -1):
+            run = units[i:j]
+            if mode == "split" and any(u[0] in TESTED_GLUE for u in run):
+                continue
+            if run[0][0] in GLUE - {"duration"} and len(run) == 1:
+                continue
+            effects = old_read(unfuzz(" ".join(u[3] for u in run), quotes))
+            if effects is not None:
+                best = (j, effects)
+                break
+        if best is not None:
+            j, effects = best
+            if may is not None:
+                run_words = " ".join(u[3] for u in units[i:j]).split()
+                if may != "you" and any(w in ("you", "your", "yours") for w in run_words):
+                    # as the old parser: another player's "may" is carried out with that
+                    # player as "you" (CR 608.2d), so a "you" inside it is a second
+                    # player the IR can't tell apart from the first - refused
+                    raise Gap("another player's may with 'you' in it")
+                # "you may exile it, then return that card": the old parser puts only
+                # the first instruction under the "may" (the rest acts on nothing if
+                # it wasn't done), and so does the glue; "you may destroy it if it's
+                # tapped", "... at the beginning of the next end step": the condition or
+                # the delay goes outside the choice, as the old parser has it
+                first = effects[0]
+                hoist = first.kind in (EffectKind.CONDITIONAL, EffectKind.DELAYED_TRIGGER) and len(first.children) == 1 \
+                    and not first.otherwise
+                inner = first.children[0] if hoist else first
+                wrapped = Effect(kind=EffectKind.OPTIONAL, players=scope_of(may, quotes), children=(inner,))
+                out.append(dataclasses.replace(first, children=(wrapped,)) if hoist else wrapped)
+                out.extend(effects[1:])
+                reading.glued["may"] += 1
+                may = None
+            else:
+                out.extend(effects)
+            i = j
+            continue
+        if role == "chunk":
+            if reading.partial:
+                reading.unread.append(unfuzz(text, quotes))
+                out.append(Effect(kind=EffectKind.UNPARSED, text=unfuzz(text, quotes)))
+                i += 1
+                continue
+            raise Gap(f"old parser can't read: {unfuzz(text, quotes)}")
+        if role == "seq":
+            pass
+        elif role == "may":
+            may = slots.get("who") or "you"
+        elif role == "unless" and out:
+            cost, rest = parse_cost(unfuzz(slots["cost"], quotes))
+            if cost is None or rest.strip():
+                raise Gap("unless cost")
+            out[-1] = Effect(kind=EffectKind.UNLESS_PAYS, players=scope_of(slots["who"], quotes), pay_cost=cost, children=(out[-1],))
+            reading.glued["unless"] += 1
+        elif role == "amount" and name == "WHERE_X":
+            pass  # bound over the whole reading by ``finish``, as the old parser does
+        elif role == "duration" and name == "UNTIL_EOT" and out:
+            out[-1] = dataclasses.replace(out[-1], duration=int(Duration.END_OF_TURN))
+            reading.glued["until end of turn"] += 1
+        else:
+            raise Gap(f"glue: {name}")
+        i += 1
+    if may is not None:
+        raise Gap("glue: dangling may")
+    return out
+
+
+def mesh_text(text: str, mode: str, reading: Reading) -> list[Effect]:
+    """The instructions in ``text`` (already past any trigger, cost or ability word).
+
+    Sentences with no glue under test go to the old parser together, so a
+    sentence that leans on the one before ("Spend this mana only ...") is read
+    with it."""
+    text = re.sub(r"\bthis\b(?! (?:turn|way|ability|emblem|game|combat|phase|step|mana|spell|creature|"
+                  r"artifact|enchantment|land|planeswalker|card|permanent|token|aura|equipment|vehicle|saga)\b)",
+                  "CARDNAME", text)
+    s, quotes = normalise(text, "CARDNAME", keep_words=True)
+    s = re.sub(r"^[a-z' -]+ — (?!.*@kw)", "", s)
+    sentences = [units_of_sentence(x.strip(" ,.")) for x in s.split(" . ") if x.strip(" .,")]
+    if not sentences:
+        raise Gap("no instructions")
+    return finish(read_sentences(sentences, quotes, mode, reading), unfuzz(s, quotes))
+
+
+def read_sentences(sentences: list[list[tuple]], quotes, mode: str, reading: Reading) -> list[Effect]:
+    out: list[Effect] = []
+    k = 0
+    while k < len(sentences):
+        first = sentences[k]
+        opener = first[0][1] if first and first[0][0] == "cond" else None
+        if opener and mode == "mesh":
+            rest = old_read(unfuzz(" . ".join(" ".join(u[3] for u in sent) for sent in sentences[k:]), quotes))
+            if rest is not None:
+                return out + rest
+        if opener:
+            # "If <condition>, A. B." / "If you do, A. B." / "On your turn, A. B.": in the
+            # old parser these cover the rest of the ability ("... return it to the
+            # battlefield. It's an enchantment.")
+            slots = first[0][2]
+            body = read_sentences([first[1:]] + sentences[k + 1:], quotes, mode, reading)
+            if opener == "DID":
+                before = out[-1] if out else None
+                if before is not None and before.kind is EffectKind.UNLESS_PAYS:
+                    raise Gap("glue: 'if they do' after 'unless they pay'")
+                done = slots["neg"] in ("do", "does", "did")
+                reflexive = Effect(kind=EffectKind.REFLEXIVE_TRIGGER if done else EffectKind.IF_YOU_DONT, children=tuple(body))
+                reading.glued["if you do / don't"] += 1
+                if before is not None and before.kind is EffectKind.DELAYED_TRIGGER:
+                    # "At the beginning of your next upkeep, return it. If you do, ...":
+                    # what was or wasn't done happens in the delayed trigger, so the
+                    # "if you do" is part of it (the old parser has it so too)
+                    out[-1] = dataclasses.replace(before, children=before.children + (reflexive,))
+                    return out
+                out.append(reflexive)
+                return out
+            if opener == "FRAME":
+                condition = frame_condition(slots["lead"], quotes)
+                reading.glued["on your turn"] += 1
+            elif opener == "IF":
+                words = Stream.of(normalize(unfuzz(slots["cond"], quotes)))
+                condition = parse_condition_text(words)
+                if condition is None or not words.done:
+                    raise Gap(f"old parser can't read the condition: {unfuzz(slots['cond'], quotes)}")
+                reading.glued["if <condition>"] += 1
+            else:
+                raise Gap(f"glue: {opener}")
+            out.append(Effect(kind=EffectKind.CONDITIONAL, condition=condition, children=tuple(body), text="if"))
+            return out
+        if mode == "split":
+            m = k
+            while m < len(sentences) and not any(u[0] in TESTED_GLUE for u in sentences[m]):
+                m += 1
+            if m > k + 1:
+                together = old_read(unfuzz(" . ".join(" ".join(u[3] for u in sent) for sent in sentences[k:m]), quotes))
+                if together is not None:
+                    out.extend(together)
+                    k = m
+                    continue
+        out.extend(read_sentence(sentences[k], quotes, mode, reading))
+        k += 1
+    return out
+
+
+def finish(effects: list[Effect], words: str) -> list[Effect]:
+    """The passes the old parser makes over a whole run of instructions, made
+    over the glue's run: X from its "where X is" in another sentence (CR
+    107.3b), a "spend this mana only" rider folded into its mana."""
+    from mtgfish.parser import clauses
+
+    m = re.search(r"\bwhere X is (.+?)(?: \.|\.|$)", words)
+    if m:
+        stream = Stream.of(normalize("where X is " + m.group(1)))
+        definition = clauses._where_x_is(stream)
+        stream.skip_punct(".")
+        if definition is None or not stream.done:
+            # read whole or not at all: "the number of creatures with defender" is
+            # not "... you control"
+            raise Gap(f"old parser can't read the X: {m.group(1)}")
+        effects = clauses._bind_x(list(effects) + [definition])
+    return clauses._attach_mana_restriction(list(effects))
+
+
+# -- the hook into the old parser's pipeline ---------------------------------
+
+_ORIGINAL = compile_mod.parse_effects
+_SOURCE: dict[int, tuple] = {}
+_STATE = {"mode": None, "why": {}, "glued": {}, "holes": {}}
+_original_of = Stream.of.__func__
+
+
+def _of(cls, text):
+    stream = _original_of(cls, text)
+    _SOURCE[id(stream.tokens)] = (stream.tokens, text)
+    return stream
+
+
+def _rest(stream: Stream, start: int) -> str:
+    """The card's words from token ``start`` on, as printed."""
+    _tokens, src = _SOURCE.get(id(stream.tokens), (None, None))
+    if src is not None:
+        pos = 0
+        for k, tok in enumerate(stream.tokens):
+            found = src.find(tok.text, pos)
+            if found < 0:
+                break
+            if k == start:
+                return src[found:]
+            pos = found + len(tok.text)
+    out = []
+    for tok in stream.tokens[start:]:
+        glued = tok.kind is TokenKind.PUNCT and tok.text in ",.:;)"
+        out.append(("" if glued or not out else " ") + tok.text)
+    return "".join(out)
+
+
+def _clean_start(stream: Stream, start: int) -> bool:
+    """Whether the instructions start at a boundary. The trigger reader stops at the
+    first point it can ("deals combat damage to a player" + "or planeswalker"); the
+    old parser relies on the instructions then failing, and so must the glue."""
+    if start == 0 or stream.tokens[start - 1].text in (",", ":", ".", "—"):
+        # not after "•": a mode line ("• Dragons - At the beginning of your upkeep, ...")
+        # is the modal reader's to make sense of, not an instruction to carry out
+        return True
+    return [t.lower for t in stream.tokens[start:start + 4]] == ["on", "your", "turn", ","]
+
+
+def _hooked(stream: Stream):
+    start = stream.mark()
+    key = stream.text()
+    meshing = _STATE["mode"] in ("mesh", "deep")
+    if meshing:
+        effects = _ORIGINAL(stream)
+        if effects is not None and stream.done and not _bad(effects):
+            return effects
+    if not _clean_start(stream, start):
+        _STATE["why"][key] = "starts partway through a phrase"
+        return effects if meshing else None
+    if re.match(r"^\S+ - ", _rest(stream, start)):
+        # "Dragons - At the beginning of your upkeep, ...": a mode's label; the mode
+        # is the modal reader's to make sense of, not an instruction to carry out
+        _STATE["why"][key] = "a mode line"
+        return effects if meshing else None
+    reading = Reading()
+    _MESHING[0] += 1
+    try:
+        mine = mesh_text(_rest(stream, start), "split" if _STATE["mode"] == "split" else "mesh", reading)
+    except Gap as gap:
+        _STATE["why"][key] = str(gap)
+        if meshing:
+            holes = Reading(partial=True)
+            try:
+                mesh_text(_rest(stream, start), "mesh", holes)
+                _STATE["holes"][key] = holes.unread
+            except Gap:
+                pass
+        return effects if meshing else None
+    finally:
+        _MESHING[0] -= 1
+    if _bad(mine):
+        _STATE["why"][key] = "glue reading has an unread piece"
+        return effects if meshing else None
+    if _search_split(mine):
+        # the old parser folds "search ..., put it onto the battlefield, then shuffle"
+        # into one SEARCH_LIBRARY; pieces read apart lose where the card goes
+        _STATE["why"][key] = "a search read apart from where the card goes"
+        return effects if meshing else None
+    _STATE["glued"][key] = reading.glued
+    stream.reset(len(stream.tokens))
+    return mine
+
+
+import mtgfish.parser.clauses as clauses_mod
+
+_MESHING = [0]
+_DEEP_CACHE: dict[str, object] = {}
+
+
+def _inner_hook(stream: Stream):
+    """``deep``: every ``parse_effects`` the old parser makes for itself ("if
+    <condition>, <effects>", "for each X, <effects>", a modal choice) falls back
+    to the glue when it fails. Never inside the glue's own reading."""
+    start = stream.mark()
+    effects = _ORIGINAL(stream)
+    if (effects is not None and not _bad(effects)) or _MESHING[0]:
+        return effects
+    text = _rest(stream, start)
+    if text not in _DEEP_CACHE:
+        _MESHING[0] += 1
+        try:
+            mine = mesh_text(text, "mesh", Reading())
+            _DEEP_CACHE[text] = None if _bad(mine) else mine
+        except Gap:
+            _DEEP_CACHE[text] = None
+        finally:
+            _MESHING[0] -= 1
+    mine = _DEEP_CACHE[text]
+    if mine is None:
+        return effects
+    stream.reset(len(stream.tokens))
+    return mine
+
+
+def _search_split(effects) -> bool:
+    for a, b in itertools.pairwise(effects):
+        if a.kind is EffectKind.SEARCH_LIBRARY and b.kind in (EffectKind.PUT_ONTO_BATTLEFIELD, EffectKind.MOVE_ZONE,
+                                                             EffectKind.RETURN_TO_HAND, EffectKind.REVEAL):
+            return True
+    return any(_search_split(e.children) for e in effects)
+
+
+@contextmanager
+def meshed(mode: str):
+    """Within this, ``parse_card`` reads with the mesh (``mode`` "mesh" or "split")."""
+    global _STATE
+    _STATE = {"mode": mode, "why": {}, "glued": {}, "holes": {}}
+    Stream.of = classmethod(_of)
+    compile_mod.parse_effects = _hooked
+    if mode == "deep":
+        clauses_mod.parse_effects = _inner_hook
+    try:
+        yield _STATE
+    finally:
+        clauses_mod.parse_effects = _ORIGINAL
+        compile_mod.parse_effects = _ORIGINAL
+        Stream.of = classmethod(_original_of)
+        _SOURCE.clear()
+
+
+def canon(effects) -> str:
+    from mtgfish.ir import codec
+
+    def strip(x):
+        if isinstance(x, dict):
+            return {k: strip(v) for k, v in x.items() if k not in ("text", "$")}
+        if isinstance(x, list):
+            return [strip(v) for v in x]
+        return x
+
+    return json.dumps(strip(codec.encode(list(effects))), sort_keys=True)
+
+
+def kinds(effects) -> str:
+    return " ".join(f"{e.kind.name}" + (f"[{kinds(e.children)}]" if e.children else "") for e in effects)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--top", type=int, default=5000, help="the most played N cards")
+    ap.add_argument("--show", type=int, default=12, help="examples of each outcome to print")
+    ap.add_argument("--dump", help="write every newly read ability, with its reading explained, to this file")
+    ap.add_argument("--holes", help="write every 'one stretch short' phrase, with its count and examples, to this file")
+    args = ap.parse_args()
+    from mtgfish.data.db import CardDatabase
+    from mtgfish.parser import parse_card
+    from mtgfish.parser.compile import has_unread_placeholder, parsed, working
+    from mtgfish.parser.explain import explain_ability
+
+    def ok(ab) -> bool:
+        return parsed(ab) and not has_unread_placeholder(ab)
+
+    def key(ab) -> str:
+        return Stream.of(ab.text).text()
+
+    def why_of(state, k):
+        """The glue's reason, recorded under the effect's own words (after a cost or trigger)."""
+        return state["why"].get(k) or next((v for kk, v in state["why"].items() if k.endswith(kk)), None)
+
+    db = CardDatabase()
+    db.registry()
+    tally, gaps, glue_used, cards = Counter(), Counter(), Counter(), Counter()
+    gaps_new = {"mesh": Counter(), "deep": Counter()}
+    one_short, one_short_eg = Counter(), {}
+    one_short_all: dict[str, list] = {}
+    dump: list[str] = []
+    examples: dict[str, list] = {"differ": [], "new mesh": [], "new deep": [], "changed": []}
+    for i, card in enumerate(db.iter_by_play_rate()):
+        if i >= args.top:
+            break
+        name = card.name
+        old = parse_card(card)
+        runs = {}
+        for mode in ("split", "mesh", "deep"):
+            with meshed(mode) as state:
+                runs[mode] = (parse_card(card), state)
+        for label, pc in (("old", old), ("mesh", runs["mesh"][0]), ("deep", runs["deep"][0])):
+            if pc.fully_parsed:
+                cards[f"fully read: {label}"] += 1
+            abilities = [a for f in pc.faces for a in f.abilities]
+            if abilities and all(parsed(a) and working(a) for a in abilities):
+                cards[f"working:    {label}"] += 1
+        split_state = runs["split"][1]
+        faces = zip(old.faces, runs["split"][0].faces, runs["mesh"][0].faces, runs["deep"][0].faces)
+        for fo, fs, fm, fd in faces:
+            if not (len(fo.abilities) == len(fs.abilities) == len(fm.abilities) == len(fd.abilities)):
+                tally["(ability count differs; face skipped)"] += 1
+                continue
+            refused = {Stream.of(f.text).text(): f"{f.rule}: {f.reason}" for f in fs.failures}
+            for ao, as_, am, ad in zip(fo.abilities, fs.abilities, fm.abilities, fd.abilities):
+                if not ao.text or not (ao.effects or as_.effects or am.effects or ad.effects):
+                    continue
+                k = key(ao)
+                if ok(ao):
+                    for label, a in (("mesh", am), ("deep", ad)):
+                        if canon(a.effects) != canon(ao.effects) or not ok(a):
+                            tally[f"old reads, {label.upper()} CHANGES IT"] += 1
+                            examples["changed"].append((label, name, ao.text, kinds(ao.effects), kinds(a.effects)))
+                    glued = split_state["glued"].get(k) or next((v for kk, v in split_state["glued"].items() if k.endswith(kk)), None)
+                    if not ok(as_):
+                        tally["glue check: glue can't split it"] += 1
+                        why = why_of(split_state, k) or "refused after the glue: " + refused.get(k, "?")
+                        gaps[why[:70]] += 1
+                    elif not glued:
+                        tally["glue check: no glue in it (trivially the same)"] += 1
+                    else:
+                        glue_used.update(glued)
+                        if canon(as_.effects) == canon(ao.effects):
+                            tally["glue check, glue used: identical"] += 1
+                        elif kinds(as_.effects) == kinds(ao.effects):
+                            tally["glue check, glue used: same shape, details differ"] += 1
+                            examples["differ"].append((name, ao.text, kinds(as_.effects), canon(as_.effects)[:300], canon(ao.effects)[:300]))
+                        else:
+                            tally["glue check, glue used: different shape"] += 1
+                            examples["differ"].append((name, ao.text, kinds(as_.effects), kinds(ao.effects), ""))
+                    continue
+                for label, a, st in (("mesh", am, runs["mesh"][1]), ("deep", ad, runs["deep"][1])):
+                    if ok(a):
+                        tally[f"old can't read: {label} reads"] += 1
+                        if label == "mesh" or not ok(am):
+                            examples[f"new {label}"].append((name, ao.text, kinds(a.effects)))
+                            dump.append(f"## {name} [{label}]\n{ao.text}\n\n{explain_ability(a)}\n")
+                    else:
+                        tally[f"old can't read: {label} can't either"] += 1
+                        if label == "mesh":
+                            holes = st["holes"].get(k) or next((v for kk, v in st["holes"].items() if k.endswith(kk)), None)
+                            if holes is not None:
+                                tally[f"old can't read: mesh reads all but {min(len(holes), 3)}{'+' if len(holes) >= 3 else ''} stretch(es)"] += 1
+                                if len(holes) == 1:
+                                    one_short[" ".join(holes[0].split()[:5])] += 1
+                                    one_short_eg.setdefault(" ".join(holes[0].split()[:5]), (name, holes[0]))
+                                    one_short_all.setdefault(" ".join(holes[0].split()[:5]), []).append((name, holes[0]))
+                        why = why_of(st, k)
+                        gaps_new[label][why[:60] if why else "outside the effects (trigger, cost, referents)"] += 1
+    if args.dump:
+        Path(args.dump).write_text("\n".join(dump))
+    if args.holes:
+        lines = ["count\tphrase (first five words)\texamples (card: the whole stretch)"]
+        for k, v in one_short.most_common():
+            egs = one_short_all[k]
+            lines.append(f"{v}\t{k}\t" + " | ".join(f"{n}: {h}" for n, h in egs[:3]))
+        Path(args.holes).write_text("\n".join(lines) + "\n")
+    print(f"top {args.top} cards, abilities:")
+    for k, v in sorted(tally.items()):
+        print(f"  {k}: {v:,}")
+    used = sum(v for k, v in tally.items() if k.startswith("glue check, glue used"))
+    if used:
+        print(f"  -> where the glue did the joining, it matches the old parser exactly on "
+              f"{tally['glue check, glue used: identical'] / used:.1%} ({tally['glue check, glue used: identical']:,} of {used:,})")
+    print("  glue used in those: " + ", ".join(f"{k} {v}" for k, v in glue_used.most_common()))
+    print("\ncards:")
+    for k, v in sorted(cards.items()):
+        print(f"  {k}: {v:,}")
+    print("\nwhy the glue couldn't split an ability the old parser reads (top reasons):")
+    for k, v in gaps.most_common(15):
+        print(f"  {v:5}  {k}")
+    print("\nwhat stops the deep mesh where the old parser fails (top reasons):")
+    for k, v in gaps_new["deep"].most_common(25):
+        print(f"  {v:5}  {k}")
+    print("\nabilities one stretch short: the stretch (first five words), how many, an example")
+    for k, v in one_short.most_common(40):
+        print(f"  {v:5}  {k:45}  {one_short_eg[k][0]}: {one_short_eg[k][1][:70]}")
+    for label in ("mesh", "deep"):
+        print(f"\nnewly read by the {label} (sample):")
+        for name, text, k in examples[f"new {label}"][: args.show]:
+            print(f"  {name}: {text[:150]}\n     -> {k}")
+    print("\nread by the old parser, changed by the mesh (should be none):")
+    for label, name, text, k, k2 in examples["changed"][: args.show]:
+        print(f"  [{label}] {name}: {text[:110]}\n     old: {k}\n     now: {k2}")
+    print("\nwhere split and old differ (sample):")
+    for e in examples["differ"][: args.show]:
+        print(f"  {e[0]}: {e[1][:110]}\n     mesh: {e[2]}\n     old:  {e[3]}" + (f"\n     old:  {e[4]}" if e[4] else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

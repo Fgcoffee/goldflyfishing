@@ -58,8 +58,11 @@ def _vocab():
     return subs, kw_re
 
 
-def normalise(text: str, name: str) -> tuple[str, list[str]]:
-    """The ability as space-separated tokens with slots, and its quoted abilities."""
+def normalise(text: str, name: str, keep_words: bool = False) -> tuple[str, list[str]]:
+    """The ability as space-separated tokens with slots, and its quoted abilities.
+
+    ``keep_words``: "three" stays @n=three rather than @n=3, for handing the words
+    back to the old parser ("any one color" is a phrase to it, "any 1 color" isn't)."""
     subs, kw_re = _vocab()
     quotes: list[str] = []
 
@@ -84,7 +87,7 @@ def normalise(text: str, name: str) -> tuple[str, list[str]]:
     t = re.sub(NB + r"(" + "|".join(PLURALS) + r")\b", lambda m: f" @types={PLURALS[m.group(1)]} ", t)
     t = re.sub(NB + rf"({TYPES})\b", r" @type=\1 ", t)
     t = re.sub(r"(?<![={/+\-\w])(\d+|x|one|two|three|four|five|six|seven|eight|nine|ten)\b(?![}/])",
-               lambda m: f" @n={NUMWORDS.get(m.group(1), m.group(1))} ", t)
+               lambda m: f" @n={m.group(1) if keep_words else NUMWORDS.get(m.group(1), m.group(1))} ", t)
     t = t.replace("'s ", " 's ").replace(",", " , ").replace(":", " : ").replace(".", " . ").replace("—", " — ").replace("•", " • ")
     return " ".join(t.split()), quotes
 

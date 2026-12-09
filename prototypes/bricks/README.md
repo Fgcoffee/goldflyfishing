@@ -36,6 +36,89 @@ The prototype has about 45 action and modifier bricks, plus the who and object g
   - of the abilities the current parser can't read, the prototype reads 540 and has a placeholder for 73;
   - a random sample of 15 of those 540 were all right by eye.
 
+## The mesh: the old parser and the bricks together
+
+`mesh.py` puts the brick layer inside the old parser instead of beside it.
+
+### How it works
+
+The old parser reads an ability in two halves:
+
+1. `compile.py` works out the kind of ability and reads its trigger, cost or static condition.
+2. `parse_effects` reads the instructions.
+
+After that, passes over the whole ability settle "that player", "its controller" and "it", and refuse what doesn't fit together.
+
+The mesh replaces only `parse_effects`, and only where it fails:
+
+- **Old first.** The old reading stands wherever there is one.
+- **Glue where it can't.** The brick layer finds the glue in each sentence:
+  - "X may";
+  - "unless X pays";
+  - "if you do" and "if you don't";
+  - "if <condition>,";
+  - "on your turn,";
+  - "then";
+  - "until end of turn".
+- **Old reads the pieces.**
+  - The old parser reads the stretches of words between the glue, taking the longest run it can.
+  - Its player reader reads each "X".
+  - Its condition reader reads each condition.
+  - Its "where X is" and "spend this mana only" passes run over the joined result.
+- **Old checks the result.** Every pass after `parse_effects` runs on the mesh's reading as on the old one.
+
+```
+python prototypes/bricks/mesh.py --top 5000          # most played 5,000 (about 30 s per 1,000 cards)
+python prototypes/bricks/mesh.py --top 100000 --dump new.md --holes reports/one_stretch_short.tsv
+```
+
+There are three modes:
+
+- **`split`** makes the glue do the joining even where the old parser reads the sentence whole. This checks the glue against the old parser.
+- **`mesh`** is the combined parser.
+- **`deep`** also falls back to the glue inside the old parser's own nested reads ("if <condition>, <effects>").
+
+### Results on the whole pool (9 Dec 2026)
+
+- **The glue agrees with the old parser.** Where the glue did the joining, it matches the old parser exactly on 2,238 of 2,239 abilities. That covers:
+  - "may": 1,645;
+  - "if you do" and "if you don't": 555;
+  - "if <condition>": 293;
+  - "on your turn": 203;
+  - "unless": 136.
+- **It reads little that the old parser doesn't.**
+  - 65 abilities are newly read, on 50 cards: 18,693 → 18,743 fully read and 18,209 → 18,259 working.
+  - 50 of the 65 are one phrase: "exile … until this enchantment leaves the battlefield" (Banishing Light, Cast Out, Leyline Binding). The old parser reads "until this leaves" but not "until this enchantment leaves". The brick normaliser happens to smooth that over; one rule in the old parser would do the same.
+  - `deep` reads no more than `mesh`.
+- **The old parser's misses are missing phrases, not glue.**
+  - Of the abilities it can't read, the mesh reads all but one stretch on 8,219, all but two on 1,553, and all but three or more on 407.
+  - `reports/one_stretch_short.tsv` ranks the 3,785 missing phrases by how many abilities each one blocks. Grouped by their first five words, the top 25 block 930 abilities, the top 100 block 2,047 and the top 300 block 3,421.
+  - The top of the list:
+    - "this can't be blocked by creatures with power 2 or less" (116);
+    - "spend this mana only to …" (57);
+    - "you may choose not to untap this" (46);
+    - "this costs {2} less to cast as long as …" (44).
+
+### What the old parser's code holds that glue must copy
+
+The old parser refuses readings inside its clause code, not only in the passes after it. Glue that skips those refusals turns refusals into wrong readings. The full-pool runs found these, and the mesh now copies each:
+
+- **"You" inside another player's "may".** The engine carries that out with the chooser as "you", so the old parser refuses it.
+- **A trigger read short.** The trigger reader stops at the first point it can ("deals combat damage to a player" + "or planeswalker"). The old parser relies on the instructions then failing.
+- **Mode lines** ("• Dragons - At the beginning of your upkeep, …").
+- **Conditions that look like glue.** "If you didn't cast a spell this turn" is a condition, not "if you don't". "If it doesn't" means otherwise.
+- **"This turn" as a qualifier** ("each other spell cast this turn"), not a duration.
+- **A search read apart from where the card goes.**
+- **"If they do" after "unless they pay".**
+- **A definition read short.** "Where X is the number of creatures with defender" is not "… you control"; definitions are now read whole or not at all.
+
+The old parser also reads some fragments wrongly when they are handed to it alone. For example, Ambitious Augmenter's "put this creature's counters on that token" becomes one counter of a kind called "this's". The mesh's 65 new readings were checked by eye. The O-ring cards are uniform. Among the rest, Augmenter is wrong and Prying Questions needs a second look (whose hand). Otherwise they look right.
+
+### Known limits
+
+- **Some text is lost on the way back.** The brick text is lower case with slots, and the words handed back to the old parser are rebuilt from it ("Wolves" and similar can come back wrong). This only costs readings; the old parser refuses what it can't read.
+- **"For each", "as this enters" and leading "as long as"** are not glue yet. They are the commonest reasons the glue can't split an ability the old parser reads.
+
 ## The analysis behind it
 
 The scripts in `analysis/` take a census file:
