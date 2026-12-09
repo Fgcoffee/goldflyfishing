@@ -632,6 +632,17 @@ things, which I haven't started (for the auditor to decide):
   an enters trigger puts N +1/+1 counters on target creature; if that's
   another creature it gains this one's other abilities until end of turn.
   Test: `devour_backup_real.test.ts`. Not in the bench or the user's decks.
+- **9 Dec: F78 fixed** ("<player> exiles the top N cards of their library":
+  those cards, not the source; Ulamog stays; Python has the same fault,
+  unchanged as frozen). **Built: `keyword-sunburst`** (702.44a; a +1/+1
+  counter, or charge counter for a noncreature, per colour of mana spent;
+  Etched Oracle, Pentad Prism), **`keyword-training`** (702.149a; Hopeful
+  Initiate) and **`keyword-for-mirrodin`** (702.163a; a 2/2 red Rebel, the
+  Equipment attached; Bladehold War-Whip). Tests:
+  `exile_top_of_library_real.test.ts`, `sunburst_training_mirrodin_real.test.ts`.
+  Unlock review: 208 user games 0 errors, 0 runaways, hero wins 45 = 45, 26
+  digests differ (deck 3's Pentad Prism and F78); 200 bench identical.
+  Stopped at the user's 17:00 UTC limit; next: graft, soulbond, partner-with.
 - **Stopped 4 Dec at the auditor's usage cap** (4 batches: encore + myriad,
   plot, impending, champion + compleated). Next: miracle (casts from inside a
   trigger's resolution), then soulbond, devour, backup, sunburst, graft,

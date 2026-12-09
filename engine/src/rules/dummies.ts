@@ -40,7 +40,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -451,6 +451,8 @@ export function resolveDummy(
   if (effect.rule === "keyword-hideaway") return hideaway(game, source, controller, effect);
   if (effect.rule === "keyword-evolve") return evolve(game, source, effect);
   if (effect.rule === "keyword-living-weapon") return livingWeapon(game, source, controller);
+  if (effect.rule === "keyword-for-mirrodin") return forMirrodin(game, source, controller);
+  if (effect.rule === "keyword-training") return dethrone(game, source); // the same: a +1/+1 counter on it
   if (effect.rule === "keyword-dethrone") return dethrone(game, source);
   if (effect.rule === "keyword-eternalize" || effect.rule === "keyword-embalm") return zombieCopy(game, source, controller, effect.rule === "keyword-eternalize");
   if (effect.rule === "keyword-encore") return encore(game, source, controller);
@@ -853,7 +855,7 @@ export function putStormTriggers(game: Game, spell: GameObject): void {
 
 // -- keyword-hideaway ---------------------------------------------------------------------
 
-const ENTERS_TRIGGER_RULES = new Set(["keyword-hideaway", "keyword-fabricate", "keyword-living-weapon", "keyword-champion"]);
+const ENTERS_TRIGGER_RULES = new Set(["keyword-hideaway", "keyword-fabricate", "keyword-living-weapon", "keyword-champion", "keyword-for-mirrodin"]);
 
 function entersTrigger(effect: Effect, keyword: string): Ability {
   return {
@@ -891,6 +893,7 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
     putAnnihilatorTriggers(game, e.objectId);
     putMyriadTriggers(game, e.objectId);
     putDethroneTriggers(game, e.objectId);
+    putTrainingTriggers(game, e.objectId);
     return;
   }
   if (e.kind === EventKind.END_STEP) {
@@ -910,11 +913,12 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
   if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
   impendingEnters(game, obj);
   devourEnters(game, obj);
+  sunburstEnters(game, obj);
   putBackupTrigger(game, obj);
   const enters = event(EventKind.ENTERS_BATTLEFIELD, { objectId: obj.id, player: obj.controller });
   for (const effect of dummiesOf(game, obj, ENTERS_TRIGGER_RULES)) {
     const keyword =
-      effect.rule === "keyword-hideaway" ? "Hideaway" : effect.rule === "keyword-living-weapon" ? "Living weapon" : effect.rule === "keyword-champion" ? "Champion" : "Fabricate";
+      effect.rule === "keyword-hideaway" ? "Hideaway" : effect.rule === "keyword-living-weapon" ? "Living weapon" : effect.rule === "keyword-champion" ? "Champion" : effect.rule === "keyword-for-mirrodin" ? "For Mirrodin!" : "Fabricate";
     game.pendingTriggers.push(pendingTrigger(obj.id, entersTrigger(effect, keyword), enters, obj.controller));
   }
   if (!hasType(characteristicsOf(game, obj), CardType.CREATURE)) return;
@@ -1479,5 +1483,59 @@ function backupGrant(game: Game, source: ObjectId, controller: PlayerId, remembe
     duration: Duration.END_OF_TURN, createdTurn: game.turn, ability: null, fromStaticAbility: false, isCda: false, expired: false,
   } as never);
   invalidateObjects(game, [target.id]);
+  return true;
+}
+
+// -- keyword-sunburst, keyword-training, keyword-for-mirrodin -----------------------------
+
+/**
+ * CR 702.44a: it enters with a +1/+1 counter (a charge counter if it isn't a
+ * creature) for each colour of mana spent to cast it (the spell's record,
+ * carried onto the permanent).
+ */
+function sunburstEnters(game: Game, obj: GameObject): void {
+  if (dummiesOf(game, obj, new Set(["keyword-sunburst"])).length === 0 || !obj.wasCast) return;
+  const colours = countBits(obj.manaSpentColors & ALL_COLOURS);
+  if (colours === 0) return;
+  addCounters(obj, hasType(characteristicsOf(game, obj), CardType.CREATURE) ? "+1/+1" : "charge", colours);
+  invalidateObjects(game, [obj.id]);
+}
+
+/** CR 702.149a: "Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on it." */
+function putTrainingTriggers(game: Game, attacker: ObjectId): void {
+  const obj = game.objects.get(attacker);
+  if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
+  const effects = dummiesOf(game, obj, new Set(["keyword-training"]));
+  if (effects.length === 0) return;
+  const power = characteristicsOf(game, obj).power ?? 0;
+  const bigger = [...attackers(game).keys()].some((id) => {
+    const other = game.objects.get(id);
+    return id !== obj.id && other !== undefined && (characteristicsOf(game, other).power ?? 0) > power;
+  });
+  if (!bigger) return;
+  for (const effect of effects) {
+    const ability = {
+      $: "Ability",
+      kind: ir("AbilityKind.TRIGGERED"),
+      trigger: { $: "TriggerCondition", event_kinds: { $set: [EventKind.ATTACKS] }, text: "whenever this creature attacks with another creature with greater power" },
+      effects: [effect],
+      keyword: "Training",
+      text: "Training",
+    } as unknown as Ability;
+    game.pendingTriggers.push(pendingTrigger(obj.id, ability, event(EventKind.ATTACKS, { objectId: obj.id, player: obj.controller }), obj.controller));
+  }
+}
+
+/** CR 702.163a: "When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it." */
+function forMirrodin(game: Game, source: ObjectId, controller: PlayerId): boolean {
+  const equipment = game.objects.get(source);
+  const [rebel] = createTokens(
+    game,
+    { $: "TokenSpec", name: "Rebel", types: CardType.CREATURE as never, subtypes: ["Rebel"], colors: Color.RED as never, power: { $: "Value", constant: 2 }, toughness: { $: "Value", constant: 2 } },
+    controller,
+    1,
+    { source },
+  );
+  if (rebel !== undefined && equipment !== undefined && equipment.zone === Zone.BATTLEFIELD) attach(game, equipment, rebel);
   return true;
 }

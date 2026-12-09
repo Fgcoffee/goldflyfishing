@@ -1,0 +1,206 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d3142c6b-86e9-42b7-916c-ce7c34e7bd53",
+ "name": "Bladehold War-Whip",
+ "card_hash": "f8e5a25e0862f7ae6263af7791b6959c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d3142c6b-86e9-42b7-916c-ce7c34e7bd53",
+  "name": "Bladehold War-Whip",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Bladehold War-Whip",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1,
+     "subtypes": [
+      "Equipment"
+     ]
+    },
+    "oracle_text": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)\nEquip abilities you activate of other Equipment cost {1} less to activate.\nEquipped creature has double strike.\nEquip {3}{R}{W}",
+    "colors": 9,
+    "keywords": [
+     "For Mirrodin!",
+     "Equip"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 9,
+  "commander_legal": true,
+  "edhrec_rank": 6032,
+  "scryfall_uri": "https://scryfall.com/card/one/197/bladehold-war-whip?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d3142c6b-86e9-42b7-916c-ce7c34e7bd53",
+   "name": "Bladehold War-Whip",
+   "face": 0,
+   "face_name": "Bladehold War-Whip",
+   "card_hash": "f8e5a25e0862f7ae6263af7791b6959c",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "keyword-for-mirrodin",
+       "text": "For Mirrodin!"
+      }
+     ],
+     "text": "For Mirrodin!",
+     "keyword": "For Mirrodin!"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-plain-equip-abilities-you",
+       "text": "Equip abilities you activate of other Equipment cost {1} less to activate ."
+      }
+     ],
+     "text": "Equip abilities you activate of other Equipment cost {1} less to activate."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "duration": 0,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "double strike",
+         "keyword": "double strike"
+        }
+       ],
+       "text": "gains double strike"
+      }
+     ],
+     "text": "Equipped creature has double strike."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 75,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "is_targeted": true,
+       "text": "attach to target creature you control"
+      }
+     ],
+     "text": "Equip {3}{R}{W}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 3,
+           "text": "{3}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 8,
+           "text": "{R}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 1,
+           "text": "{W}"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "timing": 0,
+     "keyword": "Equip"
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Equip abilities you activate of other Equipment cost {1} less to activate.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "Equip",
+      "abilities",
+      "you",
+      "activate",
+      "of",
+      "other",
+      "Equipment",
+      "cost",
+      "{1}",
+      "less",
+      "to",
+      "activate",
+      "."
+     ],
+     "rule": "plain"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

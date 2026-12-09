@@ -239,3 +239,6 @@ Banishing Light
 Mycoloth
 Archpriest of Shadows
 Guardian Scalelord
+Etched Oracle
+Hopeful Initiate
+Bladehold War-Whip

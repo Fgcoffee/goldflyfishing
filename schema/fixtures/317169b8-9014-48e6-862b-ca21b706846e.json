@@ -1,0 +1,115 @@
+{
+ "ir_version": 2,
+ "oracle_id": "317169b8-9014-48e6-862b-ca21b706846e",
+ "name": "Hopeful Initiate",
+ "card_hash": "93c4049a6051109bfd1fdf163e88003f",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "317169b8-9014-48e6-862b-ca21b706846e",
+  "name": "Hopeful Initiate",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Hopeful Initiate",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Warlock"
+     ]
+    },
+    "oracle_text": "Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)\n{2}{W}, Remove two +1/+1 counters from among creatures you control: Destroy target artifact or enchantment.",
+    "power": "1",
+    "toughness": "2",
+    "colors": 1,
+    "keywords": [
+     "Training"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 5425,
+  "scryfall_uri": "https://scryfall.com/card/inr/27/hopeful-initiate?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "317169b8-9014-48e6-862b-ca21b706846e",
+   "name": "Hopeful Initiate",
+   "face": 0,
+   "face_name": "Hopeful Initiate",
+   "card_hash": "93c4049a6051109bfd1fdf163e88003f",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "keyword-training",
+       "text": "Training"
+      }
+     ],
+     "text": "Training",
+     "keyword": "Training"
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 29,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_any": 9
+       },
+       "is_targeted": true,
+       "text": "destroy"
+      }
+     ],
+     "text": "{2}{W}, Remove two +1/+1 counters from among creatures you control: Destroy target artifact or enchantment.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 99,
+        "text": "{2}{W}, Remove two +1/+1 counters from among creatures you control"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "{2}{W}, Remove two +1/+1 counters from among creatures you control: Destroy target artifact or enchantment.",
+     "reason": "unreadable cost component at 'among'",
+     "rule": "cost"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

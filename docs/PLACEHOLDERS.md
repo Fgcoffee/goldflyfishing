@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 855/1000 fully read
 Top  5000 by play rate: 3033/5000 fully read
 Parsed:     cards 32536 of 33032 (98.50%); abilities 63090 of 63627 (99.16%)
-Working:    cards 18543 of 33032 (56.14%); abilities 46234 of 63627 (72.66%)
+Working:    cards 18605 of 33032 (56.32%); abilities 46325 of 63627 (72.81%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 855
-Top  5000: parsed 4918, working 3024
+Top  5000: parsed 4918, working 3029
 ```
 
 ## How placeholders work
@@ -51,15 +51,10 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
 | [`keyword-soulbond`](#keyword-soulbond) | not built | - | 0 / 2 / 23 | 0 / 2 / 25 | 702.95a |
-| [`keyword-devour`](#keyword-devour) | not built | - | 0 / 2 / 12 | 0 / 3 / 23 | 702.82a |
-| [`keyword-backup`](#keyword-backup) | not built | - | 0 / 1 / 21 | 0 / 2 / 25 | 702.165a |
-| [`keyword-sunburst`](#keyword-sunburst) | not built | - | 0 / 1 / 13 | 0 / 1 / 15 | 702.44a |
-| [`keyword-partner-with`](#keyword-partner-with) | not built | - | 0 / 1 / 11 | 0 / 2 / 25 | 702.124 |
+| [`keyword-partner-with`](#keyword-partner-with) | not built | - | 0 / 1 / 12 | 0 / 2 / 25 | 702.124 |
 | [`keyword-graft`](#keyword-graft) | not built | - | 0 / 1 / 11 | 0 / 1 / 13 | 702.58a |
-| [`keyword-training`](#keyword-training) | not built | - | 0 / 1 / 8 | 0 / 1 / 11 | 702.149a |
 | [`keyword-specialize`](#keyword-specialize) | not built | - | 0 / 0 / 12 | 0 / 0 / 15 |  |
 | [`keyword-double-team`](#keyword-double-team) | not built | - | 0 / 0 / 10 | 0 / 0 / 19 |  |
-| [`keyword-for-mirrodin`](#keyword-for-mirrodin) | not built | - | 0 / 0 / 9 | 0 / 1 / 15 | 702.163a |
 | [`keyword-beam-me-up`](#keyword-beam-me-up) | not built | - | 0 / 0 / 9 | 0 / 0 / 10 |  |
 | [`keyword-recover`](#keyword-recover) | not built | - | 0 / 0 / 7 | 0 / 0 / 7 | 702.59a |
 | [`keyword-ripple`](#keyword-ripple) | not built | - | 0 / 0 / 5 | 0 / 0 / 5 | 702.60a |
@@ -101,10 +96,15 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-impending`](#keyword-impending) | built | - | 0 / 0 / 0 | 0 / 5 / 6 | 702.176a |
 | [`keyword-encore`](#keyword-encore) | built | - | 0 / 0 / 0 | 0 / 4 / 26 | 702.141a |
 | [`keyword-plot`](#keyword-plot) | built | - | 0 / 0 / 0 | 0 / 3 / 33 | 702.170a |
+| [`keyword-devour`](#keyword-devour) | built | - | 0 / 0 / 0 | 0 / 3 / 23 | 702.82a |
 | [`keyword-living-weapon`](#keyword-living-weapon) | built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.92a |
 | [`keyword-dethrone`](#keyword-dethrone) | built | - | 0 / 0 / 0 | 0 / 3 / 9 | 702.105a |
+| [`keyword-backup`](#keyword-backup) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.165a |
 | [`keyword-compleated`](#keyword-compleated) | built | drawback | 0 / 0 / 0 | 0 / 2 / 7 | 702.150a |
 | [`keyword-embalm`](#keyword-embalm) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.128a |
+| [`keyword-for-mirrodin`](#keyword-for-mirrodin) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.163a |
+| [`keyword-sunburst`](#keyword-sunburst) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.44a |
+| [`keyword-training`](#keyword-training) | built | - | 0 / 0 / 0 | 0 / 1 / 11 | 702.149a |
 | [`keyword-champion`](#keyword-champion) | built | drawback | 0 / 0 / 0 | 0 / 0 / 13 | 702.72a |
 
 ## Each kind
@@ -130,76 +130,13 @@ Examples (most played first):
 - **Breathkeeper Seraph** (#8533): soulbond
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-soulbond).
 
-### keyword-devour
-
-- **Status:** not built. **Flags:** -. **CR:** 702.82a
-- **What the engine needs:** keyword: as this enters, sacrifice any number of `targets` (creatures); it enters with `amount` +1/+1 counters per creature sacrificed
-- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 23 in all.
-- **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 2 in the top 5,000).
-- **Cards it would switch on:** Mycoloth, Famished Worldsire, Fell Beast of Mordor, Gluttonous Slime, Preyseizer Dragon, Feaster of Fools, Predator Dragon, Caldera Hellion
-
-Examples (most played first):
-
-- **Mycoloth** (#2118): Devour 2
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-devour).
-- **Famished Worldsire** (#3555): Devour land 3
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-devour).
-- **Feasting Hobbit** (#4037): Devour Food 3
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-devour).
-- **Ravenous Tyrannosaurus** (#5022): Devour 3
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-devour).
-- **Ribtruss Roaster** (#6744): Devour 1
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-devour).
-
-### keyword-backup
-
-- **Status:** not built. **Flags:** -. **CR:** 702.165a
-- **What the engine needs:** keyword: when this enters, put `amount` +1/+1 counters on target creature; if it's another creature, it gains this creature's other abilities until end of turn
-- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 25 in all.
-- **Unlock:** building it makes 21 cards fully working (0 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Guardian Scalelord, Emergent Woodwurm, Conclave Sledge-Captain, Boon-Bringer Valkyrie, Scorn-Blade Berserker, Bright-Palm, Soul Awakener, Saiba Cryptomancer, Voldaren Thrillseeker
-
-Examples (most played first):
-
-- **Archpriest of Shadows** (#3343): Backup 1
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-backup).
-- **Guardian Scalelord** (#4701): Backup 1
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-backup).
-- **Emergent Woodwurm** (#7091): Backup 3
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-backup).
-- **Conclave Sledge-Captain** (#7866): Backup 1
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-backup).
-- **Boon-Bringer Valkyrie** (#9443): Backup 1
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-backup).
-
-### keyword-sunburst
-
-- **Status:** not built. **Flags:** -. **CR:** 702.44a
-- **What the engine needs:** keyword: enters with a +1/+1 counter (charge counter if not a creature) for each colour of mana spent to cast it
-- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 15 in all.
-- **Unlock:** building it makes 13 cards fully working (0 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Pentad Prism, Etched Oracle, Engineered Explosives, Suntouched Myr, Clearwater Goblet, Solarion, Suncrusher, Infused Arrows
-
-Examples (most played first):
-
-- **Pentad Prism** (#4036): Sunburst
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-sunburst).
-- **Etched Oracle** (#8835): Sunburst
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-sunburst).
-- **Engineered Explosives** (#12791): Sunburst
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-sunburst).
-- **Suntouched Myr** (#15623): Sunburst
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-sunburst).
-- **Clearwater Goblet** (#17646): Sunburst
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-sunburst).
-
 ### keyword-partner-with
 
 - **Status:** not built. **Flags:** -. **CR:** 702.124
 - **What the engine needs:** keyword: when this enters, target player may search their library for the card named `keywords[0]`, reveal it, put it into their hand, then shuffle (and the deck-building pairing)
 - **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 25 in all.
-- **Unlock:** building it makes 11 cards fully working (0 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Alphinaud Leveilleur, Chakram Retriever, Silvar, Devourer of the Free, Ley Weaver, Lore Weaver, Blaring Recruiter, Blaring Captain, Chakram Slinger
+- **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Alphinaud Leveilleur, Chakram Retriever, Silvar, Devourer of the Free, Ley Weaver, Jenny Flint, Lore Weaver, Blaring Recruiter, Blaring Captain
 
 Examples (most played first):
 
@@ -235,34 +172,13 @@ Examples (most played first):
 - **Aquastrand Spider** (#17865): Graft 2
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-graft).
 
-### keyword-training
-
-- **Status:** not built. **Flags:** -. **CR:** 702.149a
-- **What the engine needs:** keyword: whenever this attacks with another creature with greater power, put a +1/+1 counter on this
-- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 11 in all.
-- **Unlock:** building it makes 8 cards fully working (0 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Torens, Fist of the Angels, Hopeful Initiate, Cloaked Cadet, Parish-Blade Trainee, Apprentice Sharpshooter, Gryff Rider, Gryffwing Cavalry, Rural Recruit
-
-Examples (most played first):
-
-- **Torens, Fist of the Angels** (#4605): Training
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-training).
-- **Hopeful Initiate** (#5425): Training
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-training).
-- **Jenny Flint** (#16291): Training
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-training).
-- **Savior of Ollenbock** (#18326): Training
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-training).
-- **Vikya, Scorching Stalwart** (#18598): Training
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-training).
-
 ### keyword-specialize
 
 - **Status:** not built. **Flags:** -. **CR:** -
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Rasaad, Monk of Selûne, Gale, Conduit of the Arcane, Wilson, Bear Comrade, Sarevok the Usurper, Viconia, Nightsinger's Disciple, Vhal, Eager Scholar, Ambergris, Citadel Agent, Klement, Novice Acolyte
+- **Cards it would switch on:** Sarevok the Usurper, Vhal, Eager Scholar, Wilson, Bear Comrade, Lae'zel, Githyanki Warrior, Jaheira, Harper Emissary, Rasaad, Monk of Selûne, Alora, Rogue Companion, Skanos, Dragon Vassal
 
 Examples (most played first):
 
@@ -283,7 +199,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Soldiers of the Watch, Dragonblood Twins, Tiefling Outcasts, Terrors of the Track, Warriors of Tiamat, Ranger Squadron, Amber-Plate Ainok, Lizardfolk Librarians
+- **Cards it would switch on:** Tiefling Outcasts, Dragonblood Twins, Warriors of Tiamat, Moradin's Disciples, Soldiers of the Watch, Amber-Plate Ainok, Terrors of the Track, Lizardfolk Librarians
 
 Examples (most played first):
 
@@ -297,27 +213,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-double-team).
 - **Enduring Friendship** (unranked): Double team
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-double-team).
-
-### keyword-for-mirrodin
-
-- **Status:** not built. **Flags:** -. **CR:** 702.163a
-- **What the engine needs:** keyword: when this Equipment enters, create a 2/2 red Rebel creature token and attach this to it
-- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 15 in all.
-- **Unlock:** building it makes 9 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Hexgold Halberd, Kemba's Banner, Dragonwing Glider, Barbed Batterfist, Mirran Bardiche, Vulshok Splitter, Goldwarden's Helm, Sylvok Battle-Chair
-
-Examples (most played first):
-
-- **Hexplate Wallbreaker** (#3743): For Mirrodin!
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-for-mirrodin).
-- **Glimmer Lens** (#5576): For Mirrodin!
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-for-mirrodin).
-- **Bladehold War-Whip** (#6032): For Mirrodin!
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-for-mirrodin).
-- **Hexgold Halberd** (#9799): For Mirrodin!
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-for-mirrodin).
-- **Kemba's Banner** (#10427): For Mirrodin!
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-for-mirrodin).
 
 ### keyword-beam-me-up
 
@@ -1035,6 +930,26 @@ Examples (most played first):
 - **Lock and Load** (#6573): Plot {3}{U}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-plot).
 
+### keyword-devour
+
+- **Status:** built. **Flags:** -. **CR:** 702.82a
+- **What the engine needs:** keyword: as this enters, sacrifice any number of `targets` (creatures); it enters with `amount` +1/+1 counters per creature sacrificed
+- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 23 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Mycoloth** (#2118): Devour 2
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-devour).
+- **Famished Worldsire** (#3555): Devour land 3
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-devour).
+- **Feasting Hobbit** (#4037): Devour Food 3
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-devour).
+- **Ravenous Tyrannosaurus** (#5022): Devour 3
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-devour).
+- **Ribtruss Roaster** (#6744): Devour 1
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-devour).
+
 ### keyword-living-weapon
 
 - **Status:** built. **Flags:** -. **CR:** 702.92a
@@ -1075,6 +990,26 @@ Examples (most played first):
 - **Marchesa's Infiltrator** (#22681): Dethrone
   - parser's reading: Continuously: (recognised, done by the engine: keyword-dethrone).
 
+### keyword-backup
+
+- **Status:** built. **Flags:** -. **CR:** 702.165a
+- **What the engine needs:** keyword: when this enters, put `amount` +1/+1 counters on target creature; if it's another creature, it gains this creature's other abilities until end of turn
+- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 25 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Archpriest of Shadows** (#3343): Backup 1
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-backup).
+- **Guardian Scalelord** (#4701): Backup 1
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-backup).
+- **Emergent Woodwurm** (#7091): Backup 3
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-backup).
+- **Conclave Sledge-Captain** (#7866): Backup 1
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-backup).
+- **Boon-Bringer Valkyrie** (#9443): Backup 1
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-backup).
+
 ### keyword-compleated
 
 - **Status:** built. **Flags:** drawback. **CR:** 702.150a
@@ -1114,6 +1049,66 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-embalm).
 - **Anointer Priest** (#11439): Embalm {3}{W}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-embalm).
+
+### keyword-for-mirrodin
+
+- **Status:** built. **Flags:** -. **CR:** 702.163a
+- **What the engine needs:** keyword: when this Equipment enters, create a 2/2 red Rebel creature token and attach this to it
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 15 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Hexplate Wallbreaker** (#3743): For Mirrodin!
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-for-mirrodin).
+- **Glimmer Lens** (#5576): For Mirrodin!
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-for-mirrodin).
+- **Bladehold War-Whip** (#6032): For Mirrodin!
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-for-mirrodin).
+- **Hexgold Halberd** (#9799): For Mirrodin!
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-for-mirrodin).
+- **Kemba's Banner** (#10427): For Mirrodin!
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-for-mirrodin).
+
+### keyword-sunburst
+
+- **Status:** built. **Flags:** -. **CR:** 702.44a
+- **What the engine needs:** keyword: enters with a +1/+1 counter (charge counter if not a creature) for each colour of mana spent to cast it
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 15 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Pentad Prism** (#4036): Sunburst
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-sunburst).
+- **Etched Oracle** (#8835): Sunburst
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-sunburst).
+- **Engineered Explosives** (#12791): Sunburst
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-sunburst).
+- **Suntouched Myr** (#15623): Sunburst
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-sunburst).
+- **Clearwater Goblet** (#17646): Sunburst
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-sunburst).
+
+### keyword-training
+
+- **Status:** built. **Flags:** -. **CR:** 702.149a
+- **What the engine needs:** keyword: whenever this attacks with another creature with greater power, put a +1/+1 counter on this
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 11 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Torens, Fist of the Angels** (#4605): Training
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-training).
+- **Hopeful Initiate** (#5425): Training
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-training).
+- **Jenny Flint** (#16291): Training
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-training).
+- **Savior of Ollenbock** (#18326): Training
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-training).
+- **Vikya, Scorching Stalwart** (#18598): Training
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-training).
 
 ### keyword-champion
 

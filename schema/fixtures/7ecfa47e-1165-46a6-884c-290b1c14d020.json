@@ -1,0 +1,132 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7ecfa47e-1165-46a6-884c-290b1c14d020",
+ "name": "Etched Oracle",
+ "card_hash": "b3125ee8d38dfd96ec8786bd82757206",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7ecfa47e-1165-46a6-884c-290b1c14d020",
+  "name": "Etched Oracle",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Etched Oracle",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 5,
+     "subtypes": [
+      "Wizard"
+     ]
+    },
+    "oracle_text": "Sunburst (This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.)\n{1}, Remove four +1/+1 counters from this creature: Target player draws three cards.",
+    "power": "0",
+    "toughness": "0",
+    "keywords": [
+     "Sunburst"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 8835,
+  "scryfall_uri": "https://scryfall.com/card/eoc/136/etched-oracle?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7ecfa47e-1165-46a6-884c-290b1c14d020",
+   "name": "Etched Oracle",
+   "face": 0,
+   "face_name": "Etched Oracle",
+   "card_hash": "b3125ee8d38dfd96ec8786bd82757206",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "keyword-sunburst",
+       "text": "Sunburst"
+      }
+     ],
+     "text": "Sunburst",
+     "keyword": "Sunburst"
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 4
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "is_targeted": true,
+       "text": "draw"
+      }
+     ],
+     "text": "{1}, Remove four +1/+1 counters from this creature: Target player draws three cards.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 1,
+           "text": "{1}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 32,
+        "amount": {
+         "$": "Value",
+         "constant": 4
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "counter_type": "+1/+1",
+        "text": "remove counters"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
