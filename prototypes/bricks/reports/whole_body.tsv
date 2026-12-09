@@ -25,9 +25,9 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 13	13	it enters with a @pt=+1/+1 counter on it	Myriad Construct	it enters with a +1/+1 counter on it
 13	13	this can block an additional @type=creature each combat	Ghastbark Twins	this can block an additional creature each combat
 13	13	draft this face up	Canal Dredger	draft this face up
-12	12	sacrifices the rest	Liliana, Dreadhorde General	sacrifices the rest
 12	12	create a tapped @pt=2/2 @color=black @sub=zombie @type=creature token	Diregraf Colossus	create a tapped 2/2 black Zombie creature token
 12	12	you get @mana={tk}	Ticket Turbotubes	you get {TK}
+11	11	sacrifices the rest	Liliana, Dreadhorde General	sacrifices the rest
 11	11	you lose the game	Out of the Tombs	you lose the game
 11	11	a deck can have any number of cards named this	Hare Apparent	a deck can have any number of cards named this
 11	11	@types=creature with power less than this 's power can't block it	Feasting Hobbit	creatures with power less than this's power can't block it
@@ -36,13 +36,13 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 11	11	as this enters , choose an opponent	Black Vise	as this enters, choose an opponent
 11	11	turn this face down	Obscuring Aether	turn this face down
 11	11	reveal this as you draft it	Paliano, the High City	reveal this as you draft it
+10	10	you get an emblem with @quote=0	Tezzeret, Cruel Captain	you get an emblem with "At the beginning of combat on your turn, put three +1/+1 counters on target artifact you control. If it's not a creature, it becomes a 0/0 Robot artifact creature."
 10	10	create a @sub=lander token	Horizon Explorer	create a Lander token
 10	10	attacking	Andúril, Flame of the West	attacking
 10	10	commander @types=creature you own have @quote=0	Guild Artisan	commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, you create two Treasure tokens."
 10	10	create a @sub=mutagen token	Michelangelo, Weirdness to 11	create a Mutagen token
 10	10	all @types=creature able to block this do so	Breaker of Armies	all creatures able to block this do so
 10	10	it becomes day as this enters	The Celestus	it becomes day as this enters
-9	9	you get an emblem with @quote=0	Tezzeret, Cruel Captain	you get an emblem with "At the beginning of combat on your turn, put three +1/+1 counters on target artifact you control. If it's not a creature, it becomes a 0/0 Robot artifact creature."
 9	9	shuffle it into its owner 's library	Vigor	shuffle it into its owner's library
 9	9	choose the same mode more than once	Season of Gathering	choose the same mode more than once
 9	9	toughness each equal to its mana value	Karn, the Great Creator	toughness each equal to its mana value
@@ -99,7 +99,7 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 7	7	@pt=4/4	Hexdrinker	4/4
 7	7	exile target card from an opponent 's graveyard	General Kudro of Drannith	exile target card from an opponent's graveyard
 7	7	you control enchanted permanent	Confiscate	you control enchanted permanent
-7	7	level @n=4 +	Coralhelm Commander	level 4 +
+7	6	level @n=4 +	Coralhelm Commander	level 4 +
 7	7	empower @sub=jace @n=5	Way of the Paradox	empower Jace 5
 7	7	target @type=creature deals damage to itself	Justice Strike	target creature deals damage to itself
 7	7	target @type=creature	Echoing Courage	target creature
@@ -111,7 +111,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 7	7	target @type=creature 's owner puts it on their choice of the top or bottom of their library	Dire Downdraft	target creature's owner puts it on their choice of the top or bottom of their library
 7	7	that player discards that card	Blackmail	that player discards that card
 6	6	phases end	Electro, Assaulting Battery	phases end
-6	6	discard any number of cards	Brass's Tunnel-Grinder // Tecutlan, the Searing Rift	discard any number of cards
 6	6	where @n=x is the result	Ancient Brass Dragon	where X is the result
 6	6	if a @type=creature an opponent controls would die , exile it instead	Liesa, Forgotten Archangel	if a creature an opponent controls would die, exile it instead
 6	6	starting with you	Druid of Purification	starting with you
@@ -124,7 +123,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 6	5	choose an opponent at random	Vial Smasher the Fierce	choose an opponent at random
 6	6	as this enters , choose a @nontype=land card name	Phyrexian Revoker	as this enters, choose a nonland card name
 6	6	you don't lose the game for having @n=0 or less life	Phyrexian Unlife	you don't lose the game for having 0 or less life
-6	6	planeswalk	Path of the Pyromancer	planeswalk
 6	6	chaos ensues	Path of the Pyromancer	chaos ensues
 6	6	return this from your graveyard to the battlefield attached to that @type=creature	Smoke Shroud	return this from your graveyard to the battlefield attached to that creature
 6	6	target @type=land gains @quote=0 until this is cast from exile	Emrakul, the Exigent Doom	target land gains "{T}: Add {C}{C}" until this is cast from exile
@@ -134,8 +132,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 6	6	this can block any number of @types=creature	Wall of Glare	this can block any number of creatures
 6	6	choose a @type=creature you control	Sakashima's Will	choose a creature you control
 6	6	amass @sub=goblins @n=1	Bothersome Noisemaker	amass Goblins 1
-6	6	up to @n=2 target @types=creature each get @pt=+2/+2	The Huntsman's Redemption	up to two target creatures each get +2/+2
-6	6	gain @kw=trample	The Huntsman's Redemption	gain trample
 6	6	@pt=6/6	Hexdrinker	6/6
 6	6	this costs @mana={3} less to cast if it targets a tapped @type=creature	Luminous Rebuke	this costs {3} less to cast if it targets a tapped creature
 6	6	target @type=creature blocks this turn if able	Peema Aether-Seer	target creature blocks this turn if able
@@ -152,11 +148,11 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 6	6	this deals @n=1 damage to target attacking or blocking @type=creature	Crossbow Infantry	this deals 1 damage to target attacking or blocking creature
 6	6	this can't attack alone	Bonded Construct	this can't attack alone
 5	5	as long as this is in your graveyard	Anger	as long as this is in your graveyard
-5	5	target @type=creature you control deals damage	Chandra's Ignition	target creature you control deals damage
 5	5	the same is true for @type=creature spells you control and @type=creature cards you own that aren't on the battlefield	Maskwood Nexus	the same is true for creature spells you control and creature cards you own that aren't on the battlefield
 5	5	if this would be put into a graveyard from anywhere , reveal this	Blightsteel Colossus	if this would be put into a graveyard from anywhere, reveal this
 5	5	shuffle it into its owner 's library instead	Blightsteel Colossus	shuffle it into its owner's library instead
 5	5	it deals that much damage to each other opponent	Kediss, Emberclaw Familiar	it deals that much damage to each other opponent
+5	5	discard any number of cards	Brass's Tunnel-Grinder // Tecutlan, the Searing Rift	discard any number of cards
 5	5	draw that many cards plus @n=1	Brass's Tunnel-Grinder // Tecutlan, the Searing Rift	draw that many cards plus one
 5	5	choose up to @n=5 @mana={p} worth of modes	Season of Gathering	choose up to five {P} worth of modes
 5	5	this gets @pt=+2/+2 for each aura attached to it	Kor Spiritdancer	this gets +2/+2 for each aura attached to it
@@ -180,6 +176,7 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 5	5	roll a @n=6 -sided die	Comet, Stellar Pup	roll a six -sided die
 5	5	as this enters , choose a card name	Pithing Needle	as this enters, choose a card name
 5	5	starting with you , each player votes for planeswalk or chaos	Path of the Pyromancer	starting with you, each player votes for planeswalk or chaos
+5	5	planeswalk	Path of the Pyromancer	planeswalk
 5	5	target player shuffles their graveyard into their library	Clear the Mind	target player shuffles their graveyard into their library
 5	5	iii	Battle for Bretagard	iii
 5	4	cast this only during combat	Mandate of Peace	cast this only during combat
@@ -192,14 +189,12 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 5	5	destroy target attacking or blocking @type=creature	Sudden Strike	destroy target attacking or blocking creature
 5	5	create a @sub=heartwood token	Aerid Konstrari	create a Heartwood token
 5	5	this enters with a divinity counter on it if you cast it from your hand	Myojin of Life's Web	this enters with a divinity counter on it if you cast it from your hand
-5	5	investigate twice	Wavesifter	investigate twice
 5	5	choose target @type=creature an opponent controls	Jaya, Fiery Negotiator	choose target creature an opponent controls
 5	5	target @type=creature doesn't untap during its controller 's next untap step	Sleeper Dart	target creature doesn't untap during its controller's next untap step
 5	5	doesn't untap during its controller 's untap step	Flood the Engine	doesn't untap during its controller's untap step
 5	5	cast this only during combat before blockers are declared	Panic	cast this only during combat before blockers are declared
 5	5	cast this only during the declare blockers step	Mirror Match	cast this only during the declare blockers step
 5	5	where @n=x is the number of colors among permanents you control	Moonveil Regent	where X is the number of colors among permanents you control
-5	5	where @n=x is the number of colors of mana spent to cast this	Uncle's Musings	where X is the number of colors of mana spent to cast this
 5	5	@types=creature you control that are enchanted get @pt=+1/+1	Infiltrator's Magemark	creatures you control that are enchanted get +1/+1
 5	5	any basic @type=land cards	The Everforger	any basic land cards
 5	5	exile up to @n=3 target cards from a single graveyard	Scarab Feast	exile up to three target cards from a single graveyard
@@ -207,10 +202,10 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 5	5	this deals @n=1 damage to each @type=creature with @kw=flying and each player	Squallmonger	this deals 1 damage to each creature with flying and each player
 5	5	with @quote=0	Prison Barricade	with "This creature can attack as though it didn't have defender."
 5	5	as you draft a card	Cogwork Librarian	as you draft a card
+4	4	target @type=creature you control deals damage	Chandra's Ignition	target creature you control deals damage
 4	4	can't be blocked	Brotherhood Regalia	can't be blocked
 4	4	loses all other card types	Imprisoned in the Moon	loses all other card types
 4	4	abilities	Imprisoned in the Moon	abilities
-4	4	gain @kw=first_strike	Great Train Heist	gain first strike
 4	4	double target @type=creature 's power	Bulk Up	double target creature's power
 4	4	if you control a @type=creature with power @n=4 or greater	Temur Battle Rage	if you control a creature with power 4 or greater
 4	4	you can't lose the game	Platinum Angel	you can't lose the game
@@ -260,20 +255,18 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 4	4	if a spell or ability an opponent controls causes you to discard this , put it onto the battlefield instead of putting it into your graveyard	Wilt-Leaf Liege	if a spell or ability an opponent controls causes you to discard this, put it onto the battlefield instead of putting it into your graveyard
 4	4	target @nontype=creature @type=artifact becomes an @type=artifact @type=creature with power	Karn, Silver Golem	target noncreature artifact becomes an artifact creature with power
 4	4	copy it for each time you've cast your commander from the command zone this game	Genesis Storm	copy it for each time you've cast your commander from the command zone this game
-4	4	up to @n=2 target @types=creature each get @pt=+2/+0	Blades of Velis Vel	up to two target creatures each get +2/+0
 4	4	destroy target @type=creature an opponent controls that was dealt damage this turn	Rooftop Assassin	destroy target creature an opponent controls that was dealt damage this turn
 4	4	this deals @n=3 damage divided as you choose among @n=1 , @n=2 , or @n=3 targets	Magic Missile	this deals 3 damage divided as you choose among one, two, or three targets
 4	4	choose a @type=creature type other than @sub=wall	Unnatural Selection	choose a creature type other than Wall
 4	4	this is the chosen color	Clara Oswald	this is the chosen color
 4	4	@pt=2/2	Guul Draz Assassin	2/2
-4	4	gain @kw=flying	Triceraton Commander	gain flying
 4	4	this costs @mana={2} less to cast if it targets a tapped @type=creature	Fate of the Sun-Cryst	this costs {2} less to cast if it targets a tapped creature
 4	4	change the text of target spell or permanent by replacing all instances of @n=1 color word with another	Glamerdye	change the text of target spell or permanent by replacing all instances of one color word with another
 4	4	target @type=creature an opponent controls deals damage	Mutiny	target creature an opponent controls deals damage
 4	4	this can't block @types=creature with power @n=2 or greater	Zurgo Bellstriker	this can't block creatures with power 2 or greater
 4	4	cast this only during combat after blockers are declared	Chaotic Strike	cast this only during combat after blockers are declared
 4	4	the damage can't be prevented	Volcano Hellion	the damage can't be prevented
-4	4	up to @n=2 target @types=creature each get @pt=+1/+0	Abandon Reason	up to two target creatures each get +1/+0
+4	4	where @n=x is the number of colors of mana spent to cast this	Uncle's Musings	where X is the number of colors of mana spent to cast this
 4	4	remove a @pt=+1/+1 counter from it at end of combat	Clockwork Beetle	remove a +1/+1 counter from it at end of combat
 4	4	if a @type=creature dealt damage by this this turn would die , exile it instead	Frostwielder	if a creature dealt damage by this this turn would die, exile it instead
 4	4	this can block an additional @type=creature this turn	Anurid Swarmsnapper	this can block an additional creature this turn
@@ -394,7 +387,7 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 3	3	have @quote=0	Arterial Alchemy	have "Equipped creature gets +2/+0"
 3	3	have this 's base power	Eldrazi Mimic	have this's base power
 3	3	this costs @mana={2} less to cast if it targets an attacking @type=creature	Ephara's Dispersal	this costs {2} less to cast if it targets an attacking creature
-3	3	level @n=2 -3	Coralhelm Commander	level 2 -3
+3	2	level @n=2 -3	Coralhelm Commander	level 2 -3
 3	3	change the text of target permanent by replacing all instances of @n=1 color word with another or @n=1 basic @type=land type with another	Whim of Volrath	change the text of target permanent by replacing all instances of one color word with another or one basic land type with another
 3	3	this enters with a @pt=+1/+1 counter on him	The Duke, Rebel Sentry	this enters with a +1/+1 counter on him
 3	3	when you pay this cost @n=1 or more times , put that many @pt=+1/+1 counters on this	Tainted Adversary	when you pay this cost one or more times, put that many +1/+1 counters on this
@@ -404,7 +397,7 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 3	3	players play with their hands revealed	Zur's Weirding	players play with their hands revealed
 3	3	remove a counter from target permanent	Ferropede	remove a counter from target permanent
 3	3	amass @sub=goblins @n=2	Rage into the Valley	amass Goblins 2
-3	3	@pt=2/4	Lighthouse Chronologist	2/4
+3	2	@pt=2/4	Lighthouse Chronologist	2/4
 3	3	it enters with @n=4 @pt=+1/+1 counters on it	Cragplate Baloth	it enters with four +1/+1 counters on it
 3	3	target @type=creature becomes that type	Unnatural Selection	target creature becomes that type
 3	3	damage that would reduce your life total to less than @n=1 reduces it to @n=1 instead	Fortune Thief	damage that would reduce your life total to less than 1 reduces it to 1 instead
@@ -452,7 +445,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 3	3	return a @color=red or @color=green @type=creature you control to its owner 's hand	Horned Kavu	return a red or green creature you control to its owner's hand
 3	3	each other player	Deal Broker	each other player
 3	3	gains @quote=0	Takklemaggot	gains "At the beginning of that player's upkeep, this enchantment deals 1 damage to that player."
-3	3	gain @kw=lifelink	Cruel Feeding	gain lifelink
 3	3	counter target activated ability from an @type=artifact source	Brown Ouphe	counter target activated ability from an artifact source
 3	3	with @kw=trample	Kavu Titan	with trample
 3	3	this can't be blocked except by @color=black @types=creature	Zulaport Enforcer	this can't be blocked except by black creatures
@@ -467,7 +459,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 3	3	with @kw=first_strike	Benalish Lancer	with first strike
 3	3	before you shuffle your deck to start the game	Arcane Savant	before you shuffle your deck to start the game
 3	3	reveal this from your deck	Arcane Savant	reveal this from your deck
-2	2	draw @n=2 additional cards	Sylvan Library	draw two additional cards
 2	2	@types=creature your opponents control attack this turn if able	Bident of Thassa	creatures your opponents control attack this turn if able
 2	2	if you would draw a card while your library has no cards in it , you win the game instead	Laboratory Maniac	if you would draw a card while your library has no cards in it, you win the game instead
 2	2	toughness @pt=0/1	Darksteel Mutation	toughness 0/1
@@ -481,6 +472,7 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 2	2	change a target of target spell or ability to this	Spellskite	change a target of target spell or ability to this
 2	2	the @quote=0 doesn't apply to permanents you control	Sakashima of a Thousand Faces	the "legend rule" doesn't apply to permanents you control
 2	2	its owner shuffles their graveyard into their library	Kozilek, Butcher of Truth	its owner shuffles their graveyard into their library
+2	2	gain @kw=first_strike	Great Train Heist	gain first strike
 2	2	each opponent can cast spells only any time they could cast a @type=sorcery	Teferi, Time Raveler	each opponent can cast spells only any time they could cast a sorcery
 2	2	no more than @n=1 @type=creature can attack each combat	Silent Arbiter	no more than one creature can attack each combat
 2	2	no more than @n=1 @type=creature can block each combat	Silent Arbiter	no more than one creature can block each combat
@@ -499,7 +491,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 2	2	create a token that 's a copy of target @type=creature you control , except it isn't legendary	Quantum Misalignment	create a token that's a copy of target creature you control, except it isn't legendary
 2	2	@types=creature don't untap during their controllers' untap steps	Intruder Alarm	creatures don't untap during their controllers' untap steps
 2	2	each @type=creature you control can block an additional @type=creature each combat	Brave the Sands	each creature you control can block an additional creature each combat
-2	2	proliferate twice	Contagion Engine	proliferate twice
 2	2	each other @type=creature you control enters with a number of additional @pt=+1/+1 counters on it	Arwen, Weaver of Hope	each other creature you control enters with a number of additional +1/+1 counters on it
 2	2	attacks each combat if able	Dragon's Rage Channeler	attacks each combat if able
 2	2	as long as you have at least @n=7 life more than your starting life total , @types=creature you control get @pt=+2/+2	Righteous Valkyrie	as long as you have at least 7 life more than your starting life total, creatures you control get +2/+2
@@ -515,7 +506,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 2	2	exchange control of target @type=artifact or @type=creature you control	Oko, Thief of Crowns	exchange control of target artifact or creature you control
 2	2	equip @mana={4}	Dragonfire Blade	equip {4}
 2	2	libraries can't enter the battlefield	Grafdigger's Cage	libraries can't enter the battlefield
-2	1	that player draws @n=2 additional cards	Font of Mythos	that player draws two additional cards
 2	2	create a number of @pt=1/1 @color=white @sub=rabbit @type=creature tokens	Jacked Rabbit	create a number of 1/1 white Rabbit creature tokens
 2	2	this deals @n=x damage to each of up to @n=3 targets	Jaya's Immolating Inferno	this deals X damage to each of up to three targets
 2	2	it deals that much damage to the chosen player	Stuffy Doll	it deals that much damage to the chosen player
@@ -666,7 +656,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 2	2	equip @mana={1}	Toggo, Goblin Weaponsmith	equip {1}
 2	2	enchanted @type=planeswalker has @quote=0	Liliana's Talent	enchanted planeswalker has "[-8]: Put all creature cards from all graveyards onto the battlefield under your control."
 2	2	it becomes night	Tovolar, Dire Overlord // Tovolar, the Midnight Scourge	it becomes night
-2	2	can't be blocked this turn	Dimir Keyrune	can't be blocked this turn
 2	2	those @types=creature don't untap during their controllers' next untap steps	Icy Blast	those creatures don't untap during their controllers' next untap steps
 2	2	players can't search libraries	Leonin Arbiter	players can't search libraries
 2	2	enchanted @type=creature gets @pt=+2/+2 , has @kw=vigilance	Vow of Duty	enchanted creature gets +2/+2, has vigilance
@@ -676,7 +665,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 2	2	pay @mana={r} rather than pay this 's mana cost	Ricochet Trap	pay {R} rather than pay this's mana cost
 2	2	is a @sub=demon in addition to its other types	Demonic Embrace	is a Demon in addition to its other types
 2	2	otherwise , put it into your hand	Bre of Clan Stoutarm	otherwise, put it into your hand
-2	2	the next @type=instant or @type=sorcery spell you cast this turn has @kw=storm	Storm, Force of Nature	the next instant or sorcery spell you cast this turn has storm
 2	2	your opponents can't cast spells with the same name as a card exiled with this	Godsend	your opponents can't cast spells with the same name as a card exiled with this
 2	2	the owner of target @nontype=land permanent puts it on their choice of the top or bottom of their library	Moonsnare Prototype	the owner of target nonland permanent puts it on their choice of the top or bottom of their library
 2	2	for each @type=instant and @type=sorcery card in your graveyard	Rise from the Tides	for each instant and sorcery card in your graveyard
@@ -777,8 +765,7 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 2	2	for each of those tokens	Reckless Crew	for each of those tokens
 2	2	@kw=trample	Timber Paladin	trample
 2	2	each player returns to the battlefield all cards they own exiled with it	Parallax Wave	each player returns to the battlefield all cards they own exiled with it
-2	2	any number of target @types=creature each get @pt=+1/+1	Ajani's Presence	any number of target creatures each get +1/+1
-2	2	gain @kw=indestructible	Ajani's Presence	gain indestructible
+2	2	gain @kw=trample	Garruk, Curse Breaker	gain trample
 2	2	pay @mana={1}{g} any number of times	Primal Adversary	pay {1}{G} any number of times
 2	2	your life total becomes equal to your starting life total	Exquisite Archangel	your life total becomes equal to your starting life total
 2	2	this deals damage to target @type=creature equal to the total number of @type=instant and @type=sorcery cards you own in exile	Beacon Bolt	this deals damage to target creature equal to the total number of instant and sorcery cards you own in exile
@@ -794,7 +781,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 2	2	exile that many cards from the top of your library	Dream Pillager	exile that many cards from the top of your library
 2	2	level @n=7 +	Lighthouse Chronologist	level 7 +
 2	2	where @n=x is your speed	Samut, the Driving Force	where X is your speed
-2	2	@n=1 or @n=2 target @types=creature each gain @kw=haste	Run for Your Life	one or two target creatures each gain haste
 2	2	choose target player	Cruel Entertainment	choose target player
 2	2	amass @sub=goblins @n=3	Gathering of Darkness	amass Goblins 3
 2	2	you may spend mana as though it were mana of any color to cast that spell	Author of Shadows	you may spend mana as though it were mana of any color to cast that spell
@@ -813,6 +799,7 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 2	2	it deals @n=1 damage to the player or @type=planeswalker it 's attacking	Scorch Spitter	it deals 1 damage to the player or planeswalker it's attacking
 2	2	@types=land don't untap during their controllers' untap steps	Hokori, Dust Drinker	lands don't untap during their controllers' untap steps
 2	2	that player untaps a @type=land they control	Hokori, Dust Drinker	that player untaps a land they control
+2	2	gain @kw=flying	Triceraton Commander	gain flying
 2	2	@pt=0/1	Enclave Cryptologist	0/1
 2	2	target opponent exiles a @type=creature or @type=planeswalker they control with the greatest mana value among @types=creature and @types=planeswalker they control	Blot Out	target opponent exiles a creature or planeswalker they control with the greatest mana value among creatures and planeswalkers they control
 2	2	create a @pt=3/3 @color=green @sub=phyrexian @sub=beast @type=creature token with @kw=toxic @n=1	Lukka, Bound to Ruin	create a 3/3 green Phyrexian Beast creature token with toxic 1
@@ -841,7 +828,7 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 2	2	target permanent becomes @color=white	Cloudchaser Kestrel	target permanent becomes white
 2	2	return to your hand all @type=creature cards in your graveyard that were put there from the battlefield this turn	No Rest for the Wicked	return to your hand all creature cards in your graveyard that were put there from the battlefield this turn
 2	2	@sub=gideon deals @n=1 damage to that player	Gideon the Oathless	Gideon deals 1 damage to that player
-2	2	@pt=2/5	Echo Mage	2/5
+2	1	@pt=2/5	Echo Mage	2/5
 2	2	add @mana={b} for each storage counter removed this way	Bottomless Vault	add {B} for each storage counter removed this way
 2	2	put a @pt=+1/+1 counter on target @type=creature you control with the greatest power	Triumph of Gerrard	put a +1/+1 counter on target creature you control with the greatest power
 2	2	for each kind of counter on target permanent or player , give that permanent or player another counter of that kind	Skyship Plunderer	for each kind of counter on target permanent or player, give that permanent or player another counter of that kind
@@ -885,7 +872,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 2	2	its base power	Galion, Elvenking's Butler	its base power
 2	2	it doesn't untap during your next untap step	Spectral Bears	it doesn't untap during your next untap step
 2	2	add @mana={w} for each storage counter removed this way	Icatian Store	add {W} for each storage counter removed this way
-2	2	you may play those cards until the end of your next turn	The Madcap Jester	you may play those cards until the end of your next turn
 2	2	gains @kw=trample	Elegant Entourage	gains trample
 2	2	counter target @color=red or @color=green spell	Flashfreeze	counter target red or green spell
 2	2	reveal cards from the top of your library until you reveal a @nontype=land card	Calibrated Blast	reveal cards from the top of your library until you reveal a nonland card
@@ -901,7 +887,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 2	2	the next time a source of your choice of the chosen color would deal damage to you this turn , prevent that damage	Story Circle	the next time a source of your choice of the chosen color would deal damage to you this turn, prevent that damage
 2	2	as long as equipped @type=creature is a @sub=human , it gets an additional @pt=+1/+0	True-Faith Censer	as long as equipped creature is a Human, it gets an additional +1/+0
 2	2	this has @kw=protection from the chosen color	Voice of All	this has protection from the chosen color
-2	2	any number of target @types=creature each get @pt=+2/+0	Rouse the Mob	any number of target creatures each get +2/+0
 2	2	the next time a @color=black source of your choice would deal damage to you this turn , prevent that damage	Circle of Protection: Black	the next time a black source of your choice would deal damage to you this turn, prevent that damage
 2	2	you choose @n=1 of those cards	Acquisitions Expert	you choose one of those cards
 2	2	reveal the first card you draw each turn	Rowen	reveal the first card you draw each turn
@@ -925,13 +910,11 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 2	2	the next time a @color=blue source of your choice would deal damage to you this turn , prevent that damage	Circle of Protection: Blue	the next time a blue source of your choice would deal damage to you this turn, prevent that damage
 2	2	target unblocked attacking @type=creature becomes blocked	Curtain of Light	target unblocked attacking creature becomes blocked
 2	2	target permanent becomes the color or colors of your choice	Prismatic Lace	target permanent becomes the color or colors of your choice
-2	2	where @n=x is the number of @types=creature in your party	Allied Assault	where X is the number of creatures in your party
 2	2	equal to the number of basic @type=land types among @types=land you control	Bortuk Bonerattle	equal to the number of basic land types among lands you control
 2	2	target player reveals a number of cards from their hand	Mire's Toll	target player reveals a number of cards from their hand
 2	2	this costs @mana={1} less to cast if it targets an attacking @type=creature	Run Behind	this costs {1} less to cast if it targets an attacking creature
 2	2	@pt=5/5	Caravan Escort	5/5
 2	2	switch its power	Flatman	switch its power
-2	2	@n=1 or @n=2 target @types=creature each get @pt=+2/+1	Appeal to Eirdu	one or two target creatures each get +2/+1
 2	2	this costs @mana={2}{b} more to cast for each target beyond the first	Silence the Believers	this costs {2}{B} more to cast for each target beyond the first
 2	2	return a @color=white or @color=blue @type=creature you control to its owner 's hand	Sawtooth Loon	return a white or blue creature you control to its owner's hand
 2	2	until end of turn , this loses @quote=0 any player may activate this ability	Glittering Lynx	until end of turn, this loses "Prevent all damage that would be dealt to this creature." any player may activate this ability
@@ -995,7 +978,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 2	2	this deals @n=1 damage to target @type=creature that was dealt damage this turn	Initiate of Blood // Goka the Unjust	this deals 1 damage to target creature that was dealt damage this turn
 2	2	return a @color=black or @color=red @type=creature you control to its owner 's hand	Lava Zombie	return a black or red creature you control to its owner's hand
 2	2	destroy target aura attached to a @type=land	Pyramids	destroy target aura attached to a land
-2	2	@n=2 target @types=creature each get @pt=+2/+2	Symbiosis	two target creatures each get +2/+2
 2	2	this can't be the target of @color=white spells or abilities from @color=white sources	Rebel Informer	this can't be the target of white spells or abilities from white sources
 2	2	during the draft	Whispergear Sneak	during the draft
 2	2	@types=creature with @kw=plainswalk can be blocked as though they didn't have @kw=plainswalk	Great Wall	creatures with plainswalk can be blocked as though they didn't have plainswalk
@@ -1014,8 +996,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 2	2	where @n=x is the highest number you noted for cards named this	Lurking Automaton	where X is the highest number you noted for cards named this
 2	2	as you draft a @type=creature card	Paliano Vanguard	as you draft a creature card
 1	1	this enters with a charge counter on it for each time it was kicked	Everflowing Chalice	this enters with a charge counter on it for each time it was kicked
-1	1	choose @n=2 cards in your hand drawn this turn	Sylvan Library	choose two cards in your hand drawn this turn
-1	1	for each of those cards , pay @n=4 life or put the card on top of your library	Sylvan Library	for each of those cards, pay 4 life or put the card on top of your library
 1	1	if you would create a @sub=clue , @sub=food , or @sub=treasure token , instead create @n=1 of each	Academy Manufactor	if you would create a Clue, Food, or Treasure token, instead create one of each
 1	1	move all counters from this onto target @type=creature	The Ozolith	move all counters from this onto target creature
 1	1	if it doesn't have the same name as another @type=creature you control or a @type=creature card in your graveyard , draw a card	Guardian Project	if it doesn't have the same name as another creature you control or a creature card in your graveyard, draw a card
@@ -1152,7 +1132,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	each player discards all the cards in their hand	Dark Deal	each player discards all the cards in their hand
 1	1	draws that many cards minus @n=1	Dark Deal	draws that many cards minus one
 1	1	if @n=1 or more @type=artifact tokens would be created under your control , those tokens plus an additional @pt=1/1 @color=colorless @sub=thopter @type=artifact @type=creature token with @kw=flying are created instead	Stridehangar Automaton	if one or more artifact tokens would be created under your control, those tokens plus an additional 1/1 colorless Thopter artifact creature token with flying are created instead
-1	1	gain control of that @type=artifact until the end of your next turn	Treasure Nabber	gain control of that artifact until the end of your next turn
 1	1	you may cast a permanent spell from your graveyard by sacrificing a @type=land in addition to paying its other costs	Exploration Broodship	you may cast a permanent spell from your graveyard by sacrificing a land in addition to paying its other costs
 1	1	that @type=creature also gains @kw=trample	Temur Battle Rage	that creature also gains trample
 1	1	have this enter as a copy of any @type=creature on the battlefield , except it 's an @sub=illusion in addition to its other types and it has @quote=0	Phantasmal Image	have this enter as a copy of any creature on the battlefield, except it's an Illusion in addition to its other types and it has "When this creature becomes the target of a spell or ability, sacrifice it."
@@ -1267,8 +1246,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	0	each opponent mills fourteen cards	Fractured Sanity	each opponent mills fourteen cards
 1	1	as long as this isn't on the battlefield , it 's a @pt=1/1 @sub=insect @type=creature in addition to its other types	Grist, the Hunger Tide	as long as this isn't on the battlefield, it's a 1/1 Insect creature in addition to its other types
 1	1	if you would get @n=1 or more counters , you get that many plus @n=1 of each of those kinds of counters instead	Winding Constrictor	if you would get one or more counters, you get that many plus one of each of those kinds of counters instead
-1	1	each player chooses a @type=creature or @type=planeswalker they control	Single Combat	each player chooses a creature or planeswalker they control
-1	1	players can't cast @type=creature or @type=planeswalker spells until the end of your next turn	Single Combat	players can't cast creature or planeswalker spells until the end of your next turn
 1	1	target @type=creature an opponent controls with power @n=3 or less	Oko, Thief of Crowns	target creature an opponent controls with power 3 or less
 1	1	this ability costs @mana={1} less to activate for each color of the @type=creature it targets	Dragonfire Blade	this ability costs {1} less to activate for each color of the creature it targets
 1	1	target opponent mills half their library , rounded down	Jidoor, Aristocratic Capital // Overture	target opponent mills half their library, rounded down
@@ -2118,7 +2095,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	@types=planeswalker ' loyalty abilities you activate cost an additional [+1] to activate	Carth the Lion	planeswalkers ' loyalty abilities you activate cost an additional [+1] to activate
 1	1	this has @kw=haste and @kw=ward @mana={10} as long as it was cast	The Tarrasque	this has haste and ward {10} as long as it was cast
 1	1	for each opponent , you create a @pt=2/2 @color=black @sub=zombie @type=creature token unless that player sacrifices a @type=creature of their choice	Acererak the Archlich	for each opponent, you create a 2/2 black Zombie creature token unless that player sacrifices a creature of their choice
-1	1	manifest dread twice	They Came from the Pipes	manifest dread twice
 1	1	put a @type=creature card with mana value less than or	Nissa of Shadowed Boughs	put a creature card with mana value less than or
 1	1	equal to the number of @types=land you control onto the battlefield from your hand or graveyard with @n=2 @pt=+1/+1 counters on it	Nissa of Shadowed Boughs	equal to the number of lands you control onto the battlefield from your hand or graveyard with two +1/+1 counters on it
 1	1	you may play cards exiled with this class	Rogue Class	you may play cards exiled with this class
@@ -2331,9 +2307,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	until end of turn , double target @type=creature 's power @n=x times	Exponential Growth	until end of turn, double target creature's power X times
 1	1	create @n=3 tapped @pt=x/x @color=green @sub=treefolk @type=creature tokens , where @n=x is the amount of life you gained this turn	Assemble the Entmoot	create three tapped X/X green Treefolk creature tokens, where X is the amount of life you gained this turn
 1	1	put a @kw=reach counter on each of them	Assemble the Entmoot	put a reach counter on each of them
-1	1	equal to its power to each other @type=creature	Waltz of Rage	equal to its power to each other creature
-1	1	until end of turn , whenever a @type=creature you control dies , exile the top card of your library	Waltz of Rage	until end of turn, whenever a creature you control dies, exile the top card of your library
-1	1	you may play it until the end of your next turn	Waltz of Rage	you may play it until the end of your next turn
 1	1	this costs @mana={2} less to cast for each different mana value among @type=instant and @type=sorcery cards in your graveyard	Eris, Roar of the Storm	this costs {2} less to cast for each different mana value among instant and sorcery cards in your graveyard
 1	1	if @mana={b}{r} was spent to cast this , you choose the permanents	Mythos of Snapdax	if {B}{R} was spent to cast this, you choose the permanents
 1	1	for each player instead	Mythos of Snapdax	for each player instead
@@ -2435,6 +2408,7 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	reveal a @sub=dragon card from your hand or choose a @sub=dragon you control	Dragon's Fire	reveal a Dragon card from your hand or choose a Dragon you control
 1	1	transform any number of @sub=human werewolves you control	Tovolar, Dire Overlord // Tovolar, the Midnight Scourge	transform any number of Human werewolves you control
 1	1	this becomes a @pt=2/2 @color=blue and @color=black @sub=horror @type=artifact @type=creature	Dimir Keyrune	this becomes a 2/2 blue and black Horror artifact creature
+1	1	can't be blocked this turn	Dimir Keyrune	can't be blocked this turn
 1	1	remove a counter from target @nontype=land permanent	Thrull Parasite	remove a counter from target nonland permanent
 1	1	as long as you have a full party , prevent all damage that would be dealt to equipped @type=creature	Multiclass Baldric	as long as you have a full party, prevent all damage that would be dealt to equipped creature
 1	1	destroy target legendary permanent that 's an @type=artifact , @type=creature , or @type=enchantment	Bounty Agent	destroy target legendary permanent that's an artifact, creature, or enchantment
@@ -2520,7 +2494,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	for each odd result , create a @pt=1/2 @color=blue @sub=bird @type=creature token with @kw=flying named @kw=storm crow	Attempted Murder	for each odd result, create a 1/2 blue Bird creature token with flying named storm crow
 1	1	enchanted @type=land is the chosen color	Shimmerwilds Growth	enchanted land is the chosen color
 1	1	end the combat phase	Mandate of Peace	end the combat phase
-1	1	the next spell you cast this turn has @kw=cascade	TARDIS	the next spell you cast this turn has cascade
 1	1	until your next turn , whenever a @type=creature deals combat damage to this , destroy that @type=creature	Vraska the Unseen	until your next turn, whenever a creature deals combat damage to this, destroy that creature
 1	1	return another target non- @sub=rogue @type=creature card with equal or lesser power from your graveyard to the battlefield	Body Launderer	return another target non- Rogue creature card with equal or lesser power from your graveyard to the battlefield
 1	1	create a tapped @pt=4/1 @color=black @sub=skeleton @type=creature token with @kw=menace	Altar of Bhaal // Bone Offering	create a tapped 4/1 black Skeleton creature token with menace
@@ -2565,9 +2538,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	when you next cast an @type=instant or @type=sorcery spell from your hand this turn , it gains @kw=rebound	Narset Transcendent	when you next cast an instant or sorcery spell from your hand this turn, it gains rebound
 1	1	put onto the battlefield under your control all @type=creature cards in all graveyards that were put there from the battlefield this turn	Thrilling Encore	put onto the battlefield under your control all creature cards in all graveyards that were put there from the battlefield this turn
 1	1	the player whose turn it is	Obeka, Brute Chronologist	the player whose turn it is
-1	1	choose any number of target @types=creature , @types=planeswalker , and/or players	Soulfire Eruption	choose any number of target creatures, planeswalkers, and/or players
-1	1	for each of them , exile the top card of your library , then this deals damage equal to that card 's mana value to that permanent or player	Soulfire Eruption	for each of them, exile the top card of your library, then this deals damage equal to that card's mana value to that permanent or player
-1	1	you may play the exiled cards until the end of your next turn	Soulfire Eruption	you may play the exiled cards until the end of your next turn
 1	1	exchange control of @n=2 target permanents that share a permanent type	Role Reversal	exchange control of two target permanents that share a permanent type
 1	1	that player adds @n=1 mana of any color they choose	Spectral Searchlight	that player adds one mana of any color they choose
 1	1	if @n=1 or more @type=artifact tokens would be created under your control , that many @pt=5/5 @color=red @sub=dragon @type=creature tokens with @kw=flying are created instead	Draconic Visitor	if one or more artifact tokens would be created under your control, that many 5/5 red Dragon creature tokens with flying are created instead
@@ -2719,7 +2689,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	where @n=x is the number of coins that came up heads	Ral Zarek, Guest Lecturer	where X is the number of coins that came up heads
 1	1	a player losing unspent mana causes that player to lose that much life	Yurlok of Scorch Thrash	a player losing unspent mana causes that player to lose that much life
 1	1	@kw=cycling abilities you activate cost @mana={2} less to activate	Fluctuator	cycling abilities you activate cost {2} less to activate
-1	1	until end of turn , any number of target @types=creature each gain @quote=0	Launch the Fleet	until end of turn, any number of target creatures each gain "Whenever this creature attacks, create a 1/1 white Soldier creature token that's tapped and attacking."
 1	1	all @sub=forests	Life and Limb	all Forests
 1	1	all @sub=saprolings are @pt=1/1 @color=green @sub=saproling @types=creature and @sub=forest @types=land in addition to their other types	Life and Limb	all Saprolings are 1/1 green Saproling creatures and Forest lands in addition to their other types
 1	1	@types=creature you control get @pt=+1/+1 for each time you've cast your commander from the command zone this game	Commander's Insignia	creatures you control get +1/+1 for each time you've cast your commander from the command zone this game
@@ -3141,9 +3110,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	destroy the @type=creature you chose	Mogg Assassin	destroy the creature you chose
 1	1	destroy the @type=creature your opponent chose	Mogg Assassin	destroy the creature your opponent chose
 1	1	investigate @n=3 times	Confirm Suspicions	investigate three times
-1	1	exile their hand	Wheel of Potential	exile their hand
-1	1	draw a number of cards equal to the amount of @mana={e} paid this way	Wheel of Potential	draw a number of cards equal to the amount of {E} paid this way
-1	1	you may play cards you own exiled this way until the end of your next turn	Wheel of Potential	you may play cards you own exiled this way until the end of your next turn
 1	1	this crews vehicles using its toughness rather than its power	Giant Ox	this crews vehicles using its toughness rather than its power
 1	1	equal to the number of @types=creature that died this turn	Bone Devourer	equal to the number of creatures that died this turn
 1	1	it becomes saddled	Kolodin, Triumph Caster	it becomes saddled
@@ -3508,7 +3474,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	put them into that player 's graveyard	Quiet Speculation	put them into that player's graveyard
 1	1	the player shuffles	Quiet Speculation	the player shuffles
 1	1	this costs @mana={g} more to cast for each target beyond the first	Setessan Tactics	this costs {G} more to cast for each target beyond the first
-1	1	until end of turn , any number of target @types=creature each get @pt=+1/+1 and gain @quote=0	Setessan Tactics	until end of turn, any number of target creatures each get +1/+1 and gain "{T}: This creature fights another target creature."
 1	1	he gets @pt=+1/+1	Hydro-Man, Fluid Felon	he gets +1/+1
 1	1	any number of target opponents each discard a card	Hollow Marauder	any number of target opponents each discard a card
 1	1	for each of those opponents who didn't discard a card with mana value @n=4 or greater , draw a card	Hollow Marauder	for each of those opponents who didn't discard a card with mana value 4 or greater, draw a card
@@ -3665,9 +3630,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	foretelling cards from your hand costs @mana={1} less	Cosmos Charger	foretelling cards from your hand costs {1} less
 1	1	can be done on any player 's turn	Cosmos Charger	can be done on any player's turn
 1	1	defending player sacrifices a @type=creature of their choice that 's blocking it	Labyrinth Raptor	defending player sacrifices a creature of their choice that's blocking it
-1	1	until your next turn , up to @n=2 target @types=creature each have base power	Will Kenrith	until your next turn, up to two target creatures each have base power
-1	1	toughness @pt=0/3	Will Kenrith	toughness 0/3
-1	1	lose all abilities	Will Kenrith	lose all abilities
 1	1	you gain @n=2 life if at least @n=1 @type=creature card was exiled this way	Kaya, Orzhov Usurper	you gain 2 life if at least one creature card was exiled this way
 1	1	shuffle up to @n=5 target cards from your graveyard into your library	Wand of Vertebrae	shuffle up to five target cards from your graveyard into your library
 1	1	each @type=creature you control deals damage	Lukka, Coppercoat Outcast	each creature you control deals damage
@@ -3687,7 +3649,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	the first face-down @type=creature spell you cast each turn costs @mana={3} less to cast	Kadena, Slinking Sorcerer	the first face-down creature spell you cast each turn costs {3} less to cast
 1	1	until end of turn , target @type=creature you control gains @quote=0 only you may activate this ability	Martyrdom	until end of turn, target creature you control gains "{0}: The next 1 damage that would be dealt to target creature, planeswalker, or player this turn is dealt to this creature instead." only you may activate this ability
 1	1	that player skips their next combat phase	Blinding Angel	that player skips their next combat phase
-1	1	gain all @type=creature types	Blades of Velis Vel	gain all creature types
 1	1	he deals @n=x damage to each other @type=creature without @kw=flying	Themberchaud	he deals X damage to each other creature without flying
 1	1	exert this as he attacks	Themberchaud	exert this as he attacks
 1	1	when you do , he gains @kw=flying	Themberchaud	when you do, he gains flying
@@ -3755,7 +3716,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	this gets +x/+y , where @n=x is the exiled @type=creature card 's power	Phyrexian Ingester	this gets +X/+y, where X is the exiled creature card's power
 1	1	y is its toughness	Phyrexian Ingester	y is its toughness
 1	1	where @n=x is the exiled @type=creature card 's power and y is its toughness	Phyrexian Ingester	where X is the exiled creature card's power and y is its toughness
-1	1	they can't be blocked this turn except by @types=creature with @kw=haste	Run for Your Life	they can't be blocked this turn except by creatures with haste
 1	1	it deals @n=1 damage to each of up to @n=1 target @type=creature , up to @n=1 target player , and/or up to @n=1 target @type=planeswalker	Volatile Arsonist // Dire-Strain Anarchist	it deals 1 damage to each of up to one target creature, up to one target player, and/or up to one target planeswalker
 1	1	it deals @n=2 damage to each of up to @n=1 target @type=creature , up to @n=1 target player , and/or up to @n=1 target @type=planeswalker	Volatile Arsonist // Dire-Strain Anarchist	it deals 2 damage to each of up to one target creature, up to one target player, and/or up to one target planeswalker
 1	1	@types=creature dealt damage this way can't block this turn	Huatli, Warrior Poet	creatures dealt damage this way can't block this turn
@@ -3991,7 +3951,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	@sub=warriors your team controls have @kw=haste	Rushblade Commander	Warriors your team controls have haste
 1	1	create galactus , a legendary @pt=16/16 @color=black @sub=elder @sub=alien @type=creature token with @kw=flying , @kw=trample	The Coming of Galactus	create galactus, a legendary 16/16 black Elder Alien creature token with flying, trample
 1	1	until end of turn , whenever a @type=creature an opponent controls is dealt damage , destroy it	Green Dragon	until end of turn, whenever a creature an opponent controls is dealt damage, destroy it
-1	1	the next spell you cast this turn has @kw=convoke	Flockchaser Phantom	the next spell you cast this turn has convoke
 1	1	create angelo , a legendary @pt=1/1 @color=green and @color=white @sub=dog @type=creature token	Rinoa Heartilly	create angelo, a legendary 1/1 green and white Dog creature token
 1	1	up to @n=1 target player mills cards	Veteran Ice Climber	up to one target player mills cards
 1	1	each @type=creature card in your graveyard has the chosen @type=creature type in addition to its other types	Ashes of the Fallen	each creature card in your graveyard has the chosen creature type in addition to its other types
@@ -4316,7 +4275,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	you lose all but @n=1 life	Soulgorger Orgg	you lose all but 1 life
 1	1	you gain life equal to the life you lost when it entered	Soulgorger Orgg	you gain life equal to the life you lost when it entered
 1	1	until your next turn , whenever a @type=creature attacks you or a @type=planeswalker you control , it gets @pt=-2/-0	Tamiyo Meets the Story Circle	until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -2/-0
-1	1	for each card discarded this way	Tamiyo Meets the Story Circle	for each card discarded this way
 1	1	empower @sub=jace @n=3	Theorist's Proxy	empower Jace 3
 1	1	as long as enchanted @type=creature has @kw=vigilance , it assigns combat damage	Solid Footing	as long as enchanted creature has vigilance, it assigns combat damage
 1	1	this gets @pt=+2/+0 for each equipment attached to it	Goblin Gaveleer	this gets +2/+0 for each equipment attached to it
@@ -4396,8 +4354,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	that @type=creature also gains @kw=trample and @kw=indestructible	Efflorescence	that creature also gains trample and indestructible
 1	1	until end of turn , you may cast a @type=creature spell from among cards exiled with this	Serpent's Soul-Jar	until end of turn, you may cast a creature spell from among cards exiled with this
 1	1	you may play the exiled card without paying its mana cost if a library has twenty or fewer cards in it	Shelldock Isle	you may play the exiled card without paying its mana cost if a library has twenty or fewer cards in it
-1	1	gain control of target @nontype=creature , @nontype=land permanent that player controls until the end of your next turn	Stilt-Man, Towering Terror	gain control of target noncreature, nonland permanent that player controls until the end of your next turn
-1	1	it gains @quote=0 until the end of your next turn	Stilt-Man, Towering Terror	it gains "This permanent can't be sacrificed" until the end of your next turn
 1	1	choose any number of target @types=planeswalker you control	Sparkshaper Visionary	choose any number of target planeswalkers you control
 1	1	until end of turn , they become @pt=3/3 @color=blue @sub=bird @types=creature with @kw=flying , @kw=hexproof , and @quote=0	Sparkshaper Visionary	until end of turn, they become 3/3 blue Bird creatures with flying, hexproof, and "Whenever this creature deals combat damage to a player, scry 1."
 1	1	this costs @mana={3} less to cast if it targets a tapped permanent	Ride's End	this costs {3} less to cast if it targets a tapped permanent
@@ -4595,7 +4551,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	create a number of @pt=3/3 @color=green @sub=tyranid @sub=warrior @type=creature tokens with @kw=trample	Tyranid Invasion	create a number of 3/3 green Tyranid Warrior creature tokens with trample
 1	1	create a @pt=2/2 @color=white @sub=knight @type=creature token with @kw=vigilance , a @pt=3/3 @color=green @sub=centaur @type=creature token	Trostani's Summoner	create a 2/2 white Knight creature token with vigilance, a 3/3 green Centaur creature token
 1	1	a @pt=4/4 @color=green @sub=rhino @type=creature token with @kw=trample	Trostani's Summoner	a 4/4 green Rhino creature token with trample
-1	1	@n=1 or @n=2 target @types=creature each get @pt=+2/+2	Spiritcall Enthusiast // Scrollboost	one or two target creatures each get +2/+2
 1	1	each other @sub=samurai @type=creature you control gets @pt=+1/+1 for each point of @kw=bushido it has	Takeno, Samurai General	each other Samurai creature you control gets +1/+1 for each point of bushido it has
 1	1	create urami , a legendary @pt=5/5 @color=black @sub=demon @sub=spirit @type=creature token with @kw=flying	Tomb of Urami	create urami, a legendary 5/5 black Demon Spirit creature token with flying
 1	1	until end of turn , you may play a card exiled with this	Raphael, Most Attitude	until end of turn, you may play a card exiled with this
@@ -4984,7 +4939,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	exile those auras at the beginning of your next end step	Storm Herald	exile those auras at the beginning of your next end step
 1	1	if those auras would leave the battlefield , exile them instead of putting them anywhere else	Storm Herald	if those auras would leave the battlefield, exile them instead of putting them anywhere else
 1	1	create a @pt=1/1 @color=green @sub=saproling @type=creature token that 's blocking target @type=creature attacking you	Flash Foliage	create a 1/1 green Saproling creature token that's blocking target creature attacking you
-1	1	for each of those @types=creature , create a monster role token attached to it	Become Brutes	for each of those creatures, create a monster role token attached to it
 1	1	put a @pt=+1/+1 counter on each other @type=creature you control named this	Charmed Stray	put a +1/+1 counter on each other creature you control named this
 1	1	choose up to @n=1 other target @type=creature you control	Galion, Elvenking's Butler	choose up to one other target creature you control
 1	1	equal to its toughness to the other	Grim Contest	equal to its toughness to the other
@@ -5038,7 +4992,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	this gets @pt=+2/+2 for each face-down @type=creature on the battlefield	Primal Whisperer	this gets +2/+2 for each face-down creature on the battlefield
 1	1	each opponent can't venture into the dungeon more than once each turn	Keen-Eared Sentry	each opponent can't venture into the dungeon more than once each turn
 1	1	@self 's equip ability costs @mana={2} less to activate if it targets a @color=colorless @type=creature	Ghostfire Blade	this equipment's equip ability costs {2} less to activate if it targets a colorless creature
-1	1	mana of any type can be spent to cast spells this way	The Madcap Jester	mana of any type can be spent to cast spells this way
 1	1	this costs @mana={3} less to cast if it targets a @type=creature whose controller has @n=8 or more cards in their graveyard	Lullmage's Domination	this costs {3} less to cast if it targets a creature whose controller has eight or more cards in their graveyard
 1	1	return target card exiled with this to its owner 's hand	Nyla, Shirshu Sleuth	return target card exiled with this to its owner's hand
 1	1	this has @kw=hexproof as long as you haven't cast a spell this turn	Stoic Sphinx	this has hexproof as long as you haven't cast a spell this turn
@@ -5137,7 +5090,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	level @n=2 -4	Kabira Vindicator	level 2 -4
 1	1	@pt=3/6	Kabira Vindicator	3/6
 1	1	@pt=4/8	Kabira Vindicator	4/8
-1	1	gain @kw=haste	Burning Sun's Fury	gain haste
 1	1	prevent all damage that would be dealt to you and permanents you control by sources with the chosen name	Gideon's Intervention	prevent all damage that would be dealt to you and permanents you control by sources with the chosen name
 1	1	put a study counter on this instead	Pursuit of Knowledge	put a study counter on this instead
 1	1	the next time a source of your choice would deal damage to enchanted @type=creature this turn , prevent that damage	Kithkin Armor	the next time a source of your choice would deal damage to enchanted creature this turn, prevent that damage
@@ -5147,7 +5099,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	each @type=creature you control is no longer goaded	Serene Sleuth	each creature you control is no longer goaded
 1	1	triggered abilities of the exiled card	Idris, Soul of the TARDIS	triggered abilities of the exiled card
 1	1	gets @pt=+x/+x , where @n=x is the exiled card 's mana value	Idris, Soul of the TARDIS	gets +X/+X, where X is the exiled card's mana value
-1	1	up to @n=5 target @types=creature each get @pt=-1/-1	Nefashu	up to five target creatures each get -1/-1
 1	1	assimilate a @type=creature card exiled with it	Assimilation Assessor	assimilate a creature card exiled with it
 1	1	permanents your opponents control can't be turned face up during your turn	Karlov Watchdog	permanents your opponents control can't be turned face up during your turn
 1	1	each @type=creature that blocked this turn gets @pt=-1/-1	Hezrou // Demonic Stench	each creature that blocked this turn gets -1/-1
@@ -5178,7 +5129,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	counter target spell that targets an @type=enchantment	Vigilant Martyr	counter target spell that targets an enchantment
 1	1	the chosen @type=creature gets @pt=+3/+3	Tyrannical Pitlord	the chosen creature gets +3/+3
 1	1	sacrifice the chosen @type=creature	Tyrannical Pitlord	sacrifice the chosen creature
-1	1	gain @kw=vigilance and @kw=haste	Invasion of Kylem // Valor's Reach Tag Team	gain vigilance and haste
 1	1	create @n=2 @pt=3/2 @color=red and @color=white @sub=warrior @type=creature tokens with @quote=0	Invasion of Kylem // Valor's Reach Tag Team	create two 3/2 red and white Warrior creature tokens with "Whenever this token and at least one other creature token attack, put a +1/+1 counter on this token."
 1	1	up to @n=1 target @type=artifact you control becomes an @type=artifact @type=creature with base power	Unctus's Retrofitter	up to one target artifact you control becomes an artifact creature with base power
 1	1	toughness @pt=4/4 for as long as this remains on the battlefield	Unctus's Retrofitter	toughness 4/4 for as long as this remains on the battlefield
@@ -5383,7 +5333,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	the chosen player 's maximum hand size is @n=4	Cursed Rack	the chosen player's maximum hand size is four
 1	1	you gain life equal to the number of colors among permanents you control	Luminollusk	you gain life equal to the number of colors among permanents you control
 1	1	target player shuffles up to @n=2 target cards from their graveyard into their library	Krosan Reclamation	target player shuffles up to two target cards from their graveyard into their library
-1	1	up to @n=2 target @types=creature each get @pt=+x/+x	Allied Assault	up to two target creatures each get +X/+X
 1	1	attacking @pt=4/3 @color=colorless @sub=spacecraft @sub=illusion @type=artifact @type=creature token with @kw=flying	U.S.S. Stargazer, Here and There	attacking 4/3 colorless Spacecraft Illusion artifact creature token with flying
 1	1	as this enters or is turned face up , put @n=x @pt=+1/+1 counters on it	Crowd-Control Warden	as this enters or is turned face up, put X +1/+1 counters on it
 1	1	this has all abilities of ability stickers on other permanents you own and cards in your graveyard	Clandestine Chameleon	this has all abilities of ability stickers on other permanents you own and cards in your graveyard
@@ -5779,7 +5728,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	this can't attack unless defending player is the monarch	Crown-Hunter Hireling	this can't attack unless defending player is the monarch
 1	1	target permanent you control gains @kw=protection from @types=artifact or from the color of your choice	Razor Barrier	target permanent you control gains protection from artifacts or from the color of your choice
 1	1	as long as there are @n=5 or more soul counters on this , @sub=spirits you control get @pt=+3/+3	Obscura Ascendancy	as long as there are five or more soul counters on this, Spirits you control get +3/+3
-1	1	any number of target @types=creature each gain @kw=double_strike	Phalanx Formation	any number of target creatures each gain double strike
 1	1	snow @kw=landwalk	Zombie Musher	snow landwalk
 1	1	as long as an opponent has @n=8 or more cards in their graveyard , this can attack as though it didn't have @kw=defender and it can't be blocked	Expedition Lookout	as long as an opponent has eight or more cards in their graveyard, this can attack as though it didn't have defender and it can't be blocked
 1	1	it deals damage to target player or @type=planeswalker equal to twice the number of times it was kicked	Deathforge Shaman	it deals damage to target player or planeswalker equal to twice the number of times it was kicked
@@ -5787,7 +5735,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	create a young @sub=hero role token attached to another target @type=creature	Embereth Veteran	create a young Hero role token attached to another target creature
 1	1	@types=creature you control enter as a copy of this	Essence of the Wild	creatures you control enter as a copy of this
 1	1	until end of turn , up to @n=2 target @types=creature each have base power and toughness @pt=3/3 , gain @kw=flying , and become @color=blue @sub=illusions in addition to their other colors and types	Phantasmal Form	until end of turn, up to two target creatures each have base power and toughness 3/3, gain flying, and become blue Illusions in addition to their other colors and types
-1	1	any number of target @types=creature each get @pt=+1/+0	Cruel Feeding	any number of target creatures each get +1/+0
 1	1	attacking @types=creature banded with this gain @kw=trample	Urza's Engine	attacking creatures banded with this gain trample
 1	1	as long as the top card of your library is an @type=artifact or @type=creature card , this has all activated abilities of that card	Skill Borrower	as long as the top card of your library is an artifact or creature card, this has all activated abilities of that card
 1	1	enchanted @type=creature has @kw=trample as long as you control a @color=blue or @color=red permanent	Temur Runemark	enchanted creature has trample as long as you control a blue or red permanent
@@ -5880,7 +5827,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	put an aura card from your hand onto the battlefield attached to this	Academy Researchers	put an aura card from your hand onto the battlefield attached to this
 1	1	that @type=creature 's controller returns @self from its owner 's graveyard to the battlefield	Traveling Plague	that creature's controller returns this aura from its owner's graveyard to the battlefield
 1	1	if there are @n=4 or more card types among cards in your graveyard , that player discards @n=2 cards at random instead	Whispers of Emrakul	if there are four or more card types among cards in your graveyard, that player discards two cards at random instead
-1	1	those @types=creature also gain @kw=lifelink	When We Were Young	those creatures also gain lifelink
 1	1	this gets @pt=+3/+0 as long as there are @n=2 or more unlocked doors among rooms you control	Rampaging Soulrager	this gets +3/+0 as long as there are two or more unlocked doors among rooms you control
 1	1	target @type=creature or @type=planeswalker an opponent controls that 's @color=red or @color=white loses all abilities	Flourishing Grapple	target creature or planeswalker an opponent controls that's red or white loses all abilities
 1	1	equal to its power to that permanent	Flourishing Grapple	equal to its power to that permanent
@@ -5891,7 +5837,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	permanents don't untap during their controllers' untap steps	Mist of Stagnation	permanents don't untap during their controllers' untap steps
 1	1	@types=creature you control get @pt=+1/+1 as long as you control no @nontype=artifact , @noncolor=white @types=creature	Angelic Voices	creatures you control get +1/+1 as long as you control no nonartifact, nonwhite creatures
 1	1	destroy target enchanted @type=creature or @type=enchantment @type=creature	Feast of Dreams	destroy target enchanted creature or enchantment creature
-1	1	@n=2 target @types=creature each get @pt=-13/-13	Ruthless Disposal	two target creatures each get -13/-13
 1	1	all other @types=creature with the same name as that @type=creature get @pt=-2/-2	Echoing Decay	all other creatures with the same name as that creature get -2/-2
 1	0	@kw=solved	Case of the Burning Masks	solved
 1	1	put a @pt=+1/+1 counter on enchanted @type=creature if it attacked or blocked since your last upkeep	Shape of the Wiitigo	put a +1/+1 counter on enchanted creature if it attacked or blocked since your last upkeep
@@ -5975,7 +5920,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	the next time damage would be dealt to this and/or you this turn , that damage is dealt to any target instead	Glarecaster	the next time damage would be dealt to this and/or you this turn, that damage is dealt to any target instead
 1	1	this has @kw=haste as long as you own a card in exile that has an adventure	Howling Galefang	this has haste as long as you own a card in exile that has an adventure
 1	1	this costs @mana={r}{w} more to cast for each target beyond the first	Desperate Stand	this costs {R}{W} more to cast for each target beyond the first
-1	1	gain @kw=first_strike and @kw=vigilance	Desperate Stand	gain first strike and vigilance
 1	1	cast this only during your declare attackers step	Camouflage	cast this only during your declare attackers step
 1	1	this turn , instead of declaring blockers , each defending player chooses any number of @types=creature they control	Camouflage	this turn, instead of declaring blockers, each defending player chooses any number of creatures they control
 1	1	divides them into a number of piles	Camouflage	divides them into a number of piles
@@ -6051,8 +5995,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	target @type=land becomes a @pt=2/2 @color=green @type=creature that 's still a @type=land	Quirion Druid	target land becomes a 2/2 green creature that's still a land
 1	1	return @n=2 cards at random from your graveyard to your hand	Make a Wish	return two cards at random from your graveyard to your hand
 1	1	put up to @n=2 name stickers on it	_____ _____ Rocketship	put up to two name stickers on it
-1	1	this deals @n=x damage to target @type=creature , where @n=x is the number of colors of mana spent to cast this	Archaic's Agony	this deals X damage to target creature, where X is the number of colors of mana spent to cast this
-1	1	exile cards from the top of your library equal to the excess damage dealt to that @type=creature this way	Archaic's Agony	exile cards from the top of your library equal to the excess damage dealt to that creature this way
 1	1	target @type=land becomes a @pt=2/2 @type=creature that 's still a @type=land	Verdant Touch	target land becomes a 2/2 creature that's still a land
 1	1	spend only colored mana on @n=x	Emblazoned Golem	spend only colored mana on X
 1	1	no more than @n=1 mana of each color	Emblazoned Golem	no more than one mana of each color
@@ -6208,7 +6150,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	this becomes an @pt=x/x @sub=construct @type=artifact @type=creature	Chimeric Staff	this becomes an X/X Construct artifact creature
 1	1	sacrifice it unless you return a basic @type=land card from your graveyard to your hand	Harvest Wurm	sacrifice it unless you return a basic land card from your graveyard to your hand
 1	1	destroy all non- @sub=wall @types=creature blocking enchanted @type=creature	Coils of the Medusa	destroy all non- Wall creatures blocking enchanted creature
-1	1	up to @n=2 target @types=creature each get @pt=+1/+1	Cutthroat Maneuver	up to two target creatures each get +1/+1
 1	1	exile target @type=creature with mana value @n=3 or less an opponent controls	Silkwrap	exile target creature with mana value 3 or less an opponent controls
 1	1	cast this only if you control fewer @types=creature than each opponent	Even the Odds	cast this only if you control fewer creatures than each opponent
 1	1	enchanted @type=creature attacks this turn if able	Nettling Curse	enchanted creature attacks this turn if able
@@ -6319,7 +6260,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	for each counter removed , this gets @pt=+2/+0	Blademane Baku	for each counter removed, this gets +2/+0
 1	1	until your next upkeep , this can't phase out	Ertai's Familiar	until your next upkeep, this can't phase out
 1	1	your life total becomes @n=15	Form of the Dinosaur	your life total becomes 15
-1	1	@n=1 or @n=2 target @types=creature each get @pt=+2/+0	Vic Fontaine, One Night Only	one or two target creatures each get +2/+0
 1	1	this deals @n=x damage to target @type=creature , where @n=x is @n=2 plus the number of cards named this in your graveyard	Galvanic Bombardment	this deals X damage to target creature, where X is 2 plus the number of cards named this in your graveyard
 1	1	where @n=x is @n=2 plus the number of cards named this in your graveyard	Galvanic Bombardment	where X is 2 plus the number of cards named this in your graveyard
 1	1	as long as you control a transformed permanent , this has @quote=0	Oculus Whelp	as long as you control a transformed permanent, this has "When this creature dies, draw a card."
@@ -6554,7 +6494,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	defending player chooses an untapped @type=creature they control	Crashing Boars	defending player chooses an untapped creature they control
 1	1	that @type=creature blocks this this turn if able	Crashing Boars	that creature blocks this this turn if able
 1	1	if a @color=white source would deal damage to you , prevent @n=2 of that damage	Sphere of Truth	if a white source would deal damage to you, prevent 2 of that damage
-1	1	up to @n=2 target @types=creature each get @pt=+4/+4	Mischief and Mayhem	up to two target creatures each get +4/+4
 1	1	during turns other than yours , @types=creature you control get @pt=-0/-2	Vibrating Sphere	during turns other than yours, creatures you control get -0/-2
 1	1	when you do , up to @n=x target @types=creature each get @pt=-1/-1	Wolf in _____ Clothing	when you do, up to X target creatures each get -1/-1
 1	1	you may cast this from your graveyard by paying @mana={w}{u}{b}{r}{g} rather than paying its mana cost	Worldheart Phoenix	you may cast this from your graveyard by paying {W}{U}{B}{R}{G} rather than paying its mana cost
@@ -6703,7 +6642,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	this has @kw=flying as long as there are @n=4 or more card types among cards in your graveyard	Moorland Drifter	this has flying as long as there are four or more card types among cards in your graveyard
 1	1	this has @kw=haste as long as no opponent controls a @color=white or @color=blue @type=creature	Kavu Runner	this has haste as long as no opponent controls a white or blue creature
 1	1	this also attacks if able	Ekundu Cyclops	this also attacks if able
-1	1	@n=2 target @types=creature each get @pt=-1/-1	Sick and Tired	two target creatures each get -1/-1
 1	1	snow @kw=swampwalk	Legions of Lim-Dûl	snow swampwalk
 1	1	this deals @n=1 damage to each @color=white and/or @color=blue @type=creature	Evaporate	this deals 1 damage to each white and/or blue creature
 1	1	target nonattacking , nonblocking @type=creature gets @pt=+0/+2	Unlikely Alliance	target nonattacking, nonblocking creature gets +0/+2

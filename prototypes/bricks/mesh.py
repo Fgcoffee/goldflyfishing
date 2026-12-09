@@ -116,6 +116,64 @@ def old_read(words: str) -> list[Effect] | None:
     return _CACHE[words]
 
 
+def _remap(effects, fn):
+    """``effects`` with ``fn`` applied to every node, children first."""
+    out = []
+    for e in effects:
+        if e.children:
+            e = dataclasses.replace(e, children=tuple(_remap(e.children, fn)))
+        out.append(fn(e))
+    return out
+
+
+def _end_of_next_turn(e):
+    if e.duration == int(Duration.YOUR_NEXT_TURN):
+        return dataclasses.replace(e, duration=int(Duration.END_OF_YOUR_NEXT_TURN))
+    return e
+
+
+#: Wordings the old parser doesn't know that say exactly what one it knows says,
+#: and how to turn the reading of the one into the reading of the other.
+_REPHRASE = (
+    # "up to two target creatures each get +2/+2": "each" adds nothing (CR 608.2c)
+    (re.compile(r"\b(\w+s) each (get|gain|have)\b"), r"\1 \2", None),
+    # "draw two additional cards": drawing is drawing, however many before
+    (re.compile(r"\b(draws?) an additional card\b"), r"\1 a card", None),
+    (re.compile(r"\b(draws?) (\S+) additional cards\b"), r"\1 \2 cards", None),
+    # "until the end of your next turn" lasts one turn longer than "until your next turn"
+    (re.compile(r"\buntil the end of your next turn\b"), "until your next turn", _end_of_next_turn),
+)
+
+
+def old_read_rephrased(words: str) -> list[Effect] | None:
+    """The old parser's reading, or that of a wording it knows that says the same."""
+    effects = old_read(words)
+    if effects is not None:
+        return effects
+    m = re.fullmatch(r"(?P<act>.+?),? twice\.?", words.strip())
+    if m:
+        # "investigate twice", "proliferate twice": the instruction, done two times
+        once = old_read_rephrased(m.group("act"))
+        if once is not None and len(once) == 1 and not once[0].children:
+            return [once[0], once[0]]
+        return None
+    changed, fixes = words, []
+    for rx, repl, fix in _REPHRASE:
+        new = rx.sub(repl, changed)
+        if new != changed:
+            changed = new
+            if fix is not None:
+                fixes.append(fix)
+    if changed == words:
+        return None
+    effects = old_read(changed)
+    if effects is None:
+        return None
+    for fix in fixes:
+        effects = _remap(effects, fix)
+    return effects
+
+
 def scope_of(who: str | None, quotes) -> PlayerFilter:
     """The chooser or payer, read by the old parser's player reader (left
     unbound - "that player" - for the referents pass to settle)."""
@@ -327,7 +385,7 @@ def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> li
                 continue
             if reading.refers_back(unfuzz(" ".join(u[3] for u in run), quotes)):
                 continue
-            effects = old_read(unfuzz(" ".join(u[3] for u in run), quotes))
+            effects = old_read_rephrased(unfuzz(" ".join(u[3] for u in run), quotes))
             if effects is not None:
                 best = (j, effects)
                 break
