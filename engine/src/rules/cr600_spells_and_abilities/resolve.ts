@@ -1607,7 +1607,7 @@ registerExecutor(ir("EffectKind.DUMMY"), (resolution, effect) => {
     registerContinuous(resolution, protectionGrant(effect, protectionColour(resolution.game, resolution.controller)));
     return;
   }
-  if (resolveDummy(resolution.game, resolution.controller, effect, resolution.manaAdded, resolution.source)) return;
+  if (resolveDummy(resolution.game, resolution.controller, effect, resolution.manaAdded, resolution.source, resolution.remembered)) return;
   logRecord(resolution.game, `Effect not executed (${num(effect.kind)}): ${str(effect.text) || "effect"}`, {
     kind: "unimplemented",
     player: resolution.controller,

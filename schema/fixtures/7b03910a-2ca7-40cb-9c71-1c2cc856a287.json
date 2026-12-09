@@ -1,0 +1,154 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7b03910a-2ca7-40cb-9c71-1c2cc856a287",
+ "name": "Archpriest of Shadows",
+ "card_hash": "f226be1a30e74d2a5299087f671810aa",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7b03910a-2ca7-40cb-9c71-1c2cc856a287",
+  "name": "Archpriest of Shadows",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Archpriest of Shadows",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Warlock"
+     ]
+    },
+    "oracle_text": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following abilities until end of turn.)\nDeathtouch\nWhenever this creature deals combat damage to a player or battle, return target creature card from your graveyard to the battlefield.",
+    "power": "4",
+    "toughness": "4",
+    "colors": 4,
+    "keywords": [
+     "Backup",
+     "Deathtouch"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 3343,
+  "scryfall_uri": "https://scryfall.com/card/mom/89/archpriest-of-shadows?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7b03910a-2ca7-40cb-9c71-1c2cc856a287",
+   "name": "Archpriest of Shadows",
+   "face": 0,
+   "face_name": "Archpriest of Shadows",
+   "card_hash": "f226be1a30e74d2a5299087f671810aa",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "rule": "keyword-backup",
+       "text": "Backup 1"
+      }
+     ],
+     "text": "Backup 1",
+     "keyword": "Backup"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Deathtouch",
+     "keyword": "Deathtouch"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "approximate-trigger",
+       "text": "battle , return target creature card from your graveyard to the battlefield ."
+      }
+     ],
+     "text": "Whenever this creature deals combat damage to a player or battle, return target creature card from your graveyard to the battlefield.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        61
+       ]
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "to_player": true,
+      "text": "when this deals combat damage to a player"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever this creature deals combat damage to a player or battle, return target creature card from your graveyard to the battlefield.",
+     "reason": "not fully consumed",
+     "consumed": 10,
+     "remaining": [
+      "battle",
+      ",",
+      "return",
+      "target",
+      "creature",
+      "card",
+      "from",
+      "your",
+      "graveyard",
+      "to",
+      "the",
+      "battlefield",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}
