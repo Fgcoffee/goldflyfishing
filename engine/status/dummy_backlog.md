@@ -10,34 +10,26 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32536 of 33032 (98.50%); abilities 63090 of 63627 (99.16%)
-Working:    cards 18564 of 33032 (56.20%); abilities 46265 of 63627 (72.71%)
+Working:    cards 18655 of 33032 (56.48%); abilities 46401 of 63627 (72.93%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 855
-Top  5000: parsed 4918, working 3033
+Top  5000: parsed 4918, working 3040
 ```
 
 ## Named kinds
 
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
-| `approximate-trigger` | recognised | - | 2 / 63 / 671 | 2 | 85 | 798 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
+| `approximate-trigger` | recognised | - | 2 / 64 / 676 | 2 | 85 | 798 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
 | `prepared` | recognised | - | 0 / 2 / 29 | 0 | 4 | 41 | Studious First-Year // Rampant Growth, Emeritus of Woe // Demonic Tutor, Blazing Firesinger // Seething Song | the prepared designation: "this enters prepared" / "this becomes prepared" marks the permanent so its prepared ability (the card's other face) can be used |
 | `keyword-soulbond` | recognised | - | 0 / 2 / 23 | 0 | 2 | 25 | Deadeye Navigator, Tandem Lookout, Mirage Phalanx | keyword: pair this with another unpaired creature you control when either enters; the card's 'as long as paired' text applies to both (CR 702.95a) |
 | `self-exile-instead-of-graveyard` | recognised | - | 0 / 2 / 16 | 0 | 3 | 24 | Lunarch Veteran // Luminous Phantom, Mirrorhall Mimic // Ghastly Mimicry, Malevolent Hermit // Benevolent Geist | if this would be put into a graveyard from anywhere, exile it instead (a replacement on the card itself) (CR 614.1a) |
-| `keyword-devour` | recognised | - | 0 / 2 / 12 | 0 | 3 | 23 | Mycoloth, Famished Worldsire, Feasting Hobbit | keyword: as this enters, sacrifice any number of `targets` (creatures); it enters with `amount` +1/+1 counters per creature sacrificed (CR 702.82a) |
 | `can-be-your-commander` | recognised | - | 0 / 2 / 8 | 0 | 9 | 32 | Daretti, Scrap Savant, Freyalise, Llanowar's Fury, Dihada, Binder of Wills | deck construction only: this card may be chosen as a commander (nothing to do during play) (CR 903.3) |
-| `keyword-backup` | recognised | - | 0 / 1 / 21 | 0 | 2 | 25 | Archpriest of Shadows, Guardian Scalelord, Emergent Woodwurm | keyword: when this enters, put `amount` +1/+1 counters on target creature; if it's another creature, it gains this creature's other abilities until end of turn (CR 702.165a) |
 | `max-one-blocker` | recognised | - | 0 / 1 / 15 | 0 | 1 | 19 | Hungering Hydra, The Foretold Soldier, Sunder Shaman | this can't be blocked by more than one creature (a limit on the number of blockers) (CR 509.1b) |
-| `keyword-sunburst` | recognised | - | 0 / 1 / 13 | 0 | 1 | 15 | Pentad Prism, Etched Oracle, Engineered Explosives | keyword: enters with a +1/+1 counter (charge counter if not a creature) for each colour of mana spent to cast it (CR 702.44a) |
-| `keyword-partner-with` | recognised | - | 0 / 1 / 11 | 0 | 2 | 25 | Alisaie Leveilleur, Alphinaud Leveilleur, Chakram Retriever | keyword: when this enters, target player may search their library for the card named `keywords[0]`, reveal it, put it into their hand, then shuffle (and the deck-building pairing) (CR 702.124) |
-| `keyword-graft` | recognised | - | 0 / 1 / 11 | 0 | 1 | 13 | Llanowar Reborn, Plaxcaster Frogling, Vigean Graftmage | keyword: enters with `amount` +1/+1 counters; whenever another creature enters, you may move a +1/+1 counter from this onto it (CR 702.58a) |
-| `keyword-training` | recognised | - | 0 / 1 / 8 | 0 | 1 | 11 | Torens, Fist of the Angels, Hopeful Initiate, Jenny Flint | keyword: whenever this attacks with another creature with greater power, put a +1/+1 counter on this (CR 702.149a) |
 | `attack-only-if-defender-controls` | recognised | - | 0 / 0 / 14 | 0 | 0 | 29 | Dandân, Pirate Ship, Serpent of the Endless Sea | this can't attack unless the defending player controls a permanent of the named kind (an attack restriction with a condition on the defending player) (CR 508.1) |
 | `keyword-specialize` | recognised | - | 0 / 0 / 12 | 0 | 0 | 15 | Alora, Rogue Companion, Ambergris, Citadel Agent, Gale, Conduit of the Arcane | keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed) |
 | `keyword-double-team` | recognised | - | 0 / 0 / 10 | 0 | 0 | 19 | Amber-Plate Ainok, Champions of Tyr, Dragonblood Twins | keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team |
-| `keyword-for-mirrodin` | recognised | - | 0 / 0 / 9 | 0 | 1 | 15 | Hexplate Wallbreaker, Glimmer Lens, Bladehold War-Whip | keyword: when this Equipment enters, create a 2/2 red Rebel creature token and attach this to it (CR 702.163a) |
 | `keyword-beam-me-up` | recognised | - | 0 / 0 / 9 | 0 | 0 | 10 | Federation Resupply, Final Frontier, Open Communications | keyword: a Star Trek (Universes Beyond) keyword: `pay_cost`, the printed effect |
-| `keyword-recover` | recognised | - | 0 / 0 / 7 | 0 | 0 | 7 | Garza's Assassin, Grim Harvest, Icefall | keyword: when a creature card is put into your graveyard from the battlefield, you may pay `pay_cost` to return this from your graveyard to your hand; otherwise exile this (CR 702.59a) |
 | `must-be-blocked-if-able` | recognised | - | 0 / 0 / 6 | 0 | 0 | 14 | The Foretold Soldier, Maarika, Brutal Gladiator, Raphael, Ninja Destroyer | this must be blocked if able (a blocking requirement: at least one creature blocks it) (CR 509.1c) |
 | `keyword-ripple` | recognised | - | 0 / 0 / 5 | 0 | 0 | 5 | Surging Dementia, Surging Aether, Surging Flame | keyword: when you cast this spell, reveal the top `amount` cards; you may cast any with the same name without paying their mana costs; the rest go on the bottom (CR 702.60a) |
 | `keyword-gravestorm` | recognised | - | 0 / 0 / 2 | 0 | 0 | 3 | Ominous Harvest, Follow the Bodies, Bitter Ordeal | keyword: when you cast this spell, copy it for each permanent put into a graveyard this turn (CR 702.69a) |
@@ -67,15 +59,23 @@ Top  5000: parsed 4918, working 3033
 | `keyword-impending` | implemented | - | 0 / 0 / 0 | 0 | 5 | 6 | Overlord of the Hauntwoods, Overlord of the Balemurk, Overlord of the Floodpits | keyword: an alternative cost `pay_cost`: enters with `amount` time counters, isn't a creature while it has one, and removes one at the beginning of your end step (CR 702.176a) |
 | `keyword-encore` | implemented | - | 0 / 0 / 0 | 0 | 4 | 26 | Impulsive Pilferer, Angel of Indemnity, Phyrexian Triniform | keyword: exile this card from your graveyard and pay `pay_cost`: for each opponent, create a token copy that attacks that opponent this turn if able, gains haste, and is sacrificed at the next end step (sorcery speed) (CR 702.141a) |
 | `keyword-plot` | implemented | - | 0 / 0 / 0 | 0 | 3 | 33 | Railway Brawler, Outcaster Trailblazer, Highway Robbery | keyword: during your main phase with the stack empty, exile this card from your hand and pay `pay_cost`; on a later turn you may cast it as a sorcery without paying its mana cost (CR 702.170a) |
+| `keyword-devour` | implemented | - | 0 / 0 / 0 | 0 | 3 | 23 | Mycoloth, Famished Worldsire, Feasting Hobbit | keyword: as this enters, sacrifice any number of `targets` (creatures); it enters with `amount` +1/+1 counters per creature sacrificed (CR 702.82a) |
 | `keyword-job-select` | recognised | - | 0 / 0 / 0 | 0 | 3 | 19 | Black Mage's Rod, Dancer's Chakrams, Machinist's Arsenal | keyword: when this Equipment enters, create a 1/1 colorless Hero creature token and attach this to it (CR 702.182a) |
 | `keyword-living-weapon` | implemented | - | 0 / 0 / 0 | 0 | 3 | 19 | Nettlecyst, Kaldra Compleat, Bitterthorn, Nissa's Animus | keyword: when this Equipment enters, create a 0/0 black Phyrexian Germ creature token and attach this to it (CR 702.92a) |
 | `keyword-dethrone` | implemented | - | 0 / 0 / 0 | 0 | 3 | 9 | Scourge of the Throne, Treasonous Ogre, Marchesa, the Black Rose | keyword: whenever this attacks the player with the most life or tied for most life, put a +1/+1 counter on it (CR 702.105a) |
+| `keyword-backup` | implemented | - | 0 / 0 / 0 | 0 | 2 | 25 | Archpriest of Shadows, Guardian Scalelord, Emergent Woodwurm | keyword: when this enters, put `amount` +1/+1 counters on target creature; if it's another creature, it gains this creature's other abilities until end of turn (CR 702.165a) |
+| `keyword-partner-with` | implemented | - | 0 / 0 / 0 | 0 | 2 | 25 | Alisaie Leveilleur, Alphinaud Leveilleur, Chakram Retriever | keyword: when this enters, target player may search their library for the card named `keywords[0]`, reveal it, put it into their hand, then shuffle (and the deck-building pairing) (CR 702.124) |
 | `keyword-exploit` | recognised | - | 0 / 0 / 0 | 0 | 2 | 23 | Sidisi, Undead Vizier, Overcharged Amalgam, Fell Stinger | keyword: when this enters, you may sacrifice a creature (the card's exploit trigger reads 'when this exploits') (CR 702.110a) |
 | `keyword-compleated` | implemented | drawback | 0 / 0 / 0 | 0 | 2 | 7 | Vraska, Betrayal's Sting, Nissa, Ascended Animist, Jace, the Perfected Mind | keyword: enters with two fewer loyalty counters for each Phyrexian mana symbol paid with life (CR 702.150a) |
 | `keyword-embalm` | implemented | - | 0 / 0 / 0 | 0 | 1 | 15 | Vizier of Many Faces, Sacred Cat, Angel of Sanctions | keyword: exile this card from your graveyard and pay `pay_cost`: create a token copy of it, white Zombie with no mana cost (sorcery speed) (CR 702.128a) |
+| `keyword-for-mirrodin` | implemented | - | 0 / 0 / 0 | 0 | 1 | 15 | Hexplate Wallbreaker, Glimmer Lens, Bladehold War-Whip | keyword: when this Equipment enters, create a 2/2 red Rebel creature token and attach this to it (CR 702.163a) |
+| `keyword-sunburst` | implemented | - | 0 / 0 / 0 | 0 | 1 | 15 | Pentad Prism, Etched Oracle, Engineered Explosives | keyword: enters with a +1/+1 counter (charge counter if not a creature) for each colour of mana spent to cast it (CR 702.44a) |
+| `keyword-graft` | implemented | - | 0 / 0 / 0 | 0 | 1 | 13 | Llanowar Reborn, Plaxcaster Frogling, Vigean Graftmage | keyword: enters with `amount` +1/+1 counters; whenever another creature enters, you may move a +1/+1 counter from this onto it (CR 702.58a) |
+| `keyword-training` | implemented | - | 0 / 0 / 0 | 0 | 1 | 11 | Torens, Fist of the Angels, Hopeful Initiate, Jenny Flint | keyword: whenever this attacks with another creature with greater power, put a +1/+1 counter on this (CR 702.149a) |
 | `may-choose-not-to-untap` | recognised | - | 0 / 0 / 0 | 0 | 0 | 46 | Vedalken Shackles, Coffin Queen, Immovable Rod | its controller may choose not to untap this during their untap step (the untap step asks instead of untapping it; the card's "for as long as this remains tapped" abilities rely on it) (CR 502.3) |
 | `keyword-teamwork` | recognised | - | 0 / 0 / 0 | 0 | 0 | 17 | HULK SMASH!, We Say Thee Nay!, Earth's Mightiest Heroes | keyword: an optional additional cost: tap untapped creatures you control with total power `amount` or more for the card's bonus (CR 702.194a) |
 | `keyword-champion` | implemented | drawback | 0 / 0 / 0 | 0 | 0 | 13 | Wanderwine Prophets, Mistbind Clique, Wren's Run Packmaster | keyword: when this enters, exile another `targets` you control or sacrifice this; return it when this leaves (CR 702.72a) |
+| `keyword-recover` | implemented | - | 0 / 0 / 0 | 0 | 0 | 7 | Garza's Assassin, Grim Harvest, Icefall | keyword: when a creature card is put into your graveyard from the battlefield, you may pay `pay_cost` to return this from your graveyard to your hand; otherwise exile this (CR 702.59a) |
 | `keyword-gift` | recognised | - | 0 / 0 / 0 | 0 | 0 | 1 | Archival Whorl | keyword: an optional additional cost: choose an opponent to give the gift (`keywords[0]`: a card, a Treasure, a Food, a tapped Fish, an extra turn...); the card's 'if the gift was promised' text checks it (CR 702.174a) |
 | `activate-only-if-you-created-a-token-this-turn` | recognised | drawback | 0 / 0 / 0 | 0 | 0 | 0 |  | Idol of Oblivion: {T}: draw a card, only if you created a token this turn (a TOKEN_CREATED this-turn condition) (CR 602.5b) |
 | `animate-dead-swap-enchant-quality` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | Animate Dead: loses "enchant creature card in a graveyard", gains "enchant creature put onto the battlefield with this Aura" (CR 303.4) |
@@ -94,14 +94,14 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | placeholder | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples |
 |---|---|---|---|---|---|
 | `unread-inert-if-would-instead` | 5 / 29 / 183 | 5 | 32 | 213 | Mox Diamond, Laboratory Maniac, Teferi's Ageless Insight |
-| `unread-plain-creatures-you-control` | 3 / 12 / 43 | 3 | 20 | 68 | Maskwood Nexus, Birgi, God of Storytelling // Harnfel, Horn of Bounty, Champion of Lambholt |
+| `unread-plain-creatures-you-control` | 3 / 12 / 44 | 3 | 20 | 68 | Maskwood Nexus, Birgi, God of Storytelling // Harnfel, Horn of Bounty, Champion of Lambholt |
 | `unread-plain-as-long-as` | 2 / 16 / 179 | 2 | 23 | 223 | Anger, Wonder, Tendershoot Dryad |
 | `unread-plain-if-this-spell` | 2 / 5 / 19 | 2 | 6 | 22 | Sevinne's Reclamation, Approach of the Second Sun, Ultimate Magic: Holy |
 | `unread-triggered-that-shares-a` | 2 / 4 / 7 | 2 | 4 | 7 | Braids, Arisen Nightmare, Shared Animosity, Descendants' Path |
 | `unread-triggered-from-the-top` | 1 / 15 / 50 | 1 | 16 | 54 | Etali, Primal Conqueror // Etali, Primal Sickness, Plargg and Nassari, The Regalia |
 | `unread-plain-until-end-of` | 1 / 11 / 69 | 1 | 12 | 78 | High Tide, Not Dead After All, Legion Leadership // Legion Stronghold |
 | `unread-trigger-one-or-more` | 1 / 8 / 31 | 1 | 14 | 51 | Kutzil, Malamet Exemplar, Laelia, the Blade Reforged, Emet-Selch of the Third Seat |
-| `unread-triggered-create-a-number` | 1 / 7 / 24 | 1 | 9 | 31 | Krenko, Tin Street Kingpin, Goldvein Hydra, Threefold Thunderhulk |
+| `unread-triggered-create-a-number` | 1 / 7 / 25 | 1 | 9 | 31 | Krenko, Tin Street Kingpin, Goldvein Hydra, Threefold Thunderhulk |
 | `unread-trigger-you-put-one` | 1 / 7 / 14 | 1 | 9 | 22 | Terrasymbiosis, Exemplar of Light, All Will Be One |
 | `unread-activated-activate-abilities-of` | 1 / 7 / 13 | 1 | 7 | 17 | Castle Garenbrig, Eldrazi Temple, Gwenna, Eyes of Gaea |
 | `unread-plain-if-the-gift` | 1 / 7 / 12 | 1 | 7 | 12 | Dawn's Truce, Parting Gust, Starfall Invocation |
@@ -109,7 +109,7 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-plain-choose-target-creature` | 1 / 6 / 45 | 1 | 6 | 49 | Malakir Rebirth // Malakir Mire, Hunter's Insight, Nibelheim Aflame |
 | `unread-plain-more-than-one` | 1 / 6 / 11 | 1 | 6 | 14 | Narset, Parter of Veils, Deafening Silence, Archon of Emeria |
 | `unread-triggered-pile-reference` | 1 / 5 / 22 | 1 | 7 | 27 | Etali, Primal Storm, Colossal Grave-Reaver, Silent-Blade Oni |
-| `unread-plain-each-other-creature` | 1 / 5 / 12 | 1 | 5 | 18 | Metallic Mimic, Arwen, Weaver of Hope, Renata, Called to the Hunt |
+| `unread-plain-each-other-creature` | 1 / 5 / 13 | 1 | 5 | 18 | Metallic Mimic, Arwen, Weaver of Hope, Renata, Called to the Hunt |
 | `unread-plain-if-one-or` | 1 / 5 / 10 | 1 | 5 | 12 | Peregrin Took, Chatterfang, Squirrel General, Stridehangar Automaton |
 | `unread-triggered-roll-a-d` | 1 / 5 / 5 | 1 | 6 | 18 | Ancient Copper Dragon, Ancient Silver Dragon, Ancient Brass Dragon |
 | `unread-plain-search-your-library` | 1 / 4 / 22 | 1 | 7 | 27 | Finale of Devastation, Insatiable Avarice, Scapeshift |
