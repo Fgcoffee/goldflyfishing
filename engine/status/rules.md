@@ -632,6 +632,32 @@ things, which I haven't started (for the auditor to decide):
   an enters trigger puts N +1/+1 counters on target creature; if that's
   another creature it gains this one's other abilities until end of turn.
   Test: `devour_backup_real.test.ts`. Not in the bench or the user's decks.
+- **9 Dec: F78 fixed** ("<player> exiles the top N cards of their library":
+  those cards, not the source; Ulamog stays; Python has the same fault,
+  unchanged as frozen). **Built: `keyword-sunburst`** (702.44a; a +1/+1
+  counter, or charge counter for a noncreature, per colour of mana spent;
+  Etched Oracle, Pentad Prism), **`keyword-training`** (702.149a; Hopeful
+  Initiate) and **`keyword-for-mirrodin`** (702.163a; a 2/2 red Rebel, the
+  Equipment attached; Bladehold War-Whip). Tests:
+  `exile_top_of_library_real.test.ts`, `sunburst_training_mirrodin_real.test.ts`.
+  Unlock review: 208 user games 0 errors, 0 runaways, hero wins 45 = 45, 26
+  digests differ (deck 3's Pentad Prism and F78); 200 bench identical.
+  **Also built: `keyword-graft`** (702.58a; Plaxcaster Frogling): enters
+  with N +1/+1 counters; the "may move a counter" onto a creature entering
+  happens only when an agent's `chooseGraft` says so. Test:
+  `graft_real.test.ts`; no graft card in the bench or the user's decks.
+  **Also built: `keyword-partner-with`** (702.124j; Alphinaud and Alisaie
+  Leveilleur): as it enters, its controller searches their library for the
+  named partner and puts it into their hand, then shuffles. Test:
+  `partner_with_real.test.ts`.
+  **Python and F78:** Python's `_objects` has the same fallback (no targets:
+  the source), so Ulamog exiles itself there too. Not changed: the user's
+  standing rule keeps Python frozen; the user decides whether to lift it.
+  **Also built: `keyword-recover`** (702.59a; Icefall, Grim Harvest): when a
+  creature is put into its owner's graveyard from the battlefield, each
+  recover card there triggers: pay and return it to hand, else exile it.
+  Test: `recover_real.test.ts`. Neither in the bench nor the user's decks.
+  Stopped at the user's 17:00 UTC limit; next: soulbond.
 - **Stopped 4 Dec at the auditor's usage cap** (4 batches: encore + myriad,
   plot, impending, champion + compleated). Next: miracle (casts from inside a
   trigger's resolution), then soulbond, devour, backup, sunburst, graft,

@@ -33,6 +33,7 @@ import { creatureTypesOf } from "./cr200_parts_of_a_card/typeline";
 import { addMana, manaOfKind, removeMana, type ManaKind, type ManaRider } from "./mana/pool";
 import { fromIR, increasedBy, parseCost, plus, reducedBy, reducedByMana, type ManaCost } from "./mana/cost";
 import { canProduceFor } from "./cr600_spells_and_abilities/mana_host";
+import { canPayCost, payCost } from "./cr600_spells_and_abilities/paying";
 import { delayedTrigger, pendingTrigger } from "./cr600_spells_and_abilities/triggers";
 import { MAY_CHOOSE_NEW_TARGETS } from "./cr700_additional_rules/faces";
 import { event, EventKind, LEAVE_BATTLEFIELD_KINDS } from "../kernel/events";
@@ -40,7 +41,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -451,6 +452,10 @@ export function resolveDummy(
   if (effect.rule === "keyword-hideaway") return hideaway(game, source, controller, effect);
   if (effect.rule === "keyword-evolve") return evolve(game, source, effect);
   if (effect.rule === "keyword-living-weapon") return livingWeapon(game, source, controller);
+  if (effect.rule === "keyword-for-mirrodin") return forMirrodin(game, source, controller);
+  if (effect.rule === "keyword-partner-with") return partnerWith(game, controller, effect);
+  if (effect.rule === "keyword-recover") return recover(game, source, controller, effect);
+  if (effect.rule === "keyword-training") return dethrone(game, source); // the same: a +1/+1 counter on it
   if (effect.rule === "keyword-dethrone") return dethrone(game, source);
   if (effect.rule === "keyword-eternalize" || effect.rule === "keyword-embalm") return zombieCopy(game, source, controller, effect.rule === "keyword-eternalize");
   if (effect.rule === "keyword-encore") return encore(game, source, controller);
@@ -853,7 +858,7 @@ export function putStormTriggers(game: Game, spell: GameObject): void {
 
 // -- keyword-hideaway ---------------------------------------------------------------------
 
-const ENTERS_TRIGGER_RULES = new Set(["keyword-hideaway", "keyword-fabricate", "keyword-living-weapon", "keyword-champion"]);
+const ENTERS_TRIGGER_RULES = new Set(["keyword-hideaway", "keyword-fabricate", "keyword-living-weapon", "keyword-champion", "keyword-for-mirrodin", "keyword-partner-with"]);
 
 function entersTrigger(effect: Effect, keyword: string): Ability {
   return {
@@ -891,6 +896,7 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
     putAnnihilatorTriggers(game, e.objectId);
     putMyriadTriggers(game, e.objectId);
     putDethroneTriggers(game, e.objectId);
+    putTrainingTriggers(game, e.objectId);
     return;
   }
   if (e.kind === EventKind.END_STEP) {
@@ -903,6 +909,7 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
   }
   if (LEAVE_BATTLEFIELD_KINDS.has(e.kind as never)) {
     putChampionReturn(game, e.objectId);
+    if (e.kind === EventKind.DIES) putRecoverTriggers(game, e.objectId);
     return;
   }
   if (e.kind !== EventKind.ENTERS_BATTLEFIELD) return;
@@ -910,11 +917,13 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
   if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
   impendingEnters(game, obj);
   devourEnters(game, obj);
+  sunburstEnters(game, obj);
+  graftEnters(game, obj);
   putBackupTrigger(game, obj);
   const enters = event(EventKind.ENTERS_BATTLEFIELD, { objectId: obj.id, player: obj.controller });
   for (const effect of dummiesOf(game, obj, ENTERS_TRIGGER_RULES)) {
     const keyword =
-      effect.rule === "keyword-hideaway" ? "Hideaway" : effect.rule === "keyword-living-weapon" ? "Living weapon" : effect.rule === "keyword-champion" ? "Champion" : "Fabricate";
+      effect.rule === "keyword-hideaway" ? "Hideaway" : effect.rule === "keyword-living-weapon" ? "Living weapon" : effect.rule === "keyword-champion" ? "Champion" : effect.rule === "keyword-for-mirrodin" ? "For Mirrodin!" : effect.rule === "keyword-partner-with" ? "Partner with" : "Fabricate";
     game.pendingTriggers.push(pendingTrigger(obj.id, entersTrigger(effect, keyword), enters, obj.controller));
   }
   if (!hasType(characteristicsOf(game, obj), CardType.CREATURE)) return;
@@ -1479,5 +1488,153 @@ function backupGrant(game: Game, source: ObjectId, controller: PlayerId, remembe
     duration: Duration.END_OF_TURN, createdTurn: game.turn, ability: null, fromStaticAbility: false, isCda: false, expired: false,
   } as never);
   invalidateObjects(game, [target.id]);
+  return true;
+}
+
+// -- keyword-sunburst, keyword-training, keyword-for-mirrodin -----------------------------
+
+/**
+ * CR 702.44a: it enters with a +1/+1 counter (a charge counter if it isn't a
+ * creature) for each colour of mana spent to cast it (the spell's record,
+ * carried onto the permanent).
+ */
+function sunburstEnters(game: Game, obj: GameObject): void {
+  if (dummiesOf(game, obj, new Set(["keyword-sunburst"])).length === 0 || !obj.wasCast) return;
+  const colours = countBits(obj.manaSpentColors & ALL_COLOURS);
+  if (colours === 0) return;
+  addCounters(obj, hasType(characteristicsOf(game, obj), CardType.CREATURE) ? "+1/+1" : "charge", colours);
+  invalidateObjects(game, [obj.id]);
+}
+
+/** CR 702.149a: "Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on it." */
+function putTrainingTriggers(game: Game, attacker: ObjectId): void {
+  const obj = game.objects.get(attacker);
+  if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
+  const effects = dummiesOf(game, obj, new Set(["keyword-training"]));
+  if (effects.length === 0) return;
+  const power = characteristicsOf(game, obj).power ?? 0;
+  const bigger = [...attackers(game).keys()].some((id) => {
+    const other = game.objects.get(id);
+    return id !== obj.id && other !== undefined && (characteristicsOf(game, other).power ?? 0) > power;
+  });
+  if (!bigger) return;
+  for (const effect of effects) {
+    const ability = {
+      $: "Ability",
+      kind: ir("AbilityKind.TRIGGERED"),
+      trigger: { $: "TriggerCondition", event_kinds: { $set: [EventKind.ATTACKS] }, text: "whenever this creature attacks with another creature with greater power" },
+      effects: [effect],
+      keyword: "Training",
+      text: "Training",
+    } as unknown as Ability;
+    game.pendingTriggers.push(pendingTrigger(obj.id, ability, event(EventKind.ATTACKS, { objectId: obj.id, player: obj.controller }), obj.controller));
+  }
+}
+
+/** CR 702.163a: "When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it." */
+function forMirrodin(game: Game, source: ObjectId, controller: PlayerId): boolean {
+  const equipment = game.objects.get(source);
+  const [rebel] = createTokens(
+    game,
+    { $: "TokenSpec", name: "Rebel", types: CardType.CREATURE as never, subtypes: ["Rebel"], colors: Color.RED as never, power: { $: "Value", constant: 2 }, toughness: { $: "Value", constant: 2 } },
+    controller,
+    1,
+    { source },
+  );
+  if (rebel !== undefined && equipment !== undefined && equipment.zone === Zone.BATTLEFIELD) attach(game, equipment, rebel);
+  return true;
+}
+
+// -- keyword-graft ------------------------------------------------------------------------
+
+/**
+ * CR 702.58a: it enters with N +1/+1 counters; "whenever another creature
+ * enters, you may move a +1/+1 counter from this onto it" - moved only when
+ * an agent's `chooseGraft` says so (a "may": by default, not; the card is
+ * never stronger than printed).
+ */
+function graftEnters(game: Game, obj: GameObject): void {
+  const own = dummiesOf(game, obj, new Set(["keyword-graft"]))[0];
+  if (own !== undefined) {
+    const n = own.amount == null ? 0 : Math.max(0, matchHooks().evaluate(game, own.amount, { source: obj.id, controller: obj.controller }));
+    if (n > 0) {
+      addCounters(obj, "+1/+1", n);
+      invalidateObjects(game, [obj.id]);
+    }
+  }
+  if (!hasType(characteristicsOf(game, obj), CardType.CREATURE)) return;
+  for (const grafter of permanents(game)) {
+    if (grafter.id === obj.id || counterCount(grafter, "+1/+1") === 0) continue;
+    if (dummiesOf(game, grafter, new Set(["keyword-graft"])).length === 0) continue;
+    const agent = agentFor(game, grafter.controller) as { chooseGraft?(g: Game, p: PlayerId, from: GameObject, to: GameObject): boolean } | null;
+    if (agent?.chooseGraft === undefined || !agent.chooseGraft(game, grafter.controller, grafter, obj)) continue;
+    removeCounters(grafter, "+1/+1", 1);
+    addCounters(obj, "+1/+1", 1);
+    invalidateObjects(game, [grafter.id, obj.id]);
+  }
+}
+
+// -- keyword-partner-with -----------------------------------------------------------------
+
+/**
+ * CR 702.124j: "When this enters, target player may search their library for
+ * a card named [the partner], reveal it, put it into their hand, then
+ * shuffle." The player is its controller (no other is chosen yet); they do.
+ * The deck-building half (two commanders) is the deck's, not the game's.
+ */
+function partnerWith(game: Game, controller: PlayerId, effect: Effect): boolean {
+  const wanted = String(list(effect.keywords)[0] ?? "");
+  if (wanted === "") return true;
+  const p = player(game, controller);
+  const id = p.library.find((x) => characteristicsOf(game, game.objects.get(x)!).name === wanted);
+  if (id !== undefined) {
+    moveObject(game, game.objects.get(id)!, Zone.HAND, { toPlayer: controller });
+    logRecord(game, `${wanted} is put into ${p.name}'s hand (partner with)`, { kind: "effect", player: controller });
+  }
+  shuffle(game.rng, p.library);
+  return true;
+}
+
+// -- keyword-recover ----------------------------------------------------------------------
+
+/**
+ * CR 702.59a: "When a creature is put into your graveyard from the
+ * battlefield, you may pay [cost]. If you do, return this card from your
+ * graveyard to your hand. Otherwise, exile this card." A trigger for each
+ * recover card in the dead creature's owner's graveyard.
+ */
+function putRecoverTriggers(game: Game, died: ObjectId): void {
+  const dead = game.objects.get(died);
+  if (dead === undefined) return;
+  const owner = dead.owner;
+  for (const id of player(game, owner).graveyard) {
+    const card = game.objects.get(id);
+    if (card === undefined || card.id === died || (dead.supersededBy && card.id === dead.supersededBy)) continue;
+    const effect = dummiesOf(game, card, new Set(["keyword-recover"]))[0];
+    if (effect === undefined) continue;
+    const ability = {
+      $: "Ability",
+      kind: ir("AbilityKind.TRIGGERED"),
+      trigger: { $: "TriggerCondition", event_kinds: { $set: [EventKind.DIES] }, functions_in: { $set: [Zone.GRAVEYARD] }, text: "when a creature is put into your graveyard from the battlefield" },
+      effects: [effect],
+      keyword: "Recover",
+      text: String(effect.text ?? "Recover"),
+    } as unknown as Ability;
+    game.pendingTriggers.push(pendingTrigger(card.id, ability, event(EventKind.DIES, { objectId: died, player: owner }), owner));
+  }
+}
+
+/** Pay if possible (an agent's `chooseRecover` may decline) and return it to hand; otherwise exile it. */
+function recover(game: Game, source: ObjectId, controller: PlayerId, effect: Effect): boolean {
+  const card = game.objects.get(source);
+  if (card === undefined || card.zone !== Zone.GRAVEYARD) return true;
+  const agent = agentFor(game, controller) as { chooseRecover?(g: Game, p: PlayerId, c: GameObject): boolean } | null;
+  const wants = agent?.chooseRecover === undefined || agent.chooseRecover(game, controller, card);
+  const cost = effect.pay_cost ?? { $: "Cost", components: [] };
+  if (wants && canPayCost(game, controller, cost) && payCost(game, controller, cost)) {
+    moveObject(game, card, Zone.HAND, { toPlayer: card.owner });
+  } else {
+    exile(game, card, { source });
+  }
   return true;
 }

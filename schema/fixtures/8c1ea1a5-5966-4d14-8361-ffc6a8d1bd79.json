@@ -1,0 +1,150 @@
+{
+ "ir_version": 2,
+ "oracle_id": "8c1ea1a5-5966-4d14-8361-ffc6a8d1bd79",
+ "name": "Plaxcaster Frogling",
+ "card_hash": "77df5dabe00de55620c41d9369b7c088",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "8c1ea1a5-5966-4d14-8361-ffc6a8d1bd79",
+  "name": "Plaxcaster Frogling",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Plaxcaster Frogling",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Frog",
+      "Mutant"
+     ]
+    },
+    "oracle_text": "Graft 3 (This creature enters with three +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)\n{2}: Target creature with a +1/+1 counter on it gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "power": "0",
+    "toughness": "0",
+    "colors": 18,
+    "keywords": [
+     "Graft"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 18,
+  "commander_legal": true,
+  "edhrec_rank": 6660,
+  "scryfall_uri": "https://scryfall.com/card/c21/226/plaxcaster-frogling?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "8c1ea1a5-5966-4d14-8361-ffc6a8d1bd79",
+   "name": "Plaxcaster Frogling",
+   "face": 0,
+   "face_name": "Plaxcaster Frogling",
+   "card_hash": "77df5dabe00de55620c41d9369b7c088",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "rule": "keyword-graft",
+       "text": "Graft 3"
+      }
+     ],
+     "text": "Graft 3",
+     "keyword": "Graft"
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "has_counter": "+1/+1",
+        "counter_constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       },
+       "is_targeted": true,
+       "duration": 1,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "shroud",
+         "keyword": "shroud"
+        }
+       ],
+       "text": "gains shroud"
+      }
+     ],
+     "text": "{2}: Target creature with a +1/+1 counter on it gains shroud until end of turn.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 2,
+           "text": "{2}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

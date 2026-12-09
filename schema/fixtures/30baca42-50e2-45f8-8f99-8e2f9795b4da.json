@@ -1,0 +1,128 @@
+{
+ "ir_version": 2,
+ "oracle_id": "30baca42-50e2-45f8-8f99-8e2f9795b4da",
+ "name": "Icefall",
+ "card_hash": "b54c3033834fd113921bbe1904f4131d",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "30baca42-50e2-45f8-8f99-8e2f9795b4da",
+  "name": "Icefall",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Icefall",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Destroy target artifact or land.\nRecover {R}{R} (When a creature is put into your graveyard from the battlefield, you may pay {R}{R}. If you do, return this card from your graveyard to your hand. Otherwise, exile this card.)",
+    "colors": 8,
+    "keywords": [
+     "Recover"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 22812,
+  "scryfall_uri": "https://scryfall.com/card/csp/85/icefall?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "30baca42-50e2-45f8-8f99-8e2f9795b4da",
+   "name": "Icefall",
+   "face": 0,
+   "face_name": "Icefall",
+   "card_hash": "b54c3033834fd113921bbe1904f4131d",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 29,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_any": 17
+       },
+       "is_targeted": true,
+       "text": "destroy"
+      }
+     ],
+     "text": "Destroy target artifact or land."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "pay_cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 8,
+             "text": "{R}"
+            },
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 8,
+             "text": "{R}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "rule": "keyword-recover",
+       "text": "Recover {R}{R}"
+      }
+     ],
+     "text": "Recover {R}{R}",
+     "keyword": "Recover"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

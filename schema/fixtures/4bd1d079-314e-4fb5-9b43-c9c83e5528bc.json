@@ -1,0 +1,135 @@
+{
+ "ir_version": 2,
+ "oracle_id": "4bd1d079-314e-4fb5-9b43-c9c83e5528bc",
+ "name": "Alisaie Leveilleur",
+ "card_hash": "cca6d86dacf558144e80d90fe2ff9eb4",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "4bd1d079-314e-4fb5-9b43-c9c83e5528bc",
+  "name": "Alisaie Leveilleur",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Alisaie Leveilleur",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Elf",
+      "Wizard"
+     ]
+    },
+    "oracle_text": "Partner with Alphinaud Leveilleur (When this creature enters, target player may put Alphinaud Leveilleur into their hand from their library, then shuffle.)\nFirst strike\nDualcast — The second spell you cast each turn costs {2} less to cast.",
+    "power": "3",
+    "toughness": "2",
+    "colors": 1,
+    "keywords": [
+     "Dualcast",
+     "Partner with",
+     "First strike",
+     "Partner"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 3442,
+  "scryfall_uri": "https://scryfall.com/card/fic/9/alisaie-leveilleur?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "4bd1d079-314e-4fb5-9b43-c9c83e5528bc",
+   "name": "Alisaie Leveilleur",
+   "face": 0,
+   "face_name": "Alisaie Leveilleur",
+   "card_hash": "cca6d86dacf558144e80d90fe2ff9eb4",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "keywords": [
+        "Alphinaud Leveilleur"
+       ],
+       "rule": "keyword-partner-with",
+       "text": "Partner with Alphinaud Leveilleur"
+      }
+     ],
+     "text": "Partner with Alphinaud Leveilleur",
+     "keyword": "Partner with"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "First strike",
+     "keyword": "First strike"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-plain-the-second-spell",
+       "text": "The second spell you cast each turn costs {2} less to cast ."
+      }
+     ],
+     "text": "The second spell you cast each turn costs {2} less to cast."
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "The second spell you cast each turn costs {2} less to cast.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "The",
+      "second",
+      "spell",
+      "you",
+      "cast",
+      "each",
+      "turn",
+      "costs",
+      "{2}",
+      "less",
+      "to",
+      "cast",
+      "."
+     ],
+     "rule": "plain"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}
