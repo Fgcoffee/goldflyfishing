@@ -240,6 +240,38 @@ def frame_condition(lead: str, quotes):
     raise Gap(f"old parser can't read the frame: {unfuzz(lead, quotes)}")
 
 
+#: A named placeholder's rule: the stretch is read as "something the engine
+#: can't do yet", with its words kept, so the rest of the ability stays read.
+PHRASE_PREFIX = "phrase-"
+
+
+def placeholder(part: str, words: str) -> Effect:
+    return Effect(kind=EffectKind.DUMMY, rule=PHRASE_PREFIX + part, text=words)
+
+
+def unread_condition(words: str, reading: Reading):
+    from mtgfish.rules.kernel.query import Condition, ConditionKind
+
+    reading.unread.append(words)
+    return Condition(kind=ConditionKind.UNPARSED, text=words)
+
+
+def delayed_trigger(words: str):
+    """The delayed trigger the old parser makes of "at the beginning of the next
+    end step", found by handing it the phrase in front of an instruction it
+    surely reads."""
+    probe = old_read(words.strip(" ,") + ", draw a card")
+    if (
+        probe
+        and len(probe) == 1
+        and probe[0].kind is EffectKind.DELAYED_TRIGGER
+        and len(probe[0].children) == 1
+        and probe[0].children[0].kind is EffectKind.DRAW
+    ):
+        return probe[0].trigger
+    raise Gap(f"old parser can't read the delay: {words}")
+
+
 class Reading:
     """What one call of the glue did, for the report."""
 
@@ -303,7 +335,7 @@ def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> li
         if role == "chunk":
             if reading.partial:
                 reading.unread.append(unfuzz(text, quotes))
-                hole = Effect(kind=EffectKind.UNPARSED, text=unfuzz(text, quotes))
+                hole = placeholder("effect", unfuzz(text, quotes))
                 if may is not None:
                     hole = Effect(
                         kind=EffectKind.OPTIONAL, players=PlayerFilter(), children=(hole,)
@@ -320,7 +352,13 @@ def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> li
         elif role == "unless" and out:
             cost, rest = parse_cost(unfuzz(slots["cost"], quotes))
             if cost is None or rest.strip():
-                raise Gap("unless cost")
+                if not reading.partial:
+                    raise Gap("unless cost")
+                # the whole "unless ..." is the hole: the instruction it guards stays read
+                reading.unread.append(unfuzz(text, quotes))
+                out.append(placeholder("unless", unfuzz(text, quotes)))
+                i += 1
+                continue
             out[-1] = Effect(
                 kind=EffectKind.UNLESS_PAYS,
                 players=scope_of(slots["who"], quotes),
@@ -330,11 +368,50 @@ def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> li
             reading.glued["unless"] += 1
         elif role == "amount" and name == "WHERE_X":
             pass  # bound over the whole reading by ``finish``, as the old parser does
+        elif role == "delayed" and name == "NEXT_END_STEP":
+            trigger = delayed_trigger(unfuzz(text, quotes))
+            if out and may is None:
+                # "return it to the battlefield at the beginning of the next end step":
+                # the instruction before it happens later (the old parser's trailing delay)
+                out[-1] = Effect(
+                    kind=EffectKind.DELAYED_TRIGGER,
+                    trigger=trigger,
+                    children=(out[-1],),
+                    text="later",
+                )
+            elif not out and may is None:
+                # "At the beginning of the next end step, X and Y": the rest of the sentence
+                later = read_sentence(units[i + 1 :], quotes, mode, reading)
+                out.append(
+                    Effect(
+                        kind=EffectKind.DELAYED_TRIGGER,
+                        trigger=trigger,
+                        children=tuple(later),
+                        text="later",
+                    )
+                )
+                reading.glued["next end step"] += 1
+                break
+            else:
+                raise Gap("glue: NEXT_END_STEP under a may")
+            reading.glued["next end step"] += 1
         elif role == "duration" and name == "UNTIL_EOT" and out:
             out[-1] = dataclasses.replace(out[-1], duration=int(Duration.END_OF_TURN))
             reading.glued["until end of turn"] += 1
         else:
-            raise Gap(f"glue: {name}")
+            if not reading.partial:
+                raise Gap(f"glue: {name}")
+            # glue the mesh can't join yet ("for each", "for as long as", "except"):
+            # it and the rest of the sentence are one hole, so nothing it governs is
+            # read as if it stood alone
+            rest = unfuzz(" ".join(u[3] for u in units[i:]), quotes)
+            reading.unread.append(rest)
+            hole = placeholder("glue-" + str(name).lower(), rest)
+            if may is not None:
+                hole = Effect(kind=EffectKind.OPTIONAL, players=PlayerFilter(), children=(hole,))
+                may = None
+            out.append(hole)
+            break
         i += 1
     if may is not None:
         raise Gap("glue: dangling may")
@@ -358,7 +435,7 @@ def mesh_text(text: str, mode: str, reading: Reading) -> list[Effect]:
     sentences = [units_of_sentence(x.strip(" ,.")) for x in s.split(" . ") if x.strip(" .,")]
     if not sentences:
         raise Gap("no instructions")
-    return finish(read_sentences(sentences, quotes, mode, reading), unfuzz(s, quotes))
+    return finish(read_sentences(sentences, quotes, mode, reading), unfuzz(s, quotes), reading)
 
 
 def read_sentences(
@@ -375,6 +452,15 @@ def read_sentences(
             )
             if rest is not None:
                 return out + rest
+        if opener and opener not in ("DID", "FRAME", "IF") and reading.partial:
+            # a sentence led by glue the mesh can't join ("If you control a Bird,
+            # counter that spell ... instead"): the sentence is one placeholder, and
+            # the sentences around it stay read
+            words = unfuzz(" ".join(u[3] for u in first), quotes)
+            reading.unread.append(words)
+            out.append(placeholder("glue-" + opener.lower(), words))
+            k += 1
+            continue
         if opener:
             # "If <condition>, A. B." / "If you do, A. B." / "On your turn, A. B.": in the
             # old parser these cover the rest of the ability ("... return it to the
@@ -400,15 +486,22 @@ def read_sentences(
                 out.append(reflexive)
                 return out
             if opener == "FRAME":
-                condition = frame_condition(slots["lead"], quotes)
+                try:
+                    condition = frame_condition(slots["lead"], quotes)
+                except Gap:
+                    if not reading.partial:
+                        raise
+                    condition = unread_condition(unfuzz(slots["lead"], quotes), reading)
                 reading.glued["on your turn"] += 1
             elif opener == "IF":
                 words = Stream.of(normalize(unfuzz(slots["cond"], quotes)))
                 condition = parse_condition_text(words)
                 if condition is None or not words.done:
-                    raise Gap(
-                        f"old parser can't read the condition: {unfuzz(slots['cond'], quotes)}"
-                    )
+                    if not reading.partial:
+                        raise Gap(
+                            f"old parser can't read the condition: {unfuzz(slots['cond'], quotes)}"
+                        )
+                    condition = unread_condition("if " + unfuzz(slots["cond"], quotes), reading)
                 reading.glued["if <condition>"] += 1
             else:
                 raise Gap(f"glue: {opener}")
@@ -435,12 +528,24 @@ def read_sentences(
                     out.extend(together)
                     k = m
                     continue
-        out.extend(read_sentence(sentences[k], quotes, mode, reading))
+        got = read_sentence(sentences[k], quotes, mode, reading)
+        if (
+            out
+            and got
+            and out[-1].kind is EffectKind.DELAYED_TRIGGER
+            and got[0].kind in (EffectKind.REFLEXIVE_TRIGGER, EffectKind.IF_YOU_DONT)
+        ):
+            # "At the beginning of the next end step, put it on the bottom of your
+            # library. When you do, draw a card.": done or not in the delayed trigger,
+            # so part of it (as "if you do" above, and as the old parser has it)
+            out[-1] = dataclasses.replace(out[-1], children=out[-1].children + (got[0],))
+            got = got[1:]
+        out.extend(got)
         k += 1
     return out
 
 
-def finish(effects: list[Effect], words: str) -> list[Effect]:
+def finish(effects: list[Effect], words: str, reading: Reading | None = None) -> list[Effect]:
     """The passes the old parser makes over a whole run of instructions, made
     over the glue's run: X from its "where X is" in another sentence (CR
     107.3b), a "spend this mana only" rider folded into its mana."""
@@ -454,8 +559,12 @@ def finish(effects: list[Effect], words: str) -> list[Effect]:
         if definition is None or not stream.done:
             # read whole or not at all: "the number of creatures with defender" is
             # not "... you control"
-            raise Gap(f"old parser can't read the X: {m.group(1)}")
-        effects = clauses._bind_x(list(effects) + [definition])
+            if reading is None or not reading.partial:
+                raise Gap(f"old parser can't read the X: {m.group(1)}")
+            reading.unread.append("where X is " + m.group(1))
+            effects = list(effects) + [placeholder("amount", "where X is " + m.group(1))]
+        else:
+            effects = clauses._bind_x(list(effects) + [definition])
     return clauses._attach_mana_restriction(list(effects))
 
 
@@ -506,7 +615,7 @@ def _clean_start(stream: Stream, start: int) -> bool:
 def _hooked(stream: Stream):
     start = stream.mark()
     key = stream.text()
-    meshing = _STATE["mode"] in ("mesh", "deep")
+    meshing = _STATE["mode"] in ("mesh", "deep", "full")
     if meshing:
         effects = _ORIGINAL(stream)
         if effects is not None and stream.done and not _bad(effects):
@@ -530,8 +639,12 @@ def _hooked(stream: Stream):
         if meshing:
             holes = Reading(partial=True)
             try:
-                mesh_text(_rest(stream, start), "mesh", holes)
+                placed = mesh_text(_rest(stream, start), "mesh", holes)
                 _STATE["holes"][key] = holes.unread
+                if _STATE["mode"] == "full" and not _bad(placed) and not _search_split(placed):
+                    # every stretch the old parser can't read is a named placeholder
+                    stream.reset(len(stream.tokens))
+                    return placed
             except Gap as stuck:
                 # even reading on past unread stretches, something else stops it
                 _STATE["holes_why"][key] = str(stuck)
@@ -646,6 +759,173 @@ def _why_category(why: str) -> str:
         if why.startswith(prefix):
             return label
     return why
+
+
+def has_phrase_placeholder(ab) -> bool:
+    return any(
+        n.kind is EffectKind.DUMMY and n.rule.startswith(PHRASE_PREFIX)
+        for e in ab.effects
+        for n in e.walk()
+    )
+
+
+def placeheld(ab, outlines: bool = False) -> bool:
+    """Read, but for named placeholders: every stretch it can't read is a
+    phrase-sized placeholder - in the instructions, the trigger, a condition, an
+    amount or a cost - never a whole body kept as an outline, an unparsed
+    instruction, or an ability refused whole. Placeholders do nothing in a
+    game, so such an ability is read but not on the engine.
+
+    With ``outlines``, a body read as nothing but placeholders (or kept as the
+    old parser's outline) also counts: the trigger, cost and conditions are
+    read, the instructions not at all."""
+    from mtgfish.parser.compile import understood
+    from mtgfish.parser.dummies import UNREAD_PREFIX
+    from mtgfish.rules.cr600_spells_and_abilities.abilities import Ability
+
+    if ab.unparsed:
+        return False
+    if understood(ab) and not has_phrase_placeholder(ab):
+        return True  # fully read (a registered dummy is read)
+    leaves = [n for e in ab.effects for n in e.walk() if not n.children]
+    if (
+        not outlines
+        and leaves
+        and all(
+            n.kind is EffectKind.DUMMY and n.rule.startswith((PHRASE_PREFIX, UNREAD_PREFIX))
+            for n in leaves
+        )
+    ):
+        # every instruction a placeholder: an outline by another name, not a
+        # phrase missing from an ability otherwise read
+        return False
+    for e in ab.effects:
+        for n in e.walk():
+            if n.kind is EffectKind.UNPARSED:
+                return False
+            if (
+                not outlines
+                and n.kind is EffectKind.DUMMY
+                and n.rule.startswith(UNREAD_PREFIX)
+                and not n.rule.startswith(UNREAD_PREFIX + "trigger-")
+            ):
+                return False  # an outline around an unread body
+            for g in n.granted_abilities:
+                if isinstance(g, Ability) and not placeheld(g, outlines):
+                    return False
+    return True
+
+
+def parse_full(card):
+    """The card read by the old parser, with each ability it doesn't fully read
+    replaced by the mesh's reading with named placeholders. Per ability, not per
+    card: the old parser's named dummies ("untap during each other player's
+    untap step") match only when its grammar fails, and a placeholder reading
+    would get there first."""
+    from mtgfish.parser import parse_card
+    from mtgfish.parser.compile import understood
+
+    old = parse_card(card)
+    with meshed("full") as state:
+        full = parse_card(card)
+    faces = []
+    for fo, ff in zip(old.faces, full.faces):
+        if len(fo.abilities) != len(ff.abilities):
+            faces.append(fo)
+            continue
+        abilities = tuple(o if understood(o) else f for o, f in zip(fo.abilities, ff.abilities))
+        kept = {a.text for a in abilities}
+        failures = tuple(
+            x
+            for x in ff.failures
+            if x.text not in kept or any(a.text == x.text and a.unparsed for a in abilities)
+        )
+        faces.append(dataclasses.replace(fo, abilities=abilities, failures=failures))
+    return old, dataclasses.replace(old, faces=tuple(faces)), state
+
+
+def full_report(top: int, examples: int = 2) -> None:
+    """What the mesh, with every unread stretch a named placeholder, actually
+    reads - not a projection: the placeholders go through every pass after the
+    instructions, as the old parser's readings do."""
+    from mtgfish.data.db import CardDatabase
+    from mtgfish.parser.compile import understood, working
+
+    db = CardDatabase()
+    db.registry()
+    cards, blockers, parts = Counter(), Counter(), Counter()
+    eg: dict[str, list] = {}
+    for i, card in enumerate(db.iter_by_play_rate()):
+        if i >= top:
+            break
+        old, full, state = parse_full(card)
+        if not any(f.abilities or f.failures for f in full.faces):
+            continue
+        cards["cards with text"] += 1
+        o_abs = [a for f in old.faces for a in f.abilities]
+        f_abs = [a for f in full.faces for a in f.abilities]
+        lost = [
+            x for f in full.faces for x in f.failures if x.text not in {a.text for a in f.abilities}
+        ]
+        if not lost and all(understood(a) for a in o_abs):
+            cards["old parser: fully read"] += 1
+        if not lost and all(understood(a) and not has_phrase_placeholder(a) for a in f_abs):
+            cards["mesh: fully read, no placeholders"] += 1
+        if not lost and all(working(a) for a in f_abs):
+            cards["mesh: working"] += 1
+        if not lost and all(placeheld(a, outlines=True) for a in f_abs):
+            cards["mesh: read with named placeholders, whole-body placeholders counted"] += 1
+        bad = []
+        for a in f_abs:
+            for e in a.effects:
+                for n in e.walk():
+                    if n.kind is EffectKind.DUMMY and n.rule.startswith(PHRASE_PREFIX):
+                        parts[n.rule] += 1
+                    if n.condition.is_unparsed:
+                        parts["phrase-condition"] += 1
+            if not placeheld(a):
+                if a.unparsed:
+                    f = next(
+                        (x for fc in full.faces for x in fc.failures if x.text == a.text), None
+                    )
+                    bad.append(
+                        f"refused whole: {f.rule}: {f.reason[:50]}" if f else "refused whole"
+                    )
+                elif any(n.kind is EffectKind.UNPARSED for e in a.effects for n in e.walk()):
+                    bad.append("an unparsed instruction")
+                elif placeheld(a, outlines=True):
+                    bad.append("every instruction a placeholder")
+                else:
+                    k = Stream.of(a.text).text()
+                    why = next(
+                        (v for kk, v in state["holes_why"].items() if k.endswith(kk)), None
+                    ) or next((v for kk, v in state["why"].items() if k.endswith(kk)), None)
+                    bad.append(
+                        "body outline: " + (_why_category(why) if why else "never reached the glue")
+                    )
+        bad += [f"line made no ability: {x.rule}: {x.reason[:40]}" for x in lost]
+        if not bad:
+            cards["mesh: read with named placeholders"] += 1
+            continue
+        for b in set(bad):
+            blockers[b] += 1
+            eg.setdefault(b, [])
+            if len(eg[b]) < examples:
+                eg[b].append(
+                    f"{card.name}: {next((a.text for a in f_abs if not placeheld(a)), '')[:100]}"
+                )
+    n = cards["cards with text"]
+    print(f"top {top} cards:")
+    for k, v in cards.items():
+        print(f"  {k}: {v:,} ({v / n:.1%})")
+    print("\nnamed placeholders, by part:")
+    for k, v in parts.most_common():
+        print(f"  {v:7,}  {k}")
+    print("\ncards not read even with named placeholders, by blocker (a card can have several):")
+    for k, v in blockers.most_common():
+        print(f"  {v:7,}  {k}")
+        for e in eg[k]:
+            print(f"             e.g. {e}")
 
 
 def project(top: int, examples: int = 3) -> None:
@@ -807,9 +1087,17 @@ def main() -> int:
         action="store_true",
         help="only count cards read if every hole were a placeholder",
     )
+    ap.add_argument(
+        "--full",
+        action="store_true",
+        help="count what the mesh reads with every unread stretch a named placeholder",
+    )
     args = ap.parse_args()
     if args.project:
         project(args.top, args.show)
+        return 0
+    if args.full:
+        full_report(args.top, args.show)
         return 0
     from mtgfish.data.db import CardDatabase
     from mtgfish.parser import parse_card

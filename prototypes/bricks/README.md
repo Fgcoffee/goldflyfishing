@@ -136,6 +136,39 @@ Most of this is the same problem as the holes: vocabulary, here in the trigger, 
 
 Reading every placeholder for real is the long route to 100%. The one-stretch phrases have a long tail: 3,785 distinct phrases, of which 2,671 appear once. The top 100 cover a quarter of the 8,219 one-stretch abilities, the top 500 half and the top 1,000 two thirds.
 
+### Full mode: the placeholders in the output (9 Dec, night)
+
+`python prototypes/bricks/mesh.py --top 100000 --full` reads the cards, rather than projecting. Each unread stretch is a named placeholder in the reading itself, and the placeholders go through every pass after the instructions, as the old parser's readings do.
+
+- **Per ability.** The old parser reads the card first, and each ability it fully reads is kept as it is. The old parser's named dummies (Seedborn Muse, the Leylines) only match when its grammar fails, so a placeholder reading must not get there first.
+- **Placeholders.** These are DUMMY effects named `phrase-<part>`, with the words kept:
+  - `phrase-effect`: a stretch of instructions.
+  - `phrase-amount`: a "where X is" the old parser can't read.
+  - `phrase-unless`: an unreadable "unless" cost.
+  - `phrase-glue-<name>`: glue the mesh can't join yet. The glue and the rest of its sentence are one placeholder, so nothing it governs is read as if it stood alone.
+  - An unreadable "if …," or "on your turn," is an unread condition carrying its words.
+  - The trigger, cost and activation-restriction placeholders are the old parser's own: the unread-trigger outline, approximate triggers, and unread costs.
+- **New glue read properly.** "At the beginning of the next end step", leading or trailing, becomes a delayed trigger, using the old parser's own trigger. A "when you do" or "if you do" after it nests inside it. In split mode it matches the old parser on all 165 abilities that have it.
+- **The status.** An ability is "read with named placeholders" (`placeheld`) when every unread part is a placeholder, nothing is refused whole, and at least one instruction is really read. An ability whose instructions are all placeholders is the old parser's outline under another name, so it is counted separately.
+
+| | cards | share |
+|---|---|---|
+| old parser, fully read | 18,494 | 57.4% |
+| mesh, fully read, no placeholders | 18,609 | 57.8% |
+| mesh, working | 18,477 | 57.3% |
+| **mesh, read with named placeholders** | **25,184** | **78.2%** |
+| mesh, the same, counting abilities whose instructions are all placeholders | 31,730 | 98.5% |
+
+The 98% target is met only in the second sense. It is close to the old parser's "parsed" (98.3% in the census): the trigger, cost and conditions are read, and the instructions are named but unread. The real gap is the 6,595 cards stopped only by an ability whose every instruction is a placeholder. That is the vocabulary tail: verbs the old parser doesn't know ("connives"), one-sentence statics ("enters with a charge counter on it for each time it was kicked"), and temporary triggers ("Until end of turn, whenever a player taps an Island …").
+
+Next, by size:
+
+- **Read the commonest whole-body phrases for real.** `reports/full.txt` lists the blockers, and `reports/one_stretch_short.tsv` the phrases.
+- **Refusals where a placeholder hides what a later phrase points back to (about 300 cards).** In Praetor's Grasp, the unread search is the antecedent of "that player". Each needs that phrase read, or the case taught by hand.
+- **Glue still read as placeholders:** "for each" (244), a leading "until end of turn," (199), "equal to" (192), "for as long as" (87).
+
+**Never run a placeheld reading in the engine as it is.** The placeholders do nothing, so what is read around them can be wrong in play. Kellogg would gain control for good, because its "for as long as you control this" is a placeholder. These abilities are "read, not working", and the engine plays only working ones.
+
 ### What the old parser's code holds that glue must copy
 
 The old parser refuses readings inside its clause code, not only in the passes after it. Glue that skips those refusals turns refusals into wrong readings. The full-pool runs found these, and the mesh now copies each:
