@@ -1,0 +1,166 @@
+{
+ "ir_version": 2,
+ "oracle_id": "ebef6d84-b724-4a84-bcde-8eb6dc06717d",
+ "name": "Deadeye Navigator",
+ "card_hash": "9f237f25a9017a574c0ab57b941ad240",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "ebef6d84-b724-4a84-bcde-8eb6dc06717d",
+  "name": "Deadeye Navigator",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Deadeye Navigator",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Spirit"
+     ]
+    },
+    "oracle_text": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\nAs long as Deadeye Navigator is paired with another creature, each of those creatures has \"{1}{U}: Exile this creature, then return it to the battlefield under your control.\"",
+    "power": "5",
+    "toughness": "5",
+    "colors": 2,
+    "keywords": [
+     "Soulbond"
+    ]
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 1480,
+  "scryfall_uri": "https://scryfall.com/card/inr/59/deadeye-navigator?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "ebef6d84-b724-4a84-bcde-8eb6dc06717d",
+   "name": "Deadeye Navigator",
+   "face": 0,
+   "face_name": "Deadeye Navigator",
+   "card_hash": "9f237f25a9017a574c0ab57b941ad240",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "keyword-soulbond",
+       "text": "Soulbond"
+      }
+     ],
+     "text": "Soulbond",
+     "keyword": "Soulbond"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "in_pair_with_source": true
+       },
+       "duration": 0,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 1,
+         "effects": [
+          {
+           "$": "Effect",
+           "kind": 30,
+           "targets": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "text": "exile"
+          },
+          {
+           "$": "Effect",
+           "kind": 33,
+           "targets": {
+            "$": "ObjectFilter",
+            "remembered": true
+           },
+           "zone": 2,
+           "text": "return"
+          }
+         ],
+         "text": "{1} {U} : Exile this creature , then return it to the battlefield under your control .",
+         "cost": {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "kind": 0,
+               "generic": 1,
+               "text": "{1}"
+              },
+              {
+               "$": "ManaSymbol",
+               "kind": 2,
+               "colors": 2,
+               "text": "{U}"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ],
+       "text": "gains {1} {U} : Exile this creature , then return it to the battlefield under your control ."
+      }
+     ],
+     "text": "As long as this is paired with another creature, each of those creatures has \"{1}{U}: Exile this creature, then return it to the battlefield under your control.\"",
+     "static_condition": {
+      "$": "Condition",
+      "kind": 87,
+      "text": "it is paired"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

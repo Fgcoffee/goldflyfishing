@@ -700,6 +700,21 @@ things, which I haven't started (for the auditor to decide):
   controller's untap step, not the effect controller's; they differ only if
   control changed. Test: `frozen_untap_real.test.ts`. Unlock review: 208
   user and 200 bench games, 0 errors, 0 digests differ.
+- **Built: `keyword-soulbond`** (11 Dec; Tandem Lookout). CR 702.95a:
+  "Soulbond is a keyword that represents two triggered abilities ... 'When
+  this creature enters, if you control both this creature and another
+  creature and both are unpaired, you may pair this creature with another
+  unpaired creature you control ...' and 'Whenever another creature you
+  control enters, if you control both that creature and this one and both
+  are unpaired, you may pair that creature with this creature ...'". Both
+  triggers are put in the ENTERS hook (`soulbondEnters`, dummies.ts), with
+  the intervening "if" checked there and on resolution (CR 603.4; `pair`
+  in `soulbond.ts` also does 702.95c-d). The pair's shared text
+  (`in_pair_with_source`, IS_PAIRED) and 702.95e unpairing were already
+  there. Departures: the "you may" is always taken, and for the creature's
+  own enters trigger the engine picks the partner (greatest power, then
+  oldest) instead of asking the player. Test: `soulbond_real.test.ts`.
+  Unlock review: 208 user and 200 bench games, 0 errors, 0 digests differ.
 - **Stopped 4 Dec at the auditor's usage cap** (4 batches: encore + myriad,
   plot, impending, champion + compleated). Next: miracle (casts from inside a
   trigger's resolution), then soulbond, devour, backup, sunburst, graft,
