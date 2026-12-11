@@ -162,10 +162,13 @@ _REPHRASE = (
     (re.compile(r"\b(?:he|she|him)\b", re.IGNORECASE), "this", None),
     # "equipped creature gets +1/+0, has "...": a list, as "gets ... and has ..." - not
     # when an item has its own condition ("gets +2/+0, gains trample if it's red"),
-    # which the "and" would stretch over the whole list
+    # which the "and" would stretch over the whole list; a condition opening the
+    # sentence ("As long as ..., this gets +2/+2, has flying") covers the list whole
     (
-        re.compile(r"^(?!.*\b(?:if|unless|as long as)\b)(.*?)\b(gets? [+-]\S+), (has|gains?) "),
-        r"\1\2 and \3 ",
+        re.compile(
+            r"^((?:[Aa]s long as [^,]+, )?)(?!.*\b(?:if|unless|as long as)\b)(.*?)\b(gets? [+-]\S+), (has|gains?) "
+        ),
+        r"\1\2\3 and \4 ",
         None,
     ),
     # "you lose the game": the old parser reads only the winning; the engine has both
@@ -723,6 +726,16 @@ def read_sentences(
             # old parser these cover the rest of the ability ("... return it to the
             # battlefield. It's an enchantment.")
             slots = first[0][2]
+            if (
+                opener == "IF"
+                and slots["cond"].startswith("@self ")
+                and len(first) > 1
+                and first[1][3].startswith("it enters with ")
+            ):
+                # "If this creature was kicked, it enters with two +1/+1 counters on
+                # it": after a condition about this card, "it" is this card
+                role1, name1, slots1, text1 = first[1]
+                first = [first[0], (role1, name1, slots1, "@self" + text1[2:]), *first[2:]]
             split = _otherwise_split(sentences, k) if opener in ("IF", "DID") else None
             if split is not None:
                 # "If it's a land card, put it onto the battlefield. Otherwise, put it
