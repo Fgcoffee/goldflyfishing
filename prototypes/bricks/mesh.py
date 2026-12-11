@@ -50,7 +50,7 @@ from mtgfish.parser.normalize import normalize
 from mtgfish.parser.nouns import parse_player_filter
 from mtgfish.parser.tokens import Stream, TokenKind
 from mtgfish.rules.cr600_spells_and_abilities.effects import Effect, EffectKind
-from mtgfish.rules.kernel.enums import Duration
+from mtgfish.rules.kernel.enums import Duration, Zone
 from mtgfish.rules.kernel.query import PlayerFilter
 
 _PLURAL_OF = {v: k for k, v in PLURALS.items()}
@@ -132,6 +132,15 @@ def _end_of_next_turn(e):
     return e
 
 
+def _or_ability(e):
+    # "target spell or ability": the old parser's "target spell" (an object on the
+    # stack that is not an ability) with the "not an ability" dropped
+    t = e.targets
+    if t is not None and t.is_ability is False and Zone.STACK in t.zones:
+        return dataclasses.replace(e, targets=dataclasses.replace(t, is_ability=None))
+    return e
+
+
 def _loses_the_game(e):
     if e.kind is EffectKind.PLAYER_WINS:
         return dataclasses.replace(e, kind=EffectKind.PLAYER_LOSES, text="loses the game")
@@ -192,6 +201,26 @@ def _while_exiled(e):
 #: Wordings the old parser doesn't know that say exactly what one it knows says,
 #: and how to turn the reading of the one into the reading of the other.
 _REPHRASE = (
+    # "counter target activated or triggered ability": every ability on the stack
+    # is one or the other (mana abilities never use it, CR 605.3a), so the old
+    # parser's "target ability"
+    # (countering only: the copy that may choose new targets is one the old
+    # parser refuses, CR 707.10c)
+    (
+        re.compile(r"\b([Cc]ounter (?:up to one )?)target activated or triggered (abilit(?:y|ies))\b"),
+        r"\1target \2",
+        None,
+    ),
+    # "counter target spell, activated ability, or triggered ability", "target
+    # spell or ability": any object on the stack
+    (
+        re.compile(
+            r"\btarget spell(?:, activated ability, or triggered ability| or ability"
+            r"| or activated or triggered ability)\b"
+        ),
+        "target spell",
+        _or_ability,
+    ),
     # "exile target card from an opponent's graveyard": the old parser's "in an
     # opponent's graveyard", a card there whose controller is its owner (the
     # engine sets a card's controller to its owner off the battlefield)
