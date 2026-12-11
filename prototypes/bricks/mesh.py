@@ -161,6 +161,15 @@ def _amass(m: re.Match) -> str:
     return f"amass {m.group(2)}"
 
 
+def _blockable_only(m: re.Match) -> str:
+    who = (
+        f"creatures without {m.group('kw')}"
+        if m.group("kw")
+        else f"non{m.group('quality')} creatures"
+    )
+    return f"can't be blocked by {who}" + (" this turn" if m.group("when") else "")
+
+
 def _while_exiled(e):
     if e.kind in (EffectKind.PLAY_FROM_ZONE, EffectKind.CAST_WITHOUT_PAYING):
         return dataclasses.replace(
@@ -210,6 +219,27 @@ _REPHRASE = (
     ),
     # "creatures you control named this": the card's name, as the old parser has it
     (re.compile(r"\bnamed this\b"), "named CARDNAME", None),
+    # "can't be blocked except by creatures with flying" / "... except by black
+    # creatures": the same as "can't be blocked by creatures without flying" /
+    # "... by nonblack creatures" (CR 509.1b), which the old parser reads
+    (
+        re.compile(
+            r"\bcan't be blocked (?P<when>this turn )?except by (?:creatures with (?P<kw>\w+(?: or \w+)?)"
+            r"|(?P<quality>white|blue|black|red|green|artifact|legendary) creatures)\b(?! and| or|,)"
+        ),
+        _blockable_only,
+        None,
+    ),
+    # "you may play it this turn without paying its mana cost": the same words in
+    # the order the old parser reads them ("... without paying its mana cost this turn")
+    (
+        re.compile(
+            r"\b((?:play|cast) (?:it|them|that card|those cards|the exiled card|that spell))"
+            r" this turn (without paying (?:its|their) mana costs?)\b"
+        ),
+        r"\1 \2 this turn",
+        None,
+    ),
     # "You control enchanted creature" (Control Magic): the Aura's static control
     # change (CR 613.1b), which is the old parser's static "gain control of
     # enchanted creature" - the engine applies it while the Aura is on the battlefield
@@ -264,6 +294,56 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
         effects = old_read(words[:1].upper() + words[1:])
         if effects is not None:
             return effects
+    m = re.fullmatch(
+        r"(?P<who>.+?) blocks? (?:this|this creature|CARDNAME) this (?P<when>turn|combat) if able\.?",
+        words.strip(),
+    )
+    if m:
+        # "Target creature blocks this creature this turn if able": the block
+        # requirement (CR 509.1c) the old parser makes of provoke, for the targets
+        from mtgfish.parser import clauses
+
+        stream = Stream.of(normalize(m.group("who")))
+        spec, targeted = clauses.parse_target(stream)
+        if spec is None or not targeted or not stream.done:
+            return None
+        return [
+            Effect(
+                kind=EffectKind.BLOCKS_SOURCE_IF_ABLE,
+                targets=spec,
+                is_targeted=True,
+                duration=int(
+                    Duration.END_OF_TURN if m.group("when") == "turn" else Duration.END_OF_COMBAT
+                ),
+                text=f"blocks this creature this {m.group('when')} if able",
+            )
+        ]
+    m = re.search(r"\b[Cc]hoose an? (?P<non>(?:non\w+,? )*)card name\b", words)
+    if m:
+        # "As this enters, choose a card name" (Pithing Needle): the old parser's
+        # choice of a quality, of a name - the engine records it (``chosenName``).
+        # "nonland", "nonartifact, nonland" stay on it as a second keyword
+        non = tuple(w.strip(",") for w in m.group("non").split())
+        effects = old_read_rephrased(words[: m.start()] + "choose a card type" + words[m.end() :])
+
+        def named(e):
+            if e.kind is EffectKind.CHOOSE_QUALITY and e.keywords == ("card type",):
+                return dataclasses.replace(e, keywords=("card name", *non), text=m.group(0))
+            return e
+
+        return None if effects is None else _remap(effects, named)
+    m = re.search(r"\b[Cc]hoose a basic land type\b", words)
+    if m:
+        # "choose a basic land type": the old parser's choice of a land type,
+        # narrowed to the basic ones (CR 205.3i) as a second keyword
+        effects = old_read_rephrased(words[: m.start()] + "choose a land type" + words[m.end() :])
+
+        def basic(e):
+            if e.kind is EffectKind.CHOOSE_QUALITY and e.keywords == ("land type",):
+                return dataclasses.replace(e, keywords=("land type", "basic"), text=m.group(0))
+            return e
+
+        return None if effects is None else _remap(effects, basic)
     m = re.fullmatch(r"[Cc]hoose (?P<what>target .+?)\.?", words.strip())
     if m and _CHOOSING:
         # "Choose target creature you control.": the old parser's DESIGNATE, the

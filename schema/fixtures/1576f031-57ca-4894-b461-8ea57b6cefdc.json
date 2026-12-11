@@ -1,0 +1,147 @@
+{
+ "ir_version": 2,
+ "oracle_id": "1576f031-57ca-4894-b461-8ea57b6cefdc",
+ "name": "Tandem Lookout",
+ "card_hash": "c91c79b245e4ebfd3b70893afde8fc44",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "1576f031-57ca-4894-b461-8ea57b6cefdc",
+  "name": "Tandem Lookout",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Tandem Lookout",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Scout"
+     ]
+    },
+    "oracle_text": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\nAs long as Tandem Lookout is paired with another creature, each of those creatures has \"Whenever this creature deals damage to an opponent, draw a card.\"",
+    "power": "2",
+    "toughness": "1",
+    "colors": 2,
+    "keywords": [
+     "Soulbond"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 2223,
+  "scryfall_uri": "https://scryfall.com/card/mm3/53/tandem-lookout?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "1576f031-57ca-4894-b461-8ea57b6cefdc",
+   "name": "Tandem Lookout",
+   "face": 0,
+   "face_name": "Tandem Lookout",
+   "card_hash": "c91c79b245e4ebfd3b70893afde8fc44",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "keyword-soulbond",
+       "text": "Soulbond"
+      }
+     ],
+     "text": "Soulbond",
+     "keyword": "Soulbond"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "in_pair_with_source": true
+       },
+       "duration": 0,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 2,
+         "effects": [
+          {
+           "$": "Effect",
+           "kind": 20,
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "amount": {
+            "$": "Value",
+            "constant": 1
+           },
+           "text": "draw"
+          }
+         ],
+         "text": "Whenever this creature deals damage to an opponent , draw a card .",
+         "trigger": {
+          "$": "TriggerCondition",
+          "event_kinds": {
+           "$set": [
+            60,
+            61
+           ]
+          },
+          "source": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 1
+          },
+          "to_player": true,
+          "text": "when this deals damage"
+         }
+        }
+       ],
+       "text": "gains Whenever this creature deals damage to an opponent , draw a card ."
+      }
+     ],
+     "text": "As long as this is paired with another creature, each of those creatures has \"Whenever this creature deals damage to an opponent, draw a card.\"",
+     "static_condition": {
+      "$": "Condition",
+      "kind": 87,
+      "text": "it is paired"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

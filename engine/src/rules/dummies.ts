@@ -7,6 +7,7 @@
  * Not a Python port: Python had no such abilities.
  */
 
+import { isStillPaired, pair } from "./cr700_additional_rules/soulbond";
 import type { Ability, Cost, Effect, ObjectFilter } from "../ir";
 import { CardType, Color, Duration, Step, Zone } from "../kernel/enums";
 import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, turnHistoryCountKey, type Game, type SpellRider } from "../kernel/game";
@@ -42,7 +43,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -454,6 +455,7 @@ export function resolveDummy(
   if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able"].includes(String(effect.rule))) return true;
   if (effect.rule === "keyword-hideaway") return hideaway(game, source, controller, effect);
   if (effect.rule === "keyword-evolve") return evolve(game, source, effect);
+  if (effect.rule === "keyword-soulbond") return soulbond(game, source, controller, effect);
   if (effect.rule === "keyword-living-weapon") return livingWeapon(game, source, controller);
   if (effect.rule === "keyword-for-mirrodin") return forMirrodin(game, source, controller);
   if (effect.rule === "keyword-partner-with") return partnerWith(game, controller, effect);
@@ -955,6 +957,63 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
       game.pendingTriggers.push(pendingTrigger(other.id, entersTrigger(aimed, "Evolve"), enters, other.controller));
     }
   }
+  soulbondEnters(game, obj, enters);
+}
+
+// -- keyword-soulbond ---------------------------------------------------------------------
+
+const SOULBOND: ReadonlySet<string> = new Set(["keyword-soulbond"]);
+
+const unpairedCreatures = (game: Game, controller: PlayerId): GameObject[] =>
+  permanents(game, controller).filter((o) => hasType(characteristicsOf(game, o), CardType.CREATURE) && !isStillPaired(game, o));
+
+/**
+ * CR 702.95a, the two triggered abilities soulbond represents: "When this
+ * creature enters, if you control both this creature and another creature
+ * and both are unpaired, you may pair this creature with another unpaired
+ * creature you control ..." and "Whenever another creature you control
+ * enters, if you control both that creature and this one and both are
+ * unpaired, you may pair that creature with this creature ...". The "if" is
+ * checked here and again on resolution (CR 603.4, by `pair`).
+ */
+function soulbondEnters(game: Game, obj: GameObject, enters: ReturnType<typeof event>): void {
+  const soulbonded = permanents(game, obj.controller).filter((o) => dummiesOf(game, o, SOULBOND).length > 0);
+  if (soulbonded.length === 0 || isStillPaired(game, obj)) return;
+  const unpaired = unpairedCreatures(game, obj.controller);
+  if (!unpaired.some((o) => o.id === obj.id)) return;
+  if (dummiesOf(game, obj, new Set(["keyword-soulbond"])).length > 0 && unpaired.some((o) => o.id !== obj.id)) {
+    for (const effect of dummiesOf(game, obj, new Set(["keyword-soulbond"]))) {
+      game.pendingTriggers.push(pendingTrigger(obj.id, entersTrigger(effect, "Soulbond"), enters, obj.controller));
+    }
+  }
+  for (const other of unpaired) {
+    if (other.id === obj.id) continue;
+    for (const effect of dummiesOf(game, other, new Set(["keyword-soulbond"]))) {
+      const aimed = { ...effect, targets: { $: "ObjectFilter", specific: [obj.id] } } as Effect;
+      game.pendingTriggers.push(pendingTrigger(other.id, entersTrigger(aimed, "Soulbond"), enters, other.controller));
+    }
+  }
+}
+
+/**
+ * Soulbond resolving: pair the source with the creature that entered, or
+ * (its own enters trigger) with another unpaired creature its controller
+ * controls. The "you may" is always taken and the engine picks the partner
+ * (the greatest power, then the oldest): pairing is the card's bonus.
+ */
+function soulbond(game: Game, source: ObjectId, controller: PlayerId, effect: Effect): boolean {
+  const self = game.objects.get(source);
+  if (self === undefined) return true;
+  const named = list(effect.targets?.specific)[0];
+  let partner: GameObject | undefined;
+  if (named !== undefined) partner = game.objects.get(named);
+  else {
+    partner = unpairedCreatures(game, controller)
+      .filter((o) => o.id !== self.id)
+      .sort((a, b) => pt(game, b)[0] - pt(game, a)[0] || a.id - b.id)[0];
+  }
+  if (partner !== undefined) pair(game, self, partner, controller); // CR 702.95c: checks both still qualify
+  return true;
 }
 
 /** CR 702.100a-b: still bigger (the newcomer as it is now, or as it last existed): a +1/+1 counter on this. */
