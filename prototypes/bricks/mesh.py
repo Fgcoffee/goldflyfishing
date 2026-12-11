@@ -210,6 +210,14 @@ _REPHRASE = (
     ),
     # "creatures you control named this": the card's name, as the old parser has it
     (re.compile(r"\bnamed this\b"), "named CARDNAME", None),
+    # "You control enchanted creature" (Control Magic): the Aura's static control
+    # change (CR 613.1b), which is the old parser's static "gain control of
+    # enchanted creature" - the engine applies it while the Aura is on the battlefield
+    (
+        re.compile(r"^[Yy]ou control enchanted (creature|permanent|artifact|land|planeswalker)\b"),
+        r"Gain control of enchanted \1",
+        None,
+    ),
     # "amass Zombies 2" is the Oracle wording of the older "amass 2" (CR 701.47d);
     # the token is a black [subtype] Army (CR 701.47a)
     *(
