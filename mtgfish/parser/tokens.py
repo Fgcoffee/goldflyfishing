@@ -166,6 +166,9 @@ class Stream:
     #: another creature, ..." (soulbond, CR 702.95b): there "both creatures"
     #: and "each of those creatures" are the pair (``nouns``).
     pair_context: bool = False
+    #: Set while reading the body of "if this creature was kicked, it enters
+    #: with ..." (``clauses._if_condition``): there "it" is the source.
+    it_is_source: bool = False
 
     @classmethod
     def of(cls, text: str) -> Stream:
