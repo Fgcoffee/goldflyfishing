@@ -1,29 +1,29 @@
 top 100000 cards:
   cards with text: 32,220 (100.0%)
   old parser: fully read: 18,763 (58.2%)
-  mesh: fully read, no placeholders: 19,132 (59.4%)
-  mesh: working: 19,016 (59.0%)
-  mesh: read with named placeholders, whole-body placeholders counted: 31,765 (98.6%)
-  mesh: read with named placeholders: 25,733 (79.9%)
+  mesh: fully read, no placeholders: 19,280 (59.8%)
+  mesh: working: 19,240 (59.7%)
+  mesh: read with named placeholders, whole-body placeholders counted: 31,769 (98.6%)
+  mesh: read with named placeholders: 26,311 (81.7%)
 
 named placeholders, by part:
-   14,448  phrase-effect
-    1,705  phrase-condition
+   13,519  phrase-effect
+    2,236  phrase-condition
       370  phrase-amount
-      241  phrase-glue-for_each
+      239  phrase-glue-for_each
       199  phrase-glue-until_eot
-      157  phrase-glue-equal_to
+      155  phrase-glue-equal_to
        87  phrase-glue-while
-       41  phrase-glue-control
+       35  phrase-glue-control
        25  phrase-glue-except
        11  phrase-glue-until_leaves
         9  phrase-unless
         4  phrase-glue-unless_pay
 
-wrote 6,464 whole-body patterns to reports/whole_body.tsv
+wrote 5,902 whole-body patterns to /tmp/claude-0/-home-user-goldflyfishing/47acfcfa-993c-53d0-bd6f-a49534fa80b4/scratchpad/whole_body10.tsv
 
 cards not read even with named placeholders, by blocker (a card can have several):
-    6,080  every instruction a placeholder
+    5,503  every instruction a placeholder
              e.g. Esper Sentinel: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player p
              e.g. Everflowing Chalice: This artifact enters with a charge counter on it for each time it was kicked.
              e.g. Academy Manufactor: If you would create a Clue, Food, or Treasure token, instead create one of each.
@@ -35,11 +35,11 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Pact of Negation: At the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game.
              e.g. Decree of Pain: When you cycle this card, all creatures get -2/-2 until end of turn.
              e.g. Fractured Sanity: Each opponent mills fourteen cards.
-       52  refused whole: plain: 'that player' with no single antecedent
+       50  refused whole: plain: 'that player' with no single antecedent
              e.g. Chain of Vapor: Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice 
              e.g. Praetor's Grasp: Search target opponent's library for a card and exile it face down. Then that player shuffles. You m
              e.g. Bribery: Search target opponent's library for a creature card and put that card onto the battlefield under yo
-       34  refused whole: plain: 'its controller' with no single antecedent
+       31  refused whole: plain: 'its controller' with no single antecedent
              e.g. Curse of the Swine: Exile X target creatures. For each creature exiled this way, its controller creates a 2/2 green Boar
              e.g. Deflecting Palm: The next time a source of your choice would deal damage to you this turn, prevent that damage. If da
              e.g. Killing Wave: For each creature, its controller sacrifices it unless they pay X life.
@@ -51,7 +51,7 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Skyclave Apparition: When this creature enters, exile up to one target nonland, nontoken permanent you don't control with
              e.g. Sunbird's Invocation: Whenever you cast a spell from your hand, reveal the top X cards of your library, where X is that sp
              e.g. Halana and Alena, Partners: At the beginning of combat on your turn, put X +1/+1 counters on another target creature you control
-       24  refused whole: plain: characteristic of an object it cannot name
+       21  refused whole: plain: characteristic of an object it cannot name
              e.g. Mana Drain: Counter target spell. At the beginning of your next main phase, add an amount of {C} equal to that s
              e.g. Mana Sculpt: Counter target spell. If you control a Wizard, add an amount of {C} equal to the amount of mana spen
              e.g. Titan's Presence: Exile target creature if its power is less than or equal to the revealed card's power.
@@ -99,17 +99,17 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Volatile Stormdrake: hexproof from activated and triggered abilities
              e.g. Emrakul, the World Anew: protection from spells and from permanents that were cast this turn
              e.g. Geyadrone Dihada: Protection from permanents with corruption counters on them
+        7  refused whole: plain: a standing prohibition on whatever was just referr
+             e.g. Varchild, Betrayer of Kjeldor: Survivors your opponents control can't block, and they can't attack you or planeswalkers you control
+             e.g. Security Bypass: As long as enchanted creature is attacking alone, it can't be blocked.
+             e.g. Psychic Paper: As this Equipment becomes attached to a creature, choose a creature card name and a creature type.
         6  refused whole: keyword: an unreadable solve condition
              e.g. Case of the Ransacked Lab: To solve - You've cast four or more instant and sorcery spells this turn.
              e.g. Case of the Stashed Skeleton: To solve - You control no suspected Skeletons.
              e.g. Case of the Shattered Pact: To solve - There are five colors among permanents you control.
-        4  refused whole: plain: a standing prohibition on whatever was just referr
-             e.g. Varchild, Betrayer of Kjeldor: Survivors your opponents control can't block, and they can't attack you or planeswalkers you control
-             e.g. Psychic Paper: As this Equipment becomes attached to a creature, choose a creature card name and a creature type.
-             e.g. Retro-Mutation: Enchanted creature is a Turtle with base power and toughness 0/1. It can't attack and loses all abil
         4  refused whole: triggered: player reference on PLAYER_LOSES
+             e.g. Etrata, the Silencer: Whenever this deals combat damage to a player, exile target creature that player controls and put a 
              e.g. Phage the Untouchable: When this enters, if you didn't cast it from your hand, you lose the game.
-             e.g. Ezio Auditore da Firenze: Whenever this deals combat damage to a player, you may pay {W}{U}{B}{R}{G} if that player has 10 or 
              e.g. Atemsis, All-Seeing: Whenever this deals damage to an opponent, you may reveal your hand. If cards with at least six diff
         4  refused whole: plain: player reference on REVEAL
              e.g. Stinging Vitriol: this deals 2 damage to target opponent. That player reveals their hand. You choose a nonland card fr
@@ -157,6 +157,8 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Echo Mage: LEVEL 2-3
         1  refused whole: triggered: player reference on BECOME_MONARCH
              e.g. Starscream, Power Hungry // Starscream, Seeker Leader: Whenever this deals combat damage to a player, if there is no monarch, that player becomes the monar
+        1  refused whole: activated: 'other target' after another target
+             e.g. Wayta, Trainer Prodigy: {2}{G}, {T}: Target creature you control fights another target creature. This ability costs {2} less
         1  line made no ability: modal: unreadable mode
              e.g. Megaton's Fate: Choose one -
         1  refused whole: plain: a combat cost scaled by something the engine canno
@@ -169,4 +171,3 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Markov Retribution: Choose one or both -
         1  refused whole: triggered: 'other target' after another target
              e.g. Rhino, Terrible Trampler: When this enters, destroy target artifact or land. Distribute three +1/+1 counters among up to three
-
