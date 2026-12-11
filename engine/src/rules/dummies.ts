@@ -42,7 +42,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -1666,11 +1666,12 @@ export function hasPlaceholder(game: Game, obj: GameObject, rule: string): boole
 
 /**
  * CR 508.1c: "This creature can't attack unless defending player controls
- * an Island" (Dandân): may it attack at all? Only if some opponent controls
- * a permanent of the kind named (a subtype, or a card type). Which opponent
- * it then attacks isn't checked (multiplayer).
+ * an Island" (Dandân). With `defending`, whether it may attack that player
+ * (or a permanent that player controls or protects): that player controls a
+ * permanent of the kind named (a subtype, or a card type). Without, whether
+ * it may attack at all: some opponent does.
  */
-export function attackConditionHolds(game: Game, obj: GameObject): boolean {
+export function attackConditionHolds(game: Game, obj: GameObject, defending?: PlayerId): boolean {
   const effect = dummiesOf(game, obj, new Set(["attack-only-if-defender-controls"]))[0];
   if (effect === undefined) return true;
   const kind = /controls an? ([A-Za-z]+)/.exec(String(effect.text ?? ""))?.[1];
@@ -1678,6 +1679,7 @@ export function attackConditionHolds(game: Game, obj: GameObject): boolean {
   const types: Record<string, number> = { artifact: CardType.ARTIFACT, creature: CardType.CREATURE, enchantment: CardType.ENCHANTMENT, land: CardType.LAND, planeswalker: CardType.PLANESWALKER };
   return permanents(game).some((p) => {
     if (p.controller === obj.controller) return false;
+    if (defending !== undefined && p.controller !== defending) return false;
     const c = characteristicsOf(game, p);
     const t = types[kind.toLowerCase()];
     return t !== undefined ? hasType(c, t) : hasSubtype(c, kind);

@@ -138,6 +138,37 @@ def _loses_the_game(e):
     return e
 
 
+def _amassed(subtype: str):
+    """The Army token as CR 701.47a has it: a 0/0 black [subtype] Army (the old
+    builder's is a colourless Army of no other type)."""
+    from mtgfish.rules.kernel.enums import Color
+
+    def fix(e):
+        if e.kind is EffectKind.CREATE_TOKEN and e.token is not None and e.token.name == "Army":
+            token = dataclasses.replace(
+                e.token,
+                name=f"{subtype} Army",
+                subtypes=(subtype, "Army"),
+                colors=Color.BLACK,
+            )
+            return dataclasses.replace(e, token=token)
+        return e
+
+    return fix
+
+
+def _amass(m: re.Match) -> str:
+    return f"amass {m.group(2)}"
+
+
+def _while_exiled(e):
+    if e.kind in (EffectKind.PLAY_FROM_ZONE, EffectKind.CAST_WITHOUT_PAYING):
+        return dataclasses.replace(
+            e, duration=int(Duration.PERMANENT), text=e.text + " for as long as it remains exiled"
+        )
+    return e
+
+
 #: Wordings the old parser doesn't know that say exactly what one it knows says,
 #: and how to turn the reading of the one into the reading of the other.
 _REPHRASE = (
@@ -154,10 +185,13 @@ _REPHRASE = (
     (re.compile(r"\b(?:he|she|him)\b", re.IGNORECASE), "this", None),
     # "equipped creature gets +1/+0, has "...": a list, as "gets ... and has ..." - not
     # when an item has its own condition ("gets +2/+0, gains trample if it's red"),
-    # which the "and" would stretch over the whole list
+    # which the "and" would stretch over the whole list; a condition opening the
+    # sentence ("As long as ..., this gets +2/+2, has flying") covers the list whole
     (
-        re.compile(r"^(?!.*\b(?:if|unless|as long as)\b)(.*?)\b(gets? [+-]\S+), (has|gains?) "),
-        r"\1\2 and \3 ",
+        re.compile(
+            r"^((?:[Aa]s long as [^,]+, )?)(?!.*\b(?:if|unless|as long as)\b)(.*?)\b(gets? [+-]\S+), (has|gains?) "
+        ),
+        r"\1\2\3 and \4 ",
         None,
     ),
     # "you lose the game": the old parser reads only the winning; the engine has both
@@ -173,6 +207,38 @@ _REPHRASE = (
         ),
         r"its owner shuffles \1 into their library",
         None,
+    ),
+    # "creatures you control named this": the card's name, as the old parser has it
+    (re.compile(r"\bnamed this\b"), "named CARDNAME", None),
+    # "You control enchanted creature" (Control Magic): the Aura's static control
+    # change (CR 613.1b), which is the old parser's static "gain control of
+    # enchanted creature" - the engine applies it while the Aura is on the battlefield
+    (
+        re.compile(r"^[Yy]ou control enchanted (creature|permanent|artifact|land|planeswalker)\b"),
+        r"Gain control of enchanted \1",
+        None,
+    ),
+    # "amass Zombies 2" is the Oracle wording of the older "amass 2" (CR 701.47d);
+    # the token is a black [subtype] Army (CR 701.47a)
+    *(
+        (re.compile(rf"\b([Aa]mass) {plural} (\d+)\b"), _amass, _amassed(single))
+        for plural, single in (
+            ("Zombies", "Zombie"),
+            ("Orcs", "Orc"),
+            ("Goblins", "Goblin"),
+            ("Slivers", "Sliver"),
+        )
+    ),
+    # "you may cast that card for as long as it remains exiled": the old parser
+    # keeps no duration on a permission to play (the engine plays the card as the
+    # instruction resolves), and none is the exact reading here - once the card
+    # leaves exile it is a new object the permission doesn't name (CR 400.7)
+    (
+        re.compile(
+            r"\b((?:play|cast)\b.*?) for as long as (?:it|they|that card|those cards) remains? exiled\b"
+        ),
+        r"\1 this turn",
+        _while_exiled,
     ),
     # "create a tapped 2/2 black Zombie creature token" is "... token that's tapped"
     (re.compile(r"\bcreate (a|an) tapped (.+? token)\b"), r"create \1 \2 that's tapped", None),
@@ -192,6 +258,28 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
     effects = old_read(words)
     if effects is not None:
         return effects
+    if words[:1].islower():
+        # the brick text is lower case, so a sentence's first word comes back so
+        # ("vehicles you control have ..."): the old parser knows subtypes by case
+        effects = old_read(words[:1].upper() + words[1:])
+        if effects is not None:
+            return effects
+    m = re.fullmatch(r"[Cc]hoose (?P<what>target .+?)\.?", words.strip())
+    if m and _CHOOSING:
+        # "Choose target creature you control.": the old parser's DESIGNATE, the
+        # one target chosen for what the next instructions do to "that creature"
+        # (it makes the same of "Target creature you control deals damage ...")
+        from mtgfish.parser import clauses
+
+        stream = Stream.of(normalize(m.group("what")))
+        spec, targeted = clauses.parse_target(stream)
+        stream.skip_punct(".")
+        if spec is None or not targeted or not stream.done:
+            return None
+        designated = clauses._designate(spec)
+        if designated is None:
+            return None
+        return [dataclasses.replace(designated, text=_CHOSEN)]
     m = re.fullmatch(r"(?P<act>.+?),? twice\.?", words.strip())
     if m:
         # "investigate twice", "proliferate twice": the instruction, done two times
@@ -435,8 +523,85 @@ class Reading:
         return self.absorb and self.holed and bool(_REFERS_BACK.search(f" {words} "))
 
 
+#: a condition the old parser reads, put in place of one it can't to find the
+#: structure it gives the rest of the sentence
+_PROBE_CONDITION = "you control a creature"
+#: "as long as <condition>, <instructions>"
+_COND_HEAD = re.compile(r"^as long as (?P<cond>[^,]+), (?P<eff>.+)$")
+#: "<instructions> if <condition>", "<instructions> as long as <condition>" (not
+#: "for as long as", a duration, nor "only if", a restriction on casting)
+_COND_TAIL = re.compile(
+    r"^(?P<eff>.+?) (?<!\bfor )(?<!\bonly )(?P<conj>if|as long as|unless) (?P<cond>.+)$"
+)
+#: "unless they sacrifice a creature", "unless you tap an untapped permanent":
+#: a player's choice to do something (CR 118.12), not a condition
+_UNLESS_ACTION = re.compile(
+    r"\b(?:sacrifices?|discards?|pays?|taps?|exiles?|returns?|reveals?|puts?|removes?|mills?)\b"
+    r"|\bha(?:s|ve) \S+ deal\b"
+)
+
+
+def condition_glue(words: str, reading: Reading) -> list[Effect] | None:
+    """A sentence whose condition the old parser can't read but whose
+    instructions it can: its reading of the sentence with a condition it knows,
+    that condition swapped for the unread one. Only a condition that ends the
+    sentence after a single "if", or opens it ("As long as ..., "), with nothing
+    after it the condition could swallow (a comma, another "if", "able")."""
+    m = _COND_HEAD.match(words)
+    if m:
+        cond, probe = m["cond"], f"as long as {_PROBE_CONDITION}, {m['eff']}"
+        text = "as long as " + cond
+    else:
+        m = _COND_TAIL.match(words)
+        if not m:
+            return None
+        cond, eff = m["cond"], m["eff"]
+        if re.search(r"\binstead$", eff) or re.search(r"\b(?:if|as long as|unless)\b|,", cond):
+            return None
+        if m["conj"] == "unless" and _UNLESS_ACTION.search(cond):
+            return None
+        if re.match(r"(?:they're|they are)\b", cond) or (
+            re.match(r"(?:it|it's|its|it is)\b", cond) and re.search(r"\b(?:each|all)\b", eff)
+        ):
+            # "exile each permanent unless it's colorless": a test of each object
+            # (a filter), not one condition for the whole instruction
+            return None
+        probe = f"{eff} {m['conj']} {_PROBE_CONDITION}"
+        text = f"{m['conj']} {cond}"
+    if cond.strip() in ("able", "possible") or cond.startswith(("able ", "possible ")):
+        return None
+    from mtgfish.rules.kernel.query import ConditionKind
+
+    effects = old_read_rephrased(probe)
+    if (
+        effects is None
+        or len(effects) != 1
+        or effects[0].kind is not EffectKind.CONDITIONAL
+        or effects[0].otherwise
+        or effects[0].condition is None
+    ):
+        return None
+    probed = effects[0].condition
+    if text.startswith("unless "):
+        # the old parser's "unless": the condition it reads, negated
+        if probed.kind is not ConditionKind.NOT or [o.kind for o in probed.operands] != [
+            ConditionKind.CONTROLS_MATCHING
+        ]:
+            return None
+    elif probed.kind is not ConditionKind.CONTROLS_MATCHING:
+        return None
+    reading.glued["condition"] += 1
+    return [dataclasses.replace(effects[0], condition=unread_condition(text, reading))]
+
+
 def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> list[Effect]:
     """The old parser takes the longest run of units it can read; the glue handles the rest."""
+    if reading.partial and units:
+        words = unfuzz(" ".join(u[3] for u in units), quotes)
+        if not reading.refers_back(words) and old_read_rephrased(words) is None:
+            glued = condition_glue(words, reading)
+            if glued is not None:
+                return glued
     out: list[Effect] = []
     may = None
     i = 0
@@ -590,7 +755,21 @@ def mesh_text(text: str, mode: str, reading: Reading) -> list[Effect]:
     sentences = [units_of_sentence(x.strip(" ,.")) for x in s.split(" . ") if x.strip(" .,")]
     if not sentences:
         raise Gap("no instructions")
-    return finish(read_sentences(sentences, quotes, mode, reading), unfuzz(s, quotes), reading)
+    global _CHOOSING
+    glued, unread = Counter(reading.glued), list(reading.unread)
+    try:
+        return finish(read_sentences(sentences, quotes, mode, reading), unfuzz(s, quotes), reading)
+    except Gap as gap:
+        if not str(gap).startswith(_CHOSEN_GAP) or not reading.partial:
+            raise
+    # "that creature" can't name the chosen target: once more, with "Choose
+    # target ..." a placeholder as before
+    reading.glued, reading.unread = glued, unread
+    _CHOOSING = False
+    try:
+        return finish(read_sentences(sentences, quotes, mode, reading), unfuzz(s, quotes), reading)
+    finally:
+        _CHOOSING = True
 
 
 #: "Otherwise, ..." opening a sentence
@@ -641,6 +820,16 @@ def read_sentences(
             # old parser these cover the rest of the ability ("... return it to the
             # battlefield. It's an enchantment.")
             slots = first[0][2]
+            if (
+                opener == "IF"
+                and slots["cond"].startswith("@self ")
+                and len(first) > 1
+                and first[1][3].startswith("it enters with ")
+            ):
+                # "If this creature was kicked, it enters with two +1/+1 counters on
+                # it": after a condition about this card, "it" is this card
+                role1, name1, slots1, text1 = first[1]
+                first = [first[0], (role1, name1, slots1, "@self" + text1[2:]), *first[2:]]
             split = _otherwise_split(sentences, k) if opener in ("IF", "DID") else None
             if split is not None:
                 # "If it's a land card, put it onto the battlefield. Otherwise, put it
@@ -738,9 +927,75 @@ def read_sentences(
             # so part of it (as "if you do" above, and as the old parser has it)
             out[-1] = dataclasses.replace(out[-1], children=out[-1].children + (got[0],))
             got = got[1:]
+        if (
+            reading.partial
+            and len(got) == 1
+            and got[0].kind is EffectKind.CONDITIONAL
+            and not got[0].otherwise
+            and got[0].condition is not None
+            and got[0].condition.text.startswith("if ")
+            and got[0].condition.text in reading.unread
+            and k + 1 < len(sentences)
+            and _OTHERWISE.match(" ".join(u[3] for u in sentences[k + 1]))
+        ):
+            # "Draw a card if <condition>. Otherwise, you gain 2 life.": the
+            # "Otherwise" sentence is the other branch of the condition the glue read
+            text = " ".join(u[3] for u in sentences[k + 1])
+            rest = _OTHERWISE.sub("", text, count=1).strip(" ,")
+            otherwise = read_sentences([units_of_sentence(rest)], quotes, mode, reading)
+            got = [dataclasses.replace(got[0], otherwise=tuple(otherwise))]
+            reading.glued["otherwise"] += 1
+            k += 1
         out.extend(got)
         k += 1
     return out
+
+
+#: the text of the mesh's "Choose target ..." (the old parser's DESIGNATE)
+_CHOSEN = "choose target"
+_CHOSEN_GAP = "glue: 'that creature' after something else was remembered"
+#: whether "Choose target ..." is read (off for a second reading, see ``mesh_text``)
+_CHOOSING = True
+#: kinds that, acting on objects other than the remembered ones, make those
+#: objects what a later "it" / "that creature" names in the engine (its
+#: REMEMBERING kinds, and the executors that set what they found or made)
+_REMEMBERS = frozenset(
+    (
+        *("DESTROY", "EXILE", "SACRIFICE", "TAP", "UNTAP", "BLOCKS_SOURCE_IF_ABLE"),
+        *("RETURN_TO_HAND", "PUT_ONTO_BATTLEFIELD", "CREATE_TOKEN", "ADD_COUNTERS"),
+        *("GAIN_CONTROL", "COPY_PERMANENT", "SEARCH_LIBRARY", "DAMAGE", "MOVE_ZONE"),
+        *("PUT_ON_LIBRARY", "COUNTER_SPELL", "REGENERATE", "DOUBLE_COUNTERS", "CHANGE_TARGETS"),
+        *("MODIFY_PT", "GRANT_ABILITY", "DESIGNATE", "RESTRICTION", "GOAD", "DISCARD"),
+        *("LOOK_AT_TOP", "SEEK", "CONJURE", "REVEAL"),
+    )
+)
+
+
+def _chosen_kept(effects) -> None:
+    """After "Choose target creature.", "that creature" names it only while no
+    instruction in between has made something else the remembered object (in the
+    engine, one slot): "Choose target creature. Reveal the top card of your
+    library. This deals damage equal to that card's mana value to that creature"
+    would deal it to the revealed card. Refused rather than read so."""
+
+    def nodes(es):
+        for e in es:
+            yield e
+            yield from nodes(e.children)
+            yield from nodes(e.otherwise)
+
+    chosen = moved = False
+    for n in nodes(effects):
+        if n.kind is EffectKind.DESIGNATE and n.text == _CHOSEN:
+            chosen, moved = True, False
+            continue
+        if not chosen:
+            continue
+        names_it = n.targets is not None and n.targets.remembered
+        if names_it and moved:
+            raise Gap(_CHOSEN_GAP)
+        if not names_it and n.kind.name in _REMEMBERS:
+            moved = True
 
 
 def finish(effects: list[Effect], words: str, reading: Reading | None = None) -> list[Effect]:
@@ -763,6 +1018,7 @@ def finish(effects: list[Effect], words: str, reading: Reading | None = None) ->
             effects = list(effects) + [placeholder("amount", "where X is " + m.group(1))]
         else:
             effects = clauses._bind_x(list(effects) + [definition])
+    _chosen_kept(effects)
     return clauses._attach_mana_restriction(list(effects))
 
 

@@ -702,6 +702,7 @@ Rules fixes in the TypeScript engine (Python frozen). One line each: finding, co
 - **Emblems' triggered abilities never triggered** (rules; found building create-emblem): `createEmblem` put `functions_in: command` on the ability, but triggers read it from the trigger condition (default: battlefield). Now on the trigger too. Test: `emblem_real.test.ts` (Chandra, Torch of Defiance's emblem triggers on a cast).
 - **F78, "<player> exiles the top N cards of their library" exiled the source** (rules): EXILE with `players`, `amount`, `from_zone: LIBRARY` and no `targets` fell back to the resolving source, so Ulamog, the Ceaseless Hunger exiled itself as it attacked (also Oona, Thought Harvester, Fathom Feeder, Knacksaw Clique, Ornate Kanzashi, Malboro, Dimensional Infiltrator). Fix (TS): that shape exiles each such player's top N, remembered for "the exiled cards" (CR 406.3). Test: `exile_top_of_library_real.test.ts` (fails before: Ulamog exiled; passes: 20 of the defender's cards exiled, Ulamog stays). **Python has the same fault, confirmed by reading: `_objects` returns the source when `targets is None` (resolve.py), so Ulamog exiles itself there too. Not changed: Python is frozen by the user's standing rule; the user decides whether to lift it.**
 - **Auditor check (15 Nov, on 0f7f7a9):** engine 875 tests and typecheck green; audit_findings and audit_triage_real 46/46. I read the F28 tests (Cyclonic Rift overloaded: the opponent's nonland permanents to hand; mine and their lands stay; cast normally, only its target) and the karoo tests (Coral Atoll stays by returning an untapped Island; with none, it's sacrificed). Both assert the rule. Accepted.
+- F81 (Dandân's "can't attack unless defending player controls an Island" was checked against any opponent, CR 508.1c): this commit, `engine/test/rules/static_rules_real.test.ts` "per defending player". Unlock review: 208 user and 200 bench games, 0 digests differ.
 
 ## Browser engine behind a flag (2026-11-15): PR #40, shared branch @ 33c224f, merged as 75d856b
 
@@ -878,3 +879,20 @@ Checked and right:
 Then 4c85045, gravestorm (CR 702.69a): copies for each DIES event this turn across all players. In this engine that is every move from the battlefield to a graveyard, tokens included, as the rule counts them. It shares the copy-trigger code with storm.
 
 Both sessions stopped on time: the rules session at 22:25 and the parser session at 22:32. Evening totals: all seven of the parser's afternoon named kinds are now built, plus gravestorm; engine suite 1,086 passed.
+
+## Auditor's review of the 11 Dec batches (window 18:22–21:22)
+
+**Rules, a2b56b1: doesnt-untap-next-untap-step (Frost Breath), CR 502.3.** The resolving DUMMY marks each object it names that is on the battlefield. In the untap step, the active player's permanents with the mark lose it, and a tapped one stays tapped. The agent quoted CR 502.3: "Normally, all of a player's permanents untap, but effects can keep one or more of a player's permanents from untapping."
+
+Checked against the CR and right:
+- **The mark is used up by the controller's next untap step whether or not the permanent is tapped then.** The effect lasts only for that step, so it can't carry over to a later one.
+- **A permanent that leaves the battlefield loses the mark.** `moveObject` makes a new object (CR 400.7), and new objects start unmarked.
+- **Only the active player's permanents are read.** So the step used is the controller's.
+- **The departure is stated.** "Your next untap step" is read as the controller's; the two differ only after a change of control.
+- **Unlock review:** 208 user games and 200 bench games, no digest changed.
+
+| # | Severity | Area | Finding |
+|---|---|---|---|
+| F82 | NOTE | rules | **A frozen permanent that is phased out during its controller's untap step keeps the mark.** CR 502.1 has phasing happen before untapping. The engine's `permanents()` skips phased-out objects, so that untap step passes without using the mark, and the permanent stays tapped one step later than the card says. This needs phasing and a freeze on the same permanent, which is very rare in Commander. |
+
+**Rules, 9cf859b: F81 fixed.** Dandân's "can't attack unless defending player controls an Island" is now checked for each proposed defender in `attackIsPermitted`. That defender comes from `resolveDefender`: the player attacked, a planeswalker's controller, or a battle's protector. CR 508.5 and 508.5a say this is "the defending player", decided per attacking creature. The three-player test attacks the player without an Island (refused) and the player with one (allowed). I checked the code against CR 508.1c, 508.5 and 508.5a and it is right. The kind is still read from the placeholder's text with a regex (F81's second note); that's fine for every card printed with it.

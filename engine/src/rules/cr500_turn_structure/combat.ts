@@ -386,6 +386,8 @@ function attackIsPermitted(game: Game, obj: GameObject, defender: Defender): boo
   if (!canAttack(game, obj)) return false;
   if (!mayBeAttacked(game, obj, defender)) return false;
   const [player, permanent] = resolveDefender(game, defender);
+  // CR 508.1c, per defending player: Dandân attacks only a player who controls an Island.
+  if (!attackConditionHolds(game, obj, player)) return false;
   if (permanent === NO_OBJECT) {
     if (prohibited(game, Act.ATTACK_PLAYER, { obj, player }) !== null) return false;
   } else if (prohibited(game, Act.ATTACK_PLANESWALKER, { obj, counterpart: game.objects.get(permanent) ?? null }) !== null) {

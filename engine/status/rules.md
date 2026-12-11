@@ -666,8 +666,11 @@ things, which I haven't started (for the auditor to decide):
   `can-be-your-commander` (903.3; deck construction only: the engine takes
   the commanders a deck names and checks nothing, so in play it's a no-op).
   Also `attack-only-if-defender-controls` (508.1c; Dandân): it can't attack
-  unless an opponent controls a permanent of the kind its words name; which
-  opponent it then attacks isn't checked (multiplayer). And
+  unless an opponent controls a permanent of the kind its words name, and
+  (F81, fixed 11 Dec) only a defending player who controls one: CR 508.1c
+  "The active player checks each creature they control to see whether it's
+  affected by any restrictions"; the restriction names "defending player",
+  so `attackIsPermitted` (combat.ts) checks it per proposed defender. And
   `must-be-blocked-if-able` (509.1c; The Foretold Soldier): a "be blocked"
   obligation (any blocker) in `blockObligations` (restrictions.ts), so the
   requirement solver makes some creature able to block it do so.
@@ -685,6 +688,18 @@ things, which I haven't started (for the auditor to decide):
   `turnHistory`, every player's). Shares `putCopyTriggers` with storm in
   `dummies.ts`. Test: `gravestorm_real.test.ts`. Unlock review: 208 user
   games, 0 errors, 0 digests differ.
+- **Built: `doesnt-untap-next-untap-step`** (11 Dec; Frost Breath). CR 502.3:
+  "the active player determines which permanents they control will untap ...
+  Normally, all of a player's permanents untap, but effects can keep one or
+  more of a player's permanents from untapping." At resolution the effect's
+  objects get `skipsNextUntap`; their controller's next untap step
+  (`turn.ts` untapStep) leaves them tapped and clears the mark, tapped or not
+  (the effect covers that one step only). A permanent that changes zones is a
+  new object (CR 400.7) and loses the mark. Departure: the parser maps "your
+  next untap step" to the same kind, so it is read as the permanent's
+  controller's untap step, not the effect controller's; they differ only if
+  control changed. Test: `frozen_untap_real.test.ts`. Unlock review: 208
+  user and 200 bench games, 0 errors, 0 digests differ.
 - **Stopped 4 Dec at the auditor's usage cap** (4 batches: encore + myriad,
   plot, impending, champion + compleated). Next: miracle (casts from inside a
   trigger's resolution), then soulbond, devour, backup, sunburst, graft,
