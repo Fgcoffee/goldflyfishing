@@ -443,8 +443,63 @@ class Reading:
         return self.absorb and self.holed and bool(_REFERS_BACK.search(f" {words} "))
 
 
+#: a condition the old parser reads, put in place of one it can't to find the
+#: structure it gives the rest of the sentence
+_PROBE_CONDITION = "you control a creature"
+#: "as long as <condition>, <instructions>"
+_COND_HEAD = re.compile(r"^as long as (?P<cond>[^,]+), (?P<eff>.+)$")
+#: "<instructions> if <condition>", "<instructions> as long as <condition>" (not
+#: "for as long as", a duration, nor "only if", a restriction on casting)
+_COND_TAIL = re.compile(
+    r"^(?P<eff>.+?) (?<!\bfor )(?<!\bonly )(?P<conj>if|as long as) (?P<cond>.+)$"
+)
+
+
+def condition_glue(words: str, reading: Reading) -> list[Effect] | None:
+    """A sentence whose condition the old parser can't read but whose
+    instructions it can: its reading of the sentence with a condition it knows,
+    that condition swapped for the unread one. Only a condition that ends the
+    sentence after a single "if", or opens it ("As long as ..., "), with nothing
+    after it the condition could swallow (a comma, another "if", "able")."""
+    m = _COND_HEAD.match(words)
+    if m:
+        cond, probe = m["cond"], f"as long as {_PROBE_CONDITION}, {m['eff']}"
+        text = "as long as " + cond
+    else:
+        m = _COND_TAIL.match(words)
+        if not m:
+            return None
+        cond, eff = m["cond"], m["eff"]
+        if re.search(r"\binstead$", eff) or re.search(r"\b(?:if|as long as|unless)\b|,", cond):
+            return None
+        probe = f"{eff} {m['conj']} {_PROBE_CONDITION}"
+        text = f"{m['conj']} {cond}"
+    if cond.strip() in ("able", "possible") or cond.startswith(("able ", "possible ")):
+        return None
+    from mtgfish.rules.kernel.query import ConditionKind
+
+    effects = old_read_rephrased(probe)
+    if (
+        effects is None
+        or len(effects) != 1
+        or effects[0].kind is not EffectKind.CONDITIONAL
+        or effects[0].otherwise
+        or effects[0].condition is None
+        or effects[0].condition.kind is not ConditionKind.CONTROLS_MATCHING
+    ):
+        return None
+    reading.glued["condition"] += 1
+    return [dataclasses.replace(effects[0], condition=unread_condition(text, reading))]
+
+
 def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> list[Effect]:
     """The old parser takes the longest run of units it can read; the glue handles the rest."""
+    if reading.partial and units:
+        words = unfuzz(" ".join(u[3] for u in units), quotes)
+        if not reading.refers_back(words) and old_read_rephrased(words) is None:
+            glued = condition_glue(words, reading)
+            if glued is not None:
+                return glued
     out: list[Effect] = []
     may = None
     i = 0
@@ -746,6 +801,25 @@ def read_sentences(
             # so part of it (as "if you do" above, and as the old parser has it)
             out[-1] = dataclasses.replace(out[-1], children=out[-1].children + (got[0],))
             got = got[1:]
+        if (
+            reading.partial
+            and len(got) == 1
+            and got[0].kind is EffectKind.CONDITIONAL
+            and not got[0].otherwise
+            and got[0].condition is not None
+            and got[0].condition.text.startswith("if ")
+            and got[0].condition.text in reading.unread
+            and k + 1 < len(sentences)
+            and _OTHERWISE.match(" ".join(u[3] for u in sentences[k + 1]))
+        ):
+            # "Draw a card if <condition>. Otherwise, you gain 2 life.": the
+            # "Otherwise" sentence is the other branch of the condition the glue read
+            text = " ".join(u[3] for u in sentences[k + 1])
+            rest = _OTHERWISE.sub("", text, count=1).strip(" ,")
+            otherwise = read_sentences([units_of_sentence(rest)], quotes, mode, reading)
+            got = [dataclasses.replace(got[0], otherwise=tuple(otherwise))]
+            reading.glued["otherwise"] += 1
+            k += 1
         out.extend(got)
         k += 1
     return out
