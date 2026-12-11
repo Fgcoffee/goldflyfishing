@@ -50,7 +50,7 @@ from mtgfish.parser.normalize import normalize
 from mtgfish.parser.nouns import parse_player_filter
 from mtgfish.parser.tokens import Stream, TokenKind
 from mtgfish.rules.cr600_spells_and_abilities.effects import Effect, EffectKind
-from mtgfish.rules.kernel.enums import Duration
+from mtgfish.rules.kernel.enums import Duration, Zone
 from mtgfish.rules.kernel.query import PlayerFilter
 
 _PLURAL_OF = {v: k for k, v in PLURALS.items()}
@@ -132,6 +132,15 @@ def _end_of_next_turn(e):
     return e
 
 
+def _or_ability(e):
+    # "target spell or ability": the old parser's "target spell" (an object on the
+    # stack that is not an ability) with the "not an ability" dropped
+    t = e.targets
+    if t is not None and t.is_ability is False and Zone.STACK in t.zones:
+        return dataclasses.replace(e, targets=dataclasses.replace(t, is_ability=None))
+    return e
+
+
 def _loses_the_game(e):
     if e.kind is EffectKind.PLAYER_WINS:
         return dataclasses.replace(e, kind=EffectKind.PLAYER_LOSES, text="loses the game")
@@ -192,6 +201,34 @@ def _while_exiled(e):
 #: Wordings the old parser doesn't know that say exactly what one it knows says,
 #: and how to turn the reading of the one into the reading of the other.
 _REPHRASE = (
+    # "counter target activated or triggered ability": every ability on the stack
+    # is one or the other (mana abilities never use it, CR 605.3a), so the old
+    # parser's "target ability"
+    # (countering only: the copy that may choose new targets is one the old
+    # parser refuses, CR 707.10c)
+    (
+        re.compile(r"\b([Cc]ounter (?:up to one )?)target activated or triggered (abilit(?:y|ies))\b"),
+        r"\1target \2",
+        None,
+    ),
+    # "counter target spell, activated ability, or triggered ability", "target
+    # spell or ability": any object on the stack
+    (
+        re.compile(
+            r"\btarget spell(?:, activated ability, or triggered ability| or ability"
+            r"| or activated or triggered ability)\b"
+        ),
+        "target spell",
+        _or_ability,
+    ),
+    # "exile target card from an opponent's graveyard": the old parser's "in an
+    # opponent's graveyard", a card there whose controller is its owner (the
+    # engine sets a card's controller to its owner off the battlefield)
+    (
+        re.compile(r"\b(target (?:[\w-]+ ){0,3}cards? )from an opponent's graveyard\b"),
+        r"\1in an opponent's graveyard",
+        None,
+    ),
     # "up to two target creatures each get +2/+2": "each" adds nothing (CR 608.2c)
     (re.compile(r"\b(\w+s) each (get|gain|have)\b"), r"\1 \2", None),
     # "draw two additional cards": drawing is drawing, however many before
@@ -341,6 +378,27 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
                 text=f"blocks this creature this {m.group('when')} if able",
             )
         ]
+    m = re.fullmatch(
+        r"(?P<subj>.+?) can't block (?P<what>(?!(?:this|alone|unless|each|that|any|target|it|or|and|if|as|for|with|more)\b)[^,.]+?)\.?",
+        words.strip(),
+    )
+    if m and not re.search(r"\b(?:unless|if|as long as|for as long as)\b", m.group("what")):
+        # "This creature can't block creatures with power 2 or greater", "Cowards
+        # can't block Warriors": the old parser's block prohibition with the
+        # blocked creature as its counterpart (CR 509.1b), which it makes of
+        # "can't block or be blocked by <creatures>" (Sneaky Homunculus); the
+        # half kept is the block
+        effects = old_read(f"{m.group('subj')} can't block or be blocked by {m.group('what')}.")
+        if effects is None or len(effects) != 1 or effects[0].kind is not EffectKind.RESTRICTION:
+            return None
+        acts = [r.act.name for r in effects[0].restrictions]
+        if acts != ["BLOCK", "BE_BLOCKED"] or effects[0].restrictions[0].counterpart is None:
+            return None
+        return [
+            dataclasses.replace(
+                effects[0], restrictions=effects[0].restrictions[:1], text=f"can't block {m.group('what')}"
+            )
+        ]
     m = re.search(r"\b[Cc]hoose an? (?P<non>(?:non\w+,? )*)card name\b", words)
     if m:
         # "As this enters, choose a card name" (Pithing Needle): the old parser's
@@ -418,6 +476,16 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
     for fix in fixes:
         effects = _remap(effects, fix)
     return effects
+
+
+def _taxes_some_blocks(effect: Effect) -> bool:
+    """A cost to block only certain attackers ("can't block creatures with power
+    3 or greater unless you pay {1}", Hipparion): the engine's block tax is
+    asked without the attacker (combat_costs ``blockCost``), so it would never
+    be charged and the block would be free. Left a hole instead."""
+    return effect.kind is EffectKind.RESTRICTION and any(
+        r.act.name == "BLOCK" and r.counterpart is not None for r in effect.restrictions
+    )
 
 
 def scope_of(who: str | None, quotes) -> PlayerFilter:
@@ -774,7 +842,7 @@ def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> li
             may = slots.get("who") or "you"
         elif role == "unless" and out:
             cost, rest = parse_cost(unfuzz(slots["cost"], quotes))
-            if cost is None or rest.strip():
+            if cost is None or rest.strip() or _taxes_some_blocks(out[-1]):
                 if not reading.partial:
                     raise Gap("unless cost")
                 # the whole "unless ..." is the hole: the instruction it guards stays read
