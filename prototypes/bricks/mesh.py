@@ -170,6 +170,17 @@ def _blockable_only(m: re.Match) -> str:
     return f"can't be blocked by {who}" + (" this turn" if m.group("when") else "")
 
 
+def _other_than_this(m: re.Match) -> str:
+    lead = {
+        "target": "another target",
+        "a": "another",
+        "an": "another",
+        "all": "all other",
+        "each": "each other",
+    }[m.group("det").lower()]
+    return f"{lead} {m.group('what')}"
+
+
 def _while_exiled(e):
     if e.kind in (EffectKind.PLAY_FROM_ZONE, EffectKind.CAST_WITHOUT_PAYING):
         return dataclasses.replace(
@@ -219,6 +230,18 @@ _REPHRASE = (
     ),
     # "creatures you control named this": the card's name, as the old parser has it
     (re.compile(r"\bnamed this\b"), "named CARDNAME", None),
+    # "target creature you control other than this", "a blue permanent other than
+    # this", "all creatures other than this": "another target creature you
+    # control", "another blue permanent", "all other creatures"
+    (
+        re.compile(
+            r"\b(?P<det>[Tt]arget|[Aa]n?|[Aa]ll|[Ee]ach) (?P<what>(?:[\w/+-]+ ){0,4}?[\w/+-]+)"
+            r" other than (?:this|CARDNAME)"
+            r"(?: (?:creature|permanent|equipment|vehicle|artifact|enchantment|land|aura))?\b"
+        ),
+        _other_than_this,
+        None,
+    ),
     # "can't be blocked except by creatures with flying" / "... except by black
     # creatures": the same as "can't be blocked by creatures without flying" /
     # "... by nonblack creatures" (CR 509.1b), which the old parser reads
