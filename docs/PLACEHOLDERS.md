@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 856/1000 fully read
 Top  5000 by play rate: 3056/5000 fully read
 Parsed:     cards 32537 of 33032 (98.50%); abilities 63090 of 63625 (99.16%)
-Working:    cards 18827 of 33032 (57.00%); abilities 46650 of 63625 (73.32%)
+Working:    cards 18903 of 33032 (57.23%); abilities 46733 of 63625 (73.45%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 856
-Top  5000: parsed 4918, working 3051
+Top  5000: parsed 4918, working 3054
 ```
 
 ## How placeholders work
@@ -50,7 +50,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
-| [`doesnt-untap-next-untap-step`](#doesnt-untap-next-untap-step) | not built | - | 0 / 3 / 76 | 0 / 4 / 91 | 502.3 |
 | [`keyword-soulbond`](#keyword-soulbond) | not built | - | 0 / 2 / 23 | 0 / 2 / 25 | 702.95a |
 | [`keyword-specialize`](#keyword-specialize) | not built | - | 0 / 0 / 12 | 0 / 0 / 15 |  |
 | [`keyword-double-team`](#keyword-double-team) | not built | - | 0 / 0 / 10 | 0 / 0 / 19 |  |
@@ -92,6 +91,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-myriad`](#keyword-myriad) | built | - | 0 / 0 / 0 | 0 / 9 / 23 | 702.116a |
 | [`keyword-miracle`](#keyword-miracle) | built | - | 0 / 0 / 0 | 0 / 5 / 17 | 702.94a |
 | [`keyword-impending`](#keyword-impending) | built | - | 0 / 0 / 0 | 0 / 5 / 6 | 702.176a |
+| [`doesnt-untap-next-untap-step`](#doesnt-untap-next-untap-step) | built | - | 0 / 0 / 0 | 0 / 4 / 91 | 502.3 |
 | [`prepared`](#prepared) | built | - | 0 / 0 / 0 | 0 / 4 / 41 |  |
 | [`keyword-encore`](#keyword-encore) | built | - | 0 / 0 / 0 | 0 / 4 / 26 | 702.141a |
 | [`keyword-plot`](#keyword-plot) | built | - | 0 / 0 / 0 | 0 / 3 / 33 | 702.170a |
@@ -116,27 +116,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`cast-only-during-declare-attackers`](#cast-only-during-declare-attackers) | built | - | 0 / 0 / 0 | 0 / 0 / 2 | 307.5 |
 
 ## Each kind
-
-### doesnt-untap-next-untap-step
-
-- **Status:** not built. **Flags:** -. **CR:** 502.3
-- **What the engine needs:** the targets (targets) don't untap during their controller's next untap step only: a one-turn freeze ending after that player's next untap step
-- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 91 in all.
-- **Unlock:** building it makes 76 cards fully working (0 in the top 1,000, 3 in the top 5,000).
-- **Cards it would switch on:** Vorinclex, Voice of Hunger, Junk Winder, Kiora Bests the Sea God, Kefnet's Monument, Tamiyo, the Moon Sage, Tangle, Sleep, Icebreaker Kraken
-
-Examples (most played first):
-
-- **Junk Winder** (#1893): Whenever a token you control enters, tap target nonland permanent an opponent controls. It doesn't untap during its controller's next untap step.
-  - parser's reading: Whenever 1 object you control token enters battlefield, tap target nonland an opponent controls, then (recognised, not implemented yet: doesnt-untap-next-untap-step).
-- **Kiora Bests the Sea God** (#4718): Tap all nonland permanents target opponent controls. They don't untap during their controller's next untap step.
-  - parser's reading: Chapter 2: when lore counters put on this Saga bring it from fewer than 2 to 2 or more, tap all nonland that player controls, then (recognised, not implemented yet: doesnt-untap-next-untap-step).
-- **Kefnet's Monument** (#5072): Whenever you cast a creature spell, target creature an opponent controls doesn't untap during its controller's next untap step.
-  - parser's reading: Whenever 1 creature that is a spell in stack cast spell (player: you), (recognised, not implemented yet: doesnt-untap-next-untap-step).
-- **Icebreaker Kraken** (#7752): When this creature enters, artifacts and creatures target opponent controls don't untap during that player's next untap step.
-  - parser's reading: Whenever this permanent enters battlefield, (recognised, not implemented yet: doesnt-untap-next-untap-step).
-- **Frost Titan** (#10092): Whenever this creature enters or attacks, tap target permanent. It doesn't untap during its controller's next untap step.
-  - parser's reading: Whenever this permanent attacks/enters battlefield, tap target object, then (recognised, not implemented yet: doesnt-untap-next-untap-step).
 
 ### keyword-soulbond
 
@@ -165,7 +144,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Skanos, Dragon Vassal, Viconia, Nightsinger's Disciple, Lae'zel, Githyanki Warrior, Klement, Novice Acolyte, Ambergris, Citadel Agent, Gale, Conduit of the Arcane, Sarevok the Usurper, Alora, Rogue Companion
+- **Cards it would switch on:** Jaheira, Harper Emissary, Vhal, Eager Scholar, Viconia, Nightsinger's Disciple, Skanos, Dragon Vassal, Wilson, Bear Comrade, Klement, Novice Acolyte, Gale, Conduit of the Arcane, Alora, Rogue Companion
 
 Examples (most played first):
 
@@ -186,7 +165,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Dragonblood Twins, Ranger Squadron, Moradin's Disciples, Soldiers of the Watch, Amber-Plate Ainok, Giant Fire Beetles, Warriors of Tiamat, Terrors of the Track
+- **Cards it would switch on:** Warriors of Tiamat, Terrors of the Track, Amber-Plate Ainok, Dragonblood Twins, Soldiers of the Watch, Giant Fire Beetles, Tiefling Outcasts, Moradin's Disciples
 
 Examples (most played first):
 
@@ -858,6 +837,26 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-impending).
 - **Overlord of the Boilerbilges** (#4690): Impending 4 - {2}{R}{R}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-impending).
+
+### doesnt-untap-next-untap-step
+
+- **Status:** built. **Flags:** -. **CR:** 502.3
+- **What the engine needs:** the targets (targets) don't untap during their controller's next untap step only: a one-turn freeze ending after that player's next untap step
+- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 91 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Junk Winder** (#1893): Whenever a token you control enters, tap target nonland permanent an opponent controls. It doesn't untap during its controller's next untap step.
+  - parser's reading: Whenever 1 object you control token enters battlefield, tap target nonland an opponent controls, then (recognised, done by the engine: doesnt-untap-next-untap-step).
+- **Kiora Bests the Sea God** (#4718): Tap all nonland permanents target opponent controls. They don't untap during their controller's next untap step.
+  - parser's reading: Chapter 2: when lore counters put on this Saga bring it from fewer than 2 to 2 or more, tap all nonland that player controls, then (recognised, done by the engine: doesnt-untap-next-untap-step).
+- **Kefnet's Monument** (#5072): Whenever you cast a creature spell, target creature an opponent controls doesn't untap during its controller's next untap step.
+  - parser's reading: Whenever 1 creature that is a spell in stack cast spell (player: you), (recognised, done by the engine: doesnt-untap-next-untap-step).
+- **Icebreaker Kraken** (#7752): When this creature enters, artifacts and creatures target opponent controls don't untap during that player's next untap step.
+  - parser's reading: Whenever this permanent enters battlefield, (recognised, done by the engine: doesnt-untap-next-untap-step).
+- **Frost Titan** (#10092): Whenever this creature enters or attacks, tap target permanent. It doesn't untap during its controller's next untap step.
+  - parser's reading: Whenever this permanent attacks/enters battlefield, tap target object, then (recognised, done by the engine: doesnt-untap-next-untap-step).
 
 ### prepared
 

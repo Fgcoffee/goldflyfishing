@@ -301,6 +301,15 @@ function untapStep(game: Game): void {
   }
   invalidateAllCharacteristics(game);
   for (const obj of permanents(game, active)) {
+    // CR 502.3: "effects can keep one or more of a player's permanents from
+    // untapping"; a one-turn freeze is used up by this untap step, tapped or not.
+    if (obj.skipsNextUntap) {
+      obj.skipsNextUntap = false;
+      if (obj.tapped) {
+        logRecord(game, `${characteristicsOf(game, obj).name} does not untap (its controller's next untap step)`, { kind: "restriction" });
+        continue;
+      }
+    }
     if (!obj.tapped) continue;
     const blocked = prohibited(game, Act.UNTAP_DURING_UNTAP_STEP, { obj }) ?? prohibited(game, Act.UNTAP, { obj });
     if (blocked !== null) {

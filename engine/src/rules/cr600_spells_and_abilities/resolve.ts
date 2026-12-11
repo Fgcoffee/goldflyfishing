@@ -1621,6 +1621,11 @@ registerExecutor(ir("EffectKind.DUMMY"), (resolution, effect) => {
     registerContinuous(resolution, protectionGrant(effect, protectionColour(resolution.game, resolution.controller)));
     return;
   }
+  if (effect.rule === "doesnt-untap-next-untap-step") {
+    // CR 502.3: they don't untap during their controller's next untap step (turn.ts untapStep).
+    for (const obj of objectsOf(resolution, effect)) if (obj.zone === Zone.BATTLEFIELD) obj.skipsNextUntap = true;
+    return;
+  }
   if (resolveDummy(resolution.game, resolution.controller, effect, resolution.manaAdded, resolution.source, resolution.remembered)) return;
   logRecord(resolution.game, `Effect not executed (${num(effect.kind)}): ${str(effect.text) || "effect"}`, {
     kind: "unimplemented",

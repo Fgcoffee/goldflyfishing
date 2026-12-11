@@ -10,10 +10,10 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32537 of 33032 (98.50%); abilities 63090 of 63625 (99.16%)
-Working:    cards 18827 of 33032 (57.00%); abilities 46650 of 63625 (73.32%)
+Working:    cards 18903 of 33032 (57.23%); abilities 46733 of 63625 (73.45%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 856
-Top  5000: parsed 4918, working 3051
+Top  5000: parsed 4918, working 3054
 ```
 
 ## Named kinds
@@ -21,7 +21,6 @@ Top  5000: parsed 4918, working 3051
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
 | `approximate-trigger` | recognised | - | 2 / 64 / 677 | 2 | 85 | 798 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
-| `doesnt-untap-next-untap-step` | recognised | - | 0 / 3 / 76 | 0 | 4 | 91 | Vorinclex, Voice of Hunger, Junk Winder, Tamiyo, Field Researcher | the targets (targets) don't untap during their controller's next untap step only: a one-turn freeze ending after that player's next untap step (CR 502.3) |
 | `keyword-soulbond` | recognised | - | 0 / 2 / 23 | 0 | 2 | 25 | Deadeye Navigator, Tandem Lookout, Mirage Phalanx | keyword: pair this with another unpaired creature you control when either enters; the card's 'as long as paired' text applies to both (CR 702.95a) |
 | `keyword-specialize` | recognised | - | 0 / 0 / 12 | 0 | 0 | 15 | Alora, Rogue Companion, Ambergris, Citadel Agent, Gale, Conduit of the Arcane | keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed) |
 | `keyword-double-team` | recognised | - | 0 / 0 / 10 | 0 | 0 | 19 | Amber-Plate Ainok, Champions of Tyr, Dragonblood Twins | keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team |
@@ -51,6 +50,7 @@ Top  5000: parsed 4918, working 3051
 | `keyword-myriad` | implemented | - | 0 / 0 / 0 | 0 | 9 | 23 | Battle Angels of Tyr, Goldlust Triad, Scion of Calamity | keyword: whenever this attacks, for each other opponent, create a token copy tapped and attacking that player (or their planeswalker); exile the tokens at end of combat (CR 702.116a) |
 | `keyword-miracle` | implemented | - | 0 / 0 / 0 | 0 | 5 | 17 | Reforge the Soul, Temporal Mastery, Metamorphosis Fanatic | keyword: when you draw this card, if it's the first card you drew this turn, you may reveal it and cast it for `pay_cost` (CR 702.94a) |
 | `keyword-impending` | implemented | - | 0 / 0 / 0 | 0 | 5 | 6 | Overlord of the Hauntwoods, Overlord of the Balemurk, Overlord of the Floodpits | keyword: an alternative cost `pay_cost`: enters with `amount` time counters, isn't a creature while it has one, and removes one at the beginning of your end step (CR 702.176a) |
+| `doesnt-untap-next-untap-step` | implemented | - | 0 / 0 / 0 | 0 | 4 | 91 | Vorinclex, Voice of Hunger, Junk Winder, Tamiyo, Field Researcher | the targets (targets) don't untap during their controller's next untap step only: a one-turn freeze ending after that player's next untap step (CR 502.3) |
 | `prepared` | implemented | - | 0 / 0 / 0 | 0 | 4 | 41 | Studious First-Year // Rampant Growth, Emeritus of Woe // Demonic Tutor, Blazing Firesinger // Seething Song | the prepared designation: "this enters prepared" / "this becomes prepared" marks the permanent so its prepared ability (the card's other face) can be used |
 | `keyword-encore` | implemented | - | 0 / 0 / 0 | 0 | 4 | 26 | Impulsive Pilferer, Angel of Indemnity, Phyrexian Triniform | keyword: exile this card from your graveyard and pay `pay_cost`: for each opponent, create a token copy that attacks that opponent this turn if able, gains haste, and is sacrificed at the next end step (sorcery speed) (CR 702.141a) |
 | `keyword-plot` | implemented | - | 0 / 0 / 0 | 0 | 3 | 33 | Railway Brawler, Outcaster Trailblazer, Highway Robbery | keyword: during your main phase with the stack empty, exile this card from your hand and pay `pay_cost`; on a later turn you may cast it as a sorcery without paying its mana cost (CR 702.170a) |
@@ -114,7 +114,7 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-plain-if-one-or` | 1 / 5 / 10 | 1 | 5 | 12 | Peregrin Took, Chatterfang, Squirrel General, Stridehangar Automaton |
 | `unread-triggered-roll-a-d` | 1 / 5 / 5 | 1 | 6 | 18 | Ancient Copper Dragon, Ancient Silver Dragon, Ancient Brass Dragon |
 | `unread-plain-search-your-library` | 1 / 4 / 22 | 1 | 7 | 27 | Finale of Devastation, Insatiable Avarice, Scapeshift |
-| `unread-plain-if-an-opponent` | 1 / 4 / 19 | 2 | 5 | 25 | Veil of Summer, Trouble in Pairs, Aven Mindcensor |
+| `unread-plain-if-an-opponent` | 1 / 4 / 20 | 2 | 5 | 25 | Veil of Summer, Trouble in Pairs, Aven Mindcensor |
 | `unread-plain-enchanted-creature-is` | 1 / 4 / 9 | 1 | 4 | 11 | Darksteel Mutation, Lignify, Eye of Nidhogg |
 | `unread-trigger-an-opponent-attacks` | 1 / 4 / 7 | 2 | 6 | 10 | Mangara, the Diplomat, Trouble in Pairs, Cunning Rhetoric |
 | `unread-activated-except-it-has` | 1 / 4 / 6 | 1 | 4 | 7 | Thespian's Stage, Kiki-Jiki, Mirror Breaker, Fable of the Mirror-Breaker // Reflection of Kiki-Jiki |
