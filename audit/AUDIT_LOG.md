@@ -902,3 +902,15 @@ Checked against the CR and right:
 Checked against CR 702.95a–e: right. There are two stated departures, both harmless when goldfishing: the "you may" is always taken, and the engine picks the partner for the creature's own trigger (greatest power).
 
 **Evolve (keyword-evolve), CR 702.100, reviewed while waiting.** The intervening "if" is checked when the trigger fires and again when it resolves. Each instance triggers separately (702.100d), and only creatures are compared (702.100c). The code is right. One approximation: on resolution, a newcomer that has since left the battlefield is compared with its present characteristics, not its last-known ones. That matters only when the newcomer was pumped and then died in response.
+
+**Parser, dfa5777: ten family kinds, and "if this creature was kicked, it enters with N counters" read for real.** The kinds are becomes-creature-until-end-of-turn (613.1d), cast-only-restriction (601.3), deck-construction-only (100.2a), as-enters-choose (614.12), control-enchanted (613.1b), exchange-control (701.12), next-time-this-turn (615.7), lure (509.1c), vote (701.38) and empower (Alchemy). 261 cards newly read. Census: fully read 18,964 → 19,225, working 18,736 → 18,846. The readings lock shows no read card changed.
+
+Checked and right:
+- **Every pattern is anchored and whole.** Each has a needs line, and each CR section is the right one.
+- **Lure takes only the creature itself, "it", or the enchanted or equipped creature.**
+- **cast-only-restriction leaves out the declare-attackers kind built on 9 Dec.**
+
+| # | Severity | Area | Finding |
+|---|---|---|---|
+| F83 | MINOR | parser | **becomes-creature-until-end-of-turn makes "until end of turn" optional in both places, so permanent animations fall under it.** Ride the Shoopuf ("This enchantment becomes a 7/7 Beast creature in addition to its other types"), Soulstone Sanctuary and Lurking Evil would be built as until-end-of-turn animations. Fix: require the duration, either leading or trailing. |
+| F84 | NOTE | parser | **Two kinds name what is already readable, and engine-working.** "You control enchanted creature" is the old parser's static "gain control of enchanted creature", which the engine applies in layer 2 (`applyControl`, CR 613.1b). "As this enters, choose a card name / a basic land type" is CHOOSE_QUALITY, and the engine records the name (`chosenName`). The mesh reads all of these since this evening (5cf954b, 8f82ef9). As kinds they are read but not working until a rules build. As readings they work now. |
