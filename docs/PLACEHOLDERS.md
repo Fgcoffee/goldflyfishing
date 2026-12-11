@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 856/1000 fully read
 Top  5000 by play rate: 3056/5000 fully read
 Parsed:     cards 32537 of 33032 (98.50%); abilities 63090 of 63625 (99.16%)
-Working:    cards 18903 of 33032 (57.23%); abilities 46733 of 63625 (73.45%)
+Working:    cards 18926 of 33032 (57.30%); abilities 46758 of 63625 (73.49%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 856
-Top  5000: parsed 4918, working 3054
+Top  5000: parsed 4918, working 3056
 ```
 
 ## How placeholders work
@@ -50,7 +50,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
-| [`keyword-soulbond`](#keyword-soulbond) | not built | - | 0 / 2 / 23 | 0 / 2 / 25 | 702.95a |
 | [`keyword-specialize`](#keyword-specialize) | not built | - | 0 / 0 / 12 | 0 / 0 / 15 |  |
 | [`keyword-double-team`](#keyword-double-team) | not built | - | 0 / 0 / 10 | 0 / 0 / 19 |  |
 | [`keyword-beam-me-up`](#keyword-beam-me-up) | not built | - | 0 / 0 / 9 | 0 / 0 / 10 |  |
@@ -101,6 +100,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-dethrone`](#keyword-dethrone) | built | - | 0 / 0 / 0 | 0 / 3 / 9 | 702.105a |
 | [`keyword-backup`](#keyword-backup) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.165a |
 | [`keyword-partner-with`](#keyword-partner-with) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.124 |
+| [`keyword-soulbond`](#keyword-soulbond) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.95a |
 | [`keyword-compleated`](#keyword-compleated) | built | drawback | 0 / 0 / 0 | 0 / 2 / 7 | 702.150a |
 | [`max-one-blocker`](#max-one-blocker) | built | - | 0 / 0 / 0 | 0 / 1 / 19 | 509.1b |
 | [`keyword-embalm`](#keyword-embalm) | built | - | 0 / 0 / 0 | 0 / 1 / 15 | 702.128a |
@@ -117,34 +117,13 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 
 ## Each kind
 
-### keyword-soulbond
-
-- **Status:** not built. **Flags:** -. **CR:** 702.95a
-- **What the engine needs:** keyword: pair this with another unpaired creature you control when either enters; the card's 'as long as paired' text applies to both
-- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 25 in all.
-- **Unlock:** building it makes 23 cards fully working (0 in the top 1,000, 2 in the top 5,000).
-- **Cards it would switch on:** Deadeye Navigator, Tandem Lookout, Wingcrafter, Breathkeeper Seraph, Doom Weaver, Silverblade Paladin, Thundering Mightmare, Druid's Familiar
-
-Examples (most played first):
-
-- **Deadeye Navigator** (#1480): Soulbond
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-soulbond).
-- **Tandem Lookout** (#2223): Soulbond
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-soulbond).
-- **Mirage Phalanx** (#7019): Soulbond
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-soulbond).
-- **Wingcrafter** (#7839): Soulbond
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-soulbond).
-- **Breathkeeper Seraph** (#8533): soulbond
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-soulbond).
-
 ### keyword-specialize
 
 - **Status:** not built. **Flags:** -. **CR:** -
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Jaheira, Harper Emissary, Vhal, Eager Scholar, Viconia, Nightsinger's Disciple, Skanos, Dragon Vassal, Wilson, Bear Comrade, Klement, Novice Acolyte, Gale, Conduit of the Arcane, Alora, Rogue Companion
+- **Cards it would switch on:** Ambergris, Citadel Agent, Alora, Rogue Companion, Skanos, Dragon Vassal, Sarevok the Usurper, Viconia, Nightsinger's Disciple, Vhal, Eager Scholar, Rasaad, Monk of Selûne, Wilson, Bear Comrade
 
 Examples (most played first):
 
@@ -165,7 +144,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Warriors of Tiamat, Terrors of the Track, Amber-Plate Ainok, Dragonblood Twins, Soldiers of the Watch, Giant Fire Beetles, Tiefling Outcasts, Moradin's Disciples
+- **Cards it would switch on:** Dragonblood Twins, Giant Fire Beetles, Lizardfolk Librarians, Warriors of Tiamat, Ranger Squadron, Moradin's Disciples, Amber-Plate Ainok, Tiefling Outcasts
 
 Examples (most played first):
 
@@ -1037,6 +1016,26 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-partner-with).
 - **Virtus the Veiled** (#7941): Partner with Gorm the Great
   - parser's reading: Continuously: (recognised, done by the engine: keyword-partner-with).
+
+### keyword-soulbond
+
+- **Status:** built. **Flags:** -. **CR:** 702.95a
+- **What the engine needs:** keyword: pair this with another unpaired creature you control when either enters; the card's 'as long as paired' text applies to both
+- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 25 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Deadeye Navigator** (#1480): Soulbond
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-soulbond).
+- **Tandem Lookout** (#2223): Soulbond
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-soulbond).
+- **Mirage Phalanx** (#7019): Soulbond
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-soulbond).
+- **Wingcrafter** (#7839): Soulbond
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-soulbond).
+- **Breathkeeper Seraph** (#8533): soulbond
+  - parser's reading: Continuously: (recognised, done by the engine: keyword-soulbond).
 
 ### keyword-compleated
 

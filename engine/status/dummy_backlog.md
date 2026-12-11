@@ -10,10 +10,10 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32537 of 33032 (98.50%); abilities 63090 of 63625 (99.16%)
-Working:    cards 18903 of 33032 (57.23%); abilities 46733 of 63625 (73.45%)
+Working:    cards 18926 of 33032 (57.30%); abilities 46758 of 63625 (73.49%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 856
-Top  5000: parsed 4918, working 3054
+Top  5000: parsed 4918, working 3056
 ```
 
 ## Named kinds
@@ -21,7 +21,6 @@ Top  5000: parsed 4918, working 3054
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
 | `approximate-trigger` | recognised | - | 2 / 64 / 677 | 2 | 85 | 798 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
-| `keyword-soulbond` | recognised | - | 0 / 2 / 23 | 0 | 2 | 25 | Deadeye Navigator, Tandem Lookout, Mirage Phalanx | keyword: pair this with another unpaired creature you control when either enters; the card's 'as long as paired' text applies to both (CR 702.95a) |
 | `keyword-specialize` | recognised | - | 0 / 0 / 12 | 0 | 0 | 15 | Alora, Rogue Companion, Ambergris, Citadel Agent, Gale, Conduit of the Arcane | keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed) |
 | `keyword-double-team` | recognised | - | 0 / 0 / 10 | 0 | 0 | 19 | Amber-Plate Ainok, Champions of Tyr, Dragonblood Twins | keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team |
 | `keyword-beam-me-up` | recognised | - | 0 / 0 / 9 | 0 | 0 | 10 | Federation Resupply, Final Frontier, Open Communications | keyword: a Star Trek (Universes Beyond) keyword: `pay_cost`, the printed effect |
@@ -61,6 +60,7 @@ Top  5000: parsed 4918, working 3054
 | `keyword-dethrone` | implemented | - | 0 / 0 / 0 | 0 | 3 | 9 | Scourge of the Throne, Treasonous Ogre, Marchesa, the Black Rose | keyword: whenever this attacks the player with the most life or tied for most life, put a +1/+1 counter on it (CR 702.105a) |
 | `keyword-backup` | implemented | - | 0 / 0 / 0 | 0 | 2 | 25 | Archpriest of Shadows, Guardian Scalelord, Emergent Woodwurm | keyword: when this enters, put `amount` +1/+1 counters on target creature; if it's another creature, it gains this creature's other abilities until end of turn (CR 702.165a) |
 | `keyword-partner-with` | implemented | - | 0 / 0 / 0 | 0 | 2 | 25 | Alisaie Leveilleur, Alphinaud Leveilleur, Chakram Retriever | keyword: when this enters, target player may search their library for the card named `keywords[0]`, reveal it, put it into their hand, then shuffle (and the deck-building pairing) (CR 702.124) |
+| `keyword-soulbond` | implemented | - | 0 / 0 / 0 | 0 | 2 | 25 | Deadeye Navigator, Tandem Lookout, Mirage Phalanx | keyword: pair this with another unpaired creature you control when either enters; the card's 'as long as paired' text applies to both (CR 702.95a) |
 | `keyword-exploit` | recognised | - | 0 / 0 / 0 | 0 | 2 | 23 | Sidisi, Undead Vizier, Overcharged Amalgam, Fell Stinger | keyword: when this enters, you may sacrifice a creature (the card's exploit trigger reads 'when this exploits') (CR 702.110a) |
 | `keyword-compleated` | implemented | drawback | 0 / 0 / 0 | 0 | 2 | 7 | Vraska, Betrayal's Sting, Nissa, Ascended Animist, Jace, the Perfected Mind | keyword: enters with two fewer loyalty counters for each Phyrexian mana symbol paid with life (CR 702.150a) |
 | `max-one-blocker` | implemented | - | 0 / 0 / 0 | 0 | 1 | 19 | Hungering Hydra, The Foretold Soldier, Sunder Shaman | this can't be blocked by more than one creature (a limit on the number of blockers) (CR 509.1b) |
