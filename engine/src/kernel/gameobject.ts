@@ -54,6 +54,8 @@ export interface GameObject {
   protector: PlayerId;
   phasingScheduled: boolean;
   attackedThisTurn: boolean;
+  /** "Doesn't untap during its controller's next untap step" (CR 502.3): skipped once, then cleared. */
+  skipsNextUntap: boolean;
   blockedThisTurn: boolean;
   activationsThisTurn: Map<number, number>;
   activationsEver: Map<number, number>;
@@ -139,6 +141,7 @@ export function newGameObject(id: ObjectId, fields: Partial<GameObject> = {}): G
     protector: NO_PLAYER,
     phasingScheduled: false,
     attackedThisTurn: false,
+    skipsNextUntap: false,
     blockedThisTurn: false,
     activationsThisTurn: new Map(),
     activationsEver: new Map(),
