@@ -264,6 +264,30 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
         effects = old_read(words[:1].upper() + words[1:])
         if effects is not None:
             return effects
+    m = re.fullmatch(
+        r"(?P<who>.+?) blocks? (?:this|this creature|CARDNAME) this (?P<when>turn|combat) if able\.?",
+        words.strip(),
+    )
+    if m:
+        # "Target creature blocks this creature this turn if able": the block
+        # requirement (CR 509.1c) the old parser makes of provoke, for the targets
+        from mtgfish.parser import clauses
+
+        stream = Stream.of(normalize(m.group("who")))
+        spec, targeted = clauses.parse_target(stream)
+        if spec is None or not targeted or not stream.done:
+            return None
+        return [
+            Effect(
+                kind=EffectKind.BLOCKS_SOURCE_IF_ABLE,
+                targets=spec,
+                is_targeted=True,
+                duration=int(
+                    Duration.END_OF_TURN if m.group("when") == "turn" else Duration.END_OF_COMBAT
+                ),
+                text=f"blocks this creature this {m.group('when')} if able",
+            )
+        ]
     m = re.fullmatch(r"[Cc]hoose (?P<what>target .+?)\.?", words.strip())
     if m and _CHOOSING:
         # "Choose target creature you control.": the old parser's DESIGNATE, the
