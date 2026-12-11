@@ -288,6 +288,32 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
                 text=f"blocks this creature this {m.group('when')} if able",
             )
         ]
+    m = re.search(r"\b[Cc]hoose an? (?P<non>(?:non\w+,? )*)card name\b", words)
+    if m:
+        # "As this enters, choose a card name" (Pithing Needle): the old parser's
+        # choice of a quality, of a name - the engine records it (``chosenName``).
+        # "nonland", "nonartifact, nonland" stay on it as a second keyword
+        non = tuple(w.strip(",") for w in m.group("non").split())
+        effects = old_read_rephrased(words[: m.start()] + "choose a card type" + words[m.end() :])
+
+        def named(e):
+            if e.kind is EffectKind.CHOOSE_QUALITY and e.keywords == ("card type",):
+                return dataclasses.replace(e, keywords=("card name", *non), text=m.group(0))
+            return e
+
+        return None if effects is None else _remap(effects, named)
+    m = re.search(r"\b[Cc]hoose a basic land type\b", words)
+    if m:
+        # "choose a basic land type": the old parser's choice of a land type,
+        # narrowed to the basic ones (CR 205.3i) as a second keyword
+        effects = old_read_rephrased(words[: m.start()] + "choose a land type" + words[m.end() :])
+
+        def basic(e):
+            if e.kind is EffectKind.CHOOSE_QUALITY and e.keywords == ("land type",):
+                return dataclasses.replace(e, keywords=("land type", "basic"), text=m.group(0))
+            return e
+
+        return None if effects is None else _remap(effects, basic)
     m = re.fullmatch(r"[Cc]hoose (?P<what>target .+?)\.?", words.strip())
     if m and _CHOOSING:
         # "Choose target creature you control.": the old parser's DESIGNATE, the

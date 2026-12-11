@@ -191,6 +191,38 @@ Later the same evening:
 
 Each of these is a wording the old parser should learn itself; the mesh says it in the form the old parser knows until then.
 
+**Conditions and more wordings (11 Dec, 18:22–21:22).** Each was measured before and after on every card it touches. Nothing was lost except misreadings, and each was spot-checked:
+
+- **Condition glue (+392 cards).**
+  - A sentence whose condition the old parser can't read, but whose instructions it can, takes the old parser's own structure. The mesh reads the sentence with a condition it knows ("you control a creature") and swaps the unread one in, as an unread condition carrying its words. This covers "X if C", "X as long as C", "As long as C, X" and "X unless C".
+  - A following "Otherwise, …" sentence becomes the other branch (Cosmos Elixir).
+  - Not used for:
+    - "for as long as" (a duration);
+    - "only if" (a casting restriction);
+    - "if able";
+    - "X instead if C";
+    - a condition with a comma or another "if" in it (Scion of Draco's list);
+    - "unless" followed by a player's action ("unless they sacrifice a creature", "unless that player has this deal 4 damage to them"), which is a choice (CR 118.12);
+    - a condition that tests each object ("exile each permanent unless it's colorless"), which is a filter.
+  - Examples: Selvala, Wretched Banquet, Red Alert!, Mogg Jailer, the {U}-was-spent cycle, and the "unless your opponents control eight or more lands" lands.
+- **Amass Orcs / Zombies / Goblins N (+46, 45 fully read).** It is read as the old parser's "amass N", the pre-errata wording (CR 701.47d). Its token is made a black [subtype] Army, as CR 701.47a has it; the old builder's token is a colourless Army with no other type.
+- **"You control enchanted creature/permanent" (+31, 27 fully read).** It is the Aura's static "gain control of enchanted creature". The engine applies a static GAIN_CONTROL in layer 2 while the Aura is on the battlefield (CR 613.1b). Covers Control Magic, Mind Control, Treachery and Confiscate.
+- **"Choose target creature." (+43, 15 fully read).** It is the old parser's DESIGNATE, so "that creature" afterwards names the target. When an instruction in between makes something else the remembered object, the sentence stays a placeholder: on Judge Unworthy the revealed card would take the damage, because the engine keeps one remembered slot.
+- **"If this creature was kicked, it enters with N +1/+1 counters on it" (+37, 20 fully read).** After a condition about this card, "it" is this card. The reading is identical to the old parser's for "this enters with".
+- **"You may cast that card for as long as it remains exiled" (+10).** It is read as the old parser's permission to play, which keeps no duration (the engine plays the card as the instruction resolves). Having no duration is exactly right here: once the card leaves exile it is a new object (CR 400.7). Covers Thief of Sanity and Brainstealer Dragon.
+- **"Target creature blocks this creature this turn/combat if able" (+5, all fully read).** It is the block requirement the old parser makes of provoke (CR 509.1c).
+- **"As long as C, this gets +2/+2, has flying".** The list is joined with "and" under a leading condition (+1).
+- **Smaller fixes.** A sentence's first word is capitalised again for the old parser ("vehicles you control have …"), and "named this" is "named CARDNAME" (+7).
+
+Looked at and left to the parser and rules sessions, which own the vocabulary:
+- **Hand attack, 54 cards** (Duress, Thoughtseize, Inquisition of Kozilek). "You choose a … card from it. That player discards that card." The engine's DISCARD ignores the filter and who chooses.
+- **Divided damage, about 40 cards.** The old parser divides only counters.
+- **Dice, 66 cards.** The engine has ROLL_DICE with results tables and "the result"; the parser never makes them.
+- **Level up, about 25 cards.**
+- **"As this enters, choose …", about 35 cards.**
+- **Blocking more than one creature, 18 cards.** The engine has no support.
+- **Lure, strive and "a deck can have any number of cards named this".**
+
 The 98% target is met only in the second sense. It is close to the old parser's "parsed" (98.3% in the census): the trigger, cost and conditions are read, and the instructions are named but unread. The real gap is the 6,080 cards stopped only by an ability whose every instruction is a placeholder. `reports/whole_body.tsv` lists their phrases, by pattern, and `reports/families.txt` groups them. It is a tail of near-singletons, not a few big shapes. That is the vocabulary tail: verbs the old parser doesn't know ("connives"), one-sentence statics ("enters with a charge counter on it for each time it was kicked"), and temporary triggers ("Until end of turn, whenever a player taps an Island …").
 
 Next, by size:
@@ -225,7 +257,7 @@ The old parser also reads some fragments wrongly when they are handed to it alon
 
 - **Some text is lost on the way back.** The brick text is lower case with slots, and the words handed back to the old parser are rebuilt from it ("Wolves" and similar can come back wrong). This only costs readings; the old parser refuses what it can't read.
 - **The "and" cut no longer splits "power and toughness" or a quoted ability ending a list** (fixed 9 Dec, evening, at the cut itself: no slowdown). On the 459 cards with either shape it costs two readings that were wrong: Druid Class read "becomes a creature with haste" without its power/toughness ability (a 0/0), and Honest Work lost its granted mana ability. The queue now shows whole phrases.
-- **"For each", "as this enters" and leading "as long as"** are not glue yet. They are the commonest reasons the glue can't split an ability the old parser reads.
+- **"For each" and "as this enters"** are not glue yet. They are the commonest reasons the glue can't split an ability the old parser reads. A leading "as long as" is glue since 11 Dec, wherever the old parser reads what follows it.
 
 ## The analysis behind it
 
