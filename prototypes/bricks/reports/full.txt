@@ -1,29 +1,29 @@
 top 100000 cards:
   cards with text: 32,220 (100.0%)
-  old parser: fully read: 18,763 (58.2%)
-  mesh: fully read, no placeholders: 19,280 (59.8%)
-  mesh: working: 19,240 (59.7%)
-  mesh: read with named placeholders, whole-body placeholders counted: 31,769 (98.6%)
-  mesh: read with named placeholders: 26,311 (81.7%)
+  old parser: fully read: 19,022 (59.0%)
+  mesh: fully read, no placeholders: 19,610 (60.9%)
+  mesh: working: 19,316 (60.0%)
+  mesh: read with named placeholders, whole-body placeholders counted: 31,781 (98.6%)
+  mesh: read with named placeholders: 26,666 (82.8%)
 
 named placeholders, by part:
-   13,519  phrase-effect
-    2,236  phrase-condition
+   12,891  phrase-effect
+    2,216  phrase-condition
       370  phrase-amount
       239  phrase-glue-for_each
-      199  phrase-glue-until_eot
+      169  phrase-glue-until_eot
       155  phrase-glue-equal_to
        87  phrase-glue-while
-       35  phrase-glue-control
+       34  phrase-glue-control
        25  phrase-glue-except
        11  phrase-glue-until_leaves
-        9  phrase-unless
+       10  phrase-unless
         4  phrase-glue-unless_pay
 
-wrote 5,902 whole-body patterns to /tmp/claude-0/-home-user-goldflyfishing/47acfcfa-993c-53d0-bd6f-a49534fa80b4/scratchpad/whole_body10.tsv
+wrote 5,533 whole-body patterns to /tmp/claude-0/-home-user-goldflyfishing/47acfcfa-993c-53d0-bd6f-a49534fa80b4/scratchpad/whole_body11.tsv
 
 cards not read even with named placeholders, by blocker (a card can have several):
-    5,503  every instruction a placeholder
+    5,158  every instruction a placeholder
              e.g. Esper Sentinel: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player p
              e.g. Everflowing Chalice: This artifact enters with a charge counter on it for each time it was kicked.
              e.g. Academy Manufactor: If you would create a Clue, Food, or Treasure token, instead create one of each.
@@ -35,19 +35,19 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Pact of Negation: At the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game.
              e.g. Decree of Pain: When you cycle this card, all creatures get -2/-2 until end of turn.
              e.g. Fractured Sanity: Each opponent mills fourteen cards.
-       50  refused whole: plain: 'that player' with no single antecedent
+       44  refused whole: plain: 'that player' with no single antecedent
              e.g. Chain of Vapor: Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice 
              e.g. Praetor's Grasp: Search target opponent's library for a card and exile it face down. Then that player shuffles. You m
              e.g. Bribery: Search target opponent's library for a creature card and put that card onto the battlefield under yo
-       31  refused whole: plain: 'its controller' with no single antecedent
-             e.g. Curse of the Swine: Exile X target creatures. For each creature exiled this way, its controller creates a 2/2 green Boar
-             e.g. Deflecting Palm: The next time a source of your choice would deal damage to you this turn, prevent that damage. If da
-             e.g. Killing Wave: For each creature, its controller sacrifices it unless they pay X life.
-       28  refused whole: triggered: 'that player' with no single antecedent
+       27  refused whole: triggered: 'that player' with no single antecedent
              e.g. Bloodchief Ascension: Whenever a card is put into an opponent's graveyard from anywhere, if this enchantment has three or 
              e.g. Court of Ambition: At the beginning of your upkeep, each opponent loses 3 life unless they discard a card. If you're th
              e.g. Thunderbreak Regent: Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, this cr
-       28  refused whole: triggered: characteristic of an object it cannot name
+       27  refused whole: plain: 'its controller' with no single antecedent
+             e.g. Curse of the Swine: Exile X target creatures. For each creature exiled this way, its controller creates a 2/2 green Boar
+             e.g. Killing Wave: For each creature, its controller sacrifices it unless they pay X life.
+             e.g. Rampage of the Clans: Destroy all artifacts and enchantments. For each permanent destroyed this way, its controller create
+       27  refused whole: triggered: characteristic of an object it cannot name
              e.g. Skyclave Apparition: When this creature enters, exile up to one target nonland, nontoken permanent you don't control with
              e.g. Sunbird's Invocation: Whenever you cast a spell from your hand, reveal the top X cards of your library, where X is that sp
              e.g. Halana and Alena, Partners: At the beginning of combat on your turn, put X +1/+1 counters on another target creature you control
@@ -63,14 +63,14 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Professor Onyx: -3: Each opponent sacrifices a creature with the greatest power among creatures that player controls
              e.g. Ob Nixilis, the Adversary: Casualty X. The copy isn't legendary and has starting loyalty X.
              e.g. Geth, Lord of the Vault: {X}{B}: Put target artifact or creature card with mana value X from an opponent's graveyard onto the
-       15  refused whole: activated: 'its controller' with no single antecedent
-             e.g. Xantcha, Sleeper Agent: this enters under the control of an opponent of your choice.
-             e.g. Frontline Medic: Sacrifice this creature: Counter target spell with {X} in its mana cost unless its controller pays {
-             e.g. Pendant of Prosperity: This artifact enters under the control of an opponent of your choice.
        14  refused whole: modal: unreadable modal header
              e.g. Flame of Anor: Choose one. If you control a Wizard as you cast this spell, you may choose two instead.
              e.g. See Double: This spell can't be copied.
              e.g. Let's Play a Game: Choose one. If there are four or more card types among cards in your graveyard, choose one or more i
+       14  refused whole: activated: 'its controller' with no single antecedent
+             e.g. Xantcha, Sleeper Agent: this enters under the control of an opponent of your choice.
+             e.g. Frontline Medic: Sacrifice this creature: Counter target spell with {X} in its mana cost unless its controller pays {
+             e.g. Pendant of Prosperity: This artifact enters under the control of an opponent of your choice.
        12  refused whole: triggered: player reference on EXILE
              e.g. Fallen Shinobi: Whenever this creature deals combat damage to a player, that player exiles the top two cards of thei
              e.g. Mind's Dilation: Whenever an opponent casts their first spell each turn, that player exiles the top card of their lib
@@ -83,6 +83,10 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Return to Dust: Exile target artifact or enchantment. If you cast this spell during your main phase, you may exile u
              e.g. Hidden Strings: You may tap or untap target permanent, then you may tap or untap another target permanent.
              e.g. Contest of Claws: Target creature you control deals damage equal to its power to another target creature. If excess da
+        9  refused whole: triggered: player reference on REVEAL
+             e.g. Biting-Palm Ninja: Whenever this creature deals combat damage to a player, you may remove a menace counter from it. Whe
+             e.g. Walker of Secret Ways: Whenever this creature deals combat damage to a player, look at that player's hand.
+             e.g. Crosis, the Purger: Whenever this deals combat damage to a player, you may pay {2}{B}. If you do, choose a color, then t
         8  refused whole: activated: characteristic of an object it cannot name
              e.g. Shadowheart, Dark Justiciar: {1}{B}, {T}, Sacrifice another creature: Draw X cards, where X is that creature's power.
              e.g. Ayara, Widow of the Realm // Ayara, Furnace Queen: {T}, Sacrifice another creature or artifact: this deals X damage to target opponent or battle and yo
@@ -91,10 +95,6 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Skittering Invasion: Create five 0/1 colorless Eldrazi Spawn creature tokens. They have "Sacrifice this token: Add {C}."
              e.g. Hobbit Hole: Halflingcycling {4}
              e.g. Call the Scions: Create two 1/1 colorless Eldrazi Scion creature tokens. They have "Sacrifice this token: Add {C}."
-        8  refused whole: triggered: player reference on REVEAL
-             e.g. Biting-Palm Ninja: Whenever this creature deals combat damage to a player, you may remove a menace counter from it. Whe
-             e.g. Walker of Secret Ways: Whenever this creature deals combat damage to a player, look at that player's hand.
-             e.g. Crosis, the Purger: Whenever this deals combat damage to a player, you may pay {2}{B}. If you do, choose a color, then t
         7  refused whole: keyword: a protection quality that cannot be read
              e.g. Volatile Stormdrake: hexproof from activated and triggered abilities
              e.g. Emrakul, the World Anew: protection from spells and from permanents that were cast this turn
@@ -140,12 +140,12 @@ cards not read even with named placeholders, by blocker (a card can have several
         2  refused whole: keyword: unknown keyword
              e.g. Reaver Titan: Void Shields - Protection from mana value 3 or less
              e.g. Monk of the Open Hand: Flurry of Blows - Whenever you cast your second spell each turn, put a +1/+1 counter on this creatur
+        2  refused whole: triggered: 'other target' after another target
+             e.g. Ertai Resurrected: When this enters, choose up to one -
+             e.g. Rhino, Terrible Trampler: When this enters, destroy target artifact or land. Distribute three +1/+1 counters among up to three
         2  refused whole: plain: the one who acts was named under a condition
              e.g. Ancient Animus: Put a +1/+1 counter on target creature you control if it's legendary. Then it fights target creature
              e.g. Savage Swipe: Target creature you control gets +2/+2 until end of turn if its power is 2. Then it fights target cr
-        2  refused whole: chapter: 'that player' with no single antecedent
-             e.g. The Rise of Sozin // Fire Lord Sozin: Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with 
-             e.g. The Long Reach of Night // Animus of Night's Reach: Each opponent sacrifices a creature of their choice unless they discard a card.
         2  refused whole: chapter: characteristic of an object it cannot name
              e.g. The Aesir Escape Valhalla: Put a number of +1/+1 counters on target creature you control equal to the mana value of the exiled 
              e.g. The Parting of the Ways: Exile the top five cards of your library. For each nonland card exiled this way, put a number of tim
@@ -163,11 +163,11 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Megaton's Fate: Choose one -
         1  refused whole: plain: a combat cost scaled by something the engine canno
              e.g. Elephant Grass: Nonblack creatures can't attack you unless their controller pays {2} for each creature they control 
+        1  refused whole: chapter: 'that player' with no single antecedent
+             e.g. The Long Reach of Night // Animus of Night's Reach: Each opponent sacrifices a creature of their choice unless they discard a card.
         1  refused whole: plain: a cost lifting a restriction other than attacking 
              e.g. Awesome Presence: Enchanted creature can't be blocked unless defending player pays {3} for each creature they control 
         1  refused whole: modal: 'its controller' with no single antecedent
              e.g. Icy Reception: Choose one -
         1  refused whole: modal: 'other target' after another target
              e.g. Markov Retribution: Choose one or both -
-        1  refused whole: triggered: 'other target' after another target
-             e.g. Rhino, Terrible Trampler: When this enters, destroy target artifact or land. Distribute three +1/+1 counters among up to three
