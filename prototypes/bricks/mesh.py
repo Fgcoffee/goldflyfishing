@@ -174,6 +174,8 @@ _REPHRASE = (
         r"its owner shuffles \1 into their library",
         None,
     ),
+    # "creatures you control named this": the card's name, as the old parser has it
+    (re.compile(r"\bnamed this\b"), "named CARDNAME", None),
     # "create a tapped 2/2 black Zombie creature token" is "... token that's tapped"
     (re.compile(r"\bcreate (a|an) tapped (.+? token)\b"), r"create \1 \2 that's tapped", None),
     (re.compile(r"\bcreate (\S+) tapped (.+? tokens)\b"), r"create \1 \2 that are tapped", None),
@@ -192,6 +194,12 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
     effects = old_read(words)
     if effects is not None:
         return effects
+    if words[:1].islower():
+        # the brick text is lower case, so a sentence's first word comes back so
+        # ("vehicles you control have ..."): the old parser knows subtypes by case
+        effects = old_read(words[:1].upper() + words[1:])
+        if effects is not None:
+            return effects
     m = re.fullmatch(r"(?P<act>.+?),? twice\.?", words.strip())
     if m:
         # "investigate twice", "proliferate twice": the instruction, done two times
