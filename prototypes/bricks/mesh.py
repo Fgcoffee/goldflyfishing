@@ -341,6 +341,27 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
                 text=f"blocks this creature this {m.group('when')} if able",
             )
         ]
+    m = re.fullmatch(
+        r"(?P<subj>.+?) can't block (?P<what>(?!(?:this|alone|unless|each|that|any|target|it|or|and|if|as|for|with|more)\b)[^,.]+?)\.?",
+        words.strip(),
+    )
+    if m and not re.search(r"\b(?:unless|if|as long as|for as long as)\b", m.group("what")):
+        # "This creature can't block creatures with power 2 or greater", "Cowards
+        # can't block Warriors": the old parser's block prohibition with the
+        # blocked creature as its counterpart (CR 509.1b), which it makes of
+        # "can't block or be blocked by <creatures>" (Sneaky Homunculus); the
+        # half kept is the block
+        effects = old_read(f"{m.group('subj')} can't block or be blocked by {m.group('what')}.")
+        if effects is None or len(effects) != 1 or effects[0].kind is not EffectKind.RESTRICTION:
+            return None
+        acts = [r.act.name for r in effects[0].restrictions]
+        if acts != ["BLOCK", "BE_BLOCKED"] or effects[0].restrictions[0].counterpart is None:
+            return None
+        return [
+            dataclasses.replace(
+                effects[0], restrictions=effects[0].restrictions[:1], text=f"can't block {m.group('what')}"
+            )
+        ]
     m = re.search(r"\b[Cc]hoose an? (?P<non>(?:non\w+,? )*)card name\b", words)
     if m:
         # "As this enters, choose a card name" (Pithing Needle): the old parser's
@@ -418,6 +439,16 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
     for fix in fixes:
         effects = _remap(effects, fix)
     return effects
+
+
+def _taxes_some_blocks(effect: Effect) -> bool:
+    """A cost to block only certain attackers ("can't block creatures with power
+    3 or greater unless you pay {1}", Hipparion): the engine's block tax is
+    asked without the attacker (combat_costs ``blockCost``), so it would never
+    be charged and the block would be free. Left a hole instead."""
+    return effect.kind is EffectKind.RESTRICTION and any(
+        r.act.name == "BLOCK" and r.counterpart is not None for r in effect.restrictions
+    )
 
 
 def scope_of(who: str | None, quotes) -> PlayerFilter:
@@ -774,7 +805,7 @@ def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> li
             may = slots.get("who") or "you"
         elif role == "unless" and out:
             cost, rest = parse_cost(unfuzz(slots["cost"], quotes))
-            if cost is None or rest.strip():
+            if cost is None or rest.strip() or _taxes_some_blocks(out[-1]):
                 if not reading.partial:
                     raise Gap("unless cost")
                 # the whole "unless ..." is the hole: the instruction it guards stays read
