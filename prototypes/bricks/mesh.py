@@ -264,6 +264,22 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
         effects = old_read(words[:1].upper() + words[1:])
         if effects is not None:
             return effects
+    m = re.fullmatch(r"[Cc]hoose (?P<what>target .+?)\.?", words.strip())
+    if m and _CHOOSING:
+        # "Choose target creature you control.": the old parser's DESIGNATE, the
+        # one target chosen for what the next instructions do to "that creature"
+        # (it makes the same of "Target creature you control deals damage ...")
+        from mtgfish.parser import clauses
+
+        stream = Stream.of(normalize(m.group("what")))
+        spec, targeted = clauses.parse_target(stream)
+        stream.skip_punct(".")
+        if spec is None or not targeted or not stream.done:
+            return None
+        designated = clauses._designate(spec)
+        if designated is None:
+            return None
+        return [dataclasses.replace(designated, text=_CHOSEN)]
     m = re.fullmatch(r"(?P<act>.+?),? twice\.?", words.strip())
     if m:
         # "investigate twice", "proliferate twice": the instruction, done two times
@@ -717,7 +733,21 @@ def mesh_text(text: str, mode: str, reading: Reading) -> list[Effect]:
     sentences = [units_of_sentence(x.strip(" ,.")) for x in s.split(" . ") if x.strip(" .,")]
     if not sentences:
         raise Gap("no instructions")
-    return finish(read_sentences(sentences, quotes, mode, reading), unfuzz(s, quotes), reading)
+    global _CHOOSING
+    glued, unread = Counter(reading.glued), list(reading.unread)
+    try:
+        return finish(read_sentences(sentences, quotes, mode, reading), unfuzz(s, quotes), reading)
+    except Gap as gap:
+        if not str(gap).startswith(_CHOSEN_GAP) or not reading.partial:
+            raise
+    # "that creature" can't name the chosen target: once more, with "Choose
+    # target ..." a placeholder as before
+    reading.glued, reading.unread = glued, unread
+    _CHOOSING = False
+    try:
+        return finish(read_sentences(sentences, quotes, mode, reading), unfuzz(s, quotes), reading)
+    finally:
+        _CHOOSING = True
 
 
 #: "Otherwise, ..." opening a sentence
@@ -899,6 +929,53 @@ def read_sentences(
     return out
 
 
+#: the text of the mesh's "Choose target ..." (the old parser's DESIGNATE)
+_CHOSEN = "choose target"
+_CHOSEN_GAP = "glue: 'that creature' after something else was remembered"
+#: whether "Choose target ..." is read (off for a second reading, see ``mesh_text``)
+_CHOOSING = True
+#: kinds that, acting on objects other than the remembered ones, make those
+#: objects what a later "it" / "that creature" names in the engine (its
+#: REMEMBERING kinds, and the executors that set what they found or made)
+_REMEMBERS = frozenset(
+    (
+        *("DESTROY", "EXILE", "SACRIFICE", "TAP", "UNTAP", "BLOCKS_SOURCE_IF_ABLE"),
+        *("RETURN_TO_HAND", "PUT_ONTO_BATTLEFIELD", "CREATE_TOKEN", "ADD_COUNTERS"),
+        *("GAIN_CONTROL", "COPY_PERMANENT", "SEARCH_LIBRARY", "DAMAGE", "MOVE_ZONE"),
+        *("PUT_ON_LIBRARY", "COUNTER_SPELL", "REGENERATE", "DOUBLE_COUNTERS", "CHANGE_TARGETS"),
+        *("MODIFY_PT", "GRANT_ABILITY", "DESIGNATE", "RESTRICTION", "GOAD", "DISCARD"),
+        *("LOOK_AT_TOP", "SEEK", "CONJURE", "REVEAL"),
+    )
+)
+
+
+def _chosen_kept(effects) -> None:
+    """After "Choose target creature.", "that creature" names it only while no
+    instruction in between has made something else the remembered object (in the
+    engine, one slot): "Choose target creature. Reveal the top card of your
+    library. This deals damage equal to that card's mana value to that creature"
+    would deal it to the revealed card. Refused rather than read so."""
+
+    def nodes(es):
+        for e in es:
+            yield e
+            yield from nodes(e.children)
+            yield from nodes(e.otherwise)
+
+    chosen = moved = False
+    for n in nodes(effects):
+        if n.kind is EffectKind.DESIGNATE and n.text == _CHOSEN:
+            chosen, moved = True, False
+            continue
+        if not chosen:
+            continue
+        names_it = n.targets is not None and n.targets.remembered
+        if names_it and moved:
+            raise Gap(_CHOSEN_GAP)
+        if not names_it and n.kind.name in _REMEMBERS:
+            moved = True
+
+
 def finish(effects: list[Effect], words: str, reading: Reading | None = None) -> list[Effect]:
     """The passes the old parser makes over a whole run of instructions, made
     over the glue's run: X from its "where X is" in another sentence (CR
@@ -919,6 +996,7 @@ def finish(effects: list[Effect], words: str, reading: Reading | None = None) ->
             effects = list(effects) + [placeholder("amount", "where X is " + m.group(1))]
         else:
             effects = clauses._bind_x(list(effects) + [definition])
+    _chosen_kept(effects)
     return clauses._attach_mana_restriction(list(effects))
 
 
