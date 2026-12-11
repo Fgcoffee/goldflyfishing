@@ -878,3 +878,18 @@ Checked and right:
 Then 4c85045, gravestorm (CR 702.69a): copies for each DIES event this turn across all players. In this engine that is every move from the battlefield to a graveyard, tokens included, as the rule counts them. It shares the copy-trigger code with storm.
 
 Both sessions stopped on time: the rules session at 22:25 and the parser session at 22:32. Evening totals: all seven of the parser's afternoon named kinds are now built, plus gravestorm; engine suite 1,086 passed.
+
+## Auditor's review of the 11 Dec batches (window 18:22–21:22)
+
+**Rules, a2b56b1: doesnt-untap-next-untap-step (Frost Breath), CR 502.3.** The resolving DUMMY marks each object it names that is on the battlefield. In the untap step, the active player's permanents with the mark lose it, and a tapped one stays tapped. The agent quoted CR 502.3: "Normally, all of a player's permanents untap, but effects can keep one or more of a player's permanents from untapping."
+
+Checked against the CR and right:
+- **The mark is used up by the controller's next untap step whether or not the permanent is tapped then.** The effect lasts only for that step, so it can't carry over to a later one.
+- **A permanent that leaves the battlefield loses the mark.** `moveObject` makes a new object (CR 400.7), and new objects start unmarked.
+- **Only the active player's permanents are read.** So the step used is the controller's.
+- **The departure is stated.** "Your next untap step" is read as the controller's; the two differ only after a change of control.
+- **Unlock review:** 208 user games and 200 bench games, no digest changed.
+
+| # | Severity | Area | Finding |
+|---|---|---|---|
+| F82 | NOTE | rules | **A frozen permanent that is phased out during its controller's untap step keeps the mark.** CR 502.1 has phasing happen before untapping. The engine's `permanents()` skips phased-out objects, so that untap step passes without using the mark, and the permanent stays tapped one step later than the card says. This needs phasing and a freeze on the same permanent, which is very rare in Commander. |

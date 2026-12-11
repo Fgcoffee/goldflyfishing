@@ -138,6 +138,14 @@ def _loses_the_game(e):
     return e
 
 
+def _while_exiled(e):
+    if e.kind in (EffectKind.PLAY_FROM_ZONE, EffectKind.CAST_WITHOUT_PAYING):
+        return dataclasses.replace(
+            e, duration=int(Duration.PERMANENT), text=e.text + " for as long as it remains exiled"
+        )
+    return e
+
+
 #: Wordings the old parser doesn't know that say exactly what one it knows says,
 #: and how to turn the reading of the one into the reading of the other.
 _REPHRASE = (
@@ -176,6 +184,17 @@ _REPHRASE = (
     ),
     # "creatures you control named this": the card's name, as the old parser has it
     (re.compile(r"\bnamed this\b"), "named CARDNAME", None),
+    # "you may cast that card for as long as it remains exiled": the old parser
+    # keeps no duration on a permission to play (the engine plays the card as the
+    # instruction resolves), and none is the exact reading here - once the card
+    # leaves exile it is a new object the permission doesn't name (CR 400.7)
+    (
+        re.compile(
+            r"\b((?:play|cast)\b.*?) for as long as (?:it|they|that card|those cards) remains? exiled\b"
+        ),
+        r"\1 this turn",
+        _while_exiled,
+    ),
     # "create a tapped 2/2 black Zombie creature token" is "... token that's tapped"
     (re.compile(r"\bcreate (a|an) tapped (.+? token)\b"), r"create \1 \2 that's tapped", None),
     (re.compile(r"\bcreate (\S+) tapped (.+? tokens)\b"), r"create \1 \2 that are tapped", None),
