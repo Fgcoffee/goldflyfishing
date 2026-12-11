@@ -161,6 +161,15 @@ def _amass(m: re.Match) -> str:
     return f"amass {m.group(2)}"
 
 
+def _blockable_only(m: re.Match) -> str:
+    who = (
+        f"creatures without {m.group('kw')}"
+        if m.group("kw")
+        else f"non{m.group('quality')} creatures"
+    )
+    return f"can't be blocked by {who}" + (" this turn" if m.group("when") else "")
+
+
 def _while_exiled(e):
     if e.kind in (EffectKind.PLAY_FROM_ZONE, EffectKind.CAST_WITHOUT_PAYING):
         return dataclasses.replace(
@@ -210,6 +219,27 @@ _REPHRASE = (
     ),
     # "creatures you control named this": the card's name, as the old parser has it
     (re.compile(r"\bnamed this\b"), "named CARDNAME", None),
+    # "can't be blocked except by creatures with flying" / "... except by black
+    # creatures": the same as "can't be blocked by creatures without flying" /
+    # "... by nonblack creatures" (CR 509.1b), which the old parser reads
+    (
+        re.compile(
+            r"\bcan't be blocked (?P<when>this turn )?except by (?:creatures with (?P<kw>\w+(?: or \w+)?)"
+            r"|(?P<quality>white|blue|black|red|green|artifact|legendary) creatures)\b(?! and| or|,)"
+        ),
+        _blockable_only,
+        None,
+    ),
+    # "you may play it this turn without paying its mana cost": the same words in
+    # the order the old parser reads them ("... without paying its mana cost this turn")
+    (
+        re.compile(
+            r"\b((?:play|cast) (?:it|them|that card|those cards|the exiled card|that spell))"
+            r" this turn (without paying (?:its|their) mana costs?)\b"
+        ),
+        r"\1 \2 this turn",
+        None,
+    ),
     # "You control enchanted creature" (Control Magic): the Aura's static control
     # change (CR 613.1b), which is the old parser's static "gain control of
     # enchanted creature" - the engine applies it while the Aura is on the battlefield
