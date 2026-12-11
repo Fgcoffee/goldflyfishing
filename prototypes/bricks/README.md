@@ -212,7 +212,15 @@ Each of these is a wording the old parser should learn itself; the mesh says it 
 - **"You may cast that card for as long as it remains exiled" (+10).** It is read as the old parser's permission to play, which keeps no duration (the engine plays the card as the instruction resolves). Having no duration is exactly right here: once the card leaves exile it is a new object (CR 400.7). Covers Thief of Sanity and Brainstealer Dragon.
 - **"Target creature blocks this creature this turn/combat if able" (+5, all fully read).** It is the block requirement the old parser makes of provoke (CR 509.1c).
 - **"As long as C, this gets +2/+2, has flying".** The list is joined with "and" under a leading condition (+1).
-- **Smaller fixes.** A sentence's first word is capitalised again for the old parser ("vehicles you control have …"), and "named this" is "named CARDNAME" (+7).
+- **"X can't block <creatures>" (+20, 16 fully read).** It is the old parser's block prohibition with the blocked creature as the counterpart (CR 509.1b). The mesh reads it through the parser's own "can't block or be blocked by …" (Sneaky Homunculus) and keeps the block half. Covers Zurgo Bellstriker, Spectral Grasp, "Cowards can't block Warriors" and Bower Passage. Hipparion's "unless you pay {1}" on such a block stays a hole, because the engine asks a block tax without the attacker (audit F86).
+- **"Target card from an opponent's graveyard" (+19, 24 fully read).** It is the old parser's "in an opponent's graveyard". Off the battlefield the engine sets a card's controller to its owner, so the two are the same. Covers Memory Plunder, Crime // Punishment, General Kudro and the Advocate cycle.
+- **"Counter target activated or triggered ability", "target spell or ability" (+11, one lost; 9 fully read).** An ability on the stack is always activated or triggered (CR 605.3a), so the first is "target ability". The second is "target spell" with "not an ability" dropped. Covers Stifle, Disallow, Voidslime and Sublime Epiphany. Ertai Resurrected is lost because its modes now reach a parser check that doesn't treat modes apart. Copying such an ability is left alone, because the old parser refuses a copy that may choose new targets.
+- **"Choose a card name" / "choose a basic land type" (+16).** It is the old parser's CHOOSE_QUALITY, narrowed. The engine records the name (`chosenName`).
+- **"Can't be blocked except by creatures with flying" / "by artifact creatures" (+17, all fully read).** It is the old parser's "can't be blocked by creatures without flying" / "by nonartifact creatures".
+- **"Target/each/all X other than this" (+13, 11 fully read).** It is "another target X", "each other X" or "all other X".
+- **Smaller fixes.**
+  - A sentence's first word is capitalised again for the old parser ("vehicles you control have …"), and "named this" is "named CARDNAME" (+7).
+  - "Play it this turn without paying its mana cost" is reordered for the old parser (+1).
 
 Looked at and left to the parser and rules sessions, which own the vocabulary:
 - **Hand attack, 54 cards** (Duress, Thoughtseize, Inquisition of Kozilek). "You choose a … card from it. That player discards that card." The engine's DISCARD ignores the filter and who chooses.
@@ -222,6 +230,8 @@ Looked at and left to the parser and rules sessions, which own the vocabulary:
 - **"As this enters, choose …", about 35 cards.**
 - **Blocking more than one creature, 18 cards.** The engine has no support.
 - **Lure, strive and "a deck can have any number of cards named this".**
+- **"Becomes the color / creature type / basic land type of your choice", 28 cards.** The parser has no colour change, and the engine has no colour or type set from a choice.
+- **"Gain control … for as long as this remains on the battlefield", 21 cards (Sower of Temptation).** The engine has no duration that ends when a resolved effect's source leaves.
 
 The 98% target is met only in the second sense. It is close to the old parser's "parsed" (98.3% in the census): the trigger, cost and conditions are read, and the instructions are named but unread. The real gap is the 6,080 cards stopped only by an ability whose every instruction is a placeholder. `reports/whole_body.tsv` lists their phrases, by pattern, and `reports/families.txt` groups them. It is a tail of near-singletons, not a few big shapes. That is the vocabulary tail: verbs the old parser doesn't know ("connives"), one-sentence statics ("enters with a charge counter on it for each time it was kicked"), and temporary triggers ("Until end of turn, whenever a player taps an Island …").
 
