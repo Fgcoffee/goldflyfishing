@@ -531,7 +531,13 @@ _COND_HEAD = re.compile(r"^as long as (?P<cond>[^,]+), (?P<eff>.+)$")
 #: "<instructions> if <condition>", "<instructions> as long as <condition>" (not
 #: "for as long as", a duration, nor "only if", a restriction on casting)
 _COND_TAIL = re.compile(
-    r"^(?P<eff>.+?) (?<!\bfor )(?<!\bonly )(?P<conj>if|as long as) (?P<cond>.+)$"
+    r"^(?P<eff>.+?) (?<!\bfor )(?<!\bonly )(?P<conj>if|as long as|unless) (?P<cond>.+)$"
+)
+#: "unless they sacrifice a creature", "unless you tap an untapped permanent":
+#: a player's choice to do something (CR 118.12), not a condition
+_UNLESS_ACTION = re.compile(
+    r"\b(?:sacrifices?|discards?|pays?|taps?|exiles?|returns?|reveals?|puts?|removes?|mills?)\b"
+    r"|\bha(?:s|ve) \S+ deal\b"
 )
 
 
@@ -552,6 +558,14 @@ def condition_glue(words: str, reading: Reading) -> list[Effect] | None:
         cond, eff = m["cond"], m["eff"]
         if re.search(r"\binstead$", eff) or re.search(r"\b(?:if|as long as|unless)\b|,", cond):
             return None
+        if m["conj"] == "unless" and _UNLESS_ACTION.search(cond):
+            return None
+        if re.match(r"(?:they're|they are)\b", cond) or (
+            re.match(r"(?:it|it's|its|it is)\b", cond) and re.search(r"\b(?:each|all)\b", eff)
+        ):
+            # "exile each permanent unless it's colorless": a test of each object
+            # (a filter), not one condition for the whole instruction
+            return None
         probe = f"{eff} {m['conj']} {_PROBE_CONDITION}"
         text = f"{m['conj']} {cond}"
     if cond.strip() in ("able", "possible") or cond.startswith(("able ", "possible ")):
@@ -565,8 +579,16 @@ def condition_glue(words: str, reading: Reading) -> list[Effect] | None:
         or effects[0].kind is not EffectKind.CONDITIONAL
         or effects[0].otherwise
         or effects[0].condition is None
-        or effects[0].condition.kind is not ConditionKind.CONTROLS_MATCHING
     ):
+        return None
+    probed = effects[0].condition
+    if text.startswith("unless "):
+        # the old parser's "unless": the condition it reads, negated
+        if probed.kind is not ConditionKind.NOT or [o.kind for o in probed.operands] != [
+            ConditionKind.CONTROLS_MATCHING
+        ]:
+            return None
+    elif probed.kind is not ConditionKind.CONTROLS_MATCHING:
         return None
     reading.glued["condition"] += 1
     return [dataclasses.replace(effects[0], condition=unread_condition(text, reading))]
