@@ -988,7 +988,6 @@ def test_end_of_combat_with_a_target_or_nothing_remembered_stays_unread(card_db,
         ("Cast this spell only during the declare attackers step.", "cast-only-during-declare-attackers"),
         ("A deck can have any number of cards named Rat Colony.", "deck-construction-only"),
         ("As this enters, choose a color.", "as-enters-choose"),
-        ("You control enchanted creature.", "control-enchanted"),
         ("Exchange control of two target permanents that share a card type.", "exchange-control"),
         ("All creatures able to block this creature do so.", "lure"),
         ("Empower Jace 2.", "empower"),
@@ -1015,3 +1014,38 @@ def test_kicked_it_enters_with_counters(card_db):
     ability = next(a for a in face.abilities if "enters with" in a.text)
     assert not _unread(ability)
     assert any(n.kind is EffectKind.ADD_COUNTERS for e in ability.effects for n in e.walk())
+
+
+def test_you_control_enchanted_is_the_gain_control_static(card_db):
+    """F84: Control Magic is read, not a placeholder (CR 613.1b)."""
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup("Control Magic")).faces[0]
+    ability = next(a for a in face.abilities if "control enchanted" in a.text)
+    assert ability.effects[0].kind is EffectKind.GAIN_CONTROL
+    assert ability.effects[0].targets.has_attached.source_only
+
+
+@pytest.mark.parametrize("text", ["This enchantment becomes a 7/7 Beast creature in addition to its other types."])
+def test_a_permanent_animation_is_not_the_until_end_of_turn_kind(text):
+    """F83."""
+    from mtgfish.parser import dummies
+
+    found = dummies.whole(text)
+    assert found is None or found.name != "becomes-creature-until-end-of-turn"
+
+
+@pytest.mark.parametrize("text, extra", [("choose a card name", ()), ("choose a nonland card name", ("nonland",)), ("choose a basic land type", ("basic",))])
+def test_choose_a_name_or_basic_land_type(text, extra):
+    stream = Stream.of(text)
+    found = parse_effects(stream)
+    assert stream.done and found[0].kind is EffectKind.CHOOSE_QUALITY
+    assert found[0].keywords[1:] == extra
+
+
+def test_hand_attack_is_the_named_kind_with_its_filter(card_db):
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup("Inquisition of Kozilek")).faces[0]
+    node = next(n for a in face.abilities for e in a.effects for n in e.walk() if n.kind is EffectKind.DUMMY)
+    assert node.rule == "choose-discard-from-hand" and node.targets.mana_value is not None

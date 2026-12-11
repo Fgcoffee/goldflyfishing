@@ -124,8 +124,10 @@ DUMMIES: tuple[Dummy, ...] = (
         " its other types (\"it's still a land\")",
         "613.1d",
         whole=(
-            _COST + r"(?:until end of turn, )?this(?: land| artifact| enchantment| vehicle| permanent)?"
-            r" becomes an? (?![^.]*\bcopy\b)[^.]*creature[^.]*?(?: until end of turn)?\.(?: it's still an? [a-z]+\.)?",
+            _COST + r"until end of turn, this(?: land| artifact| enchantment| vehicle| permanent)?"
+            r" becomes an? (?![^.]*\bcopy\b)[^.]*creature[^.]*\.(?: it's still an? [a-z]+\.)?",
+            _COST + r"this(?: land| artifact| enchantment| vehicle| permanent)?"
+            r" becomes an? (?![^.]*\bcopy\b)[^.]*creature[^.]* until end of turn\.(?: it's still an? [a-z]+\.)?",
         ),
     ),
     Dummy(
@@ -158,11 +160,12 @@ DUMMIES: tuple[Dummy, ...] = (
         whole=(r"as this(?: [a-z]+)? enters(?: the battlefield)?, choose [^.]+\.",),
     ),
     Dummy(
-        "control-enchanted",
-        "control-changing Aura: you control the enchanted permanent for as long as it is enchanted"
-        " (layer 2)",
-        "613.1b",
-        whole=(r"you control enchanted (?:creature|permanent|artifact|land|planeswalker)\.",),
+        "choose-discard-from-hand",
+        "after a player's hand is revealed, the ability's controller chooses a card from it matching"
+        " the filter (targets) and that player discards it (Duress, Thoughtseize); DISCARD has no"
+        " chooser or filter today",
+        "701.9b",
+        grammar=True,
     ),
     Dummy(
         "exchange-control",

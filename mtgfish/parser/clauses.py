@@ -1497,6 +1497,66 @@ def _extra_turn(stream: Stream) -> Effect | None:
     )
 
 
+@clause("you-control-enchanted")
+def _you_control_enchanted(stream: Stream) -> Effect | None:
+    """"You control enchanted creature." (Control Magic, Treachery, Mind
+    Control): the Aura's static control change, layer 2 (CR 613.1b) - the
+    same effect as "gain control of enchanted creature", which the engine
+    applies while the Aura is on the battlefield."""
+    mark = stream.mark()
+    if not stream.accept_phrase("you control") or not stream.at("enchanted"):
+        stream.reset(mark)
+        return None
+    spec = parse_object_filter(stream)
+    if spec is None or spec.has_attached is None or not spec.has_attached.source_only:
+        stream.reset(mark)
+        return None
+    return Effect(EffectKind.GAIN_CONTROL, targets=spec, duration=Duration.PERMANENT, text="gain control")
+
+
+@clause("choose-discard-from-hand")
+def _choose_discard_from_hand(stream: Stream) -> Effect | None:
+    """"You choose a nonland card from it. That player discards that card."
+    (Duress, Thoughtseize, Inquisition of Kozilek; CR 701.9b): after a hand
+    is revealed, its caster picks a card matching the filter and that player
+    discards it. The engine's DISCARD has neither the chooser nor the filter,
+    so this is the named kind ``choose-discard-from-hand`` with the filter as
+    its ``targets``."""
+    mark = stream.mark()
+    if not stream.accept_phrase("you choose"):
+        return None
+    spec = parse_object_filter(stream)
+    if spec is None or spec.up_to:
+        stream.reset(mark)
+        return None
+    if not stream.accept_phrase("from it"):
+        stream.reset(mark)
+        return None
+    # "... from it with mana value 3 or less" (Inquisition): the filter's tail.
+    if stream.at("with"):
+        end = stream.mark()
+        while end < len(stream.tokens) and stream.tokens[end].text != ".":
+            end += 1
+        words = " ".join(t.text for t in stream.tokens[stream.mark() : end])
+        probe = Stream.of("card " + words)
+        tail = parse_object_filter(probe)
+        if tail is None or not probe.done or tail.mana_value is None:
+            stream.reset(mark)
+            return None
+        spec = replace(spec, mana_value=tail.mana_value)
+        stream.reset(end)
+    stream.skip_punct(".")
+    if not (stream.accept_phrase("that player discards that card") or stream.accept_phrase("that player discards it")):
+        stream.reset(mark)
+        return None
+    return Effect(
+        EffectKind.DUMMY,
+        rule="choose-discard-from-hand",
+        targets=replace(spec, count=None, zones=frozenset({Zone.HAND})),
+        text="you choose a card from it; that player discards it",
+    )
+
+
 @clause("become-monarch")
 def _become_monarch(stream: Stream) -> Effect | None:
     """"You become the monarch." (CR 724). The monarch's draw at end step and
@@ -6940,7 +7000,17 @@ def _choose_a_type(stream: Stream) -> Effect | None:
         )
     stream.reset(look)
 
-    if stream.accept_phrase("creature type"):
+    restriction: tuple[str, ...] = ()
+    if stream.accept_phrase("nonland card name"):
+        # Pithing Needle, Meddling Mage: the engine records the name
+        # (CHOOSE_QUALITY "card name", obj.chosenName); "nonland" narrows the
+        # menu and rides along as a second keyword.
+        kind, restriction = "card name", ("nonland",)
+    elif stream.accept_phrase("card name"):
+        kind = "card name"
+    elif stream.accept_phrase("basic land type"):
+        kind, restriction = "land type", ("basic",)
+    elif stream.accept_phrase("creature type"):
         kind = "creature type"
     elif stream.accept_phrase("card type"):
         kind = "card type"
@@ -6964,7 +7034,7 @@ def _choose_a_type(stream: Stream) -> Effect | None:
     return Effect(
         EffectKind.CHOOSE_QUALITY,
         players=YOU,
-        keywords=(kind,),
+        keywords=(kind, *restriction),
         text=f"choose a {kind}",
     )
 
