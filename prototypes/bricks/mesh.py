@@ -138,6 +138,29 @@ def _loses_the_game(e):
     return e
 
 
+def _amassed(subtype: str):
+    """The Army token as CR 701.47a has it: a 0/0 black [subtype] Army (the old
+    builder's is a colourless Army of no other type)."""
+    from mtgfish.rules.kernel.enums import Color
+
+    def fix(e):
+        if e.kind is EffectKind.CREATE_TOKEN and e.token is not None and e.token.name == "Army":
+            token = dataclasses.replace(
+                e.token,
+                name=f"{subtype} Army",
+                subtypes=(subtype, "Army"),
+                colors=Color.BLACK,
+            )
+            return dataclasses.replace(e, token=token)
+        return e
+
+    return fix
+
+
+def _amass(m: re.Match) -> str:
+    return f"amass {m.group(2)}"
+
+
 def _while_exiled(e):
     if e.kind in (EffectKind.PLAY_FROM_ZONE, EffectKind.CAST_WITHOUT_PAYING):
         return dataclasses.replace(
@@ -187,6 +210,17 @@ _REPHRASE = (
     ),
     # "creatures you control named this": the card's name, as the old parser has it
     (re.compile(r"\bnamed this\b"), "named CARDNAME", None),
+    # "amass Zombies 2" is the Oracle wording of the older "amass 2" (CR 701.47d);
+    # the token is a black [subtype] Army (CR 701.47a)
+    *(
+        (re.compile(rf"\b([Aa]mass) {plural} (\d+)\b"), _amass, _amassed(single))
+        for plural, single in (
+            ("Zombies", "Zombie"),
+            ("Orcs", "Orc"),
+            ("Goblins", "Goblin"),
+            ("Slivers", "Sliver"),
+        )
+    ),
     # "you may cast that card for as long as it remains exiled": the old parser
     # keeps no duration on a permission to play (the engine plays the card as the
     # instruction resolves), and none is the exact reading here - once the card
