@@ -1666,11 +1666,12 @@ export function hasPlaceholder(game: Game, obj: GameObject, rule: string): boole
 
 /**
  * CR 508.1c: "This creature can't attack unless defending player controls
- * an Island" (Dandân): may it attack at all? Only if some opponent controls
- * a permanent of the kind named (a subtype, or a card type). Which opponent
- * it then attacks isn't checked (multiplayer).
+ * an Island" (Dandân). With `defending`, whether it may attack that player
+ * (or a permanent that player controls or protects): that player controls a
+ * permanent of the kind named (a subtype, or a card type). Without, whether
+ * it may attack at all: some opponent does.
  */
-export function attackConditionHolds(game: Game, obj: GameObject): boolean {
+export function attackConditionHolds(game: Game, obj: GameObject, defending?: PlayerId): boolean {
   const effect = dummiesOf(game, obj, new Set(["attack-only-if-defender-controls"]))[0];
   if (effect === undefined) return true;
   const kind = /controls an? ([A-Za-z]+)/.exec(String(effect.text ?? ""))?.[1];
@@ -1678,6 +1679,7 @@ export function attackConditionHolds(game: Game, obj: GameObject): boolean {
   const types: Record<string, number> = { artifact: CardType.ARTIFACT, creature: CardType.CREATURE, enchantment: CardType.ENCHANTMENT, land: CardType.LAND, planeswalker: CardType.PLANESWALKER };
   return permanents(game).some((p) => {
     if (p.controller === obj.controller) return false;
+    if (defending !== undefined && p.controller !== defending) return false;
     const c = characteristicsOf(game, p);
     const t = types[kind.toLowerCase()];
     return t !== undefined ? hasType(c, t) : hasSubtype(c, kind);

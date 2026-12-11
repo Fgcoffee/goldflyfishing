@@ -666,8 +666,11 @@ things, which I haven't started (for the auditor to decide):
   `can-be-your-commander` (903.3; deck construction only: the engine takes
   the commanders a deck names and checks nothing, so in play it's a no-op).
   Also `attack-only-if-defender-controls` (508.1c; Dandân): it can't attack
-  unless an opponent controls a permanent of the kind its words name; which
-  opponent it then attacks isn't checked (multiplayer). And
+  unless an opponent controls a permanent of the kind its words name, and
+  (F81, fixed 11 Dec) only a defending player who controls one: CR 508.1c
+  "The active player checks each creature they control to see whether it's
+  affected by any restrictions"; the restriction names "defending player",
+  so `attackIsPermitted` (combat.ts) checks it per proposed defender. And
   `must-be-blocked-if-able` (509.1c; The Foretold Soldier): a "be blocked"
   obligation (any blocker) in `blockObligations` (restrictions.ts), so the
   requirement solver makes some creature able to block it do so.

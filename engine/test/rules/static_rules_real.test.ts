@@ -93,6 +93,19 @@ describe("attack-only-if-defender-controls: Dandân", () => {
     expect(canAttack(b.game, dandan)).toBe(true);
     expect(IMPLEMENTED_DUMMIES.has("attack-only-if-defender-controls")).toBe(true);
   });
+  it("per defending player (CR 508.1c): of three players, only the one with an Island", () => {
+    for (const [target, attacks] of [[1, false], [2, true]] as const) {
+      const b = new RealBoard(3);
+      b.game.activePlayer = 0;
+      b.game.phase = Phase.COMBAT;
+      b.game.step = Step.DECLARE_ATTACKERS;
+      const dandan = b.play("Dandân", 0);
+      b.play("Island", 2);
+      b.game.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map([[dandan.id, target]]) }));
+      declareAttackers(b.game);
+      expect((b.game.combat as { attacking: Map<number, number> }).attacking.has(dandan.id)).toBe(attacks);
+    }
+  });
 });
 
 describe("must-be-blocked-if-able: The Foretold Soldier", () => {
