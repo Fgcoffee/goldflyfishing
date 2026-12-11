@@ -547,7 +547,9 @@ def test_cast_this_spell_only_during_is_not_an_instruction(card_db):
 
     face = parse_card(card_db.lookup("Delirium")).faces[0]
     line = next(a for a in face.abilities if a.text.startswith("Cast this spell only"))
-    assert not _understood(line)
+    # Now the named restriction kind, never a cast instruction.
+    assert [e.rule for e in line.effects] == ["cast-only-restriction"]
+    assert not any(n.kind is EffectKind.CAST_WITHOUT_PAYING for e in line.effects for n in e.walk())
 
 
 @pytest.mark.parametrize("name", ["Purphoros, God of the Forge", "Xenagos, God of Revels"])
@@ -976,3 +978,40 @@ def test_end_of_combat_with_a_target_or_nothing_remembered_stays_unread(card_db,
 
     face = parse_card(card_db.lookup(name)).faces[0]
     assert _unread(next(a for a in face.abilities if "end of combat" in a.text))
+
+
+@pytest.mark.parametrize(
+    "text, kind",
+    [
+        ("{1}: This land becomes a 2/2 creature with all creature types until end of turn. It's still a land.", "becomes-creature-until-end-of-turn"),
+        ("Cast this spell only during combat on your turn.", "cast-only-restriction"),
+        ("Cast this spell only during the declare attackers step.", "cast-only-during-declare-attackers"),
+        ("A deck can have any number of cards named Rat Colony.", "deck-construction-only"),
+        ("As this enters, choose a color.", "as-enters-choose"),
+        ("You control enchanted creature.", "control-enchanted"),
+        ("Exchange control of two target permanents that share a card type.", "exchange-control"),
+        ("All creatures able to block this creature do so.", "lure"),
+        ("Empower Jace 2.", "empower"),
+    ],
+)
+def test_family_kinds_match(text, kind):
+    from mtgfish.parser import dummies
+
+    assert dummies.whole(text).name == kind
+
+
+def test_animation_kind_is_not_a_copy():
+    from mtgfish.parser import dummies
+
+    found = dummies.whole("This creature becomes a copy of target creature until end of turn.")
+    assert found is None or found.name != "becomes-creature-until-end-of-turn"
+
+
+def test_kicked_it_enters_with_counters(card_db):
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup("Gnarlid Colony")).faces[0]
+    ability = next(a for a in face.abilities if "enters with" in a.text)
+    assert not _unread(ability)
+    assert any(n.kind is EffectKind.ADD_COUNTERS for e in ability.effects for n in e.walk())

@@ -10,7 +10,7 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32537 of 33032 (98.50%); abilities 63090 of 63625 (99.16%)
-Working:    cards 18827 of 33032 (57.00%); abilities 46650 of 63625 (73.32%)
+Working:    cards 18846 of 33032 (57.05%); abilities 46677 of 63625 (73.36%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 856
 Top  5000: parsed 4918, working 3051
@@ -20,13 +20,23 @@ Top  5000: parsed 4918, working 3051
 
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
-| `approximate-trigger` | recognised | - | 2 / 64 / 677 | 2 | 85 | 798 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
+| `approximate-trigger` | recognised | - | 2 / 64 / 678 | 2 | 85 | 798 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
+| `becomes-creature-until-end-of-turn` | recognised | - | 0 / 13 / 68 | 0 | 13 | 76 | Mutavault, Inkmoth Nexus, Firdoch Core | animation (Mutavault, Celestial Colonnade, Raging Ravine): until end of turn this becomes a creature with the stated power/toughness, colours, creature types and keywords, and keeps its other types ("it's still a land") (CR 613.1d) |
 | `doesnt-untap-next-untap-step` | recognised | - | 0 / 3 / 76 | 0 | 4 | 91 | Vorinclex, Voice of Hunger, Junk Winder, Tamiyo, Field Researcher | the targets (targets) don't untap during their controller's next untap step only: a one-turn freeze ending after that player's next untap step (CR 502.3) |
+| `vote` | recognised | - | 0 / 3 / 14 | 0 | 3 | 16 | Expropriate, Council's Judgment, Selvala's Stampede | a vote: starting with the controller and going in turn order, each player votes for one of the named options; the outcome follows the votes as the card says (CR 701.38) |
 | `keyword-soulbond` | recognised | - | 0 / 2 / 23 | 0 | 2 | 25 | Deadeye Navigator, Tandem Lookout, Mirage Phalanx | keyword: pair this with another unpaired creature you control when either enters; the card's 'as long as paired' text applies to both (CR 702.95a) |
+| `next-time-this-turn` | recognised | - | 0 / 1 / 65 | 0 | 2 | 69 | Deflecting Palm, Biomancer's Familiar, Martyr's Cause | a one-shot replacement or prevention for the next matching event this turn ("the next time a source of your choice would deal damage to you this turn, prevent that damage") (CR 615.7) |
+| `cast-only-restriction` | recognised | - | 0 / 1 / 34 | 0 | 4 | 65 | Savage Beating, Take the Bait, Berserk | a restriction on when or how this spell may be cast ("cast this only during combat on your turn", "... only if ...", "... only before blockers are declared"): the cast is legal only then (CR 601.3) |
+| `exchange-control` | recognised | - | 0 / 1 / 12 | 0 | 1 | 13 | Oko, Thief of Crowns, Role Reversal, Bilbo, Luckwearer // Burglar's Plot | exchange control of the two named permanents (both must be legal, or nothing happens) (CR 701.12) |
+| `deck-construction-only` | recognised | - | 0 / 1 / 5 | 0 | 3 | 31 | Nazgûl, Hare Apparent, Rat Colony | a deck-construction or draft rule ("a deck can have any number of cards named this", draft instructions): nothing to do during play (CR 100.2a) |
+| `control-enchanted` | recognised | - | 0 / 0 / 27 | 0 | 0 | 38 | Corrupted Conscience, Control Magic, Treachery | control-changing Aura: you control the enchanted permanent for as long as it is enchanted (layer 2) (CR 613.1b) |
 | `keyword-specialize` | recognised | - | 0 / 0 / 12 | 0 | 0 | 15 | Alora, Rogue Companion, Ambergris, Citadel Agent, Gale, Conduit of the Arcane | keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed) |
 | `keyword-double-team` | recognised | - | 0 / 0 / 10 | 0 | 0 | 19 | Amber-Plate Ainok, Champions of Tyr, Dragonblood Twins | keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team |
+| `lure` | recognised | - | 0 / 0 / 9 | 0 | 0 | 13 | Breaker of Armies, Nemesis Mask, Lure | a blocking requirement: every creature able to block the named creature does so (CR 509.1c) |
 | `keyword-beam-me-up` | recognised | - | 0 / 0 / 9 | 0 | 0 | 10 | Federation Resupply, Final Frontier, Open Communications | keyword: a Star Trek (Universes Beyond) keyword: `pay_cost`, the printed effect |
+| `empower` | recognised | - | 0 / 0 / 8 | 0 | 0 | 12 | Theorist's Sanctum, Jace's Machinations, Rewrite Regrets | Alchemy: empower the named planeswalker N (put N loyalty-boosting perpetual counters on it wherever it is) |
 | `keyword-ripple` | recognised | - | 0 / 0 / 5 | 0 | 0 | 5 | Surging Dementia, Surging Aether, Surging Flame | keyword: when you cast this spell, reveal the top `amount` cards; you may cast any with the same name without paying their mana costs; the rest go on the bottom (CR 702.60a) |
+| `as-enters-choose` | recognised | - | 0 / 0 / 2 | 0 | 14 | 82 | Windcrag Siege, Frostcliff Siege, Talion, the Kindly Lord | as this enters, its controller makes the stated choice (a colour, a creature type, a card name, an opponent, a number, a basic land type...) and the permanent remembers it for its other abilities (CR 614.12) |
 | `keyword-boast` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | Broadside Bombardiers, Baron Helmut Zemo | keyword: an activated ability (`pay_cost`, the printed effect) activatable only if this attacked this turn, once per turn (CR 702.142a) |
 | `mana-colour-limit` | implemented | drawback | 0 / 0 / 0 | 8 | 14 | 20 | Exotic Orchard, Fellwar Stone, Chrome Mox | limit the colours a mana ability makes (it makes any colour until then, an overstatement): keywords[0] says how - could-produce (colours the targets permanents could produce), could-produce-type (the same, colorless included), colours-among (colours among the targets permanents), exiled-card (the colours of the card exiled with this), one-of-each-colour-among (one mana of each colour among the targets permanents) (CR 106.7) |
 | `activation-cost-change` | implemented | - | 0 / 0 / 0 | 5 | 6 | 29 | Boseiju, Who Endures, Otawara, Soaring City, Takenuma, Abandoned Mire | an ability that costs less (or more) to activate, per something counted (the channel lands) (CR 601.2f) |
@@ -87,7 +97,7 @@ Top  5000: parsed 4918, working 3051
 | `return-enchanted-graveyard-card-and-attach-this-aura` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | Animate Dead: return the enchanted creature card to the battlefield under your control and attach this Aura to it (CR 303.4) |
 | `sylvan-library-draw-and-return` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | Sylvan Library: may draw two more; then for each of two cards drawn this turn, pay 4 life or put it on top of your library (CR 603) |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 4992)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 4965)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.
@@ -102,7 +112,7 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-triggered-from-the-top` | 1 / 15 / 50 | 1 | 16 | 54 | Etali, Primal Conqueror // Etali, Primal Sickness, Plargg and Nassari, The Regalia |
 | `unread-plain-until-end-of` | 1 / 11 / 70 | 1 | 12 | 78 | High Tide, Not Dead After All, Legion Leadership // Legion Stronghold |
 | `unread-trigger-one-or-more` | 1 / 8 / 31 | 1 | 14 | 51 | Kutzil, Malamet Exemplar, Laelia, the Blade Reforged, Emet-Selch of the Third Seat |
-| `unread-triggered-create-a-number` | 1 / 7 / 25 | 1 | 9 | 31 | Krenko, Tin Street Kingpin, Goldvein Hydra, Threefold Thunderhulk |
+| `unread-triggered-create-a-number` | 1 / 7 / 26 | 1 | 9 | 31 | Krenko, Tin Street Kingpin, Goldvein Hydra, Threefold Thunderhulk |
 | `unread-trigger-you-put-one` | 1 / 7 / 14 | 1 | 9 | 22 | Terrasymbiosis, Exemplar of Light, All Will Be One |
 | `unread-activated-activate-abilities-of` | 1 / 7 / 13 | 1 | 7 | 17 | Castle Garenbrig, Eldrazi Temple, Gwenna, Eyes of Gaea |
 | `unread-plain-if-the-gift` | 1 / 7 / 12 | 1 | 7 | 12 | Dawn's Truce, Parting Gust, Starfall Invocation |
@@ -146,8 +156,8 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-triggered-attacking-that-player` | 1 / 2 / 2 | 1 | 2 | 2 | Adeline, Resplendent Cathar, Endless Foot Assault |
 | `unread-triggered-if-you-control` | 1 / 1 / 18 | 1 | 2 | 20 | Padeem, Consul of Innovation, Thickest in the Thicket, Auntie Ool, Cursewretch |
 | `unread-plain-you-may-have` | 1 / 1 / 14 | 1 | 2 | 16 | Cursed Mirror, Invasion of Ikoria // Zilortha, Apex of Ikoria, Change of Plans |
-| `unread-plain-choose-a-card` | 1 / 1 / 14 | 1 | 1 | 21 | Demonic Consultation, Pithing Needle, Disruptor Flute |
 | `unread-triggered-with-the-same` | 1 / 1 / 14 | 1 | 1 | 18 | Mechanized Production, Boxing Ring, Inventive Iteration // Living Breakthrough |
+| `unread-plain-choose-a-card` | 1 / 1 / 14 | 1 | 1 | 15 | Demonic Consultation, Tunnel Vision, Predict |
 | `unread-plain-if-that-creature` | 1 / 1 / 12 | 1 | 1 | 12 | Saw in Half, Full Bore, Compleat Devotion |
 | `unread-plain-target-creature-you` | 1 / 1 / 11 | 1 | 1 | 14 | Chandra's Ignition, Self-Destruct, Waltz of Rage |
 | `unread-inert-where-x-is` | 1 / 1 / 9 | 1 | 1 | 10 | Esper Sentinel, Mausoleum Wanderer, Spell Rupture |

@@ -116,6 +116,91 @@ DUMMIES: tuple[Dummy, ...] = (
         "307.5",
         whole=(r"cast this (?:spell )?only during the declare attackers step\.",),
     ),
+    # -- Families from prototypes/bricks/reports/families.txt (11 Dec) --------
+    Dummy(
+        "becomes-creature-until-end-of-turn",
+        "animation (Mutavault, Celestial Colonnade, Raging Ravine): until end of turn this becomes a"
+        " creature with the stated power/toughness, colours, creature types and keywords, and keeps"
+        " its other types (\"it's still a land\")",
+        "613.1d",
+        whole=(
+            _COST + r"(?:until end of turn, )?this(?: land| artifact| enchantment| vehicle| permanent)?"
+            r" becomes an? (?![^.]*\bcopy\b)[^.]*creature[^.]*?(?: until end of turn)?\.(?: it's still an? [a-z]+\.)?",
+        ),
+    ),
+    Dummy(
+        "cast-only-restriction",
+        "a restriction on when or how this spell may be cast (\"cast this only during combat on your"
+        " turn\", \"... only if ...\", \"... only before blockers are declared\"): the cast is legal only"
+        " then",
+        "601.3",
+        whole=(r"cast this(?: spell)? only (?!during the declare attackers step\.)[^.]+\.",),
+    ),
+    Dummy(
+        "deck-construction-only",
+        "a deck-construction or draft rule (\"a deck can have any number of cards named this\", draft"
+        " instructions): nothing to do during play",
+        "100.2a",
+        whole=(
+            r"a deck can have any number of cards named [^.]+\.",
+            r"a deck can have up to [a-z]+ cards named [^.]+\.",
+            r"(?:draft|reveal) this(?: card)? (?:face up|as you draft)[^.]*\.",
+            r"as you draft [^.]+\.",
+            r"remove this(?: card)? from your deck before playing if you're not playing for ante\.",
+        ),
+    ),
+    Dummy(
+        "as-enters-choose",
+        "as this enters, its controller makes the stated choice (a colour, a creature type, a card"
+        " name, an opponent, a number, a basic land type...) and the permanent remembers it for its"
+        " other abilities",
+        "614.12",
+        whole=(r"as this(?: [a-z]+)? enters(?: the battlefield)?, choose [^.]+\.",),
+    ),
+    Dummy(
+        "control-enchanted",
+        "control-changing Aura: you control the enchanted permanent for as long as it is enchanted"
+        " (layer 2)",
+        "613.1b",
+        whole=(r"you control enchanted (?:creature|permanent|artifact|land|planeswalker)\.",),
+    ),
+    Dummy(
+        "exchange-control",
+        "exchange control of the two named permanents (both must be legal, or nothing happens)",
+        "701.12",
+        whole=(_COST + r"exchange control of [^.]+\.",),
+    ),
+    Dummy(
+        "next-time-this-turn",
+        "a one-shot replacement or prevention for the next matching event this turn (\"the next time"
+        " a source of your choice would deal damage to you this turn, prevent that damage\")",
+        "615.7",
+        whole=(_COST + r"the next time [^.]+ this turn, [^.]+\.(?: [^.]+\.)?",),
+    ),
+    Dummy(
+        "lure",
+        "a blocking requirement: every creature able to block the named creature does so",
+        "509.1c",
+        whole=(
+            r"all creatures able to block (?:this(?: creature)?|it|enchanted creature|equipped creature)"
+            r"(?: this turn)? do so\.",
+        ),
+    ),
+    Dummy(
+        "vote",
+        "a vote: starting with the controller and going in turn order, each player votes for one of"
+        " the named options; the outcome follows the votes as the card says",
+        "701.38",
+        whole=(r"(?:will of the council|council's dilemma) — starting with you, each player votes for [^.]+\.(?: [^.]+\.)*",
+               r"starting with you, each player votes for [^.]+\.(?: [^.]+\.)*"),
+    ),
+    Dummy(
+        "empower",
+        "Alchemy: empower the named planeswalker N (put N loyalty-boosting perpetual counters on it"
+        " wherever it is)",
+        "",
+        whole=(_COST + r"empower [a-z]+ \d+\.",),
+    ),
     Dummy(
         "doesnt-untap-next-untap-step",
         "the targets (targets) don't untap during their controller's next untap step only: a"

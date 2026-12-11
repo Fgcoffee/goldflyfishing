@@ -41,7 +41,7 @@
    "face": 0,
    "face_name": "Celestial Colonnade",
    "card_hash": "b52985f6972938749bac1d5a9d762476",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -127,8 +127,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-activated-until-end-of",
-       "text": "Until end of turn , this land becomes a 4/4 white and blue Elemental creature with flying and vigilance . It's still a land ."
+       "rule": "becomes-creature-until-end-of-turn",
+       "text": "Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land."
       }
      ],
      "text": "{3}{W}{U}: Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land.",
@@ -166,44 +166,8 @@
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "{3}{W}{U}: Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "Until",
-      "end",
-      "of",
-      "turn",
-      ",",
-      "this",
-      "land",
-      "becomes",
-      "a",
-      "4/4",
-      "white",
-      "and",
-      "blue",
-      "Elemental",
-      "creature",
-      "with",
-      "flying",
-      "and",
-      "vigilance",
-      ".",
-      "It's",
-      "still",
-      "a",
-      "land",
-      "."
-     ],
-     "rule": "activated"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

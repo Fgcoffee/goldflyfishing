@@ -3501,9 +3501,15 @@ def _enters_tapped(stream: Stream) -> Effect | None:
 @clause("enters-with-counters")
 def _enters_with_counters(stream: Stream) -> Effect | None:
     """"This creature enters with two +1/+1 counters on it." (CR 614.1c)."""
-    subject = parse_object_filter(stream)
-    if subject is None or not subject.source_only:
-        return None
+    if getattr(stream, "it_is_source", False) and stream.at_phrase("it enters"):
+        # "If this creature was kicked, it enters with two +1/+1 counters on
+        # it" (Gnarlid Colony): the condition is about this card's casting,
+        # so "it" is this card.
+        stream.next()
+    else:
+        subject = parse_object_filter(stream)
+        if subject is None or not subject.source_only:
+            return None
     if not stream.accept("enters", "enter"):
         return None
     if not stream.accept("with"):
@@ -5009,6 +5015,17 @@ def _if_condition(stream: Stream) -> Effect | None:
     if condition is None:
         return None
     stream.skip_punct(",")
+    from ..rules.kernel.query import ConditionKind as _CK
+
+    if condition.kind is _CK.WAS_KICKED and stream.at_phrase("it enters with"):
+        stream.it_is_source = True
+        try:
+            inner = parse_effects(stream)
+        finally:
+            stream.it_is_source = False
+        if inner is None:
+            return None
+        return Effect(EffectKind.CONDITIONAL, condition=condition, children=tuple(inner), text="if")
     if stream.at("instead"):
         # "If this has a luck counter on it, instead add one mana of any
         # color" (Gemstone Caverns): the same replacement, "instead" in front.
