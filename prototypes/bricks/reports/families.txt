@@ -1,42 +1,40 @@
-# 6,180 cards not read with named placeholders have a phrase placeholder
+# 5,892 cards not read with named placeholders have a phrase placeholder
 # cards	holes	family (first three words; SUBJ = this/it/target X/each X/you ...)	example
 195	199	as long as	Anger: as long as this is in your graveyard
-187	193	SUBJ deals N	Crackle with Power: this deals five times X damage to each of up to X targets
-140	145	SUBJ enters with	Everflowing Chalice: this enters with a charge counter on it for each time it was kicked
+143	149	SUBJ deals N	Crackle with Power: this deals five times X damage to each of up to X targets
+130	135	SUBJ enters with	Everflowing Chalice: this enters with a charge counter on it for each time it was kicked
 126	128	SUBJ may cast	Etali, Primal Conqueror // Etali, Primal Sickness: you may cast any number of spells from among the nonland cards exiled this way without paying their 
-118	118	SUBJ gets N/N	Mantle of the Ancients: enchanted creature gets +1/+1 for each aura
 107	108	SUBJ you control	Chandra's Ignition: target creature you control deals damage
 102	102	SUBJ costs {M}	Cavern-Hoard Dragon: this costs {X} less to cast, where X is the greatest number of artifacts an opponent controls
 99	99	as this enters	Cursed Mirror: as this enters
 96	98	SUBJ can't be	Gingerbrute: this can't be blocked this turn except by creatures with haste
 86	86	SUBJ becomes a	Thespian's Stage: this becomes a copy of target land, except it has this ability
+85	85	SUBJ gets N/N	Mantle of the Ancients: enchanted creature gets +1/+1 for each aura
 72	72	the next time	Biomancer's Familiar: the next time target creature adapts this turn, it adapts as though it had no +1/+1 counters on it
-70	70	SUBJ deals damage	Call Forth the Tempest: this deals damage to each creature your opponents control equal to the total mana value of other spe
-68	68	SUBJ deals x	Shatterskull Smashing // Shatterskull, the Hammer Pass: this deals X damage divided as you choose among up to two target creatures and/or planeswalkers
-68	69	create a N/N	Kher Keep: create a 0/1 red Kobold creature token named Kobolds of this
-64	65	put a N/N	Rosie Cotton of South Lane: put a +1/+1 counter on target creature you control other than this
-56	58	if you would	Academy Manufactor: if you would create a Clue, Food, or Treasure token, instead create one of each
+67	68	create a N/N	Kher Keep: create a 0/1 red Kobold creature token named Kobolds of this
+65	65	SUBJ deals damage	Call Forth the Tempest: this deals damage to each creature your opponents control equal to the total mana value of other spe
+64	64	SUBJ deals x	Shatterskull Smashing // Shatterskull, the Hammer Pass: this deals X damage divided as you choose among up to two target creatures and/or planeswalkers
+59	60	put a N/N	Rosie Cotton of South Lane: put a +1/+1 counter on target creature you control other than this
+55	57	if you would	Academy Manufactor: if you would create a Clue, Food, or Treasure token, instead create one of each
 52	52	SUBJ can't attack	Wayward Swordtooth: this can't attack or block unless you have the city's blessing
 50	50	cast this only	Savage Beating: cast this only during combat on your turn
-48	48	create a tapped	Overlord of the Hauntwoods: create a tapped colorless land token named everywhere that is every basic land type
 46	46	roll a d20	Ancient Copper Dragon: roll a d20
 41	41	SUBJ control enchanted	Corrupted Conscience: you control enchanted creature
-41	42	choose target creature	Hunter's Insight: choose target creature you control
-39	41	prevent all damage	Gideon, Ally of Zendikar: prevent all damage that would be dealt to him this turn
-38	39	up to N	Endurance: up to one target player puts all the cards from their graveyard on the bottom of their library in a 
-36	36	create a number	Goldvein Hydra: create a number of tapped Treasure tokens
+40	41	choose target creature	Hunter's Insight: choose target creature you control
+36	37	up to N	Endurance: up to one target player puts all the cards from their graveyard on the bottom of their library in a 
 34	34	destroy target creature	Fatal Push: destroy target creature if it has mana value 2 or less
 33	33	activated abilities of	Training Grounds: activated abilities of creatures you control cost {2} less to activate
 33	33	counter target spell	Siren Stormtamer: counter target spell or ability that targets you or a creature you control
 32	33	SUBJ can block	Wall of Glare: this can block any number of creatures
-31	32	if a source	Gisela, Blade of Goldnight: if a source would deal damage to you or a permanent you control, prevent half that damage, rounded u
+32	34	prevent all damage	Eerie Interference: prevent all damage that would be dealt to you and creatures you control this turn by creatures
 30	30	SUBJ can't block	Mirri, Weatherlight Duelist: each opponent can't block with more than one creature this combat
-30	31	exile up to	Skyclave Apparition: exile up to one target nonland, nontoken permanent you don't control with mana value 4 or less
-30	33	until your next	Karn, the Great Creator: until your next turn, up to one target noncreature artifact becomes an artifact creature with power 
-29	31	SUBJ may play	Dauthi Voidwalker: you may play it this turn without paying its mana cost
+30	31	if a source	Gisela, Blade of Goldnight: if a source would deal damage to you or a permanent you control, prevent half that damage, rounded u
+29	30	exile up to	Skyclave Apparition: exile up to one target nonland, nontoken permanent you don't control with mana value 4 or less
 28	28	SUBJ becomes the	Scuttlemutt: target creature becomes the color or colors of your choice
+28	30	SUBJ may play	Dauthi Voidwalker: you may play it this turn without paying its mana cost
 28	28	empower jace N	Sanctum Lurker: empower Jace 1
 28	29	exchange control of	Volatile Stormdrake: exchange control of this
+28	31	until your next	Karn, the Great Creator: until your next turn, up to one target noncreature artifact becomes an artifact creature with power 
 27	31	create a token	Irenicus's Vile Duplication: create a token that's a copy of target creature you control, except the token has flying and it isn'
 26	51	N/N	Joraga Treespeaker: 1/2
 26	26	SUBJ is a	Imprisoned in the Moon: enchanted permanent is a colorless land with "{T}: Add {C}"
@@ -47,36 +45,38 @@
 25	25	level N +	Joraga Treespeaker: level 5 +
 25	25	level N -N	Joraga Treespeaker: level 1 -4
 25	25	return target creature	Rakdos Joins Up: return target creature card from your graveyard to the battlefield with two additional +1/+1 counter
-24	24	SUBJ gain life	Strong, the Brutish Thespian: you gain life rather than lose life from radiation
+24	24	SUBJ get an	Tezzeret, Cruel Captain: you get an emblem with "At the beginning of combat on your turn, put three +1/+1 counters on target 
 24	24	choose up to	Season of Gathering: choose up to five {P} worth of modes
 24	24	starting with you	Druid of Purification: starting with you
-23	23	SUBJ	Eidolon of Countless Battles: this
-23	23	SUBJ get an	Tezzeret, Cruel Captain: you get an emblem with "At the beginning of combat on your turn, put three +1/+1 counters on target 
+23	23	SUBJ gain life	Strong, the Brutish Thespian: you gain life rather than lose life from radiation
 23	23	as an additional	Spirit Water Revival: as an additional cost to cast this
 23	23	if a creature	Liesa, Forgotten Archangel: if a creature an opponent controls would die, exile it instead
-22	22	SUBJ an opponent	Volatile Stormdrake: target creature an opponent controls
+22	22	SUBJ	Eidolon of Countless Battles: this
 22	22	SUBJ creature you	Metallic Mimic: each other creature you control of the chosen type enters with an additional +1/+1 counter on it
 22	23	all creatures able	Breaker of Armies: all creatures able to block this do so
 22	23	gain control of	Sower of Temptation: gain control of target creature for as long as this remains on the battlefield
 21	21	SUBJ can't cast	Deafening Silence: each player can't cast more than one noncreature spell each turn
 21	22	SUBJ may spend	Opposition Agent: you may spend mana as though it were mana of any color to cast them
-21	21	flip a coin	Tavern Scoundrel: flip a coin
 20	42	+ {M} -	Return the Favor: + {1} - copy target instant spell, sorcery spell, activated ability, or triggered ability
 20	23	choose a creature	Zenos yae Galvus // Shinryu, Transcendent Rival: choose a creature an opponent controls
+20	20	flip a coin	Tavern Scoundrel: flip a coin
 20	20	its power and	Malignus: its power and toughness are each equal to half the highest life total among your opponents, rounded 
+19	19	SUBJ an opponent	Volatile Stormdrake: target creature an opponent controls
 19	19	SUBJ can attack	Weathered Sentinels: this can attack players who attacked you during their last turn as though it didn't have defender
 19	19	SUBJ costs {M}{M}	Twinflame: this costs {2}{R} more to cast for each target beyond the first
 19	19	have this enter	Vesuva: have this enter tapped as a copy of any land on the battlefield
 19	19	sacrifice it unless	Uro, Titan of Nature's Wrath: sacrifice it unless it escaped
 19	20	your opponents can't	Void Winnower: your opponents can't cast spells with even mana values
-18	18	SUBJ doesn't untap	Tamiyo, Compleated Sage: it doesn't untap during its controller's next untap step
 18	18	SUBJ exiles a	Nicol Bolas, Dragon-God: each opponent exiles a card from their hand or a permanent they control
 18	18	SUBJ has all	Marvin, Murderous Mimic: this has all activated abilities of creatures you control that don't have the same name as this
 18	18	SUBJ loses all	Witness Protection: enchanted creature loses all abilities
 18	18	add N mana	Throne of Eldraine: add four mana of the chosen color
+18	18	create a number	Chittering Witch: create a number of 1/1 black Rat creature tokens
 18	18	draw cards equal	Ancient Silver Dragon: draw cards equal to the result
-18	18	put a number	Canopy Gargantuan: put a number of +1/+1 counters on each other creature you control
-18	18	return it to	Luminous Broodmoth: return it to the battlefield under its owner's control with a flying counter on it
 18	18	the same is	Maskwood Nexus: the same is true for creature spells you control and creature cards you own that aren't on the battl
 17	17	all damage that	Pariah: all damage that would be dealt to you is dealt to enchanted creature instead
 17	17	if this would	Blightsteel Colossus: if this would be put into a graveyard from anywhere, reveal this
+17	18	prevent all combat	Take the Bait: prevent all combat damage that would be dealt to you and planeswalkers you control this turn
+17	17	put a sticker	Ticketomaton: put a sticker on a nonland permanent you own
+17	17	put target creature	The Darkness Crystal: put target creature card exiled with this onto the battlefield tapped under your control with two ad
+16	17	amass orcs N	Sauron, the Dark Lord: amass Orcs 1
