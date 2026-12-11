@@ -192,6 +192,14 @@ def _while_exiled(e):
 #: Wordings the old parser doesn't know that say exactly what one it knows says,
 #: and how to turn the reading of the one into the reading of the other.
 _REPHRASE = (
+    # "exile target card from an opponent's graveyard": the old parser's "in an
+    # opponent's graveyard", a card there whose controller is its owner (the
+    # engine sets a card's controller to its owner off the battlefield)
+    (
+        re.compile(r"\b(target (?:[\w-]+ ){0,3}cards? )from an opponent's graveyard\b"),
+        r"\1in an opponent's graveyard",
+        None,
+    ),
     # "up to two target creatures each get +2/+2": "each" adds nothing (CR 608.2c)
     (re.compile(r"\b(\w+s) each (get|gain|have)\b"), r"\1 \2", None),
     # "draw two additional cards": drawing is drawing, however many before
