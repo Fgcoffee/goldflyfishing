@@ -776,6 +776,19 @@ things, which I haven't started (for the auditor to decide):
   conditions (a snow land, two or more Vampires, a creature died this turn,
   ...) stay inactive (`UNDERSTOOD`). Test: `cast_only_real.test.ts`. Unlock
   review: 208 user and 200 bench games, 0 errors, 0 digests differ.
+- **Built: `next-time-this-turn`** (12 Dec; Circle of Protection: Red), for
+  "The next time a [colour / artifact] source of your choice would deal
+  damage to you this turn, prevent that damage." CR 609.7a: the source is
+  chosen as it resolves (agent hook `chooseDamageSource`; default the
+  opponents' biggest attacking creature of that kind, else their biggest
+  creature, else their topmost spell). CR 615.8: "These effects prevent the
+  next instance of damage from that source"; CR 615.9: "the shield rechecks
+  the source's properties" (the shield's filter keeps the colour/type). A
+  one-shot shield with no size is now used up by its first event
+  (replacement.ts). Other wordings (redirects, "any target", "of the chosen
+  color", draws, dice) stay inactive: 18 of 69 ability texts read. Test:
+  `next_time_real.test.ts`. Unlock review: 208 user and 200 bench games,
+  0 errors, 0 digests differ.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,

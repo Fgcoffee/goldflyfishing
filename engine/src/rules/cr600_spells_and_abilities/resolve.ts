@@ -90,7 +90,7 @@ import { moveObject, removeFromZone } from "../zones";
 import { linkedObjects } from "../cr100_game_concepts/actions";
 import { chooseNewTargets, copyPermanent, copySpell, MAY_CHOOSE_NEW_TARGETS, transform } from "../cr700_additional_rules/faces";
 import { canPayCost, payCost } from "./paying";
-import { animationOf, protectionColour, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
+import { animationOf, nextTimeShieldOf, protectionColour, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
 import { Act, registerStandingRequirement, requirement } from "../cr500_turn_structure/restrictions";
 import { commanderColorIdentity } from "../cr903_commander/color_identity";
 import { emit } from "../emit";
@@ -1621,6 +1621,10 @@ registerExecutor(ir("EffectKind.DUMMY"), (resolution, effect) => {
     registerContinuous(resolution, protectionGrant(effect, protectionColour(resolution.game, resolution.controller)));
     return;
   }
+  if (effect.rule === "next-time-this-turn") {
+    nextTimeShield(resolution, effect);
+    return;
+  }
   if (effect.rule === "becomes-creature-until-end-of-turn") {
     animate(resolution, effect);
     return;
@@ -1661,6 +1665,52 @@ function animate(resolution: Resolution, effect: Effect): void {
   if (a.keywords.length > 0) parts.push({ ...base, kind: ir("EffectKind.GRANT_ABILITY"), keywords: a.keywords });
   parts.push({ ...base, kind: ir("EffectKind.SET_PT"), amount: { $: "Value", constant: a.power }, amount2: { $: "Value", constant: a.toughness } });
   for (const part of parts) registerContinuous(resolution, part as unknown as Effect);
+}
+
+/** What agents may implement to choose a source of damage (CR 609.7a). */
+interface DamageSourceChooser {
+  chooseDamageSource?(game: Game, chooser: PlayerId, options: readonly GameObject[]): ObjectId;
+}
+
+/**
+ * Circle of Protection: Red: "The next time a red source of your choice would
+ * deal damage to you this turn, prevent that damage." CR 609.7a: the source
+ * is chosen as the effect resolves (a permanent or a spell on the stack);
+ * CR 615.8: the shield prevents "the next instance of damage from that
+ * source"; CR 615.9: "When the source would deal damage, the shield rechecks
+ * the source's properties". With no agent's choice: the opponents' biggest
+ * attacking creature of that kind, else their biggest creature, else their
+ * topmost spell.
+ */
+function nextTimeShield(resolution: Resolution, effect: Effect): void {
+  const game = resolution.game;
+  const wanted = nextTimeShieldOf(str(effect.text));
+  if (wanted === null) return;
+  const me = resolution.controller;
+  const fits = (obj: GameObject): boolean => {
+    const c = characteristicsOf(game, obj);
+    return (wanted.colors === 0 || (c.colors & wanted.colors) !== 0) && (wanted.types === 0 || (c.typeLine.types & wanted.types) !== 0);
+  };
+  const theirs = permanents(game).filter((o) => o.controller !== me && fits(o));
+  const spells = game.stack.map((id) => game.objects.get(id)).filter((o): o is GameObject => o !== undefined && o.controller !== me && fits(o));
+  const options = [...theirs, ...spells];
+  if (options.length === 0) return;
+  const power = (o: GameObject): number => characteristicsOf(game, o).power ?? -1;
+  const attacking = new Set<ObjectId>([...((game.combat as { attacking?: Map<ObjectId, PlayerId> } | null)?.attacking?.keys() ?? [])]);
+  const byThreat = [...theirs].filter((o) => isCreature(characteristicsOf(game, o))).sort((a, b) => Number(attacking.has(b.id)) - Number(attacking.has(a.id)) || power(b) - power(a) || a.id - b.id);
+  const fallback = byThreat[0] ?? spells[spells.length - 1] ?? options[0]!;
+  const agent = agentOf(game, me) as DamageSourceChooser | null;
+  const picked = agent?.chooseDamageSource?.(game, me, options);
+  const source = options.find((o) => o.id === picked) ?? fallback;
+  const filter = { $: "ObjectFilter", specific: [source.id], colors_any: wanted.colors, types_any: wanted.types, zones: { $set: [Zone.BATTLEFIELD, Zone.STACK] } };
+  const built = replacementFromEffect(
+    { $: "Effect", kind: ir("EffectKind.PREVENT_DAMAGE"), players: { $: "PlayerFilter", scope: PS.SPECIFIC, specific: me }, damage_source: filter, duration: ir("Duration.END_OF_TURN"), text: str(effect.text) } as unknown as Effect,
+    { source: resolution.source, controller: me, duration: ir("Duration.END_OF_TURN"), createdTurn: game.turn },
+  );
+  if (built === null) return;
+  built.amount = -1;
+  built.oneShot = true;
+  registerReplacementEffect(game, built);
 }
 
 /** What agents may implement to pick the card another player discards (Duress). */

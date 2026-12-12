@@ -523,6 +523,9 @@ function perform(game: Game, effect: ReplacementEffect, e: GameEvent): GameEvent
       // CR 615.7: "the next 3 damage" is a shield of three, spent across events.
       effect.amount -= prevented;
       if (effect.amount <= 0) effect.used = true;
+    } else if (effect.oneShot) {
+      // CR 615.8: "the next time ... would deal damage": the next instance, all of it.
+      effect.used = true;
     }
     emit(game, event(EventKind.DAMAGE_PREVENTED, { objectId: e.objectId, player: e.player, source: e.source, amount: prevented }));
     return remaining <= 0 ? null : withAmount(e, remaining);
