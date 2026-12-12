@@ -481,6 +481,12 @@ def _loses_all_and(words: str):
     return lose + _remap(rest, same)
 
 
+_SELF_DAMAGE = re.compile(
+    r"(?P<subj>[Tt]arget [^,.]*?creature[^,.]*?) deals damage"
+    r" (?:to itself equal to its power|equal to its power to itself)\.?"
+)
+
+
 _ITS = "mesh-its"
 
 
@@ -1114,6 +1120,27 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
     both = _loses_all_and(words)
     if both is not None:
         return both
+    m = _SELF_DAMAGE.fullmatch(words.strip())
+    if m:
+        # "target creature deals damage to itself equal to its power" (Justice
+        # Strike): the old parser's bite, the creature both source and recipient
+        bite = old_read(f"{m.group('subj')} deals damage equal to its power to target creature.")
+        if bite is not None:
+            hits = [n for x in bite for n in x.walk() if n.kind is EffectKind.DAMAGE]
+            if (
+                len(hits) == 1
+                and hits[0].damage_source is not None
+                and hits[0].damage_source.remembered
+            ):
+
+                def itself(e):
+                    if e.kind is EffectKind.DAMAGE:
+                        return dataclasses.replace(
+                            e, targets=ObjectFilter(remembered=True), is_targeted=False
+                        )
+                    return e
+
+                return _remap(bite, itself)
     halved = _halved(words)
     if halved is not _NOT_THIS:
         return halved
