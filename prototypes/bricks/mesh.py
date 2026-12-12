@@ -397,6 +397,92 @@ _REPHRASE = (
 )
 
 
+_NOT_THIS = object()
+
+#: "shuffle your graveyard into your library", "each player shuffles their
+#: hand and graveyard into their library"
+_SHUFFLE_GY = re.compile(
+    r"\b(?:(?P<each>[Ee]ach player) shuffles their|(?P<you>[Ss]huffle) your)"
+    r" (?P<what>hand and graveyard|graveyard and hand|graveyard) into (?:their|your) library\b"
+)
+
+
+def _shuffle_graveyard(words: str):
+    """CR 701.24a: shuffling a graveyard (and a hand) into a library is putting
+    those cards into it and shuffling it, which the old parser reads from "put
+    all cards from your graveyard into your library, then shuffle". ``_NOT_THIS``
+    when the wording isn't there."""
+    from mtgfish.rules.kernel.query import ControllerRelation, PlayerScope
+
+    m = _SHUFFLE_GY.search(words)
+    if m is None:
+        return _NOT_THIS
+    hand = "hand" in m.group("what")
+
+    def zoned(e):
+        t = e.targets
+        if (
+            hand
+            and e.kind is EffectKind.MOVE_ZONE
+            and t is not None
+            and t.zones == frozenset({Zone.GRAVEYARD})
+        ):
+            return dataclasses.replace(
+                e, targets=dataclasses.replace(t, zones=frozenset({Zone.HAND, Zone.GRAVEYARD}))
+            )
+        return e
+
+    if m.group("you"):
+        put = "Put" if m.group("you")[0] == "S" else "put"
+        effects = old_read_rephrased(
+            words[: m.start()]
+            + f"{put} all cards from your graveyard into your library, then shuffle"
+            + words[m.end() :]
+        )
+        moves = [
+            n
+            for e in effects or ()
+            for n in e.walk()
+            if n.kind is EffectKind.MOVE_ZONE
+            and n.targets is not None
+            and n.targets.zones == frozenset({Zone.GRAVEYARD})
+        ]
+        if effects is None or len(moves) != 1:
+            return None
+        return _remap(effects, zoned)
+    # "Each player shuffles their hand and graveyard into their library, then
+    # draws seven cards" (Timetwister): every graveyard into its owner's library
+    # (CR 400.3), each library shuffled, then the rest for each player
+    whole = re.fullmatch(
+        r"[Ee]ach player shuffles their [a-z ]+ into their library(?:,? then (?P<rest>[^.,]+))?\.?",
+        words.strip(),
+    )
+    if whole is None:
+        return None
+    base = old_read("Put all cards from your graveyard into your library, then shuffle.")
+    if base is None:
+        return None
+    each = PlayerFilter(scope=PlayerScope.EACH_PLAYER)
+
+    def everyone(e):
+        e = zoned(e)
+        if e.kind is EffectKind.MOVE_ZONE and e.targets is not None:
+            return dataclasses.replace(
+                e, targets=dataclasses.replace(e.targets, owner=ControllerRelation.ANY)
+            )
+        if e.kind is EffectKind.SHUFFLE:
+            return dataclasses.replace(e, players=each)
+        return e
+
+    effects = _remap(base, everyone)
+    if whole.group("rest"):
+        rest = old_read_rephrased(f"Each player {whole.group('rest')}.")
+        if rest is None:
+            return None
+        effects = effects + list(rest)
+    return effects
+
+
 def old_read_rephrased(words: str) -> list[Effect] | None:
     """The old parser's reading, or that of a wording it knows that says the same."""
     effects = old_read(words)
@@ -432,6 +518,9 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
                 text=f"blocks this creature this {m.group('when')} if able",
             )
         ]
+    shuffled = _shuffle_graveyard(words)
+    if shuffled is not _NOT_THIS:
+        return shuffled
     m = re.fullmatch(
         r"(?P<subj>.+?) can't block (?P<what>(?!(?:this|alone|unless|each|that|any|target|it|or|and|if|as|for|with|more)\b)[^,.]+?)\.?",
         words.strip(),
