@@ -69,7 +69,7 @@
    "face": 0,
    "face_name": "Questing Beast",
    "card_hash": "7c67bec0c182f7de3468321ec5e20d4d",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -136,8 +136,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-plain-combat-damage-that",
-       "text": "Combat damage that would be dealt by creatures you control can't be prevented ."
+       "rule": "damage-cant-be-prevented",
+       "text": "Combat damage that would be dealt by creatures you control can't be prevented."
       }
      ],
      "text": "Combat damage that would be dealt by creatures you control can't be prevented."
@@ -183,33 +183,8 @@
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Combat damage that would be dealt by creatures you control can't be prevented.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "Combat",
-      "damage",
-      "that",
-      "would",
-      "be",
-      "dealt",
-      "by",
-      "creatures",
-      "you",
-      "control",
-      "can't",
-      "be",
-      "prevented",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

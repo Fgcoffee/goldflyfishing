@@ -52,7 +52,7 @@
    "face": 0,
    "face_name": "Rest in Peace",
    "card_hash": "16845ab9523e0f73c785f86b899b6210",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -95,27 +95,15 @@
       {
        "$": "Effect",
        "kind": 998,
-       "keywords": [
-        "replacement"
-       ],
-       "rule": "unread-static-it",
+       "rule": "graveyard-replacement",
        "text": "If a card or token would be put into a graveyard from anywhere, exile it instead."
       }
      ],
      "text": "If a card or token would be put into a graveyard from anywhere, exile it instead."
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "If a card or token would be put into a graveyard from anywhere, exile it instead.",
-     "reason": "\"it\" names nothing here",
-     "rule": "static-it"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

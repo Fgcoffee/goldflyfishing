@@ -65,7 +65,7 @@
    "face": 0,
    "face_name": "Alisaie Leveilleur",
    "card_hash": "cca6d86dacf558144e80d90fe2ff9eb4",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -97,39 +97,15 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-plain-the-second-spell",
-       "text": "The second spell you cast each turn costs {2} less to cast ."
+       "rule": "spell-cost-reduction",
+       "text": "The second spell you cast each turn costs {2} less to cast."
       }
      ],
      "text": "The second spell you cast each turn costs {2} less to cast."
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "The second spell you cast each turn costs {2} less to cast.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "The",
-      "second",
-      "spell",
-      "you",
-      "cast",
-      "each",
-      "turn",
-      "costs",
-      "{2}",
-      "less",
-      "to",
-      "cast",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

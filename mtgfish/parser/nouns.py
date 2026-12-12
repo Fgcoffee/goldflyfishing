@@ -560,7 +560,15 @@ def _ability_noun(stream: Stream, spec: ObjectFilter) -> ObjectFilter | None:
     mark = stream.mark()
     stream.accept("a", "an", "the")
     targeted = bool(stream.accept("target"))
-    stream.accept("triggered", "activated", "loyalty", "mana")
+    # "activated or triggered ability" is any ability. A lone "activated",
+    # "triggered", "loyalty" or "mana" narrows it to a kind of ability the
+    # filter has no field for: dropped, Stifle-style "counter target
+    # activated ability" also countered triggered ones (audit note, 12 Dec),
+    # so the phrase is not read.
+    if not (stream.accept_phrase("activated or triggered") or stream.accept_phrase("triggered or activated")):
+        if stream.at("triggered", "activated", "loyalty", "mana"):
+            stream.reset(mark)
+            return None
     if stream.peek().lower not in _ABILITY_NOUNS:
         stream.reset(mark)
         return None
