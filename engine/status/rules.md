@@ -762,6 +762,20 @@ things, which I haven't started (for the auditor to decide):
   (`UNDERSTOOD` in dummies.ts). Test: `animation_real.test.ts`. Unlock
   review: 208 user games 0 differ; 200 bench games 40 differ (the man-lands
   now animate), 0 errors, runaways 14 = 14.
+- **Built: `cast-only-restriction`** (12 Dec; Heavy Fog, Illusory Angel).
+  CR 601.3: "A player can begin to cast a spell only if a rule or effect
+  allows that player to cast it"; CR 307.5 for the timing words. The words
+  after "cast this spell only" are read as alternatives ("or") of known
+  phrases (`castRestrictionOf`, dummies.ts): during combat / the declare
+  attackers or blockers step / an upkeep / your end step, on your or an
+  opponent's turn, before or after blockers are declared, before the combat
+  damage step, before attackers are declared, before or after combat, after
+  their upkeep, "if you've been attacked this step" / "a creature is
+  attacking you", "if you've cast another spell this turn". `castable`
+  (legality.ts) checks them. 56 of 65 wordings are read; the 9 other
+  conditions (a snow land, two or more Vampires, a creature died this turn,
+  ...) stay inactive (`UNDERSTOOD`). Test: `cast_only_real.test.ts`. Unlock
+  review: 208 user and 200 bench games, 0 errors, 0 digests differ.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,
