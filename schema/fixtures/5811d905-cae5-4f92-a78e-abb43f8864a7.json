@@ -59,6 +59,7 @@
         "types_all": 4,
         "up_to": true
        },
+       "is_targeted": true,
        "duration": 1,
        "granted_abilities": [
         {

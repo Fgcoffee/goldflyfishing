@@ -187,6 +187,7 @@
          },
          "duration": 1,
          "types": 5,
+         "rule": "replaces-types",
          "text": "becomes"
         },
         {

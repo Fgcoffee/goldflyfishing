@@ -74,7 +74,8 @@
           "$set": [
            1
           ]
-         }
+         },
+         "owner": 4
         }
        },
        "is_targeted": true,

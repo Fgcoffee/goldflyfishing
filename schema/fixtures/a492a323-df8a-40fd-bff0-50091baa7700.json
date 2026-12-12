@@ -147,6 +147,7 @@
           "Elk"
          ],
          "types": 4,
+         "rule": "replaces-types",
          "text": "becomes"
         },
         {

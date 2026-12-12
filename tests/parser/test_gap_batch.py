@@ -1085,3 +1085,52 @@ def test_shuffle_your_graveyard_into_your_library():
     stream = Stream.of("target player shuffles their graveyard into their library")
     found = parse_effects(stream)
     assert not (found and stream.done and found[0].kind is EffectKind.MOVE_ZONE)
+
+
+@pytest.mark.parametrize("name", ["Phyrexian Purge", "Scapegoat"])
+def test_any_number_of_target_is_targeted(card_db, name):
+    """F90 (CR 115.1): "any number of target creatures" is a target."""
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup(name)).faces[0]
+    nodes = [n for a in face.abilities for e in a.effects for n in e.walk() if n.targets is not None and n.targets.up_to]
+    assert nodes and all(n.is_targeted for n in nodes)
+
+
+def test_double_the_power_is_plus_x_plus_zero(card_db):
+    """F89 (CR 701.10b)."""
+    from mtgfish.parser.compile import parse_card
+
+    effect = parse_card(card_db.lookup("Unleash Fury")).faces[0].abilities[0].effects[0]
+    assert effect.kind is EffectKind.MODIFY_PT and effect.amount2.kind is ValueKind.CONSTANT and effect.amount2.constant == 0
+
+
+@pytest.mark.parametrize("name", ["Sword of War and Peace", "Black Vise"])
+def test_cards_in_their_hand_is_that_players_hand(card_db, name):
+    """F88: the count's owner is the player the sentence is about."""
+    from mtgfish.parser.compile import parse_card
+    from mtgfish.rules.kernel.enums import Zone
+    from mtgfish.rules.kernel.query import ControllerRelation
+
+    face = parse_card(card_db.lookup(name)).faces[0]
+    ability = next(a for a in face.abilities if "their hand" in a.text)
+
+    def filters(value):
+        if value is None:
+            return []
+        own = [value.filter] if value.filter is not None else []
+        return own + [f for op in value.operands for f in filters(op)]
+
+    found = [f for e in ability.effects for n in e.walk() for f in filters(n.amount) if f.zones == frozenset({Zone.HAND})]
+    assert any(f.owner is ControllerRelation.SPECIFIC for f in found)
+    assert not any(f.owner is ControllerRelation.ANY for f in found)
+
+
+@pytest.mark.parametrize("name", ["Turn to Frog", "Frogify", "Kenrith's Transformation"])
+def test_becomes_a_type_replaces_types(card_db, name):
+    """F85 (CR 205.1a)."""
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup(name)).faces[0]
+    adds = [n for a in face.abilities for e in a.effects for n in e.walk() if n.kind is EffectKind.ADD_TYPE]
+    assert adds and all(n.rule == "replaces-types" for n in adds)

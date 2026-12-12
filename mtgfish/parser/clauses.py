@@ -6622,6 +6622,15 @@ def _becomes_type(stream: Stream) -> Effect | None:
                 text="loses all abilities",
             )
         )
+    # F85, CR 205.1a: "becomes a blue Frog", "is a green Elk creature" set
+    # the types (the new ones replace the old of the same kind) unless the
+    # sentence keeps them ("in addition to its other types", "still a ...":
+    # CR 205.1b). The engine sets them for rule "replaces-types" (layer 4).
+    end = stream.mark()
+    while end < len(stream.tokens) and stream.tokens[end].text != ".":
+        end += 1
+    rest = " ".join(t.lower for t in stream.tokens[stream.mark() : end])
+    keeps = "in addition to" in rest or "still" in rest.split()
     effects += [
         Effect(
             EffectKind.ADD_TYPE,
@@ -6630,6 +6639,7 @@ def _becomes_type(stream: Stream) -> Effect | None:
             keywords=spec.subtypes_all,
             duration=Duration.PERMANENT,
             is_targeted=targeted,
+            rule="" if keeps else "replaces-types",
             text="becomes",
         )
     ]
@@ -8080,10 +8090,8 @@ def _double_pt(stream: Stream) -> Effect | None:
     if not stream.accept("double"):
         stream.reset(mark)
         return None
-    if not (
-        stream.accept_phrase("the power and toughness of")
-        or stream.accept_phrase("the power of")
-    ):
+    both = stream.accept_phrase("the power and toughness of")
+    if not (both or stream.accept_phrase("the power of")):
         stream.reset(mark)
         return None
 
@@ -8097,10 +8105,11 @@ def _double_pt(stream: Stream) -> Effect | None:
         EffectKind.MODIFY_PT,
         targets=targets,
         amount=Value(kind=ValueKind.POWER, of_affected=True),
-        amount2=Value(kind=ValueKind.TOUGHNESS, of_affected=True),
+        # "Double the power of" (Unleash Fury) is +X/+0 (CR 701.10b; F89).
+        amount2=Value(kind=ValueKind.TOUGHNESS, of_affected=True) if both else Value.of(0),
         duration=duration,
         is_targeted=targeted,
-        text="double power and toughness",
+        text="double power and toughness" if both else "double power",
     )
 
 

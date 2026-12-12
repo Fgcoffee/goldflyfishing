@@ -60,13 +60,13 @@ describe("F85, CR 205.1a: setting types", () => {
     expect(line.subtypes).toEqual(["Elk"]);
     expect([b.chars(thopter).power, b.chars(thopter).toughness]).toEqual([3, 3]);
   });
-  it("as the parser reads it today (adding): still an artifact Thopter", () => {
+  it("as the parser reads it now (F85 builder, CR 205.1a): an Elk creature, not an artifact", () => {
     const b = board(false);
     const thopter = b.play("Ornithopter", 1);
     enchant(b, "Kenrith's Transformation", thopter);
     const line = typesOf(b, thopter);
-    expect(line.types & CardType.ARTIFACT).toBe(CardType.ARTIFACT);
-    expect(line.subtypes).toContain("Thopter");
+    expect(line.types & CardType.ARTIFACT).toBe(0);
+    expect(line.subtypes).toEqual(["Elk"]);
   });
   it("Frogify on Grizzly Bears: a Frog, not a Bear Frog", () => {
     const b = board(true);

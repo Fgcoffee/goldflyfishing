@@ -246,7 +246,7 @@ describe("open: the reading doesn't match the card", () => {
 
 
 
-  it.fails("F3 Sudden Impact and F49 Viseling count only that player's hand", () => {
+  it("F3 Sudden Impact and F49 Viseling count only that player's hand (fixed by F88)", () => {
     // KNOWN: F3 - the hand count has no owner, so it counts every hand.
     for (const [name, text] of [["Sudden Impact", "that player's hand"], ["Viseling", "their hand"]] as const) {
       const amount = effects(ability(name, text)).find((e) => e.kind === EK.DAMAGE)!.amount!;

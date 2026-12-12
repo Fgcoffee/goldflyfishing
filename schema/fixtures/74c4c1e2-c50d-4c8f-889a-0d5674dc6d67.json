@@ -95,6 +95,7 @@
            "keywords": [
             "Frog"
            ],
+           "rule": "replaces-types",
            "text": "becomes"
           },
           {

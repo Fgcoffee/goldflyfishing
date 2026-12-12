@@ -541,9 +541,11 @@ def _peek_targeted(stream: Stream) -> bool:
         if token.lower == "target":
             found = True
             break
+        # "any number of target creatures" (Phyrexian Purge, Scapegoat; F90):
+        # "number" after "any" was not skipped, so they read untargeted.
         if token.lower in ("up", "to", "another", "other", "each", "of", "all", "any") or (
             token.kind is TokenKind.NUMBER
-        ):
+        ) or (token.lower == "number" and stream.tokens[stream.mark() - 1].lower == "any"):
             stream.next()
             continue
         break
@@ -2306,6 +2308,19 @@ def _in_a_players_zone(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
         # article - and the count was of every player's hand.
         stream.reset(mark)
         return spec
+    if stream.at("their", "his", "her") or stream.at_phrase("that player's"):
+        # "the number of cards in their hand" (Sword of War and Peace, Black
+        # Vise; F88): the hand of the player the sentence is about - the
+        # owner SPECIFIC, which the engine binds to that player (one target,
+        # or each in turn), as "they control" does for the controller.
+        # Fell to ``parse_zone`` as an article, it counted every hand.
+        look = stream.mark()
+        if not stream.accept("their", "his", "her"):
+            stream.accept_phrase("that player's")
+        zone = parse_zone(stream)
+        if zone is not None and zone is not Zone.BATTLEFIELD:
+            return replace(spec, zones=frozenset({zone}), owner=ControllerRelation.SPECIFIC)
+        stream.reset(look)
     owner, _ = parse_player_filter(stream)
     zone = parse_zone(stream)
     if zone is None:
@@ -2681,6 +2696,15 @@ def parse_value(stream: Stream) -> Value | None:
             return Value(kind=ValueKind.COMMANDER_COLOUR_IDENTITY)
 
     if stream.accept_phrase("the number of") or stream.accept_phrase("a number of"):
+        # "the number of colors among permanents you control" (Aurora
+        # Awakener, Moonveil Regent): distinct colours, as "for each color
+        # among" already reads (COLOURS_AMONG).
+        look = stream.mark()
+        if stream.accept("colors", "colours") and stream.accept("among"):
+            among = parse_object_filter(stream)
+            if among is not None:
+                return _arithmetic_tail(stream, Value(kind=ValueKind.COLOURS_AMONG, filter=among))
+        stream.reset(look)
         counter = _counter_type(stream)
         if counter:
             # "the number of +1/+1 counters on it" counts counters, not
