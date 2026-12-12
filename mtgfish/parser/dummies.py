@@ -95,7 +95,7 @@ DUMMIES: tuple[Dummy, ...] = (
         "if this would be put into a graveyard from anywhere, exile it instead (a replacement on the"
         " card itself)",
         "614.1a",
-        whole=(r"if this (?:card |creature |permanent )?would be put into a graveyard from anywhere,"
+        whole=(r"if this (?:card |creature |permanent |aura |artifact |enchantment )?would be put into a graveyard from anywhere,"
                r" exile it instead\.",),
     ),
     Dummy(
@@ -202,7 +202,7 @@ DUMMIES: tuple[Dummy, ...] = (
         "Alchemy: empower the named planeswalker N (put N loyalty-boosting perpetual counters on it"
         " wherever it is)",
         "",
-        whole=(_COST + r"empower [a-z]+ \d+\.",),
+        whole=(_COST + r"empower [a-z]+ (?:\d+|x)\.",),
     ),
     Dummy(
         "doesnt-untap-next-untap-step",
@@ -317,6 +317,16 @@ def _norm(text: str) -> str:
     return text if text.endswith(".") else text + "."
 
 
+#: The cost prefix of an activated ability, for family modules' patterns.
+COST = _COST
+#: The flag names (defined again with their meaning below), available to the
+#: family modules imported next.
+DRAWBACK, BONUS, REPLACEMENT = "drawback", "bonus", "replacement"
+
+from .families import family_dummies as _family_dummies  # noqa: E402  (needs Dummy and COST)
+
+DUMMIES = DUMMIES + _family_dummies()
+
 _WHOLE = [(d, re.compile(p)) for d in DUMMIES for p in d.whole]
 _RIDER = [(d, re.compile(p)) for d in DUMMIES for p in d.rider]
 
@@ -414,6 +424,10 @@ FLAGS: dict[str, frozenset[str]] = {
     # (doesnt-untap-next-untap-step has no flag: on an opponent's creatures
     # it is a bonus, on your own lands - Rhonas's Last Stand - a drawback.)
 }
+
+from .families import family_flags as _family_flags  # noqa: E402
+
+FLAGS.update(_family_flags())
 
 _DRAWBACK_WORDS = re.compile(
     r"enters? (?:the battlefield )?tapped|doesn't untap|don't untap|can't attack|can't block"

@@ -883,8 +883,11 @@ def test_static_it_refusal_keeps_an_outline_and_stays_unread(card_db):
 
     face = parse_card(card_db.lookup("Liesa, Forgotten Archangel")).faces[0]
     ability = next(a for a in face.abilities if "would" in a.text)
-    assert _unread(ability) and not ability.unparsed
-    assert ability.effects[0].rule == "unread-static-it"
+    assert not ability.unparsed
+    # Liesa's wording is now the registered family kind (families/
+    # c_replacement_costs.py), which a refused static takes in preference to
+    # the anonymous ``unread-static-it``.
+    assert ability.effects[0].rule == "would-die-instead"
 
 
 @pytest.mark.parametrize(
@@ -1049,3 +1052,36 @@ def test_hand_attack_is_the_named_kind_with_its_filter(card_db):
     face = parse_card(card_db.lookup("Inquisition of Kozilek")).faces[0]
     node = next(n for a in face.abilities for e in a.effects for n in e.walk() if n.kind is EffectKind.DUMMY)
     assert node.rule == "choose-discard-from-hand" and node.targets.mana_value is not None
+
+
+@pytest.mark.parametrize("text, reads", [
+    ("target activated or triggered ability", True),
+    ("target activated ability", False),
+    ("target triggered ability you control", False),
+])
+def test_an_ability_kind_the_filter_cannot_hold_is_not_read(card_db, text, reads):
+    """Stifle reads; "counter target activated ability" (Squelch) would also
+    counter triggered abilities, so it is not read (audit note, 12 Dec)."""
+    stream = Stream.of(text)
+    found = parse_object_filter(stream)
+    assert (found is not None and stream.done and found.is_ability) is reads
+
+
+@pytest.mark.parametrize("name", ["Energy Storm", "Choke", "Back to Basics", "Meekstone"])
+def test_group_untap_lock_is_the_untap_restriction(card_db, name):
+    from mtgfish.parser.compile import parse_card
+    from mtgfish.rules.cr500_turn_structure.restrictions import Act
+
+    face = parse_card(card_db.lookup(name)).faces[0]
+    ability = next(a for a in face.abilities if "untap" in a.text)
+    acts = [r.act for e in ability.effects for n in e.walk() for r in (n.restrictions or ())]
+    assert acts == [Act.UNTAP_DURING_UNTAP_STEP]
+
+
+def test_shuffle_your_graveyard_into_your_library():
+    stream = Stream.of("shuffle your graveyard into your library")
+    found = parse_effects(stream)
+    assert stream.done and found[0].kind is EffectKind.MOVE_ZONE and "shuffle" in found[0].keywords
+    stream = Stream.of("target player shuffles their graveyard into their library")
+    found = parse_effects(stream)
+    assert not (found and stream.done and found[0].kind is EffectKind.MOVE_ZONE)

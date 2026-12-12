@@ -157,3 +157,15 @@ def test_an_additional_one_mana_of_the_chosen_color(card_db, name):
     face = parse_card(card_db.lookup(name)).faces[0]
     add = next(e for a in face.abilities if "tapped for mana" in a.text for e in a.effects if e.kind is EffectKind.ADD_MANA)
     assert add.colors_chosen
+
+
+def test_dummy_names_are_unique_and_each_has_needs_and_patterns():
+    """Families (mtgfish/parser/families/) add to the registry; a name may
+    appear once, and every kind says what the engine must do."""
+    from collections import Counter
+
+    from mtgfish.parser.dummies import DUMMIES
+
+    names = Counter(d.name for d in DUMMIES)
+    assert [n for n, c in names.items() if c > 1] == []
+    assert all(d.needs.strip() for d in DUMMIES)

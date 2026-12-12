@@ -4023,6 +4023,8 @@ def _doesnt_untap(stream: Stream) -> Effect | None:
     if any(
         stream.accept_phrase(f"during {whose} next untap step")
         for whose in ("its controller's", "their controller's", "that player's", "your")
+    ) or stream.accept_phrase("during their controllers' next untap steps") or stream.accept_phrase(
+        "during their next untap step"
     ):
         # One turn of freeze (Frost Breath's second sentence): no Duration
         # ends at a player's next untap step, so it is the named kind
@@ -4036,8 +4038,25 @@ def _doesnt_untap(stream: Stream) -> Effect | None:
             text="doesn't untap during its controller's next untap step",
         )
     if plural:
-        # "Those creatures don't untap during ..." without "next": not read.
-        return None
+        # "Creatures with flying don't untap during their controllers' untap
+        # steps" (Energy Storm, Choke, Back to Basics): the same standing
+        # restriction over a group. "Those creatures ..." (a back-reference)
+        # without "next" is not read.
+        if subject.remembered or not stream.accept_phrase("during their controllers' untap steps"):
+            return None
+        return Effect(
+            EffectKind.RESTRICTION,
+            targets=subject,
+            restrictions=(
+                Restriction(
+                    act=Act.UNTAP_DURING_UNTAP_STEP,
+                    subject=subject,
+                    text="don't untap during their controllers' untap steps",
+                ),
+            ),
+            duration=Duration.PERMANENT,
+            text="don't untap",
+        )
     if not (
         stream.accept_phrase("during its controller's untap step")
         or stream.accept_phrase("during your untap step")
@@ -9197,6 +9216,39 @@ def _owned_object(stream: Stream):
                 stream.next()
             return subject, targeted
     return None, False
+
+
+@clause("shuffle-graveyard-into-library")
+def _shuffle_graveyard_into_library(stream: Stream) -> Effect | None:
+    """"Shuffle your graveyard into your library" (Gaea's Blessing), "each
+    player shuffles their graveyard into their library" (Struggle // Survive):
+    every card in those graveyards moves to its owner's library, shuffled
+    (CR 701.24a). Only "you" and "each player"; a targeted or referred player
+    is not read here."""
+    from ..rules.kernel.query import PlayerScope as _PS
+
+    mark = stream.mark()
+    players, targeted = parse_player_filter(stream)
+    scope = players.scope if players is not None else _PS.YOU
+    if targeted or scope not in (_PS.YOU, _PS.EACH_PLAYER):
+        stream.reset(mark)
+        return None
+    if not stream.accept("shuffle", "shuffles"):
+        stream.reset(mark)
+        return None
+    if not (stream.accept_phrase("your graveyard into your library") or stream.accept_phrase(
+        "their graveyard into their library"
+    )):
+        stream.reset(mark)
+        return None
+    owner = ControllerRelation.YOU if scope is _PS.YOU else ControllerRelation.ANY
+    return Effect(
+        EffectKind.MOVE_ZONE,
+        targets=ObjectFilter(zones=frozenset({Zone.GRAVEYARD}), owner=owner),
+        zone=Zone.LIBRARY,
+        keywords=("shuffle",),
+        text="shuffle graveyard into library",
+    )
 
 
 @clause("shuffle-self-into-library")

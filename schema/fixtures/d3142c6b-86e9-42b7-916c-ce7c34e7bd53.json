@@ -65,7 +65,7 @@
    "face": 0,
    "face_name": "Bladehold War-Whip",
    "card_hash": "f8e5a25e0862f7ae6263af7791b6959c",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -88,8 +88,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-plain-equip-abilities-you",
-       "text": "Equip abilities you activate of other Equipment cost {1} less to activate ."
+       "rule": "ability-cost-reduction",
+       "text": "Equip abilities you activate of other Equipment cost {1} less to activate."
       }
      ],
      "text": "Equip abilities you activate of other Equipment cost {1} less to activate."
@@ -175,32 +175,8 @@
      "keyword": "Equip"
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Equip abilities you activate of other Equipment cost {1} less to activate.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "Equip",
-      "abilities",
-      "you",
-      "activate",
-      "of",
-      "other",
-      "Equipment",
-      "cost",
-      "{1}",
-      "less",
-      "to",
-      "activate",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

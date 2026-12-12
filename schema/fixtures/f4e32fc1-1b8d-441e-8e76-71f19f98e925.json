@@ -58,7 +58,7 @@
    "face": 0,
    "face_name": "Leyline of the Void",
    "card_hash": "3efc46a84691068bd65fc134584fd5e4",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -80,27 +80,15 @@
       {
        "$": "Effect",
        "kind": 998,
-       "keywords": [
-        "replacement"
-       ],
-       "rule": "unread-static-it",
+       "rule": "graveyard-replacement",
        "text": "If a card would be put into an opponent's graveyard from anywhere, exile it instead."
       }
      ],
      "text": "If a card would be put into an opponent's graveyard from anywhere, exile it instead."
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "If a card would be put into an opponent's graveyard from anywhere, exile it instead.",
-     "reason": "\"it\" names nothing here",
-     "rule": "static-it"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }
