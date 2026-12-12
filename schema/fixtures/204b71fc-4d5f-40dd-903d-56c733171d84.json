@@ -1,0 +1,112 @@
+{
+ "ir_version": 2,
+ "oracle_id": "204b71fc-4d5f-40dd-903d-56c733171d84",
+ "name": "Elixir of Immortality",
+ "card_hash": "0a1ab84927057df39374d6c3c6296f92",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "204b71fc-4d5f-40dd-903d-56c733171d84",
+  "name": "Elixir of Immortality",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Elixir of Immortality",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1
+    },
+    "oracle_text": "{2}, {T}: You gain 5 life. Shuffle this artifact and your graveyard into their owner's library."
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 1470,
+  "scryfall_uri": "https://scryfall.com/card/c21/243/elixir-of-immortality?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "204b71fc-4d5f-40dd-903d-56c733171d84",
+   "name": "Elixir of Immortality",
+   "face": 0,
+   "face_name": "Elixir of Immortality",
+   "card_hash": "0a1ab84927057df39374d6c3c6296f92",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-activated-your-graveyard-into",
+       "text": "your graveyard into their owner's library ."
+      }
+     ],
+     "text": "{2}, {T}: You gain 5 life. Shuffle this artifact and your graveyard into their owner's library.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 2,
+           "text": "{2}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "{2}, {T}: You gain 5 life. Shuffle this artifact and your graveyard into their owner's library.",
+     "reason": "not fully consumed",
+     "consumed": 9,
+     "remaining": [
+      "your",
+      "graveyard",
+      "into",
+      "their",
+      "owner's",
+      "library",
+      "."
+     ],
+     "rule": "activated"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}
