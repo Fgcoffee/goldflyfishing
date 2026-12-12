@@ -937,3 +937,14 @@ Checked and right:
 | # | Severity | Area | Finding |
 |---|---|---|---|
 | F87 | NOTE | rules (when built) | **The hand-attack kind's filter doesn't say whose hand it is.** Its `targets` is a hand-zone filter with no owner. The hand comes from the sentence before, "Target player reveals their hand", and the building must discard from that target player's hand (the ability's player target). Any other hand would be wrong. The ability's controller makes the choice, from the cards matching the filter (CR 701.9b). If no card matches, nothing is discarded. |
+
+**Rules, b4bad71 (F85, rules half) and fda5a7d (choose-discard-from-hand, lure, deck-construction-only): right.**
+
+- **F85, `settingTypes` (typeline.ts), layer 4.** The given card types replace the old ones, and instant/sorcery are kept (CR 205.1a). A subtype is dropped when a new subtype of its own kind replaces it. It is also dropped when no card type it goes with is left ("subtypes correlated with that card type will remain if they are also the subtypes of a card type the object currently has"). Supertypes are kept, as the CR leaves them.
+  - With no card types given, only subtypes are set, so Turn to Frog makes an artifact creature Frog (Turn to Frog ruling).
+  - Kenrith's Transformation on an Ornithopter gives an Elk creature, with the artifact type and Thopter gone (its ruling).
+  - The 205.1b phrases ("in addition to its other types", "still a") stay plain ADD_TYPE.
+  - F85's parser half is open: the builder must set `rule: "replaces-types"`.
+- **choose-discard-from-hand.** The hand is the player's who was just revealed to, or else the spell's one targeted player. The ability's controller picks among the cards matching the filter, and nothing is discarded when none match. This is CR 701.9b and closes **F87**.
+- **lure.** "All creatures able to block it do so" is one block requirement per possible blocker, with the maximum obeyed (CR 509.1c). An Aura's or Equipment's "enchanted / equipped creature" puts it on the creature it is attached to.
+- **deck-construction-only (Rat Colony).** This is a deck-construction rule (CR 100.2a), so nothing happens in play.
