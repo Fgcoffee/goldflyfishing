@@ -593,6 +593,83 @@ def _damage_to_both(m: re.Match) -> list[Effect] | None:
     return [dataclasses.replace(objects, players=players.players)]
 
 
+#: a count the old parser reads, put in place of an amount it can't, then
+#: swapped for the engine's value for that amount (Ouphe: a creature type no
+#: amount phrase is about)
+_SENTINEL_COUNT, _SENTINEL_EACH = "the number of Ouphes you control", "for each Ouphe you control"
+_OWN_SPELL = r"(?:this spell|this creature|this card|this)"
+
+
+def _amount_values():
+    from mtgfish.rules.kernel.query import PlayerScope, Value, ValueKind
+
+    opponents = Value(
+        kind=ValueKind.PLAYER_COUNT, players=PlayerFilter(scope=PlayerScope.EACH_OPPONENT)
+    )
+    colours = Value(kind=ValueKind.COLORS_OF_MANA_SPENT)
+    return (
+        # CR 702.125b: players who have left aren't counted (the engine's PLAYER_COUNT)
+        (re.compile(r"\bthe number of opponents you have\b"), _SENTINEL_COUNT, opponents),
+        (re.compile(r"\bfor each opponent you have\b"), _SENTINEL_EACH, opponents),
+        # CR 702.44a's count (converge): the colours of mana spent on the source,
+        # which the engine carries from the spell to the permanent
+        (
+            re.compile(rf"\bthe number of colors of mana spent to cast {_OWN_SPELL}\b"),
+            _SENTINEL_COUNT,
+            colours,
+        ),
+        (
+            re.compile(rf"\bfor each color of mana spent to cast {_OWN_SPELL}\b"),
+            _SENTINEL_EACH,
+            colours,
+        ),
+    )
+
+
+def _swap_value(v, new):
+    """``v`` with every count of Ouphes in it replaced by ``new``."""
+    from mtgfish.rules.kernel.query import ValueKind
+
+    if v is None:
+        return v
+    if (
+        v.kind is ValueKind.COUNT
+        and v.filter is not None
+        and "Ouphe" in (v.filter.subtypes_any + v.filter.subtypes_all)
+    ):
+        return new
+    if v.operands:
+        return dataclasses.replace(v, operands=tuple(_swap_value(o, new) for o in v.operands))
+    return v
+
+
+def _amount_swapped(words: str):
+    """The reading of ``words`` with an amount the old parser doesn't read (see
+    ``_amount_values``) read as the engine's value for it. ``_NOT_THIS`` when
+    there is no such amount."""
+    if "Ouphe" in words or "ouphe" in words:
+        return _NOT_THIS
+    # "for each color of mana spent to cast it" is the card's own spell only on
+    # its own enters line; in "whenever you cast a spell" it is that spell
+    words2 = re.sub(r"(\bthis enters\b.*\bspent to cast) it\b", r"\1 this", words)
+    for rx, sentinel, value in _amount_values():
+        m = rx.search(words2)
+        if m is None:
+            continue
+        effects = old_read_rephrased(words2[: m.start()] + sentinel + words2[m.end() :])
+        if effects is None:
+            return None
+
+        def swapped(e, value=value):
+            return dataclasses.replace(e, amount=_swap_value(e.amount, value)) if e.amount else e
+
+        effects = _remap(effects, swapped)
+        if "Ouphe" in repr(effects):
+            return None
+        return effects
+    return _NOT_THIS
+
+
 _NOT_THIS = object()
 
 #: "shuffle your graveyard into your library", "each player shuffles their
@@ -722,6 +799,9 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
         merged = _damage_to_both(m)
         if merged is not None:
             return merged
+    swapped = _amount_swapped(words)
+    if swapped is not _NOT_THIS:
+        return swapped
     shuffled = _shuffle_graveyard(words)
     if shuffled is not _NOT_THIS:
         return shuffled
