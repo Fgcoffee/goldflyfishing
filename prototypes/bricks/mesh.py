@@ -295,6 +295,29 @@ def _spell_or_permanent(e):
     return e
 
 
+def _that_is_a(m: re.Match) -> str:
+    """ "each other creature you control that's a Wolf or a Werewolf": the old
+    parser's "each other Wolf or Werewolf creature you control" (subtypes_any).
+    Left as it is unless every item is a subtype."""
+    from mtgfish.parser.nouns import singular
+
+    items = re.split(r",? (?:and/or|or|and) |, ", m.group("list"))
+    names = []
+    for item in items:
+        word = re.sub(r"^(?:an?|the) ", "", item.strip())
+        name = singular(word[:1].upper() + word[1:]) if word else None
+        if name is None:
+            return m.group(0)
+        names.append(name)
+    joined = (
+        names[0]
+        if len(names) == 1
+        else ", ".join(names[:-1]) + (", or " if len(names) > 2 else " or ") + names[-1]
+    )
+    noun = "creatures" if m.group("noun").endswith("s") else "creature"
+    return f"{m.group('det')}{joined} {noun} you control"
+
+
 _COLOURS = ("white", "blue", "black", "red", "green")
 
 
@@ -342,6 +365,16 @@ def _while_exiled(e):
 #: Wordings the old parser doesn't know that say exactly what one it knows says,
 #: and how to turn the reading of the one into the reading of the other.
 _REPHRASE = (
+    # "each other creature you control that's a Wolf or a Werewolf": "each other
+    # Wolf or Werewolf creature you control"
+    (
+        re.compile(
+            r"\b(?P<det>(?:[Ee]ach (?:other )?|[Oo]ther |[Aa]ll other |[Aa]ll )?)(?P<noun>creatures?) you control"
+            r" that(?:'s| is| are) (?P<list>(?:(?:an? )?[A-Za-z]+, )*(?:an? )?[A-Za-z]+,? (?:and/or|or) (?:an? )?[A-Za-z]+)\b"
+        ),
+        _that_is_a,
+        None,
+    ),
     # "create a tapped token that's a copy of it": the copy, entering tapped
     (
         re.compile(
