@@ -1868,6 +1868,8 @@ function lockedAmounts(resolution: Resolution, effect: Effect): Effect {
 export function registerContinuous(resolution: Resolution, effect: Effect): void {
   const game = resolution.game;
   const duration = num(effect.duration) || Duration.PERMANENT;
+  // CR 611.2b: "If the 'for as long as' duration never starts, the effect does nothing."
+  if (duration === Duration.WHILE_SOURCE_PERSISTS && !sourceIsOnTheBattlefield(resolution)) return;
   const push = (resolved: Effect): void => {
     game.continuousEffects.push({
       effect: resolved,
