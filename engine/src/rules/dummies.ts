@@ -9,7 +9,7 @@
 
 import { isStillPaired, pair } from "./cr700_additional_rules/soulbond";
 import type { Ability, Cost, Effect, ObjectFilter } from "../ir";
-import { CardType, Color, Duration, Step, Zone } from "../kernel/enums";
+import { CardType, Color, Duration, Phase, Step, Zone } from "../kernel/enums";
 import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, turnHistoryCountKey, type Game, type SpellRider } from "../kernel/game";
 import { addCounters, counterCount, isLive, ObjectKind, removeCounters } from "../kernel/gameobject";
 import { attach, exile, linkedObjects, sacrifice } from "./cr100_game_concepts/actions";
@@ -43,7 +43,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -82,6 +82,127 @@ function placeholderFlags(effect: Record<string, unknown>): Set<string> {
 }
 
 /** The unbuilt placeholder kinds anywhere in an ability (effects, costs, granted abilities), bonus ones aside. */
+/**
+ * Kinds built for some wordings only: a placeholder of such a kind whose
+ * wording isn't read keeps its ability inactive (as an unbuilt kind would).
+ */
+const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
+  "becomes-creature-until-end-of-turn": (e) => animationOf(String(e.text ?? "")) !== null,
+  "cast-only-restriction": (e) => castRestrictionOf(String(e.text ?? "")) !== null,
+};
+
+// -- cast-only-restriction ----------------------------------------------------------------
+
+type CastTest = (game: Game, caster: PlayerId) => boolean;
+
+/** Where the turn is: the steps in order, the postcombat main phase between combat and the end. */
+function turnPosition(game: Game): number {
+  return game.phase === Phase.POSTCOMBAT_MAIN ? 9.5 : game.step;
+}
+const attackedPlayer = (game: Game, caster: PlayerId): boolean =>
+  game.phase === Phase.COMBAT && [...((game.combat as { attacking?: Map<ObjectId, PlayerId> } | null)?.attacking?.values() ?? [])].includes(caster);
+
+const CAST_PHRASES: readonly [RegExp, CastTest][] = [
+  [/^during combat/, (g) => g.phase === Phase.COMBAT],
+  [/^during (?:the|your) declare attackers step/, (g) => g.step === Step.DECLARE_ATTACKERS],
+  [/^during the declare blockers step/, (g) => g.step === Step.DECLARE_BLOCKERS],
+  [/^during (?:your|an opponent's) upkeep/, (g) => g.step === Step.UPKEEP],
+  [/^during your end step/, (g) => g.step === Step.END_STEP],
+  [/^(?:during|on) your turn/, (g, p) => g.activePlayer === p],
+  [/^(?:during|on) an opponent's turn/, (g, p) => g.activePlayer !== p],
+  [/^before blockers are declared/, (g) => turnPosition(g) < Step.DECLARE_BLOCKERS],
+  [/^after blockers are declared/, (g) => turnPosition(g) >= Step.DECLARE_BLOCKERS && turnPosition(g) <= Step.END_OF_COMBAT],
+  [/^before the combat damage step/, (g) => turnPosition(g) < Step.FIRST_STRIKE_COMBAT_DAMAGE],
+  [/^before attackers are declared/, (g) => turnPosition(g) < Step.DECLARE_ATTACKERS],
+  [/^before combat/, (g) => turnPosition(g) < Step.BEGINNING_OF_COMBAT],
+  [/^after combat/, (g) => turnPosition(g) > Step.END_OF_COMBAT],
+  [/^after their upkeep step/, (g) => turnPosition(g) > Step.UPKEEP],
+  [/^if (?:you've been attacked this step|a creature is attacking you)/, attackedPlayer],
+  [/^if you've cast another spell this turn/, (g, p) => (g.turnHistory.get(turnHistoryCountKey(EventKind.CAST_SPELL, p)) ?? 0) > 0],
+];
+
+/**
+ * "Cast this spell only during combat before blockers are declared" read as
+ * a test of the turn (CR 601.3: a spell can be cast only if a rule or effect
+ * allows it; 307.5 for such timing words): alternatives joined by "or", each
+ * a run of known phrases. Words not known: null (the card stays inactive).
+ */
+export function castRestrictionOf(text: string): CastTest | null {
+  const body = /cast this(?: spell)? only (.+?)\.?$/i.exec(text.trim())?.[1]?.toLowerCase();
+  if (body === undefined) return null;
+  const alternatives: CastTest[][] = [];
+  for (const alternative of body.split(/,? or (?=before|after|during|on|if)/)) {
+    let rest = alternative.trim();
+    const tests: CastTest[] = [];
+    while (rest.length > 0) {
+      const found = CAST_PHRASES.find(([re]) => re.test(rest));
+      if (found === undefined) return null;
+      tests.push(found[1]);
+      rest = rest.replace(found[0], "").replace(/^(?:,?\s*and only\s+|,?\s*and\s+|,\s*|\s+)/, "").trim();
+    }
+    alternatives.push(tests);
+  }
+  return (game, caster) => alternatives.some((tests) => tests.every((t) => t(game, caster)));
+}
+
+/** Whether every "cast this spell only ..." on this card allows casting it now. */
+export function castRestrictionsAllow(game: Game, obj: GameObject, caster: PlayerId): boolean {
+  return dummiesOf(game, obj, CAST_ONLY).every((e) => castRestrictionOf(String(e.text ?? ""))?.(game, caster) ?? false);
+}
+const CAST_ONLY: ReadonlySet<string> = new Set(["cast-only-restriction"]);
+
+/** What "this land becomes a 2/2 ... creature ... until end of turn" says (Mutavault). */
+export interface Animation {
+  power: number;
+  toughness: number;
+  types: CardType;
+  subtypes: string[];
+  colors: number;
+  keywords: string[];
+}
+
+const ANIMATION_COLOURS: Record<string, number> = { white: Color.WHITE, blue: Color.BLUE, black: Color.BLACK, red: Color.RED, green: Color.GREEN };
+const ANIMATION_KEYWORDS = new Set([
+  "flying", "first strike", "double strike", "deathtouch", "defender", "haste", "hexproof", "indestructible", "lifelink",
+  "menace", "reach", "trample", "vigilance", "infect", "shroud", "wither", "prowess",
+]);
+
+/**
+ * Read an animation's words: "[Until end of turn, ]this [land] becomes a
+ * P/T [colours] [Subtypes] [artifact] creature [with K, K and K | with all
+ * creature types] [until end of turn]. It's still a land." Only wordings
+ * that keep the old types (CR 205.1b: "still a [type]", "artifact
+ * creature") and name a number P/T and plain keywords are read; anything
+ * else (a quoted ability, X, "base power") returns null.
+ */
+export function animationOf(text: string): Animation | null {
+  const m = /becomes an? (\d+)\/(\d+) ([^."]*?)\bcreature\b(?: with ([^."]*?))?( in addition to its other types)?(?: until end of turn)?\./i.exec(text);
+  if (m === null) return null;
+  if (!m[5] && !/\b(?:it's|that's) still an? \w+|\bartifact creature\b/i.test(text)) return null;
+  const out: Animation = { power: Number(m[1]), toughness: Number(m[2]), types: CardType.CREATURE, subtypes: [], colors: 0, keywords: [] };
+  for (const word of m[3]!.split(/\s+/).filter((w) => w.length > 0)) {
+    const lower = word.toLowerCase();
+    if (lower === "and" || lower === "colorless") continue;
+    if (lower in ANIMATION_COLOURS) out.colors |= ANIMATION_COLOURS[lower]!;
+    else if (lower === "artifact") out.types |= CardType.ARTIFACT;
+    else if (lower === "enchantment") out.types |= CardType.ENCHANTMENT;
+    else if (/^[A-Z][A-Za-z'-]*$/.test(word)) out.subtypes.push(word);
+    else return null;
+  }
+  let withs = (m[4] ?? "").trim().toLowerCase();
+  if (/(?:^|,?\s*(?:and\s+)?)all creature types$/.test(withs)) {
+    out.keywords.push("Changeling"); // CR 702.73a: every creature type
+    withs = withs.replace(/(?:^|,?\s*(?:and\s+)?)all creature types$/, "").trim();
+  }
+  if (withs !== "") {
+    for (const k of withs.split(/,\s*(?:and\s+)?|\s+and\s+/).map((w) => w.trim()).filter((w) => w.length > 0)) {
+      if (!ANIMATION_KEYWORDS.has(k)) return null;
+      out.keywords.push(k[0]!.toUpperCase() + k.slice(1));
+    }
+  }
+  return out;
+}
+
 export function unbuiltPlaceholders(ability: Ability, wantFlag = ""): string[] {
   const out: string[] = [];
   const seen = new Set<unknown>();
@@ -96,7 +217,8 @@ export function unbuiltPlaceholders(ability: Ability, wantFlag = ""): string[] {
     if (obj.$ === "Effect" && num(obj.kind as never) === DUMMY) {
       const rule = String(obj.rule ?? "");
       const flags = placeholderFlags(obj);
-      if (!IMPLEMENTED_DUMMIES.has(rule) && !flags.has("bonus") && (wantFlag === "" || flags.has(wantFlag))) out.push(rule);
+      const built = IMPLEMENTED_DUMMIES.has(rule) && (UNDERSTOOD[rule]?.(obj as unknown as Effect) ?? true);
+      if (!built && !flags.has("bonus") && (wantFlag === "" || flags.has(wantFlag))) out.push(rule);
     }
     // A placeholder cost component (a `rule` on it), when the parser writes one.
     if (obj.$ === "CostComponent" && typeof obj.rule === "string" && obj.rule !== "" && !IMPLEMENTED_DUMMIES.has(obj.rule)) out.push(obj.rule);
@@ -452,7 +574,7 @@ export function resolveDummy(
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction"].includes(String(effect.rule))) return true;
   if (effect.rule === "keyword-hideaway") return hideaway(game, source, controller, effect);
   if (effect.rule === "keyword-evolve") return evolve(game, source, effect);
   if (effect.rule === "keyword-soulbond") return soulbond(game, source, controller, effect);

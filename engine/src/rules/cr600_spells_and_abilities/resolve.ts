@@ -90,7 +90,7 @@ import { moveObject, removeFromZone } from "../zones";
 import { linkedObjects } from "../cr100_game_concepts/actions";
 import { chooseNewTargets, copyPermanent, copySpell, MAY_CHOOSE_NEW_TARGETS, transform } from "../cr700_additional_rules/faces";
 import { canPayCost, payCost } from "./paying";
-import { protectionColour, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
+import { animationOf, protectionColour, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
 import { Act, registerStandingRequirement, requirement } from "../cr500_turn_structure/restrictions";
 import { commanderColorIdentity } from "../cr903_commander/color_identity";
 import { emit } from "../emit";
@@ -1621,6 +1621,10 @@ registerExecutor(ir("EffectKind.DUMMY"), (resolution, effect) => {
     registerContinuous(resolution, protectionGrant(effect, protectionColour(resolution.game, resolution.controller)));
     return;
   }
+  if (effect.rule === "becomes-creature-until-end-of-turn") {
+    animate(resolution, effect);
+    return;
+  }
   if (effect.rule === "choose-discard-from-hand") {
     chooseDiscardFromHand(resolution, effect);
     return;
@@ -1636,6 +1640,28 @@ registerExecutor(ir("EffectKind.DUMMY"), (resolution, effect) => {
     player: resolution.controller,
   });
 });
+
+/**
+ * Animation (Mutavault, Inkmoth Nexus): until end of turn the source becomes
+ * a creature, as ordinary layered effects (CR 613.1d-f, 613.4b). CR 205.1b:
+ * "Some effects change an object's card type ... but specify that the object
+ * retains a prior card type ... 'still a [type]' ... 'artifact creature'":
+ * the types are added (layer 4), the colours set (layer 5), the keywords
+ * granted (layer 6), the P/T set (layer 7b). "With all creature types" is
+ * granted as changeling (CR 702.73a gives exactly that).
+ */
+function animate(resolution: Resolution, effect: Effect): void {
+  const a = animationOf(str(effect.text));
+  const game = resolution.game;
+  const self = game.objects.get(resolution.source);
+  if (a === null || self === undefined || self.zone !== Zone.BATTLEFIELD) return;
+  const base = { $: "Effect", targets: { $: "ObjectFilter", specific: [self.id] }, duration: ir("Duration.END_OF_TURN"), text: str(effect.text) };
+  const parts: Record<string, unknown>[] = [{ ...base, kind: ir("EffectKind.ADD_TYPE"), types: a.types, keywords: a.subtypes }];
+  if (a.colors !== 0) parts.push({ ...base, kind: ir("EffectKind.SET_COLOR"), colors: a.colors });
+  if (a.keywords.length > 0) parts.push({ ...base, kind: ir("EffectKind.GRANT_ABILITY"), keywords: a.keywords });
+  parts.push({ ...base, kind: ir("EffectKind.SET_PT"), amount: { $: "Value", constant: a.power }, amount2: { $: "Value", constant: a.toughness } });
+  for (const part of parts) registerContinuous(resolution, part as unknown as Effect);
+}
 
 /** What agents may implement to pick the card another player discards (Duress). */
 interface DiscardFromChooser {

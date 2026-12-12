@@ -749,6 +749,33 @@ things, which I haven't started (for the auditor to decide):
   construction rules; nothing to do in play (the engine takes the decks as
   given), so the card's other abilities work. Test in
   `static_rules_real.test.ts`.
+- **Built: `becomes-creature-until-end-of-turn`** (12 Dec; Mutavault,
+  Inkmoth Nexus). CR 205.1b: "Some effects change an object's card type ...
+  but specify that the object retains a prior card type ... 'in addition to
+  its other types' or ... 'still a [type]' ... 'artifact creature'". The
+  words are read (`animationOf`, dummies.ts) into until-end-of-turn layered
+  effects on the source (`animate`, resolve.ts; CR 613.1d-f, 613.4b): types
+  added, colours set, keywords granted, P/T set; "with all creature types"
+  is granted as changeling (CR 702.73a). 62 of the 71 wordings are read; the
+  rest (X P/T, a quoted ability, ward {N}, "loses flying", a planeswalker
+  that stops being one) stay inactive through the new per-wording check
+  (`UNDERSTOOD` in dummies.ts). Test: `animation_real.test.ts`. Unlock
+  review: 208 user games 0 differ; 200 bench games 40 differ (the man-lands
+  now animate), 0 errors, runaways 14 = 14.
+- **Built: `cast-only-restriction`** (12 Dec; Heavy Fog, Illusory Angel).
+  CR 601.3: "A player can begin to cast a spell only if a rule or effect
+  allows that player to cast it"; CR 307.5 for the timing words. The words
+  after "cast this spell only" are read as alternatives ("or") of known
+  phrases (`castRestrictionOf`, dummies.ts): during combat / the declare
+  attackers or blockers step / an upkeep / your end step, on your or an
+  opponent's turn, before or after blockers are declared, before the combat
+  damage step, before attackers are declared, before or after combat, after
+  their upkeep, "if you've been attacked this step" / "a creature is
+  attacking you", "if you've cast another spell this turn". `castable`
+  (legality.ts) checks them. 56 of 65 wordings are read; the 9 other
+  conditions (a snow land, two or more Vampires, a creature died this turn,
+  ...) stay inactive (`UNDERSTOOD`). Test: `cast_only_real.test.ts`. Unlock
+  review: 208 user and 200 bench games, 0 errors, 0 digests differ.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,

@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 856/1000 fully read
 Top  5000 by play rate: 3079/5000 fully read
 Parsed:     cards 32543 of 33032 (98.52%); abilities 63088 of 63617 (99.17%)
-Working:    cards 19029 of 33032 (57.61%); abilities 46942 of 63617 (73.79%)
+Working:    cards 19125 of 33032 (57.90%); abilities 47078 of 63617 (74.00%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 856
-Top  5000: parsed 4918, working 3060
+Top  5000: parsed 4918, working 3074
 ```
 
 ## How placeholders work
@@ -50,10 +50,8 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
-| [`becomes-creature-until-end-of-turn`](#becomes-creature-until-end-of-turn) | not built | - | 0 / 12 / 62 | 0 / 12 / 70 | 613.1d |
 | [`vote`](#vote) | not built | - | 0 / 3 / 14 | 0 / 3 / 16 | 701.38 |
 | [`next-time-this-turn`](#next-time-this-turn) | not built | - | 0 / 1 / 65 | 0 / 2 / 69 | 615.7 |
-| [`cast-only-restriction`](#cast-only-restriction) | not built | - | 0 / 1 / 34 | 0 / 4 / 65 | 601.3 |
 | [`exchange-control`](#exchange-control) | not built | - | 0 / 1 / 12 | 0 / 1 / 13 | 701.12 |
 | [`keyword-specialize`](#keyword-specialize) | not built | - | 0 / 0 / 12 | 0 / 0 / 15 |  |
 | [`keyword-double-team`](#keyword-double-team) | not built | - | 0 / 0 / 10 | 0 / 0 / 19 |  |
@@ -92,12 +90,14 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-eternalize`](#keyword-eternalize) | built | - | 0 / 0 / 0 | 1 / 2 / 12 | 702.129a |
 | [`keyword-splice`](#keyword-splice) | built | - | 0 / 0 / 0 | 1 / 1 / 30 | 702.47a |
 | [`keyword-harmonize`](#keyword-harmonize) | built | - | 0 / 0 / 0 | 1 / 1 / 12 | 702.180a |
+| [`becomes-creature-until-end-of-turn`](#becomes-creature-until-end-of-turn) | built | - | 0 / 0 / 0 | 0 / 12 / 70 | 613.1d |
 | [`keyword-annihilator`](#keyword-annihilator) | built | - | 0 / 0 / 0 | 0 / 10 / 14 | 702.86a |
 | [`can-be-your-commander`](#can-be-your-commander) | built | - | 0 / 0 / 0 | 0 / 9 / 32 | 903.3 |
 | [`keyword-myriad`](#keyword-myriad) | built | - | 0 / 0 / 0 | 0 / 9 / 23 | 702.116a |
 | [`keyword-miracle`](#keyword-miracle) | built | - | 0 / 0 / 0 | 0 / 5 / 17 | 702.94a |
 | [`keyword-impending`](#keyword-impending) | built | - | 0 / 0 / 0 | 0 / 5 / 6 | 702.176a |
 | [`doesnt-untap-next-untap-step`](#doesnt-untap-next-untap-step) | built | - | 0 / 0 / 0 | 0 / 4 / 91 | 502.3 |
+| [`cast-only-restriction`](#cast-only-restriction) | built | - | 0 / 0 / 0 | 0 / 4 / 65 | 601.3 |
 | [`prepared`](#prepared) | built | - | 0 / 0 / 0 | 0 / 4 / 41 |  |
 | [`keyword-encore`](#keyword-encore) | built | - | 0 / 0 / 0 | 0 / 4 / 26 | 702.141a |
 | [`choose-discard-from-hand`](#choose-discard-from-hand) | built | - | 0 / 0 / 0 | 0 / 3 / 49 | 701.9b |
@@ -126,27 +126,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`cast-only-during-declare-attackers`](#cast-only-during-declare-attackers) | built | - | 0 / 0 / 0 | 0 / 0 / 2 | 307.5 |
 
 ## Each kind
-
-### becomes-creature-until-end-of-turn
-
-- **Status:** not built. **Flags:** -. **CR:** 613.1d
-- **What the engine needs:** animation (Mutavault, Celestial Colonnade, Raging Ravine): until end of turn this becomes a creature with the stated power/toughness, colours, creature types and keywords, and keeps its other types ("it's still a land")
-- **Cards using it:** 0 in the top 1,000, 12 in the top 5,000, 70 in all.
-- **Unlock:** building it makes 62 cards fully working (0 in the top 1,000, 12 in the top 5,000).
-- **Cards it would switch on:** Mutavault, Inkmoth Nexus, Firdoch Core, Blinkmoth Nexus, Mishra's Factory, Restless Anchorage, Restless Cottage, Cactus Preserve
-
-Examples (most played first):
-
-- **Inkmoth Nexus** (#1953): {1}: This land becomes a 1/1 Phyrexian Blinkmoth artifact creature with flying and infect until end of turn. It's still a land.
-  - parser's reading: Pay {1}: (recognised, not implemented yet: becomes-creature-until-end-of-turn).
-- **Firdoch Core** (#2890): {4}: This artifact becomes a 4/4 artifact creature until end of turn.
-  - parser's reading: Pay {4}: (recognised, not implemented yet: becomes-creature-until-end-of-turn).
-- **Blinkmoth Nexus** (#3120): {1}: This land becomes a 1/1 Blinkmoth artifact creature with flying until end of turn. It's still a land.
-  - parser's reading: Pay {1}: (recognised, not implemented yet: becomes-creature-until-end-of-turn).
-- **Cactus Preserve** (#4013): {3}: Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest mana value among your commanders. It's still a land.
-  - parser's reading: Pay {3}: (recognised, not implemented yet: becomes-creature-until-end-of-turn).
-- **Lumbering Falls** (#5010): {2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land.
-  - parser's reading: Pay {2}{G}{U}: (recognised, not implemented yet: becomes-creature-until-end-of-turn).
 
 ### vote
 
@@ -190,27 +169,6 @@ Examples (most played first):
 - **New Way Forward** (#11228): The next time a source of your choice would deal damage to you this turn, prevent that damage. When damage is prevented this way, this deals that much damage to that source's controller and you draw that many cards.
   - parser's reading: Continuously: (recognised, not implemented yet: next-time-this-turn).
 
-### cast-only-restriction
-
-- **Status:** not built. **Flags:** -. **CR:** 601.3
-- **What the engine needs:** a restriction on when or how this spell may be cast ("cast this only during combat on your turn", "... only if ...", "... only before blockers are declared"): the cast is legal only then
-- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 65 in all.
-- **Unlock:** building it makes 34 cards fully working (0 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Savage Beating, Wake the Dead, Necrologia, Twice Upon a Time // Unlikely Meeting, Reset, Feast of Blood, Panic, Spinal Embrace
-
-Examples (most played first):
-
-- **Berserk** (#3463): Cast this spell only before the combat damage step.
-  - parser's reading: Continuously: (recognised, not implemented yet: cast-only-restriction).
-- **Illusionist's Gambit** (#3905): Cast this spell only during the declare blockers step on an opponent's turn.
-  - parser's reading: Continuously: (recognised, not implemented yet: cast-only-restriction).
-- **Berserker's Frenzy** (#7315): Cast this spell only before combat or during combat before blockers are declared.
-  - parser's reading: Continuously: (recognised, not implemented yet: cast-only-restriction).
-- **Mandate of Peace** (#7616): Cast this spell only during combat.
-  - parser's reading: Continuously: (recognised, not implemented yet: cast-only-restriction).
-- **Delirium** (#11931): Cast this spell only during an opponent's turn.
-  - parser's reading: Continuously: (recognised, not implemented yet: cast-only-restriction).
-
 ### exchange-control
 
 - **Status:** not built. **Flags:** -. **CR:** 701.12
@@ -238,7 +196,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Jaheira, Harper Emissary, Klement, Novice Acolyte, Skanos, Dragon Vassal, Vhal, Eager Scholar, Lae'zel, Githyanki Warrior, Gale, Conduit of the Arcane, Ambergris, Citadel Agent, Alora, Rogue Companion
+- **Cards it would switch on:** Klement, Novice Acolyte, Jaheira, Harper Emissary, Rasaad, Monk of Selûne, Sarevok the Usurper, Viconia, Nightsinger's Disciple, Gale, Conduit of the Arcane, Lae'zel, Githyanki Warrior, Skanos, Dragon Vassal
 
 Examples (most played first):
 
@@ -259,7 +217,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Amber-Plate Ainok, Ranger Squadron, Warriors of Tiamat, Giant Fire Beetles, Tiefling Outcasts, Lizardfolk Librarians, Moradin's Disciples, Dragonblood Twins
+- **Cards it would switch on:** Lizardfolk Librarians, Ranger Squadron, Warriors of Tiamat, Tiefling Outcasts, Dragonblood Twins, Giant Fire Beetles, Soldiers of the Watch, Terrors of the Track
 
 Examples (most played first):
 
@@ -874,6 +832,26 @@ Examples (most played first):
 - **Zenith Festival** (#7214): Harmonize {X}{R}{R}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-harmonize).
 
+### becomes-creature-until-end-of-turn
+
+- **Status:** built. **Flags:** -. **CR:** 613.1d
+- **What the engine needs:** animation (Mutavault, Celestial Colonnade, Raging Ravine): until end of turn this becomes a creature with the stated power/toughness, colours, creature types and keywords, and keeps its other types ("it's still a land")
+- **Cards using it:** 0 in the top 1,000, 12 in the top 5,000, 70 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Inkmoth Nexus** (#1953): {1}: This land becomes a 1/1 Phyrexian Blinkmoth artifact creature with flying and infect until end of turn. It's still a land.
+  - parser's reading: Pay {1}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
+- **Firdoch Core** (#2890): {4}: This artifact becomes a 4/4 artifact creature until end of turn.
+  - parser's reading: Pay {4}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
+- **Blinkmoth Nexus** (#3120): {1}: This land becomes a 1/1 Blinkmoth artifact creature with flying until end of turn. It's still a land.
+  - parser's reading: Pay {1}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
+- **Cactus Preserve** (#4013): {3}: Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest mana value among your commanders. It's still a land.
+  - parser's reading: Pay {3}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
+- **Lumbering Falls** (#5010): {2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land.
+  - parser's reading: Pay {2}{G}{U}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
+
 ### keyword-annihilator
 
 - **Status:** built. **Flags:** -. **CR:** 702.86a
@@ -993,6 +971,26 @@ Examples (most played first):
   - parser's reading: Whenever this permanent enters battlefield, (recognised, done by the engine: doesnt-untap-next-untap-step).
 - **Frost Titan** (#10092): Whenever this creature enters or attacks, tap target permanent. It doesn't untap during its controller's next untap step.
   - parser's reading: Whenever this permanent attacks/enters battlefield, tap target object, then (recognised, done by the engine: doesnt-untap-next-untap-step).
+
+### cast-only-restriction
+
+- **Status:** built. **Flags:** -. **CR:** 601.3
+- **What the engine needs:** a restriction on when or how this spell may be cast ("cast this only during combat on your turn", "... only if ...", "... only before blockers are declared"): the cast is legal only then
+- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 65 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Berserk** (#3463): Cast this spell only before the combat damage step.
+  - parser's reading: Continuously: (recognised, done by the engine: cast-only-restriction).
+- **Illusionist's Gambit** (#3905): Cast this spell only during the declare blockers step on an opponent's turn.
+  - parser's reading: Continuously: (recognised, done by the engine: cast-only-restriction).
+- **Berserker's Frenzy** (#7315): Cast this spell only before combat or during combat before blockers are declared.
+  - parser's reading: Continuously: (recognised, done by the engine: cast-only-restriction).
+- **Mandate of Peace** (#7616): Cast this spell only during combat.
+  - parser's reading: Continuously: (recognised, done by the engine: cast-only-restriction).
+- **Delirium** (#11931): Cast this spell only during an opponent's turn.
+  - parser's reading: Continuously: (recognised, done by the engine: cast-only-restriction).
 
 ### prepared
 

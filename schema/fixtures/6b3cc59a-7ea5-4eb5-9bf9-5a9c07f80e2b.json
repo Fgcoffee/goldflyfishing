@@ -1,0 +1,116 @@
+{
+ "ir_version": 2,
+ "oracle_id": "6b3cc59a-7ea5-4eb5-9bf9-5a9c07f80e2b",
+ "name": "Mutavault",
+ "card_hash": "6d0f00fe54e0647b42060fde4ef7a1be",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "6b3cc59a-7ea5-4eb5-9bf9-5a9c07f80e2b",
+  "name": "Mutavault",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Mutavault",
+    "mana_cost": {
+     "$": "ManaCost"
+    },
+    "has_mana_cost": false,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 16
+    },
+    "oracle_text": "{T}: Add {C}.\n{1}: This land becomes a 2/2 creature with all creature types until end of turn. It's still a land.",
+    "produced_mana": [
+     "C"
+    ]
+   }
+  ],
+  "mana_value": 0,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 1906,
+  "scryfall_uri": "https://scryfall.com/card/trc/542/mutavault?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "6b3cc59a-7ea5-4eb5-9bf9-5a9c07f80e2b",
+   "name": "Mutavault",
+   "face": 0,
+   "face_name": "Mutavault",
+   "card_hash": "6d0f00fe54e0647b42060fde4ef7a1be",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "mana_produced": [
+        "{C}"
+       ],
+       "text": "add {C}"
+      }
+     ],
+     "text": "{T}: Add {C}.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "becomes-creature-until-end-of-turn",
+       "text": "This land becomes a 2/2 creature with all creature types until end of turn. It's still a land."
+      }
+     ],
+     "text": "{1}: This land becomes a 2/2 creature with all creature types until end of turn. It's still a land.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 1,
+           "text": "{1}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

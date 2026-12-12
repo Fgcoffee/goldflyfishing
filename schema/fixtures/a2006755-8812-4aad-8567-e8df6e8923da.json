@@ -1,0 +1,100 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a2006755-8812-4aad-8567-e8df6e8923da",
+ "name": "Heavy Fog",
+ "card_hash": "16847977e3b175b367d61af347be008c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a2006755-8812-4aad-8567-e8df6e8923da",
+  "name": "Heavy Fog",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Heavy Fog",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nPrevent all damage that would be dealt to you this turn by attacking creatures.",
+    "colors": 16
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 24689,
+  "scryfall_uri": "https://scryfall.com/card/me3/122/heavy-fog?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a2006755-8812-4aad-8567-e8df6e8923da",
+   "name": "Heavy Fog",
+   "face": 0,
+   "face_name": "Heavy Fog",
+   "card_hash": "16847977e3b175b367d61af347be008c",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "cast-only-restriction",
+       "text": "Cast this spell only during the declare attackers step and only if you've been attacked this step."
+      }
+     ],
+     "text": "Cast this spell only during the declare attackers step and only if you've been attacked this step."
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 55,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": -1
+       },
+       "duration": 1,
+       "damage_source": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "attacking": true
+       },
+       "text": "prevent damage"
+      }
+     ],
+     "text": "Prevent all damage that would be dealt to you this turn by attacking creatures."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

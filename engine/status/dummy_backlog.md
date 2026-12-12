@@ -10,10 +10,10 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32543 of 33032 (98.52%); abilities 63088 of 63617 (99.17%)
-Working:    cards 19029 of 33032 (57.61%); abilities 46942 of 63617 (73.79%)
+Working:    cards 19125 of 33032 (57.90%); abilities 47078 of 63617 (74.00%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 856
-Top  5000: parsed 4918, working 3060
+Top  5000: parsed 4918, working 3074
 ```
 
 ## Named kinds
@@ -21,10 +21,8 @@ Top  5000: parsed 4918, working 3060
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
 | `approximate-trigger` | recognised | - | 2 / 64 / 681 | 2 | 85 | 798 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
-| `becomes-creature-until-end-of-turn` | recognised | - | 0 / 12 / 62 | 0 | 12 | 70 | Mutavault, Inkmoth Nexus, Firdoch Core | animation (Mutavault, Celestial Colonnade, Raging Ravine): until end of turn this becomes a creature with the stated power/toughness, colours, creature types and keywords, and keeps its other types ("it's still a land") (CR 613.1d) |
 | `vote` | recognised | - | 0 / 3 / 14 | 0 | 3 | 16 | Expropriate, Council's Judgment, Selvala's Stampede | a vote: starting with the controller and going in turn order, each player votes for one of the named options; the outcome follows the votes as the card says (CR 701.38) |
 | `next-time-this-turn` | recognised | - | 0 / 1 / 65 | 0 | 2 | 69 | Deflecting Palm, Biomancer's Familiar, Martyr's Cause | a one-shot replacement or prevention for the next matching event this turn ("the next time a source of your choice would deal damage to you this turn, prevent that damage") (CR 615.7) |
-| `cast-only-restriction` | recognised | - | 0 / 1 / 34 | 0 | 4 | 65 | Savage Beating, Take the Bait, Berserk | a restriction on when or how this spell may be cast ("cast this only during combat on your turn", "... only if ...", "... only before blockers are declared"): the cast is legal only then (CR 601.3) |
 | `exchange-control` | recognised | - | 0 / 1 / 12 | 0 | 1 | 13 | Oko, Thief of Crowns, Role Reversal, Bilbo, Luckwearer // Burglar's Plot | exchange control of the two named permanents (both must be legal, or nothing happens) (CR 701.12) |
 | `keyword-specialize` | recognised | - | 0 / 0 / 12 | 0 | 0 | 15 | Alora, Rogue Companion, Ambergris, Citadel Agent, Gale, Conduit of the Arcane | keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed) |
 | `keyword-double-team` | recognised | - | 0 / 0 / 10 | 0 | 0 | 19 | Amber-Plate Ainok, Champions of Tyr, Dragonblood Twins | keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team |
@@ -51,12 +49,14 @@ Top  5000: parsed 4918, working 3060
 | `keyword-eternalize` | implemented | - | 0 / 0 / 0 | 1 | 2 | 12 | Fanatic of Rhonas, Timeless Witness, Adorned Pouncer | keyword: exile this card from your graveyard and pay `pay_cost`: create a token copy of it, a 4/4 black Zombie with no mana cost (sorcery speed) (CR 702.129a) |
 | `keyword-splice` | implemented | - | 0 / 0 / 0 | 1 | 1 | 30 | Desperate Ritual, Goryo's Vengeance, Fell Beast's Shriek | keyword: as you cast a spell of the quality (`targets`, e.g. Arcane), you may reveal this card from your hand and pay `pay_cost` to add its text to that spell (CR 702.47a) |
 | `keyword-harmonize` | implemented | - | 0 / 0 / 0 | 1 | 1 | 12 | Nature's Rhythm, Winternight Stories, Wild Ride | keyword: cast this card from your graveyard for `pay_cost`, tapping a creature to reduce it by that creature's power; exile it afterwards (CR 702.180a) |
+| `becomes-creature-until-end-of-turn` | implemented | - | 0 / 0 / 0 | 0 | 12 | 70 | Mutavault, Inkmoth Nexus, Firdoch Core | animation (Mutavault, Celestial Colonnade, Raging Ravine): until end of turn this becomes a creature with the stated power/toughness, colours, creature types and keywords, and keeps its other types ("it's still a land") (CR 613.1d) |
 | `keyword-annihilator` | implemented | - | 0 / 0 / 0 | 0 | 10 | 14 | Kozilek, Butcher of Truth, Artisan of Kozilek, Ulamog, the Infinite Gyre | keyword: whenever this attacks, the defending player sacrifices `amount` permanents (CR 702.86a) |
 | `can-be-your-commander` | implemented | - | 0 / 0 / 0 | 0 | 9 | 32 | Daretti, Scrap Savant, Freyalise, Llanowar's Fury, Dihada, Binder of Wills | deck construction only: this card may be chosen as a commander (nothing to do during play) (CR 903.3) |
 | `keyword-myriad` | implemented | - | 0 / 0 / 0 | 0 | 9 | 23 | Battle Angels of Tyr, Goldlust Triad, Scion of Calamity | keyword: whenever this attacks, for each other opponent, create a token copy tapped and attacking that player (or their planeswalker); exile the tokens at end of combat (CR 702.116a) |
 | `keyword-miracle` | implemented | - | 0 / 0 / 0 | 0 | 5 | 17 | Reforge the Soul, Temporal Mastery, Metamorphosis Fanatic | keyword: when you draw this card, if it's the first card you drew this turn, you may reveal it and cast it for `pay_cost` (CR 702.94a) |
 | `keyword-impending` | implemented | - | 0 / 0 / 0 | 0 | 5 | 6 | Overlord of the Hauntwoods, Overlord of the Balemurk, Overlord of the Floodpits | keyword: an alternative cost `pay_cost`: enters with `amount` time counters, isn't a creature while it has one, and removes one at the beginning of your end step (CR 702.176a) |
 | `doesnt-untap-next-untap-step` | implemented | - | 0 / 0 / 0 | 0 | 4 | 91 | Vorinclex, Voice of Hunger, Junk Winder, Tamiyo, Field Researcher | the targets (targets) don't untap during their controller's next untap step only: a one-turn freeze ending after that player's next untap step (CR 502.3) |
+| `cast-only-restriction` | implemented | - | 0 / 0 / 0 | 0 | 4 | 65 | Savage Beating, Take the Bait, Berserk | a restriction on when or how this spell may be cast ("cast this only during combat on your turn", "... only if ...", "... only before blockers are declared"): the cast is legal only then (CR 601.3) |
 | `prepared` | implemented | - | 0 / 0 / 0 | 0 | 4 | 41 | Studious First-Year // Rampant Growth, Emeritus of Woe // Demonic Tutor, Blazing Firesinger // Seething Song | the prepared designation: "this enters prepared" / "this becomes prepared" marks the permanent so its prepared ability (the card's other face) can be used |
 | `keyword-encore` | implemented | - | 0 / 0 / 0 | 0 | 4 | 26 | Impulsive Pilferer, Angel of Indemnity, Phyrexian Triniform | keyword: exile this card from your graveyard and pay `pay_cost`: for each opponent, create a token copy that attacks that opponent this turn if able, gains haste, and is sacrificed at the next end step (sorcery speed) (CR 702.141a) |
 | `choose-discard-from-hand` | implemented | - | 0 / 0 / 0 | 0 | 3 | 49 | Duress, The Cruelty of Gix, Thoughtseize | after a player's hand is revealed, the ability's controller chooses a card from it matching the filter (targets) and that player discards it (Duress, Thoughtseize); DISCARD has no chooser or filter today (CR 701.9b) |
@@ -106,7 +106,7 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 |---|---|---|---|---|---|
 | `unread-inert-if-would-instead` | 5 / 29 / 184 | 5 | 32 | 215 | Mox Diamond, Laboratory Maniac, Teferi's Ageless Insight |
 | `unread-plain-creatures-you-control` | 3 / 12 / 44 | 3 | 20 | 68 | Maskwood Nexus, Birgi, God of Storytelling // Harnfel, Horn of Bounty, Champion of Lambholt |
-| `unread-plain-as-long-as` | 2 / 16 / 181 | 2 | 23 | 223 | Anger, Wonder, Tendershoot Dryad |
+| `unread-plain-as-long-as` | 2 / 16 / 182 | 2 | 23 | 223 | Anger, Wonder, Tendershoot Dryad |
 | `unread-plain-if-this-spell` | 2 / 5 / 19 | 2 | 6 | 22 | Sevinne's Reclamation, Approach of the Second Sun, Ultimate Magic: Holy |
 | `unread-triggered-that-shares-a` | 2 / 4 / 7 | 2 | 4 | 7 | Braids, Arisen Nightmare, Shared Animosity, Descendants' Path |
 | `unread-triggered-from-the-top` | 1 / 15 / 50 | 1 | 16 | 54 | Etali, Primal Conqueror // Etali, Primal Sickness, Plargg and Nassari, The Regalia |
@@ -125,7 +125,7 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-plain-if-one-or` | 1 / 5 / 10 | 1 | 5 | 12 | Peregrin Took, Chatterfang, Squirrel General, Stridehangar Automaton |
 | `unread-triggered-roll-a-d` | 1 / 5 / 5 | 1 | 6 | 18 | Ancient Copper Dragon, Ancient Silver Dragon, Ancient Brass Dragon |
 | `unread-plain-search-your-library` | 1 / 4 / 22 | 1 | 7 | 27 | Finale of Devastation, Insatiable Avarice, Scapeshift |
-| `unread-plain-if-an-opponent` | 1 / 4 / 20 | 2 | 5 | 25 | Veil of Summer, Trouble in Pairs, Aven Mindcensor |
+| `unread-plain-if-an-opponent` | 1 / 4 / 21 | 2 | 5 | 25 | Veil of Summer, Trouble in Pairs, Aven Mindcensor |
 | `unread-plain-enchanted-creature-is` | 1 / 4 / 9 | 1 | 4 | 11 | Darksteel Mutation, Lignify, Eye of Nidhogg |
 | `unread-trigger-an-opponent-attacks` | 1 / 4 / 7 | 2 | 6 | 10 | Mangara, the Diplomat, Trouble in Pairs, Cunning Rhetoric |
 | `unread-activated-except-it-has` | 1 / 4 / 6 | 1 | 4 | 7 | Thespian's Stage, Kiki-Jiki, Mirror Breaker, Fable of the Mirror-Breaker // Reflection of Kiki-Jiki |
