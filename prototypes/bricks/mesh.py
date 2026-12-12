@@ -268,6 +268,33 @@ def _self_pronoun(m: re.Match) -> str:
     return out[:1].upper() + out[1:] if word[:1].isupper() else out
 
 
+def _tapped_copy(e):
+    if e.kind is EffectKind.CREATE_TOKEN and e.token is not None and e.token.copy_of is not None:
+        return dataclasses.replace(e, token=dataclasses.replace(e.token, enters_tapped=True))
+    return e
+
+
+def _spell_or_permanent(e):
+    # "return target spell or permanent": the old parser's "target permanent"
+    # with the stack added (a spell: an object on the stack that isn't an ability)
+    t = e.targets
+    if (
+        e.kind is EffectKind.RETURN_TO_HAND
+        and e.is_targeted
+        and t is not None
+        and t.zones == frozenset({Zone.BATTLEFIELD})
+        and not t.types_all
+        and not t.types_any
+    ):
+        return dataclasses.replace(
+            e,
+            targets=dataclasses.replace(
+                t, zones=frozenset({Zone.STACK, Zone.BATTLEFIELD}), is_ability=False
+            ),
+        )
+    return e
+
+
 _COLOURS = ("white", "blue", "black", "red", "green")
 
 
@@ -315,6 +342,27 @@ def _while_exiled(e):
 #: Wordings the old parser doesn't know that say exactly what one it knows says,
 #: and how to turn the reading of the one into the reading of the other.
 _REPHRASE = (
+    # "create a tapped token that's a copy of it": the copy, entering tapped
+    (
+        re.compile(
+            r"\b([Cc]reate (?:a|an|one|two|three|four|five|x|X|that many)) tapped"
+            r" (tokens? that(?:'s| are) (?:a )?cop(?:y|ies) of)\b"
+        ),
+        r"\1 \2",
+        _tapped_copy,
+    ),
+    # "discard all the cards in your hand": "discard your hand"
+    (
+        re.compile(r"\b([Dd]iscards?) all (?:the )?cards in (your|their) hand\b"),
+        r"\1 \2 hand",
+        None,
+    ),
+    # "return target spell or permanent to its owner's hand" (Venser)
+    (
+        re.compile(r"\b([Rr]eturn) target spell or permanent\b"),
+        r"\1 target permanent",
+        _spell_or_permanent,
+    ),
     # a character card's own pronouns: "this enters with a shield counter on
     # him", "put a +1/+1 counter on her", "equal to his power"
     (re.compile(r"(\benters\b[^.]*?\bcounters? on )(?:him|her)\b"), r"\1it", None),
@@ -1129,6 +1177,16 @@ def condition_glue(words: str, reading: Reading) -> list[Effect] | None:
     return [dataclasses.replace(effects[0], condition=unread_condition(text, reading))]
 
 
+#: a stretch that starts with a third-person verb ("..., then draws that many
+#: cards") has its subject earlier in the sentence; read alone, the old parser
+#: makes "you" its subject
+_SUBJECTLESS = re.compile(
+    r"^[\s,]*(?:(?:and|then|and then)\s+)?(?:draws|discards|loses|gains|sacrifices|creates|puts|returns"
+    r"|exiles|mills|shuffles|reveals|searches|chooses|gets|takes|untaps|taps|scries|surveils"
+    r"|pays|attacks|blocks|casts|plays|investigates|proliferates|connives|explores)\b"
+)
+
+
 def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> list[Effect]:
     """The old parser takes the longest run of units it can read; the glue handles the rest."""
     if reading.partial and units:
@@ -1152,6 +1210,15 @@ def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> li
             if reading.refers_back(unfuzz(" ".join(u[3] for u in run), quotes)):
                 continue
             effects = old_read_rephrased(unfuzz(" ".join(u[3] for u in run), quotes))
+            if (
+                effects is not None
+                and i > 0
+                and _SUBJECTLESS.match(unfuzz(" ".join(u[3] for u in run), quotes))
+                and any(n.players == PlayerFilter() for e in effects for n in e.walk())
+            ):
+                # "..., then draws that many cards": the player is the sentence's
+                # subject, not the "you" the old parser gives a verb with none
+                continue
             if effects is not None:
                 best = (j, effects)
                 break
