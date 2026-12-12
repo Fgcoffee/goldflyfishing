@@ -176,6 +176,7 @@ Strict reads rose by 1,796 cards since 11 Dec. This window's mesh wordings (belo
 | the card's own pronouns (he, she, his, her) | +12 | +9 |
 | "creatures you control that are Wolves or Werewolves" | +10 | +8 |
 | "can't be blocked except by X", read as its complement | +9 | +9 |
+| "target creature deals damage to itself equal to its power" (the old parser's bite, aimed back at the creature) | +8 | +7 |
 | "half X, rounded up / down" | +6 | +4 |
 | shuffling a graveyard into a library | +4 | +14 |
 | keyword counters, tapped copies, "discard all the cards in your hand", "target spell or permanent" | about +10 | about +11 |
