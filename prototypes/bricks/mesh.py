@@ -397,6 +397,45 @@ _REPHRASE = (
 )
 
 
+def _damage_to_both(m: re.Match) -> list[Effect] | None:
+    """ "deals 2 damage to each opponent and each creature they control", "each
+    creature with flying and each player": one damage event to the objects of
+    one half and the players of the other (CR 120.3, dealt at once), which the
+    engine's DAMAGE does when it carries both a filter and players. ``None``
+    unless one half is players only and the other objects only."""
+    a, b = m.group("a"), m.group("b")
+    if re.search(r"\b(?:and|or|that|unless|if|for|equal|where)\b", a) or re.search(
+        r"\b(?:unless|if|for each|equal|where|then)\b", b
+    ):
+        return None
+    if a == "opponent":
+        b = re.sub(r"\bthey control\b", "your opponents control", b)
+    elif re.search(r"\bthey\b", b):
+        return None
+    lead = f"{m.group('src')} {m.group('verb')} {m.group('n')} damage to each"
+    first, second = old_read(f"{lead} {a}."), old_read(f"{lead} {b}.")
+    if not first or not second or len(first) != 1 or len(second) != 1:
+        return None
+    first, second = first[0], second[0]
+    if first.kind is not EffectKind.DAMAGE or second.kind is not EffectKind.DAMAGE:
+        return None
+    if first.amount != second.amount or first.children or second.children:
+        return None
+    halves = sorted((first, second), key=lambda e: e.players is None)
+    players, objects = halves
+    if (
+        players.targets is not None
+        or players.players is None
+        or objects.players is not None
+        or objects.targets is None
+        or objects.targets.includes_players
+        or objects.is_targeted
+        or players.is_targeted
+    ):
+        return None
+    return [dataclasses.replace(objects, players=players.players)]
+
+
 _NOT_THIS = object()
 
 #: "shuffle your graveyard into your library", "each player shuffles their
@@ -518,6 +557,14 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
                 text=f"blocks this creature this {m.group('when')} if able",
             )
         ]
+    m = re.fullmatch(
+        r"(?P<src>.+?) (?P<verb>deals?) (?P<n>[^ ]+) damage to each (?P<a>[^.]+?) and each (?P<b>[^.]+?)\.?",
+        words.strip(),
+    )
+    if m:
+        merged = _damage_to_both(m)
+        if merged is not None:
+            return merged
     shuffled = _shuffle_graveyard(words)
     if shuffled is not _NOT_THIS:
         return shuffled
