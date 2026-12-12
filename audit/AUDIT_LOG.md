@@ -1004,3 +1004,5 @@ Checked and right (engine): a resolving "gets +X/+0, where X is its power" is no
 - **F85:** Turn to Frog and Kenrith's Transformation carry `rule: "replaces-types"` (CR 205.1a), and "in addition to" / "still" stay plain ADD_TYPE (205.1b).
 
 The census moved 20,051 → 20,058 fully read and 19,035 → 19,195 working (the latter includes the rules session's builds). Every finding logged this window (F85–F93) is closed except F93, which went to the rules agent at 22:50.
+
+**Rules, 18c4f8c (WHILE_SOURCE_PERSISTS): right.** A continuous effect "for as long as this remains on the battlefield" ends as its source leaves (`moveObject`), and isn't registered if the source has already left by resolution (CR 611.2b: it "doesn't start and immediately stop again, and it doesn't last forever"). A source that returns is a new object, so the effect stays ended (CR 400.7). Phasing out isn't leaving, which is also right. "For as long as you control this" still needs a duration of its own, as the commit says (the mesh README's Kellogg note).
