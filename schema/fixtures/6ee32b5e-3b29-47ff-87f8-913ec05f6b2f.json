@@ -1,0 +1,90 @@
+{
+ "ir_version": 2,
+ "oracle_id": "6ee32b5e-3b29-47ff-87f8-913ec05f6b2f",
+ "name": "Illusory Angel",
+ "card_hash": "1eb44270cd3a9a4ef4f8d059a5e8be1f",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "6ee32b5e-3b29-47ff-87f8-913ec05f6b2f",
+  "name": "Illusory Angel",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Illusory Angel",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Angel",
+      "Illusion"
+     ]
+    },
+    "oracle_text": "Cast this spell only if you've cast another spell this turn.\nFlying",
+    "power": "4",
+    "toughness": "4",
+    "colors": 2,
+    "keywords": [
+     "Flying"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 23182,
+  "scryfall_uri": "https://scryfall.com/card/ima/59/illusory-angel?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "6ee32b5e-3b29-47ff-87f8-913ec05f6b2f",
+   "name": "Illusory Angel",
+   "face": 0,
+   "face_name": "Illusory Angel",
+   "card_hash": "1eb44270cd3a9a4ef4f8d059a5e8be1f",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "cast-only-restriction",
+       "text": "Cast this spell only if you've cast another spell this turn."
+      }
+     ],
+     "text": "Cast this spell only if you've cast another spell this turn."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

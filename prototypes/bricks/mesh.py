@@ -51,7 +51,7 @@ from mtgfish.parser.nouns import parse_player_filter
 from mtgfish.parser.tokens import Stream, TokenKind
 from mtgfish.rules.cr600_spells_and_abilities.effects import Effect, EffectKind
 from mtgfish.rules.kernel.enums import Duration, Zone
-from mtgfish.rules.kernel.query import PlayerFilter
+from mtgfish.rules.kernel.query import ObjectFilter, PlayerFilter
 
 _PLURAL_OF = {v: k for k, v in PLURALS.items()}
 
@@ -362,6 +362,115 @@ def _while_exiled(e):
     return e
 
 
+_POSSESSIVE = r"(?P<subj>this's|(?:target|this|that|enchanted|equipped|each) creature's)"
+_PT_OF = r"the power(?P<both2> and toughness)? of (?P<obj>(?:each of )?[^,.]+?)"
+
+
+def _pt_subject(m) -> str:
+    """The subject a doubled or switched power reads as: "its" -> "it",
+    "target creature's" -> "target creature", "the power of each Dragon you
+    control" -> "each Dragon you control"."""
+    if m.groupdict().get("subj") == "its":
+        subj = "it"  # bound in parse_full (_bind_its)
+    elif m.groupdict().get("subj"):
+        subj = "this creature" if m.group("subj") == "this's" else m.group("subj")[:-2]
+    else:
+        subj = re.sub(
+            r"^each of (?=(?:up to \w+|any number of|two|three) target\b)", "", m.group("obj")
+        )
+    return subj[:1].upper() + subj[1:] if m.group(0)[:1].isupper() else subj
+
+
+def _doubled_pt(m) -> str:
+    # CR 701.10b: doubling a creature's power gives it +X/+0, where X is its
+    # power as the effect resolves (and +X/+Y for both); with a negative power
+    # the same +X is the -X of CR 701.10c
+    both = "+X/+X" if m.groupdict().get("both") or m.groupdict().get("both2") else "+X/+0"
+    verb = (
+        "get" if re.search(r"\b(?:creatures|up to \w+|any number of)\b", _pt_subject(m)) else "gets"
+    )
+    return f"{_pt_subject(m)} {verb} {both} until end of turn, where X is its power"
+
+
+def _toughness_too(e):
+    """The second X of a doubled power and toughness is the toughness."""
+    from mtgfish.rules.kernel.query import ValueKind
+
+    p = e.amount
+    if (
+        e.kind is EffectKind.MODIFY_PT
+        and e.text.endswith("+X/+X")
+        and e.amount2 == p
+        and p is not None
+        and p.kind is ValueKind.POWER
+        and p.of_affected
+    ):
+        return dataclasses.replace(e, amount2=dataclasses.replace(p, kind=ValueKind.TOUGHNESS))
+    return e
+
+
+def _switched_pt(m) -> str:
+    verb = (
+        "get" if re.search(r"\b(?:creatures|up to \w+|any number of)\b", _pt_subject(m)) else "gets"
+    )
+    return f"{_pt_subject(m)} {verb} +0/+0 until end of turn"
+
+
+def _switch(e):
+    """ "+0/+0" read for "switch ... power and toughness": a layer 7d switch
+    (CR 613.4d) instead."""
+    if e.kind is EffectKind.MODIFY_PT and e.text.endswith("+0/+0"):
+        return dataclasses.replace(
+            e, kind=EffectKind.SWITCH_PT, text="switches power and toughness"
+        )
+    return e
+
+
+_ITS = "mesh-its"
+
+
+def _its(fix):
+    """``fix``, then a mark on the doubled or switched "it", for _bind_its."""
+
+    def marked(e):
+        e = fix(e)
+        if (
+            e.kind in (EffectKind.MODIFY_PT, EffectKind.SWITCH_PT)
+            and e.targets is not None
+            and e.targets.remembered
+        ):
+            return dataclasses.replace(e, rule=_ITS)
+        return e
+
+    return marked
+
+
+#: "... attacks, double its power": the trigger names a creature "its" is
+_ATTACK_TRIGGER = re.compile(r"(?i)^(?:[^.]*? — )?whenever [^,.]*?\battacks\b")
+
+
+def _bind_its(ability):
+    """The normalizer makes the card's own name "its" ("double Tifa Lockhart's
+    power", "switch Flatman's power and toughness"), so a doubled or switched
+    "its" is the card itself unless an attack trigger has just named the
+    creature it is ("whenever a Mutant you control attacks, double its power").
+    In the engine a triggered ability's "it" is the trigger's object
+    (stack.ts), which for landfall is the land, and an activated ability's is
+    nothing."""
+    attacker = bool(_ATTACK_TRIGGER.match(ability.text or ""))
+
+    def bind(e):
+        if e.rule != _ITS:
+            return e
+        if attacker:
+            return dataclasses.replace(e, rule="")
+        return dataclasses.replace(e, rule="", targets=ObjectFilter(source_only=True))
+
+    if not any(n.rule == _ITS for x in ability.effects for n in x.walk()):
+        return ability
+    return dataclasses.replace(ability, effects=tuple(_remap(ability.effects, bind)))
+
+
 #: Wordings the old parser doesn't know that say exactly what one it knows says,
 #: and how to turn the reading of the one into the reading of the other.
 _REPHRASE = (
@@ -414,6 +523,34 @@ _REPHRASE = (
         ),
         _blocked_except_by,
         None,
+    ),
+    # "double target creature's power until end of turn", "double the power and
+    # toughness of each creature you control until end of turn" (CR 701.10b)
+    (
+        re.compile(
+            rf"\b[Dd]ouble (?:{_POSSESSIVE} power(?P<both> and toughness)?|{_PT_OF}) until end of turn\b"
+        ),
+        _doubled_pt,
+        _toughness_too,
+    ),
+    (
+        re.compile(r"\b[Dd]ouble (?P<subj>its) power(?P<both> and toughness)? until end of turn\b"),
+        _doubled_pt,
+        _its(_toughness_too),
+    ),
+    # "switch target creature's power and toughness until end of turn" (CR 613.4d)
+    (
+        re.compile(
+            rf"\b[Ss]witch (?:{_POSSESSIVE} power and toughness|the power and toughness of"
+            r" (?P<obj>(?:each of )?[^,.]+?)) until end of turn\b"
+        ),
+        _switched_pt,
+        _switch,
+    ),
+    (
+        re.compile(r"\b[Ss]witch (?P<subj>its) power and toughness until end of turn\b"),
+        _switched_pt,
+        _its(_switch),
     ),
     # "target creature attacks this turn if able", "that token ... attacks this
     # combat if able": the old parser's permanent requirement, for the turn or
@@ -656,7 +793,36 @@ def _amount_values():
             _SENTINEL_EACH,
             colours,
         ),
+        # "gets +2/+2 for each Aura attached to it": the Auras (Equipment) on the
+        # one object the effect is about - this, or the creature it enchants or
+        # equips; "for each Equipment attached to this creature": on the source
+        (
+            re.compile(
+                r"\bfor each (?P<a>[Aa]ura|[Ee]quipment)(?: and (?P<b>[Aa]ura|[Ee]quipment))?"
+                r" attached to (?P<to>it|this creature|this)\b(?! other than)"
+            ),
+            _SENTINEL_EACH,
+            _attached_count,
+        ),
     )
+
+
+def _attached_count(e, m: re.Match):
+    from mtgfish.rules.kernel.query import ObjectFilter, Value, ValueKind
+
+    kinds = tuple(k.capitalize() for k in (m.group("a"), m.group("b")) if k)
+    if m.group("to") == "it":
+        t = e.targets
+        one = t is not None and (
+            t.source_only
+            or (t.has_attached is not None and t.has_attached.source_only and not t.types_all)
+        )
+        if not one:
+            return None
+        host = t
+    else:
+        host = ObjectFilter(source_only=True)
+    return Value(kind=ValueKind.COUNT, filter=ObjectFilter(subtypes_any=kinds, attached_to=host))
 
 
 def _swap_value(v, new):
@@ -693,14 +859,66 @@ def _amount_swapped(words: str):
         if effects is None:
             return None
 
-        def swapped(e, value=value):
-            return dataclasses.replace(e, amount=_swap_value(e.amount, value)) if e.amount else e
+        def swapped(e, value=value, m=m):
+            if not e.amount and not e.amount2:
+                return e
+            new = value(e, m) if callable(value) else value
+            if new is None:
+                return e
+            return dataclasses.replace(
+                e, amount=_swap_value(e.amount, new), amount2=_swap_value(e.amount2, new)
+            )
 
         effects = _remap(effects, swapped)
         if "Ouphe" in repr(effects):
             return None
         return effects
     return _NOT_THIS
+
+
+#: "half the number of Zombies you control, rounded down", "half X damage,
+#: rounded up", "you lose half your life, rounded up"
+_HALF = re.compile(r"\bhalf (?:of )?(?P<inner>[^,.]+?), rounded (?P<dir>up|down)\b(?:,(?= to\b))?")
+
+
+def _halved(words: str):
+    """CR 107.1a: a half rounded as the card says, the engine's HALF_ROUNDED_UP /
+    _DOWN of the amount read without "half". Only a sentence with one amount,
+    so the half can't land on another. ``_NOT_THIS`` when there is no half."""
+    from mtgfish.rules.kernel.query import Value, ValueKind
+
+    m = _HALF.search(words)
+    if m is None:
+        return _NOT_THIS
+    inner = m.group("inner")
+    if re.match(r"(?:their|that player's|his or her|its controller's) life\b", inner):
+        # "each opponent loses half their life": the engine's life total takes the
+        # largest of the players named, not each one's own
+        return None
+    rest = words[: m.start()] + inner + words[m.end() :]
+    rest = re.sub(r"\b([Yy]ou) lose your life\b", r"\1 lose life equal to your life total", rest)
+    effects = old_read_rephrased(rest)
+    if effects is None:
+        return None
+    amounts = [
+        n
+        for e in effects
+        for n in e.walk()
+        if n.amount is not None and n.amount.kind is not ValueKind.CONSTANT
+    ]
+    if len(amounts) != 1:
+        return None
+    kind = ValueKind.HALF_ROUNDED_UP if m.group("dir") == "up" else ValueKind.HALF_ROUNDED_DOWN
+    target = amounts[0]
+
+    def halve(e):
+        if e is target or (
+            e.kind is target.kind and e.amount == target.amount and e.text == target.text
+        ):
+            return dataclasses.replace(e, amount=Value(kind=kind, operands=(e.amount,)))
+        return e
+
+    return _remap(effects, halve)
 
 
 _NOT_THIS = object()
@@ -832,6 +1050,9 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
         merged = _damage_to_both(m)
         if merged is not None:
             return merged
+    halved = _halved(words)
+    if halved is not _NOT_THIS:
+        return halved
     swapped = _amount_swapped(words)
     if swapped is not _NOT_THIS:
         return swapped
@@ -2021,7 +2242,7 @@ def parse_full(card):
         if len(fr) != len(ff.abilities):
             fr = ff.abilities
         abilities = tuple(
-            o if understood(o) else (f if placeheld(f) or not placeheld(r) else r)
+            o if understood(o) else _bind_its(f if placeheld(f) or not placeheld(r) else r)
             for o, f, r in zip(fo.abilities, ff.abilities, fr)
         )
         kept = {a.text for a in abilities}
