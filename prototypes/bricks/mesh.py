@@ -214,6 +214,40 @@ def _for_the_turn(when: Duration):
     return fix
 
 
+_COLOURS = ("white", "blue", "black", "red", "green")
+
+
+def _blocked_except_by(m: re.Match) -> str:
+    """ "can't be blocked except by Walls and/or creatures with flying": the
+    blockers allowed are those matching any of the list, so the ones forbidden
+    match none of it (CR 509.1b) - the old parser's "can't be blocked by non-Wall
+    creatures without flying". The wording is left as it is when an item has no
+    complement the old filters spell."""
+    prefixes, suffix = [], None
+    for item in m.group("what").split(" and/or "):
+        item = item.strip()
+        one = re.fullmatch(r"(?:(?P<adj>[a-z]+) )?creatures(?: with (?P<kw>[a-z]+))?", item, re.IGNORECASE)
+        if one and (one.group("adj") or one.group("kw")):
+            adj, kw = one.group("adj"), one.group("kw")
+            if adj and adj.lower() not in _COLOURS + ("artifact", "legendary"):
+                return m.group(0)
+            if adj and kw:
+                return m.group(0)
+            if adj:
+                prefixes.append(f"non{adj.lower()}")
+            elif suffix is None:
+                suffix = f" without {kw}"
+            else:
+                return m.group(0)
+            continue
+        sub = re.fullmatch(r"(?P<sub>[A-Za-z]+)s", item)
+        if sub and item.lower() not in ("creatures", "others"):
+            prefixes.append(f"non-{sub.group('sub')[:1].upper()}{sub.group('sub')[1:]}")
+            continue
+        return m.group(0)
+    return f"can't be blocked by {' '.join(prefixes + ['creatures'])}{suffix or ''}"
+
+
 def _while_exiled(e):
     if e.kind in (EffectKind.PLAY_FROM_ZONE, EffectKind.CAST_WITHOUT_PAYING):
         return dataclasses.replace(
@@ -225,6 +259,15 @@ def _while_exiled(e):
 #: Wordings the old parser doesn't know that say exactly what one it knows says,
 #: and how to turn the reading of the one into the reading of the other.
 _REPHRASE = (
+    # "can't be blocked except by Walls": "can't be blocked by non-Wall creatures"
+    (
+        re.compile(
+            r"\bcan't be blocked except by (?P<what>(?!(?:two|three|four|five|six|seven|x) )[^.,;]+?)"
+            r"(?=(?: this turn)?(?:[.,;]|$))"
+        ),
+        _blocked_except_by,
+        None,
+    ),
     # "target creature attacks this turn if able", "that token ... attacks this
     # combat if able": the old parser's permanent requirement, for the turn or
     # the combat
