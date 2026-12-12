@@ -12,7 +12,7 @@
 
 import { hasPlaceholder } from "./dummies";
 import { carryPerpetual } from "./cr700_additional_rules/digital_mechanics";
-import { CardType, Layout, Zone, zoneName } from "../kernel/enums";
+import { CardType, Duration, Layout, Zone, zoneName } from "../kernel/enums";
 import type { CardDef } from "../kernel/card";
 import { event, EventKind, replaced, type GameEvent } from "../kernel/events";
 import {
@@ -212,6 +212,25 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
   return created;
 }
 
+/**
+ * CR 611.2b: an effect "for as long as [its source] remains on the
+ * battlefield" (Duration.WHILE_SOURCE_PERSISTS) ends when the source leaves;
+ * a source that comes back is a new object (CR 400.7), so it stays ended.
+ */
+function endWhileSourcePersists(game: Game, sourceId: ObjectId): void {
+  let ended = false;
+  for (const ce of game.continuousEffects) {
+    if (!ce.expired && ce.duration === Duration.WHILE_SOURCE_PERSISTS && ce.source === sourceId) {
+      ce.expired = true;
+      ended = true;
+    }
+  }
+  if (ended) {
+    game.continuousEffects = game.continuousEffects.filter((ce) => !ce.expired);
+    invalidateAllCharacteristics(game);
+  }
+}
+
 /** "Dies" is battlefield to graveyard specifically (CR 700.4). */
 function emitZoneSpecific(game: Game, obj: GameObject, fromZone: Zone, toZone: Zone, previous: GameObject | null): void {
   const data = previous !== null ? [previous.id] : [];
@@ -221,6 +240,7 @@ function emitZoneSpecific(game: Game, obj: GameObject, fromZone: Zone, toZone: Z
     return;
   }
   if (fromZone === Zone.BATTLEFIELD) {
+    endWhileSourcePersists(game, previous?.id ?? obj.id);
     emit(game, event(EventKind.LEAVES_BATTLEFIELD, { objectId: obj.id, player: obj.owner, toZone, data }));
     if (toZone === Zone.GRAVEYARD) emit(game, event(EventKind.DIES, { objectId: obj.id, player: obj.owner, data }));
   }

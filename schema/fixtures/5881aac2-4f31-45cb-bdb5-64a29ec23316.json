@@ -1,0 +1,132 @@
+{
+ "ir_version": 2,
+ "oracle_id": "5881aac2-4f31-45cb-bdb5-64a29ec23316",
+ "name": "Sower of Temptation",
+ "card_hash": "1392220e13c143c81a1fe2a4ac79042a",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "5881aac2-4f31-45cb-bdb5-64a29ec23316",
+  "name": "Sower of Temptation",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Sower of Temptation",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Faerie",
+      "Wizard"
+     ]
+    },
+    "oracle_text": "Flying\nWhen this creature enters, gain control of target creature for as long as this creature remains on the battlefield.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 2,
+    "keywords": [
+     "Flying"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 4139,
+  "scryfall_uri": "https://scryfall.com/card/bbd/131/sower-of-temptation?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "5881aac2-4f31-45cb-bdb5-64a29ec23316",
+   "name": "Sower of Temptation",
+   "face": 0,
+   "face_name": "Sower of Temptation",
+   "card_hash": "1392220e13c143c81a1fe2a4ac79042a",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-for-as-long",
+       "text": "for as long as this creature remains on the battlefield ."
+      }
+     ],
+     "text": "When this creature enters, gain control of target creature for as long as this creature remains on the battlefield.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "When this creature enters, gain control of target creature for as long as this creature remains on the battlefield.",
+     "reason": "not fully consumed",
+     "consumed": 10,
+     "remaining": [
+      "for",
+      "as",
+      "long",
+      "as",
+      "this",
+      "creature",
+      "remains",
+      "on",
+      "the",
+      "battlefield",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

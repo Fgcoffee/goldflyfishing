@@ -814,6 +814,15 @@ things, which I haven't started (for the auditor to decide):
   effect acts on (DAMAGE to players, GAIN_LIFE, LOSE_LIFE). "Each opponent
   loses half their life, rounded up" now gives each opponent their own half.
   Test: `per_player_value.test.ts` (scripted; no card builds it yet).
+- **"For as long as [source] remains on the battlefield"** (12 Dec, engine
+  gap for Sower of Temptation's 21 cards). CR 611.2b: "If the 'for as long
+  as' duration never starts, the effect does nothing ... It doesn't start and
+  immediately stop again, and it doesn't last forever." A continuous effect
+  with Duration.WHILE_SOURCE_PERSISTS is not registered if its source has
+  already left, and ends when the source leaves the battlefield
+  (`endWhileSourcePersists`, zones.ts). Not covered: "for as long as you
+  control [source]" (control change), which needs its own duration. Test:
+  `while_source_persists.test.ts` (scripted: Sower's wording is unread).
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,
