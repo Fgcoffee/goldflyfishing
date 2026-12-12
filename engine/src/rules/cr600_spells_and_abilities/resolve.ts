@@ -1180,9 +1180,34 @@ registerExecutor(ir("EffectKind.MOVE_ZONE"), (resolution, effect) => {
   // "Shuffle it into its owner's library" (CR 701.24a): each library a card
   // went into is shuffled, so it isn't left on the bottom.
   if (destination === Zone.LIBRARY && list(effect.keywords).includes("shuffle")) {
-    for (const owner of new Set(objects.map((o) => o.owner))) shuffleLibrary(resolution.game, owner);
+    const shuffled = new Set(objects.map((o) => o.owner));
+    for (const pid of playersWhoseZoneIsShuffledIn(resolution, effect)) shuffled.add(pid);
+    for (const owner of [...shuffled].sort((a, b) => a - b)) shuffleLibrary(resolution.game, owner);
   }
 });
+
+/**
+ * "Shuffle your graveyard into your library" (Feldon's Cane): the player
+ * shuffles their library even when the graveyard is empty (CR 701.24a: a
+ * shuffle is an instruction to that player; the Elixir of Immortality
+ * ruling). The players a whole-zone filter names: you, your opponents, or
+ * each player for a bare "their graveyard".
+ */
+function playersWhoseZoneIsShuffledIn(resolution: Resolution, effect: Effect): PlayerId[] {
+  const spec = effect.targets;
+  if (spec == null || flag(effect.is_targeted) || spec.count != null) return [];
+  const zones = list((spec.zones as { $set?: number[] } | undefined)?.$set ?? []);
+  if (zones.length === 0 || !zones.every((z) => z === Zone.GRAVEYARD || z === Zone.HAND)) return [];
+  const relation = num(spec.owner ?? 0) || num(spec.controller ?? 0);
+  const game = resolution.game;
+  const alive = game.players.filter((p) => !p.hasLost).map((p) => p.id);
+  if (relation === CR_YOU) return [resolution.controller];
+  if (relation === CR_OPPONENT) return alive.filter((p) => p !== resolution.controller);
+  const narrowed = Object.entries(spec).some(([k, v]) => !["$", "zones", "owner", "controller"].includes(k) && v != null && v !== false && v !== 0 && v !== "" && !(Array.isArray(v) && v.length === 0));
+  return relation === 0 && !narrowed ? alive : [];
+}
+const CR_YOU = ir("ControllerRelation.YOU") as number;
+const CR_OPPONENT = ir("ControllerRelation.OPPONENT") as number;
 
 function revealIfSaid(resolution: Resolution, effect: Effect, objects: readonly GameObject[]): void {
   if (!list(effect.keywords).includes("reveal")) return;

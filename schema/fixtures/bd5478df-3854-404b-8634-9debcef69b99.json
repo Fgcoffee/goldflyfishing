@@ -1,0 +1,163 @@
+{
+ "ir_version": 2,
+ "oracle_id": "bd5478df-3854-404b-8634-9debcef69b99",
+ "name": "Gaea's Blessing",
+ "card_hash": "c8f020c0f79465678bf2a007d273db80",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "bd5478df-3854-404b-8634-9debcef69b99",
+  "name": "Gaea's Blessing",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Gaea's Blessing",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Target player shuffles up to three target cards from their graveyard into their library.\nDraw a card.\nWhen this card is put into your graveyard from your library, shuffle your graveyard into your library.",
+    "colors": 16
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 5523,
+  "scryfall_uri": "https://scryfall.com/card/dom/161/gaeas-blessing?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "bd5478df-3854-404b-8634-9debcef69b99",
+   "name": "Gaea's Blessing",
+   "face": 0,
+   "face_name": "Gaea's Blessing",
+   "card_hash": "c8f020c0f79465678bf2a007d273db80",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-plain-up-to-three",
+       "text": "up to three target cards from their graveyard into their library ."
+      }
+     ],
+     "text": "Target player shuffles up to three target cards from their graveyard into their library."
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "Draw a card."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 28,
+       "targets": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": [
+          3
+         ]
+        },
+        "owner": 1
+       },
+       "zone": 0,
+       "keywords": [
+        "shuffle"
+       ],
+       "text": "shuffle graveyard into library"
+      }
+     ],
+     "text": "When this card is put into your graveyard from your library, shuffle your graveyard into your library.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        4
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true,
+       "owner": 1
+      },
+      "from_zones": {
+       "$set": [
+        0
+       ]
+      },
+      "uses_last_known_information": true,
+      "text": "whenever something is put into a graveyard"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Target player shuffles up to three target cards from their graveyard into their library.",
+     "reason": "not fully consumed",
+     "consumed": 3,
+     "remaining": [
+      "up",
+      "to",
+      "three",
+      "target",
+      "cards",
+      "from",
+      "their",
+      "graveyard",
+      "into",
+      "their",
+      "library",
+      "."
+     ],
+     "rule": "plain"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}
