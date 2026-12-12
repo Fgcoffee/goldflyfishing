@@ -921,3 +921,18 @@ Checked and right:
 |---|---|---|---|
 | F85 | MINOR | parser + rules | **"Becomes a [type]" and "is a [type]" add the new types; CR 205.1a says they replace the old ones.** The parser's `becomes-type` builds ADD_TYPE, which `addingTypes` adds to the type line. CR 205.1a: a new card type replaces the existing card types, and new subtypes replace the existing subtypes of the same kind. Two examples: Kenrith's Transformation ("is a green Elk creature") leaves an enchanted artifact creature still an artifact and still a Construct, and Frogify and Turn to Frog leave a Bear a Bear Frog. The exceptions are in CR 205.1b: "in addition to its other types", "still a [type]", "artifact creature". In goldfishing this matters for typal counts and for artifact or enchantment removal. The builder's docstring cites 205.1b for the opposite rule. The fix needs both agents. The rules agent needs an effect that sets the subtypes of one kind and the card types: the existing SET_TYPE clears every subtype and keeps the card types, so it is not that effect. The parser then needs to build it for "becomes/is a X" when there is no 205.1b phrase. |
 | F86 | NOTE | rules | **A cost to block is checked without the attacker.** `blockCost` (combat_costs.ts) calls `restrictionApplies(..., Act.BLOCK, { obj })` with no counterpart. A block restriction that names which attackers it covers would therefore never be charged. Hipparion's "can't block creatures with power 3 or greater unless you pay {1}" is the only card with this shape. Nothing builds it today: the mesh leaves that "unless" a hole (834011f). CR 509.1d makes the cost depend on the block, which includes the attacker. Fix it only if the parser ever reads this shape. |
+
+## Auditor's review of the 12 Dec batches (window 13:19 UTC to midnight)
+
+**Parser, 6e71d4b: F83 and F84 fixed, and the hand-attack kind added.**
+
+Checked and right:
+- **F83:** becomes-creature-until-end-of-turn now needs "until end of turn", either leading or trailing. Ride the Shoopuf's permanent animation goes back to partial, and the test pins that.
+- **F84, control auras:** "You control enchanted X" is GAIN_CONTROL with the enchanted-permanent filter (`has_attached.source_only`). That is the static layer-2 control change, CR 613.1b.
+- **F84, choices:** "Choose a (nonland) card name / basic land type" is CHOOSE_QUALITY, with the narrowing as a second keyword.
+- **choose-discard-from-hand (Duress, Thoughtseize, Inquisition of Kozilek):** CR 701.9b is the right section, since another player chooses the discarded card. The mana-value tail is read only when it parses whole.
+- **Census:** fully read 19,225 → 19,265, working 18,846 → 18,973.
+
+| # | Severity | Area | Finding |
+|---|---|---|---|
+| F87 | NOTE | rules (when built) | **The hand-attack kind's filter doesn't say whose hand it is.** Its `targets` is a hand-zone filter with no owner. The hand comes from the sentence before, "Target player reveals their hand", and the building must discard from that target player's hand (the ability's player target). Any other hand would be wrong. The ability's controller makes the choice, from the cards matching the filter (CR 701.9b). If no card matches, nothing is discarded. |
