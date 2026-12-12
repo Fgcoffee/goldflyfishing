@@ -996,3 +996,11 @@ Checked and right (engine): a resolving "gets +X/+0, where X is its power" is no
 | F93 | NOTE | rules | **Monstrosity X with X = 0 puts one counter.** The MONSTROSITY and ADAPT executors (resolve.ts) take `Math.max(1, amount)`. CR 701.37a: "Monstrosity N" puts N counters, and with X = 0 the permanent gets none but still becomes monstrous (its "when this becomes monstrous" triggers see X = 0, CR 701.37c). Adapt N always has a printed N of 1 or more, so only monstrosity X is affected (Hydra Broodmaster, Polukranos). Fix: `Math.max(0, …)` for monstrosity. |
 
 **Rules, 42776a2 (per-player values): right. This closes the playerValue gap sent at 17:30.** For DAMAGE to players, GAIN_LIFE and LOSE_LIFE, a life, hand-size, poison or energy value whose players are the effect's own players, or "that player", is now read for the one player being affected. So "each opponent loses half their life, rounded up" (Quietus Spike) takes each opponent's own half (CR 107.1a). A value naming other players ("your life total" in an effect on opponents) is left alone. NOTE: the match is on an identical filter, so a value that really is a total over the same group would be read per player, e.g. a hypothetical "each opponent loses life equal to the number of poison counters your opponents have". No card in the pool was found using that shape, so nothing to do now.
+
+**Parser, fd7fcf6: closes F85 (parser half), F88, F89 and F90.** Checked on real cards:
+- **F90:** Phyrexian Purge, Verdurous Gearhulk and Harness by Force are targeted. Divine Resilience and Kinetic Ooze go to partial on purpose, since their target sits behind a condition.
+- **F89:** God-Eternal Rhonas and Unleash Fury's `amount2` is 0, so the double gives +X/+0 (CR 701.10b).
+- **F88:** Sword of War and Peace's "the number of cards in their hand" has owner SPECIFIC, the damaged player; its "for each card in your hand" stays YOU.
+- **F85:** Turn to Frog and Kenrith's Transformation carry `rule: "replaces-types"` (CR 205.1a), and "in addition to" / "still" stay plain ADD_TYPE (205.1b).
+
+The census moved 20,051 → 20,058 fully read and 19,035 → 19,195 working (the latter includes the rules session's builds). Every finding logged this window (F85–F93) is closed except F93, which went to the rules agent at 22:50.
