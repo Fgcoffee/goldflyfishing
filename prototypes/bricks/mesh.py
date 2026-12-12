@@ -190,6 +190,24 @@ def _other_than_this(m: re.Match) -> str:
     return f"{lead} {m.group('what')}"
 
 
+def _for_the_turn(when: Duration):
+    """"attacks this turn if able": the requirement the old parser reads as a
+    granted "attacks each combat if able" (CR 508.1d), for the turn or the
+    combat only rather than for good."""
+    from mtgfish.parser.clauses import ATTACKS_IF_ABLE
+
+    def fix(e):
+        if (
+            e.kind is EffectKind.GRANT_ABILITY
+            and ATTACKS_IF_ABLE in (e.keywords or ())
+            and e.duration == int(Duration.PERMANENT)
+        ):
+            return dataclasses.replace(e, duration=int(when), text=e.text.replace("each combat", f"this {when.name.lower().removeprefix('end_of_')}"))
+        return e
+
+    return fix
+
+
 def _while_exiled(e):
     if e.kind in (EffectKind.PLAY_FROM_ZONE, EffectKind.CAST_WITHOUT_PAYING):
         return dataclasses.replace(
@@ -201,6 +219,11 @@ def _while_exiled(e):
 #: Wordings the old parser doesn't know that say exactly what one it knows says,
 #: and how to turn the reading of the one into the reading of the other.
 _REPHRASE = (
+    # "target creature attacks this turn if able", "that token ... attacks this
+    # combat if able": the old parser's permanent requirement, for the turn or
+    # the combat
+    (re.compile(r"\b(attacks?) this turn if able\b"), r"\1 each combat if able", _for_the_turn(Duration.END_OF_TURN)),
+    (re.compile(r"\b(attacks?) this combat if able\b"), r"\1 each combat if able", _for_the_turn(Duration.END_OF_COMBAT)),
     # "target nonartifact, nonblack creature": a list of "non-" words is one
     # filter, as the old parser reads it without the commas (CR 205.4b)
     (re.compile(r"\b(non[a-z]+), (?=non[a-z]+\b)"), r"\1 ", None),
