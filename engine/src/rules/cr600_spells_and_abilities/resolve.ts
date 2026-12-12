@@ -2395,12 +2395,16 @@ registerExecutor(ir("EffectKind.REGENERATE"), (resolution, effect) => {
   for (const obj of objectsOf(resolution, effect)) obj.regenerationShields += 1;
 });
 
-/** CR 701.31: if not monstrous, N +1/+1 counters and it becomes monstrous (CR 701.37b event). */
+/**
+ * CR 701.37a: if not monstrous, N +1/+1 counters and it becomes monstrous
+ * (CR 701.37b event). F93: monstrosity X with X = 0 puts no counter, and it
+ * still becomes monstrous.
+ */
 registerExecutor(ir("EffectKind.MONSTROSITY"), (resolution, effect) => {
-  const amount = Math.max(1, amountOf(resolution, effect));
+  const amount = Math.max(0, amountOf(resolution, effect));
   for (const obj of objectsOf(resolution, effect)) {
     if (counterCount(obj, "monstrous")) continue;
-    addCounters(resolution.game, obj, "+1/+1", amount, { source: resolution.source });
+    if (amount > 0) addCounters(resolution.game, obj, "+1/+1", amount, { source: resolution.source });
     putObjectCounters(obj, "monstrous", 1);
     emit(resolution.game, event(EventKind.BECAME_MONSTROUS, { objectId: obj.id, player: obj.controller, source: resolution.source }));
   }
