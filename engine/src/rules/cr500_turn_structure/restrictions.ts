@@ -11,7 +11,7 @@
  * search) is at the end.
  */
 
-import { hasPlaceholder } from "../dummies";
+import { hasPlaceholder, isLured } from "../dummies";
 import { ActValues, PlayerScopeValues } from "../../ir";
 import type { Ability, Condition, Effect, ObjectFilter, Restriction } from "../../ir";
 import { CardType, Zone } from "../../kernel/enums";
@@ -397,6 +397,11 @@ export function blockObligations(game: Game, combat: CombatAttacks, defender: Pl
   for (const attacker of attackers) {
     if (hasPlaceholder(game, attacker, "must-be-blocked-if-able")) {
       out.push({ blockers: [], attackers: [attacker.id], text: "must be blocked if able" });
+    }
+    // Lure: "All creatures able to block [this / enchanted / equipped] creature do
+    // so." CR 509.1c: one requirement per creature that could block it.
+    if (isLured(game, attacker)) {
+      for (const blocker of candidates) out.push({ blockers: [blocker.id], attackers: [attacker.id], text: "all creatures able to block it do so" });
     }
   }
   return out;

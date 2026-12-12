@@ -190,6 +190,170 @@ def _other_than_this(m: re.Match) -> str:
     return f"{lead} {m.group('what')}"
 
 
+def _for_the_turn(when: Duration):
+    """ "attacks this turn if able": the requirement the old parser reads as a
+    granted "attacks each combat if able" (CR 508.1d), for the turn or the
+    combat only rather than for good."""
+    from mtgfish.parser.clauses import ATTACKS_IF_ABLE
+
+    def fix(e):
+        if (
+            e.kind is EffectKind.GRANT_ABILITY
+            and ATTACKS_IF_ABLE in (e.keywords or ())
+            and e.duration == int(Duration.PERMANENT)
+        ):
+            return dataclasses.replace(
+                e,
+                duration=int(when),
+                text=e.text.replace(
+                    "each combat", f"this {when.name.lower().removeprefix('end_of_')}"
+                ),
+            )
+        return e
+
+    return fix
+
+
+#: words after "her" that make it the object pronoun, not the possessive
+_NOT_A_NOUN = frozenset(
+    [
+        "and",
+        "or",
+        "to",
+        "from",
+        "for",
+        "with",
+        "on",
+        "in",
+        "into",
+        "onto",
+        "until",
+        "unless",
+        "if",
+        "this",
+        "that",
+        "the",
+        "a",
+        "an",
+        "each",
+        "as",
+        "at",
+        "by",
+        "than",
+        "then",
+        "where",
+        "while",
+        "instead",
+    ]
+)
+
+
+def _self_pronoun(m: re.Match) -> str:
+    """A character card's "he", "him", "her", "his" (Oracle's pronouns for the
+    card itself; players are "they"): "this" and "this's", as the mesh spells
+    the card's own name."""
+    word = m.group(0)
+    low = word.lower()
+    if low in ("himself", "herself"):
+        out = "itself"
+    elif low in ("he's", "she's"):
+        out = "this is"
+    elif low in ("he", "she", "him"):
+        out = "this"
+    elif low == "his":
+        out = "this's"
+    else:  # "her": "on her" or "her power"
+        nxt = re.match(r" ([a-z]+)", m.string[m.end() :])
+        out = "this's" if nxt and nxt.group(1) not in _NOT_A_NOUN else "this"
+    return out[:1].upper() + out[1:] if word[:1].isupper() else out
+
+
+def _tapped_copy(e):
+    if e.kind is EffectKind.CREATE_TOKEN and e.token is not None and e.token.copy_of is not None:
+        return dataclasses.replace(e, token=dataclasses.replace(e.token, enters_tapped=True))
+    return e
+
+
+def _spell_or_permanent(e):
+    # "return target spell or permanent": the old parser's "target permanent"
+    # with the stack added (a spell: an object on the stack that isn't an ability)
+    t = e.targets
+    if (
+        e.kind is EffectKind.RETURN_TO_HAND
+        and e.is_targeted
+        and t is not None
+        and t.zones == frozenset({Zone.BATTLEFIELD})
+        and not t.types_all
+        and not t.types_any
+    ):
+        return dataclasses.replace(
+            e,
+            targets=dataclasses.replace(
+                t, zones=frozenset({Zone.STACK, Zone.BATTLEFIELD}), is_ability=False
+            ),
+        )
+    return e
+
+
+def _that_is_a(m: re.Match) -> str:
+    """ "each other creature you control that's a Wolf or a Werewolf": the old
+    parser's "each other Wolf or Werewolf creature you control" (subtypes_any).
+    Left as it is unless every item is a subtype."""
+    from mtgfish.parser.nouns import singular
+
+    items = re.split(r",? (?:and/or|or|and) |, ", m.group("list"))
+    names = []
+    for item in items:
+        word = re.sub(r"^(?:an?|the) ", "", item.strip())
+        name = singular(word[:1].upper() + word[1:]) if word else None
+        if name is None:
+            return m.group(0)
+        names.append(name)
+    joined = (
+        names[0]
+        if len(names) == 1
+        else ", ".join(names[:-1]) + (", or " if len(names) > 2 else " or ") + names[-1]
+    )
+    noun = "creatures" if m.group("noun").endswith("s") else "creature"
+    return f"{m.group('det')}{joined} {noun} you control"
+
+
+_COLOURS = ("white", "blue", "black", "red", "green")
+
+
+def _blocked_except_by(m: re.Match) -> str:
+    """ "can't be blocked except by Walls and/or creatures with flying": the
+    blockers allowed are those matching any of the list, so the ones forbidden
+    match none of it (CR 509.1b) - the old parser's "can't be blocked by non-Wall
+    creatures without flying". The wording is left as it is when an item has no
+    complement the old filters spell."""
+    prefixes, suffix = [], None
+    for item in m.group("what").split(" and/or "):
+        item = item.strip()
+        one = re.fullmatch(
+            r"(?:(?P<adj>[a-z]+) )?creatures(?: with (?P<kw>[a-z]+))?", item, re.IGNORECASE
+        )
+        if one and (one.group("adj") or one.group("kw")):
+            adj, kw = one.group("adj"), one.group("kw")
+            if adj and adj.lower() not in _COLOURS + ("artifact", "legendary"):
+                return m.group(0)
+            if adj and kw:
+                return m.group(0)
+            if adj:
+                prefixes.append(f"non{adj.lower()}")
+            elif suffix is None:
+                suffix = f" without {kw}"
+            else:
+                return m.group(0)
+            continue
+        sub = re.fullmatch(r"(?P<sub>[A-Za-z]+)s", item)
+        if sub and item.lower() not in ("creatures", "others"):
+            prefixes.append(f"non-{sub.group('sub')[:1].upper()}{sub.group('sub')[1:]}")
+            continue
+        return m.group(0)
+    return f"can't be blocked by {' '.join(prefixes + ['creatures'])}{suffix or ''}"
+
+
 def _while_exiled(e):
     if e.kind in (EffectKind.PLAY_FROM_ZONE, EffectKind.CAST_WITHOUT_PAYING):
         return dataclasses.replace(
@@ -201,13 +365,93 @@ def _while_exiled(e):
 #: Wordings the old parser doesn't know that say exactly what one it knows says,
 #: and how to turn the reading of the one into the reading of the other.
 _REPHRASE = (
+    # "each other creature you control that's a Wolf or a Werewolf": "each other
+    # Wolf or Werewolf creature you control"
+    (
+        re.compile(
+            r"\b(?P<det>(?:[Ee]ach (?:other )?|[Oo]ther |[Aa]ll other |[Aa]ll )?)(?P<noun>creatures?) you control"
+            r" that(?:'s| is| are) (?P<list>(?:(?:an? )?[A-Za-z]+, )*(?:an? )?[A-Za-z]+,? (?:and/or|or) (?:an? )?[A-Za-z]+)\b"
+        ),
+        _that_is_a,
+        None,
+    ),
+    # "create a tapped token that's a copy of it": the copy, entering tapped
+    (
+        re.compile(
+            r"\b([Cc]reate (?:a|an|one|two|three|four|five|x|X|that many)) tapped"
+            r" (tokens? that(?:'s| are) (?:a )?cop(?:y|ies) of)\b"
+        ),
+        r"\1 \2",
+        _tapped_copy,
+    ),
+    # "discard all the cards in your hand": "discard your hand"
+    (
+        re.compile(r"\b([Dd]iscards?) all (?:the )?cards in (your|their) hand\b"),
+        r"\1 \2 hand",
+        None,
+    ),
+    # "return target spell or permanent to its owner's hand" (Venser)
+    (
+        re.compile(r"\b([Rr]eturn) target spell or permanent\b"),
+        r"\1 target permanent",
+        _spell_or_permanent,
+    ),
+    # a character card's own pronouns: "this enters with a shield counter on
+    # him", "put a +1/+1 counter on her", "equal to his power"
+    (re.compile(r"(\benters\b[^.]*?\bcounters? on )(?:him|her)\b"), r"\1it", None),
+    (
+        re.compile(
+            r"\b(?:[Hh]e's|[Ss]he's|[Hh]imself|[Hh]erself|[Hh]e|[Ss]he|[Hh]im|[Hh]is|[Hh]er)\b"
+        ),
+        _self_pronoun,
+        None,
+    ),
+    # "can't be blocked except by Walls": "can't be blocked by non-Wall creatures"
+    (
+        re.compile(
+            r"\bcan't be blocked except by (?P<what>(?!(?:two|three|four|five|six|seven|x) )[^.,;]+?)"
+            r"(?=(?: this turn)?(?:[.,;]|$))"
+        ),
+        _blocked_except_by,
+        None,
+    ),
+    # "target creature attacks this turn if able", "that token ... attacks this
+    # combat if able": the old parser's permanent requirement, for the turn or
+    # the combat
+    (
+        re.compile(r"\b(attacks?) this turn if able\b"),
+        r"\1 each combat if able",
+        _for_the_turn(Duration.END_OF_TURN),
+    ),
+    (
+        re.compile(r"\b(attacks?) this combat if able\b"),
+        r"\1 each combat if able",
+        _for_the_turn(Duration.END_OF_COMBAT),
+    ),
+    # "target nonartifact, nonblack creature": a list of "non-" words is one
+    # filter, as the old parser reads it without the commas (CR 205.4b)
+    (re.compile(r"\b(non[a-z]+), (?=non[a-z]+\b)"), r"\1 ", None),
+    # "creatures you control with +1/+1 counters on them": one or more, as the
+    # old parser's "with a +1/+1 counter on them" (a counter of that kind)
+    (
+        re.compile(
+            r"\bwith ([+-]\d+/[+-]\d+|(?!(?:no|any|more|fewer|those|these|the|its|their|other|different"
+            r"|two|three|four|five|six|seven|x|that|all|some|many|several)\b)[a-z]+) counters on (them|it)\b"
+        ),
+        lambda m: (
+            f"with {'an' if m.group(1)[0] in 'aeiou' else 'a'} {m.group(1)} counter on {m.group(2)}"
+        ),
+        None,
+    ),
     # "counter target activated or triggered ability": every ability on the stack
     # is one or the other (mana abilities never use it, CR 605.3a), so the old
     # parser's "target ability"
     # (countering only: the copy that may choose new targets is one the old
     # parser refuses, CR 707.10c)
     (
-        re.compile(r"\b([Cc]ounter (?:up to one )?)target activated or triggered (abilit(?:y|ies))\b"),
+        re.compile(
+            r"\b([Cc]ounter (?:up to one )?)target activated or triggered (abilit(?:y|ies))\b"
+        ),
         r"\1target \2",
         None,
     ),
@@ -343,6 +587,208 @@ _REPHRASE = (
 )
 
 
+def _damage_to_both(m: re.Match) -> list[Effect] | None:
+    """ "deals 2 damage to each opponent and each creature they control", "each
+    creature with flying and each player": one damage event to the objects of
+    one half and the players of the other (CR 120.3, dealt at once), which the
+    engine's DAMAGE does when it carries both a filter and players. ``None``
+    unless one half is players only and the other objects only."""
+    a, b = m.group("a"), m.group("b")
+    if re.search(r"\b(?:and|or|that|unless|if|for|equal|where)\b", a) or re.search(
+        r"\b(?:unless|if|for each|equal|where|then)\b", b
+    ):
+        return None
+    if a == "opponent":
+        b = re.sub(r"\bthey control\b", "your opponents control", b)
+    elif re.search(r"\bthey\b", b):
+        return None
+    lead = f"{m.group('src')} {m.group('verb')} {m.group('n')} damage to each"
+    first, second = old_read(f"{lead} {a}."), old_read(f"{lead} {b}.")
+    if not first or not second or len(first) != 1 or len(second) != 1:
+        return None
+    first, second = first[0], second[0]
+    if first.kind is not EffectKind.DAMAGE or second.kind is not EffectKind.DAMAGE:
+        return None
+    if first.amount != second.amount or first.children or second.children:
+        return None
+    halves = sorted((first, second), key=lambda e: e.players is None)
+    players, objects = halves
+    if (
+        players.targets is not None
+        or players.players is None
+        or objects.players is not None
+        or objects.targets is None
+        or objects.targets.includes_players
+        or objects.is_targeted
+        or players.is_targeted
+    ):
+        return None
+    return [dataclasses.replace(objects, players=players.players)]
+
+
+#: a count the old parser reads, put in place of an amount it can't, then
+#: swapped for the engine's value for that amount (Ouphe: a creature type no
+#: amount phrase is about)
+_SENTINEL_COUNT, _SENTINEL_EACH = "the number of Ouphes you control", "for each Ouphe you control"
+_OWN_SPELL = r"(?:this spell|this creature|this card|this)"
+
+
+def _amount_values():
+    from mtgfish.rules.kernel.query import PlayerScope, Value, ValueKind
+
+    opponents = Value(
+        kind=ValueKind.PLAYER_COUNT, players=PlayerFilter(scope=PlayerScope.EACH_OPPONENT)
+    )
+    colours = Value(kind=ValueKind.COLORS_OF_MANA_SPENT)
+    return (
+        # CR 702.125b: players who have left aren't counted (the engine's PLAYER_COUNT)
+        (re.compile(r"\bthe number of opponents you have\b"), _SENTINEL_COUNT, opponents),
+        (re.compile(r"\bfor each opponent you have\b"), _SENTINEL_EACH, opponents),
+        # CR 702.44a's count (converge): the colours of mana spent on the source,
+        # which the engine carries from the spell to the permanent
+        (
+            re.compile(rf"\bthe number of colors of mana spent to cast {_OWN_SPELL}\b"),
+            _SENTINEL_COUNT,
+            colours,
+        ),
+        (
+            re.compile(rf"\bfor each color of mana spent to cast {_OWN_SPELL}\b"),
+            _SENTINEL_EACH,
+            colours,
+        ),
+    )
+
+
+def _swap_value(v, new):
+    """``v`` with every count of Ouphes in it replaced by ``new``."""
+    from mtgfish.rules.kernel.query import ValueKind
+
+    if v is None:
+        return v
+    if (
+        v.kind is ValueKind.COUNT
+        and v.filter is not None
+        and "Ouphe" in (v.filter.subtypes_any + v.filter.subtypes_all)
+    ):
+        return new
+    if v.operands:
+        return dataclasses.replace(v, operands=tuple(_swap_value(o, new) for o in v.operands))
+    return v
+
+
+def _amount_swapped(words: str):
+    """The reading of ``words`` with an amount the old parser doesn't read (see
+    ``_amount_values``) read as the engine's value for it. ``_NOT_THIS`` when
+    there is no such amount."""
+    if "Ouphe" in words or "ouphe" in words:
+        return _NOT_THIS
+    # "for each color of mana spent to cast it" is the card's own spell only on
+    # its own enters line; in "whenever you cast a spell" it is that spell
+    words2 = re.sub(r"(\bthis enters\b.*\bspent to cast) it\b", r"\1 this", words)
+    for rx, sentinel, value in _amount_values():
+        m = rx.search(words2)
+        if m is None:
+            continue
+        effects = old_read_rephrased(words2[: m.start()] + sentinel + words2[m.end() :])
+        if effects is None:
+            return None
+
+        def swapped(e, value=value):
+            return dataclasses.replace(e, amount=_swap_value(e.amount, value)) if e.amount else e
+
+        effects = _remap(effects, swapped)
+        if "Ouphe" in repr(effects):
+            return None
+        return effects
+    return _NOT_THIS
+
+
+_NOT_THIS = object()
+
+#: "shuffle your graveyard into your library", "each player shuffles their
+#: hand and graveyard into their library"
+_SHUFFLE_GY = re.compile(
+    r"\b(?:(?P<each>[Ee]ach player) shuffles their|(?P<you>[Ss]huffle) your)"
+    r" (?P<what>hand and graveyard|graveyard and hand|graveyard) into (?:their|your) library\b"
+)
+
+
+def _shuffle_graveyard(words: str):
+    """CR 701.24a: shuffling a graveyard (and a hand) into a library is putting
+    those cards into it and shuffling it, which the old parser reads from "put
+    all cards from your graveyard into your library, then shuffle". ``_NOT_THIS``
+    when the wording isn't there."""
+    from mtgfish.rules.kernel.query import ControllerRelation, PlayerScope
+
+    m = _SHUFFLE_GY.search(words)
+    if m is None:
+        return _NOT_THIS
+    hand = "hand" in m.group("what")
+
+    def zoned(e):
+        t = e.targets
+        if (
+            hand
+            and e.kind is EffectKind.MOVE_ZONE
+            and t is not None
+            and t.zones == frozenset({Zone.GRAVEYARD})
+        ):
+            return dataclasses.replace(
+                e, targets=dataclasses.replace(t, zones=frozenset({Zone.HAND, Zone.GRAVEYARD}))
+            )
+        return e
+
+    if m.group("you"):
+        put = "Put" if m.group("you")[0] == "S" else "put"
+        effects = old_read_rephrased(
+            words[: m.start()]
+            + f"{put} all cards from your graveyard into your library, then shuffle"
+            + words[m.end() :]
+        )
+        moves = [
+            n
+            for e in effects or ()
+            for n in e.walk()
+            if n.kind is EffectKind.MOVE_ZONE
+            and n.targets is not None
+            and n.targets.zones == frozenset({Zone.GRAVEYARD})
+        ]
+        if effects is None or len(moves) != 1:
+            return None
+        return _remap(effects, zoned)
+    # "Each player shuffles their hand and graveyard into their library, then
+    # draws seven cards" (Timetwister): every graveyard into its owner's library
+    # (CR 400.3), each library shuffled, then the rest for each player
+    whole = re.fullmatch(
+        r"[Ee]ach player shuffles their [a-z ]+ into their library(?:,? then (?P<rest>[^.,]+))?\.?",
+        words.strip(),
+    )
+    if whole is None:
+        return None
+    base = old_read("Put all cards from your graveyard into your library, then shuffle.")
+    if base is None:
+        return None
+    each = PlayerFilter(scope=PlayerScope.EACH_PLAYER)
+
+    def everyone(e):
+        e = zoned(e)
+        if e.kind is EffectKind.MOVE_ZONE and e.targets is not None:
+            return dataclasses.replace(
+                e, targets=dataclasses.replace(e.targets, owner=ControllerRelation.ANY)
+            )
+        if e.kind is EffectKind.SHUFFLE:
+            return dataclasses.replace(e, players=each)
+        return e
+
+    effects = _remap(base, everyone)
+    if whole.group("rest"):
+        rest = old_read_rephrased(f"Each player {whole.group('rest')}.")
+        if rest is None:
+            return None
+        effects = effects + list(rest)
+    return effects
+
+
 def old_read_rephrased(words: str) -> list[Effect] | None:
     """The old parser's reading, or that of a wording it knows that says the same."""
     effects = old_read(words)
@@ -379,6 +825,20 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
             )
         ]
     m = re.fullmatch(
+        r"(?P<src>.+?) (?P<verb>deals?) (?P<n>[^ ]+) damage to each (?P<a>[^.]+?) and each (?P<b>[^.]+?)\.?",
+        words.strip(),
+    )
+    if m:
+        merged = _damage_to_both(m)
+        if merged is not None:
+            return merged
+    swapped = _amount_swapped(words)
+    if swapped is not _NOT_THIS:
+        return swapped
+    shuffled = _shuffle_graveyard(words)
+    if shuffled is not _NOT_THIS:
+        return shuffled
+    m = re.fullmatch(
         r"(?P<subj>.+?) can't block (?P<what>(?!(?:this|alone|unless|each|that|any|target|it|or|and|if|as|for|with|more)\b)[^,.]+?)\.?",
         words.strip(),
     )
@@ -396,7 +856,9 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
             return None
         return [
             dataclasses.replace(
-                effects[0], restrictions=effects[0].restrictions[:1], text=f"can't block {m.group('what')}"
+                effects[0],
+                restrictions=effects[0].restrictions[:1],
+                text=f"can't block {m.group('what')}",
             )
         ]
     m = re.search(r"\b[Cc]hoose an? (?P<non>(?:non\w+,? )*)card name\b", words)
@@ -461,6 +923,60 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
                 )
             ]
         return None
+    m = re.search(r"\b(first|double) strike (counters?)\b", words)
+    if (
+        m
+        and not re.search(r"\bdeathtouch counter", words)
+        and not re.search(
+            r"\b(?:first|double) strike counter.*\b(?:first|double) strike counter", words
+        )
+    ):
+        # "put a double strike counter on target creature": a keyword counter
+        # (CR 122.1b) the engine grants (KEYWORD_COUNTERS), read through the
+        # old parser's one-word keyword counters and renamed
+        name = f"{m.group(1)} strike"
+        effects = old_read_rephrased(
+            words[: m.start()] + f"deathtouch {m.group(2)}" + words[m.end() :]
+        )
+
+        def renamed(e):
+            if e.counter_type == "deathtouch":
+                e = dataclasses.replace(e, counter_type=name)
+            if e.targets is not None and e.targets.has_counter == "deathtouch":
+                e = dataclasses.replace(e, targets=dataclasses.replace(e.targets, has_counter=name))
+            return e
+
+        return None if effects is None else _remap(effects, renamed)
+    m = _ENTERS_WITH.search(words)
+    if m:
+        # "return it to the battlefield with a +1/+1 counter on it" (Persist,
+        # Feign Death, Rite of the Moth): the put onto the battlefield with its
+        # counters, which the engine places as the permanent arrives (the put
+        # executor's ``counter_type``); type and number as the old parser reads
+        # them in "put N <type> counters on"
+        put = old_read(
+            f"Put {m.group('n')} {m.group('type')} {m.group('noun')} on target creature."
+        )
+        rest = old_read_rephrased(words[: m.start()] + m.group(1) + words[m.end() :])
+        if not put or len(put) != 1 or put[0].kind is not EffectKind.ADD_COUNTERS or rest is None:
+            return None
+        bare = [
+            n
+            for e in rest
+            for n in e.walk()
+            if n.kind is EffectKind.PUT_ONTO_BATTLEFIELD and not n.counter_type
+        ]
+        if len(bare) != 1:
+            return None
+
+        def counted(e):
+            if e.kind is EffectKind.PUT_ONTO_BATTLEFIELD and not e.counter_type:
+                return dataclasses.replace(
+                    e, counter_type=put[0].counter_type, amount=put[0].amount
+                )
+            return e
+
+        return _remap(rest, counted)
     changed, fixes = words, []
     for rx, repl, fix in _REPHRASE:
         new = rx.sub(repl, changed)
@@ -476,6 +992,15 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
     for fix in fixes:
         effects = _remap(effects, fix)
     return effects
+
+
+#: "... to the battlefield with a +1/+1 counter on it", at the end of the put
+_ENTERS_WITH = re.compile(
+    r"(?<=the battlefield)((?: tapped)?(?: under [a-z' ]+? control)?(?: tapped)?)"
+    r" with (?P<n>a|an|one|two|three|four|five|x|X)(?: additional)? (?P<type>[+-]\d+/[+-]\d+|[a-z]+)"
+    r" (?P<noun>counters?) on (?:it|them|each of them|that creature|that card)"
+    r"(?=[.,;]|$| and\b| then\b)"
+)
 
 
 def _taxes_some_blocks(effect: Effect) -> bool:
@@ -765,6 +1290,16 @@ def condition_glue(words: str, reading: Reading) -> list[Effect] | None:
     return [dataclasses.replace(effects[0], condition=unread_condition(text, reading))]
 
 
+#: a stretch that starts with a third-person verb ("..., then draws that many
+#: cards") has its subject earlier in the sentence; read alone, the old parser
+#: makes "you" its subject
+_SUBJECTLESS = re.compile(
+    r"^[\s,]*(?:(?:and|then|and then)\s+)?(?:draws|discards|loses|gains|sacrifices|creates|puts|returns"
+    r"|exiles|mills|shuffles|reveals|searches|chooses|gets|takes|untaps|taps|scries|surveils"
+    r"|pays|attacks|blocks|casts|plays|investigates|proliferates|connives|explores)\b"
+)
+
+
 def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> list[Effect]:
     """The old parser takes the longest run of units it can read; the glue handles the rest."""
     if reading.partial and units:
@@ -788,6 +1323,15 @@ def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> li
             if reading.refers_back(unfuzz(" ".join(u[3] for u in run), quotes)):
                 continue
             effects = old_read_rephrased(unfuzz(" ".join(u[3] for u in run), quotes))
+            if (
+                effects is not None
+                and i > 0
+                and _SUBJECTLESS.match(unfuzz(" ".join(u[3] for u in run), quotes))
+                and any(n.players == PlayerFilter() for e in effects for n in e.walk())
+            ):
+                # "..., then draws that many cards": the player is the sentence's
+                # subject, not the "you" the old parser gives a verb with none
+                continue
             if effects is not None:
                 best = (j, effects)
                 break

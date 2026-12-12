@@ -703,6 +703,7 @@ Rules fixes in the TypeScript engine (Python frozen). One line each: finding, co
 - **F78, "<player> exiles the top N cards of their library" exiled the source** (rules): EXILE with `players`, `amount`, `from_zone: LIBRARY` and no `targets` fell back to the resolving source, so Ulamog, the Ceaseless Hunger exiled itself as it attacked (also Oona, Thought Harvester, Fathom Feeder, Knacksaw Clique, Ornate Kanzashi, Malboro, Dimensional Infiltrator). Fix (TS): that shape exiles each such player's top N, remembered for "the exiled cards" (CR 406.3). Test: `exile_top_of_library_real.test.ts` (fails before: Ulamog exiled; passes: 20 of the defender's cards exiled, Ulamog stays). **Python has the same fault, confirmed by reading: `_objects` returns the source when `targets is None` (resolve.py), so Ulamog exiles itself there too. Not changed: Python is frozen by the user's standing rule; the user decides whether to lift it.**
 - **Auditor check (15 Nov, on 0f7f7a9):** engine 875 tests and typecheck green; audit_findings and audit_triage_real 46/46. I read the F28 tests (Cyclonic Rift overloaded: the opponent's nonland permanents to hand; mine and their lands stay; cast normally, only its target) and the karoo tests (Coral Atoll stays by returning an untapped Island; with none, it's sacrificed). Both assert the rule. Accepted.
 - F81 (Dandân's "can't attack unless defending player controls an Island" was checked against any opponent, CR 508.1c): this commit, `engine/test/rules/static_rules_real.test.ts` "per defending player". Unlock review: 208 user and 200 bench games, 0 digests differ.
+- F85 (rules half: "becomes / is a [type]" added types; CR 205.1a replaces them): this commit, `engine/test/rules/set_types_real.test.ts`. ADD_TYPE/SET_TYPE with `rule: "replaces-types"`; the parser half (building it) is open.
 
 ## Browser engine behind a flag (2026-11-15): PR #40, shared branch @ 33c224f, merged as 75d856b
 
@@ -921,3 +922,33 @@ Checked and right:
 |---|---|---|---|
 | F85 | MINOR | parser + rules | **"Becomes a [type]" and "is a [type]" add the new types; CR 205.1a says they replace the old ones.** The parser's `becomes-type` builds ADD_TYPE, which `addingTypes` adds to the type line. CR 205.1a: a new card type replaces the existing card types, and new subtypes replace the existing subtypes of the same kind. Two examples: Kenrith's Transformation ("is a green Elk creature") leaves an enchanted artifact creature still an artifact and still a Construct, and Frogify and Turn to Frog leave a Bear a Bear Frog. The exceptions are in CR 205.1b: "in addition to its other types", "still a [type]", "artifact creature". In goldfishing this matters for typal counts and for artifact or enchantment removal. The builder's docstring cites 205.1b for the opposite rule. The fix needs both agents. The rules agent needs an effect that sets the subtypes of one kind and the card types: the existing SET_TYPE clears every subtype and keeps the card types, so it is not that effect. The parser then needs to build it for "becomes/is a X" when there is no 205.1b phrase. |
 | F86 | NOTE | rules | **A cost to block is checked without the attacker.** `blockCost` (combat_costs.ts) calls `restrictionApplies(..., Act.BLOCK, { obj })` with no counterpart. A block restriction that names which attackers it covers would therefore never be charged. Hipparion's "can't block creatures with power 3 or greater unless you pay {1}" is the only card with this shape. Nothing builds it today: the mesh leaves that "unless" a hole (834011f). CR 509.1d makes the cost depend on the block, which includes the attacker. Fix it only if the parser ever reads this shape. |
+
+## Auditor's review of the 12 Dec batches (window 13:19 UTC to midnight)
+
+**Parser, 6e71d4b: F83 and F84 fixed, and the hand-attack kind added.**
+
+Checked and right:
+- **F83:** becomes-creature-until-end-of-turn now needs "until end of turn", either leading or trailing. Ride the Shoopuf's permanent animation goes back to partial, and the test pins that.
+- **F84, control auras:** "You control enchanted X" is GAIN_CONTROL with the enchanted-permanent filter (`has_attached.source_only`). That is the static layer-2 control change, CR 613.1b.
+- **F84, choices:** "Choose a (nonland) card name / basic land type" is CHOOSE_QUALITY, with the narrowing as a second keyword.
+- **choose-discard-from-hand (Duress, Thoughtseize, Inquisition of Kozilek):** CR 701.9b is the right section, since another player chooses the discarded card. The mana-value tail is read only when it parses whole.
+- **Census:** fully read 19,225 → 19,265, working 18,846 → 18,973.
+
+| # | Severity | Area | Finding |
+|---|---|---|---|
+| F87 | NOTE | rules (when built) | **The hand-attack kind's filter doesn't say whose hand it is.** Its `targets` is a hand-zone filter with no owner. The hand comes from the sentence before, "Target player reveals their hand", and the building must discard from that target player's hand (the ability's player target). Any other hand would be wrong. The ability's controller makes the choice, from the cards matching the filter (CR 701.9b). If no card matches, nothing is discarded. |
+
+**Rules, b4bad71 (F85, rules half) and fda5a7d (choose-discard-from-hand, lure, deck-construction-only): right.**
+
+- **F85, `settingTypes` (typeline.ts), layer 4.** The given card types replace the old ones, and instant/sorcery are kept (CR 205.1a). A subtype is dropped when a new subtype of its own kind replaces it. It is also dropped when no card type it goes with is left ("subtypes correlated with that card type will remain if they are also the subtypes of a card type the object currently has"). Supertypes are kept, as the CR leaves them.
+  - With no card types given, only subtypes are set, so Turn to Frog makes an artifact creature Frog (Turn to Frog ruling).
+  - Kenrith's Transformation on an Ornithopter gives an Elk creature, with the artifact type and Thopter gone (its ruling).
+  - The 205.1b phrases ("in addition to its other types", "still a") stay plain ADD_TYPE.
+  - F85's parser half is open: the builder must set `rule: "replaces-types"`.
+- **choose-discard-from-hand.** The hand is the player's who was just revealed to, or else the spell's one targeted player. The ability's controller picks among the cards matching the filter, and nothing is discarded when none match. This is CR 701.9b and closes **F87**.
+- **lure.** "All creatures able to block it do so" is one block requirement per possible blocker, with the maximum obeyed (CR 509.1c). An Aura's or Equipment's "enchanted / equipped creature" puts it on the creature it is attached to.
+- **deck-construction-only (Rat Colony).** This is a deck-construction rule (CR 100.2a), so nothing happens in play.
+
+| # | Severity | Area | Finding |
+|---|---|---|---|
+| F88 | MAJOR | parser | **"the number of cards in their hand / graveyard / library" counts every player's.** The count's filter keeps the zone but drops "their": owner ANY, controller ANY. "They control" becomes controller SPECIFIC, which the engine binds player by player (`readsThatPlayer` / `asThatPlayer`); "their hand" gets nothing, so `find()` walks every player's hand. In a four-player game, Sword of War and Peace's "damage to that player equal to the number of cards in their hand" counts all four hands. Black Vise, Iron Maiden, Viseling and Stormbreath Dragon's monstrous trigger do the same, and Keening Stone mills by every graveyard. 29 of the 121 cards with the wording read this way (auditor's scan of `parse_card`, 12 Dec 17:55 UTC). Fix: "their / that player's / its owner's [zone]" in a count should set owner SPECIFIC, as "they control" sets controller SPECIFIC. Then the per-player amount reads the right player, and for one targeted player it is the bound player. |

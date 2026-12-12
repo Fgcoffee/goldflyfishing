@@ -1,0 +1,84 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a69265b2-0e37-4d86-866e-e4a923233b4d",
+ "name": "Expropriate",
+ "card_hash": "b15aec0f5486fd85bf2062dde159a9b6",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a69265b2-0e37-4d86-866e-e4a923233b4d",
+  "name": "Expropriate",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Expropriate",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 7,
+       "text": "{7}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Council's dilemma — Starting with you, each player votes for time or money. For each time vote, take an extra turn after this one. For each money vote, choose a permanent owned by the voter and gain control of it. Exile Expropriate.",
+    "colors": 2,
+    "keywords": [
+     "Council's dilemma"
+    ]
+   }
+  ],
+  "mana_value": 9,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 2518,
+  "scryfall_uri": "https://scryfall.com/card/cn2/30/expropriate?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a69265b2-0e37-4d86-866e-e4a923233b4d",
+   "name": "Expropriate",
+   "face": 0,
+   "face_name": "Expropriate",
+   "card_hash": "b15aec0f5486fd85bf2062dde159a9b6",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "vote",
+       "text": "Starting with you, each player votes for time or money. For each time vote, take an extra turn after this one. For each money vote, choose a permanent owned by the voter and gain control of it. Exile this."
+      }
+     ],
+     "text": "Starting with you, each player votes for time or money. For each time vote, take an extra turn after this one. For each money vote, choose a permanent owned by the voter and gain control of it. Exile this."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

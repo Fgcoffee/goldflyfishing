@@ -1,0 +1,228 @@
+{
+ "ir_version": 2,
+ "oracle_id": "2b5c62af-af5f-4beb-9688-19604ca46918",
+ "name": "The Cruelty of Gix",
+ "card_hash": "19c3db7e4de4309fe5102991aa7603d1",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "2b5c62af-af5f-4beb-9688-19604ca46918",
+  "name": "The Cruelty of Gix",
+  "layout": 8,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "The Cruelty of Gix",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Saga"
+     ]
+    },
+    "oracle_text": "Read ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. Skipped chapters don't trigger. Sacrifice after III.)\nI — Target opponent reveals their hand. You choose a creature or planeswalker card from it. That player discards that card.\nII — Search your library for a card, put that card into your hand, then shuffle. You lose 3 life.\nIII — Put target creature card from a graveyard onto the battlefield under your control.",
+    "colors": 4,
+    "keywords": [
+     "Read Ahead"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 4265,
+  "scryfall_uri": "https://scryfall.com/card/dmu/87/the-cruelty-of-gix?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "2b5c62af-af5f-4beb-9688-19604ca46918",
+   "name": "The Cruelty of Gix",
+   "face": 0,
+   "face_name": "The Cruelty of Gix",
+   "card_hash": "19c3db7e4de4309fe5102991aa7603d1",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Read ahead",
+     "keyword": "Read ahead"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 25,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 5
+       },
+       "is_targeted": true,
+       "from_zone": 1,
+       "text": "reveal hand"
+      },
+      {
+       "$": "Effect",
+       "kind": 998,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_any": 36,
+        "zones": {
+         "$set": [
+          1
+         ]
+        }
+       },
+       "rule": "choose-discard-from-hand",
+       "text": "you choose a card from it; that player discards it"
+      }
+     ],
+     "text": "Target opponent reveals their hand. You choose a creature or planeswalker card from it. That player discards that card.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        42
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "chapter": 1,
+      "counter_kind": "lore",
+      "text": "lore counters reach 1"
+     },
+     "chapter": 1
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 23,
+       "targets": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": []
+        },
+        "count": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "zone": 1,
+       "text": "search library"
+      },
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "text": "lose life"
+      }
+     ],
+     "text": "Search your library for a card, put that card into your hand, then shuffle. You lose 3 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        42
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "chapter": 2,
+      "counter_kind": "lore",
+      "text": "lore counters reach 2"
+     },
+     "chapter": 2
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 33,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "zones": {
+         "$set": [
+          3
+         ]
+        }
+       },
+       "is_targeted": true,
+       "zone": 2,
+       "text": "put onto the battlefield"
+      }
+     ],
+     "text": "Put target creature card from a graveyard onto the battlefield under your control.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        42
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "chapter": 3,
+      "counter_kind": "lore",
+      "text": "lore counters reach 3"
+     },
+     "chapter": 3
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": [
+  "tutor"
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a019e34d-00c4-4687-9d41-fe550bf1dbdc",
+ "name": "Talion, the Kindly Lord",
+ "card_hash": "c569f58b22377659c706dbfe9d12e741",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a019e34d-00c4-4687-9d41-fe550bf1dbdc",
+  "name": "Talion, the Kindly Lord",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Talion, the Kindly Lord",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Faerie",
+      "Noble"
+     ]
+    },
+    "oracle_text": "Flying\nAs Talion enters, choose a number between 1 and 10.\nWhenever an opponent casts a spell with mana value, power, or toughness equal to the chosen number, that player loses 2 life and you draw a card.",
+    "power": "3",
+    "toughness": "4",
+    "colors": 6,
+    "keywords": [
+     "Flying"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 6,
+  "commander_legal": true,
+  "edhrec_rank": 1788,
+  "scryfall_uri": "https://scryfall.com/card/woe/215/talion-the-kindly-lord?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a019e34d-00c4-4687-9d41-fe550bf1dbdc",
+   "name": "Talion, the Kindly Lord",
+   "face": 0,
+   "face_name": "Talion, the Kindly Lord",
+   "card_hash": "c569f58b22377659c706dbfe9d12e741",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "as-enters-choose",
+       "text": "As this enters, choose a number between 1 and 10."
+      }
+     ],
+     "text": "As this enters, choose a number between 1 and 10."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "approximate-trigger",
+       "text": "with mana value , power , or toughness equal to the chosen number , that player loses 2 life and you draw a card ."
+      }
+     ],
+     "text": "Whenever an opponent casts a spell with mana value, power, or toughness equal to the chosen number, that player loses 2 life and you draw a card.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 1
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever an opponent casts a spell with mana value, power, or toughness equal to the chosen number, that player loses 2 life and you draw a card.",
+     "reason": "not fully consumed",
+     "consumed": 6,
+     "remaining": [
+      "with",
+      "mana",
+      "value",
+      ",",
+      "power",
+      ",",
+      "or",
+      "toughness",
+      "equal",
+      "to",
+      "the",
+      "chosen",
+      "number",
+      ",",
+      "that",
+      "player",
+      "loses",
+      "2",
+      "life",
+      "and",
+      "you",
+      "draw",
+      "a",
+      "card",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "ir_version": 2,
+ "oracle_id": "68227969-39cf-42cf-b3b8-cf8a04647d7e",
+ "name": "Switcheroo",
+ "card_hash": "f30f6a7cbb2369b6f3531110983a8b1c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "68227969-39cf-42cf-b3b8-cf8a04647d7e",
+  "name": "Switcheroo",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Switcheroo",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Exchange control of two target creatures.",
+    "colors": 2
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 14435,
+  "scryfall_uri": "https://scryfall.com/card/m19/78/switcheroo?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "68227969-39cf-42cf-b3b8-cf8a04647d7e",
+   "name": "Switcheroo",
+   "face": 0,
+   "face_name": "Switcheroo",
+   "card_hash": "f30f6a7cbb2369b6f3531110983a8b1c",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "exchange-control",
+       "text": "Exchange control of two target creatures."
+      }
+     ],
+     "text": "Exchange control of two target creatures."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

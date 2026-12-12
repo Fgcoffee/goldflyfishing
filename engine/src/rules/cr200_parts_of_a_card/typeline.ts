@@ -232,3 +232,57 @@ export function typeLineText(line: TypeLine): string {
   const head = parts.join(" ");
   return line.subtypes.length > 0 ? `${head} — ${line.subtypes.join(" ")}` : head;
 }
+
+// -- setting types (CR 205.1a) -------------------------------------------------------------
+
+const BUILTIN_KINDS: ReadonlyMap<CardType, ReadonlySet<string>> = new Map([
+  [CardType.LAND, new Set(["Plains", "Island", "Swamp", "Mountain", "Forest", "Wastes", "Desert", "Gate", "Lair", "Locus", "Mine", "Power-Plant", "Tower", "Urza's", "Cave", "Sphere", "Town", "Planet"])],
+  [CardType.ARTIFACT, new Set(["Equipment", "Vehicle", "Food", "Clue", "Treasure", "Blood", "Gold", "Map", "Powerstone", "Incubator", "Fortification", "Contraption", "Attraction", "Junk", "Spacecraft", "Bobblehead", "Lander", "Infinity", "Stone", "Terminus"])],
+  [CardType.ENCHANTMENT, new Set(["Aura", "Saga", "Class", "Case", "Room", "Shrine", "Curse", "Cartouche", "Background", "Role", "Rune", "Shard", "Plan"])],
+  [CardType.INSTANT | CardType.SORCERY, new Set(["Adventure", "Arcane", "Lesson", "Trap", "Omen", "Chorus"])],
+  [CardType.BATTLE, new Set(["Siege"])],
+]);
+
+/**
+ * Which card types a subtype belongs to (CR 205.3): the catalog's registry
+ * when it knows the word; otherwise a built-in table, and any other word not
+ * of another card type is a creature type (CR 205.3m: kindred shares them).
+ */
+export function subtypeKind(subtype: string, registry: SubtypeRegistry = ACTIVE_REGISTRY): CardType {
+  const known = registry.typesFor(subtype);
+  if (known !== CardType.NONE) return (known & CardType.CREATURE) !== 0 ? known | CardType.KINDRED : known;
+  for (const [kind, names] of BUILTIN_KINDS) if (names.has(subtype)) return kind;
+  if (NON_CREATURE_SUBTYPES.has(subtype)) return CardType.PLANESWALKER;
+  return CardType.CREATURE | CardType.KINDRED;
+}
+
+/**
+ * CR 205.1a, an effect that sets types: "the new card type(s) replaces any
+ * existing card types. However, an object with either the instant or sorcery
+ * card type retains that type ... when an effect sets one or more of an
+ * object's subtypes, the new subtype(s) replaces any existing subtypes from
+ * the appropriate set ... If an object's card type is removed, the subtypes
+ * correlated with that card type will remain if they are also the subtypes of
+ * a card type the object currently has; otherwise, they are also removed".
+ * With no card types given only subtypes are set (Turn to Frog: "becomes a
+ * blue Frog"). Supertypes are kept. The CR 205.1b exceptions ("in addition
+ * to its other types", "still a ...", "artifact creature") are ADD_TYPE,
+ * which the parser builds for them.
+ */
+export function settingTypes(
+  line: TypeLine,
+  set: { types?: CardType; subtypes?: readonly string[] },
+  registry: SubtypeRegistry = ACTIVE_REGISTRY,
+): TypeLine {
+  const given = set.types ?? CardType.NONE;
+  const types = given === CardType.NONE ? line.types : given | (line.types & (CardType.INSTANT | CardType.SORCERY));
+  const added = set.subtypes ?? [];
+  let replacedKinds: CardType = CardType.NONE;
+  for (const s of added) replacedKinds |= subtypeKind(s, registry);
+  const kept = line.subtypes.filter((s) => {
+    const kind = subtypeKind(s, registry);
+    if ((kind & replacedKinds) !== 0) return false;
+    return (kind & types) !== 0;
+  });
+  return { supertypes: line.supertypes, types, subtypes: [...kept, ...added.filter((s) => !kept.includes(s))] };
+}
