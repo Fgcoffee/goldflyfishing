@@ -293,3 +293,5 @@ Timetwister
 Feldon's Cane
 Gaea's Blessing
 Sower of Temptation
+Arc Lightning
+Forked Bolt

@@ -1,0 +1,75 @@
+{
+ "ir_version": 2,
+ "oracle_id": "5acc8b39-3c3e-4012-8cfd-ac3c2c4ca982",
+ "name": "Arc Lightning",
+ "card_hash": "35ce96c42c7e58d47e1573036d7af469",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "5acc8b39-3c3e-4012-8cfd-ac3c2c4ca982",
+  "name": "Arc Lightning",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Arc Lightning",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Arc Lightning deals 3 damage divided as you choose among one, two, or three targets.",
+    "colors": 8
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 16583,
+  "scryfall_uri": "https://scryfall.com/card/ktk/97/arc-lightning?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "5acc8b39-3c3e-4012-8cfd-ac3c2c4ca982",
+   "name": "Arc Lightning",
+   "face": 0,
+   "face_name": "Arc Lightning",
+   "card_hash": "35ce96c42c7e58d47e1573036d7af469",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "divided-damage",
+       "text": "this deals 3 damage divided as you choose among one, two, or three targets."
+      }
+     ],
+     "text": "this deals 3 damage divided as you choose among one, two, or three targets."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

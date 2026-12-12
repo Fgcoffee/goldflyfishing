@@ -823,6 +823,14 @@ things, which I haven't started (for the auditor to decide):
   (`endWhileSourcePersists`, zones.ts). Not covered: "for as long as you
   control [source]" (control change), which needs its own duration. Test:
   `while_source_persists.test.ts` (scripted: Sower's wording is unread).
+- **Next (12 Dec, not started):** `divided-damage` (Arc Lightning, Forked
+  Bolt) is a static placeholder with no targets; CR 601.2c-d needs the
+  targets and the division chosen as the spell is cast, so the parser should
+  emit a targeted DAMAGE with `divided` and the engine then needs the
+  division announced at casting (ADD_COUNTERS already splits `divided`
+  evenly at resolution). Also open: colour / creature type from a choice
+  (28 cards), blocking several creatures (18), "for as long as you control"
+  durations.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,

@@ -1,0 +1,69 @@
+{
+ "ir_version": 2,
+ "oracle_id": "e0548f0d-4aec-4c39-8c34-52bfa2bf7c60",
+ "name": "Forked Bolt",
+ "card_hash": "bceecddcece301e1fe61808d66a1d639",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "e0548f0d-4aec-4c39-8c34-52bfa2bf7c60",
+  "name": "Forked Bolt",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Forked Bolt",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Forked Bolt deals 2 damage divided as you choose among one or two targets.",
+    "colors": 8
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 12468,
+  "scryfall_uri": "https://scryfall.com/card/ddp/60/forked-bolt?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "e0548f0d-4aec-4c39-8c34-52bfa2bf7c60",
+   "name": "Forked Bolt",
+   "face": 0,
+   "face_name": "Forked Bolt",
+   "card_hash": "bceecddcece301e1fe61808d66a1d639",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "divided-damage",
+       "text": "this deals 2 damage divided as you choose among one or two targets."
+      }
+     ],
+     "text": "this deals 2 damage divided as you choose among one or two targets."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
