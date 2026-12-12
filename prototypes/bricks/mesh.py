@@ -461,6 +461,32 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
                 )
             ]
         return None
+    m = _ENTERS_WITH.search(words)
+    if m:
+        # "return it to the battlefield with a +1/+1 counter on it" (Persist,
+        # Feign Death, Rite of the Moth): the put onto the battlefield with its
+        # counters, which the engine places as the permanent arrives (the put
+        # executor's ``counter_type``); type and number as the old parser reads
+        # them in "put N <type> counters on"
+        put = old_read(f"Put {m.group('n')} {m.group('type')} {m.group('noun')} on target creature.")
+        rest = old_read_rephrased(words[: m.start()] + m.group(1) + words[m.end() :])
+        if not put or len(put) != 1 or put[0].kind is not EffectKind.ADD_COUNTERS or rest is None:
+            return None
+        bare = [
+            n
+            for e in rest
+            for n in e.walk()
+            if n.kind is EffectKind.PUT_ONTO_BATTLEFIELD and not n.counter_type
+        ]
+        if len(bare) != 1:
+            return None
+
+        def counted(e):
+            if e.kind is EffectKind.PUT_ONTO_BATTLEFIELD and not e.counter_type:
+                return dataclasses.replace(e, counter_type=put[0].counter_type, amount=put[0].amount)
+            return e
+
+        return _remap(rest, counted)
     changed, fixes = words, []
     for rx, repl, fix in _REPHRASE:
         new = rx.sub(repl, changed)
@@ -476,6 +502,15 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
     for fix in fixes:
         effects = _remap(effects, fix)
     return effects
+
+
+#: "... to the battlefield with a +1/+1 counter on it", at the end of the put
+_ENTERS_WITH = re.compile(
+    r"(?<=the battlefield)((?: tapped)?(?: under [a-z' ]+? control)?(?: tapped)?)"
+    r" with (?P<n>a|an|one|two|three|four|five|x|X)(?: additional)? (?P<type>[+-]\d+/[+-]\d+|[a-z]+)"
+    r" (?P<noun>counters?) on (?:it|them|each of them|that creature|that card)"
+    r"(?=[.,;]|$| and\b| then\b)"
+)
 
 
 def _taxes_some_blocks(effect: Effect) -> bool:
