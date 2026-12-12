@@ -191,7 +191,7 @@ def _other_than_this(m: re.Match) -> str:
 
 
 def _for_the_turn(when: Duration):
-    """"attacks this turn if able": the requirement the old parser reads as a
+    """ "attacks this turn if able": the requirement the old parser reads as a
     granted "attacks each combat if able" (CR 508.1d), for the turn or the
     combat only rather than for good."""
     from mtgfish.parser.clauses import ATTACKS_IF_ABLE
@@ -202,7 +202,13 @@ def _for_the_turn(when: Duration):
             and ATTACKS_IF_ABLE in (e.keywords or ())
             and e.duration == int(Duration.PERMANENT)
         ):
-            return dataclasses.replace(e, duration=int(when), text=e.text.replace("each combat", f"this {when.name.lower().removeprefix('end_of_')}"))
+            return dataclasses.replace(
+                e,
+                duration=int(when),
+                text=e.text.replace(
+                    "each combat", f"this {when.name.lower().removeprefix('end_of_')}"
+                ),
+            )
         return e
 
     return fix
@@ -222,8 +228,16 @@ _REPHRASE = (
     # "target creature attacks this turn if able", "that token ... attacks this
     # combat if able": the old parser's permanent requirement, for the turn or
     # the combat
-    (re.compile(r"\b(attacks?) this turn if able\b"), r"\1 each combat if able", _for_the_turn(Duration.END_OF_TURN)),
-    (re.compile(r"\b(attacks?) this combat if able\b"), r"\1 each combat if able", _for_the_turn(Duration.END_OF_COMBAT)),
+    (
+        re.compile(r"\b(attacks?) this turn if able\b"),
+        r"\1 each combat if able",
+        _for_the_turn(Duration.END_OF_TURN),
+    ),
+    (
+        re.compile(r"\b(attacks?) this combat if able\b"),
+        r"\1 each combat if able",
+        _for_the_turn(Duration.END_OF_COMBAT),
+    ),
     # "target nonartifact, nonblack creature": a list of "non-" words is one
     # filter, as the old parser reads it without the commas (CR 205.4b)
     (re.compile(r"\b(non[a-z]+), (?=non[a-z]+\b)"), r"\1 ", None),
@@ -234,7 +248,9 @@ _REPHRASE = (
             r"\bwith ([+-]\d+/[+-]\d+|(?!(?:no|any|more|fewer|those|these|the|its|their|other|different"
             r"|two|three|four|five|six|seven|x|that|all|some|many|several)\b)[a-z]+) counters on (them|it)\b"
         ),
-        lambda m: f"with {'an' if m.group(1)[0] in 'aeiou' else 'a'} {m.group(1)} counter on {m.group(2)}",
+        lambda m: (
+            f"with {'an' if m.group(1)[0] in 'aeiou' else 'a'} {m.group(1)} counter on {m.group(2)}"
+        ),
         None,
     ),
     # "counter target activated or triggered ability": every ability on the stack
@@ -243,7 +259,9 @@ _REPHRASE = (
     # (countering only: the copy that may choose new targets is one the old
     # parser refuses, CR 707.10c)
     (
-        re.compile(r"\b([Cc]ounter (?:up to one )?)target activated or triggered (abilit(?:y|ies))\b"),
+        re.compile(
+            r"\b([Cc]ounter (?:up to one )?)target activated or triggered (abilit(?:y|ies))\b"
+        ),
         r"\1target \2",
         None,
     ),
@@ -432,7 +450,9 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
             return None
         return [
             dataclasses.replace(
-                effects[0], restrictions=effects[0].restrictions[:1], text=f"can't block {m.group('what')}"
+                effects[0],
+                restrictions=effects[0].restrictions[:1],
+                text=f"can't block {m.group('what')}",
             )
         ]
     m = re.search(r"\b[Cc]hoose an? (?P<non>(?:non\w+,? )*)card name\b", words)
@@ -498,12 +518,20 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
             ]
         return None
     m = re.search(r"\b(first|double) strike (counters?)\b", words)
-    if m and not re.search(r"\bdeathtouch counter", words) and not re.search(r"\b(?:first|double) strike counter.*\b(?:first|double) strike counter", words):
+    if (
+        m
+        and not re.search(r"\bdeathtouch counter", words)
+        and not re.search(
+            r"\b(?:first|double) strike counter.*\b(?:first|double) strike counter", words
+        )
+    ):
         # "put a double strike counter on target creature": a keyword counter
         # (CR 122.1b) the engine grants (KEYWORD_COUNTERS), read through the
         # old parser's one-word keyword counters and renamed
         name = f"{m.group(1)} strike"
-        effects = old_read_rephrased(words[: m.start()] + f"deathtouch {m.group(2)}" + words[m.end() :])
+        effects = old_read_rephrased(
+            words[: m.start()] + f"deathtouch {m.group(2)}" + words[m.end() :]
+        )
 
         def renamed(e):
             if e.counter_type == "deathtouch":
@@ -520,7 +548,9 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
         # counters, which the engine places as the permanent arrives (the put
         # executor's ``counter_type``); type and number as the old parser reads
         # them in "put N <type> counters on"
-        put = old_read(f"Put {m.group('n')} {m.group('type')} {m.group('noun')} on target creature.")
+        put = old_read(
+            f"Put {m.group('n')} {m.group('type')} {m.group('noun')} on target creature."
+        )
         rest = old_read_rephrased(words[: m.start()] + m.group(1) + words[m.end() :])
         if not put or len(put) != 1 or put[0].kind is not EffectKind.ADD_COUNTERS or rest is None:
             return None
@@ -535,7 +565,9 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
 
         def counted(e):
             if e.kind is EffectKind.PUT_ONTO_BATTLEFIELD and not e.counter_type:
-                return dataclasses.replace(e, counter_type=put[0].counter_type, amount=put[0].amount)
+                return dataclasses.replace(
+                    e, counter_type=put[0].counter_type, amount=put[0].amount
+                )
             return e
 
         return _remap(rest, counted)
