@@ -201,6 +201,19 @@ def _while_exiled(e):
 #: Wordings the old parser doesn't know that say exactly what one it knows says,
 #: and how to turn the reading of the one into the reading of the other.
 _REPHRASE = (
+    # "target nonartifact, nonblack creature": a list of "non-" words is one
+    # filter, as the old parser reads it without the commas (CR 205.4b)
+    (re.compile(r"\b(non[a-z]+), (?=non[a-z]+\b)"), r"\1 ", None),
+    # "creatures you control with +1/+1 counters on them": one or more, as the
+    # old parser's "with a +1/+1 counter on them" (a counter of that kind)
+    (
+        re.compile(
+            r"\bwith ([+-]\d+/[+-]\d+|(?!(?:no|any|more|fewer|those|these|the|its|their|other|different"
+            r"|two|three|four|five|six|seven|x|that|all|some|many|several)\b)[a-z]+) counters on (them|it)\b"
+        ),
+        lambda m: f"with {'an' if m.group(1)[0] in 'aeiou' else 'a'} {m.group(1)} counter on {m.group(2)}",
+        None,
+    ),
     # "counter target activated or triggered ability": every ability on the stack
     # is one or the other (mana abilities never use it, CR 605.3a), so the old
     # parser's "target ability"
