@@ -739,6 +739,51 @@ def _amount_swapped(words: str):
     return _NOT_THIS
 
 
+#: "half the number of Zombies you control, rounded down", "half X damage,
+#: rounded up", "you lose half your life, rounded up"
+_HALF = re.compile(r"\bhalf (?:of )?(?P<inner>[^,.]+?), rounded (?P<dir>up|down)\b(?:,(?= to\b))?")
+
+
+def _halved(words: str):
+    """CR 107.1a: a half rounded as the card says, the engine's HALF_ROUNDED_UP /
+    _DOWN of the amount read without "half". Only a sentence with one amount,
+    so the half can't land on another. ``_NOT_THIS`` when there is no half."""
+    from mtgfish.rules.kernel.query import Value, ValueKind
+
+    m = _HALF.search(words)
+    if m is None:
+        return _NOT_THIS
+    inner = m.group("inner")
+    if re.match(r"(?:their|that player's|his or her|its controller's) life\b", inner):
+        # "each opponent loses half their life": the engine's life total takes the
+        # largest of the players named, not each one's own
+        return None
+    rest = words[: m.start()] + inner + words[m.end() :]
+    rest = re.sub(r"\b([Yy]ou) lose your life\b", r"\1 lose life equal to your life total", rest)
+    effects = old_read_rephrased(rest)
+    if effects is None:
+        return None
+    amounts = [
+        n
+        for e in effects
+        for n in e.walk()
+        if n.amount is not None and n.amount.kind is not ValueKind.CONSTANT
+    ]
+    if len(amounts) != 1:
+        return None
+    kind = ValueKind.HALF_ROUNDED_UP if m.group("dir") == "up" else ValueKind.HALF_ROUNDED_DOWN
+    target = amounts[0]
+
+    def halve(e):
+        if e is target or (
+            e.kind is target.kind and e.amount == target.amount and e.text == target.text
+        ):
+            return dataclasses.replace(e, amount=Value(kind=kind, operands=(e.amount,)))
+        return e
+
+    return _remap(effects, halve)
+
+
 _NOT_THIS = object()
 
 #: "shuffle your graveyard into your library", "each player shuffles their
@@ -868,6 +913,9 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
         merged = _damage_to_both(m)
         if merged is not None:
             return merged
+    halved = _halved(words)
+    if halved is not _NOT_THIS:
+        return halved
     swapped = _amount_swapped(words)
     if swapped is not _NOT_THIS:
         return swapped
