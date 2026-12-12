@@ -43,7 +43,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -452,7 +452,7 @@ export function resolveDummy(
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only"].includes(String(effect.rule))) return true;
   if (effect.rule === "keyword-hideaway") return hideaway(game, source, controller, effect);
   if (effect.rule === "keyword-evolve") return evolve(game, source, effect);
   if (effect.rule === "keyword-soulbond") return soulbond(game, source, controller, effect);
@@ -1719,6 +1719,20 @@ function recover(game: Game, source: ObjectId, controller: PlayerId, effect: Eff
 // -- static rules read where they apply ---------------------------------------------------
 
 /** Whether an object's characteristics hold a placeholder of this kind (a static rule). */
+/**
+ * Lure (CR 509.1c): this attacker has "all creatures able to block this
+ * creature do so", or an Aura or Equipment on it says so of "enchanted" /
+ * "equipped creature".
+ */
+export function isLured(game: Game, attacker: GameObject): boolean {
+  if (dummiesOf(game, attacker, LURE).some((e) => !/\b(enchanted|equipped) creature\b/i.test(String(e.text ?? "")))) return true;
+  return attacker.attachments.some((id) => {
+    const host = game.objects.get(id);
+    return host !== undefined && dummiesOf(game, host, LURE).some((e) => /\b(enchanted|equipped) creature\b/i.test(String(e.text ?? "")));
+  });
+}
+const LURE: ReadonlySet<string> = new Set(["lure"]);
+
 export function hasPlaceholder(game: Game, obj: GameObject, rule: string): boolean {
   return dummiesOf(game, obj, new Set([rule])).length > 0;
 }

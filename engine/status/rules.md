@@ -715,6 +715,48 @@ things, which I haven't started (for the auditor to decide):
   own enters trigger the engine picks the partner (greatest power, then
   oldest) instead of asking the player. Test: `soulbond_real.test.ts`.
   Unlock review: 208 user and 200 bench games, 0 errors, 0 digests differ.
+- **F85: setting types (CR 205.1a)** (12 Dec). ADD_TYPE or SET_TYPE with
+  `rule: "replaces-types"` is the effect for "becomes a [type]" / "is a
+  [type]" (`settingTypes` in typeline.ts). CR 205.1a: "the new card type(s)
+  replaces any existing card types. However, an object with either the
+  instant or sorcery card type retains that type ... the new subtype(s)
+  replaces any existing subtypes from the appropriate set ... If an object's
+  card type is removed, the subtypes correlated with that card type will
+  remain if they are also the subtypes of a card type the object currently
+  has; otherwise, they are also removed". No card types given: only subtypes
+  are set (Turn to Frog). Supertypes are kept. The CR 205.1b exceptions stay
+  ADD_TYPE without the rule. A subtype's kind comes from the catalog's
+  registry, else a built-in table, else it is a creature type. Test:
+  `set_types_real.test.ts` (Kenrith's Transformation on Ornithopter, Frogify,
+  Turn to Frog). **Parser: the "becomes / is a [type]" builder can switch**
+  (set the rule when there's no 205.1b phrase); until then cards read as
+  before.
+- **Built: `choose-discard-from-hand`** (12 Dec; Duress, Thoughtseize). CR
+  701.9b: "By default, effects that cause a player to discard a card allow
+  the affected player to choose which card to discard. Some effects,
+  however, ... allow another player to choose which card is discarded." The
+  hand is that player's (the one just revealed, else the spell's one
+  targeted player); the ability's controller picks a card matching the
+  filter (agent hook `chooseDiscardFrom`; default the greatest mana value).
+  No match: nothing is discarded. Test: `choose_discard_real.test.ts`.
+- **Built: `lure`** (12 Dec; Breaker of Armies, Lure). CR 509.1c: "the
+  defending player checks each creature they control to see whether it's
+  affected by any requirements ... the maximum number of requirements
+  obeyed". "All creatures able to block [this / enchanted / equipped]
+  creature do so" adds one block requirement per possible blocker
+  (`isLured`, `blockObligations`). Tests in `static_rules_real.test.ts`.
+- **Built: `deck-construction-only`** (12 Dec; Rat Colony). CR 100.2a: deck
+  construction rules; nothing to do in play (the engine takes the decks as
+  given), so the card's other abilities work. Test in
+  `static_rules_real.test.ts`.
+- **Left for the parser (12 Dec):** `exchange-control` carries no targets
+  (they're only in its text; on spells it even sits in a static ability):
+  the parser should build EXCHANGE_CONTROL with its two target filters,
+  which the engine already runs (CR 701.10). `vote` is free text with
+  card-specific outcomes; VOTE (CR 701.38) already runs in the engine.
+  `as-enters-choose`: 65 cards, 30 wordings ("an opponent" 10, "a player" 5,
+  modal "Khans or Dragons" pairs whose modes are unread); turning it on
+  wholesale would make the modal cards wrong, so not yet.
 - **Stopped 4 Dec at the auditor's usage cap** (4 batches: encore + myriad,
   plot, impending, champion + compleated). Next: miracle (casts from inside a
   trigger's resolution), then soulbond, devour, backup, sunburst, graft,

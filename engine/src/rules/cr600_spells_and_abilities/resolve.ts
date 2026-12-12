@@ -1621,6 +1621,10 @@ registerExecutor(ir("EffectKind.DUMMY"), (resolution, effect) => {
     registerContinuous(resolution, protectionGrant(effect, protectionColour(resolution.game, resolution.controller)));
     return;
   }
+  if (effect.rule === "choose-discard-from-hand") {
+    chooseDiscardFromHand(resolution, effect);
+    return;
+  }
   if (effect.rule === "doesnt-untap-next-untap-step") {
     // CR 502.3: they don't untap during their controller's next untap step (turn.ts untapStep).
     for (const obj of objectsOf(resolution, effect)) if (obj.zone === Zone.BATTLEFIELD) obj.skipsNextUntap = true;
@@ -1632,6 +1636,43 @@ registerExecutor(ir("EffectKind.DUMMY"), (resolution, effect) => {
     player: resolution.controller,
   });
 });
+
+/** What agents may implement to pick the card another player discards (Duress). */
+interface DiscardFromChooser {
+  chooseDiscardFrom?(game: Game, chooser: PlayerId, victim: PlayerId, options: readonly GameObject[]): ObjectId;
+}
+
+/**
+ * Duress, Thoughtseize: "You choose a [filter] card from it. That player
+ * discards that card." CR 701.9b: "By default, effects that cause a player
+ * to discard a card allow the affected player to choose which card to
+ * discard. Some effects, however, ... allow another player to choose which
+ * card is discarded." The hand is the one just revealed (that player,
+ * `boundPlayer`); the ability's controller chooses among the matching cards
+ * (none: nothing is discarded). With no agent's choice, the one with the
+ * greatest mana value (then the oldest).
+ */
+function chooseDiscardFromHand(resolution: Resolution, effect: Effect): void {
+  const game = resolution.game;
+  let victim = boundPlayer(resolution);
+  if (victim === NO_PLAYER) {
+    // "Target opponent reveals their hand": the spell's one targeted player.
+    const targeted = living(game, targetedPlayers(resolution.targets.flat()));
+    if (targeted.length === 1) victim = targeted[0]!;
+  }
+  if (victim === NO_PLAYER) return;
+  const scope = { source: resolution.source, controller: resolution.controller, thatPlayer: victim };
+  const options = player(game, victim)
+    .hand.map((id) => game.objects.get(id))
+    .filter((obj): obj is GameObject => obj !== undefined && (effect.targets == null || matchHooks().matches(game, obj, effect.targets, scope)));
+  if (options.length === 0) return;
+  const agent = agentOf(game, resolution.controller) as DiscardFromChooser | null;
+  const picked = agent?.chooseDiscardFrom?.(game, resolution.controller, victim, options);
+  const best = [...options].sort((a, b) => charsManaValue(characteristicsOf(game, b)) - charsManaValue(characteristicsOf(game, a)) || a.id - b.id)[0]!;
+  const obj = options.find((o) => o.id === picked) ?? best;
+  discard(game, obj, { source: resolution.source });
+  resolution.remembered = [obj.id];
+}
 
 /** CR 701.5: off the stack and into its owner's graveyard; an ability simply ceases. */
 registerExecutor(ir("EffectKind.COUNTER_SPELL"), (resolution, effect) => {

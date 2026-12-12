@@ -31,7 +31,7 @@ import {
   type Characteristics,
 } from "../cr200_parts_of_a_card/characteristics";
 import { perpetualContinuousEffects, perpetuallyChanged } from "../cr700_additional_rules/digital_mechanics";
-import { activeRegistry, addingTypes, removingTypes, type TypeLine } from "../cr200_parts_of_a_card/typeline";
+import { activeRegistry, addingTypes, removingTypes, settingTypes, type TypeLine } from "../cr200_parts_of_a_card/typeline";
 
 // IR enum numbers this module dispatches on (EffectKind, AbilityKind, ValueKind).
 const EK = {
@@ -1054,6 +1054,7 @@ export function applyEffect(game: Game, obj: GameObject, current: Characteristic
     case EK.TEXT_CHANGE:
       return applyTextChange(current, effect);
     case EK.ADD_TYPE: {
+      if (effect.rule === "replaces-types") return settingTypesOf(game, ce, current, effect);
       let subtypes = strs(effect.keywords);
       if (flag(effect.of_chosen_type)) {
         const chosen = game.objects.get(ce.source)?.chosenType ?? "";
@@ -1065,6 +1066,7 @@ export function applyEffect(game: Game, obj: GameObject, current: Characteristic
     case EK.REMOVE_TYPE:
       return withTypeLine(current, removingTypes(current.typeLine, { types: num(effect.types), subtypes: strs(effect.keywords) }));
     case EK.SET_TYPE: {
+      if (effect.rule === "replaces-types") return settingTypesOf(game, ce, current, effect);
       const types = num(effect.types);
       const words = strs(effect.keywords);
       const setsBasicLandType = (types & CardType.LAND) !== 0 && words.some((s) => BASIC_LAND_MANA.has(s));
@@ -1136,6 +1138,21 @@ function applyTextChange(current: Characteristics, effect: Effect): Characterist
   const seen: string[] = [];
   for (const s of swapped) if (!seen.includes(s)) seen.push(s);
   return withTypeLine(current, { supertypes: line.supertypes, types: line.types, subtypes: seen });
+}
+
+/**
+ * CR 205.1a (typeline.ts `settingTypes`), the effect the parser builds for
+ * "becomes a [type]" / "is a [type]" without a CR 205.1b phrase. A land
+ * whose land types are replaced loses the abilities those types gave
+ * (CR 305.7; `withTypeLine` regrants the new ones).
+ */
+function settingTypesOf(game: Game, ce: { source: ObjectId }, current: Characteristics, effect: Effect): Characteristics {
+  let subtypes = strs(effect.keywords);
+  if (flag(effect.of_chosen_type)) {
+    const chosen = game.objects.get(ce.source)?.chosenType ?? "";
+    subtypes = chosen ? [chosen] : [];
+  }
+  return withTypeLine(current, settingTypes(current.typeLine, { types: num(effect.types), subtypes }));
 }
 
 function isLandType(subtype: string): boolean {

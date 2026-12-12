@@ -1,0 +1,101 @@
+{
+ "ir_version": 2,
+ "oracle_id": "edd8d1e8-be43-4c38-bb3a-83081fbaf0b5",
+ "name": "Thoughtseize",
+ "card_hash": "9b6861171523207ebd6cd5a095d45045",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "edd8d1e8-be43-4c38-bb3a-83081fbaf0b5",
+  "name": "Thoughtseize",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Thoughtseize",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Target player reveals their hand. You choose a nonland card from it. That player discards that card. You lose 2 life.",
+    "colors": 4
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 4443,
+  "scryfall_uri": "https://scryfall.com/card/2xm/109/thoughtseize?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "edd8d1e8-be43-4c38-bb3a-83081fbaf0b5",
+   "name": "Thoughtseize",
+   "face": 0,
+   "face_name": "Thoughtseize",
+   "card_hash": "9b6861171523207ebd6cd5a095d45045",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 25,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 4
+       },
+       "is_targeted": true,
+       "from_zone": 1,
+       "text": "reveal hand"
+      },
+      {
+       "$": "Effect",
+       "kind": 998,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_none": 16,
+        "zones": {
+         "$set": [
+          1
+         ]
+        }
+       },
+       "rule": "choose-discard-from-hand",
+       "text": "you choose a card from it; that player discards it"
+      },
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "text": "lose life"
+      }
+     ],
+     "text": "Target player reveals their hand. You choose a nonland card from it. That player discards that card. You lose 2 life."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

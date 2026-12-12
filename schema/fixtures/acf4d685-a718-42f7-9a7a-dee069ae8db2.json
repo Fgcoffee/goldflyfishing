@@ -1,0 +1,84 @@
+{
+ "ir_version": 2,
+ "oracle_id": "acf4d685-a718-42f7-9a7a-dee069ae8db2",
+ "name": "Council's Judgment",
+ "card_hash": "0c8ac01fe570de352ca95f3e703ed20f",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "acf4d685-a718-42f7-9a7a-dee069ae8db2",
+  "name": "Council's Judgment",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Council's Judgment",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Will of the council — Starting with you, each player votes for a nonland permanent you don't control. Exile each permanent with the most votes or tied for most votes.",
+    "colors": 1,
+    "keywords": [
+     "Will of the council"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 3573,
+  "scryfall_uri": "https://scryfall.com/card/otc/79/councils-judgment?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "acf4d685-a718-42f7-9a7a-dee069ae8db2",
+   "name": "Council's Judgment",
+   "face": 0,
+   "face_name": "Council's Judgment",
+   "card_hash": "0c8ac01fe570de352ca95f3e703ed20f",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "vote",
+       "text": "Starting with you, each player votes for a nonland permanent you don't control. Exile each permanent with the most votes or tied for most votes."
+      }
+     ],
+     "text": "Starting with you, each player votes for a nonland permanent you don't control. Exile each permanent with the most votes or tied for most votes."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

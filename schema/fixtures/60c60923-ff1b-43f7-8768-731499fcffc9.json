@@ -1,0 +1,241 @@
+{
+ "ir_version": 2,
+ "oracle_id": "60c60923-ff1b-43f7-8768-731499fcffc9",
+ "name": "Oko, Thief of Crowns",
+ "card_hash": "fa34d5d14e56807e780175c089c03b0f",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "60c60923-ff1b-43f7-8768-731499fcffc9",
+  "name": "Oko, Thief of Crowns",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Oko, Thief of Crowns",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 32,
+     "subtypes": [
+      "Oko"
+     ]
+    },
+    "oracle_text": "+2: Create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\n+1: Target artifact or creature loses all abilities and becomes a green Elk creature with base power and toughness 3/3.\n−5: Exchange control of target artifact or creature you control and target creature an opponent controls with power 3 or less.",
+    "loyalty": "4",
+    "colors": 18,
+    "keywords": [
+     "Food"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 18,
+  "commander_legal": true,
+  "edhrec_rank": 2096,
+  "scryfall_uri": "https://scryfall.com/card/eld/197/oko-thief-of-crowns?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "60c60923-ff1b-43f7-8768-731499fcffc9",
+   "name": "Oko, Thief of Crowns",
+   "face": 0,
+   "face_name": "Oko, Thief of Crowns",
+   "card_hash": "fa34d5d14e56807e780175c089c03b0f",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Food",
+        "types": 1,
+        "subtypes": [
+         "Food"
+        ]
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "+2: Create a Food token.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "text": "+2"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 144,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_any": 5
+         },
+         "is_targeted": true,
+         "duration": 0,
+         "keywords": [
+          "*"
+         ],
+         "text": "loses all abilities"
+        },
+        {
+         "$": "Effect",
+         "kind": 146,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_any": 5
+         },
+         "is_targeted": true,
+         "same_target": true,
+         "duration": 0,
+         "keywords": [
+          "Elk"
+         ],
+         "types": 4,
+         "text": "becomes"
+        },
+        {
+         "$": "Effect",
+         "kind": 145,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_any": 5
+         },
+         "is_targeted": true,
+         "same_target": true,
+         "duration": 0,
+         "colors": 16,
+         "text": "becomes green"
+        },
+        {
+         "$": "Effect",
+         "kind": 141,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_any": 5
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 3
+         },
+         "amount2": {
+          "$": "Value",
+          "constant": 3
+         },
+         "is_targeted": true,
+         "same_target": true,
+         "duration": 0,
+         "text": "base 3/3"
+        }
+       ],
+       "text": "becomes"
+      }
+     ],
+     "text": "+1: Target artifact or creature loses all abilities and becomes a green Elk creature with base power and toughness 3/3.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "text": "+1"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "exchange-control",
+       "text": "Exchange control of target artifact or creature you control and target creature an opponent controls with power 3 or less."
+      }
+     ],
+     "text": "-5: Exchange control of target artifact or creature you control and target creature an opponent controls with power 3 or less.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -5
+        },
+        "text": "-5"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
