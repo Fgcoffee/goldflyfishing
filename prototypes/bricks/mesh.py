@@ -656,7 +656,36 @@ def _amount_values():
             _SENTINEL_EACH,
             colours,
         ),
+        # "gets +2/+2 for each Aura attached to it": the Auras (Equipment) on the
+        # one object the effect is about - this, or the creature it enchants or
+        # equips; "for each Equipment attached to this creature": on the source
+        (
+            re.compile(
+                r"\bfor each (?P<a>[Aa]ura|[Ee]quipment)(?: and (?P<b>[Aa]ura|[Ee]quipment))?"
+                r" attached to (?P<to>it|this creature|this)\b(?! other than)"
+            ),
+            _SENTINEL_EACH,
+            _attached_count,
+        ),
     )
+
+
+def _attached_count(e, m: re.Match):
+    from mtgfish.rules.kernel.query import ObjectFilter, Value, ValueKind
+
+    kinds = tuple(k.capitalize() for k in (m.group("a"), m.group("b")) if k)
+    if m.group("to") == "it":
+        t = e.targets
+        one = t is not None and (
+            t.source_only
+            or (t.has_attached is not None and t.has_attached.source_only and not t.types_all)
+        )
+        if not one:
+            return None
+        host = t
+    else:
+        host = ObjectFilter(source_only=True)
+    return Value(kind=ValueKind.COUNT, filter=ObjectFilter(subtypes_any=kinds, attached_to=host))
 
 
 def _swap_value(v, new):
@@ -693,8 +722,15 @@ def _amount_swapped(words: str):
         if effects is None:
             return None
 
-        def swapped(e, value=value):
-            return dataclasses.replace(e, amount=_swap_value(e.amount, value)) if e.amount else e
+        def swapped(e, value=value, m=m):
+            if not e.amount and not e.amount2:
+                return e
+            new = value(e, m) if callable(value) else value
+            if new is None:
+                return e
+            return dataclasses.replace(
+                e, amount=_swap_value(e.amount, new), amount2=_swap_value(e.amount2, new)
+            )
 
         effects = _remap(effects, swapped)
         if "Ouphe" in repr(effects):
