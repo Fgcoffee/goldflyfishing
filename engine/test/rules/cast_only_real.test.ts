@@ -41,6 +41,9 @@ describe("cast-only-restriction", () => {
     declareAttackers(b.game);
     addMana(player(b.game, 1).manaPool, manaKind(Color.GREEN), 1); // pools empty as steps end (CR 500.4)
     expect(castable(b, 1, fog)).toBe(true);
+    // F91, CR 508.6: an attack on your planeswalker isn't an attack on you.
+    (b.game.combat as { attackingPermanent: Map<number, number> }).attackingPermanent.set(bears.id, 999);
+    expect(castable(b, 1, fog)).toBe(false);
     expect(IMPLEMENTED_DUMMIES.has("cast-only-restriction")).toBe(true);
   });
   it("Illusory Angel: not before another spell this turn; then yes", () => {
@@ -72,6 +75,13 @@ describe("cast-only-restriction", () => {
     expect([theirTurn(at(Phase.COMBAT, Step.DECLARE_BLOCKERS, 1), 0), theirTurn(at(Phase.COMBAT, Step.DECLARE_BLOCKERS, 0), 0)]).toEqual([true, false]);
     const either = castRestrictionOf("Cast this spell only before combat or during combat before blockers are declared.")!;
     expect([either(at(Phase.PRECOMBAT_MAIN, Step.MAIN), 0), either(at(Phase.COMBAT, Step.DECLARE_ATTACKERS), 0), either(at(Phase.COMBAT, Step.DECLARE_BLOCKERS), 0)]).toEqual([true, true, false]);
+    // F91: whose turn, for "your" / "an opponent's" upkeep, end step and declare attackers step.
+    const theirUpkeep = castRestrictionOf("Cast this spell only during an opponent's upkeep.")!;
+    expect([theirUpkeep(at(Phase.BEGINNING, Step.UPKEEP, 1), 0), theirUpkeep(at(Phase.BEGINNING, Step.UPKEEP, 0), 0)]).toEqual([true, false]);
+    const myEnd = castRestrictionOf("Cast this spell only during your end step.")!;
+    expect([myEnd(at(Phase.ENDING, Step.END_STEP, 0), 0), myEnd(at(Phase.ENDING, Step.END_STEP, 1), 0)]).toEqual([true, false]);
+    const myAttack = castRestrictionOf("Cast this spell only during your declare attackers step.")!;
+    expect([myAttack(at(Phase.COMBAT, Step.DECLARE_ATTACKERS, 0), 0), myAttack(at(Phase.COMBAT, Step.DECLARE_ATTACKERS, 1), 0)]).toEqual([true, false]);
     expect(castRestrictionOf("Cast this spell only if you control a snow land.")).toBeNull();
     const snow = { $: "Ability", kind: 3, effects: [{ $: "Effect", kind: 998, rule: "cast-only-restriction", text: "Cast this spell only if you control a snow land." }] };
     expect(unbuiltPlaceholders(snow as never)).toEqual(["cast-only-restriction"]);

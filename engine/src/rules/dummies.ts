@@ -43,7 +43,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -89,7 +89,26 @@ function placeholderFlags(effect: Record<string, unknown>): Set<string> {
 const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "becomes-creature-until-end-of-turn": (e) => animationOf(String(e.text ?? "")) !== null,
   "cast-only-restriction": (e) => castRestrictionOf(String(e.text ?? "")) !== null,
+  "next-time-this-turn": (e) => nextTimeShieldOf(String(e.text ?? "")) !== null,
 };
+
+/**
+ * "The next time a [red | artifact | black or red] source of your choice
+ * would deal damage to you this turn, prevent that damage." (Circle of
+ * Protection): the source's required properties, or null for any other
+ * wording (redirects, riders, "any target", "of the chosen color").
+ */
+export function nextTimeShieldOf(text: string): { colors: number; types: CardType } | null {
+  const m = /^(?:[^:]*:\s*)?the next time an? ((?:(?:white|blue|black|red|green|artifact)(?: or )?)*)\s*source of your choice would deal damage to you this turn, prevent that damage\.?$/i.exec(text.trim());
+  if (m === null) return null;
+  let colors = 0;
+  let types: CardType = CardType.NONE;
+  for (const word of m[1]!.toLowerCase().split(/\s+|or/).filter((w) => w.length > 0)) {
+    if (word === "artifact") types |= CardType.ARTIFACT;
+    else colors |= ANIMATION_COLOURS[word] ?? 0;
+  }
+  return { colors, types };
+}
 
 // -- cast-only-restriction ----------------------------------------------------------------
 
@@ -99,15 +118,29 @@ type CastTest = (game: Game, caster: PlayerId) => boolean;
 function turnPosition(game: Game): number {
   return game.phase === Phase.POSTCOMBAT_MAIN ? 9.5 : game.step;
 }
-const attackedPlayer = (game: Game, caster: PlayerId): boolean =>
-  game.phase === Phase.COMBAT && [...((game.combat as { attacking?: Map<ObjectId, PlayerId> } | null)?.attacking?.values() ?? [])].includes(caster);
+/**
+ * CR 508.6: "attacked [a player]" and "attacking [a player]" mean creatures
+ * attacking that player, so an attack on their planeswalker or battle
+ * (`attackingPermanent`) doesn't count. Departure: a creature put onto the
+ * battlefield attacking (CR 508.4) still counts for "this step".
+ */
+function attackedPlayer(game: Game, caster: PlayerId): boolean {
+  if (game.phase !== Phase.COMBAT) return false;
+  const combat = game.combat as { attacking?: Map<ObjectId, PlayerId>; attackingPermanent?: Map<ObjectId, ObjectId> } | null;
+  for (const [attacker, defender] of combat?.attacking ?? []) {
+    if (defender === caster && !(combat?.attackingPermanent?.has(attacker) ?? false)) return true;
+  }
+  return false;
+}
 
 const CAST_PHRASES: readonly [RegExp, CastTest][] = [
   [/^during combat/, (g) => g.phase === Phase.COMBAT],
-  [/^during (?:the|your) declare attackers step/, (g) => g.step === Step.DECLARE_ATTACKERS],
+  [/^during the declare attackers step/, (g) => g.step === Step.DECLARE_ATTACKERS],
+  [/^during your declare attackers step/, (g, p) => g.step === Step.DECLARE_ATTACKERS && g.activePlayer === p],
   [/^during the declare blockers step/, (g) => g.step === Step.DECLARE_BLOCKERS],
-  [/^during (?:your|an opponent's) upkeep/, (g) => g.step === Step.UPKEEP],
-  [/^during your end step/, (g) => g.step === Step.END_STEP],
+  [/^during your upkeep/, (g, p) => g.step === Step.UPKEEP && g.activePlayer === p],
+  [/^during an opponent's upkeep/, (g, p) => g.step === Step.UPKEEP && g.activePlayer !== p],
+  [/^during your end step/, (g, p) => g.step === Step.END_STEP && g.activePlayer === p],
   [/^(?:during|on) your turn/, (g, p) => g.activePlayer === p],
   [/^(?:during|on) an opponent's turn/, (g, p) => g.activePlayer !== p],
   [/^before blockers are declared/, (g) => turnPosition(g) < Step.DECLARE_BLOCKERS],
@@ -967,6 +1000,18 @@ export function putStormTriggers(game: Game, spell: GameObject): void {
   // this turn" (DIES is every battlefield-to-graveyard move, rules/zones.ts).
   const died = game.players.reduce((n, p) => n + (game.turnHistory.get(turnHistoryCountKey(EventKind.DIES, p.id)) ?? 0), 0);
   putCopyTriggers(game, spell, "keyword-gravestorm", "Gravestorm", died);
+  // CR 702.60a-b: ripple, "When you cast this spell ...", each instance on its own.
+  for (const effect of dummiesOf(game, spell, new Set(["keyword-ripple"]))) {
+    const ability = {
+      $: "Ability",
+      kind: ir("AbilityKind.TRIGGERED"),
+      trigger: { $: "TriggerCondition", event_kinds: { $set: [EventKind.CAST_SPELL] }, functions_in: { $set: [Zone.STACK] }, text: "when you cast this spell" },
+      effects: [effect],
+      keyword: "Ripple",
+      text: String(effect.text ?? "Ripple"),
+    } as unknown as Ability;
+    game.pendingTriggers.push(pendingTrigger(spell.id, ability, event(EventKind.CAST_SPELL, { objectId: spell.id, player: spell.controller }), spell.controller));
+  }
 }
 
 function putCopyTriggers(game: Game, spell: GameObject, rule: string, keyword: string, before: number): void {

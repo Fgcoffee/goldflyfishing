@@ -1,0 +1,105 @@
+{
+ "ir_version": 2,
+ "oracle_id": "3c51b991-f6fa-44d2-81a3-0894939f3c22",
+ "name": "Surging Flame",
+ "card_hash": "86b469c1c701592e29ad21c36c07f964",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "3c51b991-f6fa-44d2-81a3-0894939f3c22",
+  "name": "Surging Flame",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Surging Flame",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Ripple 4 (When you cast this spell, you may reveal the top four cards of your library. You may cast spells with the same name as this spell from among those cards without paying their mana costs. Put the rest on the bottom of your library.)\nSurging Flame deals 2 damage to any target.",
+    "colors": 8,
+    "keywords": [
+     "Ripple"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 32456,
+  "scryfall_uri": "https://scryfall.com/card/csp/99/surging-flame?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "3c51b991-f6fa-44d2-81a3-0894939f3c22",
+   "name": "Surging Flame",
+   "face": 0,
+   "face_name": "Surging Flame",
+   "card_hash": "86b469c1c701592e29ad21c36c07f964",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "amount": {
+        "$": "Value",
+        "constant": 4
+       },
+       "rule": "keyword-ripple",
+       "text": "Ripple 4"
+      }
+     ],
+     "text": "Ripple 4",
+     "keyword": "Ripple"
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 50,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_any": 38,
+        "includes_players": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "is_targeted": true,
+       "text": "deal damage to any target"
+      }
+     ],
+     "text": "this deals 2 damage to any target."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

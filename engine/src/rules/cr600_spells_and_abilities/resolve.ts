@@ -90,7 +90,7 @@ import { moveObject, removeFromZone } from "../zones";
 import { linkedObjects } from "../cr100_game_concepts/actions";
 import { chooseNewTargets, copyPermanent, copySpell, MAY_CHOOSE_NEW_TARGETS, transform } from "../cr700_additional_rules/faces";
 import { canPayCost, payCost } from "./paying";
-import { animationOf, protectionColour, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
+import { animationOf, nextTimeShieldOf, protectionColour, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
 import { Act, registerStandingRequirement, requirement } from "../cr500_turn_structure/restrictions";
 import { commanderColorIdentity } from "../cr903_commander/color_identity";
 import { emit } from "../emit";
@@ -624,7 +624,40 @@ function asThatPlayer<T>(resolution: Resolution, pid: PlayerId, fn: () => T): T 
 
 /** The amount for one player: "for each creature they control" counts that player's. */
 function amountFor(resolution: Resolution, effect: Effect, pid: PlayerId, once: number): number {
-  return readsThatPlayer(effect.amount) ? asThatPlayer(resolution, pid, () => amountOf(resolution, effect)) : once;
+  if (readsThatPlayer(effect.amount)) return asThatPlayer(resolution, pid, () => amountOf(resolution, effect));
+  // "Each opponent loses half their life, rounded up" (Quietus Spike; CR
+  // 107.1a): a player's own number, for each player the effect acts on. A
+  // player-scoped value (life, cards in hand, poison, energy) whose players
+  // are the effect's own, or "that player", is read for this player alone.
+  const bound = boundToPlayer(effect.amount, effect.players, pid);
+  if (bound === null) return once;
+  return matchHooks().evaluate(resolution.game, bound, evaluateContext(resolution));
+}
+
+const PLAYER_VALUE_KINDS = new Set([ir("ValueKind.LIFE_TOTAL"), ir("ValueKind.CARDS_IN_HAND"), ir("ValueKind.POISON_COUNTERS"), ir("ValueKind.ENERGY")].map(Number));
+
+/** The value with its per-player parts bound to one player, or null if it has none. */
+function boundToPlayer(value: Value | undefined, players: PlayerFilter | null | undefined, pid: PlayerId): Value | null {
+  if (value == null) return null;
+  const own = players == null ? null : JSON.stringify(players);
+  let changed = false;
+  const walk = (node: unknown): unknown => {
+    if (Array.isArray(node)) return node.map(walk);
+    if (node === null || typeof node !== "object") return node;
+    const obj = node as Record<string, unknown>;
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(obj)) out[k] = walk(v);
+    if (obj.$ === "Value" && PLAYER_VALUE_KINDS.has(num(obj.kind as never)) && obj.players != null) {
+      const scope = num((obj.players as { scope?: unknown }).scope as never);
+      if (scope === PS.THAT_PLAYER || (own !== null && JSON.stringify(obj.players) === own)) {
+        out.players = { $: "PlayerFilter", scope: PS.SPECIFIC, specific: pid };
+        changed = true;
+      }
+    }
+    return out;
+  };
+  const result = walk(value) as Value;
+  return changed ? result : null;
 }
 
 /** The effect's amount (or second amount), evaluated against the game. */
@@ -1180,9 +1213,34 @@ registerExecutor(ir("EffectKind.MOVE_ZONE"), (resolution, effect) => {
   // "Shuffle it into its owner's library" (CR 701.24a): each library a card
   // went into is shuffled, so it isn't left on the bottom.
   if (destination === Zone.LIBRARY && list(effect.keywords).includes("shuffle")) {
-    for (const owner of new Set(objects.map((o) => o.owner))) shuffleLibrary(resolution.game, owner);
+    const shuffled = new Set(objects.map((o) => o.owner));
+    for (const pid of playersWhoseZoneIsShuffledIn(resolution, effect)) shuffled.add(pid);
+    for (const owner of [...shuffled].sort((a, b) => a - b)) shuffleLibrary(resolution.game, owner);
   }
 });
+
+/**
+ * "Shuffle your graveyard into your library" (Feldon's Cane): the player
+ * shuffles their library even when the graveyard is empty (CR 701.24a: a
+ * shuffle is an instruction to that player; the Elixir of Immortality
+ * ruling). The players a whole-zone filter names: you, your opponents, or
+ * each player for a bare "their graveyard".
+ */
+function playersWhoseZoneIsShuffledIn(resolution: Resolution, effect: Effect): PlayerId[] {
+  const spec = effect.targets;
+  if (spec == null || flag(effect.is_targeted) || spec.count != null) return [];
+  const zones = list((spec.zones as { $set?: number[] } | undefined)?.$set ?? []);
+  if (zones.length === 0 || !zones.every((z) => z === Zone.GRAVEYARD || z === Zone.HAND)) return [];
+  const relation = num(spec.owner ?? 0) || num(spec.controller ?? 0);
+  const game = resolution.game;
+  const alive = game.players.filter((p) => !p.hasLost).map((p) => p.id);
+  if (relation === CR_YOU) return [resolution.controller];
+  if (relation === CR_OPPONENT) return alive.filter((p) => p !== resolution.controller);
+  const narrowed = Object.entries(spec).some(([k, v]) => !["$", "zones", "owner", "controller"].includes(k) && v != null && v !== false && v !== 0 && v !== "" && !(Array.isArray(v) && v.length === 0));
+  return relation === 0 && !narrowed ? alive : [];
+}
+const CR_YOU = ir("ControllerRelation.YOU") as number;
+const CR_OPPONENT = ir("ControllerRelation.OPPONENT") as number;
 
 function revealIfSaid(resolution: Resolution, effect: Effect, objects: readonly GameObject[]): void {
   if (!list(effect.keywords).includes("reveal")) return;
@@ -1621,6 +1679,14 @@ registerExecutor(ir("EffectKind.DUMMY"), (resolution, effect) => {
     registerContinuous(resolution, protectionGrant(effect, protectionColour(resolution.game, resolution.controller)));
     return;
   }
+  if (effect.rule === "keyword-ripple") {
+    ripple(resolution, effect);
+    return;
+  }
+  if (effect.rule === "next-time-this-turn") {
+    nextTimeShield(resolution, effect);
+    return;
+  }
   if (effect.rule === "becomes-creature-until-end-of-turn") {
     animate(resolution, effect);
     return;
@@ -1661,6 +1727,52 @@ function animate(resolution: Resolution, effect: Effect): void {
   if (a.keywords.length > 0) parts.push({ ...base, kind: ir("EffectKind.GRANT_ABILITY"), keywords: a.keywords });
   parts.push({ ...base, kind: ir("EffectKind.SET_PT"), amount: { $: "Value", constant: a.power }, amount2: { $: "Value", constant: a.toughness } });
   for (const part of parts) registerContinuous(resolution, part as unknown as Effect);
+}
+
+/** What agents may implement to choose a source of damage (CR 609.7a). */
+interface DamageSourceChooser {
+  chooseDamageSource?(game: Game, chooser: PlayerId, options: readonly GameObject[]): ObjectId;
+}
+
+/**
+ * Circle of Protection: Red: "The next time a red source of your choice would
+ * deal damage to you this turn, prevent that damage." CR 609.7a: the source
+ * is chosen as the effect resolves (a permanent or a spell on the stack);
+ * CR 615.8: the shield prevents "the next instance of damage from that
+ * source"; CR 615.9: "When the source would deal damage, the shield rechecks
+ * the source's properties". With no agent's choice: the opponents' biggest
+ * attacking creature of that kind, else their biggest creature, else their
+ * topmost spell.
+ */
+function nextTimeShield(resolution: Resolution, effect: Effect): void {
+  const game = resolution.game;
+  const wanted = nextTimeShieldOf(str(effect.text));
+  if (wanted === null) return;
+  const me = resolution.controller;
+  const fits = (obj: GameObject): boolean => {
+    const c = characteristicsOf(game, obj);
+    return (wanted.colors === 0 || (c.colors & wanted.colors) !== 0) && (wanted.types === 0 || (c.typeLine.types & wanted.types) !== 0);
+  };
+  const theirs = permanents(game).filter((o) => o.controller !== me && fits(o));
+  const spells = game.stack.map((id) => game.objects.get(id)).filter((o): o is GameObject => o !== undefined && o.controller !== me && fits(o));
+  const options = [...theirs, ...spells];
+  if (options.length === 0) return;
+  const power = (o: GameObject): number => characteristicsOf(game, o).power ?? -1;
+  const attacking = new Set<ObjectId>([...((game.combat as { attacking?: Map<ObjectId, PlayerId> } | null)?.attacking?.keys() ?? [])]);
+  const byThreat = [...theirs].filter((o) => isCreature(characteristicsOf(game, o))).sort((a, b) => Number(attacking.has(b.id)) - Number(attacking.has(a.id)) || power(b) - power(a) || a.id - b.id);
+  const fallback = byThreat[0] ?? spells[spells.length - 1] ?? options[0]!;
+  const agent = agentOf(game, me) as DamageSourceChooser | null;
+  const picked = agent?.chooseDamageSource?.(game, me, options);
+  const source = options.find((o) => o.id === picked) ?? fallback;
+  const filter = { $: "ObjectFilter", specific: [source.id], colors_any: wanted.colors, types_any: wanted.types, zones: { $set: [Zone.BATTLEFIELD, Zone.STACK] } };
+  const built = replacementFromEffect(
+    { $: "Effect", kind: ir("EffectKind.PREVENT_DAMAGE"), players: { $: "PlayerFilter", scope: PS.SPECIFIC, specific: me }, damage_source: filter, duration: ir("Duration.END_OF_TURN"), text: str(effect.text) } as unknown as Effect,
+    { source: resolution.source, controller: me, duration: ir("Duration.END_OF_TURN"), createdTurn: game.turn },
+  );
+  if (built === null) return;
+  built.amount = -1;
+  built.oneShot = true;
+  registerReplacementEffect(game, built);
 }
 
 /** What agents may implement to pick the card another player discards (Duress). */
@@ -2656,6 +2768,54 @@ function exileUntilAFreeCast(resolution: Resolution, fits: (manaValue: number) =
   }
   shuffle(game.rng, exiled);
   for (const obj of exiled) if (isLive(obj) && obj.zone === Zone.EXILE) moveObject(game, obj, Zone.LIBRARY, { toPlayer: obj.owner });
+}
+
+/**
+ * CR 702.60a: "Ripple N" means "When you cast this spell, you may reveal the
+ * top N cards of your library ... you may cast any of those cards with the
+ * same name as this spell without paying their mana costs, then put all
+ * revealed cards not cast this way on the bottom of your library in any
+ * order." The name is the spell's as it last existed if it has left the
+ * stack (CR 608.2h). Departure: each card cast is moved to exile first and
+ * cast from there (the engine casts free from exile, as cascade does), not
+ * from the library; the bottom order is the library's order.
+ */
+function ripple(resolution: Resolution, effect: Effect): void {
+  const game = resolution.game;
+  const pid = resolution.controller;
+  const spell = game.objects.get(resolution.source);
+  if (spell === undefined) return;
+  const name = characteristicsOf(game, spell).name;
+  const n = Math.max(0, amountOf(resolution, effect));
+  const library = player(game, pid).library;
+  const revealed = library.slice(0, n).map((id) => game.objects.get(id)!).filter((o) => o !== undefined);
+  for (const obj of revealed) emit(game, event(EventKind.REVEALED, { objectId: obj.id, player: obj.owner }));
+  const rest: GameObject[] = [];
+  for (const card of revealed) {
+    if (characteristicsOf(game, card).name !== name || !wants(resolution, { $: "Effect", kind: ir("EffectKind.CAST_WITHOUT_PAYING"), text: "cast it free" } as Effect)) {
+      rest.push(card);
+      continue;
+    }
+    const moved = moveObject(game, card, Zone.EXILE, { toPlayer: card.owner });
+    moved.castWithoutPaying = true;
+    try {
+      castSpell(game, pid, action(ActionKind.CAST_SPELL, { source: moved.id }));
+    } catch (e) {
+      if (!(e instanceof CastError)) throw e;
+      moved.castWithoutPaying = false;
+      logRecord(game, `Free cast abandoned: ${e.message}`, { kind: "illegal" });
+      moveObject(game, moved, Zone.LIBRARY, { toPlayer: moved.owner }); // to the bottom
+    }
+  }
+  for (const card of rest) {
+    if (card.zone !== Zone.LIBRARY) continue;
+    const lib = player(game, card.owner).library;
+    const i = lib.indexOf(card.id);
+    if (i >= 0) {
+      lib.splice(i, 1);
+      lib.push(card.id);
+    }
+  }
 }
 
 /** CR 601.3: play from elsewhere; a land uses the land drop (CR 305.2), a spell pays its cost. */

@@ -1,0 +1,210 @@
+{
+ "ir_version": 2,
+ "oracle_id": "afe2f7a4-9440-4d93-801f-a18b627efb21",
+ "name": "Great Train Heist",
+ "card_hash": "5878685f85f97c02b4633bc4e5496497",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "afe2f7a4-9440-4d93-801f-a18b627efb21",
+  "name": "Great Train Heist",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Great Train Heist",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Spree (Choose one or more additional costs.)\n+ {2}{R} — Untap all creatures you control. If it's your combat phase, there is an additional combat phase after this phase.\n+ {2} — Creatures you control get +1/+0 and gain first strike until end of turn.\n+ {R} — Choose target opponent. Whenever a creature you control deals combat damage to that player this turn, create a tapped Treasure token.",
+    "colors": 8,
+    "keywords": [
+     "Treasure",
+     "Spree"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 1125,
+  "scryfall_uri": "https://scryfall.com/card/otj/125/great-train-heist?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "afe2f7a4-9440-4d93-801f-a18b627efb21",
+   "name": "Great Train Heist",
+   "face": 0,
+   "face_name": "Great Train Heist",
+   "card_hash": "5878685f85f97c02b4633bc4e5496497",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "keyword-spree",
+       "text": "Spree"
+      }
+     ],
+     "text": "Spree",
+     "keyword": "Spree"
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-plain-untap-all-creatures",
+       "text": "+ {2} {R} - Untap all creatures you control . If it's your combat phase , there is an additional combat phase after this phase ."
+      }
+     ],
+     "text": "+ {2}{R} - Untap all creatures you control. If it's your combat phase, there is an additional combat phase after this phase."
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-plain-creatures-you-control",
+       "text": "+ {2} - Creatures you control get +1/+0 and gain first strike until end of turn ."
+      }
+     ],
+     "text": "+ {2} - Creatures you control get +1/+0 and gain first strike until end of turn."
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-plain-choose-target-opponent",
+       "text": "+ {R} - Choose target opponent . Whenever a creature you control deals combat damage to that player this turn , create a tapped Treasure token ."
+      }
+     ],
+     "text": "+ {R} - Choose target opponent. Whenever a creature you control deals combat damage to that player this turn, create a tapped Treasure token."
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "+ {2}{R} - Untap all creatures you control. If it's your combat phase, there is an additional combat phase after this phase.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "+",
+      "{2}",
+      "{R}",
+      "-",
+      "Untap",
+      "all",
+      "creatures",
+      "you",
+      "control",
+      ".",
+      "If",
+      "it's",
+      "your",
+      "combat",
+      "phase",
+      ",",
+      "there",
+      "is",
+      "an",
+      "additional",
+      "combat",
+      "phase",
+      "after",
+      "this",
+      "phase",
+      "."
+     ],
+     "rule": "plain"
+    },
+    {
+     "$": "ParseFailure",
+     "text": "+ {2} - Creatures you control get +1/+0 and gain first strike until end of turn.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "+",
+      "{2}",
+      "-",
+      "Creatures",
+      "you",
+      "control",
+      "get",
+      "+1/+0",
+      "and",
+      "gain",
+      "first",
+      "strike",
+      "until",
+      "end",
+      "of",
+      "turn",
+      "."
+     ],
+     "rule": "plain"
+    },
+    {
+     "$": "ParseFailure",
+     "text": "+ {R} - Choose target opponent. Whenever a creature you control deals combat damage to that player this turn, create a tapped Treasure token.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "+",
+      "{R}",
+      "-",
+      "Choose",
+      "target",
+      "opponent",
+      ".",
+      "Whenever",
+      "a",
+      "creature",
+      "you",
+      "control",
+      "deals",
+      "combat",
+      "damage",
+      "to",
+      "that",
+      "player",
+      "this",
+      "turn",
+      ",",
+      "create",
+      "a",
+      "tapped",
+      "Treasure",
+      "token",
+      "."
+     ],
+     "rule": "plain"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

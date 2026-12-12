@@ -1,0 +1,103 @@
+{
+ "ir_version": 2,
+ "oracle_id": "9b884dfd-59f4-45c0-bf1e-6ad9f5b58895",
+ "name": "Feldon's Cane",
+ "card_hash": "9c1d61f19eedeb615745b65a50a54ffe",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "9b884dfd-59f4-45c0-bf1e-6ad9f5b58895",
+  "name": "Feldon's Cane",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Feldon's Cane",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1
+    },
+    "oracle_text": "{T}, Exile this artifact: Shuffle your graveyard into your library."
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 7436,
+  "scryfall_uri": "https://scryfall.com/card/fdn/673/feldons-cane?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "9b884dfd-59f4-45c0-bf1e-6ad9f5b58895",
+   "name": "Feldon's Cane",
+   "face": 0,
+   "face_name": "Feldon's Cane",
+   "card_hash": "9c1d61f19eedeb615745b65a50a54ffe",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 28,
+       "targets": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": [
+          3
+         ]
+        },
+        "owner": 1
+       },
+       "zone": 0,
+       "keywords": [
+        "shuffle"
+       ],
+       "text": "shuffle graveyard into library"
+      }
+     ],
+     "text": "{T}, Exile this artifact: Shuffle your graveyard into your library.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       },
+       {
+        "$": "CostComponent",
+        "kind": 19,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "exile this"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

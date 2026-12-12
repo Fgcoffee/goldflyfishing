@@ -1,0 +1,174 @@
+{
+ "ir_version": 2,
+ "oracle_id": "0fe6c042-1182-4392-8938-fee36149d74f",
+ "name": "Baron Helmut Zemo",
+ "card_hash": "069ef16dc6ea4e3478e9414d07147734",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "0fe6c042-1182-4392-8938-fee36149d74f",
+  "name": "Baron Helmut Zemo",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Baron Helmut Zemo",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Noble",
+      "Villain"
+     ]
+    },
+    "oracle_text": "Whenever you cast a black spell from your hand, Baron Helmut Zemo connives.\nBoast — Exile any number of black cards from your graveyard with fifteen or more black mana symbols among their mana costs: Copy those exiled cards. You may cast up to three of the copies without paying their mana costs. (Activate only if this creature attacked this turn and only once each turn.)",
+    "power": "3",
+    "toughness": "3",
+    "colors": 4,
+    "keywords": [
+     "Boast",
+     "Connive"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 11479,
+  "scryfall_uri": "https://scryfall.com/card/msh/87/baron-helmut-zemo?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "0fe6c042-1182-4392-8938-fee36149d74f",
+   "name": "Baron Helmut Zemo",
+   "face": 0,
+   "face_name": "Baron Helmut Zemo",
+   "card_hash": "069ef16dc6ea4e3478e9414d07147734",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 20,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        {
+         "$": "Effect",
+         "kind": 21,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        {
+         "$": "Effect",
+         "kind": 72,
+         "targets": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "counter_type": "+1/+1",
+         "text": "connives"
+        }
+       ],
+       "text": "connives"
+      }
+     ],
+     "text": "Whenever you cast a black spell from your hand, this connives.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "colors_any": 4,
+       "zones": {
+        "$set": [
+         1
+        ]
+       },
+       "owner": 1,
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "keywords": [
+        "Exile any number of black cards from your graveyard with fifteen or more black mana symbols among their mana costs: Copy those exiled cards. You may cast up to three of the copies without paying their mana costs"
+       ],
+       "rule": "keyword-boast",
+       "text": "Boast - Exile any number of black cards from your graveyard with fifteen or more black mana symbols among their mana costs: Copy those exiled cards. You may cast up to three of the copies without paying their mana costs"
+      }
+     ],
+     "text": "Boast - Exile any number of black cards from your graveyard with fifteen or more black mana symbols among their mana costs: Copy those exiled cards. You may cast up to three of the copies without paying their mana costs",
+     "keyword": "Boast"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

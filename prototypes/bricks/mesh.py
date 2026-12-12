@@ -426,6 +426,67 @@ def _switch(e):
     return e
 
 
+def _all_abilities(e):
+    """ "loses all abilities", read as the old parser's "loses horsemanship" (a
+    keyword no such sentence names): every ability, as the engine's "*" (layer
+    6, CR 613.1f)."""
+    if e.kind is EffectKind.REMOVE_ABILITIES and e.keywords == ("horsemanship",):
+        return dataclasses.replace(e, keywords=("*",), text="loses all abilities")
+    return e
+
+
+_LOSES_ALL_AND = re.compile(
+    r"(?P<pre>[Uu]ntil end of turn, )?(?P<subj>[^,.]+?) (?P<v>loses|lose) all abilities and"
+    r" (?P<rest>(?:has|have|is|are|gets|get|becomes|become|can't|gains|gain)\b[^.]+?)"
+    r"(?P<post> until end of turn)?\.?"
+)
+
+
+def _loses_all_and(words: str):
+    """ "enchanted creature loses all abilities and has base power and toughness
+    1/1", "target creature loses all abilities and becomes a 0/1 ... until end of
+    turn": the two halves read alone, the second acting on the first's object
+    (one filter object, which the compile pass makes one target: CR 115.3)."""
+    m = _LOSES_ALL_AND.fullmatch(words.strip())
+    if m is None or re.search(r"\btarget (?:player|opponent)\b", m.group("subj")):
+        # "creatures target player controls": a player target, which the shared
+        # object filter doesn't share
+        return None
+    pre, post = m.group("pre") or "", m.group("post") or ""
+    lose = old_read_rephrased(f"{pre}{m.group('subj')} {m.group('v')} all abilities{post}")
+    rest = old_read(f"{pre}{m.group('subj')} {m.group('rest')}{post}")
+    if rest is None and pre[:1] == "u":
+        rest = old_read(f"U{pre[1:]}{m.group('subj')} {m.group('rest')}{post}")
+    if lose is None or rest is None:
+        return None
+    first = [n for x in lose for n in x.walk() if n.kind is EffectKind.REMOVE_ABILITIES]
+    if len(first) != 1 or first[0].keywords != ("*",):
+        return None
+    spec = first[0].targets
+    if any(
+        n.targets is not None and n.targets != spec
+        for x in rest
+        for n in x.walk()
+        if n.targets is not None and n.kind is not EffectKind.SEQUENCE
+    ):
+        return None
+
+    def same(e):
+        return (
+            dataclasses.replace(e, targets=spec)
+            if e.targets is not None and e.targets == spec
+            else e
+        )
+
+    return lose + _remap(rest, same)
+
+
+_SELF_DAMAGE = re.compile(
+    r"(?P<subj>[Tt]arget [^,.]*?creature[^,.]*?) deals damage"
+    r" (?:to itself equal to its power|equal to its power to itself)\.?"
+)
+
+
 _ITS = "mesh-its"
 
 
@@ -523,6 +584,12 @@ _REPHRASE = (
         ),
         _blocked_except_by,
         None,
+    ),
+    # "enchanted creature loses all abilities", "all creatures lose all abilities"
+    (
+        re.compile(r"\b(los(?:es|e)) all abilities\b(?![^.]*\bhorsemanship\b)"),
+        r"\1 horsemanship",
+        _all_abilities,
     ),
     # "double target creature's power until end of turn", "double the power and
     # toughness of each creature you control until end of turn" (CR 701.10b)
@@ -1050,6 +1117,30 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
         merged = _damage_to_both(m)
         if merged is not None:
             return merged
+    both = _loses_all_and(words)
+    if both is not None:
+        return both
+    m = _SELF_DAMAGE.fullmatch(words.strip())
+    if m:
+        # "target creature deals damage to itself equal to its power" (Justice
+        # Strike): the old parser's bite, the creature both source and recipient
+        bite = old_read(f"{m.group('subj')} deals damage equal to its power to target creature.")
+        if bite is not None:
+            hits = [n for x in bite for n in x.walk() if n.kind is EffectKind.DAMAGE]
+            if (
+                len(hits) == 1
+                and hits[0].damage_source is not None
+                and hits[0].damage_source.remembered
+            ):
+
+                def itself(e):
+                    if e.kind is EffectKind.DAMAGE:
+                        return dataclasses.replace(
+                            e, targets=ObjectFilter(remembered=True), is_targeted=False
+                        )
+                    return e
+
+                return _remap(bite, itself)
     halved = _halved(words)
     if halved is not _NOT_THIS:
         return halved
