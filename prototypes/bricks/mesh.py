@@ -474,6 +474,22 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
                 )
             ]
         return None
+    m = re.search(r"\b(first|double) strike (counters?)\b", words)
+    if m and not re.search(r"\bdeathtouch counter", words) and not re.search(r"\b(?:first|double) strike counter.*\b(?:first|double) strike counter", words):
+        # "put a double strike counter on target creature": a keyword counter
+        # (CR 122.1b) the engine grants (KEYWORD_COUNTERS), read through the
+        # old parser's one-word keyword counters and renamed
+        name = f"{m.group(1)} strike"
+        effects = old_read_rephrased(words[: m.start()] + f"deathtouch {m.group(2)}" + words[m.end() :])
+
+        def renamed(e):
+            if e.counter_type == "deathtouch":
+                e = dataclasses.replace(e, counter_type=name)
+            if e.targets is not None and e.targets.has_counter == "deathtouch":
+                e = dataclasses.replace(e, targets=dataclasses.replace(e.targets, has_counter=name))
+            return e
+
+        return None if effects is None else _remap(effects, renamed)
     m = _ENTERS_WITH.search(words)
     if m:
         # "return it to the battlefield with a +1/+1 counter on it" (Persist,
