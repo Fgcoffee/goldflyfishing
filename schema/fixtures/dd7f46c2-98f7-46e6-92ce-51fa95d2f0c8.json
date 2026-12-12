@@ -1,0 +1,104 @@
+{
+ "ir_version": 2,
+ "oracle_id": "dd7f46c2-98f7-46e6-92ce-51fa95d2f0c8",
+ "name": "Surging Dementia",
+ "card_hash": "bd746f210b77d3d690d01dd4ab8d6e61",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "dd7f46c2-98f7-46e6-92ce-51fa95d2f0c8",
+  "name": "Surging Dementia",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Surging Dementia",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Ripple 4 (When you cast this spell, you may reveal the top four cards of your library. You may cast spells with the same name as this spell from among those cards without paying their mana costs. Put the rest on the bottom of your library.)\nTarget player discards a card.",
+    "colors": 4,
+    "keywords": [
+     "Ripple"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 32233,
+  "scryfall_uri": "https://scryfall.com/card/csp/72/surging-dementia?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "dd7f46c2-98f7-46e6-92ce-51fa95d2f0c8",
+   "name": "Surging Dementia",
+   "face": 0,
+   "face_name": "Surging Dementia",
+   "card_hash": "bd746f210b77d3d690d01dd4ab8d6e61",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "amount": {
+        "$": "Value",
+        "constant": 4
+       },
+       "rule": "keyword-ripple",
+       "text": "Ripple 4"
+      }
+     ],
+     "text": "Ripple 4",
+     "keyword": "Ripple"
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 21,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 4
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "is_targeted": true,
+       "text": "discard"
+      }
+     ],
+     "text": "Target player discards a card."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

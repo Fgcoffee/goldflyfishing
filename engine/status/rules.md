@@ -776,6 +776,33 @@ things, which I haven't started (for the auditor to decide):
   conditions (a snow land, two or more Vampires, a creature died this turn,
   ...) stay inactive (`UNDERSTOOD`). Test: `cast_only_real.test.ts`. Unlock
   review: 208 user and 200 bench games, 0 errors, 0 digests differ.
+- **Built: `next-time-this-turn`** (12 Dec; Circle of Protection: Red), for
+  "The next time a [colour / artifact] source of your choice would deal
+  damage to you this turn, prevent that damage." CR 609.7a: the source is
+  chosen as it resolves (agent hook `chooseDamageSource`; default the
+  opponents' biggest attacking creature of that kind, else their biggest
+  creature, else their topmost spell). CR 615.8: "These effects prevent the
+  next instance of damage from that source"; CR 615.9: "the shield rechecks
+  the source's properties" (the shield's filter keeps the colour/type). A
+  one-shot shield with no size is now used up by its first event
+  (replacement.ts). Other wordings (redirects, "any target", "of the chosen
+  color", draws, dice) stay inactive: 18 of 69 ability texts read. Test:
+  `next_time_real.test.ts`. Unlock review: 208 user and 200 bench games,
+  0 errors, 0 digests differ.
+- **Built: `keyword-ripple`** (12 Dec; Surging Flame). CR 702.60a: "When
+  you cast this spell, you may reveal the top N cards of your library ...
+  you may cast any of those cards with the same name as this spell without
+  paying their mana costs, then put all revealed cards not cast this way on
+  the bottom of your library in any order." A cast trigger beside storm
+  (`putStormTriggers`), each instance on its own (702.60b); resolved by
+  `ripple` (resolve.ts). Departures: a card cast this way is moved to exile
+  and cast from there (the free-cast path cascade uses); the rest keep their
+  order at the bottom. Test: `ripple_real.test.ts`. Unlock review: 208 user
+  and 200 bench games, 0 errors, 0 digests differ.
+- **Left for the parser (12 Dec, later):** `keyword-boast` carries its cost
+  and effect only as text (build the activated ability with "activate only if
+  this attacked this turn, once each turn", CR 702.142a); `keyword-spree`
+  needs its "+ {cost} — mode" lines read as modes with costs (CR 702.172a).
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,
