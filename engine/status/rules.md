@@ -808,6 +808,12 @@ things, which I haven't started (for the auditor to decide):
   and effect only as text (build the activated ability with "activate only if
   this attacked this turn, once each turn", CR 702.142a); `keyword-spree`
   needs its "+ {cost} — mode" lines read as modes with costs (CR 702.172a).
+- **Per-player values** (12 Dec, auditor gap): `amountFor` (resolve.ts) binds
+  a player-scoped value (LIFE_TOTAL, CARDS_IN_HAND, POISON_COUNTERS, ENERGY)
+  whose players are the effect's own, or THAT_PLAYER, to each player the
+  effect acts on (DAMAGE to players, GAIN_LIFE, LOSE_LIFE). "Each opponent
+  loses half their life, rounded up" now gives each opponent their own half.
+  Test: `per_player_value.test.ts` (scripted; no card builds it yet).
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,

@@ -706,6 +706,7 @@ Rules fixes in the TypeScript engine (Python frozen). One line each: finding, co
 - F85 (rules half: "becomes / is a [type]" added types; CR 205.1a replaces them): this commit, `engine/test/rules/set_types_real.test.ts`. ADD_TYPE/SET_TYPE with `rule: "replaces-types"`; the parser half (building it) is open.
 - F91 (cast-only-restriction: "your/an opponent's upkeep", "your end step", "your declare attackers step" ignored whose turn; an attack on your planeswalker counted as attacking you, CR 508.6): this commit, `engine/test/rules/cast_only_real.test.ts`.
 - MOVE_ZONE "shuffle" with an empty zone (auditor NOTE, 12 Dec): "shuffle your graveyard into your library" now shuffles the named players' libraries even when nothing moves (CR 701.24a, Elixir of Immortality ruling): this commit, `engine/test/rules/shuffle_zone_real.test.ts` (Feldon's Cane).
+- Per-player values (auditor gap, 12 Dec): "each opponent loses half their life, rounded up" used the largest life among them; a player-scoped value whose players are the effect's own (or that player) is now read for each affected player: this commit, `engine/test/rules/per_player_value.test.ts`. The parser/mesh can now build LIFE_TOTAL/POISON for "their".
 
 ## Browser engine behind a flag (2026-11-15): PR #40, shared branch @ 33c224f, merged as 75d856b
 

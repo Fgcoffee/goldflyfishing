@@ -624,7 +624,40 @@ function asThatPlayer<T>(resolution: Resolution, pid: PlayerId, fn: () => T): T 
 
 /** The amount for one player: "for each creature they control" counts that player's. */
 function amountFor(resolution: Resolution, effect: Effect, pid: PlayerId, once: number): number {
-  return readsThatPlayer(effect.amount) ? asThatPlayer(resolution, pid, () => amountOf(resolution, effect)) : once;
+  if (readsThatPlayer(effect.amount)) return asThatPlayer(resolution, pid, () => amountOf(resolution, effect));
+  // "Each opponent loses half their life, rounded up" (Quietus Spike; CR
+  // 107.1a): a player's own number, for each player the effect acts on. A
+  // player-scoped value (life, cards in hand, poison, energy) whose players
+  // are the effect's own, or "that player", is read for this player alone.
+  const bound = boundToPlayer(effect.amount, effect.players, pid);
+  if (bound === null) return once;
+  return matchHooks().evaluate(resolution.game, bound, evaluateContext(resolution));
+}
+
+const PLAYER_VALUE_KINDS = new Set([ir("ValueKind.LIFE_TOTAL"), ir("ValueKind.CARDS_IN_HAND"), ir("ValueKind.POISON_COUNTERS"), ir("ValueKind.ENERGY")].map(Number));
+
+/** The value with its per-player parts bound to one player, or null if it has none. */
+function boundToPlayer(value: Value | undefined, players: PlayerFilter | null | undefined, pid: PlayerId): Value | null {
+  if (value == null) return null;
+  const own = players == null ? null : JSON.stringify(players);
+  let changed = false;
+  const walk = (node: unknown): unknown => {
+    if (Array.isArray(node)) return node.map(walk);
+    if (node === null || typeof node !== "object") return node;
+    const obj = node as Record<string, unknown>;
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(obj)) out[k] = walk(v);
+    if (obj.$ === "Value" && PLAYER_VALUE_KINDS.has(num(obj.kind as never)) && obj.players != null) {
+      const scope = num((obj.players as { scope?: unknown }).scope as never);
+      if (scope === PS.THAT_PLAYER || (own !== null && JSON.stringify(obj.players) === own)) {
+        out.players = { $: "PlayerFilter", scope: PS.SPECIFIC, specific: pid };
+        changed = true;
+      }
+    }
+    return out;
+  };
+  const result = walk(value) as Value;
+  return changed ? result : null;
 }
 
 /** The effect's amount (or second amount), evaluated against the game. */
