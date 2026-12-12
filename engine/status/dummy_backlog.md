@@ -10,10 +10,10 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32558 of 33032 (98.57%); abilities 63100 of 63613 (99.19%)
-Working:    cards 19195 of 33032 (58.11%); abilities 47195 of 63613 (74.19%)
+Working:    cards 19265 of 33032 (58.32%); abilities 47269 of 63613 (74.31%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 855
-Top  5000: parsed 4920, working 3090
+Top  5000: parsed 4920, working 3091
 ```
 
 ## Named kinds
@@ -48,7 +48,6 @@ Top  5000: parsed 4920, working 3090
 | `max-attackers-blockers` | recognised | - | 0 / 2 / 5 | 0 | 4 | 7 | Silent Arbiter, Crawlspace, The Eternal Wanderer | a cap on the number of creatures that can attack (a player or permanent, if named) or block each combat: no more than N, checked when attackers or blockers are declared (CR 508.1c) |
 | `unspent-mana-becomes` | recognised | replacement | 0 / 2 / 2 | 0 | 3 | 5 | Ozai, the Phoenix King, Horizon Stone, Kruphix, God of Horizons | if you would lose unspent mana as a step or phase ends, that mana becomes the named type (colorless, red, black...) instead and stays in your mana pool (emptying is CR 500.4) (CR 614.1a) |
 | `mill-more-instead` | recognised | replacement | 0 / 2 / 2 | 0 | 2 | 2 | The Water Crystal, Bruvac the Grandiloquent | if an opponent would mill one or more cards, they mill twice that many, or that many plus N, instead (CR 614.1a) |
-| `next-time-this-turn` | recognised | - | 0 / 1 / 65 | 0 | 2 | 69 | Deflecting Palm, Biomancer's Familiar, Martyr's Cause | a one-shot replacement or prevention for the next matching event this turn ("the next time a source of your choice would deal damage to you this turn, prevent that damage") (CR 615.7) |
 | `divided-damage` | recognised | - | 0 / 1 / 35 | 0 | 1 | 36 | Fire Covenant, Pyrokinesis, Electrolyze | deal the stated amount of damage divided as its controller chooses among the stated number of targets (announced as the spell is cast or the ability put on the stack, at least 1 to each target), with X as the card defines it (CR 601.2d) |
 | `block-additional-creatures` | recognised | - | 0 / 1 / 26 | 0 | 1 | 28 | Brave the Sands, Wall of Glare, Entangler | the subject can block N additional attackers each combat (or this turn), or any number of attackers; N may be counted ("for each Equipment attached to this"), and a stated "as long as" condition gates it (CR 509.1a) |
 | `exchange-control` | recognised | - | 0 / 1 / 12 | 0 | 1 | 13 | Oko, Thief of Crowns, Role Reversal, Bilbo, Luckwearer // Burglar's Plot | exchange control of the two named permanents (both must be legal, or nothing happens) (CR 701.12) |
@@ -78,7 +77,6 @@ Top  5000: parsed 4920, working 3090
 | `ability-cost-increase` | recognised | - | 0 / 0 / 7 | 0 | 1 | 9 | Kopala, Warden of Waves, Tithe Taker, Suppression Field | activated abilities matching the filter cost the named mana more (or the named additional cost) to activate, except mana abilities where stated (CR 601.2f) |
 | `lure-this-turn` | recognised | - | 0 / 0 / 6 | 0 | 0 | 6 | Roar of Challenge, Armed // Dangerous, Destined // Lead | a one-shot lure: until end of turn, every creature able to block the target creature does so (the 509.1c requirement created by a resolving effect; the static form is "lure") (CR 509.1c) |
 | `block-requirement` | recognised | - | 0 / 0 / 5 | 0 | 0 | 7 | Invasion Plans, Grand Melee, Watchdog | a blocking requirement: the named creature(s) block this turn / this combat / each combat if able, either any attacker or the named one ("blocks it", "blocks target creature", "block each attacking creature") (CR 509.1c) |
-| `keyword-ripple` | recognised | - | 0 / 0 / 5 | 0 | 0 | 5 | Surging Dementia, Surging Aether, Surging Flame | keyword: when you cast this spell, reveal the top `amount` cards; you may cast any with the same name without paying their mana costs; the rest go on the bottom (CR 702.60a) |
 | `random-choice` | recognised | - | 0 / 0 / 5 | 0 | 0 | 5 | Surreal Memoir, Cinderheart Giant, Fossil Find | as the effect is applied, the game picks the stated card, object or player uniformly at random from those that qualify (no player chooses), then the effect applies to it (CR 608.2d) |
 | `life-total-floor` | recognised | replacement | 0 / 0 / 4 | 0 | 0 | 5 | Worship, Elderscale Wurm, Fortune Thief | if damage would reduce the player's life total below N (1, or the named number), it reduces it to N instead, under the named condition or duration (CR 614.1a) |
 | `becomes-chosen-colour` | recognised | - | 0 / 0 / 4 | 0 | 0 | 4 | Sway of Illusion, Prismatic Lace, Quickchange | the named object(s) become the colour (or colours) the controller chooses as it resolves, replacing their colours, for the named duration (indefinitely if none) (CR 105.3) |
@@ -151,6 +149,7 @@ Top  5000: parsed 4920, working 3090
 | `keyword-job-select` | recognised | - | 0 / 0 / 0 | 0 | 3 | 19 | Black Mage's Rod, Dancer's Chakrams, Machinist's Arsenal | keyword: when this Equipment enters, create a 1/1 colorless Hero creature token and attach this to it (CR 702.182a) |
 | `keyword-living-weapon` | implemented | - | 0 / 0 / 0 | 0 | 3 | 19 | Nettlecyst, Kaldra Compleat, Bitterthorn, Nissa's Animus | keyword: when this Equipment enters, create a 0/0 black Phyrexian Germ creature token and attach this to it (CR 702.92a) |
 | `keyword-dethrone` | implemented | - | 0 / 0 / 0 | 0 | 3 | 9 | Scourge of the Throne, Treasonous Ogre, Marchesa, the Black Rose | keyword: whenever this attacks the player with the most life or tied for most life, put a +1/+1 counter on it (CR 702.105a) |
+| `next-time-this-turn` | implemented | - | 0 / 0 / 0 | 0 | 2 | 69 | Deflecting Palm, Biomancer's Familiar, Martyr's Cause | a one-shot replacement or prevention for the next matching event this turn ("the next time a source of your choice would deal damage to you this turn, prevent that damage") (CR 615.7) |
 | `keyword-backup` | implemented | - | 0 / 0 / 0 | 0 | 2 | 25 | Archpriest of Shadows, Guardian Scalelord, Emergent Woodwurm | keyword: when this enters, put `amount` +1/+1 counters on target creature; if it's another creature, it gains this creature's other abilities until end of turn (CR 702.165a) |
 | `keyword-partner-with` | implemented | - | 0 / 0 / 0 | 0 | 2 | 25 | Alisaie Leveilleur, Alphinaud Leveilleur, Chakram Retriever | keyword: when this enters, target player may search their library for the card named `keywords[0]`, reveal it, put it into their hand, then shuffle (and the deck-building pairing) (CR 702.124) |
 | `keyword-soulbond` | implemented | - | 0 / 0 / 0 | 0 | 2 | 25 | Deadeye Navigator, Tandem Lookout, Mirage Phalanx | keyword: pair this with another unpaired creature you control when either enters; the card's 'as long as paired' text applies to both (CR 702.95a) |
@@ -174,6 +173,7 @@ Top  5000: parsed 4920, working 3090
 | `lure` | implemented | - | 0 / 0 / 0 | 0 | 0 | 13 | Breaker of Armies, Nemesis Mask, Lure | a blocking requirement: every creature able to block the named creature does so (CR 509.1c) |
 | `keyword-recover` | implemented | - | 0 / 0 / 0 | 0 | 0 | 7 | Garza's Assassin, Grim Harvest, Icefall | keyword: when a creature card is put into your graveyard from the battlefield, you may pay `pay_cost` to return this from your graveyard to your hand; otherwise exile this (CR 702.59a) |
 | `exert-as-attacks` | recognised | - | 0 / 0 / 0 | 0 | 0 | 5 | Rohirrim Chargers, Battlefield Scavenger, Trueheart Twins | an optional cost to attack: as the creature is declared an attacker its controller may exert it (it won't untap during their next untap step); "when you exert" abilities key off it (CR 701.43) |
+| `keyword-ripple` | implemented | - | 0 / 0 / 0 | 0 | 0 | 5 | Surging Dementia, Surging Aether, Surging Flame | keyword: when you cast this spell, reveal the top `amount` cards; you may cast any with the same name without paying their mana costs; the rest go on the bottom (CR 702.60a) |
 | `name-sticker-letters` | recognised | - | 0 / 0 / 0 | 0 | 0 | 4 | Last Voyage of the _____, Fight the _____ Fight, Make a _____ Splash | an amount counted from name stickers: the number of unique vowels on that sticker, or of the stated letter ("u's") in the name stickers on this, or the name stickers on this with the stated number of letters (CR 123.6d) |
 | `keyword-gravestorm` | implemented | - | 0 / 0 / 0 | 0 | 0 | 3 | Ominous Harvest, Follow the Bodies, Bitter Ordeal | keyword: when you cast this spell, copy it for each permanent put into a graveyard this turn (CR 702.69a) |
 | `becomes-day-or-night` | recognised | - | 0 / 0 / 0 | 0 | 0 | 2 | The Celestus, Vadrik, Astral Archmage | the game gets the day (or night) designation, losing the other ("as this enters": as it enters the battlefield) (CR 731.1) |
