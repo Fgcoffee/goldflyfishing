@@ -214,6 +214,60 @@ def _for_the_turn(when: Duration):
     return fix
 
 
+#: words after "her" that make it the object pronoun, not the possessive
+_NOT_A_NOUN = frozenset(
+    [
+        "and",
+        "or",
+        "to",
+        "from",
+        "for",
+        "with",
+        "on",
+        "in",
+        "into",
+        "onto",
+        "until",
+        "unless",
+        "if",
+        "this",
+        "that",
+        "the",
+        "a",
+        "an",
+        "each",
+        "as",
+        "at",
+        "by",
+        "than",
+        "then",
+        "where",
+        "while",
+        "instead",
+    ]
+)
+
+
+def _self_pronoun(m: re.Match) -> str:
+    """A character card's "he", "him", "her", "his" (Oracle's pronouns for the
+    card itself; players are "they"): "this" and "this's", as the mesh spells
+    the card's own name."""
+    word = m.group(0)
+    low = word.lower()
+    if low in ("himself", "herself"):
+        out = "itself"
+    elif low in ("he's", "she's"):
+        out = "this is"
+    elif low in ("he", "she", "him"):
+        out = "this"
+    elif low == "his":
+        out = "this's"
+    else:  # "her": "on her" or "her power"
+        nxt = re.match(r" ([a-z]+)", m.string[m.end() :])
+        out = "this's" if nxt and nxt.group(1) not in _NOT_A_NOUN else "this"
+    return out[:1].upper() + out[1:] if word[:1].isupper() else out
+
+
 _COLOURS = ("white", "blue", "black", "red", "green")
 
 
@@ -226,7 +280,9 @@ def _blocked_except_by(m: re.Match) -> str:
     prefixes, suffix = [], None
     for item in m.group("what").split(" and/or "):
         item = item.strip()
-        one = re.fullmatch(r"(?:(?P<adj>[a-z]+) )?creatures(?: with (?P<kw>[a-z]+))?", item, re.IGNORECASE)
+        one = re.fullmatch(
+            r"(?:(?P<adj>[a-z]+) )?creatures(?: with (?P<kw>[a-z]+))?", item, re.IGNORECASE
+        )
         if one and (one.group("adj") or one.group("kw")):
             adj, kw = one.group("adj"), one.group("kw")
             if adj and adj.lower() not in _COLOURS + ("artifact", "legendary"):
@@ -259,6 +315,16 @@ def _while_exiled(e):
 #: Wordings the old parser doesn't know that say exactly what one it knows says,
 #: and how to turn the reading of the one into the reading of the other.
 _REPHRASE = (
+    # a character card's own pronouns: "this enters with a shield counter on
+    # him", "put a +1/+1 counter on her", "equal to his power"
+    (re.compile(r"(\benters\b[^.]*?\bcounters? on )(?:him|her)\b"), r"\1it", None),
+    (
+        re.compile(
+            r"\b(?:[Hh]e's|[Ss]he's|[Hh]imself|[Hh]erself|[Hh]e|[Ss]he|[Hh]im|[Hh]is|[Hh]er)\b"
+        ),
+        _self_pronoun,
+        None,
+    ),
     # "can't be blocked except by Walls": "can't be blocked by non-Wall creatures"
     (
         re.compile(
