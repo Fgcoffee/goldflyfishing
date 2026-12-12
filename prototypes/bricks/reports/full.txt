@@ -1,18 +1,18 @@
 top 100000 cards:
   cards with text: 32,220 (100.0%)
   old parser: fully read: 19,841 (61.6%)
-  mesh: fully read, no placeholders: 21,392 (66.4%)
-  mesh: working: 19,742 (61.3%)
-  mesh: read with named placeholders, whole-body placeholders counted: 31,798 (98.7%)
-  mesh: read with named placeholders: 28,462 (88.3%)
+  mesh: fully read, no placeholders: 21,399 (66.4%)
+  mesh: working: 19,820 (61.5%)
+  mesh: read with named placeholders, whole-body placeholders counted: 31,799 (98.7%)
+  mesh: read with named placeholders: 28,470 (88.4%)
 
 named placeholders, by part:
-    9,582  phrase-effect
+    9,575  phrase-effect
     2,200  phrase-condition
       346  phrase-amount
       201  phrase-glue-for_each
       147  phrase-glue-until_eot
-      119  phrase-glue-equal_to
+      112  phrase-glue-equal_to
        74  phrase-glue-while
        33  phrase-glue-control
        19  phrase-glue-except
@@ -20,10 +20,10 @@ named placeholders, by part:
        10  phrase-unless
         3  phrase-glue-unless_pay
 
-wrote 3,663 whole-body patterns to /tmp/claude-0/-home-user-goldflyfishing/47acfcfa-993c-53d0-bd6f-a49534fa80b4/scratchpad/whole_body_final.tsv
+wrote 3,661 whole-body patterns to /tmp/claude-0/-home-user-goldflyfishing/47acfcfa-993c-53d0-bd6f-a49534fa80b4/scratchpad/whole_body_final.tsv
 
 cards not read even with named placeholders, by blocker (a card can have several):
-    3,365  every instruction a placeholder
+    3,358  every instruction a placeholder
              e.g. Esper Sentinel: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player p
              e.g. Academy Manufactor: If you would create a Clue, Food, or Treasure token, instead create one of each.
              e.g. Etali, Primal Storm: Whenever this attacks, exile the top card of each player's library, then you may cast any number of 
@@ -43,7 +43,7 @@ cards not read even with named placeholders, by blocker (a card can have several
              e.g. Bloodchief Ascension: Whenever a card is put into an opponent's graveyard from anywhere, if this enchantment has three or 
              e.g. Court of Ambition: At the beginning of your upkeep, each opponent loses 3 life unless they discard a card. If you're th
              e.g. Thunderbreak Regent: Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, this cr
-       27  refused whole: plain: 'its controller' with no single antecedent
+       26  refused whole: plain: 'its controller' with no single antecedent
              e.g. Curse of the Swine: Exile X target creatures. For each creature exiled this way, its controller creates a 2/2 green Boar
              e.g. Killing Wave: For each creature, its controller sacrifices it unless they pay X life.
              e.g. Rampage of the Clans: Destroy all artifacts and enchantments. For each permanent destroyed this way, its controller create

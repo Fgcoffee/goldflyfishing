@@ -3,14 +3,12 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 10	10	you get an emblem with @quote=0	Tezzeret, Cruel Captain	you get an emblem with "At the beginning of combat on your turn, put three +1/+1 counters on target artifact you control. If it's not a creature, it becomes a 0/0 Robot artifact creature."
 10	10	has @quote=0	The Aetherspark	has "Whenever equipped creature deals combat damage during your turn, put that many loyalty counters on CARDNAME."
 10	10	commander @types=creature you own have @quote=0	Guild Artisan	commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, you create two Treasure tokens."
-10	10	equal to its power	Wave of Reckoning	equal to its power
 8	8	shuffles	Scheming Symmetry	shuffles
 8	8	flip it	Akki Lavarunner // Tok-Tok, Volcano Born	flip it
 7	7	equipped @type=creature has @quote=0	The Masamune	equipped creature has "If a creature dying causes a triggered ability of this creature or an emblem you own to trigger, that ability triggers an additional time."
 7	7	exile up to @n=2 target cards from a single graveyard	Unlicensed Hearse	exile up to two target cards from a single graveyard
 7	7	destroy target @type=creature that was dealt damage this turn	You Are Already Dead	destroy target creature that was dealt damage this turn
 7	7	@pt=4/4	Hexdrinker	4/4
-7	7	target @type=creature deals damage to itself	Justice Strike	target creature deals damage to itself
 7	7	@types=planeswalker you control have @quote=0	Way of the Cryomancer	planeswalkers you control have "[-3]: When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy."
 6	6	phases end	Electro, Assaulting Battery	phases end
 6	6	draw cards equal to the difference	Kozilek, the Great Distortion	draw cards equal to the difference
@@ -102,6 +100,7 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 3	3	a @type=planeswalker from among the @nontype=land permanents they control	Ajani, Nacatl Pariah // Ajani, Nacatl Avenger	a planeswalker from among the nonland permanents they control
 3	3	earthbend @n=x	The Boulder, Ready to Rumble	earthbend X
 3	3	target player exiles a card from their graveyard	Relic of Progenitus	target player exiles a card from their graveyard
+3	3	equal to its power	Wave of Reckoning	equal to its power
 3	3	destroy target @type=creature that dealt damage to you this turn	Spear of Heliod	destroy target creature that dealt damage to you this turn
 3	3	until end of turn , you don't lose this mana as steps and phases end	Grand Warlord Radha	until end of turn, you don't lose this mana as steps and phases end
 3	3	players play with the top card of their libraries revealed	Lantern of Insight	players play with the top card of their libraries revealed
@@ -1795,7 +1794,6 @@ abilities	cards blocked only by such abilities	pattern	example card	example word
 1	1	counter target non- @sub=faerie spell	Faerie Trickery	counter target non- Faerie spell
 1	1	if that spell is countered this way , exile it instead of putting it into its owner 's graveyard	Faerie Trickery	if that spell is countered this way, exile it instead of putting it into its owner's graveyard
 1	1	exile a @type=creature with the greatest power among @types=creature target opponent controls	Fall of the Impostor	exile a creature with the greatest power among creatures target opponent controls
-1	1	if that @type=creature has @kw=flying , it deals twice that much damage to itself instead	Cut Propulsion	if that creature has flying, it deals twice that much damage to itself instead
 1	1	each player with fewer cards in hand than the player with the most cards in hand draws cards equal to the difference	Tales of the Ancestors	each player with fewer cards in hand than the player with the most cards in hand draws cards equal to the difference
 1	1	exile up to @n=1 target @type=artifact , up to @n=1 target @type=creature , up to @n=1 target @type=enchantment , up to @n=1 target @type=planeswalker , and/or up to @n=1 target @type=land	Chaotic Transformation	exile up to one target artifact, up to one target creature, up to one target enchantment, up to one target planeswalker, and/or up to one target land
 1	1	for each permanent exiled this way , its controller reveals cards from the top of their library until they reveal a card that shares a card type with it , puts that card onto the battlefield , then shuffles	Chaotic Transformation	for each permanent exiled this way, its controller reveals cards from the top of their library until they reveal a card that shares a card type with it, puts that card onto the battlefield, then shuffles

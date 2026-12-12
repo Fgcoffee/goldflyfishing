@@ -154,14 +154,14 @@ Reading every placeholder for real is the long route to 100%. The one-stretch ph
 | | whole pool (32,220) | top 5,000 | top 1,000 |
 |---|---|---|---|
 | old parser, fully read | 19,841 (61.6%) | 3,190 (64.0%) | 856 (86.6%) |
-| mesh, fully read, no placeholders | 21,392 (66.4%) | 3,434 (68.9%) | 873 (88.3%) |
-| mesh, working | 19,742 (61.3%) | 3,195 (64.1%) | 854 (86.3%) |
-| **mesh, read with named placeholders** | **28,462 (88.3%)** | **4,380 (87.9%)** | **954 (96.5%)** |
-| mesh, the same, counting abilities whose instructions are all placeholders | 31,798 (98.7%) | 4,922 (98.8%) | 983 (99.4%) |
+| mesh, fully read, no placeholders | 21,399 (66.4%) | 3,434 (68.9%) | 873 (88.3%) |
+| mesh, working | 19,820 (61.5%) | 3,197 (64.1%) | 854 (86.3%) |
+| **mesh, read with named placeholders** | **28,470 (88.4%)** | **4,380 (87.9%)** | **954 (96.5%)** |
+| mesh, the same, counting abilities whose instructions are all placeholders | 31,799 (98.7%) | 4,922 (98.8%) | 983 (99.4%) |
 
-(Cards are ranked by play rate. These are the last runs of 12 Dec, at about 22:45 UTC, on commit ed642bc: this window's mesh wordings and the parser session's cf330b4 family kinds. The 11 Dec runs gave 26,666 (82.8%) strict and 19,610 (60.9%) fully read.)
+(Cards are ranked by play rate. These are the last runs of 12 Dec, at about 23:05 UTC, on commit c2b1de0: this window's mesh wordings and the parser session's cf330b4 family kinds. The 11 Dec runs gave 26,666 (82.8%) strict and 19,610 (60.9%) fully read. The parser's fd7fcf6 (F85, F88–F90 fixes) and the rules session's later builds landed after this run. They change how cards are read and played rather than how many are read (census +7 fully read).)
 
-Strict reads rose by 1,796 cards since 11 Dec. This window's mesh wordings (below) account for about 150 of them. Nearly all the rest come from the parser session's family kinds, which name a mechanic the engine hasn't built yet. That is also why fully read rose by 1,782 but working by only 426: a family kind is read, but its card stays inactive until the rules side builds the kind.
+Strict reads rose by 1,804 cards since 11 Dec. This window's mesh wordings (below) account for about 160 of them. Nearly all the rest come from the parser session's family kinds, which name a mechanic the engine hasn't built yet. That is also why fully read rose by 1,789 but working by only 504: a family kind is read, but its card stays inactive until the rules side builds the kind.
 
 **12 Dec (window 13:19 UTC to midnight).** New wordings the mesh reads for real. Each was measured before and after on the cards that have the wording, with no card lost (strict / fully read):
 
@@ -184,7 +184,7 @@ Strict reads rose by 1,796 cards since 11 Dec. This window's mesh wordings (belo
 
 Doubling or switching "its" power needs care. The normalizer turns the card's own name into "its" ("double Tifa Lockhart's power"), and in the engine a triggered ability's "it" is the trigger's object, which for landfall is the land. So "its" is the card itself unless an attack trigger has just named the creature ("whenever a Mutant you control attacks, double its power").
 
-The strict share went 79.9% (9 Dec) → 81.7% (interim, 18:54, mostly the condition glue) → 82.8% (11 Dec) → 88.3% (12 Dec). Fully read went 59.4% → 60.9%, and working 59.0% → 60.0%.
+The strict share went 79.9% (9 Dec) → 81.7% (interim, 18:54, mostly the condition glue) → 82.8% (11 Dec) → 88.4% (12 Dec). Fully read went 59.4% → 60.9%, and working 59.0% → 60.0%.
 
 Earlier, on 9 Dec, the strict share went 78.2% → 78.4% (absorb retry) → 78.6% (rephrasings) → 79.1% (the parser's named kinds) → 79.9% (the evening's wordings).
 
@@ -258,7 +258,7 @@ Looked at and left to the parser and rules sessions, which own the vocabulary:
 - **"Becomes the color / creature type / basic land type of your choice", 28 cards.** The parser has no colour change, and the engine has no colour or type set from a choice.
 - **"Gain control … for as long as this remains on the battlefield", 21 cards (Sower of Temptation).** The engine has no duration that ends when a resolved effect's source leaves.
 
-The 98% target is met only in the second sense. It is close to the old parser's "parsed" (98.3% in the census): the trigger, cost and conditions are read, and the instructions are named but unread. The real gap is the 3,365 cards (12 Dec; 5,158 on 11 Dec, 6,080 on 9 Dec) stopped only by an ability whose every instruction is a placeholder. `reports/whole_body.tsv` lists their phrases, by pattern, and `reports/families.txt` groups them. It is a tail of near-singletons, not a few big shapes. That is the vocabulary tail: verbs the old parser doesn't know ("connives"), one-sentence statics ("enters with a charge counter on it for each time it was kicked"), and temporary triggers ("Until end of turn, whenever a player taps an Island …").
+The 98% target is met only in the second sense. It is close to the old parser's "parsed" (98.3% in the census): the trigger, cost and conditions are read, and the instructions are named but unread. The real gap is the 3,358 cards (12 Dec; 5,158 on 11 Dec, 6,080 on 9 Dec) stopped only by an ability whose every instruction is a placeholder. `reports/whole_body.tsv` lists their phrases, by pattern, and `reports/families.txt` groups them. It is a tail of near-singletons, not a few big shapes. That is the vocabulary tail: verbs the old parser doesn't know ("connives"), one-sentence statics ("enters with a charge counter on it for each time it was kicked"), and temporary triggers ("Until end of turn, whenever a player taps an Island …").
 
 Next, by size:
 
