@@ -1,0 +1,102 @@
+{
+ "ir_version": 2,
+ "oracle_id": "e0c00a74-bdf8-4fee-8042-42c5878e9e3c",
+ "name": "Broadside Bombardiers",
+ "card_hash": "4df5faa2ebea4ed0232729c411ee42e6",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "e0c00a74-bdf8-4fee-8042-42c5878e9e3c",
+  "name": "Broadside Bombardiers",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Broadside Bombardiers",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Goblin",
+      "Pirate"
+     ]
+    },
+    "oracle_text": "Menace, haste\nBoast — Sacrifice another creature or artifact: This creature deals damage equal to 2 plus the sacrificed permanent's mana value to any target. (Activate only if this creature attacked this turn and only once each turn.)",
+    "power": "2",
+    "toughness": "2",
+    "colors": 8,
+    "keywords": [
+     "Boast",
+     "Haste",
+     "Menace"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 5185,
+  "scryfall_uri": "https://scryfall.com/card/lcc/86/broadside-bombardiers?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "e0c00a74-bdf8-4fee-8042-42c5878e9e3c",
+   "name": "Broadside Bombardiers",
+   "face": 0,
+   "face_name": "Broadside Bombardiers",
+   "card_hash": "4df5faa2ebea4ed0232729c411ee42e6",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Menace",
+     "keyword": "Menace"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "haste",
+     "keyword": "haste"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "keywords": [
+        "Sacrifice another creature or artifact: This creature deals damage equal to 2 plus the sacrificed permanent's mana value to any target"
+       ],
+       "rule": "keyword-boast",
+       "text": "Boast - Sacrifice another creature or artifact: This creature deals damage equal to 2 plus the sacrificed permanent's mana value to any target"
+      }
+     ],
+     "text": "Boast - Sacrifice another creature or artifact: This creature deals damage equal to 2 plus the sacrificed permanent's mana value to any target",
+     "keyword": "Boast"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

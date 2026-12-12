@@ -1621,6 +1621,10 @@ registerExecutor(ir("EffectKind.DUMMY"), (resolution, effect) => {
     registerContinuous(resolution, protectionGrant(effect, protectionColour(resolution.game, resolution.controller)));
     return;
   }
+  if (effect.rule === "keyword-ripple") {
+    ripple(resolution, effect);
+    return;
+  }
   if (effect.rule === "next-time-this-turn") {
     nextTimeShield(resolution, effect);
     return;
@@ -2706,6 +2710,54 @@ function exileUntilAFreeCast(resolution: Resolution, fits: (manaValue: number) =
   }
   shuffle(game.rng, exiled);
   for (const obj of exiled) if (isLive(obj) && obj.zone === Zone.EXILE) moveObject(game, obj, Zone.LIBRARY, { toPlayer: obj.owner });
+}
+
+/**
+ * CR 702.60a: "Ripple N" means "When you cast this spell, you may reveal the
+ * top N cards of your library ... you may cast any of those cards with the
+ * same name as this spell without paying their mana costs, then put all
+ * revealed cards not cast this way on the bottom of your library in any
+ * order." The name is the spell's as it last existed if it has left the
+ * stack (CR 608.2h). Departure: each card cast is moved to exile first and
+ * cast from there (the engine casts free from exile, as cascade does), not
+ * from the library; the bottom order is the library's order.
+ */
+function ripple(resolution: Resolution, effect: Effect): void {
+  const game = resolution.game;
+  const pid = resolution.controller;
+  const spell = game.objects.get(resolution.source);
+  if (spell === undefined) return;
+  const name = characteristicsOf(game, spell).name;
+  const n = Math.max(0, amountOf(resolution, effect));
+  const library = player(game, pid).library;
+  const revealed = library.slice(0, n).map((id) => game.objects.get(id)!).filter((o) => o !== undefined);
+  for (const obj of revealed) emit(game, event(EventKind.REVEALED, { objectId: obj.id, player: obj.owner }));
+  const rest: GameObject[] = [];
+  for (const card of revealed) {
+    if (characteristicsOf(game, card).name !== name || !wants(resolution, { $: "Effect", kind: ir("EffectKind.CAST_WITHOUT_PAYING"), text: "cast it free" } as Effect)) {
+      rest.push(card);
+      continue;
+    }
+    const moved = moveObject(game, card, Zone.EXILE, { toPlayer: card.owner });
+    moved.castWithoutPaying = true;
+    try {
+      castSpell(game, pid, action(ActionKind.CAST_SPELL, { source: moved.id }));
+    } catch (e) {
+      if (!(e instanceof CastError)) throw e;
+      moved.castWithoutPaying = false;
+      logRecord(game, `Free cast abandoned: ${e.message}`, { kind: "illegal" });
+      moveObject(game, moved, Zone.LIBRARY, { toPlayer: moved.owner }); // to the bottom
+    }
+  }
+  for (const card of rest) {
+    if (card.zone !== Zone.LIBRARY) continue;
+    const lib = player(game, card.owner).library;
+    const i = lib.indexOf(card.id);
+    if (i >= 0) {
+      lib.splice(i, 1);
+      lib.push(card.id);
+    }
+  }
 }
 
 /** CR 601.3: play from elsewhere; a land uses the land drop (CR 305.2), a spell pays its cost. */
