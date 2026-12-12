@@ -749,6 +749,19 @@ things, which I haven't started (for the auditor to decide):
   construction rules; nothing to do in play (the engine takes the decks as
   given), so the card's other abilities work. Test in
   `static_rules_real.test.ts`.
+- **Built: `becomes-creature-until-end-of-turn`** (12 Dec; Mutavault,
+  Inkmoth Nexus). CR 205.1b: "Some effects change an object's card type ...
+  but specify that the object retains a prior card type ... 'in addition to
+  its other types' or ... 'still a [type]' ... 'artifact creature'". The
+  words are read (`animationOf`, dummies.ts) into until-end-of-turn layered
+  effects on the source (`animate`, resolve.ts; CR 613.1d-f, 613.4b): types
+  added, colours set, keywords granted, P/T set; "with all creature types"
+  is granted as changeling (CR 702.73a). 62 of the 71 wordings are read; the
+  rest (X P/T, a quoted ability, ward {N}, "loses flying", a planeswalker
+  that stops being one) stay inactive through the new per-wording check
+  (`UNDERSTOOD` in dummies.ts). Test: `animation_real.test.ts`. Unlock
+  review: 208 user games 0 differ; 200 bench games 40 differ (the man-lands
+  now animate), 0 errors, runaways 14 = 14.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,

@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 856/1000 fully read
 Top  5000 by play rate: 3079/5000 fully read
 Parsed:     cards 32543 of 33032 (98.52%); abilities 63088 of 63617 (99.17%)
-Working:    cards 19029 of 33032 (57.61%); abilities 46942 of 63617 (73.79%)
+Working:    cards 19091 of 33032 (57.80%); abilities 47013 of 63617 (73.90%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 856
-Top  5000: parsed 4918, working 3060
+Top  5000: parsed 4918, working 3073
 ```
 
 ## How placeholders work
@@ -50,7 +50,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
-| [`becomes-creature-until-end-of-turn`](#becomes-creature-until-end-of-turn) | not built | - | 0 / 12 / 62 | 0 / 12 / 70 | 613.1d |
 | [`vote`](#vote) | not built | - | 0 / 3 / 14 | 0 / 3 / 16 | 701.38 |
 | [`next-time-this-turn`](#next-time-this-turn) | not built | - | 0 / 1 / 65 | 0 / 2 / 69 | 615.7 |
 | [`cast-only-restriction`](#cast-only-restriction) | not built | - | 0 / 1 / 34 | 0 / 4 / 65 | 601.3 |
@@ -92,6 +91,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-eternalize`](#keyword-eternalize) | built | - | 0 / 0 / 0 | 1 / 2 / 12 | 702.129a |
 | [`keyword-splice`](#keyword-splice) | built | - | 0 / 0 / 0 | 1 / 1 / 30 | 702.47a |
 | [`keyword-harmonize`](#keyword-harmonize) | built | - | 0 / 0 / 0 | 1 / 1 / 12 | 702.180a |
+| [`becomes-creature-until-end-of-turn`](#becomes-creature-until-end-of-turn) | built | - | 0 / 0 / 0 | 0 / 12 / 70 | 613.1d |
 | [`keyword-annihilator`](#keyword-annihilator) | built | - | 0 / 0 / 0 | 0 / 10 / 14 | 702.86a |
 | [`can-be-your-commander`](#can-be-your-commander) | built | - | 0 / 0 / 0 | 0 / 9 / 32 | 903.3 |
 | [`keyword-myriad`](#keyword-myriad) | built | - | 0 / 0 / 0 | 0 / 9 / 23 | 702.116a |
@@ -126,27 +126,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`cast-only-during-declare-attackers`](#cast-only-during-declare-attackers) | built | - | 0 / 0 / 0 | 0 / 0 / 2 | 307.5 |
 
 ## Each kind
-
-### becomes-creature-until-end-of-turn
-
-- **Status:** not built. **Flags:** -. **CR:** 613.1d
-- **What the engine needs:** animation (Mutavault, Celestial Colonnade, Raging Ravine): until end of turn this becomes a creature with the stated power/toughness, colours, creature types and keywords, and keeps its other types ("it's still a land")
-- **Cards using it:** 0 in the top 1,000, 12 in the top 5,000, 70 in all.
-- **Unlock:** building it makes 62 cards fully working (0 in the top 1,000, 12 in the top 5,000).
-- **Cards it would switch on:** Mutavault, Inkmoth Nexus, Firdoch Core, Blinkmoth Nexus, Mishra's Factory, Restless Anchorage, Restless Cottage, Cactus Preserve
-
-Examples (most played first):
-
-- **Inkmoth Nexus** (#1953): {1}: This land becomes a 1/1 Phyrexian Blinkmoth artifact creature with flying and infect until end of turn. It's still a land.
-  - parser's reading: Pay {1}: (recognised, not implemented yet: becomes-creature-until-end-of-turn).
-- **Firdoch Core** (#2890): {4}: This artifact becomes a 4/4 artifact creature until end of turn.
-  - parser's reading: Pay {4}: (recognised, not implemented yet: becomes-creature-until-end-of-turn).
-- **Blinkmoth Nexus** (#3120): {1}: This land becomes a 1/1 Blinkmoth artifact creature with flying until end of turn. It's still a land.
-  - parser's reading: Pay {1}: (recognised, not implemented yet: becomes-creature-until-end-of-turn).
-- **Cactus Preserve** (#4013): {3}: Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest mana value among your commanders. It's still a land.
-  - parser's reading: Pay {3}: (recognised, not implemented yet: becomes-creature-until-end-of-turn).
-- **Lumbering Falls** (#5010): {2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land.
-  - parser's reading: Pay {2}{G}{U}: (recognised, not implemented yet: becomes-creature-until-end-of-turn).
 
 ### vote
 
@@ -238,7 +217,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Jaheira, Harper Emissary, Klement, Novice Acolyte, Skanos, Dragon Vassal, Vhal, Eager Scholar, Lae'zel, Githyanki Warrior, Gale, Conduit of the Arcane, Ambergris, Citadel Agent, Alora, Rogue Companion
+- **Cards it would switch on:** Wilson, Bear Comrade, Viconia, Nightsinger's Disciple, Rasaad, Monk of Selûne, Vhal, Eager Scholar, Gale, Conduit of the Arcane, Klement, Novice Acolyte, Sarevok the Usurper, Skanos, Dragon Vassal
 
 Examples (most played first):
 
@@ -259,7 +238,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Amber-Plate Ainok, Ranger Squadron, Warriors of Tiamat, Giant Fire Beetles, Tiefling Outcasts, Lizardfolk Librarians, Moradin's Disciples, Dragonblood Twins
+- **Cards it would switch on:** Giant Fire Beetles, Terrors of the Track, Soldiers of the Watch, Amber-Plate Ainok, Moradin's Disciples, Ranger Squadron, Tiefling Outcasts, Dragonblood Twins
 
 Examples (most played first):
 
@@ -873,6 +852,26 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-harmonize).
 - **Zenith Festival** (#7214): Harmonize {X}{R}{R}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-harmonize).
+
+### becomes-creature-until-end-of-turn
+
+- **Status:** built. **Flags:** -. **CR:** 613.1d
+- **What the engine needs:** animation (Mutavault, Celestial Colonnade, Raging Ravine): until end of turn this becomes a creature with the stated power/toughness, colours, creature types and keywords, and keeps its other types ("it's still a land")
+- **Cards using it:** 0 in the top 1,000, 12 in the top 5,000, 70 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Inkmoth Nexus** (#1953): {1}: This land becomes a 1/1 Phyrexian Blinkmoth artifact creature with flying and infect until end of turn. It's still a land.
+  - parser's reading: Pay {1}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
+- **Firdoch Core** (#2890): {4}: This artifact becomes a 4/4 artifact creature until end of turn.
+  - parser's reading: Pay {4}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
+- **Blinkmoth Nexus** (#3120): {1}: This land becomes a 1/1 Blinkmoth artifact creature with flying until end of turn. It's still a land.
+  - parser's reading: Pay {1}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
+- **Cactus Preserve** (#4013): {3}: Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest mana value among your commanders. It's still a land.
+  - parser's reading: Pay {3}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
+- **Lumbering Falls** (#5010): {2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land.
+  - parser's reading: Pay {2}{G}{U}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
 
 ### keyword-annihilator
 
