@@ -1,0 +1,114 @@
+{
+ "ir_version": 2,
+ "oracle_id": "34062d79-457f-4af3-b9c6-cab2e4d17581",
+ "name": "Nemesis Mask",
+ "card_hash": "cad8b864256febf0756db892706732ed",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "34062d79-457f-4af3-b9c6-cab2e4d17581",
+  "name": "Nemesis Mask",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Nemesis Mask",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1,
+     "subtypes": [
+      "Equipment"
+     ]
+    },
+    "oracle_text": "All creatures able to block equipped creature do so.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+    "keywords": [
+     "Equip"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 6657,
+  "scryfall_uri": "https://scryfall.com/card/dst/134/nemesis-mask?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "34062d79-457f-4af3-b9c6-cab2e4d17581",
+   "name": "Nemesis Mask",
+   "face": 0,
+   "face_name": "Nemesis Mask",
+   "card_hash": "cad8b864256febf0756db892706732ed",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "lure",
+       "text": "All creatures able to block equipped creature do so."
+      }
+     ],
+     "text": "All creatures able to block equipped creature do so."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 75,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "is_targeted": true,
+       "text": "attach to target creature you control"
+      }
+     ],
+     "text": "Equip {3}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 3,
+           "text": "{3}"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "timing": 0,
+     "keyword": "Equip"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

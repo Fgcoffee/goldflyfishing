@@ -1,0 +1,73 @@
+{
+ "ir_version": 2,
+ "oracle_id": "0be1ace3-2b3d-4465-b63a-be523f73df36",
+ "name": "Breaker of Armies",
+ "card_hash": "be8bf0c472f3cfbfe6c7829e10a0fb80",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "0be1ace3-2b3d-4465-b63a-be523f73df36",
+  "name": "Breaker of Armies",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Breaker of Armies",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 8,
+       "text": "{8}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Eldrazi"
+     ]
+    },
+    "oracle_text": "All creatures able to block this creature do so.",
+    "power": "10",
+    "toughness": "8"
+   }
+  ],
+  "mana_value": 8,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 5374,
+  "scryfall_uri": "https://scryfall.com/card/bfz/3/breaker-of-armies?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "0be1ace3-2b3d-4465-b63a-be523f73df36",
+   "name": "Breaker of Armies",
+   "face": 0,
+   "face_name": "Breaker of Armies",
+   "card_hash": "be8bf0c472f3cfbfe6c7829e10a0fb80",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "lure",
+       "text": "All creatures able to block this creature do so."
+      }
+     ],
+     "text": "All creatures able to block this creature do so."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

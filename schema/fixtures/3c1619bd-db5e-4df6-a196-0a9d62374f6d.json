@@ -1,0 +1,140 @@
+{
+ "ir_version": 2,
+ "oracle_id": "3c1619bd-db5e-4df6-a196-0a9d62374f6d",
+ "name": "Hare Apparent",
+ "card_hash": "e8c748ffa1bb55e21d8922114b8742ff",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "3c1619bd-db5e-4df6-a196-0a9d62374f6d",
+  "name": "Hare Apparent",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Hare Apparent",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Rabbit",
+      "Noble"
+     ]
+    },
+    "oracle_text": "When this creature enters, create a number of 1/1 white Rabbit creature tokens equal to the number of other creatures you control named Hare Apparent.\nA deck can have any number of cards named Hare Apparent.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 1
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 3981,
+  "scryfall_uri": "https://scryfall.com/card/fdn/15/hare-apparent?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "3c1619bd-db5e-4df6-a196-0a9d62374f6d",
+   "name": "Hare Apparent",
+   "face": 0,
+   "face_name": "Hare Apparent",
+   "card_hash": "e8c748ffa1bb55e21d8922114b8742ff",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-create-a-number",
+       "text": "create a number of 1/1 white Rabbit creature tokens equal to the number of other creatures you control named this ."
+      }
+     ],
+     "text": "When this creature enters, create a number of 1/1 white Rabbit creature tokens equal to the number of other creatures you control named this.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "deck-construction-only",
+       "text": "A deck can have any number of cards named this."
+      }
+     ],
+     "text": "A deck can have any number of cards named this."
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "When this creature enters, create a number of 1/1 white Rabbit creature tokens equal to the number of other creatures you control named this.",
+     "reason": "not fully consumed",
+     "consumed": 5,
+     "remaining": [
+      "create",
+      "a",
+      "number",
+      "of",
+      "1/1",
+      "white",
+      "Rabbit",
+      "creature",
+      "tokens",
+      "equal",
+      "to",
+      "the",
+      "number",
+      "of",
+      "other",
+      "creatures",
+      "you",
+      "control",
+      "named",
+      "this",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

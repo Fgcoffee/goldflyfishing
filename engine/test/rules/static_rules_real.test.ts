@@ -125,3 +125,43 @@ describe("must-be-blocked-if-able: The Foretold Soldier", () => {
     expect(IMPLEMENTED_DUMMIES.has("must-be-blocked-if-able")).toBe(true);
   });
 });
+
+describe("lure: Breaker of Armies, Lure", () => {
+  function attackWith(b: RealBoard, attacker: GameObject, blockers: GameObject[]): Map<number, number[]> {
+    b.game.activePlayer = 0;
+    b.game.phase = Phase.COMBAT;
+    b.game.step = Step.DECLARE_ATTACKERS;
+    b.game.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map([[attacker.id, 1]]) }));
+    b.game.agents.set(1, Object.assign(new PassingAgent(), { declareBlockers: () => new Map() }));
+    declareAttackers(b.game);
+    b.game.step = Step.DECLARE_BLOCKERS;
+    declareBlockers(b.game);
+    void blockers;
+    return (b.game.combat as { blockers: Map<number, number[]> }).blockers;
+  }
+  it("CR 509.1c: every creature able to block Breaker of Armies does", () => {
+    const b = new RealBoard();
+    const breaker = b.play("Breaker of Armies", 0);
+    const bears = [b.play("Grizzly Bears", 1), b.play("Grizzly Bears", 1)];
+    expect([...(attackWith(b, breaker, bears).get(breaker.id) ?? [])].sort()).toEqual(bears.map((x) => x.id).sort());
+    expect(IMPLEMENTED_DUMMIES.has("lure")).toBe(true);
+  });
+  it("Lure on an attacking Grizzly Bears: both defenders block it", async () => {
+    const { attach } = await import("../../src/rules/cr100_game_concepts/actions");
+    const b = new RealBoard();
+    const mine = b.play("Grizzly Bears", 0);
+    expect(attach(b.game, b.play("Lure", 0), mine)).toBe(true);
+    b.game.epoch += 1;
+    const theirs = [b.play("Grizzly Bears", 1), b.play("Llanowar Elves", 1)];
+    expect([...(attackWith(b, mine, theirs).get(mine.id) ?? [])].sort()).toEqual(theirs.map((x) => x.id).sort());
+  });
+});
+
+describe("deck-construction-only: Rat Colony", () => {
+  it("nothing to do in play; its other ability works: two Rat Colonies are 3/1 each", () => {
+    const b = new RealBoard();
+    const rats = [b.play("Rat Colony", 0), b.play("Rat Colony", 0)];
+    expect(rats.map((r) => [b.chars(r).power, b.chars(r).toughness])).toEqual([[3, 1], [3, 1]]);
+    expect(IMPLEMENTED_DUMMIES.has("deck-construction-only")).toBe(true);
+  });
+});

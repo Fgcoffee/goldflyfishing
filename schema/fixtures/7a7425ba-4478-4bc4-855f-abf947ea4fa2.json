@@ -1,0 +1,103 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7a7425ba-4478-4bc4-855f-abf947ea4fa2",
+ "name": "Lure",
+ "card_hash": "0fb50e11231f38ff45e3e7a0abe3b0bf",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7a7425ba-4478-4bc4-855f-abf947ea4fa2",
+  "name": "Lure",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Lure",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura"
+     ]
+    },
+    "oracle_text": "Enchant creature\nAll creatures able to block enchanted creature do so.",
+    "colors": 16,
+    "keywords": [
+     "Enchant"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 6836,
+  "scryfall_uri": "https://scryfall.com/card/ima/175/lure?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7a7425ba-4478-4bc4-855f-abf947ea4fa2",
+   "name": "Lure",
+   "face": 0,
+   "face_name": "Lure",
+   "card_hash": "0fb50e11231f38ff45e3e7a0abe3b0bf",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant creature",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 4
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "lure",
+       "text": "All creatures able to block enchanted creature do so."
+      }
+     ],
+     "text": "All creatures able to block enchanted creature do so."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

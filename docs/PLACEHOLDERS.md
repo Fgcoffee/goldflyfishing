@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 856/1000 fully read
 Top  5000 by play rate: 3079/5000 fully read
 Parsed:     cards 32543 of 33032 (98.52%); abilities 63088 of 63617 (99.17%)
-Working:    cards 18973 of 33032 (57.44%); abilities 46844 of 63617 (73.63%)
+Working:    cards 19029 of 33032 (57.61%); abilities 46942 of 63617 (73.79%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 856
-Top  5000: parsed 4918, working 3056
+Top  5000: parsed 4918, working 3060
 ```
 
 ## How placeholders work
@@ -51,17 +51,14 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
 | [`becomes-creature-until-end-of-turn`](#becomes-creature-until-end-of-turn) | not built | - | 0 / 12 / 62 | 0 / 12 / 70 | 613.1d |
-| [`choose-discard-from-hand`](#choose-discard-from-hand) | not built | - | 0 / 3 / 44 | 0 / 3 / 49 | 701.9b |
 | [`vote`](#vote) | not built | - | 0 / 3 / 14 | 0 / 3 / 16 | 701.38 |
 | [`next-time-this-turn`](#next-time-this-turn) | not built | - | 0 / 1 / 65 | 0 / 2 / 69 | 615.7 |
 | [`cast-only-restriction`](#cast-only-restriction) | not built | - | 0 / 1 / 34 | 0 / 4 / 65 | 601.3 |
 | [`exchange-control`](#exchange-control) | not built | - | 0 / 1 / 12 | 0 / 1 / 13 | 701.12 |
-| [`deck-construction-only`](#deck-construction-only) | not built | - | 0 / 1 / 5 | 0 / 3 / 31 | 100.2a |
 | [`keyword-specialize`](#keyword-specialize) | not built | - | 0 / 0 / 12 | 0 / 0 / 15 |  |
 | [`keyword-double-team`](#keyword-double-team) | not built | - | 0 / 0 / 10 | 0 / 0 / 19 |  |
-| [`lure`](#lure) | not built | - | 0 / 0 / 9 | 0 / 0 / 13 | 509.1c |
+| [`empower`](#empower) | not built | - | 0 / 0 / 9 | 0 / 0 / 12 |  |
 | [`keyword-beam-me-up`](#keyword-beam-me-up) | not built | - | 0 / 0 / 9 | 0 / 0 / 10 |  |
-| [`empower`](#empower) | not built | - | 0 / 0 / 8 | 0 / 0 / 12 |  |
 | [`keyword-ripple`](#keyword-ripple) | not built | - | 0 / 0 / 5 | 0 / 0 / 5 | 702.60a |
 | [`as-enters-choose`](#as-enters-choose) | not built | - | 0 / 0 / 2 | 0 / 13 / 65 | 614.12 |
 | [`keyword-boast`](#keyword-boast) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 702.142a |
@@ -103,7 +100,9 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`doesnt-untap-next-untap-step`](#doesnt-untap-next-untap-step) | built | - | 0 / 0 / 0 | 0 / 4 / 91 | 502.3 |
 | [`prepared`](#prepared) | built | - | 0 / 0 / 0 | 0 / 4 / 41 |  |
 | [`keyword-encore`](#keyword-encore) | built | - | 0 / 0 / 0 | 0 / 4 / 26 | 702.141a |
+| [`choose-discard-from-hand`](#choose-discard-from-hand) | built | - | 0 / 0 / 0 | 0 / 3 / 49 | 701.9b |
 | [`keyword-plot`](#keyword-plot) | built | - | 0 / 0 / 0 | 0 / 3 / 33 | 702.170a |
+| [`deck-construction-only`](#deck-construction-only) | built | - | 0 / 0 / 0 | 0 / 3 / 31 | 100.2a |
 | [`self-exile-instead-of-graveyard`](#self-exile-instead-of-graveyard) | built | - | 0 / 0 / 0 | 0 / 3 / 24 | 614.1a |
 | [`keyword-devour`](#keyword-devour) | built | - | 0 / 0 / 0 | 0 / 3 / 23 | 702.82a |
 | [`keyword-living-weapon`](#keyword-living-weapon) | built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.92a |
@@ -121,6 +120,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`attack-only-if-defender-controls`](#attack-only-if-defender-controls) | built | - | 0 / 0 / 0 | 0 / 0 / 29 | 508.1 |
 | [`must-be-blocked-if-able`](#must-be-blocked-if-able) | built | - | 0 / 0 / 0 | 0 / 0 / 14 | 509.1c |
 | [`keyword-champion`](#keyword-champion) | built | drawback | 0 / 0 / 0 | 0 / 0 / 13 | 702.72a |
+| [`lure`](#lure) | built | - | 0 / 0 / 0 | 0 / 0 / 13 | 509.1c |
 | [`keyword-recover`](#keyword-recover) | built | - | 0 / 0 / 0 | 0 / 0 / 7 | 702.59a |
 | [`keyword-gravestorm`](#keyword-gravestorm) | built | - | 0 / 0 / 0 | 0 / 0 / 3 | 702.69a |
 | [`cast-only-during-declare-attackers`](#cast-only-during-declare-attackers) | built | - | 0 / 0 / 0 | 0 / 0 / 2 | 307.5 |
@@ -147,27 +147,6 @@ Examples (most played first):
   - parser's reading: Pay {3}: (recognised, not implemented yet: becomes-creature-until-end-of-turn).
 - **Lumbering Falls** (#5010): {2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land.
   - parser's reading: Pay {2}{G}{U}: (recognised, not implemented yet: becomes-creature-until-end-of-turn).
-
-### choose-discard-from-hand
-
-- **Status:** not built. **Flags:** -. **CR:** 701.9b
-- **What the engine needs:** after a player's hand is revealed, the ability's controller chooses a card from it matching the filter (targets) and that player discards it (Duress, Thoughtseize); DISCARD has no chooser or filter today
-- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 49 in all.
-- **Unlock:** building it makes 44 cards fully working (0 in the top 1,000, 3 in the top 5,000).
-- **Cards it would switch on:** Duress, The Cruelty of Gix, Thoughtseize, Grief, Pilfer, Inquisition of Kozilek, Pelakka Predation // Pelakka Caverns, Collective Brutality
-
-Examples (most played first):
-
-- **Duress** (#3275): Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.
-  - parser's reading: Target opponent reveals target opponent's hand, then (recognised, not implemented yet: choose-discard-from-hand).
-- **Grief** (#6508): When this creature enters, target opponent reveals their hand. You choose a nonland card from it. That player discards that card.
-  - parser's reading: Whenever this permanent enters battlefield, target opponent reveals target opponent's hand, then (recognised, not implemented yet: choose-discard-from-hand).
-- **Pilfer** (#8737): Target opponent reveals their hand. You choose a nonland card from it. That player discards that card.
-  - parser's reading: Target opponent reveals target opponent's hand, then (recognised, not implemented yet: choose-discard-from-hand).
-- **Inquisition of Kozilek** (#9341): Target player reveals their hand. You choose a nonland card from it with mana value 3 or less. That player discards that card.
-  - parser's reading: Target player reveals target player's hand, then (recognised, not implemented yet: choose-discard-from-hand).
-- **Pelakka Predation // Pelakka Caverns** (#9459): Target opponent reveals their hand. You choose a card from it with mana value 3 or greater. That player discards that card.
-  - parser's reading: Target opponent reveals target opponent's hand, then (recognised, not implemented yet: choose-discard-from-hand).
 
 ### vote
 
@@ -253,34 +232,13 @@ Examples (most played first):
 - **Switcheroo** (#14435): Exchange control of two target creatures.
   - parser's reading: Continuously: (recognised, not implemented yet: exchange-control).
 
-### deck-construction-only
-
-- **Status:** not built. **Flags:** -. **CR:** 100.2a
-- **What the engine needs:** a deck-construction or draft rule ("a deck can have any number of cards named this", draft instructions): nothing to do during play
-- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 31 in all.
-- **Unlock:** building it makes 5 cards fully working (0 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Rat Colony, Persistent Petitioners, Shadowborn Apostle, Cid, Timeless Artificer, Templar Knight
-
-Examples (most played first):
-
-- **Nazgûl** (#2987): A deck can have up to nine cards named this.
-  - parser's reading: Continuously: (recognised, not implemented yet: deck-construction-only).
-- **Hare Apparent** (#3981): A deck can have any number of cards named this.
-  - parser's reading: Continuously: (recognised, not implemented yet: deck-construction-only).
-- **Rat Colony** (#4699): A deck can have any number of cards named this.
-  - parser's reading: Continuously: (recognised, not implemented yet: deck-construction-only).
-- **Slime Against Humanity** (#7074): A deck can have any number of cards named this.
-  - parser's reading: Continuously: (recognised, not implemented yet: deck-construction-only).
-- **Dragon's Approach** (#9559): A deck can have any number of cards named this.
-  - parser's reading: Continuously: (recognised, not implemented yet: deck-construction-only).
-
 ### keyword-specialize
 
 - **Status:** not built. **Flags:** -. **CR:** -
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Lae'zel, Githyanki Warrior, Klement, Novice Acolyte, Rasaad, Monk of Selûne, Sarevok the Usurper, Vhal, Eager Scholar, Wilson, Bear Comrade, Jaheira, Harper Emissary, Gale, Conduit of the Arcane
+- **Cards it would switch on:** Jaheira, Harper Emissary, Klement, Novice Acolyte, Skanos, Dragon Vassal, Vhal, Eager Scholar, Lae'zel, Githyanki Warrior, Gale, Conduit of the Arcane, Ambergris, Citadel Agent, Alora, Rogue Companion
 
 Examples (most played first):
 
@@ -301,7 +259,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Giant Fire Beetles, Amber-Plate Ainok, Dragonblood Twins, Soldiers of the Watch, Lizardfolk Librarians, Warriors of Tiamat, Ranger Squadron, Moradin's Disciples
+- **Cards it would switch on:** Amber-Plate Ainok, Ranger Squadron, Warriors of Tiamat, Giant Fire Beetles, Tiefling Outcasts, Lizardfolk Librarians, Moradin's Disciples, Dragonblood Twins
 
 Examples (most played first):
 
@@ -316,26 +274,26 @@ Examples (most played first):
 - **Enduring Friendship** (unranked): Double team
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-double-team).
 
-### lure
+### empower
 
-- **Status:** not built. **Flags:** -. **CR:** 509.1c
-- **What the engine needs:** a blocking requirement: every creature able to block the named creature does so
-- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 13 in all.
+- **Status:** not built. **Flags:** -. **CR:** -
+- **What the engine needs:** Alchemy: empower the named planeswalker N (put N loyalty-boosting perpetual counters on it wherever it is)
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 12 in all.
 - **Unlock:** building it makes 9 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Breaker of Armies, Nemesis Mask, Lure, Treeshaker Chimera, Taunting Elf, Ochran Assassin, Prized Unicorn, Golgari Decoy
+- **Cards it would switch on:** Theorist's Sanctum, Rewrite Regrets, Protege's Awakening, No Admittance, Solve for Disappointment, Academic Ascent, Tam's Resistance, Campus Crier
 
 Examples (most played first):
 
-- **Breaker of Armies** (#5374): All creatures able to block this creature do so.
-  - parser's reading: Continuously: (recognised, not implemented yet: lure).
-- **Nemesis Mask** (#6657): All creatures able to block equipped creature do so.
-  - parser's reading: Continuously: (recognised, not implemented yet: lure).
-- **Lure** (#6836): All creatures able to block enchanted creature do so.
-  - parser's reading: Continuously: (recognised, not implemented yet: lure).
-- **Treeshaker Chimera** (#7540): All creatures able to block this creature do so.
-  - parser's reading: Continuously: (recognised, not implemented yet: lure).
-- **Taunting Elf** (#10730): All creatures able to block this creature do so.
-  - parser's reading: Continuously: (recognised, not implemented yet: lure).
+- **Theorist's Sanctum** (#10758): {2}{U}, {T}: Empower Jace 2.
+  - parser's reading: Pay {2}{U}, {T}: (recognised, not implemented yet: empower).
+- **Jace's Machinations** (#10905): Empower Jace 8.
+  - parser's reading: Continuously: (recognised, not implemented yet: empower).
+- **Rewrite Regrets** (#15449): Empower Jace 2.
+  - parser's reading: Continuously: (recognised, not implemented yet: empower).
+- **Protege's Awakening** (#17228): Empower Jace 6.
+  - parser's reading: Continuously: (recognised, not implemented yet: empower).
+- **No Admittance** (#21625): Empower Jace 1.
+  - parser's reading: Continuously: (recognised, not implemented yet: empower).
 
 ### keyword-beam-me-up
 
@@ -357,27 +315,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-beam-me-up).
 - **Energize** (#31350): Beam me up {3}{U}
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-beam-me-up).
-
-### empower
-
-- **Status:** not built. **Flags:** -. **CR:** -
-- **What the engine needs:** Alchemy: empower the named planeswalker N (put N loyalty-boosting perpetual counters on it wherever it is)
-- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 12 in all.
-- **Unlock:** building it makes 8 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Theorist's Sanctum, Rewrite Regrets, Protege's Awakening, No Admittance, Academic Ascent, Tam's Resistance, Campus Crier, Jace's Saga
-
-Examples (most played first):
-
-- **Theorist's Sanctum** (#10758): {2}{U}, {T}: Empower Jace 2.
-  - parser's reading: Pay {2}{U}, {T}: (recognised, not implemented yet: empower).
-- **Jace's Machinations** (#10905): Empower Jace 8.
-  - parser's reading: Continuously: (recognised, not implemented yet: empower).
-- **Rewrite Regrets** (#15449): Empower Jace 2.
-  - parser's reading: Continuously: (recognised, not implemented yet: empower).
-- **Protege's Awakening** (#17228): Empower Jace 6.
-  - parser's reading: Continuously: (recognised, not implemented yet: empower).
-- **No Admittance** (#21625): Empower Jace 1.
-  - parser's reading: Continuously: (recognised, not implemented yet: empower).
 
 ### keyword-ripple
 
@@ -1097,6 +1034,26 @@ Examples (most played first):
 - **Jubilation** (#5472): Encore {7}{G}{G}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-encore).
 
+### choose-discard-from-hand
+
+- **Status:** built. **Flags:** -. **CR:** 701.9b
+- **What the engine needs:** after a player's hand is revealed, the ability's controller chooses a card from it matching the filter (targets) and that player discards it (Duress, Thoughtseize); DISCARD has no chooser or filter today
+- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 49 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Duress** (#3275): Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.
+  - parser's reading: Target opponent reveals target opponent's hand, then (recognised, done by the engine: choose-discard-from-hand).
+- **Grief** (#6508): When this creature enters, target opponent reveals their hand. You choose a nonland card from it. That player discards that card.
+  - parser's reading: Whenever this permanent enters battlefield, target opponent reveals target opponent's hand, then (recognised, done by the engine: choose-discard-from-hand).
+- **Pilfer** (#8737): Target opponent reveals their hand. You choose a nonland card from it. That player discards that card.
+  - parser's reading: Target opponent reveals target opponent's hand, then (recognised, done by the engine: choose-discard-from-hand).
+- **Inquisition of Kozilek** (#9341): Target player reveals their hand. You choose a nonland card from it with mana value 3 or less. That player discards that card.
+  - parser's reading: Target player reveals target player's hand, then (recognised, done by the engine: choose-discard-from-hand).
+- **Pelakka Predation // Pelakka Caverns** (#9459): Target opponent reveals their hand. You choose a card from it with mana value 3 or greater. That player discards that card.
+  - parser's reading: Target opponent reveals target opponent's hand, then (recognised, done by the engine: choose-discard-from-hand).
+
 ### keyword-plot
 
 - **Status:** built. **Flags:** -. **CR:** 702.170a
@@ -1116,6 +1073,26 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-plot).
 - **Lock and Load** (#6573): Plot {3}{U}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-plot).
+
+### deck-construction-only
+
+- **Status:** built. **Flags:** -. **CR:** 100.2a
+- **What the engine needs:** a deck-construction or draft rule ("a deck can have any number of cards named this", draft instructions): nothing to do during play
+- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 31 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Nazgûl** (#2987): A deck can have up to nine cards named this.
+  - parser's reading: Continuously: (recognised, done by the engine: deck-construction-only).
+- **Hare Apparent** (#3981): A deck can have any number of cards named this.
+  - parser's reading: Continuously: (recognised, done by the engine: deck-construction-only).
+- **Rat Colony** (#4699): A deck can have any number of cards named this.
+  - parser's reading: Continuously: (recognised, done by the engine: deck-construction-only).
+- **Slime Against Humanity** (#7074): A deck can have any number of cards named this.
+  - parser's reading: Continuously: (recognised, done by the engine: deck-construction-only).
+- **Dragon's Approach** (#9559): A deck can have any number of cards named this.
+  - parser's reading: Continuously: (recognised, done by the engine: deck-construction-only).
 
 ### self-exile-instead-of-graveyard
 
@@ -1456,6 +1433,26 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-champion).
 - **Lightning Crafter** (#14083): Champion a Goblin or Shaman
   - parser's reading: Continuously: (recognised, done by the engine: keyword-champion).
+
+### lure
+
+- **Status:** built. **Flags:** -. **CR:** 509.1c
+- **What the engine needs:** a blocking requirement: every creature able to block the named creature does so
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 13 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Breaker of Armies** (#5374): All creatures able to block this creature do so.
+  - parser's reading: Continuously: (recognised, done by the engine: lure).
+- **Nemesis Mask** (#6657): All creatures able to block equipped creature do so.
+  - parser's reading: Continuously: (recognised, done by the engine: lure).
+- **Lure** (#6836): All creatures able to block enchanted creature do so.
+  - parser's reading: Continuously: (recognised, done by the engine: lure).
+- **Treeshaker Chimera** (#7540): All creatures able to block this creature do so.
+  - parser's reading: Continuously: (recognised, done by the engine: lure).
+- **Taunting Elf** (#10730): All creatures able to block this creature do so.
+  - parser's reading: Continuously: (recognised, done by the engine: lure).
 
 ### keyword-recover
 

@@ -10,29 +10,26 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32543 of 33032 (98.52%); abilities 63088 of 63617 (99.17%)
-Working:    cards 18973 of 33032 (57.44%); abilities 46844 of 63617 (73.63%)
+Working:    cards 19029 of 33032 (57.61%); abilities 46942 of 63617 (73.79%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 856
-Top  5000: parsed 4918, working 3056
+Top  5000: parsed 4918, working 3060
 ```
 
 ## Named kinds
 
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
-| `approximate-trigger` | recognised | - | 2 / 64 / 680 | 2 | 85 | 798 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
+| `approximate-trigger` | recognised | - | 2 / 64 / 681 | 2 | 85 | 798 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
 | `becomes-creature-until-end-of-turn` | recognised | - | 0 / 12 / 62 | 0 | 12 | 70 | Mutavault, Inkmoth Nexus, Firdoch Core | animation (Mutavault, Celestial Colonnade, Raging Ravine): until end of turn this becomes a creature with the stated power/toughness, colours, creature types and keywords, and keeps its other types ("it's still a land") (CR 613.1d) |
-| `choose-discard-from-hand` | recognised | - | 0 / 3 / 44 | 0 | 3 | 49 | Duress, The Cruelty of Gix, Thoughtseize | after a player's hand is revealed, the ability's controller chooses a card from it matching the filter (targets) and that player discards it (Duress, Thoughtseize); DISCARD has no chooser or filter today (CR 701.9b) |
 | `vote` | recognised | - | 0 / 3 / 14 | 0 | 3 | 16 | Expropriate, Council's Judgment, Selvala's Stampede | a vote: starting with the controller and going in turn order, each player votes for one of the named options; the outcome follows the votes as the card says (CR 701.38) |
 | `next-time-this-turn` | recognised | - | 0 / 1 / 65 | 0 | 2 | 69 | Deflecting Palm, Biomancer's Familiar, Martyr's Cause | a one-shot replacement or prevention for the next matching event this turn ("the next time a source of your choice would deal damage to you this turn, prevent that damage") (CR 615.7) |
 | `cast-only-restriction` | recognised | - | 0 / 1 / 34 | 0 | 4 | 65 | Savage Beating, Take the Bait, Berserk | a restriction on when or how this spell may be cast ("cast this only during combat on your turn", "... only if ...", "... only before blockers are declared"): the cast is legal only then (CR 601.3) |
 | `exchange-control` | recognised | - | 0 / 1 / 12 | 0 | 1 | 13 | Oko, Thief of Crowns, Role Reversal, Bilbo, Luckwearer // Burglar's Plot | exchange control of the two named permanents (both must be legal, or nothing happens) (CR 701.12) |
-| `deck-construction-only` | recognised | - | 0 / 1 / 5 | 0 | 3 | 31 | Nazgûl, Hare Apparent, Rat Colony | a deck-construction or draft rule ("a deck can have any number of cards named this", draft instructions): nothing to do during play (CR 100.2a) |
 | `keyword-specialize` | recognised | - | 0 / 0 / 12 | 0 | 0 | 15 | Alora, Rogue Companion, Ambergris, Citadel Agent, Gale, Conduit of the Arcane | keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed) |
 | `keyword-double-team` | recognised | - | 0 / 0 / 10 | 0 | 0 | 19 | Amber-Plate Ainok, Champions of Tyr, Dragonblood Twins | keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team |
-| `lure` | recognised | - | 0 / 0 / 9 | 0 | 0 | 13 | Breaker of Armies, Nemesis Mask, Lure | a blocking requirement: every creature able to block the named creature does so (CR 509.1c) |
+| `empower` | recognised | - | 0 / 0 / 9 | 0 | 0 | 12 | Theorist's Sanctum, Jace's Machinations, Rewrite Regrets | Alchemy: empower the named planeswalker N (put N loyalty-boosting perpetual counters on it wherever it is) |
 | `keyword-beam-me-up` | recognised | - | 0 / 0 / 9 | 0 | 0 | 10 | Federation Resupply, Final Frontier, Open Communications | keyword: a Star Trek (Universes Beyond) keyword: `pay_cost`, the printed effect |
-| `empower` | recognised | - | 0 / 0 / 8 | 0 | 0 | 12 | Theorist's Sanctum, Jace's Machinations, Rewrite Regrets | Alchemy: empower the named planeswalker N (put N loyalty-boosting perpetual counters on it wherever it is) |
 | `keyword-ripple` | recognised | - | 0 / 0 / 5 | 0 | 0 | 5 | Surging Dementia, Surging Aether, Surging Flame | keyword: when you cast this spell, reveal the top `amount` cards; you may cast any with the same name without paying their mana costs; the rest go on the bottom (CR 702.60a) |
 | `as-enters-choose` | recognised | - | 0 / 0 / 2 | 0 | 13 | 65 | Windcrag Siege, Frostcliff Siege, Talion, the Kindly Lord | as this enters, its controller makes the stated choice (a colour, a creature type, a card name, an opponent, a number, a basic land type...) and the permanent remembers it for its other abilities (CR 614.12) |
 | `keyword-boast` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | Broadside Bombardiers, Baron Helmut Zemo | keyword: an activated ability (`pay_cost`, the printed effect) activatable only if this attacked this turn, once per turn (CR 702.142a) |
@@ -62,7 +59,9 @@ Top  5000: parsed 4918, working 3056
 | `doesnt-untap-next-untap-step` | implemented | - | 0 / 0 / 0 | 0 | 4 | 91 | Vorinclex, Voice of Hunger, Junk Winder, Tamiyo, Field Researcher | the targets (targets) don't untap during their controller's next untap step only: a one-turn freeze ending after that player's next untap step (CR 502.3) |
 | `prepared` | implemented | - | 0 / 0 / 0 | 0 | 4 | 41 | Studious First-Year // Rampant Growth, Emeritus of Woe // Demonic Tutor, Blazing Firesinger // Seething Song | the prepared designation: "this enters prepared" / "this becomes prepared" marks the permanent so its prepared ability (the card's other face) can be used |
 | `keyword-encore` | implemented | - | 0 / 0 / 0 | 0 | 4 | 26 | Impulsive Pilferer, Angel of Indemnity, Phyrexian Triniform | keyword: exile this card from your graveyard and pay `pay_cost`: for each opponent, create a token copy that attacks that opponent this turn if able, gains haste, and is sacrificed at the next end step (sorcery speed) (CR 702.141a) |
+| `choose-discard-from-hand` | implemented | - | 0 / 0 / 0 | 0 | 3 | 49 | Duress, The Cruelty of Gix, Thoughtseize | after a player's hand is revealed, the ability's controller chooses a card from it matching the filter (targets) and that player discards it (Duress, Thoughtseize); DISCARD has no chooser or filter today (CR 701.9b) |
 | `keyword-plot` | implemented | - | 0 / 0 / 0 | 0 | 3 | 33 | Railway Brawler, Outcaster Trailblazer, Highway Robbery | keyword: during your main phase with the stack empty, exile this card from your hand and pay `pay_cost`; on a later turn you may cast it as a sorcery without paying its mana cost (CR 702.170a) |
+| `deck-construction-only` | implemented | - | 0 / 0 / 0 | 0 | 3 | 31 | Nazgûl, Hare Apparent, Rat Colony | a deck-construction or draft rule ("a deck can have any number of cards named this", draft instructions): nothing to do during play (CR 100.2a) |
 | `self-exile-instead-of-graveyard` | implemented | - | 0 / 0 / 0 | 0 | 3 | 24 | Lunarch Veteran // Luminous Phantom, Mirrorhall Mimic // Ghastly Mimicry, Malevolent Hermit // Benevolent Geist | if this would be put into a graveyard from anywhere, exile it instead (a replacement on the card itself) (CR 614.1a) |
 | `keyword-devour` | implemented | - | 0 / 0 / 0 | 0 | 3 | 23 | Mycoloth, Famished Worldsire, Feasting Hobbit | keyword: as this enters, sacrifice any number of `targets` (creatures); it enters with `amount` +1/+1 counters per creature sacrificed (CR 702.82a) |
 | `keyword-job-select` | recognised | - | 0 / 0 / 0 | 0 | 3 | 19 | Black Mage's Rod, Dancer's Chakrams, Machinist's Arsenal | keyword: when this Equipment enters, create a 1/1 colorless Hero creature token and attach this to it (CR 702.182a) |
@@ -84,6 +83,7 @@ Top  5000: parsed 4918, working 3056
 | `keyword-teamwork` | recognised | - | 0 / 0 / 0 | 0 | 0 | 17 | HULK SMASH!, We Say Thee Nay!, Earth's Mightiest Heroes | keyword: an optional additional cost: tap untapped creatures you control with total power `amount` or more for the card's bonus (CR 702.194a) |
 | `must-be-blocked-if-able` | implemented | - | 0 / 0 / 0 | 0 | 0 | 14 | The Foretold Soldier, Maarika, Brutal Gladiator, Raphael, Ninja Destroyer | this must be blocked if able (a blocking requirement: at least one creature blocks it) (CR 509.1c) |
 | `keyword-champion` | implemented | drawback | 0 / 0 / 0 | 0 | 0 | 13 | Wanderwine Prophets, Mistbind Clique, Wren's Run Packmaster | keyword: when this enters, exile another `targets` you control or sacrifice this; return it when this leaves (CR 702.72a) |
+| `lure` | implemented | - | 0 / 0 / 0 | 0 | 0 | 13 | Breaker of Armies, Nemesis Mask, Lure | a blocking requirement: every creature able to block the named creature does so (CR 509.1c) |
 | `keyword-recover` | implemented | - | 0 / 0 / 0 | 0 | 0 | 7 | Garza's Assassin, Grim Harvest, Icefall | keyword: when a creature card is put into your graveyard from the battlefield, you may pay `pay_cost` to return this from your graveyard to your hand; otherwise exile this (CR 702.59a) |
 | `keyword-gravestorm` | implemented | - | 0 / 0 / 0 | 0 | 0 | 3 | Ominous Harvest, Follow the Bodies, Bitter Ordeal | keyword: when you cast this spell, copy it for each permanent put into a graveyard this turn (CR 702.69a) |
 | `cast-only-during-declare-attackers` | implemented | - | 0 / 0 / 0 | 0 | 0 | 2 | Tears of Rage, Teleport | a timing restriction: this spell can be cast only during the declare attackers step (CR 307.5) |
@@ -106,13 +106,13 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 |---|---|---|---|---|---|
 | `unread-inert-if-would-instead` | 5 / 29 / 184 | 5 | 32 | 215 | Mox Diamond, Laboratory Maniac, Teferi's Ageless Insight |
 | `unread-plain-creatures-you-control` | 3 / 12 / 44 | 3 | 20 | 68 | Maskwood Nexus, Birgi, God of Storytelling // Harnfel, Horn of Bounty, Champion of Lambholt |
-| `unread-plain-as-long-as` | 2 / 16 / 180 | 2 | 23 | 223 | Anger, Wonder, Tendershoot Dryad |
+| `unread-plain-as-long-as` | 2 / 16 / 181 | 2 | 23 | 223 | Anger, Wonder, Tendershoot Dryad |
 | `unread-plain-if-this-spell` | 2 / 5 / 19 | 2 | 6 | 22 | Sevinne's Reclamation, Approach of the Second Sun, Ultimate Magic: Holy |
 | `unread-triggered-that-shares-a` | 2 / 4 / 7 | 2 | 4 | 7 | Braids, Arisen Nightmare, Shared Animosity, Descendants' Path |
 | `unread-triggered-from-the-top` | 1 / 15 / 50 | 1 | 16 | 54 | Etali, Primal Conqueror // Etali, Primal Sickness, Plargg and Nassari, The Regalia |
 | `unread-plain-until-end-of` | 1 / 11 / 70 | 1 | 12 | 78 | High Tide, Not Dead After All, Legion Leadership // Legion Stronghold |
 | `unread-trigger-one-or-more` | 1 / 8 / 31 | 1 | 14 | 51 | Kutzil, Malamet Exemplar, Laelia, the Blade Reforged, Emet-Selch of the Third Seat |
-| `unread-triggered-create-a-number` | 1 / 7 / 26 | 1 | 9 | 31 | Krenko, Tin Street Kingpin, Goldvein Hydra, Threefold Thunderhulk |
+| `unread-triggered-create-a-number` | 1 / 8 / 27 | 1 | 9 | 31 | Krenko, Tin Street Kingpin, Goldvein Hydra, Threefold Thunderhulk |
 | `unread-trigger-you-put-one` | 1 / 7 / 14 | 1 | 9 | 22 | Terrasymbiosis, Exemplar of Light, All Will Be One |
 | `unread-activated-activate-abilities-of` | 1 / 7 / 13 | 1 | 7 | 17 | Castle Garenbrig, Eldrazi Temple, Gwenna, Eyes of Gaea |
 | `unread-plain-if-the-gift` | 1 / 7 / 12 | 1 | 7 | 12 | Dawn's Truce, Parting Gust, Starfall Invocation |
@@ -133,8 +133,8 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-plain-of-putting-it` | 1 / 3 / 25 | 1 | 3 | 26 | Force of Negation, Delay, Syncopate |
 | `unread-triggered-at-the-beginning` | 1 / 3 / 22 | 1 | 4 | 28 | Moraug, Fury of Akoum, Shadrix Silverquill, Astarion, the Decadent |
 | `unread-triggered-if-you-didnt` | 1 / 3 / 14 | 1 | 4 | 16 | Springheart Nantuko, Chainer, Nightmare Adept, The Chain Veil |
+| `unread-plain-equal-to-the` | 1 / 3 / 9 | 1 | 4 | 10 | Windfall, Whispering Madness, Soul's Majesty |
 | `unread-plain-spells-your-opponents` | 1 / 3 / 8 | 1 | 6 | 15 | Terror of the Peaks, Aven Interrupter, Esior, Wardwing Familiar |
-| `unread-plain-equal-to-the` | 1 / 3 / 8 | 1 | 4 | 10 | Windfall, Whispering Madness, Soul's Majesty |
 | `unread-plain-if-this-would` | 1 / 3 / 6 | 1 | 3 | 6 | Blightsteel Colossus, Darksteel Colossus, Nexus of Fate |
 | `unread-plain-you-may-activate` | 1 / 3 / 4 | 1 | 6 | 9 | Thousand-Year Elixir, Forge Anew, Teferi, Master of Time |
 | `unread-plain-for-each-time` | 1 / 2 / 14 | 1 | 2 | 17 | Everflowing Chalice, Joraga Warcaller, Commander's Insignia |
