@@ -118,15 +118,29 @@ type CastTest = (game: Game, caster: PlayerId) => boolean;
 function turnPosition(game: Game): number {
   return game.phase === Phase.POSTCOMBAT_MAIN ? 9.5 : game.step;
 }
-const attackedPlayer = (game: Game, caster: PlayerId): boolean =>
-  game.phase === Phase.COMBAT && [...((game.combat as { attacking?: Map<ObjectId, PlayerId> } | null)?.attacking?.values() ?? [])].includes(caster);
+/**
+ * CR 508.6: "attacked [a player]" and "attacking [a player]" mean creatures
+ * attacking that player, so an attack on their planeswalker or battle
+ * (`attackingPermanent`) doesn't count. Departure: a creature put onto the
+ * battlefield attacking (CR 508.4) still counts for "this step".
+ */
+function attackedPlayer(game: Game, caster: PlayerId): boolean {
+  if (game.phase !== Phase.COMBAT) return false;
+  const combat = game.combat as { attacking?: Map<ObjectId, PlayerId>; attackingPermanent?: Map<ObjectId, ObjectId> } | null;
+  for (const [attacker, defender] of combat?.attacking ?? []) {
+    if (defender === caster && !(combat?.attackingPermanent?.has(attacker) ?? false)) return true;
+  }
+  return false;
+}
 
 const CAST_PHRASES: readonly [RegExp, CastTest][] = [
   [/^during combat/, (g) => g.phase === Phase.COMBAT],
-  [/^during (?:the|your) declare attackers step/, (g) => g.step === Step.DECLARE_ATTACKERS],
+  [/^during the declare attackers step/, (g) => g.step === Step.DECLARE_ATTACKERS],
+  [/^during your declare attackers step/, (g, p) => g.step === Step.DECLARE_ATTACKERS && g.activePlayer === p],
   [/^during the declare blockers step/, (g) => g.step === Step.DECLARE_BLOCKERS],
-  [/^during (?:your|an opponent's) upkeep/, (g) => g.step === Step.UPKEEP],
-  [/^during your end step/, (g) => g.step === Step.END_STEP],
+  [/^during your upkeep/, (g, p) => g.step === Step.UPKEEP && g.activePlayer === p],
+  [/^during an opponent's upkeep/, (g, p) => g.step === Step.UPKEEP && g.activePlayer !== p],
+  [/^during your end step/, (g, p) => g.step === Step.END_STEP && g.activePlayer === p],
   [/^(?:during|on) your turn/, (g, p) => g.activePlayer === p],
   [/^(?:during|on) an opponent's turn/, (g, p) => g.activePlayer !== p],
   [/^before blockers are declared/, (g) => turnPosition(g) < Step.DECLARE_BLOCKERS],

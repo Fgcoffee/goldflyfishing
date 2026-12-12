@@ -771,7 +771,12 @@ things, which I haven't started (for the auditor to decide):
   opponent's turn, before or after blockers are declared, before the combat
   damage step, before attackers are declared, before or after combat, after
   their upkeep, "if you've been attacked this step" / "a creature is
-  attacking you", "if you've cast another spell this turn". `castable`
+  attacking you", "if you've cast another spell this turn". F91 (fixed 12
+  Dec): "your" / "an opponent's" upkeep, end step and declare attackers step
+  check whose turn it is, and an attack on your planeswalker or battle isn't
+  an attack on you (CR 508.6: "attacked [a player]" means creatures attacking
+  that player). Departure: a creature put onto the battlefield attacking
+  still counts for "attacked this step" (CR 508.4). `castable`
   (legality.ts) checks them. 56 of 65 wordings are read; the 9 other
   conditions (a snow land, two or more Vampires, a creature died this turn,
   ...) stay inactive (`UNDERSTOOD`). Test: `cast_only_real.test.ts`. Unlock

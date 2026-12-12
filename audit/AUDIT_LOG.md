@@ -704,6 +704,7 @@ Rules fixes in the TypeScript engine (Python frozen). One line each: finding, co
 - **Auditor check (15 Nov, on 0f7f7a9):** engine 875 tests and typecheck green; audit_findings and audit_triage_real 46/46. I read the F28 tests (Cyclonic Rift overloaded: the opponent's nonland permanents to hand; mine and their lands stay; cast normally, only its target) and the karoo tests (Coral Atoll stays by returning an untapped Island; with none, it's sacrificed). Both assert the rule. Accepted.
 - F81 (Dandân's "can't attack unless defending player controls an Island" was checked against any opponent, CR 508.1c): this commit, `engine/test/rules/static_rules_real.test.ts` "per defending player". Unlock review: 208 user and 200 bench games, 0 digests differ.
 - F85 (rules half: "becomes / is a [type]" added types; CR 205.1a replaces them): this commit, `engine/test/rules/set_types_real.test.ts`. ADD_TYPE/SET_TYPE with `rule: "replaces-types"`; the parser half (building it) is open.
+- F91 (cast-only-restriction: "your/an opponent's upkeep", "your end step", "your declare attackers step" ignored whose turn; an attack on your planeswalker counted as attacking you, CR 508.6): this commit, `engine/test/rules/cast_only_real.test.ts`.
 
 ## Browser engine behind a flag (2026-11-15): PR #40, shared branch @ 33c224f, merged as 75d856b
 
