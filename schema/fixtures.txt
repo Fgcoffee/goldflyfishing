@@ -258,3 +258,5 @@ Follow the Bodies
 Frost Breath
 Deadeye Navigator
 Tandem Lookout
+Kenrith's Transformation
+Frogify

@@ -715,6 +715,22 @@ things, which I haven't started (for the auditor to decide):
   own enters trigger the engine picks the partner (greatest power, then
   oldest) instead of asking the player. Test: `soulbond_real.test.ts`.
   Unlock review: 208 user and 200 bench games, 0 errors, 0 digests differ.
+- **F85: setting types (CR 205.1a)** (12 Dec). ADD_TYPE or SET_TYPE with
+  `rule: "replaces-types"` is the effect for "becomes a [type]" / "is a
+  [type]" (`settingTypes` in typeline.ts). CR 205.1a: "the new card type(s)
+  replaces any existing card types. However, an object with either the
+  instant or sorcery card type retains that type ... the new subtype(s)
+  replaces any existing subtypes from the appropriate set ... If an object's
+  card type is removed, the subtypes correlated with that card type will
+  remain if they are also the subtypes of a card type the object currently
+  has; otherwise, they are also removed". No card types given: only subtypes
+  are set (Turn to Frog). Supertypes are kept. The CR 205.1b exceptions stay
+  ADD_TYPE without the rule. A subtype's kind comes from the catalog's
+  registry, else a built-in table, else it is a creature type. Test:
+  `set_types_real.test.ts` (Kenrith's Transformation on Ornithopter, Frogify,
+  Turn to Frog). **Parser: the "becomes / is a [type]" builder can switch**
+  (set the rule when there's no 205.1b phrase); until then cards read as
+  before.
 - **Stopped 4 Dec at the auditor's usage cap** (4 batches: encore + myriad,
   plot, impending, champion + compleated). Next: miracle (casts from inside a
   trigger's resolution), then soulbond, devour, backup, sunburst, graft,

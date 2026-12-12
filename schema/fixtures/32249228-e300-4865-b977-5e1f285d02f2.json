@@ -1,0 +1,166 @@
+{
+ "ir_version": 2,
+ "oracle_id": "32249228-e300-4865-b977-5e1f285d02f2",
+ "name": "Frogify",
+ "card_hash": "0e04eacf1dc2ce17406535d8f6b0152d",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "32249228-e300-4865-b977-5e1f285d02f2",
+  "name": "Frogify",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Frogify",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura"
+     ]
+    },
+    "oracle_text": "Enchant creature\nEnchanted creature loses all abilities and is a blue Frog creature with base power and toughness 1/1. (It loses all other card types and creature types.)",
+    "colors": 2,
+    "keywords": [
+     "Enchant"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 4761,
+  "scryfall_uri": "https://scryfall.com/card/2xm/52/frogify?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "32249228-e300-4865-b977-5e1f285d02f2",
+   "name": "Frogify",
+   "face": 0,
+   "face_name": "Frogify",
+   "card_hash": "0e04eacf1dc2ce17406535d8f6b0152d",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant creature",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 4
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 144,
+         "targets": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "duration": 0,
+         "keywords": [
+          "*"
+         ],
+         "text": "loses all abilities"
+        },
+        {
+         "$": "Effect",
+         "kind": 146,
+         "targets": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "duration": 0,
+         "keywords": [
+          "Frog"
+         ],
+         "types": 4,
+         "text": "becomes"
+        },
+        {
+         "$": "Effect",
+         "kind": 145,
+         "targets": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "duration": 0,
+         "colors": 2,
+         "text": "becomes blue"
+        },
+        {
+         "$": "Effect",
+         "kind": 141,
+         "targets": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "amount2": {
+          "$": "Value",
+          "constant": 1
+         },
+         "duration": 0,
+         "text": "base 1/1"
+        }
+       ],
+       "text": "becomes"
+      }
+     ],
+     "text": "Enchanted creature loses all abilities and is a blue Frog creature with base power and toughness 1/1."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

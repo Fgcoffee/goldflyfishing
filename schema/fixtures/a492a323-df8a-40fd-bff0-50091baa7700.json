@@ -1,0 +1,198 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a492a323-df8a-40fd-bff0-50091baa7700",
+ "name": "Kenrith's Transformation",
+ "card_hash": "809e03bb298545f21ad850f4620c369e",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a492a323-df8a-40fd-bff0-50091baa7700",
+  "name": "Kenrith's Transformation",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Kenrith's Transformation",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura"
+     ]
+    },
+    "oracle_text": "Enchant creature\nWhen this Aura enters, draw a card.\nEnchanted creature loses all abilities and is a green Elk creature with base power and toughness 3/3. (It loses all other card types and creature types.)",
+    "colors": 16,
+    "keywords": [
+     "Enchant"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 760,
+  "scryfall_uri": "https://scryfall.com/card/afc/162/kenriths-transformation?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a492a323-df8a-40fd-bff0-50091baa7700",
+   "name": "Kenrith's Transformation",
+   "face": 0,
+   "face_name": "Kenrith's Transformation",
+   "card_hash": "809e03bb298545f21ad850f4620c369e",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant creature",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 4
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "When this Aura enters, draw a card.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 144,
+         "targets": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "duration": 0,
+         "keywords": [
+          "*"
+         ],
+         "text": "loses all abilities"
+        },
+        {
+         "$": "Effect",
+         "kind": 146,
+         "targets": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "duration": 0,
+         "keywords": [
+          "Elk"
+         ],
+         "types": 4,
+         "text": "becomes"
+        },
+        {
+         "$": "Effect",
+         "kind": 145,
+         "targets": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "duration": 0,
+         "colors": 16,
+         "text": "becomes green"
+        },
+        {
+         "$": "Effect",
+         "kind": 141,
+         "targets": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 3
+         },
+         "amount2": {
+          "$": "Value",
+          "constant": 3
+         },
+         "duration": 0,
+         "text": "base 3/3"
+        }
+       ],
+       "text": "becomes"
+      }
+     ],
+     "text": "Enchanted creature loses all abilities and is a green Elk creature with base power and toughness 3/3."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
