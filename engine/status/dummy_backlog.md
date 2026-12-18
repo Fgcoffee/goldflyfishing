@@ -10,10 +10,10 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32558 of 33032 (98.57%); abilities 63100 of 63613 (99.19%)
-Working:    cards 19205 of 33032 (58.14%); abilities 47200 of 63613 (74.20%)
+Working:    cards 19209 of 33032 (58.15%); abilities 47205 of 63613 (74.21%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 855
-Top  5000: parsed 4920, working 3089
+Top  1000: parsed 993, working 857
+Top  5000: parsed 4920, working 3093
 ```
 
 ## Named kinds
@@ -21,7 +21,6 @@ Top  5000: parsed 4920, working 3089
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
 | `approximate-trigger` | recognised | - | 2 / 64 / 684 | 2 | 85 | 797 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
-| `extra-tokens-instead` | recognised | replacement | 2 / 6 / 9 | 2 | 7 | 10 | Peregrin Took, Xorn, Chatterfang, Squirrel General | if one or more tokens matching the filter would be created under your control, those tokens plus the named additional token(s) are created instead (CR 614.1a) |
 | `create-token-copy` | recognised | - | 1 / 8 / 18 | 1 | 9 | 22 | Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate | create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1") (CR 707.2) |
 | `others-enter-with-additional-counters` | recognised | replacement | 1 / 7 / 20 | 1 | 8 | 22 | Metallic Mimic, Giada, Font of Hope, Dragonstorm Globe | a replacement: each permanent matching the filter (other creatures you control, of the chosen type, ...) enters with N additional counters of the named kind (N fixed or counted, e.g. for each mana from an artifact source spent to cast it) (CR 614.1c) |
 | `counter-placement-replacement` | recognised | replacement | 1 / 5 / 5 | 1 | 5 | 7 | Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion | a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead (CR 614.1a) |
@@ -45,6 +44,7 @@ Top  5000: parsed 4920, working 3089
 | `untap-limit` | recognised | - | 0 / 2 / 7 | 0 | 2 | 7 | Winter Moon, Winter Orb, Static Orb | during their untap steps, players can't untap more than N permanents of the named kind (each player chooses which), while the stated condition holds (CR 502.3) |
 | `graveyard-replacement` | recognised | replacement | 0 / 2 / 6 | 1 | 5 | 13 | Dauthi Voidwalker, Valgavoth, Terror Eater, Rest in Peace | if a card, token, spell or permanent matching the filter would be put into the named graveyard (any, yours, an opponent's; from anywhere or not; this turn or always), it is exiled instead (with the named counter, if any) or put on the bottom of its owner's library instead (CR 614.1a) |
 | `keyword-cost-change` | recognised | - | 0 / 2 / 6 | 0 | 2 | 8 | Doc Aurlock, Grizzled Genius, Inquisitive Glimmer, Henzie "Toolbox" Torre | the named keyword costs (flashback, equip, dash, blitz, buyback, morph, unlock; plotting or foretelling cards) cost the named mana less or more, for the named players (CR 601.2f) |
+| `extra-tokens-instead` | implemented | replacement | 0 / 2 / 5 | 2 | 7 | 10 | Peregrin Took, Xorn, Chatterfang, Squirrel General | if one or more tokens matching the filter would be created under your control, those tokens plus the named additional token(s) are created instead (CR 614.1a) |
 | `max-attackers-blockers` | recognised | - | 0 / 2 / 5 | 0 | 4 | 7 | Silent Arbiter, Crawlspace, The Eternal Wanderer | a cap on the number of creatures that can attack (a player or permanent, if named) or block each combat: no more than N, checked when attackers or blockers are declared (CR 508.1c) |
 | `unspent-mana-becomes` | recognised | replacement | 0 / 2 / 2 | 0 | 3 | 5 | Ozai, the Phoenix King, Horizon Stone, Kruphix, God of Horizons | if you would lose unspent mana as a step or phase ends, that mana becomes the named type (colorless, red, black...) instead and stays in your mana pool (emptying is CR 500.4) (CR 614.1a) |
 | `mill-more-instead` | recognised | replacement | 0 / 2 / 2 | 0 | 2 | 2 | The Water Crystal, Bruvac the Grandiloquent | if an opponent would mill one or more cards, they mill twice that many, or that many plus N, instead (CR 614.1a) |

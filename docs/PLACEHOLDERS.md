@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 863/1000 fully read
 Top  5000 by play rate: 3196/5000 fully read
 Parsed:     cards 32558 of 33032 (98.57%); abilities 63100 of 63613 (99.19%)
-Working:    cards 19205 of 33032 (58.14%); abilities 47200 of 63613 (74.20%)
+Working:    cards 19209 of 33032 (58.15%); abilities 47205 of 63613 (74.21%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 855
-Top  5000: parsed 4920, working 3089
+Top  1000: parsed 993, working 857
+Top  5000: parsed 4920, working 3093
 ```
 
 ## How placeholders work
@@ -50,7 +50,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
-| [`extra-tokens-instead`](#extra-tokens-instead) | not built | replacement | 2 / 6 / 9 | 2 / 7 / 10 | 614.1a |
 | [`create-token-copy`](#create-token-copy) | not built | - | 1 / 8 / 18 | 1 / 9 / 22 | 707.2 |
 | [`others-enter-with-additional-counters`](#others-enter-with-additional-counters) | not built | replacement | 1 / 7 / 20 | 1 / 8 / 22 | 614.1c |
 | [`counter-placement-replacement`](#counter-placement-replacement) | not built | replacement | 1 / 5 / 5 | 1 / 5 / 7 | 614.1a |
@@ -198,6 +197,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`trigger-once-each-turn`](#trigger-once-each-turn) | not built | drawback | 0 / 0 / 0 | 0 / 0 / 0 | 603.2h |
 | [`untap-attackers`](#untap-attackers) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.26 |
 | [`vote-result`](#vote-result) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.38a |
+| [`extra-tokens-instead`](#extra-tokens-instead) | built | replacement | 0 / 2 / 5 | 2 / 7 / 10 | 614.1a |
 | [`next-time-this-turn`](#next-time-this-turn) | built | - | 0 / 1 / 47 | 0 / 2 / 69 | 615.7 |
 | [`becomes-creature-until-end-of-turn`](#becomes-creature-until-end-of-turn) | built | - | 0 / 1 / 6 | 0 / 12 / 70 | 613.1d |
 | [`cast-only-restriction`](#cast-only-restriction) | built | - | 0 / 0 / 7 | 0 / 4 / 65 | 601.3 |
@@ -253,27 +253,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`cast-only-during-declare-attackers`](#cast-only-during-declare-attackers) | built | - | 0 / 0 / 0 | 0 / 0 / 2 | 307.5 |
 
 ## Each kind
-
-### extra-tokens-instead
-
-- **Status:** not built. **Flags:** replacement. **CR:** 614.1a
-- **What the engine needs:** if one or more tokens matching the filter would be created under your control, those tokens plus the named additional token(s) are created instead
-- **Cards using it:** 2 in the top 1,000, 7 in the top 5,000, 10 in all.
-- **Unlock:** building it makes 9 cards fully working (2 in the top 1,000, 6 in the top 5,000).
-- **Cards it would switch on:** Peregrin Took, Xorn, Chatterfang, Squirrel General, Stridehangar Automaton, Worldwalker Helm, Queen Allenal of Ruadach, Quina, Qu Gourmet, Donatello, the Brains
-
-Examples (most played first):
-
-- **Peregrin Took** (#796): If one or more tokens would be created under your control, those tokens plus an additional Food token are created instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: extra-tokens-instead).
-- **Xorn** (#877): If you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token.
-  - parser's reading: Continuously: (recognised, not implemented yet: extra-tokens-instead).
-- **Chatterfang, Squirrel General** (#1075): If one or more tokens would be created under your control, those tokens plus that many 1/1 green Squirrel creature tokens are created instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: extra-tokens-instead).
-- **Stridehangar Automaton** (#1487): If one or more artifact tokens would be created under your control, those tokens plus an additional 1/1 colorless Thopter artifact creature token with flying are created instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: extra-tokens-instead).
-- **Worldwalker Helm** (#3391): If you would create one or more artifact tokens, instead create those tokens plus an additional Map token.
-  - parser's reading: Continuously: (recognised, not implemented yet: extra-tokens-instead).
 
 ### create-token-copy
 
@@ -1154,7 +1133,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Skanos, Dragon Vassal, Jaheira, Harper Emissary, Rasaad, Monk of Selûne, Ambergris, Citadel Agent, Lae'zel, Githyanki Warrior, Alora, Rogue Companion, Sarevok the Usurper, Vhal, Eager Scholar
+- **Cards it would switch on:** Viconia, Nightsinger's Disciple, Rasaad, Monk of Selûne, Jaheira, Harper Emissary, Vhal, Eager Scholar, Sarevok the Usurper, Gale, Conduit of the Arcane, Lae'zel, Githyanki Warrior, Wilson, Bear Comrade
 
 Examples (most played first):
 
@@ -1217,7 +1196,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Moradin's Disciples, Warriors of Tiamat, Lizardfolk Librarians, Dragonblood Twins, Tiefling Outcasts, Giant Fire Beetles, Ranger Squadron, Soldiers of the Watch
+- **Cards it would switch on:** Soldiers of the Watch, Ranger Squadron, Amber-Plate Ainok, Tiefling Outcasts, Moradin's Disciples, Giant Fire Beetles, Warriors of Tiamat, Terrors of the Track
 
 Examples (most played first):
 
@@ -2572,6 +2551,27 @@ Examples (most played first):
 - **What the engine needs:** the stated effect done for each vote of the stated kind (or each vote a player or object received), or to the players who voted as stated, after a vote made earlier in this ability
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
 - **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+### extra-tokens-instead
+
+- **Status:** built. **Flags:** replacement. **CR:** 614.1a
+- **What the engine needs:** if one or more tokens matching the filter would be created under your control, those tokens plus the named additional token(s) are created instead
+- **Cards using it:** 2 in the top 1,000, 7 in the top 5,000, 10 in all.
+- **Unlock:** building it makes 5 cards fully working (0 in the top 1,000, 2 in the top 5,000).
+- **Cards it would switch on:** Stridehangar Automaton, Queen Allenal of Ruadach, Quina, Qu Gourmet, Donatello, the Brains, Tippy-Toe, Terrific Partner
+
+Examples (most played first):
+
+- **Peregrin Took** (#796): If one or more tokens would be created under your control, those tokens plus an additional Food token are created instead.
+  - parser's reading: Continuously: (recognised, done by the engine: extra-tokens-instead).
+- **Xorn** (#877): If you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token.
+  - parser's reading: Continuously: (recognised, done by the engine: extra-tokens-instead).
+- **Chatterfang, Squirrel General** (#1075): If one or more tokens would be created under your control, those tokens plus that many 1/1 green Squirrel creature tokens are created instead.
+  - parser's reading: Continuously: (recognised, done by the engine: extra-tokens-instead).
+- **Stridehangar Automaton** (#1487): If one or more artifact tokens would be created under your control, those tokens plus an additional 1/1 colorless Thopter artifact creature token with flying are created instead.
+  - parser's reading: Continuously: (recognised, done by the engine: extra-tokens-instead).
+- **Worldwalker Helm** (#3391): If you would create one or more artifact tokens, instead create those tokens plus an additional Map token.
+  - parser's reading: Continuously: (recognised, done by the engine: extra-tokens-instead).
 
 ### next-time-this-turn
 
