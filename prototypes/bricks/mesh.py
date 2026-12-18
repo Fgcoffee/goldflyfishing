@@ -535,6 +535,23 @@ def _bind_its(ability):
 #: Wordings the old parser doesn't know that say exactly what one it knows says,
 #: and how to turn the reading of the one into the reading of the other.
 _REPHRASE = (
+    # "each player returns all creature cards from their graveyard to the
+    # battlefield" (Twilight's Call): each player puts their own cards there, so
+    # under their owners' control; to the hand, their owners' hands
+    (
+        re.compile(
+            r"\b[Ee]ach player returns all (?P<what>[a-z ,]+?) cards from their graveyard to the battlefield\b"
+        ),
+        r"return all \g<what> cards from all graveyards to the battlefield under their owners' control",
+        None,
+    ),
+    (
+        re.compile(
+            r"\b[Ee]ach player returns all (?P<what>[a-z ,]+?) cards from their graveyard to their hand\b"
+        ),
+        r"return all \g<what> cards from all graveyards to their owners' hands",
+        None,
+    ),
     # "each other creature you control that's a Wolf or a Werewolf": "each other
     # Wolf or Werewolf creature you control"
     (
@@ -1106,6 +1123,52 @@ _AMOUNT_UNREAD = (
 )
 
 
+#: "gets +1/+1 for each ...", "gains 2 life for each ...", "deals 1 damage to ...
+#: for each ...": (pattern, the instruction with X) when the count is unread
+_FOR_EACH_UNREAD = (
+    re.compile(
+        r"(?is)(?P<subj>.*?\b(?:gets?|get)) (?P<p>[+-]\d+)/(?P<t>[+-]\d+) for each (?P<val>[^,.]+?)"
+        r"(?P<tail> until end of turn)?\.?"
+    ),
+    re.compile(
+        r"(?is)(?P<subj>.*?\b(?:gain|gains|lose|loses)) (?P<n>\d+) life for each (?P<val>[^,.]+?)\.?"
+    ),
+    re.compile(
+        r"(?is)(?P<subj>.*?\b(?:deal|deals)) (?P<n>\d+) damage to (?P<to>[^,.]+?) for each (?P<val>[^,.]+?)\.?"
+    ),
+)
+
+
+def _for_each_unread(words: str) -> list[Effect] | None:
+    """The instruction read with X for a "for each" count the old parser can't
+    count, the count kept as a placeholder."""
+    text = words.strip()
+    if re.search(r"\bX\b", text):
+        return None
+    for pattern in _FOR_EACH_UNREAD:
+        m = pattern.fullmatch(text)
+        if not m or re.search(r"\btargets?\b", m.group("val")):
+            continue
+        g = m.groupdict()
+        if g.get("p") is not None:
+
+            def x(v: str) -> str:
+                return v[0] + ("X" if v[1:] != "0" else "0")
+
+            instruction = f"{g['subj']} {x(g['p'])}/{x(g['t'])}{g.get('tail') or ''}"
+        elif g.get("to") is not None:
+            instruction = f"{g['subj']} X damage to {g['to']}"
+        else:
+            instruction = f"{g['subj']} X life"
+        if _refers_back(instruction):
+            return None
+        body = old_read(instruction + ".")
+        if body is None:
+            continue
+        return list(body) + [placeholder("amount", "for each " + g["val"])]
+    return None
+
+
 def _amount_unread(words: str) -> list[Effect] | None:
     """The instruction read with X for an amount the old parser can't count, the
     amount kept as a placeholder (it does nothing until read)."""
@@ -1119,11 +1182,25 @@ def _amount_unread(words: str) -> list[Effect] | None:
             continue  # a target inside the amount must be chosen: not a placeholder's to hide
         if old_read(f"you gain life equal to {val}.") is not None:
             continue  # the old parser counts it: the trouble is elsewhere
-        body = old_read(m.expand(repl).rstrip(".") + ".")
+        instruction = m.expand(repl).rstrip(".")
+        if _refers_back(instruction):
+            return None
+        body = old_read(instruction + ".")
         if body is None:
             continue
         return list(body) + [placeholder("amount", "equal to " + val)]
     return None
+
+
+#: an instruction naming something an earlier sentence chose: "this deals X
+#: damage to that player", "exile the top X cards of their library"
+_BACK_REFERENCE = re.compile(r" that (?!much\b|many\b)\w+| those \w+| this way | (?:their|its) \w+")
+
+
+def _refers_back(instruction: str) -> bool:
+    """Read alone, such an instruction has nothing to name: the mesh's reading of
+    the whole ability binds it, and a placeholder for the sentence keeps it."""
+    return bool(_BACK_REFERENCE.search(f" {instruction} "))
 
 
 #: an instruction with X, then its definition: "..., where X is ..."
@@ -1138,10 +1215,16 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
     if effects is not None:
         return effects
     amount = _amount_unread(words)
+    if amount is None:
+        amount = _for_each_unread(words)
     if amount is not None:
         return amount
     m = _WHERE_TAIL.fullmatch(words.strip())
-    if m and not re.search(r"\btargets?\b", words[m.end("body") :]):
+    if (
+        m
+        and not re.search(r"\btargets?\b", words[m.end("body") :])
+        and not _refers_back(m.group("body"))
+    ):
         # "draw X cards, where X is the greatest power among creatures you
         # controlled as you cast this": the instruction read without its X, which
         # ``finish`` binds from the same words (CR 107.3b) or, if the old parser

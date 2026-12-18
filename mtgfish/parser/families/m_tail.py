@@ -484,4 +484,117 @@ DUMMIES = (
             r"(?:an? |any number of |one |two |three |a number of )[^.]+\.",
         ),
     ),
+    # -- Leveler P/T boxes, flip cards, prepare (CR 711, 710, 722) ---------------
+    Dummy(
+        "level-band-pt",
+        "the power/toughness box of a leveler band: while the band's level-counter range holds, this"
+        " creature has that base power and toughness (part of the band's static ability; related:"
+        " level-band)",
+        "711.2a",
+        whole=(r"\d+/\d+\.",),
+    ),
+    Dummy(
+        "flip-permanent",
+        "flip this flip-card permanent: from now on it has the alternative name, text box, type line,"
+        " power and toughness printed upside down on the card (one way; forgotten if it leaves the"
+        " battlefield)",
+        "710.2",
+        whole=(r"(?:you may )?flip (?:it|this(?: creature)?)\.",),
+    ),
+    Dummy(
+        "becomes-prepared",
+        "this permanent becomes prepared (unless it already is): its controller makes a copy of its"
+        ' prepare spell in exile and may cast it while this stays prepared ("it" naming this; related:'
+        ' prepared, built for the "this" wordings)',
+        "722.3a",
+        whole=(r"it becomes prepared\.",),
+    ),
+    # -- Prohibitions by chosen name, ETB triggers, targets (CR 601-603) ---------
+    Dummy(
+        "chosen-name-cant-be-cast",
+        "spells with the name chosen as this entered can't be cast (by the named players)",
+        "601.3",
+        whole=(
+            r"(?:your opponents|players|you) can't cast spells with the chosen name\.",
+            r"spells with the chosen name can't be cast\.",
+        ),
+    ),
+    Dummy(
+        "chosen-name-cant-be-activated",
+        "activated abilities of sources with the name chosen as this entered can't be activated"
+        " (mana abilities excepted when the card says so)",
+        "602.5",
+        whole=(
+            r"activated abilities of sources with the chosen name can't be activated"
+            r"(?: unless they're mana abilities)?\.",
+        ),
+    ),
+    Dummy(
+        "entering-doesnt-trigger",
+        "permanents of the stated kind entering don't cause abilities to trigger (their enters"
+        " triggers, and other permanents' \"whenever ... enters\", don't trigger)",
+        "603.6a",
+        whole=(
+            r"(?:creatures|permanents|nontoken creatures) entering (?:the battlefield )?don't cause abilities to trigger\.",
+        ),
+    ),
+    Dummy(
+        "target-damaged-this-turn",
+        "a target that must be a creature dealt damage this turn (or one that dealt damage to its"
+        " controller this turn): the game keeps per-object damage history for the turn",
+        "601.2c",
+        whole=(
+            r"destroy target creature (?:an opponent controls )?that was dealt damage this turn\.",
+            r"this deals \d+ damage to target creature that was dealt damage this turn\.",
+            r"destroy target creature that dealt damage to you this turn\.",
+        ),
+    ),
+    Dummy(
+        "targets-from-single-graveyard",
+        "the target cards must all be in the same graveyard (chosen as the spell or ability is put"
+        " on the stack), then the instruction acts on them",
+        "601.2c",
+        whole=(
+            r"exile up to (?:one|two|three|four|five|x) target cards from a single graveyard\.",
+        ),
+    ),
+    Dummy(
+        "graveyard-cards-untargetable",
+        "cards in graveyards can't be chosen as targets of spells or abilities",
+        "601.2c",
+        whole=(r"cards in graveyards can't be the targets of spells or abilities\.",),
+    ),
+    # -- Reveals, ending the turn, land types ----------------------------------
+    Dummy(
+        "play-with-revealed",
+        "the named players play with their hands (or the top card of their libraries) revealed: a"
+        " hidden zone's card shown to all players for as long as this lasts",
+        "400.2",
+        whole=(
+            r"(?:players|you|each player|your opponents) plays? with (?:their|your) hands? revealed\.",
+            r"(?:players|you|each player) plays? with the top card of (?:their|your) librar(?:y|ies) revealed\.",
+        ),
+    ),
+    Dummy(
+        "end-the-turn",
+        "end the turn: exile every object on the stack, remove creatures from combat, then go to the"
+        " cleanup step",
+        "724.1",
+        whole=(r"end the turn\.",),
+    ),
+    Dummy(
+        "enchanted-land-is-basic-type",
+        "enchanted land's land type is the named basic land type: it loses its other land types and"
+        " rules-text abilities and has the basic type's mana ability",
+        "305.7",
+        whole=(r"enchanted land is an? (?:plains|island|swamp|mountain|forest)\.",),
+    ),
+    Dummy(
+        "cast-not-in-first-turns",
+        "this can't be cast during its caster's first, second or third turns of the game",
+        "601.3",
+        whole=(
+            r"you can't cast this (?:spell )?during your first, second, or third turns of the game\.",
+        ),
+    ),
 )
