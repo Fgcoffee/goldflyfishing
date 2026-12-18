@@ -1227,7 +1227,7 @@ def old_read_rephrased(words: str) -> list[Effect] | None:
     ):
         # "draw X cards, where X is the greatest power among creatures you
         # controlled as you cast this": the instruction read without its X, which
-        # ``finish`` binds from the same words (CR 107.3b) or, if the old parser
+        # ``finish`` binds from the same words (CR 107.3c) or, if the old parser
         # can't read the definition, keeps as an amount placeholder
         return old_read_rephrased(m.group("body"))
     return None
@@ -2204,7 +2204,7 @@ def _chosen_kept(effects) -> None:
 def finish(effects: list[Effect], words: str, reading: Reading | None = None) -> list[Effect]:
     """The passes the old parser makes over a whole run of instructions, made
     over the glue's run: X from its "where X is" in another sentence (CR
-    107.3b), a "spend this mana only" rider folded into its mana."""
+    107.3c), a "spend this mana only" rider folded into its mana."""
     from mtgfish.parser import clauses
 
     m = re.search(r"\bwhere X is (.+?)(?: \.|\.|$)", words)
