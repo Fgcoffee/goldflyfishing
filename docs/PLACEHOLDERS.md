@@ -6,16 +6,16 @@
 
 ```
 Cards:      33399  (367 with no text, 0 unrepresentable, 0 crashed)
-Fully read: 20307 of 33032  (61.48%)
-Abilities:  49036 of 63610  (77.09%)
+Fully read: 20381 of 33032  (61.70%)
+Abilities:  49153 of 63610  (77.27%)
 Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 868/1000 fully read
-Top  5000 by play rate: 3243/5000 fully read
+Top  5000 by play rate: 3246/5000 fully read
 Parsed:     cards 32565 of 33032 (98.59%); abilities 63104 of 63610 (99.20%)
-Working:    cards 19335 of 33032 (58.53%); abilities 47354 of 63610 (74.44%)
+Working:    cards 19344 of 33032 (58.56%); abilities 47366 of 63610 (74.46%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 858
-Top  5000: parsed 4921, working 3103
+Top  1000: parsed 993, working 859
+Top  5000: parsed 4921, working 3107
 ```
 
 ## How placeholders work
@@ -51,7 +51,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
 | [`create-token-copy`](#create-token-copy) | not built | - | 1 / 8 / 18 | 1 / 9 / 22 | 707.2 |
-| [`others-enter-with-additional-counters`](#others-enter-with-additional-counters) | not built | replacement | 1 / 7 / 20 | 1 / 8 / 22 | 614.1c |
 | [`counter-placement-replacement`](#counter-placement-replacement) | not built | replacement | 1 / 5 / 5 | 1 / 5 / 7 | 614.1a |
 | [`spell-cost-increase`](#spell-cost-increase) | not built | - | 1 / 4 / 19 | 1 / 12 / 48 | 601.2f |
 | [`delayed-trigger-for-duration`](#delayed-trigger-for-duration) | not built | - | 1 / 3 / 9 | 1 / 3 / 10 | 603.7b |
@@ -99,11 +98,13 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`escapes-with-counters`](#escapes-with-counters) | not built | - | 0 / 1 / 8 | 0 / 1 / 10 | 702.138c |
 | [`damage-amount-instead-if`](#damage-amount-instead-if) | not built | - | 0 / 1 / 8 | 0 / 1 / 8 | 608.2c |
 | [`maximum-hand-size-change`](#maximum-hand-size-change) | not built | - | 0 / 1 / 8 | 0 / 1 / 8 | 402.2 |
+| [`each-player-chooses-objects`](#each-player-chooses-objects) | not built | - | 0 / 1 / 7 | 0 / 1 / 7 | 608.2d |
 | [`enters-replacement`](#enters-replacement) | not built | - | 0 / 1 / 5 | 0 / 1 / 6 | 614.12 |
 | [`life-total-becomes`](#life-total-becomes) | not built | - | 0 / 1 / 5 | 0 / 1 / 6 | 119.5 |
 | [`sets-own-color`](#sets-own-color) | not built | - | 0 / 1 / 4 | 0 / 1 / 6 | 613.1e |
 | [`loyalty-ability-timing`](#loyalty-ability-timing) | not built | - | 0 / 1 / 3 | 0 / 2 / 5 | 606.3 |
 | [`enters-as-copy`](#enters-as-copy) | not built | - | 0 / 1 / 3 | 0 / 1 / 4 | 707.5 |
+| [`entering-doesnt-trigger`](#entering-doesnt-trigger) | not built | - | 0 / 1 / 3 | 0 / 1 / 3 | 603.6a |
 | [`replacement-tokens-instead`](#replacement-tokens-instead) | not built | replacement | 0 / 1 / 3 | 0 / 1 / 3 | 614.1a |
 | [`cast-timing-only-as-sorcery`](#cast-timing-only-as-sorcery) | not built | - | 0 / 1 / 2 | 0 / 2 / 3 | 307.1 |
 | [`life-gain-replacement`](#life-gain-replacement) | not built | - | 0 / 1 / 2 | 0 / 2 / 3 | 119.10 |
@@ -122,7 +123,10 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`landwalk-ignored`](#landwalk-ignored) | not built | - | 0 / 0 / 9 | 0 / 0 / 9 | 702.14 |
 | [`additional-cost-to-cast`](#additional-cost-to-cast) | not built | drawback | 0 / 0 / 8 | 0 / 1 / 19 | 118.8 |
 | [`ability-cost-increase`](#ability-cost-increase) | not built | - | 0 / 0 / 7 | 0 / 1 / 9 | 601.2f |
+| [`conditional-becomes-creature`](#conditional-becomes-creature) | not built | - | 0 / 0 / 6 | 0 / 1 / 9 | 613.1d |
 | [`mana-production-replacement`](#mana-production-replacement) | not built | - | 0 / 0 / 6 | 0 / 1 / 8 | 106.12b |
+| [`play-with-revealed`](#play-with-revealed) | not built | - | 0 / 0 / 6 | 0 / 0 / 8 | 400.2 |
+| [`enchanted-land-is-basic-type`](#enchanted-land-is-basic-type) | not built | - | 0 / 0 / 6 | 0 / 0 / 6 | 305.7 |
 | [`lure-this-turn`](#lure-this-turn) | not built | - | 0 / 0 / 6 | 0 / 0 / 6 | 509.1c |
 | [`block-requirement`](#block-requirement) | not built | - | 0 / 0 / 5 | 0 / 0 / 7 | 509.1c |
 | [`grants-keyword-to-cards`](#grants-keyword-to-cards) | not built | - | 0 / 0 / 5 | 0 / 0 / 5 | 613.1f |
@@ -133,17 +137,23 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`blocked-by-at-most-one`](#blocked-by-at-most-one) | not built | - | 0 / 0 / 4 | 0 / 0 / 4 | 509.1b |
 | [`distribute-counters`](#distribute-counters) | not built | - | 0 / 0 / 4 | 0 / 0 / 4 | 601.2d |
 | [`remove-counters`](#remove-counters) | not built | - | 0 / 0 / 4 | 0 / 0 / 4 | 122.1 |
+| [`targets-from-single-graveyard`](#targets-from-single-graveyard) | not built | - | 0 / 0 / 4 | 0 / 0 / 4 | 601.2c |
 | [`as-enters-choose`](#as-enters-choose) | not built | - | 0 / 0 / 3 | 0 / 13 / 65 | 614.12 |
 | [`cant-be-targeted-by-quality`](#cant-be-targeted-by-quality) | not built | - | 0 / 0 / 3 | 0 / 0 / 4 | 601.2c |
 | [`put-counters-counted`](#put-counters-counted) | not built | - | 0 / 0 / 3 | 0 / 0 / 4 | 122.1 |
 | [`give-control`](#give-control) | not built | - | 0 / 0 / 3 | 0 / 0 / 3 | 613.1b |
+| [`target-damaged-this-turn`](#target-damaged-this-turn) | not built | - | 0 / 0 / 3 | 0 / 0 / 3 | 601.2c |
 | [`assigns-damage-by-toughness`](#assigns-damage-by-toughness) | not built | - | 0 / 0 / 2 | 0 / 2 / 6 | 510.1a |
 | [`extra-vote`](#extra-vote) | not built | - | 0 / 0 / 2 | 0 / 1 / 4 | 701.38d |
 | [`move-counters`](#move-counters) | not built | - | 0 / 0 / 2 | 0 / 1 / 4 | 122.5 |
+| [`spell-cant-be-copied`](#spell-cant-be-copied) | not built | - | 0 / 0 / 2 | 0 / 1 / 3 | 707.10 |
+| [`chosen-name-cant-be-activated`](#chosen-name-cant-be-activated) | not built | - | 0 / 0 / 2 | 0 / 0 / 6 | 602.5 |
+| [`chosen-name-cant-be-cast`](#chosen-name-cant-be-cast) | not built | - | 0 / 0 / 2 | 0 / 0 / 6 | 601.3 |
 | [`play-from-exile-with-this`](#play-from-exile-with-this) | not built | - | 0 / 0 / 2 | 0 / 0 / 6 | 601.3 |
 | [`create-predefined-token`](#create-predefined-token) | not built | - | 0 / 0 / 2 | 0 / 0 / 5 | 111.10 |
 | [`has-extra-creature-types`](#has-extra-creature-types) | not built | - | 0 / 0 / 2 | 0 / 0 / 5 | 205.3m |
 | [`attack-as-though-haste`](#attack-as-though-haste) | not built | - | 0 / 0 / 2 | 0 / 0 / 3 | 302.6 |
+| [`end-the-turn`](#end-the-turn) | not built | - | 0 / 0 / 2 | 0 / 0 / 3 | 724.1 |
 | [`get-tickets`](#get-tickets) | not built | - | 0 / 0 / 2 | 0 / 0 / 3 | 107.17 |
 | [`random-target`](#random-target) | not built | - | 0 / 0 / 2 | 0 / 0 / 3 | 601.2c |
 | [`becomes-chosen-basic-land-type`](#becomes-chosen-basic-land-type) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 305.7 |
@@ -155,6 +165,8 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`die-roll-replacement`](#die-roll-replacement) | not built | replacement | 0 / 0 / 1 | 0 / 2 / 3 | 614.1a |
 | [`die-result-value`](#die-result-value) | not built | - | 0 / 0 / 1 | 0 / 1 / 2 | 706.4 |
 | [`dont-lose-for-zero-life`](#dont-lose-for-zero-life) | not built | - | 0 / 0 / 1 | 0 / 0 / 7 | 704.5a |
+| [`graveyard-cards-untargetable`](#graveyard-cards-untargetable) | not built | - | 0 / 0 / 1 | 0 / 0 / 4 | 601.2c |
+| [`cast-not-in-first-turns`](#cast-not-in-first-turns) | not built | - | 0 / 0 / 1 | 0 / 0 / 3 | 601.3 |
 | [`choose-attackers-blockers`](#choose-attackers-blockers) | not built | - | 0 / 0 / 1 | 0 / 0 / 2 | 508.1 |
 | [`counters-remain-across-zones`](#counters-remain-across-zones) | not built | - | 0 / 0 / 1 | 0 / 0 / 2 | 122.2 |
 | [`skip-step`](#skip-step) | not built | - | 0 / 0 / 1 | 0 / 0 / 2 | 614.10 |
@@ -176,6 +188,8 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-exploit`](#keyword-exploit) | not built | - | 0 / 0 / 0 | 0 / 2 / 23 | 702.110a |
 | [`roll-die`](#roll-die) | not built | - | 0 / 0 / 0 | 0 / 2 / 13 | 706.1 |
 | [`level-band`](#level-band) | not built | - | 0 / 0 / 0 | 0 / 1 / 25 | 711.2 |
+| [`level-band-pt`](#level-band-pt) | not built | - | 0 / 0 / 0 | 0 / 1 / 25 | 711.2a |
+| [`enters-under-opponents-control`](#enters-under-opponents-control) | not built | - | 0 / 0 / 0 | 0 / 1 / 2 | 614.1d |
 | [`next-creature-enters-with-additional-counters`](#next-creature-enters-with-additional-counters) | not built | replacement | 0 / 0 / 0 | 0 / 1 / 2 | 614.1c |
 | [`flip-coin`](#flip-coin) | not built | - | 0 / 0 / 0 | 0 / 1 / 1 | 705.1 |
 | [`may-choose-not-to-untap`](#may-choose-not-to-untap) | not built | - | 0 / 0 / 0 | 0 / 0 / 46 | 502.3 |
@@ -195,9 +209,11 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`alternative-ability-cost`](#alternative-ability-cost) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 602.2b |
 | [`animate-dead-swap-enchant-quality`](#animate-dead-swap-enchant-quality) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 303.4 |
 | [`another-counter-of-each-kind`](#another-counter-of-each-kind) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 122.1 |
+| [`attack-each-player-once`](#attack-each-player-once) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 508.1c |
 | [`aura-leaves-that-creatures-controller-sacrifices-it`](#aura-leaves-that-creatures-controller-sacrifices-it) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 603.6c |
 | [`becomes-choice-of-characteristics`](#becomes-choice-of-characteristics) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 614.1c |
 | [`becomes-chosen-creature-type`](#becomes-chosen-creature-type) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 205.1b |
+| [`becomes-prepared`](#becomes-prepared) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 722.3a |
 | [`cast-from-graveyard-with-additional-cost`](#cast-from-graveyard-with-additional-cost) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 118.8 |
 | [`choose-die-result`](#choose-die-result) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 706.4 |
 | [`choose-on-resolution`](#choose-on-resolution) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 608.2d |
@@ -212,6 +228,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`drafted-card-outside-deck`](#drafted-card-outside-deck) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 905.1d |
 | [`emblem-with-ability`](#emblem-with-ability) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 114.2 |
 | [`exchange-life-total`](#exchange-life-total) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.12c |
+| [`flip-permanent`](#flip-permanent) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 710.2 |
 | [`for-each-counter-removed`](#for-each-counter-removed) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 601.2h |
 | [`gains-keyword-of-choice`](#gains-keyword-of-choice) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 608.2d |
 | [`give-control-of-this`](#give-control-of-this) | not built | drawback | 0 / 0 / 0 | 0 / 0 / 0 | 613.1b |
@@ -220,6 +237,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`library-bottom-random-order`](#library-bottom-random-order) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 401.4 |
 | [`lose-half-life`](#lose-half-life) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 119.3 |
 | [`once-per-turn-permission`](#once-per-turn-permission) | not built | drawback | 0 / 0 / 0 | 0 / 0 / 0 | 601.3 |
+| [`pay-life-as-enters`](#pay-life-as-enters) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 614.1c |
 | [`protection-keeps-attached`](#protection-keeps-attached) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 702.16n |
 | [`pt-swap-choice`](#pt-swap-choice) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 608.2d |
 | [`put-sticker`](#put-sticker) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 123.3 |
@@ -228,6 +246,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`remove-from-combat`](#remove-from-combat) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 506.4 |
 | [`return-enchanted-graveyard-card-and-attach-this-aura`](#return-enchanted-graveyard-card-and-attach-this-aura) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 303.4 |
 | [`secret-vote`](#secret-vote) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.38a |
+| [`secretly-choose-opponent`](#secretly-choose-opponent) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 614.1c |
 | [`self-cost-increase`](#self-cost-increase) | not built | drawback | 0 / 0 / 0 | 0 / 0 / 0 | 601.2f |
 | [`self-cost-reduction`](#self-cost-reduction) | not built | bonus | 0 / 0 / 0 | 0 / 0 / 0 | 601.2f |
 | [`separate-into-piles`](#separate-into-piles) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 700.3 |
@@ -237,6 +256,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`trigger-once-each-turn`](#trigger-once-each-turn) | not built | drawback | 0 / 0 / 0 | 0 / 0 / 0 | 603.2h |
 | [`untap-attackers`](#untap-attackers) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.26 |
 | [`vote-result`](#vote-result) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.38a |
+| [`others-enter-with-additional-counters`](#others-enter-with-additional-counters) | built | replacement | 0 / 3 / 9 | 1 / 8 / 22 | 614.1c |
 | [`extra-tokens-instead`](#extra-tokens-instead) | built | replacement | 0 / 2 / 5 | 2 / 7 / 10 | 614.1a |
 | [`next-time-this-turn`](#next-time-this-turn) | built | - | 0 / 1 / 47 | 0 / 2 / 69 | 615.7 |
 | [`enters-with-counters`](#enters-with-counters) | built | - | 0 / 1 / 26 | 1 / 7 / 70 | 614.1c |
@@ -315,27 +335,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: create-token-copy).
 - **Heat Shimmer** (#3339): Create a token that's a copy of target creature, except it has haste and "At the beginning of the end step, exile this token."
   - parser's reading: Continuously: (recognised, not implemented yet: create-token-copy).
-
-### others-enter-with-additional-counters
-
-- **Status:** not built. **Flags:** replacement. **CR:** 614.1c
-- **What the engine needs:** a replacement: each permanent matching the filter (other creatures you control, of the chosen type, ...) enters with N additional counters of the named kind (N fixed or counted, e.g. for each mana from an artifact source spent to cast it)
-- **Cards using it:** 1 in the top 1,000, 8 in the top 5,000, 22 in all.
-- **Unlock:** building it makes 20 cards fully working (1 in the top 1,000, 7 in the top 5,000).
-- **Cards it would switch on:** Metallic Mimic, Giada, Font of Hope, Dragonstorm Globe, Renata, Called to the Hunt, Coin of Mastery, Grumgully, the Generous, Kalain, Reclusive Painter, Vampire Socialite
-
-Examples (most played first):
-
-- **Metallic Mimic** (#935): Each other creature you control of the chosen type enters with an additional +1/+1 counter on it.
-  - parser's reading: Continuously: (recognised, not implemented yet: others-enter-with-additional-counters).
-- **Giada, Font of Hope** (#1601): Each other Angel you control enters with an additional +1/+1 counter on it for each Angel you already control.
-  - parser's reading: Continuously: (recognised, not implemented yet: others-enter-with-additional-counters).
-- **Dragonstorm Globe** (#2766): Each Dragon you control enters with an additional +1/+1 counter on it.
-  - parser's reading: Continuously: (recognised, not implemented yet: others-enter-with-additional-counters).
-- **Renata, Called to the Hunt** (#3051): Each other creature you control enters with an additional +1/+1 counter on it.
-  - parser's reading: Continuously: (recognised, not implemented yet: others-enter-with-additional-counters).
-- **Tromell, Seymour's Butler** (#3902): Each other nontoken creature you control enters with an additional +1/+1 counter on it.
-  - parser's reading: Continuously: (recognised, not implemented yet: others-enter-with-additional-counters).
 
 ### counter-placement-replacement
 
@@ -649,7 +648,7 @@ Examples (most played first):
 ### draw-replacement
 
 - **Status:** not built. **Flags:** -. **CR:** 614.11
-- **What the engine needs:** a replacement effect for card draws: if the named player would draw (a card, or two or more), the stated event happens instead
+- **What the engine needs:** a replacement effect for card draws: if the named player would draw (a card, or two or more), the stated event happens instead (related: draw-more-instead)
 - **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 10 in all.
 - **Unlock:** building it makes 7 cards fully working (0 in the top 1,000, 3 in the top 5,000).
 - **Cards it would switch on:** Notion Thief, Underrealm Lich, Alms Collector, Possessed Portal, Living Conundrum, Plagiarize, Obstinate Familiar
@@ -834,7 +833,7 @@ Examples (most played first):
 ### cast-from-graveyard-permission
 
 - **Status:** not built. **Flags:** -. **CR:** 601.3
-- **What the engine needs:** this card (or the stated cards) may be cast from the graveyard (or exile), with the stated alternative or additional cost or keyword ability, and only that way if stated
+- **What the engine needs:** this card (or the stated cards) may be cast from the graveyard (or exile), with the stated alternative or additional cost or keyword ability, and only that way if stated (related: cast-from-graveyard-with-additional-cost)
 - **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 9 in all.
 - **Unlock:** building it makes 7 cards fully working (0 in the top 1,000, 2 in the top 5,000).
 - **Cards it would switch on:** Squee, the Immortal, Timeline Culler, Ninja Teen, Brokkos, Apex of Forever, Detective's Phoenix, Sabin, Master Monk, Tenacious Underdog
@@ -1021,7 +1020,7 @@ Examples (most played first):
 ### protection-from-chosen-or-each
 
 - **Status:** not built. **Flags:** -. **CR:** 702.16k
-- **What the engine needs:** the named permanent or player has protection from the chosen quality (colour, player, card type, card name) or from each quality of the stated set
+- **What the engine needs:** the named permanent or player has protection from the chosen quality (colour, player, card type, card name) or from each quality of the stated set (related: protection-chosen-colour (built), protection-from-chosen-quality)
 - **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 4 in all.
 - **Unlock:** building it makes 3 cards fully working (0 in the top 1,000, 2 in the top 5,000).
 - **Cards it would switch on:** Serra's Emissary, Absolute Virtue, Runed Halo
@@ -1304,6 +1303,27 @@ Examples (most played first):
 - **Thought Devourer** (#15382): Your maximum hand size is reduced by four.
   - parser's reading: Continuously: (recognised, not implemented yet: maximum-hand-size-change).
 
+### each-player-chooses-objects
+
+- **Status:** not built. **Flags:** -. **CR:** 608.2d
+- **What the engine needs:** each named player chooses the stated objects they control (or a colour, type, name, card in hand) as this resolves; the next instruction acts on the chosen or the unchosen ones
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 7 in all.
+- **Unlock:** building it makes 7 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Slaughter the Strong, Stick Together, Destined Confrontation, Fatal Grudge, Cataclysm, Razia's Purification, Global Ruin
+
+Examples (most played first):
+
+- **Slaughter the Strong** (#2347): Each player chooses any number of creatures they control with total power 4 or less, then sacrifices all other creatures they control.
+  - parser's reading: Continuously: (recognised, not implemented yet: each-player-chooses-objects).
+- **Stick Together** (#8817): Each player chooses a party from among creatures they control, then sacrifices the rest.
+  - parser's reading: Continuously: (recognised, not implemented yet: each-player-chooses-objects).
+- **Destined Confrontation** (#9572): Each player chooses any number of creatures they control with total power 4 or less, then sacrifices all other creatures they control.
+  - parser's reading: Continuously: (recognised, not implemented yet: each-player-chooses-objects).
+- **Fatal Grudge** (#12432): Each opponent chooses a permanent they control that shares a card type with the sacrificed permanent and sacrifices it.
+  - parser's reading: Continuously: (recognised, not implemented yet: each-player-chooses-objects).
+- **Cataclysm** (#12884): Each player chooses from among the permanents they control an artifact, a creature, an enchantment, and a land, then sacrifices the rest.
+  - parser's reading: Continuously: (recognised, not implemented yet: each-player-chooses-objects).
+
 ### enters-replacement
 
 - **Status:** not built. **Flags:** -. **CR:** 614.12
@@ -1349,7 +1369,7 @@ Examples (most played first):
 ### sets-own-color
 
 - **Status:** not built. **Flags:** -. **CR:** 613.1e
-- **What the engine needs:** this is (or becomes) the stated colour(s): all colours, colourless, or the chosen colour (layer 5)
+- **What the engine needs:** this is (or becomes) the stated colour(s): all colours, colourless, or the chosen colour (layer 5) (related: becomes-chosen-colour)
 - **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 6 in all.
 - **Unlock:** building it makes 4 cards fully working (0 in the top 1,000, 1 in the top 5,000).
 - **Cards it would switch on:** Leyline of the Guildpact, Transguild Courier, Sphinx of the Guildpact, Ghostfire
@@ -1406,6 +1426,23 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: enters-as-copy).
 - **Ezri Dax, Newly Joined** (#27991): You may have this enter as a copy of any creature card in your graveyard that was put there from the battlefield this turn, except her name is this and she's a legendary Trill in addition to her other types.
   - parser's reading: Continuously: (recognised, not implemented yet: enters-as-copy).
+
+### entering-doesnt-trigger
+
+- **Status:** not built. **Flags:** -. **CR:** 603.6a
+- **What the engine needs:** permanents of the stated kind entering don't cause abilities to trigger (their enters triggers, and other permanents' "whenever ... enters", don't trigger)
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 3 in all.
+- **Unlock:** building it makes 3 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Torpor Orb, Hushwing Gryff, Tocatli Honor Guard
+
+Examples (most played first):
+
+- **Torpor Orb** (#3588): Creatures entering don't cause abilities to trigger.
+  - parser's reading: Continuously: (recognised, not implemented yet: entering-doesnt-trigger).
+- **Hushwing Gryff** (#11678): Creatures entering don't cause abilities to trigger.
+  - parser's reading: Continuously: (recognised, not implemented yet: entering-doesnt-trigger).
+- **Tocatli Honor Guard** (#14908): Creatures entering don't cause abilities to trigger.
+  - parser's reading: Continuously: (recognised, not implemented yet: entering-doesnt-trigger).
 
 ### replacement-tokens-instead
 
@@ -1597,7 +1634,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Gale, Conduit of the Arcane, Jaheira, Harper Emissary, Sarevok the Usurper, Vhal, Eager Scholar, Ambergris, Citadel Agent, Wilson, Bear Comrade, Viconia, Nightsinger's Disciple, Lae'zel, Githyanki Warrior
+- **Cards it would switch on:** Alora, Rogue Companion, Sarevok the Usurper, Vhal, Eager Scholar, Wilson, Bear Comrade, Gale, Conduit of the Arcane, Skanos, Dragon Vassal, Ambergris, Citadel Agent, Viconia, Nightsinger's Disciple
 
 Examples (most played first):
 
@@ -1639,7 +1676,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Amber-Plate Ainok, Lizardfolk Librarians, Terrors of the Track, Dragonblood Twins, Warriors of Tiamat, Soldiers of the Watch, Moradin's Disciples, Ranger Squadron
+- **Cards it would switch on:** Amber-Plate Ainok, Warriors of Tiamat, Dragonblood Twins, Ranger Squadron, Tiefling Outcasts, Terrors of the Track, Lizardfolk Librarians, Giant Fire Beetles
 
 Examples (most played first):
 
@@ -1759,6 +1796,27 @@ Examples (most played first):
 - **Skyseer's Chariot** (#17672): Activated abilities of sources with the chosen name cost {2} more to activate.
   - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
 
+### conditional-becomes-creature
+
+- **Status:** not built. **Flags:** -. **CR:** 613.1d
+- **What the engine needs:** while the stated condition holds, the named permanent is a creature (with the stated power, toughness, types and abilities) in addition to its other types (layer 4, and 7b for its power and toughness)
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 9 in all.
+- **Unlock:** building it makes 6 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Idol of False Gods, Phoenix Fleet Airship, Grond, the Gatebreaker, Siege Modification, Aerial Modification, Animate Artifact
+
+Examples (most played first):
+
+- **Grist, the Hunger Tide** (#2066): As long as this isn't on the battlefield, it's a 1/1 Insect creature in addition to its other types.
+  - parser's reading: Continuously: (recognised, not implemented yet: conditional-becomes-creature).
+- **Idol of False Gods** (#5190): As long as this artifact has eight or more +1/+1 counters on it, it's a 0/0 creature in addition to its other types and it has annihilator 2.
+  - parser's reading: Continuously: (recognised, not implemented yet: conditional-becomes-creature).
+- **Phoenix Fleet Airship** (#9077): As long as you control eight or more permanents named this, this Vehicle is an artifact creature.
+  - parser's reading: Continuously: (recognised, not implemented yet: conditional-becomes-creature).
+- **Weatherlight Compleated** (#9955): As long as this has four or more phyresis counters on it, it's a Phyrexian creature in addition to its other types.
+  - parser's reading: Continuously: (recognised, not implemented yet: conditional-becomes-creature).
+- **Grond, the Gatebreaker** (#15959): As long as it's your turn and you control an Army, this is an artifact creature.
+  - parser's reading: Continuously: (recognised, not implemented yet: conditional-becomes-creature).
+
 ### mana-production-replacement
 
 - **Status:** not built. **Flags:** -. **CR:** 106.12b
@@ -1779,6 +1837,48 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: mana-production-replacement).
 - **Pulse of Llanowar** (#26821): If a basic land you control is tapped for mana, it produces mana of a color of your choice instead of any other type.
   - parser's reading: Continuously: (recognised, not implemented yet: mana-production-replacement).
+
+### play-with-revealed
+
+- **Status:** not built. **Flags:** -. **CR:** 400.2
+- **What the engine needs:** the named players play with their hands (or the top card of their libraries) revealed: a hidden zone's card shown to all players for as long as this lasts
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 8 in all.
+- **Unlock:** building it makes 6 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Telepathy, Lantern of Insight, Wizened Snitches, Field of Dreams, Wandering Eye, Revelation
+
+Examples (most played first):
+
+- **Telepathy** (#5401): Your opponents play with their hands revealed.
+  - parser's reading: Continuously: (recognised, not implemented yet: play-with-revealed).
+- **Lantern of Insight** (#5758): Players play with the top card of their libraries revealed.
+  - parser's reading: Continuously: (recognised, not implemented yet: play-with-revealed).
+- **Zur's Weirding** (#12290): Players play with their hands revealed.
+  - parser's reading: Continuously: (recognised, not implemented yet: play-with-revealed).
+- **Wizened Snitches** (#14959): Players play with the top card of their libraries revealed.
+  - parser's reading: Continuously: (recognised, not implemented yet: play-with-revealed).
+- **Field of Dreams** (#17741): Players play with the top card of their libraries revealed.
+  - parser's reading: Continuously: (recognised, not implemented yet: play-with-revealed).
+
+### enchanted-land-is-basic-type
+
+- **Status:** not built. **Flags:** -. **CR:** 305.7
+- **What the engine needs:** enchanted land's land type is the named basic land type: it loses its other land types and rules-text abilities and has the basic type's mana ability
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 6 in all.
+- **Unlock:** building it makes 6 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Spreading Seas, Contaminated Ground, Sea's Claim, Evil Presence, Lingering Mirage, Tainted Well
+
+Examples (most played first):
+
+- **Spreading Seas** (#12090): Enchanted land is an Island.
+  - parser's reading: Continuously: (recognised, not implemented yet: enchanted-land-is-basic-type).
+- **Contaminated Ground** (#19040): Enchanted land is a Swamp.
+  - parser's reading: Continuously: (recognised, not implemented yet: enchanted-land-is-basic-type).
+- **Sea's Claim** (#21241): Enchanted land is an Island.
+  - parser's reading: Continuously: (recognised, not implemented yet: enchanted-land-is-basic-type).
+- **Evil Presence** (#22007): Enchanted land is a Swamp.
+  - parser's reading: Continuously: (recognised, not implemented yet: enchanted-land-is-basic-type).
+- **Lingering Mirage** (#24233): Enchanted land is an Island.
+  - parser's reading: Continuously: (recognised, not implemented yet: enchanted-land-is-basic-type).
 
 ### lure-this-turn
 
@@ -1926,7 +2026,7 @@ Examples (most played first):
 ### blocked-by-at-most-one
 
 - **Status:** not built. **Flags:** -. **CR:** 509.1b
-- **What the engine needs:** the named creatures can't be blocked by more than one creature
+- **What the engine needs:** the named creatures can't be blocked by more than one creature (max-one-blocker (built) for a group of creatures)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 4 in all.
 - **Unlock:** building it makes 4 cards fully working (0 in the top 1,000, 0 in the top 5,000).
 - **Cards it would switch on:** Flopsie, Bumi's Buddy, Challenger Troll, Familiar Ground, Yuan Shao, the Indecisive
@@ -1979,6 +2079,25 @@ Examples (most played first):
   - parser's reading: Pay remove 2 +1/+1 counter(s) from this: (recognised, not implemented yet: remove-counters).
 - **Gremlin Mine** (#30619): {1}, {T}, Sacrifice this artifact: Remove up to four charge counters from target noncreature artifact.
   - parser's reading: Pay {1}, {T}, sacrifice this: (recognised, not implemented yet: remove-counters).
+
+### targets-from-single-graveyard
+
+- **Status:** not built. **Flags:** -. **CR:** 601.2c
+- **What the engine needs:** the target cards must all be in the same graveyard (chosen as the spell or ability is put on the stack), then the instruction acts on them
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 4 in all.
+- **Unlock:** building it makes 4 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Shred Memory, Scarab Feast, Rapid Decay, Decompose
+
+Examples (most played first):
+
+- **Shred Memory** (#8401): Exile up to four target cards from a single graveyard.
+  - parser's reading: Continuously: (recognised, not implemented yet: targets-from-single-graveyard).
+- **Scarab Feast** (#20439): Exile up to three target cards from a single graveyard.
+  - parser's reading: Continuously: (recognised, not implemented yet: targets-from-single-graveyard).
+- **Rapid Decay** (#28995): Exile up to three target cards from a single graveyard.
+  - parser's reading: Continuously: (recognised, not implemented yet: targets-from-single-graveyard).
+- **Decompose** (#30730): Exile up to three target cards from a single graveyard.
+  - parser's reading: Continuously: (recognised, not implemented yet: targets-from-single-graveyard).
 
 ### as-enters-choose
 
@@ -2056,6 +2175,23 @@ Examples (most played first):
 - **Donate** (#13705): Target player gains control of target permanent you control.
   - parser's reading: Continuously: (recognised, not implemented yet: give-control).
 
+### target-damaged-this-turn
+
+- **Status:** not built. **Flags:** -. **CR:** 601.2c
+- **What the engine needs:** a target that must be a creature dealt damage this turn (or one that dealt damage to its controller this turn): the game keeps per-object damage history for the turn
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 3 in all.
+- **Unlock:** building it makes 3 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** You Are Already Dead, Mirrodin Avenged, Crushing Pain
+
+Examples (most played first):
+
+- **You Are Already Dead** (#7414): Destroy target creature that was dealt damage this turn.
+  - parser's reading: Continuously: (recognised, not implemented yet: target-damaged-this-turn).
+- **Mirrodin Avenged** (#10676): Destroy target creature that was dealt damage this turn.
+  - parser's reading: Continuously: (recognised, not implemented yet: target-damaged-this-turn).
+- **Crushing Pain** (#21462): this deals 6 damage to target creature that was dealt damage this turn.
+  - parser's reading: Continuously: (recognised, not implemented yet: target-damaged-this-turn).
+
 ### assigns-damage-by-toughness
 
 - **Status:** not built. **Flags:** -. **CR:** 510.1a
@@ -2114,6 +2250,65 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: move-counters).
 - **Leech Bonder** (#19252): {U}, {Q}: Move a counter from target creature onto a second target creature.
   - parser's reading: Pay {U}, {Q}: (recognised, not implemented yet: move-counters).
+
+### spell-cant-be-copied
+
+- **Status:** not built. **Flags:** -. **CR:** 707.10
+- **What the engine needs:** this spell can't be copied: an effect that would copy it does nothing
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 3 in all.
+- **Unlock:** building it makes 2 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Display of Power, Choreographed Sparks
+
+Examples (most played first):
+
+- **See Double** (#3523): This spell can't be copied.
+  - parser's reading: Continuously: (recognised, not implemented yet: spell-cant-be-copied).
+- **Display of Power** (#5806): This spell can't be copied.
+  - parser's reading: Continuously: (recognised, not implemented yet: spell-cant-be-copied).
+- **Choreographed Sparks** (#9794): This spell can't be copied.
+  - parser's reading: Continuously: (recognised, not implemented yet: spell-cant-be-copied).
+
+### chosen-name-cant-be-activated
+
+- **Status:** not built. **Flags:** -. **CR:** 602.5
+- **What the engine needs:** activated abilities of sources with the name chosen as this entered can't be activated (mana abilities excepted when the card says so)
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 6 in all.
+- **Unlock:** building it makes 2 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Phyrexian Revoker, Pithing Needle
+
+Examples (most played first):
+
+- **Phyrexian Revoker** (#5586): Activated abilities of sources with the chosen name can't be activated.
+  - parser's reading: Continuously: (recognised, not implemented yet: chosen-name-cant-be-activated).
+- **Pithing Needle** (#6534): Activated abilities of sources with the chosen name can't be activated unless they're mana abilities.
+  - parser's reading: Continuously: (recognised, not implemented yet: chosen-name-cant-be-activated).
+- **Disruptor Flute** (#7234): Activated abilities of sources with the chosen name can't be activated unless they're mana abilities.
+  - parser's reading: Continuously: (recognised, not implemented yet: chosen-name-cant-be-activated).
+- **Petrified Hamlet** (#8651): Activated abilities of sources with the chosen name can't be activated unless they're mana abilities.
+  - parser's reading: Continuously: (recognised, not implemented yet: chosen-name-cant-be-activated).
+- **Sorcerous Spyglass** (#16600): Activated abilities of sources with the chosen name can't be activated unless they're mana abilities.
+  - parser's reading: Continuously: (recognised, not implemented yet: chosen-name-cant-be-activated).
+
+### chosen-name-cant-be-cast
+
+- **Status:** not built. **Flags:** -. **CR:** 601.3
+- **What the engine needs:** spells with the name chosen as this entered can't be cast (by the named players)
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 6 in all.
+- **Unlock:** building it makes 2 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Nevermore, Meddling Mage
+
+Examples (most played first):
+
+- **Nevermore** (#14721): Spells with the chosen name can't be cast.
+  - parser's reading: Continuously: (recognised, not implemented yet: chosen-name-cant-be-cast).
+- **Meddling Mage** (#18126): Spells with the chosen name can't be cast.
+  - parser's reading: Continuously: (recognised, not implemented yet: chosen-name-cant-be-cast).
+- **Alhammarret, High Arbiter** (#18491): Your opponents can't cast spells with the chosen name.
+  - parser's reading: Continuously: (recognised, not implemented yet: chosen-name-cant-be-cast).
+- **Gideon's Intervention** (#20948): Your opponents can't cast spells with the chosen name.
+  - parser's reading: Continuously: (recognised, not implemented yet: chosen-name-cant-be-cast).
+- **Council of the Absolute** (#24602): Your opponents can't cast spells with the chosen name.
+  - parser's reading: Continuously: (recognised, not implemented yet: chosen-name-cant-be-cast).
 
 ### play-from-exile-with-this
 
@@ -2194,6 +2389,23 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: attack-as-though-haste).
 - **Chaos Lord** (#27093): This creature can attack as though it had haste unless it entered this turn.
   - parser's reading: Continuously: (recognised, not implemented yet: attack-as-though-haste).
+
+### end-the-turn
+
+- **Status:** not built. **Flags:** -. **CR:** 724.1
+- **What the engine needs:** end the turn: exile every object on the stack, remove creatures from combat, then go to the cleanup step
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 3 in all.
+- **Unlock:** building it makes 2 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Time Stop, Discontinuity
+
+Examples (most played first):
+
+- **Time Stop** (#7104): End the turn.
+  - parser's reading: Continuously: (recognised, not implemented yet: end-the-turn).
+- **Glorious End** (#10781): End the turn.
+  - parser's reading: Continuously: (recognised, not implemented yet: end-the-turn).
+- **Discontinuity** (#11097): End the turn.
+  - parser's reading: Continuously: (recognised, not implemented yet: end-the-turn).
 
 ### get-tickets
 
@@ -2307,7 +2519,7 @@ Examples (most played first):
 ### mana-doesnt-empty
 
 - **Status:** not built. **Flags:** -. **CR:** 500.5
-- **What the engine needs:** the named player's unspent mana (of the stated colour) isn't lost as steps and phases end (for the stated duration)
+- **What the engine needs:** the named player's unspent mana (of the stated colour) isn't lost as steps and phases end (for the stated duration) (related: mana-not-lost (built, Birgi) for other wordings)
 - **Cards using it:** 0 in the top 1,000, 5 in the top 5,000, 7 in all.
 - **Unlock:** building it makes 1 cards fully working (0 in the top 1,000, 0 in the top 5,000).
 - **Cards it would switch on:** Upwelling
@@ -2377,6 +2589,42 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: dont-lose-for-zero-life).
 - **Lich** (#20226): You don't lose the game for having 0 or less life.
   - parser's reading: Continuously: (recognised, not implemented yet: dont-lose-for-zero-life).
+
+### graveyard-cards-untargetable
+
+- **Status:** not built. **Flags:** -. **CR:** 601.2c
+- **What the engine needs:** cards in graveyards can't be chosen as targets of spells or abilities
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 4 in all.
+- **Unlock:** building it makes 1 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Ground Seal
+
+Examples (most played first):
+
+- **Ground Seal** (#11343): Cards in graveyards can't be the targets of spells or abilities.
+  - parser's reading: Continuously: (recognised, not implemented yet: graveyard-cards-untargetable).
+- **Dennick, Pious Apprentice // Dennick, Pious Apparition** (#15655): Cards in graveyards can't be the targets of spells or abilities.
+  - parser's reading: Continuously: (recognised, not implemented yet: graveyard-cards-untargetable).
+- **Silent Gravestone** (#18384): Cards in graveyards can't be the targets of spells or abilities.
+  - parser's reading: Continuously: (recognised, not implemented yet: graveyard-cards-untargetable).
+- **Underworld Cerberus** (#24564): Cards in graveyards can't be the targets of spells or abilities.
+  - parser's reading: Continuously: (recognised, not implemented yet: graveyard-cards-untargetable).
+
+### cast-not-in-first-turns
+
+- **Status:** not built. **Flags:** -. **CR:** 601.3
+- **What the engine needs:** this can't be cast during its caster's first, second or third turns of the game
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 3 in all.
+- **Unlock:** building it makes 1 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Serra Avenger
+
+Examples (most played first):
+
+- **Jace Reawakened** (#7134): You can't cast this during your first, second, or third turns of the game.
+  - parser's reading: Continuously: (recognised, not implemented yet: cast-not-in-first-turns).
+- **Spider-Man 2099** (#7470): You can't cast this during your first, second, or third turns of the game.
+  - parser's reading: Continuously: (recognised, not implemented yet: cast-not-in-first-turns).
+- **Serra Avenger** (#10984): You can't cast this during your first, second, or third turns of the game.
+  - parser's reading: Continuously: (recognised, not implemented yet: cast-not-in-first-turns).
 
 ### choose-attackers-blockers
 
@@ -2720,6 +2968,40 @@ Examples (most played first):
 - **Guul Draz Assassin** (#13628): LEVEL 2-3
   - parser's reading: Continuously: (recognised, not implemented yet: level-band).
 
+### level-band-pt
+
+- **Status:** not built. **Flags:** -. **CR:** 711.2a
+- **What the engine needs:** the power/toughness box of a leveler band: while the band's level-counter range holds, this creature has that base power and toughness (part of the band's static ability; related: level-band)
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 25 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Joraga Treespeaker** (#4256): 1/2
+  - parser's reading: Continuously: (recognised, not implemented yet: level-band-pt).
+- **Hexdrinker** (#10316): 4/4
+  - parser's reading: Continuously: (recognised, not implemented yet: level-band-pt).
+- **Coralhelm Commander** (#11344): 3/3
+  - parser's reading: Continuously: (recognised, not implemented yet: level-band-pt).
+- **Lighthouse Chronologist** (#13031): 2/4
+  - parser's reading: Continuously: (recognised, not implemented yet: level-band-pt).
+- **Guul Draz Assassin** (#13628): 2/2
+  - parser's reading: Continuously: (recognised, not implemented yet: level-band-pt).
+
+### enters-under-opponents-control
+
+- **Status:** not built. **Flags:** -. **CR:** 614.1d
+- **What the engine needs:** this enters under the control of an opponent of its owner's choice
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 2 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Xantcha, Sleeper Agent** (#3068): this enters under the control of an opponent of your choice.
+  - parser's reading: Continuously: (recognised, not implemented yet: enters-under-opponents-control).
+- **Abby, Merciless Soldier** (#15522): this enters under the control of an opponent of your choice.
+  - parser's reading: Continuously: (recognised, not implemented yet: enters-under-opponents-control).
+
 ### next-creature-enters-with-additional-counters
 
 - **Status:** not built. **Flags:** replacement. **CR:** 614.1c
@@ -2956,6 +3238,13 @@ Examples (most played first):
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
 - **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
 
+### attack-each-player-once
+
+- **Status:** not built. **Flags:** -. **CR:** 508.1c
+- **What the engine needs:** this can't attack a player it has already attacked this turn (an attack restriction for each additional combat)
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
 ### aura-leaves-that-creatures-controller-sacrifices-it
 
 - **Status:** not built. **Flags:** -. **CR:** 603.6c
@@ -2974,6 +3263,13 @@ Examples (most played first):
 
 - **Status:** not built. **Flags:** -. **CR:** 205.1b
 - **What the engine needs:** the named creature becomes the creature type the controller chooses, replacing its creature types, for the named duration (indefinitely if none)
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+### becomes-prepared
+
+- **Status:** not built. **Flags:** -. **CR:** 722.3a
+- **What the engine needs:** this permanent becomes prepared (unless it already is): its controller makes a copy of its prepare spell in exile and may cast it while this stays prepared ("it" naming this; related: prepared, built for the "this" wordings)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
 - **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
 
@@ -3064,7 +3360,7 @@ Examples (most played first):
 ### emblem-with-ability
 
 - **Status:** not built. **Flags:** -. **CR:** 114.2
-- **What the engine needs:** the named player gets an emblem with the quoted ability (or abilities), which function in the command zone
+- **What the engine needs:** the named player gets an emblem with the quoted ability (or abilities), which function in the command zone (as create-emblem (built), whose emblem abilities the grammar reads; here the quoted ability isn't read yet)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
 - **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
 
@@ -3072,6 +3368,13 @@ Examples (most played first):
 
 - **Status:** not built. **Flags:** -. **CR:** 701.12c
 - **What the engine needs:** exchange two players' life totals (701.12c), or a player's life total with a creature's power or toughness (701.12g): each becomes the other's previous value
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+### flip-permanent
+
+- **Status:** not built. **Flags:** -. **CR:** 710.2
+- **What the engine needs:** flip this flip-card permanent: from now on it has the alternative name, text box, type line, power and toughness printed upside down on the card (one way; forgotten if it leaves the battlefield)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
 - **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
 
@@ -3131,6 +3434,13 @@ Examples (most played first):
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
 - **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
 
+### pay-life-as-enters
+
+- **Status:** not built. **Flags:** -. **CR:** 614.1c
+- **What the engine needs:** as this enters, its controller pays any amount of life; the amount is remembered for its other abilities
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
 ### protection-keeps-attached
 
 - **Status:** not built. **Flags:** -. **CR:** 702.16n
@@ -3184,6 +3494,13 @@ Examples (most played first):
 
 - **Status:** not built. **Flags:** -. **CR:** 701.38a
 - **What the engine needs:** a secret vote: each player chooses one of the stated options in secret (players, creatures or words), then the votes are revealed at once; the outcome follows the votes as the card says
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+### secretly-choose-opponent
+
+- **Status:** not built. **Flags:** -. **CR:** 614.1c
+- **What the engine needs:** as this enters, its controller secretly chooses an opponent, revealed when an ability says so
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
 - **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
 
@@ -3249,6 +3566,27 @@ Examples (most played first):
 - **What the engine needs:** the stated effect done for each vote of the stated kind (or each vote a player or object received), or to the players who voted as stated, after a vote made earlier in this ability
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
 - **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+### others-enter-with-additional-counters
+
+- **Status:** built. **Flags:** replacement. **CR:** 614.1c
+- **What the engine needs:** a replacement: each permanent matching the filter (other creatures you control, of the chosen type, ...) enters with N additional counters of the named kind (N fixed or counted, e.g. for each mana from an artifact source spent to cast it)
+- **Cards using it:** 1 in the top 1,000, 8 in the top 5,000, 22 in all.
+- **Unlock:** building it makes 9 cards fully working (0 in the top 1,000, 3 in the top 5,000).
+- **Cards it would switch on:** Giada, Font of Hope, Coin of Mastery, Kalain, Reclusive Painter, Vampire Socialite, Gev, Scaled Scorch, Arlinn, Voice of the Pack, Dearly Departed, Mysterious Pathlighter
+
+Examples (most played first):
+
+- **Metallic Mimic** (#935): Each other creature you control of the chosen type enters with an additional +1/+1 counter on it.
+  - parser's reading: Continuously: (recognised, done by the engine: others-enter-with-additional-counters).
+- **Giada, Font of Hope** (#1601): Each other Angel you control enters with an additional +1/+1 counter on it for each Angel you already control.
+  - parser's reading: Continuously: (recognised, done by the engine: others-enter-with-additional-counters).
+- **Dragonstorm Globe** (#2766): Each Dragon you control enters with an additional +1/+1 counter on it.
+  - parser's reading: Continuously: (recognised, done by the engine: others-enter-with-additional-counters).
+- **Renata, Called to the Hunt** (#3051): Each other creature you control enters with an additional +1/+1 counter on it.
+  - parser's reading: Continuously: (recognised, done by the engine: others-enter-with-additional-counters).
+- **Tromell, Seymour's Butler** (#3902): Each other nontoken creature you control enters with an additional +1/+1 counter on it.
+  - parser's reading: Continuously: (recognised, done by the engine: others-enter-with-additional-counters).
 
 ### extra-tokens-instead
 
@@ -4353,7 +4691,7 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 |---|---|---|
 | `approximate-trigger` | 2 / 82 / 688 | Amulet of Vigor: Whenever a permanent you control enters tapped, untap it. |
 | `unread-inert-if-would-instead` | 5 / 32 / 215 | Alhammarret's Archive: If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead. |
-| `unread-plain-as-long-as` | 2 / 21 / 202 | Anger: As long as this card is in your graveyard and you control a Mountain, creatures you control have haste. |
+| `unread-plain-as-long-as` | 2 / 20 / 199 | Anger: As long as this card is in your graveyard and you control a Mountain, creatures you control have haste. |
 | `unread-plain-creatures-you-control` | 3 / 19 / 57 | Maskwood Nexus: Creatures you control are every creature type. The same is true for creature spells you control and creature c |
 | `unread-triggered-from-the-top` | 1 / 16 / 54 | Etali, Primal Conqueror // Etali, Primal Sickness: When this enters, each player exiles cards from the top of their library until they exile a nonland card. You  |
 | `unread-activated-until-end-of` | 0 / 16 / 98 | Arcane Lighthouse: {1}, {T}: Until end of turn, creatures your opponents control lose hexproof and shroud and can't have hexproof |
@@ -4364,14 +4702,13 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-trigger-you-put-one` | 1 / 9 / 22 | Terrasymbiosis: Whenever you put one or more +1/+1 counters on a creature you control, you may draw that many cards. Do this o |
 | `unread-triggered-for-as-long` | 0 / 9 / 46 | Hostage Taker: When this creature enters, exile another target creature or artifact until this creature leaves the battlefiel |
 | `unread-triggered-create-a-tapped` | 0 / 9 / 39 | Diregraf Colossus: Whenever you cast a Zombie spell, create a tapped 2/2 black Zombie creature token. |
-| `unread-plain-activated-abilities-of` | 0 / 9 / 23 | Training Grounds: Activated abilities of creatures you control cost {2} less to activate. This effect can't reduce the mana in t |
 | `unread-plain-until-the-end` | 0 / 9 / 21 | Light Up the Stage: Exile the top two cards of your library. Until the end of your next turn, you may play those cards. |
+| `unread-plain-activated-abilities-of` | 0 / 9 / 17 | Training Grounds: Activated abilities of creatures you control cost {2} less to activate. This effect can't reduce the mana in t |
 | `unread-triggered-you-may-put` | 0 / 8 / 54 | Sepulchral Primordial: When this creature enters, for each opponent, you may put up to one target creature card from that player's gr |
 | `unread-triggered-if-youre-the` | 0 / 8 / 15 | Kazuul, Tyrant of the Cliffs: Whenever a creature an opponent controls attacks, if you're the defending player, create a 3/3 red Ogre creatu |
 | `unread-triggered-pile-reference` | 1 / 7 / 27 | Etali, Primal Storm: Whenever this attacks, exile the top card of each player's library, then you may cast any number of spells fro |
 | `unread-activated-activate-abilities-of` | 1 / 7 / 17 | Castle Garenbrig: {2}{G}{G}, {T}: Add six {G}. Spend this mana only to cast creature spells or activate abilities of creatures. |
 | `unread-plain-if-the-gift` | 1 / 7 / 12 | Dawn's Truce: You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you contr |
-| `unread-plain` | 0 / 7 / 106 | Estrid's Invocation: You may have this enchantment enter as a copy of an enchantment you control, except it has "At the beginning o |
 | `unread-plain-until-end-of` | 0 / 7 / 63 | Feign Death: Until end of turn, target creature gains "When this creature dies, return it to the battlefield tapped under i |
 | `unread-triggered-if-there-are` | 0 / 7 / 33 | Malcolm, Alluring Scoundrel: Whenever this deals combat damage to a player, put a chorus counter on it. Draw a card, then discard a card. I |
 | `unread-triggered-if-you-have` | 0 / 7 / 30 | Ocelot Pride: At the beginning of your end step, if you gained life this turn, create a 1/1 white Cat creature token. Then i |
@@ -4384,18 +4721,19 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-plain-from-the-top` | 1 / 6 / 28 | Demonic Consultation: Choose a card name. Exile the top six cards of your library, then reveal cards from the top of your library un |
 | `unread-plain-search-your-library` | 1 / 6 / 26 | Finale of Devastation: Search your library and/or graveyard for a creature card with mana value X or less and put it onto the battlef |
 | `unread-triggered-roll-a-d` | 1 / 6 / 18 | Ancient Copper Dragon: Whenever this creature deals combat damage to a player, roll a d20. You create a number of Treasure tokens equ |
+| `unread-plain` | 0 / 6 / 81 | Estrid's Invocation: You may have this enchantment enter as a copy of an enchantment you control, except it has "At the beginning o |
 | `unread-plain-where-x-is` | 0 / 6 / 48 | Cavern-Hoard Dragon: This spell costs {X} less to cast, where X is the greatest number of artifacts an opponent controls. |
 | `unread-trigger-you-cycle-this` | 0 / 6 / 33 | Shark Typhoon: When you cycle this card, create an X/X blue Shark creature token with flying. |
 | `unread-triggered` | 0 / 6 / 32 | Dreadhorde Invasion: At the beginning of your upkeep, you lose 1 life and amass Zombies 1. |
 | `unread-plain-cant-be-blocked` | 0 / 6 / 31 | Wrecking Ball Arm: Equipped creature has base power and toughness 7/7 and can't be blocked by creatures with power 2 or less. |
 | `unread-triggered-any-number-of` | 0 / 6 / 25 | Brass's Tunnel-Grinder // Tecutlan, the Searing Rift: When this enters, discard any number of cards, then draw that many cards plus one. |
-| `unread-plain-each-player-chooses` | 0 / 6 / 23 | Patriarch's Bidding: Each player chooses a creature type. Each player returns all creature cards of a type chosen this way from the |
 | `unread-triggered-if-its-the` | 0 / 6 / 11 | Genji Glove: Whenever equipped creature attacks, if it's the first combat phase of the turn, untap it. After this phase, th |
 | `unread-triggered-it-deals-that` | 0 / 6 / 9 | Kediss, Emberclaw Familiar: Whenever a commander you control deals combat damage to an opponent, it deals that much damage to each other o |
 | `unread-trigger-you-unlock-this` | 0 / 5 / 26 | Walk-In Closet // Forgotten Cellar: When you unlock this door, you may cast spells from your graveyard this turn, and if a card would be put into  |
 | `unread-triggered-up-to-one` | 0 / 5 / 23 | Skyclave Apparition: When this creature enters, exile up to one target nonland, nontoken permanent you don't control with mana valu |
 | `unread-triggered-attacking` | 0 / 5 / 19 | Hero of Bladehold: Whenever this creature attacks, create two 1/1 white Soldier creature tokens that are tapped and attacking. |
 | `unread-triggered-put-a-number` | 0 / 5 / 17 | Canopy Gargantuan: At the beginning of your upkeep, put a number of +1/+1 counters on each other creature you control equal to th |
+| `unread-plain-each-player-chooses` | 0 / 5 / 17 | Patriarch's Bidding: Each player chooses a creature type. Each player returns all creature cards of a type chosen this way from the |
 | `unread-plain-to-it` | 0 / 5 / 17 | Mantle of the Ancients: Enchanted creature gets +1/+1 for each Aura and Equipment attached to it. |
 | `unread-triggered-it-deals-damage` | 0 / 5 / 15 | Fury: When this creature enters, it deals 4 damage divided as you choose among any number of target creatures and/or |
 | `unread-plain-commander-creatures-you` | 0 / 5 / 14 | Guild Artisan: Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than t |
@@ -4412,4 +4750,4 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-trigger-enchanted-player-is` | 1 / 4 / 6 | Curse of Opulence: Whenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same. |
 | `unread-activated-except-it-has` | 1 / 4 / 6 | Thespian's Stage: {2}, {T}: This land becomes a copy of target land, except it has this ability. |
 
-4629 outline-only clusters in all.
+4621 outline-only clusters in all.
