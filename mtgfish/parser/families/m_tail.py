@@ -1,0 +1,425 @@
+"""Family M: the mesh's unread tail (prototypes/bricks/reports/whole_body.tsv).
+
+Kinds for stretches the mesh can't read and that are exactly one mechanic,
+grouped by the rule they need rather than by card. They are matched against
+the stretch's own words (``dummies.whole``), so each pattern covers the
+sentence as the mesh hands it over: lower case, "this" for the card's name.
+Rows starting "this", "each", "if", "as", "where", "until" and "you"; the
+parser session's families take the rest.
+"""
+
+from __future__ import annotations
+
+from ..dummies import COST, Dummy
+
+#: "creature", "artifact creature", "nonland permanent" ...: a few words of a filter.
+_W = r"[a-z0-9+/' -]+?"
+#: A player phrase.
+_PLAYER = r"(?:you|each player|each opponent|each other player|your opponents|players|target player|target opponent)"
+_UNTIL = r"(?:until end of turn, |this turn, )?"
+_UNTIL_TAIL = r"(?: until end of turn| this turn)?"
+
+DUMMIES = (
+    # -- Mana -----------------------------------------------------------------
+    Dummy(
+        "spend-mana-as-any-type",
+        "the named player may spend mana (or mana of the stated colour or source) as though it were"
+        " mana of any colour or type, for the stated spells or abilities only",
+        "118.14",
+        whole=(
+            COST
+            + r"(?:until end of turn, )?(?:you|each player|players) (?:may|can) spend (?:[a-z]+ )?mana(?: from [a-z ]+)?"
+            r" (?:only )?as though it were (?:mana of any (?:color|type)|colorless mana)(?: to [^.]+)?\.",
+            r"you can spend mana of any type to [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "mana-doesnt-empty",
+        "the named player's unspent mana (of the stated colour) isn't lost as steps and phases end"
+        " (for the stated duration)",
+        "500.5",
+        whole=(
+            r"(?:until end of turn, )?(?:you|each player|players) (?:don't|doesn't) lose (?:this |unspent )(?:[a-z]+ )?mana"
+            r" as steps(?: and phases end)?(?: until end of turn)?\.",
+        ),
+    ),
+    # -- Casting and activating -----------------------------------------------
+    Dummy(
+        "spell-count-limit",
+        "the named players can't cast more than N spells (of the stated kind) each turn; a cast"
+        " beyond the limit is illegal",
+        "101.2",
+        whole=(
+            r"(?:each player|each opponent|you|your opponents) can(?:'t| no) cast (?:more than (?:one|two)|no more than (?:one|two))"
+            r" (?:[a-z]+ )?spells? (?:each|this) turn\.",
+            r"(?:each player|each opponent|you) can't cast more than one (?:(?:non- ?)?[a-z]+ )?spell (?:each|this) turn\.",
+            r"you can cast no more than (?:one|two|three) spells each turn\.",
+            r"each player who has cast a (?:non)?[a-z]+ spell this turn can't cast additional (?:non)?[a-z]+ spells\.",
+            r"you can't cast more than one spell this way each turn\.",
+        ),
+    ),
+    Dummy(
+        "cast-timing-only-as-sorcery",
+        "the named players can cast spells (of the stated kind) only during their own turn, or only"
+        " any time they could cast a sorcery",
+        "307.1",
+        whole=(
+            r"(?:each opponent|your opponents|each player|you) can cast spells only (?:any time (?:they|you) could cast a sorcery"
+            r"|during (?:their|your) (?:own )?turn)\.",
+            r"each opponent can't cast (?:instant or sorcery|noncreature) spells during that player's next turn\.",
+        ),
+    ),
+    Dummy(
+        "cast-from-graveyard-permission",
+        "this card (or the stated cards) may be cast from the graveyard (or exile), with the stated"
+        " alternative or additional cost or keyword ability, and only that way if stated",
+        "601.3",
+        whole=(
+            r"you may cast this (?:card )?from your graveyard(?: or from exile)?"
+            r"(?: using its [a-z]+ ability| by paying [0-9a-z]+ life|, but not from anywhere else)?\.",
+            r"you may cast (?:[a-z ]+ )?spells(?: [^.]+?)? from your graveyard(?: [^.]+)?\.",
+            r"you may cast it from your graveyard as an adventure until the end of your next turn\.",
+        ),
+    ),
+    Dummy(
+        "play-from-exile-with-this",
+        "the named player may play lands and cast spells from among the cards exiled with this (of"
+        " the stated kind, with the stated cost or limit)",
+        "601.3",
+        whole=(
+            r"(?:until end of turn, )?you may (?:play|cast) (?:a |an )?(?:[a-z ]+? )?(?:cards?|spells?|lands?)(?: you own)?"
+            r" (?:exiled with this(?: [a-z]+)?|from among (?:those exiled cards|(?:the )?cards (?:you own )?"
+            r"(?:exiled with this(?: [a-z]+)?|in exile [^,.]+)))(?: [^,.]+)?"
+            r"(?:, and you may spend mana as though it were mana of any colou?r(?: to cast (?:those spells|them|that spell))?)?\.",
+            r"you may look at cards exiled with this\.",
+        ),
+    ),
+    Dummy(
+        "activate-as-though-haste",
+        "the named creatures' activated abilities with {T} or {Q} in the cost may be activated as"
+        " though they had haste",
+        "302.6",
+        whole=(
+            r"you may activate abilities of (?:other )?creatures you control as though those creatures had haste\.",
+        ),
+    ),
+    Dummy(
+        "loyalty-ability-timing",
+        "loyalty abilities of the named planeswalkers may be activated at instant speed, on any"
+        " player's turn, or twice each turn rather than once",
+        "606.3",
+        whole=(
+            r"you may activate (?:the )?loyalty abilities of (?:this|planeswalkers you control)(?: on any player's turn)?"
+            r"(?: any time you could cast an instant| twice (?:each|this) turn rather than only once)\.",
+            r"you may activate (?:her|his|their) loyalty abilities any time you could cast an instant\.",
+            r"you may activate equip abilities any time you could cast an instant\.",
+        ),
+    ),
+    Dummy(
+        "additional-land-plays",
+        "the named players may play N additional lands on each of their turns (or this turn)",
+        "305.2",
+        whole=(
+            r"(?:each player|you) may play (?:an|up to (?:one|two|three)) additional lands?"
+            r" (?:(?:on|during) each of (?:their|your) turns|this turn)\.",
+        ),
+    ),
+    # -- Game results and player limits --------------------------------------
+    Dummy(
+        "cant-lose-or-win",
+        "the named player can't lose (or can't win) the game, or can't lose life / get poison"
+        ' counters (for the stated duration); "can\'t" beats the game rules that would',
+        "104.3",
+        whole=(
+            r"you can't (?:lose|win) the game(?: this turn)?\.",
+            r"you can't lose life this turn, you can't lose the game this turn\.",
+            r"you can't get (?:additional )?poison counters(?: this turn)?\.",
+        ),
+    ),
+    Dummy(
+        "draw-count-limit",
+        "the named players can't draw more than one card each turn",
+        "101.2",
+        whole=(r"(?:each opponent|each player) can't draw more than one card each turn\.",),
+    ),
+    Dummy(
+        "maximum-hand-size-change",
+        "the named players' maximum hand size is reduced (or increased) by N",
+        "402.2",
+        whole=(
+            r"(?:each opponent's|your|each player's) maximum hand size is (?:reduced|increased) by [a-z0-9]+\.",
+        ),
+    ),
+    Dummy(
+        "control-player-turn",
+        "the named player controls the target player during that player's next turn (or combat"
+        " phase): makes their decisions",
+        "723.1",
+        whole=(
+            r"you (?:gain )?control (?:of )?target (?:player|opponent) during (?:that player's|their) next (?:turn|combat phase)\.",
+        ),
+    ),
+    Dummy(
+        "emblem-with-ability",
+        "the named player gets an emblem with the quoted ability (or abilities), which function in"
+        " the command zone",
+        "114.2",
+        whole=(
+            r"(?:as this transforms into this, )?you get an emblem with \"[^\"]+\"(?: and \"[^\"]+\")?\.",
+        ),
+    ),
+    # -- Combat ----------------------------------------------------------------
+    Dummy(
+        "blocked-by-at-most-one",
+        "the named creatures can't be blocked by more than one creature",
+        "509.1b",
+        whole=(
+            r"each creature you control(?: with power [0-9]+ or greater)? can't be blocked by more than one creature\.",
+        ),
+    ),
+    # -- Characteristics --------------------------------------------------------
+    Dummy(
+        "sets-own-color",
+        "this is (or becomes) the stated colour(s): all colours, colourless, or the chosen colour"
+        " (layer 5)",
+        "613.1e",
+        whole=(
+            r"(?:until end of turn, )?this (?:is|becomes) (?:all colors|colorless|the chosen color)(?: until end of turn)?\.",
+            r"each nonland permanent you control is all colors\.",
+        ),
+    ),
+    Dummy(
+        "has-extra-creature-types",
+        "this has the stated creature types in addition to its own, or every creature type (layer 4)",
+        "205.3m",
+        whole=(
+            r"this is also an? [a-z]+(?:, [a-z]+)*,? and [a-z]+\.",
+            r"this is every creature type\.",
+        ),
+    ),
+    Dummy(
+        "has-abilities-of-others",
+        "this has the activated (or loyalty, or all) abilities of the named other objects (cards"
+        " exiled with it, cards in a graveyard, permanents), with the stated exceptions (layer 6)",
+        "613.1f",
+        whole=(
+            r"(?:as long as [^,]+, )?(?:this|it) has (?:all|each) (?:activated |loyalty )?abilit(?:y|ies) of [^.]+\.",
+            r"this gains all activated abilities of target creature(?: until end of turn)?\.",
+        ),
+    ),
+    Dummy(
+        "gains-keyword-of-choice",
+        "the named creature gains your choice of the listed keyword abilities (chosen as this"
+        " resolves) until end of turn",
+        "608.2d",
+        whole=(
+            r"(?:until end of turn, )?this gains your choice of [a-z ]+(?:, [a-z ]+)*,? or [a-z ]+(?: until end of turn)?\.",
+        ),
+    ),
+    Dummy(
+        "pt-swap-choice",
+        "the named creature gets your choice of the two stated modifiers (+N/-N or -N/+N) until end"
+        " of turn",
+        "608.2d",
+        whole=(
+            r"(?:until end of turn, )?this gets \+(\d+)/-(\d+) or -\1/\+\2(?: until end of turn)?\.",
+        ),
+    ),
+    Dummy(
+        "cant-be-targeted-by-quality",
+        "this can't be the target of spells (or abilities) with the stated quality or controller:"
+        " it isn't a legal target for them",
+        "601.2c",
+        whole=(r"this can't be the target of [^.]+\.",),
+    ),
+    Dummy(
+        "protection-keeps-attached",
+        "a protection-granting Aura's rider: its protection doesn't make the stated Auras (or this"
+        " Aura) fall off",
+        "702.16n",
+        whole=(
+            r"this effect doesn't remove (?:this aura|auras(?: already attached to those artifacts)?|this)\.",
+        ),
+    ),
+    # -- Damage ----------------------------------------------------------------
+    Dummy(
+        "damage-amount-instead-if",
+        "the spell's damage is the second, larger amount instead if the stated condition holds as it"
+        " resolves",
+        "608.2c",
+        whole=(r"this deals (?:[0-9]+|x plus [0-9]+) damage instead(?: if [^.]+)?\.",),
+    ),
+    Dummy(
+        "damage-unless-punisher",
+        "the named player or controller may do the stated thing; unless they do, this deals the"
+        " stated damage (or they lose the stated life)",
+        "118.12a",
+        whole=(
+            r"this deals [0-9]+ damage to [^.]+? unless [^.]+\.",
+            r"each opponent loses [0-9]+ life unless [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "damage-to-each-of-n-targets",
+        "this deals the stated damage to each of the chosen targets (up to N of them, or X)",
+        "115.4",
+        whole=(
+            r"this deals (?:[0-9]+|x|five times x) damage to each of (?:up to )?(?:[a-z0-9]+) targets\.",
+        ),
+    ),
+    Dummy(
+        "protection-from-chosen-or-each",
+        "the named permanent or player has protection from the chosen quality (colour, player, card"
+        " type, card name) or from each quality of the stated set",
+        "702.16k",
+        whole=(
+            r"(?:this|you|you and creatures you control|you, planeswalkers you control, and other creatures you control)"
+            r" (?:has|have) protection from (?:the chosen (?:color|player|card type|card name)|each [^.]+)\.",
+        ),
+    ),
+    # -- Delayed triggers and replacements ---------------------------------------
+    Dummy(
+        "delayed-trigger-for-duration",
+        "a delayed triggered ability that lasts the stated duration (until end of turn, until your"
+        " next turn) and triggers each time its event happens in that time",
+        "603.7b",
+        whole=(
+            r"until (?:end of turn|your next turn|the end of your next turn), whenever [^,]+, [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "mana-production-replacement",
+        "lands (or the named mana sources) tapped for mana produce the stated mana instead of any other"
+        " type or amount (for the stated duration)",
+        "106.12b",
+        whole=(
+            r"(?:until end of turn, )?if (?:a|an|target|you tap a|a player taps a) [^,]*?for (?:two or more )?mana,"
+            r" it produces [^.]+ instead of [^.]+\.",
+            r"if tapped for mana, [^.]+ instead of any other type\.",
+            r"(?:until end of turn, )?lands tapped for mana produce [^.]+ instead of any other colou?r\.",
+            r"(?:until end of turn, )?spells and abilities you control that would add colored mana instead add [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "draw-replacement",
+        "a replacement effect for card draws: if the named player would draw (a card, or two or more),"
+        " the stated event happens instead",
+        "614.11",
+        whole=(
+            r"(?:until end of turn, )?if (?:you|a player|an opponent|target player) would draw [^,]+,"
+            r" (?:[^.]* instead|instead [^.]+)\.",
+        ),
+    ),
+    Dummy(
+        "damage-event-replacement",
+        "a replacement effect for damage: if the named source would deal (or the named object would be"
+        " dealt) damage, the stated event happens instead (different amount, counters, mill, redirect)",
+        "614.1a",
+        whole=(
+            r"(?:until end of turn, )?(?=.*\binstead\b)if (?:(?:a|an|any) [^,]*?source[^,]*?|damage) would"
+            r" (?:deal|be dealt) [^,]+, [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "life-gain-replacement",
+        "a replacement effect for life gain: if the named player would gain life, the stated event"
+        " happens instead (gain none, lose it, draw that many, gain twice that much)",
+        "119.10",
+        whole=(
+            r"(?=.*\binstead\b)if (?:you|a player|a spell or ability) would (?:gain life|cause its controller to gain life)"
+            r"[^,]*, [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "enters-replacement",
+        "a replacement effect for a permanent entering: if the named object would enter (not cast, under"
+        " an opponent's control, from exile), it is exiled, enters tapped or under your control instead",
+        "614.12",
+        whole=(
+            r"(?:until end of turn, )?(?=.*\binstead\b)if (?:a|an|one or more|this) [^,]*?would enter[^,]*, [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "action-amount-replacement",
+        "a replacement effect for one of the named player's actions (create tokens, proliferate, scry,"
+        " copy, put counters, get poison counters, pay life, roll dice): it happens differently or more"
+        " times instead",
+        "614.1a",
+        whole=(
+            r"(?=.*\binstead\b)if you would (?:create [^,]+|proliferate|scry [^,]+|copy a spell [^,]+"
+            r"|put one or more [^,]+ counters on [^,]+|get one or more poison counters|pay life[^,]*|roll [^,]+), [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "discarded-to-battlefield",
+        "a replacement effect: if an opponent's spell or ability makes you discard this, it is put onto"
+        " the battlefield (with the stated counters) instead of into your graveyard",
+        "614.1a",
+        whole=(
+            r"if a spell or ability an opponent controls causes you to discard this, put it onto the battlefield"
+            r"(?: with [^.]+?)? instead of putting it into your graveyard\.",
+        ),
+    ),
+    Dummy(
+        "self-shuffle-instead-of-graveyard",
+        "if this would be put into a graveyard from anywhere, it is revealed and shuffled into its"
+        " owner's library instead",
+        "614.1a",
+        whole=(
+            r"if this (?:card |creature |permanent |artifact )?would be put into a graveyard from anywhere,"
+            r" (?:reveal this and )?shuffle (?:it|this) into its owner's library instead\.",
+        ),
+    ),
+    Dummy(
+        "regenerate-replacement",
+        "if this would be destroyed, it is regenerated instead (tapped, removed from combat, damage"
+        " removed)",
+        "614.8",
+        whole=(r"if this would be destroyed, regenerate it\.",),
+    ),
+    Dummy(
+        "alternative-effect-if",
+        "the ability does its second, stated effect instead of the first if the condition holds as it"
+        " resolves (threshold, ferocious, landfall, delirium and the like)",
+        "608.2c",
+        whole=(
+            r"(?!.*\bwould\b)(?=.*\binstead\b)if (?:there (?:are|is)|you (?:control|had|have|gained|cast this|attacked)"
+            r"|you're|you've|at least|a creature died|[^,]*was spent)[^,]*, [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "becomes-choice-of-characteristics",
+        "as this enters (or is turned face up), it becomes your choice of the listed sets of power,"
+        " toughness, types and abilities",
+        "614.1c",
+        whole=(r"as this enters(?: or is turned face up)?, it becomes your choice of [^.]+\.",),
+    ),
+    Dummy(
+        "grants-keyword-to-cards",
+        "the named cards in a graveyard (or outside the battlefield), or the named spells you cast,"
+        " have the stated keyword ability (flashback, jump-start, unearth, encore, madness, replicate)",
+        "613.1f",
+        whole=(
+            r"each (?:other )?[a-z ,/-]*?(?:card|cards) (?:in your graveyard|you own that isn't on the battlefield)"
+            r"(?: that[^.]*?)? (?:has|have) [a-z-]+(?: \{[^}]+\}(?:\{[^}]+\})*| x)?(?:, where x is its mana value)?\.",
+            r"each [a-z ,-]*?spell you cast(?: that's [^.]+?)? has [a-z-]+(?: \{[^}]+\}(?:\{[^}]+\})*)?\.",
+        ),
+    ),
+    Dummy(
+        "separate-into-piles",
+        "the named player separates the stated objects into piles (face up unless stated); a later"
+        " instruction acts on a chosen pile",
+        "700.3",
+        whole=(
+            r"(?:each|target) (?:opponent|player|defending player) (?:separates|divides) [^.]+? into (?:two|\"left\") piles?[^.]*\.",
+        ),
+    ),
+    Dummy(
+        "skip-step",
+        "the named players skip their (next) untap step, draw step or turn",
+        "614.10",
+        whole=(
+            r"(?:each opponent|each player|you|target player) skips? (?:their|your) (?:next )?(?:untap step|draw step|turn)\.",
+        ),
+    ),
+)
