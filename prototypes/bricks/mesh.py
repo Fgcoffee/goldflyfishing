@@ -1465,6 +1465,16 @@ def frame_condition(lead: str, quotes):
 PHRASE_PREFIX = "phrase-"
 
 
+def _named_sentence(words: str) -> Effect | None:
+    """A whole sentence that is a registered kind, as its placeholder."""
+    from mtgfish.parser import dummies
+
+    named = dummies.whole(words)
+    if named is None:
+        return None
+    return Effect(kind=EffectKind.DUMMY, rule=named.name, text=words)
+
+
 def placeholder(part: str, words: str) -> Effect:
     """A stretch the old parser can't read. If its words are a kind the parser has
     named ("roll a d20", "this can be your commander"), it is that kind: read,
@@ -1616,10 +1626,18 @@ def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> li
     """The old parser takes the longest run of units it can read; the glue handles the rest."""
     if reading.partial and units:
         words = unfuzz(" ".join(u[3] for u in units), quotes)
-        if not reading.refers_back(words) and old_read_rephrased(words) is None:
-            glued = condition_glue(words, reading)
-            if glued is not None:
-                return glued
+        if old_read_rephrased(words) is None:
+            named = _named_sentence(words)
+            if named is not None:
+                # a sentence that is exactly one registered kind ("if this would be
+                # put into a graveyard from anywhere, reveal this and shuffle it into
+                # its owner's library instead"): kept whole, not cut at its "and"
+                reading.unread.append(words)
+                return [named]
+            if not reading.refers_back(words):
+                glued = condition_glue(words, reading)
+                if glued is not None:
+                    return glued
     out: list[Effect] = []
     may = None
     i = 0

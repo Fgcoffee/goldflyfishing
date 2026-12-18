@@ -29,6 +29,7 @@ import { manaValue } from "../mana/ir_value";
 import { Act, prohibited } from "../cr500_turn_structure/restrictions";
 import { replacementHooks } from "../cr600_spells_and_abilities/replacement_hooks";
 import { removeFromZone } from "../zones";
+import { extraTokensInstead } from "../dummies";
 
 const STATIC: number = ir("AbilityKind.STATIC");
 const ZERO_COST: ManaCost = { $: "ManaCost", symbols: [] };
@@ -196,7 +197,7 @@ export function createTokens(
   spec: TokenSpec,
   controller: PlayerId,
   count = 1,
-  options: { source?: ObjectId; card?: unknown } = {},
+  options: { source?: ObjectId; card?: unknown; applied?: ReadonlySet<ObjectId> } = {},
 ): GameObject[] {
   const source = options.source ?? NO_OBJECT;
   if (count <= 0) return [];
@@ -236,6 +237,14 @@ export function createTokens(
     if (flag(spec.enters_attacking)) enterAttacking(game, obj);
     emit(game, event(EventKind.TOKEN_CREATED, { objectId: obj.id, player: controller, source }));
     emit(game, event(EventKind.ENTERS_BATTLEFIELD, { objectId: obj.id, player: controller }));
+  }
+  // "Those tokens plus an additional Food token are created instead" (Peregrin
+  // Took; rules/dummies.ts extraTokensInstead): each such replacement once.
+  if (created.length > 0) {
+    const applied = new Set(options.applied ?? []);
+    const extras = extraTokensInstead(game, controller, spec, created.length, applied);
+    for (const extra of extras) applied.add(extra.source);
+    for (const extra of extras) created.push(...createTokens(game, extra.spec, controller, extra.count, { source, applied }));
   }
   return created;
 }

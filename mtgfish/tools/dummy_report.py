@@ -38,10 +38,10 @@ def _empty() -> dict:
     return {"cards": {}, "top1000": set(), "top5000": set(), "unlock": {}}
 
 
-def _dummies_of(ability: dict) -> list[tuple[str, tuple[str, ...]]]:
+def _dummies_of(ability: dict) -> list[tuple[str, tuple[str, ...], str | None]]:
     if "dummies" in ability:
-        return [(rule, tuple(keywords)) for rule, keywords in ability["dummies"]]
-    return [(name, ()) for name in _MARK.findall(ability.get("ir", ""))]
+        return [(d[0], tuple(d[1]), d[2] if len(d) > 2 else None) for d in ability["dummies"]]
+    return [(name, (), None) for name in _MARK.findall(ability.get("ir", ""))]
 
 
 #: A card's missing kind when part of it is not even parsed.
@@ -57,8 +57,8 @@ def _missing(row: dict) -> set[str]:
     for ability in row["abilities"]:
         if not ability.get("parsed", ability["ok"]):
             out.add(UNPARSED)
-        for rule, keywords in _dummies_of(ability):
-            if not is_working(rule, keywords):
+        for rule, keywords, text in _dummies_of(ability):
+            if not is_working(rule, keywords, text):
                 out.add(rule)
     return out
 
@@ -76,7 +76,7 @@ def tally_records(records) -> dict[str, dict]:
     for row in records:
         rank = row.get("rank")
         for ability in row["abilities"]:
-            for name, _ in _dummies_of(ability):
+            for name, _, _text in _dummies_of(ability):
                 entry = out.setdefault(name, _empty())
                 entry["cards"][row["name"]] = rank
                 if rank is not None and rank <= 1000:

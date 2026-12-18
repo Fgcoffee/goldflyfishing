@@ -169,3 +169,17 @@ def test_dummy_names_are_unique_and_each_has_needs_and_patterns():
     names = Counter(d.name for d in DUMMIES)
     assert [n for n, c in names.items() if c > 1] == []
     assert all(d.needs.strip() for d in DUMMIES)
+
+
+def test_a_partly_built_kind_works_only_for_the_wordings_the_engine_reads():
+    """F95: engine/status/partial_kinds.json (the engine's UNDERSTOOD table, kept in step by
+    engine/test/rules/partial_kinds.test.ts) decides "working" for those kinds."""
+    partial = dummies.PARTIAL_KINDS
+    assert set(partial) <= set(dummies.ENGINE_IMPLEMENTED)
+    assert "becomes-creature-until-end-of-turn" in partial
+    read = "This land becomes a 2/2 creature with all creature types until end of turn. It's still a land."
+    assert read in partial["becomes-creature-until-end-of-turn"]
+    assert dummies.is_working("becomes-creature-until-end-of-turn", (), read)
+    assert not dummies.is_working("becomes-creature-until-end-of-turn", (), "This land becomes an X/X creature until end of turn.")
+    assert not dummies.is_working("becomes-creature-until-end-of-turn")  # no text: not known to be read
+    assert dummies.is_working("keyword-ripple")  # a fully built kind needs no text

@@ -1,0 +1,360 @@
+"""Family M placeholder kinds: the mesh's unread tail
+(mtgfish/parser/families/m_tail.py). Phrases are from the unread queue
+(prototypes/bricks/reports/whole_body.tsv), with the card's name already
+"this"."""
+
+from __future__ import annotations
+
+import pytest
+
+from mtgfish.parser import dummies
+from mtgfish.parser.families import m_tail
+
+MATCHES = [
+    (
+        "spend-mana-as-any-type",
+        "you may spend mana as though it were mana of any color to activate those abilities",
+    ),
+    ("spend-mana-as-any-type", "you may spend mana as though it were mana of any color"),
+    ("spend-mana-as-any-type", "you may spend white mana as though it were mana of any color"),
+    ("spend-mana-as-any-type", "you may spend other mana only as though it were colorless mana"),
+    (
+        "spend-mana-as-any-type",
+        "you may spend mana from snow sources as though it were mana of any color to cast those spells",
+    ),
+    ("spend-mana-as-any-type", "you can spend mana of any type to cast creature spells"),
+    ("mana-doesnt-empty", "you don't lose unspent red mana as steps"),
+    ("mana-doesnt-empty", "until end of turn, you don't lose this mana as steps and phases end"),
+    (
+        "mana-doesnt-empty",
+        "until end of turn, you don't lose unspent red mana as steps and phases end",
+    ),
+    ("spell-count-limit", "each player can't cast more than one spell each turn"),
+    ("spell-count-limit", "each player can't cast more than one noncreature spell each turn"),
+    ("spell-count-limit", "you can't cast more than one spell each turn"),
+    ("spell-count-limit", "you can cast no more than two spells each turn"),
+    (
+        "spell-count-limit",
+        "each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells",
+    ),
+    (
+        "cast-timing-only-as-sorcery",
+        "each opponent can cast spells only any time they could cast a sorcery",
+    ),
+    ("cast-timing-only-as-sorcery", "you can cast spells only during your turn"),
+    (
+        "cast-timing-only-as-sorcery",
+        "each opponent can't cast instant or sorcery spells during that player's next turn",
+    ),
+    (
+        "cast-from-graveyard-permission",
+        "you may cast this from your graveyard using its blitz ability",
+    ),
+    ("cast-from-graveyard-permission", "you may cast this from your graveyard or from exile"),
+    ("cast-from-graveyard-permission", "you may cast this from your graveyard by paying 3 life"),
+    (
+        "cast-from-graveyard-permission",
+        "you may cast this from your graveyard, but not from anywhere else",
+    ),
+    (
+        "cast-from-graveyard-permission",
+        "you may cast creature spells with power or toughness 1 or less from your graveyard",
+    ),
+    (
+        "cast-from-graveyard-permission",
+        "you may cast instant and sorcery spells from your graveyard by paying 1 life in addition to their other costs",
+    ),
+    (
+        "cast-from-graveyard-permission",
+        "you may cast it from your graveyard as an adventure until the end of your next turn",
+    ),
+    ("play-from-exile-with-this", "you may play cards exiled with this"),
+    ("play-from-exile-with-this", "you may cast spells from among cards exiled with this"),
+    ("play-from-exile-with-this", "you may play lands from among cards exiled with this"),
+    (
+        "play-from-exile-with-this",
+        "you may cast Dinosaur creature spells from among cards you own exiled with this",
+    ),
+    ("play-from-exile-with-this", "you may look at cards exiled with this"),
+    (
+        "play-from-exile-with-this",
+        "until end of turn, you may cast spells from among those exiled cards, and you may spend mana as though it were mana of any color to cast those spells",
+    ),
+    (
+        "play-from-exile-with-this",
+        "until end of turn, you may cast spells from among cards exiled with this saga, and you may spend mana as though it were mana of any color to cast them",
+    ),
+    ("play-from-exile-with-this", "until end of turn, you may play a card exiled with this"),
+    ("play-from-exile-with-this", "until end of turn, you may play cards you own exiled with this"),
+    (
+        "activate-as-though-haste",
+        "you may activate abilities of creatures you control as though those creatures had haste",
+    ),
+    (
+        "loyalty-ability-timing",
+        "you may activate loyalty abilities of this on any player's turn any time you could cast an instant",
+    ),
+    (
+        "loyalty-ability-timing",
+        "you may activate the loyalty abilities of planeswalkers you control twice each turn rather than only once",
+    ),
+    (
+        "loyalty-ability-timing",
+        "you may activate her loyalty abilities any time you could cast an instant",
+    ),
+    (
+        "loyalty-ability-timing",
+        "you may activate equip abilities any time you could cast an instant",
+    ),
+    ("additional-land-plays", "each player may play an additional land on each of their turns"),
+    ("additional-land-plays", "you may play up to three additional lands this turn"),
+    ("cant-lose-or-win", "you can't lose the game"),
+    ("cant-lose-or-win", "you can't win the game"),
+    ("cant-lose-or-win", "you can't lose life this turn, you can't lose the game this turn"),
+    ("cant-lose-or-win", "you can't get poison counters"),
+    ("draw-count-limit", "each opponent can't draw more than one card each turn"),
+    ("maximum-hand-size-change", "each opponent's maximum hand size is reduced by seven"),
+    ("control-player-turn", "you control target player during that player's next turn"),
+    ("control-player-turn", "you gain control of target opponent during that player's next turn"),
+    ("control-player-turn", "you control target opponent during their next combat phase"),
+    (
+        "emblem-with-ability",
+        'you get an emblem with "Untap all permanents you control during each opponent\'s untap step" and "You draw a card during each opponent\'s draw step."',
+    ),
+    ("emblem-with-ability", 'you get an emblem with "Creatures you control get +1/+1."'),
+    (
+        "blocked-by-at-most-one",
+        "each creature you control can't be blocked by more than one creature",
+    ),
+    (
+        "blocked-by-at-most-one",
+        "each creature you control with power 4 or greater can't be blocked by more than one creature",
+    ),
+    ("sets-own-color", "this is all colors"),
+    ("sets-own-color", "this becomes colorless"),
+    ("sets-own-color", "this is the chosen color"),
+    ("sets-own-color", "each nonland permanent you control is all colors"),
+    ("has-extra-creature-types", "this is also a Cleric, Rogue, Warrior, and Wizard"),
+    ("has-extra-creature-types", "this is every creature type"),
+    (
+        "has-abilities-of-others",
+        "this has all activated abilities of all creature cards exiled with it",
+    ),
+    (
+        "has-abilities-of-others",
+        "this has all loyalty abilities of all other planeswalkers on the battlefield",
+    ),
+    (
+        "has-abilities-of-others",
+        "this has all activated abilities of lands your opponents control except mana abilities",
+    ),
+    ("has-abilities-of-others", "this gains all activated abilities of target creature"),
+    ("gains-keyword-of-choice", "this gains your choice of flying, deathtouch, or lifelink"),
+    ("gains-keyword-of-choice", "this gains your choice of flying or lifelink"),
+    ("gains-keyword-of-choice", "this gains your choice of first strike, vigilance, or trample"),
+    ("pt-swap-choice", "this gets +1/-1 or -1/+1"),
+    ("pt-swap-choice", "this gets +2/-2 or -2/+2"),
+    (
+        "cant-be-targeted-by-quality",
+        "this can't be the target of white spells or abilities from white sources",
+    ),
+    ("cant-be-targeted-by-quality", "this can't be the target of aura spells"),
+    ("protection-keeps-attached", "this effect doesn't remove this aura"),
+    (
+        "protection-keeps-attached",
+        "this effect doesn't remove auras already attached to those artifacts",
+    ),
+    ("damage-amount-instead-if", "this deals 5 damage instead if a creature died this turn"),
+    ("damage-amount-instead-if", "this deals X plus 2 damage instead"),
+    (
+        "damage-unless-punisher",
+        "this deals 3 damage to that player unless they put a -1/-1 counter on a creature they control",
+    ),
+    (
+        "damage-unless-punisher",
+        "this deals 2 damage to that player unless they sacrifice a creature of their choice",
+    ),
+    (
+        "damage-unless-punisher",
+        "each opponent loses 3 life unless that player sacrifices a nonland permanent of their choice or discards a card",
+    ),
+    ("damage-to-each-of-n-targets", "this deals X damage to each of up to three targets"),
+    ("damage-to-each-of-n-targets", "this deals 6 damage to each of up to six targets"),
+    ("damage-to-each-of-n-targets", "this deals 2 damage to each of two targets"),
+    ("damage-to-each-of-n-targets", "this deals five times X damage to each of up to X targets"),
+    (
+        "has-abilities-of-others",
+        "as long as this is on the battlefield, it has all activated abilities of all creature cards in all graveyards",
+    ),
+    (
+        "has-abilities-of-others",
+        "as long as the top card of your library is a Goblin card, this has all activated abilities of that card",
+    ),
+    ("protection-from-chosen-or-each", "this has protection from the chosen player"),
+    (
+        "protection-from-chosen-or-each",
+        "this has protection from each color among permanents you control",
+    ),
+    ("protection-from-chosen-or-each", "you have protection from each of your opponents"),
+    (
+        "protection-from-chosen-or-each",
+        "you and creatures you control have protection from the chosen card type",
+    ),
+    (
+        "delayed-trigger-for-duration",
+        "until end of turn, whenever a creature you control deals combat damage to a player, investigate",
+    ),
+    (
+        "delayed-trigger-for-duration",
+        "until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -1/-0",
+    ),
+    (
+        "delayed-trigger-for-duration",
+        "until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}",
+    ),
+    (
+        "mana-production-replacement",
+        "if a land is tapped for mana, it produces {B} instead of any other type",
+    ),
+    (
+        "mana-production-replacement",
+        "if a land is tapped for two or more mana, it produces {C} instead of any other type",
+    ),
+    (
+        "mana-production-replacement",
+        "until end of turn, if you tap a land you control for mana, it produces {U} instead of any other type",
+    ),
+    (
+        "mana-production-replacement",
+        "if tapped for mana, Plains produce {R}, Swamps produce {G}, Mountains produce {W}, and Forests produce {B} instead of any other type",
+    ),
+    (
+        "mana-production-replacement",
+        "until end of turn, lands tapped for mana produce mana of the chosen color instead of any other color",
+    ),
+    ("draw-replacement", "if a player would draw a card, that player skips that draw instead"),
+    (
+        "draw-replacement",
+        "if you would draw a card while your library has no cards in it, you win the game instead",
+    ),
+    (
+        "draw-replacement",
+        "until end of turn, if target player would draw a card, instead that player skips that draw and you draw a card",
+    ),
+    (
+        "damage-event-replacement",
+        "if a source would deal 4 or more damage to a permanent or player, that source deals 3 damage to that permanent or player instead",
+    ),
+    (
+        "damage-event-replacement",
+        "if damage would be dealt to this, put that many +1/+1 counters on it instead",
+    ),
+    (
+        "damage-event-replacement",
+        "if a source you control would deal noncombat damage to a creature an opponent controls, put that many -1/-1 counters on that creature instead",
+    ),
+    ("life-gain-replacement", "if you would gain life, draw that many cards instead"),
+    ("life-gain-replacement", "if a player would gain life, that player gains no life instead"),
+    (
+        "enters-replacement",
+        "if a nontoken creature would enter and it wasn't cast, exile it instead",
+    ),
+    (
+        "enters-replacement",
+        "until end of turn, if a creature would enter and it wasn't cast, exile it instead",
+    ),
+    ("action-amount-replacement", "if you would proliferate, proliferate twice instead"),
+    (
+        "action-amount-replacement",
+        "if you would create a Clue, Food, or Treasure token, instead create one of each",
+    ),
+    (
+        "action-amount-replacement",
+        "if you would scry a number of cards, draw that many cards instead",
+    ),
+    (
+        "discarded-to-battlefield",
+        "if a spell or ability an opponent controls causes you to discard this, put it onto the battlefield instead of putting it into your graveyard",
+    ),
+    ("regenerate-replacement", "if this would be destroyed, regenerate it"),
+    (
+        "self-shuffle-instead-of-graveyard",
+        "if this would be put into a graveyard from anywhere, reveal this and shuffle it into its owner's library instead",
+    ),
+    (
+        "alternative-effect-if",
+        "if there are seven or more cards in your graveyard, instead destroy all enchantments",
+    ),
+    (
+        "alternative-effect-if",
+        "if you control a creature with power 4 or greater, counter that spell instead",
+    ),
+    (
+        "alternative-effect-if",
+        "if you had a land enter the battlefield under your control this turn, draw three cards instead",
+    ),
+    (
+        "alternative-effect-if",
+        "if at least three red mana was spent to cast this, it deals 4 damage instead",
+    ),
+    ("spell-count-limit", "each player can't cast more than one non- Phyrexian spell each turn"),
+    ("draw-count-limit", "each player can't draw more than one card each turn"),
+    ("additional-land-plays", "each player may play an additional land during each of their turns"),
+    (
+        "grants-keyword-to-cards",
+        "each non-lesson instant and sorcery card in your graveyard has flashback",
+    ),
+    (
+        "grants-keyword-to-cards",
+        "each creature card in your graveyard that's a Cleric, Rogue, Warrior, and/or Wizard has unearth {1}{B}",
+    ),
+    (
+        "grants-keyword-to-cards",
+        "each Vampire creature card you own that isn't on the battlefield has madness",
+    ),
+    (
+        "grants-keyword-to-cards",
+        "each spell you cast that's exactly three colors has replicate {3}",
+    ),
+    ("grants-keyword-to-cards", "each saga spell you cast has replicate"),
+    ("separate-into-piles", "each opponent separates the creatures they control into two piles"),
+    ("separate-into-piles", "each player separates all nontoken lands they control into two piles"),
+    ("skip-step", "each opponent skips their next untap step"),
+    ("skip-step", "each player skips their untap step"),
+    (
+        "becomes-choice-of-characteristics",
+        "as this enters, it becomes your choice of a 3/3 creature, a 2/2 creature with flying, or a 1/6 creature with defender",
+    ),
+]
+
+
+@pytest.mark.parametrize(("kind", "words"), MATCHES)
+def test_matches(kind, words):
+    found = dummies.whole(words)
+    assert found is not None and found.name == kind, (words, found and found.name)
+
+
+NON_MATCHES = [
+    "you may spend mana",
+    "this deals 3 damage to any target",
+    "this has flying",
+    "this is a creature",
+    "each player draws a card",
+    "if you do, draw a card",
+    "if a creature died this turn, draw a card",
+    "until end of turn, target creature gets +1/+1",
+]
+
+
+@pytest.mark.parametrize("words", NON_MATCHES)
+def test_leaves_alone(words):
+    found = dummies.whole(words)
+    assert found is None or found.name not in {d.name for d in m_tail.DUMMIES}, (
+        words,
+        found and found.name,
+    )
+
+
+def test_each_kind_cites_a_rule():
+    for d in m_tail.DUMMIES:
+        assert d.rule and d.needs and d.whole, d.name

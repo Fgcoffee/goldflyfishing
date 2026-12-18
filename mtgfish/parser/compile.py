@@ -2182,7 +2182,7 @@ def working(ability: Ability) -> bool:
     if _unread_cost(ability) or (ability.activation_condition is not None and ability.activation_condition.is_unparsed):
         return False
     return parsed(ability) and all(
-        is_working(node.rule, node.keywords)
+        is_working(node.rule, node.keywords, node.text)
         for effect in ability.effects
         for node in effect.walk()
         if node.kind is EffectKind.DUMMY
