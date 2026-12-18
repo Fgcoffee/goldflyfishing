@@ -86,6 +86,22 @@ function placeholderFlags(effect: Record<string, unknown>): Set<string> {
  * Kinds built for some wordings only: a placeholder of such a kind whose
  * wording isn't read keeps its ability inactive (as an unbuilt kind would).
  */
+/**
+ * The kinds built for some wordings only (F95): `engine/status/partial_kinds.json`
+ * lists, per kind, every wording in the card pool and whether it is read;
+ * the Python side's "working" count reads that file (partial_kinds.test.ts
+ * keeps it in step with UNDERSTOOD).
+ */
+export function partialKinds(): string[] {
+  return Object.keys(UNDERSTOOD).sort();
+}
+
+/** Whether a placeholder of this kind with these words is read (true for a fully built kind). */
+export function understoodWording(rule: string, text: string): boolean {
+  const check = UNDERSTOOD[rule];
+  return check === undefined ? IMPLEMENTED_DUMMIES.has(rule) : IMPLEMENTED_DUMMIES.has(rule) && check({ $: "Effect", text } as unknown as Effect);
+}
+
 const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "becomes-creature-until-end-of-turn": (e) => animationOf(String(e.text ?? "")) !== null,
   "cast-only-restriction": (e) => castRestrictionOf(String(e.text ?? "")) !== null,

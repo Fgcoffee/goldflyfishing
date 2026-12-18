@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 863/1000 fully read
 Top  5000 by play rate: 3196/5000 fully read
 Parsed:     cards 32558 of 33032 (98.57%); abilities 63100 of 63613 (99.19%)
-Working:    cards 19265 of 33032 (58.32%); abilities 47269 of 63613 (74.31%)
+Working:    cards 19205 of 33032 (58.14%); abilities 47200 of 63613 (74.20%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 855
-Top  5000: parsed 4920, working 3091
+Top  5000: parsed 4920, working 3089
 ```
 
 ## How placeholders work
@@ -198,6 +198,9 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`trigger-once-each-turn`](#trigger-once-each-turn) | not built | drawback | 0 / 0 / 0 | 0 / 0 / 0 | 603.2h |
 | [`untap-attackers`](#untap-attackers) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.26 |
 | [`vote-result`](#vote-result) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.38a |
+| [`next-time-this-turn`](#next-time-this-turn) | built | - | 0 / 1 / 47 | 0 / 2 / 69 | 615.7 |
+| [`becomes-creature-until-end-of-turn`](#becomes-creature-until-end-of-turn) | built | - | 0 / 1 / 6 | 0 / 12 / 70 | 613.1d |
+| [`cast-only-restriction`](#cast-only-restriction) | built | - | 0 / 0 / 7 | 0 / 4 / 65 | 601.3 |
 | [`mana-colour-limit`](#mana-colour-limit) | built | drawback | 0 / 0 / 0 | 8 / 14 / 20 | 106.7 |
 | [`activation-cost-change`](#activation-cost-change) | built | - | 0 / 0 / 0 | 5 / 6 / 29 | 601.2f |
 | [`keyword-storm`](#keyword-storm) | built | - | 0 / 0 / 0 | 3 / 10 / 35 | 702.40a |
@@ -215,14 +218,12 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-eternalize`](#keyword-eternalize) | built | - | 0 / 0 / 0 | 1 / 2 / 12 | 702.129a |
 | [`keyword-splice`](#keyword-splice) | built | - | 0 / 0 / 0 | 1 / 1 / 30 | 702.47a |
 | [`keyword-harmonize`](#keyword-harmonize) | built | - | 0 / 0 / 0 | 1 / 1 / 12 | 702.180a |
-| [`becomes-creature-until-end-of-turn`](#becomes-creature-until-end-of-turn) | built | - | 0 / 0 / 0 | 0 / 12 / 70 | 613.1d |
 | [`keyword-annihilator`](#keyword-annihilator) | built | - | 0 / 0 / 0 | 0 / 10 / 14 | 702.86a |
 | [`can-be-your-commander`](#can-be-your-commander) | built | - | 0 / 0 / 0 | 0 / 9 / 32 | 903.3 |
 | [`keyword-myriad`](#keyword-myriad) | built | - | 0 / 0 / 0 | 0 / 9 / 23 | 702.116a |
 | [`keyword-miracle`](#keyword-miracle) | built | - | 0 / 0 / 0 | 0 / 5 / 17 | 702.94a |
 | [`keyword-impending`](#keyword-impending) | built | - | 0 / 0 / 0 | 0 / 5 / 6 | 702.176a |
 | [`doesnt-untap-next-untap-step`](#doesnt-untap-next-untap-step) | built | - | 0 / 0 / 0 | 0 / 4 / 98 | 502.3 |
-| [`cast-only-restriction`](#cast-only-restriction) | built | - | 0 / 0 / 0 | 0 / 4 / 65 | 601.3 |
 | [`prepared`](#prepared) | built | - | 0 / 0 / 0 | 0 / 4 / 41 |  |
 | [`keyword-encore`](#keyword-encore) | built | - | 0 / 0 / 0 | 0 / 4 / 26 | 702.141a |
 | [`choose-discard-from-hand`](#choose-discard-from-hand) | built | - | 0 / 0 / 0 | 0 / 3 / 49 | 701.9b |
@@ -232,7 +233,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-devour`](#keyword-devour) | built | - | 0 / 0 / 0 | 0 / 3 / 23 | 702.82a |
 | [`keyword-living-weapon`](#keyword-living-weapon) | built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.92a |
 | [`keyword-dethrone`](#keyword-dethrone) | built | - | 0 / 0 / 0 | 0 / 3 / 9 | 702.105a |
-| [`next-time-this-turn`](#next-time-this-turn) | built | - | 0 / 0 / 0 | 0 / 2 / 69 | 615.7 |
 | [`keyword-backup`](#keyword-backup) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.165a |
 | [`keyword-partner-with`](#keyword-partner-with) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.124 |
 | [`keyword-soulbond`](#keyword-soulbond) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.95a |
@@ -1154,7 +1154,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Jaheira, Harper Emissary, Klement, Novice Acolyte, Alora, Rogue Companion, Lae'zel, Githyanki Warrior, Skanos, Dragon Vassal, Wilson, Bear Comrade, Vhal, Eager Scholar, Ambergris, Citadel Agent
+- **Cards it would switch on:** Skanos, Dragon Vassal, Jaheira, Harper Emissary, Rasaad, Monk of Selûne, Ambergris, Citadel Agent, Lae'zel, Githyanki Warrior, Alora, Rogue Companion, Sarevok the Usurper, Vhal, Eager Scholar
 
 Examples (most played first):
 
@@ -1217,7 +1217,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Lizardfolk Librarians, Terrors of the Track, Dragonblood Twins, Moradin's Disciples, Ranger Squadron, Warriors of Tiamat, Giant Fire Beetles, Amber-Plate Ainok
+- **Cards it would switch on:** Moradin's Disciples, Warriors of Tiamat, Lizardfolk Librarians, Dragonblood Twins, Tiefling Outcasts, Giant Fire Beetles, Ranger Squadron, Soldiers of the Watch
 
 Examples (most played first):
 
@@ -2573,6 +2573,69 @@ Examples (most played first):
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
 - **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
 
+### next-time-this-turn
+
+- **Status:** built. **Flags:** -. **CR:** 615.7
+- **What the engine needs:** a one-shot replacement or prevention for the next matching event this turn ("the next time a source of your choice would deal damage to you this turn, prevent that damage")
+- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 69 in all.
+- **Unlock:** building it makes 47 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Deflecting Palm, Martyr's Cause, Penance, New Way Forward, Stunning Reversal, Dark Sphere, Soulfire Grand Master, Words of Waste
+
+Examples (most played first):
+
+- **Deflecting Palm** (#1137): The next time a source of your choice would deal damage to you this turn, prevent that damage. If damage is prevented this way, this deals that much damage to that source's controller.
+  - parser's reading: Continuously: (recognised, done by the engine: next-time-this-turn).
+- **Biomancer's Familiar** (#3038): {T}: The next time target creature adapts this turn, it adapts as though it had no +1/+1 counters on it.
+  - parser's reading: Pay {T}: (recognised, done by the engine: next-time-this-turn).
+- **Martyr's Cause** (#8104): Sacrifice a creature: The next time a source of your choice would deal damage to any target this turn, prevent that damage.
+  - parser's reading: Pay sacrifice 1 creature: (recognised, done by the engine: next-time-this-turn).
+- **Penance** (#10079): Put a card from your hand on top of your library: The next time a black or red source of your choice would deal damage this turn, prevent that damage.
+  - parser's reading: Continuously: (recognised, done by the engine: next-time-this-turn).
+- **New Way Forward** (#11228): The next time a source of your choice would deal damage to you this turn, prevent that damage. When damage is prevented this way, this deals that much damage to that source's controller and you draw that many cards.
+  - parser's reading: Continuously: (recognised, done by the engine: next-time-this-turn).
+
+### becomes-creature-until-end-of-turn
+
+- **Status:** built. **Flags:** -. **CR:** 613.1d
+- **What the engine needs:** animation (Mutavault, Celestial Colonnade, Raging Ravine): until end of turn this becomes a creature with the stated power/toughness, colours, creature types and keywords, and keeps its other types ("it's still a land")
+- **Cards using it:** 0 in the top 1,000, 12 in the top 5,000, 70 in all.
+- **Unlock:** building it makes 6 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Cactus Preserve, Hall of Storm Giants, Spawning Pool, Chimeric Staff, Testament of Faith, Chimeric Sphere
+
+Examples (most played first):
+
+- **Inkmoth Nexus** (#1953): {1}: This land becomes a 1/1 Phyrexian Blinkmoth artifact creature with flying and infect until end of turn. It's still a land.
+  - parser's reading: Pay {1}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
+- **Firdoch Core** (#2890): {4}: This artifact becomes a 4/4 artifact creature until end of turn.
+  - parser's reading: Pay {4}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
+- **Blinkmoth Nexus** (#3120): {1}: This land becomes a 1/1 Blinkmoth artifact creature with flying until end of turn. It's still a land.
+  - parser's reading: Pay {1}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
+- **Cactus Preserve** (#4013): {3}: Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest mana value among your commanders. It's still a land.
+  - parser's reading: Pay {3}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
+- **Lumbering Falls** (#5010): {2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land.
+  - parser's reading: Pay {2}{G}{U}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
+
+### cast-only-restriction
+
+- **Status:** built. **Flags:** -. **CR:** 601.3
+- **What the engine needs:** a restriction on when or how this spell may be cast ("cast this only during combat on your turn", "... only if ...", "... only before blockers are declared"): the cast is legal only then
+- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 65 in all.
+- **Unlock:** building it makes 7 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Twice Upon a Time // Unlikely Meeting, Feast of Blood, Grim Wanderer, Talara's Battalion, Lure of Prey, Even the Odds, Blizzard
+
+Examples (most played first):
+
+- **Berserk** (#3463): Cast this spell only before the combat damage step.
+  - parser's reading: Continuously: (recognised, done by the engine: cast-only-restriction).
+- **Illusionist's Gambit** (#3905): Cast this spell only during the declare blockers step on an opponent's turn.
+  - parser's reading: Continuously: (recognised, done by the engine: cast-only-restriction).
+- **Berserker's Frenzy** (#7315): Cast this spell only before combat or during combat before blockers are declared.
+  - parser's reading: Continuously: (recognised, done by the engine: cast-only-restriction).
+- **Mandate of Peace** (#7616): Cast this spell only during combat.
+  - parser's reading: Continuously: (recognised, done by the engine: cast-only-restriction).
+- **Delirium** (#11931): Cast this spell only during an opponent's turn.
+  - parser's reading: Continuously: (recognised, done by the engine: cast-only-restriction).
+
 ### mana-colour-limit
 
 - **Status:** built. **Flags:** drawback. **CR:** 106.7
@@ -2913,26 +2976,6 @@ Examples (most played first):
 - **Zenith Festival** (#7214): Harmonize {X}{R}{R}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-harmonize).
 
-### becomes-creature-until-end-of-turn
-
-- **Status:** built. **Flags:** -. **CR:** 613.1d
-- **What the engine needs:** animation (Mutavault, Celestial Colonnade, Raging Ravine): until end of turn this becomes a creature with the stated power/toughness, colours, creature types and keywords, and keeps its other types ("it's still a land")
-- **Cards using it:** 0 in the top 1,000, 12 in the top 5,000, 70 in all.
-- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-
-Examples (most played first):
-
-- **Inkmoth Nexus** (#1953): {1}: This land becomes a 1/1 Phyrexian Blinkmoth artifact creature with flying and infect until end of turn. It's still a land.
-  - parser's reading: Pay {1}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
-- **Firdoch Core** (#2890): {4}: This artifact becomes a 4/4 artifact creature until end of turn.
-  - parser's reading: Pay {4}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
-- **Blinkmoth Nexus** (#3120): {1}: This land becomes a 1/1 Blinkmoth artifact creature with flying until end of turn. It's still a land.
-  - parser's reading: Pay {1}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
-- **Cactus Preserve** (#4013): {3}: Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest mana value among your commanders. It's still a land.
-  - parser's reading: Pay {3}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
-- **Lumbering Falls** (#5010): {2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land.
-  - parser's reading: Pay {2}{G}{U}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
-
 ### keyword-annihilator
 
 - **Status:** built. **Flags:** -. **CR:** 702.86a
@@ -3052,26 +3095,6 @@ Examples (most played first):
   - parser's reading: Whenever this permanent enters battlefield, (recognised, done by the engine: doesnt-untap-next-untap-step).
 - **Frost Titan** (#10092): Whenever this creature enters or attacks, tap target permanent. It doesn't untap during its controller's next untap step.
   - parser's reading: Whenever this permanent attacks/enters battlefield, tap target object, then (recognised, done by the engine: doesnt-untap-next-untap-step).
-
-### cast-only-restriction
-
-- **Status:** built. **Flags:** -. **CR:** 601.3
-- **What the engine needs:** a restriction on when or how this spell may be cast ("cast this only during combat on your turn", "... only if ...", "... only before blockers are declared"): the cast is legal only then
-- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 65 in all.
-- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-
-Examples (most played first):
-
-- **Berserk** (#3463): Cast this spell only before the combat damage step.
-  - parser's reading: Continuously: (recognised, done by the engine: cast-only-restriction).
-- **Illusionist's Gambit** (#3905): Cast this spell only during the declare blockers step on an opponent's turn.
-  - parser's reading: Continuously: (recognised, done by the engine: cast-only-restriction).
-- **Berserker's Frenzy** (#7315): Cast this spell only before combat or during combat before blockers are declared.
-  - parser's reading: Continuously: (recognised, done by the engine: cast-only-restriction).
-- **Mandate of Peace** (#7616): Cast this spell only during combat.
-  - parser's reading: Continuously: (recognised, done by the engine: cast-only-restriction).
-- **Delirium** (#11931): Cast this spell only during an opponent's turn.
-  - parser's reading: Continuously: (recognised, done by the engine: cast-only-restriction).
 
 ### prepared
 
@@ -3252,26 +3275,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-dethrone).
 - **Marchesa's Infiltrator** (#22681): Dethrone
   - parser's reading: Continuously: (recognised, done by the engine: keyword-dethrone).
-
-### next-time-this-turn
-
-- **Status:** built. **Flags:** -. **CR:** 615.7
-- **What the engine needs:** a one-shot replacement or prevention for the next matching event this turn ("the next time a source of your choice would deal damage to you this turn, prevent that damage")
-- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 69 in all.
-- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-
-Examples (most played first):
-
-- **Deflecting Palm** (#1137): The next time a source of your choice would deal damage to you this turn, prevent that damage. If damage is prevented this way, this deals that much damage to that source's controller.
-  - parser's reading: Continuously: (recognised, done by the engine: next-time-this-turn).
-- **Biomancer's Familiar** (#3038): {T}: The next time target creature adapts this turn, it adapts as though it had no +1/+1 counters on it.
-  - parser's reading: Pay {T}: (recognised, done by the engine: next-time-this-turn).
-- **Martyr's Cause** (#8104): Sacrifice a creature: The next time a source of your choice would deal damage to any target this turn, prevent that damage.
-  - parser's reading: Pay sacrifice 1 creature: (recognised, done by the engine: next-time-this-turn).
-- **Penance** (#10079): Put a card from your hand on top of your library: The next time a black or red source of your choice would deal damage this turn, prevent that damage.
-  - parser's reading: Continuously: (recognised, done by the engine: next-time-this-turn).
-- **New Way Forward** (#11228): The next time a source of your choice would deal damage to you this turn, prevent that damage. When damage is prevented this way, this deals that much damage to that source's controller and you draw that many cards.
-  - parser's reading: Continuously: (recognised, done by the engine: next-time-this-turn).
 
 ### keyword-backup
 

@@ -831,6 +831,13 @@ things, which I haven't started (for the auditor to decide):
   evenly at resolution). Also open: colour / creature type from a choice
   (28 cards), blocking several creatures (18), "for as long as you control"
   durations.
+- **F95 (18 Dec): partly built kinds count honestly.** `UNDERSTOOD` kinds
+  (animation, cast-only-restriction, next-time-this-turn) are listed with
+  every wording in the pool in `engine/status/partial_kinds.json` (accepted /
+  rejected, from the engine itself via `engine/scripts/understood.ts`);
+  `is_working` reads it, so the backlog and the census count only the read
+  wordings. Regenerate after changing UNDERSTOOD: `python -m
+  mtgfish.tools.partial_kinds --write` (the vitest fails until you do).
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,

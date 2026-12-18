@@ -461,7 +461,30 @@ def flags_of(rule: str, keywords: tuple[str, ...] = ()) -> frozenset[str]:
     return FLAGS.get(rule, frozenset())
 
 
-def is_working(rule: str, keywords: tuple[str, ...] = ()) -> bool:
+def _partial_kinds() -> dict[str, frozenset[str]]:
+    """F95: the kinds the engine builds for some wordings only, with the
+    wordings it reads (engine/status/partial_kinds.json, written by
+    ``python -m mtgfish.tools.partial_kinds --write``; partial_kinds.test.ts
+    keeps it in step with the engine's UNDERSTOOD table)."""
+    import json
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[2] / "engine" / "status" / "partial_kinds.json"
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {kind: frozenset(entry["accepted"]) for kind, entry in data.items()}
+
+
+PARTIAL_KINDS: dict[str, frozenset[str]] = _partial_kinds()
+
+
+def is_working(rule: str, keywords: tuple[str, ...] = (), text: str | None = None) -> bool:
     """Whether a placeholder lets its ability play: built by the engine, or
-    a bonus (skipped while the rest runs)."""
-    return rule in ENGINE_IMPLEMENTED or BONUS in flags_of(rule, keywords)
+    a bonus (skipped while the rest runs). A partly built kind works only
+    for the wordings the engine reads (F95); with no text, it doesn't."""
+    if BONUS in flags_of(rule, keywords):
+        return True
+    if rule in PARTIAL_KINDS:
+        return text is not None and text in PARTIAL_KINDS[rule]
+    return rule in ENGINE_IMPLEMENTED
