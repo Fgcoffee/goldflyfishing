@@ -1,0 +1,128 @@
+{
+ "ir_version": 2,
+ "oracle_id": "188da0ad-8524-4fb2-915e-1876dc9df89f",
+ "name": "Peregrin Took",
+ "card_hash": "15901ca8cc56aae116180242ff8169c5",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "188da0ad-8524-4fb2-915e-1876dc9df89f",
+  "name": "Peregrin Took",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Peregrin Took",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Halfling",
+      "Citizen"
+     ]
+    },
+    "oracle_text": "If one or more tokens would be created under your control, those tokens plus an additional Food token are created instead. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nSacrifice three Foods: Draw a card.",
+    "power": "2",
+    "toughness": "3",
+    "colors": 16,
+    "keywords": [
+     "Food"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 796,
+  "scryfall_uri": "https://scryfall.com/card/ltr/181/peregrin-took?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "188da0ad-8524-4fb2-915e-1876dc9df89f",
+   "name": "Peregrin Took",
+   "face": 0,
+   "face_name": "Peregrin Took",
+   "card_hash": "15901ca8cc56aae116180242ff8169c5",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "extra-tokens-instead",
+       "text": "If one or more tokens would be created under your control, those tokens plus an additional Food token are created instead."
+      }
+     ],
+     "text": "If one or more tokens would be created under your control, those tokens plus an additional Food token are created instead."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "Sacrifice three Foods: Draw a card.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 10,
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "subtypes_all": [
+          "Food"
+         ],
+         "count": {
+          "$": "Value",
+          "constant": 3
+         }
+        },
+        "text": "sacrifice"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

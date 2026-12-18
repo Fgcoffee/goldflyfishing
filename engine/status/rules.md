@@ -831,6 +831,29 @@ things, which I haven't started (for the auditor to decide):
   evenly at resolution). Also open: colour / creature type from a choice
   (28 cards), blocking several creatures (18), "for as long as you control"
   durations.
+- **F95 (18 Dec): partly built kinds count honestly.** `UNDERSTOOD` kinds
+  (animation, cast-only-restriction, next-time-this-turn) are listed with
+  every wording in the pool in `engine/status/partial_kinds.json` (accepted /
+  rejected, from the engine itself via `engine/scripts/understood.ts`);
+  `is_working` reads it, so the backlog and the census count only the read
+  wordings. Regenerate after changing UNDERSTOOD: `python -m
+  mtgfish.tools.partial_kinds --write` (the vitest fails until you do).
+- **Built: `extra-tokens-instead`** (18 Dec; Peregrin Took, Xorn,
+  Chatterfang). CR 614.1a: "Effects that use the word 'instead' are
+  replacement effects"; CR 614.5: "A replacement effect doesn't invoke
+  itself repeatedly; it gets only one opportunity to affect an event". Read
+  (`extraTokensOf`): "those tokens plus an additional [Food/Treasure/...]
+  token", "if you would create one or more [Treasure] tokens ... plus an
+  additional [Treasure] token", "plus that many N/N [colour] [Type] creature
+  tokens". `createTokens` (tokens.ts) adds the extras from each such
+  permanent its controller controls, each once per event (the extras carry
+  the set already applied). Departure: the order is by object id (CR 616.1
+  lets the player choose), so with Peregrin Took and Chatterfang the extra
+  Food gets no Squirrel. 4 of 9 wordings read (partial_kinds.json). Test:
+  `extra_tokens_real.test.ts`. Unlock review (bench rebuilt 18 Dec from
+  bench/decks and the user_run_15nov decks, today's IR): 208 user games 35
+  differ (Xorn in a user deck; 7 winners), 200 bench 0; 0 errors, runaways
+  14 = 14.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,

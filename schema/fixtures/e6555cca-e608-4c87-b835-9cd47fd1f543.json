@@ -1,0 +1,161 @@
+{
+ "ir_version": 2,
+ "oracle_id": "e6555cca-e608-4c87-b835-9cd47fd1f543",
+ "name": "Tireless Tracker",
+ "card_hash": "c3697b84f85665d9d7065b556bdc894e",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "e6555cca-e608-4c87-b835-9cd47fd1f543",
+  "name": "Tireless Tracker",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Tireless Tracker",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Scout"
+     ]
+    },
+    "oracle_text": "Landfall — Whenever a land you control enters, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nWhenever you sacrifice a Clue, put a +1/+1 counter on this creature.",
+    "power": "3",
+    "toughness": "2",
+    "colors": 16,
+    "keywords": [
+     "Investigate",
+     "Landfall"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 675,
+  "scryfall_uri": "https://scryfall.com/card/trc/471/tireless-tracker?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "e6555cca-e608-4c87-b835-9cd47fd1f543",
+   "name": "Tireless Tracker",
+   "face": 0,
+   "face_name": "Tireless Tracker",
+   "card_hash": "c3697b84f85665d9d7065b556bdc894e",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Clue",
+        "types": 1,
+        "subtypes": [
+         "Clue"
+        ]
+       },
+       "text": "investigate"
+      }
+     ],
+     "text": "Whenever a land you control enters, investigate.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 16,
+       "controller": 1,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "text": "whenever something enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever you sacrifice a Clue, put a +1/+1 counter on this creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        52
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "subtypes_all": [
+        "Clue"
+       ],
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "uses_last_known_information": true,
+      "text": "whenever a player sacrifices something"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

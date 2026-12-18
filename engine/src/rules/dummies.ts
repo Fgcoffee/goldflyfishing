@@ -8,7 +8,7 @@
  */
 
 import { isStillPaired, pair } from "./cr700_additional_rules/soulbond";
-import type { Ability, Cost, Effect, ObjectFilter } from "../ir";
+import type { Ability, Cost, Effect, ObjectFilter, TokenSpec } from "../ir";
 import { CardType, Color, Duration, Phase, Step, Zone } from "../kernel/enums";
 import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, turnHistoryCountKey, type Game, type SpellRider } from "../kernel/game";
 import { addCounters, counterCount, isLive, ObjectKind, removeCounters } from "../kernel/gameobject";
@@ -43,7 +43,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -86,11 +86,93 @@ function placeholderFlags(effect: Record<string, unknown>): Set<string> {
  * Kinds built for some wordings only: a placeholder of such a kind whose
  * wording isn't read keeps its ability inactive (as an unbuilt kind would).
  */
+/**
+ * The kinds built for some wordings only (F95): `engine/status/partial_kinds.json`
+ * lists, per kind, every wording in the card pool and whether it is read;
+ * the Python side's "working" count reads that file (partial_kinds.test.ts
+ * keeps it in step with UNDERSTOOD).
+ */
+export function partialKinds(): string[] {
+  return Object.keys(UNDERSTOOD).sort();
+}
+
+/** Whether a placeholder of this kind with these words is read (true for a fully built kind). */
+export function understoodWording(rule: string, text: string): boolean {
+  const check = UNDERSTOOD[rule];
+  return check === undefined ? IMPLEMENTED_DUMMIES.has(rule) : IMPLEMENTED_DUMMIES.has(rule) && check({ $: "Effect", text } as unknown as Effect);
+}
+
 const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "becomes-creature-until-end-of-turn": (e) => animationOf(String(e.text ?? "")) !== null,
   "cast-only-restriction": (e) => castRestrictionOf(String(e.text ?? "")) !== null,
   "next-time-this-turn": (e) => nextTimeShieldOf(String(e.text ?? "")) !== null,
+  "extra-tokens-instead": (e) => extraTokensOf(String(e.text ?? "")) !== null,
 };
+
+// -- extra-tokens-instead -----------------------------------------------------------------
+
+const PREDEFINED_ARTIFACT_TOKENS = new Set(["Food", "Treasure", "Clue", "Blood", "Gold", "Map", "Powerstone", "Junk", "Shard", "Incubator"]);
+
+/** What an "if one or more tokens would be created ..., those tokens plus ..." replacement says. */
+export interface ExtraTokensRule {
+  /** Only tokens with this subtype set it off ("if you would create one or more Treasure tokens"); "" is any. */
+  readonly onlySubtype: string;
+  /** The additional token. */
+  readonly extra: TokenSpec;
+  /** One more, or "that many" (as many as the event creates). */
+  readonly thatMany: boolean;
+}
+
+/**
+ * Read the wordings: Peregrin Took ("If one or more tokens would be created
+ * under your control, those tokens plus an additional Food token are
+ * created instead."), Xorn ("If you would create one or more Treasure
+ * tokens, instead create those tokens plus an additional Treasure token."),
+ * Chatterfang ("... those tokens plus that many 1/1 green Squirrel creature
+ * tokens are created instead."). Anything else: null.
+ */
+export function extraTokensOf(text: string): ExtraTokensRule | null {
+  const t = text.trim();
+  let m = /^if one or more tokens would be created under your control, those tokens plus an additional (\w+) token are created instead\.?$/i.exec(t);
+  if (m !== null) return PREDEFINED_ARTIFACT_TOKENS.has(m[1]!) ? { onlySubtype: "", extra: predefinedToken(m[1]!), thatMany: false } : null;
+  m = /^if you would create one or more (\w+) tokens, instead create those tokens plus an additional (\w+) token\.?$/i.exec(t);
+  if (m !== null) return PREDEFINED_ARTIFACT_TOKENS.has(m[2]!) ? { onlySubtype: m[1]!, extra: predefinedToken(m[2]!), thatMany: false } : null;
+  m = /^if one or more tokens would be created under your control, those tokens plus that many (\d+)\/(\d+) (white|blue|black|red|green) ([A-Z][a-z]+) creature tokens are created instead\.?$/i.exec(t);
+  if (m !== null) {
+    const extra = {
+      $: "TokenSpec", name: m[4]!, types: CardType.CREATURE, subtypes: [m[4]!], colors: ANIMATION_COLOURS[m[3]!.toLowerCase()]!,
+      power: { $: "Value", constant: Number(m[1]) }, toughness: { $: "Value", constant: Number(m[2]) },
+    } as unknown as TokenSpec;
+    return { onlySubtype: "", extra, thatMany: true };
+  }
+  return null;
+}
+
+function predefinedToken(name: string): TokenSpec {
+  return { $: "TokenSpec", name, types: CardType.ARTIFACT, subtypes: [name] } as unknown as TokenSpec;
+}
+
+/**
+ * CR 614.1a: "Effects that use the word 'instead' are replacement effects."
+ * The additional tokens for one token-creating event under `controller`,
+ * from each permanent they control with such a replacement not yet applied
+ * to this event (CR 614.5: a replacement effect applies to an event only
+ * once). Order: by object id (CR 616.1 lets the affected player choose).
+ */
+export function extraTokensInstead(game: Game, controller: PlayerId, spec: TokenSpec, made: number, applied: ReadonlySet<ObjectId>): { source: ObjectId; spec: TokenSpec; count: number }[] {
+  const out: { source: ObjectId; spec: TokenSpec; count: number }[] = [];
+  for (const obj of [...permanents(game, controller)].sort((a, b) => a.id - b.id)) {
+    if (applied.has(obj.id)) continue;
+    for (const effect of dummiesOf(game, obj, EXTRA_TOKENS)) {
+      const rule = extraTokensOf(String(effect.text ?? ""));
+      if (rule === null) continue;
+      if (rule.onlySubtype !== "" && !list(spec.subtypes).includes(rule.onlySubtype)) continue;
+      out.push({ source: obj.id, spec: rule.extra, count: rule.thatMany ? made : 1 });
+    }
+  }
+  return out;
+}
+const EXTRA_TOKENS: ReadonlySet<string> = new Set(["extra-tokens-instead"]);
 
 /**
  * "The next time a [red | artifact | black or red] source of your choice
@@ -607,7 +689,7 @@ export function resolveDummy(
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead"].includes(String(effect.rule))) return true;
   if (effect.rule === "keyword-hideaway") return hideaway(game, source, controller, effect);
   if (effect.rule === "keyword-evolve") return evolve(game, source, effect);
   if (effect.rule === "keyword-soulbond") return soulbond(game, source, controller, effect);

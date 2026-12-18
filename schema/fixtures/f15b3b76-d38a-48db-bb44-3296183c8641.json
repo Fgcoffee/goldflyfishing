@@ -1,0 +1,173 @@
+{
+ "ir_version": 2,
+ "oracle_id": "f15b3b76-d38a-48db-bb44-3296183c8641",
+ "name": "Chatterfang, Squirrel General",
+ "card_hash": "6745ce2367c89a5887fc630c78d26c78",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "f15b3b76-d38a-48db-bb44-3296183c8641",
+  "name": "Chatterfang, Squirrel General",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Chatterfang, Squirrel General",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Squirrel",
+      "Warrior"
+     ]
+    },
+    "oracle_text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)\nIf one or more tokens would be created under your control, those tokens plus that many 1/1 green Squirrel creature tokens are created instead.\n{B}, Sacrifice X Squirrels: Target creature gets +X/-X until end of turn.",
+    "power": "3",
+    "toughness": "3",
+    "colors": 16,
+    "keywords": [
+     "Landwalk",
+     "Forestwalk"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 20,
+  "commander_legal": true,
+  "edhrec_rank": 1075,
+  "scryfall_uri": "https://scryfall.com/card/mh2/151/chatterfang-squirrel-general?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "f15b3b76-d38a-48db-bb44-3296183c8641",
+   "name": "Chatterfang, Squirrel General",
+   "face": 0,
+   "face_name": "Chatterfang, Squirrel General",
+   "card_hash": "6745ce2367c89a5887fc630c78d26c78",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Forestwalk",
+     "keyword": "Forestwalk",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 16,
+      "subtypes_any": [
+       "Forest"
+      ]
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "extra-tokens-instead",
+       "text": "If one or more tokens would be created under your control, those tokens plus that many 1/1 green Squirrel creature tokens are created instead."
+      }
+     ],
+     "text": "If one or more tokens would be created under your control, those tokens plus that many 1/1 green Squirrel creature tokens are created instead."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 1
+       },
+       "amount2": {
+        "$": "Value",
+        "kind": 13,
+        "operands": [
+         {
+          "$": "Value"
+         },
+         {
+          "$": "Value",
+          "kind": 1
+         }
+        ]
+       },
+       "is_targeted": true,
+       "duration": 1,
+       "text": "gets +X/-X"
+      }
+     ],
+     "text": "{B}, Sacrifice X Squirrels: Target creature gets +X/-X until end of turn.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 4,
+           "text": "{B}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 10,
+        "amount": {
+         "$": "Value",
+         "kind": 1
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "subtypes_all": [
+          "Squirrel"
+         ],
+         "count": {
+          "$": "Value",
+          "kind": 1
+         }
+        },
+        "text": "sacrifice"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -152,7 +152,7 @@ def _census_one(card) -> dict:
                 "working": working_ability(ability),
             }
             dummies = [
-                [node.rule, list(node.keywords) if is_unread_placeholder(node.rule) else []]
+                [node.rule, list(node.keywords) if is_unread_placeholder(node.rule) else [], node.text]
                 for effect in ability.effects
                 for node in effect.walk()
                 if node.kind.name == "DUMMY"

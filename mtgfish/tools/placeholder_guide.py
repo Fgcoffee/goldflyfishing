@@ -46,14 +46,15 @@ def collect(path: str) -> dict:
         for ab in row["abilities"]:
             if not ab.get("parsed", ab.get("ok")):
                 not_parsed = True
-            for rule, keywords in ab.get("dummies", []):
+            for entry in ab.get("dummies", []):
+                rule, keywords, text = entry[0], entry[1], (entry[2] if len(entry) > 2 else None)
                 k = kinds[rule]
                 k["cards"][row["name"]] = rank
                 for kw in keywords:
                     k["params"][str(kw)] += 1
                 if len(k["examples"]) < 40:
                     k["examples"].append((rank, row["name"], ab.get("text", ""), ab.get("ir", "")))
-                if not is_working(rule, tuple(keywords)):
+                if not is_working(rule, tuple(keywords), text):
                     missing.add(rule)
         if len(missing) == 1 and not not_parsed:
             kinds[next(iter(missing))]["unlock"].add((row["name"], rank))

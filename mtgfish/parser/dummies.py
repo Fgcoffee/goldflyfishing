@@ -336,7 +336,7 @@ _RIDER = [(d, re.compile(p)) for d in DUMMIES for p in d.rider]
 #: is unchanged - the engine reads the dummy by its ``rule`` - but the site
 #: no longer calls them "not implemented yet".
 ENGINE_IMPLEMENTED: frozenset[str] = frozenset(
-    {"untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "prepared", "must-be-blocked-if-able", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple"}
+    {"untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "prepared", "must-be-blocked-if-able", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead"}
 )
 
 
@@ -461,7 +461,30 @@ def flags_of(rule: str, keywords: tuple[str, ...] = ()) -> frozenset[str]:
     return FLAGS.get(rule, frozenset())
 
 
-def is_working(rule: str, keywords: tuple[str, ...] = ()) -> bool:
+def _partial_kinds() -> dict[str, frozenset[str]]:
+    """F95: the kinds the engine builds for some wordings only, with the
+    wordings it reads (engine/status/partial_kinds.json, written by
+    ``python -m mtgfish.tools.partial_kinds --write``; partial_kinds.test.ts
+    keeps it in step with the engine's UNDERSTOOD table)."""
+    import json
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[2] / "engine" / "status" / "partial_kinds.json"
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {kind: frozenset(entry["accepted"]) for kind, entry in data.items()}
+
+
+PARTIAL_KINDS: dict[str, frozenset[str]] = _partial_kinds()
+
+
+def is_working(rule: str, keywords: tuple[str, ...] = (), text: str | None = None) -> bool:
     """Whether a placeholder lets its ability play: built by the engine, or
-    a bonus (skipped while the rest runs)."""
-    return rule in ENGINE_IMPLEMENTED or BONUS in flags_of(rule, keywords)
+    a bonus (skipped while the rest runs). A partly built kind works only
+    for the wordings the engine reads (F95); with no text, it doesn't."""
+    if BONUS in flags_of(rule, keywords):
+        return True
+    if rule in PARTIAL_KINDS:
+        return text is not None and text in PARTIAL_KINDS[rule]
+    return rule in ENGINE_IMPLEMENTED
