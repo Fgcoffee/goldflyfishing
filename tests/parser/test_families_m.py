@@ -411,6 +411,17 @@ MATCHES = [
     ),
     ("enchanted-creatures-you-control-get", "creatures you control that are enchanted get +1/+1"),
     ("target-must-be-blocked", "target creature must be blocked this turn if able"),
+    ("maximum-hand-size-change", "your maximum hand size is two"),
+    (
+        "owner-puts-top-or-bottom",
+        "the owner of target nonland permanent puts it on their choice of the top or bottom of their library",
+    ),
+    ("legend-rule-off", 'the "legend rule" doesn\'t apply to permanents you control'),
+    ("legend-rule-off", 'the "legend rule" doesn\'t apply'),
+    ("nonbasic-lands-are-type", "nonbasic lands are mountains"),
+    ("players-cant-search-libraries", "players can't search libraries"),
+    ("additional-beginning-phase", "there is an additional beginning phase after this phase"),
+    ("cant-cast-during-combat", "your opponents can't cast spells during combat"),
 ]
 
 
