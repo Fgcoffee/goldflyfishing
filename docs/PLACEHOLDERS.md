@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 868/1000 fully read
 Top  5000 by play rate: 3250/5000 fully read
 Parsed:     cards 32565 of 33032 (98.59%); abilities 63104 of 63610 (99.20%)
-Working:    cards 19356 of 33032 (58.60%); abilities 47397 of 63610 (74.51%)
+Working:    cards 19349 of 33032 (58.58%); abilities 47388 of 63610 (74.50%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 859
-Top  5000: parsed 4921, working 3108
+Top  5000: parsed 4921, working 3107
 ```
 
 ## How placeholders work
@@ -96,7 +96,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`put-onto-battlefield-with-counters`](#put-onto-battlefield-with-counters) | not built | - | 0 / 1 / 8 | 0 / 2 / 11 | 122.6 |
 | [`create-role-token`](#create-role-token) | not built | - | 0 / 1 / 8 | 0 / 1 / 10 | 111.10j |
 | [`escapes-with-counters`](#escapes-with-counters) | not built | - | 0 / 1 / 8 | 0 / 1 / 10 | 702.138c |
-| [`ability-cost-increase`](#ability-cost-increase) | not built | - | 0 / 1 / 8 | 0 / 1 / 9 | 601.2f |
 | [`damage-amount-instead-if`](#damage-amount-instead-if) | not built | - | 0 / 1 / 8 | 0 / 1 / 8 | 608.2c |
 | [`maximum-hand-size-change`](#maximum-hand-size-change) | not built | - | 0 / 1 / 8 | 0 / 1 / 8 | 402.2 |
 | [`each-player-chooses-objects`](#each-player-chooses-objects) | not built | - | 0 / 1 / 7 | 0 / 1 / 7 | 608.2d |
@@ -125,6 +124,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`landwalk-ignored`](#landwalk-ignored) | not built | - | 0 / 0 / 9 | 0 / 0 / 9 | 702.14 |
 | [`additional-cost-to-cast`](#additional-cost-to-cast) | not built | drawback | 0 / 0 / 8 | 0 / 1 / 19 | 118.8 |
 | [`text-change-word`](#text-change-word) | not built | - | 0 / 0 / 8 | 0 / 0 / 8 | 612.2 |
+| [`ability-cost-increase`](#ability-cost-increase) | not built | - | 0 / 0 / 7 | 0 / 1 / 9 | 601.2f |
 | [`conditional-becomes-creature`](#conditional-becomes-creature) | not built | - | 0 / 0 / 6 | 0 / 1 / 9 | 613.1d |
 | [`mana-production-replacement`](#mana-production-replacement) | not built | - | 0 / 0 / 6 | 0 / 1 / 8 | 106.12b |
 | [`play-with-revealed`](#play-with-revealed) | not built | - | 0 / 0 / 6 | 0 / 0 / 8 | 400.2 |
@@ -265,7 +265,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`trigger-once-each-turn`](#trigger-once-each-turn) | not built | drawback | 0 / 0 / 0 | 0 / 0 / 0 | 603.2h |
 | [`untap-attackers`](#untap-attackers) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.26 |
 | [`vote-result`](#vote-result) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.38a |
-| [`spell-cost-increase`](#spell-cost-increase) | built | - | 1 / 3 / 7 | 1 / 12 / 48 | 601.2f |
+| [`spell-cost-increase`](#spell-cost-increase) | built | - | 1 / 4 / 14 | 1 / 12 / 48 | 601.2f |
 | [`others-enter-with-additional-counters`](#others-enter-with-additional-counters) | built | replacement | 0 / 3 / 9 | 1 / 8 / 22 | 614.1c |
 | [`extra-tokens-instead`](#extra-tokens-instead) | built | replacement | 0 / 2 / 5 | 2 / 7 / 10 | 614.1a |
 | [`next-time-this-turn`](#next-time-this-turn) | built | - | 0 / 1 / 47 | 0 / 2 / 69 | 615.7 |
@@ -1271,27 +1271,6 @@ Examples (most played first):
 - **Phoenix of Ash** (#17437): This creature escapes with a +1/+1 counter on it.
   - parser's reading: Continuously: (recognised, not implemented yet: escapes-with-counters).
 
-### ability-cost-increase
-
-- **Status:** not built. **Flags:** -. **CR:** 601.2f
-- **What the engine needs:** activated abilities matching the filter cost the named mana more (or the named additional cost) to activate, except mana abilities where stated
-- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 9 in all.
-- **Unlock:** building it makes 8 cards fully working (0 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Kopala, Warden of Waves, Tithe Taker, Suppression Field, Oppressive Rays, Skyseer's Chariot, Eidolon of Obstruction, Gloom, Brutal Suppression
-
-Examples (most played first):
-
-- **Kopala, Warden of Waves** (#4228): Abilities your opponents activate that target a Merfolk you control cost {2} more to activate.
-  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
-- **Tithe Taker** (#7978): During your turn, spells your opponents cast cost {1} more to cast and abilities your opponents activate cost {1} more to activate unless they're mana abilities.
-  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
-- **Suppression Field** (#13756): Activated abilities cost {2} more to activate unless they're mana abilities.
-  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
-- **Oppressive Rays** (#16179): Activated abilities of enchanted creature cost {3} more to activate.
-  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
-- **Skyseer's Chariot** (#17672): Activated abilities of sources with the chosen name cost {2} more to activate.
-  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
-
 ### damage-amount-instead-if
 
 - **Status:** not built. **Flags:** -. **CR:** 608.2c
@@ -1682,7 +1661,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Rasaad, Monk of Selûne, Vhal, Eager Scholar, Sarevok the Usurper, Klement, Novice Acolyte, Gale, Conduit of the Arcane, Jaheira, Harper Emissary, Alora, Rogue Companion, Ambergris, Citadel Agent
+- **Cards it would switch on:** Wilson, Bear Comrade, Alora, Rogue Companion, Sarevok the Usurper, Rasaad, Monk of Selûne, Skanos, Dragon Vassal, Lae'zel, Githyanki Warrior, Klement, Novice Acolyte, Vhal, Eager Scholar
 
 Examples (most played first):
 
@@ -1724,7 +1703,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Soldiers of the Watch, Warriors of Tiamat, Moradin's Disciples, Dragonblood Twins, Ranger Squadron, Lizardfolk Librarians, Amber-Plate Ainok, Terrors of the Track
+- **Cards it would switch on:** Dragonblood Twins, Amber-Plate Ainok, Lizardfolk Librarians, Giant Fire Beetles, Moradin's Disciples, Soldiers of the Watch, Tiefling Outcasts, Warriors of Tiamat
 
 Examples (most played first):
 
@@ -1843,6 +1822,27 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: text-change-word).
 - **Mind Bend** (#15656): Change the text of target permanent by replacing all instances of one color word with another or one basic land type with another.
   - parser's reading: Continuously: (recognised, not implemented yet: text-change-word).
+
+### ability-cost-increase
+
+- **Status:** not built. **Flags:** -. **CR:** 601.2f
+- **What the engine needs:** activated abilities matching the filter cost the named mana more (or the named additional cost) to activate, except mana abilities where stated
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 9 in all.
+- **Unlock:** building it makes 7 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Tithe Taker, Suppression Field, Oppressive Rays, Skyseer's Chariot, Eidolon of Obstruction, Gloom, Brutal Suppression
+
+Examples (most played first):
+
+- **Kopala, Warden of Waves** (#4228): Abilities your opponents activate that target a Merfolk you control cost {2} more to activate.
+  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
+- **Tithe Taker** (#7978): During your turn, spells your opponents cast cost {1} more to cast and abilities your opponents activate cost {1} more to activate unless they're mana abilities.
+  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
+- **Suppression Field** (#13756): Activated abilities cost {2} more to activate unless they're mana abilities.
+  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
+- **Oppressive Rays** (#16179): Activated abilities of enchanted creature cost {3} more to activate.
+  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
+- **Skyseer's Chariot** (#17672): Activated abilities of sources with the chosen name cost {2} more to activate.
+  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
 
 ### conditional-becomes-creature
 
@@ -3719,8 +3719,8 @@ Examples (most played first):
 - **Status:** built. **Flags:** -. **CR:** 601.2f
 - **What the engine needs:** spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition
 - **Cards using it:** 1 in the top 1,000, 12 in the top 5,000, 48 in all.
-- **Unlock:** building it makes 7 cards fully working (1 in the top 1,000, 3 in the top 5,000).
-- **Cards it would switch on:** Terror of the Peaks, Defense Grid, Esior, Wardwing Familiar, Hinata, Dawn-Crowned, Kaervek's Torch, Hum of the Radix, Stalwart Realmwarden
+- **Unlock:** building it makes 14 cards fully working (1 in the top 1,000, 4 in the top 5,000).
+- **Cards it would switch on:** Terror of the Peaks, Defense Grid, Esior, Wardwing Familiar, Charix, the Raging Isle, Kasmina, Enigmatic Mentor, Hinata, Dawn-Crowned, Syr Elenora, the Discerning, Pursued Whale
 
 Examples (most played first):
 
