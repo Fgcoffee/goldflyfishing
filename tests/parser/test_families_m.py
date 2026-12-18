@@ -404,6 +404,13 @@ MATCHES = [
         "text-change-word",
         "change the text of target spell or permanent by replacing all instances of one color word with another",
     ),
+    ("reveal-from-opening-hand", "you may reveal this card from your opening hand"),
+    (
+        "create-mite-token",
+        'create a 1/1 colorless phyrexian mite artifact creature token with toxic 1 and "this token can\'t block."',
+    ),
+    ("enchanted-creatures-you-control-get", "creatures you control that are enchanted get +1/+1"),
+    ("target-must-be-blocked", "target creature must be blocked this turn if able"),
 ]
 
 

@@ -652,4 +652,36 @@ DUMMIES = (
             r"(?:\. \(this effect lasts indefinitely\.\))?\.",
         ),
     ),
+    # -- Opening hand, tokens, anthems, blocks ----------------------------------
+    Dummy(
+        "reveal-from-opening-hand",
+        "its owner may reveal this card from their opening hand once mulligans are done; the next"
+        ' sentence ("if you do, ...") says what that does',
+        "103.6",
+        whole=(r"(?:you may )?reveal this (?:card )?from your opening hand\.",),
+    ),
+    Dummy(
+        "create-mite-token",
+        "create the stated number of 1/1 colorless Phyrexian Mite artifact creature tokens with toxic 1"
+        ' and "This token can\'t block."',
+        "111.1",
+        whole=(
+            r"create (?:a|two|three|x|that many) 1/1 colorless phyrexian mite artifact creature tokens? with toxic 1"
+            r" and \"this token can't block\.\"\.?",
+        ),
+    ),
+    Dummy(
+        "enchanted-creatures-you-control-get",
+        "creatures its controller controls that are enchanted (have an Aura attached) get the stated"
+        " +N/+N",
+        "613.4c",
+        whole=(r"creatures you control that are enchanted get \+\d+/\+\d+\.",),
+    ),
+    Dummy(
+        "target-must-be-blocked",
+        "the target creature must be blocked this turn if able: a blocking requirement on the"
+        ' defending player (related: must-be-blocked-if-able, built for "this")',
+        "509.1c",
+        whole=(r"target creature must be blocked this turn if able\.",),
+    ),
 )
