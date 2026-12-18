@@ -8142,7 +8142,7 @@ def _possessive_pt(stream: Stream):
 
 @clause("exchange-control-two")
 def _exchange_control_two(stream: Stream) -> Effect | None:
-    """"Exchange control of two target creatures." (Switcheroo; CR 701.10):
+    """"Exchange control of two target creatures." (Switcheroo; CR 701.12):
     EXCHANGE_CONTROL over one filter counting two targets, which the
     engines' executor swaps. Two different filters ("target artifact you
     control and target creature an opponent controls") or a shared-type
