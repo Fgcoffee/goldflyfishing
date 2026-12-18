@@ -1,0 +1,137 @@
+{
+ "ir_version": 2,
+ "oracle_id": "8d35cef8-a52d-45fb-8f5f-cccea26826d0",
+ "name": "Wyll's Reversal",
+ "card_hash": "98d395c65ed7946e02a09559f6022e52",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "8d35cef8-a52d-45fb-8f5f-cccea26826d0",
+  "name": "Wyll's Reversal",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Wyll's Reversal",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Choose target spell or ability with one or more targets. Roll a d20 and add the greatest power among creatures you control.\n1—14 | You may choose new targets for that spell or ability.\n15+ | You may choose new targets for that spell or ability. Then copy it. You may choose new targets for the copy.",
+    "colors": 8
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 2945,
+  "scryfall_uri": "https://scryfall.com/card/clb/209/wylls-reversal?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "8d35cef8-a52d-45fb-8f5f-cccea26826d0",
+   "name": "Wyll's Reversal",
+   "face": 0,
+   "face_name": "Wyll's Reversal",
+   "card_hash": "98d395c65ed7946e02a09559f6022e52",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-plain-choose-target-spell",
+       "text": "Choose target spell or ability with one or more targets . Roll a d 20 and add the greatest power among creatures you control ."
+      }
+     ],
+     "text": "Choose target spell or ability with one or more targets. Roll a d20 and add the greatest power among creatures you control."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "die-result-row",
+       "text": "1 - 14 | You may choose new targets for that spell or ability."
+      }
+     ],
+     "text": "1 - 14 | You may choose new targets for that spell or ability."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "die-result-row",
+       "text": "15+ | You may choose new targets for that spell or ability. Then copy it. You may choose new targets for the copy."
+      }
+     ],
+     "text": "15+ | You may choose new targets for that spell or ability. Then copy it. You may choose new targets for the copy."
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Choose target spell or ability with one or more targets. Roll a d20 and add the greatest power among creatures you control.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "Choose",
+      "target",
+      "spell",
+      "or",
+      "ability",
+      "with",
+      "one",
+      "or",
+      "more",
+      "targets",
+      ".",
+      "Roll",
+      "a",
+      "d",
+      "20",
+      "and",
+      "add",
+      "the",
+      "greatest",
+      "power",
+      "among",
+      "creatures",
+      "you",
+      "control",
+      "."
+     ],
+     "rule": "plain"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

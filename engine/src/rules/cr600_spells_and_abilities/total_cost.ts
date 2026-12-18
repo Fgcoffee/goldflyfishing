@@ -6,7 +6,7 @@
  * cheapest_mode_cost) and cr702_paid_costs.py (apply_emerge).
  */
 
-import { perTargetIncreases } from "../dummies";
+import { perTargetIncreases, targetTaxes } from "../dummies";
 import { parseCost, plus } from "../mana/cost";
 import type { Ability, AdditionalCost, AlternativeCost, Cost, Effect } from "../../ir";
 import { riderAbility, waitingRiders } from "../dummies";
@@ -94,6 +94,8 @@ export function computeTotalCost(game: Game, spell: GameObject, playerId: Player
   for (const mana of perTargetIncreases(game, spell)) {
     for (let i = 0; i < extraTargets; i += 1) total.base = plus(total.base, parseCost(mana));
   }
+  // "Spells your opponents cast that target this creature cost {2} more" (Boreal Elemental).
+  for (const mana of targetTaxes(game, spell, playerId)) total.base = plus(total.base, parseCost(mana));
 
   if (fromCommandZone && spell.isCommander) {
     total.increase += commanderTax(player(game, playerId), commanderIdentity(game, spell.id)); // CR 903.8

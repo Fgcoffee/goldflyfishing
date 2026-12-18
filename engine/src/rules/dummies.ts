@@ -109,7 +109,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "extra-tokens-instead": (e) => extraTokensOf(String(e.text ?? "")) !== null,
   "enters-with-counters": (e) => enteringCountersOf(String(e.text ?? "")) !== null,
   "others-enter-with-additional-counters": (e) => othersEnteringCountersOf(String(e.text ?? "")) !== null,
-  "spell-cost-increase": (e) => perTargetIncreaseOf(String(e.text ?? "")) !== null,
+  "spell-cost-increase": (e) => perTargetIncreaseOf(String(e.text ?? "")) !== null || targetTaxOf(String(e.text ?? "")) !== null,
 };
 
 // -- spell-cost-increase ------------------------------------------------------------------
@@ -121,6 +121,56 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
  */
 export function perTargetIncreaseOf(text: string): string | null {
   return /^this spell costs ((?:\{[^}]+\})+) more to cast for each target beyond the first\.?$/i.exec(text.trim())?.[1] ?? null;
+}
+
+/**
+ * "Spells your opponents cast that target this [creature] cost {2} more to
+ * cast" (Boreal Elemental, Charix), "... that target a [Merfolk / creature
+ * or planeswalker] you control ..." (Kopala, Kasmina): the mana and what a
+ * target must be. Anything else: null.
+ */
+export function targetTaxOf(text: string): { mana: string; self: boolean; types: number; subtype: string } | null {
+  const m = /^spells your opponents cast that target (this(?: creature| permanent)?|an? ([A-Za-z]+(?: or [a-z]+)?) you control) cost ((?:\{[^}]+\})+) more to cast\.?$/i.exec(text.trim());
+  if (m === null) return null;
+  if (m[1]!.toLowerCase().startsWith("this")) return { mana: m[3]!, self: true, types: 0, subtype: "" };
+  const words = m[2]!.split(" or ");
+  let types = 0;
+  let subtype = "";
+  for (const w of words) {
+    const type = CARD_TYPE_WORDS[w.toLowerCase()] ?? (w.toLowerCase() === "planeswalker" ? CardType.PLANESWALKER : undefined);
+    if (type !== undefined) types |= type;
+    else if (/^[A-Z][a-z]+$/.test(w) && words.length === 1) subtype = w;
+    else return null;
+  }
+  return { mana: m[3]!, self: false, types, subtype };
+}
+
+/**
+ * The taxes on a spell from its targets (CR 601.2f): each permanent whose
+ * controller is an opponent of the caster and has such a placeholder adds
+ * its mana once if the spell targets what it names.
+ */
+export function targetTaxes(game: Game, spell: GameObject, caster: PlayerId): string[] {
+  const targeted = new Set(spell.targets.flat());
+  if (targeted.size === 0) return [];
+  const out: string[] = [];
+  for (const giver of permanents(game)) {
+    if (giver.controller === caster) continue;
+    for (const effect of dummiesOf(game, giver, SPELL_COST_INCREASE)) {
+      const tax = targetTaxOf(String(effect.text ?? ""));
+      if (tax === null) continue;
+      const hit = [...targeted].some((id) => {
+        const obj = game.objects.get(id);
+        if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return false;
+        if (tax.self) return obj.id === giver.id;
+        if (obj.controller !== giver.controller) return false;
+        const c = characteristicsOf(game, obj);
+        return (tax.types === 0 || (c.typeLine.types & tax.types) !== 0) && (tax.subtype === "" || hasSubtype(c, tax.subtype));
+      });
+      if (hit) out.push(tax.mana);
+    }
+  }
+  return out;
 }
 
 /** The per-extra-target increases this spell has (total_cost.ts adds them, CR 601.2f). */

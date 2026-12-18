@@ -1,0 +1,89 @@
+{
+ "ir_version": 2,
+ "oracle_id": "68a2e371-ccf0-4c2a-aeef-c66852811e1a",
+ "name": "Boreal Elemental",
+ "card_hash": "c45fe7061264216a77560555e62d9266",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "68a2e371-ccf0-4c2a-aeef-c66852811e1a",
+  "name": "Boreal Elemental",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Boreal Elemental",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Elemental"
+     ]
+    },
+    "oracle_text": "Flying\nSpells your opponents cast that target this creature cost {2} more to cast.",
+    "power": "3",
+    "toughness": "4",
+    "colors": 2,
+    "keywords": [
+     "Flying"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 29537,
+  "scryfall_uri": "https://scryfall.com/card/m20/49/boreal-elemental?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "68a2e371-ccf0-4c2a-aeef-c66852811e1a",
+   "name": "Boreal Elemental",
+   "face": 0,
+   "face_name": "Boreal Elemental",
+   "card_hash": "c45fe7061264216a77560555e62d9266",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "spell-cost-increase",
+       "text": "Spells your opponents cast that target this creature cost {2} more to cast."
+      }
+     ],
+     "text": "Spells your opponents cast that target this creature cost {2} more to cast."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

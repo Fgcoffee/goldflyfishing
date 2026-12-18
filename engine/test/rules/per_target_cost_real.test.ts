@@ -9,7 +9,7 @@ import { Color, Phase, Step } from "../../src/kernel/enums";
 import { player } from "../../src/kernel/game";
 import { addMana, manaKind, poolTotal } from "../../src/rules/cr100_game_concepts/mana_pool";
 import { ActionKind, PassingAgent, perform } from "../../src/rules/cr100_game_concepts/priority";
-import { IMPLEMENTED_DUMMIES, perTargetIncreaseOf } from "../../src/rules/dummies";
+import { IMPLEMENTED_DUMMIES, perTargetIncreaseOf, targetTaxOf } from "../../src/rules/dummies";
 import { legalActions } from "../../src/rules/legality";
 import { RealBoard } from "./real_cards";
 
@@ -46,5 +46,35 @@ describe("spell-cost-increase: for each target beyond the first", () => {
   it("other wordings stay unread", () => {
     expect(perTargetIncreaseOf("This spell costs {2}{R} more to cast for each target beyond the first.")).toBe("{2}{R}");
     expect(perTargetIncreaseOf("Spells your opponents cast that target this creature cost {2} more to cast.")).toBeNull();
+  });
+});
+
+describe("spell-cost-increase: opponents' spells that target it (Boreal Elemental)", () => {
+  function bolt(at: "elemental" | "bears", generic: number): boolean {
+    const b = new RealBoard();
+    b.game.activePlayer = 0;
+    b.game.phase = Phase.PRECOMBAT_MAIN;
+    b.game.step = Step.MAIN;
+    for (const p of b.game.players) b.game.agents.set(p.id, new PassingAgent());
+    const elemental = b.play("Boreal Elemental", 1);
+    const bears = b.play("Grizzly Bears", 1);
+    const spell = b.hand("Lightning Bolt", 0);
+    addMana(player(b.game, 0).manaPool, manaKind(Color.RED), 1);
+    if (generic > 0) addMana(player(b.game, 0).manaPool, manaKind(Color.NONE), generic);
+    const act = legalActions(b.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === spell.id)!;
+    try {
+      return perform(b.game, 0, { ...act, targets: [[(at === "elemental" ? elemental : bears).id]] });
+    } catch {
+      return false;
+    }
+  }
+  it("a Bolt at Boreal Elemental costs {2}{R}; at another creature, {R}", () => {
+    expect([bolt("elemental", 0), bolt("elemental", 2), bolt("bears", 0)]).toEqual([false, true, true]);
+  });
+  it("wordings", () => {
+    expect(targetTaxOf("Spells your opponents cast that target this creature cost {2} more to cast.")).toMatchObject({ self: true, mana: "{2}" });
+    expect(targetTaxOf("Spells your opponents cast that target a Merfolk you control cost {2} more to cast.")).toMatchObject({ self: false, subtype: "Merfolk" });
+    expect(targetTaxOf("Spells your opponents cast that target a creature or planeswalker you control cost {2} more to cast.")).toMatchObject({ self: false, subtype: "" });
+    expect(targetTaxOf("Spells your opponents cast with the chosen name cost {2} more to cast.")).toBeNull();
   });
 });

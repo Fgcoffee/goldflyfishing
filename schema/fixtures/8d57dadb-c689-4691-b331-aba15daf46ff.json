@@ -1,0 +1,145 @@
+{
+ "ir_version": 2,
+ "oracle_id": "8d57dadb-c689-4691-b331-aba15daf46ff",
+ "name": "Delina, Wild Mage",
+ "card_hash": "cfbbf9e413c883d90598c5c777ca0509",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "8d57dadb-c689-4691-b331-aba15daf46ff",
+  "name": "Delina, Wild Mage",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Delina, Wild Mage",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Elf",
+      "Shaman"
+     ]
+    },
+    "oracle_text": "Whenever Delina attacks, choose target creature you control, then roll a d20.\n1—14 | Create a tapped and attacking token that's a copy of that creature, except it's not legendary and it has \"At end of combat, exile this token.\"\n15—20 | Create one of those tokens. You may roll again.",
+    "power": "3",
+    "toughness": "2",
+    "colors": 8
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 1755,
+  "scryfall_uri": "https://scryfall.com/card/afr/138/delina-wild-mage?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "8d57dadb-c689-4691-b331-aba15daf46ff",
+   "name": "Delina, Wild Mage",
+   "face": 0,
+   "face_name": "Delina, Wild Mage",
+   "card_hash": "cfbbf9e413c883d90598c5c777ca0509",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-choose-target-creature",
+       "text": "choose target creature you control , then roll a d 20 ."
+      }
+     ],
+     "text": "Whenever this attacks, choose target creature you control, then roll a d20.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this attacks"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "die-result-row",
+       "text": "1 - 14 | Create a tapped and attacking token that's a copy of that creature, except it's not legendary and it has \"At end of combat, exile this token.\""
+      }
+     ],
+     "text": "1 - 14 | Create a tapped and attacking token that's a copy of that creature, except it's not legendary and it has \"At end of combat, exile this token.\""
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "die-result-row",
+       "text": "15 - 20 | Create one of those tokens. You may roll again."
+      }
+     ],
+     "text": "15 - 20 | Create one of those tokens. You may roll again."
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever this attacks, choose target creature you control, then roll a d20.",
+     "reason": "not fully consumed",
+     "consumed": 4,
+     "remaining": [
+      "choose",
+      "target",
+      "creature",
+      "you",
+      "control",
+      ",",
+      "then",
+      "roll",
+      "a",
+      "d",
+      "20",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}
