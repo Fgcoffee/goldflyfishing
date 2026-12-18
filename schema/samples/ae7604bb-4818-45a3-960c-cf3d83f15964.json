@@ -63,7 +63,7 @@
    "face": 0,
    "face_name": "Teferi, Time Raveler",
    "card_hash": "ada8f72f5bd8278c14de8e8dbd6ac3f4",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -72,8 +72,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-plain-each-opponent-can",
-       "text": "Each opponent can cast spells only any time they could cast a sorcery ."
+       "rule": "cast-timing-only-as-sorcery",
+       "text": "Each opponent can cast spells only any time they could cast a sorcery."
       }
      ],
      "text": "Each opponent can cast spells only any time they could cast a sorcery."
@@ -197,33 +197,8 @@
      "once_each_turn": true
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Each opponent can cast spells only any time they could cast a sorcery.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "Each",
-      "opponent",
-      "can",
-      "cast",
-      "spells",
-      "only",
-      "any",
-      "time",
-      "they",
-      "could",
-      "cast",
-      "a",
-      "sorcery",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

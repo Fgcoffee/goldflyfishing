@@ -60,7 +60,7 @@
    "face": 0,
    "face_name": "Archon of Emeria",
    "card_hash": "5264b1bc2f46c5d9e161f94ae731191d",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -75,8 +75,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-plain-more-than-one",
-       "text": "more than one spell each turn ."
+       "rule": "spell-count-limit",
+       "text": "Each player can't cast more than one spell each turn."
       }
      ],
      "text": "Each player can't cast more than one spell each turn."
@@ -100,27 +100,8 @@
      "text": "Nonbasic lands your opponents control enter tapped."
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Each player can't cast more than one spell each turn.",
-     "reason": "not fully consumed",
-     "consumed": 4,
-     "remaining": [
-      "more",
-      "than",
-      "one",
-      "spell",
-      "each",
-      "turn",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }
