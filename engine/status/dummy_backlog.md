@@ -10,7 +10,7 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32565 of 33032 (98.59%); abilities 63104 of 63610 (99.20%)
-Working:    cards 19344 of 33032 (58.56%); abilities 47366 of 63610 (74.46%)
+Working:    cards 19349 of 33032 (58.58%); abilities 47388 of 63610 (74.50%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 859
 Top  5000: parsed 4921, working 3107
@@ -23,7 +23,7 @@ Top  5000: parsed 4921, working 3107
 | `approximate-trigger` | recognised | - | 2 / 62 / 580 | 2 | 82 | 688 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
 | `create-token-copy` | recognised | - | 1 / 8 / 18 | 1 | 9 | 22 | Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate | create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1") (CR 707.2) |
 | `counter-placement-replacement` | recognised | replacement | 1 / 5 / 5 | 1 | 5 | 7 | Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion | a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead (CR 614.1a) |
-| `spell-cost-increase` | recognised | - | 1 / 4 / 19 | 1 | 12 | 48 | Terror of the Peaks, Twinflame, Call the Coppercoats | spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition (CR 601.2f) |
+| `spell-cost-increase` | implemented | - | 1 / 4 / 14 | 1 | 12 | 48 | Terror of the Peaks, Twinflame, Call the Coppercoats | spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition (CR 601.2f) |
 | `delayed-trigger-for-duration` | recognised | - | 1 / 3 / 9 | 1 | 3 | 10 | High Tide, Bubbling Muck, Bonus Round | a delayed triggered ability that lasts the stated duration (until end of turn, until your next turn) and triggers each time its event happens in that time (CR 603.7b) |
 | `triggers-additional-time` | recognised | - | 1 / 3 / 7 | 1 | 3 | 9 | Veyran, Voice of Duality, Isshin, Two Heavens as One, Cloud, Midgar Mercenary | a triggered ability matching the filter (of the named sources, or caused by the named event) triggers one additional time, while the stated condition holds (CR 603.2d) |
 | `action-amount-replacement` | recognised | - | 1 / 3 / 6 | 1 | 3 | 10 | Academy Manufactor, Tekuthal, Inquiry Dominus, Jinnie Fay, Jetmir's Second | a replacement effect for one of the named player's actions (create tokens, proliferate, scry, copy, put counters, get poison counters, pay life, roll dice): it happens differently or more times instead (CR 614.1a) |
@@ -308,6 +308,7 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-triggered-pile-reference` | 1 / 5 / 22 | 1 | 7 | 27 | Etali, Primal Storm, Colossal Grave-Reaver, Silent-Blade Oni |
 | `unread-triggered-roll-a-d` | 1 / 5 / 5 | 1 | 6 | 18 | Ancient Copper Dragon, Ancient Silver Dragon, Ancient Brass Dragon |
 | `unread-plain-search-your-library` | 1 / 4 / 22 | 1 | 6 | 26 | Finale of Devastation, Insatiable Avarice, Scapeshift |
+| `unread-plain-choose-any-number` | 1 / 4 / 12 | 1 | 4 | 12 | Ripples of Potential, Twinflame, Call the Coppercoats |
 | `unread-plain-enchanted-creature-is` | 1 / 4 / 9 | 1 | 4 | 10 | Darksteel Mutation, Lignify, Eye of Nidhogg |
 | `unread-trigger-an-opponent-attacks` | 1 / 4 / 7 | 2 | 6 | 10 | Mangara, the Diplomat, Trouble in Pairs, Cunning Rhetoric |
 | `unread-activated-except-it-has` | 1 / 4 / 6 | 1 | 4 | 6 | Thespian's Stage, Kiki-Jiki, Mirror Breaker, Fable of the Mirror-Breaker // Reflection of Kiki-Jiki |
@@ -320,7 +321,6 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-plain-named-this-in` | 1 / 2 / 13 | 1 | 2 | 13 | Rite of Flame, Ancestral Anger, Accumulated Knowledge |
 | `unread-activated-activate-an-ability` | 1 / 2 / 10 | 1 | 3 | 12 | Secluded Courtyard, Eclipsed Realms, Jasmine Dragon Tea Shop |
 | `unread-plain-instead` | 1 / 2 / 8 | 1 | 2 | 8 | Tear Asunder, Galadriel's Dismissal, Firebending Lesson |
-| `unread-plain-choose-any-number` | 1 / 2 / 7 | 1 | 4 | 12 | Ripples of Potential, Twinflame, Call the Coppercoats |
 | `unread-plain-during-your-main` | 1 / 2 / 7 | 1 | 2 | 9 | Unbreakable Formation, Return to Dust, Contractual Safeguard |
 | `unread-plain-instead-if-there` | 1 / 2 / 7 | 1 | 2 | 7 | Cabal Ritual, Stitch Together, Accumulate Wisdom |
 | `unread-plain-if-you-cast` | 1 / 2 / 6 | 1 | 2 | 7 | Bolas's Citadel, Thundermane Dragon, Elsha of the Infinite |

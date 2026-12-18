@@ -12,7 +12,7 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 868/1000 fully read
 Top  5000 by play rate: 3246/5000 fully read
 Parsed:     cards 32565 of 33032 (98.59%); abilities 63104 of 63610 (99.20%)
-Working:    cards 19344 of 33032 (58.56%); abilities 47366 of 63610 (74.46%)
+Working:    cards 19349 of 33032 (58.58%); abilities 47388 of 63610 (74.50%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 859
 Top  5000: parsed 4921, working 3107
@@ -52,7 +52,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 |---|---|---|---|---|---|
 | [`create-token-copy`](#create-token-copy) | not built | - | 1 / 8 / 18 | 1 / 9 / 22 | 707.2 |
 | [`counter-placement-replacement`](#counter-placement-replacement) | not built | replacement | 1 / 5 / 5 | 1 / 5 / 7 | 614.1a |
-| [`spell-cost-increase`](#spell-cost-increase) | not built | - | 1 / 4 / 19 | 1 / 12 / 48 | 601.2f |
 | [`delayed-trigger-for-duration`](#delayed-trigger-for-duration) | not built | - | 1 / 3 / 9 | 1 / 3 / 10 | 603.7b |
 | [`triggers-additional-time`](#triggers-additional-time) | not built | - | 1 / 3 / 7 | 1 / 3 / 9 | 603.2d |
 | [`action-amount-replacement`](#action-amount-replacement) | not built | - | 1 / 3 / 6 | 1 / 3 / 10 | 614.1a |
@@ -256,6 +255,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`trigger-once-each-turn`](#trigger-once-each-turn) | not built | drawback | 0 / 0 / 0 | 0 / 0 / 0 | 603.2h |
 | [`untap-attackers`](#untap-attackers) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.26 |
 | [`vote-result`](#vote-result) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.38a |
+| [`spell-cost-increase`](#spell-cost-increase) | built | - | 1 / 4 / 14 | 1 / 12 / 48 | 601.2f |
 | [`others-enter-with-additional-counters`](#others-enter-with-additional-counters) | built | replacement | 0 / 3 / 9 | 1 / 8 / 22 | 614.1c |
 | [`extra-tokens-instead`](#extra-tokens-instead) | built | replacement | 0 / 2 / 5 | 2 / 7 / 10 | 614.1a |
 | [`next-time-this-turn`](#next-time-this-turn) | built | - | 0 / 1 / 47 | 0 / 2 / 69 | 615.7 |
@@ -356,27 +356,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
 - **Izzet Generatorium** (#4977): If you would get one or more {E}, you get that many plus one {E} instead.
   - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
-
-### spell-cost-increase
-
-- **Status:** not built. **Flags:** -. **CR:** 601.2f
-- **What the engine needs:** spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition
-- **Cards using it:** 1 in the top 1,000, 12 in the top 5,000, 48 in all.
-- **Unlock:** building it makes 19 cards fully working (1 in the top 1,000, 4 in the top 5,000).
-- **Cards it would switch on:** Terror of the Peaks, Defense Grid, Esior, Wardwing Familiar, Charix, the Raging Isle, Kasmina, Enigmatic Mentor, Hinata, Dawn-Crowned, Harness by Force, Syr Elenora, the Discerning
-
-Examples (most played first):
-
-- **Call the Coppercoats** (#1668): This spell costs {1}{W} more to cast for each target beyond the first.
-  - parser's reading: Continuously: (recognised, not implemented yet: spell-cost-increase).
-- **Defense Grid** (#1932): Each spell costs {3} more to cast except during its controller's turn.
-  - parser's reading: Continuously: (recognised, not implemented yet: spell-cost-increase).
-- **Aven Interrupter** (#1947): Spells your opponents cast from graveyards or from exile cost {2} more to cast.
-  - parser's reading: Continuously: (recognised, not implemented yet: spell-cost-increase).
-- **Elspeth Conquers Death** (#3158): Noncreature spells your opponents cast cost {2} more to cast until your next turn.
-  - parser's reading: Continuously: (recognised, not implemented yet: spell-cost-increase).
-- **Esior, Wardwing Familiar** (#3474): Spells your opponents cast that target one or more commanders you control cost {3} more to cast.
-  - parser's reading: Continuously: (recognised, not implemented yet: spell-cost-increase).
 
 ### delayed-trigger-for-duration
 
@@ -1634,7 +1613,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Alora, Rogue Companion, Sarevok the Usurper, Vhal, Eager Scholar, Wilson, Bear Comrade, Gale, Conduit of the Arcane, Skanos, Dragon Vassal, Ambergris, Citadel Agent, Viconia, Nightsinger's Disciple
+- **Cards it would switch on:** Rasaad, Monk of Selûne, Ambergris, Citadel Agent, Alora, Rogue Companion, Sarevok the Usurper, Lae'zel, Githyanki Warrior, Vhal, Eager Scholar, Wilson, Bear Comrade, Klement, Novice Acolyte
 
 Examples (most played first):
 
@@ -1676,7 +1655,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Amber-Plate Ainok, Warriors of Tiamat, Dragonblood Twins, Ranger Squadron, Tiefling Outcasts, Terrors of the Track, Lizardfolk Librarians, Giant Fire Beetles
+- **Cards it would switch on:** Warriors of Tiamat, Terrors of the Track, Ranger Squadron, Soldiers of the Watch, Giant Fire Beetles, Amber-Plate Ainok, Tiefling Outcasts, Lizardfolk Librarians
 
 Examples (most played first):
 
@@ -3566,6 +3545,27 @@ Examples (most played first):
 - **What the engine needs:** the stated effect done for each vote of the stated kind (or each vote a player or object received), or to the players who voted as stated, after a vote made earlier in this ability
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
 - **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+### spell-cost-increase
+
+- **Status:** built. **Flags:** -. **CR:** 601.2f
+- **What the engine needs:** spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition
+- **Cards using it:** 1 in the top 1,000, 12 in the top 5,000, 48 in all.
+- **Unlock:** building it makes 14 cards fully working (1 in the top 1,000, 4 in the top 5,000).
+- **Cards it would switch on:** Terror of the Peaks, Defense Grid, Esior, Wardwing Familiar, Charix, the Raging Isle, Kasmina, Enigmatic Mentor, Hinata, Dawn-Crowned, Syr Elenora, the Discerning, Pursued Whale
+
+Examples (most played first):
+
+- **Call the Coppercoats** (#1668): This spell costs {1}{W} more to cast for each target beyond the first.
+  - parser's reading: Continuously: (recognised, done by the engine: spell-cost-increase).
+- **Defense Grid** (#1932): Each spell costs {3} more to cast except during its controller's turn.
+  - parser's reading: Continuously: (recognised, done by the engine: spell-cost-increase).
+- **Aven Interrupter** (#1947): Spells your opponents cast from graveyards or from exile cost {2} more to cast.
+  - parser's reading: Continuously: (recognised, done by the engine: spell-cost-increase).
+- **Elspeth Conquers Death** (#3158): Noncreature spells your opponents cast cost {2} more to cast until your next turn.
+  - parser's reading: Continuously: (recognised, done by the engine: spell-cost-increase).
+- **Esior, Wardwing Familiar** (#3474): Spells your opponents cast that target one or more commanders you control cost {3} more to cast.
+  - parser's reading: Continuously: (recognised, done by the engine: spell-cost-increase).
 
 ### others-enter-with-additional-counters
 
