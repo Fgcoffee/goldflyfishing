@@ -270,5 +270,47 @@
    "Other creatures you control enter with an additional +1/+1 counter on them for each mana from a Treasure spent to cast them.",
    "Other creatures you control enter with an additional +1/+1 counter on them for each opponent who lost life this turn."
   ]
+ },
+ "spell-cost-increase": {
+  "accepted": [
+   "This spell costs {1} more to cast for each target beyond the first.",
+   "This spell costs {1}{G} more to cast for each target beyond the first.",
+   "This spell costs {1}{U} more to cast for each target beyond the first.",
+   "This spell costs {1}{W} more to cast for each target beyond the first.",
+   "This spell costs {2}{B} more to cast for each target beyond the first.",
+   "This spell costs {2}{G} more to cast for each target beyond the first.",
+   "This spell costs {2}{R} more to cast for each target beyond the first.",
+   "This spell costs {2}{U} more to cast for each target beyond the first.",
+   "This spell costs {2}{W} more to cast for each target beyond the first.",
+   "This spell costs {G} more to cast for each target beyond the first.",
+   "This spell costs {R} more to cast for each target beyond the first.",
+   "This spell costs {R}{W} more to cast for each target beyond the first.",
+   "This spell costs {U} more to cast for each target beyond the first.",
+   "This spell costs {W}{U} more to cast for each target beyond the first."
+  ],
+  "rejected": [
+   "As long as this is on the stack, spells that target it cost {2} more to cast.",
+   "During turns other than yours, this spell costs {3} more to cast.",
+   "Each artifact spell costs {1} more to cast for each artifact its controller controls.",
+   "Each spell a player casts costs {1} more to cast for each other spell that player has cast this turn.",
+   "Each spell costs {3} more to cast except during its controller's turn.",
+   "Noncreature spells your opponents cast cost {2} more to cast until your next turn.",
+   "Spells cast from among cards your opponents drew this turn cost {1} more to cast.",
+   "Spells with the chosen name cost {3} more to cast.",
+   "Spells with the chosen name enchanted player casts cost {2} more to cast.",
+   "Spells your opponents cast cost {1} more to cast for each target.",
+   "Spells your opponents cast during your turn cost {1} more to cast.",
+   "Spells your opponents cast from graveyards or from exile cost {2} more to cast.",
+   "Spells your opponents cast that target a Merfolk you control cost {2} more to cast.",
+   "Spells your opponents cast that target a creature or planeswalker you control cost {2} more to cast.",
+   "Spells your opponents cast that target one or more commanders you control cost {3} more to cast.",
+   "Spells your opponents cast that target this cost {2} more to cast.",
+   "Spells your opponents cast that target this creature cost an additional 3 life to cast.",
+   "Spells your opponents cast that target this creature cost {2} more to cast.",
+   "Spells your opponents cast that target this creature cost {3} more to cast.",
+   "Spells your opponents cast with the chosen name cost {2} more to cast.",
+   "When this enters, the next noncreature spell target opponent casts costs {2} more to cast.",
+   "• Dragons - Spells your opponents cast that target you or a permanent you control cost {2} more to cast."
+  ]
  }
 }

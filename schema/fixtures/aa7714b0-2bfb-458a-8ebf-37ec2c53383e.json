@@ -1,0 +1,114 @@
+{
+ "ir_version": 2,
+ "oracle_id": "aa7714b0-2bfb-458a-8ebf-37ec2c53383e",
+ "name": "Fireball",
+ "card_hash": "950d5fca1be1c7839571069b0109b7dd",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "aa7714b0-2bfb-458a-8ebf-37ec2c53383e",
+  "name": "Fireball",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Fireball",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 1,
+       "text": "{X}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "This spell costs {1} more to cast for each target beyond the first.\nFireball deals X damage divided evenly, rounded down, among any number of targets.",
+    "colors": 8
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 4552,
+  "scryfall_uri": "https://scryfall.com/card/clb/175/fireball?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "aa7714b0-2bfb-458a-8ebf-37ec2c53383e",
+   "name": "Fireball",
+   "face": 0,
+   "face_name": "Fireball",
+   "card_hash": "950d5fca1be1c7839571069b0109b7dd",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "spell-cost-increase",
+       "text": "This spell costs {1} more to cast for each target beyond the first."
+      }
+     ],
+     "text": "This spell costs {1} more to cast for each target beyond the first."
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-plain-this-deals-x",
+       "text": "this deals X damage divided evenly , rounded down , among any number of targets ."
+      }
+     ],
+     "text": "this deals X damage divided evenly, rounded down, among any number of targets."
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "this deals X damage divided evenly, rounded down, among any number of targets.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "this",
+      "deals",
+      "X",
+      "damage",
+      "divided",
+      "evenly",
+      ",",
+      "rounded",
+      "down",
+      ",",
+      "among",
+      "any",
+      "number",
+      "of",
+      "targets",
+      "."
+     ],
+     "rule": "plain"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

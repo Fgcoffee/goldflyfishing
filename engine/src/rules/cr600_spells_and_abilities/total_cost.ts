@@ -6,6 +6,8 @@
  * cheapest_mode_cost) and cr702_paid_costs.py (apply_emerge).
  */
 
+import { perTargetIncreases } from "../dummies";
+import { parseCost, plus } from "../mana/cost";
 import type { Ability, AdditionalCost, AlternativeCost, Cost, Effect } from "../../ir";
 import { riderAbility, waitingRiders } from "../dummies";
 import { Zone } from "../../kernel/enums";
@@ -86,6 +88,12 @@ export function computeTotalCost(game: Game, spell: GameObject, playerId: Player
   });
   // CR 702.172a: each chosen spree mode adds its cost.
   for (const cost of chosenModeCosts(game, spell)) addCost(total, cost);
+  // CR 601.2f: "This spell costs {1}{R} more to cast for each target beyond
+  // the first" (Fireball): the targets are chosen by now (CR 601.2c).
+  const extraTargets = Math.max(0, spell.targets.flat().length - 1);
+  for (const mana of perTargetIncreases(game, spell)) {
+    for (let i = 0; i < extraTargets; i += 1) total.base = plus(total.base, parseCost(mana));
+  }
 
   if (fromCommandZone && spell.isCommander) {
     total.increase += commanderTax(player(game, playerId), commanderIdentity(game, spell.id)); // CR 903.8

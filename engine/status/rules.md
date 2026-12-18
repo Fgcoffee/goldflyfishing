@@ -878,6 +878,16 @@ things, which I haven't started (for the auditor to decide):
   and counts ("for each ...") stay unread: 12 of 22 wordings. Test:
   `others_enter_counters_real.test.ts`. Unlock review: 208 user and 200
   bench games, 0 errors, 0 digests differ.
+- **Built: `spell-cost-increase`, the per-target wording** (18 Dec;
+  Blinding Flare, Kiora's Dismissal, Harness by Force). CR 601.2f: the total
+  cost is determined after the targets are chosen (601.2c): "This spell
+  costs {M} more to cast for each target beyond the first" adds M per extra
+  target (`computeTotalCost`, total_cost.ts). A cast that then can't be paid
+  is rewound (CR 601.2h) and counts as a pass; the agent hears it
+  (`actionFailed`). The other wordings (opponents' spells that target this,
+  chosen names, Damping Sphere) stay unread: 14 of 36 wordings. Test:
+  `per_target_cost_real.test.ts`. Unlock review: 208 user and 200 bench
+  games, 0 errors, 0 digests differ.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,
