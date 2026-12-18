@@ -175,6 +175,9 @@ function othersEnterWithCounters(game: Game, obj: GameObject): void {
     for (const effect of dummiesOf(game, giver, OTHERS_ENTER)) {
       const rule = othersEnteringCountersOf(String(effect.text ?? ""));
       if (rule === null || (rule.other && giver.id === obj.id)) continue;
+      // F97, CR 614.12: only effects that already exist as it enters; a giver
+      // entering with it (Living Death returning both) gives nothing.
+      if (giver.id !== obj.id && giver.enteredBatch !== -1 && giver.enteredBatch === obj.enteredBatch) continue;
       if (rule.type !== 0 && !hasType(c, rule.type)) continue;
       if (rule.subtype !== "" && !hasSubtype(c, rule.subtype)) continue;
       if (rule.notSubtype !== "" && hasSubtype(c, rule.notSubtype)) continue;

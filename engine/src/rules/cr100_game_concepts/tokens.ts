@@ -218,6 +218,7 @@ export function createTokens(
     const obj = createObject(game, card, controller, Zone.BATTLEFIELD, { kind: ObjectKind.TOKEN });
     obj.tapped = flag(spec.enters_tapped);
     obj.enteredBattlefieldTurn = game.turn;
+    obj.enteredBatch = game.eventBatch;
     obj.summoningSick = true;
     invalidateObjects(game, [obj.id]); // only the new token changed (rules/layers' partial recompute)
 

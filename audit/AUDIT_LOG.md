@@ -710,6 +710,7 @@ Rules fixes in the TypeScript engine (Python frozen). One line each: finding, co
 - F93 (Monstrosity X with X = 0 put one +1/+1 counter; CR 701.37a gives none and it still becomes monstrous): this commit, `engine/test/rules/monstrosity_zero.test.ts`. ADAPT unchanged (N >= 1).
 - F95 (the Python "working" count took a partly built kind as working for every wording): this commit. `engine/status/partial_kinds.json` (written by `python -m mtgfish.tools.partial_kinds --write`) lists each partial kind's wordings and whether the engine reads them; `dummies.is_working` takes the placeholder text and consults it; `engine/test/rules/partial_kinds.test.ts` keeps the file in step with UNDERSTOOD; `tests/parser/test_dummies.py` covers the Python side.
 - F96 (extra-tokens-instead: a replacement that only applies to another one's extra tokens was skipped; CR 616.1f): this commit, `engine/test/rules/extra_tokens_real.test.ts` "Worldwalker Helm then adds a Map".
+- F97 (a giver entering at the same time as another permanent gave it counters; CR 614.12): this commit, `engine/test/rules/others_enter_counters_real.test.ts` "Renata returned by Living Death".
 
 ## Browser engine behind a flag (2026-11-15): PR #40, shared branch @ 33c224f, merged as 75d856b
 
