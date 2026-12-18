@@ -50,6 +50,16 @@ describe("extra-tokens-instead", () => {
     createTokens(b.game, token("Treasure"), 0, 1);
     expect(tokens(b)).toEqual(["Food", "Treasure", "Treasure"]);
   });
+  it("F96, CR 616.1f: Peregrin's Food is an artifact token, so Worldwalker Helm then adds a Map", () => {
+    const b = new RealBoard();
+    b.game.activePlayer = 0;
+    b.play("Peregrin Took", 0);
+    b.play("Worldwalker Helm", 0);
+    const soldier = { $: "TokenSpec", name: "Soldier", types: CardType.CREATURE, subtypes: ["Soldier"], power: { $: "Value", constant: 1 }, toughness: { $: "Value", constant: 1 } } as unknown as TokenSpec;
+    createTokens(b.game, soldier, 0, 1);
+    const names = permanents(b.game, 0).map((o) => b.chars(o).name).filter((n) => ["Soldier", "Food", "Map"].includes(n)).sort();
+    expect(names).toEqual(["Food", "Map", "Soldier"]);
+  });
   it("an opponent's tokens aren't affected", () => {
     const b = new RealBoard();
     b.game.activePlayer = 0;

@@ -847,9 +847,11 @@ things, which I haven't started (for the auditor to decide):
   additional [Treasure] token", "plus that many N/N [colour] [Type] creature
   tokens". `createTokens` (tokens.ts) adds the extras from each such
   permanent its controller controls, each once per event (the extras carry
-  the set already applied). Departure: the order is by object id (CR 616.1
-  lets the player choose), so with Peregrin Took and Chatterfang the extra
-  Food gets no Squirrel. 4 of 9 wordings read (partial_kinds.json). Test:
+  the set already applied). F96 (fixed 18 Dec, CR 616.1f): they apply in
+  rounds, each checked against the event as modified so far ("artifact
+  tokens" tests the card type), so Peregrin Took's Food sets off Worldwalker
+  Helm's Map, and Chatterfang's "that many" counts the event as it stands.
+  Departure: the order is by object id (CR 616.1 lets the player choose). 4 of 9 wordings read (partial_kinds.json). Test:
   `extra_tokens_real.test.ts`. Unlock review (bench rebuilt 18 Dec from
   bench/decks and the user_run_15nov decks, today's IR): 208 user games 35
   differ (Xorn in a user deck; 7 winners), 200 bench 0; 0 errors, runaways
