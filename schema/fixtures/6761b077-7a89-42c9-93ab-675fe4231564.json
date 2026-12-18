@@ -1,0 +1,125 @@
+{
+ "ir_version": 2,
+ "oracle_id": "6761b077-7a89-42c9-93ab-675fe4231564",
+ "name": "Renata, Called to the Hunt",
+ "card_hash": "5fa84c2fa44d701db32b9a3da277e4d7",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "6761b077-7a89-42c9-93ab-675fe4231564",
+  "name": "Renata, Called to the Hunt",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Renata, Called to the Hunt",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 12,
+     "subtypes": [
+      "Demigod"
+     ]
+    },
+    "oracle_text": "Renata's power is equal to your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)\nEach other creature you control enters with an additional +1/+1 counter on it.",
+    "power": "*",
+    "toughness": "3",
+    "colors": 16
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 3051,
+  "scryfall_uri": "https://scryfall.com/card/thb/196/renata-called-to-the-hunt?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "6761b077-7a89-42c9-93ab-675fe4231564",
+   "name": "Renata, Called to the Hunt",
+   "face": 0,
+   "face_name": "Renata, Called to the Hunt",
+   "card_hash": "5fa84c2fa44d701db32b9a3da277e4d7",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 141,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 22,
+        "colors": 16
+       },
+       "amount2": {
+        "$": "Value",
+        "kind": 20
+       },
+       "duration": 0,
+       "text": "cda: power and toughness equal to your devotion to green"
+      }
+     ],
+     "text": "its power is equal to your devotion to green.",
+     "functions_in": {
+      "$set": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     "is_characteristic_defining": true
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "others-enter-with-additional-counters",
+       "text": "Each other creature you control enters with an additional +1/+1 counter on it."
+      }
+     ],
+     "text": "Each other creature you control enters with an additional +1/+1 counter on it."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
