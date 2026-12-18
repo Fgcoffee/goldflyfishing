@@ -176,6 +176,7 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
   }
   if (onBattlefield) {
     created.enteredBattlefieldTurn = game.turn;
+    created.enteredBatch = game.eventBatch;
     created.summoningSick = true;
     // CR 310.9a: a battle's protector is chosen as it enters.
     chooseProtector(game, created);
