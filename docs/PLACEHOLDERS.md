@@ -6,16 +6,16 @@
 
 ```
 Cards:      33399  (367 with no text, 0 unrepresentable, 0 crashed)
-Fully read: 20412 of 33032  (61.79%)
-Abilities:  49188 of 63610  (77.33%)
+Fully read: 20424 of 33032  (61.83%)
+Abilities:  49210 of 63610  (77.36%)
 Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 868/1000 fully read
-Top  5000 by play rate: 3250/5000 fully read
+Top  5000 by play rate: 3255/5000 fully read
 Parsed:     cards 32565 of 33032 (98.59%); abilities 63104 of 63610 (99.20%)
-Working:    cards 19349 of 33032 (58.58%); abilities 47388 of 63610 (74.50%)
+Working:    cards 19356 of 33032 (58.60%); abilities 47397 of 63610 (74.51%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 859
-Top  5000: parsed 4921, working 3107
+Top  5000: parsed 4921, working 3108
 ```
 
 ## How placeholders work
@@ -68,6 +68,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`draw-replacement`](#draw-replacement) | not built | - | 0 / 3 / 7 | 0 / 3 / 10 | 614.11 |
 | [`damage-cant-be-prevented`](#damage-cant-be-prevented) | not built | - | 0 / 3 / 6 | 0 / 4 / 9 | 615.12 |
 | [`mana-production-multiplied`](#mana-production-multiplied) | not built | replacement | 0 / 3 / 3 | 0 / 3 / 3 | 106.12b |
+| [`nonbasic-lands-are-type`](#nonbasic-lands-are-type) | not built | - | 0 / 3 / 3 | 0 / 3 / 3 | 305.7 |
 | [`prevent-all-damage`](#prevent-all-damage) | not built | replacement | 0 / 2 / 42 | 0 / 2 / 49 | 615.1a |
 | [`prevent-damage-if-would-be-dealt`](#prevent-damage-if-would-be-dealt) | not built | replacement | 0 / 2 / 22 | 0 / 2 / 25 | 615.1a |
 | [`damage-redirect`](#damage-redirect) | not built | replacement | 0 / 2 / 19 | 0 / 4 / 21 | 614.9 |
@@ -93,14 +94,16 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`becomes-copy`](#becomes-copy) | not built | - | 0 / 1 / 11 | 0 / 1 / 15 | 707.2 |
 | [`exchange-control`](#exchange-control) | not built | - | 0 / 1 / 10 | 0 / 1 / 10 | 701.12 |
 | [`damage-event-replacement`](#damage-event-replacement) | not built | - | 0 / 1 / 9 | 0 / 1 / 12 | 614.1a |
+| [`maximum-hand-size-change`](#maximum-hand-size-change) | not built | - | 0 / 1 / 8 | 0 / 2 / 11 | 402.2 |
 | [`put-onto-battlefield-with-counters`](#put-onto-battlefield-with-counters) | not built | - | 0 / 1 / 8 | 0 / 2 / 11 | 122.6 |
 | [`create-role-token`](#create-role-token) | not built | - | 0 / 1 / 8 | 0 / 1 / 10 | 111.10j |
 | [`escapes-with-counters`](#escapes-with-counters) | not built | - | 0 / 1 / 8 | 0 / 1 / 10 | 702.138c |
+| [`ability-cost-increase`](#ability-cost-increase) | not built | - | 0 / 1 / 8 | 0 / 1 / 9 | 601.2f |
 | [`damage-amount-instead-if`](#damage-amount-instead-if) | not built | - | 0 / 1 / 8 | 0 / 1 / 8 | 608.2c |
-| [`maximum-hand-size-change`](#maximum-hand-size-change) | not built | - | 0 / 1 / 8 | 0 / 1 / 8 | 402.2 |
 | [`each-player-chooses-objects`](#each-player-chooses-objects) | not built | - | 0 / 1 / 7 | 0 / 1 / 7 | 608.2d |
 | [`enters-replacement`](#enters-replacement) | not built | - | 0 / 1 / 5 | 0 / 1 / 6 | 614.12 |
 | [`life-total-becomes`](#life-total-becomes) | not built | - | 0 / 1 / 5 | 0 / 1 / 6 | 119.5 |
+| [`legend-rule-off`](#legend-rule-off) | not built | - | 0 / 1 / 4 | 0 / 3 / 9 | 704.5j |
 | [`sets-own-color`](#sets-own-color) | not built | - | 0 / 1 / 4 | 0 / 1 / 6 | 613.1e |
 | [`loyalty-ability-timing`](#loyalty-ability-timing) | not built | - | 0 / 1 / 3 | 0 / 2 / 5 | 606.3 |
 | [`enters-as-copy`](#enters-as-copy) | not built | - | 0 / 1 / 3 | 0 / 1 / 4 | 707.5 |
@@ -111,6 +114,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`mana-of-different-colours`](#mana-of-different-colours) | not built | - | 0 / 1 / 2 | 0 / 2 / 3 | 106.1a |
 | [`cast-without-paying-mana-cost`](#cast-without-paying-mana-cost) | not built | - | 0 / 1 / 2 | 0 / 1 / 3 | 118.9 |
 | [`keyword-counter`](#keyword-counter) | not built | - | 0 / 1 / 2 | 0 / 1 / 2 | 122.1b |
+| [`cant-cast-during-combat`](#cant-cast-during-combat) | not built | - | 0 / 1 / 1 | 0 / 1 / 3 | 601.3 |
 | [`counters-cant-be-put`](#counters-cant-be-put) | not built | - | 0 / 1 / 1 | 0 / 1 / 3 | 122.6 |
 | [`attack-as-though-no-defender`](#attack-as-though-no-defender) | not built | - | 0 / 0 / 22 | 0 / 1 / 28 | 702.3b |
 | [`attack-block-alone-restriction`](#attack-block-alone-restriction) | not built | drawback | 0 / 0 / 13 | 0 / 1 / 15 | 508.1c |
@@ -124,12 +128,12 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`landwalk-ignored`](#landwalk-ignored) | not built | - | 0 / 0 / 9 | 0 / 0 / 9 | 702.14 |
 | [`additional-cost-to-cast`](#additional-cost-to-cast) | not built | drawback | 0 / 0 / 8 | 0 / 1 / 19 | 118.8 |
 | [`text-change-word`](#text-change-word) | not built | - | 0 / 0 / 8 | 0 / 0 / 8 | 612.2 |
-| [`ability-cost-increase`](#ability-cost-increase) | not built | - | 0 / 0 / 7 | 0 / 1 / 9 | 601.2f |
 | [`conditional-becomes-creature`](#conditional-becomes-creature) | not built | - | 0 / 0 / 6 | 0 / 1 / 9 | 613.1d |
 | [`mana-production-replacement`](#mana-production-replacement) | not built | - | 0 / 0 / 6 | 0 / 1 / 8 | 106.12b |
 | [`play-with-revealed`](#play-with-revealed) | not built | - | 0 / 0 / 6 | 0 / 0 / 8 | 400.2 |
 | [`enchanted-land-is-basic-type`](#enchanted-land-is-basic-type) | not built | - | 0 / 0 / 6 | 0 / 0 / 6 | 305.7 |
 | [`lure-this-turn`](#lure-this-turn) | not built | - | 0 / 0 / 6 | 0 / 0 / 6 | 509.1c |
+| [`owner-puts-top-or-bottom`](#owner-puts-top-or-bottom) | not built | - | 0 / 0 / 5 | 0 / 0 / 8 | 608.2d |
 | [`block-requirement`](#block-requirement) | not built | - | 0 / 0 / 5 | 0 / 0 / 7 | 509.1c |
 | [`grants-keyword-to-cards`](#grants-keyword-to-cards) | not built | - | 0 / 0 / 5 | 0 / 0 / 5 | 613.1f |
 | [`random-choice`](#random-choice) | not built | - | 0 / 0 / 5 | 0 / 0 / 5 | 608.2d |
@@ -141,7 +145,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`remove-counters`](#remove-counters) | not built | - | 0 / 0 / 4 | 0 / 0 / 4 | 122.1 |
 | [`targets-from-single-graveyard`](#targets-from-single-graveyard) | not built | - | 0 / 0 / 4 | 0 / 0 / 4 | 601.2c |
 | [`as-enters-choose`](#as-enters-choose) | not built | - | 0 / 0 / 3 | 0 / 13 / 65 | 614.12 |
-| [`owner-puts-top-or-bottom`](#owner-puts-top-or-bottom) | not built | - | 0 / 0 / 3 | 0 / 0 / 6 | 608.2d |
 | [`cant-be-targeted-by-quality`](#cant-be-targeted-by-quality) | not built | - | 0 / 0 / 3 | 0 / 0 / 4 | 601.2c |
 | [`put-counters-counted`](#put-counters-counted) | not built | - | 0 / 0 / 3 | 0 / 0 / 4 | 122.1 |
 | [`counter-activated-ability`](#counter-activated-ability) | not built | - | 0 / 0 / 3 | 0 / 0 / 3 | 701.6a |
@@ -165,6 +168,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`becomes-creature-pt-equal-to-mana-value`](#becomes-creature-pt-equal-to-mana-value) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 613.1d |
 | [`divided-prevention`](#divided-prevention) | not built | replacement | 0 / 0 / 2 | 0 / 0 / 2 | 601.2d |
 | [`keyword-boast`](#keyword-boast) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 702.142a |
+| [`players-cant-search-libraries`](#players-cant-search-libraries) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 701.23a |
 | [`protection-from-chosen-quality`](#protection-from-chosen-quality) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 702.16a |
 | [`mana-doesnt-empty`](#mana-doesnt-empty) | not built | - | 0 / 0 / 1 | 0 / 5 / 7 | 500.5 |
 | [`die-roll-replacement`](#die-roll-replacement) | not built | replacement | 0 / 0 / 1 | 0 / 2 / 3 | 614.1a |
@@ -212,6 +216,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`player-gets-counters`](#player-gets-counters) | not built | - | 0 / 0 / 0 | 0 / 0 / 1 | 122.1 |
 | [`activate-only-if-you-created-a-token-this-turn`](#activate-only-if-you-created-a-token-this-turn) | not built | drawback | 0 / 0 / 0 | 0 / 0 / 0 | 602.5b |
 | [`activation-by-other-players`](#activation-by-other-players) | not built | drawback | 0 / 0 / 0 | 0 / 0 / 0 | 602.2 |
+| [`additional-beginning-phase`](#additional-beginning-phase) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 500.8 |
 | [`additional-combat-phase`](#additional-combat-phase) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 500.8 |
 | [`alternative-ability-cost`](#alternative-ability-cost) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 602.2b |
 | [`animate-dead-swap-enchant-quality`](#animate-dead-swap-enchant-quality) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 303.4 |
@@ -265,7 +270,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`trigger-once-each-turn`](#trigger-once-each-turn) | not built | drawback | 0 / 0 / 0 | 0 / 0 / 0 | 603.2h |
 | [`untap-attackers`](#untap-attackers) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.26 |
 | [`vote-result`](#vote-result) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.38a |
-| [`spell-cost-increase`](#spell-cost-increase) | built | - | 1 / 4 / 14 | 1 / 12 / 48 | 601.2f |
+| [`spell-cost-increase`](#spell-cost-increase) | built | - | 1 / 3 / 7 | 1 / 12 / 48 | 601.2f |
 | [`others-enter-with-additional-counters`](#others-enter-with-additional-counters) | built | replacement | 0 / 3 / 9 | 1 / 8 / 22 | 614.1c |
 | [`extra-tokens-instead`](#extra-tokens-instead) | built | replacement | 0 / 2 / 5 | 2 / 7 / 10 | 614.1a |
 | [`next-time-this-turn`](#next-time-this-turn) | built | - | 0 / 1 / 47 | 0 / 2 / 69 | 615.7 |
@@ -692,6 +697,23 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: mana-production-multiplied).
 - **Virtue of Strength // Garenbrig Growth** (#2925): If you tap a basic land for mana, it produces three times as much of that mana instead.
   - parser's reading: Continuously: (recognised, not implemented yet: mana-production-multiplied).
+
+### nonbasic-lands-are-type
+
+- **Status:** not built. **Flags:** -. **CR:** 305.7
+- **What the engine needs:** nonbasic lands have the named basic land type instead of their other land types: they lose their rules-text abilities and have the basic type's mana ability (Blood Moon)
+- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 3 in all.
+- **Unlock:** building it makes 3 cards fully working (0 in the top 1,000, 3 in the top 5,000).
+- **Cards it would switch on:** Blood Moon, Magus of the Moon, Harbinger of the Seas
+
+Examples (most played first):
+
+- **Blood Moon** (#1582): Nonbasic lands are Mountains.
+  - parser's reading: Continuously: (recognised, not implemented yet: nonbasic-lands-are-type).
+- **Magus of the Moon** (#3498): Nonbasic lands are Mountains.
+  - parser's reading: Continuously: (recognised, not implemented yet: nonbasic-lands-are-type).
+- **Harbinger of the Seas** (#4004): Nonbasic lands are Islands.
+  - parser's reading: Continuously: (recognised, not implemented yet: nonbasic-lands-are-type).
 
 ### prevent-all-damage
 
@@ -1208,6 +1230,27 @@ Examples (most played first):
 - **Bitter Feud** (#15557): If a source controlled by one of the chosen players would deal damage to the other chosen player or a permanent that player controls, that source deals double that damage to that player or permanent instead.
   - parser's reading: Continuously: (recognised, not implemented yet: damage-event-replacement).
 
+### maximum-hand-size-change
+
+- **Status:** not built. **Flags:** -. **CR:** 402.2
+- **What the engine needs:** the named players' maximum hand size is reduced (or increased) by N, or set to N
+- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 11 in all.
+- **Unlock:** building it makes 8 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Jin-Gitaxias, Core Augur, Gnat Miser, Locust Miser, Thought Eater, Thought Devourer, Trusted Advisor, Thought Nibbler, Minamo Scrollkeeper
+
+Examples (most played first):
+
+- **Jin-Gitaxias, Core Augur** (#1705): Each opponent's maximum hand size is reduced by seven.
+  - parser's reading: Continuously: (recognised, not implemented yet: maximum-hand-size-change).
+- **Necrodominance** (#4469): Your maximum hand size is five.
+  - parser's reading: Continuously: (recognised, not implemented yet: maximum-hand-size-change).
+- **Gnat Miser** (#8097): Each opponent's maximum hand size is reduced by one.
+  - parser's reading: Continuously: (recognised, not implemented yet: maximum-hand-size-change).
+- **Locust Miser** (#12518): Each opponent's maximum hand size is reduced by two.
+  - parser's reading: Continuously: (recognised, not implemented yet: maximum-hand-size-change).
+- **Thought Eater** (#13903): Your maximum hand size is reduced by three.
+  - parser's reading: Continuously: (recognised, not implemented yet: maximum-hand-size-change).
+
 ### put-onto-battlefield-with-counters
 
 - **Status:** not built. **Flags:** -. **CR:** 122.6
@@ -1271,6 +1314,27 @@ Examples (most played first):
 - **Phoenix of Ash** (#17437): This creature escapes with a +1/+1 counter on it.
   - parser's reading: Continuously: (recognised, not implemented yet: escapes-with-counters).
 
+### ability-cost-increase
+
+- **Status:** not built. **Flags:** -. **CR:** 601.2f
+- **What the engine needs:** activated abilities matching the filter cost the named mana more (or the named additional cost) to activate, except mana abilities where stated
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 9 in all.
+- **Unlock:** building it makes 8 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Kopala, Warden of Waves, Tithe Taker, Suppression Field, Oppressive Rays, Skyseer's Chariot, Eidolon of Obstruction, Gloom, Brutal Suppression
+
+Examples (most played first):
+
+- **Kopala, Warden of Waves** (#4228): Abilities your opponents activate that target a Merfolk you control cost {2} more to activate.
+  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
+- **Tithe Taker** (#7978): During your turn, spells your opponents cast cost {1} more to cast and abilities your opponents activate cost {1} more to activate unless they're mana abilities.
+  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
+- **Suppression Field** (#13756): Activated abilities cost {2} more to activate unless they're mana abilities.
+  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
+- **Oppressive Rays** (#16179): Activated abilities of enchanted creature cost {3} more to activate.
+  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
+- **Skyseer's Chariot** (#17672): Activated abilities of sources with the chosen name cost {2} more to activate.
+  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
+
 ### damage-amount-instead-if
 
 - **Status:** not built. **Flags:** -. **CR:** 608.2c
@@ -1291,27 +1355,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: damage-amount-instead-if).
 - **Brimstone Volley** (#20040): this deals 5 damage instead if a creature died this turn.
   - parser's reading: Continuously: (recognised, not implemented yet: damage-amount-instead-if).
-
-### maximum-hand-size-change
-
-- **Status:** not built. **Flags:** -. **CR:** 402.2
-- **What the engine needs:** the named players' maximum hand size is reduced (or increased) by N
-- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 8 in all.
-- **Unlock:** building it makes 8 cards fully working (0 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Jin-Gitaxias, Core Augur, Gnat Miser, Locust Miser, Thought Eater, Thought Devourer, Trusted Advisor, Thought Nibbler, Minamo Scrollkeeper
-
-Examples (most played first):
-
-- **Jin-Gitaxias, Core Augur** (#1705): Each opponent's maximum hand size is reduced by seven.
-  - parser's reading: Continuously: (recognised, not implemented yet: maximum-hand-size-change).
-- **Gnat Miser** (#8097): Each opponent's maximum hand size is reduced by one.
-  - parser's reading: Continuously: (recognised, not implemented yet: maximum-hand-size-change).
-- **Locust Miser** (#12518): Each opponent's maximum hand size is reduced by two.
-  - parser's reading: Continuously: (recognised, not implemented yet: maximum-hand-size-change).
-- **Thought Eater** (#13903): Your maximum hand size is reduced by three.
-  - parser's reading: Continuously: (recognised, not implemented yet: maximum-hand-size-change).
-- **Thought Devourer** (#15382): Your maximum hand size is reduced by four.
-  - parser's reading: Continuously: (recognised, not implemented yet: maximum-hand-size-change).
 
 ### each-player-chooses-objects
 
@@ -1375,6 +1418,27 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: life-total-becomes).
 - **Blessed Wind** (#24739): Target player's life total becomes 20.
   - parser's reading: Continuously: (recognised, not implemented yet: life-total-becomes).
+
+### legend-rule-off
+
+- **Status:** not built. **Flags:** -. **CR:** 704.5j
+- **What the engine needs:** the "legend rule" doesn't apply to the named permanents (or at all): its controller may keep two or more legendary permanents with the same name
+- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 9 in all.
+- **Unlock:** building it makes 4 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Sakashima of a Thousand Faces, Cadric, Soul Kindler, Sliver Gravemother, Mirror Gallery
+
+Examples (most played first):
+
+- **Sakashima of a Thousand Faces** (#1068): The "legend rule" doesn't apply to permanents you control.
+  - parser's reading: Continuously: (recognised, not implemented yet: legend-rule-off).
+- **Mirror Box** (#1721): The "legend rule" doesn't apply to permanents you control.
+  - parser's reading: Continuously: (recognised, not implemented yet: legend-rule-off).
+- **The Master, Multiplied** (#3778): The "legend rule" doesn't apply to creature tokens you control.
+  - parser's reading: Continuously: (recognised, not implemented yet: legend-rule-off).
+- **Cadric, Soul Kindler** (#5104): The "legend rule" doesn't apply to tokens you control.
+  - parser's reading: Continuously: (recognised, not implemented yet: legend-rule-off).
+- **Sliver Gravemother** (#6377): The "legend rule" doesn't apply to Slivers you control.
+  - parser's reading: Continuously: (recognised, not implemented yet: legend-rule-off).
 
 ### sets-own-color
 
@@ -1554,6 +1618,23 @@ Examples (most played first):
 - **Mai, Jaded Edge** (#13177): Exhaust - {3}: Put a double strike counter on this.
   - parser's reading: Pay {3}: (recognised, not implemented yet: keyword-counter).
 
+### cant-cast-during-combat
+
+- **Status:** not built. **Flags:** -. **CR:** 601.3
+- **What the engine needs:** the named players can't cast spells during combat
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 3 in all.
+- **Unlock:** building it makes 1 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Marisi, Breaker of the Coil
+
+Examples (most played first):
+
+- **Marisi, Breaker of the Coil** (#4727): Your opponents can't cast spells during combat.
+  - parser's reading: Continuously: (recognised, not implemented yet: cant-cast-during-combat).
+- **Megatron, Tyrant // Megatron, Destructive Force** (#11810): Your opponents can't cast spells during combat.
+  - parser's reading: Continuously: (recognised, not implemented yet: cant-cast-during-combat).
+- **Basandra, Battle Seraph** (#13157): Players can't cast spells during combat.
+  - parser's reading: Continuously: (recognised, not implemented yet: cant-cast-during-combat).
+
 ### counters-cant-be-put
 
 - **Status:** not built. **Flags:** -. **CR:** 122.6
@@ -1661,7 +1742,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Wilson, Bear Comrade, Alora, Rogue Companion, Sarevok the Usurper, Rasaad, Monk of Selûne, Skanos, Dragon Vassal, Lae'zel, Githyanki Warrior, Klement, Novice Acolyte, Vhal, Eager Scholar
+- **Cards it would switch on:** Vhal, Eager Scholar, Lae'zel, Githyanki Warrior, Ambergris, Citadel Agent, Sarevok the Usurper, Klement, Novice Acolyte, Skanos, Dragon Vassal, Viconia, Nightsinger's Disciple, Rasaad, Monk of Selûne
 
 Examples (most played first):
 
@@ -1703,7 +1784,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Dragonblood Twins, Amber-Plate Ainok, Lizardfolk Librarians, Giant Fire Beetles, Moradin's Disciples, Soldiers of the Watch, Tiefling Outcasts, Warriors of Tiamat
+- **Cards it would switch on:** Moradin's Disciples, Lizardfolk Librarians, Warriors of Tiamat, Giant Fire Beetles, Amber-Plate Ainok, Ranger Squadron, Dragonblood Twins, Terrors of the Track
 
 Examples (most played first):
 
@@ -1823,27 +1904,6 @@ Examples (most played first):
 - **Mind Bend** (#15656): Change the text of target permanent by replacing all instances of one color word with another or one basic land type with another.
   - parser's reading: Continuously: (recognised, not implemented yet: text-change-word).
 
-### ability-cost-increase
-
-- **Status:** not built. **Flags:** -. **CR:** 601.2f
-- **What the engine needs:** activated abilities matching the filter cost the named mana more (or the named additional cost) to activate, except mana abilities where stated
-- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 9 in all.
-- **Unlock:** building it makes 7 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Tithe Taker, Suppression Field, Oppressive Rays, Skyseer's Chariot, Eidolon of Obstruction, Gloom, Brutal Suppression
-
-Examples (most played first):
-
-- **Kopala, Warden of Waves** (#4228): Abilities your opponents activate that target a Merfolk you control cost {2} more to activate.
-  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
-- **Tithe Taker** (#7978): During your turn, spells your opponents cast cost {1} more to cast and abilities your opponents activate cost {1} more to activate unless they're mana abilities.
-  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
-- **Suppression Field** (#13756): Activated abilities cost {2} more to activate unless they're mana abilities.
-  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
-- **Oppressive Rays** (#16179): Activated abilities of enchanted creature cost {3} more to activate.
-  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
-- **Skyseer's Chariot** (#17672): Activated abilities of sources with the chosen name cost {2} more to activate.
-  - parser's reading: Continuously: (recognised, not implemented yet: ability-cost-increase).
-
 ### conditional-becomes-creature
 
 - **Status:** not built. **Flags:** -. **CR:** 613.1d
@@ -1948,6 +2008,27 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: lure-this-turn).
 - **Bloodscent** (#21061): All creatures able to block target creature this turn do so.
   - parser's reading: Continuously: (recognised, not implemented yet: lure-this-turn).
+
+### owner-puts-top-or-bottom
+
+- **Status:** not built. **Flags:** -. **CR:** 608.2d
+- **What the engine needs:** the object's owner puts it on the top or the bottom of their library, their choice as this resolves
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 8 in all.
+- **Unlock:** building it makes 5 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Moonsnare Prototype, Uncharted Voyage, Trip Up, Run Out of Town, Misleading Motes
+
+Examples (most played first):
+
+- **Moonsnare Prototype** (#7743): {4}{U}, Discard this card: The owner of target nonland permanent puts it on their choice of the top or bottom of their library.
+  - parser's reading: Pay {4}{U}, discard this card (from hand): (recognised, not implemented yet: owner-puts-top-or-bottom).
+- **Dire Downdraft** (#17943): Target creature's owner puts it on their choice of the top or bottom of their library.
+  - parser's reading: Continuously: (recognised, not implemented yet: owner-puts-top-or-bottom).
+- **Uncharted Voyage** (#18053): Target creature's owner puts it on their choice of the top or bottom of their library.
+  - parser's reading: Continuously: (recognised, not implemented yet: owner-puts-top-or-bottom).
+- **Trip Up** (#21112): Target nonland permanent's owner puts it on their choice of the top or bottom of their library.
+  - parser's reading: Continuously: (recognised, not implemented yet: owner-puts-top-or-bottom).
+- **Run Behind** (#22747): Target creature's owner puts it on their choice of the top or bottom of their library.
+  - parser's reading: Continuously: (recognised, not implemented yet: owner-puts-top-or-bottom).
 
 ### block-requirement
 
@@ -2167,27 +2248,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: as-enters-choose).
 - **Hollowmurk Siege** (#3041): As this enchantment enters, choose Sultai or Abzan.
   - parser's reading: Continuously: (recognised, not implemented yet: as-enters-choose).
-
-### owner-puts-top-or-bottom
-
-- **Status:** not built. **Flags:** -. **CR:** 608.2d
-- **What the engine needs:** the object's owner puts it on the top or the bottom of their library, their choice as this resolves
-- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 6 in all.
-- **Unlock:** building it makes 3 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Uncharted Voyage, Trip Up, Misleading Motes
-
-Examples (most played first):
-
-- **Dire Downdraft** (#17943): Target creature's owner puts it on their choice of the top or bottom of their library.
-  - parser's reading: Continuously: (recognised, not implemented yet: owner-puts-top-or-bottom).
-- **Uncharted Voyage** (#18053): Target creature's owner puts it on their choice of the top or bottom of their library.
-  - parser's reading: Continuously: (recognised, not implemented yet: owner-puts-top-or-bottom).
-- **Trip Up** (#21112): Target nonland permanent's owner puts it on their choice of the top or bottom of their library.
-  - parser's reading: Continuously: (recognised, not implemented yet: owner-puts-top-or-bottom).
-- **Run Behind** (#22747): Target creature's owner puts it on their choice of the top or bottom of their library.
-  - parser's reading: Continuously: (recognised, not implemented yet: owner-puts-top-or-bottom).
-- **Uneasy Partings** (#23906): Target creature's owner puts it on their choice of the top or bottom of their library.
-  - parser's reading: Continuously: (recognised, not implemented yet: owner-puts-top-or-bottom).
 
 ### cant-be-targeted-by-quality
 
@@ -2603,6 +2663,21 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-boast).
 - **Baron Helmut Zemo** (#11479): Boast - Exile any number of black cards from your graveyard with fifteen or more black mana symbols among their mana costs: Copy those exiled cards. You may cast up to three of the copies without paying their mana costs
   - parser's reading: Continuously: (recognised, not implemented yet: keyword-boast).
+
+### players-cant-search-libraries
+
+- **Status:** not built. **Flags:** -. **CR:** 701.23a
+- **What the engine needs:** players can't search libraries (this turn, if it says so): an instruction to search does nothing for them
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 2 in all.
+- **Unlock:** building it makes 2 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Mindlock Orb, Shadow of Doubt
+
+Examples (most played first):
+
+- **Mindlock Orb** (#19220): Players can't search libraries.
+  - parser's reading: Continuously: (recognised, not implemented yet: players-cant-search-libraries).
+- **Shadow of Doubt** (#19541): Players can't search libraries this turn.
+  - parser's reading: Continuously: (recognised, not implemented yet: players-cant-search-libraries).
 
 ### protection-from-chosen-quality
 
@@ -3343,6 +3418,13 @@ Examples (most played first):
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
 - **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
 
+### additional-beginning-phase
+
+- **Status:** not built. **Flags:** -. **CR:** 500.8
+- **What the engine needs:** an additional beginning phase (untap, upkeep, draw) is added directly after this phase
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
 ### additional-combat-phase
 
 - **Status:** not built. **Flags:** -. **CR:** 500.8
@@ -3719,8 +3801,8 @@ Examples (most played first):
 - **Status:** built. **Flags:** -. **CR:** 601.2f
 - **What the engine needs:** spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition
 - **Cards using it:** 1 in the top 1,000, 12 in the top 5,000, 48 in all.
-- **Unlock:** building it makes 14 cards fully working (1 in the top 1,000, 4 in the top 5,000).
-- **Cards it would switch on:** Terror of the Peaks, Defense Grid, Esior, Wardwing Familiar, Charix, the Raging Isle, Kasmina, Enigmatic Mentor, Hinata, Dawn-Crowned, Syr Elenora, the Discerning, Pursued Whale
+- **Unlock:** building it makes 7 cards fully working (1 in the top 1,000, 3 in the top 5,000).
+- **Cards it would switch on:** Terror of the Peaks, Defense Grid, Esior, Wardwing Familiar, Hinata, Dawn-Crowned, Kaervek's Torch, Hum of the Radix, Stalwart Realmwarden
 
 Examples (most played first):
 
@@ -4918,4 +5000,4 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-trigger-enchanted-player-is` | 1 / 4 / 6 | Curse of Opulence: Whenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same. |
 | `unread-activated-except-it-has` | 1 / 4 / 6 | Thespian's Stage: {2}, {T}: This land becomes a copy of target land, except it has this ability. |
 
-4619 outline-only clusters in all.
+4614 outline-only clusters in all.
