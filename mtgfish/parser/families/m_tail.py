@@ -507,7 +507,7 @@ DUMMIES = (
         ' prepare spell in exile and may cast it while this stays prepared ("it" naming this; related:'
         ' prepared, built for the "this" wordings)',
         "722.3a",
-        whole=(r"it becomes prepared\.",),
+        whole=(r"(?:it|target creature(?: you control)?) becomes prepared\.",),
     ),
     # -- Prohibitions by chosen name, ETB triggers, targets (CR 601-603) ---------
     Dummy(
@@ -595,6 +595,61 @@ DUMMIES = (
         "601.3",
         whole=(
             r"you can't cast this (?:spell )?during your first, second, or third turns of the game\.",
+        ),
+    ),
+    # -- Libraries, abilities on the stack, mana, text changes -------------------
+    Dummy(
+        "owner-puts-top-or-bottom",
+        "the object's owner puts it on the top or the bottom of their library, their choice as this"
+        " resolves",
+        "608.2d",
+        whole=(
+            r"target (?:creature|nonland permanent|permanent|artifact|creature or planeswalker|attacking creature)"
+            r"'s owner puts it on (?:their choice of )?the top or bottom of their library\.",
+        ),
+    ),
+    Dummy(
+        "counter-activated-ability",
+        "counter the target activated ability (mana abilities can't be targeted): it's removed from"
+        " the stack and none of its effects happen",
+        "701.6a",
+        whole=(
+            r"counter target activated ability(?: you don't control| an opponent controls| from an artifact source"
+            r"| from an artifact, creature, enchantment, or land)?\.",
+        ),
+    ),
+    Dummy(
+        "shuffle-graveyard-into-library",
+        "the named player shuffles all the cards from their graveyard into their library",
+        "701.24a",
+        whole=(
+            r"(?:target player|each player|target opponent|its owner) shuffles their graveyard into their library\.",
+        ),
+    ),
+    Dummy(
+        "mana-of-different-colours",
+        "add the stated amount of mana, each of a different colour, chosen as the ability resolves",
+        "106.1a",
+        whole=(COST + r"add (?:two|three) mana of different colors\.",),
+    ),
+    Dummy(
+        "mana-in-any-combination",
+        "add X mana in any combination of the named colours (X as the card defines it)",
+        "106.1a",
+        whole=(
+            COST
+            + r"add (?:x|two|three|four) mana in any combination of \{[wubrgc]\}(?:, \{[wubrgc]\})*,? and/or \{[wubrgc]\}\.",
+        ),
+    ),
+    Dummy(
+        "text-change-word",
+        "change the text of the target: every instance of one colour word (or basic land type) used as"
+        " such is replaced with another, chosen as it resolves",
+        "612.2",
+        whole=(
+            r"change the text of target (?:spell or permanent|permanent|spell) by replacing all instances of one"
+            r" (?:color word|basic land type) with another(?: or one basic land type with another)?(?: until end of turn)?"
+            r"(?:\. \(this effect lasts indefinitely\.\))?\.",
         ),
     ),
 )
