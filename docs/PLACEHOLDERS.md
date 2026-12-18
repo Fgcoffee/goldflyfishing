@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 863/1000 fully read
 Top  5000 by play rate: 3196/5000 fully read
 Parsed:     cards 32558 of 33032 (98.57%); abilities 63100 of 63613 (99.19%)
-Working:    cards 19209 of 33032 (58.15%); abilities 47205 of 63613 (74.21%)
+Working:    cards 19232 of 33032 (58.22%); abilities 47239 of 63613 (74.26%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 857
-Top  5000: parsed 4920, working 3093
+Top  1000: parsed 993, working 858
+Top  5000: parsed 4920, working 3096
 ```
 
 ## How placeholders work
@@ -53,7 +53,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`create-token-copy`](#create-token-copy) | not built | - | 1 / 8 / 18 | 1 / 9 / 22 | 707.2 |
 | [`others-enter-with-additional-counters`](#others-enter-with-additional-counters) | not built | replacement | 1 / 7 / 20 | 1 / 8 / 22 | 614.1c |
 | [`counter-placement-replacement`](#counter-placement-replacement) | not built | replacement | 1 / 5 / 5 | 1 / 5 / 7 | 614.1a |
-| [`enters-with-counters`](#enters-with-counters) | not built | - | 1 / 4 / 50 | 1 / 7 / 70 | 614.1c |
 | [`spell-cost-increase`](#spell-cost-increase) | not built | - | 1 / 4 / 19 | 1 / 12 / 48 | 601.2f |
 | [`triggers-additional-time`](#triggers-additional-time) | not built | - | 1 / 3 / 7 | 1 / 3 / 9 | 603.2d |
 | [`alternative-cost`](#alternative-cost) | not built | - | 0 / 6 / 15 | 0 / 6 / 21 | 118.9 |
@@ -64,7 +63,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`vote`](#vote) | not built | - | 0 / 3 / 14 | 0 / 3 / 16 | 701.38 |
 | [`damage-cant-be-prevented`](#damage-cant-be-prevented) | not built | - | 0 / 3 / 6 | 0 / 4 / 9 | 615.12 |
 | [`mana-production-multiplied`](#mana-production-multiplied) | not built | replacement | 0 / 3 / 3 | 0 / 3 / 3 | 106.12b |
-| [`prevent-all-damage`](#prevent-all-damage) | not built | replacement | 0 / 2 / 41 | 0 / 2 / 49 | 615.1a |
+| [`prevent-all-damage`](#prevent-all-damage) | not built | replacement | 0 / 2 / 42 | 0 / 2 / 49 | 615.1a |
 | [`prevent-damage-if-would-be-dealt`](#prevent-damage-if-would-be-dealt) | not built | replacement | 0 / 2 / 22 | 0 / 2 / 25 | 615.1a |
 | [`damage-redirect`](#damage-redirect) | not built | replacement | 0 / 2 / 19 | 0 / 4 / 21 | 614.9 |
 | [`would-die-instead`](#would-die-instead) | not built | replacement | 0 / 2 / 15 | 0 / 3 / 24 | 614.1a |
@@ -199,6 +198,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`vote-result`](#vote-result) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.38a |
 | [`extra-tokens-instead`](#extra-tokens-instead) | built | replacement | 0 / 2 / 5 | 2 / 7 / 10 | 614.1a |
 | [`next-time-this-turn`](#next-time-this-turn) | built | - | 0 / 1 / 47 | 0 / 2 / 69 | 615.7 |
+| [`enters-with-counters`](#enters-with-counters) | built | - | 0 / 1 / 26 | 1 / 7 / 70 | 614.1c |
 | [`becomes-creature-until-end-of-turn`](#becomes-creature-until-end-of-turn) | built | - | 0 / 1 / 6 | 0 / 12 / 70 | 613.1d |
 | [`cast-only-restriction`](#cast-only-restriction) | built | - | 0 / 0 / 7 | 0 / 4 / 65 | 601.3 |
 | [`mana-colour-limit`](#mana-colour-limit) | built | drawback | 0 / 0 / 0 | 8 / 14 / 20 | 106.7 |
@@ -316,27 +316,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
 - **Izzet Generatorium** (#4977): If you would get one or more {E}, you get that many plus one {E} instead.
   - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
-
-### enters-with-counters
-
-- **Status:** not built. **Flags:** -. **CR:** 614.1c
-- **What the engine needs:** this permanent enters with counters of the named kind(s) on it: a fixed number, a chosen kind ("your choice of a flying counter or a hexproof counter"), or a number counted as it enters ("for each color of mana spent to cast it", "for each time it was kicked", "where X is ...")
-- **Cards using it:** 1 in the top 1,000, 7 in the top 5,000, 70 in all.
-- **Unlock:** building it makes 50 cards fully working (1 in the top 1,000, 4 in the top 5,000).
-- **Cards it would switch on:** Everflowing Chalice, Crystalline Crawler, Joraga Warcaller, Banquet Guests, Boss's Chauffeur, Ancient Imperiosaur, Dyadrine, Synthesis Amalgam, Realm Seekers
-
-Examples (most played first):
-
-- **Everflowing Chalice** (#251): This artifact enters with a charge counter on it for each time it was kicked.
-  - parser's reading: Continuously: (recognised, not implemented yet: enters-with-counters).
-- **Crystalline Crawler** (#2867): This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.
-  - parser's reading: Continuously: (recognised, not implemented yet: enters-with-counters).
-- **Joraga Warcaller** (#4516): This creature enters with a +1/+1 counter on it for each time it was kicked.
-  - parser's reading: Continuously: (recognised, not implemented yet: enters-with-counters).
-- **Banquet Guests** (#4581): This creature enters with twice X +1/+1 counters on it.
-  - parser's reading: Continuously: (recognised, not implemented yet: enters-with-counters).
-- **Jeska, Thrice Reborn** (#4757): this enters with a loyalty counter on her for each time you've cast a commander from the command zone this game.
-  - parser's reading: Continuously: (recognised, not implemented yet: enters-with-counters).
 
 ### spell-cost-increase
 
@@ -549,8 +528,8 @@ Examples (most played first):
 - **Status:** not built. **Flags:** replacement. **CR:** 615.1a
 - **What the engine needs:** a prevention effect: prevent all (combat, or noncombat) damage that the named sources would deal, or that would be dealt to the named recipients, for the named duration (this turn, this combat, until your next turn, or while the named condition holds)
 - **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 49 in all.
-- **Unlock:** building it makes 41 cards fully working (0 in the top 1,000, 2 in the top 5,000).
-- **Cards it would switch on:** Crystal Barricade, The Wanderer, Blessed Sanctuary, Drogskol Reinforcements, Tajic, Legion's Edge, Eerie Interference, Safe Passage, Prismatic Strands
+- **Unlock:** building it makes 42 cards fully working (0 in the top 1,000, 2 in the top 5,000).
+- **Cards it would switch on:** Crystal Barricade, The Wanderer, Blessed Sanctuary, Drogskol Reinforcements, Tajic, Legion's Edge, Eerie Interference, Safe Passage, Kurbis, Harvest Celebrant
 
 Examples (most played first):
 
@@ -1133,7 +1112,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Viconia, Nightsinger's Disciple, Rasaad, Monk of Selûne, Jaheira, Harper Emissary, Vhal, Eager Scholar, Sarevok the Usurper, Gale, Conduit of the Arcane, Lae'zel, Githyanki Warrior, Wilson, Bear Comrade
+- **Cards it would switch on:** Wilson, Bear Comrade, Jaheira, Harper Emissary, Gale, Conduit of the Arcane, Alora, Rogue Companion, Vhal, Eager Scholar, Rasaad, Monk of Selûne, Ambergris, Citadel Agent, Skanos, Dragon Vassal
 
 Examples (most played first):
 
@@ -1196,7 +1175,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Soldiers of the Watch, Ranger Squadron, Amber-Plate Ainok, Tiefling Outcasts, Moradin's Disciples, Giant Fire Beetles, Warriors of Tiamat, Terrors of the Track
+- **Cards it would switch on:** Amber-Plate Ainok, Tiefling Outcasts, Ranger Squadron, Giant Fire Beetles, Warriors of Tiamat, Dragonblood Twins, Soldiers of the Watch, Lizardfolk Librarians
 
 Examples (most played first):
 
@@ -2593,6 +2572,27 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: next-time-this-turn).
 - **New Way Forward** (#11228): The next time a source of your choice would deal damage to you this turn, prevent that damage. When damage is prevented this way, this deals that much damage to that source's controller and you draw that many cards.
   - parser's reading: Continuously: (recognised, done by the engine: next-time-this-turn).
+
+### enters-with-counters
+
+- **Status:** built. **Flags:** -. **CR:** 614.1c
+- **What the engine needs:** this permanent enters with counters of the named kind(s) on it: a fixed number, a chosen kind ("your choice of a flying counter or a hexproof counter"), or a number counted as it enters ("for each color of mana spent to cast it", "for each time it was kicked", "where X is ...")
+- **Cards using it:** 1 in the top 1,000, 7 in the top 5,000, 70 in all.
+- **Unlock:** building it makes 26 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Banquet Guests, Boss's Chauffeur, Ancient Imperiosaur, Realm Seekers, Bone Devourer, Investigator's Journal, Centaur Vinecrasher, Ascendant Acolyte
+
+Examples (most played first):
+
+- **Everflowing Chalice** (#251): This artifact enters with a charge counter on it for each time it was kicked.
+  - parser's reading: Continuously: (recognised, done by the engine: enters-with-counters).
+- **Crystalline Crawler** (#2867): This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.
+  - parser's reading: Continuously: (recognised, done by the engine: enters-with-counters).
+- **Joraga Warcaller** (#4516): This creature enters with a +1/+1 counter on it for each time it was kicked.
+  - parser's reading: Continuously: (recognised, done by the engine: enters-with-counters).
+- **Banquet Guests** (#4581): This creature enters with twice X +1/+1 counters on it.
+  - parser's reading: Continuously: (recognised, done by the engine: enters-with-counters).
+- **Jeska, Thrice Reborn** (#4757): this enters with a loyalty counter on her for each time you've cast a commander from the command zone this game.
+  - parser's reading: Continuously: (recognised, done by the engine: enters-with-counters).
 
 ### becomes-creature-until-end-of-turn
 

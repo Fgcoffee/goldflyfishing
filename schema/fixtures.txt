@@ -303,3 +303,5 @@ Quantum Misalignment
 Gilded Goose
 Smothering Tithe
 Tireless Tracker
+Everflowing Chalice
+Crystalline Crawler

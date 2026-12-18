@@ -854,6 +854,18 @@ things, which I haven't started (for the auditor to decide):
   bench/decks and the user_run_15nov decks, today's IR): 208 user games 35
   differ (Xorn in a user deck; 7 winners), 200 bench 0; 0 errors, runaways
   14 = 14.
+- **Built: `enters-with-counters`** (18 Dec; Everflowing Chalice,
+  Crystalline Crawler). CR 614.1c: "Effects that read '[This permanent]
+  enters with . . . ,' ... are replacement effects." Read
+  (`enteringCountersOf`): a fixed count of a named counter; "for each color
+  of mana spent to cast it" (the colours the permanent's payment record
+  carries); "for each time it was kicked" (its additional costs paid); "a
+  number of ... equal to the amount of mana spent to cast it"; "your choice
+  of a [A] counter or [B]" (departure: the first is taken). Put on in the
+  enters hook (`entersWithCounters`), as sunburst's are. X and board counts
+  stay unread: 16 of 49 wordings (partial_kinds.json). Test:
+  `enters_with_counters_real.test.ts`. Unlock review: 208 user games 35
+  differ (both cards are in user decks; 3 winners), 200 bench 0; 0 errors.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,
