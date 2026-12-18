@@ -1,0 +1,88 @@
+{
+ "ir_version": 2,
+ "oracle_id": "fa4afcf7-9cf7-4f67-95b9-1f7fe66bf332",
+ "name": "Grumgully, the Generous",
+ "card_hash": "ee2535d4263428ebce63ec76d99a4a6f",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "fa4afcf7-9cf7-4f67-95b9-1f7fe66bf332",
+  "name": "Grumgully, the Generous",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Grumgully, the Generous",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Goblin",
+      "Shaman"
+     ]
+    },
+    "oracle_text": "Each other non-Human creature you control enters with an additional +1/+1 counter on it.",
+    "power": "3",
+    "toughness": "3",
+    "colors": 24
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 24,
+  "commander_legal": true,
+  "edhrec_rank": 4527,
+  "scryfall_uri": "https://scryfall.com/card/clb/847/grumgully-the-generous?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "fa4afcf7-9cf7-4f67-95b9-1f7fe66bf332",
+   "name": "Grumgully, the Generous",
+   "face": 0,
+   "face_name": "Grumgully, the Generous",
+   "card_hash": "ee2535d4263428ebce63ec76d99a4a6f",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "others-enter-with-additional-counters",
+       "text": "Each other non-Human creature you control enters with an additional +1/+1 counter on it."
+      }
+     ],
+     "text": "Each other non-Human creature you control enters with an additional +1/+1 counter on it."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

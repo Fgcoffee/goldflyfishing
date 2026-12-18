@@ -847,9 +847,11 @@ things, which I haven't started (for the auditor to decide):
   additional [Treasure] token", "plus that many N/N [colour] [Type] creature
   tokens". `createTokens` (tokens.ts) adds the extras from each such
   permanent its controller controls, each once per event (the extras carry
-  the set already applied). Departure: the order is by object id (CR 616.1
-  lets the player choose), so with Peregrin Took and Chatterfang the extra
-  Food gets no Squirrel. 4 of 9 wordings read (partial_kinds.json). Test:
+  the set already applied). F96 (fixed 18 Dec, CR 616.1f): they apply in
+  rounds, each checked against the event as modified so far ("artifact
+  tokens" tests the card type), so Peregrin Took's Food sets off Worldwalker
+  Helm's Map, and Chatterfang's "that many" counts the event as it stands.
+  Departure: the order is by object id (CR 616.1 lets the player choose). 4 of 9 wordings read (partial_kinds.json). Test:
   `extra_tokens_real.test.ts`. Unlock review (bench rebuilt 18 Dec from
   bench/decks and the user_run_15nov decks, today's IR): 208 user games 35
   differ (Xorn in a user deck; 7 winners), 200 bench 0; 0 errors, runaways
@@ -866,6 +868,16 @@ things, which I haven't started (for the auditor to decide):
   stay unread: 16 of 49 wordings (partial_kinds.json). Test:
   `enters_with_counters_real.test.ts`. Unlock review: 208 user games 35
   differ (both cards are in user decks; 3 winners), 200 bench 0; 0 errors.
+- **Built: `others-enter-with-additional-counters`** (18 Dec; Renata,
+  Grumgully, Bramblewood Paragon, Metallic Mimic). CR 614.1c ("enters with"
+  is a replacement effect). Read (`othersEnteringCountersOf`): "[each]
+  [other] [nontoken] [non-X / X] [creature / planeswalker] you control [of
+  the chosen type] enter(s) with [an / two] additional [kind] counter(s)".
+  Each such permanent of the entering one's controller adds its counters in
+  the enters hook (`othersEnterWithCounters`). Conditions ("as long as ...")
+  and counts ("for each ...") stay unread: 12 of 22 wordings. Test:
+  `others_enter_counters_real.test.ts`. Unlock review: 208 user and 200
+  bench games, 0 errors, 0 digests differ.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,

@@ -242,5 +242,33 @@
    "The next time you would draw a card this turn, you gain 5 life instead.",
    "The next time you would lose the game this turn, instead draw seven cards and your life total becomes 1."
   ]
+ },
+ "others-enter-with-additional-counters": {
+  "accepted": [
+   "Each Dragon you control enters with an additional +1/+1 counter on it.",
+   "Each other Beast creature you control enters with an additional +1/+1 counter on it.",
+   "Each other Rogue creature you control enters with an additional +1/+1 counter on it.",
+   "Each other Warrior creature you control enters with an additional +1/+1 counter on it.",
+   "Each other Wizard creature you control enters with an additional +1/+1 counter on it.",
+   "Each other creature you control enters with an additional +1/+1 counter on it.",
+   "Each other creature you control enters with an additional vigilance counter on it.",
+   "Each other creature you control of the chosen type enters with an additional +1/+1 counter on it.",
+   "Each other non-Human creature you control enters with an additional +1/+1 counter on it.",
+   "Each other nontoken creature you control enters with an additional +1/+1 counter on it.",
+   "Each planeswalker you control enters with an additional loyalty counter on it.",
+   "Other creatures you control enter with an additional +1/+1 counter on them."
+  ],
+  "rejected": [
+   "As long as an opponent lost life this turn, each other Vampire you control enters with an additional +1/+1 counter on it.",
+   "As long as this creature is in your graveyard, each Human creature you control enters with an additional +1/+1 counter on it.",
+   "Each creature you control enters with an additional +1/+1 counter on it for each land that entered the battlefield under your control this turn.",
+   "Each creature you control enters with an additional +1/+1 counter on it for each mana from an artifact source spent to cast it.",
+   "Each creature you control that has an Adventure enters with an additional +1/+1 counter on it.",
+   "Each creature you control that's a Wolf or a Werewolf enters with an additional +1/+1 counter on it.",
+   "Each nontoken creature you control that wasn't cast from your hand enters with two additional +1/+1 counters on it.",
+   "Each other Angel you control enters with an additional +1/+1 counter on it for each Angel you already control.",
+   "Other creatures you control enter with an additional +1/+1 counter on them for each mana from a Treasure spent to cast them.",
+   "Other creatures you control enter with an additional +1/+1 counter on them for each opponent who lost life this turn."
+  ]
  }
 }

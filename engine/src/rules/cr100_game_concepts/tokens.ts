@@ -242,7 +242,7 @@ export function createTokens(
   // Took; rules/dummies.ts extraTokensInstead): each such replacement once.
   if (created.length > 0) {
     const applied = new Set(options.applied ?? []);
-    const extras = extraTokensInstead(game, controller, spec, created.length, applied);
+    const extras = extraTokensInstead(game, controller, spec, created.length, applied); // in rounds (CR 616.1f)
     for (const extra of extras) applied.add(extra.source);
     for (const extra of extras) created.push(...createTokens(game, extra.spec, controller, extra.count, { source, applied }));
   }

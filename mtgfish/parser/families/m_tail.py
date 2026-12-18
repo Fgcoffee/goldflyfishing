@@ -36,7 +36,8 @@ DUMMIES = (
     Dummy(
         "mana-doesnt-empty",
         "the named player's unspent mana (of the stated colour) isn't lost as steps and phases end"
-        " (for the stated duration)",
+        " (for the stated duration)"
+        " (related: mana-not-lost (built, Birgi) for other wordings)",
         "500.5",
         whole=(
             r"(?:until end of turn, )?(?:you|each player|players) (?:don't|doesn't) lose (?:this |unspent )(?:[a-z]+ )?mana"
@@ -72,7 +73,8 @@ DUMMIES = (
     Dummy(
         "cast-from-graveyard-permission",
         "this card (or the stated cards) may be cast from the graveyard (or exile), with the stated"
-        " alternative or additional cost or keyword ability, and only that way if stated",
+        " alternative or additional cost or keyword ability, and only that way if stated"
+        " (related: cast-from-graveyard-with-additional-cost)",
         "601.3",
         whole=(
             r"you may cast this (?:card )?from your graveyard(?: or from exile)?"
@@ -162,7 +164,8 @@ DUMMIES = (
     Dummy(
         "emblem-with-ability",
         "the named player gets an emblem with the quoted ability (or abilities), which function in"
-        " the command zone",
+        " the command zone"
+        " (as create-emblem (built), whose emblem abilities the grammar reads; here the quoted ability isn't read yet)",
         "114.2",
         whole=(
             r"(?:as this transforms into this, )?you get an emblem with \"[^\"]+\"(?: and \"[^\"]+\")?\.",
@@ -171,7 +174,8 @@ DUMMIES = (
     # -- Combat ----------------------------------------------------------------
     Dummy(
         "blocked-by-at-most-one",
-        "the named creatures can't be blocked by more than one creature",
+        "the named creatures can't be blocked by more than one creature"
+        " (max-one-blocker (built) for a group of creatures)",
         "509.1b",
         whole=(
             r"each creature you control(?: with power [0-9]+ or greater)? can't be blocked by more than one creature\.",
@@ -181,7 +185,8 @@ DUMMIES = (
     Dummy(
         "sets-own-color",
         "this is (or becomes) the stated colour(s): all colours, colourless, or the chosen colour"
-        " (layer 5)",
+        " (layer 5)"
+        " (related: becomes-chosen-colour)",
         "613.1e",
         whole=(
             r"(?:until end of turn, )?this (?:is|becomes) (?:all colors|colorless|the chosen color)(?: until end of turn)?\.",
@@ -270,7 +275,8 @@ DUMMIES = (
     Dummy(
         "protection-from-chosen-or-each",
         "the named permanent or player has protection from the chosen quality (colour, player, card"
-        " type, card name) or from each quality of the stated set",
+        " type, card name) or from each quality of the stated set"
+        " (related: protection-chosen-colour (built), protection-from-chosen-quality)",
         "702.16k",
         whole=(
             r"(?:this|you|you and creatures you control|you, planeswalkers you control, and other creatures you control)"
@@ -303,7 +309,8 @@ DUMMIES = (
     Dummy(
         "draw-replacement",
         "a replacement effect for card draws: if the named player would draw (a card, or two or more),"
-        " the stated event happens instead",
+        " the stated event happens instead"
+        " (related: draw-more-instead)",
         "614.11",
         whole=(
             r"(?:until end of turn, )?if (?:you|a player|an opponent|target player) would draw [^,]+,"
@@ -420,6 +427,174 @@ DUMMIES = (
         "614.10",
         whole=(
             r"(?:each opponent|each player|you|target player) skips? (?:their|your) (?:next )?(?:untap step|draw step|turn)\.",
+        ),
+    ),
+    # -- Entering, choosing, statics with a condition ---------------------------
+    Dummy(
+        "conditional-becomes-creature",
+        "while the stated condition holds, the named permanent is a creature (with the stated power,"
+        " toughness, types and abilities) in addition to its other types (layer 4, and 7b for its"
+        " power and toughness)",
+        "613.1d",
+        whole=(
+            r"as long as [^,]+, (?:this(?: vehicle)?|it|he|she|enchanted permanent|enchanted artifact)"
+            r"(?: is|'s) an? (?:[^.]*? )?(?:artifact )?creature\b[^.]*\.",
+            r"as long as [^,]+, each other non-aura enchantment you control is a creature in addition to its other types\.",
+        ),
+    ),
+    Dummy(
+        "pay-life-as-enters",
+        "as this enters, its controller pays any amount of life; the amount is remembered for its"
+        " other abilities",
+        "614.1c",
+        whole=(r"as this enters, pay any amount of life\.",),
+    ),
+    Dummy(
+        "secretly-choose-opponent",
+        "as this enters, its controller secretly chooses an opponent, revealed when an ability says so",
+        "614.1c",
+        whole=(r"as this enters, secretly choose an opponent\.",),
+    ),
+    Dummy(
+        "enters-under-opponents-control",
+        "this enters under the control of an opponent of its owner's choice",
+        "614.1d",
+        whole=(r"this enters under the control of an opponent of your choice\.",),
+    ),
+    Dummy(
+        "spell-cant-be-copied",
+        "this spell can't be copied: an effect that would copy it does nothing",
+        "707.10",
+        whole=(r"this (?:spell )?can't be copied\.",),
+    ),
+    Dummy(
+        "attack-each-player-once",
+        "this can't attack a player it has already attacked this turn (an attack restriction for each"
+        " additional combat)",
+        "508.1c",
+        whole=(r"this can't attack a player it has already attacked this turn\.",),
+    ),
+    Dummy(
+        "each-player-chooses-objects",
+        "each named player chooses the stated objects they control (or a colour, type, name, card in"
+        " hand) as this resolves; the next instruction acts on the chosen or the unchosen ones",
+        "608.2d",
+        whole=(
+            r"each (?:player|opponent) chooses (?:from among the permanents they control |from the lands they control )?"
+            r"(?:an? |any number of |one |two |three |a number of )[^.]+\.",
+        ),
+    ),
+    # -- Leveler P/T boxes, flip cards, prepare (CR 711, 710, 722) ---------------
+    Dummy(
+        "level-band-pt",
+        "the power/toughness box of a leveler band: while the band's level-counter range holds, this"
+        " creature has that base power and toughness (part of the band's static ability; related:"
+        " level-band)",
+        "711.2a",
+        whole=(r"\d+/\d+\.",),
+    ),
+    Dummy(
+        "flip-permanent",
+        "flip this flip-card permanent: from now on it has the alternative name, text box, type line,"
+        " power and toughness printed upside down on the card (one way; forgotten if it leaves the"
+        " battlefield)",
+        "710.2",
+        whole=(r"(?:you may )?flip (?:it|this(?: creature)?)\.",),
+    ),
+    Dummy(
+        "becomes-prepared",
+        "this permanent becomes prepared (unless it already is): its controller makes a copy of its"
+        ' prepare spell in exile and may cast it while this stays prepared ("it" naming this; related:'
+        ' prepared, built for the "this" wordings)',
+        "722.3a",
+        whole=(r"it becomes prepared\.",),
+    ),
+    # -- Prohibitions by chosen name, ETB triggers, targets (CR 601-603) ---------
+    Dummy(
+        "chosen-name-cant-be-cast",
+        "spells with the name chosen as this entered can't be cast (by the named players)",
+        "601.3",
+        whole=(
+            r"(?:your opponents|players|you) can't cast spells with the chosen name\.",
+            r"spells with the chosen name can't be cast\.",
+        ),
+    ),
+    Dummy(
+        "chosen-name-cant-be-activated",
+        "activated abilities of sources with the name chosen as this entered can't be activated"
+        " (mana abilities excepted when the card says so)",
+        "602.5",
+        whole=(
+            r"activated abilities of sources with the chosen name can't be activated"
+            r"(?: unless they're mana abilities)?\.",
+        ),
+    ),
+    Dummy(
+        "entering-doesnt-trigger",
+        "permanents of the stated kind entering don't cause abilities to trigger (their enters"
+        " triggers, and other permanents' \"whenever ... enters\", don't trigger)",
+        "603.6a",
+        whole=(
+            r"(?:creatures|permanents|nontoken creatures) entering (?:the battlefield )?don't cause abilities to trigger\.",
+        ),
+    ),
+    Dummy(
+        "target-damaged-this-turn",
+        "a target that must be a creature dealt damage this turn (or one that dealt damage to its"
+        " controller this turn): the game keeps per-object damage history for the turn",
+        "601.2c",
+        whole=(
+            r"destroy target creature (?:an opponent controls )?that was dealt damage this turn\.",
+            r"this deals \d+ damage to target creature that was dealt damage this turn\.",
+            r"destroy target creature that dealt damage to you this turn\.",
+        ),
+    ),
+    Dummy(
+        "targets-from-single-graveyard",
+        "the target cards must all be in the same graveyard (chosen as the spell or ability is put"
+        " on the stack), then the instruction acts on them",
+        "601.2c",
+        whole=(
+            r"exile up to (?:one|two|three|four|five|x) target cards from a single graveyard\.",
+        ),
+    ),
+    Dummy(
+        "graveyard-cards-untargetable",
+        "cards in graveyards can't be chosen as targets of spells or abilities",
+        "601.2c",
+        whole=(r"cards in graveyards can't be the targets of spells or abilities\.",),
+    ),
+    # -- Reveals, ending the turn, land types ----------------------------------
+    Dummy(
+        "play-with-revealed",
+        "the named players play with their hands (or the top card of their libraries) revealed: a"
+        " hidden zone's card shown to all players for as long as this lasts",
+        "400.2",
+        whole=(
+            r"(?:players|you|each player|your opponents) plays? with (?:their|your) hands? revealed\.",
+            r"(?:players|you|each player) plays? with the top card of (?:their|your) librar(?:y|ies) revealed\.",
+        ),
+    ),
+    Dummy(
+        "end-the-turn",
+        "end the turn: exile every object on the stack, remove creatures from combat, then go to the"
+        " cleanup step",
+        "724.1",
+        whole=(r"end the turn\.",),
+    ),
+    Dummy(
+        "enchanted-land-is-basic-type",
+        "enchanted land's land type is the named basic land type: it loses its other land types and"
+        " rules-text abilities and has the basic type's mana ability",
+        "305.7",
+        whole=(r"enchanted land is an? (?:plains|island|swamp|mountain|forest)\.",),
+    ),
+    Dummy(
+        "cast-not-in-first-turns",
+        "this can't be cast during its caster's first, second or third turns of the game",
+        "601.3",
+        whole=(
+            r"you can't cast this (?:spell )?during your first, second, or third turns of the game\.",
         ),
     ),
 )

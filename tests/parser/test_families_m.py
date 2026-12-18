@@ -325,6 +325,72 @@ MATCHES = [
         "becomes-choice-of-characteristics",
         "as this enters, it becomes your choice of a 3/3 creature, a 2/2 creature with flying, or a 1/6 creature with defender",
     ),
+    (
+        "conditional-becomes-creature",
+        "as long as you control five or more enchantments, each other non-aura enchantment you control is a creature in addition to its other types",
+    ),
+    (
+        "conditional-becomes-creature",
+        "as long as this has one or more loyalty counters on him, he's a 3/4 Ninja creature",
+    ),
+    (
+        "conditional-becomes-creature",
+        "as long as enchanted permanent is a vehicle, it's a creature in addition to its other types",
+    ),
+    (
+        "conditional-becomes-creature",
+        "as long as you control eight or more permanents named this, this vehicle is an artifact creature",
+    ),
+    ("pay-life-as-enters", "as this enters, pay any amount of life"),
+    ("secretly-choose-opponent", "as this enters, secretly choose an opponent"),
+    (
+        "enters-under-opponents-control",
+        "this enters under the control of an opponent of your choice",
+    ),
+    ("spell-cant-be-copied", "this can't be copied"),
+    ("attack-each-player-once", "this can't attack a player it has already attacked this turn"),
+    ("each-player-chooses-objects", "each player chooses three permanents they control"),
+    (
+        "each-player-chooses-objects",
+        "each player chooses from among the permanents they control an artifact, a creature, an enchantment",
+    ),
+    (
+        "each-player-chooses-objects",
+        "each opponent chooses a permanent they control of each permanent type",
+    ),
+    ("each-player-chooses-objects", "each player chooses a color"),
+    ("level-band-pt", "4/4"),
+    ("level-band-pt", "0/1"),
+    ("flip-permanent", "flip it"),
+    ("flip-permanent", "you may flip it"),
+    ("flip-permanent", "flip this creature"),
+    ("becomes-prepared", "it becomes prepared"),
+    ("chosen-name-cant-be-cast", "spells with the chosen name can't be cast"),
+    ("chosen-name-cant-be-cast", "your opponents can't cast spells with the chosen name"),
+    (
+        "chosen-name-cant-be-activated",
+        "activated abilities of sources with the chosen name can't be activated unless they're mana abilities",
+    ),
+    ("entering-doesnt-trigger", "creatures entering don't cause abilities to trigger"),
+    ("target-damaged-this-turn", "destroy target creature that was dealt damage this turn"),
+    (
+        "target-damaged-this-turn",
+        "this deals 3 damage to target creature that was dealt damage this turn",
+    ),
+    ("target-damaged-this-turn", "destroy target creature that dealt damage to you this turn"),
+    ("targets-from-single-graveyard", "exile up to two target cards from a single graveyard"),
+    (
+        "graveyard-cards-untargetable",
+        "cards in graveyards can't be the targets of spells or abilities",
+    ),
+    ("play-with-revealed", "players play with their hands revealed"),
+    ("play-with-revealed", "players play with the top card of their libraries revealed"),
+    ("end-the-turn", "end the turn"),
+    ("enchanted-land-is-basic-type", "enchanted land is an Island"),
+    (
+        "cast-not-in-first-turns",
+        "you can't cast this during your first, second, or third turns of the game",
+    ),
 ]
 
 
@@ -335,6 +401,11 @@ def test_matches(kind, words):
 
 
 NON_MATCHES = [
+    "enchanted land is tapped",
+    "end the turn after this one",
+    "create a 4/4 token",
+    "flip a coin",
+    "this creature becomes prepared",
     "you may spend mana",
     "this deals 3 damage to any target",
     "this has flying",

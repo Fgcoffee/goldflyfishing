@@ -43,7 +43,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -108,7 +108,67 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "next-time-this-turn": (e) => nextTimeShieldOf(String(e.text ?? "")) !== null,
   "extra-tokens-instead": (e) => extraTokensOf(String(e.text ?? "")) !== null,
   "enters-with-counters": (e) => enteringCountersOf(String(e.text ?? "")) !== null,
+  "others-enter-with-additional-counters": (e) => othersEnteringCountersOf(String(e.text ?? "")) !== null,
 };
+
+// -- others-enter-with-additional-counters ------------------------------------------------
+
+/** "Each other Warrior creature you control enters with an additional +1/+1 counter on it." */
+export interface OthersEnteringCounters {
+  readonly other: boolean;
+  readonly type: number;
+  readonly subtype: string;
+  readonly notSubtype: string;
+  readonly nontoken: boolean;
+  readonly chosenType: boolean;
+  readonly kind: string;
+  readonly count: number;
+}
+
+/**
+ * Read: "[Each] [other] [nontoken] [non-X / X] [creature / planeswalker /
+ * (subtype)] you control [of the chosen type] enter(s) with [an / two]
+ * additional [kind] counter(s) on it/them". Conditions ("as long as ...")
+ * and counts ("for each ...") stay unread: null.
+ */
+export function othersEnteringCountersOf(text: string): OthersEnteringCounters | null {
+  const t = text.trim().replace(/^(each|other)\b/i, (w) => w.toLowerCase());
+  const m = /^(?:each )?(other )?(nontoken )?(?:(non-)?([A-Z][a-z]+))?\s*(creature|planeswalker)?s?\s+you control( of the chosen type)? enters? with (an|two|three) additional ([+\-\w/]+) counters? on (?:it|them)\.?$/.exec(t);
+  if (m === null) return null;
+  const [, other, nontoken, non, word, type, chosen, n, kind] = m;
+  if (type === undefined && word === undefined) return null;
+  return {
+    other: other !== undefined, nontoken: nontoken !== undefined, chosenType: chosen !== undefined,
+    type: type === undefined ? 0 : type.toLowerCase() === "planeswalker" ? CardType.PLANESWALKER : CardType.CREATURE,
+    subtype: word !== undefined && non === undefined ? word : "", notSubtype: word !== undefined && non !== undefined ? word : "",
+    kind: kind!.toLowerCase(), count: COUNT_WORDS[n!.toLowerCase()] ?? 1,
+  };
+}
+
+/**
+ * CR 614.1c ("enters with" is a replacement): the additional counters each
+ * such permanent of its controller gives the one entering (Metallic Mimic,
+ * Grumgully). Put on in the enters hook, as enters-with-counters' are.
+ */
+function othersEnterWithCounters(game: Game, obj: GameObject): void {
+  const c = characteristicsOf(game, obj);
+  let changed = false;
+  for (const giver of permanents(game, obj.controller)) {
+    for (const effect of dummiesOf(game, giver, OTHERS_ENTER)) {
+      const rule = othersEnteringCountersOf(String(effect.text ?? ""));
+      if (rule === null || (rule.other && giver.id === obj.id)) continue;
+      if (rule.type !== 0 && !hasType(c, rule.type)) continue;
+      if (rule.subtype !== "" && !hasSubtype(c, rule.subtype)) continue;
+      if (rule.notSubtype !== "" && hasSubtype(c, rule.notSubtype)) continue;
+      if (rule.nontoken && obj.kind === ObjectKind.TOKEN) continue;
+      if (rule.chosenType && (giver.chosenType === "" || !hasSubtype(c, giver.chosenType))) continue;
+      addCounters(obj, rule.kind, rule.count);
+      changed = true;
+    }
+  }
+  if (changed) invalidateObjects(game, [obj.id]);
+}
+const OTHERS_ENTER: ReadonlySet<string> = new Set(["others-enter-with-additional-counters"]);
 
 // -- enters-with-counters -----------------------------------------------------------------
 
@@ -217,18 +277,39 @@ function predefinedToken(name: string): TokenSpec {
  * once). Order: by object id (CR 616.1 lets the affected player choose).
  */
 export function extraTokensInstead(game: Game, controller: PlayerId, spec: TokenSpec, made: number, applied: ReadonlySet<ObjectId>): { source: ObjectId; spec: TokenSpec; count: number }[] {
+  // CR 616.1f (F96): after one is applied, the rest are checked against the
+  // modified event: Peregrin Took's extra Food is an artifact token, so a
+  // replacement for artifact tokens then applies too. Each applies once.
+  const event: { spec: TokenSpec; count: number }[] = [{ spec, count: made }];
   const out: { source: ObjectId; spec: TokenSpec; count: number }[] = [];
+  const done = new Set(applied);
+  const candidates: [GameObject, ExtraTokensRule][] = [];
   for (const obj of [...permanents(game, controller)].sort((a, b) => a.id - b.id)) {
-    if (applied.has(obj.id)) continue;
     for (const effect of dummiesOf(game, obj, EXTRA_TOKENS)) {
       const rule = extraTokensOf(String(effect.text ?? ""));
-      if (rule === null) continue;
-      if (rule.onlySubtype !== "" && !list(spec.subtypes).includes(rule.onlySubtype)) continue;
-      out.push({ source: obj.id, spec: rule.extra, count: rule.thatMany ? made : 1 });
+      if (rule !== null) candidates.push([obj, rule]);
     }
+  }
+  for (;;) {
+    const next = candidates.find(([obj, rule]) => !done.has(obj.id) && event.some((g) => g.count > 0 && tokenMatches(g.spec, rule.onlySubtype)));
+    if (next === undefined) break;
+    const [obj, rule] = next;
+    done.add(obj.id);
+    const count = rule.thatMany ? event.reduce((n, g) => n + g.count, 0) : 1;
+    event.push({ spec: rule.extra, count });
+    out.push({ source: obj.id, spec: rule.extra, count });
   }
   return out;
 }
+
+/** "If you would create one or more [Treasure / artifact] tokens": a subtype, or a card type word. */
+function tokenMatches(spec: TokenSpec, only: string): boolean {
+  if (only === "") return true;
+  const type = CARD_TYPE_WORDS[only.toLowerCase()];
+  if (type !== undefined) return (num(spec.types as never) & type) !== 0;
+  return list(spec.subtypes).includes(only);
+}
+const CARD_TYPE_WORDS: Record<string, number> = { artifact: CardType.ARTIFACT, creature: CardType.CREATURE, enchantment: CardType.ENCHANTMENT, land: CardType.LAND };
 const EXTRA_TOKENS: ReadonlySet<string> = new Set(["extra-tokens-instead"]);
 
 /**
@@ -746,7 +827,7 @@ export function resolveDummy(
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters"].includes(String(effect.rule))) return true;
   if (effect.rule === "keyword-hideaway") return hideaway(game, source, controller, effect);
   if (effect.rule === "keyword-evolve") return evolve(game, source, effect);
   if (effect.rule === "keyword-soulbond") return soulbond(game, source, controller, effect);
@@ -1243,6 +1324,7 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
   devourEnters(game, obj);
   sunburstEnters(game, obj);
   entersWithCounters(game, obj);
+  othersEnterWithCounters(game, obj);
   // CR 722.3a: "This creature enters prepared" (Studious First-Year).
   if (hasPlaceholder(game, obj, "prepared")) becomePrepared(game, obj);
   graftEnters(game, obj);
