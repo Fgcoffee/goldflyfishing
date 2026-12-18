@@ -585,6 +585,20 @@ def _self_event(stream: Stream) -> TriggerCondition | None:
             uses_last_known_information=True,
             text="when this dies",
         )
+    unblocked = _attacks_unblocked(stream, SELF) or _attacks_alone(stream, SELF)
+    if unblocked is not None:
+        return unblocked
+    if stream.accept_phrase("attacks while saddled"):
+        # CR 702.171c: saddled until end of turn; checked as the attack
+        # trigger would trigger (an intervening "if", CR 603.4).
+        from ..rules.kernel.query import ConditionKind as _CK
+
+        return TriggerCondition(
+            event_kinds=frozenset({EventKind.ATTACKS}),
+            subject=SELF,
+            intervening_if=Condition(kind=_CK.IS_SADDLED, text="it's saddled"),
+            text="when this attacks while saddled",
+        )
     if stream.accept("attacks"):
         return TriggerCondition(
             event_kinds=frozenset({EventKind.ATTACKS}),
@@ -763,6 +777,9 @@ def _subject_event(stream: Stream, subject: ObjectFilter) -> TriggerCondition | 
             uses_last_known_information=True,
             text="whenever something dies",
         )
+    unblocked = _attacks_unblocked(stream, subject) or _attacks_alone(stream, subject)
+    if unblocked is not None:
+        return unblocked
     if stream.accept("attacks", "attack"):
         return TriggerCondition(
             event_kinds=frozenset({EventKind.ATTACKS}),
@@ -1156,11 +1173,52 @@ _SIMPLE_EVENTS: tuple[tuple[str, tuple[EventKind, ...], bool], ...] = (
     ("untaps", (EventKind.UNTAPPED,), False),
     ("taps", (EventKind.TAPPED,), False),
     ("attacks or blocks", (EventKind.ATTACKS, EventKind.BLOCKS), False),
+    # "Whenever this creature attacks and isn't blocked" (CR 509.1h): once,
+    # at the declare blockers step, for an attacker no creature blocked -
+    # the ATTACKS_UNBLOCKED event both engines emit then.
+    ("attacks and isn't blocked", (EventKind.ATTACKS_UNBLOCKED,), False),
+    ("attack and aren't blocked", (EventKind.ATTACKS_UNBLOCKED,), False),
     ("blocks or becomes blocked", (EventKind.BLOCKS, EventKind.BECOMES_BLOCKED), False),
     ("enters or attacks", (EventKind.ENTERS_BATTLEFIELD, EventKind.ATTACKS), False),
     ("enters or dies", (EventKind.ENTERS_BATTLEFIELD, EventKind.DIES), True),
     ("attacks or dies", (EventKind.ATTACKS, EventKind.DIES), True),
 )
+
+
+def _attacks_unblocked(stream: Stream, subject) -> TriggerCondition | None:
+    """"attacks and isn't blocked" (CR 509.1h): the ATTACKS_UNBLOCKED event
+    both engines emit at the declare blockers step for an unblocked attacker."""
+    if stream.accept_phrase("attacks and isn't blocked") or stream.accept_phrase("attack and aren't blocked"):
+        return TriggerCondition(
+            event_kinds=frozenset({EventKind.ATTACKS_UNBLOCKED}),
+            subject=subject,
+            text="whenever something attacks and isn't blocked",
+        )
+    return None
+
+
+def _attacks_alone(stream: Stream, subject) -> TriggerCondition | None:
+    """"attacks alone" (CR 506.5): the only creature declared as an attacker.
+    All attackers are declared at once (CR 508.1a), so as the attack trigger
+    triggers the attacking creatures you control are all of them: exactly
+    one, checked as an intervening "if" (CR 603.4)."""
+    if not stream.accept_phrase("attacks alone"):
+        return None
+    from ..rules.kernel.query import Condition, ConditionKind, NumericConstraint, ObjectFilter
+    from ..rules.kernel.enums import CardType
+    from ..rules.kernel.query import ControllerRelation
+
+    return TriggerCondition(
+        event_kinds=frozenset({EventKind.ATTACKS}),
+        subject=subject,
+        intervening_if=Condition(
+            kind=ConditionKind.CONTROLS_MATCHING,
+            filter=ObjectFilter(types_all=CardType.CREATURE, attacking=True, controller=ControllerRelation.YOU),
+            constraint=NumericConstraint.exactly(1),
+            text="it attacks alone",
+        ),
+        text="whenever something attacks alone",
+    )
 
 
 def _simple_event(stream: Stream):
