@@ -1,0 +1,116 @@
+{
+ "ir_version": 2,
+ "oracle_id": "be455184-c57d-4504-8c34-3be42bc3f04b",
+ "name": "Bramblewood Paragon",
+ "card_hash": "d1def65c794257f94d964a5dd3c46a87",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "be455184-c57d-4504-8c34-3be42bc3f04b",
+  "name": "Bramblewood Paragon",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Bramblewood Paragon",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Elf",
+      "Warrior"
+     ]
+    },
+    "oracle_text": "Each other Warrior creature you control enters with an additional +1/+1 counter on it.\nEach creature you control with a +1/+1 counter on it has trample.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 16
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 7203,
+  "scryfall_uri": "https://scryfall.com/card/mor/115/bramblewood-paragon?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "be455184-c57d-4504-8c34-3be42bc3f04b",
+   "name": "Bramblewood Paragon",
+   "face": 0,
+   "face_name": "Bramblewood Paragon",
+   "card_hash": "d1def65c794257f94d964a5dd3c46a87",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "others-enter-with-additional-counters",
+       "text": "Each other Warrior creature you control enters with an additional +1/+1 counter on it."
+      }
+     ],
+     "text": "Each other Warrior creature you control enters with an additional +1/+1 counter on it."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1,
+        "has_counter": "+1/+1",
+        "counter_constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       },
+       "duration": 0,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "trample",
+         "keyword": "trample"
+        }
+       ],
+       "text": "gains trample"
+      }
+     ],
+     "text": "Each creature you control with a +1/+1 counter on it has trample."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

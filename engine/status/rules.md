@@ -868,6 +868,16 @@ things, which I haven't started (for the auditor to decide):
   stay unread: 16 of 49 wordings (partial_kinds.json). Test:
   `enters_with_counters_real.test.ts`. Unlock review: 208 user games 35
   differ (both cards are in user decks; 3 winners), 200 bench 0; 0 errors.
+- **Built: `others-enter-with-additional-counters`** (18 Dec; Renata,
+  Grumgully, Bramblewood Paragon, Metallic Mimic). CR 614.1c ("enters with"
+  is a replacement effect). Read (`othersEnteringCountersOf`): "[each]
+  [other] [nontoken] [non-X / X] [creature / planeswalker] you control [of
+  the chosen type] enter(s) with [an / two] additional [kind] counter(s)".
+  Each such permanent of the entering one's controller adds its counters in
+  the enters hook (`othersEnterWithCounters`). Conditions ("as long as ...")
+  and counts ("for each ...") stay unread: 12 of 22 wordings. Test:
+  `others_enter_counters_real.test.ts`. Unlock review: 208 user and 200
+  bench games, 0 errors, 0 digests differ.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,
