@@ -146,10 +146,11 @@ DUMMIES = (
     ),
     Dummy(
         "maximum-hand-size-change",
-        "the named players' maximum hand size is reduced (or increased) by N",
+        "the named players' maximum hand size is reduced (or increased) by N, or set to N",
         "402.2",
         whole=(
             r"(?:each opponent's|your|each player's) maximum hand size is (?:reduced|increased) by [a-z0-9]+\.",
+            r"(?:each opponent's|your|each player's) maximum hand size is (?:one|two|three|four|five|zero)\.",
         ),
     ),
     Dummy(
@@ -606,6 +607,9 @@ DUMMIES = (
         whole=(
             r"target (?:creature|nonland permanent|permanent|artifact|creature or planeswalker|attacking creature)"
             r"'s owner puts it on (?:their choice of )?the top or bottom of their library\.",
+            COST
+            + r"the owner of target (?:nonland permanent|creature|permanent) puts it on their choice of the top or"
+            r" bottom of their library\.",
         ),
     ),
     Dummy(
@@ -683,5 +687,42 @@ DUMMIES = (
         ' defending player (related: must-be-blocked-if-able, built for "this")',
         "509.1c",
         whole=(r"target creature must be blocked this turn if able\.",),
+    ),
+    # -- Legend rule, land types, searching, phases (CR 704, 305, 701, 500) -------
+    Dummy(
+        "legend-rule-off",
+        'the "legend rule" doesn\'t apply to the named permanents (or at all): its controller may keep'
+        " two or more legendary permanents with the same name",
+        "704.5j",
+        whole=(
+            r"(?:if there are exactly two permanents named this on the battlefield, )?the \"legend rule\" doesn't"
+            r" apply(?: to (?:them|[a-z ]+ you control))?\.",
+        ),
+    ),
+    Dummy(
+        "nonbasic-lands-are-type",
+        "nonbasic lands have the named basic land type instead of their other land types: they lose"
+        " their rules-text abilities and have the basic type's mana ability (Blood Moon)",
+        "305.7",
+        whole=(r"nonbasic lands are (?:mountains|islands|swamps|forests|plains)\.",),
+    ),
+    Dummy(
+        "players-cant-search-libraries",
+        "players can't search libraries (this turn, if it says so): an instruction to search does"
+        " nothing for them",
+        "701.23a",
+        whole=(r"players can't search libraries(?: this turn)?\.",),
+    ),
+    Dummy(
+        "additional-beginning-phase",
+        "an additional beginning phase (untap, upkeep, draw) is added directly after this phase",
+        "500.8",
+        whole=(r"there is an additional beginning phase after this phase\.",),
+    ),
+    Dummy(
+        "cant-cast-during-combat",
+        "the named players can't cast spells during combat",
+        "601.3",
+        whole=(r"(?:your opponents|players|each opponent) can't cast spells during combat\.",),
     ),
 )
