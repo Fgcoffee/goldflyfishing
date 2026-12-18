@@ -63,7 +63,7 @@
    "face": 0,
    "face_name": "Narset, Parter of Veils",
    "card_hash": "7e43b3eea4ab73e29d7305f5b9372743",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -72,8 +72,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-plain-more-than-one",
-       "text": "more than one card each turn ."
+       "rule": "draw-count-limit",
+       "text": "Each opponent can't draw more than one card each turn."
       }
      ],
      "text": "Each opponent can't draw more than one card each turn."
@@ -159,28 +159,10 @@
      "once_each_turn": true
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Each opponent can't draw more than one card each turn.",
-     "reason": "not fully consumed",
-     "consumed": 4,
-     "remaining": [
-      "more",
-      "than",
-      "one",
-      "card",
-      "each",
-      "turn",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
  "bracket": [
-  "game_changer",
-  "unread"
+  "game_changer"
  ]
 }

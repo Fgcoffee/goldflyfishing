@@ -391,6 +391,19 @@ MATCHES = [
         "cast-not-in-first-turns",
         "you can't cast this during your first, second, or third turns of the game",
     ),
+    ("becomes-prepared", "target creature becomes prepared"),
+    (
+        "owner-puts-top-or-bottom",
+        "target creature's owner puts it on their choice of the top or bottom of their library",
+    ),
+    ("counter-activated-ability", "counter target activated ability"),
+    ("shuffle-graveyard-into-library", "target player shuffles their graveyard into their library"),
+    ("mana-of-different-colours", "{t}: add two mana of different colors"),
+    ("mana-in-any-combination", "add x mana in any combination of {r} and/or {g}"),
+    (
+        "text-change-word",
+        "change the text of target spell or permanent by replacing all instances of one color word with another",
+    ),
 ]
 
 

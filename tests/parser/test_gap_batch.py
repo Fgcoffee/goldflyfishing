@@ -1134,3 +1134,42 @@ def test_becomes_a_type_replaces_types(card_db, name):
     face = parse_card(card_db.lookup(name)).faces[0]
     adds = [n for a in face.abilities for e in a.effects for n in e.walk() if n.kind is EffectKind.ADD_TYPE]
     assert adds and all(n.rule == "replaces-types" for n in adds)
+
+
+@pytest.mark.parametrize("name, event", [("Abyssal Nightstalker", "ATTACKS_UNBLOCKED"), ("Alacrian Jaguar", "ATTACKS"), ("Agent 13, Sharon Carter", "ATTACKS")])
+def test_attack_trigger_tails_read_whole(card_db, name, event):
+    """CR 509.1h (attacks and isn't blocked), 702.171c (while saddled), 506.5
+    (attacks alone): read as the event plus its condition, not approximate."""
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_card
+    from mtgfish.rules.kernel.events import EventKind
+
+    face = parse_card(card_db.lookup(name)).faces[0]
+    ability = next(a for a in face.abilities if a.trigger is not None and a.text.startswith("Whenever"))
+    assert not _unread(ability)
+    assert ability.trigger.event_kinds == frozenset({getattr(EventKind, event)})
+
+
+@pytest.mark.parametrize("name", ["Twisted Image", "Aquamoeba"])
+def test_switch_power_and_toughness(card_db, name):
+    """F94 (CR 613.4d)."""
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup(name)).faces[0]
+    assert any(n.kind is EffectKind.SWITCH_PT for a in face.abilities for e in a.effects for n in e.walk())
+
+
+def test_double_its_power_possessive(card_db):
+    """F94: "double its power" is +X/+0."""
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup("Two-Handed Axe // Sweeping Cleave")).faces[0]
+    pumps = [n for a in face.abilities for e in a.effects for n in e.walk() if n.kind is EffectKind.MODIFY_PT]
+    assert pumps and pumps[0].amount.kind is ValueKind.POWER and pumps[0].amount2.constant == 0
+
+
+def test_exchange_control_of_two_targets(card_db):
+    from mtgfish.parser.compile import parse_card
+
+    effect = parse_card(card_db.lookup("Switcheroo")).faces[0].abilities[0].effects[0]
+    assert effect.kind is EffectKind.EXCHANGE_CONTROL and effect.is_targeted and effect.targets.count.constant == 2
