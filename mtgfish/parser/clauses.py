@@ -8091,11 +8091,12 @@ def _double_pt(stream: Stream) -> Effect | None:
         stream.reset(mark)
         return None
     both = stream.accept_phrase("the power and toughness of")
-    if not (both or stream.accept_phrase("the power of")):
-        stream.reset(mark)
-        return None
-
-    targets, targeted = parse_target(stream)
+    if both or stream.accept_phrase("the power of"):
+        targets, targeted = parse_target(stream)
+    else:
+        # "double target creature's power and toughness", "double its power"
+        # (Two-Handed Axe; audit F94): the possessive form.
+        targets, targeted, both = _possessive_pt(stream)
     if targets is None:
         stream.reset(mark)
         return None
@@ -8110,6 +8111,89 @@ def _double_pt(stream: Stream) -> Effect | None:
         duration=duration,
         is_targeted=targeted,
         text="double power and toughness" if both else "double power",
+    )
+
+
+def _possessive_pt(stream: Stream):
+    """"target creature's power and toughness" / "its power": (targets,
+    targeted, both) with the stream after the words, or (None, False, False)."""
+    mark = stream.mark()
+    if stream.accept("its"):
+        targets, targeted = ObjectFilter(remembered=True), False
+    else:
+        end = stream.mark()
+        while end < len(stream.tokens) and end - stream.mark() < 8 and not stream.tokens[end].text.endswith("'s"):
+            end += 1
+        if end >= len(stream.tokens) or not stream.tokens[end].text.endswith("'s"):
+            return None, False, False
+        words = [t.text for t in stream.tokens[stream.mark() : end]] + [stream.tokens[end].text[:-2]]
+        inner = Stream.of(" ".join(words))
+        targets, targeted = parse_target(inner)
+        if targets is None or not inner.done:
+            stream.reset(mark)
+            return None, False, False
+        stream.reset(end + 1)
+    both = stream.accept_phrase("power and toughness")
+    if not both and not stream.accept("power"):
+        stream.reset(mark)
+        return None, False, False
+    return targets, targeted, both
+
+
+@clause("exchange-control-two")
+def _exchange_control_two(stream: Stream) -> Effect | None:
+    """"Exchange control of two target creatures." (Switcheroo; CR 701.10):
+    EXCHANGE_CONTROL over one filter counting two targets, which the
+    engines' executor swaps. Two different filters ("target artifact you
+    control and target creature an opponent controls") or a shared-type
+    rider are not read here: one filter can't hold them without widening
+    the choice."""
+    mark = stream.mark()
+    if not stream.accept_phrase("exchange control of"):
+        return None
+    if not (stream.at("two") and stream.peek(1).lower == "target"):
+        stream.reset(mark)
+        return None
+    spec = parse_object_filter(stream)
+    targeted = spec is not None and spec.count == Value.of(2) and not spec.up_to
+    if not targeted or not stream.at("."):
+        stream.reset(mark)
+        return None
+    return Effect(EffectKind.EXCHANGE_CONTROL, targets=spec, is_targeted=True, text="exchange control")
+
+
+@clause("switch-pt")
+def _switch_pt(stream: Stream) -> Effect | None:
+    """"Switch target creature's power and toughness until end of turn",
+    "switch this creature's power and toughness" (Twisted Image, Aquamoeba;
+    audit F94): layer 7d (CR 613.4d), SWITCH_PT, which both engines run."""
+    mark = stream.mark()
+    if not stream.accept("switch"):
+        return None
+    # The owner of the possessive: the words up to the one ending in "'s".
+    end = stream.mark()
+    while end < len(stream.tokens) and end - stream.mark() < 8 and not stream.tokens[end].text.endswith("'s"):
+        end += 1
+    if end >= len(stream.tokens) or not stream.tokens[end].text.endswith("'s"):
+        stream.reset(mark)
+        return None
+    words = [t.text for t in stream.tokens[stream.mark() : end]] + [stream.tokens[end].text[:-2]]
+    inner = Stream.of(" ".join(words))
+    targets, targeted = parse_target(inner)
+    if targets is None or not inner.done:
+        stream.reset(mark)
+        return None
+    stream.reset(end + 1)
+    if not stream.accept_phrase("power and toughness"):
+        stream.reset(mark)
+        return None
+    duration = _duration(stream)
+    return Effect(
+        EffectKind.SWITCH_PT,
+        targets=targets,
+        is_targeted=targeted,
+        duration=duration,
+        text="switches power and toughness",
     )
 
 

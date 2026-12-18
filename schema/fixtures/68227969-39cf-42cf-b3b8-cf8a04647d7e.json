@@ -56,13 +56,21 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "exchange-control",
-       "text": "Exchange control of two target creatures."
+       "kind": 78,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "count": {
+         "$": "Value",
+         "constant": 2
+        }
+       },
+       "is_targeted": true,
+       "text": "exchange control"
       }
      ],
      "text": "Exchange control of two target creatures."

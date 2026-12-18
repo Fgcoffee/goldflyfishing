@@ -9,18 +9,18 @@ the rules session builds from the top. Status: `recognised` (inactive), `impleme
 plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
-Parsed:     cards 32558 of 33032 (98.57%); abilities 63100 of 63613 (99.19%)
-Working:    cards 19265 of 33032 (58.32%); abilities 47269 of 63613 (74.31%)
+Parsed:     cards 32561 of 33032 (98.57%); abilities 63100 of 63610 (99.20%)
+Working:    cards 19368 of 33032 (58.63%); abilities 47384 of 63610 (74.49%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 855
-Top  5000: parsed 4920, working 3091
+Top  5000: parsed 4920, working 3098
 ```
 
 ## Named kinds
 
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
-| `approximate-trigger` | recognised | - | 2 / 64 / 684 | 2 | 85 | 797 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
+| `approximate-trigger` | recognised | - | 2 / 62 / 580 | 2 | 82 | 688 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
 | `extra-tokens-instead` | recognised | replacement | 2 / 6 / 9 | 2 | 7 | 10 | Peregrin Took, Xorn, Chatterfang, Squirrel General | if one or more tokens matching the filter would be created under your control, those tokens plus the named additional token(s) are created instead (CR 614.1a) |
 | `create-token-copy` | recognised | - | 1 / 8 / 18 | 1 | 9 | 22 | Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate | create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1") (CR 707.2) |
 | `others-enter-with-additional-counters` | recognised | replacement | 1 / 7 / 20 | 1 | 8 | 22 | Metallic Mimic, Giada, Font of Hope, Dragonstorm Globe | a replacement: each permanent matching the filter (other creatures you control, of the chosen type, ...) enters with N additional counters of the named kind (N fixed or counted, e.g. for each mana from an artifact source spent to cast it) (CR 614.1c) |
@@ -50,13 +50,12 @@ Top  5000: parsed 4920, working 3091
 | `mill-more-instead` | recognised | replacement | 0 / 2 / 2 | 0 | 2 | 2 | The Water Crystal, Bruvac the Grandiloquent | if an opponent would mill one or more cards, they mill twice that many, or that many plus N, instead (CR 614.1a) |
 | `divided-damage` | recognised | - | 0 / 1 / 35 | 0 | 1 | 36 | Fire Covenant, Pyrokinesis, Electrolyze | deal the stated amount of damage divided as its controller chooses among the stated number of targets (announced as the spell is cast or the ability put on the stack, at least 1 to each target), with X as the card defines it (CR 601.2d) |
 | `block-additional-creatures` | recognised | - | 0 / 1 / 26 | 0 | 1 | 28 | Brave the Sands, Wall of Glare, Entangler | the subject can block N additional attackers each combat (or this turn), or any number of attackers; N may be counted ("for each Equipment attached to this"), and a stated "as long as" condition gates it (CR 509.1a) |
-| `exchange-control` | recognised | - | 0 / 1 / 12 | 0 | 1 | 13 | Oko, Thief of Crowns, Role Reversal, Bilbo, Luckwearer // Burglar's Plot | exchange control of the two named permanents (both must be legal, or nothing happens) (CR 701.12) |
 | `becomes-copy` | recognised | - | 0 / 1 / 11 | 0 | 1 | 15 | Saheeli, Sublime Artificer, Mirrorform, Lazav, the Multifarious | the named permanent becomes a copy of the named object (for the stated duration), with the stated exceptions ("except it has this ability", "except its name is this") (CR 707.2) |
+| `exchange-control` | recognised | - | 0 / 1 / 10 | 0 | 1 | 10 | Oko, Thief of Crowns, Role Reversal, Bilbo, Luckwearer // Burglar's Plot | exchange control of the two named permanents (both must be legal, or nothing happens) (CR 701.12) |
 | `put-onto-battlefield-with-counters` | recognised | - | 0 / 1 / 8 | 0 | 2 | 11 | The Darkness Crystal, Persist, Evil Reawakened | the card returned or put onto the battlefield enters with the stated counters on it ("with two additional +1/+1 counters", "with a finality counter", "with one fewer revival counter") (CR 122.6) |
 | `create-role-token` | recognised | - | 0 / 1 / 8 | 0 | 1 | 10 | Witch's Mark, Asinine Antics, Twisted Fealty | create the named Role token (Cursed, Monster, Royal, Sorcerer, Virtuous, Wicked, Young Hero) attached to the named creature; a creature keeps only the newest Role its controller put on it (CR 111.10j) |
 | `escapes-with-counters` | recognised | - | 0 / 1 / 8 | 0 | 1 | 10 | Woe Strider, Chainweb Aracnir, Ox of Agonas | if this permanent escaped (was cast from a graveyard with escape), it enters with the stated counters (or the chosen one of them) (CR 702.138c) |
 | `life-total-becomes` | recognised | - | 0 / 1 / 5 | 0 | 1 | 6 | The Endstone, Repay in Kind, Biorhythm | set the named player's life total to the named number (a constant, half the starting life total rounded as stated, the starting life total, a count, or the highest/lowest among players): they gain or lose life to reach it (CR 119.5) |
-| `double-power-toughness` | recognised | - | 0 / 1 / 3 | 0 | 2 | 5 | Bulk Up, The Skullspore Nexus, Exponential Growth | double the named creature's power and/or toughness (it gets +X/+0 etc., X its value as this resolves; N times if stated) until end of turn (CR 701.10b) |
 | `enters-as-copy` | recognised | - | 0 / 1 / 3 | 0 | 1 | 4 | Sakashima the Impostor, Infinite Reflection, Essence of the Wild | this (or the named permanents) may enter as a copy of a chosen object (Clone), tapped if stated, with the stated exceptions to the copiable values (CR 707.5) |
 | `replacement-tokens-instead` | recognised | replacement | 0 / 1 / 3 | 0 | 1 | 3 | Divine Visitation, Draconic Visitor, Holo-Engineer | if tokens matching the filter would be created under your control, that many of the named other token are created instead (or the named token instead of one named token) (CR 614.1a) |
 | `cast-without-paying-mana-cost` | recognised | - | 0 / 1 / 2 | 0 | 1 | 3 | Memory Plunder, World War Hulk, Founding the Third Path | the player may cast (or play) the named number of spells matching the filter, from the named zone or cards, without paying their mana costs (an alternative cost of nothing) (CR 118.9) |
@@ -65,13 +64,12 @@ Top  5000: parsed 4920, working 3091
 | `attack-as-though-no-defender` | recognised | - | 0 / 0 / 22 | 0 | 1 | 28 | Felothar the Steadfast, High Alert, Faithbound Judge // Sinner's Judgment | the subject can attack (this turn, or while the stated condition holds) as though it didn't have defender (CR 702.3b) |
 | `attack-block-alone-restriction` | recognised | drawback | 0 / 0 / 13 | 0 | 1 | 15 | Master of Cruelties, Loyal Pegasus, Mogg Flunkies | the subject can't attack (or block, or either) alone, or can attack only alone; "unless ..." switches it off (CR 508.1c) |
 | `gain-control` | recognised | - | 0 / 0 / 13 | 0 | 0 | 25 | Olivia Voldaren, The Akroan War, The Horus Heresy | the ability's controller gains control of the named permanent(s), for the named duration (for as long as this remains on the battlefield, until the end of your next turn...) or indefinitely (CR 613.1b) |
+| `assign-damage-as-though-unblocked` | recognised | - | 0 / 0 / 12 | 0 | 1 | 14 | Invasion of Ikoria // Zilortha, Apex of Ikoria, Ruxa, Patient Professor, Imaryll, Elfhame Elite | the named blocked creature(s) (optionally, for each one) may assign combat damage this turn as though they weren't blocked (to the player or permanent they attack) (CR 510.1c) |
 | `keyword-specialize` | recognised | - | 0 / 0 / 12 | 0 | 0 | 15 | Alora, Rogue Companion, Ambergris, Citadel Agent, Gale, Conduit of the Arcane | keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed) |
-| `assign-damage-as-though-unblocked` | recognised | - | 0 / 0 / 11 | 0 | 1 | 14 | Invasion of Ikoria // Zilortha, Apex of Ikoria, Ruxa, Patient Professor, Imaryll, Elfhame Elite | the named blocked creature(s) (optionally, for each one) may assign combat damage this turn as though they weren't blocked (to the player or permanent they attack) (CR 510.1c) |
 | `attack-requirement` | recognised | - | 0 / 0 / 10 | 0 | 1 | 13 | Khârn the Betrayer, Galactus, Devourer of Worlds, Curse of the Nightly Hunt | an attack requirement: the named creature(s) attack this turn / this combat / each combat (or during the named later turn) if able, the named player or permanent if one is named; with "or blocks" it also blocks if able; "unless ..." switches it off (CR 508.1d) |
 | `keyword-double-team` | recognised | - | 0 / 0 / 10 | 0 | 0 | 19 | Amber-Plate Ainok, Champions of Tyr, Dragonblood Twins | keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team |
 | `empower` | recognised | - | 0 / 0 / 9 | 0 | 0 | 12 | Theorist's Sanctum, Jace's Machinations, Rewrite Regrets | Alchemy: empower the named planeswalker N (put N loyalty-boosting perpetual counters on it wherever it is) |
 | `keyword-beam-me-up` | recognised | - | 0 / 0 / 9 | 0 | 0 | 10 | Federation Resupply, Final Frontier, Open Communications | keyword: a Star Trek (Universes Beyond) keyword: `pay_cost`, the printed effect |
-| `switch-power-toughness` | recognised | - | 0 / 0 / 9 | 0 | 0 | 10 | Twisted Image, Invert // Invent, Merfolk Thaumaturgist | switch the named creature(s)' power and toughness (for the stated duration): layer 7d (CR 613.4d) |
 | `landwalk-ignored` | recognised | - | 0 / 0 / 9 | 0 | 0 | 9 | Great Wall, Gosta Dirk, Lord Magnus | creatures with the named landwalk can be blocked as though they didn't have it (the landwalk evasion is switched off for blocking) (CR 702.14) |
 | `additional-cost-to-cast` | recognised | drawback | 0 / 0 / 8 | 0 | 1 | 19 | Spirit Water Revival, Waterbender's Restoration, Dragon's Fire | an additional cost to cast this spell (sacrifice, discard, waterbend, blight, collect evidence, choose or reveal...): it must be paid as the spell is cast, along with its mana cost (CR 118.8) |
 | `ability-cost-increase` | recognised | - | 0 / 0 / 7 | 0 | 1 | 9 | Kopala, Warden of Waves, Tithe Taker, Suppression Field | activated abilities matching the filter cost the named mana more (or the named additional cost) to activate, except mana abilities where stated (CR 601.2f) |
@@ -103,8 +101,10 @@ Top  5000: parsed 4920, working 3091
 | `dont-lose-for-zero-life` | recognised | - | 0 / 0 / 1 | 0 | 0 | 7 | Pact Weapon, Phyrexian Unlife, Transcendence | the player doesn't lose the game for having 0 or less life (the state-based action is skipped for them while the named condition holds) (CR 704.5a) |
 | `choose-attackers-blockers` | recognised | - | 0 / 0 / 1 | 0 | 0 | 2 | Master Warcraft, Melee | the controller of this effect, not the active or defending player, declares which creatures attack or block (and how those creatures block) for the stated turn or combat (CR 508.1) |
 | `counters-remain-across-zones` | recognised | - | 0 / 0 / 1 | 0 | 0 | 2 | Skullbriar, the Walking Grave, Me, the Immortal | this keeps its counters as it moves to any zone other than a hand or library (an exception to counters ceasing to exist on a zone change) (CR 122.2) |
+| `switch-power-toughness` | recognised | - | 0 / 0 / 1 | 0 | 0 | 2 | Invert // Invent, Flatman | switch the named creature(s)' power and toughness (for the stated duration): layer 7d (CR 613.4d) |
 | `coin-flip-replacement` | recognised | replacement | 0 / 0 / 1 | 0 | 0 | 1 | Krark's Thumb | a replacement on coin flips: if its controller would flip a coin, they instead flip the stated number of coins and ignore all but one of them, as the card says (CR 614.1a) |
 | `damage-doesnt-cause-life-loss` | recognised | - | 0 / 0 / 1 | 0 | 0 | 1 | Archon of Coronation | while the named condition holds, damage dealt to you doesn't cause you to lose life (its other results still happen) (CR 120.3a) |
+| `double-power-toughness` | recognised | - | 0 / 0 / 1 | 0 | 0 | 1 | Exponential Growth | double the named creature's power and/or toughness (it gets +X/+0 etc., X its value as this resolves; N times if stated) until end of turn (CR 701.10b) |
 | `draft-action` | recognised | - | 0 / 0 / 1 | 0 | 0 | 1 | Canal Dredger | a Conspiracy draft instruction, carried out while drafting (not during the game): nothing to do during play (CR 905.2) |
 | `draw-more-instead` | recognised | replacement | 0 / 0 / 1 | 0 | 0 | 1 | Quantum Riddler | if the named player would draw a card (under the named condition), they draw two cards, or that many plus one, instead (CR 614.1a) |
 | `each-player-gains-control-of-owned` | recognised | - | 0 / 0 / 1 | 0 | 0 | 1 | The Fall of Lord Konda // Fragment of Konda | each player gains control of every permanent matching the filter that they own (CR 613.1b) |
@@ -224,20 +224,20 @@ Top  5000: parsed 4920, working 3091
 | `untap-attackers` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | untap every creature (you control, if stated) that attacked this turn (needs a record of this turn's attackers) (CR 701.26) |
 | `vote-result` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the stated effect done for each vote of the stated kind (or each vote a player or object received), or to the players who voted as stated, after a vote made earlier in this ability (CR 701.38a) |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 4683)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 4678)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.
 
 | placeholder | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples |
 |---|---|---|---|---|---|
-| `unread-inert-if-would-instead` | 5 / 29 / 186 | 5 | 32 | 215 | Mox Diamond, Laboratory Maniac, Teferi's Ageless Insight |
+| `unread-inert-if-would-instead` | 5 / 29 / 187 | 5 | 32 | 215 | Mox Diamond, Laboratory Maniac, Teferi's Ageless Insight |
 | `unread-plain-creatures-you-control` | 3 / 12 / 40 | 3 | 19 | 57 | Maskwood Nexus, Birgi, God of Storytelling // Harnfel, Horn of Bounty, Champion of Lambholt |
 | `unread-plain-as-long-as` | 2 / 15 / 167 | 2 | 22 | 205 | Anger, Wonder, Tendershoot Dryad |
 | `unread-plain-if-this-spell` | 2 / 5 / 19 | 2 | 6 | 22 | Sevinne's Reclamation, Approach of the Second Sun, Ultimate Magic: Holy |
 | `unread-triggered-that-shares-a` | 2 / 4 / 7 | 2 | 4 | 7 | Braids, Arisen Nightmare, Shared Animosity, Descendants' Path |
 | `unread-triggered-from-the-top` | 1 / 16 / 51 | 1 | 16 | 54 | Etali, Primal Conqueror // Etali, Primal Sickness, Plargg and Nassari, The Regalia |
-| `unread-plain-until-end-of` | 1 / 11 / 69 | 1 | 12 | 77 | High Tide, Not Dead After All, Legion Leadership // Legion Stronghold |
+| `unread-plain-until-end-of` | 1 / 10 / 68 | 1 | 11 | 76 | High Tide, Not Dead After All, Undying Malice |
 | `unread-trigger-one-or-more` | 1 / 8 / 31 | 1 | 14 | 51 | Kutzil, Malamet Exemplar, Laelia, the Blade Reforged, Emet-Selch of the Third Seat |
 | `unread-triggered-create-a-number` | 1 / 8 / 27 | 1 | 9 | 31 | Krenko, Tin Street Kingpin, Goldvein Hydra, Threefold Thunderhulk |
 | `unread-trigger-you-put-one` | 1 / 7 / 14 | 1 | 9 | 22 | Terrasymbiosis, Exemplar of Light, All Will Be One |
