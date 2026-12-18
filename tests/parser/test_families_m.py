@@ -325,6 +325,19 @@ MATCHES = [
         "becomes-choice-of-characteristics",
         "as this enters, it becomes your choice of a 3/3 creature, a 2/2 creature with flying, or a 1/6 creature with defender",
     ),
+    ("conditional-becomes-creature", "as long as you control five or more enchantments, each other non-aura enchantment you control is a creature in addition to its other types"),
+    ("conditional-becomes-creature", "as long as this has one or more loyalty counters on him, he's a 3/4 Ninja creature"),
+    ("conditional-becomes-creature", "as long as enchanted permanent is a vehicle, it's a creature in addition to its other types"),
+    ("conditional-becomes-creature", "as long as you control eight or more permanents named this, this vehicle is an artifact creature"),
+    ("pay-life-as-enters", "as this enters, pay any amount of life"),
+    ("secretly-choose-opponent", "as this enters, secretly choose an opponent"),
+    ("enters-under-opponents-control", "this enters under the control of an opponent of your choice"),
+    ("spell-cant-be-copied", "this can't be copied"),
+    ("attack-each-player-once", "this can't attack a player it has already attacked this turn"),
+    ("each-player-chooses-objects", "each player chooses three permanents they control"),
+    ("each-player-chooses-objects", "each player chooses from among the permanents they control an artifact, a creature, an enchantment"),
+    ("each-player-chooses-objects", "each opponent chooses a permanent they control of each permanent type"),
+    ("each-player-chooses-objects", "each player chooses a color"),
 ]
 
 
