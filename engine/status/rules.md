@@ -874,7 +874,12 @@ things, which I haven't started (for the auditor to decide):
   [other] [nontoken] [non-X / X] [creature / planeswalker] you control [of
   the chosen type] enter(s) with [an / two] additional [kind] counter(s)".
   Each such permanent of the entering one's controller adds its counters in
-  the enters hook (`othersEnterWithCounters`). Conditions ("as long as ...")
+  the enters hook (`othersEnterWithCounters`). F97 (fixed 18 Dec, CR
+  614.12: only "continuous effects that already exist"): a giver that
+  entered in the same event batch (`enteredBatch`) gives nothing, so Renata
+  returned by Living Death with a creature doesn't give it a counter.
+  Departure: entries one after another in a single resolution share a batch
+  too. Conditions ("as long as ...")
   and counts ("for each ...") stay unread: 12 of 22 wordings. Test:
   `others_enter_counters_real.test.ts`. Unlock review: 208 user and 200
   bench games, 0 errors, 0 digests differ.

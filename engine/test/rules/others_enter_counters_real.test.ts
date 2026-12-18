@@ -36,6 +36,34 @@ describe("others-enter-with-additional-counters", () => {
   it("Bramblewood Paragon: Warriors only", () => {
     expect([enter("Bramblewood Paragon", "Warrior"), enter("Bramblewood Paragon", "Elf")]).toEqual([1, 0]);
   });
+  it("F97, CR 614.12: Renata returned by Living Death with Grizzly Bears gives it nothing", async () => {
+    const { Color, Phase, Step } = await import("../../src/kernel/enums");
+    const { player } = await import("../../src/kernel/game");
+    const { addMana, manaKind } = await import("../../src/rules/cr100_game_concepts/mana_pool");
+    const { ActionKind, PassingAgent, perform, settle } = await import("../../src/rules/cr100_game_concepts/priority");
+    const { resolveTop } = await import("../../src/rules/cr600_spells_and_abilities/stack");
+    const { legalActions } = await import("../../src/rules/legality");
+    const b = new RealBoard();
+    b.game.activePlayer = 0;
+    b.game.phase = Phase.PRECOMBAT_MAIN;
+    b.game.step = Step.MAIN;
+    for (const p of b.game.players) b.game.agents.set(p.id, new PassingAgent());
+    b.graveyard("Renata, Called to the Hunt", 0);
+    b.graveyard("Grizzly Bears", 0);
+    const spell = b.hand("Living Death", 0);
+    addMana(player(b.game, 0).manaPool, manaKind(Color.BLACK), 2);
+    addMana(player(b.game, 0).manaPool, manaKind(Color.NONE), 3);
+    const act = legalActions(b.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === spell.id)!;
+    expect(perform(b.game, 0, act)).toBe(true);
+    settle(b.game);
+    while (b.game.stack.length > 0) {
+      resolveTop(b.game);
+      settle(b.game);
+    }
+    const bears = b.game.battlefield.map((id) => b.game.objects.get(id)!).find((o) => b.chars(o).name === "Grizzly Bears")!;
+    expect(bears).toBeDefined();
+    expect(counterCount(bears, "+1/+1")).toBe(0);
+  });
   it("wordings: planeswalkers, chosen type, them; conditions and counts stay unread", () => {
     expect(othersEnteringCountersOf("Each planeswalker you control enters with an additional loyalty counter on it.")).toMatchObject({ type: CardType.PLANESWALKER, kind: "loyalty" });
     expect(othersEnteringCountersOf("Each other creature you control of the chosen type enters with an additional +1/+1 counter on it.")).toMatchObject({ chosenType: true, other: true });
