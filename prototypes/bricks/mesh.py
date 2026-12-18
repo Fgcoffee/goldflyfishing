@@ -1074,8 +1074,83 @@ def _shuffle_graveyard(words: str):
     return effects
 
 
+#: an amount the old parser can't count, after the instruction it sizes:
+#: "you gain life equal to your speed", "it deals damage equal to that spell's
+#: mana value to any target", "draw cards equal to the number of ...", "gets
+#: +1/+1 for each ...": (pattern, the instruction with X for the amount)
+_AMOUNT_UNREAD = (
+    (
+        re.compile(
+            r"(?is)(?P<subj>.*?\b)(?P<verb>gain|gains|lose|loses) life equal to (?P<val>[^,.]+?)\.?"
+        ),
+        r"\g<subj>\g<verb> X life",
+    ),
+    (
+        re.compile(
+            r"(?is)(?P<subj>.*?\b)(?P<verb>deal|deals) damage equal to (?P<val>[^,.]+?) to (?P<to>[^,.]+?)\.?"
+        ),
+        r"\g<subj>\g<verb> X damage to \g<to>",
+    ),
+    (
+        re.compile(
+            r"(?is)(?P<subj>.*?\b)(?P<verb>deal|deals) damage to (?P<to>[^,.]+?) equal to (?P<val>[^,.]+?)\.?"
+        ),
+        r"\g<subj>\g<verb> X damage to \g<to>",
+    ),
+    (
+        re.compile(
+            r"(?is)(?P<subj>.*?\b)(?P<verb>draw|draws|mill|mills) cards equal to (?P<val>[^,.]+?)\.?"
+        ),
+        r"\g<subj>\g<verb> X cards",
+    ),
+)
+
+
+def _amount_unread(words: str) -> list[Effect] | None:
+    """The instruction read with X for an amount the old parser can't count, the
+    amount kept as a placeholder (it does nothing until read)."""
+    text = words.strip()
+    for pattern, repl in _AMOUNT_UNREAD:
+        m = pattern.fullmatch(text)
+        if not m or re.search(r"\bX\b", text):
+            continue
+        val = m.group("val")
+        if re.search(r"\btargets?\b", val):
+            continue  # a target inside the amount must be chosen: not a placeholder's to hide
+        if old_read(f"you gain life equal to {val}.") is not None:
+            continue  # the old parser counts it: the trouble is elsewhere
+        body = old_read(m.expand(repl).rstrip(".") + ".")
+        if body is None:
+            continue
+        return list(body) + [placeholder("amount", "equal to " + val)]
+    return None
+
+
+#: an instruction with X, then its definition: "..., where X is ..."
+_WHERE_TAIL = re.compile(r"(?is)(?P<body>[^,]*?\bX\b[^.]*?),? where X is [^.]+?\.?")
+
+
 def old_read_rephrased(words: str) -> list[Effect] | None:
-    """The old parser's reading, or that of a wording it knows that says the same."""
+    """The old parser's reading, or that of a wording it knows that says the same;
+    failing those, the instruction read with an amount it can't count left as a
+    placeholder."""
+    effects = _rephrased(words)
+    if effects is not None:
+        return effects
+    amount = _amount_unread(words)
+    if amount is not None:
+        return amount
+    m = _WHERE_TAIL.fullmatch(words.strip())
+    if m and not re.search(r"\btargets?\b", words[m.end("body") :]):
+        # "draw X cards, where X is the greatest power among creatures you
+        # controlled as you cast this": the instruction read without its X, which
+        # ``finish`` binds from the same words (CR 107.3b) or, if the old parser
+        # can't read the definition, keeps as an amount placeholder
+        return old_read_rephrased(m.group("body"))
+    return None
+
+
+def _rephrased(words: str) -> list[Effect] | None:
     effects = old_read(words)
     if effects is not None:
         return effects
