@@ -43,7 +43,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -107,7 +107,64 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "cast-only-restriction": (e) => castRestrictionOf(String(e.text ?? "")) !== null,
   "next-time-this-turn": (e) => nextTimeShieldOf(String(e.text ?? "")) !== null,
   "extra-tokens-instead": (e) => extraTokensOf(String(e.text ?? "")) !== null,
+  "enters-with-counters": (e) => enteringCountersOf(String(e.text ?? "")) !== null,
 };
+
+// -- enters-with-counters -----------------------------------------------------------------
+
+const COUNT_WORDS: Record<string, number> = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+
+/** "This creature enters with ... counters on it": the kind, and how many for a permanent paid for this way. */
+export interface EnteringCounters {
+  readonly kind: string;
+  readonly count: (obj: GameObject) => number;
+}
+
+/**
+ * Read: "This creature enters with [a / two / N] [+1/+1 / shield / ...]
+ * counter(s) on it", optionally "for each color of mana spent to cast it" or
+ * "for each time it was kicked"; "a number of [kind] counters on it equal to
+ * the amount of mana spent to cast it"; "your choice of a [A] counter or a
+ * [B] counter" (the first is taken). Anything else (X, counts of the board):
+ * null.
+ */
+export function enteringCountersOf(text: string): EnteringCounters | null {
+  const t = text.trim().replace(/\.$/, "");
+  const head = /^this(?: creature| artifact| enchantment| land| permanent)? enters with (.+?) on (?:it|him|her|them)(?: (.+))?$/i.exec(t);
+  if (head === null) return null;
+  const [, what, tail] = head;
+  const choice = /^your choice of an? ([+\-\w/]+)(?:, an? ([+\-\w/]+))*,? or an? ([+\-\w/]+) counter$/i.exec(what!) ?? /^your choice of an? ([+\-\w/]+) counter or an? ([+\-\w/]+) counter$/i.exec(what!);
+  if (choice !== null && tail === undefined) return { kind: choice[1]!.toLowerCase(), count: () => 1 };
+  const spent = /^a number of ([+\-\w/]+) counters$/i.exec(what!);
+  if (spent !== null) return /^equal to the amount of mana spent to cast it$/i.test(tail ?? "") ? { kind: spent[1]!.toLowerCase(), count: (o) => (o.wasCast ? o.manaSpent : 0) } : null;
+  const fixed = /^(a|an|one|two|three|four|five|six|\d+) ([+\-\w/]+) counters?$/i.exec(what!);
+  if (fixed === null) return null;
+  const n = COUNT_WORDS[fixed[1]!.toLowerCase()] ?? Number(fixed[1]);
+  const kind = fixed[2]!.toLowerCase();
+  if (tail === undefined) return { kind, count: () => n };
+  if (/^for each colou?r of mana spent to cast (?:it|him|her)$/i.test(tail)) return { kind, count: (o) => (o.wasCast ? n * countBits(o.manaSpentColors & ALL_COLOURS) : 0) };
+  if (/^for each time (?:it|he|she) was kicked$/i.test(tail)) return { kind, count: (o) => (o.wasCast ? n * o.additionalCostsPaid.length : 0) };
+  return null;
+}
+
+/**
+ * CR 614.1c: "Effects that read '[This permanent] enters with ...' ... are
+ * replacement effects"; the counters are on it as it enters (put on here,
+ * in the enters hook, as sunburst's are).
+ */
+function entersWithCounters(game: Game, obj: GameObject): void {
+  let changed = false;
+  for (const effect of dummiesOf(game, obj, ENTERS_WITH)) {
+    const rule = enteringCountersOf(String(effect.text ?? ""));
+    if (rule === null) continue;
+    const n = rule.count(obj);
+    if (n <= 0) continue;
+    addCounters(obj, rule.kind, n);
+    changed = true;
+  }
+  if (changed) invalidateObjects(game, [obj.id]);
+}
+const ENTERS_WITH: ReadonlySet<string> = new Set(["enters-with-counters"]);
 
 // -- extra-tokens-instead -----------------------------------------------------------------
 
@@ -689,7 +746,7 @@ export function resolveDummy(
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters"].includes(String(effect.rule))) return true;
   if (effect.rule === "keyword-hideaway") return hideaway(game, source, controller, effect);
   if (effect.rule === "keyword-evolve") return evolve(game, source, effect);
   if (effect.rule === "keyword-soulbond") return soulbond(game, source, controller, effect);
@@ -1185,6 +1242,7 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
   impendingEnters(game, obj);
   devourEnters(game, obj);
   sunburstEnters(game, obj);
+  entersWithCounters(game, obj);
   // CR 722.3a: "This creature enters prepared" (Studious First-Year).
   if (hasPlaceholder(game, obj, "prepared")) becomePrepared(game, obj);
   graftEnters(game, obj);

@@ -10,10 +10,10 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32558 of 33032 (98.57%); abilities 63100 of 63613 (99.19%)
-Working:    cards 19209 of 33032 (58.15%); abilities 47205 of 63613 (74.21%)
+Working:    cards 19232 of 33032 (58.22%); abilities 47239 of 63613 (74.26%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 857
-Top  5000: parsed 4920, working 3093
+Top  1000: parsed 993, working 858
+Top  5000: parsed 4920, working 3096
 ```
 
 ## Named kinds
@@ -24,7 +24,6 @@ Top  5000: parsed 4920, working 3093
 | `create-token-copy` | recognised | - | 1 / 8 / 18 | 1 | 9 | 22 | Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate | create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1") (CR 707.2) |
 | `others-enter-with-additional-counters` | recognised | replacement | 1 / 7 / 20 | 1 | 8 | 22 | Metallic Mimic, Giada, Font of Hope, Dragonstorm Globe | a replacement: each permanent matching the filter (other creatures you control, of the chosen type, ...) enters with N additional counters of the named kind (N fixed or counted, e.g. for each mana from an artifact source spent to cast it) (CR 614.1c) |
 | `counter-placement-replacement` | recognised | replacement | 1 / 5 / 5 | 1 | 5 | 7 | Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion | a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead (CR 614.1a) |
-| `enters-with-counters` | recognised | - | 1 / 4 / 50 | 1 | 7 | 70 | Everflowing Chalice, Ulamog, the Defiler, Crystalline Crawler | this permanent enters with counters of the named kind(s) on it: a fixed number, a chosen kind ("your choice of a flying counter or a hexproof counter"), or a number counted as it enters ("for each color of mana spent to cast it", "for each time it was kicked", "where X is ...") (CR 614.1c) |
 | `spell-cost-increase` | recognised | - | 1 / 4 / 19 | 1 | 12 | 48 | Terror of the Peaks, Twinflame, Call the Coppercoats | spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition (CR 601.2f) |
 | `triggers-additional-time` | recognised | - | 1 / 3 / 7 | 1 | 3 | 9 | Veyran, Voice of Duality, Isshin, Two Heavens as One, Cloud, Midgar Mercenary | a triggered ability matching the filter (of the named sources, or caused by the named event) triggers one additional time, while the stated condition holds (CR 603.2d) |
 | `alternative-cost` | recognised | - | 0 / 6 / 15 | 0 | 6 | 21 | As Foretold, Rooftop Storm, Darksteel Monolith | an alternative cost (rather than the mana cost) for this spell or for spells matching the filter: the named mana, life, or action (reveal, exile, sacrifice, collect evidence...); where it says so, it also lets the spell be cast from the named zone (CR 118.9) |
@@ -35,7 +34,7 @@ Top  5000: parsed 4920, working 3093
 | `vote` | recognised | - | 0 / 3 / 14 | 0 | 3 | 16 | Expropriate, Council's Judgment, Selvala's Stampede | a vote: starting with the controller and going in turn order, each player votes for one of the named options; the outcome follows the votes as the card says (CR 701.38) |
 | `damage-cant-be-prevented` | recognised | - | 0 / 3 / 6 | 0 | 4 | 9 | Frenzied Baloth, Questing Beast, Sunspine Lynx | the named damage (all damage, combat damage, the damage this deals or that creatures you control deal; for the named duration) can't be prevented: prevention effects still apply but prevent nothing (CR 615.12) |
 | `mana-production-multiplied` | recognised | replacement | 0 / 3 / 3 | 0 | 3 | 3 | Nyxbloom Ancient, Mana Reflection, Virtue of Strength // Garenbrig Growth | if you tap a permanent (or a basic land) for mana, it produces twice or three times as much of that mana instead (CR 106.12b) |
-| `prevent-all-damage` | recognised | replacement | 0 / 2 / 41 | 0 | 2 | 49 | Crystal Barricade, The Wanderer, Blessed Sanctuary | a prevention effect: prevent all (combat, or noncombat) damage that the named sources would deal, or that would be dealt to the named recipients, for the named duration (this turn, this combat, until your next turn, or while the named condition holds) (CR 615.1a) |
+| `prevent-all-damage` | recognised | replacement | 0 / 2 / 42 | 0 | 2 | 49 | Crystal Barricade, The Wanderer, Blessed Sanctuary | a prevention effect: prevent all (combat, or noncombat) damage that the named sources would deal, or that would be dealt to the named recipients, for the named duration (this turn, this combat, until your next turn, or while the named condition holds) (CR 615.1a) |
 | `prevent-damage-if-would-be-dealt` | recognised | replacement | 0 / 2 / 22 | 0 | 2 | 25 | Gisela, Blade of Goldnight, Temple Altisaur, Reidane, God of the Worthy // Valkmira, Protector's Shield | a static prevention shield: if a source matching the filter would deal (combat, noncombat) damage to the named recipients, prevent that damage, N of it, half of it rounded up, or all but N of it (CR 615.1a) |
 | `damage-redirect` | recognised | replacement | 0 / 2 / 19 | 0 | 4 | 21 | Pariah, Pariah's Shield, Ancient Adamantoise | a redirection effect: all damage (or the next N damage) that would be dealt to the named recipients, from the named sources and for the named duration, is dealt to the named other permanent or player instead (CR 614.9) |
 | `would-die-instead` | recognised | replacement | 0 / 2 / 15 | 0 | 3 | 24 | Liesa, Forgotten Archangel, Gisa, Glorious Resurrector, Stone of Erech | if a creature or permanent matching the filter (an opponent's, another, this, that creature, one dealt damage by this this turn...) would die, it goes to the named zone instead: exile (with the named counters, if any), its owner's hand, or the top or bottom of its owner's library (CR 614.1a) |
@@ -50,6 +49,7 @@ Top  5000: parsed 4920, working 3093
 | `mill-more-instead` | recognised | replacement | 0 / 2 / 2 | 0 | 2 | 2 | The Water Crystal, Bruvac the Grandiloquent | if an opponent would mill one or more cards, they mill twice that many, or that many plus N, instead (CR 614.1a) |
 | `next-time-this-turn` | implemented | - | 0 / 1 / 47 | 0 | 2 | 69 | Deflecting Palm, Biomancer's Familiar, Martyr's Cause | a one-shot replacement or prevention for the next matching event this turn ("the next time a source of your choice would deal damage to you this turn, prevent that damage") (CR 615.7) |
 | `divided-damage` | recognised | - | 0 / 1 / 35 | 0 | 1 | 36 | Fire Covenant, Pyrokinesis, Electrolyze | deal the stated amount of damage divided as its controller chooses among the stated number of targets (announced as the spell is cast or the ability put on the stack, at least 1 to each target), with X as the card defines it (CR 601.2d) |
+| `enters-with-counters` | implemented | - | 0 / 1 / 26 | 1 | 7 | 70 | Everflowing Chalice, Ulamog, the Defiler, Crystalline Crawler | this permanent enters with counters of the named kind(s) on it: a fixed number, a chosen kind ("your choice of a flying counter or a hexproof counter"), or a number counted as it enters ("for each color of mana spent to cast it", "for each time it was kicked", "where X is ...") (CR 614.1c) |
 | `block-additional-creatures` | recognised | - | 0 / 1 / 26 | 0 | 1 | 28 | Brave the Sands, Wall of Glare, Entangler | the subject can block N additional attackers each combat (or this turn), or any number of attackers; N may be counted ("for each Equipment attached to this"), and a stated "as long as" condition gates it (CR 509.1a) |
 | `exchange-control` | recognised | - | 0 / 1 / 12 | 0 | 1 | 13 | Oko, Thief of Crowns, Role Reversal, Bilbo, Luckwearer // Burglar's Plot | exchange control of the two named permanents (both must be legal, or nothing happens) (CR 701.12) |
 | `becomes-copy` | recognised | - | 0 / 1 / 11 | 0 | 1 | 15 | Saheeli, Sublime Artificer, Mirrorform, Lazav, the Multifarious | the named permanent becomes a copy of the named object (for the stated duration), with the stated exceptions ("except it has this ability", "except its name is this") (CR 707.2) |
@@ -233,7 +233,7 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 |---|---|---|---|---|---|
 | `unread-inert-if-would-instead` | 5 / 29 / 186 | 5 | 32 | 215 | Mox Diamond, Laboratory Maniac, Teferi's Ageless Insight |
 | `unread-plain-creatures-you-control` | 3 / 12 / 40 | 3 | 19 | 57 | Maskwood Nexus, Birgi, God of Storytelling // Harnfel, Horn of Bounty, Champion of Lambholt |
-| `unread-plain-as-long-as` | 2 / 15 / 167 | 2 | 22 | 205 | Anger, Wonder, Tendershoot Dryad |
+| `unread-plain-as-long-as` | 2 / 15 / 168 | 2 | 22 | 205 | Anger, Wonder, Tendershoot Dryad |
 | `unread-plain-if-this-spell` | 2 / 5 / 19 | 2 | 6 | 22 | Sevinne's Reclamation, Approach of the Second Sun, Ultimate Magic: Holy |
 | `unread-triggered-that-shares-a` | 2 / 4 / 7 | 2 | 4 | 7 | Braids, Arisen Nightmare, Shared Animosity, Descendants' Path |
 | `unread-triggered-from-the-top` | 1 / 16 / 51 | 1 | 16 | 54 | Etali, Primal Conqueror // Etali, Primal Sickness, Plargg and Nassari, The Regalia |
