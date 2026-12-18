@@ -217,18 +217,39 @@ function predefinedToken(name: string): TokenSpec {
  * once). Order: by object id (CR 616.1 lets the affected player choose).
  */
 export function extraTokensInstead(game: Game, controller: PlayerId, spec: TokenSpec, made: number, applied: ReadonlySet<ObjectId>): { source: ObjectId; spec: TokenSpec; count: number }[] {
+  // CR 616.1f (F96): after one is applied, the rest are checked against the
+  // modified event: Peregrin Took's extra Food is an artifact token, so a
+  // replacement for artifact tokens then applies too. Each applies once.
+  const event: { spec: TokenSpec; count: number }[] = [{ spec, count: made }];
   const out: { source: ObjectId; spec: TokenSpec; count: number }[] = [];
+  const done = new Set(applied);
+  const candidates: [GameObject, ExtraTokensRule][] = [];
   for (const obj of [...permanents(game, controller)].sort((a, b) => a.id - b.id)) {
-    if (applied.has(obj.id)) continue;
     for (const effect of dummiesOf(game, obj, EXTRA_TOKENS)) {
       const rule = extraTokensOf(String(effect.text ?? ""));
-      if (rule === null) continue;
-      if (rule.onlySubtype !== "" && !list(spec.subtypes).includes(rule.onlySubtype)) continue;
-      out.push({ source: obj.id, spec: rule.extra, count: rule.thatMany ? made : 1 });
+      if (rule !== null) candidates.push([obj, rule]);
     }
+  }
+  for (;;) {
+    const next = candidates.find(([obj, rule]) => !done.has(obj.id) && event.some((g) => g.count > 0 && tokenMatches(g.spec, rule.onlySubtype)));
+    if (next === undefined) break;
+    const [obj, rule] = next;
+    done.add(obj.id);
+    const count = rule.thatMany ? event.reduce((n, g) => n + g.count, 0) : 1;
+    event.push({ spec: rule.extra, count });
+    out.push({ source: obj.id, spec: rule.extra, count });
   }
   return out;
 }
+
+/** "If you would create one or more [Treasure / artifact] tokens": a subtype, or a card type word. */
+function tokenMatches(spec: TokenSpec, only: string): boolean {
+  if (only === "") return true;
+  const type = CARD_TYPE_WORDS[only.toLowerCase()];
+  if (type !== undefined) return (num(spec.types as never) & type) !== 0;
+  return list(spec.subtypes).includes(only);
+}
+const CARD_TYPE_WORDS: Record<string, number> = { artifact: CardType.ARTIFACT, creature: CardType.CREATURE, enchantment: CardType.ENCHANTMENT, land: CardType.LAND };
 const EXTRA_TOKENS: ReadonlySet<string> = new Set(["extra-tokens-instead"]);
 
 /**
