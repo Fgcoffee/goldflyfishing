@@ -890,7 +890,11 @@ things, which I haven't started (for the auditor to decide):
   target (`computeTotalCost`, total_cost.ts). A cast that then can't be paid
   is rewound (CR 601.2h) and counts as a pass; the agent hears it
   (`actionFailed`). The other wordings (opponents' spells that target this,
-  chosen names, Damping Sphere) stay unread: 14 of 36 wordings. Test:
+  chosen names, Damping Sphere) stay unread. Later the same day: "Spells
+  your opponents cast that target this [creature] / a [Merfolk / creature or
+  planeswalker] you control cost {N} more to cast" (Boreal Elemental,
+  Charix, Kopala, Kasmina; `targetTaxOf`), added once per giver if the spell
+  targets what it names: 19 of 36 wordings read. Test:
   `per_target_cost_real.test.ts`. Unlock review: 208 user and 200 bench
   games, 0 errors, 0 digests differ.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
