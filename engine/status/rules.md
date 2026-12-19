@@ -983,6 +983,18 @@ things, which I haven't started (for the auditor to decide):
   (Anafenza, Sanctifier en-Vec, "dealt damage this turn" ones unread). Test:
   `graveyard_redirect_real.test.ts`. Unlock review: bench 44 differ (Rest in
   Peace is in a bench deck; 2 winners), user 0; 0 errors.
+- **Built: `spell-count-limit`, `damage-cant-be-prevented`,
+  `mana-production-multiplied`** (20 Dec). Arcane Laboratory / Archon of
+  Emeria / Colfenor's Plans: a second spell a turn can't be cast (CR 101.2,
+  601.3; "noncreature", "nonartifact" counts unread). Everlasting Torment,
+  Excruciator, Questing Beast, Frenzied Baloth, Flaring Pain ("this turn",
+  as it resolves): CR 615.12, prevention effects (shields and protection's
+  damage prevention, CR 702.16e) apply and prevent nothing; one-shot shields
+  aren't used up by it (judgement call). Mana Reflection, Nyxbloom Ancient,
+  Virtue of Strength: a {T} mana ability's mana is multiplied (CR 106.12b),
+  several multiply together. Test: `limits_prevention_mana_real.test.ts`.
+  Unlock review: bench 40 differ (Archon of Emeria in a bench deck; 7
+  winners; runaways 12 vs 15), user 0; 0 errors.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,

@@ -1,0 +1,101 @@
+{
+ "ir_version": 2,
+ "oracle_id": "8b610f8f-c8dd-4eeb-bc6e-3bc706d5f63e",
+ "name": "Nyxbloom Ancient",
+ "card_hash": "6b71dd39343f84b6de8f2cd282828ec0",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "8b610f8f-c8dd-4eeb-bc6e-3bc706d5f63e",
+  "name": "Nyxbloom Ancient",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Nyxbloom Ancient",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 12,
+     "subtypes": [
+      "Elemental"
+     ]
+    },
+    "oracle_text": "Trample\nIf you tap a permanent for mana, it produces three times as much of that mana instead.",
+    "power": "5",
+    "toughness": "5",
+    "colors": 16,
+    "keywords": [
+     "Trample"
+    ]
+   }
+  ],
+  "mana_value": 7,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 1028,
+  "scryfall_uri": "https://scryfall.com/card/thb/190/nyxbloom-ancient?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "8b610f8f-c8dd-4eeb-bc6e-3bc706d5f63e",
+   "name": "Nyxbloom Ancient",
+   "face": 0,
+   "face_name": "Nyxbloom Ancient",
+   "card_hash": "6b71dd39343f84b6de8f2cd282828ec0",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Trample",
+     "keyword": "Trample"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "mana-production-multiplied",
+       "text": "If you tap a permanent for mana, it produces three times as much of that mana instead."
+      }
+     ],
+     "text": "If you tap a permanent for mana, it produces three times as much of that mana instead."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

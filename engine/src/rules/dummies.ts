@@ -44,7 +44,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -111,6 +111,9 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "enters-with-counters": (e) => enteringCountersOf(String(e.text ?? "")) !== null,
   "others-enter-with-additional-counters": (e) => othersEnteringCountersOf(String(e.text ?? "")) !== null,
   "nonbasic-lands-are-type": (e) => bloodMoonTypeOf(String(e.text ?? "")) !== null,
+  "spell-count-limit": (e) => spellLimitOf(String(e.text ?? "")) !== null,
+  "damage-cant-be-prevented": (e) => unpreventableOf(String(e.text ?? "")) !== null,
+  "mana-production-multiplied": (e) => manaMultiplierOf(String(e.text ?? "")) !== null,
   "graveyard-replacement": (e) => graveyardReplacementOf(String(e.text ?? "")) !== null,
   "would-die-instead": (e) => wouldDieInsteadOf(String(e.text ?? "")) !== null,
   "counter-placement-replacement": (e) => counterReplacementOf(String(e.text ?? "")) !== null,
@@ -125,6 +128,83 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "chosen-name-cant-be-activated": (e) => chosenNameActivateOf(String(e.text ?? "")) !== null,
   "spell-cost-increase": (e) => perTargetIncreaseOf(String(e.text ?? "")) !== null || targetTaxOf(String(e.text ?? "")) !== null,
 };
+
+// -- spell-count-limit, damage-cant-be-prevented, mana-production-multiplied ----------------
+
+const spellLimitOf = (text: string): { you: boolean } | null => {
+  const m = /^(each player|you) can't cast more than one spell each turn\.?$/i.exec(text.trim());
+  return m === null ? null : { you: m[1]!.toLowerCase() === "you" };
+};
+
+/** Arcane Laboratory ("Each player can't cast more than one spell each turn."), Colfenor's Plans ("You can't ..."). CR 101.2, 601.3. */
+export function spellLimitReached(game: Game, caster: PlayerId): boolean {
+  if ((game.turnHistory.get(turnHistoryCountKey(EventKind.CAST_SPELL, caster)) ?? 0) < 1) return false;
+  return permanents(game).some((p) =>
+    dummiesOf(game, p, SPELL_LIMIT).some((d) => {
+      const rule = spellLimitOf(String(d.text ?? ""));
+      return rule !== null && (!rule.you || p.controller === caster);
+    }),
+  );
+}
+const SPELL_LIMIT: ReadonlySet<string> = new Set(["spell-count-limit"]);
+
+const UNPREVENTABLE_KEY = "placeholder|damage-cant-be-prevented";
+type UnpreventableRule = { combatOnly: boolean; who: "any" | "this" | "yours" };
+const unpreventableOf = (text: string): UnpreventableRule | "this turn" | null => {
+  const t = text.trim().replace(/\.$/, "").toLowerCase();
+  if (t === "damage can't be prevented") return { combatOnly: false, who: "any" };
+  if (t === "damage can't be prevented this turn") return "this turn";
+  if (t === "combat damage can't be prevented") return { combatOnly: true, who: "any" };
+  if (t === "damage that would be dealt by this creature can't be prevented") return { combatOnly: false, who: "this" };
+  if (t === "combat damage that would be dealt by creatures you control can't be prevented") return { combatOnly: true, who: "yours" };
+  return null;
+};
+
+/**
+ * CR 615.12: "Some effects state that damage 'can't be prevented.' If
+ * unpreventable damage would be dealt, any applicable prevention effects are
+ * still applied to it. Those effects won't prevent any damage". Everlasting
+ * Torment, Leyline of Punishment, Excruciator, Questing Beast, Flaring Pain
+ * ("this turn", taken as the spell resolves).
+ */
+export function damageUnpreventable(game: Game, source: ObjectId, combat: boolean): boolean {
+  if ((game.turnHistory.get(UNPREVENTABLE_KEY) ?? 0) > 0) return true;
+  const src = game.objects.get(source);
+  return permanents(game).some((p) =>
+    dummiesOf(game, p, UNPREVENTABLE).some((d) => {
+      const rule = unpreventableOf(String(d.text ?? ""));
+      if (rule === null || rule === "this turn") return false;
+      if (rule.combatOnly && !combat) return false;
+      if (rule.who === "this") return source === p.id;
+      if (rule.who === "yours") return src !== undefined && src.controller === p.controller && hasType(characteristicsOf(game, src), CardType.CREATURE);
+      return true;
+    }),
+  );
+}
+const UNPREVENTABLE: ReadonlySet<string> = new Set(["damage-cant-be-prevented"]);
+
+const manaMultiplierOf = (text: string): { factor: number; basicOnly: boolean } | null => {
+  const m = /^if you tap an? (permanent|basic land) for mana, it produces (twice|three times) as much of that mana instead\.?$/i.exec(text.trim());
+  return m === null ? null : { factor: m[2]!.toLowerCase() === "twice" ? 2 : 3, basicOnly: m[1]!.toLowerCase() === "basic land" };
+};
+
+/**
+ * Mana Reflection, Nyxbloom Ancient ("If you tap a permanent for mana, it
+ * produces twice / three times as much of that mana instead."): CR 106.12b
+ * (a replacement on mana produced by tapping). Several multiply together.
+ */
+export function manaProductionFactor(game: Game, controller: PlayerId, tapped: GameObject): number {
+  let factor = 1;
+  const basic = (characteristicsOf(game, tapped).typeLine.supertypes & ir("Supertype.BASIC")) !== 0 && hasType(characteristicsOf(game, tapped), CardType.LAND);
+  for (const p of permanents(game, controller)) {
+    for (const d of dummiesOf(game, p, MANA_MULTIPLIED)) {
+      const rule = manaMultiplierOf(String(d.text ?? ""));
+      if (rule !== null && (!rule.basicOnly || basic)) factor *= rule.factor;
+    }
+  }
+  return factor;
+}
+const MANA_MULTIPLIED: ReadonlySet<string> = new Set(["mana-production-multiplied"]);
 
 // -- graveyard-replacement, would-die-instead ----------------------------------------------
 
@@ -315,6 +395,7 @@ export function searchingForbidden(game: Game): boolean {
 const SEARCH_BAN: ReadonlySet<string> = new Set(["players-cant-search-libraries"]);
 /** As an instant or sorcery resolves: Shadow of Doubt's "this turn" (a static on the spell) takes effect. */
 export function spellStaticsAsItResolves(game: Game, spell: GameObject): void {
+  if (dummiesOf(game, spell, UNPREVENTABLE).some((d) => unpreventableOf(String(d.text ?? "")) === "this turn")) game.turnHistory.set(UNPREVENTABLE_KEY, 1);
   if (dummiesOf(game, spell, SEARCH_BAN).some((d) => /this turn/i.test(String(d.text ?? "")))) game.turnHistory.set(SEARCH_BAN_KEY, 1);
   for (const d of dummiesOf(game, spell, FOR_DURATION)) {
     const tide = tideOf(String(d.text ?? ""));
@@ -1369,7 +1450,7 @@ export function resolveDummy(
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied"].includes(String(effect.rule))) return true;
   if (effect.rule === "players-cant-search-libraries") {
     // Shadow of Doubt: "... this turn" as a resolving instruction (Mindlock Orb is read where searches happen).
     if (/this turn/i.test(String(effect.text ?? ""))) game.turnHistory.set(SEARCH_BAN_KEY, 1);

@@ -1,0 +1,81 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a3a8a044-283d-443e-bc40-c2f826d70c22",
+ "name": "Mana Reflection",
+ "card_hash": "4cd7b5f9673cebfcc738e4e9eba0501a",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a3a8a044-283d-443e-bc40-c2f826d70c22",
+  "name": "Mana Reflection",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Mana Reflection",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "If you tap a permanent for mana, it produces twice as much of that mana instead.",
+    "colors": 16
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 1850,
+  "scryfall_uri": "https://scryfall.com/card/2xm/175/mana-reflection?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a3a8a044-283d-443e-bc40-c2f826d70c22",
+   "name": "Mana Reflection",
+   "face": 0,
+   "face_name": "Mana Reflection",
+   "card_hash": "4cd7b5f9673cebfcc738e4e9eba0501a",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "mana-production-multiplied",
+       "text": "If you tap a permanent for mana, it produces twice as much of that mana instead."
+      }
+     ],
+     "text": "If you tap a permanent for mana, it produces twice as much of that mana instead."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
