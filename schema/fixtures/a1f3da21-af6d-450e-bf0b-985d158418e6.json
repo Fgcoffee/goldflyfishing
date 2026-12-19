@@ -1,0 +1,80 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a1f3da21-af6d-450e-bf0b-985d158418e6",
+ "name": "Hardened Scales",
+ "card_hash": "fac3e5545d9e72a10ea26c4fc898d05d",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a1f3da21-af6d-450e-bf0b-985d158418e6",
+  "name": "Hardened Scales",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Hardened Scales",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead.",
+    "colors": 16
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 187,
+  "scryfall_uri": "https://scryfall.com/card/soc/272/hardened-scales?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a1f3da21-af6d-450e-bf0b-985d158418e6",
+   "name": "Hardened Scales",
+   "face": 0,
+   "face_name": "Hardened Scales",
+   "card_hash": "fac3e5545d9e72a10ea26c4fc898d05d",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 153,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "duration": 0,
+       "counter_type": "+1/+1",
+       "replacement_kind": 7,
+       "text": "replacement: change the amount"
+      }
+     ],
+     "text": "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -44,7 +44,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -111,6 +111,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "enters-with-counters": (e) => enteringCountersOf(String(e.text ?? "")) !== null,
   "others-enter-with-additional-counters": (e) => othersEnteringCountersOf(String(e.text ?? "")) !== null,
   "nonbasic-lands-are-type": (e) => bloodMoonTypeOf(String(e.text ?? "")) !== null,
+  "counter-placement-replacement": (e) => counterReplacementOf(String(e.text ?? "")) !== null,
   "triggers-additional-time": (e) => additionalTimeOf(String(e.text ?? "")) !== null,
   "activate-as-though-haste": (e) => hasteForActivationOf(String(e.text ?? "")) !== null,
   "draw-count-limit": (e) => drawLimitOf(String(e.text ?? "")) !== null,
@@ -869,7 +870,7 @@ export function isInactive(ability: Ability): boolean {
 export function activeAbilities(abilities: readonly Ability[]): readonly Ability[] {
   const kept = abilities.some(isInactive) ? abilities.filter((a) => !isInactive(a)) : abilities;
   return kept.some(isExpanded)
-    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : a))
+    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : a))
     : kept;
 }
 
@@ -877,8 +878,55 @@ const isHarmonize = (a: Ability): boolean => list(a.effects).some((e) => num(e.k
 const isPlot = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "keyword-plot");
 const isImpending = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "keyword-impending");
 const isMiracle = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "keyword-miracle");
+const isCounterReplacement = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "counter-placement-replacement" && counterReplacementOf(String(e.text ?? "")) !== null);
+
+/**
+ * Innkeeper's Talent / Vorinclex ("If you would put one or more counters on a
+ * permanent or player, put twice that many ..."), Lae'zel ("... on a creature
+ * or planeswalker you control or on yourself, put that many plus one ..."),
+ * Pir ("If one or more counters would be put on a permanent your team
+ * controls, that many plus one ..."): as the counter replacement the engine
+ * runs (REPLACEMENT, MODIFY_COUNTERS). Others (halving, energy, "you get"): null.
+ */
+export function counterReplacementOf(text: string): { targets: Record<string, unknown>; actorYou: boolean; multiplier: number; plus: number } | null {
+  const t = text.trim().toLowerCase().replace(/\.$/, "");
+  if (t === "if you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead")
+    return { targets: { $: "ObjectFilter" }, actorYou: true, multiplier: 2, plus: 0 };
+  if (t === "if you would put one or more counters on a creature or planeswalker you control or on yourself, put that many plus one of each of those kinds of counters on that permanent or player instead")
+    return { targets: { $: "ObjectFilter", types_any: CardType.CREATURE | CardType.PLANESWALKER, controller: ir("ControllerRelation.YOU") }, actorYou: true, multiplier: 1, plus: 1 };
+  if (t === "if one or more counters would be put on a permanent your team controls, that many plus one of each of those kinds of counters are put on that permanent instead")
+    return { targets: { $: "ObjectFilter", controller: ir("ControllerRelation.YOU") }, actorYou: false, multiplier: 1, plus: 1 };
+  return null;
+}
+
+/**
+ * CR 614.1a ("instead"), CR 122.6 (counters put on): the placeholder as the
+ * static counter replacement Doubling Season and Hardened Scales are read as.
+ * Departure: the "or player" / "or on yourself" half isn't covered (counters
+ * on players don't go through this replacement yet).
+ */
+function counterReplacementStatic(a: Ability): Ability {
+  let out = EXPANDED.get(a);
+  if (out !== undefined) return out;
+  const effect = list(a.effects).find((e) => num(e.kind) === DUMMY && e.rule === "counter-placement-replacement")!;
+  const r = counterReplacementOf(String(effect.text ?? ""))!;
+  out = {
+    ...a,
+    effects: [
+      {
+        $: "Effect", kind: ir("EffectKind.REPLACEMENT"), replacement_kind: 7, duration: 0,
+        targets: r.targets, multiplier: r.multiplier, ...(r.plus !== 0 ? { amount: { $: "Value", constant: r.plus } } : {}),
+        ...(r.actorYou ? { actor: { $: "PlayerFilter", scope: ir("PlayerScope.YOU") } } : {}),
+        text: String(effect.text ?? ""),
+      },
+    ],
+  } as unknown as Ability;
+  EXPANDED.set(a, out);
+  return out;
+}
+
 const isBloodMoon = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "nonbasic-lands-are-type" && bloodMoonTypeOf(String(e.text ?? "")) !== null);
-const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a);
+const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a);
 
 /** "Nonbasic lands are Mountains." (Blood Moon, Harbinger of the Seas): the basic land type, or null. */
 export function bloodMoonTypeOf(text: string): string | null {

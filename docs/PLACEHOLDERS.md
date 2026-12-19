@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 869/1000 fully read
 Top  5000 by play rate: 3277/5000 fully read
 Parsed:     cards 32567 of 33032 (98.59%); abilities 63106 of 63610 (99.21%)
-Working:    cards 19504 of 33032 (59.05%); abilities 47668 of 63610 (74.94%)
+Working:    cards 19506 of 33032 (59.05%); abilities 47672 of 63610 (74.94%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 865
-Top  5000: parsed 4922, working 3140
+Top  1000: parsed 993, working 866
+Top  5000: parsed 4922, working 3142
 ```
 
 ## How placeholders work
@@ -51,7 +51,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
 | [`create-token-copy`](#create-token-copy) | not built | - | 1 / 8 / 18 | 1 / 9 / 22 | 707.2 |
-| [`counter-placement-replacement`](#counter-placement-replacement) | not built | replacement | 1 / 5 / 5 | 1 / 5 / 7 | 614.1a |
 | [`action-amount-replacement`](#action-amount-replacement) | not built | - | 1 / 3 / 6 | 1 / 3 / 10 | 614.1a |
 | [`alternative-cost`](#alternative-cost) | not built | - | 0 / 6 / 15 | 0 / 6 / 21 | 118.9 |
 | [`spell-count-limit`](#spell-count-limit) | not built | - | 0 / 6 / 9 | 0 / 6 / 11 | 101.2 |
@@ -269,6 +268,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`vote-result`](#vote-result) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.38a |
 | [`spell-cost-increase`](#spell-cost-increase) | built | - | 1 / 3 / 8 | 1 / 12 / 48 | 601.2f |
 | [`others-enter-with-additional-counters`](#others-enter-with-additional-counters) | built | replacement | 0 / 3 / 9 | 1 / 8 / 22 | 614.1c |
+| [`counter-placement-replacement`](#counter-placement-replacement) | built | replacement | 0 / 3 / 3 | 1 / 5 / 7 | 614.1a |
 | [`extra-tokens-instead`](#extra-tokens-instead) | built | replacement | 0 / 2 / 5 | 2 / 7 / 10 | 614.1a |
 | [`next-time-this-turn`](#next-time-this-turn) | built | - | 0 / 1 / 47 | 0 / 2 / 69 | 615.7 |
 | [`enters-with-counters`](#enters-with-counters) | built | - | 0 / 1 / 26 | 1 / 7 / 70 | 614.1c |
@@ -361,27 +361,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: create-token-copy).
 - **Heat Shimmer** (#3339): Create a token that's a copy of target creature, except it has haste and "At the beginning of the end step, exile this token."
   - parser's reading: Continuously: (recognised, not implemented yet: create-token-copy).
-
-### counter-placement-replacement
-
-- **Status:** not built. **Flags:** replacement. **CR:** 614.1a
-- **What the engine needs:** a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead
-- **Cards using it:** 1 in the top 1,000, 5 in the top 5,000, 7 in all.
-- **Unlock:** building it makes 5 cards fully working (1 in the top 1,000, 5 in the top 5,000).
-- **Cards it would switch on:** Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion, Winding Constrictor, Izzet Generatorium
-
-Examples (most played first):
-
-- **Innkeeper's Talent** (#703): If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
-- **Vorinclex, Monstrous Raider** (#1259): If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
-- **Lae'zel, Vlaakith's Champion** (#1425): If you would put one or more counters on a creature or planeswalker you control or on yourself, put that many plus one of each of those kinds of counters on that permanent or player instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
-- **Winding Constrictor** (#2092): If you would get one or more counters, you get that many plus one of each of those kinds of counters instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
-- **Izzet Generatorium** (#4977): If you would get one or more {E}, you get that many plus one {E} instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
 
 ### action-amount-replacement
 
@@ -1641,7 +1620,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Skanos, Dragon Vassal, Viconia, Nightsinger's Disciple, Sarevok the Usurper, Gale, Conduit of the Arcane, Klement, Novice Acolyte, Jaheira, Harper Emissary, Wilson, Bear Comrade, Rasaad, Monk of Selûne
+- **Cards it would switch on:** Lae'zel, Githyanki Warrior, Vhal, Eager Scholar, Klement, Novice Acolyte, Gale, Conduit of the Arcane, Skanos, Dragon Vassal, Viconia, Nightsinger's Disciple, Rasaad, Monk of Selûne, Ambergris, Citadel Agent
 
 Examples (most played first):
 
@@ -1683,7 +1662,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Moradin's Disciples, Ranger Squadron, Dragonblood Twins, Giant Fire Beetles, Lizardfolk Librarians, Warriors of Tiamat, Soldiers of the Watch, Amber-Plate Ainok
+- **Cards it would switch on:** Lizardfolk Librarians, Soldiers of the Watch, Warriors of Tiamat, Moradin's Disciples, Terrors of the Track, Ranger Squadron, Dragonblood Twins, Tiefling Outcasts
 
 Examples (most played first):
 
@@ -3732,6 +3711,27 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: others-enter-with-additional-counters).
 - **Tromell, Seymour's Butler** (#3902): Each other nontoken creature you control enters with an additional +1/+1 counter on it.
   - parser's reading: Continuously: (recognised, done by the engine: others-enter-with-additional-counters).
+
+### counter-placement-replacement
+
+- **Status:** built. **Flags:** replacement. **CR:** 614.1a
+- **What the engine needs:** a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead
+- **Cards using it:** 1 in the top 1,000, 5 in the top 5,000, 7 in all.
+- **Unlock:** building it makes 3 cards fully working (0 in the top 1,000, 3 in the top 5,000).
+- **Cards it would switch on:** Vorinclex, Monstrous Raider, Winding Constrictor, Izzet Generatorium
+
+Examples (most played first):
+
+- **Innkeeper's Talent** (#703): If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.
+  - parser's reading: Continuously: (recognised, done by the engine: counter-placement-replacement).
+- **Vorinclex, Monstrous Raider** (#1259): If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.
+  - parser's reading: Continuously: (recognised, done by the engine: counter-placement-replacement).
+- **Lae'zel, Vlaakith's Champion** (#1425): If you would put one or more counters on a creature or planeswalker you control or on yourself, put that many plus one of each of those kinds of counters on that permanent or player instead.
+  - parser's reading: Continuously: (recognised, done by the engine: counter-placement-replacement).
+- **Winding Constrictor** (#2092): If you would get one or more counters, you get that many plus one of each of those kinds of counters instead.
+  - parser's reading: Continuously: (recognised, done by the engine: counter-placement-replacement).
+- **Izzet Generatorium** (#4977): If you would get one or more {E}, you get that many plus one {E} instead.
+  - parser's reading: Continuously: (recognised, done by the engine: counter-placement-replacement).
 
 ### extra-tokens-instead
 

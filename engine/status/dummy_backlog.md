@@ -10,10 +10,10 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32567 of 33032 (98.59%); abilities 63106 of 63610 (99.21%)
-Working:    cards 19504 of 33032 (59.05%); abilities 47668 of 63610 (74.94%)
+Working:    cards 19506 of 33032 (59.05%); abilities 47672 of 63610 (74.94%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 865
-Top  5000: parsed 4922, working 3140
+Top  1000: parsed 993, working 866
+Top  5000: parsed 4922, working 3142
 ```
 
 ## Named kinds
@@ -22,7 +22,6 @@ Top  5000: parsed 4922, working 3140
 |---|---|---|---|---|---|---|---|---|
 | `approximate-trigger` | recognised | - | 2 / 55 / 538 | 2 | 74 | 632 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
 | `create-token-copy` | recognised | - | 1 / 8 / 18 | 1 | 9 | 22 | Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate | create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1") (CR 707.2) |
-| `counter-placement-replacement` | recognised | replacement | 1 / 5 / 5 | 1 | 5 | 7 | Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion | a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead (CR 614.1a) |
 | `spell-cost-increase` | implemented | - | 1 / 3 / 8 | 1 | 12 | 48 | Terror of the Peaks, Twinflame, Call the Coppercoats | spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition (CR 601.2f) |
 | `action-amount-replacement` | recognised | - | 1 / 3 / 6 | 1 | 3 | 10 | Academy Manufactor, Tekuthal, Inquiry Dominus, Jinnie Fay, Jetmir's Second | a replacement effect for one of the named player's actions (create tokens, proliferate, scry, copy, put counters, get poison counters, pay life, roll dice): it happens differently or more times instead (CR 614.1a) |
 | `alternative-cost` | recognised | - | 0 / 6 / 15 | 0 | 6 | 21 | As Foretold, Rooftop Storm, Darksteel Monolith | an alternative cost (rather than the mana cost) for this spell or for spells matching the filter: the named mana, life, or action (reveal, exile, sacrifice, collect evidence...); where it says so, it also lets the spell be cast from the named zone (CR 118.9) |
@@ -36,6 +35,7 @@ Top  5000: parsed 4922, working 3140
 | `others-enter-with-additional-counters` | implemented | replacement | 0 / 3 / 9 | 1 | 8 | 22 | Metallic Mimic, Giada, Font of Hope, Dragonstorm Globe | a replacement: each permanent matching the filter (other creatures you control, of the chosen type, ...) enters with N additional counters of the named kind (N fixed or counted, e.g. for each mana from an artifact source spent to cast it) (CR 614.1c) |
 | `draw-replacement` | recognised | - | 0 / 3 / 7 | 0 | 3 | 10 | Notion Thief, Underrealm Lich, Alms Collector | a replacement effect for card draws: if the named player would draw (a card, or two or more), the stated event happens instead (related: draw-more-instead) (CR 614.11) |
 | `damage-cant-be-prevented` | recognised | - | 0 / 3 / 6 | 0 | 4 | 9 | Frenzied Baloth, Questing Beast, Sunspine Lynx | the named damage (all damage, combat damage, the damage this deals or that creatures you control deal; for the named duration) can't be prevented: prevention effects still apply but prevent nothing (CR 615.12) |
+| `counter-placement-replacement` | implemented | replacement | 0 / 3 / 3 | 1 | 5 | 7 | Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion | a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead (CR 614.1a) |
 | `mana-production-multiplied` | recognised | replacement | 0 / 3 / 3 | 0 | 3 | 3 | Nyxbloom Ancient, Mana Reflection, Virtue of Strength // Garenbrig Growth | if you tap a permanent (or a basic land) for mana, it produces twice or three times as much of that mana instead (CR 106.12b) |
 | `prevent-all-damage` | recognised | replacement | 0 / 2 / 43 | 0 | 2 | 49 | Crystal Barricade, The Wanderer, Blessed Sanctuary | a prevention effect: prevent all (combat, or noncombat) damage that the named sources would deal, or that would be dealt to the named recipients, for the named duration (this turn, this combat, until your next turn, or while the named condition holds) (CR 615.1a) |
 | `prevent-damage-if-would-be-dealt` | recognised | replacement | 0 / 2 / 23 | 0 | 2 | 25 | Gisela, Blade of Goldnight, Temple Altisaur, Reidane, God of the Worthy // Valkmira, Protector's Shield | a static prevention shield: if a source matching the filter would deal (combat, noncombat) damage to the named recipients, prevent that damage, N of it, half of it rounded up, or all but N of it (CR 615.1a) |

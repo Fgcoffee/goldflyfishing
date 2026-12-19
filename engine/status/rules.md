@@ -962,6 +962,15 @@ things, which I haven't started (for the auditor to decide):
   no spell-copied event yet). 5 of 9 wordings. Test:
   `additional_trigger_real.test.ts`. Unlock review: 41 of 208 user games
   differ (Veyran is in a user deck; 11 winners), bench 0; 0 errors.
+- **Built: `counter-placement-replacement`** (20 Dec; Lae'zel, Pir,
+  Innkeeper's Talent's and Vorinclex's doubling line). CR 614.1a, 122.6: the
+  placeholder is expanded into the static counter replacement (REPLACEMENT,
+  MODIFY_COUNTERS) that Doubling Season and Hardened Scales are read as:
+  twice / that many plus one, on the permanents named, with "you would put"
+  as the actor. Departure: the "or player" / "or on yourself" half isn't
+  covered (counters on players don't pass through this replacement). 3 of 7
+  wordings (halving, energy and "you get" stay unread). Test:
+  `counter_replacement_real.test.ts`. Unlock review: 0 errors, 0 differ.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,

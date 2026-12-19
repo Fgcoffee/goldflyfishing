@@ -1,0 +1,117 @@
+{
+ "ir_version": 2,
+ "oracle_id": "5a3fdf5a-bff8-4896-b288-3f43f9a72d9b",
+ "name": "Vorinclex, Monstrous Raider",
+ "card_hash": "ddacf719502070be1fff4e8df8d20db6",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "5a3fdf5a-bff8-4896-b288-3f43f9a72d9b",
+  "name": "Vorinclex, Monstrous Raider",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Vorinclex, Monstrous Raider",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Phyrexian",
+      "Praetor"
+     ]
+    },
+    "oracle_text": "Trample, haste\nIf you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.\nIf an opponent would put one or more counters on a permanent or player, they put half that many of each of those kinds of counters on that permanent or player instead, rounded down.",
+    "power": "6",
+    "toughness": "6",
+    "colors": 16,
+    "keywords": [
+     "Haste",
+     "Trample"
+    ]
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 1259,
+  "scryfall_uri": "https://scryfall.com/card/khm/199/vorinclex-monstrous-raider?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "5a3fdf5a-bff8-4896-b288-3f43f9a72d9b",
+   "name": "Vorinclex, Monstrous Raider",
+   "face": 0,
+   "face_name": "Vorinclex, Monstrous Raider",
+   "card_hash": "ddacf719502070be1fff4e8df8d20db6",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Trample",
+     "keyword": "Trample"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "haste",
+     "keyword": "haste"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "counter-placement-replacement",
+       "text": "If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead."
+      }
+     ],
+     "text": "If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "counter-placement-replacement",
+       "text": "If an opponent would put one or more counters on a permanent or player, they put half that many of each of those kinds of counters on that permanent or player instead, rounded down."
+      }
+     ],
+     "text": "If an opponent would put one or more counters on a permanent or player, they put half that many of each of those kinds of counters on that permanent or player instead, rounded down."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

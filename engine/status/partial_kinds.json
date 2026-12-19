@@ -134,6 +134,19 @@
   ],
   "rejected": []
  },
+ "counter-placement-replacement": {
+  "accepted": [
+   "If one or more counters would be put on a permanent your team controls, that many plus one of each of those kinds of counters are put on that permanent instead.",
+   "If you would put one or more counters on a creature or planeswalker you control or on yourself, put that many plus one of each of those kinds of counters on that permanent or player instead.",
+   "If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead."
+  ],
+  "rejected": [
+   "If an opponent would put one or more counters on a permanent or player, they put half that many of each of those kinds of counters on that permanent or player instead, rounded down.",
+   "If you would get one or more counters, you get that many plus one of each of those kinds of counters instead.",
+   "If you would get one or more {E}, you get that many plus one {E} instead.",
+   "If you would get one or more {E}, you get twice that many {E} instead."
+  ]
+ },
  "delayed-trigger-for-duration": {
   "accepted": [
    "Until end of turn, whenever a player taps a Swamp for mana, that player adds an additional {B}.",
