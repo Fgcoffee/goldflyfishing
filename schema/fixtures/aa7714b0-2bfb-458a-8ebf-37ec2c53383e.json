@@ -51,7 +51,7 @@
    "face": 0,
    "face_name": "Fireball",
    "card_hash": "950d5fca1be1c7839571069b0109b7dd",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -68,47 +68,20 @@
     },
     {
      "$": "Ability",
-     "kind": 0,
+     "kind": 3,
      "effects": [
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-plain-this-deals-x",
-       "text": "this deals X damage divided evenly , rounded down , among any number of targets ."
+       "rule": "damage-to-described-recipients",
+       "text": "this deals X damage divided evenly, rounded down, among any number of targets."
       }
      ],
      "text": "this deals X damage divided evenly, rounded down, among any number of targets."
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "this deals X damage divided evenly, rounded down, among any number of targets.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "this",
-      "deals",
-      "X",
-      "damage",
-      "divided",
-      "evenly",
-      ",",
-      "rounded",
-      "down",
-      ",",
-      "among",
-      "any",
-      "number",
-      "of",
-      "targets",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }
