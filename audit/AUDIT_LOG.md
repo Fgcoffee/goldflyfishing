@@ -1128,3 +1128,17 @@ The census moved 20,051 → 20,058 fully read and 19,035 → 19,195 working (the
   - two NOTEs: copy effects under Blood Moon, and the trample-over-planeswalkers double trigger;
   - the plain "A or B" keyword pair;
   - the seven end-of-combat "it" cards, queued by the parser in fe3cf7f.
+
+## 19 Dec window (17:25–00:00 UTC)
+
+**Rules, 0468125 (haste for {T} abilities; activate-as-though-haste; draw-count-limit): right.**
+- `tapSick` (paying.ts) is CR 302.6 with the CR 702.10b exception. It's shared by the activation check, the {Q} payment and the mana planner. "As though those creatures had haste" (Shang-Chi, Thousand-Year Elixir) applies only to activation, which is right: it doesn't let the creature attack. "Other creatures" leaves out the giver.
+- Spirit of the Labyrinth and Leovold (CR 101.2): a draw past the first this turn doesn't happen and isn't an attempt to draw from an empty library. Cards drawn before the permanent arrived count, which matches the rulings. Leovold's "each opponent" is relative to its controller.
+
+**Rules, b512d0b (triggers-additional-time, CR 603.2d): right except F104.** One more trigger per such permanent its controller controls, so two Isshins make three. Delayed triggers are left alone, since they aren't a permanent's abilities. Veyran's cause is your instant or sorcery spell being cast.
+
+| # | Severity | Area | Finding |
+|----|----|----|----|
+| F104 | MINOR | rules | **Isshin doesn't double "whenever you attack" triggers.** The cause predicate for "a creature attacking" matches only ATTACKS. The parser reads "whenever you attack" (and "whenever one or more creatures you control attack") as ATTACKERS_DECLARED, which creatures attacking also cause. The card's rulings, as I recall them, say such triggers are doubled; check them before building. Fix: also match ATTACKERS_DECLARED when the declared attackers include a creature. Test with Isshin and a "whenever you attack" card. |
+
+**Rules, c368db2 (counter-placement-replacement): right, partly built as stated.** Innkeeper's Talent and Lae'zel act on the counters you put; Pir's "your team" is you in free-for-all, whoever puts the counters. The departure (counters on players aren't replaced) is stated, and the kind is read only for the three exact texts.

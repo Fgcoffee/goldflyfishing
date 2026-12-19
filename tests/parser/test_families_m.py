@@ -458,6 +458,38 @@ MATCHES = [
     ),
     ("pay-any-number-of-times", "You may pay {1}{G} any number of times."),
     ("pay-any-number-of-times", "pay {G} up to three times"),
+    (
+        "target-becomes-creature",
+        "Until end of turn, target artifact token you control becomes a 3/1 Construct artifact creature with flying.",
+    ),
+    (
+        "target-becomes-creature",
+        "target land you control becomes a 3/3 Elemental creature with haste that's still a land",
+    ),
+    (
+        "target-becomes-creature",
+        "each noncreature artifact you control becomes a 4/4 artifact creature",
+    ),
+    ("it-becomes-creature", "it becomes a 3/5 Spider creature with reach"),
+    (
+        "it-becomes-creature",
+        "it becomes a 3/3 Spirit creature with flying in addition to its other types",
+    ),
+    (
+        "villainous-choice",
+        "each opponent faces a villainous choice - that opponent discards all the cards in their hand, or this deals damage to that player equal to the number of cards in their hand",
+    ),
+    (
+        "shuffle-hand-into-library",
+        "each player shuffles the cards from their hand into their library",
+    ),
+    ("draw-that-many", "draws that many cards"),
+    ("draw-that-many", "draw that many cards plus one"),
+    (
+        "saddles-crews-as-though-greater",
+        "This creature saddles Mounts and crews Vehicles as though its power were 2 greater.",
+    ),
+    ("assigns-no-combat-damage", "this assigns no combat damage this turn"),
 ]
 
 
@@ -482,6 +514,9 @@ NON_MATCHES = [
     "if you do, draw a card",
     "if a creature died this turn, draw a card",
     "until end of turn, target creature gets +1/+1",
+    "target creature becomes a copy of another target creature",
+    "it becomes a 4/4 creature until end of turn",
+    "target creature becomes the target of an ability",
 ]
 
 

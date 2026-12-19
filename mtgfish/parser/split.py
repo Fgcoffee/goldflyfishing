@@ -268,6 +268,12 @@ def _keyword_line(paragraph: str) -> list[str] | None:
                 return [stripped]
         return None
 
+    if re.match(r"(?i)partner with \S", paragraph) and not re.search(r"[;]", paragraph):
+        # "Partner with Shabraz, the Skyshark" (CR 702.124j): the argument is a card
+        # name, which runs to the end of the line, comma and all. Split at the
+        # comma, "the Skyshark" isn't a keyword and the whole line was refused.
+        return [paragraph]
+
     # Older printings kept in the oracle separate keywords with a semicolon
     # ("Flying; flanking", "Protection from black; flanking") - the same list,
     # so the same split. Left whole, the line either failed or, worse, handed
@@ -297,6 +303,12 @@ def _is_keyword_phrase(part: str, is_known) -> bool:
     return False
 
 
+#: what follows "choose one" (and the other markers) in an instruction rather
+#: than a modal header: "choose two target creatures", "choose any number of
+#: artifact tokens", "choose three cards in each graveyard"
+_NOT_A_HEADER = re.compile(r"\s+(?!(?:or|that|at|instead|more|both)\b)[a-z]")
+
+
 def _modal_block(
     paragraphs: list[str], index: int, *, is_permanent: bool
 ) -> tuple[Line, int] | None:
@@ -316,6 +328,12 @@ def _modal_block(
     at = -1
     for marker in MODAL_MARKERS:
         found = lower.find(marker)
+        if found != -1 and _NOT_A_HEADER.match(lower[found + len(marker) :]):
+            # "III - Choose any number of artifact tokens ...", "Choose up to two
+            # target cards in graveyards": an instruction, not a header. Taken for
+            # one, the chapter's words became its only "mode" and the line was
+            # read as "III".
+            found = -1
         if found != -1 and (at == -1 or found < at):
             at = found
     if at == -1:
