@@ -12,7 +12,7 @@
  * ability would trigger and again as it resolves.
  */
 
-import { putHideawayTriggers } from "../dummies";
+import { enteringTriggersNothing, putHideawayTriggers } from "../dummies";
 import type { Ability, Condition, Effect, ObjectFilter, TriggerCondition } from "../../ir";
 import { Zone } from "../../kernel/enums";
 import { event, EventKind, looksBackInTime, withAmount, type GameEvent } from "../../kernel/events";
@@ -131,6 +131,7 @@ export function collectTriggers(game: Game, e: GameEvent): void {
   if (game.suppressTriggers) return;
 
   const found: Found = [];
+  const queuedBefore = game.pendingTriggers.length;
   collectDelayed(game, e, found);
 
   for (const [objectId, ability] of watchers(game).get(e.kind) ?? []) {
@@ -151,6 +152,12 @@ export function collectTriggers(game: Game, e: GameEvent): void {
     collectDepartedTogether(game, e, found);
   }
 
+  // Torpor Orb: "Creatures entering don't cause abilities to trigger" (CR
+  // 603.6a, rules/dummies.ts). Replacements as it enters still applied.
+  if (enteringTriggersNothing(game, e)) {
+    game.pendingTriggers.length = queuedBefore;
+    return;
+  }
   if (found.length === 0) return;
 
   // APNAP: the active player's triggers go on the stack first (CR 603.3b).

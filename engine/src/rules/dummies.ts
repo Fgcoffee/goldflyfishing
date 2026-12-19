@@ -43,7 +43,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -109,8 +109,103 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "extra-tokens-instead": (e) => extraTokensOf(String(e.text ?? "")) !== null,
   "enters-with-counters": (e) => enteringCountersOf(String(e.text ?? "")) !== null,
   "others-enter-with-additional-counters": (e) => othersEnteringCountersOf(String(e.text ?? "")) !== null,
+  "legend-rule-off": (e) => legendRuleOffOf(String(e.text ?? "")) !== null,
+  "chosen-name-cant-be-cast": (e) => chosenNameCastOf(String(e.text ?? "")) !== null,
+  "chosen-name-cant-be-activated": (e) => chosenNameActivateOf(String(e.text ?? "")) !== null,
   "spell-cost-increase": (e) => perTargetIncreaseOf(String(e.text ?? "")) !== null || targetTaxOf(String(e.text ?? "")) !== null,
 };
+
+// -- entering-doesnt-trigger, legend-rule-off, chosen names -------------------------------
+
+/**
+ * Torpor Orb, Hushwing Gryff: "Creatures entering don't cause abilities to
+ * trigger." CR 603.6a: an enters-the-battlefield ability triggers when a
+ * permanent enters; with this on the battlefield, a creature's entering
+ * triggers nothing (its own abilities and everyone else's).
+ */
+export function enteringTriggersNothing(game: Game, e: { kind: number; objectId: ObjectId }): boolean {
+  if (e.kind !== EventKind.ENTERS_BATTLEFIELD) return false;
+  const obj = game.objects.get(e.objectId);
+  if (obj === undefined || !hasType(characteristicsOf(game, obj), CardType.CREATURE)) return false;
+  return permanents(game).some((p) => dummiesOf(game, p, TORPOR).some((d) => /^creatures entering don't cause abilities to trigger\.?$/i.test(String(d.text ?? "").trim())));
+}
+const TORPOR: ReadonlySet<string> = new Set(["entering-doesnt-trigger"]);
+
+/**
+ * 'The "legend rule" doesn't apply [to (permanents / tokens / creatures /
+ * creature tokens / Slivers) you control]' (Mirror Box, Mirror Gallery,
+ * Sliver Gravemother): which permanents, and whose. Brothers Yamazaki's
+ * "exactly two" and other wordings: null.
+ */
+export function legendRuleOffOf(text: string): { mine: boolean; type: number; token: boolean; subtype: string } | null {
+  const m = /^the "legend rule" doesn't apply(?: to (permanents|tokens|creatures|creature tokens|([A-Z][a-z]+)s) you control)?\.?$/i.exec(text.trim());
+  if (m === null) return null;
+  const what = (m[1] ?? "").toLowerCase();
+  return {
+    mine: m[1] !== undefined,
+    type: what.startsWith("creature") ? CardType.CREATURE : 0,
+    token: what.endsWith("tokens"),
+    subtype: m[2] !== undefined && !/^(permanent|token|creature)$/i.test(m[2]) ? m[2] : "",
+  };
+}
+
+/** CR 704.5j, switched off: whether some permanent's "legend rule doesn't apply" covers this one. */
+export function legendRuleOff(game: Game, obj: GameObject): boolean {
+  const c = characteristicsOf(game, obj);
+  return permanents(game).some((giver) =>
+    dummiesOf(game, giver, LEGEND_OFF).some((d) => {
+      const rule = legendRuleOffOf(String(d.text ?? ""));
+      if (rule === null) return false;
+      if (rule.mine && giver.controller !== obj.controller) return false;
+      if (rule.type !== 0 && !hasType(c, rule.type)) return false;
+      if (rule.token && obj.kind !== ObjectKind.TOKEN) return false;
+      return rule.subtype === "" || hasSubtype(c, rule.subtype);
+    }),
+  );
+}
+const LEGEND_OFF: ReadonlySet<string> = new Set(["legend-rule-off"]);
+
+/** "Spells with the chosen name can't be cast" (Meddling Mage) / "Your opponents can't cast spells with the chosen name" (Alhammarret). */
+export function chosenNameCastOf(text: string): { opponentsOnly: boolean } | null {
+  const t = text.trim();
+  if (/^spells with the chosen name can't be cast\.?$/i.test(t)) return { opponentsOnly: false };
+  if (/^your opponents can't cast spells with the chosen name\.?$/i.test(t)) return { opponentsOnly: true };
+  return null;
+}
+
+/** "Activated abilities of sources with the chosen name can't be activated[ unless they're mana abilities]" (Phyrexian Revoker, Pithing Needle). */
+export function chosenNameActivateOf(text: string): { manaAllowed: boolean } | null {
+  const m = /^activated abilities of sources with the chosen name can't be activated( unless they're mana abilities)?\.?$/i.exec(text.trim());
+  return m === null ? null : { manaAllowed: m[1] !== undefined };
+}
+
+/** CR 601.3: a spell with a name some permanent's choice forbids can't be cast (by this player). */
+export function castForbiddenByChosenName(game: Game, card: GameObject, caster: PlayerId): boolean {
+  const name = characteristicsOf(game, card).name;
+  if (!name) return false;
+  return permanents(game).some((p) =>
+    p.chosenName === name &&
+    dummiesOf(game, p, CHOSEN_CAST).some((d) => {
+      const rule = chosenNameCastOf(String(d.text ?? ""));
+      return rule !== null && (!rule.opponentsOnly || p.controller !== caster);
+    }),
+  );
+}
+const CHOSEN_CAST: ReadonlySet<string> = new Set(["chosen-name-cant-be-cast"]);
+
+/** CR 602.5: an activated ability of a source with a name some permanent's choice forbids can't be activated. */
+export function activationForbiddenByChosenName(game: Game, source: GameObject, isManaAbility: boolean): boolean {
+  const name = characteristicsOf(game, source).name;
+  if (!name) return false;
+  return permanents(game).some((p) =>
+    p.chosenName === name &&
+    dummiesOf(game, p, CHOSEN_ACTIVATE).some((d) => {
+      const rule = chosenNameActivateOf(String(d.text ?? ""));
+      return rule !== null && !(rule.manaAllowed && isManaAbility);
+    }),
+  );
+}
+const CHOSEN_ACTIVATE: ReadonlySet<string> = new Set(["chosen-name-cant-be-activated"]);
 
 // -- spell-cost-increase ------------------------------------------------------------------
 
@@ -898,7 +993,7 @@ export function resolveDummy(
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated"].includes(String(effect.rule))) return true;
   if (effect.rule === "keyword-hideaway") return hideaway(game, source, controller, effect);
   if (effect.rule === "keyword-evolve") return evolve(game, source, effect);
   if (effect.rule === "keyword-soulbond") return soulbond(game, source, controller, effect);

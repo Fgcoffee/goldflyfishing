@@ -4,7 +4,7 @@
  * the same list in the same order for the same state.
  */
 
-import { castRestrictionsAllow, hasPlaceholder, miracleOpenFor } from "./dummies";
+import { activationForbiddenByChosenName, castForbiddenByChosenName, castRestrictionsAllow, hasPlaceholder, miracleOpenFor } from "./dummies";
 import type { Ability, AlternativeCost } from "../ir";
 import type { CardDef } from "../kernel/card";
 import { CardType, Phase, Step, Timing, Zone } from "../kernel/enums";
@@ -127,6 +127,7 @@ function castable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Action
       // CR 307.5: "Cast this spell only during the declare attackers step" (Tears of Rage).
       if (hasPlaceholder(game, obj, "cast-only-during-declare-attackers") && game.step !== Step.DECLARE_ATTACKERS) continue;
       if (!castRestrictionsAllow(game, obj, playerId)) continue; // CR 601.3: "cast this spell only ..."
+      if (castForbiddenByChosenName(game, obj, playerId)) continue; // Meddling Mage (CR 601.3)
       if (spellTiming(chars) === Timing.SORCERY && !sorcerySpeed) {
         if (permitted(game, Act.CAST_AS_THOUGH_FLASH, { obj, player: playerId }) === null) continue; // CR 113.6
       }
@@ -347,6 +348,7 @@ function activatable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Act
       // CR 209.2, 606.3: loyalty abilities are sorcery-speed.
       if (flag(ability.is_loyalty_ability) && !sorcerySpeed) return;
       if (activationLimitReached(obj, ability, index)) return;
+      if (activationForbiddenByChosenName(game, obj, flag(ability.is_mana_ability))) return; // Pithing Needle (CR 602.5)
       if (!canPayActivation(game, obj, ability)) return;
       if (abilityIsTargeted(ability) && !abilityTargetsAvailable(game, obj, ability, playerId)) return;
       const act = flag(ability.is_loyalty_ability)

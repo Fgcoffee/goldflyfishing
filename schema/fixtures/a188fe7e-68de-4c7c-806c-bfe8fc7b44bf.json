@@ -1,0 +1,93 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf",
+ "name": "Pithing Needle",
+ "card_hash": "08abd0f368881dd704b714bb81901a6f",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf",
+  "name": "Pithing Needle",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Pithing Needle",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1
+    },
+    "oracle_text": "As this artifact enters, choose a card name.\nActivated abilities of sources with the chosen name can't be activated unless they're mana abilities."
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 6534,
+  "scryfall_uri": "https://scryfall.com/card/2x2/312/pithing-needle?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf",
+   "name": "Pithing Needle",
+   "face": 0,
+   "face_name": "Pithing Needle",
+   "card_hash": "08abd0f368881dd704b714bb81901a6f",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 214,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "keywords": [
+          "card name"
+         ],
+         "text": "choose a card name"
+        }
+       ],
+       "text": "as this enters"
+      }
+     ],
+     "text": "As this artifact enters, choose a card name."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "chosen-name-cant-be-activated",
+       "text": "Activated abilities of sources with the chosen name can't be activated unless they're mana abilities."
+      }
+     ],
+     "text": "Activated abilities of sources with the chosen name can't be activated unless they're mana abilities."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
