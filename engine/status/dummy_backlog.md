@@ -10,7 +10,7 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32567 of 33032 (98.59%); abilities 63106 of 63610 (99.21%)
-Working:    cards 19493 of 33032 (59.01%); abilities 47653 of 63610 (74.91%)
+Working:    cards 19496 of 33032 (59.02%); abilities 47657 of 63610 (74.92%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 862
 Top  5000: parsed 4922, working 3135
@@ -20,7 +20,7 @@ Top  5000: parsed 4922, working 3135
 
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
-| `approximate-trigger` | recognised | - | 2 / 55 / 537 | 2 | 74 | 632 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
+| `approximate-trigger` | recognised | - | 2 / 55 / 538 | 2 | 74 | 632 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
 | `create-token-copy` | recognised | - | 1 / 8 / 18 | 1 | 9 | 22 | Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate | create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1") (CR 707.2) |
 | `counter-placement-replacement` | recognised | replacement | 1 / 5 / 5 | 1 | 5 | 7 | Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion | a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead (CR 614.1a) |
 | `spell-cost-increase` | implemented | - | 1 / 3 / 8 | 1 | 12 | 48 | Terror of the Peaks, Twinflame, Call the Coppercoats | spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition (CR 601.2f) |
@@ -30,6 +30,7 @@ Top  5000: parsed 4922, working 3135
 | `draw-count-limit` | recognised | - | 1 / 1 / 2 | 1 | 1 | 3 | Narset, Parter of Veils, Spirit of the Labyrinth, Leovold, Emissary of Trest | the named players can't draw more than one card each turn (CR 101.2) |
 | `alternative-cost` | recognised | - | 0 / 6 / 15 | 0 | 6 | 21 | As Foretold, Rooftop Storm, Darksteel Monolith | an alternative cost (rather than the mana cost) for this spell or for spells matching the filter: the named mana, life, or action (reveal, exile, sacrifice, collect evidence...); where it says so, it also lets the spell be cast from the named zone (CR 118.9) |
 | `spell-count-limit` | recognised | - | 0 / 6 / 9 | 0 | 6 | 11 | Deafening Silence, Archon of Emeria, Ethersworn Canonist | the named players can't cast more than N spells (of the stated kind) each turn; a cast beyond the limit is illegal (CR 101.2) |
+| `commander-creatures-have` | recognised | - | 0 / 5 / 14 | 0 | 5 | 14 | Guild Artisan, Folk Hero, Noble Heritage | commander creatures their owner owns have the ability quoted (a Background's grant) (CR 903.3) |
 | `copy-spell` | recognised | - | 0 / 4 / 16 | 0 | 4 | 22 | Thunderclap Drake, Galvanic Iteration, Double Major | put a copy of the named spell (or ability) on the stack, once, N times, or once for each of something counted; with the stated exceptions; its controller may choose new targets (CR 707.10) |
 | `pt-defined-by-count` | recognised | - | 0 / 3 / 42 | 0 | 6 | 73 | Consuming Aberration, Daxos, Blessed by the Sun, Nighthawk Scavenger | this creature's power and/or toughness are each equal to the stated count or value ("the number of differently named lands you control", "the life paid as it entered"), recomputed continuously: a characteristic-defining ability (layer 7a), or for values fixed as it entered, layer 7b (CR 604.3) |
 | `blocker-filter-restriction` | recognised | - | 0 / 3 / 40 | 0 | 5 | 48 | Prowler's Helm, Feasting Hobbit, Locke, Treasure Hunter | a blocking restriction on the attacker side: the subject can't be blocked by creatures matching the filter (or, with "except by", by creatures not matching it), or the filtered creatures can't block it; for the stated duration (static, this turn, this combat) (CR 509.1b) |
@@ -122,7 +123,6 @@ Top  5000: parsed 4922, working 3135
 | `remove-counters` | recognised | - | 0 / 0 / 4 | 0 | 0 | 4 | Thrull Parasite, Vampire Hexmage, Spinal Parasite | remove the stated number (or all, or up to N, or any number) of counters, of the named kind or any kind, from the named objects (CR 122.1) |
 | `targets-from-single-graveyard` | recognised | - | 0 / 0 / 4 | 0 | 0 | 4 | Shred Memory, Scarab Feast, Rapid Decay | the target cards must all be in the same graveyard (chosen as the spell or ability is put on the stack), then the instruction acts on them (CR 601.2c) |
 | `cant-be-targeted-by-quality` | recognised | - | 0 / 0 / 3 | 0 | 0 | 4 | Thrun, Breaker of Silence, Shanna, Sisay's Legacy, Tetsuo Umezawa | this can't be the target of spells (or abilities) with the stated quality or controller: it isn't a legal target for them (CR 601.2c) |
-| `exiled-name-cant-be-cast` | recognised | - | 0 / 0 / 3 | 0 | 0 | 4 | Godsend, Circu, Dimir Lobotomist, Ashiok's Erasure | the named players can't cast spells with the same name as the card (or a card) exiled with this (CR 601.3) |
 | `put-counters-counted` | recognised | - | 0 / 0 / 3 | 0 | 0 | 4 | The Aesir Escape Valhalla, Soul's Might, Scourge of Skola Vale | put counters of the named kind on the named objects, the number counted as the ability resolves ("for each 1 damage dealt to you this turn", "where X is ...", "equal to that spell's mana value", "that number") (CR 122.1) |
 | `any-number-of-target-players` | recognised | - | 0 / 0 / 3 | 0 | 0 | 3 | Cabal Conditioning, Reward the Faithful, Hunters' Feast | any number of target players (chosen as it's put on the stack) each do what the instruction says (CR 601.2c) |
 | `counter-activated-ability` | recognised | - | 0 / 0 / 3 | 0 | 0 | 3 | Bind, Squelch, Rust | counter the target activated ability (mana abilities can't be targeted): it's removed from the stack and none of its effects happen (CR 701.6a) |
@@ -220,6 +220,7 @@ Top  5000: parsed 4922, working 3135
 | `keyword-sunburst` | implemented | - | 0 / 0 / 0 | 0 | 1 | 15 | Pentad Prism, Etched Oracle, Engineered Explosives | keyword: enters with a +1/+1 counter (charge counter if not a creature) for each colour of mana spent to cast it (CR 702.44a) |
 | `keyword-graft` | implemented | - | 0 / 0 / 0 | 0 | 1 | 13 | Llanowar Reborn, Plaxcaster Frogling, Vigean Graftmage | keyword: enters with `amount` +1/+1 counters; whenever another creature enters, you may move a +1/+1 counter from this onto it (CR 702.58a) |
 | `keyword-training` | implemented | - | 0 / 0 / 0 | 0 | 1 | 11 | Torens, Fist of the Angels, Hopeful Initiate, Jenny Flint | keyword: whenever this attacks with another creature with greater power, put a +1/+1 counter on this (CR 702.149a) |
+| `planeswalkers-have-loyalty-ability` | recognised | - | 0 / 0 / 0 | 0 | 1 | 10 | Ichormoon Gauntlet, Sanctum Lurker, Way of the Pyromancer | planeswalkers you control have the loyalty ability quoted, activated as their own (CR 606) (CR 606.3) |
 | `entering-doesnt-trigger` | implemented | - | 0 / 0 / 0 | 0 | 1 | 3 | Torpor Orb, Hushwing Gryff, Tocatli Honor Guard | permanents of the stated kind entering don't cause abilities to trigger (their enters triggers, and other permanents' "whenever ... enters", don't trigger) (CR 603.6a) |
 | `enters-under-opponents-control` | recognised | - | 0 / 0 / 0 | 0 | 1 | 2 | Xantcha, Sleeper Agent, Abby, Merciless Soldier | this enters under the control of an opponent of its owner's choice (CR 614.1d) |
 | `next-creature-enters-with-additional-counters` | recognised | replacement | 0 / 0 / 0 | 0 | 1 | 2 | Summon: Fenrir, Kumano Faces Kakkazan // Etching of Kumano | a delayed one-shot replacement: the next creature spell you cast this turn (of the chosen type, if stated) enters with N additional counters of the named kind (CR 614.1c) |
@@ -235,6 +236,7 @@ Top  5000: parsed 4922, working 3135
 | `chosen-name-cant-be-cast` | implemented | - | 0 / 0 / 0 | 0 | 0 | 6 | Nevermore, Meddling Mage, Alhammarret, High Arbiter | spells with the name chosen as this entered can't be cast (by the named players) (CR 601.3) |
 | `exert-as-attacks` | recognised | - | 0 / 0 / 0 | 0 | 0 | 5 | Rohirrim Chargers, Battlefield Scavenger, Trueheart Twins | an optional cost to attack: as the creature is declared an attacker its controller may exert it (it won't untap during their next untap step); "when you exert" abilities key off it (CR 701.43) |
 | `keyword-ripple` | implemented | - | 0 / 0 / 0 | 0 | 0 | 5 | Surging Dementia, Surging Aether, Surging Flame | keyword: when you cast this spell, reveal the top `amount` cards; you may cast any with the same name without paying their mana costs; the rest go on the bottom (CR 702.60a) |
+| `exiled-name-cant-be-cast` | implemented | - | 0 / 0 / 0 | 0 | 0 | 4 | Godsend, Circu, Dimir Lobotomist, Ashiok's Erasure | the named players can't cast spells with the same name as the card (or a card) exiled with this (CR 601.3) |
 | `name-sticker-letters` | recognised | - | 0 / 0 / 0 | 0 | 0 | 4 | Last Voyage of the _____, Fight the _____ Fight, Make a _____ Splash | an amount counted from name stickers: the number of unique vowels on that sticker, or of the stated letter ("u's") in the name stickers on this, or the name stickers on this with the stated number of letters (CR 123.6d) |
 | `keyword-gravestorm` | implemented | - | 0 / 0 / 0 | 0 | 0 | 3 | Ominous Harvest, Follow the Bodies, Bitter Ordeal | keyword: when you cast this spell, copy it for each permanent put into a graveyard this turn (CR 702.69a) |
 | `becomes-day-or-night` | recognised | - | 0 / 0 / 0 | 0 | 0 | 2 | The Celestus, Vadrik, Astral Archmage | the game gets the day (or night) designation, losing the other ("as this enters": as it enters the battlefield) (CR 731.1) |
@@ -284,6 +286,7 @@ Top  5000: parsed 4922, working 3135
 | `library-bottom-random-order` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | put the stated cards on the bottom of their owner's library in a random order (not an order the player chooses) (CR 401.4) |
 | `lose-half-life` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the named player(s) lose half their life, rounded up or down as stated (or up, if unstated) (CR 119.3) |
 | `once-per-turn-permission` | recognised | drawback | 0 / 0 / 0 | 0 | 0 | 0 |  | the permission the sentence grants (play or cast from a zone, an alternative cost) can be used only once each turn, or once during each of its controller's turns: a per-source, per-turn use count (CR 601.3) |
+| `pay-any-number-of-times` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the player may pay the cost named any number of times (or up to the number named); what follows counts the times it was paid (CR 118.1) |
 | `pay-life-as-enters` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | as this enters, its controller pays any amount of life; the amount is remembered for its other abilities (CR 614.1c) |
 | `protection-keeps-attached` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | a protection-granting Aura's rider: its protection doesn't make the stated Auras (or this Aura) fall off (CR 702.16n) |
 | `pt-swap-choice` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the named creature gets your choice of the two stated modifiers (+N/-N or -N/+N) until end of turn (CR 608.2d) |
@@ -295,6 +298,7 @@ Top  5000: parsed 4922, working 3135
 | `return-self-attached` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | this Aura returns from the graveyard to the battlefield attached to the creature named, without targeting it (CR 303.4f) |
 | `reveal-from-opening-hand` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | its owner may reveal this card from their opening hand once mulligans are done; the next sentence ("if you do, ...") says what that does (CR 103.6) |
 | `reveal-until` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the player reveals cards from the top of their library until they reveal a card of the kind named (or as many as named); what is done with the revealed cards is read apart (CR 701.20a) |
+| `same-is-true-off-battlefield` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the previous sentence's effect also applies to the named spells you control and cards you own that aren't on the battlefield (CR 611.3) |
 | `secret-vote` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | a secret vote: each player chooses one of the stated options in secret (players, creatures or words), then the votes are revealed at once; the outcome follows the votes as the card says (CR 701.38a) |
 | `secretly-choose-opponent` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | as this enters, its controller secretly chooses an opponent, revealed when an ability says so (CR 614.1c) |
 | `self-cost-increase` | recognised | drawback | 0 / 0 / 0 | 0 | 0 | 0 |  | this spell costs the named mana more to cast (for each target beyond the first, or during the named turns) (CR 601.2f) |
@@ -307,7 +311,7 @@ Top  5000: parsed 4922, working 3135
 | `untap-attackers` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | untap every creature (you control, if stated) that attacked this turn (needs a record of this turn's attackers) (CR 701.26) |
 | `vote-result` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the stated effect done for each vote of the stated kind (or each vote a player or object received), or to the players who voted as stated, after a vote made earlier in this ability (CR 701.38a) |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 4584)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 4583)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.
