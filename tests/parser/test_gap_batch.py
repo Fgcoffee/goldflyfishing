@@ -1173,3 +1173,92 @@ def test_exchange_control_of_two_targets(card_db):
 
     effect = parse_card(card_db.lookup("Switcheroo")).faces[0].abilities[0].effects[0]
     assert effect.kind is EffectKind.EXCHANGE_CONTROL and effect.is_targeted and effect.targets.count.constant == 2
+
+
+@pytest.mark.parametrize("name, word", [("Psychic Frog", "PLANESWALKER"), ("Archpriest of Shadows", "BATTLE")])
+def test_combat_damage_to_a_player_or_permanent(card_db, name, word):
+    """CR 510.2: "deals combat damage to a player or planeswalker / battle" is
+    one event matched by either half, read whole rather than approximate."""
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup(name)).faces[0]
+    ability = next(a for a in face.abilities if a.trigger is not None)
+    assert not _unread(ability)
+    to_player, to_permanent = ability.trigger.alternatives
+    assert to_player.to_player and to_player.subject is None
+    assert not to_permanent.to_player and to_permanent.subject.types_all == getattr(CardType, word)
+
+
+def test_batched_combat_damage_to_a_player_or_battle_is_not_read(card_db):
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup("Zurgo and Ojutai")).faces[0]
+    ability = next(a for a in face.abilities if a.text.startswith("Whenever one or more Dragons"))
+    assert _unread(ability)
+
+
+@pytest.mark.parametrize("name", ["Vanguard Seraph", "Vengeful Warchief"])
+def test_life_for_the_first_time_each_turn(card_db, name):
+    """CR 603.2: the first life gain / loss event of the turn for that player."""
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_card
+
+    ability = next(a for a in parse_card(card_db.lookup(name)).faces[0].abilities if a.trigger is not None)
+    assert not _unread(ability) and ability.trigger.ordinal == 1
+
+
+def test_a_spell_you_dont_own(card_db):
+    """CR 108.3: "a spell you don't own" is owned by another player."""
+    from mtgfish.parser.compile import parse_card
+    from mtgfish.rules.kernel.query import ControllerRelation
+
+    ability = next(a for a in parse_card(card_db.lookup("Tasha, the Witch Queen")).faces[0].abilities if "don't own" in a.text)
+    assert ability.trigger.subject.owner is ControllerRelation.OPPONENT
+
+
+@pytest.mark.parametrize("name", ["Evil Eye of Urborg", "Quagmire Lamprey"])
+def test_becomes_blocked_by_a_creature_names_the_blocker(card_db, name):
+    """CR 509.3d: once per blocker; "that creature" is the blocker, the
+    BECOMES_BLOCKED_BY event's source."""
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_card
+    from mtgfish.rules.kernel.events import EventKind
+
+    ability = next(a for a in parse_card(card_db.lookup(name)).faces[0].abilities if a.trigger is not None)
+    assert not _unread(ability)
+    assert ability.trigger.event_kinds == frozenset({EventKind.BECOMES_BLOCKED_BY})
+    assert ability.effects[0].targets.trigger_source
+
+
+def test_blocked_by_that_creatures_controller(card_db):
+    from mtgfish.parser.compile import parse_card
+    from mtgfish.rules.kernel.query import PlayerScope
+
+    ability = next(a for a in parse_card(card_db.lookup("Vicious Battlerager")).faces[0].abilities if "blocked by" in a.text)
+    assert ability.effects[0].players.scope is PlayerScope.TRIGGER_SOURCE_CONTROLLER
+
+
+@pytest.mark.parametrize("name", ["Tolarian Entrancer", "Acolyte of the Inferno"])
+def test_blocked_by_falls_back_when_the_body_cant_name_the_blocker(card_db, name):
+    """A delayed trigger can't carry the blocker, and "it deals 2 damage to
+    that creature" names the attacker with "it": both stay as they were."""
+    from mtgfish.parser.compile import parse_card
+    from mtgfish.rules.kernel.events import EventKind
+
+    ability = next(a for a in parse_card(card_db.lookup(name)).faces[0].abilities if a.trigger is not None)
+    assert EventKind.BECOMES_BLOCKED_BY not in ability.trigger.event_kinds
+
+
+@pytest.mark.parametrize("name, kind", [("Polukranos, World Eater", "MONSTROSITY"), ("Rockalanche", "ADD_COUNTERS")])
+def test_keyword_action_with_x(card_db, name, kind):
+    """CR 107.3, 107.3b: "Monstrosity X" with X paid, "earthbend X, where X
+    is ..." with X defined after."""
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_card
+
+    ability = next(a for a in parse_card(card_db.lookup(name)).faces[0].abilities if "X" in a.text)
+    assert not _unread(ability)
+    node = next(n for e in ability.effects for n in e.walk() if n.kind.name == kind)
+    assert not node.amount.is_constant

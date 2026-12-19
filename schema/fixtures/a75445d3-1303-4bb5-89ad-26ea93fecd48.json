@@ -1,0 +1,105 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a75445d3-1303-4bb5-89ad-26ea93fecd48",
+ "name": "Evolving Wilds",
+ "card_hash": "5a1d09d3f87e274f360000303de56e5c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a75445d3-1303-4bb5-89ad-26ea93fecd48",
+  "name": "Evolving Wilds",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Evolving Wilds",
+    "mana_cost": {
+     "$": "ManaCost"
+    },
+    "has_mana_cost": false,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 16
+    },
+    "oracle_text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+   }
+  ],
+  "mana_value": 0,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 19,
+  "scryfall_uri": "https://scryfall.com/card/trc/527/evolving-wilds?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a75445d3-1303-4bb5-89ad-26ea93fecd48",
+   "name": "Evolving Wilds",
+   "face": 0,
+   "face_name": "Evolving Wilds",
+   "card_hash": "5a1d09d3f87e274f360000303de56e5c",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 23,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 16,
+        "supertypes_all": 1,
+        "zones": {
+         "$set": []
+        },
+        "count": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "zone": 2,
+       "keywords": [
+        "tapped"
+       ],
+       "text": "search library"
+      }
+     ],
+     "text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       },
+       {
+        "$": "CostComponent",
+        "kind": 10,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "sacrifice this"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -6,6 +6,7 @@
  * its targets have become illegal; otherwise it does what it can.
  */
 
+import { spellStaticsAsItResolves } from "../dummies";
 import { compleatedEnters } from "../dummies";
 import type { Ability, Effect } from "../../ir";
 import { CardType, Zone } from "../../kernel/enums";
@@ -196,6 +197,7 @@ function resolveSpell(game: Game, obj: GameObject): void {
     emit(game, event(EventKind.SPELL_RESOLVED, { objectId: permanent.id, player: obj.controller }));
     return;
   }
+  spellStaticsAsItResolves(game, obj); // Shadow of Doubt (rules/dummies.ts)
   const resolution = newResolution(game, obj.id, obj.controller, { stackObject: obj, targets: obj.targets, xValue: obj.xValue });
   // CR 608.2, 702.55a: "put into a graveyard during its resolution".
   const outer = game.resolvingSpell;

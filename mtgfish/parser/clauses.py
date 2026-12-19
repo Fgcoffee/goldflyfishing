@@ -10561,6 +10561,32 @@ def _fight(stream: Stream) -> Effect | None:
     return Effect(EffectKind.SEQUENCE, children=(designated, fight), text="fight")
 
 
+#: The keyword actions whose count may be X (``_keyword_action``), and
+#: the count they're built with so the one amount carrying it can be found.
+_X_ACTIONS = frozenset({"monstrosity", "earthbend"})
+_X_MARKER = 7919
+
+
+def _x_for_marker(effects, x: Value):
+    """The built effects with the one top-level amount equal to the marker
+    given ``x``, and the marker's digits in their texts written "X"; None
+    when the marker shows up anywhere else, or not exactly once."""
+    marker = Value.of(_X_MARKER)
+    if sum(1 for e in effects if e.amount == marker) != 1:
+        return None
+    out = []
+    for effect in effects:
+        if effect.amount == marker:
+            effect = replace(effect, amount=x, text=effect.text.replace(str(_X_MARKER), "X"))
+        elif any(
+            node.amount == marker or node.amount2 == marker or str(_X_MARKER) in node.text
+            for node in effect.walk()
+        ):
+            return None
+        out.append(effect)
+    return tuple(out)
+
+
 @clause("keyword-action")
 def _keyword_action(stream: Stream) -> Effect | None:
     """A bare keyword action: "proliferate", "investigate", "populate".
@@ -10614,6 +10640,18 @@ def _keyword_action(stream: Stream) -> Effect | None:
         return None
 
     amount = parse_value(stream)
+    paid_x = None
+    if (
+        amount is not None
+        and amount.kind is ValueKind.X
+        and matched.lower() in _X_ACTIONS
+        and stream.peek().kind is TokenKind.PUNCT
+    ):
+        # "{X}{X}{G}: Monstrosity X." (Polukranos), "earthbend X, where X is
+        # ..." (Rockalanche): X paid for the ability (CR 107.3, 701.37a) or
+        # defined after it (CR 107.3b, bound by ``_bind_x``). Built with a
+        # marker count, then the one amount carrying it is given X.
+        paid_x, amount = amount, None
     if amount is not None and not amount.is_constant:
         # The builders take a printed number. A computed one ("amass X",
         # "reveal the number of ...") would be dropped to nothing, which is
@@ -10637,13 +10675,18 @@ def _keyword_action(stream: Stream) -> Effect | None:
         spec, targeted = subject, subject_targeted
     effects = build(
         matched,
-        amount=amount.constant if amount is not None and amount.is_constant else 0,
+        amount=_X_MARKER if paid_x is not None else (amount.constant if amount is not None and amount.is_constant else 0),
         filter=spec,
         text=" ".join(words),
     )
     if not effects:
         stream.reset(mark)
         return None
+    if paid_x is not None:
+        effects = _x_for_marker(effects, paid_x)
+        if effects is None:
+            stream.reset(mark)
+            return None
     if any(node.is_unparsed for effect in effects for node in effect.walk()):
         # The registry knows the name but not the behaviour. Failing here is
         # the honest outcome: an ability that half-happens is worse than one

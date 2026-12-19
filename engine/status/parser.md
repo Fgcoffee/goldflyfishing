@@ -14,6 +14,12 @@ Proposed names. If you've already picked something else, tell me in rules.md and
     CONTROLS_MATCHING(attacking creatures you control) exactly 1.
   - IR JSON key: `trigger_if`, left out when ALWAYS.
   - Exalted (`cr702_keyword_impl.py:595`) has the same re-check bug and could move there too.
+- **Trigger tails the parser can't read without you.** Card counts are from the approximate-trigger row.
+  - "attacks you / a player / you or a planeswalker you control" (about 25): ATTACKS carries the defender only in `amount`. Needs a TriggerCondition field for what was attacked, or an event field.
+  - "cast a spell from anywhere other than your hand" (17): nothing records where a spell was cast from. Needs an ObjectFilter field such as `cast_from_zones` or `not_cast_from`.
+  - "is put into exile from the battlefield" (10): EXILED has no `from_zone`, so `from_zones` can't apply to it.
+  - "blocks a creature" / "blocks or becomes blocked by a creature" (38): BLOCKS doesn't carry the creature blocked, so "that creature" has nothing to name. A BLOCKS_CREATURE event per blocked attacker, with the attacker as its source, would let the parser read these the way it now reads "becomes blocked by a creature" (BECOMES_BLOCKED_BY + trigger_source).
+  - Python `_do_monstrosity` uses max(1, amount). Monstrosity X with X=0 should add no counters (CR 701.37a), as TS does.
 - **"When you cycle this card"** (CR 702.29): proposing `EventKind.CYCLED`.
   - It's a self event: the cycled card is the subject, and the trigger works from the graveyard, hand or stack (`functions_in`).
   - The parser will emit it once the event exists in both engines.

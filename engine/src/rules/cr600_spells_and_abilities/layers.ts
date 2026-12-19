@@ -12,6 +12,7 @@
  * Matching, values and conditions go through kernel/hooks.ts (rules/match/).
  */
 
+import { withLevelBands } from "../dummies";
 import type { Ability, Effect, ObjectFilter, Value } from "../../ir";
 import { DEFAULTS as IR_DEFAULTS } from "../../ir/defaults";
 import { CardType, Color, Layer, Layout, Supertype, Zone } from "../../kernel/enums";
@@ -356,7 +357,8 @@ interface LayerRun {
 /** The layer system over these objects only (all of them, for a full board). */
 function computeOn(game: Game, scope: readonly GameObject[]): LayerRun {
   const state: Board = new Map();
-  for (const obj of scope) state.set(obj.id, printedCharacteristics(game, obj));
+  // CR 711.2a-b: a leveler's band applies by its level counters (rules/dummies.ts).
+  for (const obj of scope) state.set(obj.id, withLevelBands(game, obj, printedCharacteristics(game, obj)));
   const byId = new Map<ObjectId, GameObject>(scope.map((o) => [o.id, o]));
   const previous = game.boardInProgress;
   game.boardInProgress = state;

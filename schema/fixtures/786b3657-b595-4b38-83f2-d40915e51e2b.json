@@ -1,0 +1,100 @@
+{
+ "ir_version": 2,
+ "oracle_id": "786b3657-b595-4b38-83f2-d40915e51e2b",
+ "name": "Phyrexian Revoker",
+ "card_hash": "026d8b419fb8548f21ce38bffd9be26a",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "786b3657-b595-4b38-83f2-d40915e51e2b",
+  "name": "Phyrexian Revoker",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Phyrexian Revoker",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 5,
+     "subtypes": [
+      "Phyrexian",
+      "Horror"
+     ]
+    },
+    "oracle_text": "As this creature enters, choose a nonland card name.\nActivated abilities of sources with the chosen name can't be activated.",
+    "power": "2",
+    "toughness": "1"
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 5586,
+  "scryfall_uri": "https://scryfall.com/card/clb/868/phyrexian-revoker?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "786b3657-b595-4b38-83f2-d40915e51e2b",
+   "name": "Phyrexian Revoker",
+   "face": 0,
+   "face_name": "Phyrexian Revoker",
+   "card_hash": "026d8b419fb8548f21ce38bffd9be26a",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 214,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "keywords": [
+          "card name",
+          "nonland"
+         ],
+         "text": "choose a card name"
+        }
+       ],
+       "text": "as this enters"
+      }
+     ],
+     "text": "As this creature enters, choose a nonland card name."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "chosen-name-cant-be-activated",
+       "text": "Activated abilities of sources with the chosen name can't be activated."
+      }
+     ],
+     "text": "Activated abilities of sources with the chosen name can't be activated."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
