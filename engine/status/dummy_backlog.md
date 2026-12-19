@@ -10,20 +10,19 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32566 of 33032 (98.59%); abilities 63104 of 63609 (99.21%)
-Working:    cards 19465 of 33032 (58.93%); abilities 47621 of 63609 (74.87%)
+Working:    cards 19481 of 33032 (58.98%); abilities 47641 of 63609 (74.90%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 861
-Top  5000: parsed 4921, working 3130
+Top  1000: parsed 993, working 862
+Top  5000: parsed 4921, working 3134
 ```
 
 ## Named kinds
 
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
-| `approximate-trigger` | recognised | - | 2 / 55 / 536 | 2 | 74 | 632 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
+| `approximate-trigger` | recognised | - | 2 / 55 / 537 | 2 | 74 | 632 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
 | `create-token-copy` | recognised | - | 1 / 8 / 18 | 1 | 9 | 22 | Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate | create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1") (CR 707.2) |
 | `counter-placement-replacement` | recognised | replacement | 1 / 5 / 5 | 1 | 5 | 7 | Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion | a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead (CR 614.1a) |
-| `delayed-trigger-for-duration` | recognised | - | 1 / 3 / 9 | 1 | 3 | 10 | High Tide, Bubbling Muck, Bonus Round | a delayed triggered ability that lasts the stated duration (until end of turn, until your next turn) and triggers each time its event happens in that time (CR 603.7b) |
 | `spell-cost-increase` | implemented | - | 1 / 3 / 8 | 1 | 12 | 48 | Terror of the Peaks, Twinflame, Call the Coppercoats | spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition (CR 601.2f) |
 | `triggers-additional-time` | recognised | - | 1 / 3 / 7 | 1 | 3 | 9 | Veyran, Voice of Duality, Isshin, Two Heavens as One, Cloud, Midgar Mercenary | a triggered ability matching the filter (of the named sources, or caused by the named event) triggers one additional time, while the stated condition holds (CR 603.2d) |
 | `action-amount-replacement` | recognised | - | 1 / 3 / 6 | 1 | 3 | 10 | Academy Manufactor, Tekuthal, Inquiry Dominus, Jinnie Fay, Jetmir's Second | a replacement effect for one of the named player's actions (create tokens, proliferate, scry, copy, put counters, get poison counters, pay life, roll dice): it happens differently or more times instead (CR 614.1a) |
@@ -75,6 +74,7 @@ Top  5000: parsed 4921, working 3130
 | `ability-cost-increase` | recognised | - | 0 / 1 / 8 | 0 | 1 | 9 | Kopala, Warden of Waves, Tithe Taker, Suppression Field | activated abilities matching the filter cost the named mana more (or the named additional cost) to activate, except mana abilities where stated (CR 601.2f) |
 | `damage-amount-instead-if` | recognised | - | 0 / 1 / 8 | 0 | 1 | 8 | Galvanic Blast, Unholy Heat, Plasma Bolt | the spell's damage is the second, larger amount instead if the stated condition holds as it resolves (CR 608.2c) |
 | `each-player-chooses-objects` | recognised | - | 0 / 1 / 7 | 0 | 1 | 7 | Slaughter the Strong, Stick Together, Destined Confrontation | each named player chooses the stated objects they control (or a colour, type, name, card in hand) as this resolves; the next instruction acts on the chosen or the unchosen ones (CR 608.2d) |
+| `delayed-trigger-for-duration` | implemented | - | 0 / 1 / 6 | 1 | 3 | 10 | High Tide, Bubbling Muck, Bonus Round | a delayed triggered ability that lasts the stated duration (until end of turn, until your next turn) and triggers each time its event happens in that time (CR 603.7b) |
 | `becomes-creature-until-end-of-turn` | implemented | - | 0 / 1 / 6 | 0 | 12 | 70 | Mutavault, Inkmoth Nexus, Firdoch Core | animation (Mutavault, Celestial Colonnade, Raging Ravine): until end of turn this becomes a creature with the stated power/toughness, colours, creature types and keywords, and keeps its other types ("it's still a land") (CR 613.1d) |
 | `enters-replacement` | recognised | - | 0 / 1 / 5 | 0 | 1 | 6 | Containment Priest, Primeval Spawn, Gather Specimens | a replacement effect for a permanent entering: if the named object would enter (not cast, under an opponent's control, from exile), it is exiled, enters tapped or under your control instead (CR 614.12) |
 | `life-total-becomes` | recognised | - | 0 / 1 / 5 | 0 | 1 | 6 | The Endstone, Repay in Kind, Biorhythm | set the named player's life total to the named number (a constant, half the starting life total rounded as stated, the starting life total, a count, or the highest/lowest among players): they gain or lose life to reach it (CR 119.5) |
@@ -140,7 +140,6 @@ Top  5000: parsed 4921, working 3130
 | `becomes-creature-pt-equal-to-mana-value` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | March of the Machines, Karn's Touch | the named noncreature artifact(s) become artifact creatures with power and toughness each equal to their mana value, for the stated duration (layers 4 and 7b) (CR 613.1d) |
 | `divided-prevention` | recognised | replacement | 0 / 0 / 2 | 0 | 0 | 2 | Remedy, Embolden | a prevention shield: prevent the next N damage that would be dealt this turn to any number of targets, the N divided among them as its controller chooses when casting (CR 601.2d) |
 | `keyword-boast` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | Broadside Bombardiers, Baron Helmut Zemo | keyword: an activated ability (`pay_cost`, the printed effect) activatable only if this attacked this turn, once per turn (CR 702.142a) |
-| `players-cant-search-libraries` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | Mindlock Orb, Shadow of Doubt | players can't search libraries (this turn, if it says so): an instruction to search does nothing for them (CR 701.23a) |
 | `protection-from-chosen-quality` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | Apostle's Blessing, Razor Barrier | the named creature, permanent or player gains protection from a quality chosen as it resolves: a colour chosen by the target's controller, a card type, or "artifacts/colorless or the colour of your choice", until end of turn (CR 702.16a) |
 | `mana-doesnt-empty` | recognised | - | 0 / 0 / 1 | 0 | 5 | 7 | Electro, Assaulting Battery, Ashling, Flame Dancer, The Last Agni Kai | the named player's unspent mana (of the stated colour) isn't lost as steps and phases end (for the stated duration) (related: mana-not-lost (built, Birgi) for other wordings) (CR 500.5) |
 | `die-roll-replacement` | recognised | replacement | 0 / 0 / 1 | 0 | 2 | 3 | Barbarian Class, Wyll, Blade of Frontiers, Pixie Guide | a replacement on die rolls: if its controller would roll one or more dice (of the stated kind, or planar dice), they instead roll that many plus one (and ignore the lowest, as the card says) (CR 614.1a) |
@@ -238,6 +237,7 @@ Top  5000: parsed 4921, working 3130
 | `cant-lose-or-win` | recognised | - | 0 / 0 / 0 | 0 | 0 | 2 | Lich's Mastery, Melira, Sylvok Outcast | the named player can't lose (or can't win) the game, or can't lose life / get poison counters (for the stated duration); "can't" beats the game rules that would (CR 104.3) |
 | `cast-only-during-declare-attackers` | implemented | - | 0 / 0 / 0 | 0 | 0 | 2 | Tears of Rage, Teleport | a timing restriction: this spell can be cast only during the declare attackers step (CR 307.5) |
 | `drafted-choice` | recognised | - | 0 / 0 / 0 | 0 | 0 | 2 | Paliano, the High City, Regicide | an in-game effect that reads what was noted while drafting cards named this (the chosen colours): the engine needs those choices recorded at deck setup (CR 905.2b) |
+| `players-cant-search-libraries` | implemented | - | 0 / 0 / 0 | 0 | 0 | 2 | Mindlock Orb, Shadow of Doubt | players can't search libraries (this turn, if it says so): an instruction to search does nothing for them (CR 701.23a) |
 | `crew-station-using-toughness` | recognised | - | 0 / 0 / 0 | 0 | 0 | 1 | Tapestry Warden | the named creatures crew Vehicles (or station permanents) using their toughness rather than their power (CR 702.122a) |
 | `exile-with-counter` | recognised | - | 0 / 0 / 0 | 0 | 0 | 1 | Ertai's Meddling | exile the card with a counter of the named kind on it (the counter stays on the card in exile and other abilities check for it: void, hit, stash, delay counters...) (CR 122.1) |
 | `keyword-gift` | recognised | - | 0 / 0 / 0 | 0 | 0 | 1 | Archival Whorl | keyword: an optional additional cost: choose an opponent to give the gift (`keywords[0]`: a card, a Treasure, a Food, a tapped Fish, an extra turn...); the card's 'if the gift was promised' text checks it (CR 702.174a) |
@@ -300,7 +300,7 @@ Top  5000: parsed 4921, working 3130
 | `untap-attackers` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | untap every creature (you control, if stated) that attacked this turn (needs a record of this turn's attackers) (CR 701.26) |
 | `vote-result` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the stated effect done for each vote of the stated kind (or each vote a player or object received), or to the players who voted as stated, after a vote made earlier in this ability (CR 701.38a) |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 4599)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 4587)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.

@@ -71,6 +71,8 @@ export interface DelayedTrigger {
   expired: boolean;
   /** Objects the effect referred to when it was created (CR 603.7c). */
   remembered: readonly ObjectId[];
+  /** "Until end of turn, whenever ..." (High Tide): it stops after this turn. */
+  lastTurn?: number;
 }
 
 export function delayedTrigger(
@@ -331,6 +333,7 @@ function collectDelayed(game: Game, e: GameEvent, found: Found): void {
   if (game.delayedTriggers.length === 0) return;
   const hooks = matchHooks();
   for (const delayed of delayedOf(game).slice()) {
+    if (delayed.lastTurn !== undefined && game.turn > delayed.lastTurn) delayed.expired = true;
     if (delayed.expired) continue;
     const trigger = delayed.trigger;
     if (!eventKinds(trigger).has(e.kind)) continue;

@@ -1,0 +1,94 @@
+{
+ "ir_version": 2,
+ "oracle_id": "b4b724bb-4c1c-4002-8eb8-bc8dd3f88e62",
+ "name": "Shadow of Doubt",
+ "card_hash": "a312766ee094ee6ac994a52e339a4497",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "b4b724bb-4c1c-4002-8eb8-bc8dd3f88e62",
+  "name": "Shadow of Doubt",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Shadow of Doubt",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 5,
+       "colors": 6,
+       "text": "{U/B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 5,
+       "colors": 6,
+       "text": "{U/B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "({U/B} can be paid with either {U} or {B}.)\nPlayers can't search libraries this turn.\nDraw a card.",
+    "colors": 6
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 6,
+  "commander_legal": true,
+  "edhrec_rank": 19541,
+  "scryfall_uri": "https://scryfall.com/card/rav/253/shadow-of-doubt?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "b4b724bb-4c1c-4002-8eb8-bc8dd3f88e62",
+   "name": "Shadow of Doubt",
+   "face": 0,
+   "face_name": "Shadow of Doubt",
+   "card_hash": "a312766ee094ee6ac994a52e339a4497",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "players-cant-search-libraries",
+       "text": "Players can't search libraries this turn."
+      }
+     ],
+     "text": "Players can't search libraries this turn."
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "Draw a card."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

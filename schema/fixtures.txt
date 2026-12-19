@@ -328,3 +328,10 @@ Phyrexian Revoker
 Bonecrusher Giant // Stomp
 Joraga Treespeaker
 Hexdrinker
+Mindlock Orb
+Shadow of Doubt
+Evolving Wilds
+Mana Flare
+High Tide
+Urborg, Tomb of Yawgmoth
+Dryad Arbor
