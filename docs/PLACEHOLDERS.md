@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 869/1000 fully read
 Top  5000 by play rate: 3292/5000 fully read
 Parsed:     cards 32568 of 33032 (98.60%); abilities 63110 of 63613 (99.21%)
-Working:    cards 19607 of 33032 (59.36%); abilities 47803 of 63613 (75.15%)
+Working:    cards 19618 of 33032 (59.39%); abilities 47814 of 63613 (75.16%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 866
-Top  5000: parsed 4923, working 3161
+Top  5000: parsed 4923, working 3163
 ```
 
 ## How placeholders work
@@ -61,7 +61,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`vote`](#vote) | not built | - | 0 / 3 / 14 | 0 / 3 / 16 | 701.38 |
 | [`becomes-creature-with-quoted-ability`](#becomes-creature-with-quoted-ability) | not built | - | 0 / 3 / 12 | 0 / 3 / 12 | 613.1d |
 | [`draw-replacement`](#draw-replacement) | not built | - | 0 / 3 / 7 | 0 / 3 / 10 | 614.11 |
-| [`prevent-all-damage`](#prevent-all-damage) | not built | replacement | 0 / 2 / 43 | 0 / 2 / 49 | 615.1a |
 | [`prevent-damage-if-would-be-dealt`](#prevent-damage-if-would-be-dealt) | not built | replacement | 0 / 2 / 23 | 0 / 2 / 25 | 615.1a |
 | [`damage-redirect`](#damage-redirect) | not built | replacement | 0 / 2 / 19 | 0 / 4 / 21 | 614.9 |
 | [`damage-amount-increase`](#damage-amount-increase) | not built | replacement | 0 / 2 / 9 | 0 / 3 / 16 | 614.1a |
@@ -279,6 +278,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`delayed-trigger-for-duration`](#delayed-trigger-for-duration) | built | - | 0 / 1 / 6 | 1 / 3 / 10 | 603.7b |
 | [`becomes-creature-until-end-of-turn`](#becomes-creature-until-end-of-turn) | built | - | 0 / 1 / 6 | 0 / 12 / 70 | 613.1d |
 | [`triggers-additional-time`](#triggers-additional-time) | built | - | 0 / 1 / 3 | 1 / 4 / 10 | 603.2d |
+| [`prevent-all-damage`](#prevent-all-damage) | built | replacement | 0 / 0 / 32 | 0 / 2 / 49 | 615.1a |
 | [`cast-only-restriction`](#cast-only-restriction) | built | - | 0 / 0 / 7 | 0 / 4 / 65 | 601.3 |
 | [`would-die-instead`](#would-die-instead) | built | replacement | 0 / 0 / 5 | 0 / 3 / 24 | 614.1a |
 | [`graveyard-replacement`](#graveyard-replacement) | built | replacement | 0 / 0 / 2 | 1 / 5 / 13 | 614.1a |
@@ -580,27 +580,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: draw-replacement).
 - **Uba Mask** (#9354): If a player would draw a card, that player exiles that card face up instead.
   - parser's reading: Continuously: (recognised, not implemented yet: draw-replacement).
-
-### prevent-all-damage
-
-- **Status:** not built. **Flags:** replacement. **CR:** 615.1a
-- **What the engine needs:** a prevention effect: prevent all (combat, or noncombat) damage that the named sources would deal, or that would be dealt to the named recipients, for the named duration (this turn, this combat, until your next turn, or while the named condition holds)
-- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 49 in all.
-- **Unlock:** building it makes 43 cards fully working (0 in the top 1,000, 2 in the top 5,000).
-- **Cards it would switch on:** Crystal Barricade, The Wanderer, Blessed Sanctuary, Drogskol Reinforcements, Tajic, Legion's Edge, Eerie Interference, Safe Passage, Kurbis, Harvest Celebrant
-
-Examples (most played first):
-
-- **Crystal Barricade** (#1942): Prevent all noncombat damage that would be dealt to other creatures you control.
-  - parser's reading: Continuously: (recognised, not implemented yet: prevent-all-damage).
-- **Blessed Sanctuary** (#6063): Prevent all noncombat damage that would be dealt to you and creatures you control.
-  - parser's reading: Continuously: (recognised, not implemented yet: prevent-all-damage).
-- **Multiclass Baldric** (#7271): As long as you have a full party, prevent all damage that would be dealt to equipped creature.
-  - parser's reading: Continuously: (recognised, not implemented yet: prevent-all-damage).
-- **Drogskol Reinforcements** (#8009): Prevent all noncombat damage that would be dealt to Spirits you control.
-  - parser's reading: Continuously: (recognised, not implemented yet: prevent-all-damage).
-- **Eerie Interference** (#9602): Prevent all damage that would be dealt to you and creatures you control this turn by creatures.
-  - parser's reading: Continuously: (recognised, not implemented yet: prevent-all-damage).
 
 ### prevent-damage-if-would-be-dealt
 
@@ -1564,7 +1543,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Ambergris, Citadel Agent, Jaheira, Harper Emissary, Sarevok the Usurper, Skanos, Dragon Vassal, Vhal, Eager Scholar, Rasaad, Monk of Selûne, Viconia, Nightsinger's Disciple, Gale, Conduit of the Arcane
+- **Cards it would switch on:** Ambergris, Citadel Agent, Jaheira, Harper Emissary, Klement, Novice Acolyte, Lae'zel, Githyanki Warrior, Sarevok the Usurper, Wilson, Bear Comrade, Gale, Conduit of the Arcane, Skanos, Dragon Vassal
 
 Examples (most played first):
 
@@ -1606,7 +1585,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Lizardfolk Librarians, Giant Fire Beetles, Tiefling Outcasts, Terrors of the Track, Amber-Plate Ainok, Dragonblood Twins, Warriors of Tiamat, Ranger Squadron
+- **Cards it would switch on:** Warriors of Tiamat, Moradin's Disciples, Lizardfolk Librarians, Soldiers of the Watch, Giant Fire Beetles, Terrors of the Track, Ranger Squadron, Tiefling Outcasts
 
 Examples (most played first):
 
@@ -3888,6 +3867,27 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: triggers-additional-time).
 - **Krang, the All-Powerful** (#6514): If a player drawing a card causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
   - parser's reading: Continuously: (recognised, done by the engine: triggers-additional-time).
+
+### prevent-all-damage
+
+- **Status:** built. **Flags:** replacement. **CR:** 615.1a
+- **What the engine needs:** a prevention effect: prevent all (combat, or noncombat) damage that the named sources would deal, or that would be dealt to the named recipients, for the named duration (this turn, this combat, until your next turn, or while the named condition holds)
+- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 49 in all.
+- **Unlock:** building it makes 32 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Eerie Interference, Kurbis, Harvest Celebrant, Prismatic Strands, Terrifying Presence, Consulate Surveillance, Avacyn, Guardian Angel, Magebane Armor, Spirit of Resistance
+
+Examples (most played first):
+
+- **Crystal Barricade** (#1942): Prevent all noncombat damage that would be dealt to other creatures you control.
+  - parser's reading: Continuously: (recognised, done by the engine: prevent-all-damage).
+- **Blessed Sanctuary** (#6063): Prevent all noncombat damage that would be dealt to you and creatures you control.
+  - parser's reading: Continuously: (recognised, done by the engine: prevent-all-damage).
+- **Multiclass Baldric** (#7271): As long as you have a full party, prevent all damage that would be dealt to equipped creature.
+  - parser's reading: Continuously: (recognised, done by the engine: prevent-all-damage).
+- **Drogskol Reinforcements** (#8009): Prevent all noncombat damage that would be dealt to Spirits you control.
+  - parser's reading: Continuously: (recognised, done by the engine: prevent-all-damage).
+- **Eerie Interference** (#9602): Prevent all damage that would be dealt to you and creatures you control this turn by creatures.
+  - parser's reading: Continuously: (recognised, done by the engine: prevent-all-damage).
 
 ### cast-only-restriction
 
