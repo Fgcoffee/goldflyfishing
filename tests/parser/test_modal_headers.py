@@ -109,9 +109,8 @@ def test_you_may_choose_both_instead_keeps_one_as_the_floor(card_db):
         "Soul Transfer",
         # "it was kicked" asked from a cast trigger
         "Depth Defiler",
-        # conditions the upgrade grammar does not take
-        "Flame of Anor",
-        "Molten Collapse",
+        # a condition the condition grammar does not read
+        "See Double",
     ],
 )
 def test_an_upgrade_on_an_unread_condition_is_not_read(card_db, name):

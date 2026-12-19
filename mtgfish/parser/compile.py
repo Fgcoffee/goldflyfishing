@@ -1667,7 +1667,28 @@ def _mode_upgrade(
                 return None
             stream.accept_phrase("as you cast this spell")
     else:
-        return None
+        # Any other single condition the grammar reads ("you control a
+        # Wizard", "you descended this turn", "an opponent has eight or more
+        # cards in their graveyard"). No "and" or "or" inside it: the
+        # condition reader turns "an artifact and an enchantment" into
+        # either one. Checked as the modes are chosen (CR 700.2a, 601.2b).
+        from .clauses import _single_condition
+
+        start = stream.mark()
+        condition = _single_condition(stream)
+        if condition is None or condition.kind is ConditionKind.WAS_KICKED:
+            # Not "if it was kicked" outside "this spell was kicked" above:
+            # Depth Defiler asks it from a cast trigger, which isn't
+            # checked in either engine.
+            return None
+        if any(t.lower in ("and", "or") for t in stream.tokens[start : stream.mark()]):
+            return None
+        if stream.at_phrase("as you cast this spell"):
+            if not is_spell:
+                return None
+            stream.accept_phrase("as you cast this spell")
+        if not stream.at(","):
+            return None
     stream.skip_punct(",")
     optional = stream.accept_phrase("you may")
     if not stream.accept("choose"):

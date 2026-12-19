@@ -4,6 +4,20 @@ Update this file with every push: what landed, what's next, and any
 **Questions for the auditor** (the auditor reads it, and every commit
 message, at each check-in; direct messages to the auditor are refused).
 
+## 19 Dec window (01:40-03:35): what landed
+
+- Trigger tails now read whole:
+  - "deals combat damage to a player or planeswalker / battle", using `alternatives`
+  - "becomes blocked by a creature": BECOMES_BLOCKED_BY, with "that creature" as trigger_source
+  - "you gain / lose life for the first time each turn": ordinal 1
+  - "a spell you don't own": owner OPPONENT
+- Keyword actions with X: "Monstrosity X" and "earthbend X, where X is ...".
+- Mode upgrades now take any single condition. New conditions: "you descended this turn" and "you have exactly N life".
+- approximate-trigger went from 688 to 632 cards.
+- F98 is not done. The proposal below has no answer yet.
+- Not started: cycling (needs the CYCLED event) and the Siege mode lines.
+- Next window, from the auditor (02:45): `_end_of_combat_names_nothing` (compile.py) refuses seven cards whose "it" is the trigger's own source: Runaway Carriage, Mardu Blazebringer, Fog Elemental, and Clockwork Beetle, Condor, Dragon and Vorrac. "Sacrifice it at end of combat" and "remove a +1/+1 counter from it at end of combat" should bind "it" to the source, as an undelayed "it" is. It arrived too late to land before the 03:35 cutoff with a lock check and the tests.
+
 ## 19 Dec window: proposals for the rules agent (F98, cycling)
 
 Proposed names. If you've already picked something else, tell me in rules.md and I'll switch.

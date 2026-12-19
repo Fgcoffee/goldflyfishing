@@ -9,11 +9,11 @@ the rules session builds from the top. Status: `recognised` (inactive), `impleme
 plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
-Parsed:     cards 32566 of 33032 (98.59%); abilities 63104 of 63609 (99.21%)
-Working:    cards 19484 of 33032 (58.99%); abilities 47645 of 63609 (74.90%)
+Parsed:     cards 32567 of 33032 (98.59%); abilities 63106 of 63610 (99.21%)
+Working:    cards 19496 of 33032 (59.02%); abilities 47657 of 63610 (74.92%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 862
-Top  5000: parsed 4921, working 3134
+Top  5000: parsed 4922, working 3135
 ```
 
 ## Named kinds
@@ -30,6 +30,7 @@ Top  5000: parsed 4921, working 3134
 | `draw-count-limit` | recognised | - | 1 / 1 / 2 | 1 | 1 | 3 | Narset, Parter of Veils, Spirit of the Labyrinth, Leovold, Emissary of Trest | the named players can't draw more than one card each turn (CR 101.2) |
 | `alternative-cost` | recognised | - | 0 / 6 / 15 | 0 | 6 | 21 | As Foretold, Rooftop Storm, Darksteel Monolith | an alternative cost (rather than the mana cost) for this spell or for spells matching the filter: the named mana, life, or action (reveal, exile, sacrifice, collect evidence...); where it says so, it also lets the spell be cast from the named zone (CR 118.9) |
 | `spell-count-limit` | recognised | - | 0 / 6 / 9 | 0 | 6 | 11 | Deafening Silence, Archon of Emeria, Ethersworn Canonist | the named players can't cast more than N spells (of the stated kind) each turn; a cast beyond the limit is illegal (CR 101.2) |
+| `commander-creatures-have` | recognised | - | 0 / 5 / 14 | 0 | 5 | 14 | Guild Artisan, Folk Hero, Noble Heritage | commander creatures their owner owns have the ability quoted (a Background's grant) (CR 903.3) |
 | `copy-spell` | recognised | - | 0 / 4 / 16 | 0 | 4 | 22 | Thunderclap Drake, Galvanic Iteration, Double Major | put a copy of the named spell (or ability) on the stack, once, N times, or once for each of something counted; with the stated exceptions; its controller may choose new targets (CR 707.10) |
 | `pt-defined-by-count` | recognised | - | 0 / 3 / 42 | 0 | 6 | 73 | Consuming Aberration, Daxos, Blessed by the Sun, Nighthawk Scavenger | this creature's power and/or toughness are each equal to the stated count or value ("the number of differently named lands you control", "the life paid as it entered"), recomputed continuously: a characteristic-defining ability (layer 7a), or for values fixed as it entered, layer 7b (CR 604.3) |
 | `blocker-filter-restriction` | recognised | - | 0 / 3 / 40 | 0 | 5 | 48 | Prowler's Helm, Feasting Hobbit, Locke, Treasure Hunter | a blocking restriction on the attacker side: the subject can't be blocked by creatures matching the filter (or, with "except by", by creatures not matching it), or the filtered creatures can't block it; for the stated duration (static, this turn, this combat) (CR 509.1b) |
@@ -219,6 +220,7 @@ Top  5000: parsed 4921, working 3134
 | `keyword-sunburst` | implemented | - | 0 / 0 / 0 | 0 | 1 | 15 | Pentad Prism, Etched Oracle, Engineered Explosives | keyword: enters with a +1/+1 counter (charge counter if not a creature) for each colour of mana spent to cast it (CR 702.44a) |
 | `keyword-graft` | implemented | - | 0 / 0 / 0 | 0 | 1 | 13 | Llanowar Reborn, Plaxcaster Frogling, Vigean Graftmage | keyword: enters with `amount` +1/+1 counters; whenever another creature enters, you may move a +1/+1 counter from this onto it (CR 702.58a) |
 | `keyword-training` | implemented | - | 0 / 0 / 0 | 0 | 1 | 11 | Torens, Fist of the Angels, Hopeful Initiate, Jenny Flint | keyword: whenever this attacks with another creature with greater power, put a +1/+1 counter on this (CR 702.149a) |
+| `planeswalkers-have-loyalty-ability` | recognised | - | 0 / 0 / 0 | 0 | 1 | 10 | Ichormoon Gauntlet, Sanctum Lurker, Way of the Pyromancer | planeswalkers you control have the loyalty ability quoted, activated as their own (CR 606) (CR 606.3) |
 | `entering-doesnt-trigger` | implemented | - | 0 / 0 / 0 | 0 | 1 | 3 | Torpor Orb, Hushwing Gryff, Tocatli Honor Guard | permanents of the stated kind entering don't cause abilities to trigger (their enters triggers, and other permanents' "whenever ... enters", don't trigger) (CR 603.6a) |
 | `enters-under-opponents-control` | recognised | - | 0 / 0 / 0 | 0 | 1 | 2 | Xantcha, Sleeper Agent, Abby, Merciless Soldier | this enters under the control of an opponent of its owner's choice (CR 614.1d) |
 | `next-creature-enters-with-additional-counters` | recognised | replacement | 0 / 0 / 0 | 0 | 1 | 2 | Summon: Fenrir, Kumano Faces Kakkazan // Etching of Kumano | a delayed one-shot replacement: the next creature spell you cast this turn (of the chosen type, if stated) enters with N additional counters of the named kind (CR 614.1c) |
@@ -284,6 +286,7 @@ Top  5000: parsed 4921, working 3134
 | `library-bottom-random-order` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | put the stated cards on the bottom of their owner's library in a random order (not an order the player chooses) (CR 401.4) |
 | `lose-half-life` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the named player(s) lose half their life, rounded up or down as stated (or up, if unstated) (CR 119.3) |
 | `once-per-turn-permission` | recognised | drawback | 0 / 0 / 0 | 0 | 0 | 0 |  | the permission the sentence grants (play or cast from a zone, an alternative cost) can be used only once each turn, or once during each of its controller's turns: a per-source, per-turn use count (CR 601.3) |
+| `pay-any-number-of-times` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the player may pay the cost named any number of times (or up to the number named); what follows counts the times it was paid (CR 118.1) |
 | `pay-life-as-enters` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | as this enters, its controller pays any amount of life; the amount is remembered for its other abilities (CR 614.1c) |
 | `protection-keeps-attached` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | a protection-granting Aura's rider: its protection doesn't make the stated Auras (or this Aura) fall off (CR 702.16n) |
 | `pt-swap-choice` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the named creature gets your choice of the two stated modifiers (+N/-N or -N/+N) until end of turn (CR 608.2d) |
@@ -295,6 +298,7 @@ Top  5000: parsed 4921, working 3134
 | `return-self-attached` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | this Aura returns from the graveyard to the battlefield attached to the creature named, without targeting it (CR 303.4f) |
 | `reveal-from-opening-hand` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | its owner may reveal this card from their opening hand once mulligans are done; the next sentence ("if you do, ...") says what that does (CR 103.6) |
 | `reveal-until` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the player reveals cards from the top of their library until they reveal a card of the kind named (or as many as named); what is done with the revealed cards is read apart (CR 701.20a) |
+| `same-is-true-off-battlefield` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the previous sentence's effect also applies to the named spells you control and cards you own that aren't on the battlefield (CR 611.3) |
 | `secret-vote` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | a secret vote: each player chooses one of the stated options in secret (players, creatures or words), then the votes are revealed at once; the outcome follows the votes as the card says (CR 701.38a) |
 | `secretly-choose-opponent` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | as this enters, its controller secretly chooses an opponent, revealed when an ability says so (CR 614.1c) |
 | `self-cost-increase` | recognised | drawback | 0 / 0 / 0 | 0 | 0 | 0 |  | this spell costs the named mana more to cast (for each target beyond the first, or during the named turns) (CR 601.2f) |
@@ -307,7 +311,7 @@ Top  5000: parsed 4921, working 3134
 | `untap-attackers` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | untap every creature (you control, if stated) that attacked this turn (needs a record of this turn's attackers) (CR 701.26) |
 | `vote-result` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the stated effect done for each vote of the stated kind (or each vote a player or object received), or to the players who voted as stated, after a vote made earlier in this ability (CR 701.38a) |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 4584)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 4583)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.

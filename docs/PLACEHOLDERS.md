@@ -6,16 +6,16 @@
 
 ```
 Cards:      33399  (367 with no text, 0 unrepresentable, 0 crashed)
-Fully read: 20521 of 33032  (62.12%)
-Abilities:  49340 of 63609  (77.57%)
+Fully read: 20547 of 33032  (62.20%)
+Abilities:  49376 of 63610  (77.62%)
 Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 869/1000 fully read
-Top  5000 by play rate: 3271/5000 fully read
-Parsed:     cards 32566 of 33032 (98.59%); abilities 63104 of 63609 (99.21%)
-Working:    cards 19484 of 33032 (58.99%); abilities 47645 of 63609 (74.90%)
+Top  5000 by play rate: 3277/5000 fully read
+Parsed:     cards 32567 of 33032 (98.59%); abilities 63106 of 63610 (99.21%)
+Working:    cards 19496 of 33032 (59.02%); abilities 47657 of 63610 (74.92%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 862
-Top  5000: parsed 4921, working 3134
+Top  5000: parsed 4922, working 3135
 ```
 
 ## How placeholders work
@@ -58,6 +58,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`draw-count-limit`](#draw-count-limit) | not built | - | 1 / 1 / 2 | 1 / 1 / 3 | 101.2 |
 | [`alternative-cost`](#alternative-cost) | not built | - | 0 / 6 / 15 | 0 / 6 / 21 | 118.9 |
 | [`spell-count-limit`](#spell-count-limit) | not built | - | 0 / 6 / 9 | 0 / 6 / 11 | 101.2 |
+| [`commander-creatures-have`](#commander-creatures-have) | not built | - | 0 / 5 / 14 | 0 / 5 / 14 | 903.3 |
 | [`copy-spell`](#copy-spell) | not built | - | 0 / 4 / 16 | 0 / 4 / 22 | 707.10 |
 | [`pt-defined-by-count`](#pt-defined-by-count) | not built | - | 0 / 3 / 42 | 0 / 6 / 73 | 604.3 |
 | [`blocker-filter-restriction`](#blocker-filter-restriction) | not built | - | 0 / 3 / 40 | 0 / 5 / 48 | 509.1b |
@@ -193,6 +194,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-job-select`](#keyword-job-select) | not built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.182a |
 | [`keyword-exploit`](#keyword-exploit) | not built | - | 0 / 0 / 0 | 0 / 2 / 23 | 702.110a |
 | [`roll-die`](#roll-die) | not built | - | 0 / 0 / 0 | 0 / 2 / 13 | 706.1 |
+| [`planeswalkers-have-loyalty-ability`](#planeswalkers-have-loyalty-ability) | not built | - | 0 / 0 / 0 | 0 / 1 / 10 | 606.3 |
 | [`enters-under-opponents-control`](#enters-under-opponents-control) | not built | - | 0 / 0 / 0 | 0 / 1 / 2 | 614.1d |
 | [`next-creature-enters-with-additional-counters`](#next-creature-enters-with-additional-counters) | not built | replacement | 0 / 0 / 0 | 0 / 1 / 2 | 614.1c |
 | [`flip-coin`](#flip-coin) | not built | - | 0 / 0 / 0 | 0 / 1 / 1 | 705.1 |
@@ -244,6 +246,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`library-bottom-random-order`](#library-bottom-random-order) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 401.4 |
 | [`lose-half-life`](#lose-half-life) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 119.3 |
 | [`once-per-turn-permission`](#once-per-turn-permission) | not built | drawback | 0 / 0 / 0 | 0 / 0 / 0 | 601.3 |
+| [`pay-any-number-of-times`](#pay-any-number-of-times) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 118.1 |
 | [`pay-life-as-enters`](#pay-life-as-enters) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 614.1c |
 | [`protection-keeps-attached`](#protection-keeps-attached) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 702.16n |
 | [`pt-swap-choice`](#pt-swap-choice) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 608.2d |
@@ -255,6 +258,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`return-self-attached`](#return-self-attached) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 303.4f |
 | [`reveal-from-opening-hand`](#reveal-from-opening-hand) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 103.6 |
 | [`reveal-until`](#reveal-until) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.20a |
+| [`same-is-true-off-battlefield`](#same-is-true-off-battlefield) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 611.3 |
 | [`secret-vote`](#secret-vote) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.38a |
 | [`secretly-choose-opponent`](#secretly-choose-opponent) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 614.1c |
 | [`self-cost-increase`](#self-cost-increase) | not built | drawback | 0 / 0 / 0 | 0 / 0 / 0 | 601.2f |
@@ -498,6 +502,27 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: spell-count-limit).
 - **Eidolon of Rhetoric** (#3590): Each player can't cast more than one spell each turn.
   - parser's reading: Continuously: (recognised, not implemented yet: spell-count-limit).
+
+### commander-creatures-have
+
+- **Status:** not built. **Flags:** -. **CR:** 903.3
+- **What the engine needs:** commander creatures their owner owns have the ability quoted (a Background's grant)
+- **Cards using it:** 0 in the top 1,000, 5 in the top 5,000, 14 in all.
+- **Unlock:** building it makes 14 cards fully working (0 in the top 1,000, 5 in the top 5,000).
+- **Cards it would switch on:** Guild Artisan, Folk Hero, Noble Heritage, Master Chef, Haunted One, Agent of the Shadow Thieves, Sword Coast Sailor, Cloakwood Hermit
+
+Examples (most played first):
+
+- **Guild Artisan** (#3647): Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, you create two Treasure tokens."
+  - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
+- **Folk Hero** (#3659): Commander creatures you own have "Whenever you cast a spell that shares a creature type with this creature, draw a card. This ability triggers only once each turn."
+  - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
+- **Noble Heritage** (#3958): Commander creatures you own have "When this creature enters and at the beginning of your upkeep, each player may put two +1/+1 counters on a creature they control. For each opponent who does, you gain protection from that player until your next turn."
+  - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
+- **Master Chef** (#4467): Commander creatures you own have "This creature enters with an additional +1/+1 counter on it" and "Other creatures you control enter with an additional +1/+1 counter on them."
+  - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
+- **Haunted One** (#4785): Commander creatures you own have "Whenever this creature becomes tapped, it and other creatures you control that share a creature type with it each get +2/+0 and gain undying until end of turn."
+  - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
 
 ### copy-spell
 
@@ -1673,7 +1698,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Gale, Conduit of the Arcane, Ambergris, Citadel Agent, Lae'zel, Githyanki Warrior, Rasaad, Monk of Selûne, Alora, Rogue Companion, Wilson, Bear Comrade, Sarevok the Usurper, Vhal, Eager Scholar
+- **Cards it would switch on:** Gale, Conduit of the Arcane, Rasaad, Monk of Selûne, Lae'zel, Githyanki Warrior, Skanos, Dragon Vassal, Wilson, Bear Comrade, Viconia, Nightsinger's Disciple, Klement, Novice Acolyte, Alora, Rogue Companion
 
 Examples (most played first):
 
@@ -1715,7 +1740,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Terrors of the Track, Giant Fire Beetles, Tiefling Outcasts, Moradin's Disciples, Warriors of Tiamat, Amber-Plate Ainok, Dragonblood Twins, Soldiers of the Watch
+- **Cards it would switch on:** Terrors of the Track, Ranger Squadron, Lizardfolk Librarians, Warriors of Tiamat, Tiefling Outcasts, Soldiers of the Watch, Giant Fire Beetles, Dragonblood Twins
 
 Examples (most played first):
 
@@ -3068,6 +3093,26 @@ Examples (most played first):
 - **Comet, Stellar Pup** (#6495): 0: Roll a six-sided die.
   - parser's reading: Pay +0: (recognised, not implemented yet: roll-die).
 
+### planeswalkers-have-loyalty-ability
+
+- **Status:** not built. **Flags:** -. **CR:** 606.3
+- **What the engine needs:** planeswalkers you control have the loyalty ability quoted, activated as their own (CR 606)
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 10 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Ichormoon Gauntlet** (#2489): Planeswalkers you control have "[0]: Proliferate" and "[-12]: Take an extra turn after this one."
+  - parser's reading: Continuously: (recognised, not implemented yet: planeswalkers-have-loyalty-ability).
+- **Sanctum Lurker** (#8128): Planeswalkers you control have "[+2]: This planeswalker deals 1 damage to each opponent and you gain 1 life."
+  - parser's reading: Continuously: (recognised, not implemented yet: planeswalkers-have-loyalty-ability).
+- **Way of the Pyromancer** (#9805): Planeswalkers you control have "[+1]: Add {R}."
+  - parser's reading: Continuously: (recognised, not implemented yet: planeswalkers-have-loyalty-ability).
+- **Way of the Cryomancer** (#14492): Planeswalkers you control have "[-3]: When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy."
+  - parser's reading: Continuously: (recognised, not implemented yet: planeswalkers-have-loyalty-ability).
+- **Way of the Healer** (#15163): Planeswalkers you control have "[-2]: Create a 2/2 colorless Wizard Soldier creature token named Cadet. Surveil 1."
+  - parser's reading: Continuously: (recognised, not implemented yet: planeswalkers-have-loyalty-ability).
+
 ### enters-under-opponents-control
 
 - **Status:** not built. **Flags:** -. **CR:** 614.1d
@@ -3535,6 +3580,13 @@ Examples (most played first):
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
 - **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
 
+### pay-any-number-of-times
+
+- **Status:** not built. **Flags:** -. **CR:** 118.1
+- **What the engine needs:** the player may pay the cost named any number of times (or up to the number named); what follows counts the times it was paid
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
 ### pay-life-as-enters
 
 - **Status:** not built. **Flags:** -. **CR:** 614.1c
@@ -3609,6 +3661,13 @@ Examples (most played first):
 
 - **Status:** not built. **Flags:** -. **CR:** 701.20a
 - **What the engine needs:** the player reveals cards from the top of their library until they reveal a card of the kind named (or as many as named); what is done with the revealed cards is read apart
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+### same-is-true-off-battlefield
+
+- **Status:** not built. **Flags:** -. **CR:** 611.3
+- **What the engine needs:** the previous sentence's effect also applies to the named spells you control and cards you own that aren't on the battlefield
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
 - **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
 
@@ -5053,13 +5112,13 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-plain-until-the-end` | 0 / 9 / 21 | Light Up the Stage: Exile the top two cards of your library. Until the end of your next turn, you may play those cards. |
 | `unread-plain-activated-abilities-of` | 0 / 9 / 17 | Training Grounds: Activated abilities of creatures you control cost {2} less to activate. This effect can't reduce the mana in t |
 | `unread-triggered-you-may-put` | 0 / 8 / 54 | Sepulchral Primordial: When this creature enters, for each opponent, you may put up to one target creature card from that player's gr |
+| `unread-triggered-if-there-are` | 0 / 8 / 34 | Malcolm, Alluring Scoundrel: Whenever this deals combat damage to a player, put a chorus counter on it. Draw a card, then discard a card. I |
 | `unread-triggered-if-youre-the` | 0 / 8 / 15 | Kazuul, Tyrant of the Cliffs: Whenever a creature an opponent controls attacks, if you're the defending player, create a 3/3 red Ogre creatu |
 | `unread-triggered-pile-reference` | 1 / 7 / 27 | Etali, Primal Storm: Whenever this attacks, exile the top card of each player's library, then you may cast any number of spells fro |
 | `unread-activated-activate-abilities-of` | 1 / 7 / 17 | Castle Garenbrig: {2}{G}{G}, {T}: Add six {G}. Spend this mana only to cast creature spells or activate abilities of creatures. |
 | `unread-plain-if-the-gift` | 1 / 7 / 12 | Dawn's Truce: You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you contr |
 | `unread-plain-until-end-of` | 0 / 7 / 61 | Not Dead After All: Until end of turn, target creature you control gains "When this creature dies, return it to the battlefield ta |
-| `unread-triggered-if-there-are` | 0 / 7 / 33 | Malcolm, Alluring Scoundrel: Whenever this deals combat damage to a player, put a chorus counter on it. Draw a card, then discard a card. I |
-| `unread-triggered-if-you-have` | 0 / 7 / 30 | Ocelot Pride: At the beginning of your end step, if you gained life this turn, create a 1/1 white Cat creature token. Then i |
+| `unread-triggered-if-you-have` | 0 / 7 / 28 | Ocelot Pride: At the beginning of your end step, if you gained life this turn, create a 1/1 white Cat creature token. Then i |
 | `unread-triggered-any-number-of` | 0 / 7 / 26 | Brass's Tunnel-Grinder // Tecutlan, the Searing Rift: When this enters, discard any number of cards, then draw that many cards plus one. |
 | `unread-plain-once-during-each` | 0 / 7 / 24 | Exploration Broodship: Once during each of your turns, you may cast a permanent spell from your graveyard by sacrificing a land in ad |
 | `unread-activated-you-get-an` | 0 / 7 / 21 | Tezzeret, Cruel Captain: -7: You get an emblem with "At the beginning of combat on your turn, put three +1/+1 counters on target artifa |
@@ -5084,7 +5143,6 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-plain-each-player-chooses` | 0 / 5 / 17 | Patriarch's Bidding: Each player chooses a creature type. Each player returns all creature cards of a type chosen this way from the |
 | `unread-plain-to-it` | 0 / 5 / 17 | Mantle of the Ancients: Enchanted creature gets +1/+1 for each Aura and Equipment attached to it. |
 | `unread-triggered-it-deals-damage` | 0 / 5 / 15 | Fury: When this creature enters, it deals 4 damage divided as you choose among any number of target creatures and/or |
-| `unread-plain-commander-creatures-you` | 0 / 5 / 14 | Guild Artisan: Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than t |
 | `unread-plain-pile-reference` | 0 / 5 / 10 | Planar Genesis: Look at the top four cards of your library. You may put a land card from among them onto the battlefield tappe |
 | `unread-plain-is-goaded` | 0 / 5 / 9 | Shiny Impetus: Enchanted creature gets +2/+2 and is goaded. |
 | `unread-plain-unless-your-opponents` | 0 / 5 / 8 | Turbulent Springs: This land enters tapped unless your opponents control eight or more lands. |
@@ -5097,5 +5155,6 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-plain-enchanted-creature-is` | 1 / 4 / 10 | Darksteel Mutation: Enchanted creature is an Insect artifact creature with base power and toughness 0/1 and has indestructible, an |
 | `unread-trigger-enchanted-player-is` | 1 / 4 / 6 | Curse of Opulence: Whenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same. |
 | `unread-activated-except-it-has` | 1 / 4 / 6 | Thespian's Stage: {2}, {T}: This land becomes a copy of target land, except it has this ability. |
+| `unread-triggered-where-x-is` | 0 / 4 / 55 | Quartzwood Crasher: Whenever one or more creatures you control with trample deal combat damage to a player, create an X/X green Di |
 
-4585 outline-only clusters in all.
+4584 outline-only clusters in all.
