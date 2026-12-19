@@ -245,6 +245,11 @@ def parse_trigger(stream: Stream) -> TriggerCondition | None:
             )
         condition = replace(condition, intervening_if=during)
 
+    condition = _and_whenever(stream, condition)
+    if condition is None:
+        stream.reset(start)
+        return None
+
     intervening = _intervening_if(stream)
     if (
         intervening is not None
@@ -307,6 +312,46 @@ def _cast_spell_on_stack(spec) -> bool:
     matched nothing, so the trigger never fired. Where it was cast from is
     the spell's ``cast_from``, which no filter asks about yet."""
     return not (spec.zones & {Zone.GRAVEYARD, Zone.EXILE, Zone.LIBRARY, Zone.HAND})
+
+
+def _and_whenever(stream: Stream, first: TriggerCondition) -> TriggerCondition | None:
+    """"When this creature enters and whenever a Detective you control is
+    turned face up, ..." (CR 603.2): one ability with two trigger events,
+    either of which triggers it. Each half is a whole condition, kept under
+    ``alternatives`` as an "or" between subjects is. Returns ``first``
+    untouched when no "and when/whenever/at" follows, and None when one
+    does but the second half doesn't read or the halves can't share one
+    ability: a cast trigger works on the stack and a dies trigger from the
+    graveyard, while the other half works on the battlefield, and one
+    ability has one set of zones it functions in."""
+    from dataclasses import replace
+
+    mark = stream.mark()
+    if not (stream.accept("and") and stream.at("when", "whenever", "at")):
+        stream.reset(mark)
+        return first
+    stream.next()
+    second = _step_trigger(stream) or _event_trigger(stream)
+    if second is None:
+        stream.reset(mark)
+        return first
+    during = _during_tail(stream)
+    if during is not None:
+        second = replace(second, intervening_if=during)
+    if not stream.at(","):
+        stream.reset(mark)
+        return first
+    off_battlefield = {EventKind.CAST_SPELL, EventKind.DIES, EventKind.LEAVES_BATTLEFIELD, EventKind.PUT_INTO_GRAVEYARD}
+    for half in (first, second):
+        if half.alternatives or half.batched or half.ordinal:
+            return None
+        if half.subject is not None and half.subject.source_only and half.event_kinds & off_battlefield:
+            return None
+    return TriggerCondition(
+        event_kinds=first.event_kinds | second.event_kinds,
+        alternatives=(first, second),
+        text=f"{first.text} and {second.text}",
+    )
 
 
 def _during_tail(stream: Stream) -> Condition | None:

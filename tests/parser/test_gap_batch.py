@@ -1371,3 +1371,14 @@ def test_anchor_word_abilities_are_gated(card_db, name):
     anchored = [a for a in parse_card(card_db.lookup(name)).faces[0].abilities if a.text.startswith("•")]
     assert len(anchored) == 2
     assert all(a.effects[0].rule == "anchor-word-ability" for a in anchored)
+
+
+@pytest.mark.parametrize("name", ["Shrine of Piercing Vision", "MACH-1, Swooping Scoundrel"])
+def test_when_and_whenever_is_two_alternatives(card_db, name):
+    """CR 603.2: "At the beginning of your upkeep and whenever you cast a
+    blue spell": either event triggers the one ability."""
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_card
+
+    ability = next(a for a in parse_card(card_db.lookup(name)).faces[0].abilities if a.trigger is not None and " and " in a.text.split(",")[0])
+    assert not _unread(ability) and len(ability.trigger.alternatives) == 2
