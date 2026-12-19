@@ -93,7 +93,7 @@
    "face": 0,
    "face_name": "Birgi, God of Storytelling",
    "card_hash": "b983dc27c76273856740653ea0475909",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -156,38 +156,14 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-plain-creatures-you-control",
-       "text": "Creatures you control can boast twice during each of your turns rather than once ."
+       "rule": "boast-twice",
+       "text": "Creatures you control can boast twice during each of your turns rather than once."
       }
      ],
      "text": "Creatures you control can boast twice during each of your turns rather than once."
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Creatures you control can boast twice during each of your turns rather than once.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "Creatures",
-      "you",
-      "control",
-      "can",
-      "boast",
-      "twice",
-      "during",
-      "each",
-      "of",
-      "your",
-      "turns",
-      "rather",
-      "than",
-      "once",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   },
   {
    "ir_version": 2,
@@ -260,7 +236,5 @@
    "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

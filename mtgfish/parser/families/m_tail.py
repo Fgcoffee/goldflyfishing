@@ -900,6 +900,8 @@ DUMMIES = (
             r" (?!(?:any target|you|target (?:creature|player|opponent|planeswalker|creature or"
             r" planeswalker|player or planeswalker)|each (?:other )?(?:creature|opponent|player))\.)"
             r"(?:(?!\binstead\b)[^.])+\.",
+            r"target creature(?: you control)? deals damage equal to its power to (?:each other creature and"
+            r" each opponent|each opponent|each other creature)\.",
         ),
     ),
     Dummy(
@@ -995,6 +997,31 @@ DUMMIES = (
             r" (?:sacrifices|exiles|returns) (?!an? (?:creature|permanent|land|artifact|enchantment|"
             r"nonland permanent|planeswalker)(?: of their choice)?\.)"
             r"(?:(?!\binstead\b|\bunless\b|\band (?:loses|gains|gets|draws|discards|puts|creates)\b|, then\b)[^.])+\.",
+        ),
+    ),
+    Dummy(
+        "enters-tapped-unless-early-turn",
+        "this land enters tapped unless it's its controller's first, second or third turn of the"
+        " game: a replacement on how it enters, checked as it enters",
+        "614.1c",
+        whole=(
+            r"this(?: land)? enters tapped unless it's your first, second, or third turn of the game\.",
+        ),
+    ),
+    Dummy(
+        "control-searching-opponents",
+        "you control each opponent while they search their library (Opposition Agent): you make"
+        " their choices and see what they see for the search only",
+        "723.1",
+        whole=(r"you control your opponents while they're searching their libraries\.",),
+    ),
+    Dummy(
+        "boast-twice",
+        "creatures you control may activate boast abilities twice during each of your turns rather"
+        " than once (Birgi): a change to boast's once-each-turn restriction",
+        "702.142a",
+        whole=(
+            r"creatures you control can boast twice during each of your turns rather than once\.",
         ),
     ),
     Dummy(

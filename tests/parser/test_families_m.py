@@ -554,6 +554,22 @@ MATCHES = [
         "player-moves-own-objects",
         "target player sacrifices half the permanents they control of their choice, rounded down",
     ),
+    (
+        "damage-to-described-recipients",
+        "Target creature you control deals damage equal to its power to each other creature and each opponent.",
+    ),
+    (
+        "enters-tapped-unless-early-turn",
+        "This land enters tapped unless it's your first, second, or third turn of the game.",
+    ),
+    (
+        "control-searching-opponents",
+        "You control your opponents while they're searching their libraries.",
+    ),
+    (
+        "boast-twice",
+        "Creatures you control can boast twice during each of your turns rather than once.",
+    ),
     ("it-becomes-creature", "it becomes a 3/5 Spider creature with reach"),
     (
         "it-becomes-creature",
