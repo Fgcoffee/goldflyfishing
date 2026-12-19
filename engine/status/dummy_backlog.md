@@ -10,10 +10,10 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32566 of 33032 (98.59%); abilities 63104 of 63609 (99.21%)
-Working:    cards 19467 of 33032 (58.93%); abilities 47623 of 63609 (74.87%)
+Working:    cards 19470 of 33032 (58.94%); abilities 47626 of 63609 (74.87%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 861
-Top  5000: parsed 4921, working 3130
+Top  1000: parsed 993, working 862
+Top  5000: parsed 4921, working 3132
 ```
 
 ## Named kinds
@@ -23,7 +23,6 @@ Top  5000: parsed 4921, working 3130
 | `approximate-trigger` | recognised | - | 2 / 55 / 536 | 2 | 74 | 632 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
 | `create-token-copy` | recognised | - | 1 / 8 / 18 | 1 | 9 | 22 | Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate | create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1") (CR 707.2) |
 | `counter-placement-replacement` | recognised | replacement | 1 / 5 / 5 | 1 | 5 | 7 | Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion | a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead (CR 614.1a) |
-| `delayed-trigger-for-duration` | recognised | - | 1 / 3 / 9 | 1 | 3 | 10 | High Tide, Bubbling Muck, Bonus Round | a delayed triggered ability that lasts the stated duration (until end of turn, until your next turn) and triggers each time its event happens in that time (CR 603.7b) |
 | `spell-cost-increase` | implemented | - | 1 / 3 / 8 | 1 | 12 | 48 | Terror of the Peaks, Twinflame, Call the Coppercoats | spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition (CR 601.2f) |
 | `triggers-additional-time` | recognised | - | 1 / 3 / 7 | 1 | 3 | 9 | Veyran, Voice of Duality, Isshin, Two Heavens as One, Cloud, Midgar Mercenary | a triggered ability matching the filter (of the named sources, or caused by the named event) triggers one additional time, while the stated condition holds (CR 603.2d) |
 | `action-amount-replacement` | recognised | - | 1 / 3 / 6 | 1 | 3 | 10 | Academy Manufactor, Tekuthal, Inquiry Dominus, Jinnie Fay, Jetmir's Second | a replacement effect for one of the named player's actions (create tokens, proliferate, scry, copy, put counters, get poison counters, pay life, roll dice): it happens differently or more times instead (CR 614.1a) |
@@ -75,6 +74,7 @@ Top  5000: parsed 4921, working 3130
 | `ability-cost-increase` | recognised | - | 0 / 1 / 8 | 0 | 1 | 9 | Kopala, Warden of Waves, Tithe Taker, Suppression Field | activated abilities matching the filter cost the named mana more (or the named additional cost) to activate, except mana abilities where stated (CR 601.2f) |
 | `damage-amount-instead-if` | recognised | - | 0 / 1 / 8 | 0 | 1 | 8 | Galvanic Blast, Unholy Heat, Plasma Bolt | the spell's damage is the second, larger amount instead if the stated condition holds as it resolves (CR 608.2c) |
 | `each-player-chooses-objects` | recognised | - | 0 / 1 / 7 | 0 | 1 | 7 | Slaughter the Strong, Stick Together, Destined Confrontation | each named player chooses the stated objects they control (or a colour, type, name, card in hand) as this resolves; the next instruction acts on the chosen or the unchosen ones (CR 608.2d) |
+| `delayed-trigger-for-duration` | implemented | - | 0 / 1 / 6 | 1 | 3 | 10 | High Tide, Bubbling Muck, Bonus Round | a delayed triggered ability that lasts the stated duration (until end of turn, until your next turn) and triggers each time its event happens in that time (CR 603.7b) |
 | `becomes-creature-until-end-of-turn` | implemented | - | 0 / 1 / 6 | 0 | 12 | 70 | Mutavault, Inkmoth Nexus, Firdoch Core | animation (Mutavault, Celestial Colonnade, Raging Ravine): until end of turn this becomes a creature with the stated power/toughness, colours, creature types and keywords, and keeps its other types ("it's still a land") (CR 613.1d) |
 | `enters-replacement` | recognised | - | 0 / 1 / 5 | 0 | 1 | 6 | Containment Priest, Primeval Spawn, Gather Specimens | a replacement effect for a permanent entering: if the named object would enter (not cast, under an opponent's control, from exile), it is exiled, enters tapped or under your control instead (CR 614.12) |
 | `life-total-becomes` | recognised | - | 0 / 1 / 5 | 0 | 1 | 6 | The Endstone, Repay in Kind, Biorhythm | set the named player's life total to the named number (a constant, half the starting life total rounded as stated, the starting life total, a count, or the highest/lowest among players): they gain or lose life to reach it (CR 119.5) |

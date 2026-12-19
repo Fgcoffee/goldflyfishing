@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 869/1000 fully read
 Top  5000 by play rate: 3268/5000 fully read
 Parsed:     cards 32566 of 33032 (98.59%); abilities 63104 of 63609 (99.21%)
-Working:    cards 19467 of 33032 (58.93%); abilities 47623 of 63609 (74.87%)
+Working:    cards 19470 of 33032 (58.94%); abilities 47626 of 63609 (74.87%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 861
-Top  5000: parsed 4921, working 3130
+Top  1000: parsed 993, working 862
+Top  5000: parsed 4921, working 3132
 ```
 
 ## How placeholders work
@@ -52,7 +52,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 |---|---|---|---|---|---|
 | [`create-token-copy`](#create-token-copy) | not built | - | 1 / 8 / 18 | 1 / 9 / 22 | 707.2 |
 | [`counter-placement-replacement`](#counter-placement-replacement) | not built | replacement | 1 / 5 / 5 | 1 / 5 / 7 | 614.1a |
-| [`delayed-trigger-for-duration`](#delayed-trigger-for-duration) | not built | - | 1 / 3 / 9 | 1 / 3 / 10 | 603.7b |
 | [`triggers-additional-time`](#triggers-additional-time) | not built | - | 1 / 3 / 7 | 1 / 3 / 9 | 603.2d |
 | [`action-amount-replacement`](#action-amount-replacement) | not built | - | 1 / 3 / 6 | 1 / 3 / 10 | 614.1a |
 | [`activate-as-though-haste`](#activate-as-though-haste) | not built | - | 1 / 2 / 2 | 1 / 3 / 4 | 302.6 |
@@ -266,6 +265,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`extra-tokens-instead`](#extra-tokens-instead) | built | replacement | 0 / 2 / 5 | 2 / 7 / 10 | 614.1a |
 | [`next-time-this-turn`](#next-time-this-turn) | built | - | 0 / 1 / 47 | 0 / 2 / 69 | 615.7 |
 | [`enters-with-counters`](#enters-with-counters) | built | - | 0 / 1 / 26 | 1 / 7 / 70 | 614.1c |
+| [`delayed-trigger-for-duration`](#delayed-trigger-for-duration) | built | - | 0 / 1 / 6 | 1 / 3 / 10 | 603.7b |
 | [`becomes-creature-until-end-of-turn`](#becomes-creature-until-end-of-turn) | built | - | 0 / 1 / 6 | 0 / 12 / 70 | 613.1d |
 | [`cast-only-restriction`](#cast-only-restriction) | built | - | 0 / 0 / 7 | 0 / 4 / 65 | 601.3 |
 | [`mana-colour-limit`](#mana-colour-limit) | built | drawback | 0 / 0 / 0 | 8 / 14 / 20 | 106.7 |
@@ -371,27 +371,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
 - **Izzet Generatorium** (#4977): If you would get one or more {E}, you get that many plus one {E} instead.
   - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
-
-### delayed-trigger-for-duration
-
-- **Status:** not built. **Flags:** -. **CR:** 603.7b
-- **What the engine needs:** a delayed triggered ability that lasts the stated duration (until end of turn, until your next turn) and triggers each time its event happens in that time
-- **Cards using it:** 1 in the top 1,000, 3 in the top 5,000, 10 in all.
-- **Unlock:** building it makes 9 cards fully working (1 in the top 1,000, 3 in the top 5,000).
-- **Cards it would switch on:** High Tide, Bubbling Muck, Bonus Round, Pyre Rhymer // Molten Tide, False Cure, The Sea Devils, Spiritualize, Right of Vengeance
-
-Examples (most played first):
-
-- **High Tide** (#800): Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}.
-  - parser's reading: Continuously: (recognised, not implemented yet: delayed-trigger-for-duration).
-- **Bubbling Muck** (#2195): Until end of turn, whenever a player taps a Swamp for mana, that player adds an additional {B}.
-  - parser's reading: Continuously: (recognised, not implemented yet: delayed-trigger-for-duration).
-- **Bonus Round** (#4784): Until end of turn, whenever a player casts an instant or sorcery spell, that player copies it and may choose new targets for the copy.
-  - parser's reading: Continuously: (recognised, not implemented yet: delayed-trigger-for-duration).
-- **Pyre Rhymer // Molten Tide** (#13973): Until end of turn, whenever you tap a Mountain for mana, add an additional {R}.
-  - parser's reading: Continuously: (recognised, not implemented yet: delayed-trigger-for-duration).
-- **Tamiyo Meets the Story Circle** (#16115): Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -2/-0 until end of turn.
-  - parser's reading: Continuously: (recognised, not implemented yet: delayed-trigger-for-duration).
 
 ### triggers-additional-time
 
@@ -1666,7 +1645,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Gale, Conduit of the Arcane, Lae'zel, Githyanki Warrior, Alora, Rogue Companion, Jaheira, Harper Emissary, Klement, Novice Acolyte, Rasaad, Monk of Selûne, Vhal, Eager Scholar, Ambergris, Citadel Agent
+- **Cards it would switch on:** Skanos, Dragon Vassal, Alora, Rogue Companion, Viconia, Nightsinger's Disciple, Lae'zel, Githyanki Warrior, Vhal, Eager Scholar, Klement, Novice Acolyte, Ambergris, Citadel Agent, Rasaad, Monk of Selûne
 
 Examples (most played first):
 
@@ -1708,7 +1687,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Dragonblood Twins, Lizardfolk Librarians, Ranger Squadron, Terrors of the Track, Warriors of Tiamat, Giant Fire Beetles, Tiefling Outcasts, Amber-Plate Ainok
+- **Cards it would switch on:** Moradin's Disciples, Ranger Squadron, Soldiers of the Watch, Amber-Plate Ainok, Warriors of Tiamat, Terrors of the Track, Dragonblood Twins, Giant Fire Beetles
 
 Examples (most played first):
 
@@ -3727,6 +3706,27 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: enters-with-counters).
 - **Jeska, Thrice Reborn** (#4757): this enters with a loyalty counter on her for each time you've cast a commander from the command zone this game.
   - parser's reading: Continuously: (recognised, done by the engine: enters-with-counters).
+
+### delayed-trigger-for-duration
+
+- **Status:** built. **Flags:** -. **CR:** 603.7b
+- **What the engine needs:** a delayed triggered ability that lasts the stated duration (until end of turn, until your next turn) and triggers each time its event happens in that time
+- **Cards using it:** 1 in the top 1,000, 3 in the top 5,000, 10 in all.
+- **Unlock:** building it makes 6 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Bonus Round, False Cure, The Sea Devils, Spiritualize, Right of Vengeance, Consumed by History
+
+Examples (most played first):
+
+- **High Tide** (#800): Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}.
+  - parser's reading: Continuously: (recognised, done by the engine: delayed-trigger-for-duration).
+- **Bubbling Muck** (#2195): Until end of turn, whenever a player taps a Swamp for mana, that player adds an additional {B}.
+  - parser's reading: Continuously: (recognised, done by the engine: delayed-trigger-for-duration).
+- **Bonus Round** (#4784): Until end of turn, whenever a player casts an instant or sorcery spell, that player copies it and may choose new targets for the copy.
+  - parser's reading: Continuously: (recognised, done by the engine: delayed-trigger-for-duration).
+- **Pyre Rhymer // Molten Tide** (#13973): Until end of turn, whenever you tap a Mountain for mana, add an additional {R}.
+  - parser's reading: Continuously: (recognised, done by the engine: delayed-trigger-for-duration).
+- **Tamiyo Meets the Story Circle** (#16115): Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -2/-0 until end of turn.
+  - parser's reading: Continuously: (recognised, done by the engine: delayed-trigger-for-duration).
 
 ### becomes-creature-until-end-of-turn
 
