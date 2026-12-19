@@ -11,7 +11,7 @@
  */
 
 import { shuffle } from "../kernel/random";
-import { hasPlaceholder } from "./dummies";
+import { graveyardRedirect, hasPlaceholder } from "./dummies";
 import { carryPerpetual } from "./cr700_additional_rules/digital_mechanics";
 import { CardType, Duration, Layout, Zone, zoneName } from "../kernel/enums";
 import type { CardDef } from "../kernel/card";
@@ -66,6 +66,16 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
   // CR 614.1a: "If this would be put into a graveyard from anywhere, reveal this
   // and shuffle it into its owner's library instead" (Blightsteel Colossus).
   let shuffleAfter = false;
+  // Rest in Peace, Leyline of the Void, Corpseweaver Prodigy (rules/dummies.ts; CR 614.1a).
+  let redirectCounter: [string, number] | null = null;
+  if (toZoneIn === Zone.GRAVEYARD && obj.zone !== Zone.GRAVEYARD) {
+    const redirect = graveyardRedirect(game, obj);
+    if (redirect !== null) {
+      toZoneIn = redirect.zone;
+      if (redirect.toTop) options = { ...options, toTop: true };
+      redirectCounter = redirect.counter;
+    }
+  }
   // F101: a token copy too (CR 614.1a); it ceases to exist in the library (CR 111.7, 704.5d).
   if (toZoneIn === Zone.GRAVEYARD && obj.zone !== Zone.GRAVEYARD && hasPlaceholder(game, obj, "self-shuffle-instead-of-graveyard")) {
     toZoneIn = Zone.LIBRARY;
@@ -218,6 +228,7 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
   if (!(fromZone === Zone.EXILE && toZone === Zone.EXILE)) {
     emit(game, event(EventKind.ZONE_CHANGE, { objectId: created.id, player: owner, fromZone, toZone, data: [obj.id] }));
   }
+  if (redirectCounter !== null) addCounters(game, created, redirectCounter[0], redirectCounter[1], { source: created.id });
   emitZoneSpecific(game, created, fromZone, toZone, obj);
   if (shuffleAfter && toZone === Zone.LIBRARY) {
     emit(game, event(EventKind.REVEALED, { objectId: created.id, player: owner }));
