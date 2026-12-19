@@ -274,6 +274,17 @@
    "If a nontoken creature an opponent owns would die or a creature card not on the battlefield would be put into an opponent's graveyard, exile that card instead."
   ]
  },
+ "lace-colour": {
+  "accepted": [
+   "Target spell or permanent becomes black.",
+   "Target spell or permanent becomes blue.",
+   "Target spell or permanent becomes colorless.",
+   "Target spell or permanent becomes green.",
+   "Target spell or permanent becomes red.",
+   "Target spell or permanent becomes white."
+  ],
+  "rejected": []
+ },
  "legend-rule-off": {
   "accepted": [
    "The \"legend rule\" doesn't apply to Slivers you control.",

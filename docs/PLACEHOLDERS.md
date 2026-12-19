@@ -12,7 +12,7 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 869/1000 fully read
 Top  5000 by play rate: 3278/5000 fully read
 Parsed:     cards 32569 of 33032 (98.60%); abilities 63109 of 63611 (99.21%)
-Working:    cards 19559 of 33032 (59.21%); abilities 47741 of 63611 (75.05%)
+Working:    cards 19565 of 33032 (59.23%); abilities 47747 of 63611 (75.06%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 866
 Top  5000: parsed 4923, working 3155
@@ -120,7 +120,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`mana-production-replacement`](#mana-production-replacement) | not built | - | 0 / 0 / 6 | 0 / 1 / 8 | 106.12b |
 | [`play-with-revealed`](#play-with-revealed) | not built | - | 0 / 0 / 6 | 0 / 0 / 8 | 400.2 |
 | [`enchanted-land-is-basic-type`](#enchanted-land-is-basic-type) | not built | - | 0 / 0 / 6 | 0 / 0 / 6 | 305.7 |
-| [`lace-colour`](#lace-colour) | not built | - | 0 / 0 / 6 | 0 / 0 / 6 | 105.3 |
 | [`lure-this-turn`](#lure-this-turn) | not built | - | 0 / 0 / 6 | 0 / 0 / 6 | 509.1c |
 | [`owner-puts-top-or-bottom`](#owner-puts-top-or-bottom) | not built | - | 0 / 0 / 5 | 0 / 0 / 8 | 608.2d |
 | [`block-requirement`](#block-requirement) | not built | - | 0 / 0 / 5 | 0 / 0 / 7 | 509.1c |
@@ -333,6 +332,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-recover`](#keyword-recover) | built | - | 0 / 0 / 0 | 0 / 0 / 7 | 702.59a |
 | [`chosen-name-cant-be-activated`](#chosen-name-cant-be-activated) | built | - | 0 / 0 / 0 | 0 / 0 / 6 | 602.5 |
 | [`chosen-name-cant-be-cast`](#chosen-name-cant-be-cast) | built | - | 0 / 0 / 0 | 0 / 0 / 6 | 601.3 |
+| [`lace-colour`](#lace-colour) | built | - | 0 / 0 / 0 | 0 / 0 / 6 | 105.3 |
 | [`keyword-ripple`](#keyword-ripple) | built | - | 0 / 0 / 0 | 0 / 0 / 5 | 702.60a |
 | [`exiled-name-cant-be-cast`](#exiled-name-cant-be-cast) | built | - | 0 / 0 / 0 | 0 / 0 / 4 | 601.3 |
 | [`keyword-gravestorm`](#keyword-gravestorm) | built | - | 0 / 0 / 0 | 0 / 0 / 3 | 702.69a |
@@ -1519,7 +1519,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Sarevok the Usurper, Skanos, Dragon Vassal, Viconia, Nightsinger's Disciple, Ambergris, Citadel Agent, Jaheira, Harper Emissary, Klement, Novice Acolyte, Lae'zel, Githyanki Warrior, Rasaad, Monk of Selûne
+- **Cards it would switch on:** Viconia, Nightsinger's Disciple, Lae'zel, Githyanki Warrior, Klement, Novice Acolyte, Ambergris, Citadel Agent, Gale, Conduit of the Arcane, Skanos, Dragon Vassal, Rasaad, Monk of Selûne, Wilson, Bear Comrade
 
 Examples (most played first):
 
@@ -1561,7 +1561,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Warriors of Tiamat, Dragonblood Twins, Terrors of the Track, Tiefling Outcasts, Ranger Squadron, Giant Fire Beetles, Amber-Plate Ainok, Moradin's Disciples
+- **Cards it would switch on:** Ranger Squadron, Soldiers of the Watch, Tiefling Outcasts, Lizardfolk Librarians, Giant Fire Beetles, Moradin's Disciples, Warriors of Tiamat, Dragonblood Twins
 
 Examples (most played first):
 
@@ -1764,27 +1764,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: enchanted-land-is-basic-type).
 - **Lingering Mirage** (#24233): Enchanted land is an Island.
   - parser's reading: Continuously: (recognised, not implemented yet: enchanted-land-is-basic-type).
-
-### lace-colour
-
-- **Status:** not built. **Flags:** -. **CR:** 105.3
-- **What the engine needs:** target spell or permanent becomes the colour named (its mana symbols unchanged): a colour change, layer 5
-- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 6 in all.
-- **Unlock:** building it makes 6 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Moonlace, Thoughtlace, Deathlace, Chaoslace, Purelace, Lifelace
-
-Examples (most played first):
-
-- **Moonlace** (#17881): Target spell or permanent becomes colorless.
-  - parser's reading: Continuously: (recognised, not implemented yet: lace-colour).
-- **Thoughtlace** (#25736): Target spell or permanent becomes blue.
-  - parser's reading: Continuously: (recognised, not implemented yet: lace-colour).
-- **Deathlace** (#30708): Target spell or permanent becomes black.
-  - parser's reading: Continuously: (recognised, not implemented yet: lace-colour).
-- **Chaoslace** (#30802): Target spell or permanent becomes red.
-  - parser's reading: Continuously: (recognised, not implemented yet: lace-colour).
-- **Purelace** (#31260): Target spell or permanent becomes white.
-  - parser's reading: Continuously: (recognised, not implemented yet: lace-colour).
 
 ### lure-this-turn
 
@@ -5003,6 +4982,26 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: chosen-name-cant-be-cast).
 - **Council of the Absolute** (#24602): Your opponents can't cast spells with the chosen name.
   - parser's reading: Continuously: (recognised, done by the engine: chosen-name-cant-be-cast).
+
+### lace-colour
+
+- **Status:** built. **Flags:** -. **CR:** 105.3
+- **What the engine needs:** target spell or permanent becomes the colour named (its mana symbols unchanged): a colour change, layer 5
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 6 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Moonlace** (#17881): Target spell or permanent becomes colorless.
+  - parser's reading: Continuously: (recognised, done by the engine: lace-colour).
+- **Thoughtlace** (#25736): Target spell or permanent becomes blue.
+  - parser's reading: Continuously: (recognised, done by the engine: lace-colour).
+- **Deathlace** (#30708): Target spell or permanent becomes black.
+  - parser's reading: Continuously: (recognised, done by the engine: lace-colour).
+- **Chaoslace** (#30802): Target spell or permanent becomes red.
+  - parser's reading: Continuously: (recognised, done by the engine: lace-colour).
+- **Purelace** (#31260): Target spell or permanent becomes white.
+  - parser's reading: Continuously: (recognised, done by the engine: lace-colour).
 
 ### keyword-ripple
 
