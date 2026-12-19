@@ -1166,6 +1166,7 @@
     "903.9": "A commander may return to the command zone during a Commander game.",
     "903.9a": "If a commander is in a graveyard or in exile and that object was put into that zone since the last time state-based actions were checked, its owner may put it into the command zone. This is a state-based action. See rule 704.",
     "903.9b": "If a commander would be put into its owner’s hand or library from anywhere, its owner may put it into the command zone instead. This replacement effect may apply more than once to the same event. This is an exception to rule 614.5.",
-    "905": "Conspiracy Draft"
+    "905": "Conspiracy Draft",
+    "113.6g": "An object’s ability that states it can’t be countered or can’t be copied functions on the stack."
   }
 }
