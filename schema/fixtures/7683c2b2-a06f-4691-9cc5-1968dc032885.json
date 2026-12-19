@@ -62,7 +62,7 @@
    "face": 0,
    "face_name": "Pir, Imaginative Rascal",
    "card_hash": "8c4b94b8a493981f25eb2f89213a19d9",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -71,11 +71,15 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-plain-partner-with-toothy",
-       "text": "Partner with Toothy , Imaginary Friend"
+       "keywords": [
+        "Toothy, Imaginary Friend"
+       ],
+       "rule": "keyword-partner-with",
+       "text": "Partner with Toothy, Imaginary Friend"
       }
      ],
-     "text": "Partner with Toothy, Imaginary Friend"
+     "text": "Partner with Toothy, Imaginary Friend",
+     "keyword": "Partner with"
     },
     {
      "$": "Ability",
@@ -91,25 +95,8 @@
      "text": "If one or more counters would be put on a permanent your team controls, that many plus one of each of those kinds of counters are put on that permanent instead."
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Partner with Toothy, Imaginary Friend",
-     "reason": "not fully consumed",
-     "remaining": [
-      "Partner",
-      "with",
-      "Toothy",
-      ",",
-      "Imaginary",
-      "Friend"
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

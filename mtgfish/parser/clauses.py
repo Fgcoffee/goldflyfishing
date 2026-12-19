@@ -716,6 +716,8 @@ def _during_tail(stream: Stream, effect: Effect) -> Effect | None:
         or stream.accept_phrase("each opponent's turn")
         or stream.accept_phrase("your opponents' turns")
         or stream.accept_phrase("each other player's turn")
+        # "during turns other than yours": any turn but yours, the same test
+        or stream.accept_phrase("turns other than yours")
     ):
         condition = Condition(
             kind=ConditionKind.NOT,
@@ -10218,23 +10220,34 @@ def _only_during(stream: Stream) -> Effect | None:
     if not stream.accept("during", "on"):
         stream.reset(mark)
         return None
-    if not (
-        stream.accept_phrase("your turn")
-        or stream.accept_phrase("each of your turns")
-        or stream.accept_phrase("an opponent's turn")
+    yours = Condition(kind=ConditionKind.IS_YOUR_TURN, text="during your turn")
+    if stream.accept_phrase("your turn") or stream.accept_phrase("each of your turns"):
+        condition = yours
+    elif (
+        stream.accept_phrase("an opponent's turn")
+        or stream.accept_phrase("each opponent's turn")
+        or stream.accept_phrase("turns other than yours")
     ):
+        # "During turns other than yours, ..." (Mesa Lynx): any turn but yours.
+        # Read as "your turn" before, which turned the condition around.
+        condition = Condition(kind=ConditionKind.NOT, operands=(yours,), text="during an opponent's turn")
+    else:
         stream.reset(mark)
         return None
     stream.skip_punct(",")
 
     inner = parse_effects(stream)
     if inner is None:
+        if condition is not yours:
+            # a timing restriction the compiler reads only for "your turn"
+            stream.reset(mark)
+            return None
         return Effect(EffectKind.NOTHING, text="only during your turn")
     return Effect(
         EffectKind.CONDITIONAL,
-        condition=Condition(kind=ConditionKind.IS_YOUR_TURN, text="during your turn"),
+        condition=condition,
         children=tuple(inner),
-        text="during your turn",
+        text=condition.text,
     )
 
 

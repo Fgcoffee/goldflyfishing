@@ -811,6 +811,67 @@ DUMMIES = (
         ),
     ),
     Dummy(
+        "target-becomes-creature",
+        "the target permanent (or each one matching) becomes a creature with the stated power and"
+        " toughness, colours, creature types and abilities, keeping its other types where stated;"
+        " until end of turn if stated, otherwise for as long as the effect lasts (layers 4 and 7b)",
+        "613.1d",
+        whole=(
+            r"(?:until end of turn, )?(?:up to one |another )?(?:target|each|all) (?:(?!\bcopy\b)[^.])*?"
+            r" becomes? an? (?:(?!\bcopy\b)[^.])*?\bcreatures?\b(?:(?!\bcopy\b)[^.])*\.",
+        ),
+    ),
+    Dummy(
+        "it-becomes-creature",
+        'this permanent (or the one "it" names) becomes a creature with the stated power and'
+        " toughness, creature types and abilities, from now on: an effect of a resolved ability with"
+        " no duration lasts indefinitely (layers 4 and 7b)",
+        "611.2c",
+        whole=(
+            r"(?:it|this(?: permanent| enchantment| artifact| land)?) becomes an? \d+/\d+"
+            r" (?:(?!\bcopy\b)[^.])*?\bcreature\b(?:(?!\bcopy\b|\buntil\b)[^.])*\.",
+        ),
+    ),
+    Dummy(
+        "villainous-choice",
+        "the player faces a villainous choice: they choose one of the two options, and everything in"
+        " it is done (an impossible option may be chosen and done as far as possible)",
+        "701.55a",
+        whole=(
+            r"(?:each opponent|target opponent|that player|an opponent) faces? a villainous choice - [^.]+(?:\.[^.]+)*\.",
+        ),
+    ),
+    Dummy(
+        "shuffle-hand-into-library",
+        "each named player shuffles the cards in their hand into their library (what follows, such"
+        " as drawing that many, counts them)",
+        "701.24a",
+        whole=(r"each player shuffles (?:the cards from )?their hand into their library\.",),
+    ),
+    Dummy(
+        "draw-that-many",
+        "the player (or each player) of the previous instruction draws as many cards as it counted"
+        " (cards discarded, shuffled in, put back), plus or minus one where stated",
+        "608.2c",
+        whole=(r"(?:then )?draws? that many cards(?: plus one| minus one)?\.",),
+    ),
+    Dummy(
+        "saddles-crews-as-though-greater",
+        "for saddle (and crew) costs, this creature's power counts as the number named greater",
+        "702.171a",
+        whole=(
+            r"this(?: creature)? saddles mounts(?: and crews vehicles)? as though its power were \w+ greater\.",
+            r"this(?: creature)? saddles mounts\.",
+        ),
+    ),
+    Dummy(
+        "assigns-no-combat-damage",
+        "this creature assigns no combat damage this turn (or while the stated condition holds),"
+        " though it still attacks or blocks",
+        "510.1a",
+        whole=(r"this(?: creature)? assigns no combat damage(?: this turn)?\.",),
+    ),
+    Dummy(
         "reveal-until",
         "the player reveals cards from the top of their library until they reveal a card of the kind"
         " named (or as many as named); what is done with the revealed cards is read apart",

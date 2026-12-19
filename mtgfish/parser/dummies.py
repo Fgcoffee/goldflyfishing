@@ -146,6 +146,8 @@ DUMMIES: tuple[Dummy, ...] = (
         whole=(
             r"a deck can have any number of cards named [^.]+\.",
             r"a deck can have up to [a-z]+ cards named [^.]+\.",
+            # Rulebreaker (CR 903.5): a Commander deck-construction rule
+            r"a deck with this commander (?:can have|has) [^.]+\.",
             r"(?:draft|reveal) this(?: card)? (?:face up|as you draft)[^.]*\.",
             r"as you draft [^.]+\.",
             r"remove this(?: card)? from your deck before playing if you're not playing for ante\.",
