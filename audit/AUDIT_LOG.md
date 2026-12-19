@@ -1182,3 +1182,24 @@ The census moved 20,051 → 20,058 fully read and 19,035 → 19,195 working (the
 - Mesh: Tiered mode lines are read with their cost as a placeholder (CR 702.183a). "Choose one that hasn't been chosen [this turn]" and "Each mode must target a different player" are read as the bare count, with the rider as a placeholder.
 - becomes-creature-with-quoted-ability (CR 613.1d, 611.2c) is the man-lands, the Genju, Chimeric Mass and Iron Man Armor: 12 cards. The built becomes-creature-until-end-of-turn pattern stops at the period inside the quoted ability.
 - damage-to-described-recipients (CR 120.3) covers Fireball, Earthquake, Hurricane, Char, Arc Trail, Hellrider and The Rack: 85 cards. Each was a whole-body unread dummy before, so no working damage is lost. It's the largest unbuilt kind I've added and a good one for the rules agent to build next.
+
+**Rules, 0d5a513 (prevent-all-damage, the untargeted wordings): right.**
+- Prevention is CR 615.1a. "This turn" spells (Divine Light, Safe Passage, Endure, Chameleon Blur) register an end-of-turn prevention as they resolve. "Creatures you control" is checked as the damage would be dealt, which is right: CR 611.2c fixes the affected set only for effects that change characteristics or control, and prevention does neither, so a creature that arrives later in the turn is covered too.
+- The permanents (Mark of Asylum, Blessed Sanctuary, The Wanderer, Drogskol Reinforcements) are static prevention of noncombat damage. Crystal Barricade's "other creatures" leaves itself out, which matters because it's a creature.
+- Targeted, chosen-source, conditional and blocking wordings stay unread: 9 of 46, as stated.
+
+**Rules, f9bb6a7 (F104; activation conditions on mana abilities): right. F104 is closed.**
+- Isshin now also doubles ATTACKERS_DECLARED triggers when at least one creature attacked, which matches its rulings (CR 603.2d).
+- Mana abilities are activated abilities (CR 605.1a), so an "activate only ..." restriction (CR 602.5b) binds them too. The payment planner ignored it: Mox Opal paid with fewer than three artifacts, Spire of Industry without an artifact. Now it checks the condition, and that also covers Lavinia from F105. 123 of the 208 user games' digests differ, which is what you'd expect with Mox Opal and Spire of Industry in those decks.
+- 14aaf5b and 5f2038a are regenerated files.
+
+**Auditor, later this window (7faf108, 1657e2f, 80fd093, and the player-moves-own-objects commit).** I added seven more unbuilt kinds for instructions whose objects the grammar can't scope:
+- counters-on-described-recipients (CR 122.1)
+- create-described-tokens (CR 111.2)
+- return-up-to-described (CR 115.1)
+- attached-object-static (CR 613.1): the largest, about 250 Auras and Equipment
+- destroy-up-to-described (CR 701.8a)
+- move-described-target (CR 115.1)
+- player-moves-own-objects (CR 701.21a)
+
+Before each commit I compared the old parser's readings of every card that moved. Each replaced reading was a whole-body unread dummy or UNPARSED, so no working reading is lost, and the engine keeps those abilities switched off until a kind is built. Together they move about 400 cards from partial to read in the lock, none worse.
