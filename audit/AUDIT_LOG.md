@@ -713,6 +713,7 @@ Rules fixes in the TypeScript engine (Python frozen). One line each: finding, co
 - F97 (a giver entering at the same time as another permanent gave it counters; CR 614.12): this commit, `engine/test/rules/others_enter_counters_real.test.ts` "Renata returned by Living Death".
 - F99 (Revoker didn't stop mana abilities used to pay), F100 (Meddling Mage read the card name, not the face cast), F101 (a token Blightsteel went to the graveyard): this commit, `engine/test/rules/statics_19dec_real.test.ts` "F99-F101".
 - F102 (a layer-1 copy of a leveler had every band unfiltered): this commit, `engine/test/rules/level_bands_real.test.ts` "F102: a copy of a leveler (Clone copying Student of Warfare)".
+- F104 (Isshin didn't double "whenever you attack" triggers): this commit, `engine/test/rules/additional_trigger_real.test.ts` "F104". Also: activation conditions on mana abilities were ignored when paying (Mox Opal, Spire of Industry); fixed in manaOptions, same commit.
 
 ## Browser engine behind a flag (2026-11-15): PR #40, shared branch @ 33c224f, merged as 75d856b
 
@@ -1163,3 +1164,42 @@ The census moved 20,051 → 20,058 fully read and 19,035 → 19,195 working (the
 - Unpreventable damage goes through protection's prevention (CR 702.16e), and a shield isn't used up. CR 615.12 says exactly that: "Existing damage prevention shields won't be reduced".
 - Mana Reflection and Nyxbloom apply only to abilities with {T} in the cost (`options.tapped`; CR 106.12), and two of them multiply (2 × 3 = 6).
 - NOTE: in castable, the comment "Ixalan's Binding (CR 601.3)" moved onto the spell-limit line. Cosmetic.
+
+**Rules, c52943d (lace-colour; F98 trigger_if; the CYCLED event number): right.**
+- The lace cycle is a targeted SET_COLOR with no duration on a spell or permanent: CR 105.3 lets an effect change an object's colour, it's layer 5 (CR 613.1e), and a resolved spell's effect with no stated duration lasts indefinitely (CR 611.2a). The target filter takes stack and battlefield objects but not abilities, as "target spell or permanent" says.
+- `trigger_if` is checked only as the event happens (CR 603.2), and the intervening if is still checked again on resolution (CR 603.4). "Attacks alone" (CR 506.5) belongs to the event, so that's the right split.
+- Holding back the CYCLED event until the IR has the number is right: events.test.ts requires the two lists to agree.
+
+**Parser, ff840ef (anchor-word-ability; blocked by a kind of creature; combat on each opponent's turn; "in a turn"; enters tapped or untapped): right.**
+- A Siege's "• Khans - ..." line is linked to the as-enters choice (CR 607.2m). The engine switches off an ability holding an unbuilt placeholder (`isInactive` in dummies.ts), so the gate does keep the ability from running.
+- Monastery Siege's Dragons cost increase was applied whichever word was chosen. It's now gated, so that wrong reading is gone, at the cost of one working ability.
+- "At the beginning of combat on each opponent's turn" now names the turn's owner. That restores Web of Inertia, which my 8dcbb4b had cost.
+- Amulet of Vigor's "enters tapped" is a property of how the permanent entered, which an enters trigger may check.
+- 9705640, 21150e4 and bb88dc0 are merges and regenerated files.
+
+**Auditor, this window (8c1cbc9, f75ee50, e15c084).**
+- "At the beginning of combat on your turn, choose one -" now reads as CONDITIONAL(IS_YOUR_TURN)[CHOOSE_MODE], the shape the non-modal readings of that trigger already have. The engine's `modalEffect` walks children, so it still finds the modes.
+- Mesh: Tiered mode lines are read with their cost as a placeholder (CR 702.183a). "Choose one that hasn't been chosen [this turn]" and "Each mode must target a different player" are read as the bare count, with the rider as a placeholder.
+- becomes-creature-with-quoted-ability (CR 613.1d, 611.2c) is the man-lands, the Genju, Chimeric Mass and Iron Man Armor: 12 cards. The built becomes-creature-until-end-of-turn pattern stops at the period inside the quoted ability.
+- damage-to-described-recipients (CR 120.3) covers Fireball, Earthquake, Hurricane, Char, Arc Trail, Hellrider and The Rack: 85 cards. Each was a whole-body unread dummy before, so no working damage is lost. It's the largest unbuilt kind I've added and a good one for the rules agent to build next.
+
+**Rules, 0d5a513 (prevent-all-damage, the untargeted wordings): right.**
+- Prevention is CR 615.1a. "This turn" spells (Divine Light, Safe Passage, Endure, Chameleon Blur) register an end-of-turn prevention as they resolve. "Creatures you control" is checked as the damage would be dealt, which is right: CR 611.2c fixes the affected set only for effects that change characteristics or control, and prevention does neither, so a creature that arrives later in the turn is covered too.
+- The permanents (Mark of Asylum, Blessed Sanctuary, The Wanderer, Drogskol Reinforcements) are static prevention of noncombat damage. Crystal Barricade's "other creatures" leaves itself out, which matters because it's a creature.
+- Targeted, chosen-source, conditional and blocking wordings stay unread: 9 of 46, as stated.
+
+**Rules, f9bb6a7 (F104; activation conditions on mana abilities): right. F104 is closed.**
+- Isshin now also doubles ATTACKERS_DECLARED triggers when at least one creature attacked, which matches its rulings (CR 603.2d).
+- Mana abilities are activated abilities (CR 605.1a), so an "activate only ..." restriction (CR 602.5b) binds them too. The payment planner ignored it: Mox Opal paid with fewer than three artifacts, Spire of Industry without an artifact. Now it checks the condition, and that also covers Lavinia from F105. 123 of the 208 user games' digests differ, which is what you'd expect with Mox Opal and Spire of Industry in those decks.
+- 14aaf5b and 5f2038a are regenerated files.
+
+**Auditor, later this window (7faf108, 1657e2f, 80fd093, and the player-moves-own-objects commit).** I added seven more unbuilt kinds for instructions whose objects the grammar can't scope:
+- counters-on-described-recipients (CR 122.1)
+- create-described-tokens (CR 111.2)
+- return-up-to-described (CR 115.1)
+- attached-object-static (CR 613.1): the largest, about 250 Auras and Equipment
+- destroy-up-to-described (CR 701.8a)
+- move-described-target (CR 115.1)
+- player-moves-own-objects (CR 701.21a)
+
+Before each commit I compared the old parser's readings of every card that moved. Each replaced reading was a whole-body unread dummy or UNPARSED, so no working reading is lost, and the engine keeps those abilities switched off until a kind is built. Together they move about 400 cards from partial to read in the lock, none worse.

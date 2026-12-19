@@ -887,6 +887,117 @@ DUMMIES = (
         ),
     ),
     Dummy(
+        "damage-to-described-recipients",
+        "the source deals the stated damage (a number, or X as the words define it; each amount to"
+        " its own recipient where several are stated, Char, Arc Trail) to each"
+        ' recipient the words describe: a group with a rider ("each creature that shares a colour'
+        ' with it", "each opponent who chose silence"), a target with an unusual restriction, or'
+        " the player or planeswalker named by the event; the damage grammar can't scope them",
+        "120.3",
+        whole=(
+            r"(?:this|it)(?: creature| spell| permanent| land| artifact| enchantment)? deals"
+            r" (?:\d+|x|x plus \d+) damage(?: divided evenly, rounded down,)? (?:to|among)"
+            r" (?!(?:any target|you|target (?:creature|player|opponent|planeswalker|creature or"
+            r" planeswalker|player or planeswalker)|each (?:other )?(?:creature|opponent|player))\.)"
+            r"(?:(?!\binstead\b)[^.])+\.",
+        ),
+    ),
+    Dummy(
+        "counters-on-described-recipients",
+        "the stated number of +N/+N (or -N/-N) counters is put on each object the words describe (a"
+        ' target with an unusual restriction, "each of up to X target creatures", "each creature'
+        " that attacked this turn\"); the counter grammar can't scope them",
+        "122.1",
+        whole=(
+            r"put (?:a|an|one|two|three|four|five|x|\d+) [+-]\d+/[+-]\d+ counters?(?: or an?"
+            r" [+-]\d+/[+-]\d+ counter)? on (?!(?:target creature|this(?: creature)?|it|each creature"
+            r" you control|target creature you control|each other creature you control)\.)"
+            r"(?:(?!\binstead\b)[^.])+\.",
+            r"put an? [+-]\d+/[+-]\d+ counter or an? [+-]\d+/[+-]\d+ counter on [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "create-described-tokens",
+        "the tokens are created as the words describe them where the token grammar can't: several"
+        ' different tokens in one instruction, a number counted ("for each ..."), a named token, a'
+        ' token with an odd colour ("that\'s all colors") or a quoted ability, or one created'
+        " blocking",
+        "111.2",
+        whole=(
+            r"create (?:a|an|one|two|three|four|five|x|\d+|that many) (?=[^.]*?(?:\btokens?,"
+            r" (?:an?|two|three) |\bfor each\b|\bfor every\b|\bnamed\b|\ball colors\b|\"|\bblocking\b))"
+            r"(?:(?!\binstead\b)[^.\"])*?"
+            r"\btokens?\b(?:(?!\binstead\b)[^.\"]|\"[^\"]*\")*\.",
+        ),
+    ),
+    Dummy(
+        "return-up-to-described",
+        "up to the stated number of objects the words describe (a total mana value, different names,"
+        " a chosen creature type, X as the words define it, several kinds of target each up to one)"
+        " are returned where stated: to the battlefield or to a hand",
+        "115.1",
+        whole=(
+            r"return up to (?:one|two|three|four|five|six|seven|x|\d+|that many) (?:(?!\binstead\b)[^.])+?"
+            r" to (?:the battlefield|its owner's hand|their owners' hands|their owner's hand|your"
+            r" hand)(?: tapped| under your control)?(?:, where x is [^.]+)?\.",
+        ),
+    ),
+    Dummy(
+        "attached-object-static",
+        "a static ability of an Aura or Equipment that changes the object it's attached to in a way"
+        " the grammar can't read: several changes in one sentence (\"gets +1/+1, is a Ninja in"
+        ' addition to its other types"), a type or base power and toughness, a quoted ability, a'
+        " restriction, or the same for each equipped or enchanted creature you control (layers 4-7)",
+        "613.1",
+        whole=(
+            r"(?:equipped|enchanted) (?:creature|permanent|land|artifact|creatures you control|permanents"
+            r" you control)(?:'s)? (?:has|have|gets?|gains?|is|are|can't|each get|deals|loses)"
+            r" (?!(?:[+-]\d+/[+-]\d+|[a-z]+|[+-]\d+/[+-]\d+ and has [a-z]+)\.)"
+            r"(?:(?!\binstead\b)[^.\"]|\"[^\"]*\")+\.?",
+        ),
+    ),
+    Dummy(
+        "destroy-up-to-described",
+        "up to the stated number of objects the words describe are destroyed (several kinds of"
+        " target each up to one, X as the words define it, a target with an unusual restriction)",
+        "701.8a",
+        whole=(
+            r"destroy up to (?:one|two|three|four|five|x|\d+) (?:(?!\binstead\b)[^.])+\.",
+            r"destroy target (?:creature|artifact|enchantment|planeswalker|permanent)[^.]* that was dealt"
+            r" damage this turn\.",
+        ),
+    ),
+    Dummy(
+        "move-described-target",
+        "the target (or each target the words name) is destroyed, exiled or returned where stated;"
+        ' an "if" after it is checked as the instruction resolves (CR 608.2c); its kind is described in a way'
+        ' the target grammar can\'t scope ("target black or red permanent", "with the greatest'
+        ' power among creatures on the battlefield", "that dealt damage to you this turn", "not'
+        ' named this"), sometimes with every other object of the same name (CR 701.8a, 701.13a)',
+        "115.1",
+        whole=(
+            r"(?:destroy|exile|return) target (?!(?:creature|artifact|enchantment|planeswalker|permanent"
+            r"|nonland permanent|land|creature or planeswalker|artifact or enchantment)(?: an opponent"
+            r" controls| you control| you don't control)?(?: to its owner's hand)?\.)"
+            r"(?:(?!\binstead\b|\buntil\b)[^.])+\.",
+        ),
+    ),
+    Dummy(
+        "player-moves-own-objects",
+        "the player named sacrifices, exiles or returns the objects the words describe from among"
+        ' their own (they choose which, CR 701.21a for a sacrifice): "a creature or planeswalker'
+        ' with the greatest mana value among ...", "half the permanents they control, rounded'
+        ' down", "a card from their hand", "two land cards from their graveyard to the'
+        ' battlefield", "all cards they own exiled with it"',
+        "701.21a",
+        whole=(
+            r"(?:each player|that player|target player|target opponent|each opponent|each other player)"
+            r" (?:sacrifices|exiles|returns) (?!an? (?:creature|permanent|land|artifact|enchantment|"
+            r"nonland permanent|planeswalker)(?: of their choice)?\.)"
+            r"(?:(?!\binstead\b|\bunless\b|\band (?:loses|gains|gets|draws|discards|puts|creates)\b|, then\b)[^.])+\.",
+        ),
+    ),
+    Dummy(
         "reveal-until",
         "the player reveals cards from the top of their library until they reveal a card of the kind"
         " named (or as many as named); what is done with the revealed cards is read apart",

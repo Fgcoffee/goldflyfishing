@@ -1,0 +1,169 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a16037f2-a0f6-465d-8d6e-cec34b4a6320",
+ "name": "Araña, Heart of the Spider",
+ "card_hash": "3fd79929a946eaa26e5cb23724ce6f65",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a16037f2-a0f6-465d-8d6e-cec34b4a6320",
+  "name": "Araña, Heart of the Spider",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Araña, Heart of the Spider",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Spider",
+      "Human",
+      "Hero"
+     ]
+    },
+    "oracle_text": "Whenever you attack, put a +1/+1 counter on target attacking creature.\nWhenever a modified creature you control deals combat damage to a player, exile the top card of your library. You may play that card this turn. (Equipment, Auras you control, and counters are modifications.)",
+    "power": "3",
+    "toughness": "3",
+    "colors": 9
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 9,
+  "commander_legal": true,
+  "edhrec_rank": 5364,
+  "scryfall_uri": "https://scryfall.com/card/spm/123/ara%C3%B1a-heart-of-the-spider?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a16037f2-a0f6-465d-8d6e-cec34b4a6320",
+   "name": "Araña, Heart of the Spider",
+   "face": 0,
+   "face_name": "Araña, Heart of the Spider",
+   "card_hash": "3fd79929a946eaa26e5cb23724ce6f65",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "attacking": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "is_targeted": true,
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever you attack, put a +1/+1 counter on target attacking creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        100
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player attacks"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 30,
+       "targets": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": [
+          0
+         ]
+        },
+        "from_top": 1,
+        "owner": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "text": "exile"
+      },
+      {
+       "$": "Effect",
+       "kind": 104,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "you may play it"
+      }
+     ],
+     "text": "Whenever a modified creature you control deals combat damage to a player, exile the top card of your library. You may play that card this turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        61
+       ]
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "controller": 1,
+       "has_counter": "*",
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "to_player": true,
+      "text": "whenever something deals combat damage to a player"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

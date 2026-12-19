@@ -14,6 +14,7 @@ import { isLive, type GameObject } from "../../kernel/gameobject";
 import type { PlayerId } from "../../kernel/ids";
 import { requiresTapping } from "../cr100_game_concepts/costs";
 import { isUsableManaAbility } from "../cr200_parts_of_a_card/characteristics";
+import { matchHooks } from "../../kernel/hooks";
 import { flag, ir, irEqual, list, num, strs } from "../ir_read";
 import { isEmpty, type ManaCost } from "../mana/cost";
 import { findPayment } from "../mana/payment";
@@ -108,6 +109,9 @@ export function manaOptions(game: Game, playerId: PlayerId): ManaOption[][] {
       if (!isUsableManaAbility(ability) || !canPayActivation(game, obj, ability)) return;
       // F99, CR 602.5 / 605.1a: Phyrexian Revoker stops mana abilities too, paying included.
       if (activationForbiddenByChosenName(game, obj, true)) return;
+      // CR 602.5b: an "activate only ..." condition applies to a mana ability too (Lavinia: "only during an opponent's turn").
+      const condition = ability.activation_condition;
+      if (condition != null && num(condition.kind) !== 0 && !matchHooks().holds(game, condition, { source: obj.id, controller: playerId })) return;
       const cost = activationManaCost(game, obj, ability);
       const manaCost: ManaCost | null = isEmpty(cost) ? null : cost;
       for (const [modes, color, produces] of outcomes(game, obj, ability, playerId)) {

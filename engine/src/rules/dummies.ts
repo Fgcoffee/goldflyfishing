@@ -7,6 +7,7 @@
  * Not a Python port: Python had no such abilities.
  */
 
+import { register as registerReplacementEffect, replacementFromEffect } from "./cr600_spells_and_abilities/replacement";
 import { isStillPaired, pair } from "./cr700_additional_rules/soulbond";
 import type { Ability, Cost, Effect, ObjectFilter, TokenSpec } from "../ir";
 import { CardType, Color, Duration, Phase, Step, Zone } from "../kernel/enums";
@@ -44,7 +45,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -111,6 +112,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "enters-with-counters": (e) => enteringCountersOf(String(e.text ?? "")) !== null,
   "others-enter-with-additional-counters": (e) => othersEnteringCountersOf(String(e.text ?? "")) !== null,
   "nonbasic-lands-are-type": (e) => bloodMoonTypeOf(String(e.text ?? "")) !== null,
+  "prevent-all-damage": (e) => preventAllOf(String(e.text ?? "")) !== null,
   "lace-colour": (e) => laceColourOf(String(e.text ?? "")) !== null,
   "spell-count-limit": (e) => spellLimitOf(String(e.text ?? "")) !== null,
   "damage-cant-be-prevented": (e) => unpreventableOf(String(e.text ?? "")) !== null,
@@ -306,7 +308,8 @@ export function additionalTimeOf(text: string): CausePredicate | null {
   const m = /^if (.+?) causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time\.?$/i.exec(text.trim());
   if (m === null) return null;
   const cause = m[1]!.toLowerCase();
-  if (cause === "a creature attacking") return (_g, e) => e.kind === EventKind.ATTACKS;
+  // F104: "whenever you attack" (ATTACKERS_DECLARED, at least one attacker) is caused by creatures attacking too.
+  if (cause === "a creature attacking") return (_g, e) => e.kind === EventKind.ATTACKS || (e.kind === EventKind.ATTACKERS_DECLARED && (e as { amount?: number }).amount! > 0);
   if (cause === "a player drawing a card") return (_g, e) => e.kind === EventKind.DREW_CARD;
   if (cause === "you gaining life") return (_g, e, you) => e.kind === EventKind.LIFE_GAINED && e.player === you;
   if (cause === "turning a face-down permanent face up") return (_g, e) => e.kind === EventKind.TURNED_FACE_UP;
@@ -396,6 +399,16 @@ export function searchingForbidden(game: Game): boolean {
 const SEARCH_BAN: ReadonlySet<string> = new Set(["players-cant-search-libraries"]);
 /** As an instant or sorcery resolves: Shadow of Doubt's "this turn" (a static on the spell) takes effect. */
 export function spellStaticsAsItResolves(game: Game, spell: GameObject): void {
+  // Divine Light, Safe Passage, Endure: "prevent all damage ... this turn" (CR 615).
+  for (const d of dummiesOf(game, spell, PREVENT_ALL)) {
+    const read = preventAllOf(String(d.text ?? ""));
+    if (read === null || !read.thisTurn) continue;
+    const built = replacementFromEffect(read.effect as unknown as Effect, { source: spell.id, controller: spell.controller, duration: Duration.END_OF_TURN, createdTurn: game.turn });
+    if (built !== null) {
+      built.amount = -1;
+      registerReplacementEffect(game, built);
+    }
+  }
   if (dummiesOf(game, spell, UNPREVENTABLE).some((d) => unpreventableOf(String(d.text ?? "")) === "this turn")) game.turnHistory.set(UNPREVENTABLE_KEY, 1);
   if (dummiesOf(game, spell, SEARCH_BAN).some((d) => /this turn/i.test(String(d.text ?? "")))) game.turnHistory.set(SEARCH_BAN_KEY, 1);
   for (const d of dummiesOf(game, spell, FOR_DURATION)) {
@@ -430,6 +443,7 @@ export function tideOf(text: string): { landType: string; mana: string; anyPlaye
   return null;
 }
 const FOR_DURATION: ReadonlySet<string> = new Set(["delayed-trigger-for-duration"]);
+const PREVENT_ALL: ReadonlySet<string> = new Set(["prevent-all-damage"]);
 const searchBanOf = (text: string): boolean => /^players can't search libraries( this turn)?\.?$/i.test(text.trim());
 
 // -- level-band, level-band-pt (levelers) --------------------------------------------------
@@ -1040,7 +1054,7 @@ export function isInactive(ability: Ability): boolean {
 export function activeAbilities(abilities: readonly Ability[]): readonly Ability[] {
   const kept = abilities.some(isInactive) ? abilities.filter((a) => !isInactive(a)) : abilities;
   return kept.some(isExpanded)
-    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : a))
+    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : isPreventAllStatic(a) ? preventAllStatic(a) : a))
     : kept;
 }
 
@@ -1129,8 +1143,45 @@ function laceSpell(a: Ability): Ability {
   return out;
 }
 
+const YOU_FILTER = { $: "PlayerFilter", scope: 0 };
+const yours = (extra: Record<string, unknown>) => ({ $: "ObjectFilter", controller: 1, zones: { $set: [Zone.BATTLEFIELD] }, ...extra });
+
+/**
+ * prevent-all-damage wordings read (CR 615.1a: "prevent"), as the engine's
+ * PREVENT_DAMAGE (amount 0: all of it): Divine Light, Safe Passage, Endure,
+ * Chameleon Blur ("... this turn", as the spell resolves); Mark of Asylum,
+ * Crystal Barricade, Blessed Sanctuary, The Wanderer, Drogskol
+ * Reinforcements (noncombat damage, while on the battlefield).
+ */
+export function preventAllOf(text: string): { effect: Record<string, unknown>; thisTurn: boolean } | null {
+  const t = text.trim().replace(/\.$/, "").toLowerCase();
+  const base = { $: "Effect", kind: ir("EffectKind.PREVENT_DAMAGE"), amount: { $: "Value", constant: 0 }, text };
+  if (t === "prevent all damage that would be dealt this turn to creatures you control") return { thisTurn: true, effect: { ...base, targets: yours({ types_all: CardType.CREATURE }) } };
+  if (t === "prevent all damage that would be dealt to you and creatures you control this turn") return { thisTurn: true, effect: { ...base, players: YOU_FILTER, targets: yours({ types_all: CardType.CREATURE }) } };
+  if (t === "prevent all damage that would be dealt to you and permanents you control this turn") return { thisTurn: true, effect: { ...base, players: YOU_FILTER, targets: yours({}) } };
+  if (t === "prevent all damage that creatures would deal to players this turn") return { thisTurn: true, effect: { ...base, players: { $: "PlayerFilter", scope: ir("PlayerScope.EACH_PLAYER") }, damage_source: { $: "ObjectFilter", types_all: CardType.CREATURE } } };
+  let m = /^prevent all noncombat damage that would be dealt to (other )?creatures you control$/.exec(t);
+  if (m !== null) return { thisTurn: false, effect: { ...base, keywords: ["noncombat"], targets: yours({ types_all: CardType.CREATURE, other_than_source: m[1] !== undefined }) } };
+  m = /^prevent all noncombat damage that would be dealt to you and (other )?(creatures|permanents) you control$/.exec(t);
+  if (m !== null) return { thisTurn: false, effect: { ...base, keywords: ["noncombat"], players: YOU_FILTER, targets: yours({ ...(m[2] === "creatures" ? { types_all: CardType.CREATURE } : {}), other_than_source: m[1] !== undefined }) } };
+  m = /^prevent all noncombat damage that would be dealt to ([a-z]+)s you control$/.exec(t);
+  if (m !== null && !["creature", "permanent"].includes(m[1]!)) return { thisTurn: false, effect: { ...base, keywords: ["noncombat"], targets: yours({ subtypes_all: [m[1]![0]!.toUpperCase() + m[1]!.slice(1)] }) } };
+  return null;
+}
+const isPreventAllStatic = (a: Ability): boolean => num(a.kind) === STATIC && list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "prevent-all-damage" && preventAllOf(String(e.text ?? ""))?.thisTurn === false);
+
+/** The permanent's "prevent all noncombat damage ..." as the static prevention effect it is (CR 615). */
+function preventAllStatic(a: Ability): Ability {
+  let out = EXPANDED.get(a);
+  if (out !== undefined) return out;
+  const effect = list(a.effects).find((e) => num(e.kind) === DUMMY && e.rule === "prevent-all-damage")!;
+  out = { ...a, effects: [preventAllOf(String(effect.text ?? ""))!.effect] } as unknown as Ability;
+  EXPANDED.set(a, out);
+  return out;
+}
+
 const isBloodMoon = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "nonbasic-lands-are-type" && bloodMoonTypeOf(String(e.text ?? "")) !== null);
-const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a);
+const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a) || isPreventAllStatic(a);
 
 /** "Nonbasic lands are Mountains." (Blood Moon, Harbinger of the Seas): the basic land type, or null. */
 export function bloodMoonTypeOf(text: string): string | null {
@@ -1485,7 +1536,7 @@ export function resolveDummy(
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage"].includes(String(effect.rule))) return true;
   if (effect.rule === "players-cant-search-libraries") {
     // Shadow of Doubt: "... this turn" as a resolving instruction (Mindlock Orb is read where searches happen).
     if (/this turn/i.test(String(effect.text ?? ""))) game.turnHistory.set(SEARCH_BAN_KEY, 1);

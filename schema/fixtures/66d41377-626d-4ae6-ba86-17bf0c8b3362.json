@@ -51,7 +51,7 @@
    "face": 0,
    "face_name": "Nim Deathmantle",
    "card_hash": "1d38de879e7d6d737b7af441978c9fde",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -60,8 +60,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-plain-has-intimidate-and",
-       "text": "has intimidate , and is a black Zombie ."
+       "rule": "attached-object-static",
+       "text": "Equipped creature gets +2/+2, has intimidate, and is a black Zombie."
       }
      ],
      "text": "Equipped creature gets +2/+2, has intimidate, and is a black Zombie."
@@ -202,29 +202,8 @@
      "keyword": "Equip"
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Equipped creature gets +2/+2, has intimidate, and is a black Zombie.",
-     "reason": "not fully consumed",
-     "consumed": 5,
-     "remaining": [
-      "has",
-      "intimidate",
-      ",",
-      "and",
-      "is",
-      "a",
-      "black",
-      "Zombie",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

@@ -486,6 +486,74 @@ MATCHES = [
         "becomes-creature-with-quoted-ability",
         "target land you control becomes a creature with haste and \"This creature's power and toughness are each equal to the number of lands you control.\" it's still a land",
     ),
+    (
+        "damage-to-described-recipients",
+        "this deals 2 damage to target creature and each other creature that shares a color with it",
+    ),
+    (
+        "damage-to-described-recipients",
+        "it deals 3 damage to the player or planeswalker it's attacking",
+    ),
+    (
+        "damage-to-described-recipients",
+        "this deals X damage to that player, where X is 4 minus the number of cards in their hand",
+    ),
+    (
+        "counters-on-described-recipients",
+        "put a +1/+1 counter on each of up to X target creatures you control",
+    ),
+    (
+        "counters-on-described-recipients",
+        "put a +1/+1 counter on each creature that attacked this turn",
+    ),
+    (
+        "counters-on-described-recipients",
+        "put a +0/+1 counter or a +1/+0 counter on target creature",
+    ),
+    (
+        "create-described-tokens",
+        "create a 2/2 green Wolf creature token, a 3/3 green Beast creature token",
+    ),
+    ("create-described-tokens", "create a 2/2 Elemental creature token that's all colors"),
+    (
+        "create-described-tokens",
+        'create a 2/2 white Human Knight creature token with "This token gets +2/+2 as long as an artifact entered the battlefield under your control this turn."',
+    ),
+    (
+        "return-up-to-described",
+        "return up to three target creature cards with total mana value 3 or less from your graveyard to the battlefield",
+    ),
+    ("return-up-to-described", "return up to X target cards from your graveyard to your hand"),
+    (
+        "attached-object-static",
+        "equipped creature gets +1/+1, is a Ninja in addition to its other types",
+    ),
+    ("attached-object-static", "enchanted permanent is a colorless Forest land"),
+    ("attached-object-static", "equipped creatures you control have flying and haste"),
+    (
+        "attached-object-static",
+        'equipped creature has "{T}, Unattach CARDNAME: Tap target creature."',
+    ),
+    ("destroy-up-to-described", "destroy up to one target artifact, up to one target creature"),
+    ("destroy-up-to-described", "destroy up to X target artifacts and/or enchantments"),
+    ("move-described-target", "exile target black or red permanent"),
+    (
+        "move-described-target",
+        "exile target creature and all other creatures with the same name as that creature",
+    ),
+    (
+        "move-described-target",
+        "return target white or black creature you control to its owner's hand",
+    ),
+    ("player-moves-own-objects", "target opponent exiles a card from their hand"),
+    (
+        "player-moves-own-objects",
+        "each player returns two land cards from their graveyard to the battlefield",
+    ),
+    (
+        "player-moves-own-objects",
+        "target player sacrifices half the permanents they control of their choice, rounded down",
+    ),
     ("it-becomes-creature", "it becomes a 3/5 Spider creature with reach"),
     (
         "it-becomes-creature",
@@ -532,6 +600,16 @@ NON_MATCHES = [
     "until end of turn, target creature gets +1/+1",
     'until end of turn, this becomes a copy of target creature with "{T}: Add {G}."',
     'until end of turn, target creature gains "{T}: Add {G}."',
+    "this deals 3 damage to each of those permanents and/or players instead if there are seven or more cards in your graveyard",
+    "it deals that much damage to each other opponent",
+    'create a 1/1 red Satyr creature token with "This token can\'t block." if the creature had power 4 or greater, create two of those tokens instead',
+    "put a +1/+1 counter on target creature",
+    "enchanted creature gets +2/+2",
+    "equipped creature has flying",
+    "destroy target creature",
+    "exile target creature an opponent controls until this leaves the battlefield",
+    "each opponent sacrifices a creature of their choice",
+    "each player sacrifices all lands they control instead if there are seven or more cards in your graveyard",
     "target creature becomes a copy of another target creature",
     "it becomes a 4/4 creature until end of turn",
     "target creature becomes the target of an ability",
