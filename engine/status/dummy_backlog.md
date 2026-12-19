@@ -9,11 +9,11 @@ the rules session builds from the top. Status: `recognised` (inactive), `impleme
 plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
-Parsed:     cards 32569 of 33032 (98.60%); abilities 63110 of 63612 (99.21%)
-Working:    cards 19602 of 33032 (59.34%); abilities 47798 of 63612 (75.14%)
+Parsed:     cards 32568 of 33032 (98.60%); abilities 63110 of 63613 (99.21%)
+Working:    cards 19618 of 33032 (59.39%); abilities 47814 of 63613 (75.16%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 866
-Top  5000: parsed 4923, working 3160
+Top  5000: parsed 4923, working 3163
 ```
 
 ## Named kinds
@@ -31,11 +31,11 @@ Top  5000: parsed 4923, working 3160
 | `blocker-filter-restriction` | recognised | - | 0 / 3 / 40 | 0 | 5 | 48 | Prowler's Helm, Feasting Hobbit, Locke, Treasure Hunter | a blocking restriction on the attacker side: the subject can't be blocked by creatures matching the filter (or, with "except by", by creatures not matching it), or the filtered creatures can't block it; for the stated duration (static, this turn, this combat) (CR 509.1b) |
 | `ability-cost-reduction` | recognised | - | 0 / 3 / 17 | 0 | 7 | 24 | Fighter Class, Silver-Fur Master, Strong Back | activated abilities matching the filter (of the named permanents, equip, ninjutsu, cycling, boast, exhaust abilities you activate, those that target the named permanent...) cost the named mana less to activate (CR 601.2f) |
 | `vote` | recognised | - | 0 / 3 / 14 | 0 | 3 | 16 | Expropriate, Council's Judgment, Selvala's Stampede | a vote: starting with the controller and going in turn order, each player votes for one of the named options; the outcome follows the votes as the card says (CR 701.38) |
+| `becomes-creature-with-quoted-ability` | recognised | - | 0 / 3 / 12 | 0 | 3 | 12 | Raging Ravine, Den of the Bugbear, Restless Spire | this permanent (or the one named) becomes a creature with the stated power and toughness, colours, creature types and keywords, and has the quoted ability, keeping its other types ("it's still a land"); until end of turn if stated, otherwise indefinitely (layers 4, 5, 6 and 7b; the man-lands, the Genju, Druid Class) (CR 613.1d) |
 | `others-enter-with-additional-counters` | implemented | replacement | 0 / 3 / 9 | 1 | 8 | 22 | Metallic Mimic, Giada, Font of Hope, Dragonstorm Globe | a replacement: each permanent matching the filter (other creatures you control, of the chosen type, ...) enters with N additional counters of the named kind (N fixed or counted, e.g. for each mana from an artifact source spent to cast it) (CR 614.1c) |
 | `draw-replacement` | recognised | - | 0 / 3 / 7 | 0 | 3 | 10 | Notion Thief, Underrealm Lich, Alms Collector | a replacement effect for card draws: if the named player would draw (a card, or two or more), the stated event happens instead (related: draw-more-instead) (CR 614.11) |
 | `counter-placement-replacement` | implemented | replacement | 0 / 3 / 3 | 1 | 5 | 7 | Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion | a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead (CR 614.1a) |
 | `spell-count-limit` | implemented | - | 0 / 3 / 3 | 0 | 6 | 11 | Deafening Silence, Archon of Emeria, Ethersworn Canonist | the named players can't cast more than N spells (of the stated kind) each turn; a cast beyond the limit is illegal (CR 101.2) |
-| `prevent-all-damage` | recognised | replacement | 0 / 2 / 43 | 0 | 2 | 49 | Crystal Barricade, The Wanderer, Blessed Sanctuary | a prevention effect: prevent all (combat, or noncombat) damage that the named sources would deal, or that would be dealt to the named recipients, for the named duration (this turn, this combat, until your next turn, or while the named condition holds) (CR 615.1a) |
 | `prevent-damage-if-would-be-dealt` | recognised | replacement | 0 / 2 / 23 | 0 | 2 | 25 | Gisela, Blade of Goldnight, Temple Altisaur, Reidane, God of the Worthy // Valkmira, Protector's Shield | a static prevention shield: if a source matching the filter would deal (combat, noncombat) damage to the named recipients, prevent that damage, N of it, half of it rounded up, or all but N of it (CR 615.1a) |
 | `damage-redirect` | recognised | replacement | 0 / 2 / 19 | 0 | 4 | 21 | Pariah, Pariah's Shield, Ancient Adamantoise | a redirection effect: all damage (or the next N damage) that would be dealt to the named recipients, from the named sources and for the named duration, is dealt to the named other permanent or player instead (CR 614.9) |
 | `damage-amount-increase` | recognised | replacement | 0 / 2 / 9 | 0 | 3 | 16 | Fated Firepower, Collective Inferno, Mjölnir, Hammer of Thor | if a source matching the filter would deal damage (to the named recipients, for the named duration), it deals double or triple that damage, or that much plus the named amount, instead; "double all damage X would deal" is the same with no recipient filter (CR 614.1a) |
@@ -86,6 +86,7 @@ Top  5000: parsed 4923, working 3160
 | `villainous-choice` | recognised | - | 0 / 1 / 2 | 0 | 1 | 2 | Ensnared by the Mara, Genesis of the Daleks | the player faces a villainous choice: they choose one of the two options, and everything in it is done (an impossible option may be chosen and done as far as possible) (CR 701.55a) |
 | `cant-cast-during-combat` | recognised | - | 0 / 1 / 1 | 0 | 1 | 3 | Marisi, Breaker of the Coil, Megatron, Tyrant // Megatron, Destructive Force, Basandra, Battle Seraph | the named players can't cast spells during combat (CR 601.3) |
 | `counters-cant-be-put` | recognised | - | 0 / 1 / 1 | 0 | 1 | 3 | Solemnity, Darksteel Angel, Melira, Sylvok Outcast | the named objects can't have counters (of the named kind) put on them, including as they enter; or the named players can't get counters (CR 122.6) |
+| `prevent-all-damage` | implemented | replacement | 0 / 0 / 32 | 0 | 2 | 49 | Crystal Barricade, The Wanderer, Blessed Sanctuary | a prevention effect: prevent all (combat, or noncombat) damage that the named sources would deal, or that would be dealt to the named recipients, for the named duration (this turn, this combat, until your next turn, or while the named condition holds) (CR 615.1a) |
 | `attack-as-though-no-defender` | recognised | - | 0 / 0 / 22 | 0 | 1 | 28 | Felothar the Steadfast, High Alert, Faithbound Judge // Sinner's Judgment | the subject can attack (this turn, or while the stated condition holds) as though it didn't have defender (CR 702.3b) |
 | `attack-block-alone-restriction` | recognised | drawback | 0 / 0 / 13 | 0 | 1 | 15 | Master of Cruelties, Loyal Pegasus, Mogg Flunkies | the subject can't attack (or block, or either) alone, or can attack only alone; "unless ..." switches it off (CR 508.1c) |
 | `gain-control` | recognised | - | 0 / 0 / 13 | 0 | 0 | 25 | Olivia Voldaren, The Akroan War, The Horus Heresy | the ability's controller gains control of the named permanent(s), for the named duration (for as long as this remains on the battlefield, until the end of your next turn...) or indefinitely (CR 613.1b) |
@@ -194,7 +195,7 @@ Top  5000: parsed 4923, working 3160
 | `keyword-partner-with` | implemented | - | 0 / 0 / 0 | 0 | 5 | 52 | Alisaie Leveilleur, Alphinaud Leveilleur, Pippin, Warden of Isengard | keyword: when this enters, target player may search their library for the card named `keywords[0]`, reveal it, put it into their hand, then shuffle (and the deck-building pairing) (CR 702.124) |
 | `keyword-miracle` | implemented | - | 0 / 0 / 0 | 0 | 5 | 17 | Reforge the Soul, Temporal Mastery, Metamorphosis Fanatic | keyword: when you draw this card, if it's the first card you drew this turn, you may reveal it and cast it for `pay_cost` (CR 702.94a) |
 | `keyword-impending` | implemented | - | 0 / 0 / 0 | 0 | 5 | 6 | Overlord of the Hauntwoods, Overlord of the Balemurk, Overlord of the Floodpits | keyword: an alternative cost `pay_cost`: enters with `amount` time counters, isn't a creature while it has one, and removes one at the beginning of your end step (CR 702.176a) |
-| `doesnt-untap-next-untap-step` | implemented | - | 0 / 0 / 0 | 0 | 4 | 98 | Vorinclex, Voice of Hunger, Junk Winder, Tamiyo, Field Researcher | the targets (targets) don't untap during their controller's next untap step only: a one-turn freeze ending after that player's next untap step (CR 502.3) |
+| `doesnt-untap-next-untap-step` | implemented | - | 0 / 0 / 0 | 0 | 4 | 99 | Vorinclex, Voice of Hunger, Junk Winder, Tamiyo, Field Researcher | the targets (targets) don't untap during their controller's next untap step only: a one-turn freeze ending after that player's next untap step (CR 502.3) |
 | `prepared` | implemented | - | 0 / 0 / 0 | 0 | 4 | 41 | Studious First-Year // Rampant Growth, Emeritus of Woe // Demonic Tutor, Blazing Firesinger // Seething Song | the prepared designation: "this enters prepared" / "this becomes prepared" marks the permanent so its prepared ability (the card's other face) can be used |
 | `keyword-encore` | implemented | - | 0 / 0 / 0 | 0 | 4 | 26 | Impulsive Pilferer, Angel of Indemnity, Phyrexian Triniform | keyword: exile this card from your graveyard and pay `pay_cost`: for each opponent, create a token copy that attacks that opponent this turn if able, gains haste, and is sacrificed at the next end step (sorcery speed) (CR 702.141a) |
 | `damage-cant-be-prevented` | implemented | - | 0 / 0 / 0 | 0 | 4 | 9 | Frenzied Baloth, Questing Beast, Sunspine Lynx | the named damage (all damage, combat damage, the damage this deals or that creatures you control deal; for the named duration) can't be prevented: prevention effects still apply but prevent nothing (CR 615.12) |
@@ -319,7 +320,7 @@ Top  5000: parsed 4923, working 3160
 | `untap-attackers` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | untap every creature (you control, if stated) that attacked this turn (needs a record of this turn's attackers) (CR 701.26) |
 | `vote-result` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the stated effect done for each vote of the stated kind (or each vote a player or object received), or to the players who voted as stated, after a vote made earlier in this ability (CR 701.38a) |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 4553)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 4551)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.
@@ -348,10 +349,10 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-activated-except-it-has` | 1 / 4 / 6 | 1 | 4 | 6 | Thespian's Stage, Kiki-Jiki, Mirror Breaker, Fable of the Mirror-Breaker // Reflection of Kiki-Jiki |
 | `unread-trigger-enchanted-player-is` | 1 / 4 / 6 | 1 | 4 | 6 | Curse of Opulence, Grievous Wound, Curse of Verbosity |
 | `unread-plain-of-putting-it` | 1 / 3 / 25 | 1 | 3 | 26 | Force of Negation, Delay, Syncopate |
-| `unread-triggered-at-the-beginning` | 1 / 3 / 22 | 1 | 4 | 28 | Moraug, Fury of Akoum, Shadrix Silverquill, Astarion, the Decadent |
 | `unread-triggered-if-you-didnt` | 1 / 3 / 14 | 1 | 4 | 16 | Springheart Nantuko, Chainer, Nightmare Adept, The Chain Veil |
 | `unread-plain-equal-to-the` | 1 / 3 / 9 | 1 | 4 | 10 | Windfall, Whispering Madness, Soul's Majesty |
 | `unread-plain-if-an-opponent` | 1 / 2 / 19 | 1 | 2 | 21 | Veil of Summer, Aven Mindcensor, Into the Story |
+| `unread-triggered-at-the-beginning` | 1 / 2 / 16 | 1 | 3 | 23 | Moraug, Fury of Akoum, Shadrix Silverquill, Astarion, the Decadent |
 | `unread-plain-named-this-in` | 1 / 2 / 13 | 1 | 2 | 13 | Rite of Flame, Ancestral Anger, Accumulated Knowledge |
 | `unread-activated-activate-an-ability` | 1 / 2 / 10 | 1 | 3 | 12 | Secluded Courtyard, Eclipsed Realms, Jasmine Dragon Tea Shop |
 | `unread-plain-instead` | 1 / 2 / 8 | 1 | 2 | 8 | Tear Asunder, Galadriel's Dismissal, Firebending Lesson |

@@ -498,9 +498,9 @@
    "Spells your opponents cast from graveyards or from exile cost {2} more to cast.",
    "Spells your opponents cast that target one or more commanders you control cost {3} more to cast.",
    "Spells your opponents cast that target this creature cost an additional 3 life to cast.",
+   "Spells your opponents cast that target you or a permanent you control cost {2} more to cast.",
    "Spells your opponents cast with the chosen name cost {2} more to cast.",
-   "When this enters, the next noncreature spell target opponent casts costs {2} more to cast.",
-   "• Dragons - Spells your opponents cast that target you or a permanent you control cost {2} more to cast."
+   "When this enters, the next noncreature spell target opponent casts costs {2} more to cast."
   ]
  },
  "spell-count-limit": {
