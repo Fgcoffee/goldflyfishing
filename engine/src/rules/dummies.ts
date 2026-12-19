@@ -44,7 +44,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -114,6 +114,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "delayed-trigger-for-duration": (e) => tideOf(String(e.text ?? "")) !== null,
   "players-cant-search-libraries": (e) => searchBanOf(String(e.text ?? "")),
   "legend-rule-off": (e) => legendRuleOffOf(String(e.text ?? "")) !== null,
+  "exiled-name-cant-be-cast": (e) => exiledNameOf(String(e.text ?? "")),
   "chosen-name-cant-be-cast": (e) => chosenNameCastOf(String(e.text ?? "")) !== null,
   "chosen-name-cant-be-activated": (e) => chosenNameActivateOf(String(e.text ?? "")) !== null,
   "spell-cost-increase": (e) => perTargetIncreaseOf(String(e.text ?? "")) !== null || targetTaxOf(String(e.text ?? "")) !== null,
@@ -289,6 +290,24 @@ export function castForbiddenByChosenName(game: Game, card: GameObject, caster: 
   );
 }
 const CHOSEN_CAST: ReadonlySet<string> = new Set(["chosen-name-cant-be-cast"]);
+
+/**
+ * Ixalan's Binding, Ashiok's Erasure: "Your opponents can't cast spells with
+ * the same name as the exiled card / a card exiled with this." CR 601.3: such
+ * a spell can't begin to be cast; the names are those of the cards linked to
+ * the permanent in exile (CR 607.2a).
+ */
+export function castForbiddenByExiledName(game: Game, caster: PlayerId, castName: string): boolean {
+  if (!castName) return false;
+  return permanents(game).some((p) => {
+    if (p.controller === caster) return false;
+    if (!dummiesOf(game, p, EXILED_NAME).some((d) => exiledNameOf(String(d.text ?? "")))) return false;
+    return linkedObjects(game, p.id).some((o) => o.zone === Zone.EXILE && characteristicsOf(game, o).name === castName);
+  });
+}
+const EXILED_NAME: ReadonlySet<string> = new Set(["exiled-name-cant-be-cast"]);
+const exiledNameOf = (text: string): boolean =>
+  /^your opponents can't cast spells with the same name as (?:the exiled card|a card exiled with (?:this|cardname))\.?$/i.test(text.trim());
 
 /** CR 602.5: an activated ability of a source with a name some permanent's choice forbids can't be activated. */
 export function activationForbiddenByChosenName(game: Game, source: GameObject, isManaAbility: boolean): boolean {
@@ -1127,7 +1146,7 @@ export function resolveDummy(
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast"].includes(String(effect.rule))) return true;
   if (effect.rule === "players-cant-search-libraries") {
     // Shadow of Doubt: "... this turn" as a resolving instruction (Mindlock Orb is read where searches happen).
     if (/this turn/i.test(String(effect.text ?? ""))) game.turnHistory.set(SEARCH_BAN_KEY, 1);
