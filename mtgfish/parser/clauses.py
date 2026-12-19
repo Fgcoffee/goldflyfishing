@@ -6039,12 +6039,16 @@ def _life_condition(stream: Stream):
     if not stream.accept("has", "have"):
         stream.reset(mark)
         return None
+    exactly = stream.accept("exactly")
     amount = parse_value(stream)
     if amount is None:
         stream.reset(mark)
         return None
 
-    if stream.accept_phrase("or less") or stream.accept_phrase("or fewer"):
+    if exactly:
+        # "you have exactly 13 life" (Disciple of Perdition).
+        comparison = Comparison.EQ
+    elif stream.accept_phrase("or less") or stream.accept_phrase("or fewer"):
         comparison = Comparison.LE
     elif stream.accept_phrase("or more") or stream.accept_phrase("or greater"):
         comparison = Comparison.GE
@@ -6241,6 +6245,10 @@ _THIS_TURN_EVENTS: tuple[tuple[tuple[str, ...], str, bool, tuple[str, ...]], ...
     # "if you attacked this turn" (raid): one attack event per attacking
     # creature, so having attacked at all is a count of at least one.
     (("attacked",), "ATTACKS", True, ()),
+    # "if you descended this turn" (CR 700.11): a permanent card was put
+    # into your graveyard from anywhere this turn. Both engines emit
+    # DESCENDED for each such card, to its owner, and tally it per player.
+    (("descended",), "DESCENDED", True, ()),
 )
 
 

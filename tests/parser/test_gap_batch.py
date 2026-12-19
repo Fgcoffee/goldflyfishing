@@ -1262,3 +1262,31 @@ def test_keyword_action_with_x(card_db, name, kind):
     assert not _unread(ability)
     node = next(n for e in ability.effects for n in e.walk() if n.kind.name == kind)
     assert not node.amount.is_constant
+
+
+@pytest.mark.parametrize("name, kind", [("Flame of Anor", "CONTROLS_MATCHING"), ("Molten Collapse", "EVENT_THIS_TURN")])
+def test_mode_upgrade_on_a_single_condition(card_db, name, kind):
+    """CR 700.2: "Choose one. If <condition>, you may choose two/both instead."
+    The printed one stays the floor."""
+    from mtgfish.parser.compile import parse_card
+
+    mode = next(e for a in parse_card(card_db.lookup(name)).faces[0].abilities for e in a.effects if e.kind is EffectKind.CHOOSE_MODE)
+    condition, budget, up_to, at_least = mode.modes_instead
+    assert condition.kind.name == kind and budget == 2 and up_to and at_least == 1
+
+
+def test_mode_upgrade_refuses_a_compound_condition(card_db):
+    """"you control an artifact and an enchantment" would read as either one."""
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup("Soul Transfer")).faces[0]
+    assert not any(e.kind is EffectKind.CHOOSE_MODE for a in face.abilities for e in a.effects)
+
+
+def test_exactly_n_life_and_descended_conditions():
+    from mtgfish.parser.clauses import parse_condition_text
+
+    life = parse_condition_text(Stream.of("you have exactly 13 life,"))
+    assert life.kind.name == "LIFE" and life.constraint.comparison.name == "EQ"
+    descended = parse_condition_text(Stream.of("you descended this turn,"))
+    assert descended.kind.name == "EVENT_THIS_TURN"
