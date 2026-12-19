@@ -486,6 +486,18 @@ MATCHES = [
         "becomes-creature-with-quoted-ability",
         "target land you control becomes a creature with haste and \"This creature's power and toughness are each equal to the number of lands you control.\" it's still a land",
     ),
+    (
+        "damage-to-described-recipients",
+        "this deals 2 damage to target creature and each other creature that shares a color with it",
+    ),
+    (
+        "damage-to-described-recipients",
+        "it deals 3 damage to the player or planeswalker it's attacking",
+    ),
+    (
+        "damage-to-described-recipients",
+        "this deals X damage to that player, where X is 4 minus the number of cards in their hand",
+    ),
     ("it-becomes-creature", "it becomes a 3/5 Spider creature with reach"),
     (
         "it-becomes-creature",
@@ -532,6 +544,8 @@ NON_MATCHES = [
     "until end of turn, target creature gets +1/+1",
     'until end of turn, this becomes a copy of target creature with "{T}: Add {G}."',
     'until end of turn, target creature gains "{T}: Add {G}."',
+    "this deals 3 damage to each of those permanents and/or players instead if there are seven or more cards in your graveyard",
+    "it deals that much damage to each other opponent",
     "target creature becomes a copy of another target creature",
     "it becomes a 4/4 creature until end of turn",
     "target creature becomes the target of an ability",

@@ -887,6 +887,22 @@ DUMMIES = (
         ),
     ),
     Dummy(
+        "damage-to-described-recipients",
+        "the source deals the stated damage (a number, or X as the words define it; each amount to"
+        " its own recipient where several are stated, Char, Arc Trail) to each"
+        ' recipient the words describe: a group with a rider ("each creature that shares a colour'
+        ' with it", "each opponent who chose silence"), a target with an unusual restriction, or'
+        " the player or planeswalker named by the event; the damage grammar can't scope them",
+        "120.3",
+        whole=(
+            r"(?:this|it)(?: creature| spell| permanent| land| artifact| enchantment)? deals"
+            r" (?:\d+|x|x plus \d+) damage(?: divided evenly, rounded down,)? (?:to|among)"
+            r" (?!(?:any target|you|target (?:creature|player|opponent|planeswalker|creature or"
+            r" planeswalker|player or planeswalker)|each (?:other )?(?:creature|opponent|player))\.)"
+            r"(?:(?!\binstead\b)[^.])+\.",
+        ),
+    ),
+    Dummy(
         "reveal-until",
         "the player reveals cards from the top of their library until they reveal a card of the kind"
         " named (or as many as named); what is done with the revealed cards is read apart",
