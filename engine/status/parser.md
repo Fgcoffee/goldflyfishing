@@ -16,6 +16,7 @@ message, at each check-in; direct messages to the auditor are refused).
 - approximate-trigger went from 688 to 632 cards.
 - F98 is not done. The proposal below has no answer yet.
 - Not started: cycling (needs the CYCLED event) and the Siege mode lines.
+- Next window, from the auditor (02:45): `_end_of_combat_names_nothing` (compile.py) refuses seven cards whose "it" is the trigger's own source: Runaway Carriage, Mardu Blazebringer, Fog Elemental, and Clockwork Beetle, Condor, Dragon and Vorrac. "Sacrifice it at end of combat" and "remove a +1/+1 counter from it at end of combat" should bind "it" to the source, as an undelayed "it" is. It arrived too late to land before the 03:35 cutoff with a lock check and the tests.
 
 ## 19 Dec window: proposals for the rules agent (F98, cycling)
 
