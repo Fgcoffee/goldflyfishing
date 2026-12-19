@@ -152,6 +152,15 @@ DUMMIES: tuple[Dummy, ...] = (
         ),
     ),
     Dummy(
+        "anchor-word-ability",
+        "an ability preceded by an anchor word (\"• Khans - ...\" after \"As this enters, choose"
+        " Khans or Dragons\"): the permanent has the rest of the line as an ability only if that word"
+        " was chosen as it entered; the as-enters-choose choice has to be kept on the permanent for"
+        " this to ask",
+        "607.2m",
+        grammar=True,
+    ),
+    Dummy(
         "as-enters-choose",
         "as this enters, its controller makes the stated choice (a colour, a creature type, a card"
         " name, an opponent, a number, a basic land type...) and the permanent remembers it for its"

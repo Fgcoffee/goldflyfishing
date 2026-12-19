@@ -1303,3 +1303,71 @@ def test_end_of_combat_it_is_the_source(card_db, name):
     assert not _unread(ability)
     inner = ability.effects[0].children[0]
     assert inner.targets.source_only and not inner.targets.remembered
+
+
+@pytest.mark.parametrize("name, kind", [("Wavebreak Hippocamp", "NOT"), ("Mongrel Pack", "AND")])
+def test_trigger_during_tail_is_an_intervening_if(card_db, name, kind):
+    """CR 603.4, 500.2: "during each opponent's turn", "during combat"."""
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_card
+
+    ability = next(a for a in parse_card(card_db.lookup(name)).faces[0].abilities if a.trigger is not None and "during" in a.text)
+    assert not _unread(ability) and ability.trigger.intervening_if.kind.name == kind
+
+
+def test_enters_from_a_graveyard(card_db):
+    from mtgfish.parser.compile import parse_card
+    from mtgfish.rules.kernel.enums import Zone
+
+    ability = next(a for a in parse_card(card_db.lookup("Oscorp Industries")).faces[0].abilities if "from a graveyard" in a.text)
+    assert ability.trigger.from_zones == frozenset({Zone.GRAVEYARD})
+
+
+@pytest.mark.parametrize("name", ["Ash Zealot", "Burning Vengeance"])
+def test_cast_from_a_zone_is_not_read_as_a_spell_in_that_zone(card_db, name):
+    """CR 601.2a: the cast spell is on the stack; "from your graveyard" is
+    where it was cast from, which no filter asks yet."""
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_card
+
+    ability = next(a for a in parse_card(card_db.lookup(name)).faces[0].abilities if "cast" in a.text and "from" in a.text)
+    assert _unread(ability)
+
+
+def test_keyword_or_is_any_of():
+    from mtgfish.parser.nouns import parse_object_filter
+
+    spec = parse_object_filter(Stream.of("creature with flying or reach."))
+    assert not spec.has_keyword and [a.has_keyword for a in spec.any_of] == [("flying",), ("reach",)]
+    spec = parse_object_filter(Stream.of("creature without flying or reach."))
+    assert spec.lacks_keyword == ("flying", "reach")
+
+
+def test_combat_on_each_opponents_turn_and_in_a_turn(card_db):
+    from mtgfish.parser.compile import parse_card
+    from mtgfish.rules.kernel.query import PlayerScope
+
+    ability = next(a for a in parse_card(card_db.lookup("Sentinel of the Eternal Watch")).faces[0].abilities if a.trigger is not None)
+    assert ability.trigger.players.scope is PlayerScope.EACH_OPPONENT
+    ability = next(a for a in parse_card(card_db.lookup("Sneaky Snacker")).faces[0].abilities if a.trigger is not None)
+    assert ability.trigger.ordinal == 3
+
+
+def test_becomes_blocked_by_a_kind_of_creature(card_db):
+    from mtgfish.parser.compile import parse_card
+    from mtgfish.rules.kernel.enums import Color
+
+    ability = next(a for a in parse_card(card_db.lookup("Phyrexian Slayer")).faces[0].abilities if a.trigger is not None)
+    assert ability.trigger.source.colors_any == Color.WHITE or ability.trigger.source.colors_all == Color.WHITE
+
+
+@pytest.mark.parametrize("name", ["Citadel Siege", "Monastery Siege"])
+def test_anchor_word_abilities_are_gated(card_db, name):
+    """CR 607.2m: "• Khans - ..." exists only if Khans was chosen; every
+    such ability is headed by the anchor-word placeholder, so none runs
+    whichever word was chosen."""
+    from mtgfish.parser.compile import parse_card
+
+    anchored = [a for a in parse_card(card_db.lookup(name)).faces[0].abilities if a.text.startswith("•")]
+    assert len(anchored) == 2
+    assert all(a.effects[0].rule == "anchor-word-ability" for a in anchored)

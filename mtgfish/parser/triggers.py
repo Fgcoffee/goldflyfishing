@@ -25,6 +25,7 @@ from ..rules.kernel.query import (
     ObjectFilter,
     PlayerFilter,
     PlayerScope,
+    Value,
     ValueKind,
 )
 from .nouns import parse_object_filter, parse_player_filter
@@ -169,13 +170,32 @@ def _becomes_blocked_by_a_creature(stream: Stream, subject) -> TriggerCondition 
     mark = stream.mark()
     if not READ_BLOCKED_BY:
         return None
-    if not stream.accept_phrase("becomes blocked by a creature") or stream.peek().kind is not TokenKind.PUNCT:
+    if not stream.accept_phrase("becomes blocked by"):
+        return None
+    # "by a creature", "by a non-Wall creature", "by an artifact creature",
+    # "by a white creature": one blocker, of that kind, as the event's
+    # source. Not "by two or more creatures" (a count of blockers).
+    if not stream.at("a", "an"):
+        stream.reset(mark)
+        return None
+    from dataclasses import replace as _r
+
+    blocker = parse_object_filter(stream)
+    if (
+        blocker is None
+        or stream.peek().kind is not TokenKind.PUNCT
+        or not (blocker.types_all & CardType.CREATURE)
+        or blocker.up_to
+        or (blocker.count is not None and blocker.count != Value.of(1))
+        or blocker.controller is not ControllerRelation.ANY
+        or blocker.any_of
+    ):
         stream.reset(mark)
         return None
     return TriggerCondition(
         event_kinds=frozenset({EventKind.BECOMES_BLOCKED_BY}),
         subject=subject,
-        source=ObjectFilter(types_all=CardType.CREATURE),
+        source=_r(blocker, count=None),
         text="whenever something becomes blocked by a creature",
     )
 
@@ -437,6 +457,15 @@ def _step_trigger(stream: Stream) -> TriggerCondition | None:
                     YOU if stream.accept_phrase("on your turn") else None
                 )
                 stream.reset(look)
+                if players is None:
+                    # "at the beginning of combat on each opponent's turn"
+                    # (Avatar of the Resolute-style), "on each player's
+                    # turn": the turn's owner, read and consumed here as
+                    # "each opponent's upkeep" is.
+                    if stream.accept_phrase("on each opponent's turn"):
+                        players = PlayerFilter(PlayerScope.EACH_OPPONENT)
+                    elif stream.accept_phrase("on each player's turn"):
+                        players = PlayerFilter(PlayerScope.EACH_PLAYER)
             return TriggerCondition(
                 event_kinds=frozenset({kind}),
                 players=players,
@@ -975,7 +1004,7 @@ def _subject_event(stream: Stream, subject: ObjectFilter) -> TriggerCondition | 
             subject = _r(subject, controller=ControllerRelation.YOU)
         elif stream.at_phrase("under an opponent's control") or stream.at_phrase("under your control"):
             return None
-        subject, origin = _entry_origin(stream, subject)
+        subject, origin = _entry_origin(stream, _entry_state(stream, subject))
         return TriggerCondition(
             event_kinds=frozenset({EventKind.ENTERS_BATTLEFIELD}),
             subject=subject,
@@ -1574,6 +1603,8 @@ def _each_turn_tail(stream: Stream) -> None:
         stream.accept_phrase("each turn")
         or stream.accept_phrase("this turn")
         or stream.accept_phrase("each of their turns")
+        # "When you draw your third card in a turn" (CR 603.2): the same count.
+        or stream.accept_phrase("in a turn")
     )
 
 
