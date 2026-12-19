@@ -335,3 +335,5 @@ Mana Flare
 High Tide
 Urborg, Tomb of Yawgmoth
 Dryad Arbor
+Clone
+Student of Warfare
