@@ -364,7 +364,8 @@
    "The next time you would draw a card this turn, instead put the top card of the exiled pile into its owner's hand.",
    "The next time you would draw a card this turn, this enchantment deals 2 damage to any target instead.",
    "The next time you would draw a card this turn, you gain 5 life instead.",
-   "The next time you would lose the game this turn, instead draw seven cards and your life total becomes 1."
+   "The next time you would lose the game this turn, instead draw seven cards and your life total becomes 1.",
+   "{TK}{TK} - {T}: The next time target player would roll one or more dice this turn, instead they roll that many dice plus one, then you choose one of those rolls to ignore."
   ]
  },
  "nonbasic-lands-are-type": {
@@ -409,6 +410,58 @@
   ],
   "rejected": []
  },
+ "prevent-all-damage": {
+  "accepted": [
+   "Prevent all damage that creatures would deal to players this turn.",
+   "Prevent all damage that would be dealt this turn to creatures you control.",
+   "Prevent all damage that would be dealt to you and creatures you control this turn.",
+   "Prevent all damage that would be dealt to you and permanents you control this turn.",
+   "Prevent all noncombat damage that would be dealt to Spirits you control.",
+   "Prevent all noncombat damage that would be dealt to creatures you control.",
+   "Prevent all noncombat damage that would be dealt to other creatures you control.",
+   "Prevent all noncombat damage that would be dealt to you and creatures you control.",
+   "Prevent all noncombat damage that would be dealt to you and other permanents you control."
+  ],
+  "rejected": [
+   "As long as this creature is attacking, prevent all damage Deserts would deal to this creature and to creatures banded with this creature.",
+   "As long as you control a permanent of each color, prevent all damage that would be dealt to you.",
+   "As long as you control another creature, prevent all damage that would be dealt to this creature by spells that target it.",
+   "As long as you have a full party, prevent all damage that would be dealt to equipped creature.",
+   "Prevent all combat damage X target creatures would deal this turn.",
+   "Prevent all combat damage a creature of your choice would deal this turn.",
+   "Prevent all combat damage blue creatures and black creatures would deal this turn.",
+   "Prevent all combat damage target creature would deal this turn.",
+   "Prevent all combat damage that would be dealt by creatures other than target creature this turn.",
+   "Prevent all combat damage that would be dealt this turn by creatures with no +1/+1 counters on them.",
+   "Prevent all combat damage that would be dealt to this creature by enchanted creatures.",
+   "Prevent all damage a red source of your choice would deal this turn.",
+   "Prevent all damage a source of your choice would deal this turn.",
+   "Prevent all damage a source of your choice would deal to you this turn.",
+   "Prevent all damage one or two target creatures would deal this turn.",
+   "Prevent all damage target creature would deal this turn.",
+   "Prevent all damage target spell would deal this turn.",
+   "Prevent all damage that black sources and red sources would deal this turn.",
+   "Prevent all damage that sources of the color of your choice would deal this turn.",
+   "Prevent all damage that this creature would deal to red creatures.",
+   "Prevent all damage that this creature would deal to snow creatures.",
+   "Prevent all damage that would be dealt by up to one target creature for as long as this Saga remains on the battlefield.",
+   "Prevent all damage that would be dealt this turn by a source of your choice that shares a color with the exiled card.",
+   "Prevent all damage that would be dealt this turn to another target creature with a +1/+1 counter on it.",
+   "Prevent all damage that would be dealt this turn to up to two target creatures.",
+   "Prevent all damage that would be dealt to a creature by another creature if they share a color.",
+   "Prevent all damage that would be dealt to another target creature this turn by sources of the color of your choice.",
+   "Prevent all damage that would be dealt to enchanted creature by sources of the last chosen color.",
+   "Prevent all damage that would be dealt to target player or planeswalker this turn by sources of the color of your choice.",
+   "Prevent all damage that would be dealt to this creature by creatures it's blocking.",
+   "Prevent all damage that would be dealt to this creature by enchanted creatures.",
+   "Prevent all damage that would be dealt to you and creatures you control this turn by creatures.",
+   "Prevent all damage that would be dealt to you and permanents you control by sources with the chosen name.",
+   "Prevent all damage that would be dealt to you this turn by a source of your choice that shares a color with the mana spent on this activation cost.",
+   "Prevent all damage that would be dealt to you this turn by a source of your choice.",
+   "Prevent all noncombat damage that would be dealt to equipped creature.",
+   "Until your next turn, prevent all damage target permanent would deal."
+  ]
+ },
  "spell-cost-increase": {
   "accepted": [
    "Spells your opponents cast that target a Merfolk you control cost {2} more to cast.",
@@ -433,7 +486,6 @@
   ],
   "rejected": [
    "As long as this is on the stack, spells that target it cost {2} more to cast.",
-   "During turns other than yours, this spell costs {3} more to cast.",
    "Each artifact spell costs {1} more to cast for each artifact its controller controls.",
    "Each spell a player casts costs {1} more to cast for each other spell that player has cast this turn.",
    "Each spell costs {3} more to cast except during its controller's turn.",

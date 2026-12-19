@@ -1020,6 +1020,15 @@ things, which I haven't started (for the auditor to decide):
     the enum.)
   - The other trigger tails (what was attacked, cast-from zone, EXILED's
     from_zone, BLOCKS_CREATURE): not yet; next window.
+- **Built: `prevent-all-damage`, the untargeted wordings** (20 Dec; Divine
+  Light, Safe Passage, Endure, Chameleon Blur; Mark of Asylum, Crystal
+  Barricade, Blessed Sanctuary, The Wanderer, Drogskol Reinforcements). CR
+  615.1a: read into the engine's PREVENT_DAMAGE (all of it): the "this
+  turn" spells register an end-of-turn prevention as they resolve
+  (`spellStaticsAsItResolves`); the permanents' "prevent all noncombat
+  damage that would be dealt to ..." become static prevention effects.
+  Targeted and chosen-source wordings stay unread (9 of 46). Test:
+  `prevent_all_real.test.ts`. Unlock review: 0 errors, 0 differ.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,
