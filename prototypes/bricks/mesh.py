@@ -1955,13 +1955,25 @@ def mesh_text(text: str, mode: str, reading: Reading) -> list[Effect]:
     )
     s, quotes = normalise(text, "CARDNAME", keep_words=True)
     s = re.sub(r"^[a-z' -]+ — (?!.*@kw)", "", s)
+    # "+ {1} - Exchange control of two target creatures." (Spree, CR 702.172a): the
+    # mode's additional cost, kept as a placeholder, then the mode's instructions
+    spree = re.match(r"^\+ ((?:@mana=\S+ ?)+)- ", s)
+    if spree:
+        s = s[spree.end() :]
     sentences = [units_of_sentence(x.strip(" ,.")) for x in s.split(" . ") if x.strip(" .,")]
     if not sentences:
         raise Gap("no instructions")
     global _CHOOSING
     glued, unread = Counter(reading.glued), list(reading.unread)
+    cost = (
+        [placeholder("spree mode cost", "+ " + unfuzz(spree.group(1), quotes).strip())]
+        if spree
+        else []
+    )
     try:
-        return finish(read_sentences(sentences, quotes, mode, reading), unfuzz(s, quotes), reading)
+        return cost + finish(
+            read_sentences(sentences, quotes, mode, reading), unfuzz(s, quotes), reading
+        )
     except Gap as gap:
         if not str(gap).startswith(_CHOSEN_GAP) or not reading.partial:
             raise
@@ -1970,7 +1982,9 @@ def mesh_text(text: str, mode: str, reading: Reading) -> list[Effect]:
     reading.glued, reading.unread = glued, unread
     _CHOOSING = False
     try:
-        return finish(read_sentences(sentences, quotes, mode, reading), unfuzz(s, quotes), reading)
+        return cost + finish(
+            read_sentences(sentences, quotes, mode, reading), unfuzz(s, quotes), reading
+        )
     finally:
         _CHOOSING = True
 
