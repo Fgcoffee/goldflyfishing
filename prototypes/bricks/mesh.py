@@ -1956,10 +1956,13 @@ def mesh_text(text: str, mode: str, reading: Reading) -> list[Effect]:
     s, quotes = normalise(text, "CARDNAME", keep_words=True)
     s = re.sub(r"^[a-z' -]+ — (?!.*@kw)", "", s)
     # "+ {1} - Exchange control of two target creatures." (Spree, CR 702.172a): the
-    # mode's additional cost, kept as a placeholder, then the mode's instructions
+    # mode's additional cost, kept as a placeholder, then the mode's instructions.
+    # "{P}{P} - Exile target nonland permanent." (CR 700.2i): the mode's pawprints,
+    # likewise; they are no cost, only what the mode counts for
     spree = re.match(r"^\+ ((?:@mana=\S+ ?)+)- ", s)
-    if spree:
-        s = s[spree.end() :]
+    paws = None if spree else re.match(r"^(@mana=(?:\{p\})+) - ", s)
+    if spree or paws:
+        s = s[(spree or paws).end() :]
     sentences = [units_of_sentence(x.strip(" ,.")) for x in s.split(" . ") if x.strip(" .,")]
     if not sentences:
         raise Gap("no instructions")
@@ -1968,6 +1971,8 @@ def mesh_text(text: str, mode: str, reading: Reading) -> list[Effect]:
     cost = (
         [placeholder("spree mode cost", "+ " + unfuzz(spree.group(1), quotes).strip())]
         if spree
+        else [placeholder("pawprint mode", unfuzz(paws.group(1), quotes).strip().upper())]
+        if paws
         else []
     )
     try:
@@ -2294,7 +2299,7 @@ def _hooked(stream: Stream):
     if not _clean_start(stream, start):
         _STATE["why"][key] = "starts partway through a phrase"
         return effects if meshing else None
-    if re.match(r"^\S+ - ", _rest(stream, start)):
+    if re.match(r"^(?!(?:\{P\})+ - )\S+ - ", _rest(stream, start)):
         # "Dragons - At the beginning of your upkeep, ...": a mode's label; the mode
         # is the modal reader's to make sense of, not an instruction to carry out
         _STATE["why"][key] = "a mode line"

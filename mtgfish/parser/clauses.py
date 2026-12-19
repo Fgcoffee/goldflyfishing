@@ -2837,9 +2837,18 @@ def _token_abilities(stream: Stream) -> tuple[tuple[str, ...], tuple]:
         return (), ()
 
     # One keyword can expand to several abilities (CR 702.16g: protection
-    # from two colours is two abilities), and the token spec keeps names.
-    keywords = tuple(dict.fromkeys(a.keyword for a in granted if a.keyword))
-    written = tuple(a for a in granted if not a.keyword)
+    # from two colours is two abilities), and the token spec keeps names: but
+    # only for a keyword that is its bare name ("flying"). A name is all the
+    # token gets of it, so "crew 1", "ward {2}", "toxic 1" or "protection from
+    # red" kept as one became a crew, ward or protection that asks or names
+    # nothing; those keep the ability the keyword registry built.
+    from ..rules.cr600_spells_and_abilities.abilities import Ability, AbilityKind
+
+    def bare(a) -> bool:
+        return bool(a.keyword) and a == Ability(AbilityKind.STATIC, keyword=a.keyword, text=a.keyword)
+
+    keywords = tuple(dict.fromkeys(a.keyword for a in granted if bare(a)))
+    written = tuple(a for a in granted if not bare(a))
     return keywords, written
 
 

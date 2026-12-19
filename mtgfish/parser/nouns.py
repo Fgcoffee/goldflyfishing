@@ -1500,11 +1500,31 @@ def _keyword_names(stream: Stream) -> tuple[str, ...]:
             # is left to the reader of the token's abilities instead.
             return ()
         look = stream.mark()
+        comma = stream.peek().text == ","
         stream.skip_punct(",")
-        if not stream.accept("and", "or"):
+        joined = stream.accept("and", "or")
+        nxt = stream.peek()
+        if (joined or comma) and nxt.text == '"':
+            # "token with flying and "This token can block only creatures with
+            # flying."": the quoted ability is the token's, and the reader of the
+            # token's abilities takes the whole run, keywords and all
+            return ()
+        if not joined and not (comma and nxt.kind is TokenKind.WORD and _starts_keyword(stream)):
+            # "with flying, vigilance, and haste": a comma joins the run too, if
+            # a keyword follows it
             stream.reset(look)
             break
     return tuple(names)
+
+
+def _starts_keyword(stream: Stream) -> bool:
+    """Whether a keyword ability's name starts at the stream's position ("first
+    strike"); not a keyword action ("with defender, reveal it")."""
+    from ..rules.cr700_additional_rules.keywords import KEYWORD_ABILITIES
+
+    token = stream.peek()
+    pair = f"{token.text} {stream.peek(1).text}".strip().lower()
+    return pair in KEYWORD_ABILITIES or token.lower in KEYWORD_ABILITIES
 
 
 def parse_comparison(stream: Stream) -> NumericConstraint | None:

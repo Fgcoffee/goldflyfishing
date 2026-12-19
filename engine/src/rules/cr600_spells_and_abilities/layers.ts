@@ -1157,8 +1157,13 @@ function settingTypesOf(game: Game, ce: { source: ObjectId }, current: Character
   return withTypeLine(current, settingTypes(current.typeLine, { types: num(effect.types), subtypes }));
 }
 
+/** CR 205.3i: the land types, known without the card catalog's registry. */
+const LAND_TYPES: ReadonlySet<string> = new Set(["Cave", "Desert", "Forest", "Gate", "Island", "Lair", "Locus", "Mine", "Mountain", "Plains", "Planet", "Power-Plant", "Sphere", "Swamp", "Tower", "Town", "Urza's", "Urza’s"]);
+
 function isLandType(subtype: string): boolean {
-  return (activeRegistry().typesFor(subtype) & CardType.LAND) !== 0;
+  // The engine's entry points install no registry, so the registry alone left
+  // Blood Moon's Breeding Pool a Forest Island Mountain (F103, CR 305.7).
+  return LAND_TYPES.has(subtype) || (activeRegistry().typesFor(subtype) & CardType.LAND) !== 0;
 }
 
 /** Set a type line and refresh the abilities its types imply (CR 305.6). */
