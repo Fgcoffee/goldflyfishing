@@ -9,26 +9,30 @@ the rules session builds from the top. Status: `recognised` (inactive), `impleme
 plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
-Parsed:     cards 32568 of 33032 (98.60%); abilities 63110 of 63613 (99.21%)
-Working:    cards 19628 of 33032 (59.42%); abilities 47828 of 63613 (75.19%)
+Parsed:     cards 32574 of 33032 (98.61%); abilities 63117 of 63613 (99.22%)
+Working:    cards 19639 of 33032 (59.45%); abilities 47839 of 63613 (75.20%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 866
-Top  5000: parsed 4923, working 3164
+Top  5000: parsed 4924, working 3166
 ```
 
 ## Named kinds
 
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
+| `attached-object-static` | recognised | - | 3 / 29 / 229 | 4 | 45 | 299 | Commander's Plate, Brotherhood Regalia, Darksteel Mutation | a static ability of an Aura or Equipment that changes the object it's attached to in a way the grammar can't read: several changes in one sentence ("gets +1/+1, is a Ninja in addition to its other types"), a type or base power and toughness, a quoted ability, a restriction, or the same for each equipped or enchanted creature you control (layers 4-7) (CR 613.1) |
 | `approximate-trigger` | recognised | - | 2 / 40 / 456 | 2 | 56 | 532 | Orcish Bowmasters, Field of the Dead, Coveted Jewel | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
 | `create-token-copy` | recognised | - | 1 / 8 / 18 | 1 | 9 | 22 | Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate | create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1") (CR 707.2) |
 | `spell-cost-increase` | implemented | - | 1 / 3 / 8 | 1 | 12 | 47 | Terror of the Peaks, Twinflame, Call the Coppercoats | spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition (CR 601.2f) |
 | `action-amount-replacement` | recognised | - | 1 / 3 / 6 | 1 | 3 | 10 | Academy Manufactor, Tekuthal, Inquiry Dominus, Jinnie Fay, Jetmir's Second | a replacement effect for one of the named player's actions (create tokens, proliferate, scry, copy, put counters, get poison counters, pay life, roll dice): it happens differently or more times instead (CR 614.1a) |
 | `alternative-cost` | recognised | - | 0 / 6 / 15 | 0 | 6 | 21 | As Foretold, Rooftop Storm, Darksteel Monolith | an alternative cost (rather than the mana cost) for this spell or for spells matching the filter: the named mana, life, or action (reveal, exile, sacrifice, collect evidence...); where it says so, it also lets the spell be cast from the named zone (CR 118.9) |
 | `commander-creatures-have` | recognised | - | 0 / 6 / 15 | 0 | 6 | 15 | Passionate Archaeologist, Guild Artisan, Folk Hero | commander creatures their owner owns have the ability quoted (a Background's grant) (CR 903.3) |
+| `damage-to-described-recipients` | recognised | - | 0 / 5 / 78 | 0 | 5 | 85 | End the Festivities, Tectonic Hazard, Earthquake | the source deals the stated damage (a number, or X as the words define it; each amount to its own recipient where several are stated, Char, Arc Trail) to each recipient the words describe: a group with a rider ("each creature that shares a colour with it", "each opponent who chose silence"), a target with an unusual restriction, or the player or planeswalker named by the event; the damage grammar can't scope them (CR 120.3) |
+| `move-described-target` | recognised | - | 0 / 5 / 58 | 0 | 6 | 65 | Planar Incision, Fatal Push, Titan's Presence | the target (or each target the words name) is destroyed, exiled or returned where stated; an "if" after it is checked as the instruction resolves (CR 608.2c); its kind is described in a way the target grammar can't scope ("target black or red permanent", "with the greatest power among creatures on the battlefield", "that dealt damage to you this turn", "not named this"), sometimes with every other object of the same name (CR 701.8a, 701.13a) (CR 115.1) |
 | `copy-spell` | recognised | - | 0 / 4 / 16 | 0 | 4 | 22 | Thunderclap Drake, Galvanic Iteration, Double Major | put a copy of the named spell (or ability) on the stack, once, N times, or once for each of something counted; with the stated exceptions; its controller may choose new targets (CR 707.10) |
 | `pt-defined-by-count` | recognised | - | 0 / 3 / 43 | 0 | 6 | 73 | Consuming Aberration, Daxos, Blessed by the Sun, Nighthawk Scavenger | this creature's power and/or toughness are each equal to the stated count or value ("the number of differently named lands you control", "the life paid as it entered"), recomputed continuously: a characteristic-defining ability (layer 7a), or for values fixed as it entered, layer 7b (CR 604.3) |
 | `blocker-filter-restriction` | recognised | - | 0 / 3 / 40 | 0 | 5 | 48 | Prowler's Helm, Feasting Hobbit, Locke, Treasure Hunter | a blocking restriction on the attacker side: the subject can't be blocked by creatures matching the filter (or, with "except by", by creatures not matching it), or the filtered creatures can't block it; for the stated duration (static, this turn, this combat) (CR 509.1b) |
+| `player-moves-own-objects` | recognised | - | 0 / 3 / 19 | 0 | 4 | 24 | Soul Shatter, Flare of Malice, Tasha's Hideous Laughter | the player named sacrifices, exiles or returns the objects the words describe from among their own (they choose which, CR 701.21a for a sacrifice): "a creature or planeswalker with the greatest mana value among ...", "half the permanents they control, rounded down", "a card from their hand", "two land cards from their graveyard to the battlefield", "all cards they own exiled with it" (CR 701.21a) |
 | `ability-cost-reduction` | recognised | - | 0 / 3 / 17 | 0 | 7 | 24 | Fighter Class, Silver-Fur Master, Strong Back | activated abilities matching the filter (of the named permanents, equip, ninjutsu, cycling, boast, exhaust abilities you activate, those that target the named permanent...) cost the named mana less to activate (CR 601.2f) |
 | `vote` | recognised | - | 0 / 3 / 14 | 0 | 3 | 16 | Expropriate, Council's Judgment, Selvala's Stampede | a vote: starting with the controller and going in turn order, each player votes for one of the named options; the outcome follows the votes as the card says (CR 701.38) |
 | `becomes-creature-with-quoted-ability` | recognised | - | 0 / 3 / 12 | 0 | 3 | 12 | Raging Ravine, Den of the Bugbear, Restless Spire | this permanent (or the one named) becomes a creature with the stated power and toughness, colours, creature types and keywords, and has the quoted ability, keeping its other types ("it's still a land"); until end of turn if stated, otherwise indefinitely (layers 4, 5, 6 and 7b; the man-lands, the Genju, Druid Class) (CR 613.1d) |
@@ -36,13 +40,13 @@ Top  5000: parsed 4923, working 3164
 | `draw-replacement` | recognised | - | 0 / 3 / 7 | 0 | 3 | 10 | Notion Thief, Underrealm Lich, Alms Collector | a replacement effect for card draws: if the named player would draw (a card, or two or more), the stated event happens instead (related: draw-more-instead) (CR 614.11) |
 | `counter-placement-replacement` | implemented | replacement | 0 / 3 / 3 | 1 | 5 | 7 | Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion | a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead (CR 614.1a) |
 | `spell-count-limit` | implemented | - | 0 / 3 / 3 | 0 | 6 | 11 | Deafening Silence, Archon of Emeria, Ethersworn Canonist | the named players can't cast more than N spells (of the stated kind) each turn; a cast beyond the limit is illegal (CR 101.2) |
-| `prevent-all-damage` | recognised | replacement | 0 / 2 / 43 | 0 | 2 | 49 | Crystal Barricade, The Wanderer, Blessed Sanctuary | a prevention effect: prevent all (combat, or noncombat) damage that the named sources would deal, or that would be dealt to the named recipients, for the named duration (this turn, this combat, until your next turn, or while the named condition holds) (CR 615.1a) |
 | `prevent-damage-if-would-be-dealt` | recognised | replacement | 0 / 2 / 23 | 0 | 2 | 25 | Gisela, Blade of Goldnight, Temple Altisaur, Reidane, God of the Worthy // Valkmira, Protector's Shield | a static prevention shield: if a source matching the filter would deal (combat, noncombat) damage to the named recipients, prevent that damage, N of it, half of it rounded up, or all but N of it (CR 615.1a) |
 | `damage-redirect` | recognised | replacement | 0 / 2 / 19 | 0 | 4 | 21 | Pariah, Pariah's Shield, Ancient Adamantoise | a redirection effect: all damage (or the next N damage) that would be dealt to the named recipients, from the named sources and for the named duration, is dealt to the named other permanent or player instead (CR 614.9) |
 | `damage-amount-increase` | recognised | replacement | 0 / 2 / 9 | 0 | 3 | 16 | Fated Firepower, Collective Inferno, Mjölnir, Hammer of Thor | if a source matching the filter would deal damage (to the named recipients, for the named duration), it deals double or triple that damage, or that much plus the named amount, instead; "double all damage X would deal" is the same with no recipient filter (CR 614.1a) |
 | `mana-in-any-combination` | recognised | - | 0 / 2 / 8 | 0 | 2 | 8 | Relic of Sauron, Orcish Lumberjack, Molten Slagheap | add X mana in any combination of the named colours (X as the card defines it) (CR 106.1a) |
 | `min-blockers` | recognised | - | 0 / 2 / 7 | 0 | 2 | 10 | Pathrazer of Ulamog, Troll of Khazad-dûm, Relentless X-ATM092 | the subject can't be blocked except by N or more creatures (a minimum number of blockers, as menace with N=2) (CR 509.1b) |
 | `cast-from-graveyard-permission` | recognised | - | 0 / 2 / 7 | 0 | 2 | 9 | Squee, the Immortal, Timeline Culler, Ninja Teen | this card (or the stated cards) may be cast from the graveyard (or exile), with the stated alternative or additional cost or keyword ability, and only that way if stated (related: cast-from-graveyard-with-additional-cost) (CR 601.3) |
+| `counters-on-described-recipients` | recognised | - | 0 / 2 / 7 | 0 | 2 | 8 | Silkguard, Fangs of Kalonia, Incremental Blight | the stated number of +N/+N (or -N/-N) counters is put on each object the words describe (a target with an unusual restriction, "each of up to X target creatures", "each creature that attacked this turn"); the counter grammar can't scope them (CR 122.1) |
 | `damage-to-each-of-n-targets` | recognised | - | 0 / 2 / 7 | 0 | 2 | 8 | Crackle with Power, Jaya's Immolating Inferno, Fall of the Titans | this deals the stated damage to each of the chosen targets (up to N of them, or X) (CR 115.4) |
 | `untap-limit` | recognised | - | 0 / 2 / 7 | 0 | 2 | 7 | Winter Moon, Winter Orb, Static Orb | during their untap steps, players can't untap more than N permanents of the named kind (each player chooses which), while the stated condition holds (CR 502.3) |
 | `has-abilities-of-others` | recognised | - | 0 / 2 / 6 | 0 | 3 | 10 | Marvin, Murderous Mimic, Nicol Bolas, Dragon-God, Necrotic Ooze | this has the activated (or loyalty, or all) abilities of the named other objects (cards exiled with it, cards in a graveyard, permanents), with the stated exceptions (layer 6) (CR 613.1f) |
@@ -87,7 +91,9 @@ Top  5000: parsed 4923, working 3164
 | `villainous-choice` | recognised | - | 0 / 1 / 2 | 0 | 1 | 2 | Ensnared by the Mara, Genesis of the Daleks | the player faces a villainous choice: they choose one of the two options, and everything in it is done (an impossible option may be chosen and done as far as possible) (CR 701.55a) |
 | `cant-cast-during-combat` | recognised | - | 0 / 1 / 1 | 0 | 1 | 3 | Marisi, Breaker of the Coil, Megatron, Tyrant // Megatron, Destructive Force, Basandra, Battle Seraph | the named players can't cast spells during combat (CR 601.3) |
 | `counters-cant-be-put` | recognised | - | 0 / 1 / 1 | 0 | 1 | 3 | Solemnity, Darksteel Angel, Melira, Sylvok Outcast | the named objects can't have counters (of the named kind) put on them, including as they enter; or the named players can't get counters (CR 122.6) |
+| `prevent-all-damage` | implemented | replacement | 0 / 0 / 32 | 0 | 2 | 49 | Crystal Barricade, The Wanderer, Blessed Sanctuary | a prevention effect: prevent all (combat, or noncombat) damage that the named sources would deal, or that would be dealt to the named recipients, for the named duration (this turn, this combat, until your next turn, or while the named condition holds) (CR 615.1a) |
 | `attack-as-though-no-defender` | recognised | - | 0 / 0 / 22 | 0 | 1 | 28 | Felothar the Steadfast, High Alert, Faithbound Judge // Sinner's Judgment | the subject can attack (this turn, or while the stated condition holds) as though it didn't have defender (CR 702.3b) |
+| `create-described-tokens` | recognised | - | 0 / 0 / 19 | 0 | 0 | 23 | Revenge of the Rats, Birth of the Imperium, Rise from the Tides | the tokens are created as the words describe them where the token grammar can't: several different tokens in one instruction, a number counted ("for each ..."), a named token, a token with an odd colour ("that's all colors") or a quoted ability, or one created blocking (CR 111.2) |
 | `attack-block-alone-restriction` | recognised | drawback | 0 / 0 / 13 | 0 | 1 | 15 | Master of Cruelties, Loyal Pegasus, Mogg Flunkies | the subject can't attack (or block, or either) alone, or can attack only alone; "unless ..." switches it off (CR 508.1c) |
 | `gain-control` | recognised | - | 0 / 0 / 13 | 0 | 0 | 25 | Olivia Voldaren, The Akroan War, The Horus Heresy | the ability's controller gains control of the named permanent(s), for the named duration (for as long as this remains on the battlefield, until the end of your next turn...) or indefinitely (CR 613.1b) |
 | `assign-damage-as-though-unblocked` | recognised | - | 0 / 0 / 12 | 0 | 1 | 14 | Invasion of Ikoria // Zilortha, Apex of Ikoria, Ruxa, Patient Professor, Imaryll, Elfhame Elite | the named blocked creature(s) (optionally, for each one) may assign combat damage this turn as though they weren't blocked (to the player or permanent they attack) (CR 510.1c) |
@@ -97,6 +103,7 @@ Top  5000: parsed 4923, working 3164
 | `empower` | recognised | - | 0 / 0 / 9 | 0 | 0 | 12 | Theorist's Sanctum, Jace's Machinations, Rewrite Regrets | Alchemy: empower the named planeswalker N (put N loyalty-boosting perpetual counters on it wherever it is) |
 | `keyword-beam-me-up` | recognised | - | 0 / 0 / 9 | 0 | 0 | 10 | Federation Resupply, Final Frontier, Open Communications | keyword: a Star Trek (Universes Beyond) keyword: `pay_cost`, the printed effect |
 | `landwalk-ignored` | recognised | - | 0 / 0 / 9 | 0 | 0 | 9 | Great Wall, Gosta Dirk, Lord Magnus | creatures with the named landwalk can be blocked as though they didn't have it (the landwalk evasion is switched off for blocking) (CR 702.14) |
+| `return-up-to-described` | recognised | - | 0 / 0 / 9 | 0 | 0 | 9 | Behold the Sinister Six!, Reconstruct History, Reap | up to the stated number of objects the words describe (a total mana value, different names, a chosen creature type, X as the words define it, several kinds of target each up to one) are returned where stated: to the battlefield or to a hand (CR 115.1) |
 | `additional-cost-to-cast` | recognised | drawback | 0 / 0 / 8 | 0 | 1 | 19 | Spirit Water Revival, Waterbender's Restoration, Dragon's Fire | an additional cost to cast this spell (sacrifice, discard, waterbend, blight, collect evidence, choose or reveal...): it must be paid as the spell is cast, along with its mana cost (CR 118.8) |
 | `text-change-word` | recognised | - | 0 / 0 / 8 | 0 | 0 | 8 | Whim of Volrath, Trait Doctoring, Glamerdye | change the text of the target: every instance of one colour word (or basic land type) used as such is replaced with another, chosen as it resolves (CR 612.2) |
 | `cast-only-restriction` | implemented | - | 0 / 0 / 7 | 0 | 4 | 65 | Savage Beating, Take the Bait, Berserk | a restriction on when or how this spell may be cast ("cast this only during combat on your turn", "... only if ...", "... only before blockers are declared"): the cast is legal only then (CR 601.3) |
@@ -247,6 +254,7 @@ Top  5000: parsed 4923, working 3164
 | `becomes-day-or-night` | recognised | - | 0 / 0 / 0 | 0 | 0 | 2 | The Celestus, Vadrik, Astral Archmage | the game gets the day (or night) designation, losing the other ("as this enters": as it enters the battlefield) (CR 731.1) |
 | `cant-lose-or-win` | recognised | - | 0 / 0 / 0 | 0 | 0 | 2 | Lich's Mastery, Melira, Sylvok Outcast | the named player can't lose (or can't win) the game, or can't lose life / get poison counters (for the stated duration); "can't" beats the game rules that would (CR 104.3) |
 | `cast-only-during-declare-attackers` | implemented | - | 0 / 0 / 0 | 0 | 0 | 2 | Tears of Rage, Teleport | a timing restriction: this spell can be cast only during the declare attackers step (CR 307.5) |
+| `destroy-up-to-described` | recognised | - | 0 / 0 / 0 | 0 | 0 | 2 | Convert to Slime, Urgent Necropsy | up to the stated number of objects the words describe are destroyed (several kinds of target each up to one, X as the words define it, a target with an unusual restriction) (CR 701.8a) |
 | `drafted-choice` | recognised | - | 0 / 0 / 0 | 0 | 0 | 2 | Paliano, the High City, Regicide | an in-game effect that reads what was noted while drafting cards named this (the chosen colours): the engine needs those choices recorded at deck setup (CR 905.2b) |
 | `players-cant-search-libraries` | implemented | - | 0 / 0 / 0 | 0 | 0 | 2 | Mindlock Orb, Shadow of Doubt | players can't search libraries (this turn, if it says so): an instruction to search does nothing for them (CR 701.23a) |
 | `crew-station-using-toughness` | recognised | - | 0 / 0 / 0 | 0 | 0 | 1 | Tapestry Warden | the named creatures crew Vehicles (or station permanents) using their toughness rather than their power (CR 702.122a) |
@@ -320,7 +328,7 @@ Top  5000: parsed 4923, working 3164
 | `untap-attackers` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | untap every creature (you control, if stated) that attacked this turn (needs a record of this turn's attackers) (CR 701.26) |
 | `vote-result` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the stated effect done for each vote of the stated kind (or each vote a player or object received), or to the players who voted as stated, after a vote made earlier in this ability (CR 701.38a) |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 4555)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 4423)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.
@@ -328,8 +336,8 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | placeholder | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples |
 |---|---|---|---|---|---|
 | `unread-inert-if-would-instead` | 5 / 29 / 187 | 5 | 32 | 215 | Mox Diamond, Laboratory Maniac, Teferi's Ageless Insight |
-| `unread-plain-creatures-you-control` | 3 / 12 / 38 | 3 | 19 | 53 | Maskwood Nexus, Birgi, God of Storytelling // Harnfel, Horn of Bounty, Champion of Lambholt |
-| `unread-plain-as-long-as` | 2 / 15 / 167 | 2 | 20 | 199 | Anger, Wonder, Tendershoot Dryad |
+| `unread-plain-creatures-you-control` | 3 / 12 / 37 | 3 | 19 | 52 | Maskwood Nexus, Birgi, God of Storytelling // Harnfel, Horn of Bounty, Champion of Lambholt |
+| `unread-plain-as-long-as` | 2 / 15 / 159 | 2 | 20 | 191 | Anger, Wonder, Tendershoot Dryad |
 | `unread-plain-if-this-spell` | 2 / 5 / 19 | 2 | 6 | 22 | Sevinne's Reclamation, Approach of the Second Sun, Ultimate Magic: Holy |
 | `unread-triggered-that-shares-a` | 2 / 4 / 7 | 2 | 4 | 7 | Braids, Arisen Nightmare, Shared Animosity, Descendants' Path |
 | `unread-triggered-from-the-top` | 1 / 14 / 49 | 1 | 14 | 52 | Etali, Primal Conqueror // Etali, Primal Sickness, Plargg and Nassari, The Regalia |
@@ -339,22 +347,21 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-activated-activate-abilities-of` | 1 / 7 / 13 | 1 | 7 | 17 | Castle Garenbrig, Eldrazi Temple, Gwenna, Eyes of Gaea |
 | `unread-plain-if-the-gift` | 1 / 7 / 12 | 1 | 7 | 12 | Dawn's Truce, Parting Gust, Starfall Invocation |
 | `unread-plain-choose-target-creature` | 1 / 6 / 45 | 1 | 6 | 49 | Malakir Rebirth // Malakir Mire, Hunter's Insight, Nibelheim Aflame |
-| `unread-plain-from-the-top` | 1 / 5 / 25 | 1 | 6 | 28 | Demonic Consultation, Open the Way, Improvisation Capstone |
 | `unread-triggered-pile-reference` | 1 / 5 / 22 | 1 | 7 | 27 | Etali, Primal Storm, Colossal Grave-Reaver, Silent-Blade Oni |
 | `unread-triggered-roll-a-d` | 1 / 5 / 5 | 1 | 6 | 18 | Ancient Copper Dragon, Ancient Silver Dragon, Ancient Brass Dragon |
+| `unread-plain-from-the-top` | 1 / 4 / 24 | 1 | 5 | 27 | Demonic Consultation, Open the Way, Improvisation Capstone |
 | `unread-plain-search-your-library` | 1 / 4 / 22 | 1 | 6 | 26 | Finale of Devastation, Insatiable Avarice, Scapeshift |
 | `unread-plain-choose-any-number` | 1 / 4 / 12 | 1 | 4 | 12 | Ripples of Potential, Twinflame, Call the Coppercoats |
-| `unread-plain-enchanted-creature-is` | 1 / 4 / 9 | 1 | 4 | 10 | Darksteel Mutation, Lignify, Eye of Nidhogg |
 | `unread-trigger-an-opponent-attacks` | 1 / 4 / 7 | 2 | 6 | 10 | Mangara, the Diplomat, Trouble in Pairs, Cunning Rhetoric |
 | `unread-activated-except-it-has` | 1 / 4 / 6 | 1 | 4 | 6 | Thespian's Stage, Kiki-Jiki, Mirror Breaker, Fable of the Mirror-Breaker // Reflection of Kiki-Jiki |
 | `unread-trigger-enchanted-player-is` | 1 / 4 / 6 | 1 | 4 | 6 | Curse of Opulence, Grievous Wound, Curse of Verbosity |
 | `unread-plain-of-putting-it` | 1 / 3 / 25 | 1 | 3 | 26 | Force of Negation, Delay, Syncopate |
 | `unread-triggered-if-you-didnt` | 1 / 3 / 14 | 1 | 4 | 16 | Springheart Nantuko, Chainer, Nightmare Adept, The Chain Veil |
-| `unread-plain-equal-to-the` | 1 / 3 / 9 | 1 | 4 | 10 | Windfall, Whispering Madness, Soul's Majesty |
+| `unread-plain-equal-to-the` | 1 / 3 / 8 | 1 | 4 | 9 | Windfall, Whispering Madness, Soul's Majesty |
 | `unread-plain-if-an-opponent` | 1 / 2 / 19 | 1 | 2 | 21 | Veil of Summer, Aven Mindcensor, Into the Story |
 | `unread-triggered-at-the-beginning` | 1 / 2 / 16 | 1 | 3 | 23 | Moraug, Fury of Akoum, Shadrix Silverquill, Astarion, the Decadent |
-| `unread-plain-named-this-in` | 1 / 2 / 13 | 1 | 2 | 13 | Rite of Flame, Ancestral Anger, Accumulated Knowledge |
 | `unread-activated-activate-an-ability` | 1 / 2 / 10 | 1 | 3 | 12 | Secluded Courtyard, Eclipsed Realms, Jasmine Dragon Tea Shop |
+| `unread-plain-named-this-in` | 1 / 2 / 9 | 1 | 2 | 9 | Rite of Flame, Ancestral Anger, Accumulated Knowledge |
 | `unread-plain-instead` | 1 / 2 / 8 | 1 | 2 | 8 | Tear Asunder, Galadriel's Dismissal, Firebending Lesson |
 | `unread-plain-during-your-main` | 1 / 2 / 7 | 1 | 2 | 9 | Unbreakable Formation, Return to Dust, Contractual Safeguard |
 | `unread-plain-instead-if-there` | 1 / 2 / 7 | 1 | 2 | 7 | Cabal Ritual, Stitch Together, Accumulate Wisdom |
@@ -387,3 +394,4 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-triggered-life-if-you` | 1 / 1 / 3 | 1 | 1 | 3 | Ripples of Undeath, Miara, Thorn of the Glade, Purgatory |
 | `unread-triggered-if-its-on` | 1 / 1 / 2 | 1 | 3 | 4 | Animate Dead, Necromancy, Dance of the Dead |
 | `unread-activated-each-opponent-chooses` | 1 / 1 / 2 | 1 | 2 | 3 | Liliana, Dreadhorde General, Ajani, Nacatl Pariah // Ajani, Nacatl Avenger, Watchers of the Dead |
+| `unread-triggered-if-it-doesnt` | 1 / 1 / 2 | 1 | 1 | 5 | Guardian Project, Marcus, Mutant Mayor, Weatherlight Compleated |
