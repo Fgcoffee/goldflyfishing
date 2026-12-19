@@ -10,10 +10,10 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32565 of 33032 (98.59%); abilities 63104 of 63610 (99.20%)
-Working:    cards 19373 of 33032 (58.65%); abilities 47425 of 63610 (74.56%)
+Working:    cards 19376 of 33032 (58.66%); abilities 47428 of 63610 (74.56%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 860
-Top  5000: parsed 4921, working 3113
+Top  5000: parsed 4921, working 3116
 ```
 
 ## Named kinds
@@ -40,7 +40,6 @@ Top  5000: parsed 4921, working 3113
 | `draw-replacement` | recognised | - | 0 / 3 / 7 | 0 | 3 | 10 | Notion Thief, Underrealm Lich, Alms Collector | a replacement effect for card draws: if the named player would draw (a card, or two or more), the stated event happens instead (related: draw-more-instead) (CR 614.11) |
 | `damage-cant-be-prevented` | recognised | - | 0 / 3 / 6 | 0 | 4 | 9 | Frenzied Baloth, Questing Beast, Sunspine Lynx | the named damage (all damage, combat damage, the damage this deals or that creatures you control deal; for the named duration) can't be prevented: prevention effects still apply but prevent nothing (CR 615.12) |
 | `mana-production-multiplied` | recognised | replacement | 0 / 3 / 3 | 0 | 3 | 3 | Nyxbloom Ancient, Mana Reflection, Virtue of Strength // Garenbrig Growth | if you tap a permanent (or a basic land) for mana, it produces twice or three times as much of that mana instead (CR 106.12b) |
-| `nonbasic-lands-are-type` | recognised | - | 0 / 3 / 3 | 0 | 3 | 3 | Blood Moon, Magus of the Moon, Harbinger of the Seas | nonbasic lands have the named basic land type instead of their other land types: they lose their rules-text abilities and have the basic type's mana ability (Blood Moon) (CR 305.7) |
 | `prevent-all-damage` | recognised | replacement | 0 / 2 / 43 | 0 | 2 | 49 | Crystal Barricade, The Wanderer, Blessed Sanctuary | a prevention effect: prevent all (combat, or noncombat) damage that the named sources would deal, or that would be dealt to the named recipients, for the named duration (this turn, this combat, until your next turn, or while the named condition holds) (CR 615.1a) |
 | `prevent-damage-if-would-be-dealt` | recognised | replacement | 0 / 2 / 22 | 0 | 2 | 25 | Gisela, Blade of Goldnight, Temple Altisaur, Reidane, God of the Worthy // Valkmira, Protector's Shield | a static prevention shield: if a source matching the filter would deal (combat, noncombat) damage to the named recipients, prevent that damage, N of it, half of it rounded up, or all but N of it (CR 615.1a) |
 | `damage-redirect` | recognised | replacement | 0 / 2 / 19 | 0 | 4 | 21 | Pariah, Pariah's Shield, Ancient Adamantoise | a redirection effect: all damage (or the next N damage) that would be dealt to the named recipients, from the named sources and for the named duration, is dealt to the named other permanent or player instead (CR 614.9) |
@@ -203,6 +202,7 @@ Top  5000: parsed 4921, working 3113
 | `keyword-living-weapon` | implemented | - | 0 / 0 / 0 | 0 | 3 | 19 | Nettlecyst, Kaldra Compleat, Bitterthorn, Nissa's Animus | keyword: when this Equipment enters, create a 0/0 black Phyrexian Germ creature token and attach this to it (CR 702.92a) |
 | `keyword-dethrone` | implemented | - | 0 / 0 / 0 | 0 | 3 | 9 | Scourge of the Throne, Treasonous Ogre, Marchesa, the Black Rose | keyword: whenever this attacks the player with the most life or tied for most life, put a +1/+1 counter on it (CR 702.105a) |
 | `legend-rule-off` | implemented | - | 0 / 0 / 0 | 0 | 3 | 9 | Sakashima of a Thousand Faces, Mirror Box, The Master, Multiplied | the "legend rule" doesn't apply to the named permanents (or at all): its controller may keep two or more legendary permanents with the same name (CR 704.5j) |
+| `nonbasic-lands-are-type` | implemented | - | 0 / 0 / 0 | 0 | 3 | 3 | Blood Moon, Magus of the Moon, Harbinger of the Seas | nonbasic lands have the named basic land type instead of their other land types: they lose their rules-text abilities and have the basic type's mana ability (Blood Moon) (CR 305.7) |
 | `keyword-backup` | implemented | - | 0 / 0 / 0 | 0 | 2 | 25 | Archpriest of Shadows, Guardian Scalelord, Emergent Woodwurm | keyword: when this enters, put `amount` +1/+1 counters on target creature; if it's another creature, it gains this creature's other abilities until end of turn (CR 702.165a) |
 | `keyword-partner-with` | implemented | - | 0 / 0 / 0 | 0 | 2 | 25 | Alisaie Leveilleur, Alphinaud Leveilleur, Chakram Retriever | keyword: when this enters, target player may search their library for the card named `keywords[0]`, reveal it, put it into their hand, then shuffle (and the deck-building pairing) (CR 702.124) |
 | `keyword-soulbond` | implemented | - | 0 / 0 / 0 | 0 | 2 | 25 | Deadeye Navigator, Tandem Lookout, Mirage Phalanx | keyword: pair this with another unpaired creature you control when either enters; the card's 'as long as paired' text applies to both (CR 702.95a) |

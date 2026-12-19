@@ -66,7 +66,8 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
   // CR 614.1a: "If this would be put into a graveyard from anywhere, reveal this
   // and shuffle it into its owner's library instead" (Blightsteel Colossus).
   let shuffleAfter = false;
-  if (toZoneIn === Zone.GRAVEYARD && obj.zone !== Zone.GRAVEYARD && obj.card !== null && hasPlaceholder(game, obj, "self-shuffle-instead-of-graveyard")) {
+  // F101: a token copy too (CR 614.1a); it ceases to exist in the library (CR 111.7, 704.5d).
+  if (toZoneIn === Zone.GRAVEYARD && obj.zone !== Zone.GRAVEYARD && hasPlaceholder(game, obj, "self-shuffle-instead-of-graveyard")) {
     toZoneIn = Zone.LIBRARY;
     shuffleAfter = true;
   }

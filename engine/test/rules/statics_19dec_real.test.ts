@@ -95,3 +95,46 @@ describe("chosen-name-cant-be-cast / -activated: Meddling Mage, Pithing Needle",
     expect(activatable()).toBe(false);
   });
 });
+
+describe("F99-F101 (audit of the 19 Dec statics)", () => {
+  it("F99, CR 602.5/605.1a: Phyrexian Revoker naming Sol Ring: Sol Ring can't pay for Grizzly Bears", () => {
+    for (const named of [false, true]) {
+      const b = new RealBoard();
+      main(b);
+      const revoker = b.play("Phyrexian Revoker", 1);
+      b.play("Sol Ring", 0);
+      b.play("Forest", 0);
+      const bears = b.hand("Grizzly Bears", 0);
+      if (named) revoker.chosenName = "Sol Ring";
+      b.game.epoch += 1;
+      expect(legalActions(b.game, 0).some((a) => a.kind === ActionKind.CAST_SPELL && a.source === bears.id)).toBe(!named);
+    }
+  });
+  it("F100, CR 601.3e: Meddling Mage stops the face it names (Stomp or Bonecrusher Giant), not the other", () => {
+    for (const name of ["Stomp", "Bonecrusher Giant"]) {
+      const b = new RealBoard();
+      main(b);
+      const mage = b.play("Meddling Mage", 1);
+      mage.chosenName = name;
+      const card = b.hand("Bonecrusher Giant // Stomp", 0);
+      addMana(player(b.game, 0).manaPool, manaKind(Color.RED), 3);
+      b.game.epoch += 1;
+      const faces = legalActions(b.game, 0).filter((a) => a.kind === ActionKind.CAST_SPELL && a.source === card.id).map((a) => a.faceIndex);
+      expect(faces.sort()).toEqual(name === "Stomp" ? [0] : [1]);
+    }
+  });
+  it("F101, CR 614.1a: a token Blightsteel is shuffled into the library, not put into the graveyard (and doesn't die)", async () => {
+    const { ObjectKind } = await import("../../src/kernel/gameobject");
+    const b = new RealBoard();
+    b.game.activePlayer = 0;
+    const token = createObject(b.game, realCard("Blightsteel Colossus"), 0, Zone.BATTLEFIELD, { kind: ObjectKind.TOKEN });
+    b.game.epoch += 1;
+    const died: number[] = [];
+    b.game.observer = (_g, e) => void (e.kind === EventKind.DIES && died.push(e.objectId));
+    const moved = moveObject(b.game, token, Zone.GRAVEYARD);
+    expect(moved.zone).toBe(Zone.LIBRARY);
+    expect(died).toEqual([]);
+    checkStateBasedActions(b.game);
+    expect(player(b.game, 0).graveyard).toHaveLength(0);
+  });
+});

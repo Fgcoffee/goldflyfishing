@@ -127,7 +127,7 @@ function castable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Action
       // CR 307.5: "Cast this spell only during the declare attackers step" (Tears of Rage).
       if (hasPlaceholder(game, obj, "cast-only-during-declare-attackers") && game.step !== Step.DECLARE_ATTACKERS) continue;
       if (!castRestrictionsAllow(game, obj, playerId)) continue; // CR 601.3: "cast this spell only ..."
-      if (castForbiddenByChosenName(game, obj, playerId)) continue; // Meddling Mage (CR 601.3)
+      if (castForbiddenByChosenName(game, obj, playerId, chars.name)) continue; // Meddling Mage (CR 601.3, 601.3e: this face's name)
       if (spellTiming(chars) === Timing.SORCERY && !sorcerySpeed) {
         if (permitted(game, Act.CAST_AS_THOUGH_FLASH, { obj, player: playerId }) === null) continue; // CR 113.6
       }
@@ -150,6 +150,7 @@ function castable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Action
     // CR 113.6, 118.9: each alternative cost is a separate option.
     const chars = asItWouldBeCast(game, obj, characteristicsOf(game, obj));
     if (isLand(chars)) continue;
+    if (castForbiddenByChosenName(game, obj, playerId, chars.name)) continue; // Meddling Mage, alternative costs too
     (alternativeCosts(chars) as AlternativeCost[]).forEach((alternative, index) => {
       const from = alternative.from_zone == null ? null : num(alternative.from_zone);
       if (from !== null && from !== zone) return;

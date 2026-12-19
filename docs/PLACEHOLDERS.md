@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 868/1000 fully read
 Top  5000 by play rate: 3255/5000 fully read
 Parsed:     cards 32565 of 33032 (98.59%); abilities 63104 of 63610 (99.20%)
-Working:    cards 19373 of 33032 (58.65%); abilities 47425 of 63610 (74.56%)
+Working:    cards 19376 of 33032 (58.66%); abilities 47428 of 63610 (74.56%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 860
-Top  5000: parsed 4921, working 3113
+Top  5000: parsed 4921, working 3116
 ```
 
 ## How placeholders work
@@ -67,7 +67,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`draw-replacement`](#draw-replacement) | not built | - | 0 / 3 / 7 | 0 / 3 / 10 | 614.11 |
 | [`damage-cant-be-prevented`](#damage-cant-be-prevented) | not built | - | 0 / 3 / 6 | 0 / 4 / 9 | 615.12 |
 | [`mana-production-multiplied`](#mana-production-multiplied) | not built | replacement | 0 / 3 / 3 | 0 / 3 / 3 | 106.12b |
-| [`nonbasic-lands-are-type`](#nonbasic-lands-are-type) | not built | - | 0 / 3 / 3 | 0 / 3 / 3 | 305.7 |
 | [`prevent-all-damage`](#prevent-all-damage) | not built | replacement | 0 / 2 / 43 | 0 / 2 / 49 | 615.1a |
 | [`prevent-damage-if-would-be-dealt`](#prevent-damage-if-would-be-dealt) | not built | replacement | 0 / 2 / 22 | 0 / 2 / 25 | 615.1a |
 | [`damage-redirect`](#damage-redirect) | not built | replacement | 0 / 2 / 19 | 0 / 4 / 21 | 614.9 |
@@ -306,6 +305,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-living-weapon`](#keyword-living-weapon) | built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.92a |
 | [`keyword-dethrone`](#keyword-dethrone) | built | - | 0 / 0 / 0 | 0 / 3 / 9 | 702.105a |
 | [`legend-rule-off`](#legend-rule-off) | built | - | 0 / 0 / 0 | 0 / 3 / 9 | 704.5j |
+| [`nonbasic-lands-are-type`](#nonbasic-lands-are-type) | built | - | 0 / 0 / 0 | 0 / 3 / 3 | 305.7 |
 | [`keyword-backup`](#keyword-backup) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.165a |
 | [`keyword-partner-with`](#keyword-partner-with) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.124 |
 | [`keyword-soulbond`](#keyword-soulbond) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.95a |
@@ -676,23 +676,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: mana-production-multiplied).
 - **Virtue of Strength // Garenbrig Growth** (#2925): If you tap a basic land for mana, it produces three times as much of that mana instead.
   - parser's reading: Continuously: (recognised, not implemented yet: mana-production-multiplied).
-
-### nonbasic-lands-are-type
-
-- **Status:** not built. **Flags:** -. **CR:** 305.7
-- **What the engine needs:** nonbasic lands have the named basic land type instead of their other land types: they lose their rules-text abilities and have the basic type's mana ability (Blood Moon)
-- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 3 in all.
-- **Unlock:** building it makes 3 cards fully working (0 in the top 1,000, 3 in the top 5,000).
-- **Cards it would switch on:** Blood Moon, Magus of the Moon, Harbinger of the Seas
-
-Examples (most played first):
-
-- **Blood Moon** (#1582): Nonbasic lands are Mountains.
-  - parser's reading: Continuously: (recognised, not implemented yet: nonbasic-lands-are-type).
-- **Magus of the Moon** (#3498): Nonbasic lands are Mountains.
-  - parser's reading: Continuously: (recognised, not implemented yet: nonbasic-lands-are-type).
-- **Harbinger of the Seas** (#4004): Nonbasic lands are Islands.
-  - parser's reading: Continuously: (recognised, not implemented yet: nonbasic-lands-are-type).
 
 ### prevent-all-damage
 
@@ -1683,7 +1666,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Rasaad, Monk of Selûne, Ambergris, Citadel Agent, Wilson, Bear Comrade, Sarevok the Usurper, Vhal, Eager Scholar, Jaheira, Harper Emissary, Viconia, Nightsinger's Disciple, Gale, Conduit of the Arcane
+- **Cards it would switch on:** Rasaad, Monk of Selûne, Skanos, Dragon Vassal, Lae'zel, Githyanki Warrior, Jaheira, Harper Emissary, Vhal, Eager Scholar, Klement, Novice Acolyte, Sarevok the Usurper, Alora, Rogue Companion
 
 Examples (most played first):
 
@@ -1725,7 +1708,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Giant Fire Beetles, Warriors of Tiamat, Dragonblood Twins, Amber-Plate Ainok, Ranger Squadron, Terrors of the Track, Soldiers of the Watch, Moradin's Disciples
+- **Cards it would switch on:** Tiefling Outcasts, Amber-Plate Ainok, Ranger Squadron, Soldiers of the Watch, Lizardfolk Librarians, Warriors of Tiamat, Giant Fire Beetles, Terrors of the Track
 
 Examples (most played first):
 
@@ -4521,6 +4504,22 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: legend-rule-off).
 - **Sliver Gravemother** (#6377): The "legend rule" doesn't apply to Slivers you control.
   - parser's reading: Continuously: (recognised, done by the engine: legend-rule-off).
+
+### nonbasic-lands-are-type
+
+- **Status:** built. **Flags:** -. **CR:** 305.7
+- **What the engine needs:** nonbasic lands have the named basic land type instead of their other land types: they lose their rules-text abilities and have the basic type's mana ability (Blood Moon)
+- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 3 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Blood Moon** (#1582): Nonbasic lands are Mountains.
+  - parser's reading: Continuously: (recognised, done by the engine: nonbasic-lands-are-type).
+- **Magus of the Moon** (#3498): Nonbasic lands are Mountains.
+  - parser's reading: Continuously: (recognised, done by the engine: nonbasic-lands-are-type).
+- **Harbinger of the Seas** (#4004): Nonbasic lands are Islands.
+  - parser's reading: Continuously: (recognised, done by the engine: nonbasic-lands-are-type).
 
 ### keyword-backup
 
