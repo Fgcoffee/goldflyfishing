@@ -1,0 +1,75 @@
+{
+ "ir_version": 2,
+ "oracle_id": "f5e3c26c-c28c-455f-a682-2597e4b92d10",
+ "name": "Arcane Laboratory",
+ "card_hash": "2398464be4e388e2e22fb6bc71009677",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "f5e3c26c-c28c-455f-a682-2597e4b92d10",
+  "name": "Arcane Laboratory",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Arcane Laboratory",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "Each player can't cast more than one spell each turn.",
+    "colors": 2
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 9845,
+  "scryfall_uri": "https://scryfall.com/card/7ed/60/arcane-laboratory?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "f5e3c26c-c28c-455f-a682-2597e4b92d10",
+   "name": "Arcane Laboratory",
+   "face": 0,
+   "face_name": "Arcane Laboratory",
+   "card_hash": "2398464be4e388e2e22fb6bc71009677",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "spell-count-limit",
+       "text": "Each player can't cast more than one spell each turn."
+      }
+     ],
+     "text": "Each player can't cast more than one spell each turn."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

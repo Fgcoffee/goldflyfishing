@@ -1128,3 +1128,38 @@ The census moved 20,051 → 20,058 fully read and 19,035 → 19,195 working (the
   - two NOTEs: copy effects under Blood Moon, and the trample-over-planeswalkers double trigger;
   - the plain "A or B" keyword pair;
   - the seven end-of-combat "it" cards, queued by the parser in fe3cf7f.
+
+## 19 Dec window (17:25–00:00 UTC)
+
+**Rules, 0468125 (haste for {T} abilities; activate-as-though-haste; draw-count-limit): right.**
+- `tapSick` (paying.ts) is CR 302.6 with the CR 702.10b exception. It's shared by the activation check, the {Q} payment and the mana planner. "As though those creatures had haste" (Shang-Chi, Thousand-Year Elixir) applies only to activation, which is right: it doesn't let the creature attack. "Other creatures" leaves out the giver.
+- Spirit of the Labyrinth and Leovold (CR 101.2): a draw past the first this turn doesn't happen and isn't an attempt to draw from an empty library. Cards drawn before the permanent arrived count, which matches the rulings. Leovold's "each opponent" is relative to its controller.
+
+**Rules, b512d0b (triggers-additional-time, CR 603.2d): right except F104.** One more trigger per such permanent its controller controls, so two Isshins make three. Delayed triggers are left alone, since they aren't a permanent's abilities. Veyran's cause is your instant or sorcery spell being cast.
+
+| # | Severity | Area | Finding |
+|----|----|----|----|
+| F104 | MINOR | rules | **Isshin doesn't double "whenever you attack" triggers.** The cause predicate for "a creature attacking" matches only ATTACKS. The parser reads "whenever you attack" (and "whenever one or more creatures you control attack") as ATTACKERS_DECLARED, which creatures attacking also cause. The card's rulings, as I recall them, say such triggers are doubled; check them before building. Fix: also match ATTACKERS_DECLARED when the declared attackers include a creature. Test with Isshin and a "whenever you attack" card. |
+
+**Rules, c368db2 (counter-placement-replacement): right, partly built as stated.** Innkeeper's Talent and Lae'zel act on the counters you put; Pir's "your team" is you in free-for-all, whoever puts the counters. The departure (counters on players aren't replaced) is stated, and the kind is read only for the three exact texts.
+
+| # | Severity | Area | Finding |
+|----|----|----|----|
+| F105 | MAJOR | parser | **"During an opponent's turn" was read as "during your turn".** Fixed by the auditor in 8dcbb4b. `_only_during` (clauses.py) accepted "an opponent's turn" and built IS_YOUR_TURN. So "whenever you cast a spell during an opponent's turn" (Brineborn Cutthroat, Faerie Tauntings, The Watcher in the Water and 11 more) triggered only on your own turn. The flash payoffs did nothing when it mattered, and fired when it didn't. Fix: NOT(IS_YOUR_TURN), as `_during_tail` already had it. In the same commit, Lavinia's "Activate only during an opponent's turn" (CR 602.5b) was swallowed with no restriction; it's now the activation condition. The parser's 69897e3 now reads such trigger tails as an intervening if with the same polarity, which I checked on Brineborn Cutthroat, Wavebreak Hippocamp and Alela at b087003. |
+| F106 | MINOR | parser | **"Partner with [a name with a comma]" lost the name.** Fixed by the auditor in 8dcbb4b. The keyword line was split at the comma, so 26 cards' line was refused, and Silvar's partner search looked for a card named "Trynn" (CR 702.124j). The name now runs to the end of the line. |
+
+**Parser, 69897e3: right.**
+- End-of-combat "it" is the source: CR 603.7e makes the delayed trigger's source the creature's.
+- "With A or B" is any-of (CR 702.1).
+- "Whenever you cast a spell from your graveyard / exile / hand" is refused (CR 601.2a). The spell is on the stack when the trigger is checked, so the old reading never fired: 11 read → partial, which is the honest call.
+
+**Rules, 68c16b5 (graveyard-replacement, would-die-instead): right.**
+- Leyline of the Void's "an opponent's graveyard" goes by the card's owner. Rest in Peace covers tokens.
+- A creature exiled instead never dies, so "dies" triggers don't see it (CR 614.6, 700.4).
+- With several replacements, the object's own goes first, then by id. CR 616.1 gives the affected object's controller the choice, so that's an acceptable fixed order.
+
+**Rules, 8b4fc4a (spell-count-limit, damage-cant-be-prevented, mana-production-multiplied): right.**
+- Arcane Laboratory counts spells cast before it arrived, which matches its rulings.
+- Unpreventable damage goes through protection's prevention (CR 702.16e), and a shield isn't used up. CR 615.12 says exactly that: "Existing damage prevention shields won't be reduced".
+- Mana Reflection and Nyxbloom apply only to abilities with {T} in the cost (`options.tapped`; CR 106.12), and two of them multiply (2 × 3 = 6).
+- NOTE: in castable, the comment "Ixalan's Binding (CR 601.3)" moved onto the spell-limit line. Cosmetic.

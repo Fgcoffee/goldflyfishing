@@ -147,6 +147,16 @@
    "If you would get one or more {E}, you get twice that many {E} instead."
   ]
  },
+ "damage-cant-be-prevented": {
+  "accepted": [
+   "Combat damage can't be prevented.",
+   "Combat damage that would be dealt by creatures you control can't be prevented.",
+   "Damage can't be prevented this turn.",
+   "Damage can't be prevented.",
+   "Damage that would be dealt by this creature can't be prevented."
+  ],
+  "rejected": []
+ },
  "delayed-trigger-for-duration": {
   "accepted": [
    "Until end of turn, whenever a player taps a Swamp for mana, that player adds an additional {B}.",
@@ -264,6 +274,17 @@
    "If a nontoken creature an opponent owns would die or a creature card not on the battlefield would be put into an opponent's graveyard, exile that card instead."
   ]
  },
+ "lace-colour": {
+  "accepted": [
+   "Target spell or permanent becomes black.",
+   "Target spell or permanent becomes blue.",
+   "Target spell or permanent becomes colorless.",
+   "Target spell or permanent becomes green.",
+   "Target spell or permanent becomes red.",
+   "Target spell or permanent becomes white."
+  ],
+  "rejected": []
+ },
  "legend-rule-off": {
   "accepted": [
    "The \"legend rule\" doesn't apply to Slivers you control.",
@@ -277,6 +298,14 @@
   "rejected": [
    "If there are exactly two permanents named this on the battlefield, the \"legend rule\" doesn't apply to them."
   ]
+ },
+ "mana-production-multiplied": {
+  "accepted": [
+   "If you tap a basic land for mana, it produces three times as much of that mana instead.",
+   "If you tap a permanent for mana, it produces three times as much of that mana instead.",
+   "If you tap a permanent for mana, it produces twice as much of that mana instead."
+  ],
+  "rejected": []
  },
  "next-time-this-turn": {
   "accepted": [
@@ -420,6 +449,17 @@
    "Spells your opponents cast with the chosen name cost {2} more to cast.",
    "When this enters, the next noncreature spell target opponent casts costs {2} more to cast.",
    "• Dragons - Spells your opponents cast that target you or a permanent you control cost {2} more to cast."
+  ]
+ },
+ "spell-count-limit": {
+  "accepted": [
+   "Each player can't cast more than one spell each turn.",
+   "You can't cast more than one spell each turn."
+  ],
+  "rejected": [
+   "Each player can't cast more than one non-Phyrexian spell each turn.",
+   "Each player can't cast more than one noncreature spell each turn.",
+   "Each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells."
   ]
  },
  "triggers-additional-time": {

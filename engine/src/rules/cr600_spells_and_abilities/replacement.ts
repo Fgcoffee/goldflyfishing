@@ -19,6 +19,7 @@
  * Importing this module installs it into replacement_hooks.ts.
  */
 
+import { damageUnpreventable } from "../dummies";
 import type { Ability, Condition, Effect, ObjectFilter, PlayerFilter, TokenSpec } from "../../ir";
 import { Zone } from "../../kernel/enums";
 import { event, EventKind, replaced, withAmount, type EventKind as EventKindT, type GameEvent } from "../../kernel/events";
@@ -512,11 +513,14 @@ export function tokenSpecMatches(spec: TokenSpec, wanted: ObjectFilter): boolean
 /** Carry out one replacement; the modified event, or null. */
 function perform(game: Game, effect: ReplacementEffect, e: GameEvent): GameEvent | null {
   const kind = effect.kind;
+  if (kind === ReplacementKind.PREVENT_ENTIRELY && (e.kind === EventKind.DAMAGE_DEALT || e.kind === EventKind.COMBAT_DAMAGE_DEALT) && damageUnpreventable(game, e.source, e.kind === EventKind.COMBAT_DAMAGE_DEALT)) return e;
   if (kind === ReplacementKind.PREVENT_ENTIRELY) {
     logRecord(game, `event ${e.kind} is prevented (${describe(effect)})`, { kind: "replace" });
     return null;
   }
   if (kind === ReplacementKind.PREVENT_DAMAGE) {
+    // CR 615.12: unpreventable damage: the effect applies and prevents nothing.
+    if (damageUnpreventable(game, e.source, e.kind === EventKind.COMBAT_DAMAGE_DEALT)) return e;
     const prevented = effect.amount <= 0 ? e.amount : Math.min(e.amount, effect.amount);
     const remaining = e.amount - prevented;
     if (effect.oneShot && effect.amount > 0) {

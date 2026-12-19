@@ -1876,7 +1876,9 @@ def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> li
         elif role == "may":
             may = slots.get("who") or "you"
         elif role == "unless" and out:
-            cost, rest = parse_cost(unfuzz(slots["cost"], quotes))
+            cost, rest = (
+                (None, "") if name == "UNLESS_DO" else parse_cost(unfuzz(slots["cost"], quotes))
+            )
             if cost is None or rest.strip() or _taxes_some_blocks(out[-1]):
                 if not reading.partial:
                     raise Gap("unless cost")
@@ -2070,7 +2072,10 @@ def read_sentences(
                 otherwise, after = [], []
             if opener == "DID":
                 before = out[-1] if out else None
-                if before is not None and before.kind is EffectKind.UNLESS_PAYS:
+                if before is not None and (
+                    before.kind is EffectKind.UNLESS_PAYS
+                    or getattr(before, "rule", "") == PHRASE_PREFIX + "unless"
+                ):
                     raise Gap("glue: 'if they do' after 'unless they pay'")
                 done = slots["neg"] in ("do", "does", "did")
                 reflexive = (

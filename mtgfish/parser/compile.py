@@ -1460,6 +1460,16 @@ def _activation_condition(effect_text: str) -> _Activation:
                     kind=ConditionKind.IS_YOUR_TURN, text="only during your turn"
                 )
             )
+        elif lowered in ("during an opponent's turn", "on an opponent's turn"):
+            # Lavinia, Foil to Conspiracy: dropped before, so the ability could be
+            # activated on your own turn too
+            conditions.append(
+                Condition(
+                    kind=ConditionKind.NOT,
+                    operands=(Condition(kind=ConditionKind.IS_YOUR_TURN, text="during your turn"),),
+                    text="only during an opponent's turn",
+                )
+            )
         elif lowered == "once each turn":
             once_each_turn = True
         elif lowered == "once":

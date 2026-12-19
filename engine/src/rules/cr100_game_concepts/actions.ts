@@ -4,7 +4,7 @@
  * rules that use them are ported.
  */
 
-import { drawLimitedToOne } from "../dummies";
+import { damageUnpreventable, drawLimitedToOne } from "../dummies";
 import { LossReason, lossReasonName, Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
 import {
@@ -440,7 +440,7 @@ export function dealDamage(game: Game, target: GameObject | PlayerId, amountIn: 
   const sourceObj = game.objects.get(source) ?? null;
   const sourceChars = sourceObj !== null ? characteristicsOf(game, sourceObj) : null;
   // CR 702.16e.
-  if (!toPlayer && protectedFrom(game, target as GameObject, sourceObj)) {
+  if (!toPlayer && protectedFrom(game, target as GameObject, sourceObj) && !damageUnpreventable(game, source, combat)) {
     logRecord(game, `${objectText(target as GameObject, characteristicsOf(game, target as GameObject).name)} has protection; damage prevented`, { kind: "protection" });
     return 0;
   }
@@ -482,7 +482,7 @@ function damagePlayer(
 ): number {
   const p = player(game, playerId);
   const kind = o.combat ? EventKind.COMBAT_DAMAGE_DEALT : EventKind.DAMAGE_DEALT;
-  if (playerProtectedFrom(game, playerId, game.objects.get(o.source) ?? null)) {
+  if (playerProtectedFrom(game, playerId, game.objects.get(o.source) ?? null) && !damageUnpreventable(game, o.source, o.combat)) {
     logRecord(game, `${p.name} has protection; damage prevented`, { kind: "protection" }); // CR 702.16e
     return 0;
   }

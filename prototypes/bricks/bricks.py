@@ -123,6 +123,10 @@ BRICKS = [
     ("cond", "CONTROL", rf"if you control (?P<obj>{OBJ})"),
     ("foreach", "FOR_EACH", rf"for each (?:of (?P<them>them|those cards)|(?P<obj>{OBJ}))"),
     ("unless", "UNLESS_PAY", rf"unless (?P<who>{PLAYER}) pays? (?P<cost>@mana=\S+|@n=\S+ life)"),
+    # "unless you discard a card at random", "unless its controller has this deal 2
+    # damage to them": a player's choice to do something (CR 118.12), to the end of
+    # the sentence
+    ("unless", "UNLESS_DO", rf"unless (?P<who>{PLAYER}) (?P<cost>(?:(?:sacrifices?|discards?|taps?|exiles?|returns?|reveals?|puts?|removes?|mills?)\b|ha(?:s|ve) \S+ deal\b).*)"),
     ("duration", "UNTIL_EOT", r"until end of turn|this turn"),
     ("duration", "WHILE", rf"for as long as (?P<cond>you control @self|@self remains tapped|{OBJ} remains tapped)"),
     ("duration", "UNTIL_LEAVES", r"until @self leaves the battlefield"),
