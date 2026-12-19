@@ -951,6 +951,17 @@ things, which I haven't started (for the auditor to decide):
   once); runaways 15 vs 14 (two new token-swarm stops, Krenko, Mob Boss
   with haste, the engine's battlefield cap, not a rule; one old runaway
   gone); 0 errors.
+- **Built: `triggers-additional-time`** (20 Dec; Isshin, Veyran, Krang,
+  Dr. Beverly Crusher, Panoptic Projektor). CR 603.2d: "determine how many
+  times it should trigger, then that ability triggers that many times." In
+  collectTriggers each permanent's trigger for an event gets one more copy
+  per doubler its controller controls whose named cause matches (a creature
+  attacking, a player drawing, you gaining life, you casting an instant or
+  sorcery, a face-down permanent turned up). Delayed triggers aren't
+  doubled. Departure: Veyran's "or copying" half isn't read (the engine has
+  no spell-copied event yet). 5 of 9 wordings. Test:
+  `additional_trigger_real.test.ts`. Unlock review: 41 of 208 user games
+  differ (Veyran is in a user deck; 11 winners), bench 0; 0 errors.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,

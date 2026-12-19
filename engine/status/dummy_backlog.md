@@ -10,10 +10,10 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32567 of 33032 (98.59%); abilities 63106 of 63610 (99.21%)
-Working:    cards 19500 of 33032 (59.03%); abilities 47663 of 63610 (74.93%)
+Working:    cards 19504 of 33032 (59.05%); abilities 47668 of 63610 (74.94%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 864
-Top  5000: parsed 4922, working 3138
+Top  1000: parsed 993, working 865
+Top  5000: parsed 4922, working 3140
 ```
 
 ## Named kinds
@@ -24,7 +24,6 @@ Top  5000: parsed 4922, working 3138
 | `create-token-copy` | recognised | - | 1 / 8 / 18 | 1 | 9 | 22 | Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate | create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1") (CR 707.2) |
 | `counter-placement-replacement` | recognised | replacement | 1 / 5 / 5 | 1 | 5 | 7 | Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion | a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead (CR 614.1a) |
 | `spell-cost-increase` | implemented | - | 1 / 3 / 8 | 1 | 12 | 48 | Terror of the Peaks, Twinflame, Call the Coppercoats | spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition (CR 601.2f) |
-| `triggers-additional-time` | recognised | - | 1 / 3 / 7 | 1 | 3 | 9 | Veyran, Voice of Duality, Isshin, Two Heavens as One, Cloud, Midgar Mercenary | a triggered ability matching the filter (of the named sources, or caused by the named event) triggers one additional time, while the stated condition holds (CR 603.2d) |
 | `action-amount-replacement` | recognised | - | 1 / 3 / 6 | 1 | 3 | 10 | Academy Manufactor, Tekuthal, Inquiry Dominus, Jinnie Fay, Jetmir's Second | a replacement effect for one of the named player's actions (create tokens, proliferate, scry, copy, put counters, get poison counters, pay life, roll dice): it happens differently or more times instead (CR 614.1a) |
 | `alternative-cost` | recognised | - | 0 / 6 / 15 | 0 | 6 | 21 | As Foretold, Rooftop Storm, Darksteel Monolith | an alternative cost (rather than the mana cost) for this spell or for spells matching the filter: the named mana, life, or action (reveal, exile, sacrifice, collect evidence...); where it says so, it also lets the spell be cast from the named zone (CR 118.9) |
 | `spell-count-limit` | recognised | - | 0 / 6 / 9 | 0 | 6 | 11 | Deafening Silence, Archon of Emeria, Ethersworn Canonist | the named players can't cast more than N spells (of the stated kind) each turn; a cast beyond the limit is illegal (CR 101.2) |
@@ -79,6 +78,7 @@ Top  5000: parsed 4922, working 3138
 | `enters-replacement` | recognised | - | 0 / 1 / 5 | 0 | 1 | 6 | Containment Priest, Primeval Spawn, Gather Specimens | a replacement effect for a permanent entering: if the named object would enter (not cast, under an opponent's control, from exile), it is exiled, enters tapped or under your control instead (CR 614.12) |
 | `life-total-becomes` | recognised | - | 0 / 1 / 5 | 0 | 1 | 6 | The Endstone, Repay in Kind, Biorhythm | set the named player's life total to the named number (a constant, half the starting life total rounded as stated, the starting life total, a count, or the highest/lowest among players): they gain or lose life to reach it (CR 119.5) |
 | `sets-own-color` | recognised | - | 0 / 1 / 4 | 0 | 1 | 6 | Leyline of the Guildpact, The Kami War // O-Kagachi Made Manifest, Invasion of Alara // Awaken the Maelstrom | this is (or becomes) the stated colour(s): all colours, colourless, or the chosen colour (layer 5) (related: becomes-chosen-colour) (CR 613.1e) |
+| `triggers-additional-time` | implemented | - | 0 / 1 / 3 | 1 | 3 | 9 | Veyran, Voice of Duality, Isshin, Two Heavens as One, Cloud, Midgar Mercenary | a triggered ability matching the filter (of the named sources, or caused by the named event) triggers one additional time, while the stated condition holds (CR 603.2d) |
 | `loyalty-ability-timing` | recognised | - | 0 / 1 / 3 | 0 | 2 | 5 | Teferi, Master of Time, Oath of Teferi, Leonin Shikari | loyalty abilities of the named planeswalkers may be activated at instant speed, on any player's turn, or twice each turn rather than once (CR 606.3) |
 | `enters-as-copy` | recognised | - | 0 / 1 / 3 | 0 | 1 | 4 | Sakashima the Impostor, Infinite Reflection, Essence of the Wild | this (or the named permanents) may enter as a copy of a chosen object (Clone), tapped if stated, with the stated exceptions to the copiable values (CR 707.5) |
 | `replacement-tokens-instead` | recognised | replacement | 0 / 1 / 3 | 0 | 1 | 3 | Divine Visitation, Draconic Visitor, Holo-Engineer | if tokens matching the filter would be created under your control, that many of the named other token are created instead (or the named token instead of one named token) (CR 614.1a) |

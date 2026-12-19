@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 869/1000 fully read
 Top  5000 by play rate: 3277/5000 fully read
 Parsed:     cards 32567 of 33032 (98.59%); abilities 63106 of 63610 (99.21%)
-Working:    cards 19500 of 33032 (59.03%); abilities 47663 of 63610 (74.93%)
+Working:    cards 19504 of 33032 (59.05%); abilities 47668 of 63610 (74.94%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 864
-Top  5000: parsed 4922, working 3138
+Top  1000: parsed 993, working 865
+Top  5000: parsed 4922, working 3140
 ```
 
 ## How placeholders work
@@ -52,7 +52,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 |---|---|---|---|---|---|
 | [`create-token-copy`](#create-token-copy) | not built | - | 1 / 8 / 18 | 1 / 9 / 22 | 707.2 |
 | [`counter-placement-replacement`](#counter-placement-replacement) | not built | replacement | 1 / 5 / 5 | 1 / 5 / 7 | 614.1a |
-| [`triggers-additional-time`](#triggers-additional-time) | not built | - | 1 / 3 / 7 | 1 / 3 / 9 | 603.2d |
 | [`action-amount-replacement`](#action-amount-replacement) | not built | - | 1 / 3 / 6 | 1 / 3 / 10 | 614.1a |
 | [`alternative-cost`](#alternative-cost) | not built | - | 0 / 6 / 15 | 0 / 6 / 21 | 118.9 |
 | [`spell-count-limit`](#spell-count-limit) | not built | - | 0 / 6 / 9 | 0 / 6 / 11 | 101.2 |
@@ -275,6 +274,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`enters-with-counters`](#enters-with-counters) | built | - | 0 / 1 / 26 | 1 / 7 / 70 | 614.1c |
 | [`delayed-trigger-for-duration`](#delayed-trigger-for-duration) | built | - | 0 / 1 / 6 | 1 / 3 / 10 | 603.7b |
 | [`becomes-creature-until-end-of-turn`](#becomes-creature-until-end-of-turn) | built | - | 0 / 1 / 6 | 0 / 12 / 70 | 613.1d |
+| [`triggers-additional-time`](#triggers-additional-time) | built | - | 0 / 1 / 3 | 1 / 3 / 9 | 603.2d |
 | [`cast-only-restriction`](#cast-only-restriction) | built | - | 0 / 0 / 7 | 0 / 4 / 65 | 601.3 |
 | [`mana-colour-limit`](#mana-colour-limit) | built | drawback | 0 / 0 / 0 | 8 / 14 / 20 | 106.7 |
 | [`activation-cost-change`](#activation-cost-change) | built | - | 0 / 0 / 0 | 5 / 6 / 29 | 601.2f |
@@ -382,27 +382,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
 - **Izzet Generatorium** (#4977): If you would get one or more {E}, you get that many plus one {E} instead.
   - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
-
-### triggers-additional-time
-
-- **Status:** not built. **Flags:** -. **CR:** 603.2d
-- **What the engine needs:** a triggered ability matching the filter (of the named sources, or caused by the named event) triggers one additional time, while the stated condition holds
-- **Cards using it:** 1 in the top 1,000, 3 in the top 5,000, 9 in all.
-- **Unlock:** building it makes 7 cards fully working (1 in the top 1,000, 3 in the top 5,000).
-- **Cards it would switch on:** Veyran, Voice of Duality, Isshin, Two Heavens as One, Cloud, Midgar Mercenary, Krang, the All-Powerful, Bifur, Melodic Rider, Panoptic Projektor, Jabs, Mistress of Mockery
-
-Examples (most played first):
-
-- **Veyran, Voice of Duality** (#731): If you casting or copying an instant or sorcery spell causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
-  - parser's reading: Continuously: (recognised, not implemented yet: triggers-additional-time).
-- **Isshin, Two Heavens as One** (#1457): If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
-  - parser's reading: Continuously: (recognised, not implemented yet: triggers-additional-time).
-- **Cloud, Midgar Mercenary** (#1522): As long as this is equipped, if a triggered ability of this or an Equipment attached to it triggers, that ability triggers an additional time.
-  - parser's reading: Continuously: (recognised, not implemented yet: triggers-additional-time).
-- **Krang, the All-Powerful** (#6514): If a player drawing a card causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
-  - parser's reading: Continuously: (recognised, not implemented yet: triggers-additional-time).
-- **Wayta, Trainer Prodigy** (#8363): If a creature you control being dealt damage causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
-  - parser's reading: Continuously: (recognised, not implemented yet: triggers-additional-time).
 
 ### action-amount-replacement
 
@@ -1662,7 +1641,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Rasaad, Monk of Selûne, Viconia, Nightsinger's Disciple, Klement, Novice Acolyte, Ambergris, Citadel Agent, Lae'zel, Githyanki Warrior, Skanos, Dragon Vassal, Sarevok the Usurper, Alora, Rogue Companion
+- **Cards it would switch on:** Skanos, Dragon Vassal, Viconia, Nightsinger's Disciple, Sarevok the Usurper, Gale, Conduit of the Arcane, Klement, Novice Acolyte, Jaheira, Harper Emissary, Wilson, Bear Comrade, Rasaad, Monk of Selûne
 
 Examples (most played first):
 
@@ -1704,7 +1683,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Dragonblood Twins, Soldiers of the Watch, Tiefling Outcasts, Warriors of Tiamat, Lizardfolk Librarians, Moradin's Disciples, Ranger Squadron, Amber-Plate Ainok
+- **Cards it would switch on:** Moradin's Disciples, Ranger Squadron, Dragonblood Twins, Giant Fire Beetles, Lizardfolk Librarians, Warriors of Tiamat, Soldiers of the Watch, Amber-Plate Ainok
 
 Examples (most played first):
 
@@ -3858,6 +3837,27 @@ Examples (most played first):
   - parser's reading: Pay {3}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
 - **Lumbering Falls** (#5010): {2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land.
   - parser's reading: Pay {2}{G}{U}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
+
+### triggers-additional-time
+
+- **Status:** built. **Flags:** -. **CR:** 603.2d
+- **What the engine needs:** a triggered ability matching the filter (of the named sources, or caused by the named event) triggers one additional time, while the stated condition holds
+- **Cards using it:** 1 in the top 1,000, 3 in the top 5,000, 9 in all.
+- **Unlock:** building it makes 3 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Cloud, Midgar Mercenary, Bifur, Melodic Rider, Jabs, Mistress of Mockery
+
+Examples (most played first):
+
+- **Veyran, Voice of Duality** (#731): If you casting or copying an instant or sorcery spell causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  - parser's reading: Continuously: (recognised, done by the engine: triggers-additional-time).
+- **Isshin, Two Heavens as One** (#1457): If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  - parser's reading: Continuously: (recognised, done by the engine: triggers-additional-time).
+- **Cloud, Midgar Mercenary** (#1522): As long as this is equipped, if a triggered ability of this or an Equipment attached to it triggers, that ability triggers an additional time.
+  - parser's reading: Continuously: (recognised, done by the engine: triggers-additional-time).
+- **Krang, the All-Powerful** (#6514): If a player drawing a card causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  - parser's reading: Continuously: (recognised, done by the engine: triggers-additional-time).
+- **Wayta, Trainer Prodigy** (#8363): If a creature you control being dealt damage causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  - parser's reading: Continuously: (recognised, done by the engine: triggers-additional-time).
 
 ### cast-only-restriction
 

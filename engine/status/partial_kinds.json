@@ -391,5 +391,20 @@
    "When this enters, the next noncreature spell target opponent casts costs {2} more to cast.",
    "• Dragons - Spells your opponents cast that target you or a permanent you control cost {2} more to cast."
   ]
+ },
+ "triggers-additional-time": {
+  "accepted": [
+   "If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+   "If a player drawing a card causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+   "If turning a face-down permanent face up causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+   "If you casting or copying an instant or sorcery spell causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+   "If you gaining life causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+  ],
+  "rejected": [
+   "As long as this is equipped, if a triggered ability of this or an Equipment attached to it triggers, that ability triggers an additional time.",
+   "As long as you have an enduring story, if a triggered ability of a Dwarf you control triggers, that ability triggers an additional time.",
+   "If a creature you control being dealt damage causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+   "If a triggered ability of a permanent you control but don't own triggers, that ability triggers an additional time."
+  ]
  }
 }
