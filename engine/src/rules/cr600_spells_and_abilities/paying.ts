@@ -11,6 +11,7 @@
  * checked before any mana leaves the pool, and a failure throws CastError.
  */
 
+import { activatesAsThoughHaste } from "../dummies";
 import type { Ability, Cost, CostComponent } from "../../ir";
 import { CardType, Color, Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -340,7 +341,7 @@ export function payComponent(game: Game, playerId: PlayerId, component: CostComp
   } else if (kind === CostKind.UNTAP_SELF) {
     // CR 107.6 {Q}, with CR 302.6 as for {T}.
     const obj = subject();
-    if (obj === undefined || !obj.tapped || (obj.summoningSick && isCreature(chars(game, obj)))) throw new CastError("cannot untap");
+    if (obj === undefined || !obj.tapped || tapSick(game, obj)) throw new CastError("cannot untap");
     obj.tapped = false;
     emit(game, event(EventKind.UNTAPPED, { objectId: obj.id, player: playerId }));
   } else if (kind === CostKind.DISCARD && isThisCard(component)) {
@@ -602,6 +603,18 @@ function withCostChange(game: Game, source: GameObject, ability: Ability, mana: 
   return activationCostChange(game, source, ability, mana);
 }
 
+/**
+ * CR 302.6: a creature's {T}/{Q} ability can't be activated unless it has
+ * been under its controller's control continuously since their most recent
+ * turn began - unless it has haste (CR 702.10b), or an effect lets its
+ * abilities be activated as though it had haste (Shang-Chi, rules/dummies.ts).
+ */
+export function tapSick(game: Game, obj: GameObject): boolean {
+  if (!obj.summoningSick) return false;
+  const c = chars(game, obj);
+  return isCreature(c) && !hasKeyword(c, "Haste") && !activatesAsThoughHaste(game, obj);
+}
+
 /** Whether an ability's cost could be paid now, for an announced X (CR 107.3a). */
 export function canPayActivation(game: Game, source: GameObject, ability: Ability, xValue = 0): boolean {
   const cost = ability.cost;
@@ -610,7 +623,7 @@ export function canPayActivation(game: Game, source: GameObject, ability: Abilit
   const hooks = matchHooks();
   if (requiresTapping(cost)) {
     if (source.tapped) return false;
-    if (isCreature(chars(game, source)) && source.summoningSick) return false; // CR 302.6
+    if (tapSick(game, source)) return false; // CR 302.6
   }
   const evalAmount = (c: CostComponent, x = 0): number =>
     c.amount == null ? 0 : hooks.evaluate(game, c.amount, { controller: p.id, xValue: x });
@@ -658,7 +671,7 @@ function couldProduce(game: Game, playerId: PlayerId, cost: ManaCost): boolean {
   for (const obj of permanents(game, playerId)) {
     if (obj.tapped) continue;
     const c = chars(game, obj);
-    if (isCreature(c) && obj.summoningSick) continue;
+    if (tapSick(game, obj)) continue;
     if (c.abilities.some((a) => flag(a.is_mana_ability))) available += 1;
   }
   return available >= manaValue(cost);

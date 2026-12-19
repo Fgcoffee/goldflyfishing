@@ -6,16 +6,16 @@
 
 ```
 Cards:      33399  (367 with no text, 0 unrepresentable, 0 crashed)
-Fully read: 20547 of 33032  (62.20%)
-Abilities:  49376 of 63610  (77.62%)
+Fully read: 20571 of 33032  (62.28%)
+Abilities:  49398 of 63611  (77.66%)
 Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 869/1000 fully read
-Top  5000 by play rate: 3277/5000 fully read
-Parsed:     cards 32567 of 33032 (98.59%); abilities 63106 of 63610 (99.21%)
-Working:    cards 19496 of 33032 (59.02%); abilities 47657 of 63610 (74.92%)
+Top  5000 by play rate: 3278/5000 fully read
+Parsed:     cards 32569 of 33032 (98.60%); abilities 63109 of 63611 (99.21%)
+Working:    cards 19543 of 33032 (59.16%); abilities 47721 of 63611 (75.02%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 862
-Top  5000: parsed 4922, working 3135
+Top  1000: parsed 993, working 866
+Top  5000: parsed 4923, working 3146
 ```
 
 ## How placeholders work
@@ -51,14 +51,10 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
 | [`create-token-copy`](#create-token-copy) | not built | - | 1 / 8 / 18 | 1 / 9 / 22 | 707.2 |
-| [`counter-placement-replacement`](#counter-placement-replacement) | not built | replacement | 1 / 5 / 5 | 1 / 5 / 7 | 614.1a |
-| [`triggers-additional-time`](#triggers-additional-time) | not built | - | 1 / 3 / 7 | 1 / 3 / 9 | 603.2d |
 | [`action-amount-replacement`](#action-amount-replacement) | not built | - | 1 / 3 / 6 | 1 / 3 / 10 | 614.1a |
-| [`activate-as-though-haste`](#activate-as-though-haste) | not built | - | 1 / 2 / 2 | 1 / 3 / 4 | 302.6 |
-| [`draw-count-limit`](#draw-count-limit) | not built | - | 1 / 1 / 2 | 1 / 1 / 3 | 101.2 |
 | [`alternative-cost`](#alternative-cost) | not built | - | 0 / 6 / 15 | 0 / 6 / 21 | 118.9 |
-| [`spell-count-limit`](#spell-count-limit) | not built | - | 0 / 6 / 9 | 0 / 6 / 11 | 101.2 |
-| [`commander-creatures-have`](#commander-creatures-have) | not built | - | 0 / 5 / 14 | 0 / 5 / 14 | 903.3 |
+| [`commander-creatures-have`](#commander-creatures-have) | not built | - | 0 / 6 / 15 | 0 / 6 / 15 | 903.3 |
+| [`spell-count-limit`](#spell-count-limit) | not built | - | 0 / 6 / 10 | 0 / 6 / 11 | 101.2 |
 | [`copy-spell`](#copy-spell) | not built | - | 0 / 4 / 16 | 0 / 4 / 22 | 707.10 |
 | [`pt-defined-by-count`](#pt-defined-by-count) | not built | - | 0 / 3 / 42 | 0 / 6 / 73 | 604.3 |
 | [`blocker-filter-restriction`](#blocker-filter-restriction) | not built | - | 0 / 3 / 40 | 0 / 5 / 48 | 509.1b |
@@ -70,14 +66,12 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`prevent-all-damage`](#prevent-all-damage) | not built | replacement | 0 / 2 / 43 | 0 / 2 / 49 | 615.1a |
 | [`prevent-damage-if-would-be-dealt`](#prevent-damage-if-would-be-dealt) | not built | replacement | 0 / 2 / 23 | 0 / 2 / 25 | 615.1a |
 | [`damage-redirect`](#damage-redirect) | not built | replacement | 0 / 2 / 19 | 0 / 4 / 21 | 614.9 |
-| [`would-die-instead`](#would-die-instead) | not built | replacement | 0 / 2 / 15 | 0 / 3 / 24 | 614.1a |
 | [`damage-amount-increase`](#damage-amount-increase) | not built | replacement | 0 / 2 / 9 | 0 / 3 / 16 | 614.1a |
 | [`mana-in-any-combination`](#mana-in-any-combination) | not built | - | 0 / 2 / 8 | 0 / 2 / 8 | 106.1a |
 | [`min-blockers`](#min-blockers) | not built | - | 0 / 2 / 7 | 0 / 2 / 10 | 509.1b |
 | [`cast-from-graveyard-permission`](#cast-from-graveyard-permission) | not built | - | 0 / 2 / 7 | 0 / 2 / 9 | 601.3 |
 | [`damage-to-each-of-n-targets`](#damage-to-each-of-n-targets) | not built | - | 0 / 2 / 7 | 0 / 2 / 8 | 115.4 |
 | [`untap-limit`](#untap-limit) | not built | - | 0 / 2 / 7 | 0 / 2 / 7 | 502.3 |
-| [`graveyard-replacement`](#graveyard-replacement) | not built | replacement | 0 / 2 / 6 | 1 / 5 / 13 | 614.1a |
 | [`has-abilities-of-others`](#has-abilities-of-others) | not built | - | 0 / 2 / 6 | 0 / 3 / 10 | 613.1f |
 | [`keyword-cost-change`](#keyword-cost-change) | not built | - | 0 / 2 / 6 | 0 / 2 / 8 | 601.2f |
 | [`max-attackers-blockers`](#max-attackers-blockers) | not built | - | 0 / 2 / 5 | 0 / 4 / 7 | 508.1c |
@@ -164,7 +158,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`becomes-chosen-basic-land-type`](#becomes-chosen-basic-land-type) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 305.7 |
 | [`becomes-creature-pt-equal-to-mana-value`](#becomes-creature-pt-equal-to-mana-value) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 613.1d |
 | [`divided-prevention`](#divided-prevention) | not built | replacement | 0 / 0 / 2 | 0 / 0 / 2 | 601.2d |
-| [`keyword-boast`](#keyword-boast) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 702.142a |
 | [`protection-from-chosen-quality`](#protection-from-chosen-quality) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 702.16a |
 | [`mana-doesnt-empty`](#mana-doesnt-empty) | not built | - | 0 / 0 / 1 | 0 / 5 / 7 | 500.5 |
 | [`die-roll-replacement`](#die-roll-replacement) | not built | replacement | 0 / 0 / 1 | 0 / 2 / 3 | 614.1a |
@@ -175,6 +168,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`enchanted-creatures-you-control-get`](#enchanted-creatures-you-control-get) | not built | - | 0 / 0 / 1 | 0 / 0 / 3 | 613.4c |
 | [`choose-attackers-blockers`](#choose-attackers-blockers) | not built | - | 0 / 0 / 1 | 0 / 0 / 2 | 508.1 |
 | [`counters-remain-across-zones`](#counters-remain-across-zones) | not built | - | 0 / 0 / 1 | 0 / 0 / 2 | 122.2 |
+| [`keyword-boast`](#keyword-boast) | not built | - | 0 / 0 / 1 | 0 / 0 / 2 | 702.142a |
 | [`skip-step`](#skip-step) | not built | - | 0 / 0 / 1 | 0 / 0 / 2 | 614.10 |
 | [`switch-power-toughness`](#switch-power-toughness) | not built | - | 0 / 0 / 1 | 0 / 0 / 2 | 613.4d |
 | [`coin-flip-replacement`](#coin-flip-replacement) | not built | replacement | 0 / 0 / 1 | 0 / 0 / 1 | 614.1a |
@@ -272,12 +266,16 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`vote-result`](#vote-result) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.38a |
 | [`spell-cost-increase`](#spell-cost-increase) | built | - | 1 / 3 / 8 | 1 / 12 / 48 | 601.2f |
 | [`others-enter-with-additional-counters`](#others-enter-with-additional-counters) | built | replacement | 0 / 3 / 9 | 1 / 8 / 22 | 614.1c |
+| [`counter-placement-replacement`](#counter-placement-replacement) | built | replacement | 0 / 3 / 3 | 1 / 5 / 7 | 614.1a |
 | [`extra-tokens-instead`](#extra-tokens-instead) | built | replacement | 0 / 2 / 5 | 2 / 7 / 10 | 614.1a |
 | [`next-time-this-turn`](#next-time-this-turn) | built | - | 0 / 1 / 47 | 0 / 2 / 69 | 615.7 |
 | [`enters-with-counters`](#enters-with-counters) | built | - | 0 / 1 / 26 | 1 / 7 / 70 | 614.1c |
 | [`delayed-trigger-for-duration`](#delayed-trigger-for-duration) | built | - | 0 / 1 / 6 | 1 / 3 / 10 | 603.7b |
 | [`becomes-creature-until-end-of-turn`](#becomes-creature-until-end-of-turn) | built | - | 0 / 1 / 6 | 0 / 12 / 70 | 613.1d |
+| [`triggers-additional-time`](#triggers-additional-time) | built | - | 0 / 1 / 3 | 1 / 3 / 9 | 603.2d |
 | [`cast-only-restriction`](#cast-only-restriction) | built | - | 0 / 0 / 7 | 0 / 4 / 65 | 601.3 |
+| [`would-die-instead`](#would-die-instead) | built | replacement | 0 / 0 / 5 | 0 / 3 / 24 | 614.1a |
+| [`graveyard-replacement`](#graveyard-replacement) | built | replacement | 0 / 0 / 2 | 1 / 5 / 13 | 614.1a |
 | [`mana-colour-limit`](#mana-colour-limit) | built | drawback | 0 / 0 / 0 | 8 / 14 / 20 | 106.7 |
 | [`activation-cost-change`](#activation-cost-change) | built | - | 0 / 0 / 0 | 5 / 6 / 29 | 601.2f |
 | [`keyword-storm`](#keyword-storm) | built | - | 0 / 0 / 0 | 3 / 10 / 35 | 702.40a |
@@ -292,10 +290,12 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-fabricate`](#keyword-fabricate) | built | - | 0 / 0 / 0 | 1 / 4 / 16 | 702.123a |
 | [`mana-not-lost`](#mana-not-lost) | built | - | 0 / 0 / 0 | 1 / 3 / 13 | 500.4 |
 | [`self-shuffle-instead-of-graveyard`](#self-shuffle-instead-of-graveyard) | built | - | 0 / 0 / 0 | 1 / 3 / 5 | 614.1a |
+| [`activate-as-though-haste`](#activate-as-though-haste) | built | - | 0 / 0 / 0 | 1 / 3 / 4 | 302.6 |
 | [`keyword-aftermath`](#keyword-aftermath) | built | - | 0 / 0 / 0 | 1 / 2 / 27 | 702.127a |
 | [`keyword-eternalize`](#keyword-eternalize) | built | - | 0 / 0 / 0 | 1 / 2 / 12 | 702.129a |
 | [`keyword-splice`](#keyword-splice) | built | - | 0 / 0 / 0 | 1 / 1 / 30 | 702.47a |
 | [`keyword-harmonize`](#keyword-harmonize) | built | - | 0 / 0 / 0 | 1 / 1 / 12 | 702.180a |
+| [`draw-count-limit`](#draw-count-limit) | built | - | 0 / 0 / 0 | 1 / 1 / 3 | 101.2 |
 | [`keyword-annihilator`](#keyword-annihilator) | built | - | 0 / 0 / 0 | 0 / 10 / 14 | 702.86a |
 | [`can-be-your-commander`](#can-be-your-commander) | built | - | 0 / 0 / 0 | 0 / 9 / 32 | 903.3 |
 | [`keyword-myriad`](#keyword-myriad) | built | - | 0 / 0 / 0 | 0 / 9 / 23 | 702.116a |
@@ -362,48 +362,6 @@ Examples (most played first):
 - **Heat Shimmer** (#3339): Create a token that's a copy of target creature, except it has haste and "At the beginning of the end step, exile this token."
   - parser's reading: Continuously: (recognised, not implemented yet: create-token-copy).
 
-### counter-placement-replacement
-
-- **Status:** not built. **Flags:** replacement. **CR:** 614.1a
-- **What the engine needs:** a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead
-- **Cards using it:** 1 in the top 1,000, 5 in the top 5,000, 7 in all.
-- **Unlock:** building it makes 5 cards fully working (1 in the top 1,000, 5 in the top 5,000).
-- **Cards it would switch on:** Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion, Winding Constrictor, Izzet Generatorium
-
-Examples (most played first):
-
-- **Innkeeper's Talent** (#703): If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
-- **Vorinclex, Monstrous Raider** (#1259): If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
-- **Lae'zel, Vlaakith's Champion** (#1425): If you would put one or more counters on a creature or planeswalker you control or on yourself, put that many plus one of each of those kinds of counters on that permanent or player instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
-- **Winding Constrictor** (#2092): If you would get one or more counters, you get that many plus one of each of those kinds of counters instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
-- **Izzet Generatorium** (#4977): If you would get one or more {E}, you get that many plus one {E} instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: counter-placement-replacement).
-
-### triggers-additional-time
-
-- **Status:** not built. **Flags:** -. **CR:** 603.2d
-- **What the engine needs:** a triggered ability matching the filter (of the named sources, or caused by the named event) triggers one additional time, while the stated condition holds
-- **Cards using it:** 1 in the top 1,000, 3 in the top 5,000, 9 in all.
-- **Unlock:** building it makes 7 cards fully working (1 in the top 1,000, 3 in the top 5,000).
-- **Cards it would switch on:** Veyran, Voice of Duality, Isshin, Two Heavens as One, Cloud, Midgar Mercenary, Krang, the All-Powerful, Bifur, Melodic Rider, Panoptic Projektor, Jabs, Mistress of Mockery
-
-Examples (most played first):
-
-- **Veyran, Voice of Duality** (#731): If you casting or copying an instant or sorcery spell causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
-  - parser's reading: Continuously: (recognised, not implemented yet: triggers-additional-time).
-- **Isshin, Two Heavens as One** (#1457): If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
-  - parser's reading: Continuously: (recognised, not implemented yet: triggers-additional-time).
-- **Cloud, Midgar Mercenary** (#1522): As long as this is equipped, if a triggered ability of this or an Equipment attached to it triggers, that ability triggers an additional time.
-  - parser's reading: Continuously: (recognised, not implemented yet: triggers-additional-time).
-- **Krang, the All-Powerful** (#6514): If a player drawing a card causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
-  - parser's reading: Continuously: (recognised, not implemented yet: triggers-additional-time).
-- **Wayta, Trainer Prodigy** (#8363): If a creature you control being dealt damage causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
-  - parser's reading: Continuously: (recognised, not implemented yet: triggers-additional-time).
-
 ### action-amount-replacement
 
 - **Status:** not built. **Flags:** -. **CR:** 614.1a
@@ -424,42 +382,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: action-amount-replacement).
 - **Kenessos, Priest of Thassa** (#9923): If you would scry a number of cards, scry that many cards plus one instead.
   - parser's reading: Continuously: (recognised, not implemented yet: action-amount-replacement).
-
-### activate-as-though-haste
-
-- **Status:** not built. **Flags:** -. **CR:** 302.6
-- **What the engine needs:** the named creatures' activated abilities with {T} or {Q} in the cost may be activated as though they had haste
-- **Cards using it:** 1 in the top 1,000, 3 in the top 5,000, 4 in all.
-- **Unlock:** building it makes 2 cards fully working (1 in the top 1,000, 2 in the top 5,000).
-- **Cards it would switch on:** Thousand-Year Elixir, Tyvar, Jubilant Brawler
-
-Examples (most played first):
-
-- **Thousand-Year Elixir** (#885): You may activate abilities of creatures you control as though those creatures had haste.
-  - parser's reading: Continuously: (recognised, not implemented yet: activate-as-though-haste).
-- **Tyvar, Jubilant Brawler** (#2236): You may activate abilities of creatures you control as though those creatures had haste.
-  - parser's reading: Continuously: (recognised, not implemented yet: activate-as-though-haste).
-- **Shang-Chi, Master of Kung Fu** (#4217): You may activate abilities of creatures you control as though those creatures had haste.
-  - parser's reading: Continuously: (recognised, not implemented yet: activate-as-though-haste).
-- **Dynaheir, Invoker Adept** (#13631): You may activate abilities of other creatures you control as though those creatures had haste.
-  - parser's reading: Continuously: (recognised, not implemented yet: activate-as-though-haste).
-
-### draw-count-limit
-
-- **Status:** not built. **Flags:** -. **CR:** 101.2
-- **What the engine needs:** the named players can't draw more than one card each turn
-- **Cards using it:** 1 in the top 1,000, 1 in the top 5,000, 3 in all.
-- **Unlock:** building it makes 2 cards fully working (1 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Narset, Parter of Veils, Spirit of the Labyrinth
-
-Examples (most played first):
-
-- **Narset, Parter of Veils** (#992): Each opponent can't draw more than one card each turn.
-  - parser's reading: Continuously: (recognised, not implemented yet: draw-count-limit).
-- **Spirit of the Labyrinth** (#5949): Each player can't draw more than one card each turn.
-  - parser's reading: Continuously: (recognised, not implemented yet: draw-count-limit).
-- **Leovold, Emissary of Trest** (unranked): Each opponent can't draw more than one card each turn.
-  - parser's reading: Continuously: (recognised, not implemented yet: draw-count-limit).
 
 ### alternative-cost
 
@@ -482,12 +404,33 @@ Examples (most played first):
 - **Demon of Fate's Design** (#3447): Once during each of your turns, you may cast an enchantment spell by paying life equal to its mana value rather than paying its mana cost.
   - parser's reading: Continuously: (recognised, not implemented yet: alternative-cost).
 
+### commander-creatures-have
+
+- **Status:** not built. **Flags:** -. **CR:** 903.3
+- **What the engine needs:** commander creatures their owner owns have the ability quoted (a Background's grant)
+- **Cards using it:** 0 in the top 1,000, 6 in the top 5,000, 15 in all.
+- **Unlock:** building it makes 15 cards fully working (0 in the top 1,000, 6 in the top 5,000).
+- **Cards it would switch on:** Passionate Archaeologist, Guild Artisan, Folk Hero, Noble Heritage, Master Chef, Haunted One, Agent of the Shadow Thieves, Sword Coast Sailor
+
+Examples (most played first):
+
+- **Passionate Archaeologist** (#1872): Commander creatures you own have "Whenever you cast a spell from exile, this creature deals damage equal to that spell's mana value to target opponent."
+  - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
+- **Guild Artisan** (#3647): Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, you create two Treasure tokens."
+  - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
+- **Folk Hero** (#3659): Commander creatures you own have "Whenever you cast a spell that shares a creature type with this creature, draw a card. This ability triggers only once each turn."
+  - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
+- **Noble Heritage** (#3958): Commander creatures you own have "When this creature enters and at the beginning of your upkeep, each player may put two +1/+1 counters on a creature they control. For each opponent who does, you gain protection from that player until your next turn."
+  - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
+- **Master Chef** (#4467): Commander creatures you own have "This creature enters with an additional +1/+1 counter on it" and "Other creatures you control enter with an additional +1/+1 counter on them."
+  - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
+
 ### spell-count-limit
 
 - **Status:** not built. **Flags:** -. **CR:** 101.2
 - **What the engine needs:** the named players can't cast more than N spells (of the stated kind) each turn; a cast beyond the limit is illegal
 - **Cards using it:** 0 in the top 1,000, 6 in the top 5,000, 11 in all.
-- **Unlock:** building it makes 9 cards fully working (0 in the top 1,000, 6 in the top 5,000).
+- **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 6 in the top 5,000).
 - **Cards it would switch on:** Deafening Silence, Archon of Emeria, Ethersworn Canonist, Rule of Law, Eidolon of Rhetoric, Phyrexian Censor, High Noon, Arcane Laboratory
 
 Examples (most played first):
@@ -502,27 +445,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: spell-count-limit).
 - **Eidolon of Rhetoric** (#3590): Each player can't cast more than one spell each turn.
   - parser's reading: Continuously: (recognised, not implemented yet: spell-count-limit).
-
-### commander-creatures-have
-
-- **Status:** not built. **Flags:** -. **CR:** 903.3
-- **What the engine needs:** commander creatures their owner owns have the ability quoted (a Background's grant)
-- **Cards using it:** 0 in the top 1,000, 5 in the top 5,000, 14 in all.
-- **Unlock:** building it makes 14 cards fully working (0 in the top 1,000, 5 in the top 5,000).
-- **Cards it would switch on:** Guild Artisan, Folk Hero, Noble Heritage, Master Chef, Haunted One, Agent of the Shadow Thieves, Sword Coast Sailor, Cloakwood Hermit
-
-Examples (most played first):
-
-- **Guild Artisan** (#3647): Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, you create two Treasure tokens."
-  - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
-- **Folk Hero** (#3659): Commander creatures you own have "Whenever you cast a spell that shares a creature type with this creature, draw a card. This ability triggers only once each turn."
-  - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
-- **Noble Heritage** (#3958): Commander creatures you own have "When this creature enters and at the beginning of your upkeep, each player may put two +1/+1 counters on a creature they control. For each opponent who does, you gain protection from that player until your next turn."
-  - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
-- **Master Chef** (#4467): Commander creatures you own have "This creature enters with an additional +1/+1 counter on it" and "Other creatures you control enter with an additional +1/+1 counter on them."
-  - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
-- **Haunted One** (#4785): Commander creatures you own have "Whenever this creature becomes tapped, it and other creatures you control that share a creature type with it each get +2/+0 and gain undying until end of turn."
-  - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
 
 ### copy-spell
 
@@ -751,27 +673,6 @@ Examples (most played first):
 - **Protector of the Crown** (#11469): All damage that would be dealt to you is dealt to this creature instead.
   - parser's reading: Continuously: (recognised, not implemented yet: damage-redirect).
 
-### would-die-instead
-
-- **Status:** not built. **Flags:** replacement. **CR:** 614.1a
-- **What the engine needs:** if a creature or permanent matching the filter (an opponent's, another, this, that creature, one dealt damage by this this turn...) would die, it goes to the named zone instead: exile (with the named counters, if any), its owner's hand, or the top or bottom of its owner's library
-- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 24 in all.
-- **Unlock:** building it makes 15 cards fully working (0 in the top 1,000, 2 in the top 5,000).
-- **Cards it would switch on:** Liesa, Forgotten Archangel, Stone of Erech, Gloomshrieker, Misery's Shadow, Nissa's Chosen, Possessed Skaab, Void Maw, Frostwielder
-
-Examples (most played first):
-
-- **Liesa, Forgotten Archangel** (#2124): If a creature an opponent controls would die, exile it instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: would-die-instead).
-- **Gisa, Glorious Resurrector** (#2921): If a creature an opponent controls would die, exile it instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: would-die-instead).
-- **Stone of Erech** (#3624): If a creature an opponent controls would die, exile it instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: would-die-instead).
-- **Vren, the Relentless** (#5922): If a creature an opponent controls would die, exile it instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: would-die-instead).
-- **Gloomshrieker** (#7681): If this creature would die, exile it instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: would-die-instead).
-
 ### damage-amount-increase
 
 - **Status:** not built. **Flags:** replacement. **CR:** 614.1a
@@ -897,27 +798,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: untap-limit).
 - **Stoic Angel** (#15544): Players can't untap more than one creature during their untap steps.
   - parser's reading: Continuously: (recognised, not implemented yet: untap-limit).
-
-### graveyard-replacement
-
-- **Status:** not built. **Flags:** replacement. **CR:** 614.1a
-- **What the engine needs:** if a card, token, spell or permanent matching the filter would be put into the named graveyard (any, yours, an opponent's; from anywhere or not; this turn or always), it is exiled instead (with the named counter, if any) or put on the bottom of its owner's library instead
-- **Cards using it:** 1 in the top 1,000, 5 in the top 5,000, 13 in all.
-- **Unlock:** building it makes 6 cards fully working (0 in the top 1,000, 2 in the top 5,000).
-- **Cards it would switch on:** Rest in Peace, Leyline of the Void, Anafenza, the Foremost, Sanctifier en-Vec, Samurai of the Pale Curtain, Dryad Militant
-
-Examples (most played first):
-
-- **Dauthi Voidwalker** (#396): If a card would be put into an opponent's graveyard from anywhere, instead exile it with a void counter on it.
-  - parser's reading: Continuously: (recognised, not implemented yet: graveyard-replacement).
-- **Valgavoth, Terror Eater** (#1303): If a card you didn't control would be put into an opponent's graveyard from anywhere, exile it instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: graveyard-replacement).
-- **Rest in Peace** (#2323): If a card or token would be put into a graveyard from anywhere, exile it instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: graveyard-replacement).
-- **Leyline of the Void** (#3574): If a card would be put into an opponent's graveyard from anywhere, exile it instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: graveyard-replacement).
-- **Necrodominance** (#4469): If a card or token would be put into your graveyard from anywhere, exile it instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: graveyard-replacement).
 
 ### has-abilities-of-others
 
@@ -1698,7 +1578,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Gale, Conduit of the Arcane, Rasaad, Monk of Selûne, Lae'zel, Githyanki Warrior, Skanos, Dragon Vassal, Wilson, Bear Comrade, Viconia, Nightsinger's Disciple, Klement, Novice Acolyte, Alora, Rogue Companion
+- **Cards it would switch on:** Klement, Novice Acolyte, Gale, Conduit of the Arcane, Jaheira, Harper Emissary, Ambergris, Citadel Agent, Vhal, Eager Scholar, Alora, Rogue Companion, Viconia, Nightsinger's Disciple, Rasaad, Monk of Selûne
 
 Examples (most played first):
 
@@ -1740,7 +1620,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Terrors of the Track, Ranger Squadron, Lizardfolk Librarians, Warriors of Tiamat, Tiefling Outcasts, Soldiers of the Watch, Giant Fire Beetles, Dragonblood Twins
+- **Cards it would switch on:** Ranger Squadron, Terrors of the Track, Tiefling Outcasts, Giant Fire Beetles, Soldiers of the Watch, Dragonblood Twins, Warriors of Tiamat, Amber-Plate Ainok
 
 Examples (most played first):
 
@@ -2601,21 +2481,6 @@ Examples (most played first):
 - **Embolden** (#23203): Prevent the next 4 damage that would be dealt this turn to any number of targets, divided as you choose.
   - parser's reading: Continuously: (recognised, not implemented yet: divided-prevention).
 
-### keyword-boast
-
-- **Status:** not built. **Flags:** -. **CR:** 702.142a
-- **What the engine needs:** keyword: an activated ability (`pay_cost`, the printed effect) activatable only if this attacked this turn, once per turn
-- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 2 in all.
-- **Unlock:** building it makes 2 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Broadside Bombardiers, Baron Helmut Zemo
-
-Examples (most played first):
-
-- **Broadside Bombardiers** (#5185): Boast - Sacrifice another creature or artifact: This creature deals damage equal to 2 plus the sacrificed permanent's mana value to any target
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-boast).
-- **Baron Helmut Zemo** (#11479): Boast - Exile any number of black cards from your graveyard with fifteen or more black mana symbols among their mana costs: Copy those exiled cards. You may cast up to three of the copies without paying their mana costs
-  - parser's reading: Continuously: (recognised, not implemented yet: keyword-boast).
-
 ### protection-from-chosen-quality
 
 - **Status:** not built. **Flags:** -. **CR:** 702.16a
@@ -2787,6 +2652,21 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: counters-remain-across-zones).
 - **Me, the Immortal** (#15524): Counters remain on this as it moves to any zone other than a player's hand or library.
   - parser's reading: Continuously: (recognised, not implemented yet: counters-remain-across-zones).
+
+### keyword-boast
+
+- **Status:** not built. **Flags:** -. **CR:** 702.142a
+- **What the engine needs:** keyword: an activated ability (`pay_cost`, the printed effect) activatable only if this attacked this turn, once per turn
+- **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 2 in all.
+- **Unlock:** building it makes 1 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Broadside Bombardiers
+
+Examples (most played first):
+
+- **Broadside Bombardiers** (#5185): Boast - Sacrifice another creature or artifact: This creature deals damage equal to 2 plus the sacrificed permanent's mana value to any target
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-boast).
+- **Baron Helmut Zemo** (#11479): Boast - Exile any number of black cards from your graveyard with fifteen or more black mana symbols among their mana costs: Copy those exiled cards. You may cast up to three of the copies without paying their mana costs
+  - parser's reading: Continuously: (recognised, not implemented yet: keyword-boast).
 
 ### skip-step
 
@@ -3790,6 +3670,27 @@ Examples (most played first):
 - **Tromell, Seymour's Butler** (#3902): Each other nontoken creature you control enters with an additional +1/+1 counter on it.
   - parser's reading: Continuously: (recognised, done by the engine: others-enter-with-additional-counters).
 
+### counter-placement-replacement
+
+- **Status:** built. **Flags:** replacement. **CR:** 614.1a
+- **What the engine needs:** a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead
+- **Cards using it:** 1 in the top 1,000, 5 in the top 5,000, 7 in all.
+- **Unlock:** building it makes 3 cards fully working (0 in the top 1,000, 3 in the top 5,000).
+- **Cards it would switch on:** Vorinclex, Monstrous Raider, Winding Constrictor, Izzet Generatorium
+
+Examples (most played first):
+
+- **Innkeeper's Talent** (#703): If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.
+  - parser's reading: Continuously: (recognised, done by the engine: counter-placement-replacement).
+- **Vorinclex, Monstrous Raider** (#1259): If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.
+  - parser's reading: Continuously: (recognised, done by the engine: counter-placement-replacement).
+- **Lae'zel, Vlaakith's Champion** (#1425): If you would put one or more counters on a creature or planeswalker you control or on yourself, put that many plus one of each of those kinds of counters on that permanent or player instead.
+  - parser's reading: Continuously: (recognised, done by the engine: counter-placement-replacement).
+- **Winding Constrictor** (#2092): If you would get one or more counters, you get that many plus one of each of those kinds of counters instead.
+  - parser's reading: Continuously: (recognised, done by the engine: counter-placement-replacement).
+- **Izzet Generatorium** (#4977): If you would get one or more {E}, you get that many plus one {E} instead.
+  - parser's reading: Continuously: (recognised, done by the engine: counter-placement-replacement).
+
 ### extra-tokens-instead
 
 - **Status:** built. **Flags:** replacement. **CR:** 614.1a
@@ -3895,6 +3796,27 @@ Examples (most played first):
 - **Lumbering Falls** (#5010): {2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land.
   - parser's reading: Pay {2}{G}{U}: (recognised, done by the engine: becomes-creature-until-end-of-turn).
 
+### triggers-additional-time
+
+- **Status:** built. **Flags:** -. **CR:** 603.2d
+- **What the engine needs:** a triggered ability matching the filter (of the named sources, or caused by the named event) triggers one additional time, while the stated condition holds
+- **Cards using it:** 1 in the top 1,000, 3 in the top 5,000, 9 in all.
+- **Unlock:** building it makes 3 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Cloud, Midgar Mercenary, Bifur, Melodic Rider, Jabs, Mistress of Mockery
+
+Examples (most played first):
+
+- **Veyran, Voice of Duality** (#731): If you casting or copying an instant or sorcery spell causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  - parser's reading: Continuously: (recognised, done by the engine: triggers-additional-time).
+- **Isshin, Two Heavens as One** (#1457): If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  - parser's reading: Continuously: (recognised, done by the engine: triggers-additional-time).
+- **Cloud, Midgar Mercenary** (#1522): As long as this is equipped, if a triggered ability of this or an Equipment attached to it triggers, that ability triggers an additional time.
+  - parser's reading: Continuously: (recognised, done by the engine: triggers-additional-time).
+- **Krang, the All-Powerful** (#6514): If a player drawing a card causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  - parser's reading: Continuously: (recognised, done by the engine: triggers-additional-time).
+- **Wayta, Trainer Prodigy** (#8363): If a creature you control being dealt damage causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  - parser's reading: Continuously: (recognised, done by the engine: triggers-additional-time).
+
 ### cast-only-restriction
 
 - **Status:** built. **Flags:** -. **CR:** 601.3
@@ -3915,6 +3837,48 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: cast-only-restriction).
 - **Delirium** (#11931): Cast this spell only during an opponent's turn.
   - parser's reading: Continuously: (recognised, done by the engine: cast-only-restriction).
+
+### would-die-instead
+
+- **Status:** built. **Flags:** replacement. **CR:** 614.1a
+- **What the engine needs:** if a creature or permanent matching the filter (an opponent's, another, this, that creature, one dealt damage by this this turn...) would die, it goes to the named zone instead: exile (with the named counters, if any), its owner's hand, or the top or bottom of its owner's library
+- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 24 in all.
+- **Unlock:** building it makes 5 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Frostwielder, Kumano, Master Yamabushi, Kumano's Blessing, Incendiary Oracle, Kumano's Pupils
+
+Examples (most played first):
+
+- **Liesa, Forgotten Archangel** (#2124): If a creature an opponent controls would die, exile it instead.
+  - parser's reading: Continuously: (recognised, done by the engine: would-die-instead).
+- **Gisa, Glorious Resurrector** (#2921): If a creature an opponent controls would die, exile it instead.
+  - parser's reading: Continuously: (recognised, done by the engine: would-die-instead).
+- **Stone of Erech** (#3624): If a creature an opponent controls would die, exile it instead.
+  - parser's reading: Continuously: (recognised, done by the engine: would-die-instead).
+- **Vren, the Relentless** (#5922): If a creature an opponent controls would die, exile it instead.
+  - parser's reading: Continuously: (recognised, done by the engine: would-die-instead).
+- **Gloomshrieker** (#7681): If this creature would die, exile it instead.
+  - parser's reading: Continuously: (recognised, done by the engine: would-die-instead).
+
+### graveyard-replacement
+
+- **Status:** built. **Flags:** replacement. **CR:** 614.1a
+- **What the engine needs:** if a card, token, spell or permanent matching the filter would be put into the named graveyard (any, yours, an opponent's; from anywhere or not; this turn or always), it is exiled instead (with the named counter, if any) or put on the bottom of its owner's library instead
+- **Cards using it:** 1 in the top 1,000, 5 in the top 5,000, 13 in all.
+- **Unlock:** building it makes 2 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Anafenza, the Foremost, Sanctifier en-Vec
+
+Examples (most played first):
+
+- **Dauthi Voidwalker** (#396): If a card would be put into an opponent's graveyard from anywhere, instead exile it with a void counter on it.
+  - parser's reading: Continuously: (recognised, done by the engine: graveyard-replacement).
+- **Valgavoth, Terror Eater** (#1303): If a card you didn't control would be put into an opponent's graveyard from anywhere, exile it instead.
+  - parser's reading: Continuously: (recognised, done by the engine: graveyard-replacement).
+- **Rest in Peace** (#2323): If a card or token would be put into a graveyard from anywhere, exile it instead.
+  - parser's reading: Continuously: (recognised, done by the engine: graveyard-replacement).
+- **Leyline of the Void** (#3574): If a card would be put into an opponent's graveyard from anywhere, exile it instead.
+  - parser's reading: Continuously: (recognised, done by the engine: graveyard-replacement).
+- **Necrodominance** (#4469): If a card or token would be put into your graveyard from anywhere, exile it instead.
+  - parser's reading: Continuously: (recognised, done by the engine: graveyard-replacement).
 
 ### mana-colour-limit
 
@@ -4196,6 +4160,24 @@ Examples (most played first):
 - **Legacy Weapon** (#15257): If this would be put into a graveyard from anywhere, reveal this and shuffle it into its owner's library instead.
   - parser's reading: Continuously: (recognised, done by the engine: self-shuffle-instead-of-graveyard).
 
+### activate-as-though-haste
+
+- **Status:** built. **Flags:** -. **CR:** 302.6
+- **What the engine needs:** the named creatures' activated abilities with {T} or {Q} in the cost may be activated as though they had haste
+- **Cards using it:** 1 in the top 1,000, 3 in the top 5,000, 4 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Thousand-Year Elixir** (#885): You may activate abilities of creatures you control as though those creatures had haste.
+  - parser's reading: Continuously: (recognised, done by the engine: activate-as-though-haste).
+- **Tyvar, Jubilant Brawler** (#2236): You may activate abilities of creatures you control as though those creatures had haste.
+  - parser's reading: Continuously: (recognised, done by the engine: activate-as-though-haste).
+- **Shang-Chi, Master of Kung Fu** (#4217): You may activate abilities of creatures you control as though those creatures had haste.
+  - parser's reading: Continuously: (recognised, done by the engine: activate-as-though-haste).
+- **Dynaheir, Invoker Adept** (#13631): You may activate abilities of other creatures you control as though those creatures had haste.
+  - parser's reading: Continuously: (recognised, done by the engine: activate-as-though-haste).
+
 ### keyword-aftermath
 
 - **Status:** built. **Flags:** -. **CR:** 702.127a
@@ -4275,6 +4257,22 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-harmonize).
 - **Zenith Festival** (#7214): Harmonize {X}{R}{R}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-harmonize).
+
+### draw-count-limit
+
+- **Status:** built. **Flags:** -. **CR:** 101.2
+- **What the engine needs:** the named players can't draw more than one card each turn
+- **Cards using it:** 1 in the top 1,000, 1 in the top 5,000, 3 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Narset, Parter of Veils** (#992): Each opponent can't draw more than one card each turn.
+  - parser's reading: Continuously: (recognised, done by the engine: draw-count-limit).
+- **Spirit of the Labyrinth** (#5949): Each player can't draw more than one card each turn.
+  - parser's reading: Continuously: (recognised, done by the engine: draw-count-limit).
+- **Leovold, Emissary of Trest** (unranked): Each opponent can't draw more than one card each turn.
+  - parser's reading: Continuously: (recognised, done by the engine: draw-count-limit).
 
 ### keyword-annihilator
 
@@ -5096,13 +5094,13 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 
 | cluster | cards (top 1,000 / 5,000 / all) | example |
 |---|---|---|
-| `approximate-trigger` | 2 / 74 / 632 | Amulet of Vigor: Whenever a permanent you control enters tapped, untap it. |
+| `approximate-trigger` | 2 / 64 / 586 | Amulet of Vigor: Whenever a permanent you control enters tapped, untap it. |
 | `unread-inert-if-would-instead` | 5 / 32 / 215 | Alhammarret's Archive: If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead. |
 | `unread-plain-as-long-as` | 2 / 20 / 199 | Anger: As long as this card is in your graveyard and you control a Mountain, creatures you control have haste. |
 | `unread-plain-creatures-you-control` | 3 / 19 / 53 | Maskwood Nexus: Creatures you control are every creature type. The same is true for creature spells you control and creature c |
-| `unread-triggered-from-the-top` | 1 / 16 / 54 | Etali, Primal Conqueror // Etali, Primal Sickness: When this enters, each player exiles cards from the top of their library until they exile a nonland card. You  |
 | `unread-activated-until-end-of` | 0 / 16 / 98 | Arcane Lighthouse: {1}, {T}: Until end of turn, creatures your opponents control lose hexproof and shroud and can't have hexproof |
-| `unread-trigger-one-or-more` | 1 / 14 / 52 | Kutzil, Malamet Exemplar: Whenever one or more creatures you control each with power greater than its base power deals combat damage to  |
+| `unread-trigger-one-or-more` | 1 / 15 / 53 | Kutzil, Malamet Exemplar: Whenever one or more creatures you control each with power greater than its base power deals combat damage to  |
+| `unread-triggered-from-the-top` | 1 / 14 / 52 | Etali, Primal Conqueror // Etali, Primal Sickness: When this enters, each player exiles cards from the top of their library until they exile a nonland card. You  |
 | `unread-trigger-the-beginning-of` | 0 / 10 / 46 | Neheb, the Eternal: At the beginning of each of your postcombat main phases, add {R} for each 1 life your opponents have lost this |
 | `unread-triggered-if-this-is` | 0 / 10 / 33 | Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel: Whenever another creature dies, target opponent loses 1 life and you gain 1 life. If this is the fourth time t |
 | `unread-triggered-create-a-number` | 1 / 9 / 31 | Krenko, Tin Street Kingpin: Whenever this attacks, put a +1/+1 counter on it, then create a number of 1/1 red Goblin creature tokens equal |
@@ -5122,6 +5120,7 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-triggered-any-number-of` | 0 / 7 / 26 | Brass's Tunnel-Grinder // Tecutlan, the Searing Rift: When this enters, discard any number of cards, then draw that many cards plus one. |
 | `unread-plain-once-during-each` | 0 / 7 / 24 | Exploration Broodship: Once during each of your turns, you may cast a permanent spell from your graveyard by sacrificing a land in ad |
 | `unread-activated-you-get-an` | 0 / 7 / 21 | Tezzeret, Cruel Captain: -7: You get an emblem with "At the beginning of combat on your turn, put three +1/+1 counters on target artifa |
+| `unread-trigger-you-cast-a` | 0 / 7 / 20 | Sunbird's Invocation: Whenever you cast a spell from your hand, reveal the top X cards of your library, where X is that spell's mana |
 | `unread-trigger-you-attack-a` | 0 / 7 / 10 | Horizon Explorer: Whenever you attack a player, create a Lander token. |
 | `unread-plain-if-this-spell` | 2 / 6 / 22 | Sevinne's Reclamation: Return target permanent card with mana value 3 or less from your graveyard to the battlefield. If this spell w |
 | `unread-trigger-an-opponent-attacks` | 2 / 6 / 10 | Mangara, the Diplomat: Whenever an opponent attacks with creatures, if two or more of those creatures are attacking you and/or planes |
@@ -5133,13 +5132,13 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-plain-where-x-is` | 0 / 6 / 48 | Cavern-Hoard Dragon: This spell costs {X} less to cast, where X is the greatest number of artifacts an opponent controls. |
 | `unread-trigger-you-cycle-this` | 0 / 6 / 33 | Shark Typhoon: When you cycle this card, create an X/X blue Shark creature token with flying. |
 | `unread-plain-cant-be-blocked` | 0 / 6 / 31 | Wrecking Ball Arm: Equipped creature has base power and toughness 7/7 and can't be blocked by creatures with power 2 or less. |
-| `unread-triggered-if-its-the` | 0 / 6 / 11 | Genji Glove: Whenever equipped creature attacks, if it's the first combat phase of the turn, untap it. After this phase, th |
+| `unread-triggered-put-a-number` | 0 / 6 / 18 | Canopy Gargantuan: At the beginning of your upkeep, put a number of +1/+1 counters on each other creature you control equal to th |
+| `unread-triggered-if-its-the` | 0 / 6 / 12 | Genji Glove: Whenever equipped creature attacks, if it's the first combat phase of the turn, untap it. After this phase, th |
 | `unread-triggered-it-deals-that` | 0 / 6 / 9 | Kediss, Emberclaw Familiar: Whenever a commander you control deals combat damage to an opponent, it deals that much damage to each other o |
 | `unread-triggered` | 0 / 5 / 26 | Dreadhorde Invasion: At the beginning of your upkeep, you lose 1 life and amass Zombies 1. |
 | `unread-trigger-you-unlock-this` | 0 / 5 / 26 | Walk-In Closet // Forgotten Cellar: When you unlock this door, you may cast spells from your graveyard this turn, and if a card would be put into  |
 | `unread-triggered-up-to-one` | 0 / 5 / 23 | Skyclave Apparition: When this creature enters, exile up to one target nonland, nontoken permanent you don't control with mana valu |
 | `unread-triggered-attacking` | 0 / 5 / 19 | Hero of Bladehold: Whenever this creature attacks, create two 1/1 white Soldier creature tokens that are tapped and attacking. |
-| `unread-triggered-put-a-number` | 0 / 5 / 17 | Canopy Gargantuan: At the beginning of your upkeep, put a number of +1/+1 counters on each other creature you control equal to th |
 | `unread-plain-each-player-chooses` | 0 / 5 / 17 | Patriarch's Bidding: Each player chooses a creature type. Each player returns all creature cards of a type chosen this way from the |
 | `unread-plain-to-it` | 0 / 5 / 17 | Mantle of the Ancients: Enchanted creature gets +1/+1 for each Aura and Equipment attached to it. |
 | `unread-triggered-it-deals-damage` | 0 / 5 / 15 | Fury: When this creature enters, it deals 4 damage divided as you choose among any number of target creatures and/or |
@@ -5155,6 +5154,5 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-plain-enchanted-creature-is` | 1 / 4 / 10 | Darksteel Mutation: Enchanted creature is an Insect artifact creature with base power and toughness 0/1 and has indestructible, an |
 | `unread-trigger-enchanted-player-is` | 1 / 4 / 6 | Curse of Opulence: Whenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same. |
 | `unread-activated-except-it-has` | 1 / 4 / 6 | Thespian's Stage: {2}, {T}: This land becomes a copy of target land, except it has this ability. |
-| `unread-triggered-where-x-is` | 0 / 4 / 55 | Quartzwood Crasher: Whenever one or more creatures you control with trample deal combat damage to a player, create an X/X green Di |
 
-4584 outline-only clusters in all.
+4594 outline-only clusters in all.

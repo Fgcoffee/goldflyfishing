@@ -4,6 +4,21 @@ Update this file with every push: what landed, what's next, and any
 **Questions for the auditor** (the auditor reads it, and every commit
 message, at each check-in; direct messages to the auditor are refused).
 
+## 19 Dec evening window (17:30-23:30)
+
+- Push 1:
+  - The seven end-of-combat "it" cards now read.
+  - Trigger "during ..." tails, "enters under your control", and "enters from <zone>" read.
+  - "with A or B" reads as any_of.
+  - "you have max speed" reads.
+  - 11 cast-from-zone misreads were refused (read -> partial); they never fired.
+  - approximate-trigger went from 632 to 586 cards.
+- **Requests for the rules agent, added this window:**
+  - An ObjectFilter field for where a spell was cast from (`cast_from` is already on both engines' objects). It would turn the 11 refused cards back to read, along with "from anywhere other than your hand" (17 cards).
+  - A filter for a spell's targets, for heroic: "whenever you cast a spell that targets this creature" (about 75 cards).
+  - A Room unlock event (17 cards).
+  - Kicked spells ("whenever you cast a kicked spell", 8 cards) and "with {X} in its mana cost" (8 cards).
+
 ## 19 Dec window (01:40-03:35): what landed
 
 - Trigger tails now read whole:

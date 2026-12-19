@@ -213,6 +213,18 @@ def parse_trigger(stream: Stream) -> TriggerCondition | None:
     if condition is None:
         return None
 
+    during = _during_tail(stream)
+    if during is not None:
+        from dataclasses import replace
+
+        if not condition.intervening_if.is_always:
+            during = Condition(
+                kind=ConditionKind.AND,
+                operands=(condition.intervening_if, during),
+                text=f"{condition.intervening_if.text} and {during.text}",
+            )
+        condition = replace(condition, intervening_if=during)
+
     intervening = _intervening_if(stream)
     if (
         intervening is not None
@@ -243,6 +255,89 @@ def parse_trigger(stream: Stream) -> TriggerCondition | None:
             )
         condition = replace(condition, intervening_if=intervening)
     stream.skip_punct(",")
+    return condition
+
+
+def _entry_origin(stream: Stream, subject):
+    """"enters from a graveyard / from your graveyard / from your hand /
+    from exile" (Gitrog's lands, Ghoulcaller's Harvest-style): the zone the
+    permanent came from, which both engines put on the ENTERS_BATTLEFIELD
+    event (``from_zone``) and ``from_zones`` checks. "Your" graveyard or
+    hand is the card's owner's (CR 404.2, 402.1), so it adds owner YOU.
+    Returns ``(subject, zones)``; no zones when nothing is named."""
+    from dataclasses import replace as _r
+
+    for phrase, zone, yours in (
+        ("from a graveyard", Zone.GRAVEYARD, False),
+        ("from your graveyard", Zone.GRAVEYARD, True),
+        ("from your hand", Zone.HAND, True),
+        ("from exile", Zone.EXILE, False),
+    ):
+        if stream.accept_phrase(phrase):
+            if yours:
+                subject = _r(subject, owner=ControllerRelation.YOU)
+            return subject, frozenset({zone})
+    return subject, frozenset()
+
+
+def _cast_spell_on_stack(spec) -> bool:
+    """Whether a cast trigger's spell filter asks for the stack. A cast
+    spell is on the stack as the trigger is checked (CR 601.2a); "a spell
+    from a graveyard" (River Kelpie) read as a spell *in* a graveyard
+    matched nothing, so the trigger never fired. Where it was cast from is
+    the spell's ``cast_from``, which no filter asks about yet."""
+    return not (spec.zones & {Zone.GRAVEYARD, Zone.EXILE, Zone.LIBRARY, Zone.HAND})
+
+
+def _during_tail(stream: Stream) -> Condition | None:
+    """"... during your turn", "during each opponent's turn", "during
+    combat", "during the declare attackers step" after the event, before
+    the comma (Wavebreak Hippocamp, Alela, Misleading Signpost).
+
+    Read as an intervening "if" (CR 603.4), which is re-checked on
+    resolution. For these it changes nothing: a step or phase, and so a
+    turn, ends only once the stack is empty (CR 500.2), so the ability
+    resolves in the same turn, phase and step it triggered in. Nothing else
+    after "during" is read: "during their turn" would need the event's
+    player, which IS_YOUR_TURN can't ask about."""
+    from ..rules.kernel.enums import Step
+    from ..rules.kernel.query import Comparison, NumericConstraint, Value
+
+    mark = stream.mark()
+    if not stream.accept("during"):
+        return None
+    yours = Condition(kind=ConditionKind.IS_YOUR_TURN, text="during your turn")
+
+    def step(comparison, which, text):
+        return Condition(
+            kind=ConditionKind.IS_STEP,
+            constraint=NumericConstraint(comparison, Value.of(int(which))),
+            text=text,
+        )
+
+    if stream.accept_phrase("your turn"):
+        condition = yours
+    elif stream.accept_phrase("each opponent's turn") or stream.accept_phrase("an opponent's turn"):
+        condition = Condition(kind=ConditionKind.NOT, operands=(yours,), text="during an opponent's turn")
+    elif stream.accept("combat"):
+        condition = Condition(
+            kind=ConditionKind.AND,
+            operands=(
+                step(Comparison.GE, Step.BEGINNING_OF_COMBAT, "during combat"),
+                step(Comparison.LE, Step.END_OF_COMBAT, "during combat"),
+            ),
+            text="during combat",
+        )
+    elif stream.accept_phrase("the declare attackers step"):
+        condition = step(Comparison.EQ, Step.DECLARE_ATTACKERS, "during the declare attackers step")
+    elif stream.accept_phrase("the declare blockers step"):
+        condition = step(Comparison.EQ, Step.DECLARE_BLOCKERS, "during the declare blockers step")
+    else:
+        stream.reset(mark)
+        return None
+    if not (stream.at(",") or stream.at("if")):
+        stream.reset(mark)
+        return None
     return condition
 
 
@@ -616,9 +711,11 @@ def _self_event(stream: Stream) -> TriggerCondition | None:
         # "When this land enters *untapped*" - the state is part of the
         # trigger, and the two lands in the format that say it were failing
         # on the word.
+        entering, origin = _entry_origin(stream, _entry_state(stream, SELF))
         return TriggerCondition(
             event_kinds=frozenset({EventKind.ENTERS_BATTLEFIELD}),
-            subject=_entry_state(stream, SELF),
+            subject=entering,
+            from_zones=origin,
             text="when this enters",
         )
     # "for the first time each turn" - the ordinal machinery, written the
@@ -867,9 +964,22 @@ def _subject_event(stream: Stream, subject: ObjectFilter) -> TriggerCondition | 
     if stream.accept_phrase("enters the battlefield") or stream.accept(
         "enters", "entered", "enter"
     ):
+        if (
+            stream.accept_phrase("under your control")
+            and subject.controller is ControllerRelation.ANY
+        ):
+            # "Whenever another creature enters under your control" (older
+            # wording of "another creature you control enters").
+            from dataclasses import replace as _r
+
+            subject = _r(subject, controller=ControllerRelation.YOU)
+        elif stream.at_phrase("under an opponent's control") or stream.at_phrase("under your control"):
+            return None
+        subject, origin = _entry_origin(stream, subject)
         return TriggerCondition(
             event_kinds=frozenset({EventKind.ENTERS_BATTLEFIELD}),
             subject=subject,
+            from_zones=origin,
             text="whenever something enters",
         )
     if stream.accept("dies", "die"):
@@ -1569,6 +1679,8 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             from dataclasses import replace
 
             spec = replace(spec, zones=frozenset({Zone.STACK}))
+        if not _cast_spell_on_stack(spec):
+            return None
         if ordinal:
             _each_turn_tail(stream)
         return TriggerCondition(
@@ -1765,6 +1877,8 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         spec = parse_object_filter(stream) or ObjectFilter(
             zones=frozenset({Zone.STACK})
         )
+        if not _cast_spell_on_stack(spec):
+            return None
         return TriggerCondition(
             event_kinds=frozenset({EventKind.CAST_SPELL}),
             subject=spec,

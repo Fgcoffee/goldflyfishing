@@ -1,0 +1,102 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7683c2b2-a06f-4691-9cc5-1968dc032885",
+ "name": "Pir, Imaginative Rascal",
+ "card_hash": "8c4b94b8a493981f25eb2f89213a19d9",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7683c2b2-a06f-4691-9cc5-1968dc032885",
+  "name": "Pir, Imaginative Rascal",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Pir, Imaginative Rascal",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human"
+     ]
+    },
+    "oracle_text": "Partner with Toothy, Imaginary Friend (When this creature enters, target player may put Toothy into their hand from their library, then shuffle.)\nIf one or more counters would be put on a permanent your team controls, that many plus one of each of those kinds of counters are put on that permanent instead.",
+    "power": "1",
+    "toughness": "1",
+    "colors": 16,
+    "keywords": [
+     "Partner with",
+     "Partner"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 6099,
+  "scryfall_uri": "https://scryfall.com/card/bbd/11/pir-imaginative-rascal?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7683c2b2-a06f-4691-9cc5-1968dc032885",
+   "name": "Pir, Imaginative Rascal",
+   "face": 0,
+   "face_name": "Pir, Imaginative Rascal",
+   "card_hash": "8c4b94b8a493981f25eb2f89213a19d9",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "keywords": [
+        "Toothy, Imaginary Friend"
+       ],
+       "rule": "keyword-partner-with",
+       "text": "Partner with Toothy, Imaginary Friend"
+      }
+     ],
+     "text": "Partner with Toothy, Imaginary Friend",
+     "keyword": "Partner with"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "counter-placement-replacement",
+       "text": "If one or more counters would be put on a permanent your team controls, that many plus one of each of those kinds of counters are put on that permanent instead."
+      }
+     ],
+     "text": "If one or more counters would be put on a permanent your team controls, that many plus one of each of those kinds of counters are put on that permanent instead."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

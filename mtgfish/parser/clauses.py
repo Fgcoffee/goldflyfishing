@@ -5439,6 +5439,11 @@ def _single_condition(stream: Stream):
     if paid is not None:
         return paid
 
+    if stream.accept_phrase("you have max speed"):
+        # CR 702.178a: "max speed" is speed 4, the condition the max speed
+        # ability is gated on, written out (Surge of Acclaim).
+        return Condition(kind=ConditionKind.AT_MAX_SPEED, text="you have max speed")
+
     about_it = _about_the_remembered(stream)
     if about_it is not None:
         return about_it

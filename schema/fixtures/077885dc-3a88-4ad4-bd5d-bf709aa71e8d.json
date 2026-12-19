@@ -1,0 +1,146 @@
+{
+ "ir_version": 2,
+ "oracle_id": "077885dc-3a88-4ad4-bd5d-bf709aa71e8d",
+ "name": "Corpseweaver Prodigy",
+ "card_hash": "61ff2e692f146f166998da097b9b41d9",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "077885dc-3a88-4ad4-bd5d-bf709aa71e8d",
+  "name": "Corpseweaver Prodigy",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Corpseweaver Prodigy",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Treefolk",
+      "Warlock"
+     ]
+    },
+    "oracle_text": "Deathtouch\nIf a creature an opponent controls would die, exile it instead.\nInfusion — At the beginning of your second main phase, if you gained life this turn, conjure a card named Bridge from Below into your graveyard.",
+    "power": "2",
+    "toughness": "4",
+    "colors": 4,
+    "keywords": [
+     "Deathtouch",
+     "Infusion",
+     "Conjure"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 4,
+  "commander_legal": false,
+  "scryfall_uri": "https://scryfall.com/card/ysos/5/corpseweaver-prodigy?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "077885dc-3a88-4ad4-bd5d-bf709aa71e8d",
+   "name": "Corpseweaver Prodigy",
+   "face": 0,
+   "face_name": "Corpseweaver Prodigy",
+   "card_hash": "61ff2e692f146f166998da097b9b41d9",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Deathtouch",
+     "keyword": "Deathtouch"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "would-die-instead",
+       "text": "If a creature an opponent controls would die, exile it instead."
+      }
+     ],
+     "text": "If a creature an opponent controls would die, exile it instead."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 6001,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "zone": 3,
+       "keywords": [
+        "named:Bridge from Below"
+       ],
+       "text": "conjure"
+      }
+     ],
+     "text": "At the beginning of your second main phase, if you gained life this turn, conjure a card named Bridge from Below into your graveyard.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        121
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 8,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "event_kinds": [
+        {
+         "$int": 62
+        }
+       ],
+       "text": "gained ... this turn"
+      },
+      "phases": {
+       "$set": [
+        {
+         "$int": 3
+        }
+       ]
+      },
+      "text": "at the beginning of second main phase"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

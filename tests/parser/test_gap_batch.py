@@ -972,10 +972,10 @@ def test_at_end_of_combat_is_a_delayed_trigger_on_that_step():
     assert found[0].trigger.steps == frozenset({Step.END_OF_COMBAT})
 
 
-@pytest.mark.parametrize("name", ["Silent Assassin", "Clockwork Dragon"])
+@pytest.mark.parametrize("name", ["Silent Assassin"])
 def test_end_of_combat_with_a_target_or_nothing_remembered_stays_unread(card_db, name):
-    """Silent Assassin's target is chosen on activation; Clockwork Dragon's
-    "it" has nothing remembered when the delayed trigger is the first act."""
+    """Silent Assassin's target is chosen on activation. (Clockwork Dragon's
+    "it" is now the source: test_end_of_combat_it_is_the_source.)"""
     from mtgfish.ir.codec import _unread
     from mtgfish.parser.compile import parse_card
 
@@ -1290,3 +1290,16 @@ def test_exactly_n_life_and_descended_conditions():
     assert life.kind.name == "LIFE" and life.constraint.comparison.name == "EQ"
     descended = parse_condition_text(Stream.of("you descended this turn,"))
     assert descended.kind.name == "EVENT_THIS_TURN"
+
+
+@pytest.mark.parametrize("name", ["Runaway Carriage", "Clockwork Dragon"])
+def test_end_of_combat_it_is_the_source(card_db, name):
+    """CR 603.7e: "When this creature attacks or blocks, sacrifice it at end
+    of combat": "it" is the delayed trigger's source, the creature."""
+    from mtgfish.ir.codec import _unread
+    from mtgfish.parser.compile import parse_card
+
+    ability = next(a for a in parse_card(card_db.lookup(name)).faces[0].abilities if "end of combat" in a.text)
+    assert not _unread(ability)
+    inner = ability.effects[0].children[0]
+    assert inner.targets.source_only and not inner.targets.remembered

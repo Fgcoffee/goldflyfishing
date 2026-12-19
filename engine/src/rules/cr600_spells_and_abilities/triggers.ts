@@ -12,7 +12,7 @@
  * ability would trigger and again as it resolves.
  */
 
-import { enteringTriggersNothing, putHideawayTriggers } from "../dummies";
+import { additionalTriggers, enteringTriggersNothing, putHideawayTriggers } from "../dummies";
 import type { Ability, Condition, Effect, ObjectFilter, TriggerCondition } from "../../ir";
 import { Zone } from "../../kernel/enums";
 import { event, EventKind, looksBackInTime, withAmount, type GameEvent } from "../../kernel/events";
@@ -135,6 +135,7 @@ export function collectTriggers(game: Game, e: GameEvent): void {
   const found: Found = [];
   const queuedBefore = game.pendingTriggers.length;
   collectDelayed(game, e, found);
+  const fromDelayed = found.length;
 
   for (const [objectId, ability] of watchers(game).get(e.kind) ?? []) {
     const obj = game.objects.get(objectId);
@@ -154,6 +155,13 @@ export function collectTriggers(game: Game, e: GameEvent): void {
     collectDepartedTogether(game, e, found);
   }
 
+  // CR 603.2d (Isshin, Veyran, Krang): some triggers trigger additional times (rules/dummies.ts).
+  const extra: Found = [];
+  found.forEach((entry, index) => {
+    if (index < fromDelayed) return; // delayed triggers aren't a permanent's abilities
+    for (let i = 0; i < additionalTriggers(game, entry[0], e); i += 1) extra.push(entry);
+  });
+  found.push(...extra);
   // Torpor Orb: "Creatures entering don't cause abilities to trigger" (CR
   // 603.6a, rules/dummies.ts). Replacements as it enters still applied.
   if (enteringTriggersNothing(game, e)) {

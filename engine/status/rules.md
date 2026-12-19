@@ -939,6 +939,50 @@ things, which I haven't started (for the auditor to decide):
   Round, False Cure and the others stay inactive). Test:
   `high_tide_real.test.ts`. Unlock review: 208 user games 19 differ (High
   Tide is in a user deck; 0 winners change), 200 bench 0; 0 errors.
+- **20 Dec: haste and summoning sickness (CR 302.6) fixed; built
+  `activate-as-though-haste` and `draw-count-limit`.** `tapSick`
+  (paying.ts): a creature's {T}/{Q} abilities were held back by summoning
+  sickness even with haste; now haste (CR 702.10b) or a Shang-Chi /
+  Thousand-Year Elixir effect lets them be used. Spirit of the Labyrinth /
+  Leovold: a draw past the first of the turn doesn't happen (CR 101.2).
+  Test: `haste_draw_real.test.ts`. Unlock review: 81 of 208 user games and
+  51 of 200 bench games differ (Thousand-Year Elixir, Swiftfoot Boots,
+  Lightning Greaves, Goblin Chieftain now let {T} abilities be used at
+  once); runaways 15 vs 14 (two new token-swarm stops, Krenko, Mob Boss
+  with haste, the engine's battlefield cap, not a rule; one old runaway
+  gone); 0 errors.
+- **Built: `triggers-additional-time`** (20 Dec; Isshin, Veyran, Krang,
+  Dr. Beverly Crusher, Panoptic Projektor). CR 603.2d: "determine how many
+  times it should trigger, then that ability triggers that many times." In
+  collectTriggers each permanent's trigger for an event gets one more copy
+  per doubler its controller controls whose named cause matches (a creature
+  attacking, a player drawing, you gaining life, you casting an instant or
+  sorcery, a face-down permanent turned up). Delayed triggers aren't
+  doubled. Departure: Veyran's "or copying" half isn't read (the engine has
+  no spell-copied event yet). 5 of 9 wordings. Test:
+  `additional_trigger_real.test.ts`. Unlock review: 41 of 208 user games
+  differ (Veyran is in a user deck; 11 winners), bench 0; 0 errors.
+- **Built: `counter-placement-replacement`** (20 Dec; Lae'zel, Pir,
+  Innkeeper's Talent's and Vorinclex's doubling line). CR 614.1a, 122.6: the
+  placeholder is expanded into the static counter replacement (REPLACEMENT,
+  MODIFY_COUNTERS) that Doubling Season and Hardened Scales are read as:
+  twice / that many plus one, on the permanents named, with "you would put"
+  as the actor. Departure: the "or player" / "or on yourself" half isn't
+  covered (counters on players don't pass through this replacement). 3 of 7
+  wordings (halving, energy and "you get" stay unread). Test:
+  `counter_replacement_real.test.ts`. Unlock review: 0 errors, 0 differ.
+- **Built: `graveyard-replacement`, `would-die-instead`** (20 Dec; Rest in
+  Peace, Leyline of the Void, Dauthi Voidwalker, Forbidden Crypt, Dryad
+  Militant; Corpseweaver Prodigy, Gloomshrieker, Void Maw, Draugr
+  Necromancer, Darigaaz, Gravebane Zombie). CR 614.1a, 614.6 (the modified
+  event replaces the original: no "dies"), 700.4. `graveyardRedirect`
+  (dummies.ts), called from moveObject, sends a card or token about to go to
+  a graveyard to exile (or the top/bottom of its library), with a counter if
+  named. Departure: with several, the object's own first, then by object id
+  (CR 616.1 lets the affected player choose). 8 of 11 and 9 of 14 wordings
+  (Anafenza, Sanctifier en-Vec, "dealt damage this turn" ones unread). Test:
+  `graveyard_redirect_real.test.ts`. Unlock review: bench 44 differ (Rest in
+  Peace is in a bench deck; 2 winners), user 0; 0 errors.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,

@@ -1,0 +1,133 @@
+{
+ "ir_version": 2,
+ "oracle_id": "51d9564b-44fc-4de1-9119-09d7b4089378",
+ "name": "Goblin Guide",
+ "card_hash": "319d3a2a26b7e74d9e139790a875478d",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "51d9564b-44fc-4de1-9119-09d7b4089378",
+  "name": "Goblin Guide",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Goblin Guide",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Goblin",
+      "Scout"
+     ]
+    },
+    "oracle_text": "Haste\nWhenever this creature attacks, defending player reveals the top card of their library. If it's a land card, that player puts it into their hand.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 8,
+    "keywords": [
+     "Haste"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 15230,
+  "scryfall_uri": "https://scryfall.com/card/2xm/127/goblin-guide?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "51d9564b-44fc-4de1-9119-09d7b4089378",
+   "name": "Goblin Guide",
+   "face": 0,
+   "face_name": "Goblin Guide",
+   "card_hash": "319d3a2a26b7e74d9e139790a875478d",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Haste",
+     "keyword": "Haste"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-defending-player-reveals",
+       "text": "defending player reveals the top card of their library . If it's a land card , that player puts it into their hand ."
+      }
+     ],
+     "text": "Whenever this creature attacks, defending player reveals the top card of their library. If it's a land card, that player puts it into their hand.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this attacks"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever this creature attacks, defending player reveals the top card of their library. If it's a land card, that player puts it into their hand.",
+     "reason": "not fully consumed",
+     "consumed": 5,
+     "remaining": [
+      "defending",
+      "player",
+      "reveals",
+      "the",
+      "top",
+      "card",
+      "of",
+      "their",
+      "library",
+      ".",
+      "If",
+      "it's",
+      "a",
+      "land",
+      "card",
+      ",",
+      "that",
+      "player",
+      "puts",
+      "it",
+      "into",
+      "their",
+      "hand",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}
