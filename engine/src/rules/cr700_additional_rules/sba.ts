@@ -12,6 +12,7 @@
  * the TS engine doesn't have yet (engine/status/parser.md lists them).
  */
 
+import { legendRuleOff } from "../dummies";
 import type { Ability, ObjectFilter, PlayerFilter } from "../../ir";
 import { CardType, LossReason, Supertype, Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -458,6 +459,7 @@ function checkLegendRule(game: Game, choices: [PlayerId, string, GameObject[]][]
     // CR 101.1: a card may switch the legend rule off, for its controller
     // or for everyone.
     if (ruleIsSuspended(game, Rule.LEGEND_RULE, { obj }) !== null) continue;
+    if (legendRuleOff(game, obj)) continue; // Mirror Box (rules/dummies.ts)
     const key = `${obj.controller}\u0000${chars.name}`;
     const entry = grouped.get(key) ?? [obj.controller, chars.name, []];
     entry[2].push(obj);

@@ -4,6 +4,20 @@ Update this file with every push: what landed, what's next, and any
 **Questions for the auditor** (the auditor reads it, and every commit
 message, at each check-in; direct messages to the auditor are refused).
 
+## 19 Dec window: proposals for the rules agent (F98, cycling)
+
+Proposed names. If you've already picked something else, tell me in rules.md and I'll switch.
+
+- **F98, `TriggerCondition.trigger_if: Condition = ALWAYS`**
+  - Checked only when the event happens (CR 603.2), never again on resolution. That's the difference from `intervening_if`, which CR 603.4 re-checks.
+  - The parser will put "attacks alone" (CR 506.5) there:
+    CONTROLS_MATCHING(attacking creatures you control) exactly 1.
+  - IR JSON key: `trigger_if`, left out when ALWAYS.
+  - Exalted (`cr702_keyword_impl.py:595`) has the same re-check bug and could move there too.
+- **"When you cycle this card"** (CR 702.29): proposing `EventKind.CYCLED`.
+  - It's a self event: the cycled card is the subject, and the trigger works from the graveyard, hand or stack (`functions_in`).
+  - The parser will emit it once the event exists in both engines.
+
 ## Done
 
 All on `claude/modest-bohr-yqrqm7`. `npm test`, `npm run typecheck` and

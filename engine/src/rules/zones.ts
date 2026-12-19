@@ -10,6 +10,7 @@
  * cr600_spells_and_abilities/replacement_hooks.ts until cr614 is ported.
  */
 
+import { shuffle } from "../kernel/random";
 import { hasPlaceholder } from "./dummies";
 import { carryPerpetual } from "./cr700_additional_rules/digital_mechanics";
 import { CardType, Duration, Layout, Zone, zoneName } from "../kernel/enums";
@@ -61,6 +62,13 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
   // CR 614.1a: "If this would be put into a graveyard from anywhere, exile it instead" (Lunarch Veteran's back face).
   if (toZoneIn === Zone.GRAVEYARD && obj.zone !== Zone.GRAVEYARD && obj.card !== null && hasPlaceholder(game, obj, "self-exile-instead-of-graveyard")) {
     toZoneIn = Zone.EXILE;
+  }
+  // CR 614.1a: "If this would be put into a graveyard from anywhere, reveal this
+  // and shuffle it into its owner's library instead" (Blightsteel Colossus).
+  let shuffleAfter = false;
+  if (toZoneIn === Zone.GRAVEYARD && obj.zone !== Zone.GRAVEYARD && obj.card !== null && hasPlaceholder(game, obj, "self-shuffle-instead-of-graveyard")) {
+    toZoneIn = Zone.LIBRARY;
+    shuffleAfter = true;
   }
   const fromZone = obj.zone;
   const owner = obj.owner;
@@ -210,6 +218,11 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
     emit(game, event(EventKind.ZONE_CHANGE, { objectId: created.id, player: owner, fromZone, toZone, data: [obj.id] }));
   }
   emitZoneSpecific(game, created, fromZone, toZone, obj);
+  if (shuffleAfter && toZone === Zone.LIBRARY) {
+    emit(game, event(EventKind.REVEALED, { objectId: created.id, player: owner }));
+    shuffle(game.rng, player(game, owner).library);
+    emit(game, event(EventKind.SHUFFLED, { player: owner }));
+  }
   return created;
 }
 

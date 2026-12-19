@@ -897,6 +897,13 @@ things, which I haven't started (for the auditor to decide):
   targets what it names: 19 of 36 wordings read. Test:
   `per_target_cost_real.test.ts`. Unlock review: 208 user and 200 bench
   games, 0 errors, 0 digests differ.
+- **Built 19 Dec (statics on heavily played cards):**
+  `self-shuffle-instead-of-graveyard` (Blightsteel Colossus; CR 614.1a: moveObject sends it to its owner's library and shuffles);
+  `legend-rule-off` (Mirror Box, Mirror Gallery, Sliver Gravemother; CR 704.5j switched off for the permanents the wording names; 7 of 8 wordings, Brothers Yamazaki's "exactly two" unread);
+  `entering-doesnt-trigger` (Torpor Orb, Hushwing Gryff; CR 603.6a: a creature's entering triggers nothing, its replacements still apply);
+  `chosen-name-cant-be-cast` (Meddling Mage, Alhammarret; CR 601.3) and
+  `chosen-name-cant-be-activated` (Pithing Needle, Phyrexian Revoker; CR 602.5; "unless they're mana abilities" honoured), reading the permanent's `chosenName`.
+  Test: `statics_19dec_real.test.ts`. Unlock review: 208 user and 200 bench games (setups refreshed 19 Dec), 0 errors, 0 digests differ.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,
