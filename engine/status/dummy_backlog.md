@@ -9,18 +9,18 @@ the rules session builds from the top. Status: `recognised` (inactive), `impleme
 plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
-Parsed:     cards 32565 of 33032 (98.59%); abilities 63104 of 63610 (99.20%)
-Working:    cards 19376 of 33032 (58.66%); abilities 47428 of 63610 (74.56%)
+Parsed:     cards 32566 of 33032 (98.59%); abilities 63104 of 63609 (99.21%)
+Working:    cards 19415 of 33032 (58.78%); abilities 47557 of 63609 (74.76%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 860
-Top  5000: parsed 4921, working 3116
+Top  5000: parsed 4921, working 3119
 ```
 
 ## Named kinds
 
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
-| `approximate-trigger` | recognised | - | 2 / 62 / 581 | 2 | 82 | 688 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
+| `approximate-trigger` | recognised | - | 2 / 62 / 581 | 2 | 82 | 687 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
 | `create-token-copy` | recognised | - | 1 / 8 / 18 | 1 | 9 | 22 | Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate | create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1") (CR 707.2) |
 | `counter-placement-replacement` | recognised | replacement | 1 / 5 / 5 | 1 | 5 | 7 | Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion | a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead (CR 614.1a) |
 | `delayed-trigger-for-duration` | recognised | - | 1 / 3 / 9 | 1 | 3 | 10 | High Tide, Bubbling Muck, Bonus Round | a delayed triggered ability that lasts the stated duration (until end of turn, until your next turn) and triggers each time its event happens in that time (CR 603.7b) |
@@ -31,9 +31,9 @@ Top  5000: parsed 4921, working 3116
 | `draw-count-limit` | recognised | - | 1 / 1 / 2 | 1 | 1 | 3 | Narset, Parter of Veils, Spirit of the Labyrinth, Leovold, Emissary of Trest | the named players can't draw more than one card each turn (CR 101.2) |
 | `alternative-cost` | recognised | - | 0 / 6 / 15 | 0 | 6 | 21 | As Foretold, Rooftop Storm, Darksteel Monolith | an alternative cost (rather than the mana cost) for this spell or for spells matching the filter: the named mana, life, or action (reveal, exile, sacrifice, collect evidence...); where it says so, it also lets the spell be cast from the named zone (CR 118.9) |
 | `spell-count-limit` | recognised | - | 0 / 6 / 9 | 0 | 6 | 11 | Deafening Silence, Archon of Emeria, Ethersworn Canonist | the named players can't cast more than N spells (of the stated kind) each turn; a cast beyond the limit is illegal (CR 101.2) |
-| `copy-spell` | recognised | - | 0 / 4 / 15 | 0 | 4 | 22 | Thunderclap Drake, Galvanic Iteration, Double Major | put a copy of the named spell (or ability) on the stack, once, N times, or once for each of something counted; with the stated exceptions; its controller may choose new targets (CR 707.10) |
+| `copy-spell` | recognised | - | 0 / 4 / 16 | 0 | 4 | 22 | Thunderclap Drake, Galvanic Iteration, Double Major | put a copy of the named spell (or ability) on the stack, once, N times, or once for each of something counted; with the stated exceptions; its controller may choose new targets (CR 707.10) |
 | `pt-defined-by-count` | recognised | - | 0 / 3 / 42 | 0 | 6 | 73 | Consuming Aberration, Daxos, Blessed by the Sun, Nighthawk Scavenger | this creature's power and/or toughness are each equal to the stated count or value ("the number of differently named lands you control", "the life paid as it entered"), recomputed continuously: a characteristic-defining ability (layer 7a), or for values fixed as it entered, layer 7b (CR 604.3) |
-| `blocker-filter-restriction` | recognised | - | 0 / 3 / 39 | 0 | 5 | 48 | Prowler's Helm, Feasting Hobbit, Locke, Treasure Hunter | a blocking restriction on the attacker side: the subject can't be blocked by creatures matching the filter (or, with "except by", by creatures not matching it), or the filtered creatures can't block it; for the stated duration (static, this turn, this combat) (CR 509.1b) |
+| `blocker-filter-restriction` | recognised | - | 0 / 3 / 40 | 0 | 5 | 48 | Prowler's Helm, Feasting Hobbit, Locke, Treasure Hunter | a blocking restriction on the attacker side: the subject can't be blocked by creatures matching the filter (or, with "except by", by creatures not matching it), or the filtered creatures can't block it; for the stated duration (static, this turn, this combat) (CR 509.1b) |
 | `ability-cost-reduction` | recognised | - | 0 / 3 / 16 | 0 | 7 | 24 | Fighter Class, Silver-Fur Master, Strong Back | activated abilities matching the filter (of the named permanents, equip, ninjutsu, cycling, boast, exhaust abilities you activate, those that target the named permanent...) cost the named mana less to activate (CR 601.2f) |
 | `vote` | recognised | - | 0 / 3 / 14 | 0 | 3 | 16 | Expropriate, Council's Judgment, Selvala's Stampede | a vote: starting with the controller and going in turn order, each player votes for one of the named options; the outcome follows the votes as the card says (CR 701.38) |
 | `others-enter-with-additional-counters` | implemented | replacement | 0 / 3 / 9 | 1 | 8 | 22 | Metallic Mimic, Giada, Font of Hope, Dragonstorm Globe | a replacement: each permanent matching the filter (other creatures you control, of the chosen type, ...) enters with N additional counters of the named kind (N fixed or counted, e.g. for each mana from an artifact source spent to cast it) (CR 614.1c) |
@@ -41,7 +41,7 @@ Top  5000: parsed 4921, working 3116
 | `damage-cant-be-prevented` | recognised | - | 0 / 3 / 6 | 0 | 4 | 9 | Frenzied Baloth, Questing Beast, Sunspine Lynx | the named damage (all damage, combat damage, the damage this deals or that creatures you control deal; for the named duration) can't be prevented: prevention effects still apply but prevent nothing (CR 615.12) |
 | `mana-production-multiplied` | recognised | replacement | 0 / 3 / 3 | 0 | 3 | 3 | Nyxbloom Ancient, Mana Reflection, Virtue of Strength // Garenbrig Growth | if you tap a permanent (or a basic land) for mana, it produces twice or three times as much of that mana instead (CR 106.12b) |
 | `prevent-all-damage` | recognised | replacement | 0 / 2 / 43 | 0 | 2 | 49 | Crystal Barricade, The Wanderer, Blessed Sanctuary | a prevention effect: prevent all (combat, or noncombat) damage that the named sources would deal, or that would be dealt to the named recipients, for the named duration (this turn, this combat, until your next turn, or while the named condition holds) (CR 615.1a) |
-| `prevent-damage-if-would-be-dealt` | recognised | replacement | 0 / 2 / 22 | 0 | 2 | 25 | Gisela, Blade of Goldnight, Temple Altisaur, Reidane, God of the Worthy // Valkmira, Protector's Shield | a static prevention shield: if a source matching the filter would deal (combat, noncombat) damage to the named recipients, prevent that damage, N of it, half of it rounded up, or all but N of it (CR 615.1a) |
+| `prevent-damage-if-would-be-dealt` | recognised | replacement | 0 / 2 / 23 | 0 | 2 | 25 | Gisela, Blade of Goldnight, Temple Altisaur, Reidane, God of the Worthy // Valkmira, Protector's Shield | a static prevention shield: if a source matching the filter would deal (combat, noncombat) damage to the named recipients, prevent that damage, N of it, half of it rounded up, or all but N of it (CR 615.1a) |
 | `damage-redirect` | recognised | replacement | 0 / 2 / 19 | 0 | 4 | 21 | Pariah, Pariah's Shield, Ancient Adamantoise | a redirection effect: all damage (or the next N damage) that would be dealt to the named recipients, from the named sources and for the named duration, is dealt to the named other permanent or player instead (CR 614.9) |
 | `would-die-instead` | recognised | replacement | 0 / 2 / 15 | 0 | 3 | 24 | Liesa, Forgotten Archangel, Gisa, Glorious Resurrector, Stone of Erech | if a creature or permanent matching the filter (an opponent's, another, this, that creature, one dealt damage by this this turn...) would die, it goes to the named zone instead: exile (with the named counters, if any), its owner's hand, or the top or bottom of its owner's library (CR 614.1a) |
 | `damage-amount-increase` | recognised | replacement | 0 / 2 / 9 | 0 | 3 | 16 | Fated Firepower, Collective Inferno, Mjölnir, Hammer of Thor | if a source matching the filter would deal damage (to the named recipients, for the named duration), it deals double or triple that damage, or that much plus the named amount, instead; "double all damage X would deal" is the same with no recipient filter (CR 614.1a) |
@@ -209,8 +209,8 @@ Top  5000: parsed 4921, working 3116
 | `keyword-exploit` | recognised | - | 0 / 0 / 0 | 0 | 2 | 23 | Sidisi, Undead Vizier, Overcharged Amalgam, Fell Stinger | keyword: when this enters, you may sacrifice a creature (the card's exploit trigger reads 'when this exploits') (CR 702.110a) |
 | `roll-die` | recognised | - | 0 / 0 / 0 | 0 | 2 | 13 | Component Pouch, Treasure Chest, Mr. House, President and CEO | roll the stated number of dice with the stated number of sides ("a d20", "X six-sided dice", "twice", "plus an additional die for each ..."), by the stated player; the results are kept for the rest of the ability (its results table or "the result") (CR 706.1) |
 | `keyword-compleated` | implemented | drawback | 0 / 0 / 0 | 0 | 2 | 7 | Vraska, Betrayal's Sting, Nissa, Ascended Animist, Jace, the Perfected Mind | keyword: enters with two fewer loyalty counters for each Phyrexian mana symbol paid with life (CR 702.150a) |
-| `level-band` | recognised | - | 0 / 0 / 0 | 0 | 1 | 25 | Joraga Treespeaker, Hexdrinker, Coralhelm Commander | a leveler band: while this creature has at least N1 and at most N2 level counters ("level N1-N2") or N3 or more ("level N3+"), it has the band's base power/toughness and abilities (CR 711.2) |
-| `level-band-pt` | recognised | - | 0 / 0 / 0 | 0 | 1 | 25 | Joraga Treespeaker, Hexdrinker, Coralhelm Commander | the power/toughness box of a leveler band: while the band's level-counter range holds, this creature has that base power and toughness (part of the band's static ability; related: level-band) (CR 711.2a) |
+| `level-band` | implemented | - | 0 / 0 / 0 | 0 | 1 | 25 | Joraga Treespeaker, Hexdrinker, Coralhelm Commander | a leveler band: while this creature has at least N1 and at most N2 level counters ("level N1-N2") or N3 or more ("level N3+"), it has the band's base power/toughness and abilities (CR 711.2) |
+| `level-band-pt` | implemented | - | 0 / 0 / 0 | 0 | 1 | 25 | Joraga Treespeaker, Hexdrinker, Coralhelm Commander | the power/toughness box of a leveler band: while the band's level-counter range holds, this creature has that base power and toughness (part of the band's static ability; related: level-band) (CR 711.2a) |
 | `max-one-blocker` | implemented | - | 0 / 0 / 0 | 0 | 1 | 19 | Hungering Hydra, The Foretold Soldier, Sunder Shaman | this can't be blocked by more than one creature (a limit on the number of blockers) (CR 509.1b) |
 | `keyword-embalm` | implemented | - | 0 / 0 / 0 | 0 | 1 | 15 | Vizier of Many Faces, Sacred Cat, Angel of Sanctions | keyword: exile this card from your graveyard and pay `pay_cost`: create a token copy of it, white Zombie with no mana cost (sorcery speed) (CR 702.128a) |
 | `keyword-for-mirrodin` | implemented | - | 0 / 0 / 0 | 0 | 1 | 15 | Hexplate Wallbreaker, Glimmer Lens, Bladehold War-Whip | keyword: when this Equipment enters, create a 2/2 red Rebel creature token and attach this to it (CR 702.163a) |
@@ -300,7 +300,7 @@ Top  5000: parsed 4921, working 3116
 | `untap-attackers` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | untap every creature (you control, if stated) that attacked this turn (needs a record of this turn's attackers) (CR 701.26) |
 | `vote-result` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the stated effect done for each vote of the stated kind (or each vote a player or object received), or to the players who voted as stated, after a vote made earlier in this ability (CR 701.38a) |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 4613)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 4606)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.
@@ -309,7 +309,7 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 |---|---|---|---|---|---|
 | `unread-inert-if-would-instead` | 5 / 29 / 187 | 5 | 32 | 215 | Mox Diamond, Laboratory Maniac, Teferi's Ageless Insight |
 | `unread-plain-creatures-you-control` | 3 / 12 / 39 | 3 | 19 | 54 | Maskwood Nexus, Birgi, God of Storytelling // Harnfel, Horn of Bounty, Champion of Lambholt |
-| `unread-plain-as-long-as` | 2 / 14 / 164 | 2 | 20 | 199 | Anger, Wonder, Tendershoot Dryad |
+| `unread-plain-as-long-as` | 2 / 15 / 166 | 2 | 20 | 199 | Anger, Wonder, Tendershoot Dryad |
 | `unread-plain-if-this-spell` | 2 / 5 / 19 | 2 | 6 | 22 | Sevinne's Reclamation, Approach of the Second Sun, Ultimate Magic: Holy |
 | `unread-triggered-that-shares-a` | 2 / 4 / 7 | 2 | 4 | 7 | Braids, Arisen Nightmare, Shared Animosity, Descendants' Path |
 | `unread-triggered-from-the-top` | 1 / 16 / 51 | 1 | 16 | 54 | Etali, Primal Conqueror // Etali, Primal Sickness, Plargg and Nassari, The Regalia |

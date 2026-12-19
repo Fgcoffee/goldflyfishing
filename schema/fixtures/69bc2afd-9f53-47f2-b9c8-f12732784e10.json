@@ -1,0 +1,180 @@
+{
+ "ir_version": 2,
+ "oracle_id": "69bc2afd-9f53-47f2-b9c8-f12732784e10",
+ "name": "Hexdrinker",
+ "card_hash": "0b026151de29e14f51dbea703d10ab32",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "69bc2afd-9f53-47f2-b9c8-f12732784e10",
+  "name": "Hexdrinker",
+  "layout": 6,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Hexdrinker",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Snake"
+     ]
+    },
+    "oracle_text": "Level up {1} ({1}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 3-7\n4/4\nProtection from instants\nLEVEL 8+\n6/6\nProtection from everything",
+    "power": "2",
+    "toughness": "1",
+    "colors": 16,
+    "keywords": [
+     "Level Up",
+     "Protection"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 10316,
+  "scryfall_uri": "https://scryfall.com/card/mh1/168/hexdrinker?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "69bc2afd-9f53-47f2-b9c8-f12732784e10",
+   "name": "Hexdrinker",
+   "face": 0,
+   "face_name": "Hexdrinker",
+   "card_hash": "0b026151de29e14f51dbea703d10ab32",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "level"
+      }
+     ],
+     "text": "Level up {1}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 1,
+           "text": "{1}"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "timing": 0,
+     "keyword": "Level up"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "level-band",
+       "text": "LEVEL 3-7"
+      }
+     ],
+     "text": "LEVEL 3-7"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "level-band-pt",
+       "text": "4/4"
+      }
+     ],
+     "text": "4/4"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Protection from instants",
+     "keyword": "Protection",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 64,
+      "zones": {
+       "$set": []
+      }
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "level-band",
+       "text": "LEVEL 8+"
+      }
+     ],
+     "text": "LEVEL 8+"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "level-band-pt",
+       "text": "6/6"
+      }
+     ],
+     "text": "6/6"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Protection from everything",
+     "keyword": "Protection",
+     "quality": {
+      "$": "ObjectFilter",
+      "zones": {
+       "$set": []
+      }
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

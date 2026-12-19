@@ -188,9 +188,34 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-activated",
-       "text": "1 ."
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Vehicle",
+        "types": 1,
+        "subtypes": [
+         "Vehicle"
+        ],
+        "power": {
+         "$": "Value",
+         "constant": 3
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 2
+        },
+        "keywords": [
+         "Crew"
+        ]
+       },
+       "text": "create token"
       }
      ],
      "text": "0: Create a 3/2 colorless Vehicle artifact token with crew 1.",
@@ -312,17 +337,6 @@
       "."
      ],
      "rule": "triggered"
-    },
-    {
-     "$": "ParseFailure",
-     "text": "0: Create a 3/2 colorless Vehicle artifact token with crew 1.",
-     "reason": "not fully consumed",
-     "consumed": 9,
-     "remaining": [
-      "1",
-      "."
-     ],
-     "rule": "activated"
     }
    ]
   }

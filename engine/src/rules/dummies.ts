@@ -22,6 +22,7 @@ import { copyTokenCard, createTokens } from "./cr100_game_concepts/tokens";
 import { becomePrepared } from "./cr700_additional_rules/preparation";
 import { couldProduce } from "./cr600_spells_and_abilities/mana_host";
 import { moveObject } from "./zones";
+import type { Characteristics } from "./cr200_parts_of_a_card/characteristics";
 import { printedCharacteristics } from "./cr600_spells_and_abilities/layers";
 import type { GameObject } from "../kernel/gameobject";
 import { matchHooks } from "../kernel/hooks";
@@ -43,7 +44,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -115,6 +116,44 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "chosen-name-cant-be-activated": (e) => chosenNameActivateOf(String(e.text ?? "")) !== null,
   "spell-cost-increase": (e) => perTargetIncreaseOf(String(e.text ?? "")) !== null || targetTaxOf(String(e.text ?? "")) !== null,
 };
+
+// -- level-band, level-band-pt (levelers) --------------------------------------------------
+
+/**
+ * CR 711.2a: "{LEVEL N1-N2} [Abilities] [P/T]" means "As long as this
+ * creature has at least N1 level counters on it, but no more than N2 level
+ * counters on it, it has base power and toughness [P/T] and has
+ * [abilities]." 711.2b: "{LEVEL N3+}" likewise with N3 or more. The card's
+ * abilities in order: what comes before the first band always applies;
+ * each band's P/T and abilities only while its range holds. Applied to the
+ * printed characteristics before the layers run (rules/layers computeOn).
+ */
+export function withLevelBands(game: Game, obj: GameObject, chars: Characteristics): Characteristics {
+  const abilities = chars.abilities as readonly Ability[];
+  if (!abilities.some((a) => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "level-band"))) return chars;
+  const level = counterCount(obj, "level");
+  const kept: Ability[] = [];
+  let inBand = false;
+  let active = false;
+  let pt: [number, number] | null = null;
+  for (const a of abilities) {
+    const band = list(a.effects).find((e) => num(e.kind) === DUMMY && e.rule === "level-band");
+    if (band !== undefined) {
+      const m = /^level (\d+)(?:-(\d+)|\+)$/i.exec(String(band.text ?? "").trim());
+      inBand = true;
+      active = m !== null && level >= Number(m[1]) && (m[2] === undefined || level <= Number(m[2]));
+      continue;
+    }
+    const bandPt = list(a.effects).find((e) => num(e.kind) === DUMMY && e.rule === "level-band-pt");
+    if (bandPt !== undefined) {
+      const m = /^(\d+)\/(\d+)$/.exec(String(bandPt.text ?? "").trim());
+      if (active && m !== null) pt = [Number(m[1]), Number(m[2])];
+      continue;
+    }
+    if (!inBand || active) kept.push(a);
+  }
+  return { ...chars, abilities: kept, ...(pt !== null ? { power: pt[0], toughness: pt[1] } : {}) } as Characteristics;
+}
 
 // -- entering-doesnt-trigger, legend-rule-off, chosen names -------------------------------
 
@@ -1032,7 +1071,7 @@ export function resolveDummy(
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt"].includes(String(effect.rule))) return true;
   if (effect.rule === "keyword-hideaway") return hideaway(game, source, controller, effect);
   if (effect.rule === "keyword-evolve") return evolve(game, source, effect);
   if (effect.rule === "keyword-soulbond") return soulbond(game, source, controller, effect);

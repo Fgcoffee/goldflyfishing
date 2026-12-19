@@ -326,3 +326,5 @@ Prodigal Sorcerer
 Blood Moon
 Phyrexian Revoker
 Bonecrusher Giant // Stomp
+Joraga Treespeaker
+Hexdrinker
