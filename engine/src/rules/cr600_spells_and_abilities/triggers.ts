@@ -593,6 +593,11 @@ export function conditionMet(game: Game, source: GameObject, trigger: TriggerCon
   // CR 702.55a
   if (flag(trigger.during_own_resolution) && (e.data.length === 0 || e.data[0] !== game.resolvingSpell)) return false;
 
+  // F98 (agreed with the parser, 20 Dec): `trigger_if` is part of the trigger
+  // event (CR 603.2: "attacks alone", CR 506.5): checked only now, never again.
+  const triggerIf = (trigger as { trigger_if?: TriggerCondition["intervening_if"] }).trigger_if;
+  if (!isAlways(triggerIf) && !matchHooks().holds(game, triggerIf!, { source: source.id, controller: source.controller, event: e })) return false;
+
   // CR 603.4: checked here, and again on resolution.
   return checkInterveningIf(game, source, trigger, e);
 }

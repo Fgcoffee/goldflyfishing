@@ -10,7 +10,7 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32569 of 33032 (98.60%); abilities 63109 of 63611 (99.21%)
-Working:    cards 19559 of 33032 (59.21%); abilities 47741 of 63611 (75.05%)
+Working:    cards 19565 of 33032 (59.23%); abilities 47747 of 63611 (75.06%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 866
 Top  5000: parsed 4923, working 3155
@@ -102,7 +102,6 @@ Top  5000: parsed 4923, working 3155
 | `mana-production-replacement` | recognised | - | 0 / 0 / 6 | 0 | 1 | 8 | Damping Sphere, Contamination, Infernal Darkness | lands (or the named mana sources) tapped for mana produce the stated mana instead of any other type or amount (for the stated duration) (CR 106.12b) |
 | `play-with-revealed` | recognised | - | 0 / 0 / 6 | 0 | 0 | 8 | Telepathy, Lantern of Insight, Zur's Weirding | the named players play with their hands (or the top card of their libraries) revealed: a hidden zone's card shown to all players for as long as this lasts (CR 400.2) |
 | `enchanted-land-is-basic-type` | recognised | - | 0 / 0 / 6 | 0 | 0 | 6 | Spreading Seas, Contaminated Ground, Sea's Claim | enchanted land's land type is the named basic land type: it loses its other land types and rules-text abilities and has the basic type's mana ability (CR 305.7) |
-| `lace-colour` | recognised | - | 0 / 0 / 6 | 0 | 0 | 6 | Moonlace, Thoughtlace, Deathlace | target spell or permanent becomes the colour named (its mana symbols unchanged): a colour change, layer 5 (CR 105.3) |
 | `lure-this-turn` | recognised | - | 0 / 0 / 6 | 0 | 0 | 6 | Roar of Challenge, Armed // Dangerous, Destined // Lead | a one-shot lure: until end of turn, every creature able to block the target creature does so (the 509.1c requirement created by a resolving effect; the static form is "lure") (CR 509.1c) |
 | `would-die-instead` | implemented | replacement | 0 / 0 / 5 | 0 | 3 | 24 | Liesa, Forgotten Archangel, Gisa, Glorious Resurrector, Stone of Erech | if a creature or permanent matching the filter (an opponent's, another, this, that creature, one dealt damage by this this turn...) would die, it goes to the named zone instead: exile (with the named counters, if any), its owner's hand, or the top or bottom of its owner's library (CR 614.1a) |
 | `owner-puts-top-or-bottom` | recognised | - | 0 / 0 / 5 | 0 | 0 | 8 | Moonsnare Prototype, Dire Downdraft, Uncharted Voyage | the object's owner puts it on the top or the bottom of their library, their choice as this resolves (CR 608.2d) |
@@ -234,6 +233,7 @@ Top  5000: parsed 4923, working 3155
 | `keyword-recover` | implemented | - | 0 / 0 / 0 | 0 | 0 | 7 | Garza's Assassin, Grim Harvest, Icefall | keyword: when a creature card is put into your graveyard from the battlefield, you may pay `pay_cost` to return this from your graveyard to your hand; otherwise exile this (CR 702.59a) |
 | `chosen-name-cant-be-activated` | implemented | - | 0 / 0 / 0 | 0 | 0 | 6 | Phyrexian Revoker, Pithing Needle, Disruptor Flute | activated abilities of sources with the name chosen as this entered can't be activated (mana abilities excepted when the card says so) (CR 602.5) |
 | `chosen-name-cant-be-cast` | implemented | - | 0 / 0 / 0 | 0 | 0 | 6 | Nevermore, Meddling Mage, Alhammarret, High Arbiter | spells with the name chosen as this entered can't be cast (by the named players) (CR 601.3) |
+| `lace-colour` | implemented | - | 0 / 0 / 0 | 0 | 0 | 6 | Moonlace, Thoughtlace, Deathlace | target spell or permanent becomes the colour named (its mana symbols unchanged): a colour change, layer 5 (CR 105.3) |
 | `exert-as-attacks` | recognised | - | 0 / 0 / 0 | 0 | 0 | 5 | Rohirrim Chargers, Battlefield Scavenger, Trueheart Twins | an optional cost to attack: as the creature is declared an attacker its controller may exert it (it won't untap during their next untap step); "when you exert" abilities key off it (CR 701.43) |
 | `keyword-ripple` | implemented | - | 0 / 0 / 0 | 0 | 0 | 5 | Surging Dementia, Surging Aether, Surging Flame | keyword: when you cast this spell, reveal the top `amount` cards; you may cast any with the same name without paying their mana costs; the rest go on the bottom (CR 702.60a) |
 | `exiled-name-cant-be-cast` | implemented | - | 0 / 0 / 0 | 0 | 0 | 4 | Godsend, Circu, Dimir Lobotomist, Ashiok's Erasure | the named players can't cast spells with the same name as the card (or a card) exiled with this (CR 601.3) |

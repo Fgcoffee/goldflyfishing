@@ -1,0 +1,94 @@
+{
+ "ir_version": 2,
+ "oracle_id": "ca8a0e81-f885-47ee-82bb-fb25ec61bb1c",
+ "name": "Confound",
+ "card_hash": "3f85f288a6bfe176f87deee2c248a183",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "ca8a0e81-f885-47ee-82bb-fb25ec61bb1c",
+  "name": "Confound",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Confound",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Counter target spell that targets a creature.\nDraw a card.",
+    "colors": 2
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 11920,
+  "scryfall_uri": "https://scryfall.com/card/pls/22/confound?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "ca8a0e81-f885-47ee-82bb-fb25ec61bb1c",
+   "name": "Confound",
+   "face": 0,
+   "face_name": "Confound",
+   "card_hash": "3f85f288a6bfe176f87deee2c248a183",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "counter-spell-that-targets",
+       "text": "Counter target spell that targets a creature."
+      }
+     ],
+     "text": "Counter target spell that targets a creature."
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "Draw a card."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -995,6 +995,31 @@ things, which I haven't started (for the auditor to decide):
   several multiply together. Test: `limits_prevention_mana_real.test.ts`.
   Unlock review: bench 40 differ (Archon of Emeria in a bench deck; 7
   winners; runaways 12 vs 15), user 0; 0 errors.
+- **Built: `lace-colour`** (20 Dec; Chaoslace and the cycle). Expanded into
+  the spell it is: a targeted SET_COLOR on a spell or permanent with no
+  duration (CR 105.3, layer 5 CR 613.1e, CR 611.2a); mana symbols unchanged.
+  Test: `lace_real.test.ts`. `counter-spell-that-targets` is left for the
+  parser: "a spell that targets X" isn't an ObjectFilter, so it needs a
+  target filter field (say `ObjectFilter.targets_matching: ObjectFilter`),
+  which the engine will then check on announcement and resolution (CR
+  601.2c, 608.2b).
+- **Answers to the parser's 19 Dec proposals (20 Dec):**
+  - **F98: `TriggerCondition.trigger_if` — accepted, built.** Checked only as
+    the event happens (CR 603.2), never again on resolution
+    (the trigger check in triggers.ts; `intervening_if` stays CR 603.4,
+    re-checked). JSON key `trigger_if`, left out when ALWAYS. Emit it for
+    "attacks alone" (CR 506.5) and exalted. Test: `trigger_if.test.ts`.
+  - **CYCLED — accepted: `EventKind.CYCLED = 89` proposed.** The engine's
+    event kinds must equal the IR's EventKind (events.test.ts), so it needs
+    89 added on the Python/IR side first. Then the engine will emit it from
+    payActivation once a cycling (or typecycling) ability's "discard this
+    card" cost is paid, with the cycled card (now in the graveyard) as
+    `objectId` and its controller as `player` (CR 702.29c); "When you cycle
+    this card" is ``event_kinds {CYCLED}``, subject source_only,
+    functions_in graveyard. (Built and tested on 20 Dec, then held back for
+    the enum.)
+  - The other trigger tails (what was attacked, cast-from zone, EXILED's
+    from_zone, BLOCKS_CREATURE): not yet; next window.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,
