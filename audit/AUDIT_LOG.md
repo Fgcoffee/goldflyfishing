@@ -1100,3 +1100,31 @@ The census moved 20,051 → 20,058 fully read and 19,035 → 19,195 working (the
 **Rules, 5ee3f17 (High Tide, Bubbling Muck): right.** "Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}" is a delayed triggered ability created as the spell resolves (CR 603.7). It's a mana ability (CR 605.1b) and resolves at once (CR 605.4a). The stated judgement call ("until end of turn" ends after the turn rather than at cleanup) changes nothing outside cleanup-step loops.
 
 **Rules, f77f7d0 (exiled-name-cant-be-cast): right.** The names are those of the cards linked to the permanent in exile (CR 607.2a), and the permanent's controller isn't affected. The spell's name is the face being cast (CR 601.3e). So with Bonecrusher Giant exiled by Ixalan's Binding, Stomp can still be cast: outside the stack the card has only its creature name (CR 715.4).
+
+**Parser, 9e9ec3a and ca1cd8e (mode upgrades on a single condition; "you descended this turn"; "exactly N life"): right.**
+- "If <condition>, choose two instead" is checked as the modes are chosen (CR 700.2, 601.2b). Conditions with an "and" or "or" inside are refused, because the condition reader would take either half. A condition that doesn't end at the comma is refused too, so a partial read can't stand in for the whole condition.
+- "You descended this turn" (CR 700.11): the engine emits DESCENDED to the owner of each permanent *card* put into a graveyard from anywhere, read from its printed type line. Tokens don't count, which matches "permanent card".
+- "You have exactly 13 life" is LIFE EQ.
+- ca1cd8e takes Depth Defiler's "if it was kicked" (asked from a cast trigger) back out until an engine is checked for it. That's the right call.
+
+**Auditor, this window's parser commits** (each measured before and after on the cards it touches; each kind cites its rule and has tests in `tests/parser/test_families_m.py`):
+- Mesh wordings: Spree mode costs (CR 702.172a) +15 strict, pawprint modes (700.2i) +5, "draw a card for each" +8.
+- Family M kinds:
+  - reveal-until (701.20a) +26.
+  - Six kinds, +48: any-number-of-target-players (601.2c), return-self-attached (303.4f), exiled-name-cant-be-cast (601.3), counter-spell-that-targets (701.6a), lace-colour (105.3), change-target-of-spell (115.7).
+  - Commander creatures have (903.3) and planeswalkers have a loyalty ability (606.3), +17.
+  - Same-is-true-off-battlefield (611.3) and pay-any-number-of-times (118.1), +10.
+- Token keywords (326e9fa, 5812442, and f875cd7's parent):
+  - A token's keyword list now reads "with flying, vigilance and lifelink" and comma lists; 28 partial → read.
+  - Argument keywords (crew 1, toxic 1, ward {2}, protection from red) keep their argument instead of a bare name.
+  - A list joined by "or" ("deathtouch, hexproof, reach, or trample") is left unread, since `has_keyword` means every one of them.
+  - NOTE for the parser: a plain "A or B" keyword pair, without a comma, is still read as both. That's older than this window.
+- F103 (above), with the land types of CR 205.3i.
+
+**Window summary.**
+- Final run on f875cd7: strict reads are 29,379 (91.2%) of 32,220, up from 29,211 (90.7%); 169 cards were gained and 1 lost (Storrev, Devkarin Lich). The top 5,000 are at 4,552 (91.3%) and the top 1,000 at 965 (97.6%). Fully read (old parser) is 20,332, mesh fully read 22,340 and working 20,065. Counting outlines, 31,806 (98.7%).
+- Findings this window: F99 (MAJOR), F100, F101 and F102 (MINOR) were found and closed by the rules session. F103 (MAJOR) was fixed by the auditor.
+- Open:
+  - two NOTEs: copy effects under Blood Moon, and the trample-over-planeswalkers double trigger;
+  - the plain "A or B" keyword pair;
+  - the seven end-of-combat "it" cards, queued by the parser in fe3cf7f.

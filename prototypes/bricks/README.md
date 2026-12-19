@@ -153,13 +153,35 @@ Reading every placeholder for real is the long route to 100%. The one-stretch ph
 
 | | whole pool (32,220) | top 5,000 | top 1,000 |
 |---|---|---|---|
-| old parser, fully read | 20,212 (62.7%) | 3,248 (65.2%) | 861 (87.1%) |
-| mesh, fully read, no placeholders | 22,181 (68.8%) | 3,542 (71.1%) | 881 (89.1%) |
-| mesh, working | 19,927 (61.8%) | 3,210 (64.4%) | 858 (86.8%) |
-| **mesh, read with named placeholders** | **29,211 (90.7%)** | **4,507 (90.4%)** | **962 (97.3%)** |
-| mesh, the same, counting abilities whose instructions are all placeholders | 31,804 (98.7%) | 4,923 (98.8%) | 983 (99.4%) |
+| old parser, fully read | 20,332 (63.1%) | 3,270 (65.6%) | 862 (87.2%) |
+| mesh, fully read, no placeholders | 22,340 (69.3%) | 3,573 (71.7%) | 883 (89.3%) |
+| mesh, working | 20,065 (62.3%) | 3,237 (64.9%) | 861 (87.1%) |
+| **mesh, read with named placeholders** | **29,379 (91.2%)** | **4,552 (91.3%)** | **965 (97.6%)** |
+| mesh, the same, counting abilities whose instructions are all placeholders | 31,806 (98.7%) | 4,924 (98.8%) | 983 (99.4%) |
 
-(Cards are ranked by play rate. These are the runs of 18 Dec, at about 22:00 UTC, on commit 3faecb2. At the start of that window (74a6ca9) the whole pool stood at 19,848 fully read, 21,407 mesh fully read, 19,828 working, 28,477 (88.4%) strict and 31,800 counting outlines. On 12 Dec the table read 19,841 / 21,399 / 19,820 / 28,470 (88.4%) / 31,799 for the whole pool, and 4,380 (87.9%) and 954 (96.5%) strict for the top 5,000 and top 1,000. Those were the last runs of 12 Dec, at about 23:05 UTC, on commit c2b1de0: this window's mesh wordings and the parser session's cf330b4 family kinds. The 11 Dec runs gave 26,666 (82.8%) strict and 19,610 (60.9%) fully read. The parser's fd7fcf6 (F85, F88–F90 fixes) and the rules session's later builds landed after this run. They change how cards are read and played rather than how many are read (census +7 fully read).)
+(Cards are ranked by play rate. These are the runs of 19 Dec, at about 03:30 UTC, on commit f875cd7. On 18 Dec, at about 22:00 UTC on commit 3faecb2, the table read 20,212 / 22,181 / 19,927 / 29,211 (90.7%) / 31,804 for the whole pool, and 4,507 (90.4%) and 962 (97.3%) strict for the top 5,000 and top 1,000. At the start of that window (74a6ca9) the whole pool stood at 19,848 fully read, 21,407 mesh fully read, 19,828 working, 28,477 (88.4%) strict and 31,800 counting outlines. On 12 Dec the table read 19,841 / 21,399 / 19,820 / 28,470 (88.4%) / 31,799 for the whole pool, and 4,380 (87.9%) and 954 (96.5%) strict for the top 5,000 and top 1,000. Those were the last runs of 12 Dec, at about 23:05 UTC, on commit c2b1de0: this window's mesh wordings and the parser session's cf330b4 family kinds. The 11 Dec runs gave 26,666 (82.8%) strict and 19,610 (60.9%) fully read. The parser's fd7fcf6 (F85, F88–F90 fixes) and the rules session's later builds landed after this run. They change how cards are read and played rather than how many are read (census +7 fully read).)
+
+**19 Dec (window 01:40–04:00 UTC).** Strict reads went from 29,211 (90.7%) to 29,379 (91.2%), +168. Fully read (old parser) rose by 120, mesh fully read by 159 and working by 138. Every change was measured before and after on the cards it touches; only one card was lost and not won back (Storrev, Devkarin Lich, whose "that wasn't put there this combat" now reaches the mesh as an unread hole).
+
+- **Mesh wordings** (`mesh.py`):
+  - Spree mode costs (CR 702.172a), +15. The "+ {cost} —" before each mode is a named `spree mode cost` placeholder, and the mode is read after it.
+  - Pawprint modes (CR 700.2i), +5.
+  - "Draw a card for each …", +8. It's read as "draw X cards" with the count as the amount.
+- **Family M, 11 more kinds** (`m_tail.py`), +101:
+  - reveal-until (CR 701.20a).
+  - any-number-of-target-players (601.2c), return-self-attached (303.4f), exiled-name-cant-be-cast (601.3), counter-spell-that-targets (701.6a), lace-colour (105.3), change-target-of-spell (115.7).
+  - Backgrounds' "commander creatures you own have" (903.3) and "planeswalkers have a loyalty ability" (606.3).
+  - same-is-true-off-battlefield (611.3) and pay-any-number-of-times (118.1).
+- **Token keywords** (`nouns.py`, `clauses.py`): 28 cards partial → read.
+  - Comma lists ("with flying, vigilance, and lifelink") are read.
+  - Argument keywords (crew 1, toxic 1, ward {2}, protection from red) keep their argument.
+  - A list joined by "or" is left unread, since a keyword test means every one of them.
+- **The parser session** read trigger tails whole (67a7632, 50 partial → read). It read mode upgrades on any single condition, "you descended this turn" and "exactly N life" (9e9ec3a, 12 partial → read).
+- **The rules session** built:
+  - the Blightsteel shuffle, the legend rule off, Torpor Orb, Meddling Mage and Pithing Needle;
+  - Blood Moon, levelers, players-can't-search-libraries and High Tide's delayed mana triggers;
+  - exiled-name-cant-be-cast.
+- **Audit:** F99–F102 were found and closed by the rules session. F103 (Blood Moon left a nonbasic land its old types) was fixed by the auditor. See `audit/AUDIT_LOG.md`.
 
 **18 Dec (window 20:27–22:27 UTC).** Strict reads went from 28,477 (88.4%) at the window's start (74a6ca9) to 29,211 (90.7%), +734. Fully read rose by 364 and working by 99. Working rises less because a family kind is read, but its card stays inactive until the rules side builds the kind. The rules session's F95 fix also stopped counting partly built kinds as working outside the wordings the engine reads. The mesh's new wordings account for about 140 of them, and the named kinds for the rest. Each change was measured before and after on the cards it touches.
 
@@ -210,7 +232,7 @@ On 12 Dec, strict reads had risen by 1,804 cards since 11 Dec. This window's mes
 
 Doubling or switching "its" power needs care. The normalizer turns the card's own name into "its" ("double Tifa Lockhart's power"), and in the engine a triggered ability's "it" is the trigger's object, which for landfall is the land. So "its" is the card itself unless an attack trigger has just named the creature ("whenever a Mutant you control attacks, double its power").
 
-The strict share went 79.9% (9 Dec) → 81.7% (interim, 18:54, mostly the condition glue) → 82.8% (11 Dec) → 88.4% (12 Dec) → 90.7% (18 Dec). Fully read went 59.4% → 60.9%, and working 59.0% → 60.0%.
+The strict share went 79.9% (9 Dec) → 81.7% (interim, 18:54, mostly the condition glue) → 82.8% (11 Dec) → 88.4% (12 Dec) → 90.7% (18 Dec) → 91.2% (19 Dec). Fully read went 59.4% → 60.9%, and working 59.0% → 60.0%.
 
 Earlier, on 9 Dec, the strict share went 78.2% → 78.4% (absorb retry) → 78.6% (rephrasings) → 79.1% (the parser's named kinds) → 79.9% (the evening's wordings).
 
@@ -284,7 +306,7 @@ Looked at and left to the parser and rules sessions, which own the vocabulary:
 - **"Becomes the color / creature type / basic land type of your choice", 28 cards.** The parser has no colour change, and the engine has no colour or type set from a choice.
 - **"Gain control … for as long as this remains on the battlefield", 21 cards (Sower of Temptation).** The engine has no duration that ends when a resolved effect's source leaves.
 
-The 98% target is met only in the second sense. It is close to the old parser's "parsed" (98.3% in the census): the trigger, cost and conditions are read, and the instructions are named but unread. The real gap is the 2,593 cards (18 Dec; 3,358 on 12 Dec, 5,158 on 11 Dec, 6,080 on 9 Dec) stopped only by an ability whose every instruction is a placeholder. `reports/whole_body.tsv` lists their phrases, by pattern, and `reports/families.txt` groups them. It is a tail of near-singletons, not a few big shapes. That is the vocabulary tail: verbs the old parser doesn't know ("connives"), one-sentence statics ("enters with a charge counter on it for each time it was kicked"), and temporary triggers ("Until end of turn, whenever a player taps an Island …").
+The 98% target is met only in the second sense. It is close to the old parser's "parsed" (98.3% in the census): the trigger, cost and conditions are read, and the instructions are named but unread. The real gap is the 2,427 cards (19 Dec; 2,593 on 18 Dec, 3,358 on 12 Dec, 5,158 on 11 Dec, 6,080 on 9 Dec) stopped only by an ability whose every instruction is a placeholder. `reports/whole_body.tsv` lists their phrases, by pattern, and `reports/families.txt` groups them. It is a tail of near-singletons, not a few big shapes. That is the vocabulary tail: verbs the old parser doesn't know ("connives"), one-sentence statics ("enters with a charge counter on it for each time it was kicked"), and temporary triggers ("Until end of turn, whenever a player taps an Island …").
 
 Next, by size:
 
