@@ -30,7 +30,7 @@ import { action, ActionKind } from "../../src/rules/cr100_game_concepts/priority
 import { castSpell } from "../../src/rules/cr600_spells_and_abilities/casting";
 import { copySpell } from "../../src/rules/cr700_additional_rules/faces";
 import { moveObject } from "../../src/rules/zones";
-import { ALL_CREATURES, Board, CARDS, effect, filter } from "./board";
+import { ALL_CREATURES, Board, CARDS, cardDef, effect, filter } from "./board";
 import { putCastTriggers } from "../../src/rules/cr700_additional_rules/paid_costs";
 
 const E = (kind: string, fields: Partial<Effect> = {}): Effect => effect({ kind: ir(`EffectKind.${kind}` as never), ...fields });
@@ -355,6 +355,28 @@ describe("triggers that name what happened (CR 113.6k, 510.2)", () => {
     expect(fired(board, text)).toBe(0);
     // Noncombat damage is a different event.
     emit(board.game, event(EventKind.DAMAGE_DEALT, { player: 1, source: me.id, sourceController: 0, amount: 2 }));
+    expect(fired(board, text)).toBe(0);
+  });
+
+  it("'deals combat damage to a player or planeswalker' fires for either, not a blocker (CR 510.2)", () => {
+    // The parser's shape (Psychic Frog, Grateful Apparition): two whole halves.
+    const board = new Board();
+    installMatch();
+    CARDS["Walker"] = cardDef("Walker", { types: ir("CardType.PLANESWALKER") });
+    const text = "Whenever this creature deals combat damage to a player or planeswalker";
+    const kinds = [EventKind.COMBAT_DAMAGE_DEALT];
+    const half = { $: "TriggerCondition" as const, event_kinds: { $set: kinds } };
+    const toPlayer = { ...half, source: THIS, to_player: true };
+    const toWalker = { ...half, source: THIS, subject: filter({ types_all: ir("CardType.PLANESWALKER") }) };
+    const me = watch(board, triggered(text, kinds, { source: THIS, alternatives: [toPlayer, toWalker] }));
+    const blocker = board.play("Grizzly Bears", 1);
+    const walker = board.play("Walker", 1);
+    board.game.pendingTriggers.length = 0;
+    emit(board.game, event(EventKind.COMBAT_DAMAGE_DEALT, { player: 1, source: me.id, sourceController: 0, amount: 2 }));
+    expect(fired(board, text)).toBe(1);
+    emit(board.game, event(EventKind.COMBAT_DAMAGE_DEALT, { objectId: walker.id, player: 1, source: me.id, sourceController: 0, amount: 2 }));
+    expect(fired(board, text)).toBe(1);
+    emit(board.game, event(EventKind.COMBAT_DAMAGE_DEALT, { objectId: blocker.id, player: 1, source: me.id, sourceController: 0, amount: 2 }));
     expect(fired(board, text)).toBe(0);
   });
 });
