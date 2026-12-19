@@ -422,6 +422,16 @@ MATCHES = [
     ("players-cant-search-libraries", "players can't search libraries"),
     ("additional-beginning-phase", "there is an additional beginning phase after this phase"),
     ("cant-cast-during-combat", "your opponents can't cast spells during combat"),
+    ("reveal-until", "Reveal cards from the top of your library until you reveal a creature card."),
+    (
+        "reveal-until",
+        "Its controller reveals cards from the top of their library until they reveal a creature card.",
+    ),
+    ("reveal-until", "Reveal cards from the top of your library until you reveal two land cards."),
+    (
+        "reveal-until",
+        "Reveal cards from the top of your library until you reveal a card of the chosen kind.",
+    ),
 ]
 
 
@@ -433,6 +443,7 @@ def test_matches(kind, words):
 
 NON_MATCHES = [
     "enchanted land is tapped",
+    "reveal cards from the top of your library until you reveal a creature card, then put that card into your hand",
     "end the turn after this one",
     "create a 4/4 token",
     "flip a coin",

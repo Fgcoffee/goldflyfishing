@@ -725,4 +725,15 @@ DUMMIES = (
         "601.3",
         whole=(r"(?:your opponents|players|each opponent) can't cast spells during combat\.",),
     ),
+    Dummy(
+        "reveal-until",
+        "the player reveals cards from the top of their library until they reveal a card of the kind"
+        " named (or as many as named); what is done with the revealed cards is read apart",
+        "701.20a",
+        whole=(
+            r"(?:(?:you|target player|target opponent|each player|that player|its controller"
+            r"|that creature's controller) )?reveals? cards from the top of (?:your|their) library"
+            r" until (?:you|they) reveals? (?:an? |two |three |x )[^.,]*?\bcards?\b[^.,]*\.",
+        ),
+    ),
 )
