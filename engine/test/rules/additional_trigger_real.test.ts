@@ -24,7 +24,24 @@ function hellriderTriggers(isshin: boolean): number {
   return b.game.pendingTriggers.filter((t) => (t as { source: number }).source === hellrider.id).length;
 }
 
+function aranaTriggers(isshin: boolean): number {
+  const b = new RealBoard();
+  b.game.activePlayer = 0;
+  b.game.phase = Phase.COMBAT;
+  b.game.step = Step.DECLARE_ATTACKERS;
+  for (const p of b.game.players) b.game.agents.set(p.id, new PassingAgent());
+  if (isshin) b.play("Isshin, Two Heavens as One", 0);
+  const arana = b.play("Araña, Heart of the Spider", 0);
+  const bears = b.play("Grizzly Bears", 0);
+  b.game.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map([[bears.id, 1]]) }));
+  declareAttackers(b.game);
+  return b.game.pendingTriggers.filter((t) => (t as { source: number }).source === arana.id).length;
+}
+
 describe("triggers-additional-time: Isshin", () => {
+  it("F104: a \"whenever you attack\" trigger (Araña) also triggers an additional time", () => {
+    expect([aranaTriggers(false), aranaTriggers(true)]).toEqual([1, 2]);
+  });
   it("Audacious Thief attacking: its trigger twice with Isshin, once without", () => {
     expect([hellriderTriggers(false), hellriderTriggers(true)]).toEqual([1, 2]);
     expect(IMPLEMENTED_DUMMIES.has("triggers-additional-time")).toBe(true);

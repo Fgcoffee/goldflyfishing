@@ -308,7 +308,8 @@ export function additionalTimeOf(text: string): CausePredicate | null {
   const m = /^if (.+?) causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time\.?$/i.exec(text.trim());
   if (m === null) return null;
   const cause = m[1]!.toLowerCase();
-  if (cause === "a creature attacking") return (_g, e) => e.kind === EventKind.ATTACKS;
+  // F104: "whenever you attack" (ATTACKERS_DECLARED, at least one attacker) is caused by creatures attacking too.
+  if (cause === "a creature attacking") return (_g, e) => e.kind === EventKind.ATTACKS || (e.kind === EventKind.ATTACKERS_DECLARED && (e as { amount?: number }).amount! > 0);
   if (cause === "a player drawing a card") return (_g, e) => e.kind === EventKind.DREW_CARD;
   if (cause === "you gaining life") return (_g, e, you) => e.kind === EventKind.LIFE_GAINED && e.player === you;
   if (cause === "turning a face-down permanent face up") return (_g, e) => e.kind === EventKind.TURNED_FACE_UP;

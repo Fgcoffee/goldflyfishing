@@ -713,6 +713,7 @@ Rules fixes in the TypeScript engine (Python frozen). One line each: finding, co
 - F97 (a giver entering at the same time as another permanent gave it counters; CR 614.12): this commit, `engine/test/rules/others_enter_counters_real.test.ts` "Renata returned by Living Death".
 - F99 (Revoker didn't stop mana abilities used to pay), F100 (Meddling Mage read the card name, not the face cast), F101 (a token Blightsteel went to the graveyard): this commit, `engine/test/rules/statics_19dec_real.test.ts` "F99-F101".
 - F102 (a layer-1 copy of a leveler had every band unfiltered): this commit, `engine/test/rules/level_bands_real.test.ts` "F102: a copy of a leveler (Clone copying Student of Warfare)".
+- F104 (Isshin didn't double "whenever you attack" triggers): this commit, `engine/test/rules/additional_trigger_real.test.ts` "F104". Also: activation conditions on mana abilities were ignored when paying (Mox Opal, Spire of Industry); fixed in manaOptions, same commit.
 
 ## Browser engine behind a flag (2026-11-15): PR #40, shared branch @ 33c224f, merged as 75d856b
 

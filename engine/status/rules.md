@@ -1029,6 +1029,13 @@ things, which I haven't started (for the auditor to decide):
   damage that would be dealt to ..." become static prevention effects.
   Targeted and chosen-source wordings stay unread (9 of 46). Test:
   `prevent_all_real.test.ts`. Unlock review: 0 errors, 0 differ.
+- **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
+  triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
+  And mana abilities' activation conditions are now honoured when paying
+  (CR 602.5b; `manaOptions`): Mox Opal, Spire of Industry, the station
+  thresholds on The Eternity Elevator and Uthros, Lavinia's "only during an
+  opponent's turn". Unlock review: 123 of 208 user games differ (36
+  winners): those cards are in the user's decks and used to pay regardless.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,
