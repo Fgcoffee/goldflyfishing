@@ -10,10 +10,10 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32568 of 33032 (98.60%); abilities 63110 of 63613 (99.21%)
-Working:    cards 19607 of 33032 (59.36%); abilities 47803 of 63613 (75.15%)
+Working:    cards 19618 of 33032 (59.39%); abilities 47814 of 63613 (75.16%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 866
-Top  5000: parsed 4923, working 3161
+Top  5000: parsed 4923, working 3163
 ```
 
 ## Named kinds
@@ -36,7 +36,6 @@ Top  5000: parsed 4923, working 3161
 | `draw-replacement` | recognised | - | 0 / 3 / 7 | 0 | 3 | 10 | Notion Thief, Underrealm Lich, Alms Collector | a replacement effect for card draws: if the named player would draw (a card, or two or more), the stated event happens instead (related: draw-more-instead) (CR 614.11) |
 | `counter-placement-replacement` | implemented | replacement | 0 / 3 / 3 | 1 | 5 | 7 | Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion | a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead (CR 614.1a) |
 | `spell-count-limit` | implemented | - | 0 / 3 / 3 | 0 | 6 | 11 | Deafening Silence, Archon of Emeria, Ethersworn Canonist | the named players can't cast more than N spells (of the stated kind) each turn; a cast beyond the limit is illegal (CR 101.2) |
-| `prevent-all-damage` | recognised | replacement | 0 / 2 / 43 | 0 | 2 | 49 | Crystal Barricade, The Wanderer, Blessed Sanctuary | a prevention effect: prevent all (combat, or noncombat) damage that the named sources would deal, or that would be dealt to the named recipients, for the named duration (this turn, this combat, until your next turn, or while the named condition holds) (CR 615.1a) |
 | `prevent-damage-if-would-be-dealt` | recognised | replacement | 0 / 2 / 23 | 0 | 2 | 25 | Gisela, Blade of Goldnight, Temple Altisaur, Reidane, God of the Worthy // Valkmira, Protector's Shield | a static prevention shield: if a source matching the filter would deal (combat, noncombat) damage to the named recipients, prevent that damage, N of it, half of it rounded up, or all but N of it (CR 615.1a) |
 | `damage-redirect` | recognised | replacement | 0 / 2 / 19 | 0 | 4 | 21 | Pariah, Pariah's Shield, Ancient Adamantoise | a redirection effect: all damage (or the next N damage) that would be dealt to the named recipients, from the named sources and for the named duration, is dealt to the named other permanent or player instead (CR 614.9) |
 | `damage-amount-increase` | recognised | replacement | 0 / 2 / 9 | 0 | 3 | 16 | Fated Firepower, Collective Inferno, Mjölnir, Hammer of Thor | if a source matching the filter would deal damage (to the named recipients, for the named duration), it deals double or triple that damage, or that much plus the named amount, instead; "double all damage X would deal" is the same with no recipient filter (CR 614.1a) |
@@ -87,6 +86,7 @@ Top  5000: parsed 4923, working 3161
 | `villainous-choice` | recognised | - | 0 / 1 / 2 | 0 | 1 | 2 | Ensnared by the Mara, Genesis of the Daleks | the player faces a villainous choice: they choose one of the two options, and everything in it is done (an impossible option may be chosen and done as far as possible) (CR 701.55a) |
 | `cant-cast-during-combat` | recognised | - | 0 / 1 / 1 | 0 | 1 | 3 | Marisi, Breaker of the Coil, Megatron, Tyrant // Megatron, Destructive Force, Basandra, Battle Seraph | the named players can't cast spells during combat (CR 601.3) |
 | `counters-cant-be-put` | recognised | - | 0 / 1 / 1 | 0 | 1 | 3 | Solemnity, Darksteel Angel, Melira, Sylvok Outcast | the named objects can't have counters (of the named kind) put on them, including as they enter; or the named players can't get counters (CR 122.6) |
+| `prevent-all-damage` | implemented | replacement | 0 / 0 / 32 | 0 | 2 | 49 | Crystal Barricade, The Wanderer, Blessed Sanctuary | a prevention effect: prevent all (combat, or noncombat) damage that the named sources would deal, or that would be dealt to the named recipients, for the named duration (this turn, this combat, until your next turn, or while the named condition holds) (CR 615.1a) |
 | `attack-as-though-no-defender` | recognised | - | 0 / 0 / 22 | 0 | 1 | 28 | Felothar the Steadfast, High Alert, Faithbound Judge // Sinner's Judgment | the subject can attack (this turn, or while the stated condition holds) as though it didn't have defender (CR 702.3b) |
 | `attack-block-alone-restriction` | recognised | drawback | 0 / 0 / 13 | 0 | 1 | 15 | Master of Cruelties, Loyal Pegasus, Mogg Flunkies | the subject can't attack (or block, or either) alone, or can attack only alone; "unless ..." switches it off (CR 508.1c) |
 | `gain-control` | recognised | - | 0 / 0 / 13 | 0 | 0 | 25 | Olivia Voldaren, The Akroan War, The Horus Heresy | the ability's controller gains control of the named permanent(s), for the named duration (for as long as this remains on the battlefield, until the end of your next turn...) or indefinitely (CR 613.1b) |
