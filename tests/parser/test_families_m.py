@@ -536,6 +536,15 @@ MATCHES = [
     ),
     ("destroy-up-to-described", "destroy up to one target artifact, up to one target creature"),
     ("destroy-up-to-described", "destroy up to X target artifacts and/or enchantments"),
+    ("move-described-target", "exile target black or red permanent"),
+    (
+        "move-described-target",
+        "exile target creature and all other creatures with the same name as that creature",
+    ),
+    (
+        "move-described-target",
+        "return target white or black creature you control to its owner's hand",
+    ),
     ("it-becomes-creature", "it becomes a 3/5 Spider creature with reach"),
     (
         "it-becomes-creature",
@@ -588,6 +597,8 @@ NON_MATCHES = [
     "put a +1/+1 counter on target creature",
     "enchanted creature gets +2/+2",
     "equipped creature has flying",
+    "destroy target creature",
+    "exile target creature an opponent controls until this leaves the battlefield",
     "target creature becomes a copy of another target creature",
     "it becomes a 4/4 creature until end of turn",
     "target creature becomes the target of an ability",

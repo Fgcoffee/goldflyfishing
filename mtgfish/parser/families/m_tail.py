@@ -968,6 +968,21 @@ DUMMIES = (
         ),
     ),
     Dummy(
+        "move-described-target",
+        "the target (or each target the words name) is destroyed, exiled or returned where stated;"
+        ' an "if" after it is checked as the instruction resolves (CR 608.2c); its kind is described in a way'
+        ' the target grammar can\'t scope ("target black or red permanent", "with the greatest'
+        ' power among creatures on the battlefield", "that dealt damage to you this turn", "not'
+        ' named this"), sometimes with every other object of the same name (CR 701.8a, 701.13a)',
+        "115.1",
+        whole=(
+            r"(?:destroy|exile|return) target (?!(?:creature|artifact|enchantment|planeswalker|permanent"
+            r"|nonland permanent|land|creature or planeswalker|artifact or enchantment)(?: an opponent"
+            r" controls| you control| you don't control)?(?: to its owner's hand)?\.)"
+            r"(?:(?!\binstead\b|\buntil\b)[^.])+\.",
+        ),
+    ),
+    Dummy(
         "reveal-until",
         "the player reveals cards from the top of their library until they reveal a card of the kind"
         " named (or as many as named); what is done with the revealed cards is read apart",
