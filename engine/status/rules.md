@@ -939,6 +939,18 @@ things, which I haven't started (for the auditor to decide):
   Round, False Cure and the others stay inactive). Test:
   `high_tide_real.test.ts`. Unlock review: 208 user games 19 differ (High
   Tide is in a user deck; 0 winners change), 200 bench 0; 0 errors.
+- **20 Dec: haste and summoning sickness (CR 302.6) fixed; built
+  `activate-as-though-haste` and `draw-count-limit`.** `tapSick`
+  (paying.ts): a creature's {T}/{Q} abilities were held back by summoning
+  sickness even with haste; now haste (CR 702.10b) or a Shang-Chi /
+  Thousand-Year Elixir effect lets them be used. Spirit of the Labyrinth /
+  Leovold: a draw past the first of the turn doesn't happen (CR 101.2).
+  Test: `haste_draw_real.test.ts`. Unlock review: 81 of 208 user games and
+  51 of 200 bench games differ (Thousand-Year Elixir, Swiftfoot Boots,
+  Lightning Greaves, Goblin Chieftain now let {T} abilities be used at
+  once); runaways 15 vs 14 (two new token-swarm stops, Krenko, Mob Boss
+  with haste, the engine's battlefield cap, not a rule; one old runaway
+  gone); 0 errors.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,

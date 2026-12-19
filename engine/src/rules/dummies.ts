@@ -44,7 +44,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -111,6 +111,8 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "enters-with-counters": (e) => enteringCountersOf(String(e.text ?? "")) !== null,
   "others-enter-with-additional-counters": (e) => othersEnteringCountersOf(String(e.text ?? "")) !== null,
   "nonbasic-lands-are-type": (e) => bloodMoonTypeOf(String(e.text ?? "")) !== null,
+  "activate-as-though-haste": (e) => hasteForActivationOf(String(e.text ?? "")) !== null,
+  "draw-count-limit": (e) => drawLimitOf(String(e.text ?? "")) !== null,
   "delayed-trigger-for-duration": (e) => tideOf(String(e.text ?? "")) !== null,
   "players-cant-search-libraries": (e) => searchBanOf(String(e.text ?? "")),
   "legend-rule-off": (e) => legendRuleOffOf(String(e.text ?? "")) !== null,
@@ -119,6 +121,45 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "chosen-name-cant-be-activated": (e) => chosenNameActivateOf(String(e.text ?? "")) !== null,
   "spell-cost-increase": (e) => perTargetIncreaseOf(String(e.text ?? "")) !== null || targetTaxOf(String(e.text ?? "")) !== null,
 };
+
+// -- activate-as-though-haste, draw-count-limit -------------------------------------------
+
+const hasteForActivationOf = (text: string): { other: boolean } | null => {
+  const m = /^you may activate abilities of (other )?creatures you control as though those creatures had haste\.?$/i.exec(text.trim());
+  return m === null ? null : { other: m[1] !== undefined };
+};
+
+/** Shang-Chi, Dynaheir: "You may activate abilities of [other] creatures you control as though those creatures had haste." (CR 302.6, 702.10b) */
+export function activatesAsThoughHaste(game: Game, obj: GameObject): boolean {
+  return permanents(game, obj.controller).some((giver) =>
+    dummiesOf(game, giver, HASTE_FOR_ACTIVATION).some((d) => {
+      const rule = hasteForActivationOf(String(d.text ?? ""));
+      return rule !== null && !(rule.other && giver.id === obj.id);
+    }),
+  );
+}
+const HASTE_FOR_ACTIVATION: ReadonlySet<string> = new Set(["activate-as-though-haste"]);
+
+const drawLimitOf = (text: string): { opponentsOnly: boolean } | null => {
+  const m = /^each (player|opponent) can't draw more than one card each turn\.?$/i.exec(text.trim());
+  return m === null ? null : { opponentsOnly: m[1]!.toLowerCase() === "opponent" };
+};
+
+/**
+ * Spirit of the Labyrinth ("Each player can't draw more than one card each
+ * turn."), Leovold ("Each opponent ..."). CR 101.2: the "can't" wins; a draw
+ * past the first this turn doesn't happen (and isn't an attempt to draw from
+ * an empty library).
+ */
+export function drawLimitedToOne(game: Game, playerId: PlayerId): boolean {
+  return permanents(game).some((p) =>
+    dummiesOf(game, p, DRAW_LIMIT).some((d) => {
+      const rule = drawLimitOf(String(d.text ?? ""));
+      return rule !== null && (!rule.opponentsOnly || p.controller !== playerId);
+    }),
+  );
+}
+const DRAW_LIMIT: ReadonlySet<string> = new Set(["draw-count-limit"]);
 
 // -- players-cant-search-libraries --------------------------------------------------------
 
@@ -1146,7 +1187,7 @@ export function resolveDummy(
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit"].includes(String(effect.rule))) return true;
   if (effect.rule === "players-cant-search-libraries") {
     // Shadow of Doubt: "... this turn" as a resolving instruction (Mindlock Orb is read where searches happen).
     if (/this turn/i.test(String(effect.text ?? ""))) game.turnHistory.set(SEARCH_BAN_KEY, 1);

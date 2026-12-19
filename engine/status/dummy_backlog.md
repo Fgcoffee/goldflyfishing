@@ -10,10 +10,10 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32567 of 33032 (98.59%); abilities 63106 of 63610 (99.21%)
-Working:    cards 19496 of 33032 (59.02%); abilities 47657 of 63610 (74.92%)
+Working:    cards 19500 of 33032 (59.03%); abilities 47663 of 63610 (74.93%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 862
-Top  5000: parsed 4922, working 3135
+Top  1000: parsed 993, working 864
+Top  5000: parsed 4922, working 3138
 ```
 
 ## Named kinds
@@ -26,8 +26,6 @@ Top  5000: parsed 4922, working 3135
 | `spell-cost-increase` | implemented | - | 1 / 3 / 8 | 1 | 12 | 48 | Terror of the Peaks, Twinflame, Call the Coppercoats | spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition (CR 601.2f) |
 | `triggers-additional-time` | recognised | - | 1 / 3 / 7 | 1 | 3 | 9 | Veyran, Voice of Duality, Isshin, Two Heavens as One, Cloud, Midgar Mercenary | a triggered ability matching the filter (of the named sources, or caused by the named event) triggers one additional time, while the stated condition holds (CR 603.2d) |
 | `action-amount-replacement` | recognised | - | 1 / 3 / 6 | 1 | 3 | 10 | Academy Manufactor, Tekuthal, Inquiry Dominus, Jinnie Fay, Jetmir's Second | a replacement effect for one of the named player's actions (create tokens, proliferate, scry, copy, put counters, get poison counters, pay life, roll dice): it happens differently or more times instead (CR 614.1a) |
-| `activate-as-though-haste` | recognised | - | 1 / 2 / 2 | 1 | 3 | 4 | Thousand-Year Elixir, Tyvar, Jubilant Brawler, Shang-Chi, Master of Kung Fu | the named creatures' activated abilities with {T} or {Q} in the cost may be activated as though they had haste (CR 302.6) |
-| `draw-count-limit` | recognised | - | 1 / 1 / 2 | 1 | 1 | 3 | Narset, Parter of Veils, Spirit of the Labyrinth, Leovold, Emissary of Trest | the named players can't draw more than one card each turn (CR 101.2) |
 | `alternative-cost` | recognised | - | 0 / 6 / 15 | 0 | 6 | 21 | As Foretold, Rooftop Storm, Darksteel Monolith | an alternative cost (rather than the mana cost) for this spell or for spells matching the filter: the named mana, life, or action (reveal, exile, sacrifice, collect evidence...); where it says so, it also lets the spell be cast from the named zone (CR 118.9) |
 | `spell-count-limit` | recognised | - | 0 / 6 / 9 | 0 | 6 | 11 | Deafening Silence, Archon of Emeria, Ethersworn Canonist | the named players can't cast more than N spells (of the stated kind) each turn; a cast beyond the limit is illegal (CR 101.2) |
 | `commander-creatures-have` | recognised | - | 0 / 5 / 14 | 0 | 5 | 14 | Guild Artisan, Folk Hero, Noble Heritage | commander creatures their owner owns have the ability quoted (a Background's grant) (CR 903.3) |
@@ -180,11 +178,13 @@ Top  5000: parsed 4922, working 3135
 | `keyword-fabricate` | implemented | - | 0 / 0 / 0 | 1 | 4 | 16 | Marionette Apprentice, Marionette Master, Angel of Invention | keyword: when this enters, put `amount` +1/+1 counters on it or create `amount` 1/1 colorless Servo artifact creature tokens (CR 702.123a) |
 | `mana-not-lost` | implemented | - | 0 / 0 / 0 | 1 | 3 | 13 | Birgi, God of Storytelling // Harnfel, Horn of Bounty, Savage Ventmaw, Klauth, Unrivaled Ancient | mana that isn't lost as steps and phases end (Birgi) (CR 500.4) |
 | `self-shuffle-instead-of-graveyard` | implemented | - | 0 / 0 / 0 | 1 | 3 | 5 | Blightsteel Colossus, Darksteel Colossus, Nexus of Fate | if this would be put into a graveyard from anywhere, it is revealed and shuffled into its owner's library instead (CR 614.1a) |
+| `activate-as-though-haste` | implemented | - | 0 / 0 / 0 | 1 | 3 | 4 | Thousand-Year Elixir, Tyvar, Jubilant Brawler, Shang-Chi, Master of Kung Fu | the named creatures' activated abilities with {T} or {Q} in the cost may be activated as though they had haste (CR 302.6) |
 | `keyword-aftermath` | implemented | - | 0 / 0 / 0 | 1 | 2 | 27 | Dusk // Dawn, Commit // Memory, Insult // Injury | keyword: this half can be cast only from your graveyard, and is exiled if it would leave the stack (CR 702.127a) |
 | `keyword-eternalize` | implemented | - | 0 / 0 / 0 | 1 | 2 | 12 | Fanatic of Rhonas, Timeless Witness, Adorned Pouncer | keyword: exile this card from your graveyard and pay `pay_cost`: create a token copy of it, a 4/4 black Zombie with no mana cost (sorcery speed) (CR 702.129a) |
 | `keyword-splice` | implemented | - | 0 / 0 / 0 | 1 | 1 | 30 | Desperate Ritual, Goryo's Vengeance, Fell Beast's Shriek | keyword: as you cast a spell of the quality (`targets`, e.g. Arcane), you may reveal this card from your hand and pay `pay_cost` to add its text to that spell (CR 702.47a) |
 | `keyword-harmonize` | implemented | - | 0 / 0 / 0 | 1 | 1 | 12 | Nature's Rhythm, Winternight Stories, Wild Ride | keyword: cast this card from your graveyard for `pay_cost`, tapping a creature to reduce it by that creature's power; exile it afterwards (CR 702.180a) |
 | `extra-turn-skipped` | recognised | replacement | 0 / 0 / 0 | 1 | 1 | 4 | Trouble in Pairs, Stranglehold, Ugin's Nexus | if the named player (any player, or an opponent) would begin an extra turn, that player skips that turn instead (CR 614.1b) |
+| `draw-count-limit` | implemented | - | 0 / 0 / 0 | 1 | 1 | 3 | Narset, Parter of Veils, Spirit of the Labyrinth, Leovold, Emissary of Trest | the named players can't draw more than one card each turn (CR 101.2) |
 | `spell-cost-reduction` | recognised | bonus | 0 / 0 / 0 | 0 | 16 | 65 | Semblance Anvil, Conduit of Ruin, Doc Aurlock, Grizzled Genius | spells you cast matching the filter (type, zone, the first/second/next each turn...) cost the named mana less to cast, or that much less for each counted thing (CR 601.2f) |
 | `keyword-annihilator` | implemented | - | 0 / 0 / 0 | 0 | 10 | 14 | Kozilek, Butcher of Truth, Artisan of Kozilek, Ulamog, the Infinite Gyre | keyword: whenever this attacks, the defending player sacrifices `amount` permanents (CR 702.86a) |
 | `can-be-your-commander` | implemented | - | 0 / 0 / 0 | 0 | 9 | 32 | Daretti, Scrap Savant, Freyalise, Llanowar's Fury, Dihada, Binder of Wills | deck construction only: this card may be chosen as a commander (nothing to do during play) (CR 903.3) |

@@ -7,15 +7,15 @@
 ```
 Cards:      33399  (367 with no text, 0 unrepresentable, 0 crashed)
 Fully read: 20547 of 33032  (62.20%)
-Abilities:  49376 of 63610  (77.62%)
+Abilities:  49375 of 63610  (77.62%)
 Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 869/1000 fully read
 Top  5000 by play rate: 3277/5000 fully read
 Parsed:     cards 32567 of 33032 (98.59%); abilities 63106 of 63610 (99.21%)
-Working:    cards 19496 of 33032 (59.02%); abilities 47657 of 63610 (74.92%)
+Working:    cards 19500 of 33032 (59.03%); abilities 47663 of 63610 (74.93%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 862
-Top  5000: parsed 4922, working 3135
+Top  1000: parsed 993, working 864
+Top  5000: parsed 4922, working 3138
 ```
 
 ## How placeholders work
@@ -54,8 +54,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`counter-placement-replacement`](#counter-placement-replacement) | not built | replacement | 1 / 5 / 5 | 1 / 5 / 7 | 614.1a |
 | [`triggers-additional-time`](#triggers-additional-time) | not built | - | 1 / 3 / 7 | 1 / 3 / 9 | 603.2d |
 | [`action-amount-replacement`](#action-amount-replacement) | not built | - | 1 / 3 / 6 | 1 / 3 / 10 | 614.1a |
-| [`activate-as-though-haste`](#activate-as-though-haste) | not built | - | 1 / 2 / 2 | 1 / 3 / 4 | 302.6 |
-| [`draw-count-limit`](#draw-count-limit) | not built | - | 1 / 1 / 2 | 1 / 1 / 3 | 101.2 |
 | [`alternative-cost`](#alternative-cost) | not built | - | 0 / 6 / 15 | 0 / 6 / 21 | 118.9 |
 | [`spell-count-limit`](#spell-count-limit) | not built | - | 0 / 6 / 9 | 0 / 6 / 11 | 101.2 |
 | [`commander-creatures-have`](#commander-creatures-have) | not built | - | 0 / 5 / 14 | 0 / 5 / 14 | 903.3 |
@@ -292,10 +290,12 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-fabricate`](#keyword-fabricate) | built | - | 0 / 0 / 0 | 1 / 4 / 16 | 702.123a |
 | [`mana-not-lost`](#mana-not-lost) | built | - | 0 / 0 / 0 | 1 / 3 / 13 | 500.4 |
 | [`self-shuffle-instead-of-graveyard`](#self-shuffle-instead-of-graveyard) | built | - | 0 / 0 / 0 | 1 / 3 / 5 | 614.1a |
+| [`activate-as-though-haste`](#activate-as-though-haste) | built | - | 0 / 0 / 0 | 1 / 3 / 4 | 302.6 |
 | [`keyword-aftermath`](#keyword-aftermath) | built | - | 0 / 0 / 0 | 1 / 2 / 27 | 702.127a |
 | [`keyword-eternalize`](#keyword-eternalize) | built | - | 0 / 0 / 0 | 1 / 2 / 12 | 702.129a |
 | [`keyword-splice`](#keyword-splice) | built | - | 0 / 0 / 0 | 1 / 1 / 30 | 702.47a |
 | [`keyword-harmonize`](#keyword-harmonize) | built | - | 0 / 0 / 0 | 1 / 1 / 12 | 702.180a |
+| [`draw-count-limit`](#draw-count-limit) | built | - | 0 / 0 / 0 | 1 / 1 / 3 | 101.2 |
 | [`keyword-annihilator`](#keyword-annihilator) | built | - | 0 / 0 / 0 | 0 / 10 / 14 | 702.86a |
 | [`can-be-your-commander`](#can-be-your-commander) | built | - | 0 / 0 / 0 | 0 / 9 / 32 | 903.3 |
 | [`keyword-myriad`](#keyword-myriad) | built | - | 0 / 0 / 0 | 0 / 9 / 23 | 702.116a |
@@ -424,42 +424,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: action-amount-replacement).
 - **Kenessos, Priest of Thassa** (#9923): If you would scry a number of cards, scry that many cards plus one instead.
   - parser's reading: Continuously: (recognised, not implemented yet: action-amount-replacement).
-
-### activate-as-though-haste
-
-- **Status:** not built. **Flags:** -. **CR:** 302.6
-- **What the engine needs:** the named creatures' activated abilities with {T} or {Q} in the cost may be activated as though they had haste
-- **Cards using it:** 1 in the top 1,000, 3 in the top 5,000, 4 in all.
-- **Unlock:** building it makes 2 cards fully working (1 in the top 1,000, 2 in the top 5,000).
-- **Cards it would switch on:** Thousand-Year Elixir, Tyvar, Jubilant Brawler
-
-Examples (most played first):
-
-- **Thousand-Year Elixir** (#885): You may activate abilities of creatures you control as though those creatures had haste.
-  - parser's reading: Continuously: (recognised, not implemented yet: activate-as-though-haste).
-- **Tyvar, Jubilant Brawler** (#2236): You may activate abilities of creatures you control as though those creatures had haste.
-  - parser's reading: Continuously: (recognised, not implemented yet: activate-as-though-haste).
-- **Shang-Chi, Master of Kung Fu** (#4217): You may activate abilities of creatures you control as though those creatures had haste.
-  - parser's reading: Continuously: (recognised, not implemented yet: activate-as-though-haste).
-- **Dynaheir, Invoker Adept** (#13631): You may activate abilities of other creatures you control as though those creatures had haste.
-  - parser's reading: Continuously: (recognised, not implemented yet: activate-as-though-haste).
-
-### draw-count-limit
-
-- **Status:** not built. **Flags:** -. **CR:** 101.2
-- **What the engine needs:** the named players can't draw more than one card each turn
-- **Cards using it:** 1 in the top 1,000, 1 in the top 5,000, 3 in all.
-- **Unlock:** building it makes 2 cards fully working (1 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Narset, Parter of Veils, Spirit of the Labyrinth
-
-Examples (most played first):
-
-- **Narset, Parter of Veils** (#992): Each opponent can't draw more than one card each turn.
-  - parser's reading: Continuously: (recognised, not implemented yet: draw-count-limit).
-- **Spirit of the Labyrinth** (#5949): Each player can't draw more than one card each turn.
-  - parser's reading: Continuously: (recognised, not implemented yet: draw-count-limit).
-- **Leovold, Emissary of Trest** (unranked): Each opponent can't draw more than one card each turn.
-  - parser's reading: Continuously: (recognised, not implemented yet: draw-count-limit).
 
 ### alternative-cost
 
@@ -1698,7 +1662,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Gale, Conduit of the Arcane, Rasaad, Monk of Selûne, Lae'zel, Githyanki Warrior, Skanos, Dragon Vassal, Wilson, Bear Comrade, Viconia, Nightsinger's Disciple, Klement, Novice Acolyte, Alora, Rogue Companion
+- **Cards it would switch on:** Rasaad, Monk of Selûne, Viconia, Nightsinger's Disciple, Klement, Novice Acolyte, Ambergris, Citadel Agent, Lae'zel, Githyanki Warrior, Skanos, Dragon Vassal, Sarevok the Usurper, Alora, Rogue Companion
 
 Examples (most played first):
 
@@ -1740,7 +1704,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Terrors of the Track, Ranger Squadron, Lizardfolk Librarians, Warriors of Tiamat, Tiefling Outcasts, Soldiers of the Watch, Giant Fire Beetles, Dragonblood Twins
+- **Cards it would switch on:** Dragonblood Twins, Soldiers of the Watch, Tiefling Outcasts, Warriors of Tiamat, Lizardfolk Librarians, Moradin's Disciples, Ranger Squadron, Amber-Plate Ainok
 
 Examples (most played first):
 
@@ -4196,6 +4160,24 @@ Examples (most played first):
 - **Legacy Weapon** (#15257): If this would be put into a graveyard from anywhere, reveal this and shuffle it into its owner's library instead.
   - parser's reading: Continuously: (recognised, done by the engine: self-shuffle-instead-of-graveyard).
 
+### activate-as-though-haste
+
+- **Status:** built. **Flags:** -. **CR:** 302.6
+- **What the engine needs:** the named creatures' activated abilities with {T} or {Q} in the cost may be activated as though they had haste
+- **Cards using it:** 1 in the top 1,000, 3 in the top 5,000, 4 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Thousand-Year Elixir** (#885): You may activate abilities of creatures you control as though those creatures had haste.
+  - parser's reading: Continuously: (recognised, done by the engine: activate-as-though-haste).
+- **Tyvar, Jubilant Brawler** (#2236): You may activate abilities of creatures you control as though those creatures had haste.
+  - parser's reading: Continuously: (recognised, done by the engine: activate-as-though-haste).
+- **Shang-Chi, Master of Kung Fu** (#4217): You may activate abilities of creatures you control as though those creatures had haste.
+  - parser's reading: Continuously: (recognised, done by the engine: activate-as-though-haste).
+- **Dynaheir, Invoker Adept** (#13631): You may activate abilities of other creatures you control as though those creatures had haste.
+  - parser's reading: Continuously: (recognised, done by the engine: activate-as-though-haste).
+
 ### keyword-aftermath
 
 - **Status:** built. **Flags:** -. **CR:** 702.127a
@@ -4275,6 +4257,22 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-harmonize).
 - **Zenith Festival** (#7214): Harmonize {X}{R}{R}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-harmonize).
+
+### draw-count-limit
+
+- **Status:** built. **Flags:** -. **CR:** 101.2
+- **What the engine needs:** the named players can't draw more than one card each turn
+- **Cards using it:** 1 in the top 1,000, 1 in the top 5,000, 3 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Narset, Parter of Veils** (#992): Each opponent can't draw more than one card each turn.
+  - parser's reading: Continuously: (recognised, done by the engine: draw-count-limit).
+- **Spirit of the Labyrinth** (#5949): Each player can't draw more than one card each turn.
+  - parser's reading: Continuously: (recognised, done by the engine: draw-count-limit).
+- **Leovold, Emissary of Trest** (unranked): Each opponent can't draw more than one card each turn.
+  - parser's reading: Continuously: (recognised, done by the engine: draw-count-limit).
 
 ### keyword-annihilator
 

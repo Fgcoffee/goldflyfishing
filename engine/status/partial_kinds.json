@@ -1,4 +1,11 @@
 {
+ "activate-as-though-haste": {
+  "accepted": [
+   "You may activate abilities of creatures you control as though those creatures had haste.",
+   "You may activate abilities of other creatures you control as though those creatures had haste."
+  ],
+  "rejected": []
+ },
  "becomes-creature-until-end-of-turn": {
   "accepted": [
    "This artifact becomes a 1/1 Construct artifact creature until end of turn.",
@@ -142,6 +149,13 @@
    "Until end of turn, whenever target creature deals damage, you gain that much life.",
    "Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -2/-0 until end of turn."
   ]
+ },
+ "draw-count-limit": {
+  "accepted": [
+   "Each opponent can't draw more than one card each turn.",
+   "Each player can't draw more than one card each turn."
+  ],
+  "rejected": []
  },
  "enters-with-counters": {
   "accepted": [

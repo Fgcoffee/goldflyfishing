@@ -4,6 +4,7 @@
  * rules that use them are ported.
  */
 
+import { drawLimitedToOne } from "../dummies";
 import { LossReason, lossReasonName, Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
 import {
@@ -80,6 +81,8 @@ export function draw(game: Game, playerId: PlayerId, count = 1): GameObject[] {
   const drawn: GameObject[] = [];
   if (count > 0 && prohibited(game, Act.DRAW_CARD, { player: playerId }) !== null) return drawn;
   for (let i = 0; i < count; i += 1) {
+    // Spirit of the Labyrinth, Leovold: "can't draw more than one card each turn" (CR 101.2).
+    if (p.cardsDrawnThisTurn >= 1 && drawLimitedToOne(game, playerId)) break;
     const top = p.library[0];
     if (top === undefined) {
       if (!game.relaxations.drawsFromAnEmptyLibraryDoNothing) p.attemptedDrawFromEmptyLibrary = true;
