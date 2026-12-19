@@ -112,8 +112,9 @@ def _combat_damage_to_player_or(stream: Stream, source) -> TriggerCondition | No
     Two whole halves under ``alternatives``, because ``to_player`` and a
     recipient filter can't be one condition.
 
-    Not exact: a trampler that assigns damage to a planeswalker and through
-    to its controller (CR 702.19c) makes two damage events, and this
+    Not exact: a creature with trample over planeswalkers that assigns
+    damage to a planeswalker and through to its controller (CR 702.19c)
+    makes two damage events, and this
     triggers on both, where the printed trigger is one event of dealing
     combat damage. Not checked against the engines' event split."""
     from ..rules.kernel.query import ObjectFilter
