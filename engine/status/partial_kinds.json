@@ -271,6 +271,13 @@
    "The next time you would lose the game this turn, instead draw seven cards and your life total becomes 1."
   ]
  },
+ "nonbasic-lands-are-type": {
+  "accepted": [
+   "Nonbasic lands are Islands.",
+   "Nonbasic lands are Mountains."
+  ],
+  "rejected": []
+ },
  "others-enter-with-additional-counters": {
   "accepted": [
    "Each Dragon you control enters with an additional +1/+1 counter on it.",

@@ -904,6 +904,24 @@ things, which I haven't started (for the auditor to decide):
   `chosen-name-cant-be-cast` (Meddling Mage, Alhammarret; CR 601.3) and
   `chosen-name-cant-be-activated` (Pithing Needle, Phyrexian Revoker; CR 602.5; "unless they're mana abilities" honoured), reading the permanent's `chosenName`.
   Test: `statics_19dec_real.test.ts`. Unlock review: 208 user and 200 bench games (setups refreshed 19 Dec), 0 errors, 0 digests differ.
+- **19 Dec, later:** F99 (Revoker stops mana abilities in payment too:
+  `manaOptions` / `stillActivatable`), F100 (Meddling Mage reads the name of
+  the face being cast, CR 601.3e, also on alternative costs), F101 (a token
+  Blightsteel is shuffled in too). **Built: `nonbasic-lands-are-type`**
+  (Blood Moon, Harbinger of the Seas): the placeholder is expanded into a
+  static SET_TYPE on nonbasic lands with the basic type (CR 305.7, layer 4);
+  test `blood_moon_real.test.ts`.
+- **Built: `level-band`, `level-band-pt`** (19 Dec; the 25 levelers,
+  Hexdrinker, Joraga Treespeaker). CR 711.2a: "As long as this creature has
+  at least N1 level counters on it, but no more than N2 level counters on
+  it, it has base power and toughness [P/T] and has [abilities]"; 711.2b
+  for "N3+". `withLevelBands` (dummies.ts) is applied to each object's
+  printed characteristics before the layers run (layers.ts computeOn): the
+  abilities before the first band always, a band's P/T and abilities only
+  in its range. Departure: the band's base P/T is set before every layer,
+  not as a layer-7b effect with its own timestamp (the same unless another
+  effect also sets base P/T). Test: `level_bands_real.test.ts`. Unlock
+  review: 208 user and 200 bench games, 0 errors, 0 digests differ.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,

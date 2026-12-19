@@ -5,6 +5,7 @@
  * _predict, plan_payment's early return, execute_plan, can_produce).
  */
 
+import { activationForbiddenByChosenName } from "../dummies";
 import type { Ability, Effect } from "../../ir";
 import type { CardDef } from "../../kernel/card";
 import { Color, Zone } from "../../kernel/enums";
@@ -105,6 +106,8 @@ export function manaOptions(game: Game, playerId: PlayerId): ManaOption[][] {
     const options: ManaOption[] = [];
     (characteristicsOf(game, obj).abilities as readonly Ability[]).forEach((ability, index) => {
       if (!isUsableManaAbility(ability) || !canPayActivation(game, obj, ability)) return;
+      // F99, CR 602.5 / 605.1a: Phyrexian Revoker stops mana abilities too, paying included.
+      if (activationForbiddenByChosenName(game, obj, true)) return;
       const cost = activationManaCost(game, obj, ability);
       const manaCost: ManaCost | null = isEmpty(cost) ? null : cost;
       for (const [modes, color, produces] of outcomes(game, obj, ability, playerId)) {
@@ -128,6 +131,7 @@ export function stillActivatable(game: Game, option: ManaOption): Ability | null
     ability = abilities.find((a) => irEqual(a, option.ability));
     if (ability === undefined) return null;
   }
+  if (activationForbiddenByChosenName(game, obj, true)) return null; // F99
   return canPayActivation(game, obj, ability!) ? ability! : null;
 }
 

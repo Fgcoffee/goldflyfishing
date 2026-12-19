@@ -1,0 +1,197 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d6d72f5f-8f5d-4180-b514-f22ff5482902",
+ "name": "Bonecrusher Giant // Stomp",
+ "card_hash": "10dc3bf3c5dfe211fb44193e218b9dba",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d6d72f5f-8f5d-4180-b514-f22ff5482902",
+  "name": "Bonecrusher Giant // Stomp",
+  "layout": 9,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Bonecrusher Giant",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Giant"
+     ]
+    },
+    "oracle_text": "Whenever this creature becomes the target of a spell, this creature deals 2 damage to that spell's controller.",
+    "power": "4",
+    "toughness": "3",
+    "colors": 8
+   },
+   {
+    "$": "FaceDef",
+    "name": "Stomp",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64,
+     "subtypes": [
+      "Adventure"
+     ]
+    },
+    "oracle_text": "Damage can't be prevented this turn. Stomp deals 2 damage to any target.",
+    "power": "4",
+    "toughness": "3",
+    "colors": 8
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 6062,
+  "scryfall_uri": "https://scryfall.com/card/clb/781/bonecrusher-giant-stomp?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d6d72f5f-8f5d-4180-b514-f22ff5482902",
+   "name": "Bonecrusher Giant // Stomp",
+   "face": 0,
+   "face_name": "Bonecrusher Giant",
+   "card_hash": "10dc3bf3c5dfe211fb44193e218b9dba",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 50,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 4001
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "text": "deal damage"
+      }
+     ],
+     "text": "Whenever this creature becomes the target of a spell, this creature deals 2 damage to that spell's controller.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        27
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "text": "when this has something happen to it"
+     }
+    }
+   ],
+   "failures": []
+  },
+  {
+   "ir_version": 2,
+   "oracle_id": "d6d72f5f-8f5d-4180-b514-f22ff5482902",
+   "name": "Bonecrusher Giant // Stomp",
+   "face": 1,
+   "face_name": "Stomp",
+   "card_hash": "10dc3bf3c5dfe211fb44193e218b9dba",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-plain-damage-cant-be",
+       "text": "Damage can't be prevented this turn . this deals 2 damage to any target ."
+      }
+     ],
+     "text": "Damage can't be prevented this turn. this deals 2 damage to any target."
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Damage can't be prevented this turn. this deals 2 damage to any target.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "Damage",
+      "can't",
+      "be",
+      "prevented",
+      "this",
+      "turn",
+      ".",
+      "this",
+      "deals",
+      "2",
+      "damage",
+      "to",
+      "any",
+      "target",
+      "."
+     ],
+     "rule": "plain"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}
