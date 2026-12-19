@@ -545,6 +545,15 @@ MATCHES = [
         "move-described-target",
         "return target white or black creature you control to its owner's hand",
     ),
+    ("player-moves-own-objects", "target opponent exiles a card from their hand"),
+    (
+        "player-moves-own-objects",
+        "each player returns two land cards from their graveyard to the battlefield",
+    ),
+    (
+        "player-moves-own-objects",
+        "target player sacrifices half the permanents they control of their choice, rounded down",
+    ),
     ("it-becomes-creature", "it becomes a 3/5 Spider creature with reach"),
     (
         "it-becomes-creature",
@@ -599,6 +608,8 @@ NON_MATCHES = [
     "equipped creature has flying",
     "destroy target creature",
     "exile target creature an opponent controls until this leaves the battlefield",
+    "each opponent sacrifices a creature of their choice",
+    "each player sacrifices all lands they control instead if there are seven or more cards in your graveyard",
     "target creature becomes a copy of another target creature",
     "it becomes a 4/4 creature until end of turn",
     "target creature becomes the target of an ability",

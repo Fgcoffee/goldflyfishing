@@ -983,6 +983,21 @@ DUMMIES = (
         ),
     ),
     Dummy(
+        "player-moves-own-objects",
+        "the player named sacrifices, exiles or returns the objects the words describe from among"
+        ' their own (they choose which, CR 701.21a for a sacrifice): "a creature or planeswalker'
+        ' with the greatest mana value among ...", "half the permanents they control, rounded'
+        ' down", "a card from their hand", "two land cards from their graveyard to the'
+        ' battlefield", "all cards they own exiled with it"',
+        "701.21a",
+        whole=(
+            r"(?:each player|that player|target player|target opponent|each opponent|each other player)"
+            r" (?:sacrifices|exiles|returns) (?!an? (?:creature|permanent|land|artifact|enchantment|"
+            r"nonland permanent|planeswalker)(?: of their choice)?\.)"
+            r"(?:(?!\binstead\b|\bunless\b|\band (?:loses|gains|gets|draws|discards|puts|creates)\b|, then\b)[^.])+\.",
+        ),
+    ),
+    Dummy(
         "reveal-until",
         "the player reveals cards from the top of their library until they reveal a card of the kind"
         " named (or as many as named); what is done with the revealed cards is read apart",
