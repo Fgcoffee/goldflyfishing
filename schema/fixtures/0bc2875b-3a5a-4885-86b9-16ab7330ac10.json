@@ -1,0 +1,169 @@
+{
+ "ir_version": 2,
+ "oracle_id": "0bc2875b-3a5a-4885-86b9-16ab7330ac10",
+ "name": "Student of Warfare",
+ "card_hash": "2ea954c2e76b10910252d61bc8b7c336",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "0bc2875b-3a5a-4885-86b9-16ab7330ac10",
+  "name": "Student of Warfare",
+  "layout": 6,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Student of Warfare",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Knight"
+     ]
+    },
+    "oracle_text": "Level up {W} ({W}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 2-6\n3/3\nFirst strike\nLEVEL 7+\n4/4\nDouble strike",
+    "power": "1",
+    "toughness": "1",
+    "colors": 1,
+    "keywords": [
+     "First strike",
+     "Level Up",
+     "Double strike"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 18509,
+  "scryfall_uri": "https://scryfall.com/card/roe/47/student-of-warfare?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "0bc2875b-3a5a-4885-86b9-16ab7330ac10",
+   "name": "Student of Warfare",
+   "face": 0,
+   "face_name": "Student of Warfare",
+   "card_hash": "2ea954c2e76b10910252d61bc8b7c336",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "level"
+      }
+     ],
+     "text": "Level up {W}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 1,
+           "text": "{W}"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "timing": 0,
+     "keyword": "Level up"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "level-band",
+       "text": "LEVEL 2-6"
+      }
+     ],
+     "text": "LEVEL 2-6"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "level-band-pt",
+       "text": "3/3"
+      }
+     ],
+     "text": "3/3"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "First strike",
+     "keyword": "First strike"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "level-band",
+       "text": "LEVEL 7+"
+      }
+     ],
+     "text": "LEVEL 7+"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "level-band-pt",
+       "text": "4/4"
+      }
+     ],
+     "text": "4/4"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Double strike",
+     "keyword": "Double strike"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

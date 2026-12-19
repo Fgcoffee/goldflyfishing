@@ -726,6 +726,60 @@ DUMMIES = (
         whole=(r"(?:your opponents|players|each opponent) can't cast spells during combat\.",),
     ),
     Dummy(
+        "any-number-of-target-players",
+        "any number of target players (chosen as it's put on the stack) each do what the instruction"
+        " says",
+        "601.2c",
+        whole=(r"any number of target players each [^.]+\.",),
+    ),
+    Dummy(
+        "return-self-attached",
+        "this Aura returns from the graveyard to the battlefield attached to the creature named,"
+        " without targeting it",
+        "303.4f",
+        whole=(
+            r"return this (?:card )?from your graveyard to the battlefield attached to"
+            r" (?:that creature|a creature [^.]+)\.",
+        ),
+    ),
+    Dummy(
+        "exiled-name-cant-be-cast",
+        "the named players can't cast spells with the same name as the card (or a card) exiled with"
+        " this",
+        "601.3",
+        whole=(
+            r"your opponents can't cast spells with the same name as (?:the exiled card|a card exiled"
+            r" with (?:this|cardname))\.",
+        ),
+    ),
+    Dummy(
+        "counter-spell-that-targets",
+        "counter target spell (or ability) that targets what is named: only such a spell can be"
+        " chosen as the target",
+        "701.6a",
+        whole=(
+            r"counter target (?:spell|instant spell|sorcery spell|instant or sorcery spell|spell or"
+            r" ability|activated ability|activated or triggered ability) that targets [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "lace-colour",
+        "target spell or permanent becomes the colour named (its mana symbols unchanged): a colour"
+        " change, layer 5",
+        "105.3",
+        whole=(r"target spell or permanent becomes (?:white|blue|black|red|green|colorless)\.",),
+    ),
+    Dummy(
+        "change-target-of-spell",
+        "change the target of target spell (or ability) with a single target, to this or another"
+        " legal target",
+        "115.7",
+        whole=(
+            r"change the target of target (?:spell|instant spell|instant or sorcery spell|spell or"
+            r" ability)(?: that targets only [^.]+?| with a single target)(?: to (?:this|cardname))?\.",
+        ),
+    ),
+    Dummy(
         "reveal-until",
         "the player reveals cards from the top of their library until they reveal a card of the kind"
         " named (or as many as named); what is done with the revealed cards is read apart",

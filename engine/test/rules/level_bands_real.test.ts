@@ -25,3 +25,39 @@ describe("level bands: Hexdrinker", () => {
     expect(IMPLEMENTED_DUMMIES.has("level-band") && IMPLEMENTED_DUMMIES.has("level-band-pt")).toBe(true);
   });
 });
+
+describe("F102: a copy of a leveler (Clone copying Student of Warfare)", () => {
+  it("the copy's bands go by the copy's own level counters: 1/1 at 0, 4/4 double strike at 7", async () => {
+    const { Color, Phase, Step } = await import("../../src/kernel/enums");
+    const { player } = await import("../../src/kernel/game");
+    const { addMana, manaKind } = await import("../../src/rules/cr100_game_concepts/mana_pool");
+    const { ActionKind, PassingAgent, perform, settle } = await import("../../src/rules/cr100_game_concepts/priority");
+    const { resolveTop } = await import("../../src/rules/cr600_spells_and_abilities/stack");
+    const { legalActions } = await import("../../src/rules/legality");
+    const b = new RealBoard();
+    b.game.activePlayer = 0;
+    b.game.phase = Phase.PRECOMBAT_MAIN;
+    b.game.step = Step.MAIN;
+    for (const p of b.game.players) b.game.agents.set(p.id, new PassingAgent());
+    b.play("Student of Warfare", 1);
+    const clone = b.hand("Clone", 0);
+    addMana(player(b.game, 0).manaPool, manaKind(Color.BLUE), 1);
+    addMana(player(b.game, 0).manaPool, manaKind(Color.NONE), 3);
+    const act = legalActions(b.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === clone.id)!;
+    expect(perform(b.game, 0, act)).toBe(true);
+    settle(b.game);
+    while (b.game.stack.length > 0) {
+      resolveTop(b.game);
+      settle(b.game);
+    }
+    const copy = b.game.battlefield.map((id) => b.game.objects.get(id)!).find((o) => o.controller === 0)!;
+    const look = () => {
+      invalidateAllCharacteristics(b.game);
+      const c = b.chars(copy);
+      return [c.name, c.power, c.toughness, c.abilities.some((a) => a.keyword === "Double strike" || a.text === "Double strike")];
+    };
+    expect(look()).toEqual(["Student of Warfare", 1, 1, false]);
+    addCounters(copy, "level", 7);
+    expect(look()).toEqual(["Student of Warfare", 4, 4, true]);
+  });
+});

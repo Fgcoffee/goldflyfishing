@@ -1136,6 +1136,7 @@ _FOR_EACH_UNREAD = (
     re.compile(
         r"(?is)(?P<subj>.*?\b(?:deal|deals)) (?P<n>\d+) damage to (?P<to>[^,.]+?) for each (?P<val>[^,.]+?)\.?"
     ),
+    re.compile(r"(?is)(?P<subj>.*?\b(?:draw|draws)) (?P<card>a card) for each (?P<val>[^,.]+?)\.?"),
 )
 
 
@@ -1158,6 +1159,8 @@ def _for_each_unread(words: str) -> list[Effect] | None:
             instruction = f"{g['subj']} {x(g['p'])}/{x(g['t'])}{g.get('tail') or ''}"
         elif g.get("to") is not None:
             instruction = f"{g['subj']} X damage to {g['to']}"
+        elif g.get("card") is not None:
+            instruction = f"{g['subj']} X cards"
         else:
             instruction = f"{g['subj']} X life"
         if _refers_back(instruction):
