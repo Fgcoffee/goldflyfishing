@@ -6,16 +6,16 @@
 
 ```
 Cards:      33399  (367 with no text, 0 unrepresentable, 0 crashed)
-Fully read: 20491 of 33032  (62.03%)
-Abilities:  49303 of 63609  (77.51%)
+Fully read: 20502 of 33032  (62.07%)
+Abilities:  49318 of 63609  (77.53%)
 Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 869/1000 fully read
-Top  5000 by play rate: 3268/5000 fully read
+Top  5000 by play rate: 3270/5000 fully read
 Parsed:     cards 32566 of 33032 (98.59%); abilities 63104 of 63609 (99.21%)
-Working:    cards 19470 of 33032 (58.94%); abilities 47626 of 63609 (74.87%)
+Working:    cards 19481 of 33032 (58.98%); abilities 47641 of 63609 (74.90%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 862
-Top  5000: parsed 4921, working 3132
+Top  5000: parsed 4921, working 3134
 ```
 
 ## How placeholders work
@@ -1645,7 +1645,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Skanos, Dragon Vassal, Alora, Rogue Companion, Viconia, Nightsinger's Disciple, Lae'zel, Githyanki Warrior, Vhal, Eager Scholar, Klement, Novice Acolyte, Ambergris, Citadel Agent, Rasaad, Monk of Selûne
+- **Cards it would switch on:** Sarevok the Usurper, Skanos, Dragon Vassal, Ambergris, Citadel Agent, Rasaad, Monk of Selûne, Vhal, Eager Scholar, Klement, Novice Acolyte, Viconia, Nightsinger's Disciple, Gale, Conduit of the Arcane
 
 Examples (most played first):
 
@@ -1687,7 +1687,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Moradin's Disciples, Ranger Squadron, Soldiers of the Watch, Amber-Plate Ainok, Warriors of Tiamat, Terrors of the Track, Dragonblood Twins, Giant Fire Beetles
+- **Cards it would switch on:** Tiefling Outcasts, Lizardfolk Librarians, Dragonblood Twins, Giant Fire Beetles, Amber-Plate Ainok, Moradin's Disciples, Warriors of Tiamat, Terrors of the Track
 
 Examples (most played first):
 
@@ -4993,4 +4993,4 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-trigger-enchanted-player-is` | 1 / 4 / 6 | Curse of Opulence: Whenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same. |
 | `unread-activated-except-it-has` | 1 / 4 / 6 | Thespian's Stage: {2}, {T}: This land becomes a copy of target land, except it has this ability. |
 
-4600 outline-only clusters in all.
+4588 outline-only clusters in all.
