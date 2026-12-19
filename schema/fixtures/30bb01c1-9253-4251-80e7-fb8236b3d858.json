@@ -188,9 +188,71 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-activated",
-       "text": "1 ."
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Vehicle",
+        "types": 1,
+        "subtypes": [
+         "Vehicle"
+        ],
+        "power": {
+         "$": "Value",
+         "constant": 3
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 2
+        },
+        "abilities": [
+         {
+          "$": "Ability",
+          "kind": 1,
+          "effects": [
+           {
+            "$": "Effect",
+            "kind": 146,
+            "duration": {
+             "$int": 1
+            },
+            "types": 4,
+            "text": "becomes an artifact creature until end of turn"
+           }
+          ],
+          "text": "crew",
+          "cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "kind": 3,
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "filter": {
+              "$": "ObjectFilter",
+              "types_all": 4,
+              "other_than_source": true,
+              "controller": 1
+             },
+             "total_power": true,
+             "text": "tap other untapped creatures you control with total power 1 or greater (crew)"
+            }
+           ]
+          },
+          "keyword": "Crew"
+         }
+        ]
+       },
+       "text": "create token"
       }
      ],
      "text": "0: Create a 3/2 colorless Vehicle artifact token with crew 1.",
@@ -312,17 +374,6 @@
       "."
      ],
      "rule": "triggered"
-    },
-    {
-     "$": "ParseFailure",
-     "text": "0: Create a 3/2 colorless Vehicle artifact token with crew 1.",
-     "reason": "not fully consumed",
-     "consumed": 9,
-     "remaining": [
-      "1",
-      "."
-     ],
-     "rule": "activated"
     }
    ]
   }
