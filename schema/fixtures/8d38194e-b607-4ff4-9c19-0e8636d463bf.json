@@ -41,7 +41,7 @@
    "face": 0,
    "face_name": "Raging Ravine",
    "card_hash": "d0a4e6f6229ae451259fdefbb6ff7016",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -127,8 +127,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-activated-until-end-of",
-       "text": "Until end of turn , this land becomes a 3/3 red and green Elemental creature with \" Whenever this creature attacks , put a +1/+1 counter on it . \" It's still a land ."
+       "rule": "becomes-creature-with-quoted-ability",
+       "text": "Until end of turn, this land becomes a 3/3 red and green Elemental creature with \"Whenever this creature attacks, put a +1/+1 counter on it.\" It's still a land."
       }
      ],
      "text": "{2}{R}{G}: Until end of turn, this land becomes a 3/3 red and green Elemental creature with \"Whenever this creature attacks, put a +1/+1 counter on it.\" It's still a land.",
@@ -166,54 +166,8 @@
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "{2}{R}{G}: Until end of turn, this land becomes a 3/3 red and green Elemental creature with \"Whenever this creature attacks, put a +1/+1 counter on it.\" It's still a land.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "Until",
-      "end",
-      "of",
-      "turn",
-      ",",
-      "this",
-      "land",
-      "becomes",
-      "a",
-      "3/3",
-      "red",
-      "and",
-      "green",
-      "Elemental",
-      "creature",
-      "with",
-      "\"",
-      "Whenever",
-      "this",
-      "creature",
-      "attacks",
-      ",",
-      "put",
-      "a",
-      "+1/+1",
-      "counter",
-      "on",
-      "it",
-      ".",
-      "\"",
-      "It's",
-      "still",
-      "a",
-      "land",
-      "."
-     ],
-     "rule": "activated"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

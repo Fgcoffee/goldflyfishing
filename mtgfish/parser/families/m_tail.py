@@ -872,6 +872,21 @@ DUMMIES = (
         whole=(r"this(?: creature)? assigns no combat damage(?: this turn)?\.",),
     ),
     Dummy(
+        "becomes-creature-with-quoted-ability",
+        "this permanent (or the one named) becomes a creature with the stated power and toughness,"
+        " colours, creature types and keywords, and has the quoted ability, keeping its other types"
+        ' ("it\'s still a land"); until end of turn if stated, otherwise indefinitely (layers 4,'
+        " 5, 6 and 7b; the man-lands, the Genju, Druid Class)",
+        "613.1d",
+        whole=(
+            COST
+            + r"(?:until end of turn, )?(?:if [^,.\"]+, )?(?:this(?: land| artifact| enchantment| vehicle"
+            r"| permanent)?|it|enchanted [a-z]+|target [a-z ]+?) becomes an? (?:(?!\bcopy\b)[^.\"])*?"
+            r"\bcreature\b(?:(?!\bcopy\b)[^.\"])* with (?:[^.\"]+ and )?\"[^\"]+\""
+            r"(?: until end of turn)?\.?(?: it's still an? [a-z]+\.)?",
+        ),
+    ),
+    Dummy(
         "reveal-until",
         "the player reveals cards from the top of their library until they reveal a card of the kind"
         " named (or as many as named); what is done with the revealed cards is read apart",
