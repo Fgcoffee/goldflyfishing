@@ -58,7 +58,7 @@
    "face": 0,
    "face_name": "Windcrag Siege",
    "card_hash": "7b5a7ca4b37f56d0e2e5f1e235542adf",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -80,99 +80,98 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-plain-mardu-if-a",
-       "text": "Mardu - If a creature attacking causes a triggered ability of a permanent you control to trigger , that ability triggers an additional time ."
+       "rule": "anchor-word-ability",
+       "text": "only if Mardu was chosen"
+      },
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "triggers-additional-time",
+       "text": "If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
       }
      ],
      "text": "• Mardu - If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 2,
      "effects": [
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-plain-jeskai-at-the",
-       "text": "Jeskai - At the beginning of your upkeep , create a 1/1 red Goblin creature token . It gains lifelink and haste until end of turn ."
+       "rule": "anchor-word-ability",
+       "text": "only if Jeskai was chosen"
+      },
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Goblin",
+        "subtypes": [
+         "Goblin"
+        ],
+        "colors": 8,
+        "power": {
+         "$": "Value",
+         "constant": 1
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "text": "create token"
+      },
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "duration": 1,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "lifelink",
+         "keyword": "lifelink"
+        },
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "haste",
+         "keyword": "haste"
+        }
+       ],
+       "text": "gains lifelink, haste"
       }
      ],
-     "text": "• Jeskai - At the beginning of your upkeep, create a 1/1 red Goblin creature token. It gains lifelink and haste until end of turn."
+     "text": "• Jeskai - At the beginning of your upkeep, create a 1/1 red Goblin creature token. It gains lifelink and haste until end of turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        127
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "at the beginning of upkeep"
+     }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "• Mardu - If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "Mardu",
-      "-",
-      "If",
-      "a",
-      "creature",
-      "attacking",
-      "causes",
-      "a",
-      "triggered",
-      "ability",
-      "of",
-      "a",
-      "permanent",
-      "you",
-      "control",
-      "to",
-      "trigger",
-      ",",
-      "that",
-      "ability",
-      "triggers",
-      "an",
-      "additional",
-      "time",
-      "."
-     ],
-     "rule": "plain"
-    },
-    {
-     "$": "ParseFailure",
-     "text": "• Jeskai - At the beginning of your upkeep, create a 1/1 red Goblin creature token. It gains lifelink and haste until end of turn.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "Jeskai",
-      "-",
-      "At",
-      "the",
-      "beginning",
-      "of",
-      "your",
-      "upkeep",
-      ",",
-      "create",
-      "a",
-      "1/1",
-      "red",
-      "Goblin",
-      "creature",
-      "token",
-      ".",
-      "It",
-      "gains",
-      "lifelink",
-      "and",
-      "haste",
-      "until",
-      "end",
-      "of",
-      "turn",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

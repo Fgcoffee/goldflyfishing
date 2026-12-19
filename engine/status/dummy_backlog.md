@@ -9,18 +9,18 @@ the rules session builds from the top. Status: `recognised` (inactive), `impleme
 plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
-Parsed:     cards 32568 of 33032 (98.60%); abilities 63109 of 63612 (99.21%)
+Parsed:     cards 32569 of 33032 (98.60%); abilities 63110 of 63612 (99.21%)
 Working:    cards 19602 of 33032 (59.34%); abilities 47798 of 63612 (75.14%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 866
-Top  5000: parsed 4923, working 3159
+Top  5000: parsed 4923, working 3160
 ```
 
 ## Named kinds
 
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
-| `approximate-trigger` | recognised | - | 2 / 46 / 499 | 2 | 64 | 584 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
+| `approximate-trigger` | recognised | - | 2 / 43 / 485 | 2 | 61 | 567 | Orcish Bowmasters, Field of the Dead, Up the Beanstalk | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
 | `create-token-copy` | recognised | - | 1 / 8 / 18 | 1 | 9 | 22 | Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate | create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1") (CR 707.2) |
 | `spell-cost-increase` | implemented | - | 1 / 3 / 8 | 1 | 12 | 47 | Terror of the Peaks, Twinflame, Call the Coppercoats | spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition (CR 601.2f) |
 | `action-amount-replacement` | recognised | - | 1 / 3 / 6 | 1 | 3 | 10 | Academy Manufactor, Tekuthal, Inquiry Dominus, Jinnie Fay, Jetmir's Second | a replacement effect for one of the named player's actions (create tokens, proliferate, scry, copy, put counters, get poison counters, pay life, roll dice): it happens differently or more times instead (CR 614.1a) |
@@ -35,6 +35,7 @@ Top  5000: parsed 4923, working 3159
 | `draw-replacement` | recognised | - | 0 / 3 / 7 | 0 | 3 | 10 | Notion Thief, Underrealm Lich, Alms Collector | a replacement effect for card draws: if the named player would draw (a card, or two or more), the stated event happens instead (related: draw-more-instead) (CR 614.11) |
 | `counter-placement-replacement` | implemented | replacement | 0 / 3 / 3 | 1 | 5 | 7 | Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion | a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead (CR 614.1a) |
 | `spell-count-limit` | implemented | - | 0 / 3 / 3 | 0 | 6 | 11 | Deafening Silence, Archon of Emeria, Ethersworn Canonist | the named players can't cast more than N spells (of the stated kind) each turn; a cast beyond the limit is illegal (CR 101.2) |
+| `prevent-all-damage` | recognised | replacement | 0 / 2 / 43 | 0 | 2 | 49 | Crystal Barricade, The Wanderer, Blessed Sanctuary | a prevention effect: prevent all (combat, or noncombat) damage that the named sources would deal, or that would be dealt to the named recipients, for the named duration (this turn, this combat, until your next turn, or while the named condition holds) (CR 615.1a) |
 | `prevent-damage-if-would-be-dealt` | recognised | replacement | 0 / 2 / 23 | 0 | 2 | 25 | Gisela, Blade of Goldnight, Temple Altisaur, Reidane, God of the Worthy // Valkmira, Protector's Shield | a static prevention shield: if a source matching the filter would deal (combat, noncombat) damage to the named recipients, prevent that damage, N of it, half of it rounded up, or all but N of it (CR 615.1a) |
 | `damage-redirect` | recognised | replacement | 0 / 2 / 19 | 0 | 4 | 21 | Pariah, Pariah's Shield, Ancient Adamantoise | a redirection effect: all damage (or the next N damage) that would be dealt to the named recipients, from the named sources and for the named duration, is dealt to the named other permanent or player instead (CR 614.9) |
 | `damage-amount-increase` | recognised | replacement | 0 / 2 / 9 | 0 | 3 | 16 | Fated Firepower, Collective Inferno, Mjölnir, Hammer of Thor | if a source matching the filter would deal damage (to the named recipients, for the named duration), it deals double or triple that damage, or that much plus the named amount, instead; "double all damage X would deal" is the same with no recipient filter (CR 614.1a) |
@@ -73,7 +74,7 @@ Top  5000: parsed 4923, working 3159
 | `enters-replacement` | recognised | - | 0 / 1 / 5 | 0 | 1 | 6 | Containment Priest, Primeval Spawn, Gather Specimens | a replacement effect for a permanent entering: if the named object would enter (not cast, under an opponent's control, from exile), it is exiled, enters tapped or under your control instead (CR 614.12) |
 | `life-total-becomes` | recognised | - | 0 / 1 / 5 | 0 | 1 | 6 | The Endstone, Repay in Kind, Biorhythm | set the named player's life total to the named number (a constant, half the starting life total rounded as stated, the starting life total, a count, or the highest/lowest among players): they gain or lose life to reach it (CR 119.5) |
 | `sets-own-color` | recognised | - | 0 / 1 / 4 | 0 | 1 | 6 | Leyline of the Guildpact, The Kami War // O-Kagachi Made Manifest, Invasion of Alara // Awaken the Maelstrom | this is (or becomes) the stated colour(s): all colours, colourless, or the chosen colour (layer 5) (related: becomes-chosen-colour) (CR 613.1e) |
-| `triggers-additional-time` | implemented | - | 0 / 1 / 3 | 1 | 3 | 9 | Veyran, Voice of Duality, Isshin, Two Heavens as One, Cloud, Midgar Mercenary | a triggered ability matching the filter (of the named sources, or caused by the named event) triggers one additional time, while the stated condition holds (CR 603.2d) |
+| `triggers-additional-time` | implemented | - | 0 / 1 / 3 | 1 | 4 | 10 | Veyran, Voice of Duality, Windcrag Siege, Isshin, Two Heavens as One | a triggered ability matching the filter (of the named sources, or caused by the named event) triggers one additional time, while the stated condition holds (CR 603.2d) |
 | `loyalty-ability-timing` | recognised | - | 0 / 1 / 3 | 0 | 2 | 5 | Teferi, Master of Time, Oath of Teferi, Leonin Shikari | loyalty abilities of the named planeswalkers may be activated at instant speed, on any player's turn, or twice each turn rather than once (CR 606.3) |
 | `enters-as-copy` | recognised | - | 0 / 1 / 3 | 0 | 1 | 4 | Sakashima the Impostor, Infinite Reflection, Essence of the Wild | this (or the named permanents) may enter as a copy of a chosen object (Clone), tapped if stated, with the stated exceptions to the copiable values (CR 707.5) |
 | `replacement-tokens-instead` | recognised | replacement | 0 / 1 / 3 | 0 | 1 | 3 | Divine Visitation, Draconic Visitor, Holo-Engineer | if tokens matching the filter would be created under your control, that many of the named other token are created instead (or the named token instead of one named token) (CR 614.1a) |
@@ -85,7 +86,6 @@ Top  5000: parsed 4923, working 3159
 | `villainous-choice` | recognised | - | 0 / 1 / 2 | 0 | 1 | 2 | Ensnared by the Mara, Genesis of the Daleks | the player faces a villainous choice: they choose one of the two options, and everything in it is done (an impossible option may be chosen and done as far as possible) (CR 701.55a) |
 | `cant-cast-during-combat` | recognised | - | 0 / 1 / 1 | 0 | 1 | 3 | Marisi, Breaker of the Coil, Megatron, Tyrant // Megatron, Destructive Force, Basandra, Battle Seraph | the named players can't cast spells during combat (CR 601.3) |
 | `counters-cant-be-put` | recognised | - | 0 / 1 / 1 | 0 | 1 | 3 | Solemnity, Darksteel Angel, Melira, Sylvok Outcast | the named objects can't have counters (of the named kind) put on them, including as they enter; or the named players can't get counters (CR 122.6) |
-| `prevent-all-damage` | implemented | replacement | 0 / 0 / 32 | 0 | 2 | 49 | Crystal Barricade, The Wanderer, Blessed Sanctuary | a prevention effect: prevent all (combat, or noncombat) damage that the named sources would deal, or that would be dealt to the named recipients, for the named duration (this turn, this combat, until your next turn, or while the named condition holds) (CR 615.1a) |
 | `attack-as-though-no-defender` | recognised | - | 0 / 0 / 22 | 0 | 1 | 28 | Felothar the Steadfast, High Alert, Faithbound Judge // Sinner's Judgment | the subject can attack (this turn, or while the stated condition holds) as though it didn't have defender (CR 702.3b) |
 | `attack-block-alone-restriction` | recognised | drawback | 0 / 0 / 13 | 0 | 1 | 15 | Master of Cruelties, Loyal Pegasus, Mogg Flunkies | the subject can't attack (or block, or either) alone, or can attack only alone; "unless ..." switches it off (CR 508.1c) |
 | `gain-control` | recognised | - | 0 / 0 / 13 | 0 | 0 | 25 | Olivia Voldaren, The Akroan War, The Horus Heresy | the ability's controller gains control of the named permanent(s), for the named duration (for as long as this remains on the battlefield, until the end of your next turn...) or indefinitely (CR 613.1b) |
@@ -190,6 +190,7 @@ Top  5000: parsed 4923, working 3159
 | `can-be-your-commander` | implemented | - | 0 / 0 / 0 | 0 | 9 | 32 | Daretti, Scrap Savant, Freyalise, Llanowar's Fury, Dihada, Binder of Wills | deck construction only: this card may be chosen as a commander (nothing to do during play) (CR 903.3) |
 | `keyword-myriad` | implemented | - | 0 / 0 / 0 | 0 | 9 | 23 | Battle Angels of Tyr, Goldlust Triad, Scion of Calamity | keyword: whenever this attacks, for each other opponent, create a token copy tapped and attacking that player (or their planeswalker); exile the tokens at end of combat (CR 702.116a) |
 | `die-result-row` | recognised | - | 0 / 0 / 0 | 0 | 8 | 43 | Delina, Wild Mage, Wand of Wonder, Wyll's Reversal | one row of a die-roll results table: if the roll's result is the stated number or in the stated range (N1-N2, or N+), do the row's effect (the words after "|") (CR 706.3a) |
+| `anchor-word-ability` | recognised | - | 0 / 0 / 0 | 0 | 8 | 13 | Windcrag Siege, Frostcliff Siege, Outpost Siege | an ability preceded by an anchor word ("• Khans - ..." after "As this enters, choose Khans or Dragons"): the permanent has the rest of the line as an ability only if that word was chosen as it entered; the as-enters-choose choice has to be kept on the permanent for this to ask (CR 607.2m) |
 | `keyword-partner-with` | implemented | - | 0 / 0 / 0 | 0 | 5 | 52 | Alisaie Leveilleur, Alphinaud Leveilleur, Pippin, Warden of Isengard | keyword: when this enters, target player may search their library for the card named `keywords[0]`, reveal it, put it into their hand, then shuffle (and the deck-building pairing) (CR 702.124) |
 | `keyword-miracle` | implemented | - | 0 / 0 / 0 | 0 | 5 | 17 | Reforge the Soul, Temporal Mastery, Metamorphosis Fanatic | keyword: when you draw this card, if it's the first card you drew this turn, you may reveal it and cast it for `pay_cost` (CR 702.94a) |
 | `keyword-impending` | implemented | - | 0 / 0 / 0 | 0 | 5 | 6 | Overlord of the Hauntwoods, Overlord of the Balemurk, Overlord of the Floodpits | keyword: an alternative cost `pay_cost`: enters with `amount` time counters, isn't a creature while it has one, and removes one at the beginning of your end step (CR 702.176a) |
@@ -318,7 +319,7 @@ Top  5000: parsed 4923, working 3159
 | `untap-attackers` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | untap every creature (you control, if stated) that attacked this turn (needs a record of this turn's attackers) (CR 701.26) |
 | `vote-result` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the stated effect done for each vote of the stated kind (or each vote a player or object received), or to the players who voted as stated, after a vote made earlier in this ability (CR 701.38a) |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 4565)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 4553)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.

@@ -145,8 +145,16 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
     result = ParsedFace()
     abilities: list[Ability] = []
 
+    anchors: set[str] = set()
     for line in split_abilities(text, is_permanent=is_permanent):
         failed = len(result.failures)
+        header = re.fullmatch(r"as this(?: [a-z]+)? enters, choose ([A-Za-z']+) or ([A-Za-z']+)\.", line.text, re.I)
+        if header:
+            anchors.update(word.lower() for word in header.groups())
+        anchored = _anchored_line(line, anchors, result, is_permanent=is_permanent) if anchors else None
+        if anchored is not None:
+            abilities.extend(anchored)
+            continue
         ability = _parse_line(line, result, is_permanent=is_permanent)
         if len(ability) == 1 and (ability[0].unparsed or has_unread_placeholder(ability[0])):
             recognised = _dummy(line, is_permanent=is_permanent)
@@ -160,6 +168,47 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
     abilities = [_inert_to_placeholders(ability) for ability in abilities]
     result.abilities = tuple(_refuse_borrowed_kicker(abilities, result))
     return result
+
+
+def _anchored_line(line: Line, anchors: set[str], result: ParsedFace, *, is_permanent: bool):
+    """"• Khans - At the beginning of your draw step, ..." after "As this
+    enchantment enters, choose Khans or Dragons." (the Sieges): an ability
+    preceded by an anchor word, linked to that choice (CR 607.2m). It
+    exists only if that word was chosen, which nothing in the IR records
+    yet, so the rest of the line is read as its ability and an
+    ``anchor-word-ability`` placeholder heads its instructions: the engine
+    doesn't run it until the kind is built. Declined (None) for a keyword
+    or an ability with no instructions to head, where the placeholder
+    would gate nothing, and when the rest doesn't read."""
+    from dataclasses import replace as _replace
+
+    match = re.fullmatch(r"•\s*([A-Za-z']+)\s+-\s+(.+)", line.text)
+    if match is None or match.group(1).lower() not in anchors:
+        return None
+    word, rest = match.groups()
+    failed = len(result.failures)
+    lines = list(split_abilities(rest, is_permanent=is_permanent))
+    if len(lines) != 1:
+        return None
+    abilities = _parse_line(lines[0], result, is_permanent=is_permanent)
+    if len(abilities) == 1 and (abilities[0].unparsed or has_unread_placeholder(abilities[0])):
+        # As ``parse_face`` does: a whole-line kind ("Spells your opponents
+        # cast that target you ... cost {2} more", Monastery Siege's
+        # Dragons) stands for the ability. Without the gate it applied
+        # whichever word was chosen.
+        recognised = _dummy(lines[0], is_permanent=is_permanent)
+        if recognised is not None:
+            del result.failures[failed:]
+            abilities = [recognised]
+    if len(result.failures) > failed or not abilities or any(
+        a.unparsed or a.keyword or not a.effects or has_unread_placeholder(a) for a in abilities
+    ):
+        del result.failures[failed:]
+        return None
+    gate = Effect(EffectKind.DUMMY, rule="anchor-word-ability", text=f"only if {word} was chosen")
+    return [
+        _replace(a, effects=(gate, *a.effects), text=line.text) for a in abilities
+    ]
 
 
 def _on_the_stack(ability: Ability) -> Ability:
@@ -975,7 +1024,7 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
     abilities = _triggered_once(line, result, is_permanent=is_permanent)
     blocked_by = any(
         a.trigger is not None and _EK.BECOMES_BLOCKED_BY in a.trigger.event_kinds for a in abilities
-    ) or "becomes blocked by a creature," in line.text.lower()
+    ) or "becomes blocked by a" in line.text.lower()
     if blocked_by and (
         len(result.failures) > before
         or any(_unread_ability(a) or a.unparsed or _blocker_in_delayed(a) for a in abilities)
@@ -1507,6 +1556,19 @@ def _modal_effects(line: Line, stream: Stream, result: ParsedFace):
     # "choose two", "choose one or both" and "choose up to one" a "choose
     # one", and swallowed whatever else stood between the trigger and the
     # dash ("you may pay {1}. When you do, choose one").
+    # "At the beginning of combat on your turn, choose one -" (Glorious Sunrise,
+    # Vannifar, Glissa): the trigger reader leaves "on your turn" for the effect
+    # grammar, which reads it as the condition it wraps the body in. The header
+    # reader starts at "choose", so the condition is read here, the same way.
+    from ..rules.kernel.query import Condition, ConditionKind
+
+    turn = None
+    mark = stream.mark()
+    if stream.accept("on", "during") and stream.accept_phrase("your turn") and stream.at(","):
+        stream.skip_punct(",")
+        turn = Condition(kind=ConditionKind.IS_YOUR_TURN, text="during your turn")
+    else:
+        stream.reset(mark)
     header = _mode_header(stream, len(line.modes))
     if header is not None and line.kind is LineKind.ACTIVATED:
         # CR 602.5b: "Choose one. Activate only once each turn." The
@@ -1544,14 +1606,16 @@ def _modal_effects(line: Line, stream: Stream, result: ParsedFace):
             Effect(EffectKind.SEQUENCE, children=tuple(parsed), text=mode)
         )
 
-    return [
-        Effect(
-            EffectKind.CHOOSE_MODE,
-            children=tuple(children),
-            text=line.text,
-            **header,
-        )
-    ]
+    choose = Effect(
+        EffectKind.CHOOSE_MODE,
+        children=tuple(children),
+        text=line.text,
+        **header,
+    )
+    if turn is not None:
+        # as `_only_during` wraps an instruction after "on your turn,"
+        return [Effect(EffectKind.CONDITIONAL, condition=turn, children=(choose,), text=turn.text)]
+    return [choose]
 
 
 def _activation_sentence(stream: Stream) -> None:

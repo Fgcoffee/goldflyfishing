@@ -470,6 +470,22 @@ MATCHES = [
         "target-becomes-creature",
         "each noncreature artifact you control becomes a 4/4 artifact creature",
     ),
+    (
+        "becomes-creature-with-quoted-ability",
+        'Until end of turn, this land becomes a 3/3 red and green Elemental creature with "Whenever this creature attacks, put a +1/+1 counter on it." It\'s still a land.',
+    ),
+    (
+        "becomes-creature-with-quoted-ability",
+        '{1}{B}{R}: Until end of turn, this land becomes a 2/2 black and red Elemental creature with "{X}: This creature gets +X/+0 until end of turn." It\'s still a land.',
+    ),
+    (
+        "becomes-creature-with-quoted-ability",
+        'until end of turn, enchanted Plains becomes a 2/5 white Spirit creature with "Whenever this creature deals damage, its controller gains that much life." it\'s still a land',
+    ),
+    (
+        "becomes-creature-with-quoted-ability",
+        "target land you control becomes a creature with haste and \"This creature's power and toughness are each equal to the number of lands you control.\" it's still a land",
+    ),
     ("it-becomes-creature", "it becomes a 3/5 Spider creature with reach"),
     (
         "it-becomes-creature",
@@ -514,6 +530,8 @@ NON_MATCHES = [
     "if you do, draw a card",
     "if a creature died this turn, draw a card",
     "until end of turn, target creature gets +1/+1",
+    'until end of turn, this becomes a copy of target creature with "{T}: Add {G}."',
+    'until end of turn, target creature gains "{T}: Add {G}."',
     "target creature becomes a copy of another target creature",
     "it becomes a 4/4 creature until end of turn",
     "target creature becomes the target of an ability",

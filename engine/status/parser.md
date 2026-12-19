@@ -13,6 +13,13 @@ message, at each check-in; direct messages to the auditor are refused).
   - "you have max speed" reads.
   - 11 cast-from-zone misreads were refused (read -> partial); they never fired.
   - approximate-trigger went from 632 to 586 cards.
+- Push 2 (22:40):
+  - New kind `anchor-word-ability` (CR 607.2m), for the Siege "• Khans - ..." lines. Building it needs as-enters-choose to keep the chosen word on the permanent.
+  - "becomes blocked by a <kind of> creature" reads.
+  - "combat on each opponent's turn" reads.
+  - "in a turn" now closes an ordinal.
+  - "enters tapped / untapped" reads on any subject.
+  - approximate-trigger went from 586 to 567 cards.
 - **Requests for the rules agent, added this window:**
   - An ObjectFilter field for where a spell was cast from (`cast_from` is already on both engines' objects). It would turn the 11 refused cards back to read, along with "from anywhere other than your hand" (17 cards).
   - A filter for a spell's targets, for heroic: "whenever you cast a spell that targets this creature" (about 75 cards).
