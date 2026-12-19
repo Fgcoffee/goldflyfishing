@@ -432,6 +432,18 @@ MATCHES = [
         "reveal-until",
         "Reveal cards from the top of your library until you reveal a card of the chosen kind.",
     ),
+    ("any-number-of-target-players", "Any number of target players each discard a card."),
+    (
+        "return-self-attached",
+        "Return this card from your graveyard to the battlefield attached to that creature.",
+    ),
+    (
+        "exiled-name-cant-be-cast",
+        "Your opponents can't cast spells with the same name as the exiled card.",
+    ),
+    ("counter-spell-that-targets", "Counter target spell that targets a permanent you control."),
+    ("lace-colour", "Target spell or permanent becomes red."),
+    ("change-target-of-spell", "Change the target of target spell that targets only this."),
 ]
 
 
