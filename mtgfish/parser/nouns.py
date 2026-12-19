@@ -1473,6 +1473,7 @@ def _keyword_names(stream: Stream) -> tuple[str, ...]:
     from ..rules.cr700_additional_rules.keywords import is_known
 
     names: list[str] = []
+    listed = False
     while True:
         token = stream.peek()
         if token.kind is not TokenKind.WORD:
@@ -1502,7 +1503,12 @@ def _keyword_names(stream: Stream) -> tuple[str, ...]:
         look = stream.mark()
         comma = stream.peek().text == ","
         stream.skip_punct(",")
+        conjunction = stream.peek().lower
         joined = stream.accept("and", "or")
+        if joined and conjunction == "or" and (comma or listed):
+            # "with deathtouch, hexproof, reach, or trample": any one of them, which
+            # ``has_keyword`` (every one of them) can't say
+            return ()
         nxt = stream.peek()
         if (joined or comma) and nxt.text == '"':
             # "token with flying and "This token can block only creatures with
@@ -1514,6 +1520,7 @@ def _keyword_names(stream: Stream) -> tuple[str, ...]:
             # a keyword follows it
             stream.reset(look)
             break
+        listed = listed or (comma and not joined)
     return tuple(names)
 
 
