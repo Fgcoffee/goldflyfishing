@@ -780,6 +780,37 @@ DUMMIES = (
         ),
     ),
     Dummy(
+        "commander-creatures-have",
+        "commander creatures their owner owns have the ability quoted (a Background's grant)",
+        "903.3",
+        whole=(r'commander creatures you own have ".+"\.',),
+    ),
+    Dummy(
+        "planeswalkers-have-loyalty-ability",
+        "planeswalkers you control have the loyalty ability quoted, activated as their own (CR 606)",
+        "606.3",
+        whole=(r'planeswalkers you control have "\[[+\-−]?(?:\d+|x)\]: .+"\.',),
+    ),
+    Dummy(
+        "same-is-true-off-battlefield",
+        "the previous sentence's effect also applies to the named spells you control and cards you"
+        " own that aren't on the battlefield",
+        "611.3",
+        whole=(
+            r"the same is true for (?:creature spells you control and creature cards|spells you control"
+            r" and nonland cards) you own that aren't on the battlefield\.",
+        ),
+    ),
+    Dummy(
+        "pay-any-number-of-times",
+        "the player may pay the cost named any number of times (or up to the number named); what"
+        " follows counts the times it was paid",
+        "118.1",
+        whole=(
+            r"(?:you may )?pay (?:\{[^}]+\})+ (?:any number of times|up to (?:two|three|four) times)\.",
+        ),
+    ),
+    Dummy(
         "reveal-until",
         "the player reveals cards from the top of their library until they reveal a card of the kind"
         " named (or as many as named); what is done with the revealed cards is read apart",

@@ -444,6 +444,20 @@ MATCHES = [
     ("counter-spell-that-targets", "Counter target spell that targets a permanent you control."),
     ("lace-colour", "Target spell or permanent becomes red."),
     ("change-target-of-spell", "Change the target of target spell that targets only this."),
+    (
+        "commander-creatures-have",
+        'Commander creatures you own have "Whenever this creature attacks, draw a card."',
+    ),
+    (
+        "planeswalkers-have-loyalty-ability",
+        'Planeswalkers you control have "[-4]: Create a 4/4 green Beast creature token with trample."',
+    ),
+    (
+        "same-is-true-off-battlefield",
+        "The same is true for creature spells you control and creature cards you own that aren't on the battlefield.",
+    ),
+    ("pay-any-number-of-times", "You may pay {1}{G} any number of times."),
+    ("pay-any-number-of-times", "pay {G} up to three times"),
 ]
 
 
