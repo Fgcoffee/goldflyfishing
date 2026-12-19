@@ -452,6 +452,12 @@ MATCHES = [
         "planeswalkers-have-loyalty-ability",
         'Planeswalkers you control have "[-4]: Create a 4/4 green Beast creature token with trample."',
     ),
+    (
+        "same-is-true-off-battlefield",
+        "The same is true for creature spells you control and creature cards you own that aren't on the battlefield.",
+    ),
+    ("pay-any-number-of-times", "You may pay {1}{G} any number of times."),
+    ("pay-any-number-of-times", "pay {G} up to three times"),
 ]
 
 
