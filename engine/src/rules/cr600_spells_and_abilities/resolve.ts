@@ -90,7 +90,7 @@ import { moveObject, removeFromZone } from "../zones";
 import { linkedObjects } from "../cr100_game_concepts/actions";
 import { chooseNewTargets, copyPermanent, copySpell, MAY_CHOOSE_NEW_TARGETS, transform } from "../cr700_additional_rules/faces";
 import { canPayCost, payCost } from "./paying";
-import { animationOf, nextTimeShieldOf, protectionColour, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
+import { animationOf, nextTimeShieldOf, protectionColour, searchingForbidden, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
 import { Act, registerStandingRequirement, requirement } from "../cr500_turn_structure/restrictions";
 import { commanderColorIdentity } from "../cr903_commander/color_identity";
 import { emit } from "../emit";
@@ -2023,10 +2023,13 @@ registerExecutor(ir("EffectKind.SEARCH_LIBRARY"), (resolution, effect) => {
   const wanted = Math.max(1, amountOf(resolution, effect));
   const destination = effect.zone != null ? (num(effect.zone) as Zone) : Zone.HAND;
   const keywords = list(effect.keywords);
+  // Mindlock Orb, Shadow of Doubt (rules/dummies.ts): the search finds nothing (CR 101.2-3).
+  const forbidden = searchingForbidden(game);
   for (const pid of playersOf(resolution, effect)) {
     const p = player(game, pid);
     let found: GameObject[] = [];
-    for (const id of p.library.slice()) {
+    if (forbidden) logRecord(game, "Players can't search libraries: the search finds nothing", { kind: "restriction", player: pid });
+    for (const id of forbidden ? [] : p.library.slice()) {
       const obj = game.objects.get(id);
       if (obj === undefined) continue;
       if (spec === null || matchHooks().matches(game, obj, spec, { source: resolution.source, controller: pid })) found.push(obj);

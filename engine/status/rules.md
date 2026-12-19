@@ -922,6 +922,13 @@ things, which I haven't started (for the auditor to decide):
   not as a layer-7b effect with its own timestamp (the same unless another
   effect also sets base P/T). Test: `level_bands_real.test.ts`. Unlock
   review: 208 user and 200 bench games, 0 errors, 0 digests differ.
+- **Built: `players-cant-search-libraries`** (19 Dec; Mindlock Orb, Shadow
+  of Doubt). CR 101.2 ("can't" wins) and 101.3 (the impossible part of an
+  instruction is ignored): while Mindlock Orb is on the battlefield, or for
+  the rest of the turn once Shadow of Doubt resolves (its static, taken as
+  it resolves: `spellStaticsAsItResolves`), SEARCH_LIBRARY finds nothing;
+  the rest of the effect (a shuffle) still happens. Test:
+  `search_ban_real.test.ts`. Unlock review: 0 errors, 0 digests differ.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,

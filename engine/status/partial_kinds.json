@@ -306,6 +306,13 @@
    "Other creatures you control enter with an additional +1/+1 counter on them for each opponent who lost life this turn."
   ]
  },
+ "players-cant-search-libraries": {
+  "accepted": [
+   "Players can't search libraries this turn.",
+   "Players can't search libraries."
+  ],
+  "rejected": []
+ },
  "spell-cost-increase": {
   "accepted": [
    "Spells your opponents cast that target a Merfolk you control cost {2} more to cast.",
