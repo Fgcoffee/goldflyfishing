@@ -9,32 +9,34 @@ the rules session builds from the top. Status: `recognised` (inactive), `impleme
 plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
-Parsed:     cards 32567 of 33032 (98.59%); abilities 63106 of 63610 (99.21%)
-Working:    cards 19535 of 33032 (59.14%); abilities 47719 of 63610 (75.02%)
+Parsed:     cards 32569 of 33032 (98.60%); abilities 63109 of 63611 (99.21%)
+Working:    cards 19543 of 33032 (59.16%); abilities 47721 of 63611 (75.02%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 866
-Top  5000: parsed 4922, working 3155
+Top  5000: parsed 4923, working 3146
 ```
 
 ## Named kinds
 
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
-| `approximate-trigger` | recognised | - | 2 / 55 / 538 | 2 | 74 | 632 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
+| `approximate-trigger` | recognised | - | 2 / 46 / 501 | 2 | 64 | 586 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
 | `create-token-copy` | recognised | - | 1 / 8 / 18 | 1 | 9 | 22 | Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate | create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1") (CR 707.2) |
 | `spell-cost-increase` | implemented | - | 1 / 3 / 8 | 1 | 12 | 48 | Terror of the Peaks, Twinflame, Call the Coppercoats | spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition (CR 601.2f) |
 | `action-amount-replacement` | recognised | - | 1 / 3 / 6 | 1 | 3 | 10 | Academy Manufactor, Tekuthal, Inquiry Dominus, Jinnie Fay, Jetmir's Second | a replacement effect for one of the named player's actions (create tokens, proliferate, scry, copy, put counters, get poison counters, pay life, roll dice): it happens differently or more times instead (CR 614.1a) |
 | `alternative-cost` | recognised | - | 0 / 6 / 15 | 0 | 6 | 21 | As Foretold, Rooftop Storm, Darksteel Monolith | an alternative cost (rather than the mana cost) for this spell or for spells matching the filter: the named mana, life, or action (reveal, exile, sacrifice, collect evidence...); where it says so, it also lets the spell be cast from the named zone (CR 118.9) |
-| `commander-creatures-have` | recognised | - | 0 / 5 / 14 | 0 | 5 | 14 | Guild Artisan, Folk Hero, Noble Heritage | commander creatures their owner owns have the ability quoted (a Background's grant) (CR 903.3) |
+| `commander-creatures-have` | recognised | - | 0 / 6 / 15 | 0 | 6 | 15 | Passionate Archaeologist, Guild Artisan, Folk Hero | commander creatures their owner owns have the ability quoted (a Background's grant) (CR 903.3) |
+| `spell-count-limit` | recognised | - | 0 / 6 / 10 | 0 | 6 | 11 | Deafening Silence, Archon of Emeria, Ethersworn Canonist | the named players can't cast more than N spells (of the stated kind) each turn; a cast beyond the limit is illegal (CR 101.2) |
 | `copy-spell` | recognised | - | 0 / 4 / 16 | 0 | 4 | 22 | Thunderclap Drake, Galvanic Iteration, Double Major | put a copy of the named spell (or ability) on the stack, once, N times, or once for each of something counted; with the stated exceptions; its controller may choose new targets (CR 707.10) |
-| `pt-defined-by-count` | recognised | - | 0 / 3 / 43 | 0 | 6 | 73 | Consuming Aberration, Daxos, Blessed by the Sun, Nighthawk Scavenger | this creature's power and/or toughness are each equal to the stated count or value ("the number of differently named lands you control", "the life paid as it entered"), recomputed continuously: a characteristic-defining ability (layer 7a), or for values fixed as it entered, layer 7b (CR 604.3) |
+| `pt-defined-by-count` | recognised | - | 0 / 3 / 42 | 0 | 6 | 73 | Consuming Aberration, Daxos, Blessed by the Sun, Nighthawk Scavenger | this creature's power and/or toughness are each equal to the stated count or value ("the number of differently named lands you control", "the life paid as it entered"), recomputed continuously: a characteristic-defining ability (layer 7a), or for values fixed as it entered, layer 7b (CR 604.3) |
 | `blocker-filter-restriction` | recognised | - | 0 / 3 / 40 | 0 | 5 | 48 | Prowler's Helm, Feasting Hobbit, Locke, Treasure Hunter | a blocking restriction on the attacker side: the subject can't be blocked by creatures matching the filter (or, with "except by", by creatures not matching it), or the filtered creatures can't block it; for the stated duration (static, this turn, this combat) (CR 509.1b) |
 | `ability-cost-reduction` | recognised | - | 0 / 3 / 16 | 0 | 7 | 24 | Fighter Class, Silver-Fur Master, Strong Back | activated abilities matching the filter (of the named permanents, equip, ninjutsu, cycling, boast, exhaust abilities you activate, those that target the named permanent...) cost the named mana less to activate (CR 601.2f) |
 | `vote` | recognised | - | 0 / 3 / 14 | 0 | 3 | 16 | Expropriate, Council's Judgment, Selvala's Stampede | a vote: starting with the controller and going in turn order, each player votes for one of the named options; the outcome follows the votes as the card says (CR 701.38) |
 | `others-enter-with-additional-counters` | implemented | replacement | 0 / 3 / 9 | 1 | 8 | 22 | Metallic Mimic, Giada, Font of Hope, Dragonstorm Globe | a replacement: each permanent matching the filter (other creatures you control, of the chosen type, ...) enters with N additional counters of the named kind (N fixed or counted, e.g. for each mana from an artifact source spent to cast it) (CR 614.1c) |
 | `draw-replacement` | recognised | - | 0 / 3 / 7 | 0 | 3 | 10 | Notion Thief, Underrealm Lich, Alms Collector | a replacement effect for card draws: if the named player would draw (a card, or two or more), the stated event happens instead (related: draw-more-instead) (CR 614.11) |
+| `damage-cant-be-prevented` | recognised | - | 0 / 3 / 6 | 0 | 4 | 9 | Frenzied Baloth, Questing Beast, Sunspine Lynx | the named damage (all damage, combat damage, the damage this deals or that creatures you control deal; for the named duration) can't be prevented: prevention effects still apply but prevent nothing (CR 615.12) |
 | `counter-placement-replacement` | implemented | replacement | 0 / 3 / 3 | 1 | 5 | 7 | Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion | a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead (CR 614.1a) |
-| `spell-count-limit` | implemented | - | 0 / 3 / 3 | 0 | 6 | 11 | Deafening Silence, Archon of Emeria, Ethersworn Canonist | the named players can't cast more than N spells (of the stated kind) each turn; a cast beyond the limit is illegal (CR 101.2) |
+| `mana-production-multiplied` | recognised | replacement | 0 / 3 / 3 | 0 | 3 | 3 | Nyxbloom Ancient, Mana Reflection, Virtue of Strength // Garenbrig Growth | if you tap a permanent (or a basic land) for mana, it produces twice or three times as much of that mana instead (CR 106.12b) |
 | `prevent-all-damage` | recognised | replacement | 0 / 2 / 43 | 0 | 2 | 49 | Crystal Barricade, The Wanderer, Blessed Sanctuary | a prevention effect: prevent all (combat, or noncombat) damage that the named sources would deal, or that would be dealt to the named recipients, for the named duration (this turn, this combat, until your next turn, or while the named condition holds) (CR 615.1a) |
 | `prevent-damage-if-would-be-dealt` | recognised | replacement | 0 / 2 / 23 | 0 | 2 | 25 | Gisela, Blade of Goldnight, Temple Altisaur, Reidane, God of the Worthy // Valkmira, Protector's Shield | a static prevention shield: if a source matching the filter would deal (combat, noncombat) damage to the named recipients, prevent that damage, N of it, half of it rounded up, or all but N of it (CR 615.1a) |
 | `damage-redirect` | recognised | replacement | 0 / 2 / 19 | 0 | 4 | 21 | Pariah, Pariah's Shield, Ancient Adamantoise | a redirection effect: all damage (or the next N damage) that would be dealt to the named recipients, from the named sources and for the named duration, is dealt to the named other permanent or player instead (CR 614.9) |
@@ -139,7 +141,6 @@ Top  5000: parsed 4922, working 3155
 | `becomes-chosen-basic-land-type` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | Shimmering Mirage, Jinx | the named land becomes the basic land type the controller chooses (replacing its land types, or in addition to its other types where stated), for the named duration (CR 305.7) |
 | `becomes-creature-pt-equal-to-mana-value` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | March of the Machines, Karn's Touch | the named noncreature artifact(s) become artifact creatures with power and toughness each equal to their mana value, for the stated duration (layers 4 and 7b) (CR 613.1d) |
 | `divided-prevention` | recognised | replacement | 0 / 0 / 2 | 0 | 0 | 2 | Remedy, Embolden | a prevention shield: prevent the next N damage that would be dealt this turn to any number of targets, the N divided among them as its controller chooses when casting (CR 601.2d) |
-| `keyword-boast` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | Broadside Bombardiers, Baron Helmut Zemo | keyword: an activated ability (`pay_cost`, the printed effect) activatable only if this attacked this turn, once per turn (CR 702.142a) |
 | `protection-from-chosen-quality` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | Apostle's Blessing, Razor Barrier | the named creature, permanent or player gains protection from a quality chosen as it resolves: a colour chosen by the target's controller, a card type, or "artifacts/colorless or the colour of your choice", until end of turn (CR 702.16a) |
 | `mana-doesnt-empty` | recognised | - | 0 / 0 / 1 | 0 | 5 | 7 | Electro, Assaulting Battery, Ashling, Flame Dancer, The Last Agni Kai | the named player's unspent mana (of the stated colour) isn't lost as steps and phases end (for the stated duration) (related: mana-not-lost (built, Birgi) for other wordings) (CR 500.5) |
 | `die-roll-replacement` | recognised | replacement | 0 / 0 / 1 | 0 | 2 | 3 | Barbarian Class, Wyll, Blade of Frontiers, Pixie Guide | a replacement on die rolls: if its controller would roll one or more dice (of the stated kind, or planar dice), they instead roll that many plus one (and ignore the lowest, as the card says) (CR 614.1a) |
@@ -150,6 +151,7 @@ Top  5000: parsed 4922, working 3155
 | `enchanted-creatures-you-control-get` | recognised | - | 0 / 0 / 1 | 0 | 0 | 3 | Beastmaster's Magemark, Necromancer's Magemark, Guardian's Magemark | creatures its controller controls that are enchanted (have an Aura attached) get the stated +N/+N (CR 613.4c) |
 | `choose-attackers-blockers` | recognised | - | 0 / 0 / 1 | 0 | 0 | 2 | Master Warcraft, Melee | the controller of this effect, not the active or defending player, declares which creatures attack or block (and how those creatures block) for the stated turn or combat (CR 508.1) |
 | `counters-remain-across-zones` | recognised | - | 0 / 0 / 1 | 0 | 0 | 2 | Skullbriar, the Walking Grave, Me, the Immortal | this keeps its counters as it moves to any zone other than a hand or library (an exception to counters ceasing to exist on a zone change) (CR 122.2) |
+| `keyword-boast` | recognised | - | 0 / 0 / 1 | 0 | 0 | 2 | Broadside Bombardiers, Baron Helmut Zemo | keyword: an activated ability (`pay_cost`, the printed effect) activatable only if this attacked this turn, once per turn (CR 702.142a) |
 | `skip-step` | recognised | - | 0 / 0 / 1 | 0 | 0 | 2 | Sands of Time, Fatigue | the named players skip their (next) untap step, draw step or turn (CR 614.10) |
 | `switch-power-toughness` | recognised | - | 0 / 0 / 1 | 0 | 0 | 2 | Invert // Invent, Flatman | switch the named creature(s)' power and toughness (for the stated duration): layer 7d (CR 613.4d) |
 | `coin-flip-replacement` | recognised | replacement | 0 / 0 / 1 | 0 | 0 | 1 | Krark's Thumb | a replacement on coin flips: if its controller would flip a coin, they instead flip the stated number of coins and ignore all but one of them, as the card says (CR 614.1a) |
@@ -193,7 +195,6 @@ Top  5000: parsed 4922, working 3155
 | `doesnt-untap-next-untap-step` | implemented | - | 0 / 0 / 0 | 0 | 4 | 98 | Vorinclex, Voice of Hunger, Junk Winder, Tamiyo, Field Researcher | the targets (targets) don't untap during their controller's next untap step only: a one-turn freeze ending after that player's next untap step (CR 502.3) |
 | `prepared` | implemented | - | 0 / 0 / 0 | 0 | 4 | 41 | Studious First-Year // Rampant Growth, Emeritus of Woe // Demonic Tutor, Blazing Firesinger // Seething Song | the prepared designation: "this enters prepared" / "this becomes prepared" marks the permanent so its prepared ability (the card's other face) can be used |
 | `keyword-encore` | implemented | - | 0 / 0 / 0 | 0 | 4 | 26 | Impulsive Pilferer, Angel of Indemnity, Phyrexian Triniform | keyword: exile this card from your graveyard and pay `pay_cost`: for each opponent, create a token copy that attacks that opponent this turn if able, gains haste, and is sacrificed at the next end step (sorcery speed) (CR 702.141a) |
-| `damage-cant-be-prevented` | implemented | - | 0 / 0 / 0 | 0 | 4 | 9 | Frenzied Baloth, Questing Beast, Sunspine Lynx | the named damage (all damage, combat damage, the damage this deals or that creatures you control deal; for the named duration) can't be prevented: prevention effects still apply but prevent nothing (CR 615.12) |
 | `pawprint-modes` | recognised | - | 0 / 0 / 0 | 0 | 4 | 5 | Season of Gathering, Season of Weaving, Season of the Burrow | pawprint modes: choose up to N {P} worth of modes, each mode costing its number of pawprints (the same mode may be chosen more than once) (CR 700.2i) |
 | `choose-discard-from-hand` | implemented | - | 0 / 0 / 0 | 0 | 3 | 49 | Duress, The Cruelty of Gix, Thoughtseize | after a player's hand is revealed, the ability's controller chooses a card from it matching the filter (targets) and that player discards it (Duress, Thoughtseize); DISCARD has no chooser or filter today (CR 701.9b) |
 | `keyword-plot` | implemented | - | 0 / 0 / 0 | 0 | 3 | 33 | Railway Brawler, Outcaster Trailblazer, Highway Robbery | keyword: during your main phase with the stack empty, exile this card from your hand and pay `pay_cost`; on a later turn you may cast it as a sorcery without paying its mana cost (CR 702.170a) |
@@ -204,7 +205,6 @@ Top  5000: parsed 4922, working 3155
 | `keyword-living-weapon` | implemented | - | 0 / 0 / 0 | 0 | 3 | 19 | Nettlecyst, Kaldra Compleat, Bitterthorn, Nissa's Animus | keyword: when this Equipment enters, create a 0/0 black Phyrexian Germ creature token and attach this to it (CR 702.92a) |
 | `keyword-dethrone` | implemented | - | 0 / 0 / 0 | 0 | 3 | 9 | Scourge of the Throne, Treasonous Ogre, Marchesa, the Black Rose | keyword: whenever this attacks the player with the most life or tied for most life, put a +1/+1 counter on it (CR 702.105a) |
 | `legend-rule-off` | implemented | - | 0 / 0 / 0 | 0 | 3 | 9 | Sakashima of a Thousand Faces, Mirror Box, The Master, Multiplied | the "legend rule" doesn't apply to the named permanents (or at all): its controller may keep two or more legendary permanents with the same name (CR 704.5j) |
-| `mana-production-multiplied` | implemented | replacement | 0 / 0 / 0 | 0 | 3 | 3 | Nyxbloom Ancient, Mana Reflection, Virtue of Strength // Garenbrig Growth | if you tap a permanent (or a basic land) for mana, it produces twice or three times as much of that mana instead (CR 106.12b) |
 | `nonbasic-lands-are-type` | implemented | - | 0 / 0 / 0 | 0 | 3 | 3 | Blood Moon, Magus of the Moon, Harbinger of the Seas | nonbasic lands have the named basic land type instead of their other land types: they lose their rules-text abilities and have the basic type's mana ability (Blood Moon) (CR 305.7) |
 | `keyword-backup` | implemented | - | 0 / 0 / 0 | 0 | 2 | 25 | Archpriest of Shadows, Guardian Scalelord, Emergent Woodwurm | keyword: when this enters, put `amount` +1/+1 counters on target creature; if it's another creature, it gains this creature's other abilities until end of turn (CR 702.165a) |
 | `keyword-partner-with` | implemented | - | 0 / 0 / 0 | 0 | 2 | 25 | Alisaie Leveilleur, Alphinaud Leveilleur, Chakram Retriever | keyword: when this enters, target player may search their library for the card named `keywords[0]`, reveal it, put it into their hand, then shuffle (and the deck-building pairing) (CR 702.124) |
@@ -311,7 +311,7 @@ Top  5000: parsed 4922, working 3155
 | `untap-attackers` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | untap every creature (you control, if stated) that attacked this turn (needs a record of this turn's attackers) (CR 701.26) |
 | `vote-result` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the stated effect done for each vote of the stated kind (or each vote a player or object received), or to the players who voted as stated, after a vote made earlier in this ability (CR 701.38a) |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 4583)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 4593)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.
@@ -323,8 +323,8 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-plain-as-long-as` | 2 / 15 / 167 | 2 | 20 | 199 | Anger, Wonder, Tendershoot Dryad |
 | `unread-plain-if-this-spell` | 2 / 5 / 19 | 2 | 6 | 22 | Sevinne's Reclamation, Approach of the Second Sun, Ultimate Magic: Holy |
 | `unread-triggered-that-shares-a` | 2 / 4 / 7 | 2 | 4 | 7 | Braids, Arisen Nightmare, Shared Animosity, Descendants' Path |
-| `unread-triggered-from-the-top` | 1 / 16 / 51 | 1 | 16 | 54 | Etali, Primal Conqueror // Etali, Primal Sickness, Plargg and Nassari, The Regalia |
-| `unread-trigger-one-or-more` | 1 / 8 / 31 | 1 | 14 | 52 | Kutzil, Malamet Exemplar, Laelia, the Blade Reforged, Emet-Selch of the Third Seat |
+| `unread-triggered-from-the-top` | 1 / 14 / 49 | 1 | 14 | 52 | Etali, Primal Conqueror // Etali, Primal Sickness, Plargg and Nassari, The Regalia |
+| `unread-trigger-one-or-more` | 1 / 9 / 32 | 1 | 15 | 53 | Kutzil, Malamet Exemplar, Laelia, the Blade Reforged, Deep Gnome Terramancer |
 | `unread-triggered-create-a-number` | 1 / 8 / 27 | 1 | 9 | 31 | Krenko, Tin Street Kingpin, Goldvein Hydra, Threefold Thunderhulk |
 | `unread-trigger-you-put-one` | 1 / 7 / 14 | 1 | 9 | 22 | Terrasymbiosis, Exemplar of Light, All Will Be One |
 | `unread-activated-activate-abilities-of` | 1 / 7 / 13 | 1 | 7 | 17 | Castle Garenbrig, Eldrazi Temple, Gwenna, Eyes of Gaea |
@@ -361,7 +361,7 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-plain-its-controller-manifests` | 1 / 2 / 2 | 1 | 2 | 2 | Reality Shift, Unwanted Remake |
 | `unread-triggered-attacking-that-player` | 1 / 2 / 2 | 1 | 2 | 2 | Adeline, Resplendent Cathar, Endless Foot Assault |
 | `unread-triggered-if-you-control` | 1 / 1 / 18 | 1 | 2 | 20 | Padeem, Consul of Innovation, Thickest in the Thicket, Auntie Ool, Cursewretch |
-| `unread-triggered-with-the-same` | 1 / 1 / 14 | 1 | 1 | 18 | Mechanized Production, Boxing Ring, Inventive Iteration // Living Breakthrough |
+| `unread-triggered-with-the-same` | 1 / 1 / 13 | 1 | 1 | 17 | Mechanized Production, Boxing Ring, Inventive Iteration // Living Breakthrough |
 | `unread-plain-if-that-creature` | 1 / 1 / 12 | 1 | 1 | 12 | Saw in Half, Full Bore, Compleat Devotion |
 | `unread-plain-target-creature-you` | 1 / 1 / 11 | 1 | 1 | 14 | Chandra's Ignition, Self-Destruct, Waltz of Rage |
 | `unread-inert-where-x-is` | 1 / 1 / 9 | 1 | 1 | 10 | Esper Sentinel, Mausoleum Wanderer, Spell Rupture |
