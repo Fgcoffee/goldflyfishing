@@ -971,6 +971,18 @@ things, which I haven't started (for the auditor to decide):
   covered (counters on players don't pass through this replacement). 3 of 7
   wordings (halving, energy and "you get" stay unread). Test:
   `counter_replacement_real.test.ts`. Unlock review: 0 errors, 0 differ.
+- **Built: `graveyard-replacement`, `would-die-instead`** (20 Dec; Rest in
+  Peace, Leyline of the Void, Dauthi Voidwalker, Forbidden Crypt, Dryad
+  Militant; Corpseweaver Prodigy, Gloomshrieker, Void Maw, Draugr
+  Necromancer, Darigaaz, Gravebane Zombie). CR 614.1a, 614.6 (the modified
+  event replaces the original: no "dies"), 700.4. `graveyardRedirect`
+  (dummies.ts), called from moveObject, sends a card or token about to go to
+  a graveyard to exile (or the top/bottom of its library), with a counter if
+  named. Departure: with several, the object's own first, then by object id
+  (CR 616.1 lets the affected player choose). 8 of 11 and 9 of 14 wordings
+  (Anafenza, Sanctifier en-Vec, "dealt damage this turn" ones unread). Test:
+  `graveyard_redirect_real.test.ts`. Unlock review: bench 44 differ (Rest in
+  Peace is in a bench deck; 2 winners), user 0; 0 errors.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,

@@ -247,6 +247,23 @@
    "If you would create one or more tokens, instead create those tokens plus an additional Food token."
   ]
  },
+ "graveyard-replacement": {
+  "accepted": [
+   "If a card or token would be put into a graveyard from anywhere, exile it instead.",
+   "If a card or token would be put into your graveyard from anywhere, exile it instead.",
+   "If a card would be put into an opponent's graveyard from anywhere, exile it instead.",
+   "If a card would be put into an opponent's graveyard from anywhere, instead exile it with a void counter on it.",
+   "If a card would be put into your graveyard from anywhere, exile it instead.",
+   "If a card would be put into your graveyard from anywhere, exile that card instead.",
+   "If a permanent would be put into a graveyard, exile it instead.",
+   "If an instant or sorcery card would be put into a graveyard from anywhere, exile it instead."
+  ],
+  "rejected": [
+   "If a black or red permanent, spell, or card not on the battlefield would be put into a graveyard, exile it instead.",
+   "If a card you didn't control would be put into an opponent's graveyard from anywhere, exile it instead.",
+   "If a nontoken creature an opponent owns would die or a creature card not on the battlefield would be put into an opponent's graveyard, exile that card instead."
+  ]
+ },
  "legend-rule-off": {
   "accepted": [
    "The \"legend rule\" doesn't apply to Slivers you control.",
@@ -418,6 +435,26 @@
    "As long as you have an enduring story, if a triggered ability of a Dwarf you control triggers, that ability triggers an additional time.",
    "If a creature you control being dealt damage causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
    "If a triggered ability of a permanent you control but don't own triggers, that ability triggers an additional time."
+  ]
+ },
+ "would-die-instead": {
+  "accepted": [
+   "If a Warlock you control would die, exile it instead.",
+   "If a creature an opponent controls would die, exile it instead.",
+   "If a nontoken creature an opponent controls would die, exile that card with an ice counter on it instead.",
+   "If a nontoken creature would die, exile that card with a blood counter on it instead.",
+   "If another creature would die, exile it instead.",
+   "If this creature would die, exile it instead.",
+   "If this creature would die, put it on the bottom of its owner's library instead.",
+   "If this creature would die, put it on top of its owner's library instead.",
+   "If this would die, instead exile it with three egg counters on it."
+  ],
+  "rejected": [
+   "If a creature dealt damage by enchanted creature this turn would die, exile it instead.",
+   "If a creature dealt damage by this creature this turn would die, exile it instead.",
+   "If a creature dealt damage by this this turn would die, exile it instead.",
+   "If a creature dealt damage this turn by a source you controlled would die, exile it instead.",
+   "If a creature you control that's enchanted would die, return it to its owner's hand instead."
   ]
  }
 }

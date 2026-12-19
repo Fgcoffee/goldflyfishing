@@ -351,3 +351,6 @@ Lae'zel, Vlaakith's Champion
 Winding Constrictor
 Vorinclex, Monstrous Raider
 Pir, Imaginative Rascal
+Dauthi Voidwalker
+Corpseweaver Prodigy
+Gloomshrieker

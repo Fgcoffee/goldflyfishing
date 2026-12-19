@@ -1,0 +1,132 @@
+{
+ "ir_version": 2,
+ "oracle_id": "b58737a4-180e-4e2f-95ae-afd6d446d608",
+ "name": "Gloomshrieker",
+ "card_hash": "34420180b10fe53f14c47ed8decb8a2f",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "b58737a4-180e-4e2f-95ae-afd6d446d608",
+  "name": "Gloomshrieker",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Gloomshrieker",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 12,
+     "subtypes": [
+      "Cat",
+      "Beast"
+     ]
+    },
+    "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nWhen this creature enters, return target permanent card from your graveyard to your hand.\nIf this creature would die, exile it instead.",
+    "power": "2",
+    "toughness": "1",
+    "colors": 20,
+    "keywords": [
+     "Menace"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 20,
+  "commander_legal": true,
+  "edhrec_rank": 7681,
+  "scryfall_uri": "https://scryfall.com/card/neo/219/gloomshrieker?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "b58737a4-180e-4e2f-95ae-afd6d446d608",
+   "name": "Gloomshrieker",
+   "face": 0,
+   "face_name": "Gloomshrieker",
+   "card_hash": "34420180b10fe53f14c47ed8decb8a2f",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Menace",
+     "keyword": "Menace"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 32,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_any": 63,
+        "zones": {
+         "$set": [
+          3
+         ]
+        },
+        "owner": 1
+       },
+       "is_targeted": true,
+       "text": "return to hand"
+      }
+     ],
+     "text": "When this creature enters, return target permanent card from your graveyard to your hand.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "would-die-instead",
+       "text": "If this creature would die, exile it instead."
+      }
+     ],
+     "text": "If this creature would die, exile it instead."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
