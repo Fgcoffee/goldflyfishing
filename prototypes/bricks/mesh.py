@@ -1966,8 +1966,16 @@ def mesh_text(text: str, mode: str, reading: Reading) -> list[Effect]:
     # likewise; they are no cost, only what the mode counts for
     spree = re.match(r"^\+ ((?:@mana=\S+ ?)+)- ", s)
     paws = None if spree else re.match(r"^(@mana=(?:\{p\})+) - ", s)
-    if spree or paws:
-        s = s[(spree or paws).end() :]
+    tier = (
+        None
+        if spree or paws
+        else re.match(
+            r"^((?:[a-z'][a-z'-]*|@(?:sub|type|kw)=\S+)(?: (?:[a-z'][a-z'-]*|@(?:sub|type|kw)=\S+))*) - ((?:@mana=\S+ ?)+)- ",
+            s,
+        )
+    )
+    if spree or paws or tier:
+        s = s[(spree or paws or tier).end() :]
     sentences = [units_of_sentence(x.strip(" ,.")) for x in s.split(" . ") if x.strip(" .,")]
     if not sentences:
         raise Gap("no instructions")
@@ -1978,6 +1986,12 @@ def mesh_text(text: str, mode: str, reading: Reading) -> list[Effect]:
         if spree
         else [placeholder("pawprint mode", unfuzz(paws.group(1), quotes).strip().upper())]
         if paws
+        else [
+            placeholder(
+                "tiered mode cost", unfuzz(f"{tier.group(1)} - {tier.group(2)}", quotes).strip()
+            )
+        ]
+        if tier
         else []
     )
     try:
@@ -2296,6 +2310,11 @@ def _clean_start(stream: Stream, start: int) -> bool:
     return [t.lower for t in stream.tokens[start : start + 4]] == ["on", "your", "turn", ","]
 
 
+#: "Fira - {2} - Fire Magic deals 2 damage to each creature." (Tiered, CR 702.183a):
+#: a mode, its name and the additional cost paid for it, then its instructions
+_TIERED_LINE = re.compile(r"^[A-Z][\w'-]*(?: [\w'-]+)* - (?:\{[^}]+\})+ - \S")
+
+
 def _hooked(stream: Stream):
     start = stream.mark()
     key = stream.text()
@@ -2307,7 +2326,9 @@ def _hooked(stream: Stream):
     if not _clean_start(stream, start):
         _STATE["why"][key] = "starts partway through a phrase"
         return effects if meshing else None
-    if re.match(r"^(?!(?:\{P\})+ - )\S+ - ", _rest(stream, start)):
+    if re.match(r"^(?!(?:\{P\})+ - )\S+ - ", _rest(stream, start)) and not _TIERED_LINE.match(
+        _rest(stream, start)
+    ):
         # "Dragons - At the beginning of your upkeep, ...": a mode's label; the mode
         # is the modal reader's to make sense of, not an instruction to carry out
         _STATE["why"][key] = "a mode line"
@@ -2546,7 +2567,138 @@ def parse_full(card):
             if x.text not in kept or any(a.text == x.text and a.unparsed for a in abilities)
         )
         faces.append(dataclasses.replace(fo, abilities=abilities, failures=failures))
+    faces = _chosen_options(card, faces)
+    faces = _restricted_headers(card, faces)
     return old, dataclasses.replace(old, faces=tuple(faces)), state
+
+
+#: Modal headers whose count the old parser reads but whose rider on the choice it
+#: refuses, so the whole modal ability goes unread: "choose one that hasn't been
+#: chosen [this turn] -" (Demonic Pact, Galadriel) and "choose one or more. Each
+#: mode must target a different player." (Vindictive Lich, CR 700.2 as the card
+#: amends it). The rider is a named placeholder; the modes are read as written.
+_RESTRICTED_HEADERS = (
+    (
+        re.compile(r"(?i)\b(choose (?:one|two)) (that hasn't been chosen(?: this turn)?) —"),
+        "mode not chosen before",
+    ),
+    (
+        re.compile(
+            r"(?i)\b(choose (?:one or more|one or both|two|three|any number))\. "
+            r"(each mode must target a different player)\."
+        ),
+        "each mode a different player",
+    ),
+)
+
+
+def _restricted_headers(card, faces: list) -> list:
+    """Each restricted modal header read as its bare count, its rider a named
+    placeholder ahead of the choice."""
+    sources = getattr(card, "faces", ())
+    if len(sources) != len(faces):
+        return faces
+    out = []
+    for face, src in zip(faces, sources):
+        text = getattr(src, "oracle_text", "") or ""
+        riders = [(m[2], part) for rx, part in _RESTRICTED_HEADERS for m in rx.finditer(text)]
+        if not riders or all(placeheld(a) for a in face.abilities):
+            out.append(face)
+            continue
+        bare_text = text
+        for rx, _ in _RESTRICTED_HEADERS:
+            bare_text = rx.sub(lambda m: f"{m[1]} —", bare_text)
+        bare = dataclasses.replace(
+            card,
+            faces=tuple(
+                dataclasses.replace(f, oracle_text=bare_text) if f is src else f for f in sources
+            ),
+        )
+        _, read, _ = parse_full(bare)
+        inner = read.faces[list(sources).index(src)].abilities
+        if len(inner) != len(face.abilities):
+            out.append(face)
+            continue
+        abilities = []
+        for a, b in zip(face.abilities, inner):
+            rider = next((r for r in riders if r[0].lower() in a.text.lower()), None)
+            if rider is not None and not placeheld(a) and placeheld(b) and b.effects:
+                held = placeholder(rider[1], rider[0])
+                a = dataclasses.replace(b, effects=(held, *b.effects), text=a.text)
+            abilities.append(a)
+        kept = {a.text for a in abilities if placeheld(a)}
+        failures = tuple(x for x in face.failures if x.text not in kept)
+        out.append(dataclasses.replace(face, abilities=tuple(abilities), failures=failures))
+    return out
+
+
+#: "As this enchantment enters, choose Khans or Dragons." (the Sieges, Battle of
+#: Hoover Dam): each "• Khans - <ability>" line under it is an ability the
+#: permanent has only if that option was chosen as it entered (CR 614.12)
+_CHOICE_OF_TWO = re.compile(r"\bchoose (?P<a>[A-Z][\w']*) or (?P<b>[A-Z][\w']*)\.")
+_OPTION_LINE = re.compile(r"^• (?P<label>[A-Z][\w']*) [—-] (?P<body>[A-Z{].+)$")
+
+
+def _chosen_options(card, faces: list) -> list:
+    """Each option's ability read as written, under a placeholder condition "as
+    long as <option> was chosen". The old parser takes such a line for a
+    sentence starting with a bullet and refuses it."""
+    from mtgfish.rules.kernel.query import Condition, ConditionKind
+
+    sources = getattr(card, "faces", ())
+    if len(sources) != len(faces):
+        return faces
+    out = []
+    for face, src in zip(faces, sources):
+        text = getattr(src, "oracle_text", "") or ""
+        m = _CHOICE_OF_TWO.search(text)
+        if m is None or not any(
+            t.startswith("• ") and not placeheld(a) for a in face.abilities for t in [a.text]
+        ):
+            out.append(face)
+            continue
+        labels = {m["a"], m["b"]}
+        lines, chosen = [], []
+        for line in text.split("\n"):
+            o = _OPTION_LINE.match(line.strip())
+            if o is not None and o["label"] in labels:
+                lines.append(o["body"])
+                chosen.append(o["label"])
+            else:
+                lines.append(line)
+        if not chosen:
+            out.append(face)
+            continue
+        bare = dataclasses.replace(
+            card,
+            faces=tuple(
+                dataclasses.replace(f, oracle_text="\n".join(lines)) if f is src else f
+                for f in sources
+            ),
+        )
+        _, read, _ = parse_full(bare)
+        inner = read.faces[list(sources).index(src)].abilities
+        if len(inner) != len(face.abilities):
+            out.append(face)
+            continue
+        abilities, k = [], 0
+        for a, b in zip(face.abilities, inner):
+            if a.text.startswith("• "):
+                label = chosen[k] if k < len(chosen) else None
+                k += 1
+                if label is not None and not placeheld(a) and placeheld(b) and b.effects:
+                    cond = Condition(
+                        kind=ConditionKind.UNPARSED, text=f"as long as {label} was chosen"
+                    )
+                    wrapped = Effect(
+                        kind=EffectKind.CONDITIONAL, condition=cond, children=tuple(b.effects)
+                    )
+                    a = dataclasses.replace(b, effects=(wrapped,), text=a.text)
+            abilities.append(a)
+        kept = {a.text for a in abilities if placeheld(a)}
+        failures = tuple(x for x in face.failures if x.text not in kept)
+        out.append(dataclasses.replace(face, abilities=tuple(abilities), failures=failures))
+    return out
 
 
 def full_report(top: int, examples: int = 2, queue: str | None = None) -> None:

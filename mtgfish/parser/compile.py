@@ -1507,6 +1507,19 @@ def _modal_effects(line: Line, stream: Stream, result: ParsedFace):
     # "choose two", "choose one or both" and "choose up to one" a "choose
     # one", and swallowed whatever else stood between the trigger and the
     # dash ("you may pay {1}. When you do, choose one").
+    # "At the beginning of combat on your turn, choose one -" (Glorious Sunrise,
+    # Vannifar, Glissa): the trigger reader leaves "on your turn" for the effect
+    # grammar, which reads it as the condition it wraps the body in. The header
+    # reader starts at "choose", so the condition is read here, the same way.
+    from ..rules.kernel.query import Condition, ConditionKind
+
+    turn = None
+    mark = stream.mark()
+    if stream.accept("on", "during") and stream.accept_phrase("your turn") and stream.at(","):
+        stream.skip_punct(",")
+        turn = Condition(kind=ConditionKind.IS_YOUR_TURN, text="during your turn")
+    else:
+        stream.reset(mark)
     header = _mode_header(stream, len(line.modes))
     if header is not None and line.kind is LineKind.ACTIVATED:
         # CR 602.5b: "Choose one. Activate only once each turn." The
@@ -1544,14 +1557,16 @@ def _modal_effects(line: Line, stream: Stream, result: ParsedFace):
             Effect(EffectKind.SEQUENCE, children=tuple(parsed), text=mode)
         )
 
-    return [
-        Effect(
-            EffectKind.CHOOSE_MODE,
-            children=tuple(children),
-            text=line.text,
-            **header,
-        )
-    ]
+    choose = Effect(
+        EffectKind.CHOOSE_MODE,
+        children=tuple(children),
+        text=line.text,
+        **header,
+    )
+    if turn is not None:
+        # as `_only_during` wraps an instruction after "on your turn,"
+        return [Effect(EffectKind.CONDITIONAL, condition=turn, children=(choose,), text=turn.text)]
+    return [choose]
 
 
 def _activation_sentence(stream: Stream) -> None:

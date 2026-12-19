@@ -8055,7 +8055,7 @@
 3e1a6337-bb29-450f-bf29-ff71b357a983	partial	d4495535d14ad18f	Reign of the Pit
 3e1a7146-75d5-499f-8718-303bc6ea139b	partial	576ad490b18aa03a	Emberwilde Djinn
 3e1b32a9-27a4-4550-a644-ebe254e1f512	partial	600b97ba5f0c6f39	Clockspinning
-3e2034ee-adc5-4a24-9605-c9722bf813c1	partial	e649854de317cbe1	SOLDIER Military Program
+3e2034ee-adc5-4a24-9605-c9722bf813c1	read	382b67d795ffe6fc	SOLDIER Military Program
 3e211792-2656-4bee-80ac-60eac0c45c2d	read	9c440ce412ab5f72	Cultist's Staff
 3e229329-65e4-4240-959a-b97b26908c0e	partial	7ce320cb44136ae5	From the Ashes
 3e254cae-6e14-4a40-bc02-7ca23750bb26	read	1a83fd35a4a342e4	Etherium Pteramander
@@ -16757,7 +16757,7 @@
 814a30dc-14e4-45cb-9320-b043e686b8ba	read	1634d47319c9d1c2	Vedalken Outlander
 814adb99-6100-4c36-96d9-763bc20dca5d	partial	551aeba57193c77c	Builder's Bane
 814b87fe-2a75-4ff2-8637-7e69e3fb285b	read	fc40924243af65a5	Marauding Blight-Priest
-814e06c0-9b61-4a64-8c67-73a8eb00a768	partial	f081f5484accdb36	Ferocification
+814e06c0-9b61-4a64-8c67-73a8eb00a768	read	7c34180294a5bd5d	Ferocification
 814e321d-16fd-4f7b-a8d8-2b089be76f2c	read	9d187ef43f5c23ac	Resculpt
 814f06aa-b48e-4c7f-b4cd-595d89176d0e	partial	8a20b9f74e9453ca	Rise // Fall
 814f30a1-c0d6-4243-839d-0645d7bcbe4c	partial	c518e6127f5d7689	Roadside Assistance
@@ -17158,7 +17158,7 @@
 8445094f-008b-491a-977c-e8582d5ab72c	read	b34e1998dc0697c6	Wall of Granite
 84469042-d48d-409f-a2c9-047058f13bc5	read	0518821b10cd951c	Bewildering Blizzard
 84487586-4f71-457a-b983-4f1f7a71deef	read	9d4b6ee97d4acdb0	Bishop's Soldier
-844c1024-db80-4287-9770-3b10e53d0fc8	partial	f081f5484accdb36	Glorious Sunrise
+844c1024-db80-4287-9770-3b10e53d0fc8	read	e374ae40e3f41049	Glorious Sunrise
 844f1fb4-81d2-4a2a-9de7-20e6bf37d77b	partial	9a3c8ae290bd50b5	Fungal Behemoth
 84528204-faf2-45cb-bce0-365b8adf5339	partial	3cbfdbc505991630	Noble Purpose
 84534792-7834-4a3c-9940-c1eccbe6e9cf	read	4013a63d2e91cd0a	Valor of the Worthy
@@ -22110,7 +22110,7 @@ aa2da79c-b36c-4120-8d7d-f5571e87e45e	partial	daf0eeba7e6a413c	Blood Tribute
 aa321138-b1a7-4b8e-a2ca-b9ce65704e92	read	4adadaeacba34a6e	Satyr Enchanter
 aa364a33-7c72-4096-b8ed-ca9d5515c3fe	read	6435bcf506b19a51	Dreadfeast Demon
 aa3f4938-ac4b-4f52-a8d3-481c1b387467	read	0ed2371883dcbf22	Manor Skeleton
-aa40d270-63d7-4022-ade9-67c1ab65ef70	partial	55a9640ab0f4a0af	Dreamshackle Geist
+aa40d270-63d7-4022-ade9-67c1ab65ef70	read	9ffa7d5785d4fad7	Dreamshackle Geist
 aa41e0e6-d04e-48d6-8450-02b972dd0bb1	partial	e0280b07c183b698	Mnemonic Betrayal
 aa44171d-1c76-40a7-82fc-5ef2abbca647	read	8a6a669e769317cd	Patrolling Peacemaker
 aa481983-8f1a-4519-9371-5e7edcd3274f	partial	767dd5c07e56bda1	Everything Pizza
@@ -30292,7 +30292,7 @@ e89e1fae-bac3-4cc0-a233-24b9e08a5290	partial	ac6cb421cf537425	Fall from Favor
 e8a548e8-057e-4023-ac20-bac973dbce09	read	0cad888497a33495	T'Pol, Vulcan Representative
 e8a9350a-07c1-47ed-8c4f-88e4b3b17545	read	df8f6835d335e5ad	Hop to It
 e8a9dddd-4527-46cd-8b7e-4f83c5b51e48	partial	3b76c415563d9a6d	Flitwing, Lyev Detective
-e8aa0d7d-e5f6-4d66-bdc1-315483e1b256	partial	f081f5484accdb36	Vannifar, Evolved Enigma
+e8aa0d7d-e5f6-4d66-bdc1-315483e1b256	read	734ddaaf0eab351e	Vannifar, Evolved Enigma
 e8aa12f8-8922-41ed-8cdb-219c9e4b9e36	read	ddd07b24975fba74	Martial Glory
 e8ac0742-15f5-4cf0-888f-f1c2c97fc144	read	f2c519f21124a574	Horta
 e8ad3a77-b293-4d69-b080-27ca9f95d443	partial	c29acff3dc82fb97	Word of Command
