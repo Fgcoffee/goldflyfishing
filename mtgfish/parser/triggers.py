@@ -99,6 +99,87 @@ def _combat_damage_to_players(stream: Stream, source) -> TriggerCondition | None
     )
 
 
+#: The text of ``_combat_damage_to_player_or``'s reading, so the batched
+#: path can refuse it.
+_PLAYER_OR_TEXT = "whenever something deals combat damage to a player or permanent"
+
+
+def _combat_damage_to_player_or(stream: Stream, source) -> TriggerCondition | None:
+    """"deals combat damage to a player or planeswalker" / "to a player or
+    battle" (CR 510.2): one combat damage event, matched by either half: to a
+    player (``to_player``), or to a permanent of that type (the event's
+    object is the damaged permanent, as for "deals damage to a creature").
+    Two whole halves under ``alternatives``, because ``to_player`` and a
+    recipient filter can't be one condition.
+
+    Not exact: a creature with trample over planeswalkers that assigns
+    damage to a planeswalker and through to its controller (CR 702.19c)
+    makes two damage events, and this
+    triggers on both, where the printed trigger is one event of dealing
+    combat damage. Not checked against the engines' event split."""
+    from ..rules.kernel.query import ObjectFilter
+    from ..rules.kernel.enums import CardType
+
+    mark = stream.mark()
+    if not (
+        stream.accept_phrase("deals combat damage to a player or")
+        or stream.accept_phrase("deal combat damage to a player or")
+    ):
+        return None
+    kinds = {"planeswalker": CardType.PLANESWALKER, "battle": CardType.BATTLE}
+    word = next((w for w in kinds if stream.accept(w)), None)
+    if word is None:
+        stream.reset(mark)
+        return None
+    if stream.peek().kind is not TokenKind.PUNCT:
+        stream.reset(mark)
+        return None
+    to_player = TriggerCondition(
+        event_kinds=frozenset({EventKind.COMBAT_DAMAGE_DEALT}),
+        source=source,
+        to_player=True,
+        text="whenever something deals combat damage to a player",
+    )
+    to_permanent = TriggerCondition(
+        event_kinds=frozenset({EventKind.COMBAT_DAMAGE_DEALT}),
+        source=source,
+        subject=ObjectFilter(types_all=kinds[word]),
+        text=f"whenever something deals combat damage to a {word}",
+    )
+    return TriggerCondition(
+        event_kinds=frozenset({EventKind.COMBAT_DAMAGE_DEALT}),
+        source=source,
+        alternatives=(to_player, to_permanent),
+        text=_PLAYER_OR_TEXT,
+    )
+
+
+#: Turned off by ``compile._triggered`` to read a line the old way when its
+#: body doesn't read with "that creature" as the blocker.
+READ_BLOCKED_BY = True
+
+
+def _becomes_blocked_by_a_creature(stream: Stream, subject) -> TriggerCondition | None:
+    """"becomes blocked by a creature," (CR 509.3d): once for each blocker,
+    the BECOMES_BLOCKED_BY event both engines emit with the blocker as its
+    source. The body's "that creature" is that blocker (``compile``)."""
+    from ..rules.kernel.query import ObjectFilter
+    from ..rules.kernel.enums import CardType
+
+    mark = stream.mark()
+    if not READ_BLOCKED_BY:
+        return None
+    if not stream.accept_phrase("becomes blocked by a creature") or stream.peek().kind is not TokenKind.PUNCT:
+        stream.reset(mark)
+        return None
+    return TriggerCondition(
+        event_kinds=frozenset({EventKind.BECOMES_BLOCKED_BY}),
+        subject=subject,
+        source=ObjectFilter(types_all=CardType.CREATURE),
+        text="whenever something becomes blocked by a creature",
+    )
+
+
 def _deals_damage(stream: Stream, source, text: str) -> TriggerCondition:
     """"[source] deals damage", optionally "to a player", "to an opponent",
     "to a creature". The recipient narrows the trigger; it was read and
@@ -369,6 +450,11 @@ def _event_trigger(stream: Stream) -> TriggerCondition | None:
         condition = _with_alternatives(_subject_event, stream, subject)
         if condition is None:
             return _reset(stream, mark)
+        if batched and condition.text == _PLAYER_OR_TEXT:
+            # "One or more creatures deal combat damage to a player or
+            # battle" is one trigger for the batch (CR 603.2c); a batch
+            # over two alternative halves isn't checked in either engine.
+            return _reset(stream, mark)
         return _batch(condition, batched)
 
     # "Whenever one or more players discard one or more cards" is one
@@ -383,6 +469,16 @@ def _event_trigger(stream: Stream) -> TriggerCondition | None:
 
     stream.reset(mark)
     return None
+
+
+def _first_time_each_turn(stream: Stream) -> int:
+    """"for the first time each turn" after a player event (CR 603.2): 1,
+    the ordinal the engines count per event kind and player for the turn,
+    which is what "you gain life for the first time each turn" asks. Only
+    for player events: the count isn't kept per object, so "this creature
+    becomes the target ... for the first time each turn" isn't read this
+    way. Zero when the words aren't there."""
+    return 1 if stream.accept_phrase("for the first time each turn") else 0
 
 
 def _batch(condition: TriggerCondition, batched: bool) -> TriggerCondition:
@@ -633,6 +729,9 @@ def _self_event(stream: Stream) -> TriggerCondition | None:
             subject=SELF,
             text="when this is turned face up",
         )
+    either = _combat_damage_to_player_or(stream, SELF)
+    if either is not None:
+        return either
     if (
         stream.accept_phrase("deals combat damage to a player")
         or stream.accept_phrase("deal combat damage to a player")
@@ -665,6 +764,9 @@ def _self_event(stream: Stream) -> TriggerCondition | None:
             text="when this becomes the target of a spell or ability",
         )
     stream.reset(look)
+    by_blocker = _becomes_blocked_by_a_creature(stream, SELF)
+    if by_blocker is not None:
+        return by_blocker
     if (
         stream.accept_phrase("becomes blocked")
         and stream.peek().kind is TokenKind.PUNCT
@@ -822,6 +924,9 @@ def _subject_event(stream: Stream, subject: ObjectFilter) -> TriggerCondition | 
             subject=subject,
             text="whenever something becomes tapped",
         )
+    either = _combat_damage_to_player_or(stream, subject)
+    if either is not None:
+        return either
     if (
         stream.accept_phrase("deals combat damage to a player")
         or stream.accept_phrase("deal combat damage to a player")
@@ -837,6 +942,9 @@ def _subject_event(stream: Stream, subject: ObjectFilter) -> TriggerCondition | 
         return combat
     if stream.accept_phrase("deals damage"):
         return _deals_damage(stream, subject, "whenever something deals damage")
+    by_blocker = _becomes_blocked_by_a_creature(stream, subject)
+    if by_blocker is not None:
+        return by_blocker
 
     zoned = _leaves_zone(stream, subject)
     if zoned is not None:
@@ -1403,12 +1511,14 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         return TriggerCondition(
             event_kinds=frozenset({EventKind.LIFE_GAINED}),
             players=players,
+            ordinal=_first_time_each_turn(stream),
             text="whenever a player gains life",
         )
     if stream.accept_phrase("lose life") or stream.accept_phrase("loses life"):
         return TriggerCondition(
             event_kinds=frozenset({EventKind.LIFE_LOST}),
             players=players,
+            ordinal=_first_time_each_turn(stream),
             text="whenever a player loses life",
         )
     if (
@@ -1641,12 +1751,14 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         return TriggerCondition(
             event_kinds=frozenset({EventKind.LIFE_GAINED}),
             players=players,
+            ordinal=_first_time_each_turn(stream),
             text="whenever a player gains life",
         )
     if stream.accept_phrase("loses life"):
         return TriggerCondition(
             event_kinds=frozenset({EventKind.LIFE_LOST}),
             players=players,
+            ordinal=_first_time_each_turn(stream),
             text="whenever a player loses life",
         )
     if stream.accept_phrase("casts a spell") or stream.accept("casts"):

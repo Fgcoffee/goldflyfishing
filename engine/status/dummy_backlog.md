@@ -10,17 +10,17 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32566 of 33032 (98.59%); abilities 63104 of 63609 (99.21%)
-Working:    cards 19417 of 33032 (58.78%); abilities 47559 of 63609 (74.77%)
+Working:    cards 19465 of 33032 (58.93%); abilities 47621 of 63609 (74.87%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 860
-Top  5000: parsed 4921, working 3119
+Top  1000: parsed 993, working 861
+Top  5000: parsed 4921, working 3130
 ```
 
 ## Named kinds
 
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
-| `approximate-trigger` | recognised | - | 2 / 62 / 581 | 2 | 82 | 687 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
+| `approximate-trigger` | recognised | - | 2 / 55 / 536 | 2 | 74 | 632 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
 | `create-token-copy` | recognised | - | 1 / 8 / 18 | 1 | 9 | 22 | Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate | create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1") (CR 707.2) |
 | `counter-placement-replacement` | recognised | replacement | 1 / 5 / 5 | 1 | 5 | 7 | Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion | a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead (CR 614.1a) |
 | `delayed-trigger-for-duration` | recognised | - | 1 / 3 / 9 | 1 | 3 | 10 | High Tide, Bubbling Muck, Bonus Round | a delayed triggered ability that lasts the stated duration (until end of turn, until your next turn) and triggers each time its event happens in that time (CR 603.7b) |
@@ -140,6 +140,7 @@ Top  5000: parsed 4921, working 3119
 | `becomes-creature-pt-equal-to-mana-value` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | March of the Machines, Karn's Touch | the named noncreature artifact(s) become artifact creatures with power and toughness each equal to their mana value, for the stated duration (layers 4 and 7b) (CR 613.1d) |
 | `divided-prevention` | recognised | replacement | 0 / 0 / 2 | 0 | 0 | 2 | Remedy, Embolden | a prevention shield: prevent the next N damage that would be dealt this turn to any number of targets, the N divided among them as its controller chooses when casting (CR 601.2d) |
 | `keyword-boast` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | Broadside Bombardiers, Baron Helmut Zemo | keyword: an activated ability (`pay_cost`, the printed effect) activatable only if this attacked this turn, once per turn (CR 702.142a) |
+| `players-cant-search-libraries` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | Mindlock Orb, Shadow of Doubt | players can't search libraries (this turn, if it says so): an instruction to search does nothing for them (CR 701.23a) |
 | `protection-from-chosen-quality` | recognised | - | 0 / 0 / 2 | 0 | 0 | 2 | Apostle's Blessing, Razor Barrier | the named creature, permanent or player gains protection from a quality chosen as it resolves: a colour chosen by the target's controller, a card type, or "artifacts/colorless or the colour of your choice", until end of turn (CR 702.16a) |
 | `mana-doesnt-empty` | recognised | - | 0 / 0 / 1 | 0 | 5 | 7 | Electro, Assaulting Battery, Ashling, Flame Dancer, The Last Agni Kai | the named player's unspent mana (of the stated colour) isn't lost as steps and phases end (for the stated duration) (related: mana-not-lost (built, Birgi) for other wordings) (CR 500.5) |
 | `die-roll-replacement` | recognised | replacement | 0 / 0 / 1 | 0 | 2 | 3 | Barbarian Class, Wyll, Blade of Frontiers, Pixie Guide | a replacement on die rolls: if its controller would roll one or more dice (of the stated kind, or planar dice), they instead roll that many plus one (and ignore the lowest, as the card says) (CR 614.1a) |
@@ -237,7 +238,6 @@ Top  5000: parsed 4921, working 3119
 | `cant-lose-or-win` | recognised | - | 0 / 0 / 0 | 0 | 0 | 2 | Lich's Mastery, Melira, Sylvok Outcast | the named player can't lose (or can't win) the game, or can't lose life / get poison counters (for the stated duration); "can't" beats the game rules that would (CR 104.3) |
 | `cast-only-during-declare-attackers` | implemented | - | 0 / 0 / 0 | 0 | 0 | 2 | Tears of Rage, Teleport | a timing restriction: this spell can be cast only during the declare attackers step (CR 307.5) |
 | `drafted-choice` | recognised | - | 0 / 0 / 0 | 0 | 0 | 2 | Paliano, the High City, Regicide | an in-game effect that reads what was noted while drafting cards named this (the chosen colours): the engine needs those choices recorded at deck setup (CR 905.2b) |
-| `players-cant-search-libraries` | implemented | - | 0 / 0 / 0 | 0 | 0 | 2 | Mindlock Orb, Shadow of Doubt | players can't search libraries (this turn, if it says so): an instruction to search does nothing for them (CR 701.23a) |
 | `crew-station-using-toughness` | recognised | - | 0 / 0 / 0 | 0 | 0 | 1 | Tapestry Warden | the named creatures crew Vehicles (or station permanents) using their toughness rather than their power (CR 702.122a) |
 | `exile-with-counter` | recognised | - | 0 / 0 / 0 | 0 | 0 | 1 | Ertai's Meddling | exile the card with a counter of the named kind on it (the counter stays on the card in exile and other abilities check for it: void, hit, stash, delay counters...) (CR 122.1) |
 | `keyword-gift` | recognised | - | 0 / 0 / 0 | 0 | 0 | 1 | Archival Whorl | keyword: an optional additional cost: choose an opponent to give the gift (`keywords[0]`: a card, a Treasure, a Food, a tapped Fish, an extra turn...); the card's 'if the gift was promised' text checks it (CR 702.174a) |
@@ -300,7 +300,7 @@ Top  5000: parsed 4921, working 3119
 | `untap-attackers` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | untap every creature (you control, if stated) that attacked this turn (needs a record of this turn's attackers) (CR 701.26) |
 | `vote-result` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the stated effect done for each vote of the stated kind (or each vote a player or object received), or to the players who voted as stated, after a vote made earlier in this ability (CR 701.38a) |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 4606)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 4599)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.
@@ -308,12 +308,12 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | placeholder | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples |
 |---|---|---|---|---|---|
 | `unread-inert-if-would-instead` | 5 / 29 / 187 | 5 | 32 | 215 | Mox Diamond, Laboratory Maniac, Teferi's Ageless Insight |
-| `unread-plain-creatures-you-control` | 3 / 12 / 39 | 3 | 19 | 54 | Maskwood Nexus, Birgi, God of Storytelling // Harnfel, Horn of Bounty, Champion of Lambholt |
+| `unread-plain-creatures-you-control` | 3 / 12 / 38 | 3 | 19 | 53 | Maskwood Nexus, Birgi, God of Storytelling // Harnfel, Horn of Bounty, Champion of Lambholt |
 | `unread-plain-as-long-as` | 2 / 15 / 166 | 2 | 20 | 199 | Anger, Wonder, Tendershoot Dryad |
 | `unread-plain-if-this-spell` | 2 / 5 / 19 | 2 | 6 | 22 | Sevinne's Reclamation, Approach of the Second Sun, Ultimate Magic: Holy |
 | `unread-triggered-that-shares-a` | 2 / 4 / 7 | 2 | 4 | 7 | Braids, Arisen Nightmare, Shared Animosity, Descendants' Path |
 | `unread-triggered-from-the-top` | 1 / 16 / 51 | 1 | 16 | 54 | Etali, Primal Conqueror // Etali, Primal Sickness, Plargg and Nassari, The Regalia |
-| `unread-trigger-one-or-more` | 1 / 8 / 31 | 1 | 14 | 51 | Kutzil, Malamet Exemplar, Laelia, the Blade Reforged, Emet-Selch of the Third Seat |
+| `unread-trigger-one-or-more` | 1 / 8 / 31 | 1 | 14 | 52 | Kutzil, Malamet Exemplar, Laelia, the Blade Reforged, Emet-Selch of the Third Seat |
 | `unread-triggered-create-a-number` | 1 / 8 / 27 | 1 | 9 | 31 | Krenko, Tin Street Kingpin, Goldvein Hydra, Threefold Thunderhulk |
 | `unread-trigger-you-put-one` | 1 / 7 / 14 | 1 | 9 | 22 | Terrasymbiosis, Exemplar of Light, All Will Be One |
 | `unread-activated-activate-abilities-of` | 1 / 7 / 13 | 1 | 7 | 17 | Castle Garenbrig, Eldrazi Temple, Gwenna, Eyes of Gaea |
@@ -358,12 +358,12 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-triggered-with-mana-value` | 1 / 1 / 8 | 1 | 1 | 10 | Buster Sword, Glamdring, Dimension X Pizzasaur |
 | `unread-plain-for-each-damage` | 1 / 1 / 7 | 1 | 1 | 7 | Inkshield, Brace for Impact, Scars of the Veteran |
 | `unread-plain-instead-if-a` | 1 / 1 / 6 | 1 | 1 | 6 | Tragic Slip, Tragic Trajectory, That's Rough Buddy |
+| `unread-triggered-return-to-your` | 1 / 1 / 6 | 1 | 1 | 6 | Scrap Trawler, Garna, the Bloodflame, Storrev, Devkarin Lich |
 | `unread-plain-if-the-player` | 1 / 1 / 5 | 1 | 1 | 5 | Chain of Vapor, Chains of Mephistopheles, Reweave |
-| `unread-triggered-return-to-your` | 1 / 1 / 5 | 1 | 1 | 5 | Scrap Trawler, Garna, the Bloodflame, Twilight Shepherd |
 | `unread-plain-you-may-have` | 1 / 1 / 4 | 1 | 1 | 4 | Cursed Mirror, Change of Plans, Siege Behemoth |
 | `unread-triggered-to-this-creature` | 1 / 1 / 4 | 1 | 1 | 4 | Hydroelectric Specimen // Hydroelectric Laboratory, Magnetic Snuffler, Academy Researchers |
-| `unread-plain-has-trample-and` | 1 / 1 / 3 | 1 | 1 | 4 | The Reaver Cleaver, Samurai's Katana, Vow of Wildness |
 | `unread-activated-creatures-your-opponents` | 1 / 1 / 3 | 1 | 1 | 3 | Bident of Thassa, Brutal Hordechief, Grizzled Angler // Grisly Anglerfish |
 | `unread-plain-an-opponent-separates` | 1 / 1 / 3 | 1 | 1 | 3 | Fact or Fiction, Brilliant Ultimatum, Boneyard Parley |
 | `unread-triggered-life-if-you` | 1 / 1 / 3 | 1 | 1 | 3 | Ripples of Undeath, Miara, Thorn of the Glade, Purgatory |
 | `unread-triggered-if-its-on` | 1 / 1 / 2 | 1 | 3 | 4 | Animate Dead, Necromancy, Dance of the Dead |
+| `unread-activated-each-opponent-chooses` | 1 / 1 / 2 | 1 | 2 | 3 | Liliana, Dreadhorde General, Ajani, Nacatl Pariah // Ajani, Nacatl Avenger, Watchers of the Dead |

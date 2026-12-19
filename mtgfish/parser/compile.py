@@ -962,6 +962,55 @@ def _opens_with_a_back_reference(effects) -> bool:
 
 
 def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> list[Ability]:
+    """A triggered ability. "Becomes blocked by a creature" is read whole
+    (``triggers._becomes_blocked_by_a_creature``) only when its body reads
+    with "that creature" as the blocker and nothing else fails; otherwise
+    the line is read again as it was before, with the trigger stopping at
+    "becomes blocked" ("it deals 2 damage to that creature" names the
+    attacker with "it", which the referents can't yet bind there)."""
+    from . import triggers as _triggers
+    from ..rules.kernel.events import EventKind as _EK
+
+    before = len(result.failures)
+    abilities = _triggered_once(line, result, is_permanent=is_permanent)
+    blocked_by = any(
+        a.trigger is not None and _EK.BECOMES_BLOCKED_BY in a.trigger.event_kinds for a in abilities
+    ) or "becomes blocked by a creature," in line.text.lower()
+    if blocked_by and (
+        len(result.failures) > before
+        or any(_unread_ability(a) or a.unparsed or _blocker_in_delayed(a) for a in abilities)
+    ):
+        del result.failures[before:]
+        _triggers.READ_BLOCKED_BY = False
+        try:
+            abilities = _triggered_once(line, result, is_permanent=is_permanent)
+        finally:
+            _triggers.READ_BLOCKED_BY = True
+    return abilities
+
+
+def _blocker_in_delayed(ability: Ability) -> bool:
+    """Whether the blocker (``trigger_source``) is named inside a delayed
+    trigger ("gain control of that creature at end of combat"): there the
+    trigger source would be the delayed trigger's own event, not the
+    blocker, and nothing carries the blocker across (CR 603.7c)."""
+    for effect in ability.effects:
+        for node in effect.walk():
+            if node.kind is EffectKind.DELAYED_TRIGGER and any(
+                inner.targets is not None and inner.targets.trigger_source
+                for inner in node.walk()
+            ):
+                return True
+    return False
+
+
+def _unread_ability(ability: Ability) -> bool:
+    from ..ir.codec import _unread
+
+    return bool(_unread(ability))
+
+
+def _triggered_once(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> list[Ability]:
     if line.chapters:
         return _chapter(line, result)
     stream = Stream.of(line.text)
@@ -995,7 +1044,11 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
         # is read whole.
         rest = [t.lower for t in stream.tokens[stream.mark() : stream.mark() + 4]]
         whole_trigger = rest == ["on", "your", "turn", ","]
+    from ..rules.kernel.events import EventKind as _EK
+
+    stream.blocker_is_trigger_source = _EK.BECOMES_BLOCKED_BY in trigger.event_kinds
     effects = _modal_effects(line, stream, result) if line.modes else parse_effects(stream)
+    stream.blocker_is_trigger_source = False
     if effects is not None and _has_once_each_turn(effects):
         # CR 603.2f: the limit belongs to the trigger, not to the effect that
         # carried the words.

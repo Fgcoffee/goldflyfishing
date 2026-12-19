@@ -399,6 +399,13 @@ def _self_or_attached(stream: Stream) -> ObjectFilter | None:
     # answered from the resolution's memory rather than from the source.
     if stream.accept("it", "them", "they"):
         return ObjectFilter(remembered=True)
+    if getattr(stream, "blocker_is_trigger_source", False) and (
+        stream.accept_phrase("that creature") or stream.accept_phrase("the blocking creature")
+    ):
+        # "Whenever this creature becomes blocked by a creature, destroy
+        # that creature": the blocker, which the BECOMES_BLOCKED_BY event
+        # carries as its source (CR 509.3d).
+        return ObjectFilter(trigger_source=True)
     if stream.accept_phrase("that creature") or stream.accept_phrase("that permanent"):
         return ObjectFilter(remembered=True)
     if stream.accept_phrase("that card") or stream.accept_phrase("those cards"):
@@ -1225,6 +1232,12 @@ def _ownership(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
         return replace(spec, controller=ControllerRelation.YOU)
     if stream.accept_phrase("you own"):
         return replace(spec, owner=ControllerRelation.YOU)
+    if stream.accept_phrase("you don't own") or stream.accept_phrase("you do not own"):
+        # Owned by another player (CR 108.3). Both engines' matchers read an
+        # OPPONENT owner as "not owned by you", which is what this says; in
+        # a team game a teammate is not an opponent, and the field name
+        # would mislead there, but the check is the same.
+        return replace(spec, owner=ControllerRelation.OPPONENT)
     if stream.accept_phrase("an opponent controls"):
         return replace(spec, controller=ControllerRelation.OPPONENT)
     if stream.accept_phrase("your opponents control"):
@@ -1664,6 +1677,11 @@ def parse_player_filter(stream: Stream) -> tuple[PlayerFilter | None, bool]:
     fail the ability that contains it.
     """
     mark = stream.mark()
+    if getattr(stream, "blocker_is_trigger_source", False) and stream.accept_phrase(
+        "that creature's controller"
+    ):
+        # The blocker's controller, captured on the event (CR 509.3d).
+        return PlayerFilter(PlayerScope.TRIGGER_SOURCE_CONTROLLER), False
     for phrase, scope in sorted(
         _PLAYER_PHRASES, key=lambda entry: -len(entry[0].split())
     ):

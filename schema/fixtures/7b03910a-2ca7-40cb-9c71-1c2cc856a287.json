@@ -68,7 +68,7 @@
    "face": 0,
    "face_name": "Archpriest of Shadows",
    "card_hash": "f226be1a30e74d2a5299087f671810aa",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -100,9 +100,20 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "approximate-trigger",
-       "text": "battle , return target creature card from your graveyard to the battlefield ."
+       "kind": 33,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "zones": {
+         "$set": [
+          3
+         ]
+        },
+        "owner": 1
+       },
+       "is_targeted": true,
+       "zone": 2,
+       "text": "return"
       }
      ],
      "text": "Whenever this creature deals combat damage to a player or battle, return target creature card from your graveyard to the battlefield.",
@@ -117,38 +128,45 @@
        "$": "ObjectFilter",
        "source_only": true
       },
-      "to_player": true,
-      "text": "when this deals combat damage to a player"
+      "alternatives": [
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          61
+         ]
+        },
+        "source": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "to_player": true,
+        "text": "whenever something deals combat damage to a player"
+       },
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          61
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "types_all": 2
+        },
+        "source": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "whenever something deals combat damage to a battle"
+       }
+      ],
+      "text": "whenever something deals combat damage to a player or permanent"
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Whenever this creature deals combat damage to a player or battle, return target creature card from your graveyard to the battlefield.",
-     "reason": "not fully consumed",
-     "consumed": 10,
-     "remaining": [
-      "battle",
-      ",",
-      "return",
-      "target",
-      "creature",
-      "card",
-      "from",
-      "your",
-      "graveyard",
-      "to",
-      "the",
-      "battlefield",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }
