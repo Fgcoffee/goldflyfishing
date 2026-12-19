@@ -127,6 +127,22 @@
   ],
   "rejected": []
  },
+ "delayed-trigger-for-duration": {
+  "accepted": [
+   "Until end of turn, whenever a player taps a Swamp for mana, that player adds an additional {B}.",
+   "Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}.",
+   "Until end of turn, whenever you tap a Mountain for mana, add an additional {R}."
+  ],
+  "rejected": [
+   "Until end of turn, whenever a Salamander deals combat damage to a player, it deals that much damage to target creature that player controls.",
+   "Until end of turn, whenever a creature deals combat damage to you, destroy that creature and create a 2/1 red Klingon Warrior creature token with haste.",
+   "Until end of turn, whenever a nontoken creature dies, it perpetually gains unearth {5}.",
+   "Until end of turn, whenever a player casts an instant or sorcery spell, that player copies it and may choose new targets for the copy.",
+   "Until end of turn, whenever a player gains life, that player loses 2 life for each 1 life they gained.",
+   "Until end of turn, whenever target creature deals damage, you gain that much life.",
+   "Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -2/-0 until end of turn."
+  ]
+ },
  "enters-with-counters": {
   "accepted": [
    "This artifact enters with a charge counter on it for each time it was kicked.",

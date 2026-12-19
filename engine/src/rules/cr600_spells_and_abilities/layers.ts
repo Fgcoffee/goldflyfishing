@@ -1098,7 +1098,8 @@ export function applyEffect(game: Game, obj: GameObject, current: Characteristic
     }
     case EK.COPY_PERMANENT: {
       const source = game.objects.get(num(effect.copy_source));
-      return source === undefined ? current : copiableCharacteristics(game, source);
+      // F102, CR 711.2 + 707.2: a copy of a leveler has its bands, read by its own level counters.
+      return source === undefined ? current : withLevelBands(game, obj, copiableCharacteristics(game, source));
     }
     default:
       return current;
