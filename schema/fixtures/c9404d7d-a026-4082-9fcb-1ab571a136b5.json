@@ -1,0 +1,103 @@
+{
+ "ir_version": 2,
+ "oracle_id": "c9404d7d-a026-4082-9fcb-1ab571a136b5",
+ "name": "Winding Constrictor",
+ "card_hash": "910158570f83fc5e867d08f33bd8e46e",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "c9404d7d-a026-4082-9fcb-1ab571a136b5",
+  "name": "Winding Constrictor",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Winding Constrictor",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Snake"
+     ]
+    },
+    "oracle_text": "If one or more counters would be put on an artifact or creature you control, that many plus one of each of those kinds of counters are put on that permanent instead.\nIf you would get one or more counters, you get that many plus one of each of those kinds of counters instead.",
+    "power": "2",
+    "toughness": "3",
+    "colors": 20
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 20,
+  "commander_legal": true,
+  "edhrec_rank": 2092,
+  "scryfall_uri": "https://scryfall.com/card/aer/140/winding-constrictor?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "c9404d7d-a026-4082-9fcb-1ab571a136b5",
+   "name": "Winding Constrictor",
+   "face": 0,
+   "face_name": "Winding Constrictor",
+   "card_hash": "910158570f83fc5e867d08f33bd8e46e",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 153,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_any": 5,
+        "controller": 1
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "duration": 0,
+       "replacement_kind": 7,
+       "text": "replacement: change the amount"
+      }
+     ],
+     "text": "If one or more counters would be put on an artifact or creature you control, that many plus one of each of those kinds of counters are put on that permanent instead."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "counter-placement-replacement",
+       "text": "If you would get one or more counters, you get that many plus one of each of those kinds of counters instead."
+      }
+     ],
+     "text": "If you would get one or more counters, you get that many plus one of each of those kinds of counters instead."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

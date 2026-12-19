@@ -1,4 +1,11 @@
 {
+ "activate-as-though-haste": {
+  "accepted": [
+   "You may activate abilities of creatures you control as though those creatures had haste.",
+   "You may activate abilities of other creatures you control as though those creatures had haste."
+  ],
+  "rejected": []
+ },
  "becomes-creature-until-end-of-turn": {
   "accepted": [
    "This artifact becomes a 1/1 Construct artifact creature until end of turn.",
@@ -127,6 +134,19 @@
   ],
   "rejected": []
  },
+ "counter-placement-replacement": {
+  "accepted": [
+   "If one or more counters would be put on a permanent your team controls, that many plus one of each of those kinds of counters are put on that permanent instead.",
+   "If you would put one or more counters on a creature or planeswalker you control or on yourself, put that many plus one of each of those kinds of counters on that permanent or player instead.",
+   "If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead."
+  ],
+  "rejected": [
+   "If an opponent would put one or more counters on a permanent or player, they put half that many of each of those kinds of counters on that permanent or player instead, rounded down.",
+   "If you would get one or more counters, you get that many plus one of each of those kinds of counters instead.",
+   "If you would get one or more {E}, you get that many plus one {E} instead.",
+   "If you would get one or more {E}, you get twice that many {E} instead."
+  ]
+ },
  "delayed-trigger-for-duration": {
   "accepted": [
    "Until end of turn, whenever a player taps a Swamp for mana, that player adds an additional {B}.",
@@ -142,6 +162,13 @@
    "Until end of turn, whenever target creature deals damage, you gain that much life.",
    "Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -2/-0 until end of turn."
   ]
+ },
+ "draw-count-limit": {
+  "accepted": [
+   "Each opponent can't draw more than one card each turn.",
+   "Each player can't draw more than one card each turn."
+  ],
+  "rejected": []
  },
  "enters-with-counters": {
   "accepted": [
@@ -376,6 +403,21 @@
    "Spells your opponents cast with the chosen name cost {2} more to cast.",
    "When this enters, the next noncreature spell target opponent casts costs {2} more to cast.",
    "• Dragons - Spells your opponents cast that target you or a permanent you control cost {2} more to cast."
+  ]
+ },
+ "triggers-additional-time": {
+  "accepted": [
+   "If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+   "If a player drawing a card causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+   "If turning a face-down permanent face up causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+   "If you casting or copying an instant or sorcery spell causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+   "If you gaining life causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+  ],
+  "rejected": [
+   "As long as this is equipped, if a triggered ability of this or an Equipment attached to it triggers, that ability triggers an additional time.",
+   "As long as you have an enduring story, if a triggered ability of a Dwarf you control triggers, that ability triggers an additional time.",
+   "If a creature you control being dealt damage causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+   "If a triggered ability of a permanent you control but don't own triggers, that ability triggers an additional time."
   ]
  }
 }

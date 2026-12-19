@@ -1,0 +1,102 @@
+{
+ "ir_version": 2,
+ "oracle_id": "c066f921-e349-45d1-8ec3-0955d10bbf19",
+ "name": "Lae'zel, Vlaakith's Champion",
+ "card_hash": "a68f1bb6ecb0b88eb75a6fcced4d34b6",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "c066f921-e349-45d1-8ec3-0955d10bbf19",
+  "name": "Lae'zel, Vlaakith's Champion",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Lae'zel, Vlaakith's Champion",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Gith",
+      "Warrior"
+     ]
+    },
+    "oracle_text": "If you would put one or more counters on a creature or planeswalker you control or on yourself, put that many plus one of each of those kinds of counters on that permanent or player instead.\nChoose a Background (You can have a Background as a second commander.)",
+    "power": "3",
+    "toughness": "3",
+    "colors": 1,
+    "keywords": [
+     "Choose a background"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 1425,
+  "scryfall_uri": "https://scryfall.com/card/clb/29/laezel-vlaakiths-champion?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "c066f921-e349-45d1-8ec3-0955d10bbf19",
+   "name": "Lae'zel, Vlaakith's Champion",
+   "face": 0,
+   "face_name": "Lae'zel, Vlaakith's Champion",
+   "card_hash": "a68f1bb6ecb0b88eb75a6fcced4d34b6",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "counter-placement-replacement",
+       "text": "If you would put one or more counters on a creature or planeswalker you control or on yourself, put that many plus one of each of those kinds of counters on that permanent or player instead."
+      }
+     ],
+     "text": "If you would put one or more counters on a creature or planeswalker you control or on yourself, put that many plus one of each of those kinds of counters on that permanent or player instead."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Choose a Background",
+     "functions_in": {
+      "$set": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     "keyword": "Choose a Background"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

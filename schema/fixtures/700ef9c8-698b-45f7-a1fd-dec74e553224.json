@@ -1,0 +1,129 @@
+{
+ "ir_version": 2,
+ "oracle_id": "700ef9c8-698b-45f7-a1fd-dec74e553224",
+ "name": "Shang-Chi, Master of Kung Fu",
+ "card_hash": "81c1f8a86cda70576b9eb7f079d6d7c1",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "700ef9c8-698b-45f7-a1fd-dec74e553224",
+  "name": "Shang-Chi, Master of Kung Fu",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Shang-Chi, Master of Kung Fu",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Warrior",
+      "Hero"
+     ]
+    },
+    "oracle_text": "You may activate abilities of creatures you control as though those creatures had haste.\n{T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 16,
+    "produced_mana": [
+     "B",
+     "G",
+     "R",
+     "U",
+     "W"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 4217,
+  "scryfall_uri": "https://scryfall.com/card/msh/187/shang-chi-master-of-kung-fu?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "700ef9c8-698b-45f7-a1fd-dec74e553224",
+   "name": "Shang-Chi, Master of Kung Fu",
+   "face": 0,
+   "face_name": "Shang-Chi, Master of Kung Fu",
+   "card_hash": "81c1f8a86cda70576b9eb7f079d6d7c1",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "activate-as-though-haste",
+       "text": "You may activate abilities of creatures you control as though those creatures had haste."
+      }
+     ],
+     "text": "You may activate abilities of creatures you control as though those creatures had haste."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-activated-of-creature-sources",
+       "text": "of creature sources ."
+      }
+     ],
+     "text": "{T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "{T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.",
+     "reason": "not fully consumed",
+     "consumed": 15,
+     "remaining": [
+      "of",
+      "creature",
+      "sources",
+      "."
+     ],
+     "rule": "activated"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

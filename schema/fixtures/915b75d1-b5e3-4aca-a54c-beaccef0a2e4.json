@@ -1,0 +1,321 @@
+{
+ "ir_version": 2,
+ "oracle_id": "915b75d1-b5e3-4aca-a54c-beaccef0a2e4",
+ "name": "Innkeeper's Talent",
+ "card_hash": "93047677eda1ed76c863b94a30819df3",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "915b75d1-b5e3-4aca-a54c-beaccef0a2e4",
+  "name": "Innkeeper's Talent",
+  "layout": 7,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Innkeeper's Talent",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Class"
+     ]
+    },
+    "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nAt the beginning of combat on your turn, put a +1/+1 counter on target creature you control.\n{G}: Level 2\nPermanents you control with counters on them have ward {1}.\n{3}{G}: Level 3\nIf you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.",
+    "colors": 16
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 703,
+  "scryfall_uri": "https://scryfall.com/card/blb/180/innkeepers-talent?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "915b75d1-b5e3-4aca-a54c-beaccef0a2e4",
+   "name": "Innkeeper's Talent",
+   "face": 0,
+   "face_name": "Innkeeper's Talent",
+   "card_hash": "93047677eda1ed76c863b94a30819df3",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 6,
+        "text": "during your turn"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 72,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "controller": 1
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "is_targeted": true,
+         "counter_type": "+1/+1",
+         "text": "add counters"
+        }
+       ],
+       "text": "during your turn"
+      }
+     ],
+     "text": "At the beginning of combat on your turn, put a +1/+1 counter on target creature you control.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        121
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "phases": {
+       "$set": [
+        {
+         "$int": 2
+        }
+       ]
+      },
+      "text": "at the beginning of combat"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 210,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "text": "level 2"
+      }
+     ],
+     "text": "{G}: Level 2",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 16,
+           "text": "{G}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "has_counter": "*",
+        "counter_constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       },
+       "duration": 0,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 2,
+         "effects": [
+          {
+           "$": "Effect",
+           "kind": 6,
+           "players": {
+            "$": "PlayerFilter",
+            "scope": 4001
+           },
+           "pay_cost": {
+            "$": "Cost",
+            "components": [
+             {
+              "$": "CostComponent",
+              "kind": 0,
+              "mana": {
+               "$": "ManaCost",
+               "symbols": [
+                {
+                 "$": "ManaSymbol",
+                 "kind": 0,
+                 "generic": 1,
+                 "text": "{1}"
+                }
+               ]
+              }
+             }
+            ]
+           },
+           "children": [
+            {
+             "$": "Effect",
+             "kind": 100,
+             "targets": {
+              "$": "ObjectFilter",
+              "trigger_source": true,
+              "zones": {
+               "$set": [
+                4
+               ]
+              }
+             },
+             "text": "counter that spell or ability"
+            }
+           ],
+           "text": "unless that player pays the ward cost"
+          }
+         ],
+         "text": "Ward",
+         "trigger": {
+          "$": "TriggerCondition",
+          "event_kinds": {
+           "$set": [
+            27
+           ]
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "source": {
+           "$": "ObjectFilter",
+           "zones": {
+            "$set": [
+             4
+            ]
+           },
+           "controller": 2
+          },
+          "text": "whenever this becomes the target of a spell or ability an opponent controls"
+         },
+         "keyword": "Ward"
+        }
+       ],
+       "text": "gains Ward"
+      }
+     ],
+     "text": "Permanents you control with counters on them have ward {1}."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 210,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "text": "level 3"
+      }
+     ],
+     "text": "{3}{G}: Level 3",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 3,
+           "text": "{3}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 16,
+           "text": "{G}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "counter-placement-replacement",
+       "text": "If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead."
+      }
+     ],
+     "text": "If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

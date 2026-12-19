@@ -1,0 +1,88 @@
+{
+ "ir_version": 2,
+ "oracle_id": "65114758-9a75-43a7-96e8-0aa68faa6b24",
+ "name": "Isshin, Two Heavens as One",
+ "card_hash": "600143f7af9df23753989c80a28b28ec",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "65114758-9a75-43a7-96e8-0aa68faa6b24",
+  "name": "Isshin, Two Heavens as One",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Isshin, Two Heavens as One",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Samurai"
+     ]
+    },
+    "oracle_text": "If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+    "power": "3",
+    "toughness": "4",
+    "colors": 13
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 13,
+  "commander_legal": true,
+  "edhrec_rank": 1457,
+  "scryfall_uri": "https://scryfall.com/card/neo/224/isshin-two-heavens-as-one?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "65114758-9a75-43a7-96e8-0aa68faa6b24",
+   "name": "Isshin, Two Heavens as One",
+   "face": 0,
+   "face_name": "Isshin, Two Heavens as One",
+   "card_hash": "600143f7af9df23753989c80a28b28ec",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "triggers-additional-time",
+       "text": "If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+      }
+     ],
+     "text": "If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
