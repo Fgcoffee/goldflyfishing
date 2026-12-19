@@ -1049,6 +1049,8 @@ def _triggered_once(line: Line, result: ParsedFace, *, is_permanent: bool = True
     stream.blocker_is_trigger_source = _EK.BECOMES_BLOCKED_BY in trigger.event_kinds
     effects = _modal_effects(line, stream, result) if line.modes else parse_effects(stream)
     stream.blocker_is_trigger_source = False
+    if effects is not None and trigger.subject is not None and trigger.subject.source_only:
+        effects = _end_of_combat_it_is_source(effects)
     if effects is not None and _has_once_each_turn(effects):
         # CR 603.2f: the limit belongs to the trigger, not to the effect that
         # carried the words.
@@ -2154,6 +2156,47 @@ def _finish(
             approximate=approximate or f"unread-{rule or 'ability'}-pile-reference",
         )
     return _bound(text, build(effects), result, rule=rule)
+
+
+def _end_of_combat_it_is_source(effects):
+    """"When this creature attacks or blocks, sacrifice it at end of combat"
+    (Runaway Carriage), "remove a +1/+1 counter from it at end of combat"
+    (Clockwork Dragon): when the delayed trigger is the first thing done
+    and the trigger is about the source itself, "it" can only be the
+    source. The delayed trigger's source is the creature that made it
+    (CR 603.7e), so "it" becomes the source; otherwise
+    ``_end_of_combat_names_nothing`` refuses it. Only a bare "it" (a plain
+    remembered filter) is rebound."""
+    from dataclasses import replace as _replace
+
+    from ..rules.kernel.query import ObjectFilter
+
+    first = effects[0] if effects else None
+    if (
+        first is None
+        or first.kind is not EffectKind.DELAYED_TRIGGER
+        or first.trigger is None
+        or first.trigger.text != "at end of combat"
+    ):
+        return effects
+    plain = ObjectFilter(remembered=True)
+
+    def rebind(effect):
+        targets = effect.targets
+        if targets is not None and targets.remembered:
+            if targets != plain:
+                return None
+            targets = ObjectFilter(source_only=True)
+        children = tuple(rebind(c) for c in effect.children)
+        otherwise = tuple(rebind(c) for c in effect.otherwise)
+        if any(c is None for c in children + otherwise):
+            return None
+        return _replace(effect, targets=targets, children=children, otherwise=otherwise)
+
+    bound = rebind(first)
+    if bound is None:
+        return effects
+    return [bound, *effects[1:]]
 
 
 def _end_of_combat_names_nothing(effects) -> bool:

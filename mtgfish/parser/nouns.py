@@ -1351,13 +1351,18 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
         # for power and mana value already; keywords were the obvious gap.
         look = stream.mark()
         if stream.accept("with"):
-            names = _keyword_names(stream)
-            if names:
+            names, any_one = _keyword_run(stream)
+            if names and any_one and not spec.any_of:
+                # "a creature with flying or reach": one of them (CR 702.1).
+                spec = replace(spec, any_of=tuple(ObjectFilter(has_keyword=(n,)) for n in names))
+                continue
+            if names and not any_one:
                 spec = replace(spec, has_keyword=(*spec.has_keyword, *names))
                 continue
             stream.reset(look)
         if stream.accept("without"):
-            names = _keyword_names(stream)
+            # "without flying or reach" is without either: lacks every one.
+            names, _ = _keyword_run(stream)
             if names:
                 spec = replace(spec, lacks_keyword=(*spec.lacks_keyword, *names))
                 continue
@@ -1469,11 +1474,23 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
 
 
 def _keyword_names(stream: Stream) -> tuple[str, ...]:
-    """A run of keyword names: "flying", "flying and haste"."""
+    """A run of keyword names joined by "and" (every one): "flying",
+    "flying and haste", "flying, vigilance, and haste". A run joined by
+    "or" is refused here (``has_keyword`` means every one); see
+    ``_keyword_run``."""
+    names, any_one = _keyword_run(stream)
+    return () if any_one else names
+
+
+def _keyword_run(stream: Stream) -> tuple[tuple[str, ...], bool]:
+    """A run of keyword names, and whether it was joined by "or" ("with
+    flying or reach", "with deathtouch, hexproof, reach, or trample"):
+    then any one of them is meant."""
     from ..rules.cr700_additional_rules.keywords import is_known
 
     names: list[str] = []
     listed = False
+    any_one = False
     while True:
         token = stream.peek()
         if token.kind is not TokenKind.WORD:
@@ -1499,29 +1516,35 @@ def _keyword_names(stream: Stream) -> tuple[str, ...]:
             # filter on a noun. Taken as one, "toxic" became a constraint and
             # "1" was left over, so the token sentence failed; the whole run
             # is left to the reader of the token's abilities instead.
-            return ()
+            return (), False
         look = stream.mark()
         comma = stream.peek().text == ","
         stream.skip_punct(",")
         conjunction = stream.peek().lower
         joined = stream.accept("and", "or")
-        if joined and conjunction == "or" and (comma or listed):
-            # "with deathtouch, hexproof, reach, or trample": any one of them, which
-            # ``has_keyword`` (every one of them) can't say
-            return ()
+        if joined and conjunction == "or":
+            # "with flying or reach", "with deathtouch, hexproof, reach, or
+            # trample": any one of them, which ``has_keyword`` (every one of
+            # them) can't say; the caller decides
+            any_one = True
+        elif joined and any_one:
+            # "or" then "and" in one run: no single reading
+            return (), False
         nxt = stream.peek()
         if (joined or comma) and nxt.text == '"':
             # "token with flying and "This token can block only creatures with
             # flying."": the quoted ability is the token's, and the reader of the
             # token's abilities takes the whole run, keywords and all
-            return ()
+            return (), False
         if not joined and not (comma and nxt.kind is TokenKind.WORD and _starts_keyword(stream)):
             # "with flying, vigilance, and haste": a comma joins the run too, if
             # a keyword follows it
             stream.reset(look)
             break
         listed = listed or (comma and not joined)
-    return tuple(names)
+    if any_one and len(names) < 2:
+        return (), False
+    return tuple(names), any_one
 
 
 def _starts_keyword(stream: Stream) -> bool:
