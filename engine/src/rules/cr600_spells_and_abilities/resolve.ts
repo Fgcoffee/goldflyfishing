@@ -90,7 +90,7 @@ import { moveObject, removeFromZone } from "../zones";
 import { linkedObjects } from "../cr100_game_concepts/actions";
 import { chooseNewTargets, copyPermanent, copySpell, MAY_CHOOSE_NEW_TARGETS, transform } from "../cr700_additional_rules/faces";
 import { canPayCost, payCost } from "./paying";
-import { animationOf, nextTimeShieldOf, protectionColour, searchingForbidden, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
+import { animationOf, manaProductionFactor, nextTimeShieldOf, protectionColour, searchingForbidden, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
 import { Act, registerStandingRequirement, requirement } from "../cr500_turn_structure/restrictions";
 import { commanderColorIdentity } from "../cr903_commander/color_identity";
 import { emit } from "../emit";
@@ -802,6 +802,16 @@ export function resolveManaAbility(resolution: Resolution, effects: readonly Eff
   // mana-colour-limit (rules/dummies.ts): only the colours it allows.
   execute(resolution, sourceObj === undefined ? effects : withColourLimit(game, sourceObj, resolution.controller, effects));
   if (!options.tapped) return;
+  // Mana Reflection, Nyxbloom Ancient: it produces twice / three times as much (CR 106.12b; rules/dummies.ts).
+  if (sourceObj !== undefined) {
+    const factor = manaProductionFactor(game, resolution.controller, sourceObj);
+    if (factor > 1) {
+      for (const [kind, n] of poolSnapshot(pool)) {
+        const added = n - (before.get(manaKindKey(kind)) ?? 0);
+        if (added > 0) addMana(pool, kind, added * (factor - 1));
+      }
+    }
+  }
   const produced = unique(
     poolSnapshot(pool)
       .filter(([kind, n]) => n > (before.get(manaKindKey(kind)) ?? 0))

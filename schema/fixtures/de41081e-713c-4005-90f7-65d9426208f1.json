@@ -1,0 +1,138 @@
+{
+ "ir_version": 2,
+ "oracle_id": "de41081e-713c-4005-90f7-65d9426208f1",
+ "name": "Everlasting Torment",
+ "card_hash": "b9d9a03557ae93533277aa2586282d48",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "de41081e-713c-4005-90f7-65d9426208f1",
+  "name": "Everlasting Torment",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Everlasting Torment",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 5,
+       "colors": 12,
+       "text": "{B/R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "Players can't gain life.\nDamage can't be prevented.\nAll damage is dealt as though its source had wither. (A source with wither deals damage to creatures in the form of -1/-1 counters.)",
+    "colors": 12
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 12,
+  "commander_legal": true,
+  "edhrec_rank": 5203,
+  "scryfall_uri": "https://scryfall.com/card/ecc/121/everlasting-torment?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "de41081e-713c-4005-90f7-65d9426208f1",
+   "name": "Everlasting Torment",
+   "face": 0,
+   "face_name": "Everlasting Torment",
+   "card_hash": "b9d9a03557ae93533277aa2586282d48",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 150,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "duration": 0,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 91,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 2
+         },
+         "text": "can't gain_life"
+        }
+       ],
+       "text": "a player can't ..."
+      }
+     ],
+     "text": "Players can't gain life."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "damage-cant-be-prevented",
+       "text": "Damage can't be prevented."
+      }
+     ],
+     "text": "Damage can't be prevented."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-plain-all-damage-is",
+       "text": "All damage is dealt as though its source had wither ."
+      }
+     ],
+     "text": "All damage is dealt as though its source had wither."
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "All damage is dealt as though its source had wither.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "All",
+      "damage",
+      "is",
+      "dealt",
+      "as",
+      "though",
+      "its",
+      "source",
+      "had",
+      "wither",
+      "."
+     ],
+     "rule": "plain"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

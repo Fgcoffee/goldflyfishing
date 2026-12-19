@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 869/1000 fully read
 Top  5000 by play rate: 3278/5000 fully read
 Parsed:     cards 32569 of 33032 (98.60%); abilities 63109 of 63611 (99.21%)
-Working:    cards 19543 of 33032 (59.16%); abilities 47721 of 63611 (75.02%)
+Working:    cards 19559 of 33032 (59.21%); abilities 47741 of 63611 (75.05%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 866
-Top  5000: parsed 4923, working 3146
+Top  5000: parsed 4923, working 3155
 ```
 
 ## How placeholders work
@@ -54,15 +54,12 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`action-amount-replacement`](#action-amount-replacement) | not built | - | 1 / 3 / 6 | 1 / 3 / 10 | 614.1a |
 | [`alternative-cost`](#alternative-cost) | not built | - | 0 / 6 / 15 | 0 / 6 / 21 | 118.9 |
 | [`commander-creatures-have`](#commander-creatures-have) | not built | - | 0 / 6 / 15 | 0 / 6 / 15 | 903.3 |
-| [`spell-count-limit`](#spell-count-limit) | not built | - | 0 / 6 / 10 | 0 / 6 / 11 | 101.2 |
 | [`copy-spell`](#copy-spell) | not built | - | 0 / 4 / 16 | 0 / 4 / 22 | 707.10 |
-| [`pt-defined-by-count`](#pt-defined-by-count) | not built | - | 0 / 3 / 42 | 0 / 6 / 73 | 604.3 |
+| [`pt-defined-by-count`](#pt-defined-by-count) | not built | - | 0 / 3 / 43 | 0 / 6 / 73 | 604.3 |
 | [`blocker-filter-restriction`](#blocker-filter-restriction) | not built | - | 0 / 3 / 40 | 0 / 5 / 48 | 509.1b |
 | [`ability-cost-reduction`](#ability-cost-reduction) | not built | - | 0 / 3 / 16 | 0 / 7 / 24 | 601.2f |
 | [`vote`](#vote) | not built | - | 0 / 3 / 14 | 0 / 3 / 16 | 701.38 |
 | [`draw-replacement`](#draw-replacement) | not built | - | 0 / 3 / 7 | 0 / 3 / 10 | 614.11 |
-| [`damage-cant-be-prevented`](#damage-cant-be-prevented) | not built | - | 0 / 3 / 6 | 0 / 4 / 9 | 615.12 |
-| [`mana-production-multiplied`](#mana-production-multiplied) | not built | replacement | 0 / 3 / 3 | 0 / 3 / 3 | 106.12b |
 | [`prevent-all-damage`](#prevent-all-damage) | not built | replacement | 0 / 2 / 43 | 0 / 2 / 49 | 615.1a |
 | [`prevent-damage-if-would-be-dealt`](#prevent-damage-if-would-be-dealt) | not built | replacement | 0 / 2 / 23 | 0 / 2 / 25 | 615.1a |
 | [`damage-redirect`](#damage-redirect) | not built | replacement | 0 / 2 / 19 | 0 / 4 / 21 | 614.9 |
@@ -267,6 +264,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`spell-cost-increase`](#spell-cost-increase) | built | - | 1 / 3 / 8 | 1 / 12 / 48 | 601.2f |
 | [`others-enter-with-additional-counters`](#others-enter-with-additional-counters) | built | replacement | 0 / 3 / 9 | 1 / 8 / 22 | 614.1c |
 | [`counter-placement-replacement`](#counter-placement-replacement) | built | replacement | 0 / 3 / 3 | 1 / 5 / 7 | 614.1a |
+| [`spell-count-limit`](#spell-count-limit) | built | - | 0 / 3 / 3 | 0 / 6 / 11 | 101.2 |
 | [`extra-tokens-instead`](#extra-tokens-instead) | built | replacement | 0 / 2 / 5 | 2 / 7 / 10 | 614.1a |
 | [`next-time-this-turn`](#next-time-this-turn) | built | - | 0 / 1 / 47 | 0 / 2 / 69 | 615.7 |
 | [`enters-with-counters`](#enters-with-counters) | built | - | 0 / 1 / 26 | 1 / 7 / 70 | 614.1c |
@@ -304,6 +302,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`doesnt-untap-next-untap-step`](#doesnt-untap-next-untap-step) | built | - | 0 / 0 / 0 | 0 / 4 / 98 | 502.3 |
 | [`prepared`](#prepared) | built | - | 0 / 0 / 0 | 0 / 4 / 41 |  |
 | [`keyword-encore`](#keyword-encore) | built | - | 0 / 0 / 0 | 0 / 4 / 26 | 702.141a |
+| [`damage-cant-be-prevented`](#damage-cant-be-prevented) | built | - | 0 / 0 / 0 | 0 / 4 / 9 | 615.12 |
 | [`choose-discard-from-hand`](#choose-discard-from-hand) | built | - | 0 / 0 / 0 | 0 / 3 / 49 | 701.9b |
 | [`keyword-plot`](#keyword-plot) | built | - | 0 / 0 / 0 | 0 / 3 / 33 | 702.170a |
 | [`deck-construction-only`](#deck-construction-only) | built | - | 0 / 0 / 0 | 0 / 3 / 31 | 100.2a |
@@ -312,6 +311,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-living-weapon`](#keyword-living-weapon) | built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.92a |
 | [`keyword-dethrone`](#keyword-dethrone) | built | - | 0 / 0 / 0 | 0 / 3 / 9 | 702.105a |
 | [`legend-rule-off`](#legend-rule-off) | built | - | 0 / 0 / 0 | 0 / 3 / 9 | 704.5j |
+| [`mana-production-multiplied`](#mana-production-multiplied) | built | replacement | 0 / 0 / 0 | 0 / 3 / 3 | 106.12b |
 | [`nonbasic-lands-are-type`](#nonbasic-lands-are-type) | built | - | 0 / 0 / 0 | 0 / 3 / 3 | 305.7 |
 | [`keyword-backup`](#keyword-backup) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.165a |
 | [`keyword-partner-with`](#keyword-partner-with) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.124 |
@@ -425,27 +425,6 @@ Examples (most played first):
 - **Master Chef** (#4467): Commander creatures you own have "This creature enters with an additional +1/+1 counter on it" and "Other creatures you control enter with an additional +1/+1 counter on them."
   - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
 
-### spell-count-limit
-
-- **Status:** not built. **Flags:** -. **CR:** 101.2
-- **What the engine needs:** the named players can't cast more than N spells (of the stated kind) each turn; a cast beyond the limit is illegal
-- **Cards using it:** 0 in the top 1,000, 6 in the top 5,000, 11 in all.
-- **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 6 in the top 5,000).
-- **Cards it would switch on:** Deafening Silence, Archon of Emeria, Ethersworn Canonist, Rule of Law, Eidolon of Rhetoric, Phyrexian Censor, High Noon, Arcane Laboratory
-
-Examples (most played first):
-
-- **Deafening Silence** (#1962): Each player can't cast more than one noncreature spell each turn.
-  - parser's reading: Continuously: (recognised, not implemented yet: spell-count-limit).
-- **Archon of Emeria** (#2154): Each player can't cast more than one spell each turn.
-  - parser's reading: Continuously: (recognised, not implemented yet: spell-count-limit).
-- **Ethersworn Canonist** (#2814): Each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells.
-  - parser's reading: Continuously: (recognised, not implemented yet: spell-count-limit).
-- **Rule of Law** (#3470): Each player can't cast more than one spell each turn.
-  - parser's reading: Continuously: (recognised, not implemented yet: spell-count-limit).
-- **Eidolon of Rhetoric** (#3590): Each player can't cast more than one spell each turn.
-  - parser's reading: Continuously: (recognised, not implemented yet: spell-count-limit).
-
 ### copy-spell
 
 - **Status:** not built. **Flags:** -. **CR:** 707.10
@@ -472,8 +451,8 @@ Examples (most played first):
 - **Status:** not built. **Flags:** -. **CR:** 604.3
 - **What the engine needs:** this creature's power and/or toughness are each equal to the stated count or value ("the number of differently named lands you control", "the life paid as it entered"), recomputed continuously: a characteristic-defining ability (layer 7a), or for values fixed as it entered, layer 7b
 - **Cards using it:** 0 in the top 1,000, 6 in the top 5,000, 73 in all.
-- **Unlock:** building it makes 42 cards fully working (0 in the top 1,000, 3 in the top 5,000).
-- **Cards it would switch on:** Daxos, Blessed by the Sun, Nighthawk Scavenger, Abomination of Llanowar, Pyrogoyf, Polygoyf, Wintermoor Commander, Lhurgoyf, Tarmogoyf
+- **Unlock:** building it makes 43 cards fully working (0 in the top 1,000, 3 in the top 5,000).
+- **Cards it would switch on:** Daxos, Blessed by the Sun, Nighthawk Scavenger, Abomination of Llanowar, Pyrogoyf, Malignus, Polygoyf, Wintermoor Commander, Lhurgoyf
 
 Examples (most played first):
 
@@ -571,44 +550,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: draw-replacement).
 - **Uba Mask** (#9354): If a player would draw a card, that player exiles that card face up instead.
   - parser's reading: Continuously: (recognised, not implemented yet: draw-replacement).
-
-### damage-cant-be-prevented
-
-- **Status:** not built. **Flags:** -. **CR:** 615.12
-- **What the engine needs:** the named damage (all damage, combat damage, the damage this deals or that creatures you control deal; for the named duration) can't be prevented: prevention effects still apply but prevent nothing
-- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 9 in all.
-- **Unlock:** building it makes 6 cards fully working (0 in the top 1,000, 3 in the top 5,000).
-- **Cards it would switch on:** Frenzied Baloth, Questing Beast, Sunspine Lynx, Leyline of Punishment, Flaring Pain, Excruciator
-
-Examples (most played first):
-
-- **Frenzied Baloth** (#2209): Combat damage can't be prevented.
-  - parser's reading: Continuously: (recognised, not implemented yet: damage-cant-be-prevented).
-- **Questing Beast** (#2686): Combat damage that would be dealt by creatures you control can't be prevented.
-  - parser's reading: Continuously: (recognised, not implemented yet: damage-cant-be-prevented).
-- **Sunspine Lynx** (#2970): Damage can't be prevented.
-  - parser's reading: Continuously: (recognised, not implemented yet: damage-cant-be-prevented).
-- **Spider-Punk** (#3455): Damage can't be prevented.
-  - parser's reading: Continuously: (recognised, not implemented yet: damage-cant-be-prevented).
-- **Everlasting Torment** (#5203): Damage can't be prevented.
-  - parser's reading: Continuously: (recognised, not implemented yet: damage-cant-be-prevented).
-
-### mana-production-multiplied
-
-- **Status:** not built. **Flags:** replacement. **CR:** 106.12b
-- **What the engine needs:** if you tap a permanent (or a basic land) for mana, it produces twice or three times as much of that mana instead
-- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 3 in all.
-- **Unlock:** building it makes 3 cards fully working (0 in the top 1,000, 3 in the top 5,000).
-- **Cards it would switch on:** Nyxbloom Ancient, Mana Reflection, Virtue of Strength // Garenbrig Growth
-
-Examples (most played first):
-
-- **Nyxbloom Ancient** (#1028): If you tap a permanent for mana, it produces three times as much of that mana instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: mana-production-multiplied).
-- **Mana Reflection** (#1850): If you tap a permanent for mana, it produces twice as much of that mana instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: mana-production-multiplied).
-- **Virtue of Strength // Garenbrig Growth** (#2925): If you tap a basic land for mana, it produces three times as much of that mana instead.
-  - parser's reading: Continuously: (recognised, not implemented yet: mana-production-multiplied).
 
 ### prevent-all-damage
 
@@ -1578,7 +1519,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Klement, Novice Acolyte, Gale, Conduit of the Arcane, Jaheira, Harper Emissary, Ambergris, Citadel Agent, Vhal, Eager Scholar, Alora, Rogue Companion, Viconia, Nightsinger's Disciple, Rasaad, Monk of Selûne
+- **Cards it would switch on:** Sarevok the Usurper, Skanos, Dragon Vassal, Viconia, Nightsinger's Disciple, Ambergris, Citadel Agent, Jaheira, Harper Emissary, Klement, Novice Acolyte, Lae'zel, Githyanki Warrior, Rasaad, Monk of Selûne
 
 Examples (most played first):
 
@@ -1620,7 +1561,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Ranger Squadron, Terrors of the Track, Tiefling Outcasts, Giant Fire Beetles, Soldiers of the Watch, Dragonblood Twins, Warriors of Tiamat, Amber-Plate Ainok
+- **Cards it would switch on:** Warriors of Tiamat, Dragonblood Twins, Terrors of the Track, Tiefling Outcasts, Ranger Squadron, Giant Fire Beetles, Amber-Plate Ainok, Moradin's Disciples
 
 Examples (most played first):
 
@@ -3691,6 +3632,27 @@ Examples (most played first):
 - **Izzet Generatorium** (#4977): If you would get one or more {E}, you get that many plus one {E} instead.
   - parser's reading: Continuously: (recognised, done by the engine: counter-placement-replacement).
 
+### spell-count-limit
+
+- **Status:** built. **Flags:** -. **CR:** 101.2
+- **What the engine needs:** the named players can't cast more than N spells (of the stated kind) each turn; a cast beyond the limit is illegal
+- **Cards using it:** 0 in the top 1,000, 6 in the top 5,000, 11 in all.
+- **Unlock:** building it makes 3 cards fully working (0 in the top 1,000, 3 in the top 5,000).
+- **Cards it would switch on:** Deafening Silence, Ethersworn Canonist, Phyrexian Censor
+
+Examples (most played first):
+
+- **Deafening Silence** (#1962): Each player can't cast more than one noncreature spell each turn.
+  - parser's reading: Continuously: (recognised, done by the engine: spell-count-limit).
+- **Archon of Emeria** (#2154): Each player can't cast more than one spell each turn.
+  - parser's reading: Continuously: (recognised, done by the engine: spell-count-limit).
+- **Ethersworn Canonist** (#2814): Each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells.
+  - parser's reading: Continuously: (recognised, done by the engine: spell-count-limit).
+- **Rule of Law** (#3470): Each player can't cast more than one spell each turn.
+  - parser's reading: Continuously: (recognised, done by the engine: spell-count-limit).
+- **Eidolon of Rhetoric** (#3590): Each player can't cast more than one spell each turn.
+  - parser's reading: Continuously: (recognised, done by the engine: spell-count-limit).
+
 ### extra-tokens-instead
 
 - **Status:** built. **Flags:** replacement. **CR:** 614.1a
@@ -4434,6 +4396,26 @@ Examples (most played first):
 - **Jubilation** (#5472): Encore {7}{G}{G}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-encore).
 
+### damage-cant-be-prevented
+
+- **Status:** built. **Flags:** -. **CR:** 615.12
+- **What the engine needs:** the named damage (all damage, combat damage, the damage this deals or that creatures you control deal; for the named duration) can't be prevented: prevention effects still apply but prevent nothing
+- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 9 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Frenzied Baloth** (#2209): Combat damage can't be prevented.
+  - parser's reading: Continuously: (recognised, done by the engine: damage-cant-be-prevented).
+- **Questing Beast** (#2686): Combat damage that would be dealt by creatures you control can't be prevented.
+  - parser's reading: Continuously: (recognised, done by the engine: damage-cant-be-prevented).
+- **Sunspine Lynx** (#2970): Damage can't be prevented.
+  - parser's reading: Continuously: (recognised, done by the engine: damage-cant-be-prevented).
+- **Spider-Punk** (#3455): Damage can't be prevented.
+  - parser's reading: Continuously: (recognised, done by the engine: damage-cant-be-prevented).
+- **Everlasting Torment** (#5203): Damage can't be prevented.
+  - parser's reading: Continuously: (recognised, done by the engine: damage-cant-be-prevented).
+
 ### choose-discard-from-hand
 
 - **Status:** built. **Flags:** -. **CR:** 701.9b
@@ -4593,6 +4575,22 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: legend-rule-off).
 - **Sliver Gravemother** (#6377): The "legend rule" doesn't apply to Slivers you control.
   - parser's reading: Continuously: (recognised, done by the engine: legend-rule-off).
+
+### mana-production-multiplied
+
+- **Status:** built. **Flags:** replacement. **CR:** 106.12b
+- **What the engine needs:** if you tap a permanent (or a basic land) for mana, it produces twice or three times as much of that mana instead
+- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 3 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Nyxbloom Ancient** (#1028): If you tap a permanent for mana, it produces three times as much of that mana instead.
+  - parser's reading: Continuously: (recognised, done by the engine: mana-production-multiplied).
+- **Mana Reflection** (#1850): If you tap a permanent for mana, it produces twice as much of that mana instead.
+  - parser's reading: Continuously: (recognised, done by the engine: mana-production-multiplied).
+- **Virtue of Strength // Garenbrig Growth** (#2925): If you tap a basic land for mana, it produces three times as much of that mana instead.
+  - parser's reading: Continuously: (recognised, done by the engine: mana-production-multiplied).
 
 ### nonbasic-lands-are-type
 
