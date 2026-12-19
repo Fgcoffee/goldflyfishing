@@ -10,7 +10,7 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32566 of 33032 (98.59%); abilities 63104 of 63609 (99.21%)
-Working:    cards 19481 of 33032 (58.98%); abilities 47641 of 63609 (74.90%)
+Working:    cards 19484 of 33032 (58.99%); abilities 47645 of 63609 (74.90%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 862
 Top  5000: parsed 4921, working 3134
@@ -20,7 +20,7 @@ Top  5000: parsed 4921, working 3134
 
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
-| `approximate-trigger` | recognised | - | 2 / 55 / 537 | 2 | 74 | 632 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
+| `approximate-trigger` | recognised | - | 2 / 55 / 538 | 2 | 74 | 632 | Orcish Bowmasters, Field of the Dead, Charismatic Conqueror | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
 | `create-token-copy` | recognised | - | 1 / 8 / 18 | 1 | 9 | 22 | Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate | create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1") (CR 707.2) |
 | `counter-placement-replacement` | recognised | replacement | 1 / 5 / 5 | 1 | 5 | 7 | Innkeeper's Talent, Vorinclex, Monstrous Raider, Lae'zel, Vlaakith's Champion | a replacement on putting counters: if counters would be put on the named objects or players (or a player would get counters, or energy), twice / half / that many plus one of each kind are put instead (CR 614.1a) |
 | `spell-cost-increase` | implemented | - | 1 / 3 / 8 | 1 | 12 | 48 | Terror of the Peaks, Twinflame, Call the Coppercoats | spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition (CR 601.2f) |
@@ -73,6 +73,7 @@ Top  5000: parsed 4921, working 3134
 | `escapes-with-counters` | recognised | - | 0 / 1 / 8 | 0 | 1 | 10 | Woe Strider, Chainweb Aracnir, Ox of Agonas | if this permanent escaped (was cast from a graveyard with escape), it enters with the stated counters (or the chosen one of them) (CR 702.138c) |
 | `ability-cost-increase` | recognised | - | 0 / 1 / 8 | 0 | 1 | 9 | Kopala, Warden of Waves, Tithe Taker, Suppression Field | activated abilities matching the filter cost the named mana more (or the named additional cost) to activate, except mana abilities where stated (CR 601.2f) |
 | `damage-amount-instead-if` | recognised | - | 0 / 1 / 8 | 0 | 1 | 8 | Galvanic Blast, Unholy Heat, Plasma Bolt | the spell's damage is the second, larger amount instead if the stated condition holds as it resolves (CR 608.2c) |
+| `counter-spell-that-targets` | recognised | - | 0 / 1 / 7 | 0 | 2 | 9 | Rebuff the Wicked, Not of This World, Hindering Light | counter target spell (or ability) that targets what is named: only such a spell can be chosen as the target (CR 701.6a) |
 | `each-player-chooses-objects` | recognised | - | 0 / 1 / 7 | 0 | 1 | 7 | Slaughter the Strong, Stick Together, Destined Confrontation | each named player chooses the stated objects they control (or a colour, type, name, card in hand) as this resolves; the next instruction acts on the chosen or the unchosen ones (CR 608.2d) |
 | `delayed-trigger-for-duration` | implemented | - | 0 / 1 / 6 | 1 | 3 | 10 | High Tide, Bubbling Muck, Bonus Round | a delayed triggered ability that lasts the stated duration (until end of turn, until your next turn) and triggers each time its event happens in that time (CR 603.7b) |
 | `becomes-creature-until-end-of-turn` | implemented | - | 0 / 1 / 6 | 0 | 12 | 70 | Mutavault, Inkmoth Nexus, Firdoch Core | animation (Mutavault, Celestial Colonnade, Raging Ravine): until end of turn this becomes a creature with the stated power/toughness, colours, creature types and keywords, and keeps its other types ("it's still a land") (CR 613.1d) |
@@ -106,6 +107,7 @@ Top  5000: parsed 4921, working 3134
 | `mana-production-replacement` | recognised | - | 0 / 0 / 6 | 0 | 1 | 8 | Damping Sphere, Contamination, Infernal Darkness | lands (or the named mana sources) tapped for mana produce the stated mana instead of any other type or amount (for the stated duration) (CR 106.12b) |
 | `play-with-revealed` | recognised | - | 0 / 0 / 6 | 0 | 0 | 8 | Telepathy, Lantern of Insight, Zur's Weirding | the named players play with their hands (or the top card of their libraries) revealed: a hidden zone's card shown to all players for as long as this lasts (CR 400.2) |
 | `enchanted-land-is-basic-type` | recognised | - | 0 / 0 / 6 | 0 | 0 | 6 | Spreading Seas, Contaminated Ground, Sea's Claim | enchanted land's land type is the named basic land type: it loses its other land types and rules-text abilities and has the basic type's mana ability (CR 305.7) |
+| `lace-colour` | recognised | - | 0 / 0 / 6 | 0 | 0 | 6 | Moonlace, Thoughtlace, Deathlace | target spell or permanent becomes the colour named (its mana symbols unchanged): a colour change, layer 5 (CR 105.3) |
 | `lure-this-turn` | recognised | - | 0 / 0 / 6 | 0 | 0 | 6 | Roar of Challenge, Armed // Dangerous, Destined // Lead | a one-shot lure: until end of turn, every creature able to block the target creature does so (the 509.1c requirement created by a resolving effect; the static form is "lure") (CR 509.1c) |
 | `owner-puts-top-or-bottom` | recognised | - | 0 / 0 / 5 | 0 | 0 | 8 | Moonsnare Prototype, Dire Downdraft, Uncharted Voyage | the object's owner puts it on the top or the bottom of their library, their choice as this resolves (CR 608.2d) |
 | `block-requirement` | recognised | - | 0 / 0 / 5 | 0 | 0 | 7 | Invasion Plans, Grand Melee, Watchdog | a blocking requirement: the named creature(s) block this turn / this combat / each combat if able, either any attacker or the named one ("blocks it", "blocks target creature", "block each attacking creature") (CR 509.1c) |
@@ -121,6 +123,7 @@ Top  5000: parsed 4921, working 3134
 | `targets-from-single-graveyard` | recognised | - | 0 / 0 / 4 | 0 | 0 | 4 | Shred Memory, Scarab Feast, Rapid Decay | the target cards must all be in the same graveyard (chosen as the spell or ability is put on the stack), then the instruction acts on them (CR 601.2c) |
 | `cant-be-targeted-by-quality` | recognised | - | 0 / 0 / 3 | 0 | 0 | 4 | Thrun, Breaker of Silence, Shanna, Sisay's Legacy, Tetsuo Umezawa | this can't be the target of spells (or abilities) with the stated quality or controller: it isn't a legal target for them (CR 601.2c) |
 | `put-counters-counted` | recognised | - | 0 / 0 / 3 | 0 | 0 | 4 | The Aesir Escape Valhalla, Soul's Might, Scourge of Skola Vale | put counters of the named kind on the named objects, the number counted as the ability resolves ("for each 1 damage dealt to you this turn", "where X is ...", "equal to that spell's mana value", "that number") (CR 122.1) |
+| `any-number-of-target-players` | recognised | - | 0 / 0 / 3 | 0 | 0 | 3 | Cabal Conditioning, Reward the Faithful, Hunters' Feast | any number of target players (chosen as it's put on the stack) each do what the instruction says (CR 601.2c) |
 | `counter-activated-ability` | recognised | - | 0 / 0 / 3 | 0 | 0 | 3 | Bind, Squelch, Rust | counter the target activated ability (mana abilities can't be targeted): it's removed from the stack and none of its effects happen (CR 701.6a) |
 | `give-control` | recognised | - | 0 / 0 / 3 | 0 | 0 | 3 | Harmless Offering, Wrong Turn, Donate | the named player (target player or opponent, an opponent) gains control of the named permanent(s) you control (Donate, Harmless Offering) (CR 613.1b) |
 | `shuffle-graveyard-into-library` | recognised | - | 0 / 0 / 3 | 0 | 0 | 3 | Clear the Mind, Learn from the Past, Reminisce | the named player shuffles all the cards from their graveyard into their library (CR 701.24a) |
@@ -231,6 +234,7 @@ Top  5000: parsed 4921, working 3134
 | `chosen-name-cant-be-cast` | implemented | - | 0 / 0 / 0 | 0 | 0 | 6 | Nevermore, Meddling Mage, Alhammarret, High Arbiter | spells with the name chosen as this entered can't be cast (by the named players) (CR 601.3) |
 | `exert-as-attacks` | recognised | - | 0 / 0 / 0 | 0 | 0 | 5 | Rohirrim Chargers, Battlefield Scavenger, Trueheart Twins | an optional cost to attack: as the creature is declared an attacker its controller may exert it (it won't untap during their next untap step); "when you exert" abilities key off it (CR 701.43) |
 | `keyword-ripple` | implemented | - | 0 / 0 / 0 | 0 | 0 | 5 | Surging Dementia, Surging Aether, Surging Flame | keyword: when you cast this spell, reveal the top `amount` cards; you may cast any with the same name without paying their mana costs; the rest go on the bottom (CR 702.60a) |
+| `exiled-name-cant-be-cast` | implemented | - | 0 / 0 / 0 | 0 | 0 | 4 | Godsend, Circu, Dimir Lobotomist, Ashiok's Erasure | the named players can't cast spells with the same name as the card (or a card) exiled with this (CR 601.3) |
 | `name-sticker-letters` | recognised | - | 0 / 0 / 0 | 0 | 0 | 4 | Last Voyage of the _____, Fight the _____ Fight, Make a _____ Splash | an amount counted from name stickers: the number of unique vowels on that sticker, or of the stated letter ("u's") in the name stickers on this, or the name stickers on this with the stated number of letters (CR 123.6d) |
 | `keyword-gravestorm` | implemented | - | 0 / 0 / 0 | 0 | 0 | 3 | Ominous Harvest, Follow the Bodies, Bitter Ordeal | keyword: when you cast this spell, copy it for each permanent put into a graveyard this turn (CR 702.69a) |
 | `becomes-day-or-night` | recognised | - | 0 / 0 / 0 | 0 | 0 | 2 | The Celestus, Vadrik, Astral Archmage | the game gets the day (or night) designation, losing the other ("as this enters": as it enters the battlefield) (CR 731.1) |
@@ -256,6 +260,7 @@ Top  5000: parsed 4921, working 3134
 | `becomes-chosen-creature-type` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the named creature becomes the creature type the controller chooses, replacing its creature types, for the named duration (indefinitely if none) (CR 205.1b) |
 | `becomes-prepared` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | this permanent becomes prepared (unless it already is): its controller makes a copy of its prepare spell in exile and may cast it while this stays prepared ("it" naming this; related: prepared, built for the "this" wordings) (CR 722.3a) |
 | `cast-from-graveyard-with-additional-cost` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | permission to cast this (or a spell matching the filter) from your graveyard, paying the named additional cost (discard, sacrifice, remove counters...) on top of its other costs (CR 118.8) |
+| `change-target-of-spell` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | change the target of target spell (or ability) with a single target, to this or another legal target (CR 115.7) |
 | `choose-die-result` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | of the two dice just rolled, the player chooses one result for the next instruction; the other is "the other result" for the instruction after it (CR 706.4) |
 | `choose-on-resolution` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | as the effect resolves, the named player chooses (without targeting) one object or player matching the filter - for each player or opponent if stated - or one of the objects the previous sentence named ("you choose one of them"); later words ("that creature", "that card") refer to the choice (CR 608.2d) |
 | `choose-same-mode-more-than-once` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | a modal spell or ability whose controller may choose the same mode more than once (CR 700.2d) |
@@ -287,7 +292,9 @@ Top  5000: parsed 4921, working 3134
 | `regenerate-replacement` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | if this would be destroyed, it is regenerated instead (tapped, removed from combat, damage removed) (CR 614.8) |
 | `remove-from-combat` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | remove the named creature(s) from combat: they stop being attacking or blocking creatures and deal and receive no combat damage (CR 506.4) |
 | `return-enchanted-graveyard-card-and-attach-this-aura` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | Animate Dead: return the enchanted creature card to the battlefield under your control and attach this Aura to it (CR 303.4) |
+| `return-self-attached` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | this Aura returns from the graveyard to the battlefield attached to the creature named, without targeting it (CR 303.4f) |
 | `reveal-from-opening-hand` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | its owner may reveal this card from their opening hand once mulligans are done; the next sentence ("if you do, ...") says what that does (CR 103.6) |
+| `reveal-until` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the player reveals cards from the top of their library until they reveal a card of the kind named (or as many as named); what is done with the revealed cards is read apart (CR 701.20a) |
 | `secret-vote` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | a secret vote: each player chooses one of the stated options in secret (players, creatures or words), then the votes are revealed at once; the outcome follows the votes as the card says (CR 701.38a) |
 | `secretly-choose-opponent` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | as this enters, its controller secretly chooses an opponent, revealed when an ability says so (CR 614.1c) |
 | `self-cost-increase` | recognised | drawback | 0 / 0 / 0 | 0 | 0 | 0 |  | this spell costs the named mana more to cast (for each target beyond the first, or during the named turns) (CR 601.2f) |
@@ -300,7 +307,7 @@ Top  5000: parsed 4921, working 3134
 | `untap-attackers` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | untap every creature (you control, if stated) that attacked this turn (needs a record of this turn's attackers) (CR 701.26) |
 | `vote-result` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the stated effect done for each vote of the stated kind (or each vote a player or object received), or to the players who voted as stated, after a vote made earlier in this ability (CR 701.38a) |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 4587)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 4584)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.

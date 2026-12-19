@@ -4,7 +4,7 @@
  * the same list in the same order for the same state.
  */
 
-import { activationForbiddenByChosenName, castForbiddenByChosenName, castRestrictionsAllow, hasPlaceholder, miracleOpenFor } from "./dummies";
+import { activationForbiddenByChosenName, castForbiddenByChosenName, castForbiddenByExiledName, castRestrictionsAllow, hasPlaceholder, miracleOpenFor } from "./dummies";
 import type { Ability, AlternativeCost } from "../ir";
 import type { CardDef } from "../kernel/card";
 import { CardType, Phase, Step, Timing, Zone } from "../kernel/enums";
@@ -128,6 +128,7 @@ function castable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Action
       if (hasPlaceholder(game, obj, "cast-only-during-declare-attackers") && game.step !== Step.DECLARE_ATTACKERS) continue;
       if (!castRestrictionsAllow(game, obj, playerId)) continue; // CR 601.3: "cast this spell only ..."
       if (castForbiddenByChosenName(game, obj, playerId, chars.name)) continue; // Meddling Mage (CR 601.3, 601.3e: this face's name)
+      if (castForbiddenByExiledName(game, playerId, chars.name)) continue; // Ixalan's Binding (CR 601.3)
       if (spellTiming(chars) === Timing.SORCERY && !sorcerySpeed) {
         if (permitted(game, Act.CAST_AS_THOUGH_FLASH, { obj, player: playerId }) === null) continue; // CR 113.6
       }
@@ -151,6 +152,7 @@ function castable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Action
     const chars = asItWouldBeCast(game, obj, characteristicsOf(game, obj));
     if (isLand(chars)) continue;
     if (castForbiddenByChosenName(game, obj, playerId, chars.name)) continue; // Meddling Mage, alternative costs too
+    if (castForbiddenByExiledName(game, playerId, chars.name)) continue;
     (alternativeCosts(chars) as AlternativeCost[]).forEach((alternative, index) => {
       const from = alternative.from_zone == null ? null : num(alternative.from_zone);
       if (from !== null && from !== zone) return;
