@@ -943,6 +943,31 @@ DUMMIES = (
         ),
     ),
     Dummy(
+        "attached-object-static",
+        "a static ability of an Aura or Equipment that changes the object it's attached to in a way"
+        " the grammar can't read: several changes in one sentence (\"gets +1/+1, is a Ninja in"
+        ' addition to its other types"), a type or base power and toughness, a quoted ability, a'
+        " restriction, or the same for each equipped or enchanted creature you control (layers 4-7)",
+        "613.1",
+        whole=(
+            r"(?:equipped|enchanted) (?:creature|permanent|land|artifact|creatures you control|permanents"
+            r" you control)(?:'s)? (?:has|have|gets?|gains?|is|are|can't|each get|deals|loses)"
+            r" (?!(?:[+-]\d+/[+-]\d+|[a-z]+|[+-]\d+/[+-]\d+ and has [a-z]+)\.)"
+            r"(?:(?!\binstead\b)[^.\"]|\"[^\"]*\")+\.?",
+        ),
+    ),
+    Dummy(
+        "destroy-up-to-described",
+        "up to the stated number of objects the words describe are destroyed (several kinds of"
+        " target each up to one, X as the words define it, a target with an unusual restriction)",
+        "701.8a",
+        whole=(
+            r"destroy up to (?:one|two|three|four|five|x|\d+) (?:(?!\binstead\b)[^.])+\.",
+            r"destroy target (?:creature|artifact|enchantment|planeswalker|permanent)[^.]* that was dealt"
+            r" damage this turn\.",
+        ),
+    ),
+    Dummy(
         "reveal-until",
         "the player reveals cards from the top of their library until they reveal a card of the kind"
         " named (or as many as named); what is done with the revealed cards is read apart",

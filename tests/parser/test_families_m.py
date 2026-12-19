@@ -524,6 +524,18 @@ MATCHES = [
         "return up to three target creature cards with total mana value 3 or less from your graveyard to the battlefield",
     ),
     ("return-up-to-described", "return up to X target cards from your graveyard to your hand"),
+    (
+        "attached-object-static",
+        "equipped creature gets +1/+1, is a Ninja in addition to its other types",
+    ),
+    ("attached-object-static", "enchanted permanent is a colorless Forest land"),
+    ("attached-object-static", "equipped creatures you control have flying and haste"),
+    (
+        "attached-object-static",
+        'equipped creature has "{T}, Unattach CARDNAME: Tap target creature."',
+    ),
+    ("destroy-up-to-described", "destroy up to one target artifact, up to one target creature"),
+    ("destroy-up-to-described", "destroy up to X target artifacts and/or enchantments"),
     ("it-becomes-creature", "it becomes a 3/5 Spider creature with reach"),
     (
         "it-becomes-creature",
@@ -574,6 +586,8 @@ NON_MATCHES = [
     "it deals that much damage to each other opponent",
     'create a 1/1 red Satyr creature token with "This token can\'t block." if the creature had power 4 or greater, create two of those tokens instead',
     "put a +1/+1 counter on target creature",
+    "enchanted creature gets +2/+2",
+    "equipped creature has flying",
     "target creature becomes a copy of another target creature",
     "it becomes a 4/4 creature until end of turn",
     "target creature becomes the target of an ability",
