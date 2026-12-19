@@ -9,11 +9,11 @@ the rules session builds from the top. Status: `recognised` (inactive), `impleme
 plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
-Parsed:     cards 32566 of 33032 (98.59%); abilities 63104 of 63609 (99.21%)
-Working:    cards 19481 of 33032 (58.98%); abilities 47641 of 63609 (74.90%)
+Parsed:     cards 32567 of 33032 (98.59%); abilities 63106 of 63610 (99.21%)
+Working:    cards 19493 of 33032 (59.01%); abilities 47653 of 63610 (74.91%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 862
-Top  5000: parsed 4921, working 3134
+Top  5000: parsed 4922, working 3135
 ```
 
 ## Named kinds
@@ -288,6 +288,7 @@ Top  5000: parsed 4921, working 3134
 | `remove-from-combat` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | remove the named creature(s) from combat: they stop being attacking or blocking creatures and deal and receive no combat damage (CR 506.4) |
 | `return-enchanted-graveyard-card-and-attach-this-aura` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | Animate Dead: return the enchanted creature card to the battlefield under your control and attach this Aura to it (CR 303.4) |
 | `reveal-from-opening-hand` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | its owner may reveal this card from their opening hand once mulligans are done; the next sentence ("if you do, ...") says what that does (CR 103.6) |
+| `reveal-until` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the player reveals cards from the top of their library until they reveal a card of the kind named (or as many as named); what is done with the revealed cards is read apart (CR 701.20a) |
 | `secret-vote` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | a secret vote: each player chooses one of the stated options in secret (players, creatures or words), then the votes are revealed at once; the outcome follows the votes as the card says (CR 701.38a) |
 | `secretly-choose-opponent` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | as this enters, its controller secretly chooses an opponent, revealed when an ability says so (CR 614.1c) |
 | `self-cost-increase` | recognised | drawback | 0 / 0 / 0 | 0 | 0 | 0 |  | this spell costs the named mana more to cast (for each target beyond the first, or during the named turns) (CR 601.2f) |

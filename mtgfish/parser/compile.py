@@ -1676,7 +1676,10 @@ def _mode_upgrade(
 
         start = stream.mark()
         condition = _single_condition(stream)
-        if condition is None:
+        if condition is None or condition.kind is ConditionKind.WAS_KICKED:
+            # Not "if it was kicked" outside "this spell was kicked" above:
+            # Depth Defiler asks it from a cast trigger, which isn't
+            # checked in either engine.
             return None
         if any(t.lower in ("and", "or") for t in stream.tokens[start : stream.mark()]):
             return None
