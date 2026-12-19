@@ -498,6 +498,32 @@ MATCHES = [
         "damage-to-described-recipients",
         "this deals X damage to that player, where X is 4 minus the number of cards in their hand",
     ),
+    (
+        "counters-on-described-recipients",
+        "put a +1/+1 counter on each of up to X target creatures you control",
+    ),
+    (
+        "counters-on-described-recipients",
+        "put a +1/+1 counter on each creature that attacked this turn",
+    ),
+    (
+        "counters-on-described-recipients",
+        "put a +0/+1 counter or a +1/+0 counter on target creature",
+    ),
+    (
+        "create-described-tokens",
+        "create a 2/2 green Wolf creature token, a 3/3 green Beast creature token",
+    ),
+    ("create-described-tokens", "create a 2/2 Elemental creature token that's all colors"),
+    (
+        "create-described-tokens",
+        'create a 2/2 white Human Knight creature token with "This token gets +2/+2 as long as an artifact entered the battlefield under your control this turn."',
+    ),
+    (
+        "return-up-to-described",
+        "return up to three target creature cards with total mana value 3 or less from your graveyard to the battlefield",
+    ),
+    ("return-up-to-described", "return up to X target cards from your graveyard to your hand"),
     ("it-becomes-creature", "it becomes a 3/5 Spider creature with reach"),
     (
         "it-becomes-creature",
@@ -546,6 +572,8 @@ NON_MATCHES = [
     'until end of turn, target creature gains "{T}: Add {G}."',
     "this deals 3 damage to each of those permanents and/or players instead if there are seven or more cards in your graveyard",
     "it deals that much damage to each other opponent",
+    'create a 1/1 red Satyr creature token with "This token can\'t block." if the creature had power 4 or greater, create two of those tokens instead',
+    "put a +1/+1 counter on target creature",
     "target creature becomes a copy of another target creature",
     "it becomes a 4/4 creature until end of turn",
     "target creature becomes the target of an ability",

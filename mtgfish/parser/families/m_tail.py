@@ -903,6 +903,46 @@ DUMMIES = (
         ),
     ),
     Dummy(
+        "counters-on-described-recipients",
+        "the stated number of +N/+N (or -N/-N) counters is put on each object the words describe (a"
+        ' target with an unusual restriction, "each of up to X target creatures", "each creature'
+        " that attacked this turn\"); the counter grammar can't scope them",
+        "122.1",
+        whole=(
+            r"put (?:a|an|one|two|three|four|five|x|\d+) [+-]\d+/[+-]\d+ counters?(?: or an?"
+            r" [+-]\d+/[+-]\d+ counter)? on (?!(?:target creature|this(?: creature)?|it|each creature"
+            r" you control|target creature you control|each other creature you control)\.)"
+            r"(?:(?!\binstead\b)[^.])+\.",
+            r"put an? [+-]\d+/[+-]\d+ counter or an? [+-]\d+/[+-]\d+ counter on [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "create-described-tokens",
+        "the tokens are created as the words describe them where the token grammar can't: several"
+        ' different tokens in one instruction, a number counted ("for each ..."), a named token, a'
+        ' token with an odd colour ("that\'s all colors") or a quoted ability, or one created'
+        " blocking",
+        "111.2",
+        whole=(
+            r"create (?:a|an|one|two|three|four|five|x|\d+|that many) (?=[^.]*?(?:\btokens?,"
+            r" (?:an?|two|three) |\bfor each\b|\bfor every\b|\bnamed\b|\ball colors\b|\"|\bblocking\b))"
+            r"(?:(?!\binstead\b)[^.\"])*?"
+            r"\btokens?\b(?:(?!\binstead\b)[^.\"]|\"[^\"]*\")*\.",
+        ),
+    ),
+    Dummy(
+        "return-up-to-described",
+        "up to the stated number of objects the words describe (a total mana value, different names,"
+        " a chosen creature type, X as the words define it, several kinds of target each up to one)"
+        " are returned where stated: to the battlefield or to a hand",
+        "115.1",
+        whole=(
+            r"return up to (?:one|two|three|four|five|six|seven|x|\d+|that many) (?:(?!\binstead\b)[^.])+?"
+            r" to (?:the battlefield|its owner's hand|their owners' hands|their owner's hand|your"
+            r" hand)(?: tapped| under your control)?(?:, where x is [^.]+)?\.",
+        ),
+    ),
+    Dummy(
         "reveal-until",
         "the player reveals cards from the top of their library until they reveal a card of the kind"
         " named (or as many as named); what is done with the revealed cards is read apart",

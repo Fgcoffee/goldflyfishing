@@ -277,7 +277,7 @@
 01ee70d4-6527-45ae-9600-bd3d16b3037d	read	4c59a4a763be836d	Illegitimate Business
 01eeb404-4fee-44d8-a00a-a6c34313bddf	read	bf8441eafe6d5931	Hardened Bonds
 01efde9a-a20d-4972-b17f-c2d9eb024b0b	partial	ebe30c31681a4ab8	Sword-Swallowing Seraph
-01f06642-015f-40b4-a940-af576ad9e82c	partial	bed4a46ddb365630	Goblin Gathering
+01f06642-015f-40b4-a940-af576ad9e82c	read	395b7209961d290f	Goblin Gathering
 01f07ab9-3c3e-4fea-9cd6-543a5b7056b8	read	d73eab0617a1601f	Roc of Kher Ridges
 01f29158-2dc9-4b9d-b726-add5d3fd5782	partial	4ae58f779f18819d	Comeuppance
 01f675c3-d1c4-45c8-8a2e-75f535db3025	partial	214a52b8786abac9	Sphinx's Insight
@@ -2841,7 +2841,7 @@
 1593ea18-2f2f-4ab4-83fb-6ccc0bec8a90	read	e2e9894618ab50c5	Kodama's Reach
 159427f7-27fe-490d-ac78-fed092952f51	read	a59dbc652514f793	Spinal Parasite
 15948fdf-3f9e-4eed-b85b-c5a554ff0571	read	edb75d16c3a5180f	Spectacular Tactics
-159cd205-6afc-4d8c-a4b9-501911a9c345	partial	69846ea5955200c6	Incremental Blight
+159cd205-6afc-4d8c-a4b9-501911a9c345	read	c2cd45dd8c355d69	Incremental Blight
 15a71d11-da00-4c1a-bf64-ec3f627ed6a3	partial	e151be69ef93f192	Wicker Picker
 15af3bd0-022b-472e-b21e-29b925b7692b	read	d7ec14619b9c7148	Mortus Strider
 15afdd88-05fc-4335-8a55-c6ee702f3bef	partial	4884e0f0af3c612b	Genesis
@@ -3948,7 +3948,7 @@
 1e283fbe-d235-45f9-a69f-1dfab6a5cc57	read	4751953595657070	Wilson, Bear Comrade
 1e2c4508-54ad-45c2-b35f-678f8c376b27	read	ee80b9d0d6afb0a0	Stronghold Biologist
 1e2ee630-9d37-4396-ae18-697c1a3a4e62	read	1aa775409f17c75f	Pip-Boy 3000
-1e33f39b-a61a-4a09-a541-16cc1bd53d02	partial	6e147835f7ec269a	Aether Burst
+1e33f39b-a61a-4a09-a541-16cc1bd53d02	read	2a7296802872af30	Aether Burst
 1e36a42f-58e2-49bc-8c14-7f75e1d8ef98	partial	7cd3c9615a17173b	Arcane Bombardment
 1e381361-7404-4654-bfb4-5ea65f6e4dce	partial	4727e37fc975d99e	Elkin Bottle
 1e3b97d2-8fda-4510-9697-f36ca9ca2ab0	partial	958c34cc2eb30ef9	Lim-Dûl's Cohort
@@ -4106,7 +4106,7 @@
 1f4e4750-93e9-4aa2-b105-9482f7b287ec	read	96a919b2249202dd	Bilbo, Unexpected Adventurer
 1f4ff059-e505-4746-ba4f-6b78a502f523	partial	9c554a7efc69fcf9	Elemental Resonance
 1f513d1e-03ca-4e0f-af48-6490d71d5c41	read	2d3651d3ef67c150	Needle Storm
-1f514b02-7827-4087-a6b7-bd6a3f520a64	partial	549447d9fb685022	Unified Front
+1f514b02-7827-4087-a6b7-bd6a3f520a64	read	7436ed3b437fc7b6	Unified Front
 1f51fea2-ce19-44ef-a330-65cc0fafcd64	read	00af05f8d9d94a8a	Valorous Charge
 1f544a9f-c238-4858-be19-d6cd7d023dcc	read	bcb935fa4bdfd7e8	Opportunity
 1f55303e-1369-4e42-9ed4-36609887c7c1	partial	beeeda57718e0547	Yixlid Jailer
@@ -5120,7 +5120,7 @@
 27a66362-f2f5-4d46-9faf-a73752753304	read	36000637884dbfcf	Nimana Skydancer
 27a7610e-acbe-4a2b-9f61-81b383eb20a5	partial	20c0789002dbb4f5	The Regalia
 27a91ebd-39f4-432d-b6cc-cd86b4a3979a	partial	a155424750588d09	Coiling Rebirth
-27a9e0af-76f0-4910-9f93-2a3617b4e79a	partial	c6f24349cd12c7ac	Spore Burst
+27a9e0af-76f0-4910-9f93-2a3617b4e79a	read	e3ecc04a0562bd61	Spore Burst
 27ad3e00-6ffb-48f7-8469-8868d066d1e2	read	6cb657d9db776291	Serra Ascendant
 27af77e5-6680-43d3-9202-40be9b5d14a0	partial	c48db820bcdb6c91	The Wretched
 27b047e3-0d41-45e2-98e9-9391d7923a1e	read	8f7d496610a1fcaf	Exotic Orchard
@@ -5389,7 +5389,7 @@
 29e07d57-0f05-441c-844f-cf1d71102b2d	partial	9df551e14ca385c6	Angelic Skirmisher
 29e13ec1-a239-4217-a2bd-24ff90745ec0	read	ba40e86942326c28	Withered Wretch
 29e1c6e3-d76e-4388-b4e9-f732fdec4338	read	617ccb7768be60af	Angelfire Ignition
-29e3a3d9-4839-44d0-ad48-159c01645a6a	partial	7cef420213a71f53	Revenge of the Rats
+29e3a3d9-4839-44d0-ad48-159c01645a6a	read	ff6b7c0831323961	Revenge of the Rats
 29e8d973-0233-446e-b587-1c7508352642	read	9d4795fa4b5d7a9e	Selesnya Sentry
 29e96c47-94ad-4740-ba86-66dc2cf9ae2f	partial	75f709d1c0f5164c	Skyclave Aerialist // Skyclave Invader
 29e9cf1c-a6bd-4bee-9000-ac1b4e19d6b0	read	306cfeee3dccfa98	Ritual of Soot
@@ -6601,7 +6601,7 @@
 33761c1a-9848-45bf-b934-123cebab566b	partial	6dc9b7f26af28c1d	Cyber Conversion
 3378fef3-4d8c-4d9e-a338-4abb6f70d410	read	d655248acc7a471a	Aqueous Form
 337b0807-94cb-48d0-b752-61fbd05560e4	read	3442251b4cf59ce6	Gale Force
-337e322b-6144-4e0b-b998-df475166fcf6	partial	79865d9901666980	Crash the Party
+337e322b-6144-4e0b-b998-df475166fcf6	read	d1b238e38d653bda	Crash the Party
 33826f91-7680-4a4c-be39-db6c2c0bd465	read	034c7deb64b2e2b8	Kozilek's Channeler
 3383a72f-fb83-4b9a-aca6-b736ed929c2e	read	f989718ab9dec256	Curse of Bloodletting
 3384606b-7724-4584-89fa-fbe006d5de1f	read	a9be4ae7d8f9ee31	Skull Fracture
@@ -6772,7 +6772,7 @@
 34a1eb04-08f6-49d8-a1d1-b987a76bd8b1	read	e69be139165d0888	Flamekin Village
 34a2fc4c-ab56-4ecd-95d9-04316046843c	read	a2574d563ad04713	Reality Spasm
 34a39862-c18b-4c1b-8920-207627c40934	partial	2667c00f7e968a75	Gray and Adira, Forever Joined
-34a7026f-c6ca-4d89-8364-fd60fb613634	partial	cfd7c7d3a10b4ba1	Patch Up
+34a7026f-c6ca-4d89-8364-fd60fb613634	read	f30efe10da34c379	Patch Up
 34a85d7f-d4ea-4a0f-aa4c-bf0b0f4987bf	read	087f0a28f01ec3a7	Despotic Scepter
 34a8a658-a5f6-406f-99d8-c32ea2e26202	read	216d7148b2c4ec61	Severed Legion
 34ace274-8401-4e3c-89cd-75fe2337bf7d	partial	5902d44aef1313f1	Disciple of Deceit
@@ -7347,7 +7347,7 @@
 39050823-ccda-43c0-818d-d5db15d82b99	partial	c4402798bc28c6a4	Kjeldoran Frostbeast
 39068bf1-cae4-4ac9-82ef-4e81bf59446e	partial	c237817092421e9c	The Girl in the Fireplace
 3909ff79-2103-407c-a812-a5a5a996fce2	partial	425389d6af5f5368	Fandaniel, Telophoroi Ascian
-390b862a-2a85-44bd-832c-f5bbd3eb4ea0	partial	9d23e910cb2e3d9a	Rise from the Tides
+390b862a-2a85-44bd-832c-f5bbd3eb4ea0	read	9df413932e0226f2	Rise from the Tides
 390cbc61-6291-4e7d-b262-4de57c827702	partial	ac248b95b9200415	Tahngarth's Glare
 390f1b56-264e-4336-83be-dc1fe79bfdcf	read	a1965594eade0faa	Smoldering Marsh
 3910a155-89dc-45fe-98ec-762e8e42f052	read	a34677705a16d15b	Venerable Kumo
@@ -7746,7 +7746,7 @@
 3bdd3090-4503-4382-9a11-3e1cfcdffd71	read	ce0a074358e012d3	Sphinx of New Prahv
 3be3d7e6-7860-438a-b8c8-ef154c18c163	read	4c9ad62c056feeff	Arid Archway
 3be40d81-9be5-4f39-8ce4-920c26cf2748	read	cc4bc75de0134818	Mishra, Tamer of Mak Fawa
-3be6e78f-f9ec-4bf4-b70f-40ba677aaa48	partial	853b2b8ebec73b0e	Fresh Meat
+3be6e78f-f9ec-4bf4-b70f-40ba677aaa48	read	5e9e8386e2a80dc9	Fresh Meat
 3bea62dc-14cd-4cbc-b55d-3791c444bdc7	partial	8eba4716272d14d0	Infinite Obliteration
 3beba02f-4d50-4a93-a13b-78d4595bfbfc	read	8715f12dc5954460	Diamond Weapon
 3bed0b60-5944-44bb-9ddd-c82f323e6d20	partial	a385d49a0283a684	Wilt in the Heat
@@ -9199,7 +9199,7 @@
 46f78ae1-fa51-4ef9-9ffa-8a3ed71a39e4	read	2b953278656aadda	Songbird, Sonic Screamer
 46f78c42-85d1-4cd4-9fc3-d5fdec04a4c8	read	d7711b7f2eb3ec60	Vivisection
 46fbcbdf-73d0-4fa2-8db7-3b19bfc7ac22	partial	c2dffe75310f122e	Ashen Ghoul
-46fd9b9e-ef8f-41d6-9f1d-040bb7fe74c1	partial	9c000675e0c27fad	Satyr's Cunning
+46fd9b9e-ef8f-41d6-9f1d-040bb7fe74c1	read	c5fb655a4e57ffef	Satyr's Cunning
 470028cf-0b99-4dd1-bb9d-aba91c52ee28	read	cb9a43ab0b0cd7b4	Drogskol Shieldmate
 4704ce78-b287-4038-abdd-ddb20116874d	read	38cd06e6bd73a237	Pitiless Gorgon
 47068c31-d07d-473c-aa89-6de8625f74df	partial	a0d6183ea2768469	Soul Foundry
@@ -9513,7 +9513,7 @@
 496ecb73-f508-4ac7-b101-23e03404580f	partial	9e34e6a447269b57	Skemfar Shadowsage
 49701c15-c6f7-4b72-9e89-d34148e5c675	read	982a9d43f212f777	Skatewing Spy
 4976f08c-6f8e-42e4-9584-f04793518ddb	read	c30ddcb0c15b8c3b	Shield-Wall Sentinel
-497cb281-e057-42fc-937d-512855b74159	partial	3b2548624fb732f7	Exotic Pets
+497cb281-e057-42fc-937d-512855b74159	read	8caee328ba4c7586	Exotic Pets
 497cdd11-989c-49a3-9953-7a982470d459	partial	30e7d8e9b387d66d	Argothian Uprooting
 497d7ab8-07f1-4c8a-a45a-52b9a4d9400f	partial	a68467a88525ff25	Basri Ket
 497e9c7c-a16d-43e5-a7ec-04153aa2566a	partial	d42c0088b3b15b9c	The Blue Spirit
@@ -10971,7 +10971,7 @@
 54b5e429-7a44-480d-bea4-4f8eeb7449b5	read	c2fda2c025c01fd6	Bottle Gnomes
 54bd7b7c-4052-437d-b2e4-311339e8e16e	read	591041b48cb84d7d	Squash
 54bed864-fe2e-4359-b0ac-c27a2c225487	read	eaed1ff075d5c5d8	Fang Skulkin
-54bfd255-cce6-4c67-8a18-2bc01400f4b6	partial	3cd3eccb9e45ab9f	Stand Together
+54bfd255-cce6-4c67-8a18-2bc01400f4b6	read	bcebc2f5a260b5ab	Stand Together
 54c10a1d-360a-42cb-bb3b-c3ab57e1d7ea	read	b21a4ed152413958	Nearheath Pilgrim
 54c18f09-5c5a-46e7-9f66-ff91bc12537c	partial	2106bd2549c6d945	Unctus, Grand Metatect
 54c2b3b3-e247-4146-8045-d49480b795f2	read	1ed46477da9bfae0	Racers' Scoreboard
@@ -11764,7 +11764,7 @@
 5adcd0cb-9305-4e77-a117-31e9dca5c96d	read	ac713318ea888370	Zhalfirin Lancer
 5ade11c0-41dd-4b6a-9f5b-c5903a3a0d7f	partial	400515242992fa4f	Elesh Norn, Mother of Machines
 5ae03181-a436-4bad-be3a-6c9f6c0ed4d6	read	5bfb55285db595c2	Undying Beast
-5ae23752-47a6-4031-8398-b8f6c77cfaad	partial	c9307e1afebb010b	Signature Slam
+5ae23752-47a6-4031-8398-b8f6c77cfaad	read	f5a8d08dbd417495	Signature Slam
 5ae3cbb9-9f0c-4077-ae7c-fba660d7fb4b	read	a2b74f5ecc1fe7fd	Felidar Sovereign
 5ae4a172-b846-4ec2-8178-a8b762134bfe	partial	301ce2da985684e4	Elrond of the White Council
 5ae50388-7e36-4a83-a618-0148944c5099	partial	281c92f191da0bec	The Motherlode, Excavator
@@ -13480,7 +13480,7 @@
 682a0770-8fe0-4142-aa0c-b60af3628a33	partial	8af4707af5063dcd	A Tale for the Ages
 682a6d77-e8cd-4bf2-b777-7793101e0fd3	read	0e43b56017200a1a	Shade's Form
 682cbf2a-2723-4590-ae52-7c5d8b2573cf	read	f2b341c34708fece	Beloved Princess
-682eb224-cab4-4829-810b-72e63a9ceb5d	partial	bca342f86617ed4a	River Heralds' Boon
+682eb224-cab4-4829-810b-72e63a9ceb5d	read	82872126e7e977f3	River Heralds' Boon
 683089a8-d5a9-438a-a463-77cc6148125e	partial	85cde4e3ef792ca5	Terraformer
 6832f9e2-294a-44a2-8af9-eb16ccfdfc36	read	9717650b5b21a28f	Empowered Autogenerator
 6835bf6d-7197-481b-ac26-276ce363b4ad	read	4702f5f81844b383	Rooftop Storm
@@ -13915,7 +13915,7 @@
 6b37b0ef-7e89-447f-a189-b3ea7b42143f	read	5c762c3b263c3f8e	Whirling Strike
 6b384c3c-0d6b-4bba-b4c7-5af8b32bdf1c	read	8184fdfb8562d7fa	Olivia's Attendants
 6b3cc59a-7ea5-4eb5-9bf9-5a9c07f80e2b	read	0539a0424fdcecfa	Mutavault
-6b3e1aaf-6909-400a-88f2-9e9fde9a0cf7	partial	931cba53ef0c3157	The Eleventh Hour
+6b3e1aaf-6909-400a-88f2-9e9fde9a0cf7	read	e5fc073d7af1ed56	The Eleventh Hour
 6b40ccee-0ff3-4a19-8937-57002f5b0066	read	9ab036e014a103de	Hurkyl's Prodigy
 6b4544d8-0579-4621-8660-4adb3b2a90be	partial	ccc634482be1ac30	Chief Magistrate of Mercadia
 6b4a4de7-ec26-45ab-a460-e6c005000bf0	read	a7c2634c6566e53a	Shade's Breath
@@ -14092,7 +14092,7 @@
 6cb37ac1-dd11-4a8c-bca5-ef44d828059f	read	0c6f93136c7d0e19	Razortide Bridge
 6cb65b68-91b2-45ba-867b-3b31d6dd5643	read	f44a676a298da417	Guerrilla Gorilla
 6cb8b8c4-0674-4f14-9d89-010969fbb80e	partial	e3efc3de3c51e957	Grave Researcher // Reanimate
-6cb8c627-6b2f-48a7-b2d9-8772defea560	partial	b1848fad5cf514fc	Aphetto Dredging
+6cb8c627-6b2f-48a7-b2d9-8772defea560	read	1bedf231cdef9713	Aphetto Dredging
 6cb9ca93-e0bb-4758-bf0d-c9a8fce5f11f	read	010dc6433aabd67e	Mayael's Aria
 6cb9d153-4eaa-4f32-8930-bd68cd99c128	read	6908211440fbc656	Three Tree Mascot
 6cbafa7b-4448-4ad4-b4f2-0ab6e7c95b0b	partial	99ea066a15ee858c	Darigaaz, the Igniter
@@ -14213,7 +14213,7 @@
 6dba119e-1b08-42e0-8d0a-b606bd90af02	read	f0d8249f56777c70	Gruul War Plow
 6dbcd542-ddb0-434e-b8ee-3e31e1a8b051	read	692e6b22b85d47ed	Go-Shintai of Life's Origin
 6dbd0764-4bfe-4a58-905d-aeee70ceb798	partial	d4c92ed35c245ce4	Vivien's Grizzly
-6dbeeb49-55c6-4ceb-94dd-3e4110dff8c0	partial	ec4b76fbc8ca2fe0	Silkguard
+6dbeeb49-55c6-4ceb-94dd-3e4110dff8c0	read	33bfcd6fb94f1346	Silkguard
 6dbef43d-40d3-4894-86a5-d31a5026604e	partial	cb5c18114892be31	Extinguish the Light
 6dc0150d-7145-41e2-bd3d-2564d9d32301	partial	c6ae9da963383352	Tormod, the Desecrator
 6dc1305a-d6ca-4280-ba5d-5ed91f78ced0	read	07fc9aa18852850e	Viashino Cutthroat
@@ -14238,7 +14238,7 @@
 6de27cba-5500-4448-abef-68e69fe519dc	partial	e156c0a01b54ac3c	Vigor Mortis
 6de2d53c-06e3-4c56-a5cf-c9cb2db42527	read	ad226c754dd0c811	Pursued Whale
 6de38910-8d0d-4fac-b9db-c80ffd1850ea	read	5f7511fd60c40da8	Bone Pit Brute
-6de489bf-6922-4f97-8001-efa8cb5a27cb	partial	982c36ca54ce3985	Uncle's Musings
+6de489bf-6922-4f97-8001-efa8cb5a27cb	read	aabd69e956905d14	Uncle's Musings
 6de64e59-0a47-46c4-90bf-c56e63266f19	read	5eb3a524f331f4c3	Panicked Altisaur
 6de67fad-0d01-443d-9ae0-4126ae903069	partial	75cbc2893498a396	HYDRA Troopers
 6de714e1-446d-4fb9-9e3d-bcd3ec6af9ca	read	4c59a4a763be836d	Jungle Hollow
@@ -14471,7 +14471,7 @@
 6f9bce77-f7f0-453b-86cd-1e6bd71980a3	read	bfecec4c17f10b17	Scorch the Fields
 6f9ecfc4-85bd-4171-9031-dbe0e39e0135	partial	766a3d5d1caf9c9b	Profane Command
 6fa07b6c-f01a-4416-b0fc-986b0fc4e412	partial	3b6c7e18fa34fcb1	Renegade Rallier
-6fa27f8a-bade-460f-853a-abc1c05c946a	partial	94399a87c97f0752	Behold the Sinister Six!
+6fa27f8a-bade-460f-853a-abc1c05c946a	read	812c6848720457e5	Behold the Sinister Six!
 6fa7229d-18b6-43d8-aa57-a56cdb815767	partial	79ba8fbfe3957c49	Dawnbreak Reclaimer
 6fa78914-85b3-46fd-977a-0e5b4d29eca4	partial	e9c39a22f91cc1e1	Bioengineered Future
 6fa90258-3c9f-4723-880f-31871c0772e0	read	75fec50ec7c1cd2e	Disembowel
@@ -15251,7 +15251,7 @@
 759406d7-44ae-4260-9ef5-3bb2c92f751a	partial	77fb04b88e95d850	Urza, Planeswalker
 7594d892-1589-4643-a72a-2cfb2730a83d	read	a0dc64ca2addede7	Scattered Thoughts
 75960649-93a4-4d56-b40f-f9fcbb4341d4	partial	c744aee36f6a8562	Echo Chamber
-7596fe49-c9cf-4415-ac1b-156cbbf9604e	partial	7fd78e1c0dcc25f3	Sweep the Skies
+7596fe49-c9cf-4415-ac1b-156cbbf9604e	read	0dd0fe12cb9b190c	Sweep the Skies
 759774d2-abcf-4fc6-8433-5f251e80c70e	read	07feb605986384ee	Nirkana Cutthroat
 7599fe9a-b6a5-491b-a308-aef3bf1e9daf	read	b54958bc25800730	Shabraz, the Skyshark
 759af941-f6a3-4726-91f2-9b1e4e55ea71	read	067d13b765f5313f	Hypnotic Specter
@@ -16504,7 +16504,7 @@
 7efe9fe5-d93c-46a6-afbd-9655a902c6bc	read	80bfb65b96483d8c	Vote Out
 7eff84f1-f772-497a-b350-bbc93d0230f7	read	780864956dba2655	Harmonize
 7f00bc45-7c65-4455-9db0-58bd79bcdb4b	partial	3593e0e2a7da218e	Martyr of Ashes
-7f0544e3-965f-4b12-baaf-d7dfea8d4d41	partial	10e7eeef81818b82	Birth of the Imperium
+7f0544e3-965f-4b12-baaf-d7dfea8d4d41	partial	2597f2cde63ac63b	Birth of the Imperium
 7f06c098-6482-4bf3-a9a1-110d6d5b5703	partial	31a34997721d2062	Gilded Drake
 7f08c592-8ddd-4f52-95c3-5649cbb24d3a	partial	b282a361cbbe3eb2	Sadistic Augermage
 7f10540f-eaba-4e06-a79e-101f7409ac6c	partial	e2354ee4a885b1c1	Vastwood Hydra
@@ -16603,7 +16603,7 @@
 7fc9f7e3-5347-4ea1-9bec-9e04ed78d16a	read	6cadef1d069461ba	Ori, Plate Stacker
 7fca595e-1902-40fd-a359-622caa612b6a	partial	1e7cc27c19ffa2a8	Liliana, Death's Majesty
 7fca65b8-01fe-4858-97c6-f97ae82cd801	partial	5eb087542ce77711	Bazaar of Wonders
-7fcb8472-1e77-4dcd-b18f-8abf8806da08	partial	fce0643942f00d17	Reap
+7fcb8472-1e77-4dcd-b18f-8abf8806da08	read	21fb38fb8e0fcf70	Reap
 7fcc8aab-6f7b-4474-b4e4-58cf4a119b22	read	2f3a95be1fb1610c	Scarwood Bandits
 7fcf8faa-2c93-4dc8-aa56-6fc40340e212	read	b34e1998dc0697c6	Glacial Wall
 7fd06710-0721-4e3e-90ed-d0ccecb1919a	partial	24195359572064d0	Sigarda's Summons
@@ -16651,7 +16651,7 @@
 8027a610-613e-4640-9840-c8778694f312	partial	53d0f86b807b7b61	Lazav, Dimir Mastermind
 802b9333-c256-410a-a635-a22bfeda679f	read	d73eab0617a1601f	Assault Griffin
 802f8bcd-9219-48cd-a4c5-d9ea9ef60c9e	read	c3432f191ad7ef78	Overgrown Arch
-802ff367-e52e-4f79-aa0f-96c45fe477a0	partial	aabede33cc8d8e29	Incremental Growth
+802ff367-e52e-4f79-aa0f-96c45fe477a0	read	7b7a7fc561f8822a	Incremental Growth
 8031285b-2add-42da-aa97-03c3f2fff226	read	299900c322033e25	Vessel of Endless Rest
 80312910-5d53-44f1-9982-e46dc7532abb	read	d1376b8071a86527	The Unbeatable Squirrel Girl
 803815c5-12be-48b3-a101-f416c1ef9b7b	partial	2c23a6daa42e2844	Silent Gravestone
@@ -17173,7 +17173,7 @@
 845d80ee-1cd5-437a-90a5-40dcc657d3aa	read	480749c1d0098181	Kinsbaile Aspirant
 8460abd9-ab5d-4a7e-8132-185b4a310190	partial	fffad544c4b49583	Leashling
 8462a2fa-944b-4fff-a161-10345690b56f	read	6f21847dd1734136	Ichorclaw Myr
-84681f12-2978-4f62-ab89-b579033c5192	partial	663e90d917e0bdde	Divergent Equation
+84681f12-2978-4f62-ab89-b579033c5192	read	e3d728a5edfa5164	Divergent Equation
 846887e4-744f-44ce-9110-d09680b11e95	read	8f0c7d6532026b0a	Tolarian Kraken
 846a4f9c-d955-403f-8a08-5c7c3d32e180	read	e0d466641fe8a9a7	Volcanic Geyser
 846ba66c-a4eb-4d00-a0f1-d9f9524b9695	read	ad5de8747c80326b	Cryogenic Stasis
@@ -17836,7 +17836,7 @@
 891e9a08-35ec-422f-87a8-1f3f5c705699	read	d268eaed1d573721	Sacellum Godspeaker
 89215e6d-ebe7-4eb0-9999-11ee2e6eb1d2	partial	d622cdd1d16d851e	Devourer of Destiny
 8922a91e-3d15-4351-8d77-e0d6bc4de82e	partial	5724aa9421c8a608	Olivia, Crimson Bride
-8923462f-0540-41e8-931e-97b5f1dadd51	partial	e4d7cd14db26a7f9	Form a Posse
+8923462f-0540-41e8-931e-97b5f1dadd51	read	1e334f20c48968fe	Form a Posse
 89247308-e16f-4f60-a2a2-0b5e297c1fc1	read	5e6a9afa2b8074ef	Reckless Air Strike
 892a83a0-a3cb-4cfb-9106-4008e4e75c0f	read	91bd5f6645c1651b	United Battlefront
 892c8fd1-9553-4ced-84ec-9fc35c314c76	partial	e3650875ba9c9205	Grave Betrayal
@@ -18422,7 +18422,7 @@
 8d90ffb5-63da-48d5-a5a2-7b61062556f6	read	b48a4aa8863d96b0	Exterminatus
 8d979a0b-ba04-4abb-8f78-c707ce15351a	read	61369b183ece5aaa	Cephalid Inkmage
 8d98d674-6811-4d45-b22a-63792e272a2b	read	e83e2c0928499d96	Flame Slash
-8d9bd4cc-564b-4fdf-9462-b4bb30583642	partial	d08f47816978a06f	Fangs of Kalonia
+8d9bd4cc-564b-4fdf-9462-b4bb30583642	read	efc90f24524d75d8	Fangs of Kalonia
 8da0599a-8f63-4dba-857f-b4e10b7191b6	read	0d48280c21b33deb	Valley Rotcaller
 8da29533-f389-4bc2-ab9b-b469f893a362	read	72775f0abb4036a5	Cactus Preserve
 8da5c156-3688-4d6e-b5c4-95c082d1b426	read	67b7d59f21f8d026	Pyroconvergence
@@ -18592,7 +18592,7 @@
 8ee2dd43-cda2-4cb7-9e4b-1946d5b7467e	partial	0886115a3a6ce4f7	Selvala's Enforcer
 8ee64f9d-54c4-4a75-a8ac-6bb0a060b960	partial	a6ae29dba9203edc	Rushed Rebirth
 8ee98d6a-6a7e-411d-818c-816d84cfb7cd	read	6642f20dd09f36f8	Kinscaer Harpoonist
-8eeb83b4-dca1-497e-a6b7-0485807aeef3	partial	b7f13483bb224255	Rise from the Wreck
+8eeb83b4-dca1-497e-a6b7-0485807aeef3	read	41e4b852c0ec250b	Rise from the Wreck
 8ef06396-861d-4599-9976-6e5c04575456	read	3cb30c45acd9549c	Yuan-Ti Fang-Blade
 8ef3dd68-f6a1-43b9-8837-40b326019b1b	read	1c12d05779a70e79	Call to Heel
 8efa0026-c3f8-44e0-8f55-729f9c30ac93	read	099939a4586fc12e	Hammerhand
@@ -19774,7 +19774,7 @@
 97f929ce-3eb3-4040-972f-0b21d5f2f61f	read	f2e42da5287859e9	Volcanic Rambler
 97f9aa5e-e34d-4029-9213-b32ebaf9859c	read	dc3470522d854dc1	Their Name Is Death
 97f9b82f-b3cf-44ff-9abc-2d92d7cbaa27	partial	f57717466cc1d073	Ellivere of the Wild Court
-97fad58a-8ee4-4f01-a47a-5ddc9ed845af	partial	5a9ee519f49d887d	Reconstruct History
+97fad58a-8ee4-4f01-a47a-5ddc9ed845af	read	a993b9b66a16460c	Reconstruct History
 97febf6b-302c-4c41-8838-eef7c7353bdc	partial	ccb64adc707a75b6	Glen Elendra Guardian
 98005890-d566-4a27-906f-625513171e85	partial	1f631fb055b77107	Guidelight Matrix
 98014ad2-7a2b-45f5-808c-edd4d0b2c597	read	28d278b66c783253	Lost in the Mist
@@ -21290,7 +21290,7 @@ a3add0d7-2610-4b4e-9d43-3f04a5cd8259	partial	6e519788b6618206	Cephalid Inkshroud
 a3ae6694-6314-42e2-bc12-d0e32d49b347	read	b3a9f6bba2552a30	Bestial Bloodline
 a3afd8b9-d499-40f7-be41-f8fee6636a1d	partial	e4abd105012c71c0	Twilight Prophet
 a3b226b9-f149-4578-882b-77447608380a	read	8df8b35ea1f50d32	Spelleater Wolverine
-a3b2e0a2-f4ad-457b-ae70-7732bc3479ff	partial	6adbfc9bc1af04f7	Rite of Belzenlok
+a3b2e0a2-f4ad-457b-ae70-7732bc3479ff	read	4026907800453ea4	Rite of Belzenlok
 a3b39590-34b7-4fd0-877f-748e6df30e88	partial	84529ba018c34c8d	Hateful Eidolon
 a3b3b9ae-1e48-481d-80a5-7e2a26cf2f50	read	66b4ff961bb936a6	Screams from Within
 a3b3e02f-c75d-4cd6-8c57-d85ce00975fb	partial	95151e8e8dcab3cd	Glyph of Doom
@@ -22299,7 +22299,7 @@ abc49dc3-03b3-48a4-afe1-5fc435b65d0f	read	338c1027324e773e	Ironroot Warlord
 abc519b8-82de-4559-be03-ddb1ddaab993	notext	cf1cbb66a638b486	Wishcoin Crab
 abc5ac3e-f196-49df-8a9d-16df3114ffad	read	180054a1e4936f83	Dukhara Peafowl
 abcb5321-c295-4abf-8622-7de79679d27a	partial	09746b669e891759	Depressurize
-abcb5b99-bf5e-402f-97a2-abb1ab39dd72	partial	64bf1f80edec8176	Indulge // Excess
+abcb5b99-bf5e-402f-97a2-abb1ab39dd72	partial	6d4832cb96507c5f	Indulge // Excess
 abccb19f-098b-4453-b7bc-838ad5914ebe	read	9d259e6e57e81500	Penumbra Wurm
 abcf5e77-88fc-4b76-a1e8-907a5b27d612	read	4de8480bc6482fbe	Clan Defiance
 abcfcc71-77c0-46e7-93c3-726967946b12	partial	6db682f9e49f26c6	Grizzled Outcasts // Krallenhorde Wantons
@@ -24475,7 +24475,7 @@ bc983c67-eb5d-4a85-a12e-a410f85e949e	partial	6aae70334c6d82b6	Gila Courser
 bc9ac394-15b6-4d95-acca-5dc247235d2b	partial	5883c48e8e5d76df	Markov Waltzer
 bc9c7e1a-5155-431a-be21-fcbd18718980	partial	aaa0f7723fb58e38	Brambleguard Veteran
 bc9cb8d1-9bbb-4b3f-82ef-ea0cd7e44e35	read	09be1eabf5ca5c57	Reckless Ringleader
-bc9d75e7-1f64-4376-8e19-f6622ffbeb28	partial	d369ca755a937a8f	Vault 12: The Necropolis
+bc9d75e7-1f64-4376-8e19-f6622ffbeb28	partial	5ade50d1190e11cc	Vault 12: The Necropolis
 bc9f159b-984d-4b9f-8904-b38b5cb79636	partial	3cbc7d02b16f4e86	Leyline of Singularity
 bca0c136-3845-4cb9-8d80-f504a01ad50a	read	55de3ab104cccdd3	Quicksmith Genius
 bca13a12-6723-4a5e-8f1b-21646a8b3e7e	notext	cf1cbb66a638b486	Muck Rats
@@ -26475,7 +26475,7 @@ cbb5526b-3aa1-43d9-acdb-bd230ce3fe63	read	11d1da2228abdf9f	Glimmer Seeker
 cbb6139f-827f-490b-b9b7-e8c3ef714d44	partial	9e31fabc4fb36858	Quakefoot Cyclops
 cbb6c481-bcf1-459d-a6fb-bb46cc521368	read	ed3aa04e95a8440b	Minotaur Sureshot
 cbbad3da-695e-4527-9678-0942f3751287	partial	42692190ea2514fe	Jaya Ballard, Task Mage
-cbbb5c0c-e953-410d-88c6-8fedb719e94c	partial	f01f6e96811db72e	Audience with Trostani
+cbbb5c0c-e953-410d-88c6-8fedb719e94c	read	76f8eb8df667fd42	Audience with Trostani
 cbbc530f-e51b-423e-b219-23bb580fd834	read	86006b33f675895f	Druids' Repository
 cbbca098-0b33-4693-8ea7-a2005b79af3d	read	45aeb96e7698ed49	Dwarven Bloodboiler
 cbbcd3a3-6ddd-4511-a352-3055d0102e7c	partial	747ff52778db8645	Soulgorger Orgg
@@ -27488,7 +27488,7 @@ d33c7ea2-4d17-4cdb-aa58-c25c57836297	read	dac1ef6024901105	Containment Protocol
 d33ee141-a880-4368-a274-a6ae2f2c624b	read	30fafe19c18bfd34	The Boulder, Ready to Rumble
 d3438037-3efd-4ce0-88ec-6d48ab521992	partial	cce8bcd431fe6c5c	Mishra, Eminent One
 d343c116-b33a-4ed6-ad15-d7270e739b04	partial	25f00d0d3ead99ad	Aspiring Champion
-d3455e93-3a05-42db-945d-c4c85f4ac827	partial	3b8fdcbf686c2b0c	Seize the Storm
+d3455e93-3a05-42db-945d-c4c85f4ac827	read	803ab39552d2642f	Seize the Storm
 d3491972-44c5-4962-a680-42b79357a189	read	7bc9c03eebd8b652	Stun
 d34a3b58-a905-4e90-b35c-9f5c21149b04	partial	f1ffa0b423b7c3d9	Campus Renovation
 d34affa9-3629-49e1-b1e4-4742aff6eafc	partial	6ba646a7a9c7103c	Mockingbird, Bobbi Morse
@@ -29111,7 +29111,7 @@ dfd2c57a-4557-4df1-8f6f-da2cbd317f12	read	7d0f1fff29a39159	Misty Palms Oasis
 dfd3adec-033b-47ed-a227-ea1f48b4057c	read	26bd52350da3834f	Rise of the Hobgoblins
 dfd5939e-a71a-4e16-9b93-752162be4ccd	read	ea87e263f2c1d51a	Seam Rip
 dfd8e6c2-e425-41fa-af55-985271f771b3	partial	9f4449fb0069bdbe	Balthor the Defiled
-dfdc0eab-309b-4441-a94c-930c6dde4c48	partial	5eee396a5f5df6a1	Herd Migration
+dfdc0eab-309b-4441-a94c-930c6dde4c48	read	c02b388c896a27d6	Herd Migration
 dfdcb451-a597-46fe-893c-49e6dbda5f71	read	dadaa17f5bb7c48c	Geyser Leaper
 dfe1a112-97aa-4e81-8431-81552ba2cdcf	partial	e9c0101983b0ab09	Crawling Barrens
 dfe51046-12db-4be8-a4b4-ffa6359cac15	partial	2cf9f13f73933a6b	Primal Whisperer
@@ -30851,7 +30851,7 @@ ecc42076-5cce-4e00-a21b-34846ea41df2	read	1db918dd36f4ba48	Ojutai Interceptor
 ecc435e2-deb1-420a-a79f-01dd08747314	read	25190f99944447fb	Pyroblast
 ecc4e230-a546-4cb4-987c-87300060bbe2	read	7f820ec59e8548d1	Trystan's Command
 ecc5467d-d327-4a9c-b935-09afbea111dc	notext	cf1cbb66a638b486	Dreg Reaver
-ecc91e38-90fa-4d89-b262-d5f36dce5be4	partial	f67ba6f751d5f82a	Ratcatcher Trainee // Pest Problem
+ecc91e38-90fa-4d89-b262-d5f36dce5be4	read	1438231017989391	Ratcatcher Trainee // Pest Problem
 eccc1230-df5a-44a0-859b-9e1e0d176dff	read	a92adc8cc3adb99c	Sedraxis Specter
 eccc9a54-2b56-4a02-9926-258d5b2e25fb	partial	30c2b1025534fbda	Abundance
 ecd28e2a-e172-4f4c-8416-b9a0d97ee497	read	66ae0eb2c7599f29	Cloak of the Bat
@@ -31030,7 +31030,7 @@ ee049bf3-b31c-4dcc-996f-bb076848432b	read	9cea70f51d4d52dc	Kindly Ancestor // An
 ee04afb0-184f-4a13-8d44-0fbe121b1eff	partial	91e1789c020c4fb4	Favorable Destiny
 ee05fc58-1356-4b2f-b9ce-bda8cc716aee	read	836f55bab0b6413f	Augury Raven
 ee08435b-a2c1-491a-87cb-e60789b09c25	read	5833ec1bf4b4b0ac	Dire Fleet Warmonger
-ee0a59ba-8d34-43d5-b9a5-42015588e3d5	partial	4f3012e4f124185c	Ordered Migration
+ee0a59ba-8d34-43d5-b9a5-42015588e3d5	read	f54140c6b29cd9bf	Ordered Migration
 ee0f883f-d7c9-4acf-a78f-f733b6f268d3	read	8560bed92d06662f	Zuran Enchanter
 ee10dc06-26e1-4f50-a0a6-6d039e71b75f	read	ac99d5b188b53ad5	Plague Sliver
 ee11cecc-4772-4bb2-9af8-a2a99eb037f9	read	82939585a59a64dc	Tenement Crasher
@@ -31093,7 +31093,7 @@ ee712451-01de-4486-9048-fafb5aa5a584	partial	8e3468e5883445a9	Lore, Positronic P
 ee7150d1-8b38-4387-9b9c-a40180430170	read	a119a1c5112c0de1	He's Dead, Jim
 ee723c7c-ec9f-4ffb-8f36-cd7637eb1fae	read	e4e0f18f27a0a515	Guildless Commons
 ee771e66-72f8-480f-9920-92c68ab93c3b	read	f3ffb1ffba60dc44	Ravenous Baloth
-ee79b00d-9b2a-454d-a20c-edb073ef69cf	partial	43495462bbf48a90	Flash Foliage
+ee79b00d-9b2a-454d-a20c-edb073ef69cf	read	a4fa8c1527fc5f63	Flash Foliage
 ee7b3fc0-6128-4bf6-b3e7-7371e6f93c4b	read	1f7d775653f570b7	Sultai Devotee
 ee7d2c2f-e32f-4be6-82ac-ff1e32055376	read	e89e5fb6d891f828	Tyrant's Choice
 ee7dc820-10ee-429a-a1ef-ecd6a11f5608	partial	2eb0cd89ef277da6	Satyr Hoplite
@@ -31181,7 +31181,7 @@ ef027846-be81-4959-a6b5-56bd01b1e68a	read	501a63bc3646069d	Venerable Knight
 ef048ecc-581d-4a17-91fd-edf7d7733ef9	read	9dd8f432796f5b66	Predator Dragon
 ef04a87f-29bd-4511-948f-e30bbf0d06fe	partial	9962b763037d7e75	Prototype X-8
 ef06e10c-553b-45b8-abf0-1d2e87c22128	partial	1dc9b6a0c4ee5691	Gigastorm Titan
-ef08d371-9d6c-4a2d-a444-d475fbf1b633	partial	3ae97e7f3d5fbb51	Bestial Menace
+ef08d371-9d6c-4a2d-a444-d475fbf1b633	read	4a8b824c87385c09	Bestial Menace
 ef0c0f28-e1ee-42a1-9878-95a0ceb0a9fa	partial	9408a05083fcf9a6	Rustler Rampage
 ef0c8193-8cbe-409e-9c2e-96b46ffcc420	partial	ab191a69cd8ce53b	Snake of the Golden Grove
 ef0ed1b1-d092-46f0-beb2-444e3645d273	read	fcfc18b0232a186c	Watertrap Weaver
@@ -33256,7 +33256,7 @@ fedbd40b-e3a5-449c-a8a3-b42e9da191a9	read	0bdd0068a600d1da	Chromatic Star
 fedcb737-723b-4a38-b86c-dad6ac7bec7b	partial	ccc0eff9bd1c60b2	Inversion Behemoth
 fedcc722-ac5f-464a-bac9-c5f1d4de28d0	read	171f28858534aa25	Iron Lad, Young Avenger
 fede7174-261c-4724-b6b0-f2a71f8ff53f	read	b91694fb4faa200d	Deathmask Nezumi
-fee0aa18-5103-4814-94e3-87ad3eaf5a6f	partial	daac38c4abe97d97	Invasion of Kylem // Valor's Reach Tag Team
+fee0aa18-5103-4814-94e3-87ad3eaf5a6f	partial	43c9b693dc750380	Invasion of Kylem // Valor's Reach Tag Team
 fee18f57-4ae5-4df8-af3b-f82ed2157ac3	read	8ab2ec60e5ec475d	Spitebellows
 fee392d9-a961-4f41-81ba-ab1b87c931fa	read	a5b166c3934f4113	Indebted Samurai
 fee455f2-fcc4-47b1-a533-92fa1ae8ae63	partial	5fc4d5b7469110e2	Errantry
