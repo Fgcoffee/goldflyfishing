@@ -319,9 +319,9 @@ def _and_whenever(stream: Stream, first: TriggerCondition) -> TriggerCondition |
     turned face up, ..." (CR 603.2): one ability with two trigger events,
     either of which triggers it. Each half is a whole condition, kept under
     ``alternatives`` as an "or" between subjects is. Returns ``first``
-    untouched when no "and when/whenever/at" follows, and None when one
-    does but the second half doesn't read or the halves can't share one
-    ability: a cast trigger works on the stack and a dies trigger from the
+    untouched (the trigger then reads only partly, as before) when no "and
+    when/whenever/at" follows, when the second half doesn't read, or when
+    the halves can't share one ability: a cast trigger works on the stack and a dies trigger from the
     graveyard, while the other half works on the battlefield, and one
     ability has one set of zones it functions in."""
     from dataclasses import replace
@@ -343,10 +343,15 @@ def _and_whenever(stream: Stream, first: TriggerCondition) -> TriggerCondition |
         return first
     off_battlefield = {EventKind.CAST_SPELL, EventKind.DIES, EventKind.LEAVES_BATTLEFIELD, EventKind.PUT_INTO_GRAVEYARD}
     for half in (first, second):
-        if half.alternatives or half.batched or half.ordinal:
-            return None
-        if half.subject is not None and half.subject.source_only and half.event_kinds & off_battlefield:
-            return None
+        if (
+            half.alternatives
+            or half.batched
+            or half.ordinal
+            or (half.subject is not None and half.subject.source_only and half.event_kinds & off_battlefield)
+        ):
+            # Left as it was: the first half alone, read only partly.
+            stream.reset(mark)
+            return first
     return TriggerCondition(
         event_kinds=first.event_kinds | second.event_kinds,
         alternatives=(first, second),

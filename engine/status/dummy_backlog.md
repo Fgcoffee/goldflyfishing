@@ -10,17 +10,17 @@ plays stronger than printed), `bonus` (skipped while the rest runs).
 
 ```
 Parsed:     cards 32568 of 33032 (98.60%); abilities 63110 of 63613 (99.21%)
-Working:    cards 19607 of 33032 (59.36%); abilities 47803 of 63613 (75.15%)
+Working:    cards 19628 of 33032 (59.42%); abilities 47828 of 63613 (75.19%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 866
-Top  5000: parsed 4923, working 3161
+Top  5000: parsed 4923, working 3164
 ```
 
 ## Named kinds
 
 | dummy | status | flags | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples | what the engine needs |
 |---|---|---|---|---|---|---|---|---|
-| `approximate-trigger` | recognised | - | 2 / 43 / 485 | 2 | 61 | 567 | Orcish Bowmasters, Field of the Dead, Up the Beanstalk | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
+| `approximate-trigger` | recognised | - | 2 / 40 / 456 | 2 | 56 | 532 | Orcish Bowmasters, Field of the Dead, Coveted Jewel | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
 | `create-token-copy` | recognised | - | 1 / 8 / 18 | 1 | 9 | 22 | Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate | create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1") (CR 707.2) |
 | `spell-cost-increase` | implemented | - | 1 / 3 / 8 | 1 | 12 | 47 | Terror of the Peaks, Twinflame, Call the Coppercoats | spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition (CR 601.2f) |
 | `action-amount-replacement` | recognised | - | 1 / 3 / 6 | 1 | 3 | 10 | Academy Manufactor, Tekuthal, Inquiry Dominus, Jinnie Fay, Jetmir's Second | a replacement effect for one of the named player's actions (create tokens, proliferate, scry, copy, put counters, get poison counters, pay life, roll dice): it happens differently or more times instead (CR 614.1a) |
@@ -320,7 +320,7 @@ Top  5000: parsed 4923, working 3161
 | `untap-attackers` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | untap every creature (you control, if stated) that attacked this turn (needs a record of this turn's attackers) (CR 701.26) |
 | `vote-result` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the stated effect done for each vote of the stated kind (or each vote a player or object received), or to the players who voted as stated, after a vote made earlier in this ability (CR 701.38a) |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 4551)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 4555)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.

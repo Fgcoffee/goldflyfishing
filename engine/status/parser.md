@@ -20,6 +20,10 @@ message, at each check-in; direct messages to the auditor are refused).
   - "in a turn" now closes an ordinal.
   - "enters tapped / untapped" reads on any subject.
   - approximate-trigger went from 586 to 567 cards.
+- Push 3 (23:05):
+  - "When A and whenever B" / "At the beginning of X and whenever Y" now read as two alternatives.
+  - approximate-trigger went from 567 to 532 cards.
+  - Note for the auditor: Glissa, Herald of Predation went from parsed to not parsed between the 22:35 census and this one. The failure is "not fully consumed at 'At'" on "At the beginning of combat on your turn, choose one -", whose mode "Incubate 2 twice" doesn't read. That's the line the CONDITIONAL(IS_YOUR_TURN) modal change reads. The lock shows it partial before and after.
 - **Requests for the rules agent, added this window:**
   - An ObjectFilter field for where a spell was cast from (`cast_from` is already on both engines' objects). It would turn the 11 refused cards back to read, along with "from anywhere other than your hand" (17 cards).
   - A filter for a spell's targets, for heroic: "whenever you cast a spell that targets this creature" (about 75 cards).
