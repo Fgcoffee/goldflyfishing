@@ -1,0 +1,97 @@
+{
+ "ir_version": 2,
+ "oracle_id": "e80772e2-8623-4094-81a2-70828b2b151c",
+ "name": "Blightsteel Colossus",
+ "card_hash": "093ca9d5be631b590cee64d056a62409",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "e80772e2-8623-4094-81a2-70828b2b151c",
+  "name": "Blightsteel Colossus",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Blightsteel Colossus",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 12,
+       "text": "{12}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 5,
+     "subtypes": [
+      "Phyrexian",
+      "Golem"
+     ]
+    },
+    "oracle_text": "Trample, infect, indestructible\nIf Blightsteel Colossus would be put into a graveyard from anywhere, reveal Blightsteel Colossus and shuffle it into its owner's library instead.",
+    "power": "11",
+    "toughness": "11",
+    "keywords": [
+     "Indestructible",
+     "Trample",
+     "Infect"
+    ]
+   }
+  ],
+  "mana_value": 12,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 946,
+  "scryfall_uri": "https://scryfall.com/card/2xm/235/blightsteel-colossus?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "e80772e2-8623-4094-81a2-70828b2b151c",
+   "name": "Blightsteel Colossus",
+   "face": 0,
+   "face_name": "Blightsteel Colossus",
+   "card_hash": "093ca9d5be631b590cee64d056a62409",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Trample",
+     "keyword": "Trample"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "infect",
+     "keyword": "infect"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "indestructible",
+     "keyword": "indestructible"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "self-shuffle-instead-of-graveyard",
+       "text": "If this would be put into a graveyard from anywhere, reveal this and shuffle it into its owner's library instead."
+      }
+     ],
+     "text": "If this would be put into a graveyard from anywhere, reveal this and shuffle it into its owner's library instead."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

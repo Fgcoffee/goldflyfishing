@@ -1487,6 +1487,18 @@ def _keyword_names(stream: Stream) -> tuple[str, ...]:
             names.append(token.text)
         else:
             break
+        nxt = stream.peek()
+        if (nxt.kind is TokenKind.NUMBER and nxt.text.isdigit()) or nxt.kind is TokenKind.SYMBOL or (
+            nxt.lower == "from" and names[-1].lower() in ("protection", "hexproof")
+        ):
+            # "token with toxic 1", "with ward {2}", "with flying and devour 2",
+            # "with protection from red" (not "with flashback from a graveyard",
+            # where "from" is the zone; nor "with flying an opponent controls",
+            # where "an" is the article): a keyword with an argument is no
+            # filter on a noun. Taken as one, "toxic" became a constraint and
+            # "1" was left over, so the token sentence failed; the whole run
+            # is left to the reader of the token's abilities instead.
+            return ()
         look = stream.mark()
         stream.skip_punct(",")
         if not stream.accept("and", "or"):

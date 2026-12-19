@@ -113,6 +113,20 @@
    "Cast this spell only if you've cast another green spell this turn."
   ]
  },
+ "chosen-name-cant-be-activated": {
+  "accepted": [
+   "Activated abilities of sources with the chosen name can't be activated unless they're mana abilities.",
+   "Activated abilities of sources with the chosen name can't be activated."
+  ],
+  "rejected": []
+ },
+ "chosen-name-cant-be-cast": {
+  "accepted": [
+   "Spells with the chosen name can't be cast.",
+   "Your opponents can't cast spells with the chosen name."
+  ],
+  "rejected": []
+ },
  "enters-with-counters": {
   "accepted": [
    "This artifact enters with a charge counter on it for each time it was kicked.",
@@ -181,6 +195,20 @@
    "If one or more tokens would be created under your control, those tokens plus a 1/1 green Frog creature token are created instead.",
    "If one or more tokens would be created under your control, those tokens plus a Mutagen token are created instead.",
    "If you would create one or more tokens, instead create those tokens plus an additional Food token."
+  ]
+ },
+ "legend-rule-off": {
+  "accepted": [
+   "The \"legend rule\" doesn't apply to Slivers you control.",
+   "The \"legend rule\" doesn't apply to Spiders you control.",
+   "The \"legend rule\" doesn't apply to creature tokens you control.",
+   "The \"legend rule\" doesn't apply to creatures you control.",
+   "The \"legend rule\" doesn't apply to permanents you control.",
+   "The \"legend rule\" doesn't apply to tokens you control.",
+   "The \"legend rule\" doesn't apply."
+  ],
+  "rejected": [
+   "If there are exactly two permanents named this on the battlefield, the \"legend rule\" doesn't apply to them."
   ]
  },
  "next-time-this-turn": {

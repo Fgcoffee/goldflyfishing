@@ -1,0 +1,128 @@
+{
+ "ir_version": 2,
+ "oracle_id": "3bed1944-58dc-4679-9aee-7be4d94fb55c",
+ "name": "Mirror Box",
+ "card_hash": "963bc196c328c5960d0c23bc710b9d57",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "3bed1944-58dc-4679-9aee-7be4d94fb55c",
+  "name": "Mirror Box",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Mirror Box",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1
+    },
+    "oracle_text": "The \"legend rule\" doesn't apply to permanents you control.\nEach legendary creature you control gets +1/+1.\nEach nontoken creature you control gets +1/+1 for each other creature you control with the same name as that creature."
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 1721,
+  "scryfall_uri": "https://scryfall.com/card/neo/250/mirror-box?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "3bed1944-58dc-4679-9aee-7be4d94fb55c",
+   "name": "Mirror Box",
+   "face": 0,
+   "face_name": "Mirror Box",
+   "card_hash": "963bc196c328c5960d0c23bc710b9d57",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "legend-rule-off",
+       "text": "The \"legend rule\" doesn't apply to permanents you control."
+      }
+     ],
+     "text": "The \"legend rule\" doesn't apply to permanents you control."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "supertypes_all": 2,
+        "controller": 1
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "amount2": {
+        "$": "Value",
+        "constant": 1
+       },
+       "duration": 0,
+       "text": "gets +1/+1"
+      }
+     ],
+     "text": "Each legendary creature you control gets +1/+1."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-plain-with-the-same",
+       "text": "with the same name as that creature ."
+      }
+     ],
+     "text": "Each nontoken creature you control gets +1/+1 for each other creature you control with the same name as that creature."
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Each nontoken creature you control gets +1/+1 for each other creature you control with the same name as that creature.",
+     "reason": "not fully consumed",
+     "consumed": 13,
+     "remaining": [
+      "with",
+      "the",
+      "same",
+      "name",
+      "as",
+      "that",
+      "creature",
+      "."
+     ],
+     "rule": "plain"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

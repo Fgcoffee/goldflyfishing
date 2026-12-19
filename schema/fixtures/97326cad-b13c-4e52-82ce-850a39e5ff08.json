@@ -1,0 +1,68 @@
+{
+ "ir_version": 2,
+ "oracle_id": "97326cad-b13c-4e52-82ce-850a39e5ff08",
+ "name": "Torpor Orb",
+ "card_hash": "9e28506ffcc4e4321c090e218ce1630f",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "97326cad-b13c-4e52-82ce-850a39e5ff08",
+  "name": "Torpor Orb",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Torpor Orb",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1
+    },
+    "oracle_text": "Creatures entering don't cause abilities to trigger."
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 3588,
+  "scryfall_uri": "https://scryfall.com/card/big/27/torpor-orb?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "97326cad-b13c-4e52-82ce-850a39e5ff08",
+   "name": "Torpor Orb",
+   "face": 0,
+   "face_name": "Torpor Orb",
+   "card_hash": "9e28506ffcc4e4321c090e218ce1630f",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "entering-doesnt-trigger",
+       "text": "Creatures entering don't cause abilities to trigger."
+      }
+     ],
+     "text": "Creatures entering don't cause abilities to trigger."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
