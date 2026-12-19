@@ -6,11 +6,11 @@
 
 ```
 Cards:      33399  (367 with no text, 0 unrepresentable, 0 crashed)
-Fully read: 21116 of 33032  (63.93%)
-Abilities:  50038 of 63613  (78.66%)
+Fully read: 21119 of 33032  (63.93%)
+Abilities:  50042 of 63613  (78.67%)
 Top   100 by play rate: 97/100 fully read
-Top  1000 by play rate: 872/1000 fully read
-Top  5000 by play rate: 3345/5000 fully read
+Top  1000 by play rate: 875/1000 fully read
+Top  5000 by play rate: 3348/5000 fully read
 Parsed:     cards 32574 of 33032 (98.61%); abilities 63117 of 63613 (99.22%)
 Working:    cards 19639 of 33032 (59.45%); abilities 47839 of 63613 (75.20%)
 Top   100: parsed 100, working 97
@@ -52,10 +52,12 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 |---|---|---|---|---|---|
 | [`attached-object-static`](#attached-object-static) | not built | - | 3 / 29 / 229 | 4 / 45 / 299 | 613.1 |
 | [`create-token-copy`](#create-token-copy) | not built | - | 1 / 8 / 18 | 1 / 9 / 22 | 707.2 |
+| [`damage-to-described-recipients`](#damage-to-described-recipients) | not built | - | 1 / 6 / 79 | 1 / 6 / 86 | 120.3 |
 | [`action-amount-replacement`](#action-amount-replacement) | not built | - | 1 / 3 / 6 | 1 / 3 / 10 | 614.1a |
+| [`boast-twice`](#boast-twice) | not built | - | 1 / 1 / 1 | 1 / 1 / 1 | 702.142a |
+| [`enters-tapped-unless-early-turn`](#enters-tapped-unless-early-turn) | not built | - | 1 / 1 / 1 | 1 / 1 / 1 | 614.1c |
 | [`alternative-cost`](#alternative-cost) | not built | - | 0 / 6 / 15 | 0 / 6 / 21 | 118.9 |
 | [`commander-creatures-have`](#commander-creatures-have) | not built | - | 0 / 6 / 15 | 0 / 6 / 15 | 903.3 |
-| [`damage-to-described-recipients`](#damage-to-described-recipients) | not built | - | 0 / 5 / 78 | 0 / 5 / 85 | 120.3 |
 | [`move-described-target`](#move-described-target) | not built | - | 0 / 5 / 58 | 0 / 6 / 65 | 115.1 |
 | [`copy-spell`](#copy-spell) | not built | - | 0 / 4 / 16 | 0 / 4 / 22 | 707.10 |
 | [`pt-defined-by-count`](#pt-defined-by-count) | not built | - | 0 / 3 / 43 | 0 / 6 / 73 | 604.3 |
@@ -188,6 +190,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`turn-face-down-or-up`](#turn-face-down-or-up) | not built | - | 0 / 0 / 1 | 0 / 0 / 1 | 708.2 |
 | [`keyword-spree`](#keyword-spree) | not built | drawback | 0 / 0 / 0 | 1 / 8 / 21 | 702.172a |
 | [`extra-turn-skipped`](#extra-turn-skipped) | not built | replacement | 0 / 0 / 0 | 1 / 1 / 4 | 614.1b |
+| [`control-searching-opponents`](#control-searching-opponents) | not built | - | 0 / 0 / 0 | 1 / 1 / 1 | 723.1 |
 | [`spell-cost-reduction`](#spell-cost-reduction) | not built | bonus | 0 / 0 / 0 | 0 / 16 / 63 | 601.2f |
 | [`die-result-row`](#die-result-row) | not built | - | 0 / 0 / 0 | 0 / 8 / 43 | 706.3a |
 | [`anchor-word-ability`](#anchor-word-ability) | not built | - | 0 / 0 / 0 | 0 / 8 / 13 | 607.2m |
@@ -400,6 +403,27 @@ Examples (most played first):
 - **Heat Shimmer** (#3339): Create a token that's a copy of target creature, except it has haste and "At the beginning of the end step, exile this token."
   - parser's reading: Continuously: (recognised, not implemented yet: create-token-copy).
 
+### damage-to-described-recipients
+
+- **Status:** not built. **Flags:** -. **CR:** 120.3
+- **What the engine needs:** the source deals the stated damage (a number, or X as the words define it; each amount to its own recipient where several are stated, Char, Arc Trail) to each recipient the words describe: a group with a rider ("each creature that shares a colour with it", "each opponent who chose silence"), a target with an unusual restriction, or the player or planeswalker named by the event; the damage grammar can't scope them
+- **Cards using it:** 1 in the top 1,000, 6 in the top 5,000, 86 in all.
+- **Unlock:** building it makes 79 cards fully working (1 in the top 1,000, 6 in the top 5,000).
+- **Cards it would switch on:** Chandra's Ignition, End the Festivities, Tectonic Hazard, Earthquake, Volcanic Torrent, Fireball, Magmaquake, Needle Drop
+
+Examples (most played first):
+
+- **Chandra's Ignition** (#470): Target creature you control deals damage equal to its power to each other creature and each opponent.
+  - parser's reading: Continuously: (recognised, not implemented yet: damage-to-described-recipients).
+- **End the Festivities** (#2312): this deals 1 damage to each opponent and each creature and planeswalker they control.
+  - parser's reading: Continuously: (recognised, not implemented yet: damage-to-described-recipients).
+- **Earthquake** (#2959): this deals X damage to each creature without flying and each player.
+  - parser's reading: Continuously: (recognised, not implemented yet: damage-to-described-recipients).
+- **Fireball** (#4552): this deals X damage divided evenly, rounded down, among any number of targets.
+  - parser's reading: Continuously: (recognised, not implemented yet: damage-to-described-recipients).
+- **Hobbit's Sting** (#9305): this deals X damage to target creature, where X is the number of creatures you control plus the number of Foods you control.
+  - parser's reading: Continuously: (recognised, not implemented yet: damage-to-described-recipients).
+
 ### action-amount-replacement
 
 - **Status:** not built. **Flags:** -. **CR:** 614.1a
@@ -420,6 +444,32 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: action-amount-replacement).
 - **Kenessos, Priest of Thassa** (#9923): If you would scry a number of cards, scry that many cards plus one instead.
   - parser's reading: Continuously: (recognised, not implemented yet: action-amount-replacement).
+
+### boast-twice
+
+- **Status:** not built. **Flags:** -. **CR:** 702.142a
+- **What the engine needs:** creatures you control may activate boast abilities twice during each of your turns rather than once (Birgi): a change to boast's once-each-turn restriction
+- **Cards using it:** 1 in the top 1,000, 1 in the top 5,000, 1 in all.
+- **Unlock:** building it makes 1 cards fully working (1 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Birgi, God of Storytelling // Harnfel, Horn of Bounty
+
+Examples (most played first):
+
+- **Birgi, God of Storytelling // Harnfel, Horn of Bounty** (#505): Creatures you control can boast twice during each of your turns rather than once.
+  - parser's reading: Continuously: (recognised, not implemented yet: boast-twice).
+
+### enters-tapped-unless-early-turn
+
+- **Status:** not built. **Flags:** -. **CR:** 614.1c
+- **What the engine needs:** this land enters tapped unless it's its controller's first, second or third turn of the game: a replacement on how it enters, checked as it enters
+- **Cards using it:** 1 in the top 1,000, 1 in the top 5,000, 1 in all.
+- **Unlock:** building it makes 1 cards fully working (1 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Starting Town
+
+Examples (most played first):
+
+- **Starting Town** (#667): This land enters tapped unless it's your first, second, or third turn of the game.
+  - parser's reading: Continuously: (recognised, not implemented yet: enters-tapped-unless-early-turn).
 
 ### alternative-cost
 
@@ -462,27 +512,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
 - **Master Chef** (#4467): Commander creatures you own have "This creature enters with an additional +1/+1 counter on it" and "Other creatures you control enter with an additional +1/+1 counter on them."
   - parser's reading: Continuously: (recognised, not implemented yet: commander-creatures-have).
-
-### damage-to-described-recipients
-
-- **Status:** not built. **Flags:** -. **CR:** 120.3
-- **What the engine needs:** the source deals the stated damage (a number, or X as the words define it; each amount to its own recipient where several are stated, Char, Arc Trail) to each recipient the words describe: a group with a rider ("each creature that shares a colour with it", "each opponent who chose silence"), a target with an unusual restriction, or the player or planeswalker named by the event; the damage grammar can't scope them
-- **Cards using it:** 0 in the top 1,000, 5 in the top 5,000, 85 in all.
-- **Unlock:** building it makes 78 cards fully working (0 in the top 1,000, 5 in the top 5,000).
-- **Cards it would switch on:** End the Festivities, Tectonic Hazard, Earthquake, Volcanic Torrent, Fireball, Magmaquake, Needle Drop, Rolling Earthquake
-
-Examples (most played first):
-
-- **End the Festivities** (#2312): this deals 1 damage to each opponent and each creature and planeswalker they control.
-  - parser's reading: Continuously: (recognised, not implemented yet: damage-to-described-recipients).
-- **Earthquake** (#2959): this deals X damage to each creature without flying and each player.
-  - parser's reading: Continuously: (recognised, not implemented yet: damage-to-described-recipients).
-- **Fireball** (#4552): this deals X damage divided evenly, rounded down, among any number of targets.
-  - parser's reading: Continuously: (recognised, not implemented yet: damage-to-described-recipients).
-- **Hobbit's Sting** (#9305): this deals X damage to target creature, where X is the number of creatures you control plus the number of Foods you control.
-  - parser's reading: Continuously: (recognised, not implemented yet: damage-to-described-recipients).
-- **Bonfire of the Damned** (#11562): this deals X damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.
-  - parser's reading: Continuously: (recognised, not implemented yet: damage-to-described-recipients).
 
 ### move-described-target
 
@@ -1677,7 +1706,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Lae'zel, Githyanki Warrior, Wilson, Bear Comrade, Viconia, Nightsinger's Disciple, Alora, Rogue Companion, Sarevok the Usurper, Ambergris, Citadel Agent, Klement, Novice Acolyte, Vhal, Eager Scholar
+- **Cards it would switch on:** Vhal, Eager Scholar, Alora, Rogue Companion, Rasaad, Monk of Selûne, Wilson, Bear Comrade, Sarevok the Usurper, Ambergris, Citadel Agent, Jaheira, Harper Emissary, Skanos, Dragon Vassal
 
 Examples (most played first):
 
@@ -1719,7 +1748,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Warriors of Tiamat, Terrors of the Track, Ranger Squadron, Tiefling Outcasts, Lizardfolk Librarians, Giant Fire Beetles, Soldiers of the Watch, Moradin's Disciples
+- **Cards it would switch on:** Warriors of Tiamat, Moradin's Disciples, Soldiers of the Watch, Amber-Plate Ainok, Lizardfolk Librarians, Giant Fire Beetles, Ranger Squadron, Terrors of the Track
 
 Examples (most played first):
 
@@ -2989,6 +3018,18 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: extra-turn-skipped).
 - **Gerrard's Hourglass Pendant** (#7670): If a player would begin an extra turn, that player skips that turn instead.
   - parser's reading: Continuously: (recognised, not implemented yet: extra-turn-skipped).
+
+### control-searching-opponents
+
+- **Status:** not built. **Flags:** -. **CR:** 723.1
+- **What the engine needs:** you control each opponent while they search their library (Opposition Agent): you make their choices and see what they see for the search only
+- **Cards using it:** 1 in the top 1,000, 1 in the top 5,000, 1 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Opposition Agent** (#603): You control your opponents while they're searching their libraries.
+  - parser's reading: Continuously: (recognised, not implemented yet: control-searching-opponents).
 
 ### spell-cost-reduction
 
@@ -5394,7 +5435,7 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `approximate-trigger` | 2 / 56 / 532 | Alandra, Sky Dreamer: Whenever you draw your fifth card each turn, this and Drakes you control each get +X/+X until end of turn, whe |
 | `unread-inert-if-would-instead` | 5 / 32 / 215 | Alhammarret's Archive: If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead. |
 | `unread-plain-as-long-as` | 2 / 20 / 191 | Anger: As long as this card is in your graveyard and you control a Mountain, creatures you control have haste. |
-| `unread-plain-creatures-you-control` | 3 / 19 / 52 | Maskwood Nexus: Creatures you control are every creature type. The same is true for creature spells you control and creature c |
+| `unread-plain-creatures-you-control` | 2 / 18 / 51 | Maskwood Nexus: Creatures you control are every creature type. The same is true for creature spells you control and creature c |
 | `unread-trigger-one-or-more` | 1 / 15 / 53 | Kutzil, Malamet Exemplar: Whenever one or more creatures you control each with power greater than its base power deals combat damage to  |
 | `unread-triggered-from-the-top` | 1 / 14 / 52 | Etali, Primal Conqueror // Etali, Primal Sickness: When this enters, each player exiles cards from the top of their library until they exile a nonland card. You  |
 | `unread-activated-until-end-of` | 0 / 13 / 88 | Arcane Lighthouse: {1}, {T}: Until end of turn, creatures your opponents control lose hexproof and shroud and can't have hexproof |
@@ -5452,4 +5493,4 @@ The parser read these abilities' outlines (kind, timing, cost) but not their wor
 | `unread-triggered-until-end-of` | 0 / 4 / 26 | Coercive Recruiter: Whenever this creature or another Pirate you control enters, gain control of target creature until end of turn |
 | `unread-plain-if-damage-would` | 0 / 4 / 23 | Vigor: If damage would be dealt to another creature you control, prevent that damage. Put a +1/+1 counter on that cre |
 
-4424 outline-only clusters in all.
+4422 outline-only clusters in all.

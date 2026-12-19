@@ -23,11 +23,13 @@ Top  5000: parsed 4924, working 3166
 | `attached-object-static` | recognised | - | 3 / 29 / 229 | 4 | 45 | 299 | Commander's Plate, Brotherhood Regalia, Darksteel Mutation | a static ability of an Aura or Equipment that changes the object it's attached to in a way the grammar can't read: several changes in one sentence ("gets +1/+1, is a Ninja in addition to its other types"), a type or base power and toughness, a quoted ability, a restriction, or the same for each equipped or enchanted creature you control (layers 4-7) (CR 613.1) |
 | `approximate-trigger` | recognised | - | 2 / 40 / 456 | 2 | 56 | 532 | Orcish Bowmasters, Field of the Dead, Coveted Jewel | the trigger condition was read only partly (the reader stopped before its comma; the rest is in the placeholder's text): read it whole, then the body (CR 603) |
 | `create-token-copy` | recognised | - | 1 / 8 / 18 | 1 | 9 | 22 | Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate | create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1") (CR 707.2) |
+| `damage-to-described-recipients` | recognised | - | 1 / 6 / 79 | 1 | 6 | 86 | Chandra's Ignition, End the Festivities, Tectonic Hazard | the source deals the stated damage (a number, or X as the words define it; each amount to its own recipient where several are stated, Char, Arc Trail) to each recipient the words describe: a group with a rider ("each creature that shares a colour with it", "each opponent who chose silence"), a target with an unusual restriction, or the player or planeswalker named by the event; the damage grammar can't scope them (CR 120.3) |
 | `spell-cost-increase` | implemented | - | 1 / 3 / 8 | 1 | 12 | 47 | Terror of the Peaks, Twinflame, Call the Coppercoats | spells matching the filter (your opponents', that target the named permanent, with the chosen name, each spell...) cost the named mana (or life) more to cast, under the named condition (CR 601.2f) |
 | `action-amount-replacement` | recognised | - | 1 / 3 / 6 | 1 | 3 | 10 | Academy Manufactor, Tekuthal, Inquiry Dominus, Jinnie Fay, Jetmir's Second | a replacement effect for one of the named player's actions (create tokens, proliferate, scry, copy, put counters, get poison counters, pay life, roll dice): it happens differently or more times instead (CR 614.1a) |
+| `boast-twice` | recognised | - | 1 / 1 / 1 | 1 | 1 | 1 | Birgi, God of Storytelling // Harnfel, Horn of Bounty | creatures you control may activate boast abilities twice during each of your turns rather than once (Birgi): a change to boast's once-each-turn restriction (CR 702.142a) |
+| `enters-tapped-unless-early-turn` | recognised | - | 1 / 1 / 1 | 1 | 1 | 1 | Starting Town | this land enters tapped unless it's its controller's first, second or third turn of the game: a replacement on how it enters, checked as it enters (CR 614.1c) |
 | `alternative-cost` | recognised | - | 0 / 6 / 15 | 0 | 6 | 21 | As Foretold, Rooftop Storm, Darksteel Monolith | an alternative cost (rather than the mana cost) for this spell or for spells matching the filter: the named mana, life, or action (reveal, exile, sacrifice, collect evidence...); where it says so, it also lets the spell be cast from the named zone (CR 118.9) |
 | `commander-creatures-have` | recognised | - | 0 / 6 / 15 | 0 | 6 | 15 | Passionate Archaeologist, Guild Artisan, Folk Hero | commander creatures their owner owns have the ability quoted (a Background's grant) (CR 903.3) |
-| `damage-to-described-recipients` | recognised | - | 0 / 5 / 78 | 0 | 5 | 85 | End the Festivities, Tectonic Hazard, Earthquake | the source deals the stated damage (a number, or X as the words define it; each amount to its own recipient where several are stated, Char, Arc Trail) to each recipient the words describe: a group with a rider ("each creature that shares a colour with it", "each opponent who chose silence"), a target with an unusual restriction, or the player or planeswalker named by the event; the damage grammar can't scope them (CR 120.3) |
 | `move-described-target` | recognised | - | 0 / 5 / 58 | 0 | 6 | 65 | Planar Incision, Fatal Push, Titan's Presence | the target (or each target the words name) is destroyed, exiled or returned where stated; an "if" after it is checked as the instruction resolves (CR 608.2c); its kind is described in a way the target grammar can't scope ("target black or red permanent", "with the greatest power among creatures on the battlefield", "that dealt damage to you this turn", "not named this"), sometimes with every other object of the same name (CR 701.8a, 701.13a) (CR 115.1) |
 | `copy-spell` | recognised | - | 0 / 4 / 16 | 0 | 4 | 22 | Thunderclap Drake, Galvanic Iteration, Double Major | put a copy of the named spell (or ability) on the stack, once, N times, or once for each of something counted; with the stated exceptions; its controller may choose new targets (CR 707.10) |
 | `pt-defined-by-count` | recognised | - | 0 / 3 / 43 | 0 | 6 | 73 | Consuming Aberration, Daxos, Blessed by the Sun, Nighthawk Scavenger | this creature's power and/or toughness are each equal to the stated count or value ("the number of differently named lands you control", "the life paid as it entered"), recomputed continuously: a characteristic-defining ability (layer 7a), or for values fixed as it entered, layer 7b (CR 604.3) |
@@ -193,6 +195,7 @@ Top  5000: parsed 4924, working 3166
 | `keyword-harmonize` | implemented | - | 0 / 0 / 0 | 1 | 1 | 12 | Nature's Rhythm, Winternight Stories, Wild Ride | keyword: cast this card from your graveyard for `pay_cost`, tapping a creature to reduce it by that creature's power; exile it afterwards (CR 702.180a) |
 | `extra-turn-skipped` | recognised | replacement | 0 / 0 / 0 | 1 | 1 | 4 | Trouble in Pairs, Stranglehold, Ugin's Nexus | if the named player (any player, or an opponent) would begin an extra turn, that player skips that turn instead (CR 614.1b) |
 | `draw-count-limit` | implemented | - | 0 / 0 / 0 | 1 | 1 | 3 | Narset, Parter of Veils, Spirit of the Labyrinth, Leovold, Emissary of Trest | the named players can't draw more than one card each turn (CR 101.2) |
+| `control-searching-opponents` | recognised | - | 0 / 0 / 0 | 1 | 1 | 1 | Opposition Agent | you control each opponent while they search their library (Opposition Agent): you make their choices and see what they see for the search only (CR 723.1) |
 | `spell-cost-reduction` | recognised | bonus | 0 / 0 / 0 | 0 | 16 | 63 | Semblance Anvil, Conduit of Ruin, Doc Aurlock, Grizzled Genius | spells you cast matching the filter (type, zone, the first/second/next each turn...) cost the named mana less to cast, or that much less for each counted thing (CR 601.2f) |
 | `keyword-annihilator` | implemented | - | 0 / 0 / 0 | 0 | 10 | 14 | Kozilek, Butcher of Truth, Artisan of Kozilek, Ulamog, the Infinite Gyre | keyword: whenever this attacks, the defending player sacrifices `amount` permanents (CR 702.86a) |
 | `can-be-your-commander` | implemented | - | 0 / 0 / 0 | 0 | 9 | 32 | Daretti, Scrap Savant, Freyalise, Llanowar's Fury, Dihada, Binder of Wills | deck construction only: this card may be chosen as a commander (nothing to do during play) (CR 903.3) |
@@ -328,7 +331,7 @@ Top  5000: parsed 4924, working 3166
 | `untap-attackers` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | untap every creature (you control, if stated) that attacked this turn (needs a record of this turn's attackers) (CR 701.26) |
 | `vote-result` | recognised | - | 0 / 0 / 0 | 0 | 0 | 0 |  | the stated effect done for each vote of the stated kind (or each vote a player or object received), or to the players who voted as stated, after a vote made earlier in this ability (CR 701.38a) |
 
-## Unread outlines (`unread-*`: the body didn't read; top 60 of 4423)
+## Unread outlines (`unread-*`: the body didn't read; top 60 of 4421)
 
 Kind = failing rule + the first words where the grammar stopped (the census cluster). These
 are grammar work for the parsers first: each turns into a named kind or real IR.
@@ -336,8 +339,8 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | placeholder | unlock 1k / 5k / all | top 1,000 | top 5,000 | all | samples |
 |---|---|---|---|---|---|
 | `unread-inert-if-would-instead` | 5 / 29 / 187 | 5 | 32 | 215 | Mox Diamond, Laboratory Maniac, Teferi's Ageless Insight |
-| `unread-plain-creatures-you-control` | 3 / 12 / 37 | 3 | 19 | 52 | Maskwood Nexus, Birgi, God of Storytelling // Harnfel, Horn of Bounty, Champion of Lambholt |
 | `unread-plain-as-long-as` | 2 / 15 / 159 | 2 | 20 | 191 | Anger, Wonder, Tendershoot Dryad |
+| `unread-plain-creatures-you-control` | 2 / 11 / 36 | 2 | 18 | 51 | Maskwood Nexus, Champion of Lambholt, Herald of Secret Streams |
 | `unread-plain-if-this-spell` | 2 / 5 / 19 | 2 | 6 | 22 | Sevinne's Reclamation, Approach of the Second Sun, Ultimate Magic: Holy |
 | `unread-triggered-that-shares-a` | 2 / 4 / 7 | 2 | 4 | 7 | Braids, Arisen Nightmare, Shared Animosity, Descendants' Path |
 | `unread-triggered-from-the-top` | 1 / 14 / 49 | 1 | 14 | 52 | Etali, Primal Conqueror // Etali, Primal Sickness, Plargg and Nassari, The Regalia |
@@ -379,7 +382,6 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-triggered-if-you-control` | 1 / 1 / 18 | 1 | 2 | 20 | Padeem, Consul of Innovation, Thickest in the Thicket, Auntie Ool, Cursewretch |
 | `unread-triggered-with-the-same` | 1 / 1 / 13 | 1 | 1 | 17 | Mechanized Production, Boxing Ring, Inventive Iteration // Living Breakthrough |
 | `unread-plain-if-that-creature` | 1 / 1 / 12 | 1 | 1 | 12 | Saw in Half, Full Bore, Compleat Devotion |
-| `unread-plain-target-creature-you` | 1 / 1 / 11 | 1 | 1 | 14 | Chandra's Ignition, Self-Destruct, Waltz of Rage |
 | `unread-inert-where-x-is` | 1 / 1 / 9 | 1 | 1 | 10 | Esper Sentinel, Mausoleum Wanderer, Spell Rupture |
 | `unread-activated-if-this-creature` | 1 / 1 / 9 | 1 | 1 | 9 | Incubation Druid, Ascendant Spirit, Figure of Destiny |
 | `unread-triggered-with-mana-value` | 1 / 1 / 8 | 1 | 1 | 10 | Buster Sword, Glamdring, Dimension X Pizzasaur |
@@ -395,3 +397,4 @@ are grammar work for the parsers first: each turns into a named kind or real IR.
 | `unread-triggered-if-its-on` | 1 / 1 / 2 | 1 | 3 | 4 | Animate Dead, Necromancy, Dance of the Dead |
 | `unread-activated-each-opponent-chooses` | 1 / 1 / 2 | 1 | 2 | 3 | Liliana, Dreadhorde General, Ajani, Nacatl Pariah // Ajani, Nacatl Avenger, Watchers of the Dead |
 | `unread-triggered-if-it-doesnt` | 1 / 1 / 2 | 1 | 1 | 5 | Guardian Project, Marcus, Mutant Mayor, Weatherlight Compleated |
+| `unread-activated-copy-target-triggered` | 1 / 1 / 2 | 1 | 1 | 3 | Strionic Resonator, Kirol, Attentive First-Year, Mister Fantastic |
