@@ -1,0 +1,114 @@
+{
+ "ir_version": 2,
+ "oracle_id": "f2103ab8-a183-4db8-98dd-4146217b5125",
+ "name": "Pariah's Shield",
+ "card_hash": "556b30c499ae0ff12cd74002cb73c000",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "f2103ab8-a183-4db8-98dd-4146217b5125",
+  "name": "Pariah's Shield",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Pariah's Shield",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 5,
+       "text": "{5}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1,
+     "subtypes": [
+      "Equipment"
+     ]
+    },
+    "oracle_text": "All damage that would be dealt to you is dealt to equipped creature instead.\nEquip {3}",
+    "keywords": [
+     "Equip"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 3831,
+  "scryfall_uri": "https://scryfall.com/card/rvr/264/pariahs-shield?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "f2103ab8-a183-4db8-98dd-4146217b5125",
+   "name": "Pariah's Shield",
+   "face": 0,
+   "face_name": "Pariah's Shield",
+   "card_hash": "556b30c499ae0ff12cd74002cb73c000",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "damage-redirect",
+       "text": "All damage that would be dealt to you is dealt to equipped creature instead."
+      }
+     ],
+     "text": "All damage that would be dealt to you is dealt to equipped creature instead."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 75,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "is_targeted": true,
+       "text": "attach to target creature you control"
+      }
+     ],
+     "text": "Equip {3}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 3,
+           "text": "{3}"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "timing": 0,
+     "keyword": "Equip"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

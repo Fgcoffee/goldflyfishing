@@ -1,0 +1,97 @@
+{
+ "ir_version": 2,
+ "oracle_id": "2c5c8250-1860-42a1-a335-071f54830d37",
+ "name": "Pariah",
+ "card_hash": "ce8e37befeaeb3dffc776f493d4c0241",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "2c5c8250-1860-42a1-a335-071f54830d37",
+  "name": "Pariah",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Pariah",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura"
+     ]
+    },
+    "oracle_text": "Enchant creature\nAll damage that would be dealt to you is dealt to enchanted creature instead.",
+    "colors": 1,
+    "keywords": [
+     "Enchant"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 2885,
+  "scryfall_uri": "https://scryfall.com/card/cn2/95/pariah?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "2c5c8250-1860-42a1-a335-071f54830d37",
+   "name": "Pariah",
+   "face": 0,
+   "face_name": "Pariah",
+   "card_hash": "ce8e37befeaeb3dffc776f493d4c0241",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant creature",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 4
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "damage-redirect",
+       "text": "All damage that would be dealt to you is dealt to enchanted creature instead."
+      }
+     ],
+     "text": "All damage that would be dealt to you is dealt to enchanted creature instead."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

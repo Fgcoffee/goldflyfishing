@@ -1,0 +1,97 @@
+{
+ "ir_version": 2,
+ "oracle_id": "b7902113-9ddf-4d81-a76a-b54b8a36c154",
+ "name": "Treacherous Link",
+ "card_hash": "a3d12ba0d8eb5c9f6532adb9d90f7894",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "b7902113-9ddf-4d81-a76a-b54b8a36c154",
+  "name": "Treacherous Link",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Treacherous Link",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura"
+     ]
+    },
+    "oracle_text": "Enchant creature\nAll damage that would be dealt to enchanted creature is dealt to its controller instead.",
+    "colors": 4,
+    "keywords": [
+     "Enchant"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 21295,
+  "scryfall_uri": "https://scryfall.com/card/ulg/71/treacherous-link?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "b7902113-9ddf-4d81-a76a-b54b8a36c154",
+   "name": "Treacherous Link",
+   "face": 0,
+   "face_name": "Treacherous Link",
+   "card_hash": "a3d12ba0d8eb5c9f6532adb9d90f7894",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant creature",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 4
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "damage-redirect",
+       "text": "All damage that would be dealt to enchanted creature is dealt to its controller instead."
+      }
+     ],
+     "text": "All damage that would be dealt to enchanted creature is dealt to its controller instead."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

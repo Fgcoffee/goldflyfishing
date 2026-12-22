@@ -169,6 +169,9 @@ export function event(kind: EventKind, fields: Partial<Omit<GameEvent, "kind">> 
 }
 
 /** A modified copy - how a replacement effect edits an event. */
+/** A redirection effect's result carries this in `data`, so dealDamage deals it to the new recipient (CR 614.9). */
+export const REDIRECTED = "redirected (CR 614.9)";
+
 export function replaced(e: GameEvent, changes: Partial<Omit<GameEvent, "kind">>): GameEvent {
   return { ...e, ...changes };
 }
