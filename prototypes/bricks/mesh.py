@@ -1636,6 +1636,21 @@ def _named_sentence(words: str) -> Effect | None:
     return Effect(kind=EffectKind.DUMMY, rule=named.name, text=words)
 
 
+def _named_run(units: list[tuple], i: int, quotes) -> tuple[int, Effect] | None:
+    """The longest run of two or more units from ``i`` that is exactly one
+    registered kind, and where it ends: "you may [put a land card from among them
+    onto the battlefield and shuffle]", "..., then [target creature and all other
+    creatures with its name get +2/+2]". Cut at its "and", the kind was two
+    fragments that name nothing."""
+    for j in range(len(units), i + 1, -1):
+        if units[j - 1][0] in ("seq", "may"):
+            continue
+        named = _named_sentence(unfuzz(" ".join(u[3] for u in units[i:j]), quotes))
+        if named is not None:
+            return j, named
+    return None
+
+
 def placeholder(part: str, words: str) -> Effect:
     """A stretch the old parser can't read. If its words are a kind the parser has
     named ("roll a d20", "this can be your commander"), it is that kind: read,
@@ -1860,6 +1875,19 @@ def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> li
             continue
         if role == "chunk":
             if reading.partial:
+                named_run = _named_run(units, i, quotes)
+                if named_run is not None:
+                    i, hole = named_run
+                    reading.unread.append(hole.text)
+                    if may is not None:
+                        hole = Effect(
+                            kind=EffectKind.OPTIONAL,
+                            players=scope_of(may, quotes),
+                            children=(hole,),
+                        )
+                        may = None
+                    out.append(hole)
+                    continue
                 reading.unread.append(unfuzz(text, quotes))
                 hole = placeholder("effect", unfuzz(text, quotes))
                 if may is not None:
