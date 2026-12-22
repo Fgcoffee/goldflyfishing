@@ -12,13 +12,15 @@ import type { Ability, CardDocument } from "../../src/ir";
 import { complete, faceAbilities } from "../../src/ir";
 import type { CardDef } from "../../src/kernel/card";
 import { CardType, Color, Phase, Step, Supertype, Zone } from "../../src/kernel/enums";
-import { createObject, newGame, type Game } from "../../src/kernel/game";
+import { createObject, newGame, player, type Game } from "../../src/kernel/game";
 import type { GameObject } from "../../src/kernel/gameobject";
 import { attach } from "../../src/rules/cr100_game_concepts/actions";
 import { newPlayer } from "../../src/rules/cr100_game_concepts/player";
-import { ActionKind, PassingAgent } from "../../src/rules/cr100_game_concepts/priority";
+import { addMana, manaKind } from "../../src/rules/cr100_game_concepts/mana_pool";
+import { ActionKind, PassingAgent, perform, settle } from "../../src/rules/cr100_game_concepts/priority";
+import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
 import { abilityKeyword, type Characteristics } from "../../src/rules/cr200_parts_of_a_card/characteristics";
-import { canAttack, canBlock, canBlockAtAll } from "../../src/rules/cr500_turn_structure/combat";
+import { canAttack, canBlock } from "../../src/rules/cr500_turn_structure/combat";
 import { Act, prohibited } from "../../src/rules/cr500_turn_structure/restrictions";
 import { DEFAULT_TURN_OPTIONS, turnBasedActions } from "../../src/rules/cr500_turn_structure/turn";
 import { characteristicsOf } from "../../src/rules/cr600_spells_and_abilities/layers";
@@ -122,6 +124,25 @@ describe("attached-object-static", () => {
     expect(canBlock(t.game, blocker, bears)).toBe(false);
   });
 
+  it("Brotherhood Regalia's ward: an opponent's Lightning Bolt at the creature is countered unless they pay {2}", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Brotherhood Regalia", bears);
+    const bolt = createObject(t.game, cardOf("Lightning Bolt"), 1, Zone.HAND);
+    t.game.epoch += 1;
+    addMana(player(t.game, 1).manaPool, manaKind(Color.RED), 1);
+    const act = legalActions(t.game, 1).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === bolt.id)!;
+    expect(perform(t.game, 1, { ...act, targets: [[bears.id]] })).toBe(true);
+    settle(t.game);
+    expect(t.game.stack.length).toBe(2); // the ward trigger above the Bolt
+    while (t.game.stack.length > 0) {
+      resolveTop(t.game);
+      settle(t.game);
+    }
+    expect(bears.zone).toBe(Zone.BATTLEFIELD);
+    expect(bears.damage).toBe(0);
+  });
+
   it("Arrest: can't attack or block, and no activated ability, mana abilities included (CR 602.5)", () => {
     const t = new Table();
     const elves = t.play("Llanowar Elves");
@@ -130,7 +151,7 @@ describe("attached-object-static", () => {
     t.attach("Arrest", elves, 1);
     t.attach("Arrest", sorcerer, 1);
     expect(canAttack(t.game, elves)).toBe(false);
-    expect(canBlockAtAll(t.game, elves)).toBe(false);
+    expect(canBlock(t.game, elves, t.play("Grizzly Bears", 1))).toBe(false);
     expect(manaOptions(t.game, 0).some((o) => o.some((m) => m.source === elves.id))).toBe(false);
     const activations = legalActions(t.game, 0).filter((a) => (a.kind === ActionKind.ACTIVATE_ABILITY || a.kind === ActionKind.ACTIVATE_MANA_ABILITY) && (a.source === elves.id || a.source === sorcerer.id));
     expect(activations).toEqual([]);
@@ -141,7 +162,7 @@ describe("attached-object-static", () => {
     const elves = t.play("Llanowar Elves");
     t.attach("Faith's Fetters", elves, 1);
     expect(canAttack(t.game, elves)).toBe(false);
-    expect(canBlockAtAll(t.game, elves)).toBe(false);
+    expect(canBlock(t.game, elves, t.play("Grizzly Bears", 1))).toBe(false);
     expect(manaOptions(t.game, 0).some((o) => o.some((m) => m.source === elves.id))).toBe(true);
   });
 

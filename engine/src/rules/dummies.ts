@@ -2276,11 +2276,8 @@ function attachedPiece(piece: string, read: { goaded: boolean }): Record<string,
     }
     return [{ $: "Effect", kind: ir("EffectKind.GRANT_ABILITY"), targets: target(), duration: 0, granted_abilities: granted, text: p }];
   }
-  // CR 701.15b: goaded by the Aura's or Equipment's controller while attached (`staticGoaders`).
-  if (lower === "is goaded") {
-    read.goaded = true;
-    return [];
-  }
+  // "is goaded" (CR 701.15b) isn't read yet.
+  if (lower === "is goaded") return null;
   // CR 508.1d, as the parser reads "Enchanted creature attacks each combat if able." (Skin Invasion).
   if (lower === "attacks each combat if able") return [{ $: "Effect", kind: ir("EffectKind.GRANT_ABILITY"), targets: target(), duration: 0, keywords: ["Attacks each combat if able"], text: p }];
   // CR 508.1c, 509.1b, 509.1c (101.2: "can't" wins).
