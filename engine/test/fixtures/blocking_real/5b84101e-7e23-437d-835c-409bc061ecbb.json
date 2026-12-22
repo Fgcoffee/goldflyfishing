@@ -1,0 +1,110 @@
+{
+ "ir_version": 2,
+ "oracle_id": "5b84101e-7e23-437d-835c-409bc061ecbb",
+ "name": "Canopy Cover",
+ "card_hash": "59f0d0375fb15d2c4a9398f3a967f7e4",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "5b84101e-7e23-437d-835c-409bc061ecbb",
+  "name": "Canopy Cover",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Canopy Cover",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura"
+     ]
+    },
+    "oracle_text": "Enchant creature\nEnchanted creature can't be blocked except by creatures with flying or reach.\nEnchanted creature can't be the target of spells or abilities your opponents control.",
+    "colors": 16,
+    "keywords": [
+     "Enchant"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 4416,
+  "scryfall_uri": "https://scryfall.com/card/wwk/98/canopy-cover?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "5b84101e-7e23-437d-835c-409bc061ecbb",
+   "name": "Canopy Cover",
+   "face": 0,
+   "face_name": "Canopy Cover",
+   "card_hash": "59f0d0375fb15d2c4a9398f3a967f7e4",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant creature",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 4
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "blocker-filter-restriction",
+       "text": "Enchanted creature can't be blocked except by creatures with flying or reach."
+      }
+     ],
+     "text": "Enchanted creature can't be blocked except by creatures with flying or reach."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "attached-object-static",
+       "text": "Enchanted creature can't be the target of spells or abilities your opponents control."
+      }
+     ],
+     "text": "Enchanted creature can't be the target of spells or abilities your opponents control."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

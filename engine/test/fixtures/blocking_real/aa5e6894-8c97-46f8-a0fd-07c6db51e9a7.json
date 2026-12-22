@@ -1,0 +1,70 @@
+{
+ "ir_version": 2,
+ "oracle_id": "aa5e6894-8c97-46f8-a0fd-07c6db51e9a7",
+ "name": "Wall of Wood",
+ "card_hash": "ccaa9890890d73549adeed004dfa4c3d",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "aa5e6894-8c97-46f8-a0fd-07c6db51e9a7",
+  "name": "Wall of Wood",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Wall of Wood",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Wall"
+     ]
+    },
+    "oracle_text": "Defender (This creature can't attack.)",
+    "power": "0",
+    "toughness": "3",
+    "colors": 16,
+    "keywords": [
+     "Defender"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 24595,
+  "scryfall_uri": "https://scryfall.com/card/10e/309/wall-of-wood?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "aa5e6894-8c97-46f8-a0fd-07c6db51e9a7",
+   "name": "Wall of Wood",
+   "face": 0,
+   "face_name": "Wall of Wood",
+   "card_hash": "ccaa9890890d73549adeed004dfa4c3d",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Defender",
+     "keyword": "Defender"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
