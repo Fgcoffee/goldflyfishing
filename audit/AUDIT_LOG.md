@@ -1203,3 +1203,20 @@ The census moved 20,051 → 20,058 fully read and 19,035 → 19,195 working (the
 - player-moves-own-objects (CR 701.21a)
 
 Before each commit I compared the old parser's readings of every card that moved. Each replaced reading was a whole-body unread dummy or UNPARSED, so no working reading is lost, and the engine keeps those abilities switched off until a kind is built. Together they move about 400 cards from partial to read in the lock, none worse.
+
+## 22-24 Dec window (from 14:57 UTC on 22 Dec)
+
+**Rules, 97e73de and dd122ac (damage-to-described-recipients, 21 of 63 texts): right.**
+- "Each creature without flying and each player" is one damage instruction, so all of it is dealt at once and each recipient once (CR 120.3, 608.2h). A creature planeswalker is matched once by "each creature without flying and each planeswalker".
+- "Any other target" is a distinct target (CR 115.3). "That creature's controller" is read from the first instruction's target as last known (CR 608.2h), and an illegal sole target fizzles the spell (CR 608.2b).
+- NOTE: "4 damage to any target and 2 damage to you" runs as two instructions one after the other, where the card deals both at once. No state-based action or trigger can come between them, so the only difference is two damage events in place of one.
+- "Where X is ..." and divided wordings stay unread, which is right.
+
+**Rules, c8f269c (copy-spell 7 of 15 wordings; create-token-copy 5 of 19): right.**
+- "When you next cast ..., copy that spell" is a delayed trigger that fires once and only this turn (CR 603.7a-b), and it copies from last-known information if the spell has left the stack.
+- New targets are offered only where the card says so (CR 707.10c). A copied permanent spell becomes a token (CR 707.10f).
+- A token copy's exceptions (not legendary, haste, the end-step ability) go into its copiable values (CR 707.9a-b), so a copy of the token has them too.
+
+**Auditor, 22 Dec.**
+- c121262: two "stays unread" tests failed after the 19 Dec push, because Chandra's Ignition and Perilous Predicament are named placeholders now. The tests check `working`, which is what they guard.
+- 1bac2dd (mesh): the longest run inside a sentence that is one registered kind is kept whole, so "you may <kind>" and "..., then <kind>" are no longer cut at the kind's own "and".

@@ -1,0 +1,68 @@
+{
+ "ir_version": 2,
+ "oracle_id": "2296370c-fe34-4df6-92a5-260f1634bede",
+ "name": "Crawlspace",
+ "card_hash": "782485a8348ca840ca0aaa063e0c0f11",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "2296370c-fe34-4df6-92a5-260f1634bede",
+  "name": "Crawlspace",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Crawlspace",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1
+    },
+    "oracle_text": "No more than two creatures can attack you each combat."
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 1405,
+  "scryfall_uri": "https://scryfall.com/card/dmr/217/crawlspace?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "2296370c-fe34-4df6-92a5-260f1634bede",
+   "name": "Crawlspace",
+   "face": 0,
+   "face_name": "Crawlspace",
+   "card_hash": "782485a8348ca840ca0aaa063e0c0f11",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "max-attackers-blockers",
+       "text": "No more than two creatures can attack you each combat."
+      }
+     ],
+     "text": "No more than two creatures can attack you each combat."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

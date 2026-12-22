@@ -1,0 +1,95 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a1034a02-36cf-4586-a001-9dc3fb76e904",
+ "name": "Caverns of Despair",
+ "card_hash": "c964e5321608a018d5941af88dcffa35",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a1034a02-36cf-4586-a001-9dc3fb76e904",
+  "name": "Caverns of Despair",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Caverns of Despair",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 16,
+     "types": 8
+    },
+    "oracle_text": "No more than two creatures can attack each combat.\nNo more than two creatures can block each combat.",
+    "colors": 8
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 21227,
+  "scryfall_uri": "https://scryfall.com/card/leg/136/caverns-of-despair?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a1034a02-36cf-4586-a001-9dc3fb76e904",
+   "name": "Caverns of Despair",
+   "face": 0,
+   "face_name": "Caverns of Despair",
+   "card_hash": "c964e5321608a018d5941af88dcffa35",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "max-attackers-blockers",
+       "text": "No more than two creatures can attack each combat."
+      }
+     ],
+     "text": "No more than two creatures can attack each combat."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "max-attackers-blockers",
+       "text": "No more than two creatures can block each combat."
+      }
+     ],
+     "text": "No more than two creatures can block each combat."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
