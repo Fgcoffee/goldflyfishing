@@ -1261,6 +1261,15 @@ things, which I haven't started (for the auditor to decide):
   (Furious Reprisal, Crackle with Power, Meteor Blast; also Electrolyze in
   `divided_damage_real.test.ts`, its cards in
   `engine/test/fixtures/each_target_real/`).
+- **Audit fix (22 Dec): zero targets.** Divided "among any number of
+  targets" may take none (CR 107.1c, 115.6), as with X = 0 or nothing to
+  target; "among one or two (one, two, or three) targets" still takes one.
+  "Each of X targets" with X = 0 takes none (CR 601.2c: the number is the
+  text's), for spells and activated abilities alike. A spell or ability
+  with no target chosen at all isn't targeted, so it resolves rather than
+  being removed for illegal targets (CR 115.6, 608.2b; `allTargetsIllegal`).
+  Tests: Pyrokinesis with no creature, Rolling Thunder X = 0 and 2, Meteor
+  Blast X = 0 (cards in `engine/test/fixtures/divided_real/`).
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying
