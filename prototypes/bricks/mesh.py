@@ -2617,6 +2617,13 @@ _RESTRICTED_HEADERS = (
         ),
         "each mode a different player",
     ),
+    (
+        # "Choose one. If this spell was cast using teamwork, choose both instead."
+        re.compile(
+            r"(?i)\b(choose one)\. (if [^.\n]+, (?:you may )?choose (?:both|one or more|any number) instead\.)"
+        ),
+        "more modes if",
+    ),
 )
 
 
