@@ -1249,3 +1249,15 @@ Before each commit I compared the old parser's readings of every card that moved
 - Additional land plays (CR 305.2) are checked both when offering a land and when playing it. Kept colours are read as each step ends, for permanents and for The Last Agni Kai's turn-long effect.
 
 **Parser, 3911257 (family N1, 16 more kinds): right.** CR 603.11 (reveal the first card drawn, with its linked trigger), 702.29c and 702.55c (cycled and haunted-creature triggers of instants and sorceries), 508.5 (who the defending player is), 608.2n and 608.3e (where a resolving spell goes) all fit their `needs` lines.
+
+**Parser, 12c2e12 (a named body keeps its trigger or cost): right.**
+- An ability whose trigger or cost read whole and whose body is one known kind now carries that kind, with the trigger kept: 477 cards from partial to read. Kinds the engine already builds are refused there, so no builder runs in a context it wasn't written for.
+- NOTE: this makes a kind's readings depend on ENGINE_IMPLEMENTED. When a kind is built, its bodies under a trigger or cost go back to unread in the old parser until the builder covers them. Builders should check `activeAbilities` for the kind as a trigger's body, not only as a whole line.
+- piles-choose-attackers (CR 508.1c) and pay-or-cant-attack-you (508.1d) fit their cards.
+
+**Auditor, 22 Dec, second batch.**
+- Two misreadings fixed in the parser, not held as placeholders. A title that opens with a keyword's name ("Fear Gas", "Echo of the Lost", "Sneak Attack") is a flavor word (CR 207.2d) and was read as the keyword: 20 cards. A sentence ending inside a quoted ability (`... with "This token can't block."`) was taken for a list of keywords, because Create, Destroy and Reveal are keyword actions: 13 cards, 11 of them now read whole.
+- 13 kinds for keywords with a cost in words, a described quality or X (CR 702.6c, 702.11d, 702.16a, 702.19c, 702.24a, 702.41a, 702.44c, 702.54b, 702.62a, 702.119b, 702.167a, 719.3a, 508.1h).
+- The mesh keeps an unreadable trigger condition as the placeholder and reads the body, also when the condition holds a list or the body says "that player". My first version was wrong in two ways, found by reading every hit: it swallowed an instruction into the condition (Shocker), and it held triggers that read, so that "that player" was bound to the wrong player (Laquatus's Champion). It now applies only to conditions the parser can't read, and never to a delayed trigger a spell creates (CR 603.7). Both are tested.
+
+**Rules, 7dc83b4 (prevent-damage-if-would-be-dealt, 21 of 25 texts): right.** A static prevention effect applied to each damage event (CR 615.1a, 615.6), not a shield that runs out (615.7). "Half, rounded up" follows CR 107.1a. Against a second replacement the affected player picks the order (CR 616.1), and both orders are tested. The redirection groundwork checks that the new recipient is on the battlefield and still a creature, planeswalker or battle (CR 614.9).
