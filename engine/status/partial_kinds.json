@@ -99,6 +99,44 @@
    "Target creature can block any number of creatures this turn."
   ]
  },
+ "blocker-filter-restriction": {
+  "accepted": [
+   "Black creatures you control can't be blocked this turn except by black creatures.",
+   "Creatures with power greater than this creature's power can't block it.",
+   "Creatures with power less than this creature's power can't block it.",
+   "Creatures you control can't be blocked except by legendary creatures.",
+   "Enchanted creature can't be blocked except by Walls.",
+   "Enchanted creature can't be blocked except by artifact creatures and/or white creatures.",
+   "Enchanted creature can't be blocked except by creatures with flying or reach.",
+   "Equipped creature can't be blocked except by Walls.",
+   "Slivers can't be blocked except by Slivers.",
+   "This Vehicle can't be blocked except by Vehicles.",
+   "This creature can't be blocked by Oxen.",
+   "This creature can't be blocked by black and/or red creatures.",
+   "This creature can't be blocked by creatures with greater power.",
+   "This creature can't be blocked by enchanted creatures or enchantment creatures.",
+   "This creature can't be blocked except by Rogues.",
+   "This creature can't be blocked except by Spirits.",
+   "This creature can't be blocked except by Walls and/or creatures with flying.",
+   "This creature can't be blocked except by Walls.",
+   "This creature can't be blocked except by artifact creatures and/or red creatures.",
+   "This creature can't be blocked except by artifact creatures and/or white creatures.",
+   "This creature can't be blocked except by black creatures.",
+   "This creature can't be blocked except by blue creatures.",
+   "This creature can't be blocked except by creatures with defender.",
+   "This creature can't be blocked except by creatures with flying or reach.",
+   "This creature can't be blocked except by creatures with flying.",
+   "this can't be blocked by creatures with greater power.",
+   "this can't be blocked except by artifact creatures.",
+   "this can't be blocked except by legendary creatures."
+  ],
+  "rejected": [
+   "Creatures you control with no abilities can't be blocked by creatures with abilities.",
+   "This creature can't be blocked by creatures that don't have a name.",
+   "This creature can't be blocked by creatures the monarch controls.",
+   "This creature can't be blocked by creatures with power 2 or greater as long as defending player controls a snow land."
+  ]
+ },
  "cast-only-restriction": {
   "accepted": [
    "Cast this spell only after combat.",

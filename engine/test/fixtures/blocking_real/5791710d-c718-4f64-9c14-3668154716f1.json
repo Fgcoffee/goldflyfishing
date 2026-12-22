@@ -1,0 +1,88 @@
+{
+ "ir_version": 2,
+ "oracle_id": "5791710d-c718-4f64-9c14-3668154716f1",
+ "name": "Dread Warlock",
+ "card_hash": "7cb643a6312f7b5351e4b4b0ca047423",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "5791710d-c718-4f64-9c14-3668154716f1",
+  "name": "Dread Warlock",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Dread Warlock",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Wizard",
+      "Warlock"
+     ]
+    },
+    "oracle_text": "This creature can't be blocked except by black creatures.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 4
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 28012,
+  "scryfall_uri": "https://scryfall.com/card/m10/94/dread-warlock?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "5791710d-c718-4f64-9c14-3668154716f1",
+   "name": "Dread Warlock",
+   "face": 0,
+   "face_name": "Dread Warlock",
+   "card_hash": "7cb643a6312f7b5351e4b4b0ca047423",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "blocker-filter-restriction",
+       "text": "This creature can't be blocked except by black creatures."
+      }
+     ],
+     "text": "This creature can't be blocked except by black creatures."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
