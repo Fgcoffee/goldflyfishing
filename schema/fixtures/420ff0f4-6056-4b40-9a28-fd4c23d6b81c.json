@@ -1,0 +1,75 @@
+{
+ "ir_version": 2,
+ "oracle_id": "420ff0f4-6056-4b40-9a28-fd4c23d6b81c",
+ "name": "Upwelling",
+ "card_hash": "a994d1f4d27839836cae6648636c10d9",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "420ff0f4-6056-4b40-9a28-fd4c23d6b81c",
+  "name": "Upwelling",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Upwelling",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "Players don't lose unspent mana as steps and phases end.",
+    "colors": 16
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 14501,
+  "scryfall_uri": "https://scryfall.com/card/10e/306/upwelling?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "420ff0f4-6056-4b40-9a28-fd4c23d6b81c",
+   "name": "Upwelling",
+   "face": 0,
+   "face_name": "Upwelling",
+   "card_hash": "a994d1f4d27839836cae6648636c10d9",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "mana-doesnt-empty",
+       "text": "Players don't lose unspent mana as steps and phases end."
+      }
+     ],
+     "text": "Players don't lose unspent mana as steps and phases end."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

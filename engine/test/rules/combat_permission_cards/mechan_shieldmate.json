@@ -1,0 +1,90 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d0025d29-d652-4af8-b367-13142d5532df",
+ "name": "Mechan Shieldmate",
+ "card_hash": "8c07cf6243182d085527c222fddabcf1",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d0025d29-d652-4af8-b367-13142d5532df",
+  "name": "Mechan Shieldmate",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Mechan Shieldmate",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 5,
+     "subtypes": [
+      "Robot",
+      "Soldier"
+     ]
+    },
+    "oracle_text": "Defender\nAs long as an artifact entered the battlefield under your control this turn, this creature can attack as though it didn't have defender.",
+    "power": "3",
+    "toughness": "2",
+    "colors": 2,
+    "keywords": [
+     "Defender"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 22022,
+  "scryfall_uri": "https://scryfall.com/card/eoe/65/mechan-shieldmate?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d0025d29-d652-4af8-b367-13142d5532df",
+   "name": "Mechan Shieldmate",
+   "face": 0,
+   "face_name": "Mechan Shieldmate",
+   "card_hash": "8c07cf6243182d085527c222fddabcf1",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Defender",
+     "keyword": "Defender"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "attack-as-though-no-defender",
+       "text": "As long as an artifact entered the battlefield under your control this turn, this creature can attack as though it didn't have defender."
+      }
+     ],
+     "text": "As long as an artifact entered the battlefield under your control this turn, this creature can attack as though it didn't have defender."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

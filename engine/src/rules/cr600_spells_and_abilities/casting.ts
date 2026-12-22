@@ -9,6 +9,7 @@
  * been rewound (CR 601.2h); the priority loop treats it as not having happened.
  */
 
+import { additionalLandPlays } from "../dummies";
 import type { Ability } from "../../ir";
 import { Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -70,7 +71,7 @@ export function playLand(game: Game, playerId: PlayerId, act: Action): boolean {
   const p = player(game, playerId);
   const obj = game.objects.get(act.source);
   if (obj === undefined) throw new CastError("no such card");
-  if (p.landsPlayed >= p.maxLands) throw new CastError("land drop already used this turn");
+  if (p.landsPlayed >= p.maxLands + additionalLandPlays(game, p.id)) throw new CastError("land drop already used this turn");
   // CR 101.2: "players can't play lands" stops this as well as the land drop offered.
   if (prohibited(game, Act.PLAY_LAND, { obj, player: playerId }) !== null) throw new CastError("an effect prohibits playing that land");
   const permanent = moveObject(game, obj, Zone.BATTLEFIELD, { toPlayer: playerId });

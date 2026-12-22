@@ -1,0 +1,194 @@
+{
+ "ir_version": 2,
+ "oracle_id": "f496e8cb-1d79-4a78-be15-fdb7e3d0de71",
+ "name": "Silumgar Assassin",
+ "card_hash": "1d4a68192f57026eb7597a61f637de39",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "f496e8cb-1d79-4a78-be15-fdb7e3d0de71",
+  "name": "Silumgar Assassin",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Silumgar Assassin",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Assassin"
+     ]
+    },
+    "oracle_text": "Creatures with power greater than this creature's power can't block it.\nMegamorph {2}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its megamorph cost and put a +1/+1 counter on it.)\nWhen this creature is turned face up, destroy target creature with power 3 or less an opponent controls.",
+    "power": "2",
+    "toughness": "1",
+    "colors": 4,
+    "keywords": [
+     "Megamorph"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 11636,
+  "scryfall_uri": "https://scryfall.com/card/c19/128/silumgar-assassin?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "f496e8cb-1d79-4a78-be15-fdb7e3d0de71",
+   "name": "Silumgar Assassin",
+   "face": 0,
+   "face_name": "Silumgar Assassin",
+   "card_hash": "1d4a68192f57026eb7597a61f637de39",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "blocker-filter-restriction",
+       "text": "Creatures with power greater than this creature's power can't block it."
+      }
+     ],
+     "text": "Creatures with power greater than this creature's power can't block it."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Megamorph {2}{B}",
+     "functions_in": {
+      "$set": [
+       1
+      ]
+     },
+     "keyword": "Megamorph",
+     "alternative_cost": {
+      "$": "AlternativeCost",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 3,
+            "text": "{3}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "keyword": "Megamorph",
+      "text": "cast face down as a 2/2 for {3} (Megamorph)"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "turn face up: {2}{B}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 2,
+           "text": "{2}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 4,
+           "text": "{B}"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "keyword": "Megamorph"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-an-opponent-controls",
+       "text": "an opponent controls ."
+      }
+     ],
+     "text": "When this creature is turned face up, destroy target creature with power 3 or less an opponent controls.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        47
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this is turned face up"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "When this creature is turned face up, destroy target creature with power 3 or less an opponent controls.",
+     "reason": "not fully consumed",
+     "consumed": 16,
+     "remaining": [
+      "an",
+      "opponent",
+      "controls",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}
