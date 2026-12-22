@@ -1,0 +1,150 @@
+{
+ "ir_version": 2,
+ "oracle_id": "60bc9cd2-2e03-4889-b1ef-fdab9a9a6d08",
+ "name": "Mirri, Weatherlight Duelist",
+ "card_hash": "9c712f051b04e04eca25b36bb4584749",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "60bc9cd2-2e03-4889-b1ef-fdab9a9a6d08",
+  "name": "Mirri, Weatherlight Duelist",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Mirri, Weatherlight Duelist",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Cat",
+      "Warrior"
+     ]
+    },
+    "oracle_text": "First strike\nWhenever Mirri attacks, each opponent can't block with more than one creature this combat.\nAs long as Mirri is tapped, no more than one creature can attack you each combat.",
+    "power": "3",
+    "toughness": "2",
+    "colors": 17,
+    "keywords": [
+     "First strike"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 17,
+  "commander_legal": true,
+  "edhrec_rank": 2694,
+  "scryfall_uri": "https://scryfall.com/card/cmm/347/mirri-weatherlight-duelist?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "60bc9cd2-2e03-4889-b1ef-fdab9a9a6d08",
+   "name": "Mirri, Weatherlight Duelist",
+   "face": 0,
+   "face_name": "Mirri, Weatherlight Duelist",
+   "card_hash": "9c712f051b04e04eca25b36bb4584749",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "First strike",
+     "keyword": "First strike"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "keywords": [
+        "drawback"
+       ],
+       "rule": "unread-triggered-each-opponent-cant",
+       "text": "each opponent can't block with more than one creature this combat ."
+      }
+     ],
+     "text": "Whenever this attacks, each opponent can't block with more than one creature this combat.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this attacks"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "max-attackers-blockers",
+       "text": "As long as this is tapped, no more than one creature can attack you each combat."
+      }
+     ],
+     "text": "As long as this is tapped, no more than one creature can attack you each combat."
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever this attacks, each opponent can't block with more than one creature this combat.",
+     "reason": "not fully consumed",
+     "consumed": 4,
+     "remaining": [
+      "each",
+      "opponent",
+      "can't",
+      "block",
+      "with",
+      "more",
+      "than",
+      "one",
+      "creature",
+      "this",
+      "combat",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

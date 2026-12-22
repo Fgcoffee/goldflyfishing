@@ -1,0 +1,243 @@
+{
+ "ir_version": 2,
+ "oracle_id": "ca04089c-24b6-465e-9303-ea28c0d6f3c7",
+ "name": "Judoon Enforcers",
+ "card_hash": "c7c5c4b90c9b632c27f2bfe05888f449",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "ca04089c-24b6-465e-9303-ea28c0d6f3c7",
+  "name": "Judoon Enforcers",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Judoon Enforcers",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 5,
+       "text": "{5}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Alien",
+      "Rhino",
+      "Soldier"
+     ]
+    },
+    "oracle_text": "Trample\nNo more than one creature can attack you each combat.\nSuspend 6—{1}{R}{W} (Rather than cast this card from your hand, you may pay {1}{R}{W} and exile it with six time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)",
+    "power": "8",
+    "toughness": "8",
+    "colors": 9,
+    "keywords": [
+     "Suspend",
+     "Trample"
+    ]
+   }
+  ],
+  "mana_value": 7,
+  "color_identity": 9,
+  "commander_legal": true,
+  "edhrec_rank": 12871,
+  "scryfall_uri": "https://scryfall.com/card/who/138/judoon-enforcers?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "ca04089c-24b6-465e-9303-ea28c0d6f3c7",
+   "name": "Judoon Enforcers",
+   "face": 0,
+   "face_name": "Judoon Enforcers",
+   "card_hash": "c7c5c4b90c9b632c27f2bfe05888f449",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Trample",
+     "keyword": "Trample"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "max-attackers-blockers",
+       "text": "No more than one creature can attack you each combat."
+      }
+     ],
+     "text": "No more than one creature can attack you each combat."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 73,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "time",
+       "text": "remove a time counter"
+      }
+     ],
+     "text": "At the beginning of your upkeep, remove a time counter.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        127
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 11,
+       "filter": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "counter_type": "time",
+       "text": "it has a time counter on it"
+      },
+      "functions_in": {
+       "$set": [
+        5
+       ]
+      },
+      "text": "at the beginning of your upkeep, if it is suspended"
+     },
+     "functions_in": {
+      "$set": [
+       5
+      ]
+     },
+     "keyword": "Suspend"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 103,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "cast it without paying its mana cost"
+      }
+     ],
+     "text": "When the last time counter is removed, cast it without paying its mana cost.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        43
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 11,
+       "filter": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 0,
+        "value": {
+         "$": "Value"
+        }
+       },
+       "counter_type": "time",
+       "text": "the last time counter was removed"
+      },
+      "functions_in": {
+       "$set": [
+        5
+       ]
+      },
+      "text": "when the last time counter is removed"
+     },
+     "functions_in": {
+      "$set": [
+       5
+      ]
+     },
+     "keyword": "Suspend"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "duration": 5,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "Haste",
+         "keyword": "Haste"
+        }
+       ],
+       "text": "it has haste"
+      }
+     ],
+     "text": "If you cast it this way, it gains haste until you lose control of it.",
+     "keyword": "Suspend"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

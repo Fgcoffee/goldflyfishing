@@ -1,0 +1,109 @@
+{
+ "ir_version": 2,
+ "oracle_id": "b39f228f-d146-49c6-bab4-5304e0f742d8",
+ "name": "Azure Fleet Admiral",
+ "card_hash": "77bd79857d0106edd12cd5905114783a",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "b39f228f-d146-49c6-bab4-5304e0f742d8",
+  "name": "Azure Fleet Admiral",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Azure Fleet Admiral",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Pirate"
+     ]
+    },
+    "oracle_text": "When this creature enters, you become the monarch.\nThis creature can't be blocked by creatures the monarch controls.",
+    "power": "3",
+    "toughness": "3",
+    "colors": 2
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 10456,
+  "scryfall_uri": "https://scryfall.com/card/lcc/144/azure-fleet-admiral?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "b39f228f-d146-49c6-bab4-5304e0f742d8",
+   "name": "Azure Fleet Admiral",
+   "face": 0,
+   "face_name": "Azure Fleet Admiral",
+   "card_hash": "77bd79857d0106edd12cd5905114783a",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 192,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "become the monarch"
+      }
+     ],
+     "text": "When this creature enters, you become the monarch.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "blocker-filter-restriction",
+       "text": "This creature can't be blocked by creatures the monarch controls."
+      }
+     ],
+     "text": "This creature can't be blocked by creatures the monarch controls."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
