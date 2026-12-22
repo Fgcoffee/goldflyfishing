@@ -1,0 +1,86 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d29078c0-1fb8-437a-81d1-bb319f646941",
+ "name": "Veteran Bodyguard",
+ "card_hash": "0a8428a3773bfa30b62b4a0c5c10b4c4",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d29078c0-1fb8-437a-81d1-bb319f646941",
+  "name": "Veteran Bodyguard",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Veteran Bodyguard",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human"
+     ]
+    },
+    "oracle_text": "As long as this creature is untapped, all damage that would be dealt to you by unblocked creatures is dealt to this creature instead.",
+    "power": "2",
+    "toughness": "5",
+    "colors": 1
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 28366,
+  "scryfall_uri": "https://scryfall.com/card/me4/32/veteran-bodyguard?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d29078c0-1fb8-437a-81d1-bb319f646941",
+   "name": "Veteran Bodyguard",
+   "face": 0,
+   "face_name": "Veteran Bodyguard",
+   "card_hash": "0a8428a3773bfa30b62b4a0c5c10b4c4",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "damage-redirect",
+       "text": "As long as this creature is untapped, all damage that would be dealt to you by unblocked creatures is dealt to this creature instead."
+      }
+     ],
+     "text": "As long as this creature is untapped, all damage that would be dealt to you by unblocked creatures is dealt to this creature instead."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

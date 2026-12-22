@@ -46,7 +46,7 @@ import { flag, ir, list, num } from "./ir_read";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "pt-defined-by-count"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "pt-defined-by-count"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -114,6 +114,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "others-enter-with-additional-counters": (e) => othersEnteringCountersOf(String(e.text ?? "")) !== null,
   "nonbasic-lands-are-type": (e) => bloodMoonTypeOf(String(e.text ?? "")) !== null,
   "prevent-all-damage": (e) => preventAllOf(String(e.text ?? "")) !== null,
+  "prevent-damage-if-would-be-dealt": (e) => preventSomeOf(String(e.text ?? "")) !== null,
   "blocker-filter-restriction": (e) => blockerFilterOf(String(e.text ?? "")) !== null,
   "min-blockers": (e) => minBlockersOf(String(e.text ?? "")) !== null,
   "max-attackers-blockers": (e) => combatLimitOf(String(e.text ?? "")) !== null,
@@ -1171,7 +1172,7 @@ export function isInactive(ability: Ability): boolean {
 export function activeAbilities(abilities: readonly Ability[]): readonly Ability[] {
   const kept = abilities.some(isInactive) ? abilities.filter((a) => !isInactive(a)) : abilities;
   return kept.some(isExpanded)
-    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : isPreventAllStatic(a) ? preventAllStatic(a) : isDescribedDamage(a) ? describedDamageAbility(a) : isCopyAbility(a) ? copyAbility(a) : isBlockerFilterStatic(a) ? blockerFilterStatic(a) : isPtCount(a) ? ptCountStatic(a) : a))
+    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : isPreventAllStatic(a) ? preventAllStatic(a) : isDescribedDamage(a) ? describedDamageAbility(a) : isCopyAbility(a) ? copyAbility(a) : isBlockerFilterStatic(a) ? blockerFilterStatic(a) : isDamageStatic(a) ? damageStatic(a) : isPtCount(a) ? ptCountStatic(a) : a))
     : kept;
 }
 
@@ -1293,6 +1294,104 @@ function preventAllStatic(a: Ability): Ability {
   if (out !== undefined) return out;
   const effect = list(a.effects).find((e) => num(e.kind) === DUMMY && e.rule === "prevent-all-damage")!;
   out = { ...a, effects: [preventAllOf(String(effect.text ?? ""))!.effect] } as unknown as Ability;
+  EXPANDED.set(a, out);
+  return out;
+}
+
+// -- prevent-damage-if-would-be-dealt, damage-redirect, damage-amount-increase -----------------
+
+const ANY_ZONE = { $set: [] as number[] };
+const COLOUR_WORDS: Record<string, number> = { white: Color.WHITE, blue: Color.BLUE, black: Color.BLACK, red: Color.RED, green: Color.GREEN };
+const capitalised = (w: string): string => w[0]!.toUpperCase() + w.slice(1);
+/** Card-type words, which are not subtypes ("a planeswalker you control"). */
+const TYPE_WORDS: ReadonlySet<string> = new Set(["creature", "permanent", "planeswalker", "artifact", "enchantment", "land", "battle", "token", "nontoken", "spell", "source"]);
+
+/**
+ * The source a damage replacement watches (CR 609.7: the damage's source),
+ * as a filter on `damage_source`; null is any source, undefined an unread
+ * wording. "A source" of a colour or controller is any object in any zone
+ * (a spell on the stack, a permanent, a card); "a spell" one on the stack
+ * (CR 112.1); "a creature" / "an artifact" a permanent (CR 109.2).
+ */
+function damageSourceOf(s: string): Record<string, unknown> | null | undefined {
+  if (s === "a source") return null;
+  if (s === "a source an opponent controls") return { $: "ObjectFilter", controller: ir("ControllerRelation.OPPONENT"), zones: ANY_ZONE };
+  if (s === "a source you control") return { $: "ObjectFilter", controller: ir("ControllerRelation.YOU"), zones: ANY_ZONE };
+  if (s === "a spell") return { $: "ObjectFilter", zones: { $set: [Zone.STACK] }, is_ability: false };
+  if (s === "a creature") return { $: "ObjectFilter", types_all: CardType.CREATURE };
+  if (s === "an artifact") return { $: "ObjectFilter", types_all: CardType.ARTIFACT };
+  const m = /^an? (white|blue|black|red|green) source$/.exec(s);
+  if (m !== null) return { $: "ObjectFilter", colors_any: COLOUR_WORDS[m[1]!], zones: ANY_ZONE };
+  return undefined;
+}
+
+/** Who is dealt the damage: `players` for a player, `targets` for a permanent; null if unread. */
+function damageRecipientOf(r: string): { players?: Record<string, unknown>; targets?: Record<string, unknown> } | null {
+  if (r === "you") return { players: YOU_FILTER };
+  if (r === "equipped creature") return { targets: { $: "ObjectFilter", types_all: CardType.CREATURE, has_attached: { $: "ObjectFilter", source_only: true } } };
+  let rest = r;
+  let players: Record<string, unknown> | undefined;
+  if (rest.startsWith("you or ")) {
+    players = YOU_FILTER;
+    rest = rest.slice("you or ".length);
+  }
+  const m = /^(a|another) ([a-z]+)(?: (creature))? you control$/.exec(rest);
+  if (m === null) return null;
+  const other = m[1] === "another";
+  const word = m[2]!;
+  let targets: Record<string, unknown>;
+  if (m[3] === undefined && word === "permanent") targets = yours({ other_than_source: other });
+  else if (m[3] === undefined && word === "creature") targets = yours({ types_all: CardType.CREATURE, other_than_source: other });
+  else if (m[3] === undefined && word === "planeswalker") targets = yours({ types_all: CardType.PLANESWALKER, other_than_source: other });
+  else if (TYPE_WORDS.has(word)) return null;
+  else targets = yours({ ...(m[3] !== undefined ? { types_all: CardType.CREATURE } : {}), subtypes_all: [capitalised(word)], other_than_source: other });
+  return players === undefined ? { targets } : { players, targets };
+}
+
+/**
+ * prevent-damage-if-would-be-dealt (CR 615.1a, 615.6: a static prevention
+ * effect, applied each time damage would be dealt), as PREVENT_DAMAGE:
+ * "If [source] would deal [combat] damage to [recipient], prevent N of that
+ * damage / that damage / half that damage, rounded up (Gisela) / all but N
+ * of that damage (Temple Altisaur)", and Plated Pegasus's "prevent 1 damage
+ * that spell would deal". Unread: "As long as ..." (Thunderstaff), X
+ * amounts (Cover of Winter, Shield of the Avatar), "3 or less" (Callous Giant).
+ */
+export function preventSomeOf(text: string): Record<string, unknown> | null {
+  const t = text.trim().replace(/\.$/, "").toLowerCase();
+  const base = { $: "Effect", kind: ir("EffectKind.PREVENT_DAMAGE"), text };
+  if (t === "if a spell would deal damage to a permanent or player, prevent 1 damage that spell would deal to that permanent or player") {
+    return { ...base, amount: { $: "Value", constant: 1 }, damage_source: damageSourceOf("a spell"), players: { $: "PlayerFilter", scope: ir("PlayerScope.EACH_PLAYER") }, targets: { $: "ObjectFilter" } };
+  }
+  const m = /^if (.+?) would deal (combat )?damage to (.+?), prevent (that damage|half that damage, rounded up|all but (\d+) of that damage|(\d+) of that damage)$/.exec(t);
+  if (m === null) return null;
+  const source = damageSourceOf(m[1]!);
+  const recipient = damageRecipientOf(m[3]!);
+  if (source === undefined || recipient === null) return null;
+  const how = m[4]!;
+  const shape =
+    how === "that damage" ? { amount: { $: "Value", constant: 0 } }
+    : how.startsWith("half") ? { amount: { $: "Value", constant: 0 }, prevent_share: "half-up" }
+    : m[5] !== undefined ? { amount: { $: "Value", constant: Number(m[5]) }, prevent_share: "all-but" }
+    : { amount: { $: "Value", constant: Number(m[6]) } };
+  if (shape.amount.constant < 0 || (m[6] !== undefined && shape.amount.constant === 0)) return null;
+  return { ...base, ...shape, ...(m[2] !== undefined ? { keywords: ["combat"] } : {}), ...(source !== null ? { damage_source: source } : {}), ...recipient };
+}
+
+/** The reading of one of the three damage-replacement kinds, or null. */
+function damageStaticOf(rule: unknown, text: string): Record<string, unknown> | null {
+  if (rule === "prevent-damage-if-would-be-dealt") return preventSomeOf(text);
+  return null;
+}
+const DAMAGE_STATICS: ReadonlySet<string> = new Set(["prevent-damage-if-would-be-dealt"]);
+const isDamageStatic = (a: Ability): boolean => num(a.kind) === STATIC && list(a.effects).some((e) => num(e.kind) === DUMMY && DAMAGE_STATICS.has(String(e.rule)) && damageStaticOf(e.rule, String(e.text ?? "")) !== null);
+
+/** The permanent's damage prevention / redirection / increase as the static replacement it is (CR 614, 615). */
+function damageStatic(a: Ability): Ability {
+  let out = EXPANDED.get(a);
+  if (out !== undefined) return out;
+  const effects = list(a.effects).map((e) => (num(e.kind) === DUMMY && DAMAGE_STATICS.has(String(e.rule)) ? (damageStaticOf(e.rule, String(e.text ?? "")) ?? e) : e));
+  out = { ...a, effects } as unknown as Ability;
   EXPANDED.set(a, out);
   return out;
 }
@@ -1714,7 +1813,7 @@ function ptCountStatic(a: Ability): Ability {
 }
 
 const isBloodMoon = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "nonbasic-lands-are-type" && bloodMoonTypeOf(String(e.text ?? "")) !== null);
-const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a) || isPreventAllStatic(a) || isDescribedDamage(a) || isCopyAbility(a) || isBlockerFilterStatic(a) || isPtCount(a);
+const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a) || isPreventAllStatic(a) || isDescribedDamage(a) || isCopyAbility(a) || isBlockerFilterStatic(a) || isDamageStatic(a) || isPtCount(a);
 
 /** "Nonbasic lands are Mountains." (Blood Moon, Harbinger of the Seas): the basic land type, or null. */
 export function bloodMoonTypeOf(text: string): string | null {
