@@ -156,7 +156,12 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
             abilities.extend(anchored)
             continue
         ability = _parse_line(line, result, is_permanent=is_permanent)
-        if len(ability) == 1 and (ability[0].unparsed or has_unread_placeholder(ability[0])):
+        if line.chapters and any(a.unparsed or has_unread_placeholder(a) for a in ability):
+            named = _named_chapters(line, is_permanent=is_permanent)
+            if named is not None:
+                del result.failures[failed:]
+                ability = named
+        elif len(ability) == 1 and (ability[0].unparsed or has_unread_placeholder(ability[0])):
             recognised = _dummy(line, is_permanent=is_permanent) or _named_body(ability[0])
             if recognised is not None:
                 # Recognised, not implemented: no longer a parse failure.
@@ -368,6 +373,28 @@ def _named_body(ability: Ability) -> Ability | None:
         # ability doing nothing while counted as working. Left unread.
         return None
     return _replace(ability, effects=(_replace(body, rule=found.name, text=words),))
+
+
+def _named_chapters(line: Line, *, is_permanent: bool) -> list[Ability] | None:
+    """A chapter whose instructions are a known shape the engine can't do yet:
+    still one chapter ability per number on the line (CR 714.2c), the kind as
+    its effect. As a plain ability it would drop out of the Saga's chapters,
+    and the Saga would be sacrificed at the last one left (CR 714.2d, 714.4).
+    None if it's no known shape, or, as in ``_named_body``, one the engine
+    builds only for a line on its own."""
+    from . import dummies
+
+    named = _dummy(line, is_permanent=is_permanent)
+    if named is None:
+        return None
+    for node in (n for effect in named.effects for n in effect.walk()):
+        if node.kind is EffectKind.DUMMY and (
+            node.rule in dummies.ENGINE_IMPLEMENTED
+            or node.rule in dummies.PARTIAL_KINDS
+            or dummies.BONUS in dummies.flags_of(node.rule, node.keywords)
+        ):
+            return None
+    return [chapter_ability(chapter, *named.effects, text=line.text) for chapter in line.chapters]
 
 
 def _dummy(line: Line, *, is_permanent: bool) -> Ability | None:
@@ -1018,7 +1045,7 @@ def _chapter(line: Line, result: ParsedFace) -> list[Ability]:
         build=lambda body: chapter_ability(line.chapters[0], *body, text=line.text),
     )
     if ability.unparsed:
-        return [ability]
+        return _unread_chapters(line)
     if _opens_with_a_back_reference(ability.effects):
         # "III - Return the exiled card to the battlefield": the card is the
         # one chapter I exiled, a link between two abilities (CR 607) that
@@ -1028,11 +1055,18 @@ def _chapter(line: Line, result: ParsedFace) -> list[Ability]:
         result.failures.append(
             ParseFailure(line.text, "refers back to another chapter", rule="chapter")
         )
-        return [Ability.unreadable(line.text)]
+        return _unread_chapters(line)
     return [
         chapter_ability(chapter, *ability.effects, text=line.text)
         for chapter in line.chapters
     ]
+
+
+def _unread_chapters(line: Line) -> list[Ability]:
+    """The outline of a chapter whose instructions can't be read: it triggers
+    and does nothing, and the Saga keeps its final chapter number (CR 714.2d)."""
+    held = _unread_placeholder("chapter", re.findall(r"[^\s]+", line.text), line.text)
+    return [chapter_ability(chapter, held, text=line.text) for chapter in line.chapters]
 
 
 def _opens_with_a_back_reference(effects) -> bool:

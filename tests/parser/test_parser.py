@@ -576,7 +576,7 @@ def test_a_flavor_word_may_open_with_a_keywords_name():
 def test_a_sentence_ending_in_a_quoted_ability_is_not_a_keyword_line():
     # Create, Destroy and Reveal are keyword actions, not keyword abilities.
     text = 'Create two 1/1 black Rat creature tokens with "This token can\'t block."'
-    assert [line.kind for line in split_abilities(text)] == [LineKind.PLAIN]
+    assert [line.kind for line in split_abilities(text)] == [LineKind.STATIC]
 
 
 def test_a_label_that_is_not_flavor_is_kept():
