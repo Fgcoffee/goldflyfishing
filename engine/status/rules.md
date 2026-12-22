@@ -1862,3 +1862,35 @@ every step costs more.
   War, Vault 87, The Horus Heresy, The Super Hero Civil War - for the
   parser), "remains tapped", "is enchanted", opponent's choice, power
   comparisons, "unless an opponent pays". Test: `gain_control_real.test.ts`.
+- **Built: `attached-object-static`, first group: 89 of 295 texts (66
+  wordings, 89 cards)** (22 Dec; Brotherhood Regalia, Angelic Destiny, Nim
+  Deathmantle, Arrest, Faith's Fetters, the Vows, T-45 Power Armor, Utter
+  Insignificance, On Serra's Wings, ...). An Aura's or Equipment's
+  "Enchanted/Equipped creature (or permanent) X, Y, and Z" is split into its
+  comma/"and" clauses; the text is read only when every clause is, and each
+  clause becomes the effect the parser builds for it alone ("Equipped
+  creature gets +2/+0.", "Enchanted creature can't block."), all in the one
+  static ability, so they share its timestamp across layers (CR 613.6,
+  613.7e). Clauses: "gets +N/+M" (MODIFY_PT, 7c, CR 613.4c); "has base
+  power and toughness N/M" (SET_PT, 7b); "has" plain keywords and "ward {N}"
+  (GRANT_ABILITY, layer 6; ward as the parser grants it, CR 702.21a); "loses
+  all abilities" (REMOVE_ABILITIES, layer 6) - but not beside a grant in the
+  same ability, whose result would hang on their order; "is a Knight [and
+  Spider Hero] in addition to its other [creature] types" / "is an artifact
+  in addition ..." (ADD_TYPE, CR 205.1b); plain "is a [colour] Zombie"
+  (creature types replaced, card types kept: CR 205.1a, the engine's
+  `replaces-types`; colour set, CR 105.3, layer 5); "is legendary"; "is
+  black"; "can't attack", "can't block", "can't attack or block", "can't be
+  blocked", "can't attack you or planeswalkers you control" (the parser's
+  restrictions, CR 508.1c, 509.1b); "doesn't untap during its controller's
+  untap step" (CR 502.3); "attacks each combat if able" (as the parser reads
+  the sentence alone: a granted requirement, CR 508.1d); "its activated
+  abilities can't be activated [unless they're mana abilities]" (CR 602.5,
+  mana and loyalty abilities included unless excepted). Engine fix with it:
+  a prohibition on activating mana abilities now holds while paying
+  (manaOptions, stillActivatable), not only for the listed action (Arrest
+  on Llanowar Elves). Not read yet: "is goaded", "for each" counts, "as long
+  as", "other" abilities/types, colours "in addition", quoted abilities,
+  protection, "is a ... creature with base power and toughness", names.
+  Test: `attached_object_static_real.test.ts` (IR exported to
+  attached_object_static_cards.json; Ward against Lightning Bolt included).
