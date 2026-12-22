@@ -386,6 +386,15 @@ DUMMIES = (
         whole=(r"if this would be destroyed, regenerate it\.",),
     ),
     Dummy(
+        "more-modes-if",
+        "the controller chooses (or may choose) both modes, or one or more, in place of one if the"
+        " condition holds as the modes are chosen (CR 601.2b, 700.2a)",
+        "700.2",
+        whole=(
+            r"if [^.]+, (?:you may )?choose (?:both|one or more|any number|two|three|all)(?: of them)? instead\.",
+        ),
+    ),
+    Dummy(
         "alternative-effect-if",
         "the ability does its second, stated effect instead of the first if the condition holds as it"
         " resolves (threshold, ferocious, landfall, delirium and the like)",
@@ -1022,6 +1031,129 @@ DUMMIES = (
         "702.142a",
         whole=(
             r"creatures you control can boast twice during each of your turns rather than once\.",
+        ),
+    ),
+    Dummy(
+        "effect-instead-if",
+        "the stated instruction replaces the one before it if the condition after it holds as the"
+        " spell or ability resolves (threshold, morbid, corrupted, metalcraft): a self-replacement"
+        " effect, so only one of the two is carried out",
+        "614.15",
+        whole=(r"[^.\"]+? instead(?: of [^.\"]+?)? if [^.\"]+\.",),
+    ),
+    Dummy(
+        "chain-copy-offer",
+        "the named player (the target's controller, or that player) may do what's stated; if they"
+        " do, they may copy this spell and may choose a new target for the copy, which carries the"
+        " same offer",
+        "707.10c",
+        rider=(
+            r"(?:then )?that [^.]+? may [^.]+\. if the player does, they may copy this spell and may choose"
+            r" (?:a new target|new targets) for that copy\.",
+            r"then that player may copy this spell and may choose new targets for the copy\.",
+        ),
+    ),
+    Dummy(
+        "for-each-moved-this-way",
+        "once for each object the spell just exiled, destroyed or had sacrificed (as it last"
+        " existed), do what's stated: usually its controller creates a token, searches or reveals",
+        "608.2c",
+        rider=(
+            r"for each [^.,]+? (?:exiled|destroyed|sacrificed|returned|discarded|milled) this way, (?![^.]*\binstead\b)[^.]+\.",
+        ),
+    ),
+    Dummy(
+        "upkeep-pay-or-lose",
+        "a delayed trigger at the beginning of your next upkeep: you may pay the stated cost; if you"
+        " don't, you lose the game (the Pacts)",
+        "603.7a",
+        whole=(
+            r"at the beginning of your next upkeep, pay (?:\{[^}]+\})+\. if you don't, you lose the game\.",
+        ),
+    ),
+    Dummy(
+        "mana-at-next-main-phase",
+        "a delayed trigger at the beginning of your next main phase: add the stated mana (an amount"
+        " equal to the countered spell's mana value, for example)",
+        "603.7a",
+        whole=(
+            r"at the beginning of (?:your|the) next main phase(?: this turn)?, (?:you may )?add [^.]+\.",
+            r"add (?:\{[^}]+\})+ at the beginning of your next main phase(?: this turn)?\.",
+        ),
+        rider=(
+            r"at the beginning of (?:your|the) next main phase(?: this turn)?, (?:you may )?add [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "enchant-described-object",
+        "the Aura can target as a spell, and be attached to, only an object of the kinds the words"
+        " list or describe (one of several types, colours or attached Auras)",
+        "702.5a",
+        whole=(r"enchant (?!player\.|opponent\.)[a-z][^.:\"]*?(?:,| or | with )[^.:\"]+\.",),
+    ),
+    Dummy(
+        "return-with-lesser-mana-value",
+        "the target card (or a card you choose) moves from the graveyard or hand where stated; its"
+        " mana value has to be less than (or no more than) that of the object the trigger was about,"
+        " as it last existed",
+        "202.3",
+        whole=(
+            r"(?:return|put) [^.]*?(?:with|of) (?:equal or )?lesser mana value [^.]*?(?:to|onto) [^.]+\.",
+            r"return to your hand target [^.]+? with (?:equal or )?lesser mana value\.",
+        ),
+    ),
+    Dummy(
+        "unless-pays-described-amount",
+        "the instruction happens unless the named player pays {X} as it resolves, where X is counted"
+        " from the game (a power, a mana value, a number of counters, a devotion)",
+        "118.12a",
+        whole=(
+            r"[^.\"]+? unless (?:that player|its controller|their controller|any player|they|you) pays? \{x\}, where x is [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "unless-name-is-shared",
+        "do what's stated if the object that entered shares no name with the listed objects, checked"
+        " as the trigger happens and again as it resolves (CR 603.4)",
+        "201.2a",
+        whole=(r"if (?:it|that [a-z]+) doesn't have the same name as [^.]+?, [^.]+\.",),
+    ),
+    Dummy(
+        "copy-then-return-spell",
+        "copy the target spell, then return the original from the stack to its owner's hand; you may"
+        " choose new targets for the copy",
+        "707.10",
+        whole=(
+            r"copy target [^.]+? spell, then return it to its owner's hand\. you may choose new targets for the copy\.",
+        ),
+    ),
+    Dummy(
+        "return-distinct-mana-values",
+        "any number of target cards return to the battlefield; no two chosen targets may have the"
+        " same mana value, and each is within the stated limit",
+        "115.1",
+        whole=(
+            r"return (?:from your graveyard to the battlefield )?any number of target [^.]+? that each have a different"
+            r" mana value [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "keep-some-sacrifice-rest",
+        "the named player chooses (or puts a counter on) the stated number of objects they control,"
+        " then sacrifices the rest of that kind",
+        "701.21a",
+        whole=(
+            r"(?:each player|that player|target player|each opponent|target opponent)(?: who [^.,]+?)? (?:chooses|puts an? [a-z]+ counter on)"
+            r" [^.]+? they control(?:,)?(?: and| then) sacrifices the rest\.",
+        ),
+    ),
+    Dummy(
+        "restriction-while-counter-remains",
+        "each object the counters were just put on can't attack (or do what's stated) for as long as"
+        " it has that counter on it",
+        "611.2b",
+        whole=(
+            r"(?:each of those [a-z]+|that [a-z]+|it) (?:can't|doesn't) [^.]+? for as long as it has an? [a-z]+ counter on it\.",
         ),
     ),
     Dummy(

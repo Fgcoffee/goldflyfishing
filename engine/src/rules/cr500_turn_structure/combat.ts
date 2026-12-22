@@ -11,7 +11,7 @@
  * (CR 510.4), checked at that moment. Blocked stays blocked (CR 509.1h).
  */
 
-import { attackConditionHolds, blockCapacity, hasPlaceholder } from "../dummies";
+import { attackConditionHolds, blockCapacity, hasPlaceholder, minimumBlockers } from "../dummies";
 import type { Ability, Effect } from "../../ir";
 import { CardType, Color, Duration, Phase, Step } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -635,12 +635,23 @@ function hasUnblockableLandwalk(game: Game, attacker: GameObject, defender: Play
   return false;
 }
 
-/** CR 702.111b: a single blocker on a menace attacker is an illegal block, removed. */
+/**
+ * The fewest creatures that may block this attacker (CR 509.1b): two with
+ * menace (CR 702.111b), more under "can't be blocked except by N or more
+ * creatures" (min-blockers, rules/dummies.ts); every one is obeyed.
+ */
+export function fewestBlockers(game: Game, attacker: GameObject): number {
+  return Math.max(hasKeyword(charsOf(game, attacker), "Menace") ? 2 : 1, minimumBlockers(game, attacker));
+}
+
+/** CR 702.111b, 509.1b: too few blockers on a menace (or min-blockers) attacker is an illegal block, removed. */
 function enforceMenace(game: Game, combat: Combat): void {
   for (const [attackerId, blockers] of [...combat.blockers]) {
     const attacker = game.objects.get(attackerId);
-    if (attacker === undefined || !hasKeyword(charsOf(game, attacker), "Menace")) continue;
-    if (blockers.length > 0 && blockers.length < 2) {
+    if (attacker === undefined) continue;
+    const fewest = fewestBlockers(game, attacker);
+    if (fewest < 2) continue;
+    if (blockers.length > 0 && blockers.length < fewest) {
       for (const blockerId of blockers) {
         const blocked = combat.blocking.get(blockerId) ?? [];
         removeFirst(blocked, attackerId);

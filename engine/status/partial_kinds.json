@@ -477,6 +477,14 @@
   ],
   "rejected": []
  },
+ "min-blockers": {
+  "accepted": [
+   "Each creature you control with menace can't be blocked except by three or more creatures.",
+   "This creature can't be blocked except by six or more creatures.",
+   "This creature can't be blocked except by three or more creatures."
+  ],
+  "rejected": []
+ },
  "next-time-this-turn": {
   "accepted": [
    "The next time a black or red source of your choice would deal damage to you this turn, prevent that damage.",
