@@ -90,6 +90,24 @@
    "Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest mana value among your commanders. It's still a land."
   ]
  },
+ "becomes-creature-with-quoted-ability": {
+  "accepted": [
+   "If this land isn't a creature, it becomes a 2/4 Wizard creature with \"Whenever you cast an instant or sorcery spell, this creature gets +1/+0 until end of turn.\" It's still a land.",
+   "Until end of turn, enchanted Plains becomes a 2/5 white Spirit creature with \"Whenever this creature deals damage, its controller gains that much life.\" It's still a land.",
+   "Until end of turn, enchanted Swamp becomes a 2/2 black Spirit creature with \"{B}: This creature gets +1/+1 until end of turn.\" It's still a land.",
+   "Until end of turn, this artifact becomes a Construct artifact creature with \"This creature's power and toughness are each equal to the number of charge counters on it.\"",
+   "Until end of turn, this land becomes a 1/4 blue and red Elemental creature with \"{0}: Switch this creature's power and toughness until end of turn.\" It's still a land.",
+   "Until end of turn, this land becomes a 2/1 blue and red Elemental creature with \"During your turn, this creature has first strike.\" It's still a land.",
+   "Until end of turn, this land becomes a 2/2 black and red Elemental creature with \"{X}: This creature gets +X/+0 until end of turn.\" It's still a land.",
+   "Until end of turn, this land becomes a 3/3 red and green Elemental creature with \"Whenever this creature attacks, put a +1/+1 counter on it.\" It's still a land.",
+   "Until end of turn, this land becomes a black and green Plant Zombie creature with \"This creature's power and toughness are each equal to the number of creature cards in your graveyard.\" It's still a land."
+  ],
+  "rejected": [
+   "If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
+   "Until end of turn, this land becomes a 3/2 red Goblin creature with \"Whenever this creature attacks, create a 1/1 red Goblin creature token that's tapped and attacking.\" It's still a land.",
+   "Until end of turn, this land becomes a 3/3 black Beholder creature with menace and \"Whenever this creature attacks, exile target card from defending player's graveyard.\" It's still a land."
+  ]
+ },
  "block-additional-creatures": {
   "accepted": [
    "As long as this artifact is a creature, it can block an additional creature each combat.",
@@ -265,6 +283,29 @@
    "Damage that would be dealt by this creature can't be prevented."
   ],
   "rejected": []
+ },
+ "damage-redirect": {
+  "accepted": [
+   "All damage that would be dealt to you and other permanents you control is dealt to this creature instead.",
+   "All damage that would be dealt to you is dealt to enchanted creature instead.",
+   "All damage that would be dealt to you is dealt to equipped creature instead.",
+   "All damage that would be dealt to you is dealt to this creature instead."
+  ],
+  "rejected": [
+   "All combat damage that would be dealt to you this turn by target unblocked creature is dealt to its controller instead.",
+   "All combat damage that would be dealt to you this turn is dealt to target attacking creature instead.",
+   "All damage that would be dealt this turn by target sorcery spell is dealt to that spell's controller instead.",
+   "All damage that would be dealt this turn to target creature you control by a source of your choice is dealt to another target creature instead.",
+   "All damage that would be dealt to enchanted creature is dealt to its controller instead.",
+   "All damage that would be dealt to target creature this turn is dealt to you instead.",
+   "As long as this creature is untapped, all combat damage that would be dealt to you by unblocked creatures is dealt to this creature instead.",
+   "As long as this creature is untapped, all damage that would be dealt to you by artifacts is dealt to this creature instead.",
+   "As long as this creature is untapped, all damage that would be dealt to you by unblocked creatures is dealt to this creature instead.",
+   "The next 1 damage that would be dealt to target creature this turn is dealt to another target creature instead.",
+   "The next 2 damage that a source of your choice would deal to you and/or permanents you control this turn is dealt to any target instead.",
+   "The next X damage that a source of your choice would deal to you and/or creatures you control this turn is dealt to any target instead.",
+   "The next X damage that would be dealt to target creature, planeswalker, or player this turn is dealt to another target creature, planeswalker, or player instead."
+  ]
  },
  "damage-to-described-recipients": {
   "accepted": [
@@ -463,6 +504,37 @@
    "If one or more tokens would be created under your control, those tokens plus a 1/1 green Frog creature token are created instead.",
    "If one or more tokens would be created under your control, those tokens plus a Mutagen token are created instead.",
    "If you would create one or more tokens, instead create those tokens plus an additional Food token."
+  ]
+ },
+ "gain-control": {
+  "accepted": [
+   "Gain control of target Thrull for as long as you control this creature.",
+   "Gain control of target Vampire for as long as you control this.",
+   "Gain control of target artifact for as long as you control this creature.",
+   "Gain control of target creature for as long as this creature remains on the battlefield.",
+   "Gain control of target creature with a +1/+1 counter on it for as long as this creature remains on the battlefield.",
+   "Gain control of target nonartifact, nonblack creature."
+  ],
+  "rejected": [
+   "For as long as this creature remains tapped, gain control of target creature of an opponent's choice they control.",
+   "For each opponent, gain control of up to one target nonlegendary creature that player controls for as long as this Saga remains on the battlefield.",
+   "Gain control of target Dragon for as long as you control this and this remains tapped.",
+   "Gain control of target creature for as long as that creature is enchanted.",
+   "Gain control of target creature for as long as this Saga remains on the battlefield.",
+   "Gain control of target creature for as long as you control this and this remains tapped.",
+   "Gain control of target creature for as long as you control this artifact and this artifact remains tapped.",
+   "Gain control of target creature if its power is less than or equal to the number of colors of mana spent to cast this spell.",
+   "Gain control of target creature of an opponent's choice they control.",
+   "Gain control of target creature that isn't of the chosen type for as long as this creature remains tapped.",
+   "Gain control of target creature whose controller controls an Island for as long as you control this creature and this creature remains tapped.",
+   "Gain control of target creature with power less than or equal to the number of Islands you control for as long as this artifact remains tapped.",
+   "Gain control of target creature with power less than or equal to this creature's power for as long as this creature remains tapped and that creature's power remains less than or equal to this creature's power.",
+   "Gain control of target legendary creature for as long as you control this creature and this creature remains tapped.",
+   "Gain control of target non-Mutant creature for as long as you control this Saga.",
+   "Gain control of target nonartifact, nonblack creature that attacked you this turn and put a -1/-0 counter on it.",
+   "Gain control of up to two target creatures with total mana value 6 or less for as long as this Saga remains on the battlefield.",
+   "Unless an opponent pays {2}, gain control of target artifact for as long as this creature remains on the battlefield.",
+   "{T}, Remove one or more +1/+1 counters from this creature: Gain control of target creature with power less than or equal to the number of +1/+1 counters removed this way."
   ]
  },
  "graveyard-replacement": {

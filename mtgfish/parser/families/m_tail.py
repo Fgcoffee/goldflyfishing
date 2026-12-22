@@ -19,6 +19,15 @@ _PLAYER = r"(?:you|each player|each opponent|each other player|your opponents|pl
 _UNTIL = r"(?:until end of turn, |this turn, )?"
 _UNTIL_TAIL = r"(?: until end of turn| this turn)?"
 
+_BECOMES_COLOUR_OR_TYPE = (
+    r"[^.,\"]+? becomes? (?:an? (?:(?:white|blue|black|red|green|colorless)(?: and [a-z]+)? )?"
+    r"(?!copy\b|creature\b|[a-z]+ creature\b)[a-z-]+"
+    r"|(?:white|blue|black|red|green|colorless)(?: and [a-z]+)?(?: [a-z-]+s)?)"
+    r"(?: in addition to (?:its|their) other (?:colors and types|creature types|colors|types))?"
+    r"(?: with base power and toughness \d+/\d+(?:, (?!loses|gains|gets|has|is)[a-z ]+)*"
+    r"(?:,? and (?!loses|gains|gets|has|is)[a-z ]+)?)?"
+)
+
 DUMMIES = (
     # -- Mana -----------------------------------------------------------------
     Dummy(
@@ -1165,6 +1174,158 @@ DUMMIES = (
             r"(?:(?:you|target player|target opponent|each player|that player|its controller"
             r"|that creature's controller) )?reveals? cards from the top of (?:your|their) library"
             r" until (?:you|they) reveals? (?:an? |two |three |x )[^.,]*?\bcards?\b[^.,]*\.",
+        ),
+    ),
+    # -- keywords with a cost in words, a described quality or X (22 Dec) --
+    Dummy(
+        "keyword-cost-in-words",
+        "the keyword's cost is the stated action (pay life, reveal, sacrifice, move or remove a"
+        " counter, or a choice of two costs), paid wherever that keyword's mana cost would be"
+        " (related: morph-reveal-cost, cumulative-upkeep-action, equip-other-cost)",
+        "118.1",
+        whole=(r"(?:reconfigure|megamorph|madness|echo|unearth|disguise) - [^:.\"]+\.",),
+    ),
+    Dummy(
+        "equip-described",
+        'equip that may target only a creature you control with the stated quality; "equip'
+        ' planeswalker" attaches to a planeswalker you control as though it were a creature'
+        " (CR 702.6e)",
+        "702.6c",
+        whole=(r"equip [a-z][a-z' ]*? (?:\{[^}]+\})+\.",),
+    ),
+    Dummy(
+        "protection-from-described",
+        "protection from everything with the stated quality (a supertype, a mana value range, being"
+        " cast this turn, a counter on it): it can't be damaged, enchanted, equipped, blocked or"
+        " targeted by such objects",
+        "702.16a",
+        whole=(r"protection from [^.\"]+\.",),
+    ),
+    Dummy(
+        "hexproof-from-described",
+        "your opponents can't target this with spells or abilities of the stated kind",
+        "702.11d",
+        whole=(r"hexproof from [^.\"]+\.",),
+    ),
+    Dummy(
+        "affinity-for-described",
+        "this spell costs {1} less to cast for each object of the stated kind you control",
+        "702.41a",
+        whole=(r"affinity for [^.\"]+\.",),
+    ),
+    Dummy(
+        "suspend-x",
+        "suspend with X chosen as the card is exiled: it gets X time counters, X is part of the"
+        " cost paid then, and X can't be 0",
+        "702.62a",
+        whole=(r"suspend x - (?:\{[^}]+\})+\. x can't be 0\.",),
+    ),
+    Dummy(
+        "craft-with-described",
+        "craft whose materials are the stated objects, exiled from among permanents you control and"
+        " cards in your graveyard as part of the cost",
+        "702.167a",
+        whole=(r"craft with [^.\"{]+ (?:\{[^}]+\})+\.",),
+    ),
+    Dummy(
+        "emerge-from-quality",
+        "emerge that sacrifices a permanent with the stated quality instead of a creature; the cost"
+        " is reduced by that permanent's mana value",
+        "702.119b",
+        whole=(r"emerge from [a-z ]+ (?:\{[^}]+\})+\.",),
+    ),
+    Dummy(
+        "trample-over-planeswalkers",
+        "attacking a planeswalker, this may assign its combat damage past the planeswalker's loyalty"
+        " to the planeswalker's controller",
+        "702.19c",
+        whole=(r"trample over planeswalkers\.",),
+    ),
+    Dummy(
+        "bloodthirst-x",
+        "this enters with X +1/+1 counters on it, where X is the total damage your opponents have"
+        " been dealt this turn",
+        "702.54b",
+        whole=(r"bloodthirst x\.",),
+    ),
+    Dummy(
+        "modular-sunburst",
+        "modular whose number is the number of colours of mana spent to cast this",
+        "702.44c",
+        whole=(r"modular - sunburst\.",),
+    ),
+    Dummy(
+        "attack-cost-other-than-mana",
+        "this creature can't attack (or block) unless you pay the stated cost as attackers (or"
+        " blockers) are declared: sacrifice, return or discard what's named",
+        "508.1h",
+        whole=(
+            r"this creature can't (?:attack|block|attack or block) unless you (?:sacrifice|return|discard|exile|tap) [^.\"]+\.",
+        ),
+    ),
+    Dummy(
+        "creatures-deal-damage-by-own-stat",
+        "each creature named (one target, every creature of a kind, this one) is the source of damage"
+        " equal to its own power or toughness, dealt to the recipient named, or to itself; its"
+        " lifelink, deathtouch and other damage abilities apply",
+        "120.7",
+        whole=(
+            r"(?:you may have )?[^.,\":]+? deals? damage equal to (?:its|their) (?:power|toughness)"
+            r"(?: plus [a-z0-9]+)? to [^.,\"]+\.",
+            r"[^.,\":]+? deals? damage to [^.,\"]+? equal to (?:its|their) (?:power|toughness)\.",
+        ),
+    ),
+    Dummy(
+        "base-pt-becomes-equal-to",
+        "base power, toughness or both are set (layer 7b) to an amount: another creature's own"
+        " values or a count; set once as it resolves if it lasts until end of turn, kept up to date"
+        " if it is a static ability",
+        "613.4b",
+        whole=(
+            r"[^.,\"]*?\bbase power(?: and toughness)?\b[^.,\"]*? equal to [^.,\"]+\.",
+            r"[^.,\"]*? base power and toughness become equal to [^.,\"]+\.",
+        ),
+    ),
+    Dummy(
+        "others-enter-with-counters-scaled",
+        "the objects of the stated kind enter with additional counters, one for each of the things"
+        " counted as they enter: a replacement effect of this permanent on other permanents",
+        "614.1c",
+        whole=(
+            r"[^.,\"]+? enters? with (?:an additional|a number of additional|[a-z]+ additional)"
+            r" [^.,\"]*?counters? on (?:it|them) (?:for each|equal to) [^.\"]+\.",
+        ),
+    ),
+    Dummy(
+        "attack-or-block-cost-for-each",
+        "the creatures named can't attack (or block) unless their controller pays the stated cost,"
+        " mana, life or sacrificed permanents, once for each such creature as they are declared",
+        "508.1h",
+        whole=(
+            r"[^.,\"]+? can't (?:attack|block)[^.,\"]*? unless their controller (?:pays|sacrifices)"
+            r" [^.,\"]+? for each [^.\"]+\.",
+        ),
+    ),
+    Dummy(
+        "reselect-attacked-player-or-permanent",
+        "you may choose anew which player, planeswalker or battle the attacking creature named is"
+        " attacking; it isn't removed from combat and hasn't attacked a second time",
+        "508.7",
+        whole=(
+            r"(?:for each (?:attacking creature|of them), )?you may reselect which player or permanent"
+            r" (?:that creature|this|this creature|target [^.,]+?|it) is attacking\.",
+        ),
+    ),
+    Dummy(
+        "becomes-stated-colour-or-type",
+        "until end of turn the object named is the stated colour(s), creature type, or both, in place"
+        ' of the ones it had unless the words say "in addition", with the stated base power and'
+        " toughness and abilities where given"
+        " (related: becomes-chosen-colour, target-becomes-creature)",
+        "205.1a",
+        whole=(
+            rf"{_BECOMES_COLOUR_OR_TYPE} until end of turn\.",
+            rf"until end of turn, {_BECOMES_COLOUR_OR_TYPE}\.",
         ),
     ),
 )

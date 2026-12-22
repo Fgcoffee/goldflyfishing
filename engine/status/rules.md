@@ -1029,6 +1029,27 @@ things, which I haven't started (for the auditor to decide):
   damage that would be dealt to ..." become static prevention effects.
   Targeted and chosen-source wordings stay unread (9 of 46). Test:
   `prevent_all_real.test.ts`. Unlock review: 0 errors, 0 differ.
+- **Built: `becomes-creature-with-quoted-ability`** (22 Dec; Raging Ravine,
+  Restless Spire, Lavaclaw Reaches, Wandering Fumarole, Great Hall of the
+  Biblioplex, Svogthos, Chimeric Mass, Genju of the Fields and Fens). The
+  animation as `becomes-creature-until-end-of-turn` (layers 4, 5, 7b; types
+  kept per CR 205.1b), plus the quoted ability granted in layer 6 (CR
+  613.1f) with the effect's timestamp (CR 613.7a). The quoted ability's IR
+  is the parser's own reading of it, generated into
+  `engine/src/rules/quoted_abilities.ts` by `python -m
+  mtgfish.tools.quoted_abilities --write`. Affected object fixed at
+  resolution (CR 611.2c): the source, or the land the Genju enchants. No
+  stated duration: until the game ends (CR 611.2a, Great Hall); "if this
+  land isn't a creature": nothing happens if it is one. A quoted "power
+  and toughness are each equal to" is no CDA once granted (CR 604.3a (2),
+  (4)): it applies in layer 7b, not 7a. Engine fix in layers.ts: a static
+  ability granted in layer 6 whose own effect is a layer-6 grant (Restless
+  Spire's "this creature has first strike") now applies after the grant
+  (CR 613.8a); before, it was collected only for layers 7 on. Unread (3 of
+  12): Den of the Bugbear and Hive of the Eye Tyrant (the parser doesn't
+  read their quoted triggers), Iron Man Armor (an Equipment that becomes a
+  creature must become unattached, CR 301.5c, a state-based action the
+  engine lacks). Test: `quoted_animation_real.test.ts`.
 - **Built: `blocker-filter-restriction`** (22 Dec; Signal Pest, Prowler's
   Helm, Canopy Cover, Wandering Wolf, Silumgar Assassin, Prehistoric Pet,
   Shifting Sliver, Midnight Pathlighter, Dread Charge, ...). CR 509.1b: read
@@ -1184,6 +1205,22 @@ things, which I haven't started (for the auditor to decide):
   25 texts (20 of 24 distinct wordings). Test: `prevent_some_real.test.ts`; its cards' IR is in
   `engine/test/rules/fixtures_damage/` (`addRealDocuments`), since
   schema/fixtures is others' to regenerate.
+- **Built: `damage-redirect`, the static wordings** (22 Dec; Pariah,
+  Pariah's Shield, With Great Power . . ., Protector of the Crown, Empyrial
+  Archangel, Palisade Giant, Ancient Adamantoise). CR 614.9: "All damage
+  that would be dealt to you [and other permanents you control] is dealt to
+  this creature / enchanted creature / equipped creature instead" is a
+  static REDIRECT_DAMAGE whose destination is read as the damage would be
+  dealt (`redirectRule` "self" / "host"); if that permanent has left the
+  battlefield or is no longer a battle, creature or planeswalker, the
+  effect does nothing (CR 614.9). dealDamage deals the redirected damage to
+  the new recipient (same source, still combat damage if it was); then the
+  other replacements are asked again (CR 616.2) and each applies once (CR
+  614.5), so Pariah with Urza's Armor is the affected player's order (CR
+  616.1): 3 or 2 to the creature. Unread: the targeted and "this turn"
+  spells (Mirror Strike, Kor Chant, Harm's Way, Captain's Maneuver ...),
+  the untapped Bodyguards, Treacherous Link (to a player): 7 of 21 texts (4
+  of 17 wordings). Test: `damage_redirect_real.test.ts`.
 - **Built: `maximum-hand-size-change`, `additional-land-plays`,
   `mana-doesnt-empty`** (22 Dec). CR 402.2 / 514.1: Minamo Scrollkeeper, the
   Misers, Thought Eaters, Null Profusion, Necrodominance change the maximum
@@ -1721,3 +1758,17 @@ every step costs more.
   now. paying.ts's note on a null payment context was also marked F61; it
   is no crash (no caller reaches it), so it is a plain comment now.
 - Answered (auditor): no build fingerprint per record; the run's is enough.
+- **Built: `gain-control`, 6 of 25 wordings** (22 Dec; Olivia Voldaren,
+  Infernal Denizen, Cytoplast Manipulator, Aladdin, Thrull Champion, Ritual
+  of the Machine). Read into the engine's GAIN_CONTROL (CR 613.1b, layer 2;
+  timestamp order, CR 613.7; summoning sick, CR 302.6): no duration lasts
+  indefinitely (CR 611.2a); "for as long as this [creature] remains on the
+  battlefield" is WHILE_SOURCE_PERSISTS; "for as long as you control this
+  [creature]" is that plus the keyword `while-you-control-source`, which
+  `applyControl` ends once the source's controller isn't the effect's, for
+  good (CR 611.2b), and which does nothing if you don't control the source
+  as it resolves. A spell's (static-kind) ability is read as the spell.
+  Not read: "this Saga" (the parser gives chapter I no trigger: The Akroan
+  War, Vault 87, The Horus Heresy, The Super Hero Civil War - for the
+  parser), "remains tapped", "is enchanted", opponent's choice, power
+  comparisons, "unless an opponent pays". Test: `gain_control_real.test.ts`.
