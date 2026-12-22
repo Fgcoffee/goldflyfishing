@@ -1,0 +1,129 @@
+{
+ "ir_version": 2,
+ "oracle_id": "bd50ba7a-e360-4074-99dc-e3d4c6824d77",
+ "name": "Slithering Shade",
+ "card_hash": "a11ed89f2c7827333c050dace820010a",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "bd50ba7a-e360-4074-99dc-e3d4c6824d77",
+  "name": "Slithering Shade",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Slithering Shade",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Shade"
+     ]
+    },
+    "oracle_text": "Defender (This creature can't attack.)\n{B}: This creature gets +1/+1 until end of turn.\nHellbent \u2014 This creature can attack as though it didn't have defender as long as you have no cards in hand.",
+    "power": "0",
+    "toughness": "1",
+    "colors": 4,
+    "keywords": [
+     "Defender",
+     "Hellbent"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 29577,
+  "scryfall_uri": "https://scryfall.com/card/dis/55/slithering-shade?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "bd50ba7a-e360-4074-99dc-e3d4c6824d77",
+   "name": "Slithering Shade",
+   "face": 0,
+   "face_name": "Slithering Shade",
+   "card_hash": "a11ed89f2c7827333c050dace820010a",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Defender",
+     "keyword": "Defender"
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "amount2": {
+        "$": "Value",
+        "constant": 1
+       },
+       "duration": 1,
+       "text": "gets +1/+1"
+      }
+     ],
+     "text": "{B}: This creature gets +1/+1 until end of turn.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 4,
+           "text": "{B}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "attack-as-though-no-defender",
+       "text": "This creature can attack as though it didn't have defender as long as you have no cards in hand."
+      }
+     ],
+     "text": "This creature can attack as though it didn't have defender as long as you have no cards in hand."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

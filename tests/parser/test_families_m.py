@@ -11,6 +11,80 @@ from mtgfish.parser import dummies
 from mtgfish.parser.families import m_tail
 
 MATCHES = [
+    ("becomes-stated-colour-or-type", "this becomes a Dragon until end of turn"),
+    (
+        "becomes-stated-colour-or-type",
+        "target creature becomes a blue and red Dragon with base power and toughness 4/4 until end of turn",
+    ),
+    (
+        "becomes-stated-colour-or-type",
+        "those creatures become blue Illusions in addition to their other colors and types until end of turn",
+    ),
+    ("becomes-stated-colour-or-type", "target artifact creature becomes blue until end of turn"),
+    ("keyword-cost-in-words", "Madness - Pay six {C}"),
+    ("keyword-cost-in-words", "Reconfigure - Pay {2} or {E}{E}{E}"),
+    (
+        "creatures-deal-damage-by-own-stat",
+        "Each creature you control deals damage equal to its power to each opponent",
+    ),
+    (
+        "creatures-deal-damage-by-own-stat",
+        "Each creature deals damage to itself equal to its power.",
+    ),
+    (
+        "creatures-deal-damage-by-own-stat",
+        "you may have it deal damage equal to its power to you and any target",
+    ),
+    (
+        "base-pt-becomes-equal-to",
+        "you may have this creature's base power become equal to that creature's power until end of turn",
+    ),
+    (
+        "base-pt-becomes-equal-to",
+        "Creatures you control have base power and toughness each equal to the number of creatures you control.",
+    ),
+    (
+        "others-enter-with-counters-scaled",
+        "Nontoken creatures you control enter with an additional +1/+1 counter on them for each creature that died under your control this turn.",
+    ),
+    (
+        "others-enter-with-counters-scaled",
+        "that creature enters with an additional +1/+1 counter on it for each Dog and/or Wolf you control",
+    ),
+    (
+        "attack-or-block-cost-for-each",
+        "Nonblack creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you.",
+    ),
+    (
+        "attack-or-block-cost-for-each",
+        "Nonblue creatures can't block creatures you control unless their controller pays 1 life for each blocking creature they control.",
+    ),
+    (
+        "reselect-attacked-player-or-permanent",
+        "For each of them, you may reselect which player or permanent that creature is attacking.",
+    ),
+    (
+        "reselect-attacked-player-or-permanent",
+        "for each attacking creature, you may reselect which player or permanent that creature is attacking",
+    ),
+    ("equip-described", "Equip planeswalker {1}"),
+    ("equip-described", "Equip worthy {1}"),
+    ("protection-from-described", "protection from mana value 3 or greater"),
+    ("protection-from-described", "Protection from snow"),
+    ("hexproof-from-described", "hexproof from activated and triggered abilities"),
+    ("affinity-for-described", "Affinity for outlaws"),
+    ("suspend-x", "Suspend X - {X}{3}{U}. X can't be 0"),
+    ("craft-with-described", "Craft with two that share a card type {6}"),
+    ("craft-with-described", "Craft with four or more nonlands with activated abilities {8}{U}"),
+    ("emerge-from-quality", "Emerge from artifact {5}{B}{B}"),
+    ("trample-over-planeswalkers", "Trample over planeswalkers"),
+    ("bloodthirst-x", "Bloodthirst X"),
+    ("modular-sunburst", "Modular - Sunburst"),
+    ("attack-cost-other-than-mana", "This creature can't attack unless you sacrifice two Islands."),
+    (
+        "attack-cost-other-than-mana",
+        "This creature can't attack unless you return an enchantment you control to its owner's hand.",
+    ),
     (
         "spend-mana-as-any-type",
         "you may spend mana as though it were mana of any color to activate those abilities",
@@ -422,6 +496,81 @@ MATCHES = [
     ("players-cant-search-libraries", "players can't search libraries"),
     ("additional-beginning-phase", "there is an additional beginning phase after this phase"),
     ("cant-cast-during-combat", "your opponents can't cast spells during combat"),
+    (
+        "effect-instead-if",
+        "add {B}{B}{B}{B}{B} instead if there are seven or more cards in your graveyard",
+    ),
+    ("effect-instead-if", "destroy those creatures instead if you have no cards in hand"),
+    (
+        "effect-instead-if",
+        "this deals 3 damage to each of those permanents and/or players instead if there are seven or more cards in your graveyard",
+    ),
+    (
+        "effect-instead-if",
+        "each player sacrifices all lands they control instead if there are seven or more cards in your graveyard",
+    ),
+    (
+        "effect-instead-if",
+        "put that card onto the battlefield instead of putting it into your hand if a creature died this turn",
+    ),
+    ("more-modes-if", "if this spell was cast using teamwork, choose both instead"),
+    ("more-modes-if", "if you have exactly 13 life, you may choose both instead"),
+    (
+        "upkeep-pay-or-lose",
+        "at the beginning of your next upkeep, pay {3}{U}{U}. if you don't, you lose the game",
+    ),
+    (
+        "upkeep-pay-or-lose",
+        "at the beginning of your next upkeep, pay {2}{G}{G}. if you don't, you lose the game",
+    ),
+    (
+        "mana-at-next-main-phase",
+        "at the beginning of your next main phase, add an amount of {C} equal to that spell's mana value",
+    ),
+    ("mana-at-next-main-phase", "add {R} at the beginning of your next main phase this turn"),
+    ("enchant-described-object", "enchant creature, land, or planeswalker"),
+    ("enchant-described-object", "enchant red or green creature"),
+    ("enchant-described-object", "enchant creature with another aura attached to it"),
+    (
+        "return-with-lesser-mana-value",
+        "return to your hand target artifact card in your graveyard with lesser mana value",
+    ),
+    (
+        "return-with-lesser-mana-value",
+        "return another target creature card with lesser mana value from your graveyard to the battlefield",
+    ),
+    (
+        "unless-pays-described-amount",
+        "draw a card unless that player pays {X}, where X is this creature's power",
+    ),
+    (
+        "unless-pays-described-amount",
+        "counter target spell unless its controller pays {X}, where X is your devotion to blue",
+    ),
+    (
+        "unless-name-is-shared",
+        "if it doesn't have the same name as another creature you control or a creature card in your graveyard, draw a card",
+    ),
+    (
+        "copy-then-return-spell",
+        "copy target instant or sorcery spell, then return it to its owner's hand. you may choose new targets for the copy",
+    ),
+    (
+        "return-distinct-mana-values",
+        "return from your graveyard to the battlefield any number of target creature cards that each have a different mana value X or less",
+    ),
+    (
+        "keep-some-sacrifice-rest",
+        "each player puts a vow counter on a creature they control and sacrifices the rest",
+    ),
+    (
+        "keep-some-sacrifice-rest",
+        "that player chooses up to two creatures they control, then sacrifices the rest",
+    ),
+    (
+        "restriction-while-counter-remains",
+        "each of those creatures can't attack you or planeswalkers you control for as long as it has a vow counter on it",
+    ),
     ("reveal-until", "Reveal cards from the top of your library until you reveal a creature card."),
     (
         "reveal-until",
@@ -600,6 +749,24 @@ def test_matches(kind, words):
 
 
 NON_MATCHES = [
+    "until end of turn, target creature becomes a Dragon with base power and toughness 4/4, loses all abilities, and gains flying",
+    "this becomes a copy of target creature until end of turn",
+    "target Mount you control becomes saddled until end of turn",
+    "this creature enters with a +1/+1 counter on it",
+    "creatures can't attack you unless their controller pays {2} for each",
+    "this deals 2 damage to each creature",
+    "equip {2}",
+    "suspend 4 - {U}",
+    "bloodthirst 2",
+    "modular 3",
+    "this creature can't attack unless you control another creature",
+    "enchant creature",
+    "enchant player",
+    "counter target spell unless its controller pays {X}",
+    "each player sacrifices a creature of their choice",
+    "if a creature died this turn, draw a card",
+    "add {R}",
+    "choose both",
     "enchanted land is tapped",
     "reveal cards from the top of your library until you reveal a creature card, then put that card into your hand",
     "end the turn after this one",
@@ -616,7 +783,6 @@ NON_MATCHES = [
     "until end of turn, target creature gets +1/+1",
     'until end of turn, this becomes a copy of target creature with "{T}: Add {G}."',
     'until end of turn, target creature gains "{T}: Add {G}."',
-    "this deals 3 damage to each of those permanents and/or players instead if there are seven or more cards in your graveyard",
     "it deals that much damage to each other opponent",
     'create a 1/1 red Satyr creature token with "This token can\'t block." if the creature had power 4 or greater, create two of those tokens instead',
     "put a +1/+1 counter on target creature",
@@ -625,7 +791,6 @@ NON_MATCHES = [
     "destroy target creature",
     "exile target creature an opponent controls until this leaves the battlefield",
     "each opponent sacrifices a creature of their choice",
-    "each player sacrifices all lands they control instead if there are seven or more cards in your graveyard",
     "target creature becomes a copy of another target creature",
     "it becomes a 4/4 creature until end of turn",
     "target creature becomes the target of an ability",
@@ -641,6 +806,43 @@ def test_leaves_alone(words):
     )
 
 
+RIDERS = [
+    (
+        "chain-copy-offer",
+        "Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land of their"
+        " choice. If the player does, they may copy this spell and may choose a new target for that copy.",
+    ),
+    (
+        "chain-copy-offer",
+        "This deals 3 damage to any target. Then that player or that permanent's controller may pay {R}{R}. If the player"
+        " does, they may copy this spell and may choose a new target for that copy.",
+    ),
+    (
+        "for-each-moved-this-way",
+        "Exile X target creatures. For each creature exiled this way, its controller creates a 2/2 green Boar creature token.",
+    ),
+    (
+        "for-each-moved-this-way",
+        "Destroy all creatures. For each creature destroyed this way, its controller creates a 2/2 black Phyrexian creature token.",
+    ),
+    (
+        "mana-at-next-main-phase",
+        "Counter target spell. At the beginning of your next main phase, add an amount of {C} equal to that spell's mana value.",
+    ),
+]
+
+
+@pytest.mark.parametrize(("kind", "words"), RIDERS)
+def test_riders(kind, words):
+    found = dummies.rider(words)
+    assert found is not None and found[0].name == kind, (words, found and found[0].name)
+
+
 def test_each_kind_cites_a_rule():
     for d in m_tail.DUMMIES:
-        assert d.rule and d.needs and d.whole, d.name
+        assert d.rule and d.needs and (d.whole or d.rider), d.name
+
+
+def test_no_kind_is_registered_twice():
+    names = [d.name for d in dummies.DUMMIES]
+    assert sorted(n for n in set(names) if names.count(n) > 1) == []

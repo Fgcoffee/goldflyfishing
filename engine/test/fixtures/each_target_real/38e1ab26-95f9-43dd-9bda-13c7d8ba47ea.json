@@ -1,0 +1,75 @@
+{
+ "ir_version": 2,
+ "oracle_id": "38e1ab26-95f9-43dd-9bda-13c7d8ba47ea",
+ "name": "Furious Reprisal",
+ "card_hash": "c0c897f9befebee57665a7d958955ebe",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "38e1ab26-95f9-43dd-9bda-13c7d8ba47ea",
+  "name": "Furious Reprisal",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Furious Reprisal",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Furious Reprisal deals 2 damage to each of two targets.",
+    "colors": 8
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 27758,
+  "scryfall_uri": "https://scryfall.com/card/j25/554/furious-reprisal?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "38e1ab26-95f9-43dd-9bda-13c7d8ba47ea",
+   "name": "Furious Reprisal",
+   "face": 0,
+   "face_name": "Furious Reprisal",
+   "card_hash": "c0c897f9befebee57665a7d958955ebe",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "damage-to-each-of-n-targets",
+       "text": "this deals 2 damage to each of two targets."
+      }
+     ],
+     "text": "this deals 2 damage to each of two targets."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

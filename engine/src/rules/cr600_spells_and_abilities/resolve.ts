@@ -21,7 +21,7 @@ import {
 } from "./replacement";
 import { CONSUMING_COSTS, CostKind } from "../cr100_game_concepts/costs";
 import { startEngines } from "../cr100_game_concepts/player";
-import { Color, Duration, Layout, LossReason, Phase, Step, Supertype, Zone } from "../../kernel/enums";
+import { CardType, Color, Duration, Layout, LossReason, Phase, Step, Supertype, Zone } from "../../kernel/enums";
 import { becomeSolved, classLevel, flip, setClassLevel } from "../cr300_card_types/card_types";
 import { venture } from "../cr300_card_types/dungeons";
 import { sacrificeBlockersAtEndOfCombat, tempt } from "../cr700_additional_rules/ring";
@@ -90,14 +90,14 @@ import { moveObject, removeFromZone } from "../zones";
 import { linkedObjects } from "../cr100_game_concepts/actions";
 import { chooseNewTargets, copyPermanent, copySpell, MAY_CHOOSE_NEW_TARGETS, transform } from "../cr700_additional_rules/faces";
 import { canPayCost, payCost } from "./paying";
-import { animationOf, manaProductionFactor, nextTimeShieldOf, protectionColour, searchingForbidden, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
+import { animationOf, quotedAnimationOf, COPY_THE_SPELL_CAST, makeTokenCopies, manaProductionFactor, nextTimeShieldOf, protectionColour, searchingForbidden, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
 import { Act, registerStandingRequirement, requirement } from "../cr500_turn_structure/restrictions";
 import { commanderColorIdentity } from "../cr903_commander/color_identity";
 import { emit } from "../emit";
 import { flag, ir, irEqual, list, num, str } from "../ir_read";
 import { parseManaSymbol } from "../mana/cost";
 import { addMana, manaKind, manaKindKey, poolSnapshot, type ManaKind, type ManaRestriction } from "../mana/pool";
-import { constantOf, isTargeted, targetsAPlayer, targetsItsPlayer, walk } from "./effect_props";
+import { constantOf, dividesDamage, isTargeted, targetsAPlayer, targetsItsPlayer, walk } from "./effect_props";
 import { characteristicsOf, copiableCharacteristics, EFFECT_LAYERS, intrinsicAbilities, layerFor, printedCharacteristics } from "./layers";
 import { attackers } from "../cr500_turn_structure/combat";
 
@@ -1458,6 +1458,7 @@ registerExecutor(EK.DAMAGE, (resolution, effect) => {
   const amount = amountOf(resolution, effect);
   const [dealer, dealerController] = damageDealer(resolution, effect);
   // Read once, split by kind (CR 115.4); the cursor moves even with no dealer.
+  const slot = resolution.targetIndex;
   const chosen = isTargeted(effect) ? targetsFor(resolution, effect) : [];
   if (dealer === null) return; // CR 608.2b
   const sourceObj = game.objects.get(dealer);
@@ -1465,6 +1466,10 @@ registerExecutor(EK.DAMAGE, (resolution, effect) => {
   const deathtouch = chars !== null && hasKeyword(chars, "Deathtouch");
   const lifelink = chars !== null && hasKeyword(chars, "Lifelink");
   const options = { source: dealer, sourceController: dealerController, deathtouch, lifelink };
+  if (dividesDamage(effect)) {
+    dealDivided(resolution, effect, chosen, divisionFor(resolution, slot, chosen.length, amount), options);
+    return;
+  }
   for (const obj of objectsOf(resolution, effect, chosen)) dealDamage(game, obj, amount, options);
   let recipients = targetedPlayers(chosen);
   if (recipients.length > 0) resolution.chosenPlayers = recipients.slice(); // "that player"
@@ -1473,6 +1478,50 @@ registerExecutor(EK.DAMAGE, (resolution, effect) => {
     dealDamage(game, pid, amountFor(resolution, effect, pid, amount), { source: dealer, sourceController: dealerController, lifelink });
   }
 });
+
+/**
+ * CR 601.2d, 608.2d: the division announced as the spell was cast (or the
+ * ability put on the stack), for the targeting node at `slot`. With none
+ * recorded (an ability put on the stack without one), the even split of the
+ * amount among the targets in order, the remainder to the earliest: a fixed
+ * choice that depends only on what was announced.
+ */
+function divisionFor(resolution: Resolution, slot: number, count: number, amount: number): readonly number[] {
+  const stored = resolution.stackObject?.dividedAmounts[slot];
+  if (stored !== undefined && stored.length === count) return stored;
+  if (count === 0) return [];
+  const share = Math.floor(amount / count);
+  const extra = amount % count;
+  return Array.from({ length: count }, (_, i) => share + (i < extra ? 1 : 0));
+}
+
+/**
+ * CR 601.2d: each target is dealt its own share. CR 608.2b: a target that
+ * is illegal now isn't dealt its share, and the share doesn't go to another
+ * target (the division was fixed on announcement).
+ */
+function dealDivided(
+  resolution: Resolution,
+  effect: Effect,
+  chosen: readonly number[],
+  shares: readonly number[],
+  options: { source: ObjectId; sourceController: PlayerId; deathtouch: boolean; lifelink: boolean },
+): void {
+  const game = resolution.game;
+  const players: PlayerId[] = [];
+  chosen.forEach((id, index) => {
+    const share = shares[index] ?? 0;
+    if (isPlayerTarget(id)) {
+      const pid = targetPlayer(id);
+      players.push(pid);
+      if (share > 0 && !player(game, pid).hasLost) dealDamage(game, pid, share, { source: options.source, sourceController: options.sourceController, lifelink: options.lifelink });
+      return;
+    }
+    if (share <= 0) return;
+    for (const obj of objectsOf(resolution, effect, [id])) dealDamage(game, obj, share, options);
+  });
+  if (players.length > 0) resolution.chosenPlayers = players; // "that player"
+}
 
 registerExecutor(EK.GAIN_LIFE, (resolution, effect) => {
   const amount = amountOf(resolution, effect);
@@ -1631,7 +1680,9 @@ registerExecutor(ir("EffectKind.COPY_PERMANENT"), (resolution, effect) => {
 /** A copy made from the spell as it last existed if it has left the stack (Pyromancer's Goggles' rulings; F74). */
 export const COPY_LAST_KNOWN = "copy-from-last-known-information";
 
-registerExecutor(ir("EffectKind.COPY_SPELL"), (resolution, effect) => {
+registerExecutor(ir("EffectKind.COPY_SPELL"), (resolution, effect) => copySpells(resolution, effect));
+
+function copySpells(resolution: Resolution, effect: Effect): void {
   const count = countOf(resolution, effect);
   const made: ObjectId[] = [];
   let originals = objectsOf(resolution, effect);
@@ -1657,7 +1708,7 @@ registerExecutor(ir("EffectKind.COPY_SPELL"), (resolution, effect) => {
     }
   }
   if (made.length > 0) resolution.remembered = made;
-});
+}
 
 /** CR 702.144a: the opponent who also copies it; the agent's pick, else the first in turn order. */
 function chooseCopyingOpponent(resolution: Resolution, spell: GameObject): PlayerId | null {
@@ -1701,8 +1752,30 @@ registerExecutor(ir("EffectKind.DUMMY"), (resolution, effect) => {
     animate(resolution, effect);
     return;
   }
+  if (effect.rule === "becomes-creature-with-quoted-ability") {
+    animateWithQuotedAbility(resolution, effect);
+    return;
+  }
   if (effect.rule === "choose-discard-from-hand") {
     chooseDiscardFromHand(resolution, effect);
+    return;
+  }
+  if (effect.rule === "copy-spell" && list(effect.keywords).includes(COPY_THE_SPELL_CAST)) {
+    // The delayed "when you next cast" trigger (dummies.ts copySpellLater): copy the spell its event was about,
+    // as it last existed if it has left the stack (CR 707.10, 707.10c).
+    const spell = triggerEventOf(resolution)?.objectId ?? NO_OBJECT;
+    copySpells(resolution, {
+      ...effect, kind: ir("EffectKind.COPY_SPELL"), is_targeted: false,
+      targets: { $: "ObjectFilter", specific: [spell], zones: { $set: [Zone.STACK] } },
+      keywords: [MAY_CHOOSE_NEW_TARGETS, COPY_LAST_KNOWN],
+    } as unknown as Effect);
+    return;
+  }
+  if (effect.rule === "create-token-copy") {
+    // CR 707.2, 707.9: token copies of the targets (dummies.ts makeTokenCopies); "them" is what was made (CR 608.2c).
+    const made = makeTokenCopies(resolution.game, resolution.controller, resolution.source, effect, objectsOf(resolution, effect));
+    for (const id of made) recordLink(resolution.game, resolution.source, id, linkOf(resolution)); // CR 607.2c
+    if (made.length > 0) resolution.remembered = made;
     return;
   }
   if (effect.rule === "doesnt-untap-next-untap-step") {
@@ -1736,6 +1809,35 @@ function animate(resolution: Resolution, effect: Effect): void {
   if (a.colors !== 0) parts.push({ ...base, kind: ir("EffectKind.SET_COLOR"), colors: a.colors });
   if (a.keywords.length > 0) parts.push({ ...base, kind: ir("EffectKind.GRANT_ABILITY"), keywords: a.keywords });
   parts.push({ ...base, kind: ir("EffectKind.SET_PT"), amount: { $: "Value", constant: a.power }, amount2: { $: "Value", constant: a.toughness } });
+  for (const part of parts) registerContinuous(resolution, part as unknown as Effect);
+}
+
+/**
+ * Animation with a quoted ability (Raging Ravine, Restless Spire, the Genju,
+ * Great Hall of the Biblioplex): as animate(), plus the quoted ability is
+ * granted in layer 6 (CR 613.1f) with the effect's timestamp (CR 613.7a).
+ * The affected object is fixed as the effect begins (CR 611.2c): the source,
+ * or the permanent the source (an Aura) enchants. With no stated duration
+ * the effect lasts until the game ends (CR 611.2a). "If this land isn't a
+ * creature" is checked as the ability resolves; if it is one, nothing
+ * happens. Colour and P/T change only when the words state them (CR 613.1e,
+ * 613.4b); with no P/T stated, the granted ability sets it (Svogthos).
+ */
+function animateWithQuotedAbility(resolution: Resolution, effect: Effect): void {
+  const a = quotedAnimationOf(str(effect.text));
+  const game = resolution.game;
+  const source = game.objects.get(resolution.source);
+  if (a === null || source === undefined || source.zone !== Zone.BATTLEFIELD) return;
+  const affected = a.recipient === "self" ? source : game.objects.get(source.attachedTo);
+  if (affected === undefined || affected.zone !== Zone.BATTLEFIELD) return;
+  if (a.onlyIfNotCreature && (characteristicsOf(game, affected).typeLine.types & CardType.CREATURE) !== 0) return;
+  const base = { $: "Effect", targets: { $: "ObjectFilter", specific: [affected.id] }, duration: a.duration, text: str(effect.text) };
+  const parts: Record<string, unknown>[] = [{ ...base, kind: ir("EffectKind.ADD_TYPE"), types: a.types, keywords: a.subtypes }];
+  if (a.colors !== 0) parts.push({ ...base, kind: ir("EffectKind.SET_COLOR"), colors: a.colors });
+  parts.push({ ...base, kind: ir("EffectKind.GRANT_ABILITY"), keywords: a.keywords, granted_abilities: a.abilities });
+  if (a.power !== null && a.toughness !== null) {
+    parts.push({ ...base, kind: ir("EffectKind.SET_PT"), amount: { $: "Value", constant: a.power }, amount2: { $: "Value", constant: a.toughness } });
+  }
   for (const part of parts) registerContinuous(resolution, part as unknown as Effect);
 }
 
@@ -1880,6 +1982,8 @@ export function registerContinuous(resolution: Resolution, effect: Effect): void
   const duration = num(effect.duration) || Duration.PERMANENT;
   // CR 611.2b: "If the 'for as long as' duration never starts, the effect does nothing."
   if (duration === Duration.WHILE_SOURCE_PERSISTS && !sourceIsOnTheBattlefield(resolution)) return;
+  // CR 611.2b: "for as long as you control [the source]" never starts if you don't control it now.
+  if (list(effect.keywords).includes("while-you-control-source") && game.objects.get(resolution.source)?.controller !== resolution.controller) return;
   const push = (resolved: Effect): void => {
     game.continuousEffects.push({
       effect: resolved,

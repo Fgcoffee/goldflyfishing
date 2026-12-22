@@ -471,7 +471,7 @@
  ],
  "Dark Apostle": [
   {
-   "oracle": "Gift of Chaos - {3}, {T}: The next noncreature spell you cast this turn has cascade.",
+   "oracle": "{3}, {T}: The next noncreature spell you cast this turn has cascade.",
    "understood": "Pay {3}, {T}: (recognised, done by the engine: next-spell-rider)."
   }
  ],

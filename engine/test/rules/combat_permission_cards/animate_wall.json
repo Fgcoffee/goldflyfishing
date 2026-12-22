@@ -1,0 +1,93 @@
+{
+ "ir_version": 2,
+ "oracle_id": "c7a6a165-b709-46e0-ae42-6f69a17c0621",
+ "name": "Animate Wall",
+ "card_hash": "226396a53c4e32f3ffbecb8d8d50a831",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "c7a6a165-b709-46e0-ae42-6f69a17c0621",
+  "name": "Animate Wall",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Animate Wall",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura"
+     ]
+    },
+    "oracle_text": "Enchant Wall\nEnchanted Wall can attack as though it didn't have defender.",
+    "colors": 1,
+    "keywords": [
+     "Enchant"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 21966,
+  "scryfall_uri": "https://scryfall.com/card/me1/2/animate-wall?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "c7a6a165-b709-46e0-ae42-6f69a17c0621",
+   "name": "Animate Wall",
+   "face": 0,
+   "face_name": "Animate Wall",
+   "card_hash": "226396a53c4e32f3ffbecb8d8d50a831",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant Wall",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "ObjectFilter",
+      "subtypes_all": [
+       "Wall"
+      ]
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "attack-as-though-no-defender",
+       "text": "Enchanted Wall can attack as though it didn't have defender."
+      }
+     ],
+     "text": "Enchanted Wall can attack as though it didn't have defender."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

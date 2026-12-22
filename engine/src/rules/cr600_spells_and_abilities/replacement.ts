@@ -21,8 +21,8 @@
 
 import { damageUnpreventable } from "../dummies";
 import type { Ability, Condition, Effect, ObjectFilter, PlayerFilter, TokenSpec } from "../../ir";
-import { Zone } from "../../kernel/enums";
-import { event, EventKind, replaced, withAmount, type EventKind as EventKindT, type GameEvent } from "../../kernel/events";
+import { CardType, Zone } from "../../kernel/enums";
+import { event, EventKind, REDIRECTED, replaced, withAmount, type EventKind as EventKindT, type GameEvent } from "../../kernel/events";
 import { agentFor, invalidateAllCharacteristics, logRecord, player, type Game } from "../../kernel/game";
 import { addCounters as putCountersRaw, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
@@ -96,6 +96,18 @@ export interface ReplacementEffect {
   destination: Zone | null;
   /** What a redirect sends damage to. */
   redirectTo: ObjectId;
+  /**
+   * A static redirect's destination, read when the damage would be dealt
+   * (CR 614.9): "this creature" is the source itself, "enchanted / equipped
+   * creature" the permanent the source is attached to. "" uses `redirectTo`.
+   */
+  redirectRule: "" | "self" | "host";
+  /**
+   * How much a prevention effect prevents, beyond a plain amount (CR 615.1a):
+   * "half that damage, rounded up" (Gisela), "all but N of that damage"
+   * (Temple Altisaur, N in `amount`). "" is `amount` (0 or less: all of it).
+   */
+  preventShare: "" | "half-up" | "all-but";
   /** CR 614.15: applies before every other replacement effect. */
   isSelfReplacement: boolean;
   /** CR 615.5: a shield that is used up once it applies. */
@@ -134,6 +146,8 @@ export function newReplacementEffect(
     counterType: "+1/+1",
     destination: null,
     redirectTo: NO_OBJECT,
+    redirectRule: "",
+    preventShare: "",
     isSelfReplacement: false,
     oneShot: false,
     used: false,
@@ -295,6 +309,7 @@ export function replacementFromEffect(
       ...common,
       kind: ReplacementKind.PREVENT_DAMAGE,
       eventKinds: damageEvents(strs(effect.keywords)),
+      preventShare: shareOf((effect as unknown as { prevent_share?: unknown }).prevent_share),
       text: str(effect.text) || "prevent damage",
     });
   }
@@ -303,7 +318,8 @@ export function replacementFromEffect(
   if (!(Object.values(ReplacementKind) as number[]).includes(raw)) return null;
   const kind = raw as ReplacementKind;
   let events = eventsFor(kind);
-  if (kind === ReplacementKind.MODIFY_DAMAGE || kind === ReplacementKind.PREVENT_DAMAGE) events = damageEvents(strs(effect.keywords));
+  if (kind === ReplacementKind.MODIFY_DAMAGE || kind === ReplacementKind.PREVENT_DAMAGE || kind === ReplacementKind.REDIRECT_DAMAGE) events = damageEvents(strs(effect.keywords));
+  const rule = (effect as unknown as { redirect_rule?: unknown }).redirect_rule;
   const zoneOrNull = (z: unknown): Zone | null => (z === undefined || z === null ? null : (num(z) as Zone));
   return newReplacementEffect({
     ...common,
@@ -316,8 +332,29 @@ export function replacementFromEffect(
     destination: zoneOrNull(effect.zone),
     watchedToZone: zoneOrNull(effect.event_zone),
     watchedFromZone: zoneOrNull(effect.from_zone),
+    redirectRule: rule === "self" || rule === "host" ? rule : "",
     text: str(effect.text),
   });
+}
+
+const shareOf = (v: unknown): ReplacementEffect["preventShare"] => (v === "half-up" || v === "all-but" ? v : "");
+
+
+/**
+ * Where a static redirect sends the damage now, or NO_OBJECT when it does
+ * nothing: CR 614.9, the permanent must be on the battlefield and still a
+ * battle, creature or planeswalker; and never to the permanent the damage is
+ * already being dealt to.
+ */
+function redirectDestination(game: Game, effect: ReplacementEffect, e: GameEvent): ObjectId {
+  const src = game.objects.get(effect.source);
+  if (src === undefined || src.zone !== Zone.BATTLEFIELD) return NO_OBJECT;
+  const id = effect.redirectRule === "self" ? src.id : src.attachedTo;
+  const to = id === NO_OBJECT ? undefined : game.objects.get(id);
+  if (to === undefined || to.zone !== Zone.BATTLEFIELD || to.id === e.objectId) return NO_OBJECT;
+  const types = characteristicsOf(game, to).typeLine.types;
+  if ((types & (CardType.CREATURE | CardType.PLANESWALKER | CardType.BATTLE)) === 0) return NO_OBJECT;
+  return to.id;
 }
 
 /** The ability's gate and the effect's own condition, together. */
@@ -400,6 +437,7 @@ function applies(game: Game, effect: ReplacementEffect, e: GameEvent): boolean {
     return false;
   }
   // Each family of event says who is involved in its own fields.
+  if (effect.kind === ReplacementKind.REDIRECT_DAMAGE && effect.redirectRule !== "" && redirectDestination(game, effect, e) === NO_OBJECT) return false;
   if (DAMAGE_EVENTS.has(e.kind)) return damageApplies(game, effect, e);
   if (e.kind === EventKind.TOKEN_CREATED) return tokenApplies(game, effect, e);
   if (e.kind === EventKind.COUNTER_ADDED) {
@@ -521,7 +559,12 @@ function perform(game: Game, effect: ReplacementEffect, e: GameEvent): GameEvent
   if (kind === ReplacementKind.PREVENT_DAMAGE) {
     // CR 615.12: unpreventable damage: the effect applies and prevents nothing.
     if (damageUnpreventable(game, e.source, e.kind === EventKind.COMBAT_DAMAGE_DEALT)) return e;
-    const prevented = effect.amount <= 0 ? e.amount : Math.min(e.amount, effect.amount);
+    // CR 615.1a: Gisela prevents half, rounded up; Temple Altisaur all but N.
+    const prevented =
+      effect.preventShare === "half-up" ? Math.ceil(e.amount / 2)
+      : effect.preventShare === "all-but" ? Math.max(0, e.amount - Math.max(0, effect.amount))
+      : effect.amount <= 0 ? e.amount : Math.min(e.amount, effect.amount);
+    if (prevented <= 0) return e;
     const remaining = e.amount - prevented;
     if (effect.oneShot && effect.amount > 0) {
       // CR 615.7: "the next 3 damage" is a shield of three, spent across events.
@@ -533,6 +576,13 @@ function perform(game: Game, effect: ReplacementEffect, e: GameEvent): GameEvent
     }
     emit(game, event(EventKind.DAMAGE_PREVENTED, { objectId: e.objectId, player: e.player, source: e.source, amount: prevented }));
     return remaining <= 0 ? null : withAmount(e, remaining);
+  }
+  if (kind === ReplacementKind.REDIRECT_DAMAGE && effect.redirectRule !== "") {
+    // CR 614.9: the same damage, from the same source, dealt to the permanent instead.
+    const to = redirectDestination(game, effect, e);
+    if (to === NO_OBJECT) return e;
+    logRecord(game, `damage redirected (${describe(effect)})`, { kind: "replace" });
+    return replaced(e, { objectId: to, player: NO_PLAYER, data: [REDIRECTED] });
   }
   if (kind === ReplacementKind.REDIRECT_DAMAGE) return replaced(e, { objectId: effect.redirectTo, player: NO_PLAYER });
   if (

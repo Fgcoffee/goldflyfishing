@@ -1,0 +1,100 @@
+{
+ "ir_version": 2,
+ "oracle_id": "07b222d7-24f2-4994-9004-ff6672ebe161",
+ "name": "Electrolyze",
+ "card_hash": "b5a5f10c5fc9c3ec2beb6171eeec96d9",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "07b222d7-24f2-4994-9004-ff6672ebe161",
+  "name": "Electrolyze",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Electrolyze",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Electrolyze deals 2 damage divided as you choose among one or two targets.\nDraw a card.",
+    "colors": 10
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 10,
+  "commander_legal": true,
+  "edhrec_rank": 7289,
+  "scryfall_uri": "https://scryfall.com/card/ima/198/electrolyze?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "07b222d7-24f2-4994-9004-ff6672ebe161",
+   "name": "Electrolyze",
+   "face": 0,
+   "face_name": "Electrolyze",
+   "card_hash": "b5a5f10c5fc9c3ec2beb6171eeec96d9",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "divided-damage",
+       "text": "this deals 2 damage divided as you choose among one or two targets."
+      }
+     ],
+     "text": "this deals 2 damage divided as you choose among one or two targets."
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "Draw a card."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

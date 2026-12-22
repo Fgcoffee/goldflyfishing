@@ -1,0 +1,114 @@
+{
+ "ir_version": 2,
+ "oracle_id": "603ef53f-6191-4229-b85f-adad6f4503ce",
+ "name": "Prowler's Helm",
+ "card_hash": "37d74937da889cd562b20ffb4643e72d",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "603ef53f-6191-4229-b85f-adad6f4503ce",
+  "name": "Prowler's Helm",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Prowler's Helm",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1,
+     "subtypes": [
+      "Equipment"
+     ]
+    },
+    "oracle_text": "Equipped creature can't be blocked except by Walls.\nEquip {2}",
+    "keywords": [
+     "Equip"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 3543,
+  "scryfall_uri": "https://scryfall.com/card/ths/219/prowlers-helm?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "603ef53f-6191-4229-b85f-adad6f4503ce",
+   "name": "Prowler's Helm",
+   "face": 0,
+   "face_name": "Prowler's Helm",
+   "card_hash": "37d74937da889cd562b20ffb4643e72d",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "blocker-filter-restriction",
+       "text": "Equipped creature can't be blocked except by Walls."
+      }
+     ],
+     "text": "Equipped creature can't be blocked except by Walls."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 75,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "is_targeted": true,
+       "text": "attach to target creature you control"
+      }
+     ],
+     "text": "Equip {2}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 2,
+           "text": "{2}"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "timing": 0,
+     "keyword": "Equip"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -11,7 +11,7 @@
  * (CR 510.4), checked at that moment. Blocked stays blocked (CR 509.1h).
  */
 
-import { attackConditionHolds, hasPlaceholder } from "../dummies";
+import { attackConditionHolds, attacksDespiteDefender, attacksOnlyAlone, blockCapacity, cantAttackAlone, cantBlockAlone, combatLimits, hasPlaceholder, minimumBlockers } from "../dummies";
 import type { Ability, Effect } from "../../ir";
 import { CardType, Color, Duration, Phase, Step } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -176,7 +176,16 @@ export function declareAttackers(game: Game): void {
   if (agent?.declareAttackers !== undefined) proposal = new Map(agent.declareAttackers(game, active, candidates) ?? []);
 
   proposal = enforceAttackRequirements(game, active, candidates, proposal);
+  proposal = obeyAttackLimits(game, proposal);
+  proposal = obeyAloneRestrictions(game, active, candidates, proposal);
   const costs = attackCosts(game, active, proposal);
+  // CR 508.1c again: an attacker whose cost won't be paid can leave one that can't attack alone.
+  const lone = loneAttacker(game, proposal);
+  if (lone !== null) {
+    proposal.delete(lone.id);
+    costs.delete(lone.id);
+    logRecord(game, `${textOf(game, lone)} does not attack: it can't attack alone (CR 506.5)`, { kind: "combat" });
+  }
 
   const tappedHere: GameObject[] = [];
   for (const attackerId of sortedIds(proposal.keys())) {
@@ -319,8 +328,8 @@ export function canAttack(game: Game, obj: GameObject): boolean {
   if (obj.tapped) return false;
   // CR 302.6, unless haste or the rule is off (CR 101.1).
   if (obj.summoningSick && !hasKeyword(chars, "Haste") && ruleIsSuspended(game, Rule.SUMMONING_SICKNESS, { obj }) === null) return false;
-  // CR 702.3b
-  if (hasKeyword(chars, "Defender")) return false;
+  // CR 702.3b, unless an effect lets it attack as though it didn't have defender (CR 609.4b).
+  if (hasKeyword(chars, "Defender") && !attacksDespiteDefender(game, obj)) return false;
   if (!attackConditionHolds(game, obj)) return false; // Dandân (rules/dummies.ts)
   // CR 101.2: any "can't attack" beats every permission.
   return prohibited(game, Act.ATTACK, { obj }) === null;
@@ -353,6 +362,144 @@ function enforceAttackRequirements(
     if (defender !== undefined) {
       result.set(obj.id, defender);
       logRecord(game, `${textOf(game, obj)} must attack and is forced into combat`, { kind: "combat" });
+    }
+  }
+  return result;
+}
+
+/**
+ * CR 508.1c: "no more than N creatures can attack [you / this] each combat"
+ * (max-attackers-blockers, rules/dummies.ts) is a restriction on the whole
+ * declaration. Attackers past a cap are dropped: those that must attack
+ * first kept (CR 508.1d: the most requirements obeyed), then the player's
+ * own order. "Attack you" is attacking that player, not a planeswalker or
+ * battle (CR 506.3, 508.1b).
+ */
+function obeyAttackLimits(game: Game, proposal: Map<ObjectId, Defender>): Map<ObjectId, Defender> {
+  const limits = combatLimits(game, "attack");
+  if (limits.length === 0) return proposal;
+  const forced = (id: ObjectId): number => {
+    const obj = game.objects.get(id);
+    return obj !== undefined && mustAttack(game, obj) ? 0 : 1;
+  };
+  const order = [...proposal.keys()].map((id, i) => [id, i] as const).sort((a, b) => forced(a[0]) - forced(b[0]) || a[1] - b[1]).map(([id]) => id);
+  const counts = limits.map(() => 0);
+  const kept = new Map<ObjectId, Defender>();
+  for (const attackerId of order) {
+    const defender = proposal.get(attackerId)!;
+    const [player, permanent] = resolveDefender(game, defender);
+    const hits = limits.map((l) => l.who === "any" || (l.who === "you" && permanent === NO_OBJECT && player === l.controller) || (l.who === "this" && permanent === l.source));
+    const over = hits.findIndex((hit, i) => hit && counts[i]! >= limits[i]!.count);
+    if (over >= 0) {
+      const obj = game.objects.get(attackerId);
+      if (obj !== undefined) logRecord(game, `${textOf(game, obj)} does not attack: no more than ${limits[over]!.count} can (CR 508.1c)`, { kind: "combat" });
+      continue;
+    }
+    hits.forEach((hit, i) => {
+      if (hit) counts[i]! += 1;
+    });
+    kept.set(attackerId, defender);
+  }
+  return kept;
+}
+
+/**
+ * CR 509.1b: "no more than N creatures can block each combat", across every
+ * defending player's declaration. `remaining` blockers may still be
+ * declared; past that, whole blocks are kept in the defender's order, and
+ * an attacker's block only with as many blockers as it needs (menace, CR
+ * 702.111b; min-blockers).
+ */
+export function blockCap(game: Game): number {
+  const limits = combatLimits(game, "block");
+  return limits.length === 0 ? Number.POSITIVE_INFINITY : Math.min(...limits.map((l) => l.count));
+}
+
+function obeyBlockLimit(game: Game, proposal: Map<ObjectId, readonly ObjectId[]>, remaining: number): Map<ObjectId, readonly ObjectId[]> {
+  if (proposal.size <= remaining) return proposal;
+  const groups = new Map<ObjectId, ObjectId[]>();
+  for (const [blockerId, attackerIds] of proposal) {
+    const first = attackerIds[0];
+    if (first === undefined) continue;
+    let group = groups.get(first);
+    if (group === undefined) groups.set(first, (group = []));
+    group.push(blockerId);
+  }
+  const kept = new Map<ObjectId, readonly ObjectId[]>();
+  for (const [attackerId, group] of groups) {
+    const room = remaining - kept.size;
+    if (room <= 0) break;
+    const attacker = game.objects.get(attackerId);
+    const take = Math.min(group.length, room);
+    if (attacker !== undefined && take < Math.min(group.length, fewestBlockers(game, attacker))) continue;
+    for (const blockerId of group.slice(0, take)) kept.set(blockerId, proposal.get(blockerId)!);
+  }
+  for (const blockerId of proposal.keys()) {
+    if (kept.has(blockerId)) continue;
+    const obj = game.objects.get(blockerId);
+    if (obj !== undefined) logRecord(game, `${textOf(game, obj)} does not block: no more creatures can block this combat (CR 509.1b)`, { kind: "combat" });
+  }
+  return kept;
+}
+
+/** The one attacker of a declaration, when it can't attack alone (CR 506.5). */
+function loneAttacker(game: Game, proposal: ReadonlyMap<ObjectId, Defender>): GameObject | null {
+  if (proposal.size !== 1) return null;
+  const obj = game.objects.get([...proposal.keys()][0]!);
+  return obj !== undefined && cantAttackAlone(game, obj) ? obj : null;
+}
+
+/**
+ * CR 506.5, 508.1c-d: "can't attack alone" and "can only attack alone" are
+ * restrictions on the declaration as a whole (two creatures that can't
+ * attack alone may attack together: 508.1c's example). A creature that can
+ * only attack alone leaves a declaration with others in it, unless it must
+ * attack and none of them must (the most requirements obeyed, 508.1d). One
+ * that can't attack alone and is declared alone doesn't attack; if it must
+ * attack, another creature that can attack at no cost joins it instead
+ * (508.1d again: that obeys one more requirement).
+ */
+function obeyAloneRestrictions(
+  game: Game,
+  active: PlayerId,
+  candidates: readonly GameObject[],
+  proposal: Map<ObjectId, Defender>,
+): Map<ObjectId, Defender> {
+  let result = new Map(proposal);
+  const objOf = (id: ObjectId): GameObject | undefined => game.objects.get(id);
+  const onlyAlone = [...result.keys()].filter((id) => {
+    const obj = objOf(id);
+    return obj !== undefined && attacksOnlyAlone(game, obj);
+  });
+  if (onlyAlone.length > 0 && result.size > 1) {
+    const required = (id: ObjectId): boolean => {
+      const obj = objOf(id);
+      return obj !== undefined && mustAttack(game, obj);
+    };
+    const others = [...result.keys()].filter((id) => !onlyAlone.includes(id));
+    const forcedAlone = onlyAlone.find(required);
+    const dropped = others.length > 0 && (others.some(required) || forcedAlone === undefined) ? onlyAlone : [...result.keys()].filter((id) => id !== (forcedAlone ?? onlyAlone[0]));
+    for (const id of dropped) {
+      result.delete(id);
+      const obj = objOf(id);
+      if (obj !== undefined) logRecord(game, `${textOf(game, obj)} does not attack: a creature that can only attack alone (CR 506.5)`, { kind: "combat" });
+    }
+  }
+  const lone = loneAttacker(game, result);
+  if (lone !== null) {
+    const companion =
+      mustAttack(game, lone) && combatLimits(game, "attack").length === 0
+        ? candidates
+            .filter((c) => c.id !== lone.id && !attacksOnlyAlone(game, c))
+            .map((c) => [c, opponents(game, active).find((p) => attackIsPermitted(game, c, p) && !costsToAttack(game, c, p))] as const)
+            .find(([, p]) => p !== undefined)
+        : undefined;
+    if (companion !== undefined) {
+      result.set(companion[0].id, companion[1]!);
+      logRecord(game, `${textOf(game, companion[0])} attacks too: ${textOf(game, lone)} must attack and can't attack alone (CR 508.1d)`, { kind: "combat" });
+    } else {
+      result = new Map();
+      logRecord(game, `${textOf(game, lone)} does not attack: it can't attack alone (CR 506.5)`, { kind: "combat" });
     }
   }
   return result;
@@ -513,13 +660,17 @@ export function declareBlockers(game: Game): void {
     // CR 509.1c: the most requirements, the player's own choices kept where
     // compatible; never forced to pay to block.
     const costs = new Map(available.map((obj) => [obj.id, blockCost(game, obj)] as const));
+    // CR 509.1b: a cap on blockers counts every defending player's (earlier ones first).
+    const remaining = blockCap(game) - combat.blocking.size;
     proposal = enforceBlockRequirements(
       game,
       combat,
       defenderId,
       available.filter((obj) => proposal.has(obj.id) || isEmpty(costs.get(obj.id)!)),
       proposal,
+      remaining,
     );
+    proposal = obeyBlockLimit(game, proposal, Math.max(0, remaining));
     // CR 509.1d-f: the total cost to block, paid all at once.
     const wanted = new Map<ObjectId, ManaCost>();
     for (const blockerId of proposal.keys()) {
@@ -538,9 +689,11 @@ export function declareBlockers(game: Game): void {
     for (const blockerId of sortedIds(proposal.keys())) {
       const blocker = game.objects.get(blockerId);
       if (blocker === undefined || !canBlockAtAll(game, blocker)) continue;
+      // CR 509.1a: one attacker each, unless an effect allows more (blockCapacity); extras proposed beyond that are dropped.
       const legal = proposal
         .get(blockerId)!
-        .filter((attackerId) => combat.attacking.has(attackerId) && canBlock(game, blocker, game.objects.get(attackerId)!));
+        .filter((attackerId, i, all) => all.indexOf(attackerId) === i && combat.attacking.has(attackerId) && canBlock(game, blocker, game.objects.get(attackerId)!))
+        .slice(0, blockCapacity(game, blocker));
       if (legal.length === 0) continue;
       combat.blocking.set(blockerId, legal);
       // CR 506.4 again: a blocker that changes controller leaves combat.
@@ -555,6 +708,7 @@ export function declareBlockers(game: Game): void {
 
   enforceMenace(game, combat);
   enforceMaxOneBlocker(game, combat);
+  enforceBlockAlone(game, combat);
 
   for (const [attackerId, blockers] of combat.blockers) {
     if (blockers.length === 0) continue;
@@ -633,12 +787,23 @@ function hasUnblockableLandwalk(game: Game, attacker: GameObject, defender: Play
   return false;
 }
 
-/** CR 702.111b: a single blocker on a menace attacker is an illegal block, removed. */
+/**
+ * The fewest creatures that may block this attacker (CR 509.1b): two with
+ * menace (CR 702.111b), more under "can't be blocked except by N or more
+ * creatures" (min-blockers, rules/dummies.ts); every one is obeyed.
+ */
+export function fewestBlockers(game: Game, attacker: GameObject): number {
+  return Math.max(hasKeyword(charsOf(game, attacker), "Menace") ? 2 : 1, minimumBlockers(game, attacker));
+}
+
+/** CR 702.111b, 509.1b: too few blockers on a menace (or min-blockers) attacker is an illegal block, removed. */
 function enforceMenace(game: Game, combat: Combat): void {
   for (const [attackerId, blockers] of [...combat.blockers]) {
     const attacker = game.objects.get(attackerId);
-    if (attacker === undefined || !hasKeyword(charsOf(game, attacker), "Menace")) continue;
-    if (blockers.length > 0 && blockers.length < 2) {
+    if (attacker === undefined) continue;
+    const fewest = fewestBlockers(game, attacker);
+    if (fewest < 2) continue;
+    if (blockers.length > 0 && blockers.length < fewest) {
       for (const blockerId of blockers) {
         const blocked = combat.blocking.get(blockerId) ?? [];
         removeFirst(blocked, attackerId);
@@ -665,6 +830,21 @@ function enforceMaxOneBlocker(game: Game, combat: Combat): void {
     }
     combat.blockers.set(attackerId, blockers.slice(0, 1));
   }
+}
+
+/**
+ * CR 506.5, 509.1b: "can't block alone": the only creature declared as a
+ * blocker in this declare blockers step (every defending player's
+ * declarations together) doesn't block.
+ */
+function enforceBlockAlone(game: Game, combat: Combat): void {
+  const declared = [...combat.blocking.keys()].filter((id) => (combat.blocking.get(id) ?? []).length > 0);
+  if (declared.length !== 1) return;
+  const blocker = game.objects.get(declared[0]!);
+  if (blocker === undefined || !cantBlockAlone(game, blocker)) return;
+  for (const attackerId of combat.blocking.get(blocker.id)!) removeFirst(combat.blockers.get(attackerId) ?? [], blocker.id);
+  combat.blocking.delete(blocker.id);
+  logRecord(game, `${textOf(game, blocker)} does not block: it can't block alone (CR 506.5)`, { kind: "combat" });
 }
 
 /** CR 702.22b: banding, or "bands with other". */

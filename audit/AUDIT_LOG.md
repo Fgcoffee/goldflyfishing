@@ -1203,3 +1203,61 @@ The census moved 20,051 → 20,058 fully read and 19,035 → 19,195 working (the
 - player-moves-own-objects (CR 701.21a)
 
 Before each commit I compared the old parser's readings of every card that moved. Each replaced reading was a whole-body unread dummy or UNPARSED, so no working reading is lost, and the engine keeps those abilities switched off until a kind is built. Together they move about 400 cards from partial to read in the lock, none worse.
+
+## 22-24 Dec window (from 14:57 UTC on 22 Dec)
+
+**Rules, 97e73de and dd122ac (damage-to-described-recipients, 21 of 63 texts): right.**
+- "Each creature without flying and each player" is one damage instruction, so all of it is dealt at once and each recipient once (CR 120.3, 608.2h). A creature planeswalker is matched once by "each creature without flying and each planeswalker".
+- "Any other target" is a distinct target (CR 115.3). "That creature's controller" is read from the first instruction's target as last known (CR 608.2h), and an illegal sole target fizzles the spell (CR 608.2b).
+- NOTE: "4 damage to any target and 2 damage to you" runs as two instructions one after the other, where the card deals both at once. No state-based action or trigger can come between them, so the only difference is two damage events in place of one.
+- "Where X is ..." and divided wordings stay unread, which is right.
+
+**Rules, c8f269c (copy-spell 7 of 15 wordings; create-token-copy 5 of 19): right.**
+- "When you next cast ..., copy that spell" is a delayed trigger that fires once and only this turn (CR 603.7a-b), and it copies from last-known information if the spell has left the stack.
+- New targets are offered only where the card says so (CR 707.10c). A copied permanent spell becomes a token (CR 707.10f).
+- A token copy's exceptions (not legendary, haste, the end-step ability) go into its copiable values (CR 707.9a-b), so a copy of the token has them too.
+
+**Auditor, 22 Dec.**
+- c121262: two "stays unread" tests failed after the 19 Dec push, because Chandra's Ignition and Perilous Predicament are named placeholders now. The tests check `working`, which is what they guard.
+- 1bac2dd (mesh): the longest run inside a sentence that is one registered kind is kept whole, so "you may <kind>" and "..., then <kind>" are no longer cut at the kind's own "and".
+
+**Parser, 3277759 and 2b03854 (family N1, 35 kinds for zone moves): right.**
+- Each `needs` line says who, what and when, and the cited rules fit: CR 401.7 for "Nth from the top", 607.2a and 607.2c for "exiled with this" and "created with this", 303.4f for an Aura put onto the battlefield, 701.24c-d for shuffling objects into a library.
+- One duplicate: previous-effect-instead-if was effect-instead-if (639fb7a) under another name. The agent dropped it in 0ffe3ea, which adds 14 more kinds, also right (CR 610.3 "until", 603.7c the delayed return, 113.6m the zones, 401.4 the order on a library).
+
+**Rules, a3c97ab (blocker-filter-restriction, 45 of 49 texts): right, with one guard added by the auditor.**
+- "Can't be blocked except by A and/or B" forbids blockers that are neither (CR 509.1b). Dread Charge's restriction changes no characteristics, so it isn't locked to the creatures present when it resolves (CR 611.2c).
+- F107 (MINOR, fixed): "creatures with greater power" compares with the restriction's source, so on an Aura or Equipment it would have compared with the wrong object. No printed card has that wording. The reader now refuses it.
+
+**Rules, 6831237 (min-blockers, 10 of 10 texts): right.** The largest of menace's two and every restriction naming the attacker applies (CR 509.1b, 702.111b), and the CR 509.1c requirement search uses the same minimum.
+
+**Auditor, 22 Dec (639fb7a and the mesh change after it).**
+- 14 family M kinds for the most-played unread cards: the pacts, the chain spells, Mana Drain, Cabal Ritual, Scrap Trawler, Promise of Loyalty. All 79 replaced readings were unread dummies or unparsed.
+- The mesh holds only the sentence that gets an ability refused, and keeps the rest. I read 80 of the 188 cards by eye. The first version counted "Activate only once each turn" beside an unread "Equip - Pay 3 life" as a reading, so it now needs a real instruction to survive.
+
+**Rules, d2c1581 (block-additional-creatures, 28 of 29 texts): right.**
+- CR 509.1a gives each blocker one attacker unless an effect allows more. The engine had been taking any number of attackers per blocker from an agent's proposal, so this also fixes ordinary blocks.
+- Several "additional creature" permissions add up, and "any number" lifts the limit. The riders (a +1/+1 counter, each Equipment attached, being the monarch) are read as blockers are declared, which is when the permission matters.
+
+**Rules, 1e03177 (max-attackers-blockers, 10 of 10 texts): right.**
+- "No more than N creatures can attack / block each combat" restricts the whole declaration (CR 508.1c, 509.1b). Creatures that must attack are kept first (CR 508.1d). "Attack you" doesn't count attacks on your planeswalkers, which these cards don't mention.
+- NOTE: with several defending players, the block cap is filled in player order, where CR 509.1 has them all declare at once. With caps that differ per defender, the creatures kept can obey fewer requirements than the maximum CR 508.1d asks for. Every declaration that results still obeys every restriction. Both are rare, and both are written down in rules.md.
+
+**Rules, ef31e77 (maximum-hand-size-change, additional-land-plays, mana-doesnt-empty): right after one fix by the auditor.**
+- F108 (fixed): hand-size effects applied set values first, then the changes. They change a game rule, so they apply in timestamp order (CR 613.11): Null Profusion after Minamo Scrollkeeper gives 2, before it gives 3. Both orders are now tested.
+- Citation: unspent mana empties under CR 500.5 in this release. 500.4 is effects expiring as a step begins. Corrected in dummies.ts, pool.ts, turn.ts and the test; rules.md still says 500.4 in two places.
+- Additional land plays (CR 305.2) are checked both when offering a land and when playing it. Kept colours are read as each step ends, for permanents and for The Last Agni Kai's turn-long effect.
+
+**Parser, 3911257 (family N1, 16 more kinds): right.** CR 603.11 (reveal the first card drawn, with its linked trigger), 702.29c and 702.55c (cycled and haunted-creature triggers of instants and sorceries), 508.5 (who the defending player is), 608.2n and 608.3e (where a resolving spell goes) all fit their `needs` lines.
+
+**Parser, 12c2e12 (a named body keeps its trigger or cost): right.**
+- An ability whose trigger or cost read whole and whose body is one known kind now carries that kind, with the trigger kept: 477 cards from partial to read. Kinds the engine already builds are refused there, so no builder runs in a context it wasn't written for.
+- NOTE: this makes a kind's readings depend on ENGINE_IMPLEMENTED. When a kind is built, its bodies under a trigger or cost go back to unread in the old parser until the builder covers them. Builders should check `activeAbilities` for the kind as a trigger's body, not only as a whole line.
+- piles-choose-attackers (CR 508.1c) and pay-or-cant-attack-you (508.1d) fit their cards.
+
+**Auditor, 22 Dec, second batch.**
+- Two misreadings fixed in the parser, not held as placeholders. A title that opens with a keyword's name ("Fear Gas", "Echo of the Lost", "Sneak Attack") is a flavor word (CR 207.2d) and was read as the keyword: 20 cards. A sentence ending inside a quoted ability (`... with "This token can't block."`) was taken for a list of keywords, because Create, Destroy and Reveal are keyword actions: 13 cards, 11 of them now read whole.
+- 13 kinds for keywords with a cost in words, a described quality or X (CR 702.6c, 702.11d, 702.16a, 702.19c, 702.24a, 702.41a, 702.44c, 702.54b, 702.62a, 702.119b, 702.167a, 719.3a, 508.1h).
+- The mesh keeps an unreadable trigger condition as the placeholder and reads the body, also when the condition holds a list or the body says "that player". My first version was wrong in two ways, found by reading every hit: it swallowed an instruction into the condition (Shocker), and it held triggers that read, so that "that player" was bound to the wrong player (Laquatus's Champion). It now applies only to conditions the parser can't read, and never to a delayed trigger a spell creates (CR 603.7). Both are tested.
+
+**Rules, 7dc83b4 (prevent-damage-if-would-be-dealt, 21 of 25 texts): right.** A static prevention effect applied to each damage event (CR 615.1a, 615.6), not a shield that runs out (615.7). "Half, rounded up" follows CR 107.1a. Against a second replacement the affected player picks the order (CR 616.1), and both orders are tested. The redirection groundwork checks that the new recipient is on the battlefield and still a creature, planeswalker or battle (CR 614.9).

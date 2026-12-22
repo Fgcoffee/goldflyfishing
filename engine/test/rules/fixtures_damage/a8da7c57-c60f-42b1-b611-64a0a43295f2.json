@@ -1,0 +1,75 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a8da7c57-c60f-42b1-b611-64a0a43295f2",
+ "name": "Sphere of Law",
+ "card_hash": "a5bbd987a595405995903bfc8ab42c2b",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a8da7c57-c60f-42b1-b611-64a0a43295f2",
+  "name": "Sphere of Law",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Sphere of Law",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "If a red source would deal damage to you, prevent 2 of that damage.",
+    "colors": 1
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 28085,
+  "scryfall_uri": "https://scryfall.com/card/ody/50/sphere-of-law?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a8da7c57-c60f-42b1-b611-64a0a43295f2",
+   "name": "Sphere of Law",
+   "face": 0,
+   "face_name": "Sphere of Law",
+   "card_hash": "a5bbd987a595405995903bfc8ab42c2b",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "prevent-damage-if-would-be-dealt",
+       "text": "If a red source would deal damage to you, prevent 2 of that damage."
+      }
+     ],
+     "text": "If a red source would deal damage to you, prevent 2 of that damage."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

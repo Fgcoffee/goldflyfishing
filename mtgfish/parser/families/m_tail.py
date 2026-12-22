@@ -19,6 +19,15 @@ _PLAYER = r"(?:you|each player|each opponent|each other player|your opponents|pl
 _UNTIL = r"(?:until end of turn, |this turn, )?"
 _UNTIL_TAIL = r"(?: until end of turn| this turn)?"
 
+_BECOMES_COLOUR_OR_TYPE = (
+    r"[^.,\"]+? becomes? (?:an? (?:(?:white|blue|black|red|green|colorless)(?: and [a-z]+)? )?"
+    r"(?!copy\b|creature\b|[a-z]+ creature\b)[a-z-]+"
+    r"|(?:white|blue|black|red|green|colorless)(?: and [a-z]+)?(?: [a-z-]+s)?)"
+    r"(?: in addition to (?:its|their) other (?:colors and types|creature types|colors|types))?"
+    r"(?: with base power and toughness \d+/\d+(?:, (?!loses|gains|gets|has|is)[a-z ]+)*"
+    r"(?:,? and (?!loses|gains|gets|has|is)[a-z ]+)?)?"
+)
+
 DUMMIES = (
     # -- Mana -----------------------------------------------------------------
     Dummy(
@@ -384,6 +393,15 @@ DUMMIES = (
         " removed)",
         "614.8",
         whole=(r"if this would be destroyed, regenerate it\.",),
+    ),
+    Dummy(
+        "more-modes-if",
+        "the controller chooses (or may choose) both modes, or one or more, in place of one if the"
+        " condition holds as the modes are chosen (CR 601.2b, 700.2a)",
+        "700.2",
+        whole=(
+            r"if [^.]+, (?:you may )?choose (?:both|one or more|any number|two|three|all)(?: of them)? instead\.",
+        ),
     ),
     Dummy(
         "alternative-effect-if",
@@ -1025,6 +1043,129 @@ DUMMIES = (
         ),
     ),
     Dummy(
+        "effect-instead-if",
+        "the stated instruction replaces the one before it if the condition after it holds as the"
+        " spell or ability resolves (threshold, morbid, corrupted, metalcraft): a self-replacement"
+        " effect, so only one of the two is carried out",
+        "614.15",
+        whole=(r"[^.\"]+? instead(?: of [^.\"]+?)? if [^.\"]+\.",),
+    ),
+    Dummy(
+        "chain-copy-offer",
+        "the named player (the target's controller, or that player) may do what's stated; if they"
+        " do, they may copy this spell and may choose a new target for the copy, which carries the"
+        " same offer",
+        "707.10c",
+        rider=(
+            r"(?:then )?that [^.]+? may [^.]+\. if the player does, they may copy this spell and may choose"
+            r" (?:a new target|new targets) for that copy\.",
+            r"then that player may copy this spell and may choose new targets for the copy\.",
+        ),
+    ),
+    Dummy(
+        "for-each-moved-this-way",
+        "once for each object the spell just exiled, destroyed or had sacrificed (as it last"
+        " existed), do what's stated: usually its controller creates a token, searches or reveals",
+        "608.2c",
+        rider=(
+            r"for each [^.,]+? (?:exiled|destroyed|sacrificed|returned|discarded|milled) this way, (?![^.]*\binstead\b)[^.]+\.",
+        ),
+    ),
+    Dummy(
+        "upkeep-pay-or-lose",
+        "a delayed trigger at the beginning of your next upkeep: you may pay the stated cost; if you"
+        " don't, you lose the game (the Pacts)",
+        "603.7a",
+        whole=(
+            r"at the beginning of your next upkeep, pay (?:\{[^}]+\})+\. if you don't, you lose the game\.",
+        ),
+    ),
+    Dummy(
+        "mana-at-next-main-phase",
+        "a delayed trigger at the beginning of your next main phase: add the stated mana (an amount"
+        " equal to the countered spell's mana value, for example)",
+        "603.7a",
+        whole=(
+            r"at the beginning of (?:your|the) next main phase(?: this turn)?, (?:you may )?add [^.]+\.",
+            r"add (?:\{[^}]+\})+ at the beginning of your next main phase(?: this turn)?\.",
+        ),
+        rider=(
+            r"at the beginning of (?:your|the) next main phase(?: this turn)?, (?:you may )?add [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "enchant-described-object",
+        "the Aura can target as a spell, and be attached to, only an object of the kinds the words"
+        " list or describe (one of several types, colours or attached Auras)",
+        "702.5a",
+        whole=(r"enchant (?!player\.|opponent\.)[a-z][^.:\"]*?(?:,| or | with )[^.:\"]+\.",),
+    ),
+    Dummy(
+        "return-with-lesser-mana-value",
+        "the target card (or a card you choose) moves from the graveyard or hand where stated; its"
+        " mana value has to be less than (or no more than) that of the object the trigger was about,"
+        " as it last existed",
+        "202.3",
+        whole=(
+            r"(?:return|put) [^.]*?(?:with|of) (?:equal or )?lesser mana value [^.]*?(?:to|onto) [^.]+\.",
+            r"return to your hand target [^.]+? with (?:equal or )?lesser mana value\.",
+        ),
+    ),
+    Dummy(
+        "unless-pays-described-amount",
+        "the instruction happens unless the named player pays {X} as it resolves, where X is counted"
+        " from the game (a power, a mana value, a number of counters, a devotion)",
+        "118.12a",
+        whole=(
+            r"[^.\"]+? unless (?:that player|its controller|their controller|any player|they|you) pays? \{x\}, where x is [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "unless-name-is-shared",
+        "do what's stated if the object that entered shares no name with the listed objects, checked"
+        " as the trigger happens and again as it resolves (CR 603.4)",
+        "201.2a",
+        whole=(r"if (?:it|that [a-z]+) doesn't have the same name as [^.]+?, [^.]+\.",),
+    ),
+    Dummy(
+        "copy-then-return-spell",
+        "copy the target spell, then return the original from the stack to its owner's hand; you may"
+        " choose new targets for the copy",
+        "707.10",
+        whole=(
+            r"copy target [^.]+? spell, then return it to its owner's hand\. you may choose new targets for the copy\.",
+        ),
+    ),
+    Dummy(
+        "return-distinct-mana-values",
+        "any number of target cards return to the battlefield; no two chosen targets may have the"
+        " same mana value, and each is within the stated limit",
+        "115.1",
+        whole=(
+            r"return (?:from your graveyard to the battlefield )?any number of target [^.]+? that each have a different"
+            r" mana value [^.]+\.",
+        ),
+    ),
+    Dummy(
+        "keep-some-sacrifice-rest",
+        "the named player chooses (or puts a counter on) the stated number of objects they control,"
+        " then sacrifices the rest of that kind",
+        "701.21a",
+        whole=(
+            r"(?:each player|that player|target player|each opponent|target opponent)(?: who [^.,]+?)? (?:chooses|puts an? [a-z]+ counter on)"
+            r" [^.]+? they control(?:,)?(?: and| then) sacrifices the rest\.",
+        ),
+    ),
+    Dummy(
+        "restriction-while-counter-remains",
+        "each object the counters were just put on can't attack (or do what's stated) for as long as"
+        " it has that counter on it",
+        "611.2b",
+        whole=(
+            r"(?:each of those [a-z]+|that [a-z]+|it) (?:can't|doesn't) [^.]+? for as long as it has an? [a-z]+ counter on it\.",
+        ),
+    ),
+    Dummy(
         "reveal-until",
         "the player reveals cards from the top of their library until they reveal a card of the kind"
         " named (or as many as named); what is done with the revealed cards is read apart",
@@ -1033,6 +1174,158 @@ DUMMIES = (
             r"(?:(?:you|target player|target opponent|each player|that player|its controller"
             r"|that creature's controller) )?reveals? cards from the top of (?:your|their) library"
             r" until (?:you|they) reveals? (?:an? |two |three |x )[^.,]*?\bcards?\b[^.,]*\.",
+        ),
+    ),
+    # -- keywords with a cost in words, a described quality or X (22 Dec) --
+    Dummy(
+        "keyword-cost-in-words",
+        "the keyword's cost is the stated action (pay life, reveal, sacrifice, move or remove a"
+        " counter, or a choice of two costs), paid wherever that keyword's mana cost would be"
+        " (related: morph-reveal-cost, cumulative-upkeep-action, equip-other-cost)",
+        "118.1",
+        whole=(r"(?:reconfigure|megamorph|madness|echo|unearth|disguise) - [^:.\"]+\.",),
+    ),
+    Dummy(
+        "equip-described",
+        'equip that may target only a creature you control with the stated quality; "equip'
+        ' planeswalker" attaches to a planeswalker you control as though it were a creature'
+        " (CR 702.6e)",
+        "702.6c",
+        whole=(r"equip [a-z][a-z' ]*? (?:\{[^}]+\})+\.",),
+    ),
+    Dummy(
+        "protection-from-described",
+        "protection from everything with the stated quality (a supertype, a mana value range, being"
+        " cast this turn, a counter on it): it can't be damaged, enchanted, equipped, blocked or"
+        " targeted by such objects",
+        "702.16a",
+        whole=(r"protection from [^.\"]+\.",),
+    ),
+    Dummy(
+        "hexproof-from-described",
+        "your opponents can't target this with spells or abilities of the stated kind",
+        "702.11d",
+        whole=(r"hexproof from [^.\"]+\.",),
+    ),
+    Dummy(
+        "affinity-for-described",
+        "this spell costs {1} less to cast for each object of the stated kind you control",
+        "702.41a",
+        whole=(r"affinity for [^.\"]+\.",),
+    ),
+    Dummy(
+        "suspend-x",
+        "suspend with X chosen as the card is exiled: it gets X time counters, X is part of the"
+        " cost paid then, and X can't be 0",
+        "702.62a",
+        whole=(r"suspend x - (?:\{[^}]+\})+\. x can't be 0\.",),
+    ),
+    Dummy(
+        "craft-with-described",
+        "craft whose materials are the stated objects, exiled from among permanents you control and"
+        " cards in your graveyard as part of the cost",
+        "702.167a",
+        whole=(r"craft with [^.\"{]+ (?:\{[^}]+\})+\.",),
+    ),
+    Dummy(
+        "emerge-from-quality",
+        "emerge that sacrifices a permanent with the stated quality instead of a creature; the cost"
+        " is reduced by that permanent's mana value",
+        "702.119b",
+        whole=(r"emerge from [a-z ]+ (?:\{[^}]+\})+\.",),
+    ),
+    Dummy(
+        "trample-over-planeswalkers",
+        "attacking a planeswalker, this may assign its combat damage past the planeswalker's loyalty"
+        " to the planeswalker's controller",
+        "702.19c",
+        whole=(r"trample over planeswalkers\.",),
+    ),
+    Dummy(
+        "bloodthirst-x",
+        "this enters with X +1/+1 counters on it, where X is the total damage your opponents have"
+        " been dealt this turn",
+        "702.54b",
+        whole=(r"bloodthirst x\.",),
+    ),
+    Dummy(
+        "modular-sunburst",
+        "modular whose number is the number of colours of mana spent to cast this",
+        "702.44c",
+        whole=(r"modular - sunburst\.",),
+    ),
+    Dummy(
+        "attack-cost-other-than-mana",
+        "this creature can't attack (or block) unless you pay the stated cost as attackers (or"
+        " blockers) are declared: sacrifice, return or discard what's named",
+        "508.1h",
+        whole=(
+            r"this creature can't (?:attack|block|attack or block) unless you (?:sacrifice|return|discard|exile|tap) [^.\"]+\.",
+        ),
+    ),
+    Dummy(
+        "creatures-deal-damage-by-own-stat",
+        "each creature named (one target, every creature of a kind, this one) is the source of damage"
+        " equal to its own power or toughness, dealt to the recipient named, or to itself; its"
+        " lifelink, deathtouch and other damage abilities apply",
+        "120.7",
+        whole=(
+            r"(?:you may have )?[^.,\":]+? deals? damage equal to (?:its|their) (?:power|toughness)"
+            r"(?: plus [a-z0-9]+)? to [^.,\"]+\.",
+            r"[^.,\":]+? deals? damage to [^.,\"]+? equal to (?:its|their) (?:power|toughness)\.",
+        ),
+    ),
+    Dummy(
+        "base-pt-becomes-equal-to",
+        "base power, toughness or both are set (layer 7b) to an amount: another creature's own"
+        " values or a count; set once as it resolves if it lasts until end of turn, kept up to date"
+        " if it is a static ability",
+        "613.4b",
+        whole=(
+            r"[^.,\"]*?\bbase power(?: and toughness)?\b[^.,\"]*? equal to [^.,\"]+\.",
+            r"[^.,\"]*? base power and toughness become equal to [^.,\"]+\.",
+        ),
+    ),
+    Dummy(
+        "others-enter-with-counters-scaled",
+        "the objects of the stated kind enter with additional counters, one for each of the things"
+        " counted as they enter: a replacement effect of this permanent on other permanents",
+        "614.1c",
+        whole=(
+            r"[^.,\"]+? enters? with (?:an additional|a number of additional|[a-z]+ additional)"
+            r" [^.,\"]*?counters? on (?:it|them) (?:for each|equal to) [^.\"]+\.",
+        ),
+    ),
+    Dummy(
+        "attack-or-block-cost-for-each",
+        "the creatures named can't attack (or block) unless their controller pays the stated cost,"
+        " mana, life or sacrificed permanents, once for each such creature as they are declared",
+        "508.1h",
+        whole=(
+            r"[^.,\"]+? can't (?:attack|block)[^.,\"]*? unless their controller (?:pays|sacrifices)"
+            r" [^.,\"]+? for each [^.\"]+\.",
+        ),
+    ),
+    Dummy(
+        "reselect-attacked-player-or-permanent",
+        "you may choose anew which player, planeswalker or battle the attacking creature named is"
+        " attacking; it isn't removed from combat and hasn't attacked a second time",
+        "508.7",
+        whole=(
+            r"(?:for each (?:attacking creature|of them), )?you may reselect which player or permanent"
+            r" (?:that creature|this|this creature|target [^.,]+?|it) is attacking\.",
+        ),
+    ),
+    Dummy(
+        "becomes-stated-colour-or-type",
+        "until end of turn the object named is the stated colour(s), creature type, or both, in place"
+        ' of the ones it had unless the words say "in addition", with the stated base power and'
+        " toughness and abilities where given"
+        " (related: becomes-chosen-colour, target-becomes-creature)",
+        "205.1a",
+        whole=(
+            rf"{_BECOMES_COLOUR_OR_TYPE} until end of turn\.",
+            rf"until end of turn, {_BECOMES_COLOUR_OR_TYPE}\.",
         ),
     ),
 )

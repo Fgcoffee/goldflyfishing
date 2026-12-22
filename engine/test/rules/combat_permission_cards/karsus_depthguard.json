@@ -1,0 +1,90 @@
+{
+ "ir_version": 2,
+ "oracle_id": "dc8c6803-dd87-4f00-8a92-9613dbe90549",
+ "name": "Karsus Depthguard",
+ "card_hash": "7447a947539f6fcd2a1a24a840a827ea",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "dc8c6803-dd87-4f00-8a92-9613dbe90549",
+  "name": "Karsus Depthguard",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Karsus Depthguard",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Lizard",
+      "Warrior"
+     ]
+    },
+    "oracle_text": "Defender\nAs long as this creature's power is 5 or greater, it can attack as though it didn't have defender.",
+    "power": "4",
+    "toughness": "3",
+    "colors": 8,
+    "keywords": [
+     "Defender"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 24295,
+  "scryfall_uri": "https://scryfall.com/card/mom/150/karsus-depthguard?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "dc8c6803-dd87-4f00-8a92-9613dbe90549",
+   "name": "Karsus Depthguard",
+   "face": 0,
+   "face_name": "Karsus Depthguard",
+   "card_hash": "7447a947539f6fcd2a1a24a840a827ea",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Defender",
+     "keyword": "Defender"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "attack-as-though-no-defender",
+       "text": "As long as this creature's power is 5 or greater, it can attack as though it didn't have defender."
+      }
+     ],
+     "text": "As long as this creature's power is 5 or greater, it can attack as though it didn't have defender."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

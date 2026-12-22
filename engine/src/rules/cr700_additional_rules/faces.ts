@@ -189,6 +189,7 @@ export function copySpell(
     // CR 707.2: the choices made when casting are copied too.
     targets: original.targets.map((t) => [...t]),
     chosenModes: [...original.chosenModes],
+    dividedAmounts: original.dividedAmounts.map((g) => [...g]), // CR 115.7f: kept with new targets too
     xValue: original.xValue,
     // CR 715.3c, 718.3c, 720.3c: a copy of an Adventure, prototype or Omen is one too.
     castMode: original.castMode,
@@ -223,7 +224,9 @@ export function chooseNewTargets(game: Game, copy: GameObject, controller: Playe
   const candidates = effects.map((effect) => candidatesFor(game, copy, effect, controller));
   const picked = chooser.call(agent, game, controller, copy.id, copy.targets, candidates);
   if (picked === null || picked === undefined || sameTargets(picked, copy.targets)) return;
-  copy.targets = settleTargetChoices(effects, candidates, picked, { fillRequired: true });
+  const settled = settleTargetChoices(effects, candidates, picked, { fillRequired: true });
+  // CR 115.7f: a divided instruction keeps its division, so as many targets as it was divided among.
+  copy.targets = settled.map((group, i) => ((copy.dividedAmounts[i]?.length ?? 0) > 0 && group.length !== copy.targets[i]!.length ? copy.targets[i]!.slice() : group));
   logRecord(game, "New targets are chosen for a copy", { kind: "copy", player: controller });
 }
 

@@ -78,6 +78,8 @@ MATCHES = [
     ("choose-on-resolution", "choose an opponent"),
     ("triggers-additional-time", "that ability triggers an additional time"),
     ("triggers-additional-time", "If a triggered ability of an Ally you control triggers, that ability triggers an additional time."),
+    ("piles-choose-attackers", "separate all creatures that player controls into two piles. only creatures in the pile of their choice can attack this turn"),
+    ("pay-or-cant-attack-you", "if you're the monarch, that opponent may pay {x}, where x is the number of cards in their hand. if they don't, they can't attack you this combat"),
     ("turn-face-down-or-up", "turn this face down"),
     ("turn-face-down-or-up", "turn it face up"),
     ("turn-face-down-or-up", "turn target creature with a morph ability face down"),

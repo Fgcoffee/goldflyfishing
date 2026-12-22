@@ -1,0 +1,86 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7a2336ff-c8ed-4daa-b182-403c21bc8133",
+ "name": "Callous Giant",
+ "card_hash": "a7e285b283068c190d0823f6fbcde1b5",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7a2336ff-c8ed-4daa-b182-403c21bc8133",
+  "name": "Callous Giant",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Callous Giant",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Giant"
+     ]
+    },
+    "oracle_text": "If a source would deal 3 or less damage to this creature, prevent that damage.",
+    "power": "4",
+    "toughness": "4",
+    "colors": 8
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 31847,
+  "scryfall_uri": "https://scryfall.com/card/inv/139/callous-giant?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7a2336ff-c8ed-4daa-b182-403c21bc8133",
+   "name": "Callous Giant",
+   "face": 0,
+   "face_name": "Callous Giant",
+   "card_hash": "a7e285b283068c190d0823f6fbcde1b5",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "prevent-damage-if-would-be-dealt",
+       "text": "If a source would deal 3 or less damage to this creature, prevent that damage."
+      }
+     ],
+     "text": "If a source would deal 3 or less damage to this creature, prevent that damage."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

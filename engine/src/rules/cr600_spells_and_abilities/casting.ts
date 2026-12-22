@@ -9,6 +9,7 @@
  * been rewound (CR 601.2h); the priority loop treats it as not having happened.
  */
 
+import { additionalLandPlays } from "../dummies";
 import type { Ability } from "../../ir";
 import { Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -43,6 +44,7 @@ import { newResolution, resolveManaAbility } from "./resolve";
 import { pushAbility } from "./stack";
 import {
   abilityIsTargeted,
+  announceDivision,
   announceTargets,
   chooseTargets,
   spellEffects,
@@ -70,7 +72,7 @@ export function playLand(game: Game, playerId: PlayerId, act: Action): boolean {
   const p = player(game, playerId);
   const obj = game.objects.get(act.source);
   if (obj === undefined) throw new CastError("no such card");
-  if (p.landsPlayed >= p.maxLands) throw new CastError("land drop already used this turn");
+  if (p.landsPlayed >= p.maxLands + additionalLandPlays(game, p.id)) throw new CastError("land drop already used this turn");
   // CR 101.2: "players can't play lands" stops this as well as the land drop offered.
   if (prohibited(game, Act.PLAY_LAND, { obj, player: playerId }) !== null) throw new CastError("an effect prohibits playing that land");
   const permanent = moveObject(game, obj, Zone.BATTLEFIELD, { toPlayer: playerId });
@@ -148,6 +150,8 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action): GameObje
     const chosen = act.targets.length > 0 ? act.targets : chooseTargets(game, spell, targetingEffects(game, spell), playerId);
     validateTargets(game, spell, chosen);
     spell.targets = chosen.map((g) => g.slice());
+    // CR 601.2d: the division of anything divided among those targets, announced now.
+    spell.dividedAmounts = announceDivision(game, spell, targetingEffects(game, spell), spell.targets, playerId);
     announceTargets(game, spell, playerId);
     // CR 601.2f: the total cost, only now.
     const total = computeTotalCost(game, spell, playerId, act, fromCommandZone);
@@ -255,6 +259,8 @@ function activate(game: Game, playerId: PlayerId, act: Action, source: GameObjec
     }
     validateAbilityTargets(game, source, ability, targets, chosenModes);
   }
+  // CR 602.2b, 601.2d: the division of anything divided, announced with the targets.
+  const division = announceDivision(game, source, targetedNodes(effects, chosenModes.length > 0 ? chosenModes : null), targets, playerId);
   // A fresh record per activation.
   source.costPaidObjects = [];
   payActivation(game, source, ability, xValue);
@@ -268,6 +274,7 @@ function activate(game: Game, playerId: PlayerId, act: Action, source: GameObjec
   }
   emit(game, event(EventKind.ABILITY_ACTIVATED, { objectId: source.id, player: playerId }));
   const stackObject = pushAbility(game, source, ability, { targets, xValue, chosenModes });
+  stackObject.dividedAmounts = division;
   announceTargets(game, stackObject, playerId); // CR 602.2b, 702.21a
   stackObject.costPaidObjects = source.costPaidObjects.slice();
   return stackObject;

@@ -1,0 +1,83 @@
+{
+ "ir_version": 2,
+ "oracle_id": "08a5445b-e9e6-44c3-9bc4-aff1b91c18a7",
+ "name": "Pipsqueak, Rebel Strongarm",
+ "card_hash": "b962eed14a2d21587ef8763d014e75bc",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "08a5445b-e9e6-44c3-9bc4-aff1b91c18a7",
+  "name": "Pipsqueak, Rebel Strongarm",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Pipsqueak, Rebel Strongarm",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Rebel",
+      "Ally"
+     ]
+    },
+    "oracle_text": "Pipsqueak can't attack alone unless he has a +1/+1 counter on him.",
+    "power": "4",
+    "toughness": "4",
+    "colors": 1
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 27026,
+  "scryfall_uri": "https://scryfall.com/card/tle/82/pipsqueak-rebel-strongarm?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "08a5445b-e9e6-44c3-9bc4-aff1b91c18a7",
+   "name": "Pipsqueak, Rebel Strongarm",
+   "face": 0,
+   "face_name": "Pipsqueak, Rebel Strongarm",
+   "card_hash": "b962eed14a2d21587ef8763d014e75bc",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "attack-block-alone-restriction",
+       "text": "this can't attack alone unless he has a +1/+1 counter on him."
+      }
+     ],
+     "text": "this can't attack alone unless he has a +1/+1 counter on him."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
