@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 884/1000 fully read
 Top  5000 by play rate: 3376/5000 fully read
 Parsed:     cards 32594 of 33032 (98.67%); abilities 63137 of 63613 (99.25%)
-Working:    cards 19738 of 33032 (59.75%); abilities 47967 of 63613 (75.40%)
+Working:    cards 19763 of 33032 (59.83%); abilities 47995 of 63613 (75.45%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 997, working 867
-Top  5000: parsed 4930, working 3183
+Top  5000: parsed 4930, working 3184
 ```
 
 ## How placeholders work
@@ -91,7 +91,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`exile-all-described`](#exile-all-described) | not built | - | 0 / 2 / 2 | 0 / 2 / 3 | 701.13a |
 | [`mill-more-instead`](#mill-more-instead) | not built | replacement | 0 / 2 / 2 | 0 / 2 / 2 | 614.1a |
 | [`divided-damage`](#divided-damage) | not built | - | 0 / 1 / 35 | 0 / 1 / 36 | 601.2d |
-| [`block-additional-creatures`](#block-additional-creatures) | not built | - | 0 / 1 / 26 | 0 / 1 / 28 | 509.1a |
 | [`alternative-effect-if`](#alternative-effect-if) | not built | - | 0 / 1 / 19 | 0 / 2 / 23 | 608.2c |
 | [`becomes-copy`](#becomes-copy) | not built | - | 0 / 1 / 11 | 0 / 1 / 15 | 707.2 |
 | [`exchange-control`](#exchange-control) | not built | - | 0 / 1 / 10 | 0 / 1 / 10 | 701.12 |
@@ -336,6 +335,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`would-die-instead`](#would-die-instead) | built | replacement | 0 / 0 / 5 | 0 / 3 / 24 | 614.1a |
 | [`blocker-filter-restriction`](#blocker-filter-restriction) | built | - | 0 / 0 / 3 | 0 / 5 / 48 | 509.1b |
 | [`graveyard-replacement`](#graveyard-replacement) | built | replacement | 0 / 0 / 2 | 1 / 5 / 13 | 614.1a |
+| [`block-additional-creatures`](#block-additional-creatures) | built | - | 0 / 0 / 1 | 0 / 1 / 28 | 509.1a |
 | [`mana-colour-limit`](#mana-colour-limit) | built | drawback | 0 / 0 / 0 | 8 / 14 / 20 | 106.7 |
 | [`activation-cost-change`](#activation-cost-change) | built | - | 0 / 0 / 0 | 5 / 6 / 29 | 601.2f |
 | [`keyword-storm`](#keyword-storm) | built | - | 0 / 0 / 0 | 3 / 10 / 35 | 702.40a |
@@ -1215,27 +1215,6 @@ Examples (most played first):
 - **Twin Bolt** (#12745): this deals 2 damage divided as you choose among one or two targets.
   - parser's reading: Continuously: (recognised, not implemented yet: divided-damage).
 
-### block-additional-creatures
-
-- **Status:** not built. **Flags:** -. **CR:** 509.1a
-- **What the engine needs:** the subject can block N additional attackers each combat (or this turn), or any number of attackers; N may be counted ("for each Equipment attached to this"), and a stated "as long as" condition gates it
-- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 28 in all.
-- **Unlock:** building it makes 26 cards fully working (0 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Brave the Sands, Wall of Glare, Entangler, Watcher in the Web, Valor Made Real, High Ground, Cenn's Tactician, Entourage of Trest
-
-Examples (most played first):
-
-- **Brave the Sands** (#1822): Each creature you control can block an additional creature each combat.
-  - parser's reading: Continuously: (recognised, not implemented yet: block-additional-creatures).
-- **Wall of Glare** (#8200): This creature can block any number of creatures.
-  - parser's reading: Continuously: (recognised, not implemented yet: block-additional-creatures).
-- **Entangler** (#8680): Enchanted creature can block any number of creatures.
-  - parser's reading: Continuously: (recognised, not implemented yet: block-additional-creatures).
-- **Watcher in the Web** (#10587): This creature can block an additional seven creatures each combat.
-  - parser's reading: Continuously: (recognised, not implemented yet: block-additional-creatures).
-- **Valor Made Real** (#11407): Target creature can block any number of creatures this turn.
-  - parser's reading: Continuously: (recognised, not implemented yet: block-additional-creatures).
-
 ### alternative-effect-if
 
 - **Status:** not built. **Flags:** -. **CR:** 608.2c
@@ -1902,7 +1881,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Jaheira, Harper Emissary, Ambergris, Citadel Agent, Vhal, Eager Scholar, Klement, Novice Acolyte, Wilson, Bear Comrade, Sarevok the Usurper, Gale, Conduit of the Arcane, Skanos, Dragon Vassal
+- **Cards it would switch on:** Ambergris, Citadel Agent, Rasaad, Monk of Selûne, Lae'zel, Githyanki Warrior, Gale, Conduit of the Arcane, Wilson, Bear Comrade, Jaheira, Harper Emissary, Sarevok the Usurper, Vhal, Eager Scholar
 
 Examples (most played first):
 
@@ -1965,7 +1944,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Moradin's Disciples, Lizardfolk Librarians, Tiefling Outcasts, Soldiers of the Watch, Dragonblood Twins, Terrors of the Track, Giant Fire Beetles, Warriors of Tiamat
+- **Cards it would switch on:** Soldiers of the Watch, Amber-Plate Ainok, Moradin's Disciples, Warriors of Tiamat, Giant Fire Beetles, Tiefling Outcasts, Lizardfolk Librarians, Dragonblood Twins
 
 Examples (most played first):
 
@@ -4782,6 +4761,27 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: graveyard-replacement).
 - **Necrodominance** (#4469): If a card or token would be put into your graveyard from anywhere, exile it instead.
   - parser's reading: Continuously: (recognised, done by the engine: graveyard-replacement).
+
+### block-additional-creatures
+
+- **Status:** built. **Flags:** -. **CR:** 509.1a
+- **What the engine needs:** the subject can block N additional attackers each combat (or this turn), or any number of attackers; N may be counted ("for each Equipment attached to this"), and a stated "as long as" condition gates it
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 28 in all.
+- **Unlock:** building it makes 1 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Valor Made Real
+
+Examples (most played first):
+
+- **Brave the Sands** (#1822): Each creature you control can block an additional creature each combat.
+  - parser's reading: Continuously: (recognised, done by the engine: block-additional-creatures).
+- **Wall of Glare** (#8200): This creature can block any number of creatures.
+  - parser's reading: Continuously: (recognised, done by the engine: block-additional-creatures).
+- **Entangler** (#8680): Enchanted creature can block any number of creatures.
+  - parser's reading: Continuously: (recognised, done by the engine: block-additional-creatures).
+- **Watcher in the Web** (#10587): This creature can block an additional seven creatures each combat.
+  - parser's reading: Continuously: (recognised, done by the engine: block-additional-creatures).
+- **Valor Made Real** (#11407): Target creature can block any number of creatures this turn.
+  - parser's reading: Continuously: (recognised, done by the engine: block-additional-creatures).
 
 ### mana-colour-limit
 
