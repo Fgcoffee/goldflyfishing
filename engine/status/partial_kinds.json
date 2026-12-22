@@ -405,6 +405,19 @@
    "this deals X plus 2 damage to each creature that didn't enter this turn."
   ]
  },
+ "damage-to-each-of-n-targets": {
+  "accepted": [
+   "this deals 2 damage to each of two targets.",
+   "this deals 2 damage to each of up to three targets.",
+   "this deals 3 damage to each of two targets.",
+   "this deals 4 damage to each of X targets.",
+   "this deals X damage to each of X targets.",
+   "this deals X damage to each of up to three targets.",
+   "this deals X damage to each of up to two targets.",
+   "this deals five times X damage to each of up to X targets."
+  ],
+  "rejected": []
+ },
  "delayed-trigger-for-duration": {
   "accepted": [
    "Until end of turn, whenever a player taps a Swamp for mana, that player adds an additional {B}.",

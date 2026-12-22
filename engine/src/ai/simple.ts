@@ -24,8 +24,11 @@ import { characteristicsOf, printedCharacteristics } from "../rules/cr600_spells
 import { dividesDamage } from "../rules/cr600_spells_and_abilities/effect_props";
 import { dividedTotal } from "../rules/cr600_spells_and_abilities/targeting";
 import { counterCount } from "../kernel/gameobject";
+import { matchHooks } from "../kernel/hooks";
 import { project, type Projection } from "./lookahead";
 import { isContinuing, LOOP_REPETITIONS } from "../rules/loops";
+
+const DAMAGE: number = ir("EffectKind.DAMAGE");
 
 /** Python `kernel.loops.LOOP_REPETITIONS` (rules/loops.ts). */
 export { LOOP_REPETITIONS } from "../rules/loops";
@@ -399,6 +402,7 @@ export class SimpleAgent implements Agent, CombatAgent {
       if (group.length === 0) return [];
       const e = effects[index];
       if (e !== undefined && dividesDamage(e)) return this.dividedTargets(game, playerId, source, e, group);
+      if (e !== undefined && num(e.kind) === DAMAGE && e.targets?.count != null) return this.damageTargets(game, playerId, source, e, group);
       const harmful = e !== undefined && HARMFUL.has(num(e.kind));
       return [this.best(game, playerId, group, harmful)];
     });
@@ -426,6 +430,28 @@ export class SimpleAgent implements Agent, CombatAgent {
     }
     const players = theirs.filter(isPlayerTarget).sort((a, b) => player(game, targetPlayer(a)).life - player(game, targetPlayer(b)).life || a - b);
     if (left > 0 && players.length > 0) out.push(players[0]!);
+    return out.length > 0 ? out : [this.best(game, playerId, group, true)];
+  }
+
+  /**
+   * "Deals N damage to each of up to three targets": as many of the
+   * opponents' things as it may take (the rules cut the list to the count,
+   * CR 601.2c), those the damage finishes first, biggest first, then the
+   * opponents by lowest life, then their other things.
+   */
+  private damageTargets(game: Game, playerId: PlayerId, source: ObjectId, effect: Effect, group: readonly number[]): number[] {
+    const amount = effect.amount == null ? 0 : matchHooks().evaluate(game, effect.amount, { source, controller: playerId });
+    const theirs = group.filter((id) => !controlledBy(game, id, playerId));
+    const objects = theirs.filter((id) => !isPlayerTarget(id) && game.objects.has(id));
+    const size = (id: number): number => {
+      const c = charsOf(game, game.objects.get(id)!);
+      return (c.power ?? 0) + (c.toughness ?? 0);
+    };
+    const bySize = (a: number, b: number): number => size(b) - size(a) || a - b;
+    const finished = objects.filter((id) => damageToFinish(game, game.objects.get(id)!) <= amount).sort(bySize);
+    const others = objects.filter((id) => !finished.includes(id)).sort(bySize);
+    const players = theirs.filter(isPlayerTarget).sort((a, b) => player(game, targetPlayer(a)).life - player(game, targetPlayer(b)).life || a - b);
+    const out = [...finished, ...players, ...others];
     return out.length > 0 ? out : [this.best(game, playerId, group, true)];
   }
 

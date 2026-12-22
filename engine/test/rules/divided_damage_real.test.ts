@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 import type { Ability } from "../../src/ir";
 import { SimpleAgent } from "../../src/ai/simple";
 import { Color, Phase, Step, Zone } from "../../src/kernel/enums";
-import { player, type Game } from "../../src/kernel/game";
+import { createObject, player, type Game } from "../../src/kernel/game";
 import type { GameObject } from "../../src/kernel/gameobject";
 import { playerTarget, type PlayerId } from "../../src/kernel/ids";
 import { addMana, manaKind } from "../../src/rules/cr100_game_concepts/mana_pool";
@@ -21,6 +21,7 @@ import { dividedDamageOf, IMPLEMENTED_DUMMIES, isInactive, understoodWording } f
 import { legalActions } from "../../src/rules/legality";
 import { moveObject } from "../../src/rules/zones";
 import { RealBoard } from "./real_cards";
+import { ExtraBoard, extraCard } from "./extra_cards";
 
 /** Passes, and announces the division it was given (CR 601.2d). */
 class Divider extends PassingAgent {
@@ -154,6 +155,36 @@ describe("divided-damage: Arc Lightning", () => {
     resolveAll(b);
     expect(gone(b, bears)).toBe(true);
     expect(life(b, 1)).toBe(before - 1);
+  });
+});
+
+describe("divided-damage: Electrolyze", () => {
+  it("1 damage each to two creatures, then its controller draws a card", () => {
+    const b = new ExtraBoard();
+    b.game.activePlayer = 0;
+    b.game.phase = Phase.PRECOMBAT_MAIN;
+    b.game.step = Step.MAIN;
+    b.game.agents.set(0, new Divider([1, 1]));
+    b.game.agents.set(1, new PassingAgent());
+    const elves = b.play("Llanowar Elves", 1);
+    const birds = b.play("Birds of Paradise", 1);
+    createObject(b.game, extraCard("Grizzly Bears"), 0, Zone.LIBRARY);
+    const card = b.hand("Electrolyze", 0);
+    const p0 = player(b.game, 0);
+    expect(p0.hand).toEqual([card.id]);
+    addMana(p0.manaPool, manaKind(Color.RED), 1);
+    addMana(p0.manaPool, manaKind(Color.BLUE), 1);
+    addMana(p0.manaPool, manaKind(Color.NONE), 1);
+    const act = legalActions(b.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === card.id)!;
+    expect(perform(b.game, 0, { ...act, targets: [[elves.id, birds.id]] })).toBe(true);
+    settle(b.game);
+    while (b.game.stack.length > 0) {
+      resolveTop(b.game);
+      settle(b.game);
+    }
+    expect(b.game.objects.get(elves.supersededBy)?.zone).toBe(Zone.GRAVEYARD);
+    expect(b.game.objects.get(birds.supersededBy)?.zone).toBe(Zone.GRAVEYARD);
+    expect(p0.hand.length).toBe(1);
   });
 });
 

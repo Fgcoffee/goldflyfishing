@@ -47,7 +47,7 @@ import { QUOTED_ABILITIES } from "./quoted_abilities";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "damage-to-each-of-n-targets"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -131,6 +131,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "create-token-copy": (e) => tokenCopyOf(String(e.text ?? "")) !== null,
   "damage-to-described-recipients": (e) => describedDamageOf(String(e.text ?? "")) !== null,
   "divided-damage": (e) => dividedDamageOf(String(e.text ?? "")) !== null,
+  "damage-to-each-of-n-targets": (e) => eachTargetDamageOf(String(e.text ?? "")) !== null,
   "spell-count-limit": (e) => spellLimitOf(String(e.text ?? "")) !== null,
   "damage-cant-be-prevented": (e) => unpreventableOf(String(e.text ?? "")) !== null,
   "mana-production-multiplied": (e) => manaMultiplierOf(String(e.text ?? "")) !== null,
@@ -1243,7 +1244,7 @@ export function isInactive(ability: Ability): boolean {
 export function activeAbilities(abilities: readonly Ability[]): readonly Ability[] {
   const kept = abilities.some(isInactive) ? abilities.filter((a) => !isInactive(a)) : abilities;
   return kept.some(isExpanded)
-    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : isDividedDamage(a) ? dividedDamageSpell(a) : isPreventAllStatic(a) ? preventAllStatic(a) : isDescribedDamage(a) ? describedDamageAbility(a) : isCopyAbility(a) ? copyAbility(a) : isBlockerFilterStatic(a) ? blockerFilterStatic(a) : isDamageStatic(a) ? damageStatic(a) : isGainControl(a) ? gainControlAbility(a) : isPtCount(a) ? ptCountStatic(a) : a))
+    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : isDividedDamage(a) ? dividedDamageSpell(a) : isEachTargetDamage(a) ? eachTargetDamageSpell(a) : isPreventAllStatic(a) ? preventAllStatic(a) : isDescribedDamage(a) ? describedDamageAbility(a) : isCopyAbility(a) ? copyAbility(a) : isBlockerFilterStatic(a) ? blockerFilterStatic(a) : isDamageStatic(a) ? damageStatic(a) : isGainControl(a) ? gainControlAbility(a) : isPtCount(a) ? ptCountStatic(a) : a))
     : kept;
 }
 
@@ -1402,6 +1403,52 @@ export function dividedDamageOf(text: string): Record<string, unknown> | null {
   };
 }
 
+const EACH_COUNTS: Record<string, Record<string, unknown>> = {
+  two: { $: "Value", constant: 2 },
+  three: { $: "Value", constant: 3 },
+  x: X_VALUE,
+};
+
+/**
+ * damage-to-each-of-n-targets wordings read: "this deals N (X, five times
+ * X) damage to each of [up to] two / three / X targets" (Crackle with
+ * Power, Jaya's Immolating Inferno, Fall of the Titans, Firestorm, Meteor
+ * Blast, Furious Reprisal, Shower of Coals, Pinnacle of Rage): one targeted
+ * DAMAGE whose one "targets" takes that many targets (CR 115.1d, 601.2c: a
+ * different object or player for each, CR 115.3), any target each (CR
+ * 115.4), and each dealt the whole amount. Null for other wordings.
+ */
+export function eachTargetDamageOf(text: string): Record<string, unknown> | null {
+  const m = /^this deals (\d+|x|five times x) damage to each of (up to )?(two|three|x) targets\.$/.exec(text.trim().toLowerCase());
+  if (m === null) return null;
+  const words = m[1]!;
+  const amount = /^\d+$/.test(words)
+    ? { $: "Value", constant: Number(words) }
+    : words === "x"
+      ? X_VALUE
+      : { $: "Value", kind: ir("ValueKind.PRODUCT"), operands: [X_VALUE], constant: 5 };
+  return {
+    $: "Effect", kind: ir("EffectKind.DAMAGE"), is_targeted: true, amount,
+    targets: { ...DIVIDED_TARGETS.targets, count: EACH_COUNTS[m[3]!]!, up_to: m[2] !== undefined },
+    text,
+  };
+}
+
+const isEachTargetDamage = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "damage-to-each-of-n-targets" && eachTargetDamageOf(String(e.text ?? "")) !== null);
+
+/** The sentence as the damage it deals: a spell ability on an instant or sorcery (the parser leaves it static). */
+function eachTargetDamageSpell(a: Ability): Ability {
+  let out = EXPANDED.get(a);
+  if (out !== undefined) return out;
+  out = {
+    ...a,
+    ...(num(a.kind) === STATIC && a.trigger == null ? { kind: ir("AbilityKind.SPELL") } : {}),
+    effects: list(a.effects).map((e) => (num(e.kind) === DUMMY && e.rule === "damage-to-each-of-n-targets" ? eachTargetDamageOf(String(e.text ?? ""))! : e)),
+  } as unknown as Ability;
+  EXPANDED.set(a, out);
+  return out;
+}
+
 const isDividedDamage = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "divided-damage" && dividedDamageOf(String(e.text ?? "")) !== null);
 
 /**
@@ -1415,7 +1462,7 @@ function dividedDamageSpell(a: Ability): Ability {
   if (out !== undefined) return out;
   out = {
     ...a,
-    kind: num(a.kind) === STATIC ? ir("AbilityKind.SPELL") : a.kind,
+    ...(num(a.kind) === STATIC && a.trigger == null ? { kind: ir("AbilityKind.SPELL") } : {}),
     effects: list(a.effects).map((e) => (num(e.kind) === DUMMY && e.rule === "divided-damage" ? dividedDamageOf(String(e.text ?? ""))! : e)),
   } as unknown as Ability;
   EXPANDED.set(a, out);
@@ -2072,7 +2119,7 @@ function ptCountStatic(a: Ability): Ability {
 }
 
 const isBloodMoon = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "nonbasic-lands-are-type" && bloodMoonTypeOf(String(e.text ?? "")) !== null);
-const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a) || isDividedDamage(a) || isPreventAllStatic(a) || isDescribedDamage(a) || isCopyAbility(a) || isBlockerFilterStatic(a) || isDamageStatic(a) || isGainControl(a) || isPtCount(a);
+const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a) || isDividedDamage(a) || isEachTargetDamage(a) || isPreventAllStatic(a) || isDescribedDamage(a) || isCopyAbility(a) || isBlockerFilterStatic(a) || isDamageStatic(a) || isGainControl(a) || isPtCount(a);
 
 /** "Nonbasic lands are Mountains." (Blood Moon, Harbinger of the Seas): the basic land type, or null. */
 export function bloodMoonTypeOf(text: string): string | null {

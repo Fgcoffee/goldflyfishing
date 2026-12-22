@@ -1214,6 +1214,23 @@ things, which I haven't started (for the auditor to decide):
   AI casts X spells with X = 0, which a divided spell can't be (no target
   could get 1), so it doesn't cast Fire Covenant or Rolling Thunder yet.
   Test: `divided_damage_real.test.ts`.
+- **Built: `damage-to-each-of-n-targets`** (22 Dec; Crackle with Power,
+  Jaya's Immolating Inferno, Fall of the Titans, Firestorm, Meteor Blast,
+  Furious Reprisal, Shower of Coals, Pinnacle of Rage). "This deals N (X,
+  five times X) damage to each of [up to] two / three / X targets" becomes
+  one targeted DAMAGE whose one "targets" takes that many targets (CR
+  115.1d, 601.2c: exactly that many, or up to it; a different object or
+  player for each, CR 115.3), any target each (CR 115.4), each dealt the
+  whole amount; on resolution an illegal target is left out and the rest
+  are still dealt damage (CR 608.2b). The simple AI now aims a DAMAGE with
+  a number of targets at as many of the opponents' things as it may: those
+  the damage finishes, then the opponent with the lowest life, then the
+  rest. 8 of 8 texts read. Shower of Coals' threshold sentence is another
+  kind ("... or players instead"), still unread, so it deals 2 with
+  threshold too. Test: `damage_to_each_of_n_targets_real.test.ts`
+  (Furious Reprisal, Crackle with Power, Meteor Blast; also Electrolyze in
+  `divided_damage_real.test.ts`, its cards in
+  `engine/test/fixtures/each_target_real/`).
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying
