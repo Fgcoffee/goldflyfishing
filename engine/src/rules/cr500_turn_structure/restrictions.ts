@@ -19,7 +19,6 @@ import type { Game } from "../../kernel/game";
 import type { GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
-import { hasKeyword } from "../cr200_parts_of_a_card/characteristics";
 import * as combatModule from "./combat";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { flag, ir, list, num, numSet } from "../ir_read";
@@ -450,9 +449,9 @@ export function enforceBlockRequirements(
   return result;
 }
 
-/** How many may block this attacker at once: menace needs two (CR 702.111b). */
+/** How many may block this attacker at once: menace needs two (CR 702.111b), min-blockers more (CR 509.1b). */
 function blockCountBounds(game: Game, attacker: GameObject): [number, number] {
-  return [hasKeyword(characteristicsOf(game, attacker), "Menace") ? 2 : 1, UNBOUNDED];
+  return [combatModule.fewestBlockers(game, attacker), UNBOUNDED];
 }
 
 /** CR 509.1b, applied to a whole declaration. */

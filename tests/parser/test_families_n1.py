@@ -1,0 +1,454 @@
+"""Family N1 placeholder kinds: zone moves the grammar can't read
+(mtgfish/parser/families/n1_zones.py). Phrases are from reading-gap pack 1,
+with the card's name already "this"."""
+
+from __future__ import annotations
+
+import pytest
+
+from mtgfish.parser import dummies
+from mtgfish.parser.families import n1_zones
+
+MATCHES = [
+    (
+        "put-into-library-nth-from-top",
+        "for each opponent, put up to one target nonland permanent that player controls into its owner's library third from the top",
+    ),
+    (
+        "put-into-library-nth-from-top",
+        "put target nonland permanent into its owner's library just beneath the top x cards of that library",
+    ),
+    (
+        "put-into-library-nth-from-top",
+        "that player puts that card into their library third from the top",
+    ),
+    ("put-into-library-nth-from-top", "put that card third from the top"),
+    (
+        "owner-puts-second-from-top-or-bottom",
+        "the owner of target nonland permanent puts it into their library second from the top or on the bottom",
+    ),
+    (
+        "owner-puts-second-from-top-or-bottom",
+        "target nonland permanent's owner puts it into their library second from the top or on the bottom",
+    ),
+    (
+        "owner-puts-second-from-top-or-bottom",
+        "the owner of target creature an opponent controls puts it into their library second from the top or on the bottom",
+    ),
+    (
+        "put-on-top-or-bottom-by-choice",
+        "the owner of up to one other target nonland permanent puts it on their choice of the top or bottom of their library",
+    ),
+    (
+        "put-on-top-or-bottom-by-choice",
+        "target artifact or creature's owner puts it on their choice of the top or bottom of their library",
+    ),
+    (
+        "put-on-top-or-bottom-by-choice",
+        "put it on your choice of the top or bottom of its owner's library",
+    ),
+    ("mill-half-library", "target opponent mills half their library, rounded down"),
+    ("mill-half-library", "target player mills half their library, rounded down"),
+    ("mill-half-library", "defending player mills half their library, rounded up"),
+    (
+        "move-cards-put-there-this-turn",
+        "return to your hand all cards in your graveyard that you cycled or discarded this turn",
+    ),
+    (
+        "move-cards-put-there-this-turn",
+        "return to your hand all creature cards that were put into your graveyard from the battlefield this turn",
+    ),
+    (
+        "move-cards-put-there-this-turn",
+        "return to the battlefield all permanent cards in your graveyard that were put there from the battlefield this turn",
+    ),
+    (
+        "move-cards-put-there-this-turn",
+        "put onto the battlefield under your control all creature cards in all graveyards that were put there from the battlefield this turn",
+    ),
+    (
+        "move-cards-put-there-this-turn",
+        "put target land card in a graveyard that was milled this turn onto the battlefield tapped under your control",
+    ),
+    (
+        "return-exiled-with-this-to-battlefield",
+        "put a creature card exiled with this vehicle onto the battlefield under your control",
+    ),
+    (
+        "return-exiled-with-this-to-battlefield",
+        "return two cards exiled with this saga to the battlefield under their owners' control and put the rest on the bottom of their owners' libraries",
+    ),
+    (
+        "return-exiled-with-this-to-battlefield",
+        "return the exiled card to the battlefield under its owner's control",
+    ),
+    ("return-exiled-with-this-to-hand", "return all cards exiled with this to their owner's hand"),
+    (
+        "return-exiled-with-this-to-hand",
+        "return this saga and the exiled card to their owner's hand",
+    ),
+    ("return-exiled-with-this-to-hand", "return the exiled cards to their owners' hands"),
+    (
+        "put-exiled-with-this-into-graveyard",
+        "put all cards exiled with this into their owner's graveyard",
+    ),
+    (
+        "put-exiled-with-this-into-graveyard",
+        "put all cards exiled with it into their owner's graveyard",
+    ),
+    (
+        "put-exiled-with-this-into-graveyard",
+        "put a card exiled with this into its owner's graveyard",
+    ),
+    (
+        "put-graveyard-card-under-your-control",
+        "for each opponent, you may put up to one target creature card from that player's graveyard onto the battlefield under your control",
+    ),
+    (
+        "put-graveyard-card-under-your-control",
+        "put target artifact or creature card with mana value x from an opponent's graveyard onto the battlefield tapped under your control",
+    ),
+    (
+        "put-graveyard-card-under-your-control",
+        "target opponent puts a creature card of their choice from their graveyard onto the battlefield under your control",
+    ),
+    (
+        "put-card-from-hand-or-graveyard-onto-battlefield",
+        "put a land card from your hand or graveyard onto the battlefield tapped",
+    ),
+    (
+        "put-card-from-hand-or-graveyard-onto-battlefield",
+        "put a creature card from your hand that shares a creature type with each creature tapped this way onto the battlefield",
+    ),
+    (
+        "put-card-from-hand-or-graveyard-onto-battlefield",
+        "put a creature card and/or a land card from your hand onto the battlefield",
+    ),
+    (
+        "put-card-from-hand-or-graveyard-onto-battlefield",
+        "put up to x land cards from your hand and/or graveyard onto the battlefield tapped",
+    ),
+    (
+        "put-aura-or-equipment-onto-battlefield-attached",
+        "put an aura or equipment card from your hand or graveyard onto the battlefield attached to this",
+    ),
+    (
+        "put-aura-or-equipment-onto-battlefield-attached",
+        "put target aura card from a graveyard onto the battlefield under your control attached to a creature you control",
+    ),
+    (
+        "put-aura-or-equipment-onto-battlefield-attached",
+        "return any number of target aura and/or equipment cards from your graveyard to the battlefield attached to enchanted creature",
+    ),
+    (
+        "put-aura-or-equipment-onto-battlefield-attached",
+        "put onto the battlefield attached to it any number of aura cards that could enchant it from your graveyard and/or hand",
+    ),
+    ("put-aura-or-equipment-onto-battlefield-attached", "only creatures can be enchanted this way"),
+    (
+        "shuffle-target-graveyard-cards-into-library",
+        "target player shuffles up to three target cards from their graveyard into their library",
+    ),
+    (
+        "shuffle-target-graveyard-cards-into-library",
+        "shuffle any number of target cards from your graveyard into your library",
+    ),
+    (
+        "shuffle-target-graveyard-cards-into-library",
+        "shuffle all creature cards from target player's graveyard into that player's library",
+    ),
+    (
+        "shuffle-target-graveyard-cards-into-library",
+        "choose three cards in each graveyard. their owners shuffle those cards into their libraries",
+    ),
+    (
+        "shuffle-permanent-into-owners-library",
+        "shuffle enchanted creature into its owner's library",
+    ),
+    (
+        "shuffle-permanent-into-owners-library",
+        "its owner shuffles him into their library and draws three cards",
+    ),
+    (
+        "shuffle-permanent-into-owners-library",
+        "the owner of up to one target creature draws two cards, then shuffles that creature into their library",
+    ),
+    (
+        "return-permanent-you-control-of-stated-kind",
+        "return a green or white creature you control to its owner's hand",
+    ),
+    (
+        "return-permanent-you-control-of-stated-kind",
+        "return another permanent you control that shares a permanent type with it to its owner's hand",
+    ),
+    (
+        "return-permanent-you-control-of-stated-kind",
+        "they return a land they control to its owner's hand",
+    ),
+    (
+        "return-all-described-to-hands",
+        "return all creatures to their owners' hands except for krakens, leviathans, octopuses, and serpents",
+    ),
+    (
+        "return-all-described-to-hands",
+        "return each nonland permanent that's not historic to its owner's hand",
+    ),
+    ("return-all-described-to-hands", "return all artifacts target player owns to their hand"),
+    ("destroy-all-described", "destroy all non- dinosaur creatures"),
+    ("destroy-all-described", "destroy all other permanents except for lands and tokens"),
+    ("destroy-all-described", "destroy all creatures and planeswalkers except for commanders"),
+    ("exile-all-described", "exile all nonland permanents that aren't legendary"),
+    ("exile-all-described", "exile this and each artifact and creature your opponents control"),
+    (
+        "exile-all-described",
+        "exile all creatures except those that share a creature type with a creature that convoked this spell, all artifacts, and all enchantments",
+    ),
+    (
+        "exile-all-described",
+        "exile all artifacts, creatures, and lands from the battlefield, all cards from all graveyards, and all cards from all hands",
+    ),
+    ("exile-whole-zone", "exile all cards from target player's library"),
+    ("exile-whole-zone", "exile all opponents' graveyards"),
+    ("exile-whole-zone", "exile any number of target players' graveyards"),
+    ("exile-whole-zone", "exile all but the bottom card of target player's library"),
+    ("remove-objects-made-with-this", "exile all tokens created with it"),
+    ("remove-objects-made-with-this", "exile the token"),
+    ("remove-objects-made-with-this", "exile the creature put onto the battlefield with this"),
+    (
+        "exile-targets-on-battlefield-or-in-graveyards",
+        "exile up to three other target creatures from the battlefield and/or creature cards from graveyards",
+    ),
+    (
+        "exile-targets-on-battlefield-or-in-graveyards",
+        "exile up to one target nonland permanent and up to one target nonland permanent card from a graveyard",
+    ),
+    (
+        "exile-targets-on-battlefield-or-in-graveyards",
+        "exile up to x other target creatures from the battlefield and/or creature cards from graveyards",
+    ),
+    (
+        "targets-controlled-by-different-players",
+        "exile any number of target creatures controlled by different players",
+    ),
+    (
+        "targets-controlled-by-different-players",
+        "exile up to two target artifacts and/or enchantments controlled by different players",
+    ),
+    (
+        "targets-controlled-by-different-players",
+        "exile any number of other target creatures controlled by different players until this leaves the battlefield",
+    ),
+    (
+        "one-target-for-each-player",
+        "for any number of opponents, destroy target nonland permanent that player controls",
+    ),
+    (
+        "one-target-for-each-player",
+        "for each player, choose up to one target creature card in that player's graveyard",
+    ),
+    (
+        "one-target-for-each-player",
+        "for each player, exile up to one target non-saga, nonland permanent that player controls until this saga leaves the battlefield",
+    ),
+    ("several-target-players-each", "two target players each draw a card"),
+    ("several-target-players-each", "any number of target opponents each discard a card"),
+    (
+        "several-target-players-each",
+        "any number of target players other than that player each draw cards equal to the number of curses attached to that player",
+    ),
+    ("maximum-hand-size-set", "your maximum hand size is twenty"),
+    ("maximum-hand-size-set", "the chosen player's maximum hand size is four"),
+    (
+        "maximum-hand-size-set",
+        "your maximum hand size is equal to the number of hour counters on this enchantment",
+    ),
+    (
+        "maximum-hand-size-set",
+        "as long as there are four or more card types among cards in your graveyard, each opponent's maximum hand size is equal to seven minus the number of those card types",
+    ),
+    (
+        "previous-effect-instead-if",
+        "add {b}{b}{b}{b}{b} instead if there are seven or more cards in your graveyard",
+    ),
+    (
+        "previous-effect-instead-if",
+        "put that card onto the battlefield instead of putting it into your hand if a creature died this turn",
+    ),
+    (
+        "previous-effect-instead-if",
+        "you may put that card onto the battlefield instead of putting it into your hand if a creature died this turn",
+    ),
+    (
+        "search-players-library-and-exile",
+        "{2}, {t}, sacrifice this artifact: search target player's library for three cards and exile them. then that player shuffles",
+    ),
+    (
+        "search-players-library-and-exile",
+        "search target player's library for three cards and exile them",
+    ),
+    (
+        "search-players-library-and-exile",
+        "search target player's library for a card and exile it. then that player shuffles",
+    ),
+    (
+        "search-opponents-library-onto-battlefield",
+        "search target opponent's library for a creature card and put that card onto the battlefield under your control. then that player shuffles",
+    ),
+    (
+        "search-opponents-library-onto-battlefield",
+        "for each tapped nonland permanent target opponent controls, search that player's library for a card with the same name as that permanent. put those cards onto the battlefield under your control, then that player shuffles",
+    ),
+    (
+        "search-opponents-library-onto-battlefield",
+        "search target opponent's library for a creature card and put that card onto the battlefield under your control",
+    ),
+    (
+        "exile-same-name-from-graveyard-hand-and-library",
+        "choose target card in a graveyard other than a basic land card. search its owner's graveyard, hand, and library for any number of cards with the same name as that card and exile them. then that player shuffles",
+    ),
+    (
+        "exile-same-name-from-graveyard-hand-and-library",
+        "exile all cards from target player's graveyard other than basic land cards. for each card exiled this way, search that player's library for all cards with the same name as that card and exile them. then that player shuffles",
+    ),
+    (
+        "exile-same-name-from-graveyard-hand-and-library",
+        "search its owner's graveyard, hand, and library for any number of cards with the same name as that card and exile them",
+    ),
+    (
+        "exile-same-name-from-graveyard-hand-and-library",
+        "for each card exiled this way, search that player's library for all cards with the same name as that card and exile them",
+    ),
+    (
+        "replace-hand-by-search",
+        "target opponent puts the cards from their hand on top of their library. search that player's library for that many cards. the player puts those cards into their hand, then shuffles",
+    ),
+    ("replace-hand-by-search", "search that player's library for that many cards"),
+    ("replace-hand-by-search", "the player puts those cards into their hand, then shuffles"),
+    (
+        "search-library-into-graveyard",
+        "search target player's library for up to three cards with flashback and put them into that player's graveyard. then the player shuffles",
+    ),
+    (
+        "search-library-into-graveyard",
+        "search target player's library for up to three cards with flashback and put them into that player's graveyard",
+    ),
+    ("split-found-cards", "put one into your hand and the other into your graveyard"),
+    ("split-found-cards", "put the chosen cards into your graveyard and the rest into your hand"),
+    (
+        "split-found-cards",
+        "shuffle the chosen cards into your library and put the rest into your hand",
+    ),
+    (
+        "look-and-separate-into-piles",
+        "they look at the top four cards of your library and separate them into a face-down pile and a face-up pile",
+    ),
+    (
+        "look-and-separate-into-piles",
+        "exile up to five target permanent cards from your graveyard and separate them into two piles",
+    ),
+    ("look-and-separate-into-piles", "an opponent separates those cards into two piles"),
+    (
+        "look-and-separate-into-piles",
+        "separate all creature cards in your graveyard into two piles",
+    ),
+    (
+        "look-and-separate-into-piles",
+        "exile the top three cards of your library in a face-down pile, then exile the top three cards of your library in another face-down pile",
+    ),
+    ("choose-between-piles", "put one pile into your hand and the other into your graveyard"),
+    ("choose-between-piles", "an opponent chooses one of those piles"),
+    (
+        "choose-between-piles",
+        "look at the cards in each pile, then turn a pile of your choice face up",
+    ),
+    (
+        "choose-between-piles",
+        "exile the pile of an opponent's choice and return the other to the battlefield",
+    ),
+    ("choose-between-piles", "exile one of those piles"),
+    (
+        "choose-between-piles",
+        "search the other pile for a card, put it into your hand, then shuffle the rest of that pile into your library",
+    ),
+    (
+        "choose-between-piles",
+        "put all cards from the pile of your choice onto the battlefield under your control and the rest into their owners' graveyards",
+    ),
+]
+
+NON_MATCHES = [
+    "put target creature on top of its owner's library",
+    "put target creature into its owner's library third from the top, then draw a card",
+    "put it into its owner's library third from the top instead",
+    "put the rest on the bottom of your library in a random order",
+    "target player mills three cards",
+    "target player mills half their library, rounded down, and you draw a card",
+    "return target creature card from your graveyard to the battlefield",
+    "return to your hand all creature cards in your graveyard",
+    "return each card exiled with this to the battlefield under its owner's control instead",
+    "exile all cards exiled with this",
+    "put a +1/+1 counter on target creature",
+    "put a land card from your hand onto the battlefield",
+    "put target creature card from a graveyard onto the battlefield under your control and it gains haste",
+    "put target creature card from a graveyard onto the battlefield under your control if it was a zombie",
+    "return this from your graveyard to the battlefield attached to that creature",
+    "shuffle your graveyard into your library",
+    "shuffle your library",
+    "its owner shuffles it into their library, then reveals the top card",
+    "return target creature you control to its owner's hand",
+    "return a green or white creature you control to its owner's hand unless you pay {2}",
+    "return all creatures to their owners' hands, then draw a card",
+    "return a creature you control to its owner's hand and draw a card",
+    "target player shuffles their graveyard into their library",
+    "draw a card",
+    "each player draws a card",
+    "destroy all creatures, then draw a card",
+    "destroy all creatures and you gain 3 life",
+    "destroy all creatures except those you control if you control an island",
+    "destroy target creature",
+    "exile all cards from target player's graveyard, then draw a card",
+    "exile all creature cards from target player's graveyard",
+    "exile the top card of your library",
+    "exile up to one target creature",
+    "exile target creature until this leaves the battlefield",
+    "two target creatures each get +1/+1 until end of turn",
+    "target player draws a card",
+    "you have no maximum hand size",
+    "your maximum hand size is reduced by three",
+    "this deals 5 damage instead if you control a mountain",
+    "if you control a mountain, draw two cards instead",
+    "search your library for a card, put it into your hand, then shuffle",
+    "search target opponent's library for a card",
+    "search target opponent's library for a creature card, exile it, and draw a card",
+    "put the rest into your graveyard",
+    "put one of them into your hand",
+    "reveal the top five cards of your library",
+    "look at the top four cards of your library",
+]
+
+
+@pytest.mark.parametrize(("kind", "words"), MATCHES)
+def test_named(kind, words):
+    found = dummies.whole(words)
+    assert found is not None and found.name == kind, (words, found and found.name)
+
+
+@pytest.mark.parametrize("words", NON_MATCHES)
+def test_leaves_alone(words):
+    found = dummies.whole(words)
+    assert found is None or found.name not in {d.name for d in n1_zones.DUMMIES}, (
+        words,
+        found and found.name,
+    )
+
+
+def test_each_kind_cites_a_rule():
+    for d in n1_zones.DUMMIES:
+        assert d.rule and d.needs and d.whole, d.name
+
+
+def test_each_kind_has_two_phrases():
+    counts = {d.name: 0 for d in n1_zones.DUMMIES}
+    for kind, _ in MATCHES:
+        counts[kind] += 1
+    assert min(counts.values()) >= 2, counts

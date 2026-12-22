@@ -6,14 +6,6 @@
   ],
   "rejected": []
  },
- "additional-land-plays": {
-  "accepted": [
-   "Each player may play an additional land during each of their turns.",
-   "Each player may play an additional land on each of their turns.",
-   "You may play up to three additional lands this turn."
-  ],
-  "rejected": []
- },
  "becomes-creature-until-end-of-turn": {
   "accepted": [
    "This artifact becomes a 1/1 Construct artifact creature until end of turn.",
@@ -251,7 +243,6 @@
  },
  "damage-to-described-recipients": {
   "accepted": [
-   "this deals 1 damage to each creature with flying and each player.",
    "this deals 1 damage to each creature without flying and each player.",
    "this deals 1 damage to each opponent and each creature and planeswalker they control.",
    "this deals 1 damage to each opponent and each creature they control.",
@@ -278,16 +269,11 @@
    "Target creature you control deals damage equal to its power to each other creature and each opponent.",
    "this deals 1 damage to any target that was dealt damage this turn.",
    "this deals 1 damage to any target, 2 damage to another target, and 3 damage to a third target.",
-   "this deals 1 damage to each nonblack creature and an additional 1 damage to each green creature.",
-   "this deals 1 damage to each white and/or blue creature.",
    "this deals 1 damage to target player or planeswalker and 1 damage to target creature that player or that planeswalker's controller controls.",
    "this deals 2 damage to any target and 1 damage to each nonartifact creature target opponent controls.",
    "this deals 2 damage to each attacking creature and 1 damage to you and each creature you control.",
    "this deals 2 damage to each creature dealt damage this turn.",
    "this deals 2 damage to each creature except for creatures you control with flying.",
-   "this deals 2 damage to each creature for each Aura attached to that creature.",
-   "this deals 2 damage to each of one or two targets.",
-   "this deals 2 damage to each white creature and each player who controls a white creature.",
    "this deals 2 damage to target creature and each other creature that shares a color with it.",
    "this deals 3 damage to each creature without flying if {R} was spent to cast this spell and 3 damage to each creature with flying if {G} was spent to cast this spell.",
    "this deals 3 damage to target creature and each other creature that shares a creature type with it.",
@@ -298,9 +284,7 @@
    "this deals 4 damage to target creature you don't control and 2 damage to target creature you control.",
    "this deals 4 damage to target player or planeswalker and 1 damage to each creature that player or that planeswalker's controller controls.",
    "this deals 4 damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.",
-   "this deals 4 damage to target player who attacked this turn and 4 damage to you.",
    "this deals 4 damage to target white or blue creature.",
-   "this deals 4 damage to the controller of the last red instant or sorcery spell that dealt damage to you this turn.",
    "this deals 5 damage to target creature and X damage to that creature's controller, where X is the number of Equipment you control.",
    "this deals 6 damage to target creature and 2 damage to up to one other target creature token.",
    "this deals 6 damage to target creature and 2 damage to up to one target creature token.",
@@ -308,25 +292,19 @@
    "this deals X damage divided evenly, rounded down, among all creatures target opponent controls.",
    "this deals X damage divided evenly, rounded down, among any number of targets.",
    "this deals X damage to any target and you gain X life, where X is the number of cards with a cycling ability in your graveyard.",
-   "this deals X damage to any target, where X is 2 plus the number of cards named this in all graveyards.",
    "this deals X damage to any target, where X is the number of basic land types among lands you control.",
    "this deals X damage to any target, where X is the number of colors of mana spent to cast this spell.",
    "this deals X damage to each creature and each planeswalker, where X is the number of Caves you control plus the number of Cave cards in your graveyard.",
    "this deals X damage to each creature and planeswalker your opponents control, where X is the number of spells you've cast this turn.",
-   "this deals X damage to each creature with flying and 1 additional damage to each blue creature.",
-   "this deals X damage to each creature without flying and each player, where X is the number of Beasts on the battlefield.",
    "this deals X damage to each creature your opponents control, where X is the revealed card's mana value.",
    "this deals X damage to each creature, where X is the number of colors of mana spent to cast this spell.",
    "this deals X damage to each opponent and each creature they control, where X is 1 plus the number of spells you've cast from anywhere other than your hand this turn.",
-   "this deals X damage to target creature and 5 minus X damage to that creature's controller, where X is the chosen number.",
-   "this deals X damage to target creature and you gain X life, where X is 1 plus the number of cards named this in all graveyards.",
    "this deals X damage to target creature without flying you don't control.",
    "this deals X damage to target creature, where X is 2 plus the number of cards in your graveyard that are instant cards, sorcery cards, and/or have an Adventure.",
    "this deals X damage to target creature, where X is 2 plus the number of cards named this in your graveyard.",
    "this deals X damage to target creature, where X is 2 plus the number of other spells you've cast this turn.",
    "this deals X damage to target creature, where X is the number of creatures you control plus the number of Foods you control.",
    "this deals X damage to target opponent or planeswalker and half X damage, rounded up, to you, where X is the number of Mountains you control.",
-   "this deals X damage to target opponent, where X is twice the number of white creatures that player controls.",
    "this deals X damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.",
    "this deals X damage to target tapped creature, where X is 1 plus the number of basic land types among lands you control.",
    "this deals X plus 2 damage to each creature that didn't enter this turn."
@@ -474,15 +452,6 @@
    "If there are exactly two permanents named this on the battlefield, the \"legend rule\" doesn't apply to them."
   ]
  },
- "mana-doesnt-empty": {
-  "accepted": [
-   "Players don't lose unspent mana as steps and phases end.",
-   "Until end of turn, you don't lose unspent red mana as steps and phases end.",
-   "You don't lose unspent green mana as steps and phases end.",
-   "You don't lose unspent red mana as steps and phases end."
-  ],
-  "rejected": []
- },
  "mana-production-multiplied": {
   "accepted": [
    "If you tap a basic land for mana, it produces three times as much of that mana instead.",
@@ -491,18 +460,11 @@
   ],
   "rejected": []
  },
- "maximum-hand-size-change": {
+ "min-blockers": {
   "accepted": [
-   "Each opponent's maximum hand size is reduced by one.",
-   "Each opponent's maximum hand size is reduced by seven.",
-   "Each opponent's maximum hand size is reduced by two.",
-   "Your maximum hand size is five.",
-   "Your maximum hand size is increased by one.",
-   "Your maximum hand size is increased by two.",
-   "Your maximum hand size is reduced by four.",
-   "Your maximum hand size is reduced by three.",
-   "Your maximum hand size is reduced by two.",
-   "Your maximum hand size is two."
+   "Each creature you control with menace can't be blocked except by three or more creatures.",
+   "This creature can't be blocked except by six or more creatures.",
+   "This creature can't be blocked except by three or more creatures."
   ],
   "rejected": []
  },
