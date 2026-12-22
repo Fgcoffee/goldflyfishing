@@ -1,0 +1,86 @@
+{
+ "ir_version": 2,
+ "oracle_id": "1cdf30de-d88c-421a-80df-4917bbd2f09e",
+ "name": "Silent Arbiter",
+ "card_hash": "a2a065d79166453f1b0d31cf043408c2",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "1cdf30de-d88c-421a-80df-4917bbd2f09e",
+  "name": "Silent Arbiter",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Silent Arbiter",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 5,
+     "subtypes": [
+      "Construct"
+     ]
+    },
+    "oracle_text": "No more than one creature can attack each combat.\nNo more than one creature can block each combat.",
+    "power": "1",
+    "toughness": "5"
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 1177,
+  "scryfall_uri": "https://scryfall.com/card/cmm/972/silent-arbiter?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "1cdf30de-d88c-421a-80df-4917bbd2f09e",
+   "name": "Silent Arbiter",
+   "face": 0,
+   "face_name": "Silent Arbiter",
+   "card_hash": "a2a065d79166453f1b0d31cf043408c2",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "max-attackers-blockers",
+       "text": "No more than one creature can attack each combat."
+      }
+     ],
+     "text": "No more than one creature can attack each combat."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "max-attackers-blockers",
+       "text": "No more than one creature can block each combat."
+      }
+     ],
+     "text": "No more than one creature can block each combat."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

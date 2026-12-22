@@ -1,0 +1,159 @@
+{
+ "ir_version": 2,
+ "oracle_id": "222fd9fc-7af4-4269-bbb9-cd7b8ac029bd",
+ "name": "Troll of Khazad-dûm",
+ "card_hash": "9a470dfa86efcfc557fb65e15a97ee3f",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "222fd9fc-7af4-4269-bbb9-cd7b8ac029bd",
+  "name": "Troll of Khazad-dûm",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Troll of Khazad-dûm",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 5,
+       "text": "{5}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Troll"
+     ]
+    },
+    "oracle_text": "This creature can't be blocked except by three or more creatures.\nSwampcycling {1} ({1}, Discard this card: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.)",
+    "power": "6",
+    "toughness": "5",
+    "colors": 4,
+    "keywords": [
+     "Landcycling",
+     "Typecycling",
+     "Cycling",
+     "Swampcycling"
+    ]
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 2801,
+  "scryfall_uri": "https://scryfall.com/card/hoc/191/troll-of-khazad-d%C3%BBm?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "222fd9fc-7af4-4269-bbb9-cd7b8ac029bd",
+   "name": "Troll of Khazad-dûm",
+   "face": 0,
+   "face_name": "Troll of Khazad-dûm",
+   "card_hash": "9a470dfa86efcfc557fb65e15a97ee3f",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "min-blockers",
+       "text": "This creature can't be blocked except by three or more creatures."
+      }
+     ],
+     "text": "This creature can't be blocked except by three or more creatures."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 23,
+       "targets": {
+        "$": "ObjectFilter",
+        "subtypes_any": [
+         "Swamp"
+        ],
+        "zones": {
+         "$set": [
+          0
+         ]
+        },
+        "count": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "search your library for a card"
+      }
+     ],
+     "text": "Swampcycling {1}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 1,
+           "text": "{1}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 11,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "discard this card"
+       }
+      ]
+     },
+     "functions_in": {
+      "$set": [
+       1
+      ]
+     },
+     "keyword": "Swampcycling"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

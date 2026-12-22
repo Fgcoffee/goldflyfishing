@@ -1,0 +1,114 @@
+{
+ "ir_version": 2,
+ "oracle_id": "724f3d2f-0513-4efd-961f-56a7ea7b5731",
+ "name": "Signal Pest",
+ "card_hash": "426c71023be7521661242bd2be68cdc4",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "724f3d2f-0513-4efd-961f-56a7ea7b5731",
+  "name": "Signal Pest",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Signal Pest",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 5,
+     "subtypes": [
+      "Pest"
+     ]
+    },
+    "oracle_text": "Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)\nThis creature can't be blocked except by creatures with flying or reach.",
+    "power": "0",
+    "toughness": "1",
+    "keywords": [
+     "Battle Cry"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 6349,
+  "scryfall_uri": "https://scryfall.com/card/mbs/131/signal-pest?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "724f3d2f-0513-4efd-961f-56a7ea7b5731",
+   "name": "Signal Pest",
+   "face": 0,
+   "face_name": "Signal Pest",
+   "card_hash": "426c71023be7521661242bd2be68cdc4",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "other_than_source": true,
+        "attacking": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "duration": {
+        "$int": 1
+       }
+      }
+     ],
+     "text": "Battle cry",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "whenever this attacks (Battle cry)"
+     },
+     "keyword": "Battle cry"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "blocker-filter-restriction",
+       "text": "This creature can't be blocked except by creatures with flying or reach."
+      }
+     ],
+     "text": "This creature can't be blocked except by creatures with flying or reach."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

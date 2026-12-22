@@ -1,0 +1,80 @@
+{
+ "ir_version": 2,
+ "oracle_id": "6a262f53-2eea-45d0-8189-9222d66f1b52",
+ "name": "Shifting Sliver",
+ "card_hash": "da6aca4d6db1445b89b40098a8207322",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "6a262f53-2eea-45d0-8189-9222d66f1b52",
+  "name": "Shifting Sliver",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Shifting Sliver",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Sliver"
+     ]
+    },
+    "oracle_text": "Slivers can't be blocked except by Slivers.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 2
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 4388,
+  "scryfall_uri": "https://scryfall.com/card/cmm/855/shifting-sliver?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "6a262f53-2eea-45d0-8189-9222d66f1b52",
+   "name": "Shifting Sliver",
+   "face": 0,
+   "face_name": "Shifting Sliver",
+   "card_hash": "da6aca4d6db1445b89b40098a8207322",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "blocker-filter-restriction",
+       "text": "Slivers can't be blocked except by Slivers."
+      }
+     ],
+     "text": "Slivers can't be blocked except by Slivers."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
