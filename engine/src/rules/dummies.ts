@@ -46,7 +46,7 @@ import { flag, ir, list, num } from "./ir_read";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "prevent-damage-if-would-be-dealt"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -117,7 +117,11 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "prevent-damage-if-would-be-dealt": (e) => preventSomeOf(String(e.text ?? "")) !== null,
   "blocker-filter-restriction": (e) => blockerFilterOf(String(e.text ?? "")) !== null,
   "min-blockers": (e) => minBlockersOf(String(e.text ?? "")) !== null,
+  "max-attackers-blockers": (e) => combatLimitOf(String(e.text ?? "")) !== null,
   "lace-colour": (e) => laceColourOf(String(e.text ?? "")) !== null,
+  "maximum-hand-size-change": (e) => handSizeOf(String(e.text ?? "")) !== null,
+  "additional-land-plays": (e) => landPlaysOf(String(e.text ?? "")) !== null,
+  "mana-doesnt-empty": (e) => manaKeptOf(String(e.text ?? "")) !== null,
   "copy-spell": (e) => copySpellOf(String(e.text ?? "")) !== null,
   "create-token-copy": (e) => tokenCopyOf(String(e.text ?? "")) !== null,
   "damage-to-described-recipients": (e) => describedDamageOf(String(e.text ?? "")) !== null,
@@ -139,6 +143,90 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "spell-cost-increase": (e) => perTargetIncreaseOf(String(e.text ?? "")) !== null || targetTaxOf(String(e.text ?? "")) !== null,
   "block-additional-creatures": (e) => blockAdditionalOf(String(e.text ?? "")) !== null,
 };
+
+// -- maximum-hand-size-change, additional-land-plays, mana-doesnt-empty --------------------
+
+const handSizeOf = (text: string): { who: "you" | "opponents"; set?: number; delta?: number } | null => {
+  const t = text.trim().replace(/\.$/, "").toLowerCase();
+  let m = /^your maximum hand size is (\w+)$/.exec(t);
+  if (m !== null && NUMBER_WORDS[m[1]!] !== undefined) return { who: "you", set: NUMBER_WORDS[m[1]!] };
+  m = /^(your|each opponent's) maximum hand size is (increased|reduced) by (\w+)$/.exec(t);
+  if (m !== null && NUMBER_WORDS[m[3]!] !== undefined) return { who: m[1] === "your" ? "you" : "opponents", delta: (m[2] === "increased" ? 1 : -1) * NUMBER_WORDS[m[3]!]! };
+  return null;
+};
+const NUMBER_WORDS: Record<string, number> = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+
+/**
+ * CR 402.2: "Each player has a maximum hand size, which is normally seven
+ * cards"; CR 514.1 discards down to it. Null Profusion, Necrodominance ("Your
+ * maximum hand size is N"), Minamo Scrollkeeper, the Misers and Thought Eaters
+ * ("... increased / reduced by N"): set values apply first, then the changes.
+ */
+export function maximumHandSize(game: Game, playerId: PlayerId, base: number): number {
+  let size = base;
+  const deltas: number[] = [];
+  for (const p of permanents(game)) {
+    for (const d of dummiesOf(game, p, HAND_SIZE)) {
+      const rule = handSizeOf(String(d.text ?? ""));
+      if (rule === null) continue;
+      const applies = rule.who === "you" ? p.controller === playerId : p.controller !== playerId;
+      if (!applies) continue;
+      if (rule.set !== undefined) size = rule.set;
+      if (rule.delta !== undefined) deltas.push(rule.delta);
+    }
+  }
+  return Math.max(0, deltas.reduce((a, b) => a + b, size));
+}
+const HAND_SIZE: ReadonlySet<string> = new Set(["maximum-hand-size-change"]);
+
+const landPlaysOf = (text: string): { each: number } | { thisTurn: number } | null => {
+  const t = text.trim().replace(/\.$/, "").toLowerCase();
+  if (/^each player may play an additional land (on|during) each of their turns$/.test(t)) return { each: 1 };
+  const m = /^you may play up to (\w+) additional lands? this turn$/.exec(t);
+  if (m !== null && NUMBER_WORDS[m[1]!] !== undefined) return { thisTurn: NUMBER_WORDS[m[1]!]! };
+  return null;
+};
+
+/** Ghirapur Orrery, Storm Cauldron: "Each player may play an additional land on each of their turns" (CR 305.2). */
+export function additionalLandPlays(game: Game, playerId: PlayerId): number {
+  void playerId;
+  let n = 0;
+  for (const p of permanents(game)) {
+    for (const d of dummiesOf(game, p, LAND_PLAYS)) {
+      const rule = landPlaysOf(String(d.text ?? ""));
+      if (rule !== null && "each" in rule) n += rule.each;
+    }
+  }
+  return n;
+}
+const LAND_PLAYS: ReadonlySet<string> = new Set(["additional-land-plays"]);
+
+const KEEP_MANA_KEY = "placeholder|mana-doesnt-empty|";
+const manaKeptOf = (text: string): { colours: number; thisTurn: boolean; everyone: boolean } | null => {
+  const m = /^(until end of turn, )?(you|players) don't lose unspent ((white|blue|black|red|green) )?mana as steps and phases end\.?$/i.exec(text.trim());
+  if (m === null) return null;
+  return { colours: m[4] === undefined ? -1 : ANIMATION_COLOURS[m[4].toLowerCase()]!, thisTurn: m[1] !== undefined, everyone: m[2]!.toLowerCase() === "players" };
+};
+
+/**
+ * Upwelling ("Players don't lose unspent mana as steps and phases end."),
+ * Ashling, Fangorn (one colour), The Last Agni Kai (until end of turn, as it
+ * resolves). CR 500.4: unused mana empties as each step and phase ends;
+ * these say it doesn't. The colours kept for this player (-1: all mana).
+ */
+export function manaKeptAtStepEnd(game: Game, playerId: PlayerId): number {
+  let mask = game.turnHistory.get(KEEP_MANA_KEY + playerId) ?? 0;
+  for (const p of permanents(game)) {
+    for (const d of dummiesOf(game, p, KEEP_MANA)) {
+      const rule = manaKeptOf(String(d.text ?? ""));
+      if (rule === null || rule.thisTurn) continue;
+      if (!rule.everyone && p.controller !== playerId) continue;
+      mask = rule.colours === -1 ? -1 : mask === -1 ? -1 : mask | rule.colours;
+    }
+  }
+  return mask;
+}
+const KEEP_MANA: ReadonlySet<string> = new Set(["mana-doesnt-empty"]);
 
 // -- spell-count-limit, damage-cant-be-prevented, mana-production-multiplied ----------------
 
@@ -407,6 +495,19 @@ export function searchingForbidden(game: Game): boolean {
 const SEARCH_BAN: ReadonlySet<string> = new Set(["players-cant-search-libraries"]);
 /** As an instant or sorcery resolves: Shadow of Doubt's "this turn" (a static on the spell) takes effect. */
 export function spellStaticsAsItResolves(game: Game, spell: GameObject): void {
+  // Summer Bloom: "You may play up to three additional lands this turn." (CR 305.2)
+  for (const d of dummiesOf(game, spell, LAND_PLAYS)) {
+    const rule = landPlaysOf(String(d.text ?? ""));
+    if (rule !== null && "thisTurn" in rule) player(game, spell.controller).maxLands += rule.thisTurn;
+  }
+  // The Last Agni Kai: "Until end of turn, you don't lose unspent red mana ..."
+  for (const d of dummiesOf(game, spell, KEEP_MANA)) {
+    const rule = manaKeptOf(String(d.text ?? ""));
+    if (rule === null || !rule.thisTurn) continue;
+    const key = KEEP_MANA_KEY + spell.controller;
+    const now = game.turnHistory.get(key) ?? 0;
+    game.turnHistory.set(key, rule.colours === -1 || now === -1 ? -1 : now | rule.colours);
+  }
   // Divine Light, Safe Passage, Endure: "prevent all damage ... this turn" (CR 615).
   for (const d of dummiesOf(game, spell, PREVENT_ALL)) {
     const read = preventAllOf(String(d.text ?? ""));
@@ -1857,7 +1958,10 @@ export function resolveDummy(
   if (effect.rule === "copy-spell" && !list(effect.keywords).includes(COPY_THE_SPELL_CAST)) return copySpellLater(game, controller, source, effect);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "blocker-filter-restriction", "min-blockers"].includes(String(effect.rule))) return true;
   if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "blocker-filter-restriction", "min-blockers", "block-additional-creatures"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers"].includes(String(effect.rule))) return true;
   if (effect.rule === "players-cant-search-libraries") {
     // Shadow of Doubt: "... this turn" as a resolving instruction (Mindlock Orb is read where searches happen).
     if (/this turn/i.test(String(effect.text ?? ""))) game.turnHistory.set(SEARCH_BAN_KEY, 1);
@@ -3159,6 +3263,51 @@ const LURE: ReadonlySet<string> = new Set(["lure"]);
 
 export function hasPlaceholder(game: Game, obj: GameObject, rule: string): boolean {
   return dummiesOf(game, obj, new Set([rule])).length > 0;
+}
+
+// -- max-attackers-blockers (CR 508.1c, 509.1b) ---------------------------------------------
+
+/** A cap on one combat's declaration: how many may attack (anyone, the source's controller, the source) or block. */
+export interface CombatLimit {
+  readonly act: "attack" | "block";
+  readonly count: number;
+  readonly who: "any" | "you" | "this";
+  readonly source: ObjectId;
+  readonly controller: PlayerId;
+}
+
+/**
+ * "No more than one creature can attack each combat." / "... can block each
+ * combat." (Silent Arbiter, Dueling Grounds; Caverns of Despair's two),
+ * "No more than two creatures can attack you each combat." (Crawlspace,
+ * Judoon Enforcers), "No more than one creature can attack this each
+ * combat." (The Eternal Wanderer), Mirri's "As long as this is tapped, no
+ * more than one creature can attack you each combat.". Others: null.
+ */
+export function combatLimitOf(text: string): { act: "attack" | "block"; count: number; who: "any" | "you" | "this"; whileTapped: boolean } | null {
+  const m = /^(as long as this is tapped, )?no more than ([a-z]+) creatures? can (attack|block)( you| this)? each combat\.?$/i.exec(text.trim());
+  if (m === null) return null;
+  const count = m[2]!.toLowerCase() === "one" ? 1 : BLOCKER_COUNT_WORDS[m[2]!.toLowerCase()];
+  if (count === undefined) return null;
+  const act = m[3]!.toLowerCase() as "attack" | "block";
+  const who = m[4] === undefined ? "any" : (m[4].trim().toLowerCase() as "you" | "this");
+  if (act === "block" && who !== "any") return null;
+  return { act, count, who, whileTapped: m[1] !== undefined };
+}
+const COMBAT_LIMITS: ReadonlySet<string> = new Set(["max-attackers-blockers"]);
+
+/** The caps in force on declaring attackers or blockers now, from permanents' statics (CR 604.1). */
+export function combatLimits(game: Game, act: "attack" | "block"): CombatLimit[] {
+  const out: CombatLimit[] = [];
+  for (const p of permanents(game)) {
+    if (p.phasedOut) continue;
+    for (const d of dummiesOf(game, p, COMBAT_LIMITS)) {
+      const read = combatLimitOf(String(d.text ?? ""));
+      if (read === null || read.act !== act || (read.whileTapped && !p.tapped)) continue;
+      out.push({ act, count: read.count, who: read.who, source: p.id, controller: p.controller });
+    }
+  }
+  return out;
 }
 
 // -- min-blockers (CR 509.1b; menace's model, CR 702.111b) ----------------------------------
