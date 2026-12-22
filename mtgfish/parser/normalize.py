@@ -190,7 +190,13 @@ def _strip_flavor_label(line: str, whole_text: str, *, in_chapter: bool) -> str:
         return line
     # A keyword with a dash cost ("Ward - Pay 2 life"), "Max speed", "Visit",
     # an ability word - anything the registry knows keeps its dash.
-    if any(is_known(" ".join(words[:n])) for n in range(len(words), 0, -1)):
+    # Not a title that merely opens with a keyword's name: "Fear Gas", "Echo of
+    # the Lost". A keyword's own argument is a number, X or lower-case words.
+    if is_known(head):
+        return line
+    if any(is_known(" ".join(words[:n])) for n in range(len(words) - 1, 0, -1)) and not (
+        _is_title(words) and re.fullmatch(r"[A-Z][a-z']+[!?]?", words[-1])
+    ):
         return line
     if all(re.fullmatch(r"[IVX]+,?", word) for word in words):
         return line
