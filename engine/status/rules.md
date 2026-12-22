@@ -1036,6 +1036,18 @@ things, which I haven't started (for the auditor to decide):
   thresholds on The Eternity Elevator and Uthros, Lavinia's "only during an
   opponent's turn". Unlock review: 123 of 208 user games differ (36
   winners): those cards are in the user's decks and used to pay regardless.
+- **Built: `maximum-hand-size-change`, `additional-land-plays`,
+  `mana-doesnt-empty`** (22 Dec). CR 402.2 / 514.1: Minamo Scrollkeeper, the
+  Misers, Thought Eaters, Null Profusion, Necrodominance change the maximum
+  hand size used at cleanup (set values first, then changes). CR 305.2:
+  Ghirapur Orrery / Storm Cauldron give each player an additional land play
+  on each of their turns; Summer Bloom three more this turn (as it
+  resolves). CR 500.4: Upwelling keeps all unspent mana as steps and phases
+  end, Ashling / Fangorn one colour, The Last Agni Kai red until end of turn.
+  Test: `hand_lands_mana_real.test.ts`. Unlock review: 0 errors, 0 differ.
+  Stopped here at the auditor's request (22 Dec); next free kinds:
+  spell-cost-reduction, alternative-cost, commander-creatures-have,
+  draw-replacement, spend-mana-as-any-type.
 - **Left for the parser (12 Dec):** `exchange-control` carries no targets
   (they're only in its text; on spells it even sits in a static ability):
   the parser should build EXCHANGE_CONTROL with its two target filters,

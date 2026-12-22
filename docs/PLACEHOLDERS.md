@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 875/1000 fully read
 Top  5000 by play rate: 3348/5000 fully read
 Parsed:     cards 32574 of 33032 (98.61%); abilities 63117 of 63613 (99.22%)
-Working:    cards 19639 of 33032 (59.45%); abilities 47839 of 63613 (75.20%)
+Working:    cards 19651 of 33032 (59.49%); abilities 47861 of 63613 (75.24%)
 Top   100: parsed 100, working 97
 Top  1000: parsed 993, working 866
-Top  5000: parsed 4924, working 3166
+Top  5000: parsed 4924, working 3169
 ```
 
 ## How placeholders work
@@ -80,7 +80,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-cost-change`](#keyword-cost-change) | not built | - | 0 / 2 / 6 | 0 / 2 / 8 | 601.2f |
 | [`max-attackers-blockers`](#max-attackers-blockers) | not built | - | 0 / 2 / 5 | 0 / 4 / 7 | 508.1c |
 | [`spend-mana-as-any-type`](#spend-mana-as-any-type) | not built | - | 0 / 2 / 3 | 0 / 4 / 9 | 118.14 |
-| [`additional-land-plays`](#additional-land-plays) | not built | - | 0 / 2 / 3 | 0 / 3 / 4 | 305.2 |
 | [`protection-from-chosen-or-each`](#protection-from-chosen-or-each) | not built | - | 0 / 2 / 3 | 0 / 2 / 4 | 702.16k |
 | [`unspent-mana-becomes`](#unspent-mana-becomes) | not built | replacement | 0 / 2 / 2 | 0 / 3 / 5 | 614.1a |
 | [`mill-more-instead`](#mill-more-instead) | not built | replacement | 0 / 2 / 2 | 0 / 2 / 2 | 614.1a |
@@ -90,7 +89,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`becomes-copy`](#becomes-copy) | not built | - | 0 / 1 / 11 | 0 / 1 / 15 | 707.2 |
 | [`exchange-control`](#exchange-control) | not built | - | 0 / 1 / 10 | 0 / 1 / 10 | 701.12 |
 | [`damage-event-replacement`](#damage-event-replacement) | not built | - | 0 / 1 / 9 | 0 / 1 / 12 | 614.1a |
-| [`maximum-hand-size-change`](#maximum-hand-size-change) | not built | - | 0 / 1 / 8 | 0 / 2 / 11 | 402.2 |
 | [`put-onto-battlefield-with-counters`](#put-onto-battlefield-with-counters) | not built | - | 0 / 1 / 8 | 0 / 2 / 11 | 122.6 |
 | [`create-role-token`](#create-role-token) | not built | - | 0 / 1 / 8 | 0 / 1 / 10 | 111.10j |
 | [`escapes-with-counters`](#escapes-with-counters) | not built | - | 0 / 1 / 8 | 0 / 1 / 10 | 702.138c |
@@ -167,7 +165,6 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`becomes-creature-pt-equal-to-mana-value`](#becomes-creature-pt-equal-to-mana-value) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 613.1d |
 | [`divided-prevention`](#divided-prevention) | not built | replacement | 0 / 0 / 2 | 0 / 0 / 2 | 601.2d |
 | [`protection-from-chosen-quality`](#protection-from-chosen-quality) | not built | - | 0 / 0 / 2 | 0 / 0 / 2 | 702.16a |
-| [`mana-doesnt-empty`](#mana-doesnt-empty) | not built | - | 0 / 0 / 1 | 0 / 5 / 7 | 500.5 |
 | [`die-roll-replacement`](#die-roll-replacement) | not built | replacement | 0 / 0 / 1 | 0 / 2 / 3 | 614.1a |
 | [`die-result-value`](#die-result-value) | not built | - | 0 / 0 / 1 | 0 / 1 / 2 | 706.4 |
 | [`dont-lose-for-zero-life`](#dont-lose-for-zero-life) | not built | - | 0 / 0 / 1 | 0 / 0 / 7 | 704.5a |
@@ -318,6 +315,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-myriad`](#keyword-myriad) | built | - | 0 / 0 / 0 | 0 / 9 / 23 | 702.116a |
 | [`keyword-partner-with`](#keyword-partner-with) | built | - | 0 / 0 / 0 | 0 / 5 / 52 | 702.124 |
 | [`keyword-miracle`](#keyword-miracle) | built | - | 0 / 0 / 0 | 0 / 5 / 17 | 702.94a |
+| [`mana-doesnt-empty`](#mana-doesnt-empty) | built | - | 0 / 0 / 0 | 0 / 5 / 7 | 500.5 |
 | [`keyword-impending`](#keyword-impending) | built | - | 0 / 0 / 0 | 0 / 5 / 6 | 702.176a |
 | [`doesnt-untap-next-untap-step`](#doesnt-untap-next-untap-step) | built | - | 0 / 0 / 0 | 0 / 4 / 99 | 502.3 |
 | [`prepared`](#prepared) | built | - | 0 / 0 / 0 | 0 / 4 / 41 |  |
@@ -331,10 +329,12 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`keyword-living-weapon`](#keyword-living-weapon) | built | - | 0 / 0 / 0 | 0 / 3 / 19 | 702.92a |
 | [`keyword-dethrone`](#keyword-dethrone) | built | - | 0 / 0 / 0 | 0 / 3 / 9 | 702.105a |
 | [`legend-rule-off`](#legend-rule-off) | built | - | 0 / 0 / 0 | 0 / 3 / 9 | 704.5j |
+| [`additional-land-plays`](#additional-land-plays) | built | - | 0 / 0 / 0 | 0 / 3 / 4 | 305.2 |
 | [`mana-production-multiplied`](#mana-production-multiplied) | built | replacement | 0 / 0 / 0 | 0 / 3 / 3 | 106.12b |
 | [`nonbasic-lands-are-type`](#nonbasic-lands-are-type) | built | - | 0 / 0 / 0 | 0 / 3 / 3 | 305.7 |
 | [`keyword-backup`](#keyword-backup) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.165a |
 | [`keyword-soulbond`](#keyword-soulbond) | built | - | 0 / 0 / 0 | 0 / 2 / 25 | 702.95a |
+| [`maximum-hand-size-change`](#maximum-hand-size-change) | built | - | 0 / 0 / 0 | 0 / 2 / 11 | 402.2 |
 | [`keyword-compleated`](#keyword-compleated) | built | drawback | 0 / 0 / 0 | 0 / 2 / 7 | 702.150a |
 | [`level-band`](#level-band) | built | - | 0 / 0 / 0 | 0 / 1 / 25 | 711.2 |
 | [`level-band-pt`](#level-band-pt) | built | - | 0 / 0 / 0 | 0 / 1 / 25 | 711.2a |
@@ -975,25 +975,6 @@ Examples (most played first):
 - **Oath of Nissa** (#6536): You may spend mana as though it were mana of any color to cast planeswalker spells.
   - parser's reading: Continuously: (recognised, not implemented yet: spend-mana-as-any-type).
 
-### additional-land-plays
-
-- **Status:** not built. **Flags:** -. **CR:** 305.2
-- **What the engine needs:** the named players may play N additional lands on each of their turns (or this turn)
-- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 4 in all.
-- **Unlock:** building it makes 3 cards fully working (0 in the top 1,000, 2 in the top 5,000).
-- **Cards it would switch on:** Rites of Flourishing, Summer Bloom, Storm Cauldron
-
-Examples (most played first):
-
-- **Rites of Flourishing** (#1528): Each player may play an additional land on each of their turns.
-  - parser's reading: Continuously: (recognised, not implemented yet: additional-land-plays).
-- **Ghirapur Orrery** (#2609): Each player may play an additional land on each of their turns.
-  - parser's reading: Continuously: (recognised, not implemented yet: additional-land-plays).
-- **Summer Bloom** (#2985): You may play up to three additional lands this turn.
-  - parser's reading: Continuously: (recognised, not implemented yet: additional-land-plays).
-- **Storm Cauldron** (#11418): Each player may play an additional land during each of their turns.
-  - parser's reading: Continuously: (recognised, not implemented yet: additional-land-plays).
-
 ### protection-from-chosen-or-each
 
 - **Status:** not built. **Flags:** -. **CR:** 702.16k
@@ -1174,27 +1155,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: damage-event-replacement).
 - **Bitter Feud** (#15557): If a source controlled by one of the chosen players would deal damage to the other chosen player or a permanent that player controls, that source deals double that damage to that player or permanent instead.
   - parser's reading: Continuously: (recognised, not implemented yet: damage-event-replacement).
-
-### maximum-hand-size-change
-
-- **Status:** not built. **Flags:** -. **CR:** 402.2
-- **What the engine needs:** the named players' maximum hand size is reduced (or increased) by N, or set to N
-- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 11 in all.
-- **Unlock:** building it makes 8 cards fully working (0 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Jin-Gitaxias, Core Augur, Gnat Miser, Locust Miser, Thought Eater, Thought Devourer, Trusted Advisor, Thought Nibbler, Minamo Scrollkeeper
-
-Examples (most played first):
-
-- **Jin-Gitaxias, Core Augur** (#1705): Each opponent's maximum hand size is reduced by seven.
-  - parser's reading: Continuously: (recognised, not implemented yet: maximum-hand-size-change).
-- **Necrodominance** (#4469): Your maximum hand size is five.
-  - parser's reading: Continuously: (recognised, not implemented yet: maximum-hand-size-change).
-- **Gnat Miser** (#8097): Each opponent's maximum hand size is reduced by one.
-  - parser's reading: Continuously: (recognised, not implemented yet: maximum-hand-size-change).
-- **Locust Miser** (#12518): Each opponent's maximum hand size is reduced by two.
-  - parser's reading: Continuously: (recognised, not implemented yet: maximum-hand-size-change).
-- **Thought Eater** (#13903): Your maximum hand size is reduced by three.
-  - parser's reading: Continuously: (recognised, not implemented yet: maximum-hand-size-change).
 
 ### put-onto-battlefield-with-counters
 
@@ -1706,7 +1666,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Vhal, Eager Scholar, Alora, Rogue Companion, Rasaad, Monk of Selûne, Wilson, Bear Comrade, Sarevok the Usurper, Ambergris, Citadel Agent, Jaheira, Harper Emissary, Skanos, Dragon Vassal
+- **Cards it would switch on:** Alora, Rogue Companion, Jaheira, Harper Emissary, Sarevok the Usurper, Vhal, Eager Scholar, Klement, Novice Acolyte, Lae'zel, Githyanki Warrior, Ambergris, Citadel Agent, Wilson, Bear Comrade
 
 Examples (most played first):
 
@@ -1748,7 +1708,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Warriors of Tiamat, Moradin's Disciples, Soldiers of the Watch, Amber-Plate Ainok, Lizardfolk Librarians, Giant Fire Beetles, Ranger Squadron, Terrors of the Track
+- **Cards it would switch on:** Lizardfolk Librarians, Tiefling Outcasts, Moradin's Disciples, Dragonblood Twins, Warriors of Tiamat, Ranger Squadron, Terrors of the Track, Amber-Plate Ainok
 
 Examples (most played first):
 
@@ -2661,27 +2621,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: protection-from-chosen-quality).
 - **Razor Barrier** (#25130): Target permanent you control gains protection from artifacts or from the color of your choice until end of turn.
   - parser's reading: Continuously: (recognised, not implemented yet: protection-from-chosen-quality).
-
-### mana-doesnt-empty
-
-- **Status:** not built. **Flags:** -. **CR:** 500.5
-- **What the engine needs:** the named player's unspent mana (of the stated colour) isn't lost as steps and phases end (for the stated duration) (related: mana-not-lost (built, Birgi) for other wordings)
-- **Cards using it:** 0 in the top 1,000, 5 in the top 5,000, 7 in all.
-- **Unlock:** building it makes 1 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Upwelling
-
-Examples (most played first):
-
-- **Electro, Assaulting Battery** (#1229): You don't lose unspent red mana as steps and phases end.
-  - parser's reading: Continuously: (recognised, not implemented yet: mana-doesnt-empty).
-- **Ashling, Flame Dancer** (#1589): You don't lose unspent red mana as steps and phases end.
-  - parser's reading: Continuously: (recognised, not implemented yet: mana-doesnt-empty).
-- **The Last Agni Kai** (#1929): Until end of turn, you don't lose unspent red mana as steps and phases end.
-  - parser's reading: Continuously: (recognised, not implemented yet: mana-doesnt-empty).
-- **Leyline Tyrant** (#2274): You don't lose unspent red mana as steps and phases end.
-  - parser's reading: Continuously: (recognised, not implemented yet: mana-doesnt-empty).
-- **Omnath, Locus of Mana** (#3739): You don't lose unspent green mana as steps and phases end.
-  - parser's reading: Continuously: (recognised, not implemented yet: mana-doesnt-empty).
 
 ### die-roll-replacement
 
@@ -4656,6 +4595,26 @@ Examples (most played first):
 - **Devastation Tide** (#4115): Miracle {1}{U}
   - parser's reading: Continuously: (recognised, done by the engine: keyword-miracle).
 
+### mana-doesnt-empty
+
+- **Status:** built. **Flags:** -. **CR:** 500.5
+- **What the engine needs:** the named player's unspent mana (of the stated colour) isn't lost as steps and phases end (for the stated duration) (related: mana-not-lost (built, Birgi) for other wordings)
+- **Cards using it:** 0 in the top 1,000, 5 in the top 5,000, 7 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Electro, Assaulting Battery** (#1229): You don't lose unspent red mana as steps and phases end.
+  - parser's reading: Continuously: (recognised, done by the engine: mana-doesnt-empty).
+- **Ashling, Flame Dancer** (#1589): You don't lose unspent red mana as steps and phases end.
+  - parser's reading: Continuously: (recognised, done by the engine: mana-doesnt-empty).
+- **The Last Agni Kai** (#1929): Until end of turn, you don't lose unspent red mana as steps and phases end.
+  - parser's reading: Continuously: (recognised, done by the engine: mana-doesnt-empty).
+- **Leyline Tyrant** (#2274): You don't lose unspent red mana as steps and phases end.
+  - parser's reading: Continuously: (recognised, done by the engine: mana-doesnt-empty).
+- **Omnath, Locus of Mana** (#3739): You don't lose unspent green mana as steps and phases end.
+  - parser's reading: Continuously: (recognised, done by the engine: mana-doesnt-empty).
+
 ### keyword-impending
 
 - **Status:** built. **Flags:** -. **CR:** 702.176a
@@ -4916,6 +4875,24 @@ Examples (most played first):
 - **Sliver Gravemother** (#6377): The "legend rule" doesn't apply to Slivers you control.
   - parser's reading: Continuously: (recognised, done by the engine: legend-rule-off).
 
+### additional-land-plays
+
+- **Status:** built. **Flags:** -. **CR:** 305.2
+- **What the engine needs:** the named players may play N additional lands on each of their turns (or this turn)
+- **Cards using it:** 0 in the top 1,000, 3 in the top 5,000, 4 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Rites of Flourishing** (#1528): Each player may play an additional land on each of their turns.
+  - parser's reading: Continuously: (recognised, done by the engine: additional-land-plays).
+- **Ghirapur Orrery** (#2609): Each player may play an additional land on each of their turns.
+  - parser's reading: Continuously: (recognised, done by the engine: additional-land-plays).
+- **Summer Bloom** (#2985): You may play up to three additional lands this turn.
+  - parser's reading: Continuously: (recognised, done by the engine: additional-land-plays).
+- **Storm Cauldron** (#11418): Each player may play an additional land during each of their turns.
+  - parser's reading: Continuously: (recognised, done by the engine: additional-land-plays).
+
 ### mana-production-multiplied
 
 - **Status:** built. **Flags:** replacement. **CR:** 106.12b
@@ -4987,6 +4964,26 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: keyword-soulbond).
 - **Breathkeeper Seraph** (#8533): soulbond
   - parser's reading: Continuously: (recognised, done by the engine: keyword-soulbond).
+
+### maximum-hand-size-change
+
+- **Status:** built. **Flags:** -. **CR:** 402.2
+- **What the engine needs:** the named players' maximum hand size is reduced (or increased) by N, or set to N
+- **Cards using it:** 0 in the top 1,000, 2 in the top 5,000, 11 in all.
+- **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+
+Examples (most played first):
+
+- **Jin-Gitaxias, Core Augur** (#1705): Each opponent's maximum hand size is reduced by seven.
+  - parser's reading: Continuously: (recognised, done by the engine: maximum-hand-size-change).
+- **Necrodominance** (#4469): Your maximum hand size is five.
+  - parser's reading: Continuously: (recognised, done by the engine: maximum-hand-size-change).
+- **Gnat Miser** (#8097): Each opponent's maximum hand size is reduced by one.
+  - parser's reading: Continuously: (recognised, done by the engine: maximum-hand-size-change).
+- **Locust Miser** (#12518): Each opponent's maximum hand size is reduced by two.
+  - parser's reading: Continuously: (recognised, done by the engine: maximum-hand-size-change).
+- **Thought Eater** (#13903): Your maximum hand size is reduced by three.
+  - parser's reading: Continuously: (recognised, done by the engine: maximum-hand-size-change).
 
 ### keyword-compleated
 

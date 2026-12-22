@@ -1,0 +1,187 @@
+{
+ "ir_version": 2,
+ "oracle_id": "6fe9fd59-9cac-4572-8f94-bc19bea44f94",
+ "name": "Ashling, Flame Dancer",
+ "card_hash": "18e9adfe7b4b6ec1b151222d95ad155a",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "6fe9fd59-9cac-4572-8f94-bc19bea44f94",
+  "name": "Ashling, Flame Dancer",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Ashling, Flame Dancer",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Elemental",
+      "Shaman"
+     ]
+    },
+    "oracle_text": "You don't lose unspent red mana as steps and phases end.\nMagecraft — Whenever you cast or copy an instant or sorcery spell, discard a card, then draw a card. If this is the second time this ability has resolved this turn, Ashling deals 2 damage to each opponent and each creature they control. If it's the third time, add {R}{R}{R}{R}.",
+    "power": "4",
+    "toughness": "4",
+    "colors": 8,
+    "keywords": [
+     "Magecraft"
+    ],
+    "produced_mana": [
+     "R"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 1589,
+  "scryfall_uri": "https://scryfall.com/card/mh3/115/ashling-flame-dancer?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "6fe9fd59-9cac-4572-8f94-bc19bea44f94",
+   "name": "Ashling, Flame Dancer",
+   "face": 0,
+   "face_name": "Ashling, Flame Dancer",
+   "card_hash": "18e9adfe7b4b6ec1b151222d95ad155a",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "mana-doesnt-empty",
+       "text": "You don't lose unspent red mana as steps and phases end."
+      }
+     ],
+     "text": "You don't lose unspent red mana as steps and phases end."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "keywords": [
+        "drawback"
+       ],
+       "rule": "unread-triggered-if-this-is",
+       "text": "If this is the second time this ability has resolved this turn , this deals 2 damage to each opponent and each creature they control . If it's the third time , add {R} {R} {R} {R} ."
+      }
+     ],
+     "text": "Whenever you cast or copy an instant or sorcery spell, discard a card, then draw a card. If this is the second time this ability has resolved this turn, this deals 2 damage to each opponent and each creature they control. If it's the third time, add {R}{R}{R}{R}.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20,
+        28
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_any": 192,
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever you cast or copy an instant or sorcery spell, discard a card, then draw a card. If this is the second time this ability has resolved this turn, this deals 2 damage to each opponent and each creature they control. If it's the third time, add {R}{R}{R}{R}.",
+     "reason": "not fully consumed",
+     "consumed": 20,
+     "remaining": [
+      "If",
+      "this",
+      "is",
+      "the",
+      "second",
+      "time",
+      "this",
+      "ability",
+      "has",
+      "resolved",
+      "this",
+      "turn",
+      ",",
+      "this",
+      "deals",
+      "2",
+      "damage",
+      "to",
+      "each",
+      "opponent",
+      "and",
+      "each",
+      "creature",
+      "they",
+      "control",
+      ".",
+      "If",
+      "it's",
+      "the",
+      "third",
+      "time",
+      ",",
+      "add",
+      "{R}",
+      "{R}",
+      "{R}",
+      "{R}",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}
