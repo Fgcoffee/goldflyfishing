@@ -1171,13 +1171,10 @@ DUMMIES = (
     Dummy(
         "keyword-cost-in-words",
         "the keyword's cost is the stated action (pay life, reveal, sacrifice, move or remove a"
-        " counter, or a choice of two costs), paid wherever that keyword's mana cost would be; for"
-        " cumulative upkeep, once for each age counter",
+        " counter, or a choice of two costs), paid wherever that keyword's mana cost would be"
+        " (related: morph-reveal-cost, cumulative-upkeep-action, equip-other-cost)",
         "118.1",
-        whole=(
-            r"(?:cumulative upkeep|equip|reconfigure|morph|megamorph|madness|echo|unearth|disguise) - [^:.\"]+\."
-            r"(?: activate only once each turn\.)?",
-        ),
+        whole=(r"(?:reconfigure|megamorph|madness|echo|unearth|disguise) - [^:.\"]+\.",),
     ),
     Dummy(
         "equip-described",
@@ -1247,13 +1244,6 @@ DUMMIES = (
         "modular whose number is the number of colours of mana spent to cast this",
         "702.44c",
         whole=(r"modular - sunburst\.",),
-    ),
-    Dummy(
-        "case-solve-condition",
-        "the condition a Case checks at the beginning of your end step: if it holds and the Case is"
-        " not solved, it becomes solved",
-        "719.3a",
-        whole=(r"to solve - [^.\"]+\.",),
     ),
     Dummy(
         "attack-cost-other-than-mana",

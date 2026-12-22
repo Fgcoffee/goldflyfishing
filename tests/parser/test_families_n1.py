@@ -856,18 +856,6 @@ MATCHES = [
     ("manifest-another-players-card", "you manifest the top card of that player's library"),
     ("manifest-another-players-card", "its controller manifests the top card of their library"),
     (
-        "each-creature-deals-its-power",
-        "each dragon creature you control deals damage equal to its power to target player or planeswalker",
-    ),
-    (
-        "each-creature-deals-its-power",
-        "each wolf tapped this way deals damage equal to its power to target creature",
-    ),
-    (
-        "each-creature-deals-its-power",
-        "each other bird you control deals damage equal to its power to target creature an opponent controls",
-    ),
-    (
         "pump-for-each-until-end-of-turn",
         "the creature gets +1/+0 until end of turn for each card revealed this way",
     ),

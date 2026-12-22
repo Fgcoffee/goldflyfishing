@@ -11,6 +11,8 @@ from mtgfish.parser import dummies
 from mtgfish.parser.families import m_tail
 
 MATCHES = [
+    ("keyword-cost-in-words", "Madness - Pay six {C}"),
+    ("keyword-cost-in-words", "Reconfigure - Pay {2} or {E}{E}{E}"),
     (
         "creatures-deal-damage-by-own-stat",
         "Each creature you control deals damage equal to its power to each opponent",
@@ -55,12 +57,6 @@ MATCHES = [
         "reselect-attacked-player-or-permanent",
         "for each attacking creature, you may reselect which player or permanent that creature is attacking",
     ),
-    (
-        "keyword-cost-in-words",
-        "Cumulative upkeep - Put a +1/+1 counter on a creature an opponent controls",
-    ),
-    ("keyword-cost-in-words", "Morph - Reveal a white card in your hand"),
-    ("keyword-cost-in-words", "Equip - Pay 3 life. Activate only once each turn"),
     ("equip-described", "Equip planeswalker {1}"),
     ("equip-described", "Equip worthy {1}"),
     ("protection-from-described", "protection from mana value 3 or greater"),
@@ -74,8 +70,6 @@ MATCHES = [
     ("trample-over-planeswalkers", "Trample over planeswalkers"),
     ("bloodthirst-x", "Bloodthirst X"),
     ("modular-sunburst", "Modular - Sunburst"),
-    ("case-solve-condition", "To solve - There are five colors among permanents you control."),
-    ("case-solve-condition", "To solve - Three or more creatures attacked this turn."),
     ("attack-cost-other-than-mana", "This creature can't attack unless you sacrifice two Islands."),
     (
         "attack-cost-other-than-mana",
@@ -834,3 +828,8 @@ def test_riders(kind, words):
 def test_each_kind_cites_a_rule():
     for d in m_tail.DUMMIES:
         assert d.rule and d.needs and (d.whole or d.rider), d.name
+
+
+def test_no_kind_is_registered_twice():
+    names = [d.name for d in dummies.DUMMIES]
+    assert sorted(n for n in set(names) if names.count(n) > 1) == []

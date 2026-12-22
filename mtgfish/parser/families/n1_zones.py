@@ -1351,17 +1351,6 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "each-creature-deals-its-power",
-        "each creature named deals damage equal to its own power to the player, planeswalker or creature"
-        " named: every creature is the source of its own damage, all dealt at once",
-        "120.1",
-        whole=(
-            r"each (?:other )?(?:[a-z]+ )?(?:creature|bird) you control deals damage equal to its power to (?:target player or"
-            r" planeswalker|each opponent|that creature|target creature an opponent controls)\.",
-            r"each wolf tapped this way deals damage equal to its power to target creature\.",
-        ),
-    ),
-    Dummy(
         "pump-for-each-until-end-of-turn",
         "each creature named gets the stated bonus or penalty once for every thing counted (lands of a"
         " type, creatures blocking it, cards discarded this way, colours of mana spent); it is counted"
