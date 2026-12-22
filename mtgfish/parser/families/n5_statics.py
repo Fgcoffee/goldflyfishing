@@ -24,7 +24,10 @@ DUMMIES = (
         " addition (layer 5)"
         " (related: sets-own-color for this permanent alone, becomes-stated-colour-or-type for a turn)",
         "613.1e",
-        whole=(rf"{_LEAD}{_WHAT} (?:is|are) (?:also )?{_COLOUR}(?: and {_COLOUR})*\.",),
+        whole=(
+            rf"{_LEAD}{_WHAT} (?:is|are) (?:also )?{_COLOUR}(?: and {_COLOUR})*\.",
+            rf"all cards that aren't on the battlefield, spells, and permanents are {_COLOUR}(?: in addition to their other colors)?\.",
+        ),
     ),
     Dummy(
         "is-stated-type",
@@ -37,6 +40,7 @@ DUMMIES = (
             rf"{_LEAD}{_WHAT} (?:is|are|isn't|aren't) (?:no longer )?(?:legendary|snow|basic)(?: if it's a token)?\.",
             rf"{_LEAD}{_WHAT} (?:is|are) (?:the (?:second )?chosen (?:basic land |land |creature )?type|every [a-z ]*type|{_BASIC})\.",
             rf"{_LEAD}(?:this|it)(?: [a-z]+)? (?:isn't an? [a-z]+|is an artifact creature)\.",
+            r"it's still an? (?!land\b)[a-z]+\.",
         ),
     ),
     Dummy(
@@ -69,6 +73,8 @@ DUMMIES = (
         whole=(
             rf"(?:until end of turn, )?{_LEAD}{_WHAT} (?:has|have|gains?) (?:[a-z ,]+ and )?\"[^\"]+\""
             r"(?: until end of turn)?\.?",
+            r"(?:it|that [a-z]+|those tokens) (?:gains?|has|have) [^.\"]*\"[^\"]+\"[^.\"]*\.?",
+            r"for as long as [^,\"]+, it has \"[^\"]+\"\.?",
         ),
     ),
     Dummy(
@@ -92,6 +98,7 @@ DUMMIES = (
         whole=(
             r"(?:the first )?[^.,\"]*?spells? you cast(?: from [a-z ]+)?(?: each turn)?(?: from [a-z ]+)?"
             r" (?:has|have|gains?) (?!base\b)[a-z][^.,\"]*\.",
+            r"the (?:next|first) [^.,\"]*?spell you cast [^.,\"]*? has [^.\"]+\.",
         ),
     ),
     Dummy(
@@ -139,7 +146,10 @@ DUMMIES = (
         "landcycling-described",
         "typecycling that finds a land with the card type named (an artifact land)",
         "702.29e",
-        whole=(r"[a-z]+ landcycling (?:\{[^}]+\})+\.",),
+        whole=(
+            r"[a-z]+ landcycling (?:\{[^}]+\})+\.",
+            r"[a-z]+cycling (?:\{[^}]+\})+\.",
+        ),
     ),
     # -- What can't be done, and to whom (CR 101.2) ---------------------------------
     Dummy(
@@ -164,6 +174,7 @@ DUMMIES = (
             r"(?:players|each player|your opponents|each opponent|enchanted player|enchanted creature's controller)"
             r" can't cast [^.\"]+\.",
             r"players can cast spells only during their own turns\.",
+            r"players can cast spells and activate abilities only during their own turns\.",
         ),
     ),
     Dummy(
@@ -228,6 +239,7 @@ DUMMIES = (
         "509.1c",
         whole=(
             rf"{_LEAD}(?:it|this(?: creature)?) must be blocked(?: by exactly one creature)?(?: this turn| each combat)? if able\.",
+            r"this must be blocked [^.\"]*if able(?:, and this must be blocked [^.\"]+)?\.",
         ),
     ),
     Dummy(
@@ -265,7 +277,10 @@ DUMMIES = (
         "the creatures named are goaded for as long as this static ability applies: they attack each"
         " combat if able, and a player other than this permanent's controller if able",
         "701.15b",
-        whole=(rf"{_WHAT} (?:is|are) goaded\.",),
+        whole=(
+            rf"{_WHAT} (?:is|are) goaded\.",
+            r"(?:the|those) tokens? (?:is|are) goaded for [^.\"]+\.",
+        ),
     ),
     # -- As this enters, turns, transforms or is attached -----------------------------
     Dummy(
@@ -274,13 +289,19 @@ DUMMIES = (
         " a choice (yours or another player's), a note, or a change to other permanents"
         " (related: as-enters-choose)",
         "614.1c",
-        whole=(r"as this(?: [a-z]+)? enters, (?!choose )[^.\"]+\.",),
+        whole=(
+            r"as this(?: [a-z]+)? enters, (?!choose )[^.\"]+\.",
+            r"as an? (?!this)[^.,\"]+? enters, it becomes [^.\"]+\.",
+        ),
     ),
     Dummy(
         "as-turned-face-up-do",
         "what follows is done as this permanent is turned face up, as part of turning it",
         "614.1e",
-        whole=(r"as this(?: [a-z]+)? is turned face up, [^.\"]+\.",),
+        whole=(
+            r"as this(?: [a-z]+)? is turned face up, [^.\"]+\.",
+            r"as this(?: [a-z]+)? enters or is turned face up, [^.\"]+\.",
+        ),
     ),
     Dummy(
         "as-transforms-do",
@@ -329,6 +350,7 @@ DUMMIES = (
             r"mana abilities of [^.\"]+ cost an additional \d+ life to activate\.",
             r"spells that target [^.\"]+ cost (?:\{[^}]+\})+ (?:less|more) to cast\.",
             r"for each \{[^}]+\} in a cost, you may pay \d+ life rather than pay that mana\.",
+            r"spells [^.\"]*?that target [^.\"]+ cost (?:\{[^}]+\})+ (?:less|more) to cast\.",
         ),
     ),
     # -- The rest --------------------------------------------------------------------
@@ -351,6 +373,7 @@ DUMMIES = (
         "708.5",
         whole=(
             r"you may look at (?:face-down creatures|cards exiled with)[^.\"]*?(?: any time)?\.",
+            r"until end of turn, you may look at face-down creatures [^.\"]+\.",
         ),
     ),
     Dummy(

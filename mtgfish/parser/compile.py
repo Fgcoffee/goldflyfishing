@@ -2388,7 +2388,7 @@ def _inert_to_placeholders(ability: Ability) -> Ability:
     unreadable ability as a whole is left as it is."""
     from dataclasses import replace
 
-    from .dummies import UNREAD_PREFIX, placeholder_flags
+    from .dummies import ENGINE_IMPLEMENTED, UNREAD_PREFIX, placeholder_flags, whole
 
     if ability.unparsed or not any(n.kind is EffectKind.UNPARSED for e in ability.effects for n in e.walk()):
         return ability
@@ -2406,7 +2406,12 @@ def _inert_to_placeholders(ability: Ability) -> Ability:
             otherwise=tuple(swap(c) for c in effect.otherwise),
         )
 
-    return replace(ability, effects=tuple(swap(e) for e in ability.effects))
+    swapped = tuple(swap(e) for e in ability.effects)
+    if ability.keyword and len(swapped) == 1 and (named := whole(ability.text)) is not None:
+        # "Ward - Collect evidence 4": the keyword reads, its cost is a named kind
+        if named.name not in ENGINE_IMPLEMENTED:
+            swapped = (Effect(EffectKind.DUMMY, rule=named.name, text=ability.text),)
+    return replace(ability, effects=swapped)
 
 
 def _unread_cost(ability: Ability) -> bool:

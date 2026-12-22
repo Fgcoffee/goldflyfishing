@@ -7,6 +7,7 @@ from mtgfish.parser.compile import understood as _understood
 import pytest
 
 from mtgfish.parser import dummies
+from mtgfish.parser.dummies import ENGINE_IMPLEMENTED
 from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
 
 
@@ -146,7 +147,9 @@ def test_that_land_is_not_every_land(card_db):
 
     face = parse_card(card_db.lookup("Benthic Explorers")).faces[0]
     mana = next(a for a in face.abilities if "could produce" in a.text)
-    assert not _understood(mana)
+    # unread, or named as a kind the engine hasn't built; never mana of any colour
+    assert [e.rule for e in mana.effects] == ["adds-mana-described"]
+    assert "adds-mana-described" not in ENGINE_IMPLEMENTED
 
 
 @pytest.mark.parametrize("name", ["Utopia Sprawl", "Shimmerwilds Growth"])

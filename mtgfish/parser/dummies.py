@@ -43,6 +43,10 @@ class Dummy:
     #: Emitted by a grammar rule rather than matched by a pattern (the words
     #: are read, with their amounts, and only the engine side is missing).
     grammar: bool = False
+    #: Names a class of effect the rules define (a restriction, a replacement
+    #: effect) rather than one instruction. A reader that can say more about the
+    #: words goes first; ``whole(..., broad=False)`` leaves these out.
+    broad: bool = False
 
 
 #: Costs before a colon, so an activated ability's effect can be matched.
@@ -182,7 +186,10 @@ DUMMIES: tuple[Dummy, ...] = (
         "exchange-control",
         "exchange control of the two named permanents (both must be legal, or nothing happens)",
         "701.12",
-        whole=(_COST + r"exchange control of [^.]+\.",),
+        whole=(
+            _COST + r"exchange control of [^.]+\.",
+            r"those players exchange control of [^.\"]+\.",
+        ),
     ),
     Dummy(
         "next-time-this-turn",
@@ -357,11 +364,11 @@ ENGINE_IMPLEMENTED: frozenset[str] = frozenset(
 VERIFIED: frozenset[str] = frozenset()
 
 
-def whole(text: str) -> Dummy | None:
+def whole(text: str, *, broad: bool = True) -> Dummy | None:
     """The dummy the whole ability is, if it is one."""
     norm = _norm(text)
     for dummy, pattern in _WHOLE:
-        if pattern.fullmatch(norm):
+        if (broad or not dummy.broad) and pattern.fullmatch(norm):
             return dummy
     return None
 

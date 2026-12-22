@@ -333,6 +333,7 @@ DUMMIES = (
             r"destroy (?:all|each) (?!.*\btokens created with\b)"
             + _X
             + r"(?: except for [^.]+)?\.",
+            r"destroy the (?:rest|other [a-z]+)\.",
         ),
     ),
     Dummy(
@@ -350,6 +351,8 @@ DUMMIES = (
             + r", all artifacts, and all enchantments\.",
             r"exile all artifacts, creatures, and lands from the battlefield, all cards from all graveyards, and"
             r" all cards from all hands\.",
+            r"exile each [^.,\"]+ with [^.,\"]+\.",
+            r"exile this(?: [a-z]+)?, all [^.\"]+\.",
         ),
     ),
     Dummy(
@@ -947,6 +950,7 @@ DUMMIES = (
             r" \{(?:\d|x)\}\.",
             r"unless you pay (?:\{[^}]+\})+, tap this(?: [a-z]+)? and sacrifice a land of an opponent's choice\.",
             r"draw a card unless target opponent sacrifices a creature of their choice or pays 3 life\.",
+            r"unless target player pays (?:\{[^}]+\})+, that player [^.\"]+\.",
             r"(?:destroy target [a-z]+|return that card to your hand) unless (?:its controller|target opponent) has this"
             r"(?: [a-z]+)? deal \d damage to them\.",
             r"that player returns a permanent they control to its owner's hand unless they pay \d life\.",
@@ -1273,6 +1277,7 @@ DUMMIES = (
             r"lands you control enter tapped this turn\.",
             r"creatures played by your opponents enter tapped\.",
             r"each [a-z]+ without [^.,\"]+ enters tapped\.",
+            r"permanents enter tapped this turn\.",
         ),
     ),
     Dummy(

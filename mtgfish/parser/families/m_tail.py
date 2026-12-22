@@ -169,6 +169,7 @@ DUMMIES = (
         "723.1",
         whole=(
             r"you (?:gain )?control (?:of )?target (?:player|opponent) during (?:that player's|their) next (?:turn|combat phase)\.",
+            r"the first player controls the second player during [^.\"]+\.",
         ),
     ),
     Dummy(
@@ -233,6 +234,8 @@ DUMMIES = (
         whole=(
             r"(?:until end of turn, )?(?:this|it|(?:another )?target [^.,\"]+?) gains your choice of"
             r" [a-z ]+(?:, [a-z ]+)*,? or [a-z ]+(?: until end of turn)?\.",
+            r"[^.,\"]+? gains? that ability until [^.\"]+\.",
+            r"(?:this creature and )?up to one other target [^.,\"]+? (?:both )?gains? your choice of [^.\"]+\.",
         ),
     ),
     Dummy(
@@ -439,6 +442,8 @@ DUMMIES = (
             r"(?:each (?:other )?)?[a-z ,/-]*?(?:card|cards) (?:in your graveyard|you own that (?:isn't|aren't) on the battlefield)"
             r"(?: that[^.]*?)? (?:has|have) [a-z-]+(?: \{[^}]+\}(?:\{[^}]+\})*| x)?(?:, where x is its mana value)?\.",
             r"each [a-z ,-]*?spell you cast(?: that's [^.]+?)? has [a-z-]+(?: \{[^}]+\}(?:\{[^}]+\})*)?\.",
+            r"(?:target|each) [^.\"]*?cards? in your graveyard[^.,\"]*? (?:gains?|has) (?!the\b)[a-z -]+(?: until end of turn)?\.",
+            r"the [a-z -]+ cost is equal to [^.\"]+\.",
         ),
     ),
     Dummy(
@@ -457,6 +462,7 @@ DUMMIES = (
         whole=(
             r"(?:each opponent|each player|you|target player) skips? (?:their|your) (?:next )?(?:untap step|draw step|turn)\.",
             r"players skip their (?:untap|upkeep|draw) steps\.",
+            r"(?:you|each player|each opponent|target player|target opponent|that player|the player|that opponent|its owner|its controller|enchanted opponent|enchanted player|that attacking player|the attacking player|the exiled card's owner|defending player) skips? (?:their|your|the|all|each|two) [^.\"]*?(?:phases?|steps?|turns?)\b[^.\"]*\.",
         ),
     ),
     # -- Entering, choosing, statics with a condition ---------------------------
@@ -483,7 +489,10 @@ DUMMIES = (
         "secretly-choose-opponent",
         "as this enters, its controller secretly chooses an opponent, revealed when an ability says so",
         "614.1c",
-        whole=(r"as this enters, secretly choose an opponent\.",),
+        whole=(
+            r"as this enters, secretly choose an opponent\.",
+            r"secretly choose an opponent\.",
+        ),
     ),
     Dummy(
         "enters-under-opponents-control",
@@ -605,6 +614,7 @@ DUMMIES = (
         whole=(
             r"(?:players|you|each player|your opponents) plays? with (?:their|your) hands? revealed\.",
             r"(?:players|you|each player) plays? with the top card of (?:their|your) librar(?:y|ies) revealed\.",
+            r"play with your hand revealed\.",
         ),
     ),
     Dummy(
@@ -870,6 +880,7 @@ DUMMIES = (
         "701.55a",
         whole=(
             r"(?:each opponent|target opponent|that player|an opponent) faces? a villainous choice - [^.]+(?:\.[^.]+)*\.",
+            r"defending player faces a villainous choice - [^\"]+\.",
         ),
     ),
     Dummy(
@@ -962,6 +973,13 @@ DUMMIES = (
             r" (?:an?|two|three) |\bfor each\b|\bfor every\b|\bnamed\b|\ball colors\b|\"|\bblocking\b))"
             r"(?:(?!\binstead\b)[^.\"])*?"
             r"\btokens?\b(?:(?!\binstead\b)[^.\"]|\"[^\"]*\")*\.",
+            r"(?:(?:you|each player|each opponent|target player|target opponent|that player|the player|that opponent|its owner|its controller|enchanted opponent|enchanted player|that attacking player|the attacking player|the exiled card's owner|defending player) (?:may )?)?creates? [a-z][^.,\"]*?(?:, [^.,\"]+?)?, an? (?:tapped )?legendary (?:[^.\"]|\"[^\"]*\")*?tokens?\b(?:[^.\"]|\"[^\"]*\")*\.",
+            r"creates? (?:an?|one|two|three|x) (?:tapped )?\d+/\d+ [^.\"]*?tokens?\b[^.,\"]*, (?:and )?an? \d+/\d+ (?:[^.\"]|\"[^\"]*\")+\.",
+            r"creates? (?:an?|two|three|x|\d+) (?:tapped )?\d+/\d+ (?:[a-z]+, )+and [a-z]+ [^.\"]*?tokens?\b(?:[^.\"]|\"[^\"]*\")*\.",
+            r"creates? (?:[^.\"]|\"[^\"]*\")*?tokens? that(?:'s|'re| are) (?!a cop|cop)(?:[^.\"]|\"[^\"]*\")+\.",
+            r"(?!you )(?:you|each player|each opponent|target player|target opponent|that player|the player|that opponent|its owner|its controller|enchanted opponent|enchanted player|that attacking player|the attacking player|the exiled card's owner|defending player) (?:may )?creates? (?!that many tokens|an? copy)(?:[^.\"]|\"[^\"]*\")*?tokens?\b(?! that's a copy| that are copies)(?:[^.\"]|\"[^\"]*\")*\.",
+            r"creates? (?:that many|a number of|x minus one) (?:tapped )?(?:\d+/\d+ )?(?:[^.\"]|\"[^\"]*\")*?tokens?\b(?! that's a copy| that are copies)(?:[^.\"]|\"[^\"]*\")*\.",
+            r"create a [^.\"]*?token with those characteristics\.",
         ),
     ),
     Dummy(
@@ -1305,6 +1323,7 @@ DUMMIES = (
         whole=(
             r"[^.,\"]*?\bbase power(?: and toughness)?\b[^.,\"]*? equal to [^.,\"]+\.",
             r"[^.,\"]*? base power and toughness become equal to [^.,\"]+\.",
+            r"[^.,\"]+?'s (?:base )?(?:power|toughness) becomes [^\"]+\.",
         ),
     ),
     Dummy(
@@ -1335,6 +1354,7 @@ DUMMIES = (
         whole=(
             r"(?:for each (?:attacking creature|of them), )?you may reselect which player or permanent"
             r" (?:that creature|this|this creature|target [^.,]+?|it) is attacking\.",
+            r"those creatures are now attacking [^.\"]+\.",
         ),
     ),
     Dummy(
