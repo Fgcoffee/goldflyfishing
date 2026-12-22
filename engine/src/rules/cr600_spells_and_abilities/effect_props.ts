@@ -6,7 +6,7 @@
 
 import { PlayerScopeValues } from "../../ir";
 import type { Effect, ObjectFilter, PlayerFilter, Value } from "../../ir";
-import { flag, list, num } from "../ir_read";
+import { flag, ir, list, num } from "../ir_read";
 
 /** This effect and every descendant, children before `otherwise` (pre-order). */
 export function* walk(effect: Effect): Generator<Effect> {
@@ -16,6 +16,15 @@ export function* walk(effect: Effect): Generator<Effect> {
 }
 
 export const isTargeted = (e: Effect): boolean => flag(e.is_targeted);
+
+const DAMAGE: number = ir("EffectKind.DAMAGE");
+
+/**
+ * "Deals N damage divided as you choose among one or two targets" (CR
+ * 601.2d): damage divided among the instruction's targets, the division
+ * announced as it goes on the stack (GameObject.dividedAmounts).
+ */
+export const dividesDamage = (e: Effect): boolean => flag(e.divided) && num(e.kind) === DAMAGE && isTargeted(e);
 
 const TARGET_PLAYER_SCOPES = new Set([PlayerScopeValues.TARGET_PLAYER, PlayerScopeValues.TARGET_OPPONENT]);
 
@@ -31,7 +40,8 @@ export function targetsAPlayer(e: Effect): boolean {
 
 /** "Up to one target": the target may be left unchosen (CR 601.2c). */
 export function targetOptional(e: Effect): boolean {
-  return e.targets != null && flag(e.targets.up_to) && !targetsItsPlayer(e);
+  // CR 601.2d: what is divided is divided "among one or more targets".
+  return e.targets != null && flag(e.targets.up_to) && !targetsItsPlayer(e) && !dividesDamage(e);
 }
 
 export const includesPlayers = (spec: ObjectFilter | null | undefined): boolean => spec != null && flag(spec.includes_players);

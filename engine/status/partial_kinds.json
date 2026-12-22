@@ -421,6 +421,36 @@
    "Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -2/-0 until end of turn."
   ]
  },
+ "divided-damage": {
+  "accepted": [
+   "this deals 2 damage divided as you choose among one or two targets.",
+   "this deals 3 damage divided as you choose among one, two, or three target attacking or blocking creatures.",
+   "this deals 3 damage divided as you choose among one, two, or three target creatures with flying.",
+   "this deals 3 damage divided as you choose among one, two, or three target creatures.",
+   "this deals 3 damage divided as you choose among one, two, or three target white and/or blue creatures.",
+   "this deals 3 damage divided as you choose among one, two, or three targets.",
+   "this deals 4 damage divided as you choose among any number of target creatures.",
+   "this deals 4 damage divided as you choose among any number of targets.",
+   "this deals 4 damage divided as you choose among one, two, or three target creatures.",
+   "this deals 5 damage divided as you choose among any number of target attacking creatures.",
+   "this deals 5 damage divided as you choose among any number of target attacking or blocking creatures.",
+   "this deals 5 damage divided as you choose among any number of targets.",
+   "this deals 6 damage divided as you choose among any number of target creatures.",
+   "this deals 6 damage divided as you choose among any number of targets.",
+   "this deals X damage divided as you choose among any number of target attacking creatures.",
+   "this deals X damage divided as you choose among any number of target attacking or blocking creatures without flying.",
+   "this deals X damage divided as you choose among any number of target creatures, where X is the greatest power among creatures you control as you cast this spell.",
+   "this deals X damage divided as you choose among any number of target creatures, where X is the number of creatures on the battlefield as you cast this spell.",
+   "this deals X damage divided as you choose among any number of target creatures.",
+   "this deals X damage divided as you choose among any number of targets, where X is the number of Mountains you control as you cast this spell.",
+   "this deals X damage divided as you choose among any number of targets.",
+   "this deals X plus 1 damage divided as you choose among any number of targets."
+  ],
+  "rejected": [
+   "this deals 8 damage divided as you choose among X target creatures and/or planeswalkers.",
+   "this deals X damage divided as you choose among any number of target creatures, where X is the greatest amount of damage dealt by a source to a permanent or player this turn."
+  ]
+ },
  "draw-count-limit": {
   "accepted": [
    "Each opponent can't draw more than one card each turn.",

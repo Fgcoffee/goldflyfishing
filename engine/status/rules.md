@@ -1203,6 +1203,29 @@ things, which I haven't started (for the auditor to decide):
   Hardened Scales adds one. Tizerus Charger's "your choice of a +1/+1
   counter or a flying counter": the first is taken (no agent decides yet).
   10 of 10 texts (4 wordings). Test: `escapes_with_counters_real.test.ts`.
+- **Built: `divided-damage`** (22 Dec; Fire Covenant, Pyrokinesis,
+  Electrolyze, Forked Bolt, Arc Lightning, Rolling Thunder ...). The
+  sentence becomes a targeted DAMAGE with `divided` (a spell ability), the
+  targets "one or two" / "one, two, or three" / "any number of" (any
+  target, or the creatures named: attacking, attacking or blocking, with or
+  without flying, white and/or blue). CR 601.2d: the division is announced
+  with the targets as the spell is cast (or an activated ability put on the
+  stack): agent hook `chooseDivision`, an answer that isn't a division
+  replaced by the even split; stored on the stack object
+  (`GameObject.dividedAmounts`, one group per targeting node, copied with a
+  copy, CR 707.10, and kept with new targets, CR 115.7f). Each target gets
+  at least 1, so at least one target and no more than the amount
+  (`targetBounds`; a divided node isn't optional). CR 608.2d: the amount is
+  fixed then too, so "where X is ... as you cast this spell" (Monstrous
+  Onslaught, Volcanic Wind, Jaws of Stone) is counted on casting. CR 608.2b:
+  on resolution each still-legal target is dealt its own share; an illegal
+  target's share is lost, not moved. The simple AI finishes the opponents'
+  creatures and planeswalkers it can and sends the rest at the opponent with
+  the lowest life. 34 of 36 texts read; Meteor Swarm ("X target creatures")
+  and Impact Resonance (damage dealt this turn) stay unread. Departure: the
+  AI casts X spells with X = 0, which a divided spell can't be (no target
+  could get 1), so it doesn't cast Fire Covenant or Rolling Thunder yet.
+  Test: `divided_damage_real.test.ts`.
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying
