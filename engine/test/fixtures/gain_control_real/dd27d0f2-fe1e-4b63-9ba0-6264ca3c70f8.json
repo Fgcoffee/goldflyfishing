@@ -1,0 +1,203 @@
+{
+ "ir_version": 2,
+ "oracle_id": "dd27d0f2-fe1e-4b63-9ba0-6264ca3c70f8",
+ "name": "Olivia Voldaren",
+ "card_hash": "34cead65001a5a3e10dc9be508acef1b",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "dd27d0f2-fe1e-4b63-9ba0-6264ca3c70f8",
+  "name": "Olivia Voldaren",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Olivia Voldaren",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Vampire"
+     ]
+    },
+    "oracle_text": "Flying\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren.",
+    "power": "3",
+    "toughness": "3",
+    "colors": 12,
+    "keywords": [
+     "Flying"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 12,
+  "commander_legal": true,
+  "edhrec_rank": 6525,
+  "scryfall_uri": "https://scryfall.com/card/inr/246/olivia-voldaren?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "dd27d0f2-fe1e-4b63-9ba0-6264ca3c70f8",
+   "name": "Olivia Voldaren",
+   "face": 0,
+   "face_name": "Olivia Voldaren",
+   "card_hash": "34cead65001a5a3e10dc9be508acef1b",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 50,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "other_than_source": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "is_targeted": true,
+       "text": "deal damage"
+      },
+      {
+       "$": "Effect",
+       "kind": 146,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "duration": 0,
+       "keywords": [
+        "Vampire"
+       ],
+       "text": "is X in addition to its other types"
+      },
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "{1}{R}: this deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on this.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 1,
+           "text": "{1}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 8,
+           "text": "{R}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "gain-control",
+       "text": "Gain control of target Vampire for as long as you control this."
+      }
+     ],
+     "text": "{3}{B}{B}: Gain control of target Vampire for as long as you control this.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 3,
+           "text": "{3}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 4,
+           "text": "{B}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 4,
+           "text": "{B}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

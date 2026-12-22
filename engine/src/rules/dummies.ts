@@ -7,7 +7,7 @@
  * Not a Python port: Python had no such abilities.
  */
 
-import { register as registerReplacementEffect, replacementFromEffect } from "./cr600_spells_and_abilities/replacement";
+import { register as registerReplacementEffect, replacementFromEffect, ReplacementKind } from "./cr600_spells_and_abilities/replacement";
 import { isStillPaired, pair } from "./cr700_additional_rules/soulbond";
 import type { Ability, Cost, Effect, ObjectFilter, TokenSpec } from "../ir";
 import { CardType, cardTypesOf, Color, Duration, Phase, SPELL_TYPES, Step, Zone } from "../kernel/enums";
@@ -43,10 +43,11 @@ import { MAY_CHOOSE_NEW_TARGETS } from "./cr700_additional_rules/faces";
 import { event, EventKind, LEAVE_BATTLEFIELD_KINDS } from "../kernel/events";
 import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
+import { QUOTED_ABILITIES } from "./quoted_abilities";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "attack-as-though-no-defender"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -107,6 +108,7 @@ export function understoodWording(rule: string, text: string): boolean {
 
 const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "becomes-creature-until-end-of-turn": (e) => animationOf(String(e.text ?? "")) !== null,
+  "becomes-creature-with-quoted-ability": (e) => quotedAnimationOf(String(e.text ?? "")) !== null,
   "cast-only-restriction": (e) => castRestrictionOf(String(e.text ?? "")) !== null,
   "next-time-this-turn": (e) => nextTimeShieldOf(String(e.text ?? "")) !== null,
   "extra-tokens-instead": (e) => extraTokensOf(String(e.text ?? "")) !== null,
@@ -115,10 +117,12 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "nonbasic-lands-are-type": (e) => bloodMoonTypeOf(String(e.text ?? "")) !== null,
   "prevent-all-damage": (e) => preventAllOf(String(e.text ?? "")) !== null,
   "prevent-damage-if-would-be-dealt": (e) => preventSomeOf(String(e.text ?? "")) !== null,
+  "damage-redirect": (e) => damageRedirectOf(String(e.text ?? "")) !== null,
   "blocker-filter-restriction": (e) => blockerFilterOf(String(e.text ?? "")) !== null,
   "min-blockers": (e) => minBlockersOf(String(e.text ?? "")) !== null,
   "max-attackers-blockers": (e) => combatLimitOf(String(e.text ?? "")) !== null,
   "lace-colour": (e) => laceColourOf(String(e.text ?? "")) !== null,
+  "gain-control": (e) => gainControlOf(String(e.text ?? "")) !== null,
   "maximum-hand-size-change": (e) => handSizeOf(String(e.text ?? "")) !== null,
   "additional-land-plays": (e) => landPlaysOf(String(e.text ?? "")) !== null,
   "mana-doesnt-empty": (e) => manaKeptOf(String(e.text ?? "")) !== null,
@@ -1128,6 +1132,71 @@ export function animationOf(text: string): Animation | null {
   return out;
 }
 
+/** What "this land becomes a 3/3 ... creature with "<ability>"" says (Raging Ravine, the Genju). */
+export interface QuotedAnimation {
+  /** Null when the words set none: the granted ability sets them, in layer 7b (Svogthos, Chimeric Mass). */
+  power: number | null;
+  toughness: number | null;
+  types: CardType;
+  subtypes: string[];
+  colors: number;
+  keywords: string[];
+  /** The quoted ability, as the parser reads it (quoted_abilities.ts). */
+  abilities: Ability[];
+  /** Until end of turn if stated; otherwise until the game ends (CR 611.2a). */
+  duration: number;
+  /** "this land" / "it": the source; "enchanted Plains": the permanent the source (an Aura) enchants. */
+  recipient: "self" | "enchanted";
+  /** "If this land isn't a creature, it becomes ...": nothing happens if it already is one. */
+  onlyIfNotCreature: boolean;
+}
+
+/**
+ * Read "[Until end of turn, ][If this X isn't a creature, ](this X | it |
+ * enchanted W) becomes a [P/T] [colours] [Subtypes] [artifact] creature with
+ * [K and ]"<ability>"[ until end of turn]. [It's still a land.]". The types
+ * must be kept (CR 205.1b: "still a [type]", "artifact creature"), and the
+ * quoted ability must be one the parser reads in full; anything else
+ * returns null. Equipment is not read: an Equipment that becomes a creature
+ * must fall off what it equips (CR 301.5c), a state-based action this engine
+ * doesn't have yet (Iron Man Armor).
+ */
+export function quotedAnimationOf(text: string): QuotedAnimation | null {
+  const m = /^(until end of turn, )?(if this (?:land|artifact|permanent) isn't a creature, )?(this (?:land|artifact|permanent)|it|enchanted [A-Z][a-z]+) becomes an? (?:(\d+)\/(\d+) )?([^."]*?)\bcreature with (?:([a-z ,]+?),? and )?"([^"]+)"( until end of turn)?\.?(?: it's still an? (?:land|artifact|enchantment)\.)?$/i.exec(text.trim());
+  if (m === null) return null;
+  if (!/\b(?:it's|that's) still an? \w+|\bartifact creature\b/i.test(text)) return null; // CR 205.1b
+  const quoted = QUOTED_ABILITIES[m[8]!.trim()];
+  if (quoted === undefined || quoted.length === 0) return null;
+  const out: QuotedAnimation = {
+    power: m[4] === undefined ? null : Number(m[4]),
+    toughness: m[5] === undefined ? null : Number(m[5]),
+    types: CardType.CREATURE,
+    subtypes: [],
+    colors: 0,
+    keywords: [],
+    // CR 604.3a (2), (4): an ability granted by another effect is no characteristic-defining
+    // ability, so a quoted "power and toughness are each equal to ..." applies in layer 7b,
+    // in timestamp order (CR 613.4b, 613.7a), not in 7a.
+    abilities: quoted.map((a) => ({ ...a, is_characteristic_defining: false, functions_in: undefined }) as Ability),
+    duration: m[1] !== undefined || m[9] !== undefined ? Duration.END_OF_TURN : Duration.PERMANENT,
+    recipient: /^enchanted /i.test(m[3]!) ? "enchanted" : "self",
+    onlyIfNotCreature: m[2] !== undefined,
+  };
+  for (const word of m[6]!.split(/\s+/).filter((w) => w.length > 0)) {
+    const lower = word.toLowerCase();
+    if (lower === "and" || lower === "colorless") continue;
+    if (lower in ANIMATION_COLOURS) out.colors |= ANIMATION_COLOURS[lower]!;
+    else if (lower === "artifact") out.types |= CardType.ARTIFACT;
+    else if (/^[A-Z][A-Za-z'-]*$/.test(word)) out.subtypes.push(word);
+    else return null;
+  }
+  for (const k of (m[7] ?? "").toLowerCase().split(/,\s*(?:and\s+)?|\s+and\s+/).map((w) => w.trim()).filter((w) => w.length > 0)) {
+    if (!ANIMATION_KEYWORDS.has(k)) return null;
+    out.keywords.push(k[0]!.toUpperCase() + k.slice(1));
+  }
+  return out;
+}
+
 export function unbuiltPlaceholders(ability: Ability, wantFlag = ""): string[] {
   const out: string[] = [];
   const seen = new Set<unknown>();
@@ -1172,7 +1241,7 @@ export function isInactive(ability: Ability): boolean {
 export function activeAbilities(abilities: readonly Ability[]): readonly Ability[] {
   const kept = abilities.some(isInactive) ? abilities.filter((a) => !isInactive(a)) : abilities;
   return kept.some(isExpanded)
-    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : isPreventAllStatic(a) ? preventAllStatic(a) : isDescribedDamage(a) ? describedDamageAbility(a) : isCopyAbility(a) ? copyAbility(a) : isBlockerFilterStatic(a) ? blockerFilterStatic(a) : isDamageStatic(a) ? damageStatic(a) : a))
+    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : isPreventAllStatic(a) ? preventAllStatic(a) : isDescribedDamage(a) ? describedDamageAbility(a) : isCopyAbility(a) ? copyAbility(a) : isBlockerFilterStatic(a) ? blockerFilterStatic(a) : isDamageStatic(a) ? damageStatic(a) : isGainControl(a) ? gainControlAbility(a) : a))
     : kept;
 }
 
@@ -1256,6 +1325,73 @@ function laceSpell(a: Ability): Ability {
         colors: laceColourOf(String(effect.text ?? ""))!, text: String(effect.text ?? ""),
       },
     ],
+  } as unknown as Ability;
+  EXPANDED.set(a, out);
+  return out;
+}
+
+/** The keyword on a GAIN_CONTROL effect that lasts "for as long as you control [its source]" (CR 611.2b). */
+export const WHILE_YOU_CONTROL_SOURCE = "while-you-control-source";
+
+const GAIN_CONTROL_TARGETS: Record<string, Record<string, unknown>> = {
+  "creature": { types_all: CardType.CREATURE },
+  "artifact": { types_all: CardType.ARTIFACT },
+  "nonartifact, nonblack creature": { types_all: CardType.CREATURE, types_none: CardType.ARTIFACT, colors_none: Color.BLACK },
+  "non-mutant creature": { types_all: CardType.CREATURE, subtypes_none: ["Mutant"] },
+  "creature with a +1/+1 counter on it": { types_all: CardType.CREATURE, has_counter: "+1/+1" },
+  "vampire": { subtypes_all: ["Vampire"] },
+  "thrull": { subtypes_all: ["Thrull"] },
+};
+
+/**
+ * gain-control wordings read: "Gain control of target <X>[ for as long as
+ * <duration>]." as the engine's GAIN_CONTROL (CR 613.1b, layer 2), the
+ * duration being one of
+ * - none: indefinitely (CR 611.2a; Ritual of the Machine);
+ * - "this [creature] remains on the battlefield": until the source leaves
+ *   (Duration.WHILE_SOURCE_PERSISTS; Infernal Denizen, Cytoplast Manipulator);
+ * - "you control this [creature]": until the source leaves or you lose
+ *   control of it, and it stays ended even if you regain it (CR 611.2b;
+ *   Olivia Voldaren, Aladdin, Thrull Champion). If you don't
+ *   control the source as it resolves, the duration never starts and it does
+ *   nothing (CR 611.2b).
+ * "Remains tapped", "is enchanted", per-opponent, chosen-by-an-opponent and
+ * conditional wordings are not read (they stay inactive). Nor is "this Saga":
+ * the parser gives a Saga's chapter I no trigger (a static ability with no
+ * chapter), so it could not happen at the right time (CR 714.2b).
+ * A spell's effect comes in a static-kind ability (as with the lace cycle);
+ * it is read as the spell ability it is (CR 113.3a).
+ */
+export function gainControlOf(text: string): Record<string, unknown> | null {
+  const m = /^gain control of target (.+?)(?: for as long as (.+?))?\.?$/i.exec(text.trim());
+  if (m === null) return null;
+  const filter = GAIN_CONTROL_TARGETS[m[1]!.toLowerCase()];
+  if (filter === undefined) return null;
+  const until = (m[2] ?? "").toLowerCase();
+  let duration: number;
+  let keywords: string[] = [];
+  if (until === "") duration = Duration.PERMANENT;
+  else if (/^this (creature |artifact )?remains on the battlefield$/.test(until)) duration = Duration.WHILE_SOURCE_PERSISTS;
+  else if (/^you control this( creature| artifact)?$/.test(until)) {
+    duration = Duration.WHILE_SOURCE_PERSISTS;
+    keywords = [WHILE_YOU_CONTROL_SOURCE];
+  } else return null;
+  return {
+    $: "Effect", kind: ir("EffectKind.GAIN_CONTROL"), is_targeted: true, duration,
+    targets: { $: "ObjectFilter", ...filter }, ...(keywords.length > 0 ? { keywords } : {}), text,
+  };
+}
+
+const isGainControl = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "gain-control" && gainControlOf(String(e.text ?? "")) !== null);
+
+/** The ability with its gain-control placeholder read into GAIN_CONTROL (the ability's kind, costs and trigger kept). */
+function gainControlAbility(a: Ability): Ability {
+  let out = EXPANDED.get(a);
+  if (out !== undefined) return out;
+  out = {
+    ...a,
+    ...(num(a.kind) === STATIC && a.trigger == null ? { kind: ir("AbilityKind.SPELL") } : {}),
+    effects: list(a.effects).map((e) => (num(e.kind) === DUMMY && e.rule === "gain-control" ? gainControlOf(String(e.text ?? ""))! : e)),
   } as unknown as Ability;
   EXPANDED.set(a, out);
   return out;
@@ -1378,12 +1514,43 @@ export function preventSomeOf(text: string): Record<string, unknown> | null {
   return { ...base, ...shape, ...(m[2] !== undefined ? { keywords: ["combat"] } : {}), ...(source !== null ? { damage_source: source } : {}), ...recipient };
 }
 
+/**
+ * damage-redirect (CR 614.9: a redirection effect, a static replacement):
+ * "All [combat] damage that would be dealt to you [and other permanents you
+ * control] is dealt to this creature / enchanted creature / equipped
+ * creature instead" (Pariah, Pariah's Shield, Palisade Giant, Ancient
+ * Adamantoise, Protector of the Crown, Empyrial Archangel, With Great
+ * Power . . .), as REDIRECT_DAMAGE whose destination is read when the damage
+ * would be dealt ("self": the source; "host": what the source is attached
+ * to): replacement.ts checks it is still on the battlefield and a battle,
+ * creature or planeswalker, or the effect does nothing (CR 614.9). Unread:
+ * targeted and "this turn" spells (Mirror Strike, Kor Dirge, Harm's Way),
+ * "As long as ... untapped" (Veteran Bodyguard), to a player (Treacherous
+ * Link).
+ */
+export function damageRedirectOf(text: string): Record<string, unknown> | null {
+  const t = text.trim().replace(/\.$/, "").toLowerCase();
+  const m = /^all (combat )?damage that would be dealt to (you|you and other permanents you control) is dealt to (this creature|enchanted creature|equipped creature) instead$/.exec(t);
+  if (m === null) return null;
+  return {
+    $: "Effect",
+    kind: ir("EffectKind.REPLACEMENT"),
+    replacement_kind: ReplacementKind.REDIRECT_DAMAGE,
+    redirect_rule: m[3] === "this creature" ? "self" : "host",
+    players: YOU_FILTER,
+    ...(m[2] !== "you" ? { targets: yours({ other_than_source: true }) } : {}),
+    ...(m[1] !== undefined ? { keywords: ["combat"] } : {}),
+    text,
+  };
+}
+
 /** The reading of one of the three damage-replacement kinds, or null. */
 function damageStaticOf(rule: unknown, text: string): Record<string, unknown> | null {
   if (rule === "prevent-damage-if-would-be-dealt") return preventSomeOf(text);
+  if (rule === "damage-redirect") return damageRedirectOf(text);
   return null;
 }
-const DAMAGE_STATICS: ReadonlySet<string> = new Set(["prevent-damage-if-would-be-dealt"]);
+const DAMAGE_STATICS: ReadonlySet<string> = new Set(["prevent-damage-if-would-be-dealt", "damage-redirect"]);
 const isDamageStatic = (a: Ability): boolean => num(a.kind) === STATIC && list(a.effects).some((e) => num(e.kind) === DUMMY && DAMAGE_STATICS.has(String(e.rule)) && damageStaticOf(e.rule, String(e.text ?? "")) !== null);
 
 /** The permanent's damage prevention / redirection / increase as the static replacement it is (CR 614, 615). */
@@ -1602,7 +1769,7 @@ function describedDamageAbility(a: Ability): Ability {
 }
 
 const isBloodMoon = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "nonbasic-lands-are-type" && bloodMoonTypeOf(String(e.text ?? "")) !== null);
-const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a) || isPreventAllStatic(a) || isDescribedDamage(a) || isCopyAbility(a) || isBlockerFilterStatic(a) || isDamageStatic(a);
+const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a) || isPreventAllStatic(a) || isDescribedDamage(a) || isCopyAbility(a) || isBlockerFilterStatic(a) || isDamageStatic(a) || isGainControl(a);
 
 /** "Nonbasic lands are Mountains." (Blood Moon, Harbinger of the Seas): the basic land type, or null. */
 export function bloodMoonTypeOf(text: string): string | null {
