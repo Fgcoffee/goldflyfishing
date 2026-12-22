@@ -1234,3 +1234,7 @@ Before each commit I compared the old parser's readings of every card that moved
 **Auditor, 22 Dec (639fb7a and the mesh change after it).**
 - 14 family M kinds for the most-played unread cards: the pacts, the chain spells, Mana Drain, Cabal Ritual, Scrap Trawler, Promise of Loyalty. All 79 replaced readings were unread dummies or unparsed.
 - The mesh holds only the sentence that gets an ability refused, and keeps the rest. I read 80 of the 188 cards by eye. The first version counted "Activate only once each turn" beside an unread "Equip - Pay 3 life" as a reading, so it now needs a real instruction to survive.
+
+**Rules, d2c1581 (block-additional-creatures, 28 of 29 texts): right.**
+- CR 509.1a gives each blocker one attacker unless an effect allows more. The engine had been taking any number of attackers per blocker from an agent's proposal, so this also fixes ordinary blocks.
+- Several "additional creature" permissions add up, and "any number" lifts the limit. The riders (a +1/+1 counter, each Equipment attached, being the monarch) are read as blockers are declared, which is when the permission matters.
