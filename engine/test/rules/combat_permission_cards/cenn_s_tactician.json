@@ -1,0 +1,125 @@
+{
+ "ir_version": 2,
+ "oracle_id": "9c4a3ca6-dcf9-4986-81da-bcfd46414bee",
+ "name": "Cenn's Tactician",
+ "card_hash": "f34efcb4a1b77279ab50d41dee358b29",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "9c4a3ca6-dcf9-4986-81da-bcfd46414bee",
+  "name": "Cenn's Tactician",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Cenn's Tactician",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Kithkin",
+      "Soldier"
+     ]
+    },
+    "oracle_text": "{W}, {T}: Put a +1/+1 counter on target Soldier creature.\nEach creature you control with a +1/+1 counter on it can block an additional creature each combat.",
+    "power": "1",
+    "toughness": "1",
+    "colors": 1
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 16440,
+  "scryfall_uri": "https://scryfall.com/card/mor/5/cenns-tactician?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "9c4a3ca6-dcf9-4986-81da-bcfd46414bee",
+   "name": "Cenn's Tactician",
+   "face": 0,
+   "face_name": "Cenn's Tactician",
+   "card_hash": "f34efcb4a1b77279ab50d41dee358b29",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "subtypes_all": [
+         "Soldier"
+        ]
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "is_targeted": true,
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "{W}, {T}: Put a +1/+1 counter on target Soldier creature.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 1,
+           "text": "{W}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "block-additional-creatures",
+       "text": "Each creature you control with a +1/+1 counter on it can block an additional creature each combat."
+      }
+     ],
+     "text": "Each creature you control with a +1/+1 counter on it can block an additional creature each combat."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

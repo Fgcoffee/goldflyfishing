@@ -1,0 +1,80 @@
+{
+ "ir_version": 2,
+ "oracle_id": "b92fc9c1-7264-4894-90b8-a193039489c5",
+ "name": "Mogg Flunkies",
+ "card_hash": "b898297e263b1d578ca10370e03a8ddf",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "b92fc9c1-7264-4894-90b8-a193039489c5",
+  "name": "Mogg Flunkies",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Mogg Flunkies",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Goblin"
+     ]
+    },
+    "oracle_text": "This creature can't attack or block alone.",
+    "power": "3",
+    "toughness": "3",
+    "colors": 8
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 22573,
+  "scryfall_uri": "https://scryfall.com/card/j25/580/mogg-flunkies?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "b92fc9c1-7264-4894-90b8-a193039489c5",
+   "name": "Mogg Flunkies",
+   "face": 0,
+   "face_name": "Mogg Flunkies",
+   "card_hash": "b898297e263b1d578ca10370e03a8ddf",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "attack-block-alone-restriction",
+       "text": "This creature can't attack or block alone."
+      }
+     ],
+     "text": "This creature can't attack or block alone."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
