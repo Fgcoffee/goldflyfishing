@@ -298,6 +298,26 @@ DUMMIES: tuple[Dummy, ...] = (
         ),
     ),
     Dummy(
+        "piles-choose-attackers",
+        "separate the named player's creatures into two piles; that player chooses a pile, and only"
+        " creatures in it can attack this turn (Fight or Flight; the piles as in 700.3)",
+        "508.1c",
+        whole=(
+            r"separate all creatures (?:that player|target opponent|an opponent|defending player) controls"
+            r" into two piles\. only creatures in the pile of their choice can attack this turn\.",
+        ),
+    ),
+    Dummy(
+        "pay-or-cant-attack-you",
+        "the named player may pay the stated amount (X counted as stated); if they don't, they can't"
+        " attack you this combat (Champions of Minas Tirith); an \"if you're the monarch\" lead-in gates it",
+        "508.1d",
+        whole=(
+            r"(?:if you're the monarch, )?that (?:player|opponent) may pay \{[^}]+\}(?:, where x is [^.]+)?\."
+            r" if they don't, they can't attack you this combat\.",
+        ),
+    ),
+    Dummy(
         "turn-face-down-or-up",
         "turn the named permanent(s) face down (a 2/2 face-down creature with no text, name, subtypes or"
         " mana cost) or face up (regaining its characteristics; 708.8)",

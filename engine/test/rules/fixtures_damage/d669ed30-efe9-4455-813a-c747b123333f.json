@@ -1,0 +1,114 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d669ed30-efe9-4455-813a-c747b123333f",
+ "name": "Shield of the Realm",
+ "card_hash": "64039b0f6d6274374624a7d2218f3e06",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d669ed30-efe9-4455-813a-c747b123333f",
+  "name": "Shield of the Realm",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Shield of the Realm",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1,
+     "subtypes": [
+      "Equipment"
+     ]
+    },
+    "oracle_text": "If a source would deal damage to equipped creature, prevent 2 of that damage.\nEquip {1}",
+    "keywords": [
+     "Equip"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 23497,
+  "scryfall_uri": "https://scryfall.com/card/dom/228/shield-of-the-realm?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d669ed30-efe9-4455-813a-c747b123333f",
+   "name": "Shield of the Realm",
+   "face": 0,
+   "face_name": "Shield of the Realm",
+   "card_hash": "64039b0f6d6274374624a7d2218f3e06",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "prevent-damage-if-would-be-dealt",
+       "text": "If a source would deal damage to equipped creature, prevent 2 of that damage."
+      }
+     ],
+     "text": "If a source would deal damage to equipped creature, prevent 2 of that damage."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 75,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "is_targeted": true,
+       "text": "attach to target creature you control"
+      }
+     ],
+     "text": "Equip {1}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 1,
+           "text": "{1}"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "timing": 0,
+     "keyword": "Equip"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

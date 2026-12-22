@@ -1,0 +1,91 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a1afb796-1b0b-4f41-9c8f-5320c9af5989",
+ "name": "Absorbing Man and Titania",
+ "card_hash": "cda5069e95f76a70ce6b64349c5cdd4b",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a1afb796-1b0b-4f41-9c8f-5320c9af5989",
+  "name": "Absorbing Man and Titania",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Absorbing Man and Titania",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Villain"
+     ]
+    },
+    "oracle_text": "Double all damage that creature sources you control would deal.",
+    "power": "4",
+    "toughness": "5",
+    "colors": 24,
+    "keywords": [
+     "Double"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 24,
+  "commander_legal": true,
+  "edhrec_rank": 14514,
+  "scryfall_uri": "https://scryfall.com/card/msc/510/absorbing-man-and-titania?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a1afb796-1b0b-4f41-9c8f-5320c9af5989",
+   "name": "Absorbing Man and Titania",
+   "face": 0,
+   "face_name": "Absorbing Man and Titania",
+   "card_hash": "cda5069e95f76a70ce6b64349c5cdd4b",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "damage-amount-increase",
+       "text": "Double all damage that creature sources you control would deal."
+      }
+     ],
+     "text": "Double all damage that creature sources you control would deal."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

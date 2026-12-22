@@ -22,6 +22,15 @@ const BY_NAME = new Map<string, CardDocument>();
 for (const doc of Object.values(FILES)) BY_NAME.set(doc.name, doc);
 const CARDS = new Map<string, CardDef>();
 
+/**
+ * More real card documents for one test file's own cards (exported with
+ * `ir_export fixtures --names ... --out <its folder>`), looked up by name
+ * like the shared fixtures.
+ */
+export function addRealDocuments(docs: Iterable<CardDocument>): void {
+  for (const doc of docs) if (!BY_NAME.has(doc.name)) BY_NAME.set(doc.name, doc);
+}
+
 /** The kernel CardDef of a fixture card, by name (one object per card). */
 export function realCard(name: string): CardDef {
   let card = CARDS.get(name);

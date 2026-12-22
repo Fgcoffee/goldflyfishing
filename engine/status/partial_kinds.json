@@ -685,6 +685,36 @@
    "Until your next turn, prevent all damage target permanent would deal."
   ]
  },
+ "prevent-damage-if-would-be-dealt": {
+  "accepted": [
+   "If a black source would deal damage to you, prevent 2 of that damage.",
+   "If a blue source would deal damage to you, prevent 2 of that damage.",
+   "If a creature would deal damage to you, prevent 1 of that damage.",
+   "If a green source would deal damage to you, prevent 2 of that damage.",
+   "If a red source would deal damage to you, prevent 2 of that damage.",
+   "If a source an opponent controls would deal damage to you or a permanent you control, prevent 1 of that damage.",
+   "If a source an opponent controls would deal damage to you, prevent 1 of that damage.",
+   "If a source would deal damage to a Cleric creature you control, prevent 1 of that damage.",
+   "If a source would deal damage to a planeswalker you control, prevent 1 of that damage.",
+   "If a source would deal damage to another Dinosaur you control, prevent all but 1 of that damage.",
+   "If a source would deal damage to equipped creature, prevent 2 of that damage.",
+   "If a source would deal damage to you or a Hero you control, prevent all but 1 of that damage.",
+   "If a source would deal damage to you or a creature you control, prevent 1 of that damage.",
+   "If a source would deal damage to you or a creature you control, prevent 2 of that damage.",
+   "If a source would deal damage to you or a permanent you control, prevent half that damage, rounded up.",
+   "If a source would deal damage to you, prevent 1 of that damage.",
+   "If a spell would deal damage to a permanent or player, prevent 1 damage that spell would deal to that permanent or player.",
+   "If a spell would deal damage to you or another permanent you control, prevent that damage.",
+   "If a white source would deal damage to you, prevent 2 of that damage.",
+   "If an artifact would deal damage to you, prevent 1 of that damage."
+  ],
+  "rejected": [
+   "As long as this artifact is untapped, if a creature would deal combat damage to you, prevent 1 of that damage.",
+   "If a creature would deal combat damage to you and/or one or more creatures you control, prevent X of that damage, where X is the number of age counters on this enchantment.",
+   "If a source would deal 3 or less damage to this creature, prevent that damage.",
+   "If a source would deal damage to equipped creature, prevent X of that damage, where X is the number of creatures you control."
+  ]
+ },
  "spell-cost-increase": {
   "accepted": [
    "Spells your opponents cast that target a Merfolk you control cost {2} more to cast.",

@@ -1,0 +1,82 @@
+{
+ "ir_version": 2,
+ "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2",
+ "name": "Colossal Dreadmaw",
+ "card_hash": "a862e3af541a86b73d8a4e18095c1095",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2",
+  "name": "Colossal Dreadmaw",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Colossal Dreadmaw",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Dinosaur"
+     ]
+    },
+    "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+    "power": "6",
+    "toughness": "6",
+    "colors": 16,
+    "keywords": [
+     "Trample"
+    ]
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 10603,
+  "scryfall_uri": "https://scryfall.com/card/j25/646/colossal-dreadmaw?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2",
+   "name": "Colossal Dreadmaw",
+   "face": 0,
+   "face_name": "Colossal Dreadmaw",
+   "card_hash": "a862e3af541a86b73d8a4e18095c1095",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Trample",
+     "keyword": "Trample"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

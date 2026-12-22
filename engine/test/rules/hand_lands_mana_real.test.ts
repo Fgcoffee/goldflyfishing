@@ -1,5 +1,5 @@
 // maximum-hand-size-change (CR 402.2, 514.1), additional-land-plays (CR
-// 305.2), mana-doesnt-empty (CR 500.4), on real cards: Minamo Scrollkeeper,
+// 305.2), mana-doesnt-empty (CR 500.5), on real cards: Minamo Scrollkeeper,
 // Ghirapur Orrery, Upwelling, Ashling, Flame Dancer.
 import "../../src/rules/match";
 import { describe, expect, it } from "vitest";
@@ -10,6 +10,7 @@ import { ActionKind, PassingAgent } from "../../src/rules/cr100_game_concepts/pr
 import { discardToHandSize } from "../../src/rules/cr500_turn_structure/turn";
 import { IMPLEMENTED_DUMMIES, manaKeptAtStepEnd, maximumHandSize } from "../../src/rules/dummies";
 import { legalActions } from "../../src/rules/legality";
+import { ExtraBoard } from "./extra_cards";
 import { RealBoard } from "./real_cards";
 
 describe("maximum-hand-size-change: Minamo Scrollkeeper", () => {
@@ -25,6 +26,17 @@ describe("maximum-hand-size-change: Minamo Scrollkeeper", () => {
     discardToHandSize(b.game); // CR 514.1
     expect(player(b.game, 0).hand).toHaveLength(8);
     expect(IMPLEMENTED_DUMMIES.has("maximum-hand-size-change")).toBe(true);
+  });
+
+  it("a set size and a change apply in timestamp order (CR 613.11)", () => {
+    const setFirst = new ExtraBoard();
+    setFirst.play("Null Profusion", 0);
+    setFirst.play("Minamo Scrollkeeper", 0);
+    expect(maximumHandSize(setFirst.game, 0, 7)).toBe(3);
+    const changeFirst = new ExtraBoard();
+    changeFirst.play("Minamo Scrollkeeper", 0);
+    changeFirst.play("Null Profusion", 0);
+    expect(maximumHandSize(changeFirst.game, 0, 7)).toBe(2);
   });
 });
 

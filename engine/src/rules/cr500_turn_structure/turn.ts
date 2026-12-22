@@ -251,7 +251,7 @@ function emptyManaPools(game: Game, step: Step | null = null): void {
   // Mana kept until end of turn goes as the cleanup step ends (called with no step).
   const keepTurnMana = step !== null;
   for (const p of game.players) {
-    const lost = clearPool(p.manaPool, keepCombatMana, keepTurnMana, manaKeptAtStepEnd(game, p.id)); // Upwelling (CR 500.4)
+    const lost = clearPool(p.manaPool, keepCombatMana, keepTurnMana, manaKeptAtStepEnd(game, p.id)); // Upwelling (CR 500.5)
     if (lost > 0) emit(game, event(EventKind.MANA_EMPTIED, { player: p.id, amount: lost }));
   }
 }

@@ -6,7 +6,7 @@
 
 import { damageUnpreventable, drawLimitedToOne } from "../dummies";
 import { LossReason, lossReasonName, Zone } from "../../kernel/enums";
-import { event, EventKind } from "../../kernel/events";
+import { event, EventKind, REDIRECTED } from "../../kernel/events";
 import {
   invalidateAllCharacteristics,
   livingPlayers,
@@ -416,15 +416,16 @@ export interface DamageOptions {
  * destroyed here: lethal damage kills through the SBAs (CR 704.5g). Zero or
  * less deals none (CR 120.8, 107.1b). Returns how much was dealt.
  */
-export function dealDamage(game: Game, target: GameObject | PlayerId, amountIn: number, options: DamageOptions = {}): number {
+export function dealDamage(game: Game, targetIn: GameObject | PlayerId, amountIn: number, options: DamageOptions = {}): number {
   let amount = amountIn;
+  let target = targetIn;
   const source = options.source ?? NO_OBJECT;
   const sourceController = options.sourceController ?? NO_PLAYER;
   const combat = options.combat ?? false;
   const lifelink = options.lifelink ?? false;
   const kind = combat ? EventKind.COMBAT_DAMAGE_DEALT : EventKind.DAMAGE_DEALT;
   if (amount <= 0) return 0;
-  const toPlayer = typeof target === "number";
+  let toPlayer = typeof target === "number";
   // CR 614/615: prevention and modification apply before it is dealt.
   const hooks = replacementHooks();
   if (hooks.hasReplacements(game)) {
@@ -436,6 +437,14 @@ export function dealDamage(game: Game, target: GameObject | PlayerId, amountIn: 
     if (prospective === null) return 0;
     amount = prospective.amount;
     if (amount <= 0) return 0;
+    // CR 614.9: a redirection effect (Pariah, Palisade Giant): the same damage
+    // is dealt to the permanent it names instead.
+    if (prospective.data.includes(REDIRECTED)) {
+      const to = game.objects.get(prospective.objectId);
+      if (to === undefined) return 0;
+      target = to;
+      toPlayer = false;
+    }
   }
   const sourceObj = game.objects.get(source) ?? null;
   const sourceChars = sourceObj !== null ? characteristicsOf(game, sourceObj) : null;
