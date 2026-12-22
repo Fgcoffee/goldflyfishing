@@ -6,7 +6,7 @@ from mtgfish.parser.compile import understood as _understood
 
 import pytest
 
-from mtgfish.parser import dummies
+from mtgfish.parser import dummies, parse_card
 from mtgfish.parser.dummies import ENGINE_IMPLEMENTED
 from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
 
@@ -186,3 +186,18 @@ def test_a_partly_built_kind_works_only_for_the_wordings_the_engine_reads():
     assert not dummies.is_working("becomes-creature-until-end-of-turn", (), "This land becomes an X/X creature until end of turn.")
     assert not dummies.is_working("becomes-creature-until-end-of-turn")  # no text: not known to be read
     assert dummies.is_working("keyword-ripple")  # a fully built kind needs no text
+
+
+def test_a_built_kind_in_a_body_is_named_but_off(card_db):
+    """"When this creature enters, it deals 3 damage divided ...": the kind is built for a
+    spell's own line. In a trigger's body it is read and named, and stays off until its
+    builder signs the context off (engine/status/body_kinds.json)."""
+    text = "this creature can attack this turn as though it didn't have defender."
+    assert "attack-as-though-no-defender" in ENGINE_IMPLEMENTED
+    assert dummies.body_flags("attack-as-though-no-defender", text) == (dummies.UNCHECKED,)
+    assert not dummies.is_working("keyword-ripple", (dummies.UNCHECKED,))
+    assert dummies.body_flags("move-described-target", "anything") == ()  # unbuilt: off as it is
+    ability = parse_card(card_db.lookup("Skyclave Squid")).faces[0].abilities[-1]
+    (body,) = ability.effects
+    assert ability.trigger.event_kinds
+    assert (body.rule, body.keywords) == ("attack-as-though-no-defender", (dummies.UNCHECKED,))

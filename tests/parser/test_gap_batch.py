@@ -423,12 +423,14 @@ def test_it_in_a_static_ability_is_the_conditions_object(card_db, name, subject)
         assert any(n.targets.has_attached is not None and n.targets.has_attached.source_only for n in nodes)
 
 
-def test_that_creature_with_nothing_to_name_is_left_unread(card_db):
+def test_that_creature_with_nothing_to_name_is_a_placeholder(card_db):
     """Deadly Wanderings: "that creature" is the one creature you control,
-    which the IR can't name; unread rather than every creature."""
-    from mtgfish.parser.compile import parse_card
+    which the IR can't name; a named placeholder that stays off rather than
+    a reading that covers every creature."""
+    from mtgfish.parser.compile import parse_card, working
 
-    assert not parse_card(card_db.lookup("Deadly Wanderings")).fully_parsed
+    (ability,) = parse_card(card_db.lookup("Deadly Wanderings")).faces[0].abilities
+    assert ability.effects[0].kind is EffectKind.DUMMY and not working(ability)
 
 
 @pytest.mark.parametrize("name", ["Dovin's Veto", "Carnage Tyrant"])
@@ -702,14 +704,14 @@ def test_as_long_as_monstrous_and_enchanted_permanent_is_a_creature(card_db):
     assert CardType.CREATURE in paint.static_condition.filter.types_all
 
 
-def test_if_this_is_a_type_then_it_stays_unread(card_db):
+def test_if_this_is_a_type_then_it_is_a_placeholder(card_db):
     """"If this creature is a Spirit, it becomes ..." would bind "it" to the
-    remembered object; declined until the source is the referent."""
-    from mtgfish.ir.codec import _unread
-    from mtgfish.parser.compile import parse_card
+    remembered object; a placeholder that stays off until the source is the
+    referent."""
+    from mtgfish.parser.compile import parse_card, working
 
-    face = parse_card(card_db.lookup("Figure of Destiny")).faces[0]
-    assert _unread(face.abilities[1])
+    ability = parse_card(card_db.lookup("Figure of Destiny")).faces[0].abilities[1]
+    assert ability.cost is not None and not working(ability)
 
 
 @pytest.mark.parametrize(
@@ -973,14 +975,13 @@ def test_at_end_of_combat_is_a_delayed_trigger_on_that_step():
 
 
 @pytest.mark.parametrize("name", ["Silent Assassin"])
-def test_end_of_combat_with_a_target_or_nothing_remembered_stays_unread(card_db, name):
+def test_end_of_combat_with_a_target_or_nothing_remembered_is_a_placeholder(card_db, name):
     """Silent Assassin's target is chosen on activation. (Clockwork Dragon's
     "it" is now the source: test_end_of_combat_it_is_the_source.)"""
-    from mtgfish.ir.codec import _unread
-    from mtgfish.parser.compile import parse_card
+    from mtgfish.parser.compile import parse_card, working
 
     face = parse_card(card_db.lookup(name)).faces[0]
-    assert _unread(next(a for a in face.abilities if "end of combat" in a.text))
+    assert not working(next(a for a in face.abilities if "end of combat" in a.text))
 
 
 @pytest.mark.parametrize(

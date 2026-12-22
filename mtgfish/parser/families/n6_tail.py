@@ -891,6 +891,47 @@ BROAD = frozenset(
 #: splits off (a kind that swallowed one would lose it). A delayed trigger is the
 #: exception, and its own patterns say how its event must read.
 _NOT_A_TRIGGER = r"(?!(?:when|whenever|at the beginning)\b)"
+
+#: A broad kind goes by a sentence's shape, so it must also speak of the game: "The moon
+#: becomes a cheese." has the shape of an effect that changes what something is.
+_WHAT_IT_IS = (
+    r"(?:creature|artifact|enchantment|land|planeswalker|battle|permanent|spell|card|token|aura|equipment|vehicle"
+    r"|spacecraft|colou?r|white|blue|black|red|green|colorless|type|copy|copies|commander|plains|island|swamp"
+    r"|mountain|forest|wall|saproling|zombie|human|abilit(?:y|ie)|power|toughness|monarch|snow)s?"
+)
+_THING = (
+    rf"(?:{_WHAT_IT_IS}|(?:mana|life|damage|hand|graveyard|library|exile|battlefield|counter|opponent|step|phase"
+    r"|extra turn|game|dungeon|room|ring|emblem)s?)"
+)
+_DEED = (
+    r"(?:attack|block|cast|activate|play|draw|discard|target|deal|damage|sacrifice|destroy|regenerate|untap|tap|gain"
+    r"|lose|get|enter|leave|search|cycle|trigger|spend|pay|cost|put|create|counter|exile|return|prevent|transform"
+    r"|crew|equip|attach|shuffle|look|reveal|die|win|add|scry|proliferate|skip|unlock|phase|copy|choose|have|has"
+    r"|explore|plot|connive|mill|investigate|venture|assign|foretell|cascade|end|turned fac|face|assemble|convert)"
+    r"(?:s|es|e|ed|ing)?"
+)
+_SPEAKS_OF = {
+    "stated-replacement-effect": (_THING, _DEED),
+    "stated-restriction": (
+        rf"(?:can't|cannot|can|only|don't|doesn't)\b[^\"]*?\b(?:be )?(?:{_DEED}|{_WHAT_IT_IS})",
+    ),
+    "stated-permission": (_THING, _DEED),
+    "stated-conditional-static": (_THING, rf"(?:{_DEED}|is|are|it's)"),
+    "repeat-for-each-described": (_THING, _DEED),
+    "becomes-stated-characteristics": (_WHAT_IT_IS,),
+    "delayed-trigger-this-turn": (_THING, _DEED),
+    "loses-stated-ability": (
+        rf"(?:{_THING}|flying|trample|haste|vigilance|reach|menace|defender|shroud|hexproof"
+        r"|indestructible|lifelink|deathtouch|infect|toxic|(?:first|double) strike|fear"
+        r"|intimidate|protection|persist|undying|[a-z]*walk|suspend|ward)",
+    ),
+}
+
+
+def _speaks_of_the_game(kind: str) -> str:
+    return "".join(rf"(?=.*?\b{words}\b)" for words in _SPEAKS_OF.get(kind, ()))
+
+
 _NO_COST = r"(?![^\".]*: )"
 
 DUMMIES = tuple(
@@ -898,7 +939,8 @@ DUMMIES = tuple(
         kind,
         broad=kind.name in BROAD,
         whole=tuple(
-            (_NO_COST if kind.name == "delayed-trigger-this-turn" else _NO_COST + _NOT_A_TRIGGER)
+            _speaks_of_the_game(kind.name)
+            + (_NO_COST if kind.name == "delayed-trigger-this-turn" else _NO_COST + _NOT_A_TRIGGER)
             + pattern
             for pattern in kind.whole
         ),

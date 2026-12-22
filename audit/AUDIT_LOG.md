@@ -1261,3 +1261,31 @@ Before each commit I compared the old parser's readings of every card that moved
 - The mesh keeps an unreadable trigger condition as the placeholder and reads the body, also when the condition holds a list or the body says "that player". My first version was wrong in two ways, found by reading every hit: it swallowed an instruction into the condition (Shocker), and it held triggers that read, so that "that player" was bound to the wrong player (Laquatus's Champion). It now applies only to conditions the parser can't read, and never to a delayed trigger a spell creates (CR 603.7). Both are tested.
 
 **Rules, 7dc83b4 (prevent-damage-if-would-be-dealt, 21 of 25 texts): right.** A static prevention effect applied to each damage event (CR 615.1a, 615.6), not a shield that runs out (615.7). "Half, rounded up" follows CR 107.1a. Against a second replacement the affected player picks the order (CR 616.1), and both orders are tested. The redirection groundwork checks that the new recipient is on the battlefield and still a creature, planeswalker or battle (CR 614.9).
+
+**Rules, 58aeca3 (damage-redirect): right.** Redirection is a replacement effect that checks the new recipient as the damage would be dealt (CR 614.9), applies once per event (CR 614.5), and leaves the order against other replacements to the affected player (CR 616.1).
+
+**Rules, 8dd5c16 (gain-control): right.**
+- Control changes in layer 2 (CR 613.1b). A spell's set of objects is fixed as it resolves (CR 611.2c), "for as long as" ends the moment its condition fails (CR 611.2a-b), and the creature is summoning sick for its new controller (CR 302.6).
+- It had to refuse "for as long as this Saga remains on the battlefield", because the parser had dropped the chapter number of such lines. That is F109 below, now fixed, so those wordings can be added.
+
+**Rules, 9fb4e48: right.** NOTE: a granted "has first strike" is applied after a later "loses first strike", because the second pass over layer 6 ignores timestamps (CR 613.7). No pair of printed cards was found where it shows in a game.
+
+**Rules, c623426 (attack-as-though-no-defender, 22 of 27 texts): right.** The permission lifts CR 702.3b only and is read as attackers are declared (CR 508.1a). "Modified" counts counters, Equipment, and Auras its controller controls (CR 700.9). Citation corrected from 609.4b, which is about mana, to 609.4.
+
+**Rules, 5610100 (attack-block-alone-restriction, 15 of 15 texts): right.** Two creatures that can't attack alone may attack together (the example in CR 508.1c). One that must attack brings a companion if one can attack for free, which obeys one more requirement (CR 508.1d). A lone attacker left behind by another's unpaid cost is dropped too.
+
+**Rules, d355375 (pt-defined-by-count, 43 of 71 texts): right.** A characteristic-defining ability (CR 604.3) in every zone, applied in layer 7a (CR 613.4a). Cards in graveyards count by owner (CR 400.3). A Tarmogoyf in a graveyard counts itself, and the read of itself inside that count stops there instead of recursing: the count asks for types, never power. "The opponent with the most cards in hand" takes the largest hand. Life totals are refused, because a life change doesn't yet refresh characteristics; that needs an engine change first.
+
+**Rules, 700bf51 (escapes-with-counters, 10 of 10 texts): right.** "Escaped" means cast from a graveyard with escape (CR 702.138b), and the counters are part of how it enters (CR 702.138c, 614.1c). A copy of an escaped spell isn't cast (CR 707.10), so its token gets none. NOTE: "your choice of a +1/+1 counter or a flying counter" always takes the first.
+
+**Rules, 4ba26fb (divided-damage, 34 of 36 texts) and c060fff (damage-to-each-of-n-targets, 8 of 8): right, with two edge cases sent back.**
+- The division is announced as the spell is cast (CR 601.2d), kept by copies and when targets change (CR 115.7f), and an illegal target's share is lost (CR 608.2b).
+- F110 (MINOR, open): "any number of targets" with X = 0, or with nothing to target, can't be cast. The player may choose zero (CR 107.1c, 115.6). "Each of X targets" with X = 0 still asks for one target (CR 601.2c).
+
+**Parser, 5aff01e and 714ec50 (family N1, fifth batch): right.** The cited rules fit, and the kinds that overlapped earlier ones are gone.
+
+**Auditor, 22 Dec, third batch.**
+- F109 (fixed, 8bd5c83): a Saga chapter whose instruction was only a named or unread placeholder lost its chapter number. The Saga then had fewer chapters than printed and would have been sacrificed early (CR 714.2c-d, 714.4).
+- Families N5 and N6: about 130 named kinds for the last statics, one-shot effects and permissions. A pattern may not take a leading trigger or a cost, which the parser splits off; a test tries each one behind five of them.
+- Seven N6 kinds only name a class of effect: a restriction, a permission, a replacement effect. I probed them with nonsense, and "Your left hand is a sandwich." was read as one. They now also need the game's own words, a fuller reading always goes first, and the README says how many cards rest on them alone.
+- F111 (fixed): once a kind was built, the parser stopped naming it inside a trigger, a cost or a chapter, so 62 cards (Inferno Titan among them) went from read to unread. The name is kept now, with an `unchecked-context` flag that keeps the ability off until its builder signs that wording off in engine/status/body_kinds.json.

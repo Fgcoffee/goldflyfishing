@@ -1183,7 +1183,7 @@ things, which I haven't started (for the auditor to decide):
   Tyrannodon, Ogre Jailbreaker, Slithering Shade, Novice Knight, Pillar of
   War, Platypus-Bear, Backstreet Bruiser, Geist of the Lonely Vigil). CR
   702.3b: a creature with defender can't attack; canAttack now asks
-  `attacksDespiteDefender` (an "as though" permission, CR 609.4b), its
+  `attacksDespiteDefender` (an "as though" permission, CR 609.4), its
   conditions read as attackers are declared (CR 508.1a): counters on it,
   its power, a creature with power N you control, an empty hand, a Gate, an
   Aura or Equipment on it, a Lesson in your graveyard, counters among your

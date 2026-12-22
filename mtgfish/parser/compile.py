@@ -162,7 +162,7 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
                 del result.failures[failed:]
                 ability = named
         elif len(ability) == 1 and (ability[0].unparsed or has_unread_placeholder(ability[0])):
-            recognised = _dummy(line, is_permanent=is_permanent) or _named_body(ability[0])
+            recognised = _dummy(line, is_permanent=is_permanent) or _named_body(ability[0], is_permanent=is_permanent)
             if recognised is not None:
                 # Recognised, not implemented: no longer a parse failure.
                 del result.failures[failed:]
@@ -339,7 +339,7 @@ def _bind_to(effect, subject: str):
     )
 
 
-def _named_body(ability: Ability) -> Ability | None:
+def _named_body(ability: Ability, *, is_permanent: bool = True) -> Ability | None:
     """A triggered or activated ability whose trigger or cost read whole and
     whose body is one unread placeholder in a known shape the engine can't
     do yet ("At the beginning of combat on each opponent's turn, separate
@@ -362,17 +362,60 @@ def _named_body(ability: Ability) -> Ability | None:
     found = dummies.whole(words)
     if found is None:
         return None
-    if (
-        found.name in dummies.ENGINE_IMPLEMENTED
-        or found.name in dummies.PARTIAL_KINDS
-        or dummies.BONUS in dummies.flags_of(found.name, body.keywords)
-    ):
-        # A kind the engine already builds was built for the line on its
-        # own; in a trigger's or cost's body it would run in a context its
-        # builder hasn't seen. And a bonus would be skipped, leaving the
-        # ability doing nothing while counted as working. Left unread.
+    before = _read_before(ability, words, is_permanent=is_permanent)
+    if before is None:
         return None
-    return _replace(ability, effects=(_replace(body, rule=found.name, text=words),))
+    # A kind the engine already builds was built for the line on its own; in
+    # a trigger's or cost's body it would run in a context its builder hasn't
+    # seen. And a bonus would be skipped, leaving the ability doing nothing
+    # while counted as working. Named, but flagged so the ability stays off.
+    flags = dummies.body_flags(found.name, words)
+    return _replace(ability, effects=(*before, _replace(body, rule=found.name, text=words, keywords=flags)))
+
+
+def _read_before(ability: Ability, words: str, *, is_permanent: bool) -> tuple[Effect, ...] | None:
+    """The instructions of a body that come before its unread ``words``. An
+    outline keeps only the words the grammar stopped at, so naming them alone
+    dropped the rest: Legion Warboss ("create a 1/1 red Goblin creature token.
+    That token gains haste until end of turn and attacks this combat if able.")
+    was an attack requirement that made no Goblin. Empty when nothing comes
+    before them, None when something does and it doesn't read."""
+
+    def flat(text: str) -> str:
+        return re.sub(r"\W+", "", text).lower()
+
+    full, tail = ability.text, flat(words)
+    start = next(
+        (i for i in range(len(full)) if full[i].isalnum() and (i == 0 or not full[i - 1].isalnum()) and flat(full[i:]) == tail),
+        None,
+    )
+    if start is None:
+        return None
+    # the opening quote or brace of the first word belongs to the words
+    head = full[:start].rstrip("\"{(")
+
+    def read(text: str) -> Ability | None:
+        scratch = ParsedFace()
+        lines = list(split_abilities(text, is_permanent=is_permanent))
+        if len(lines) != 1 or lines[0].modes or lines[0].chapters:
+            return None
+        found = _parse_line(lines[0], scratch, is_permanent=is_permanent)
+        if scratch.failures or len(found) != 1 or found[0].unparsed or found[0].kind is not ability.kind:
+            return None
+        if any(n.kind in (EffectKind.DUMMY, EffectKind.UNPARSED) for e in found[0].effects for n in e.walk()):
+            return None
+        return found[0]
+
+    # With an instruction that can't be mistaken in the words' place, the
+    # trigger or cost alone leaves just that instruction.
+    probe = read(f"{head.rstrip()} you gain 97 life.")
+    if probe is not None and len(probe.effects) == 1 and probe.effects[0].kind is EffectKind.GAIN_LIFE:
+        return ()
+    done = re.sub(r"(?:, then|\. Then)$", ".", head.rstrip())
+    if not done.endswith((".", '."')):
+        return None  # cut inside a sentence: "you may ...", "... and ..."
+    earlier = read(done)
+    return None if earlier is None else earlier.effects
 
 
 def _named_chapters(line: Line, *, is_permanent: bool) -> list[Ability] | None:
@@ -380,21 +423,27 @@ def _named_chapters(line: Line, *, is_permanent: bool) -> list[Ability] | None:
     still one chapter ability per number on the line (CR 714.2c), the kind as
     its effect. As a plain ability it would drop out of the Saga's chapters,
     and the Saga would be sacrificed at the last one left (CR 714.2d, 714.4).
-    None if it's no known shape, or, as in ``_named_body``, one the engine
-    builds only for a line on its own."""
+    None if it's no known shape. One the engine builds for a line on its own
+    is flagged, as in ``_named_body``."""
+    from dataclasses import replace as _replace
+
     from . import dummies
 
     named = _dummy(line, is_permanent=is_permanent)
     if named is None:
         return None
-    for node in (n for effect in named.effects for n in effect.walk()):
-        if node.kind is EffectKind.DUMMY and (
-            node.rule in dummies.ENGINE_IMPLEMENTED
-            or node.rule in dummies.PARTIAL_KINDS
-            or dummies.BONUS in dummies.flags_of(node.rule, node.keywords)
-        ):
-            return None
-    return [chapter_ability(chapter, *named.effects, text=line.text) for chapter in line.chapters]
+
+    def checked(node: Effect) -> Effect:
+        if node.kind is EffectKind.DUMMY and node.rule and not dummies.is_unread_placeholder(node.rule):
+            return _replace(node, keywords=dummies.body_flags(node.rule, node.text))
+        return _replace(
+            node,
+            children=tuple(checked(c) for c in node.children),
+            otherwise=tuple(checked(c) for c in node.otherwise),
+        )
+
+    effects = tuple(checked(e) for e in named.effects)
+    return [chapter_ability(chapter, *effects, text=line.text) for chapter in line.chapters]
 
 
 def _dummy(line: Line, *, is_permanent: bool) -> Ability | None:
@@ -2388,7 +2437,7 @@ def _inert_to_placeholders(ability: Ability) -> Ability:
     unreadable ability as a whole is left as it is."""
     from dataclasses import replace
 
-    from .dummies import ENGINE_IMPLEMENTED, UNREAD_PREFIX, placeholder_flags, whole
+    from .dummies import UNREAD_PREFIX, body_flags, placeholder_flags, whole
 
     if ability.unparsed or not any(n.kind is EffectKind.UNPARSED for e in ability.effects for n in e.walk()):
         return ability
@@ -2409,8 +2458,8 @@ def _inert_to_placeholders(ability: Ability) -> Ability:
     swapped = tuple(swap(e) for e in ability.effects)
     if ability.keyword and len(swapped) == 1 and (named := whole(ability.text)) is not None:
         # "Ward - Collect evidence 4": the keyword reads, its cost is a named kind
-        if named.name not in ENGINE_IMPLEMENTED:
-            swapped = (Effect(EffectKind.DUMMY, rule=named.name, text=ability.text),)
+        flags = body_flags(named.name, ability.text)
+        swapped = (Effect(EffectKind.DUMMY, rule=named.name, text=ability.text, keywords=flags),)
     return replace(ability, effects=swapped)
 
 

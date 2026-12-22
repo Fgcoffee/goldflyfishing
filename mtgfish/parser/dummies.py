@@ -496,11 +496,46 @@ def _partial_kinds() -> dict[str, frozenset[str]]:
 
 PARTIAL_KINDS: dict[str, frozenset[str]] = _partial_kinds()
 
+#: On a named placeholder in the body of a trigger, a cost or a chapter ("When
+#: this enters, it deals 3 damage divided as you choose ..."): the kind is one
+#: the engine builds (or skips as a bonus), but nobody has checked it in such a
+#: body. The words are read and named; the ability stays off (dummies.ts
+#: ``unbuiltPlaceholders``) until its builder signs the context off.
+UNCHECKED = "unchecked-context"
+
+
+def _body_kinds() -> dict[str, frozenset[str] | None]:
+    """engine/status/body_kinds.json: per kind, the wordings its builder has
+    checked in a trigger's, cost's or chapter's body, or ``"*"`` (None here)
+    when every wording it reads works there."""
+    import json
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[2] / "engine" / "status" / "body_kinds.json"
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {kind: None if texts == "*" else frozenset(texts) for kind, texts in data.items()}
+
+
+BODY_KINDS: dict[str, frozenset[str] | None] = _body_kinds()
+
+
+def body_flags(rule: str, text: str) -> tuple[str, ...]:
+    """The ``keywords`` of a named placeholder put in a body: ``UNCHECKED``
+    where the engine would run it (or skip it) unchecked, else none."""
+    if rule not in ENGINE_IMPLEMENTED and BONUS not in flags_of(rule):
+        return ()  # unbuilt: off either way
+    checked = BODY_KINDS.get(rule, frozenset())
+    return () if checked is None or text in checked else (UNCHECKED,)
+
 
 def is_working(rule: str, keywords: tuple[str, ...] = (), text: str | None = None) -> bool:
     """Whether a placeholder lets its ability play: built by the engine, or
     a bonus (skipped while the rest runs). A partly built kind works only
     for the wordings the engine reads (F95); with no text, it doesn't."""
+    if UNCHECKED in keywords:
+        return False
     if BONUS in flags_of(rule, keywords):
         return True
     if rule in PARTIAL_KINDS:

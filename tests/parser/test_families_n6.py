@@ -70,6 +70,23 @@ def test_leaves_alone(words):
     assert found is None or found.name not in OWN, (words, found and found.name)
 
 
+@pytest.mark.parametrize(
+    "words",
+    [
+        "Your left hand is a sandwich.",
+        "The moon becomes a cheese.",
+        "Players can't sing.",
+        "As long as the sun shines, you smile.",
+        "For each cat, pet it.",
+        "Whenever you sneeze this turn, wave.",
+        "That player loses their keys.",
+    ],
+)
+def test_the_shape_alone_is_not_enough(words):
+    """A broad kind must speak of the game, not only look like an effect."""
+    assert dummies.whole(words) is None
+
+
 def test_each_kind_cites_a_rule():
     for d in n6_tail.DUMMIES:
         assert d.rule and d.needs and d.whole, d.name
