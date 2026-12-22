@@ -10,9 +10,9 @@
 import { register as registerReplacementEffect, replacementFromEffect, ReplacementKind } from "./cr600_spells_and_abilities/replacement";
 import { isStillPaired, pair } from "./cr700_additional_rules/soulbond";
 import type { Ability, Cost, Effect, ObjectFilter, TokenSpec } from "../ir";
-import { CardType, Color, Duration, Phase, Step, Zone } from "../kernel/enums";
+import { CardType, cardTypesOf, Color, Duration, Phase, SPELL_TYPES, Step, Zone } from "../kernel/enums";
 import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, turnHistoryCountKey, type Game, type SpellRider } from "../kernel/game";
-import { addCounters, counterCount, isLive, ObjectKind, removeCounters } from "../kernel/gameobject";
+import { addCounters, ANY_COUNTER, counterCount, isLive, ObjectKind, removeCounters } from "../kernel/gameobject";
 import { attach, exile, linkedObjects, sacrifice } from "./cr100_game_concepts/actions";
 import { legalActions } from "./legality";
 import { ActionKind } from "./cr100_game_concepts/priority";
@@ -47,7 +47,7 @@ import { QUOTED_ABILITIES } from "./quoted_abilities";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "pt-defined-by-count"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -147,6 +147,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "chosen-name-cant-be-activated": (e) => chosenNameActivateOf(String(e.text ?? "")) !== null,
   "spell-cost-increase": (e) => perTargetIncreaseOf(String(e.text ?? "")) !== null || targetTaxOf(String(e.text ?? "")) !== null,
   "block-additional-creatures": (e) => blockAdditionalOf(String(e.text ?? "")) !== null,
+  "attack-as-though-no-defender": (e) => attackDespiteDefenderOf(String(e.text ?? "")) !== null,
 };
 
 // -- maximum-hand-size-change, additional-land-plays, mana-doesnt-empty --------------------
@@ -2336,10 +2337,7 @@ export function resolveDummy(
   if (effect.rule === "copy-spell" && !list(effect.keywords).includes(COPY_THE_SPELL_CAST)) return copySpellLater(game, controller, source, effect);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty"].includes(String(effect.rule))) return true;
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "blocker-filter-restriction", "min-blockers"].includes(String(effect.rule))) return true;
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "blocker-filter-restriction", "min-blockers", "block-additional-creatures"].includes(String(effect.rule))) return true;
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "attack-as-though-no-defender"].includes(String(effect.rule))) return true;
   if (effect.rule === "players-cant-search-libraries") {
     // Shadow of Doubt: "... this turn" as a resolving instruction (Mindlock Orb is read where searches happen).
     if (/this turn/i.test(String(effect.text ?? ""))) game.turnHistory.set(SEARCH_BAN_KEY, 1);
@@ -4027,4 +4025,145 @@ export function makeTokenCopies(game: Game, controller: PlayerId, source: Object
     for (const token of createTokens(game, spec, controller, 1, { source, card: { ...card, faces, abilities: [...card.abilities, ...added] } })) made.push(token.id);
   }
   return made;
+}
+
+/** What must hold for an "attack as though it didn't have defender" permission (read as attackers are declared). */
+type DefenderCondition =
+  | { kind: "always" }
+  | { kind: "modified" }
+  | { kind: "counters"; counter: string; atLeast: number }
+  | { kind: "power"; atLeast: number }
+  | { kind: "control-power"; atLeast: number }
+  | { kind: "empty-hand" }
+  | { kind: "control-subtype"; subtype: string }
+  | { kind: "attached"; auras: boolean; equipment: boolean }
+  | { kind: "graveyard-subtype"; subtype: string }
+  | { kind: "counters-among-yours"; atLeast: number }
+  | { kind: "graveyard-card-types"; atLeast: number };
+
+export interface AttackDespiteDefender {
+  readonly who: CombatSubject;
+  readonly condition: DefenderCondition;
+}
+
+const DEFENDER_NUMBERS: Record<string, number> = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7 };
+
+/** "as long as ..." on a creature's own permission; null for one not read (anything about "this turn"). */
+function defenderConditionOf(clause: string): DefenderCondition | null {
+  let m: RegExpExecArray | null;
+  if ((m = /^this creature has (a|three or more) (?:(\+1\/\+1|judgment) )?counters? on it$/.exec(clause)) !== null) {
+    return { kind: "counters", counter: m[2] ?? ANY_COUNTER, atLeast: m[1] === "a" ? 1 : 3 };
+  }
+  if ((m = /^this creature's power is (\d+) or greater$/.exec(clause)) !== null) return { kind: "power", atLeast: Number(m[1]) };
+  if ((m = /^you control a creature with power (\d+) or greater$/.exec(clause)) !== null) return { kind: "control-power", atLeast: Number(m[1]) };
+  if (clause === "you have no cards in hand") return { kind: "empty-hand" };
+  if ((m = /^you control an? (gate)$/.exec(clause)) !== null) return { kind: "control-subtype", subtype: "Gate" };
+  if (clause === "this creature is enchanted") return { kind: "attached", auras: true, equipment: false };
+  if (clause === "this creature is enchanted or equipped") return { kind: "attached", auras: true, equipment: true };
+  if ((m = /^there is an? (lesson) card in your graveyard$/.exec(clause)) !== null) return { kind: "graveyard-subtype", subtype: "Lesson" };
+  if ((m = /^there are (two|three|four) or more counters among creatures you control$/.exec(clause)) !== null) return { kind: "counters-among-yours", atLeast: DEFENDER_NUMBERS[m[1]!]! };
+  if ((m = /^there are (two|three|four|five) or more card types among cards in your graveyard$/.exec(clause)) !== null) return { kind: "graveyard-card-types", atLeast: DEFENDER_NUMBERS[m[1]!]! };
+  return null;
+}
+
+/**
+ * The attack-as-though-no-defender wordings read (CR 702.3b: a creature
+ * with defender can't attack; these let it, CR 609.4b): "Creatures you
+ * control / Modified creatures you control / Wall creatures can attack as
+ * though they didn't have defender."; "Enchanted Wall can ..."; "As long as
+ * equipped creature has defender, it can ..." (only one with defender needs
+ * the permission, so that condition always holds when it matters); and this
+ * creature's own permission "as long as" it has (three or more) counters,
+ * its power is N or greater, you control a creature with power N or
+ * greater, you have no cards in hand, you control a Gate, it is enchanted
+ * (or equipped), there is a Lesson card in your graveyard, there are N or
+ * more counters among creatures you control, or N or more card types among
+ * cards in your graveyard. Not read: conditions on what happened this turn.
+ */
+export function attackDespiteDefenderOf(text: string): AttackDespiteDefender | null {
+  const t = text.trim().replace(/\.$/, "").toLowerCase();
+  let m = /^(creatures you control|modified creatures you control|wall creatures) can attack as though they didn't have defender$/.exec(t);
+  if (m !== null) {
+    if (m[1] === "modified creatures you control") return { who: "yours", condition: { kind: "modified" } };
+    return { who: COMBAT_SUBJECTS[m[1]!]!, condition: { kind: "always" } };
+  }
+  if (t === "enchanted wall can attack as though it didn't have defender") return { who: "enchanted-wall", condition: { kind: "always" } };
+  if (t === "as long as equipped creature has defender, it can attack as though it didn't have defender") return { who: "equipped", condition: { kind: "always" } };
+  m = /^as long as (.+?), (?:it|this creature) can attack as though it didn't have defender$/.exec(t) ?? /^this creature can attack as though it didn't have defender as long as (.+)$/.exec(t);
+  if (m === null) return null;
+  const condition = defenderConditionOf(m[1]!);
+  return condition === null ? null : { who: "self", condition };
+}
+
+/** CR 700.9: counters on it, equipped, or enchanted by an Aura its controller controls. */
+function isModified(game: Game, obj: GameObject): boolean {
+  if (counterCount(obj, ANY_COUNTER) > 0) return true;
+  return permanents(game).some((p) => {
+    if (p.attachedTo !== obj.id) return false;
+    const c = characteristicsOf(game, p);
+    return hasSubtype(c, "Equipment") || (hasSubtype(c, "Aura") && p.controller === obj.controller);
+  });
+}
+
+const GRAVEYARD_CARD_TYPES = SPELL_TYPES | CardType.LAND;
+
+function defenderConditionHolds(game: Game, source: GameObject, creature: GameObject, c: DefenderCondition): boolean {
+  const you = source.controller;
+  switch (c.kind) {
+    case "always":
+      return true;
+    case "modified":
+      return isModified(game, creature);
+    case "counters":
+      return counterCount(source, c.counter) >= c.atLeast;
+    case "power":
+      return (characteristicsOf(game, source).power ?? 0) >= c.atLeast;
+    case "control-power":
+      return permanents(game, you).some((p) => {
+        const pc = characteristicsOf(game, p);
+        return hasType(pc, CardType.CREATURE) && (pc.power ?? 0) >= c.atLeast;
+      });
+    case "empty-hand":
+      return player(game, you).hand.length === 0;
+    case "control-subtype":
+      return permanents(game, you).some((p) => hasSubtype(characteristicsOf(game, p), c.subtype));
+    case "attached":
+      return permanents(game).some((p) => {
+        if (p.attachedTo !== source.id) return false;
+        const pc = characteristicsOf(game, p);
+        return (c.auras && hasSubtype(pc, "Aura")) || (c.equipment && hasSubtype(pc, "Equipment"));
+      });
+    case "graveyard-subtype":
+      return player(game, you).graveyard.some((id) => {
+        const card = game.objects.get(id);
+        return card !== undefined && hasSubtype(characteristicsOf(game, card), c.subtype);
+      });
+    case "counters-among-yours": {
+      let total = 0;
+      for (const p of permanents(game, you)) if (hasType(characteristicsOf(game, p), CardType.CREATURE)) total += counterCount(p, ANY_COUNTER);
+      return total >= c.atLeast;
+    }
+    case "graveyard-card-types": {
+      let types = 0;
+      for (const id of player(game, you).graveyard) {
+        const card = game.objects.get(id);
+        if (card !== undefined) types |= characteristicsOf(game, card).typeLine.types & GRAVEYARD_CARD_TYPES;
+      }
+      return cardTypesOf(types as CardType).length >= c.atLeast;
+    }
+  }
+}
+
+/**
+ * CR 702.3b with a permission (CR 609.4b): whether something lets this
+ * creature attack as though it didn't have defender, checked as attackers
+ * are declared (CR 508.1a).
+ */
+export function attacksDespiteDefender(game: Game, creature: GameObject): boolean {
+  for (const [source, effect] of staticDummies(game, "attack-as-though-no-defender")) {
+    const rule = attackDespiteDefenderOf(String(effect.text ?? ""));
+    if (rule === null || !combatSubjectCovers(game, source, rule.who, creature)) continue;
+    if (defenderConditionHolds(game, source, creature, rule.condition)) return true;
+  }
+  return false;
 }
