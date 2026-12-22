@@ -1050,6 +1050,36 @@ things, which I haven't started (for the auditor to decide):
   read their quoted triggers), Iron Man Armor (an Equipment that becomes a
   creature must become unattached, CR 301.5c, a state-based action the
   engine lacks). Test: `quoted_animation_real.test.ts`.
+- **Built: `copy-spell`, 7 of 15 wordings (14 of the 22 card texts)** (22
+  Dec). "Copy target instant or sorcery spell twice" (Echo Mage) and "Copy
+  target permanent spell you control three times" (Myojin of Cryptic
+  Dreams) are the engine's targeted COPY_SPELL (CR 707.10; new targets only
+  where the text says so, 707.10c; a permanent spell's copy becomes a token
+  as it resolves, 707.10f, 608.3f). "When you next cast an instant or sorcery
+  spell [with mana value N or less] this turn, copy (that spell | it)
+  [twice]. You may choose new targets ..." (Galvanic Iteration, Doublecast,
+  Ral, Complete the Circuit, Dual Strike, Gadwick's First Duel, Rimefire
+  Torque, ...) creates a delayed trigger as it resolves (CR 603.7a) that
+  triggers once (603.7b, "next") and only this turn; its copy is made from
+  the spell as it last existed if it has left the stack (Doublecast's
+  rulings). Unread: counts from the game (Thunderclap Drake, "X times",
+  Loki), "except ..." (Fork, Double Major, The Clone Saga), "that targets
+  you", "that wasn't cast". Test: `copy_spell_real.test.ts` (no such card
+  is in the fixtures, so Twincast's card carries the placeholder).
+- **Built: `create-token-copy`, 5 of 19 wordings (8 of the 22 card texts)**
+  (22 Dec). "Create a [tapped] token that's a copy of target creature [you
+  control] | target token you control[, except ...]" with the exceptions
+  "it isn't legendary", "the token has flying and it isn't legendary", "it
+  has haste and \"At the beginning of the end step, sacrifice | exile this
+  token.\"" (Quantum Misalignment, Multiversal Recruitment, Irenicus's Vile
+  Duplication, Electroduplicate, Kindle the Inner Flame, Chandra,
+  Flameshaper, Heat Shimmer, Replicator). CR 707.2: the copiable values of
+  the target; CR 707.9a-b: the exceptions are part of the token's copiable
+  values (its type line loses legendary; the keyword and the end-step
+  trigger are its own abilities, so a copy of the token has them too); CR
+  111.1, token doublers apply (CR 614.1c). Unread: "for each ...", "target
+  player creates", "except it's a 1/1 ...", named exceptions. Test:
+  `create_token_copy_real.test.ts`.
 - **Built: `damage-to-described-recipients`, first slice** (22 Dec;
   Earthquake, Hurricane, Magmaquake, Rolling Earthquake, Tectonic Hazard,
   Soul Immolation, End the Festivities, Char, Psionic Blast, Orcish
