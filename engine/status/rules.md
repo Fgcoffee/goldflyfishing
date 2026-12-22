@@ -1046,6 +1046,11 @@ things, which I haven't started (for the auditor to decide):
   "that creature's controller", "that player or that planeswalker's
   controller", conditional and "dealt damage this turn" wordings stay
   rejected. Test: `damage_to_described_recipients_real.test.ts`.
+  Second slice (22 Dec): "N damage to target creature [or planeswalker]
+  and N damage to that creature's / that permanent's controller" (Chandra's
+  Outrage, First Volley, Carnival // Carnage, Unleash Shell): the second
+  effect is dealt to the controller of the object the first was dealt to,
+  as last known (CR 608.2h); 21 of 63 wordings read.
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying

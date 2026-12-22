@@ -1203,8 +1203,10 @@ const playersIn = (scope: string) => ({ $: "PlayerFilter", scope: ir(`PlayerScop
  *   Hazard, Soul Immolation, End the Festivities);
  * - two amounts to two recipients (Char, Arc Trail, Shower of Sparks, Punish the
  *   Enemy): two targeted effects in order, "other" as a distinct target (CR 115.3);
- *   "to you" untargeted. Every other wording (divided, "where X is", "that
- *   creature's controller", ...) stays rejected.
+ *   "to you" untargeted;
+ * - "... and N damage to that creature's / that permanent's controller".
+ * Every other wording (divided, "where X is", "that player or that
+ * planeswalker's controller", ...) stays rejected.
  */
 export function describedDamageOf(text: string): Record<string, unknown>[] | null {
   const t = text.trim().replace(/\.$/, "").toLowerCase();
@@ -1230,6 +1232,14 @@ export function describedDamageOf(text: string): Record<string, unknown>[] | nul
   if (m !== null && m[2] !== m[4]) {
     const filter = (w: string) => (w === "creature" ? TARGET_CREATURE : PLAYER_OR_PLANESWALKER);
     return [damageEffect(m[1]!, { targets: filter(m[2]!), is_targeted: true }, text), damageEffect(m[3]!, { targets: filter(m[4]!), is_targeted: true }, text)];
+  }
+  // "... and N damage to that creature's / that permanent's controller" (Chandra's Outrage,
+  // First Volley, Carnival // Carnage, Unleash Shell): the controller of the target the first
+  // effect dealt damage to, as last known (CR 608.2h); an illegal target fizzles the spell (CR 608.2b).
+  m = /^this deals (\d+) damage to target (creature|creature or planeswalker) and (\d+) damage to that (creature|permanent)'s controller$/.exec(t);
+  if (m !== null && (m[2] === "creature") === (m[4] === "creature")) {
+    const first = m[2] === "creature" ? TARGET_CREATURE : { $: "ObjectFilter", types_any: CardType.CREATURE | CardType.PLANESWALKER };
+    return [damageEffect(m[1]!, { targets: first, is_targeted: true }, text), damageEffect(m[3]!, { players: playersIn("REMEMBERED_CONTROLLER") }, text)];
   }
   return null;
 }

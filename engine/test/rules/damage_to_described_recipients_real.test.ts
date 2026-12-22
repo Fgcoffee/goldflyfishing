@@ -29,6 +29,8 @@ const STAND_INS: Record<string, string> = {
   "Arc Trail": "this deals 2 damage to any target and 1 damage to any other target.",
   "Shower of Sparks": "this deals 1 damage to target creature and 1 damage to target player or planeswalker.",
   "Tectonic Hazard": "this deals 1 damage to each opponent and each creature they control.",
+  "Chandra's Outrage": "this deals 4 damage to target creature and 2 damage to that creature's controller.",
+  "Unleash Shell": "this deals 5 damage to target creature or planeswalker and 2 damage to that permanent's controller.",
   Magmaquake: "this deals X damage to each creature without flying and each planeswalker.",
 };
 /** As the parser leaves it: a static ability holding the DUMMY (as on Fireball's fixture). */
@@ -80,7 +82,8 @@ describe(KIND, () => {
     expect(IMPLEMENTED_DUMMIES.has(KIND)).toBe(true);
     expect(understoodWording(KIND, STAND_INS.Earthquake!)).toBe(true);
     expect(understoodWording(KIND, "this deals X damage divided evenly, rounded down, among any number of targets.")).toBe(false);
-    expect(describedDamageOf("this deals 4 damage to target creature and 2 damage to that creature's controller.")).toBeNull();
+    expect(describedDamageOf("this deals 4 damage to target creature and X damage to that creature's controller, where X is the number of Equipment you control.")).toBeNull();
+    expect(describedDamageOf("this deals 4 damage to target creature and 2 damage to that permanent's controller.")).toBeNull();
   });
 
   it("Fireball's own wording stays inactive", () => {
@@ -163,5 +166,23 @@ describe(KIND, () => {
     expect(cast(g, "Shower of Sparks", 0, [[elves.id], [playerTarget(1)]])).toBe(true);
     expect(dead(g, elves)).toBe(true);
     expect(life(g, 1)).toBe(b - 1);
+  });
+
+  it("Chandra's Outrage: 4 to the creature, 2 to its controller, none to me", () => {
+    const g = board();
+    const bears = put(g, "Grizzly Bears", 1);
+    const [a, b] = [life(g, 0), life(g, 1)];
+    expect(cast(g, "Chandra's Outrage", 0, [[bears.id]])).toBe(true);
+    expect(dead(g, bears)).toBe(true);
+    expect([life(g, 0), life(g, 1)]).toEqual([a, b - 2]);
+  });
+
+  it("Unleash Shell on my own creature: its controller is me", () => {
+    const g = board();
+    const elves = put(g, "Llanowar Elves", 0);
+    const [a, b] = [life(g, 0), life(g, 1)];
+    expect(cast(g, "Unleash Shell", 0, [[elves.id]])).toBe(true);
+    expect(dead(g, elves)).toBe(true);
+    expect([life(g, 0), life(g, 1)]).toEqual([a - 2, b]);
   });
 });
