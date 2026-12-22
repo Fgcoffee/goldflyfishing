@@ -1,0 +1,96 @@
+{
+ "ir_version": 2,
+ "oracle_id": "338ad8c4-c89f-4e78-be28-7224fac0fd0f",
+ "name": "Kemba's Legion",
+ "card_hash": "df9fff51c1ed1fa8e8553715bb4728da",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "338ad8c4-c89f-4e78-be28-7224fac0fd0f",
+  "name": "Kemba's Legion",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Kemba's Legion",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 5,
+       "text": "{5}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Cat",
+      "Soldier"
+     ]
+    },
+    "oracle_text": "Vigilance\nThis creature can block an additional creature each combat for each Equipment attached to this creature.",
+    "power": "4",
+    "toughness": "6",
+    "colors": 1,
+    "keywords": [
+     "Vigilance"
+    ]
+   }
+  ],
+  "mana_value": 7,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 27167,
+  "scryfall_uri": "https://scryfall.com/card/mbs/9/kembas-legion?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "338ad8c4-c89f-4e78-be28-7224fac0fd0f",
+   "name": "Kemba's Legion",
+   "face": 0,
+   "face_name": "Kemba's Legion",
+   "card_hash": "df9fff51c1ed1fa8e8553715bb4728da",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Vigilance",
+     "keyword": "Vigilance"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "block-additional-creatures",
+       "text": "This creature can block an additional creature each combat for each Equipment attached to this creature."
+      }
+     ],
+     "text": "This creature can block an additional creature each combat for each Equipment attached to this creature."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

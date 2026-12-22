@@ -11,7 +11,7 @@
  * (CR 510.4), checked at that moment. Blocked stays blocked (CR 509.1h).
  */
 
-import { attackConditionHolds, hasPlaceholder } from "../dummies";
+import { attackConditionHolds, blockCapacity, hasPlaceholder } from "../dummies";
 import type { Ability, Effect } from "../../ir";
 import { CardType, Color, Duration, Phase, Step } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -538,9 +538,11 @@ export function declareBlockers(game: Game): void {
     for (const blockerId of sortedIds(proposal.keys())) {
       const blocker = game.objects.get(blockerId);
       if (blocker === undefined || !canBlockAtAll(game, blocker)) continue;
+      // CR 509.1a: one attacker each, unless an effect allows more (blockCapacity); extras proposed beyond that are dropped.
       const legal = proposal
         .get(blockerId)!
-        .filter((attackerId) => combat.attacking.has(attackerId) && canBlock(game, blocker, game.objects.get(attackerId)!));
+        .filter((attackerId, i, all) => all.indexOf(attackerId) === i && combat.attacking.has(attackerId) && canBlock(game, blocker, game.objects.get(attackerId)!))
+        .slice(0, blockCapacity(game, blocker));
       if (legal.length === 0) continue;
       combat.blocking.set(blockerId, legal);
       // CR 506.4 again: a blocker that changes controller leaves combat.

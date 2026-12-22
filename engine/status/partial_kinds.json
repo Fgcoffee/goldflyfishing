@@ -82,6 +82,23 @@
    "Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest mana value among your commanders. It's still a land."
   ]
  },
+ "block-additional-creatures": {
+  "accepted": [
+   "As long as this artifact is a creature, it can block an additional creature each combat.",
+   "Each creature you control can block an additional creature each combat.",
+   "Each creature you control with a +1/+1 counter on it can block an additional creature each combat.",
+   "Enchanted creature can block any number of creatures.",
+   "Equipped creature can block an additional creature each combat.",
+   "This creature can block an additional creature each combat as long as you're the monarch.",
+   "This creature can block an additional creature each combat for each Equipment attached to this creature.",
+   "This creature can block an additional creature each combat.",
+   "This creature can block an additional seven creatures each combat.",
+   "This creature can block any number of creatures."
+  ],
+  "rejected": [
+   "Target creature can block any number of creatures this turn."
+  ]
+ },
  "cast-only-restriction": {
   "accepted": [
    "Cast this spell only after combat.",

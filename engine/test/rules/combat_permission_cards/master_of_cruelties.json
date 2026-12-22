@@ -1,0 +1,162 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d135c457-9be5-4a6e-a6fb-5b35cfb70cb0",
+ "name": "Master of Cruelties",
+ "card_hash": "ebd58ff1e5ddaf2d9087b0680f228c32",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d135c457-9be5-4a6e-a6fb-5b35cfb70cb0",
+  "name": "Master of Cruelties",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Master of Cruelties",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Demon"
+     ]
+    },
+    "oracle_text": "First strike, deathtouch\nThis creature can only attack alone.\nWhenever this creature attacks a player and isn't blocked, that player's life total becomes 1. This creature assigns no combat damage this combat.",
+    "power": "1",
+    "toughness": "4",
+    "colors": 12,
+    "keywords": [
+     "First strike",
+     "Deathtouch"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 12,
+  "commander_legal": true,
+  "edhrec_rank": 3557,
+  "scryfall_uri": "https://scryfall.com/card/rvr/198/master-of-cruelties?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d135c457-9be5-4a6e-a6fb-5b35cfb70cb0",
+   "name": "Master of Cruelties",
+   "face": 0,
+   "face_name": "Master of Cruelties",
+   "card_hash": "ebd58ff1e5ddaf2d9087b0680f228c32",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "First strike",
+     "keyword": "First strike"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "deathtouch",
+     "keyword": "deathtouch"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "attack-block-alone-restriction",
+       "text": "This creature can only attack alone."
+      }
+     ],
+     "text": "This creature can only attack alone."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "approximate-trigger",
+       "text": "a player and isn't blocked , that player's life total becomes 1 . This creature assigns no combat damage this combat ."
+      }
+     ],
+     "text": "Whenever this creature attacks a player and isn't blocked, that player's life total becomes 1. This creature assigns no combat damage this combat.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this attacks"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever this creature attacks a player and isn't blocked, that player's life total becomes 1. This creature assigns no combat damage this combat.",
+     "reason": "not fully consumed",
+     "consumed": 4,
+     "remaining": [
+      "a",
+      "player",
+      "and",
+      "isn't",
+      "blocked",
+      ",",
+      "that",
+      "player's",
+      "life",
+      "total",
+      "becomes",
+      "1",
+      ".",
+      "This",
+      "creature",
+      "assigns",
+      "no",
+      "combat",
+      "damage",
+      "this",
+      "combat",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

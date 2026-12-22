@@ -1,0 +1,103 @@
+{
+ "ir_version": 2,
+ "oracle_id": "285cf707-df0c-4eb9-8f60-5d052ee8eb8c",
+ "name": "Entangler",
+ "card_hash": "77bd7004849be2e371930d142102a61f",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "285cf707-df0c-4eb9-8f60-5d052ee8eb8c",
+  "name": "Entangler",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Entangler",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura"
+     ]
+    },
+    "oracle_text": "Enchant creature\nEnchanted creature can block any number of creatures.",
+    "colors": 1,
+    "keywords": [
+     "Enchant"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 8680,
+  "scryfall_uri": "https://scryfall.com/card/pcy/7/entangler?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "285cf707-df0c-4eb9-8f60-5d052ee8eb8c",
+   "name": "Entangler",
+   "face": 0,
+   "face_name": "Entangler",
+   "card_hash": "77bd7004849be2e371930d142102a61f",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant creature",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 4
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "block-additional-creatures",
+       "text": "Enchanted creature can block any number of creatures."
+      }
+     ],
+     "text": "Enchanted creature can block any number of creatures."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
