@@ -42,7 +42,7 @@ function board(shares: number[] | null = null): RealBoard {
   b.game.agents.set(1, new PassingAgent());
   return b;
 }
-function resolveAll(b: RealBoard): void {
+function resolveAll(b: { game: Game }): void {
   settle(b.game);
   while (b.game.stack.length > 0) {
     resolveTop(b.game);
@@ -59,7 +59,7 @@ function cast(b: RealBoard, name: string, generic: number, targets: number[]): G
   if (!perform(b.game, 0, { ...act!, targets: [targets] })) return null;
   return b.game.objects.get(b.game.stack[b.game.stack.length - 1]!) ?? null;
 }
-const life = (b: RealBoard, p: PlayerId): number => player(b.game, p).life;
+const life = (b: { game: Game }, p: PlayerId): number => player(b.game, p).life;
 /** CR 400.7: where the object went (it is a new object there). */
 const gone = (b: RealBoard, o: GameObject): boolean => b.game.objects.get(o.supersededBy)?.zone === Zone.GRAVEYARD;
 
@@ -185,6 +185,49 @@ describe("divided-damage: Electrolyze", () => {
     expect(b.game.objects.get(elves.supersededBy)?.zone).toBe(Zone.GRAVEYARD);
     expect(b.game.objects.get(birds.supersededBy)?.zone).toBe(Zone.GRAVEYARD);
     expect(p0.hand.length).toBe(1);
+  });
+});
+
+describe("divided-damage: zero targets (CR 107.1c, 115.6)", () => {
+  function extra(): ExtraBoard {
+    const b = new ExtraBoard();
+    b.game.activePlayer = 0;
+    b.game.phase = Phase.PRECOMBAT_MAIN;
+    b.game.step = Step.MAIN;
+    for (const p of b.game.players) b.game.agents.set(p.id, new PassingAgent());
+    return b;
+  }
+  function castWith(b: ExtraBoard, name: string, red: number, generic: number, targets: number[], xValue = 0): boolean {
+    const card = b.hand(name, 0);
+    addMana(player(b.game, 0).manaPool, manaKind(Color.RED), red);
+    if (generic) addMana(player(b.game, 0).manaPool, manaKind(Color.NONE), generic);
+    const act = legalActions(b.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === card.id);
+    expect(act).toBeDefined();
+    return perform(b.game, 0, { ...act!, xValue, targets: [targets] });
+  }
+
+  it("Pyrokinesis with no creature to target is cast with no targets, and resolves", () => {
+    const b = extra();
+    expect(castWith(b, "Pyrokinesis", 2, 4, [])).toBe(true);
+    const spell = b.game.objects.get(b.game.stack[0]!)!;
+    expect(spell.targets).toEqual([[]]);
+    expect(spell.dividedAmounts).toEqual([[]]);
+    resolveTop(b.game);
+    expect(b.game.objects.get(spell.supersededBy)?.zone).toBe(Zone.GRAVEYARD);
+  });
+
+  it("Rolling Thunder with X = 0: no targets; with X = 2, no more than two", () => {
+    const b = extra();
+    const bears = b.play("Grizzly Bears", 1);
+    expect(castWith(b, "Rolling Thunder", 2, 0, [bears.id], 0)).toBe(false);
+    expect(castWith(b, "Rolling Thunder", 0, 0, [], 0)).toBe(true);
+    resolveAll(b);
+    expect(castWith(b, "Rolling Thunder", 2, 2, [bears.id, playerTarget(1), playerTarget(0)], 2)).toBe(false);
+    const before = life(b, 1);
+    expect(castWith(b, "Rolling Thunder", 0, 0, [bears.id, playerTarget(1)], 2)).toBe(true);
+    resolveAll(b);
+    expect(bears.damage).toBe(1);
+    expect(life(b, 1)).toBe(before - 1);
   });
 });
 
