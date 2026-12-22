@@ -1271,6 +1271,8 @@ DUMMIES = (
         whole=(
             r"creatures enchanted player controls enter tapped\.",
             r"lands you control enter tapped this turn\.",
+            r"creatures played by your opponents enter tapped\.",
+            r"each [a-z]+ without [^.,\"]+ enters tapped\.",
         ),
     ),
     Dummy(
