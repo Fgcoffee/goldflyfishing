@@ -728,7 +728,16 @@ export function declareBlockers(game: Game): void {
       );
     }
   }
-  for (const blockerId of sortedIds(combat.blocking.keys())) emit(game, event(EventKind.BLOCKS, { objectId: blockerId }));
+  for (const blockerId of sortedIds(combat.blocking.keys())) {
+    emit(game, event(EventKind.BLOCKS, { objectId: blockerId }));
+    // CR 509.3b: once for each attacking creature it blocks.
+    for (const attackerId of combat.blocking.get(blockerId) ?? []) {
+      emit(
+        game,
+        event(EventKind.BLOCKS_CREATURE, { objectId: blockerId, source: attackerId, sourceController: combat.controllers.get(attackerId) ?? NO_PLAYER }),
+      );
+    }
+  }
   // CR 509.3g: an attacker with no blocker declared for it.
   for (const attackerId of sortedIds(combat.attacking.keys())) {
     if ((combat.blockers.get(attackerId) ?? []).length === 0) emit(game, event(EventKind.ATTACKS_UNBLOCKED, { objectId: attackerId }));

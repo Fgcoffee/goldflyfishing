@@ -1059,7 +1059,8 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
     before = len(result.failures)
     abilities = _triggered_once(line, result, is_permanent=is_permanent)
     blocked_by = any(
-        a.trigger is not None and _EK.BECOMES_BLOCKED_BY in a.trigger.event_kinds for a in abilities
+        a.trigger is not None and a.trigger.event_kinds & {_EK.BECOMES_BLOCKED_BY, _EK.BLOCKS_CREATURE}
+        for a in abilities
     ) or "becomes blocked by a" in line.text.lower()
     if blocked_by and (
         len(result.failures) > before
@@ -1131,7 +1132,9 @@ def _triggered_once(line: Line, result: ParsedFace, *, is_permanent: bool = True
         whole_trigger = rest == ["on", "your", "turn", ","]
     from ..rules.kernel.events import EventKind as _EK
 
-    stream.blocker_is_trigger_source = _EK.BECOMES_BLOCKED_BY in trigger.event_kinds
+    # "that creature": the other creature in the block, the event's source
+    # (BECOMES_BLOCKED_BY: the blocker; BLOCKS_CREATURE: the attacker).
+    stream.blocker_is_trigger_source = bool(trigger.event_kinds & {_EK.BECOMES_BLOCKED_BY, _EK.BLOCKS_CREATURE})
     effects = _modal_effects(line, stream, result) if line.modes else parse_effects(stream)
     stream.blocker_is_trigger_source = False
     if effects is not None and trigger.subject is not None and trigger.subject.source_only:
