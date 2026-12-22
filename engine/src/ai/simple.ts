@@ -21,6 +21,9 @@ import { ActionKind, PASS, type Action, type Agent } from "../rules/cr100_game_c
 import { charsManaValue, hasType, isCreature, type Characteristics } from "../rules/cr200_parts_of_a_card/characteristics";
 import { canBlock, lethalDamage, type Combat, type CombatAgent, type Defender, type Recipient } from "../rules/cr500_turn_structure/combat";
 import { characteristicsOf, printedCharacteristics } from "../rules/cr600_spells_and_abilities/layers";
+import { dividesDamage } from "../rules/cr600_spells_and_abilities/effect_props";
+import { dividedTotal } from "../rules/cr600_spells_and_abilities/targeting";
+import { counterCount } from "../kernel/gameobject";
 import { project, type Projection } from "./lookahead";
 import { isContinuing, LOOP_REPETITIONS } from "../rules/loops";
 
@@ -395,9 +398,55 @@ export class SimpleAgent implements Agent, CombatAgent {
     return candidates.map((group, index) => {
       if (group.length === 0) return [];
       const e = effects[index];
+      if (e !== undefined && dividesDamage(e)) return this.dividedTargets(game, playerId, source, e, group);
       const harmful = e !== undefined && HARMFUL.has(num(e.kind));
       return [this.best(game, playerId, group, harmful)];
     });
+  }
+
+  /**
+   * Damage divided among targets (CR 601.2d): opponents' biggest creatures
+   * and planeswalkers that the amount can finish, then the opponent with
+   * the lowest life with what is left; the single best target otherwise.
+   */
+  private dividedTargets(game: Game, playerId: PlayerId, source: ObjectId, effect: Effect, group: readonly number[]): number[] {
+    let left = dividedTotal(game, effect, { source, controller: playerId });
+    const theirs = group.filter((id) => !controlledBy(game, id, playerId));
+    const size = (id: number): number => {
+      const c = charsOf(game, game.objects.get(id)!);
+      return (c.power ?? 0) + (c.toughness ?? 0) + counterCount(game.objects.get(id)!, "loyalty");
+    };
+    const objects = theirs.filter((id) => !isPlayerTarget(id) && game.objects.has(id)).sort((a, b) => size(b) - size(a) || a - b);
+    const out: number[] = [];
+    for (const id of objects) {
+      const need = damageToFinish(game, game.objects.get(id)!);
+      if (need > left) continue;
+      out.push(id);
+      left -= need;
+    }
+    const players = theirs.filter(isPlayerTarget).sort((a, b) => player(game, targetPlayer(a)).life - player(game, targetPlayer(b)).life || a - b);
+    if (left > 0 && players.length > 0) out.push(players[0]!);
+    return out.length > 0 ? out : [this.best(game, playerId, group, true)];
+  }
+
+  /** CR 601.2d: enough to finish each object, at least 1 each, the rest to a player (or the first). */
+  chooseDivision(game: Game, _playerId: PlayerId, _source: ObjectId, amount: number, targets: readonly number[]): number[] | null {
+    const shares = targets.map(() => 1);
+    let left = amount - targets.length;
+    if (left < 0) return null;
+    targets.forEach((id, i) => {
+      const obj = isPlayerTarget(id) ? undefined : game.objects.get(id);
+      if (obj === undefined || left <= 0) return;
+      const more = Math.min(left, Math.max(0, damageToFinish(game, obj) - 1));
+      shares[i] = shares[i]! + more;
+      left -= more;
+    });
+    if (left > 0) {
+      const at = targets.findIndex(isPlayerTarget);
+      const index = at >= 0 ? at : 0;
+      shares[index] = shares[index]! + left;
+    }
+    return shares;
   }
 
   /** CR 707.10c: aim a copy as if casting it. */
@@ -447,6 +496,13 @@ function targetedEffects(game: Game, source: ObjectId): Effect[] {
     if (flag(node.is_targeted) && !flag(node.same_target)) out.push(node);
   }
   return out;
+}
+
+/** Damage that destroys a creature (CR 704.5g) or removes a planeswalker's or battle's last counter (CR 120.3c, 120.3h). */
+function damageToFinish(game: Game, obj: GameObject): number {
+  const c = charsOf(game, obj);
+  if (isCreature(c)) return lethalDamage(game, obj);
+  return Math.max(1, counterCount(obj, "loyalty") || counterCount(obj, "defense"));
 }
 
 /** A player target is "mine" when it is me; an object when I control it. */

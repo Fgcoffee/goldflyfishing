@@ -1029,6 +1029,24 @@ things, which I haven't started (for the auditor to decide):
   damage that would be dealt to ..." become static prevention effects.
   Targeted and chosen-source wordings stay unread (9 of 46). Test:
   `prevent_all_real.test.ts`. Unlock review: 0 errors, 0 differ.
+- **Built: `pt-defined-by-count`, the counted wordings** (22 Dec; Tarmogoyf
+  and the goyfs, Lhurgoyf, Consuming Aberration, Nighthawk Scavenger, Daxos,
+  Wintermoor Commander, Dauntless Dourbark, Masumaro, Territorial Kavu,
+  Duelist of the Mind, ...). CR 604.3, 613.4a: the placeholder becomes the
+  characteristic-defining ability it is, a static SET_PT on itself (the
+  other value UNCHANGED) that functions in every zone, so it is applied in
+  layer 7a and recomputed whenever characteristics are. Counts are COUNT
+  values (cards in graveyards by owner, CR 400.3; hands; exile; permanents
+  you control or on the battlefield), "card types among" and "basic land
+  types among" are sums of 0/1 terms (CR 205.2a, 305.6), devotion (700.5),
+  party (700.8), counters on it, cards drawn this turn; "twice", "N plus",
+  "X plus Y", "that number plus 1". layers.ts: a CDA's count that meets the
+  object itself (a Tarmogoyf in a graveyard) now reads it without that P/T
+  instead of recursing. Unread: values fixed as it entered (layer 7b),
+  chosen players and colours, "differently named", craft and exiled cards,
+  and life totals (a life change doesn't mark characteristics stale, so the
+  P/T would lag). 43 of 71 texts (43 cards). Test:
+  `pt_defined_by_count_real.test.ts` (cards in test/rules/data/).
 - **Built: `becomes-creature-with-quoted-ability`** (22 Dec; Raging Ravine,
   Restless Spire, Lavaclaw Reaches, Wandering Fumarole, Great Hall of the
   Biblioplex, Svogthos, Chimeric Mass, Genju of the Fields and Fens). The
@@ -1173,6 +1191,41 @@ things, which I haven't started (for the auditor to decide):
   of 27 texts; the "this turn" conditions (an artifact entered, you've cast
   / scried) and "As long as its power is 7 or greater" (whose "its" isn't
   said) stay unread. Test: `attack_as_though_no_defender_real.test.ts`.
+- **Built: `escapes-with-counters`** (22 Dec; Woe Strider, Chainweb
+  Aracnir, Ox of Agonas, Phoenix of Ash, Voracious Typhon, Tizerus Charger,
+  ...). CR 702.138c: "escapes with [counters]" means "if this permanent
+  escaped, it enters with [those counters]" (a replacement effect, CR
+  614.1c); CR 702.138b: it escaped if the spell that became it was cast from
+  a graveyard with escape, read off the payment record the permanent keeps
+  (`alternativeCostPaid` "Escape", `wasCast`). The counters go on in the
+  enters hook, as enters-with-counters' do, but through the replaceable
+  `addCounters` (CR 122.6: counters it enters with are "put" on it), so
+  Hardened Scales adds one. Tizerus Charger's "your choice of a +1/+1
+  counter or a flying counter": the first is taken (no agent decides yet).
+  10 of 10 texts (4 wordings). Test: `escapes_with_counters_real.test.ts`.
+- **Built: `divided-damage`** (22 Dec; Fire Covenant, Pyrokinesis,
+  Electrolyze, Forked Bolt, Arc Lightning, Rolling Thunder ...). The
+  sentence becomes a targeted DAMAGE with `divided` (a spell ability), the
+  targets "one or two" / "one, two, or three" / "any number of" (any
+  target, or the creatures named: attacking, attacking or blocking, with or
+  without flying, white and/or blue). CR 601.2d: the division is announced
+  with the targets as the spell is cast (or an activated ability put on the
+  stack): agent hook `chooseDivision`, an answer that isn't a division
+  replaced by the even split; stored on the stack object
+  (`GameObject.dividedAmounts`, one group per targeting node, copied with a
+  copy, CR 707.10, and kept with new targets, CR 115.7f). Each target gets
+  at least 1, so at least one target and no more than the amount
+  (`targetBounds`; a divided node isn't optional). CR 608.2d: the amount is
+  fixed then too, so "where X is ... as you cast this spell" (Monstrous
+  Onslaught, Volcanic Wind, Jaws of Stone) is counted on casting. CR 608.2b:
+  on resolution each still-legal target is dealt its own share; an illegal
+  target's share is lost, not moved. The simple AI finishes the opponents'
+  creatures and planeswalkers it can and sends the rest at the opponent with
+  the lowest life. 34 of 36 texts read; Meteor Swarm ("X target creatures")
+  and Impact Resonance (damage dealt this turn) stay unread. Departure: the
+  AI casts X spells with X = 0, which a divided spell can't be (no target
+  could get 1), so it doesn't cast Fire Covenant or Rolling Thunder yet.
+  Test: `divided_damage_real.test.ts`.
 - **Built: `attack-block-alone-restriction`** (22 Dec; Mogg Flunkies, Loyal
   Pegasus, Wojek Bodyguard, Bonded Horncrest, Jackal Familiar, Ember Beast,
   Bonded Construct, Militia Rallier, Sightless Brawler, Raging Kronch,

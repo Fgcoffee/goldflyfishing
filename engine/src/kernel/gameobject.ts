@@ -84,6 +84,12 @@ export interface GameObject {
   playableFace: number;
   playableFromTurn: number;
   chosenModes: number[];
+  /**
+   * CR 601.2d: the division announced as it was cast or put on the stack,
+   * one group per targeting instruction, aligned with `targets` (each
+   * target's share by position; empty for an instruction that divides nothing).
+   */
+  dividedAmounts: number[][];
   xValue: number;
   castWithoutPaying: boolean;
   additionalCostsPaid: number[];
@@ -168,6 +174,7 @@ export function newGameObject(id: ObjectId, fields: Partial<GameObject> = {}): G
     playableFace: 0,
     playableFromTurn: 0,
     chosenModes: [],
+    dividedAmounts: [],
     xValue: 0,
     castWithoutPaying: false,
     additionalCostsPaid: [],
@@ -215,6 +222,7 @@ export function cloneGameObject(obj: GameObject): GameObject {
     activationsEver: new Map(obj.activationsEver),
     targets: obj.targets.map((group) => group.slice()),
     chosenModes: obj.chosenModes.slice(),
+    dividedAmounts: obj.dividedAmounts.map((group) => group.slice()),
     additionalCostsPaid: obj.additionalCostsPaid.slice(),
     saddledBy: obj.saddledBy.slice(),
     entersAttackingLike: obj.entersAttackingLike.slice(),

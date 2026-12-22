@@ -1,0 +1,2486 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 20,
+   "commander_legal": true,
+   "edhrec_rank": 4989,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 20,
+     "has_mana_cost": true,
+     "keywords": [
+      "Vigilance",
+      "Menace"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Abomination of Llanowar",
+     "oracle_text": "Vigilance; menace (This creature can't be blocked except by two or more creatures.)\nAbomination of Llanowar's power and toughness are each equal to the number of Elves you control plus the number of Elf cards in your graveyard.",
+     "power": "*",
+     "toughness": "*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Horror"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Abomination of Llanowar",
+   "oracle_id": "5146ba3f-2c5f-4a86-95d7-a34ce1e842b0",
+   "scryfall_uri": "https://scryfall.com/card/khc/81/abomination-of-llanowar?utm_source=api"
+  },
+  "card_hash": "e4ec6aac8d2ebfc53bab865331904521",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Vigilance",
+      "kind": 3,
+      "text": "Vigilance"
+     },
+     {
+      "$": "Ability",
+      "keyword": "menace",
+      "kind": 3,
+      "text": "menace"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power and toughness are each equal to the number of Elves you control plus the number of Elf cards in your graveyard."
+       }
+      ],
+      "kind": 3,
+      "text": "its power and toughness are each equal to the number of Elves you control plus the number of Elf cards in your graveyard."
+     }
+    ],
+    "card_hash": "e4ec6aac8d2ebfc53bab865331904521",
+    "face": 0,
+    "face_name": "Abomination of Llanowar",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Abomination of Llanowar",
+    "oracle_id": "5146ba3f-2c5f-4a86-95d7-a34ce1e842b0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Abomination of Llanowar",
+  "oracle_id": "5146ba3f-2c5f-4a86-95d7-a34ce1e842b0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 19917,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       }
+      ]
+     },
+     "name": "Awakened Amalgam",
+     "oracle_text": "Awakened Amalgam's power and toughness are each equal to the number of differently named lands you control.",
+     "power": "*",
+     "toughness": "*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Golem"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Awakened Amalgam",
+   "oracle_id": "909d7e77-ad7c-4af2-88db-f22442cfa531",
+   "scryfall_uri": "https://scryfall.com/card/rix/175/awakened-amalgam?utm_source=api"
+  },
+  "card_hash": "0baca36bcee6472187d1fd88bd10712f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power and toughness are each equal to the number of differently named lands you control."
+       }
+      ],
+      "kind": 3,
+      "text": "its power and toughness are each equal to the number of differently named lands you control."
+     }
+    ],
+    "card_hash": "0baca36bcee6472187d1fd88bd10712f",
+    "face": 0,
+    "face_name": "Awakened Amalgam",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Awakened Amalgam",
+    "oracle_id": "909d7e77-ad7c-4af2-88db-f22442cfa531"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Awakened Amalgam",
+  "oracle_id": "909d7e77-ad7c-4af2-88db-f22442cfa531"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 6,
+   "commander_legal": true,
+   "edhrec_rank": 1618,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 6,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Consuming Aberration",
+     "oracle_text": "Consuming Aberration's power and toughness are each equal to the number of cards in your opponents' graveyards.\nWhenever you cast a spell, each opponent reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard.",
+     "power": "*",
+     "toughness": "*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Horror"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Consuming Aberration",
+   "oracle_id": "9b55fb72-237d-4935-b645-8ebc6eb4140e",
+   "scryfall_uri": "https://scryfall.com/card/tdc/283/consuming-aberration?utm_source=api"
+  },
+  "card_hash": "c3f7af7dd45c2e54130dcaf3875fbd28",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power and toughness are each equal to the number of cards in your opponents' graveyards."
+       }
+      ],
+      "kind": 3,
+      "text": "its power and toughness are each equal to the number of cards in your opponents' graveyards."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-triggered-each-opponent-reveals",
+        "text": "each opponent reveals cards from the top of their library until they reveal a land card , then puts those cards into their graveyard ."
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you cast a spell, each opponent reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "c3f7af7dd45c2e54130dcaf3875fbd28",
+    "face": 0,
+    "face_name": "Consuming Aberration",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "consumed": 6,
+      "reason": "not fully consumed",
+      "remaining": [
+       "each",
+       "opponent",
+       "reveals",
+       "cards",
+       "from",
+       "the",
+       "top",
+       "of",
+       "their",
+       "library",
+       "until",
+       "they",
+       "reveal",
+       "a",
+       "land",
+       "card",
+       ",",
+       "then",
+       "puts",
+       "those",
+       "cards",
+       "into",
+       "their",
+       "graveyard",
+       "."
+      ],
+      "rule": "triggered",
+      "text": "Whenever you cast a spell, each opponent reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Consuming Aberration",
+    "oracle_id": "9b55fb72-237d-4935-b645-8ebc6eb4140e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Consuming Aberration",
+  "oracle_id": "9b55fb72-237d-4935-b645-8ebc6eb4140e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 20,
+   "commander_legal": true,
+   "edhrec_rank": 15344,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 20,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Cosmogoyf",
+     "oracle_text": "Cosmogoyf's power is equal to the number of cards you own in exile and its toughness is equal to that number plus 1.",
+     "power": "*",
+     "toughness": "1+*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elemental",
+       "Lhurgoyf"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Cosmogoyf",
+   "oracle_id": "99d8c5f9-ad8f-450e-9a7c-51a4c0ca5043",
+   "scryfall_uri": "https://scryfall.com/card/eoe/215/cosmogoyf?utm_source=api"
+  },
+  "card_hash": "1e27a43161eab3c7c841b5641b26ec7f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power is equal to the number of cards you own in exile and its toughness is equal to that number plus 1."
+       }
+      ],
+      "kind": 3,
+      "text": "its power is equal to the number of cards you own in exile and its toughness is equal to that number plus 1."
+     }
+    ],
+    "card_hash": "1e27a43161eab3c7c841b5641b26ec7f",
+    "face": 0,
+    "face_name": "Cosmogoyf",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Cosmogoyf",
+    "oracle_id": "99d8c5f9-ad8f-450e-9a7c-51a4c0ca5043"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Cosmogoyf",
+  "oracle_id": "99d8c5f9-ad8f-450e-9a7c-51a4c0ca5043"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 13102,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Dauntless Dourbark",
+     "oracle_text": "Dauntless Dourbark's power and toughness are each equal to the number of Forests you control plus the number of Treefolk you control.\nThis creature has trample as long as you control another Treefolk.",
+     "power": "*",
+     "toughness": "*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Treefolk",
+       "Warrior"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Dauntless Dourbark",
+   "oracle_id": "3fd25479-b65c-48f7-bb74-95d49af65ac1",
+   "scryfall_uri": "https://scryfall.com/card/lrw/203/dauntless-dourbark?utm_source=api"
+  },
+  "card_hash": "04db0d11fe38ab433d9cd49d9cd259c7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power and toughness are each equal to the number of Forests you control plus the number of Treefolk you control."
+       }
+      ],
+      "kind": 3,
+      "text": "its power and toughness are each equal to the number of Forests you control plus the number of Treefolk you control."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "trample",
+          "kind": 3,
+          "text": "trample"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gains trample"
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "filter": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "other_than_source": true,
+        "subtypes_all": [
+         "Treefolk"
+        ]
+       },
+       "kind": 5,
+       "text": "you control ..."
+      },
+      "text": "This creature has trample as long as you control another Treefolk."
+     }
+    ],
+    "card_hash": "04db0d11fe38ab433d9cd49d9cd259c7",
+    "face": 0,
+    "face_name": "Dauntless Dourbark",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Dauntless Dourbark",
+    "oracle_id": "3fd25479-b65c-48f7-bb74-95d49af65ac1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Dauntless Dourbark",
+  "oracle_id": "3fd25479-b65c-48f7-bb74-95d49af65ac1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1746,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Daxos, Blessed by the Sun",
+     "oracle_text": "Daxos's toughness is equal to your devotion to white. (Each {W} in the mana costs of permanents you control counts toward your devotion to white.)\nWhenever another creature you control enters or dies, you gain 1 life.",
+     "power": "2",
+     "toughness": "*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Demigod"
+      ],
+      "supertypes": 2,
+      "types": 12
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Daxos, Blessed by the Sun",
+   "oracle_id": "9d3c7c96-056f-408e-a834-fa45a430d3d4",
+   "scryfall_uri": "https://scryfall.com/card/thb/9/daxos-blessed-by-the-sun?utm_source=api"
+  },
+  "card_hash": "2da4399c5f83fb528f2e815a3f0877ad",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its toughness is equal to your devotion to white."
+       }
+      ],
+      "kind": 3,
+      "text": "its toughness is equal to your devotion to white."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 51,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "gain life"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever another creature you control enters or dies, you gain 1 life.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1,
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "other_than_source": true,
+        "types_all": 4
+       },
+       "text": "whenever something does one of two things",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "2da4399c5f83fb528f2e815a3f0877ad",
+    "face": 0,
+    "face_name": "Daxos, Blessed by the Sun",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Daxos, Blessed by the Sun",
+    "oracle_id": "9d3c7c96-056f-408e-a834-fa45a430d3d4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Daxos, Blessed by the Sun",
+  "oracle_id": "9d3c7c96-056f-408e-a834-fa45a430d3d4"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 10583,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Vigilance"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Duelist of the Mind",
+     "oracle_text": "Flying, vigilance\nDuelist of the Mind's power is equal to the number of cards you've drawn this turn.\nWhenever you commit a crime, you may draw a card. If you do, discard a card. This ability triggers only once each turn.",
+     "power": "*",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Advisor"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Duelist of the Mind",
+   "oracle_id": "ff78f166-cca2-44bc-abe3-3a338bf543be",
+   "scryfall_uri": "https://scryfall.com/card/otj/45/duelist-of-the-mind?utm_source=api"
+  },
+  "card_hash": "5b40dfaa51a34f9f1f995d5910290c04",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "vigilance",
+      "kind": 3,
+      "text": "vigilance"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power is equal to the number of cards you've drawn this turn."
+       }
+      ],
+      "kind": 3,
+      "text": "its power is equal to the number of cards you've drawn this turn."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 21,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "discard"
+         },
+         {
+          "$": "Effect",
+          "text": "once each turn"
+         }
+        ],
+        "kind": 219,
+        "text": "if you do"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you commit a crime, you may draw a card. If you do, discard a card. This ability triggers only once each turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         331
+        ]
+       },
+       "once_each_turn": true,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "whenever a player commits a crime"
+      }
+     }
+    ],
+    "card_hash": "5b40dfaa51a34f9f1f995d5910290c04",
+    "face": 0,
+    "face_name": "Duelist of the Mind",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Duelist of the Mind",
+    "oracle_id": "ff78f166-cca2-44bc-abe3-3a338bf543be"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Duelist of the Mind",
+  "oracle_id": "ff78f166-cca2-44bc-abe3-3a338bf543be"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 6165,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Lifelink",
+      "Transform",
+      "Protection",
+      "Enchant",
+      "Disturb"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Katilda, Dawnhart Martyr",
+     "oracle_text": "Flying, lifelink, protection from Vampires\nKatilda's power and toughness are each equal to the number of permanents you control that are Spirits and/or enchantments.\nDisturb {3}{W}{W} (You may cast this card from your graveyard transformed for its disturb cost.)",
+     "power": "*",
+     "toughness": "*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Spirit",
+       "Warlock"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    },
+    {
+     "$": "FaceDef",
+     "color_indicator": 1,
+     "colors": 1,
+     "has_mana_cost": false,
+     "keywords": [
+      "Flying",
+      "Lifelink",
+      "Transform",
+      "Protection",
+      "Enchant",
+      "Disturb"
+     ],
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Katilda's Rising Dawn",
+     "oracle_text": "Enchant creature\nEnchanted creature has flying, lifelink, and protection from Vampires, and it gets +X/+X, where X is the number of permanents you control that are Spirits and/or enchantments.\nIf Katilda's Rising Dawn would be put into a graveyard from anywhere, exile it instead.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "supertypes": 2,
+      "types": 8
+     }
+    }
+   ],
+   "layout": 3,
+   "mana_value": 3,
+   "name": "Katilda, Dawnhart Martyr // Katilda's Rising Dawn",
+   "oracle_id": "493b2820-c250-48bd-9f3c-e1b5639ee101",
+   "scryfall_uri": "https://scryfall.com/card/vow/21/katilda-dawnhart-martyr-katildas-rising-dawn?utm_source=api"
+  },
+  "card_hash": "e454edb159292fab17c2835048d864bb",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "lifelink",
+      "kind": 3,
+      "text": "lifelink"
+     },
+     {
+      "$": "Ability",
+      "keyword": "protection",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "subtypes_all": [
+        "Vampire"
+       ],
+       "zones": {
+        "$set": []
+       }
+      },
+      "text": "protection from Vampires"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power and toughness are each equal to the number of permanents you control that are Spirits and/or enchantments."
+       }
+      ],
+      "kind": 3,
+      "text": "its power and toughness are each equal to the number of permanents you control that are Spirits and/or enchantments."
+     },
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 3,
+             "kind": 0,
+             "text": "{3}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 1,
+             "kind": 2,
+             "text": "{W}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 1,
+             "kind": 2,
+             "text": "{W}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "from_zone": 3,
+       "keyword": "Disturb",
+       "text": "Disturb {3}{W}{W}"
+      },
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "keyword": "Disturb",
+      "kind": 3,
+      "text": "Disturb {3}{W}{W}"
+     }
+    ],
+    "card_hash": "e454edb159292fab17c2835048d864bb",
+    "face": 0,
+    "face_name": "Katilda, Dawnhart Martyr",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Katilda, Dawnhart Martyr // Katilda's Rising Dawn",
+    "oracle_id": "493b2820-c250-48bd-9f3c-e1b5639ee101"
+   },
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "Enchant creature"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature has flying, lifelink, and protection from Vampires, and it gets +X/+X, where X is the number of permanents you control that are Spirits and/or enchantments."
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted creature has flying, lifelink, and protection from Vampires, and it gets +X/+X, where X is the number of permanents you control that are Spirits and/or enchantments."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "self-exile-instead-of-graveyard",
+        "text": "If this would be put into a graveyard from anywhere, exile it instead."
+       }
+      ],
+      "kind": 3,
+      "text": "If this would be put into a graveyard from anywhere, exile it instead."
+     }
+    ],
+    "card_hash": "e454edb159292fab17c2835048d864bb",
+    "face": 1,
+    "face_name": "Katilda's Rising Dawn",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Katilda, Dawnhart Martyr // Katilda's Rising Dawn",
+    "oracle_id": "493b2820-c250-48bd-9f3c-e1b5639ee101"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Katilda, Dawnhart Martyr // Katilda's Rising Dawn",
+  "oracle_id": "493b2820-c250-48bd-9f3c-e1b5639ee101"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8636,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Lhurgoyf",
+     "oracle_text": "Lhurgoyf's power is equal to the number of creature cards in all graveyards and its toughness is equal to that number plus 1.",
+     "power": "*",
+     "toughness": "1+*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Lhurgoyf"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Lhurgoyf",
+   "oracle_id": "0fe76004-b2f4-4b11-abce-75fd76f68b4d",
+   "scryfall_uri": "https://scryfall.com/card/cm2/141/lhurgoyf?utm_source=api"
+  },
+  "card_hash": "1e6497b6e1b22c753e5c7bf73b0a1b18",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power is equal to the number of creature cards in all graveyards and its toughness is equal to that number plus 1."
+       }
+      ],
+      "kind": 3,
+      "text": "its power is equal to the number of creature cards in all graveyards and its toughness is equal to that number plus 1."
+     }
+    ],
+    "card_hash": "1e6497b6e1b22c753e5c7bf73b0a1b18",
+    "face": 0,
+    "face_name": "Lhurgoyf",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lhurgoyf",
+    "oracle_id": "0fe76004-b2f4-4b11-abce-75fd76f68b4d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lhurgoyf",
+  "oracle_id": "0fe76004-b2f4-4b11-abce-75fd76f68b4d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 21370,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Masumaro, First to Live",
+     "oracle_text": "Masumaro's power and toughness are each equal to twice the number of cards in your hand.",
+     "power": "*",
+     "toughness": "*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Spirit"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Masumaro, First to Live",
+   "oracle_id": "8af347b8-89fa-499e-8e5a-77463edd6773",
+   "scryfall_uri": "https://scryfall.com/card/sok/136/masumaro-first-to-live?utm_source=api"
+  },
+  "card_hash": "7f49058888c7f6e3c68e07bed7f09133",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power and toughness are each equal to twice the number of cards in your hand."
+       }
+      ],
+      "kind": 3,
+      "text": "its power and toughness are each equal to twice the number of cards in your hand."
+     }
+    ],
+    "card_hash": "7f49058888c7f6e3c68e07bed7f09133",
+    "face": 0,
+    "face_name": "Masumaro, First to Live",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Masumaro, First to Live",
+    "oracle_id": "8af347b8-89fa-499e-8e5a-77463edd6773"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Masumaro, First to Live",
+  "oracle_id": "8af347b8-89fa-499e-8e5a-77463edd6773"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 18335,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Shroud"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Multani, Maro-Sorcerer",
+     "oracle_text": "Shroud (This creature can't be the target of spells or abilities.)\nMultani's power and toughness are each equal to the total number of cards in all players' hands.",
+     "power": "*",
+     "toughness": "*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elemental",
+       "Sorcerer"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Multani, Maro-Sorcerer",
+   "oracle_id": "bce5b327-7da1-4136-b76f-069e2fef5d2a",
+   "scryfall_uri": "https://scryfall.com/card/ulg/107/multani-maro-sorcerer?utm_source=api"
+  },
+  "card_hash": "09590b3d9e48b606f7ac5f1ae196af96",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Shroud",
+      "kind": 3,
+      "text": "Shroud"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power and toughness are each equal to the total number of cards in all players' hands."
+       }
+      ],
+      "kind": 3,
+      "text": "its power and toughness are each equal to the total number of cards in all players' hands."
+     }
+    ],
+    "card_hash": "09590b3d9e48b606f7ac5f1ae196af96",
+    "face": 0,
+    "face_name": "Multani, Maro-Sorcerer",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Multani, Maro-Sorcerer",
+    "oracle_id": "bce5b327-7da1-4136-b76f-069e2fef5d2a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Multani, Maro-Sorcerer",
+  "oracle_id": "bce5b327-7da1-4136-b76f-069e2fef5d2a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 26671,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Cumulative upkeep"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Mwonvuli Ooze",
+     "oracle_text": "Cumulative upkeep {2} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay {2} for each age counter on it.)\nMwonvuli Ooze's power and toughness are each equal to 1 plus twice the number of age counters on it.",
+     "power": "1+*",
+     "toughness": "1+*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Ooze"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Mwonvuli Ooze",
+   "oracle_id": "42b2c6d0-e0da-41b0-8876-f17dbe5db79a",
+   "scryfall_uri": "https://scryfall.com/card/wth/135/mwonvuli-ooze?utm_source=api"
+  },
+  "card_hash": "bf7baf474058e75a24dd9b34d06513cf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "age",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "put an age counter on it"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "counter_type": "age",
+           "kind": 10
+          },
+          "kind": 200,
+          "pay_cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "kind": 0,
+             "mana": {
+              "$": "ManaCost",
+              "symbols": [
+               {
+                "$": "ManaSymbol",
+                "generic": 2,
+                "kind": 0,
+                "text": "{2}"
+               }
+              ]
+             }
+            }
+           ]
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "pay the upkeep cost for each age counter"
+         }
+        ],
+        "kind": 4,
+        "text": "you may pay the upkeep cost for each age counter"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "sacrifice it"
+         }
+        ],
+        "kind": 201,
+        "text": "if you don't, sacrifice it"
+       }
+      ],
+      "keyword": "Cumulative upkeep",
+      "kind": 2,
+      "text": "Cumulative upkeep {2}",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of your upkeep"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power and toughness are each equal to 1 plus twice the number of age counters on it."
+       }
+      ],
+      "kind": 3,
+      "text": "its power and toughness are each equal to 1 plus twice the number of age counters on it."
+     }
+    ],
+    "card_hash": "bf7baf474058e75a24dd9b34d06513cf",
+    "face": 0,
+    "face_name": "Mwonvuli Ooze",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mwonvuli Ooze",
+    "oracle_id": "42b2c6d0-e0da-41b0-8876-f17dbe5db79a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mwonvuli Ooze",
+  "oracle_id": "42b2c6d0-e0da-41b0-8876-f17dbe5db79a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 1959,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Deathtouch",
+      "Flying",
+      "Lifelink"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Nighthawk Scavenger",
+     "oracle_text": "Flying, deathtouch, lifelink\nNighthawk Scavenger's power is equal to 1 plus the number of card types among cards in your opponents' graveyards.",
+     "power": "1+*",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Vampire",
+       "Rogue"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Nighthawk Scavenger",
+   "oracle_id": "379ed4ec-8f2e-448b-9ed2-a3181e2f877e",
+   "scryfall_uri": "https://scryfall.com/card/otc/144/nighthawk-scavenger?utm_source=api"
+  },
+  "card_hash": "b0b0b79b07d502a716b4224ca41454db",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "deathtouch",
+      "kind": 3,
+      "text": "deathtouch"
+     },
+     {
+      "$": "Ability",
+      "keyword": "lifelink",
+      "kind": 3,
+      "text": "lifelink"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power is equal to 1 plus the number of card types among cards in your opponents' graveyards."
+       }
+      ],
+      "kind": 3,
+      "text": "its power is equal to 1 plus the number of card types among cards in your opponents' graveyards."
+     }
+    ],
+    "card_hash": "b0b0b79b07d502a716b4224ca41454db",
+    "face": 0,
+    "face_name": "Nighthawk Scavenger",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Nighthawk Scavenger",
+    "oracle_id": "379ed4ec-8f2e-448b-9ed2-a3181e2f877e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Nighthawk Scavenger",
+  "oracle_id": "379ed4ec-8f2e-448b-9ed2-a3181e2f877e"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 11877,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Kicker"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Scourge of the Skyclaves",
+     "oracle_text": "Kicker {4}{B}\nWhen you cast this spell, if it was kicked, each player loses half their life, rounded up.\nScourge of the Skyclaves's power and toughness are each equal to 20 minus the highest life total among players.",
+     "power": "*",
+     "toughness": "*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Demon"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Scourge of the Skyclaves",
+   "oracle_id": "c6dfc91f-bfac-40c2-99e5-0cec981f7f1f",
+   "scryfall_uri": "https://scryfall.com/card/znr/122/scourge-of-the-skyclaves?utm_source=api"
+  },
+  "card_hash": "c0cd0fc4b82b1347bb91c209c6be1c0d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 4,
+             "kind": 0,
+             "text": "{4}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 4,
+             "kind": 2,
+             "text": "{B}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "keyword": "Kicker",
+       "optional": true,
+       "text": "Kicker {4}{B}"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "keyword": "Kicker",
+      "kind": 3,
+      "text": "Kicker {4}{B}"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-triggered-each-player-loses",
+        "text": "each player loses half their life , rounded up ."
+       }
+      ],
+      "kind": 2,
+      "text": "When you cast this spell, if it was kicked, each player loses half their life, rounded up.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "kind": 14,
+        "text": "it was kicked"
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever a player casts a spell"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power and toughness are each equal to 20 minus the highest life total among players."
+       }
+      ],
+      "kind": 3,
+      "text": "its power and toughness are each equal to 20 minus the highest life total among players."
+     }
+    ],
+    "card_hash": "c0cd0fc4b82b1347bb91c209c6be1c0d",
+    "face": 0,
+    "face_name": "Scourge of the Skyclaves",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "consumed": 11,
+      "reason": "not fully consumed",
+      "remaining": [
+       "each",
+       "player",
+       "loses",
+       "half",
+       "their",
+       "life",
+       ",",
+       "rounded",
+       "up",
+       "."
+      ],
+      "rule": "triggered",
+      "text": "When you cast this spell, if it was kicked, each player loses half their life, rounded up."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Scourge of the Skyclaves",
+    "oracle_id": "c6dfc91f-bfac-40c2-99e5-0cec981f7f1f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Scourge of the Skyclaves",
+  "oracle_id": "c6dfc91f-bfac-40c2-99e5-0cec981f7f1f"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 6162,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Mill"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Sewer Nemesis",
+     "oracle_text": "As this creature enters, choose a player.\nSewer Nemesis's power and toughness are each equal to the number of cards in the chosen player's graveyard.\nWhenever the chosen player casts a spell, that player mills a card.",
+     "power": "*",
+     "toughness": "*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Horror"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Sewer Nemesis",
+   "oracle_id": "c7f1a49a-cc22-432f-bf3e-50ba61982b87",
+   "scryfall_uri": "https://scryfall.com/card/clb/771/sewer-nemesis?utm_source=api"
+  },
+  "card_hash": "fb75df2a5db29ac1daf9feed50870904",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "as-enters-choose",
+        "text": "As this creature enters, choose a player."
+       }
+      ],
+      "kind": 3,
+      "text": "As this creature enters, choose a player."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power and toughness are each equal to the number of cards in the chosen player's graveyard."
+       }
+      ],
+      "kind": 3,
+      "text": "its power and toughness are each equal to the number of cards in the chosen player's graveyard."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-trigger-the-chosen-player",
+        "text": "Whenever the chosen player casts a spell"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 22,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13001
+        },
+        "text": "mill"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever the chosen player casts a spell, that player mills a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "text": "Whenever the chosen player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "fb75df2a5db29ac1daf9feed50870904",
+    "face": 0,
+    "face_name": "Sewer Nemesis",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "reason": "unreadable trigger condition",
+      "remaining": [
+       "Whenever",
+       "the",
+       "chosen",
+       "player",
+       "casts",
+       "a",
+       "spell",
+       ",",
+       "that",
+       "player",
+       "mills",
+       "a",
+       "card",
+       "."
+      ],
+      "rule": "trigger",
+      "text": "Whenever the chosen player casts a spell, that player mills a card."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Sewer Nemesis",
+    "oracle_id": "c7f1a49a-cc22-432f-bf3e-50ba61982b87"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sewer Nemesis",
+  "oracle_id": "c7f1a49a-cc22-432f-bf3e-50ba61982b87"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 9450,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Tarmogoyf",
+     "oracle_text": "Tarmogoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.",
+     "power": "*",
+     "toughness": "1+*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Lhurgoyf"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Tarmogoyf",
+   "oracle_id": "45900b2f-f6a9-4c42-9642-008f3c1cf6dd",
+   "scryfall_uri": "https://scryfall.com/card/fra/116/tarmogoyf?utm_source=api"
+  },
+  "card_hash": "8a447fcffc1064febe6a71db7328c260",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1."
+       }
+      ],
+      "kind": 3,
+      "text": "its power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1."
+     }
+    ],
+    "card_hash": "8a447fcffc1064febe6a71db7328c260",
+    "face": 0,
+    "face_name": "Tarmogoyf",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Tarmogoyf",
+    "oracle_id": "45900b2f-f6a9-4c42-9642-008f3c1cf6dd"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Tarmogoyf",
+  "oracle_id": "45900b2f-f6a9-4c42-9642-008f3c1cf6dd"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 24,
+   "commander_legal": true,
+   "edhrec_rank": 21184,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 24,
+     "has_mana_cost": true,
+     "keywords": [
+      "Domain"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Territorial Kavu",
+     "oracle_text": "Domain \u2014 Territorial Kavu's power and toughness are each equal to the number of basic land types among lands you control.\nWhenever this creature attacks, choose one \u2014\n\u2022 Discard a card. If you do, draw a card.\n\u2022 Exile up to one target card from a graveyard.",
+     "power": "*",
+     "toughness": "*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Kavu"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Territorial Kavu",
+   "oracle_id": "5f0be4ce-898e-4849-ab8f-a85fb05c3017",
+   "scryfall_uri": "https://scryfall.com/card/mh2/216/territorial-kavu?utm_source=api"
+  },
+  "card_hash": "07d8133e0c8ea5d655b58f1c823eb86e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power and toughness are each equal to the number of basic land types among lands you control."
+       }
+      ],
+      "kind": 3,
+      "text": "its power and toughness are each equal to the number of basic land types among lands you control."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 21,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "discard"
+           },
+           {
+            "$": "Effect",
+            "children": [
+             {
+              "$": "Effect",
+              "amount": {
+               "$": "Value",
+               "constant": 1
+              },
+              "kind": 20,
+              "players": {
+               "$": "PlayerFilter"
+              },
+              "text": "draw"
+             }
+            ],
+            "kind": 219,
+            "text": "if you do"
+           }
+          ],
+          "kind": 0,
+          "text": "Discard a card. If you do, draw a card."
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "is_targeted": true,
+            "kind": 30,
+            "targets": {
+             "$": "ObjectFilter",
+             "count": {
+              "$": "Value",
+              "constant": 1
+             },
+             "up_to": true,
+             "zones": {
+              "$set": [
+               3
+              ]
+             }
+            },
+            "text": "exile"
+           }
+          ],
+          "kind": 0,
+          "text": "Exile up to one target card from a graveyard."
+         }
+        ],
+        "kind": 3,
+        "text": "Whenever this creature attacks, choose one -"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature attacks, choose one -",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     }
+    ],
+    "card_hash": "07d8133e0c8ea5d655b58f1c823eb86e",
+    "face": 0,
+    "face_name": "Territorial Kavu",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Territorial Kavu",
+    "oracle_id": "5f0be4ce-898e-4849-ab8f-a85fb05c3017"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Territorial Kavu",
+  "oracle_id": "5f0be4ce-898e-4849-ab8f-a85fb05c3017"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 5,
+   "commander_legal": true,
+   "edhrec_rank": 8031,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 5,
+     "has_mana_cost": true,
+     "keywords": [
+      "Deathtouch"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Wintermoor Commander",
+     "oracle_text": "Deathtouch\nWintermoor Commander's toughness is equal to the number of Knights you control.\nWhenever this creature attacks, another target Knight you control gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+     "power": "2",
+     "toughness": "*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Knight"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Wintermoor Commander",
+   "oracle_id": "b1e4cf31-9efe-4aca-a3ba-cc2681109a2f",
+   "scryfall_uri": "https://scryfall.com/card/moc/345/wintermoor-commander?utm_source=api"
+  },
+  "card_hash": "fe1394b6e9d8b56eb29284faa6a53c9a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Deathtouch",
+      "kind": 3,
+      "text": "Deathtouch"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its toughness is equal to the number of Knights you control."
+       }
+      ],
+      "kind": 3,
+      "text": "its toughness is equal to the number of Knights you control."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "indestructible",
+          "kind": 3,
+          "text": "indestructible"
+         }
+        ],
+        "is_targeted": true,
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "other_than_source": true,
+         "subtypes_all": [
+          "Knight"
+         ]
+        },
+        "text": "gains indestructible"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature attacks, another target Knight you control gains indestructible until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     }
+    ],
+    "card_hash": "fe1394b6e9d8b56eb29284faa6a53c9a",
+    "face": 0,
+    "face_name": "Wintermoor Commander",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Wintermoor Commander",
+    "oracle_id": "b1e4cf31-9efe-4aca-a3ba-cc2681109a2f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Wintermoor Commander",
+  "oracle_id": "b1e4cf31-9efe-4aca-a3ba-cc2681109a2f"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 24,
+   "commander_legal": true,
+   "edhrec_rank": 29156,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 24,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Yavimaya Kavu",
+     "oracle_text": "Yavimaya Kavu's power is equal to the number of red creatures on the battlefield.\nYavimaya Kavu's toughness is equal to the number of green creatures on the battlefield.",
+     "power": "*",
+     "toughness": "*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Kavu"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Yavimaya Kavu",
+   "oracle_id": "285c9f49-4aeb-468c-bb41-f5ccb5257e2b",
+   "scryfall_uri": "https://scryfall.com/card/inv/291/yavimaya-kavu?utm_source=api"
+  },
+  "card_hash": "51f7329cab62843bb8c9c513fd5ef9b2",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "colors_any": 8,
+          "types_all": 4
+         },
+         "kind": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "kind": 20
+        },
+        "duration": 0,
+        "kind": 141,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "cda: power and toughness equal to the number of all red creature"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      "is_characteristic_defining": true,
+      "kind": 3,
+      "text": "its power is equal to the number of red creatures on the battlefield."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its toughness is equal to the number of green creatures on the battlefield."
+       }
+      ],
+      "kind": 3,
+      "text": "its toughness is equal to the number of green creatures on the battlefield."
+     }
+    ],
+    "card_hash": "51f7329cab62843bb8c9c513fd5ef9b2",
+    "face": 0,
+    "face_name": "Yavimaya Kavu",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Yavimaya Kavu",
+    "oracle_id": "285c9f49-4aeb-468c-bb41-f5ccb5257e2b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Yavimaya Kavu",
+  "oracle_id": "285c9f49-4aeb-468c-bb41-f5ccb5257e2b"
+ }
+]
