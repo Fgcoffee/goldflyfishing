@@ -477,6 +477,19 @@
   ],
   "rejected": []
  },
+ "max-attackers-blockers": {
+  "accepted": [
+   "As long as this is tapped, no more than one creature can attack you each combat.",
+   "No more than one creature can attack each combat.",
+   "No more than one creature can attack this each combat.",
+   "No more than one creature can attack you each combat.",
+   "No more than one creature can block each combat.",
+   "No more than two creatures can attack each combat.",
+   "No more than two creatures can attack you each combat.",
+   "No more than two creatures can block each combat."
+  ],
+  "rejected": []
+ },
  "min-blockers": {
   "accepted": [
    "Each creature you control with menace can't be blocked except by three or more creatures.",
