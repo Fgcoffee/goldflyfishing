@@ -58,7 +58,7 @@
    "face": 0,
    "face_name": "Hare Apparent",
    "card_hash": "e8c748ffa1bb55e21d8922114b8742ff",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -67,8 +67,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-triggered-create-a-number",
-       "text": "create a number of 1/1 white Rabbit creature tokens equal to the number of other creatures you control named this ."
+       "rule": "create-described-tokens",
+       "text": "create a number of 1/1 white Rabbit creature tokens equal to the number of other creatures you control named this."
       }
      ],
      "text": "When this creature enters, create a number of 1/1 white Rabbit creature tokens equal to the number of other creatures you control named this.",
@@ -100,41 +100,8 @@
      "text": "A deck can have any number of cards named this."
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "When this creature enters, create a number of 1/1 white Rabbit creature tokens equal to the number of other creatures you control named this.",
-     "reason": "not fully consumed",
-     "consumed": 5,
-     "remaining": [
-      "create",
-      "a",
-      "number",
-      "of",
-      "1/1",
-      "white",
-      "Rabbit",
-      "creature",
-      "tokens",
-      "equal",
-      "to",
-      "the",
-      "number",
-      "of",
-      "other",
-      "creatures",
-      "you",
-      "control",
-      "named",
-      "this",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }
