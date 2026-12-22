@@ -1220,3 +1220,30 @@ Before each commit I compared the old parser's readings of every card that moved
 **Auditor, 22 Dec.**
 - c121262: two "stays unread" tests failed after the 19 Dec push, because Chandra's Ignition and Perilous Predicament are named placeholders now. The tests check `working`, which is what they guard.
 - 1bac2dd (mesh): the longest run inside a sentence that is one registered kind is kept whole, so "you may <kind>" and "..., then <kind>" are no longer cut at the kind's own "and".
+
+**Parser, 3277759 and 2b03854 (family N1, 35 kinds for zone moves): right.**
+- Each `needs` line says who, what and when, and the cited rules fit: CR 401.7 for "Nth from the top", 607.2a and 607.2c for "exiled with this" and "created with this", 303.4f for an Aura put onto the battlefield, 701.24c-d for shuffling objects into a library.
+- One duplicate: previous-effect-instead-if was effect-instead-if (639fb7a) under another name. The agent dropped it in 0ffe3ea, which adds 14 more kinds, also right (CR 610.3 "until", 603.7c the delayed return, 113.6m the zones, 401.4 the order on a library).
+
+**Rules, a3c97ab (blocker-filter-restriction, 45 of 49 texts): right, with one guard added by the auditor.**
+- "Can't be blocked except by A and/or B" forbids blockers that are neither (CR 509.1b). Dread Charge's restriction changes no characteristics, so it isn't locked to the creatures present when it resolves (CR 611.2c).
+- F107 (MINOR, fixed): "creatures with greater power" compares with the restriction's source, so on an Aura or Equipment it would have compared with the wrong object. No printed card has that wording. The reader now refuses it.
+
+**Rules, 6831237 (min-blockers, 10 of 10 texts): right.** The largest of menace's two and every restriction naming the attacker applies (CR 509.1b, 702.111b), and the CR 509.1c requirement search uses the same minimum.
+
+**Auditor, 22 Dec (639fb7a and the mesh change after it).**
+- 14 family M kinds for the most-played unread cards: the pacts, the chain spells, Mana Drain, Cabal Ritual, Scrap Trawler, Promise of Loyalty. All 79 replaced readings were unread dummies or unparsed.
+- The mesh holds only the sentence that gets an ability refused, and keeps the rest. I read 80 of the 188 cards by eye. The first version counted "Activate only once each turn" beside an unread "Equip - Pay 3 life" as a reading, so it now needs a real instruction to survive.
+
+**Rules, d2c1581 (block-additional-creatures, 28 of 29 texts): right.**
+- CR 509.1a gives each blocker one attacker unless an effect allows more. The engine had been taking any number of attackers per blocker from an agent's proposal, so this also fixes ordinary blocks.
+- Several "additional creature" permissions add up, and "any number" lifts the limit. The riders (a +1/+1 counter, each Equipment attached, being the monarch) are read as blockers are declared, which is when the permission matters.
+
+**Rules, 1e03177 (max-attackers-blockers, 10 of 10 texts): right.**
+- "No more than N creatures can attack / block each combat" restricts the whole declaration (CR 508.1c, 509.1b). Creatures that must attack are kept first (CR 508.1d). "Attack you" doesn't count attacks on your planeswalkers, which these cards don't mention.
+- NOTE: with several defending players, the block cap is filled in player order, where CR 509.1 has them all declare at once. With caps that differ per defender, the creatures kept can obey fewer requirements than the maximum CR 508.1d asks for. Every declaration that results still obeys every restriction. Both are rare, and both are written down in rules.md.
+
+**Rules, ef31e77 (maximum-hand-size-change, additional-land-plays, mana-doesnt-empty): right after one fix by the auditor.**
+- F108 (fixed): hand-size effects applied set values first, then the changes. They change a game rule, so they apply in timestamp order (CR 613.11): Null Profusion after Minamo Scrollkeeper gives 2, before it gives 3. Both orders are now tested.
+- Citation: unspent mana empties under CR 500.5 in this release. 500.4 is effects expiring as a step begins. Corrected in dummies.ts, pool.ts, turn.ts and the test; rules.md still says 500.4 in two places.
+- Additional land plays (CR 305.2) are checked both when offering a land and when playing it. Kept colours are read as each step ends, for permanents and for The Last Agni Kai's turn-long effect.

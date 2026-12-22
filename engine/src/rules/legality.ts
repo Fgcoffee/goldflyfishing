@@ -4,7 +4,7 @@
  * the same list in the same order for the same state.
  */
 
-import { activationForbiddenByChosenName, castForbiddenByChosenName, castForbiddenByExiledName, spellLimitReached, castRestrictionsAllow, hasPlaceholder, miracleOpenFor } from "./dummies";
+import { activationForbiddenByChosenName, additionalLandPlays, castForbiddenByChosenName, castForbiddenByExiledName, spellLimitReached, castRestrictionsAllow, hasPlaceholder, miracleOpenFor } from "./dummies";
 import type { Ability, AlternativeCost } from "../ir";
 import type { CardDef } from "../kernel/card";
 import { CardType, Phase, Step, Timing, Zone } from "../kernel/enums";
@@ -75,7 +75,7 @@ function landPlays(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Actio
   const p = player(game, playerId);
   if (!sorcerySpeed) return [];
   // CR 305.2, 505.6b: one land per turn unless a card switched the limit off (CR 101.1).
-  if (p.landsPlayed >= p.maxLands && ruleIsSuspended(game, Rule.ONE_LAND_PER_TURN, { player: playerId }) === null) return [];
+  if (p.landsPlayed >= p.maxLands + additionalLandPlays(game, p.id) && ruleIsSuspended(game, Rule.ONE_LAND_PER_TURN, { player: playerId }) === null) return [];
   if (prohibited(game, Act.PLAY_LAND, { player: playerId }) !== null) return [];
   const out: Action[] = [];
   for (const id of p.hand) {
