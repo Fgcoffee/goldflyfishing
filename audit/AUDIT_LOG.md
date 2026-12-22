@@ -1242,3 +1242,8 @@ Before each commit I compared the old parser's readings of every card that moved
 **Rules, 1e03177 (max-attackers-blockers, 10 of 10 texts): right.**
 - "No more than N creatures can attack / block each combat" restricts the whole declaration (CR 508.1c, 509.1b). Creatures that must attack are kept first (CR 508.1d). "Attack you" doesn't count attacks on your planeswalkers, which these cards don't mention.
 - NOTE: with several defending players, the block cap is filled in player order, where CR 509.1 has them all declare at once. With caps that differ per defender, the creatures kept can obey fewer requirements than the maximum CR 508.1d asks for. Every declaration that results still obeys every restriction. Both are rare, and both are written down in rules.md.
+
+**Rules, ef31e77 (maximum-hand-size-change, additional-land-plays, mana-doesnt-empty): right after one fix by the auditor.**
+- F108 (fixed): hand-size effects applied set values first, then the changes. They change a game rule, so they apply in timestamp order (CR 613.11): Null Profusion after Minamo Scrollkeeper gives 2, before it gives 3. Both orders are now tested.
+- Citation: unspent mana empties under CR 500.5 in this release. 500.4 is effects expiring as a step begins. Corrected in dummies.ts, pool.ts, turn.ts and the test; rules.md still says 500.4 in two places.
+- Additional land plays (CR 305.2) are checked both when offering a land and when playing it. Kept colours are read as each step ends, for permanents and for The Last Agni Kai's turn-long effect.
