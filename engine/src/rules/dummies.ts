@@ -13,7 +13,7 @@ import type { Ability, Cost, Effect, ObjectFilter, TokenSpec } from "../ir";
 import { CardType, cardTypesOf, Color, Duration, Phase, SPELL_TYPES, Step, Zone } from "../kernel/enums";
 import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, turnHistoryCountKey, type Game, type SpellRider } from "../kernel/game";
 import { addCounters, ANY_COUNTER, counterCount, isLive, ObjectKind, removeCounters } from "../kernel/gameobject";
-import { attach, exile, linkedObjects, sacrifice } from "./cr100_game_concepts/actions";
+import { addCounters as addCountersReplaceable, attach, exile, linkedObjects, sacrifice } from "./cr100_game_concepts/actions";
 import { legalActions } from "./legality";
 import { ActionKind } from "./cr100_game_concepts/priority";
 import { castSpell } from "./cr600_spells_and_abilities/casting";
@@ -47,7 +47,7 @@ import { QUOTED_ABILITIES } from "./quoted_abilities";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -113,6 +113,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "next-time-this-turn": (e) => nextTimeShieldOf(String(e.text ?? "")) !== null,
   "extra-tokens-instead": (e) => extraTokensOf(String(e.text ?? "")) !== null,
   "enters-with-counters": (e) => enteringCountersOf(String(e.text ?? "")) !== null,
+  "escapes-with-counters": (e) => escapeCountersOf(String(e.text ?? "")) !== null,
   "others-enter-with-additional-counters": (e) => othersEnteringCountersOf(String(e.text ?? "")) !== null,
   "nonbasic-lands-are-type": (e) => bloodMoonTypeOf(String(e.text ?? "")) !== null,
   "prevent-all-damage": (e) => preventAllOf(String(e.text ?? "")) !== null,
@@ -122,6 +123,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "min-blockers": (e) => minBlockersOf(String(e.text ?? "")) !== null,
   "max-attackers-blockers": (e) => combatLimitOf(String(e.text ?? "")) !== null,
   "lace-colour": (e) => laceColourOf(String(e.text ?? "")) !== null,
+  "pt-defined-by-count": (e) => ptCountOf(String(e.text ?? "")) !== null,
   "gain-control": (e) => gainControlOf(String(e.text ?? "")) !== null,
   "maximum-hand-size-change": (e) => handSizeOf(String(e.text ?? "")) !== null,
   "additional-land-plays": (e) => landPlaysOf(String(e.text ?? "")) !== null,
@@ -129,6 +131,8 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "copy-spell": (e) => copySpellOf(String(e.text ?? "")) !== null,
   "create-token-copy": (e) => tokenCopyOf(String(e.text ?? "")) !== null,
   "damage-to-described-recipients": (e) => describedDamageOf(String(e.text ?? "")) !== null,
+  "divided-damage": (e) => dividedDamageOf(String(e.text ?? "")) !== null,
+  "damage-to-each-of-n-targets": (e) => eachTargetDamageOf(String(e.text ?? "")) !== null,
   "spell-count-limit": (e) => spellLimitOf(String(e.text ?? "")) !== null,
   "damage-cant-be-prevented": (e) => unpreventableOf(String(e.text ?? "")) !== null,
   "mana-production-multiplied": (e) => manaMultiplierOf(String(e.text ?? "")) !== null,
@@ -147,6 +151,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "spell-cost-increase": (e) => perTargetIncreaseOf(String(e.text ?? "")) !== null || targetTaxOf(String(e.text ?? "")) !== null,
   "block-additional-creatures": (e) => blockAdditionalOf(String(e.text ?? "")) !== null,
   "attack-as-though-no-defender": (e) => attackDespiteDefenderOf(String(e.text ?? "")) !== null,
+  "attack-block-alone-restriction": (e) => aloneRestrictionOf(String(e.text ?? "")) !== null,
 };
 
 // -- maximum-hand-size-change, additional-land-plays, mana-doesnt-empty --------------------
@@ -902,6 +907,51 @@ function entersWithCounters(game: Game, obj: GameObject): void {
 }
 const ENTERS_WITH: ReadonlySet<string> = new Set(["enters-with-counters"]);
 
+// -- escapes-with-counters --------------------------------------------------
+
+/**
+ * "This creature escapes with two +1/+1 counters on it." (Woe Strider, Ox of
+ * Agonas, ...) and "... escapes with your choice of a +1/+1 counter or a
+ * flying counter on it" (Tizerus Charger; the first is taken, as for
+ * enters-with-counters): the kind and how many. Others: null.
+ */
+export function escapeCountersOf(text: string): { kind: string; count: number } | null {
+  const t = text.trim().replace(/\.$/, "");
+  const head = /^this(?: creature| artifact| enchantment| permanent)? escapes with (.+) on it$/i.exec(t);
+  if (head === null) return null;
+  const what = head[1]!;
+  const choice = /^your choice of an? ([+\-\w/]+) counter or an? ([+\-\w/]+) counter$/i.exec(what);
+  if (choice !== null) return { kind: choice[1]!.toLowerCase(), count: 1 };
+  const fixed = /^(a|an|one|two|three|four|five|six|\d+) ([+\-\w/]+) counters?$/i.exec(what);
+  if (fixed === null) return null;
+  return { kind: fixed[2]!.toLowerCase(), count: COUNT_WORDS[fixed[1]!.toLowerCase()] ?? Number(fixed[1]) };
+}
+
+/**
+ * CR 702.138b: a permanent escaped if the spell that became it as it
+ * resolved was cast from a graveyard with an escape ability. Escape's
+ * alternative cost is only offered there (CR 702.138a), and the permanent
+ * keeps the spell's payment record (zones.ts `carryPaymentRecord`).
+ */
+const escaped = (obj: GameObject): boolean => obj.wasCast && obj.alternativeCostPaid.toLowerCase() === "escape";
+
+/**
+ * CR 702.138c: "[This permanent] escapes with [counters]" means "If this
+ * permanent escaped, it enters with [those counters]", a replacement effect
+ * (CR 614.1c), so the counters are on it as it enters (put on in the enters
+ * hook, as enters-with-counters' are). CR 122.6: counters it enters with are
+ * "put" on it, so counter replacements (Hardened Scales, Doubling Season)
+ * apply and "whenever counters are put" triggers see them.
+ */
+function escapesWithCounters(game: Game, obj: GameObject): void {
+  if (!escaped(obj)) return;
+  for (const effect of dummiesOf(game, obj, ESCAPES_WITH)) {
+    const rule = escapeCountersOf(String(effect.text ?? ""));
+    if (rule !== null) addCountersReplaceable(game, obj, rule.kind, rule.count, { source: obj.id });
+  }
+}
+const ESCAPES_WITH: ReadonlySet<string> = new Set(["escapes-with-counters"]);
+
 // -- extra-tokens-instead -----------------------------------------------------------------
 
 const PREDEFINED_ARTIFACT_TOKENS = new Set(["Food", "Treasure", "Clue", "Blood", "Gold", "Map", "Powerstone", "Junk", "Shard", "Incubator"]);
@@ -1241,7 +1291,7 @@ export function isInactive(ability: Ability): boolean {
 export function activeAbilities(abilities: readonly Ability[]): readonly Ability[] {
   const kept = abilities.some(isInactive) ? abilities.filter((a) => !isInactive(a)) : abilities;
   return kept.some(isExpanded)
-    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : isPreventAllStatic(a) ? preventAllStatic(a) : isDescribedDamage(a) ? describedDamageAbility(a) : isCopyAbility(a) ? copyAbility(a) : isBlockerFilterStatic(a) ? blockerFilterStatic(a) : isDamageStatic(a) ? damageStatic(a) : isGainControl(a) ? gainControlAbility(a) : a))
+    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : isDividedDamage(a) ? dividedDamageSpell(a) : isEachTargetDamage(a) ? eachTargetDamageSpell(a) : isPreventAllStatic(a) ? preventAllStatic(a) : isDescribedDamage(a) ? describedDamageAbility(a) : isCopyAbility(a) ? copyAbility(a) : isBlockerFilterStatic(a) ? blockerFilterStatic(a) : isDamageStatic(a) ? damageStatic(a) : isGainControl(a) ? gainControlAbility(a) : isPtCount(a) ? ptCountStatic(a) : a))
     : kept;
 }
 
@@ -1325,6 +1375,142 @@ function laceSpell(a: Ability): Ability {
         colors: laceColourOf(String(effect.text ?? ""))!, text: String(effect.text ?? ""),
       },
     ],
+  } as unknown as Ability;
+  EXPANDED.set(a, out);
+  return out;
+}
+
+const CREATURES = { $: "ObjectFilter", types_all: CardType.CREATURE };
+const IN_COMBAT = [
+  { $: "ObjectFilter", attacking: true },
+  { $: "ObjectFilter", blocking: true },
+];
+
+/** What "among ... targets" may point at, by the words after "among <how many>" (CR 115.4: "any target"). */
+const DIVIDED_TARGETS: Record<string, Record<string, unknown>> = {
+  targets: { $: "ObjectFilter", types_any: CardType.CREATURE | CardType.PLANESWALKER | CardType.BATTLE, includes_players: true },
+  "target creatures": CREATURES,
+  "target attacking creatures": { ...CREATURES, attacking: true },
+  "target attacking or blocking creatures": { ...CREATURES, any_of: IN_COMBAT },
+  "target attacking or blocking creatures without flying": { ...CREATURES, any_of: IN_COMBAT, lacks_keyword: ["Flying"] },
+  "target creatures with flying": { ...CREATURES, has_keyword: ["Flying"] },
+  "target white and/or blue creatures": { ...CREATURES, colors_any: Color.WHITE | Color.BLUE },
+};
+
+/** How many targets "among one or two ..." allows (null: "any number of", bounded by the amount). */
+const DIVIDED_COUNTS: Record<string, number | null> = { "one or two": 2, "one, two, or three": 3, "any number of": null };
+
+const X_VALUE = { $: "Value", kind: ir("ValueKind.X") };
+
+/** "where X is ... as you cast this spell": the X the card defines (counted as it is cast, CR 601.2d). */
+const DEFINED_X: Record<string, Record<string, unknown>> = {
+  "the greatest power among creatures you control": {
+    $: "Value", kind: ir("ValueKind.GREATEST_AMONG"),
+    filter: { ...CREATURES, controller: ir("ControllerRelation.YOU") }, operands: [{ $: "Value", kind: ir("ValueKind.POWER") }],
+  },
+  "the number of creatures on the battlefield": { $: "Value", kind: ir("ValueKind.COUNT"), filter: CREATURES },
+  "the number of mountains you control": {
+    $: "Value", kind: ir("ValueKind.COUNT"), filter: { $: "ObjectFilter", subtypes_all: ["Mountain"], controller: ir("ControllerRelation.YOU") },
+  },
+};
+
+/**
+ * divided-damage wordings read: "this deals N (or X, or X plus N) damage
+ * divided as you choose among one or two / one, two, or three / any number
+ * of targets" (Electrolyze, Forked Bolt, Arc Lightning, Fire Covenant,
+ * Pyrokinesis, Rolling Thunder ...), the targets any target or the creatures
+ * named, X the spell's own or as "where X is ... as you cast this spell"
+ * defines it. As the DAMAGE effect, divided (CR 601.2d), with the number of
+ * targets; null for other wordings (Meteor Swarm's "X target creatures",
+ * Impact Resonance's damage this turn, "damage equal to ...").
+ */
+export function dividedDamageOf(text: string): Record<string, unknown> | null {
+  const t = text.trim().toLowerCase();
+  const m = /^this deals (\d+|x|x plus \d+) damage divided as you choose among (one or two|one, two, or three|any number of) (targets|target [a-z/ ]+?)(?:, where x is (.+?) as you cast this spell)?\.$/.exec(t);
+  if (m === null) return null;
+  const filter = DIVIDED_TARGETS[m[3]!];
+  if (filter === undefined) return null;
+  let x: Record<string, unknown> = X_VALUE;
+  if (m[4] !== undefined) {
+    const defined = DEFINED_X[m[4]];
+    if (defined === undefined || m[1] !== "x") return null;
+    x = defined;
+  }
+  const words = m[1]!;
+  const amount = /^\d+$/.test(words)
+    ? { $: "Value", constant: Number(words) }
+    : words === "x"
+      ? x
+      : { $: "Value", kind: ir("ValueKind.SUM"), operands: [x], constant: Number(words.slice("x plus ".length)) };
+  const count = DIVIDED_COUNTS[m[2]!]!;
+  return {
+    $: "Effect", kind: ir("EffectKind.DAMAGE"), is_targeted: true, divided: true, amount,
+    targets: { ...filter, up_to: true, ...(count !== null ? { count: { $: "Value", constant: count } } : {}) },
+    text,
+  };
+}
+
+const EACH_COUNTS: Record<string, Record<string, unknown>> = {
+  two: { $: "Value", constant: 2 },
+  three: { $: "Value", constant: 3 },
+  x: X_VALUE,
+};
+
+/**
+ * damage-to-each-of-n-targets wordings read: "this deals N (X, five times
+ * X) damage to each of [up to] two / three / X targets" (Crackle with
+ * Power, Jaya's Immolating Inferno, Fall of the Titans, Firestorm, Meteor
+ * Blast, Furious Reprisal, Shower of Coals, Pinnacle of Rage): one targeted
+ * DAMAGE whose one "targets" takes that many targets (CR 115.1d, 601.2c: a
+ * different object or player for each, CR 115.3), any target each (CR
+ * 115.4), and each dealt the whole amount. Null for other wordings.
+ */
+export function eachTargetDamageOf(text: string): Record<string, unknown> | null {
+  const m = /^this deals (\d+|x|five times x) damage to each of (up to )?(two|three|x) targets\.$/.exec(text.trim().toLowerCase());
+  if (m === null) return null;
+  const words = m[1]!;
+  const amount = /^\d+$/.test(words)
+    ? { $: "Value", constant: Number(words) }
+    : words === "x"
+      ? X_VALUE
+      : { $: "Value", kind: ir("ValueKind.PRODUCT"), operands: [X_VALUE], constant: 5 };
+  return {
+    $: "Effect", kind: ir("EffectKind.DAMAGE"), is_targeted: true, amount,
+    targets: { ...DIVIDED_TARGETS.targets, count: EACH_COUNTS[m[3]!]!, up_to: m[2] !== undefined },
+    text,
+  };
+}
+
+const isEachTargetDamage = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "damage-to-each-of-n-targets" && eachTargetDamageOf(String(e.text ?? "")) !== null);
+
+/** The sentence as the damage it deals: a spell ability on an instant or sorcery (the parser leaves it static). */
+function eachTargetDamageSpell(a: Ability): Ability {
+  let out = EXPANDED.get(a);
+  if (out !== undefined) return out;
+  out = {
+    ...a,
+    ...(num(a.kind) === STATIC && a.trigger == null ? { kind: ir("AbilityKind.SPELL") } : {}),
+    effects: list(a.effects).map((e) => (num(e.kind) === DUMMY && e.rule === "damage-to-each-of-n-targets" ? eachTargetDamageOf(String(e.text ?? ""))! : e)),
+  } as unknown as Ability;
+  EXPANDED.set(a, out);
+  return out;
+}
+
+const isDividedDamage = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "divided-damage" && dividedDamageOf(String(e.text ?? "")) !== null);
+
+/**
+ * The divided-damage sentence as the damage it deals: a spell ability on an
+ * instant or sorcery (the parser leaves it static), each target its share of
+ * the division announced as the spell is cast (CR 601.2d, 608.2b: an illegal
+ * target's share isn't dealt; casting.ts, resolve.ts).
+ */
+function dividedDamageSpell(a: Ability): Ability {
+  let out = EXPANDED.get(a);
+  if (out !== undefined) return out;
+  out = {
+    ...a,
+    ...(num(a.kind) === STATIC && a.trigger == null ? { kind: ir("AbilityKind.SPELL") } : {}),
+    effects: list(a.effects).map((e) => (num(e.kind) === DUMMY && e.rule === "divided-damage" ? dividedDamageOf(String(e.text ?? ""))! : e)),
   } as unknown as Ability;
   EXPANDED.set(a, out);
   return out;
@@ -1768,8 +1954,219 @@ function describedDamageAbility(a: Ability): Ability {
   return out;
 }
 
+// -- pt-defined-by-count ---------------------------------------------------
+
+type ValueIR = Record<string, unknown>;
+const valueOf = (kind: string, extra: ValueIR = {}): ValueIR => ({ $: "Value", kind: ir(`ValueKind.${kind}`), ...extra });
+const constantValue = (n: number): ValueIR => valueOf("CONSTANT", { constant: n });
+const countValue = (filter: ValueIR): ValueIR => valueOf("COUNT", { filter: { $: "ObjectFilter", ...filter } });
+const plusValue = (v: ValueIR, n: number): ValueIR => valueOf("SUM", { operands: [v], constant: n });
+/** 1 if any object matches, else 0: one term of "the number of card types among ...". */
+const anyValue = (filter: ValueIR): ValueIR => valueOf("MINIMUM", { operands: [constantValue(1), countValue(filter)] });
+const PT_ZONES = (...zones: Zone[]): ValueIR => ({ zones: { $set: zones } });
+const PT_YOU = ir("ControllerRelation.YOU") as number;
+const PT_OPPONENT = ir("ControllerRelation.OPPONENT") as number;
+const PT_PLAYERS = (scope: string): ValueIR => ({ $: "PlayerFilter", scope: ir(`PlayerScope.${scope}`) });
+
+/** CR 205.2a: the card types a card in a graveyard, hand or exile can have. */
+const PT_CARD_TYPES: readonly number[] = [CardType.ARTIFACT, CardType.BATTLE, CardType.CREATURE, CardType.ENCHANTMENT, CardType.INSTANT, CardType.KINDRED, CardType.LAND, CardType.PLANESWALKER, CardType.SORCERY];
+/** CR 205.3i: the basic land types. */
+const PT_BASIC_TYPES: readonly string[] = ["Plains", "Island", "Swamp", "Mountain", "Forest"];
+const PT_TYPE_WORDS: Record<string, number> = { artifact: CardType.ARTIFACT, creature: CardType.CREATURE, enchantment: CardType.ENCHANTMENT, land: CardType.LAND, instant: CardType.INSTANT, sorcery: CardType.SORCERY, planeswalker: CardType.PLANESWALKER };
+const PT_PLURAL_IRREGULAR: Record<string, string> = { Elves: "Elf", Dwarves: "Dwarf", Wolves: "Wolf", Fungi: "Fungus", Treefolk: "Treefolk", Mice: "Mouse", Foxes: "Fox", Sphinxes: "Sphinx", Allies: "Ally", Faeries: "Faerie" };
+
+/** A capitalised subtype named in the plural ("Elves", "Knights", "Forests"), singular; null for other words. */
+function subtypeOfPlural(word: string): string | null {
+  if (!/^[A-Z][a-z]+$/.test(word)) return null;
+  const irregular = PT_PLURAL_IRREGULAR[word];
+  if (irregular !== undefined) return irregular;
+  return word.endsWith("s") && !word.endsWith("ss") ? word.slice(0, -1) : null;
+}
+
+/** "creature", "instant and sorcery", "nonbasic land", "Elf" before "cards": the filter fields, or null. */
+function cardQualifier(words: string | undefined): ValueIR | null {
+  if (words === undefined) return {};
+  const type = PT_TYPE_WORDS[words];
+  if (type !== undefined) return { types_all: type };
+  if (words === "permanent") return { types_any: PERMANENT_TYPES }; // CR 110.4b
+  if (words === "instant and sorcery") return { types_any: CardType.INSTANT | CardType.SORCERY };
+  if (words === "nonbasic land") return { types_all: CardType.LAND, supertypes_none: ir("Supertype.BASIC") };
+  if (/^[A-Z][a-z]+$/.test(words)) return { subtypes_all: [words] };
+  return null;
+}
+
+/** "creatures", "green creatures", "face-down creatures", "Forests" before "you control" / "on the battlefield". */
+function permanentGroup(words: string): ValueIR | null {
+  if (words === "permanents") return {};
+  const plural = /^([a-z]+)s$/.exec(words);
+  if (plural !== null && PT_TYPE_WORDS[plural[1]!] !== undefined) return { types_all: PT_TYPE_WORDS[plural[1]!] };
+  const coloured = /^(white|blue|black|red|green) creatures$/.exec(words);
+  if (coloured !== null) return { types_all: CardType.CREATURE, colors_any: ANIMATION_COLOURS[coloured[1]!] };
+  if (words === "face-down creatures") return { types_all: CardType.CREATURE, face_down: true }; // CR 708.2
+  const subtype = subtypeOfPlural(words);
+  return subtype === null ? null : { subtypes_all: [subtype] };
+}
+
+/** Where "cards in your graveyard" etc. look: zone and owner (CR 404.1, 400.3: a card is in its owner's graveyard). */
+const PT_CARD_PLACES: Record<string, ValueIR> = {
+  "in your graveyard": { ...PT_ZONES(Zone.GRAVEYARD), owner: PT_YOU },
+  "in your opponents' graveyards": { ...PT_ZONES(Zone.GRAVEYARD), owner: PT_OPPONENT },
+  "in all graveyards": PT_ZONES(Zone.GRAVEYARD),
+  "you own in exile": { ...PT_ZONES(Zone.EXILE), owner: PT_YOU },
+  "you own in exile and in your graveyard": { ...PT_ZONES(Zone.EXILE, Zone.GRAVEYARD), owner: PT_YOU },
+  "in your hand": { ...PT_ZONES(Zone.HAND), owner: PT_YOU },
+  "in all players' hands": PT_ZONES(Zone.HAND),
+};
+
+/** What "the number of <noun>" counts, as a Value; null for nouns not read. */
+function countedNoun(noun: string): ValueIR | null {
+  let m = /^card types among cards (in your graveyard|in your opponents' graveyards|in all graveyards)$/.exec(noun);
+  if (m !== null) {
+    const place = PT_CARD_PLACES[m[1]!]!;
+    return valueOf("SUM", { operands: PT_CARD_TYPES.map((t) => anyValue({ ...place, types_all: t })) });
+  }
+  if (noun === "basic land types among lands you control") {
+    // CR 305.6 and the domain ability word (CR 207.2c).
+    const yours = { ...PT_ZONES(Zone.BATTLEFIELD), controller: PT_YOU, types_all: CardType.LAND };
+    return valueOf("SUM", { operands: PT_BASIC_TYPES.map((t) => anyValue({ ...yours, subtypes_all: [t] })) });
+  }
+  if (noun === "creatures in your party") return valueOf("PARTY_SIZE"); // CR 700.8
+  if (noun === "cards in the hand of the opponent with the most cards in hand") return valueOf("CARDS_IN_HAND", { players: PT_PLAYERS("EACH_OPPONENT") });
+  if (noun === "cards you've drawn this turn") return valueOf("EVENT_COUNT_THIS_TURN", { event_kinds: [EventKind.DREW_CARD], players: PT_PLAYERS("YOU") });
+  m = /^([a-z]+) counters on it$/.exec(noun);
+  if (m !== null) return valueOf("COUNTERS", { counter_type: m[1]! });
+  m = /^(?:(.+?) )?cards (in your graveyard|in your opponents' graveyards|in all graveyards|you own in exile and in your graveyard|you own in exile|in your hand|in all players' hands)$/.exec(noun);
+  if (m !== null) {
+    const qualifier = cardQualifier(m[1]);
+    return qualifier === null ? null : countValue({ ...PT_CARD_PLACES[m[2]!]!, ...qualifier });
+  }
+  const battlefield = PT_ZONES(Zone.BATTLEFIELD);
+  m = /^creatures you control that are ([A-Z][a-z]+) and\/or ([A-Z][a-z]+)$/.exec(noun);
+  if (m !== null) {
+    const a = subtypeOfPlural(m[1]!);
+    const b = subtypeOfPlural(m[2]!);
+    return a === null || b === null ? null : countValue({ ...battlefield, controller: PT_YOU, types_all: CardType.CREATURE, subtypes_any: [a, b] });
+  }
+  m = /^permanents you control that are ([A-Z][a-z]+) and\/or ([a-z]+)s$/.exec(noun);
+  if (m !== null) {
+    const subtype = subtypeOfPlural(m[1]!);
+    const type = PT_TYPE_WORDS[m[2]!];
+    if (subtype === null || type === undefined) return null;
+    return countValue({ ...battlefield, controller: PT_YOU, any_of: [{ $: "ObjectFilter", subtypes_all: [subtype] }, { $: "ObjectFilter", types_all: type }] });
+  }
+  m = /^(.+) (you control|on the battlefield)$/.exec(noun);
+  if (m !== null) {
+    const group = permanentGroup(m[1]!);
+    return group === null ? null : countValue({ ...battlefield, ...(m[2] === "you control" ? { controller: PT_YOU } : {}), ...group });
+  }
+  return null;
+}
+
+/** One quantity: "the number of ...", "your devotion to white", "your life total". */
+function ptTerm(words: string): ValueIR | null {
+  const m = /^the (?:total )?number of (.+)$/.exec(words);
+  if (m !== null) return countedNoun(m[1]!);
+  const devotion = /^your devotion to (white|blue|black|red|green)$/.exec(words);
+  if (devotion !== null) return valueOf("DEVOTION", { colors: ANIMATION_COLOURS[devotion[1]!] }); // CR 700.5
+  // Not read: life totals (Malignus, Scourge of the Skyclaves, Roiling
+  // Horror). A life change doesn't mark characteristics stale (actions.ts
+  // gainLife/loseLife), so such a P/T would lag behind the life total.
+  return null;
+}
+
+/** A whole amount: a term, "twice" one, "N plus", "N minus", "half ..., rounded up", or two terms added or subtracted. */
+function ptAmount(words: string): ValueIR | null {
+  let m = /^(\d+) (plus|minus) (.+)$/.exec(words);
+  if (m !== null) {
+    const rest = ptAmount(m[3]!);
+    if (rest === null) return null;
+    return m[2] === "plus" ? plusValue(rest, Number(m[1])) : valueOf("DIFFERENCE", { operands: [constantValue(Number(m[1])), rest] });
+  }
+  m = /^twice (.+)$/.exec(words);
+  if (m !== null) {
+    const rest = ptTerm(m[1]!);
+    return rest === null ? null : valueOf("PRODUCT", { operands: [rest], constant: 2 });
+  }
+  m = /^half (.+), rounded (up|down)$/.exec(words);
+  if (m !== null) {
+    const rest = ptTerm(m[1]!);
+    return rest === null ? null : valueOf(m[2] === "up" ? "HALF_ROUNDED_UP" : "HALF_ROUNDED_DOWN", { operands: [rest] });
+  }
+  const whole = ptTerm(words);
+  if (whole !== null) return whole;
+  for (const op of [" plus ", " minus "]) {
+    for (let at = words.indexOf(op); at >= 0; at = words.indexOf(op, at + 1)) {
+      const left = ptTerm(words.slice(0, at));
+      const right = left === null ? null : ptTerm(words.slice(at + op.length));
+      if (left !== null && right !== null) return valueOf(op === " plus " ? "SUM" : "DIFFERENCE", { operands: [left, right] });
+    }
+  }
+  return null;
+}
+
+/**
+ * pt-defined-by-count (CR 604.3, 613.4a): "its power and toughness are each
+ * equal to the number of ...", "its power is equal to ... and its toughness is
+ * equal to that number plus 1", "its power is equal to ...", "its toughness is
+ * equal to ...": the Values the characteristic-defining ability sets power and
+ * toughness to (null: that one isn't defined here). Values fixed as it entered
+ * ("the life paid as it entered", layer 7b), chosen players and colours,
+ * "differently named", life totals, craft and exiled-card values aren't
+ * read: null.
+ */
+export function ptCountOf(text: string): { power: ValueIR | null; toughness: ValueIR | null } | null {
+  const t = text.trim().replace(/\.$/, "");
+  let m = /^its power and toughness are each equal to (.+)$/.exec(t);
+  if (m !== null) {
+    const v = ptAmount(m[1]!);
+    return v === null ? null : { power: v, toughness: v };
+  }
+  m = /^its power is equal to (.+?) and its toughness is equal to that number plus (\d+)$/.exec(t);
+  if (m !== null) {
+    const v = ptAmount(m[1]!);
+    return v === null ? null : { power: v, toughness: plusValue(v, Number(m[2])) };
+  }
+  m = /^its (power|toughness) is equal to (.+)$/.exec(t);
+  if (m === null || / and its (power|toughness) /.test(m[2]!)) return null;
+  const v = ptAmount(m[2]!);
+  if (v === null) return null;
+  return m[1] === "power" ? { power: v, toughness: null } : { power: null, toughness: v };
+}
+
+const isPtCountDummy = (e: Effect): boolean => num(e.kind) === DUMMY && e.rule === "pt-defined-by-count" && ptCountOf(String(e.text ?? "")) !== null;
+const isPtCount = (a: Ability): boolean => num(a.kind) === STATIC && list(a.effects).some(isPtCountDummy);
+
+/**
+ * The placeholder as the characteristic-defining ability it is (CR 604.3):
+ * a static ability that sets the object's own power and/or toughness
+ * (SET_PT on itself, the other one UNCHANGED), applied in layer 7a (CR
+ * 613.4a) and recomputed whenever characteristics are (CR 611.3a: a static
+ * ability's effect isn't locked in). CR 604.3: it functions in all zones, so
+ * a Tarmogoyf in hand or in a graveyard has its power and toughness too.
+ */
+function ptCountStatic(a: Ability): Ability {
+  let out = EXPANDED.get(a);
+  if (out !== undefined) return out;
+  const unchanged = valueOf("UNCHANGED");
+  out = {
+    ...a,
+    is_characteristic_defining: true,
+    functions_in: { $set: [Zone.LIBRARY, Zone.HAND, Zone.BATTLEFIELD, Zone.GRAVEYARD, Zone.STACK, Zone.EXILE, Zone.COMMAND] },
+    effects: list(a.effects).map((e) => {
+      if (!isPtCountDummy(e)) return e;
+      const r = ptCountOf(String(e.text ?? ""))!;
+      return {
+        $: "Effect", kind: ir("EffectKind.SET_PT"), targets: { $: "ObjectFilter", source_only: true },
+        amount: r.power ?? unchanged, amount2: r.toughness ?? unchanged, duration: 0, text: String(e.text ?? ""),
+      };
+    }),
+  } as unknown as Ability;
+  EXPANDED.set(a, out);
+  return out;
+}
+
 const isBloodMoon = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "nonbasic-lands-are-type" && bloodMoonTypeOf(String(e.text ?? "")) !== null);
-const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a) || isPreventAllStatic(a) || isDescribedDamage(a) || isCopyAbility(a) || isBlockerFilterStatic(a) || isDamageStatic(a) || isGainControl(a);
+const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a) || isDividedDamage(a) || isEachTargetDamage(a) || isPreventAllStatic(a) || isDescribedDamage(a) || isCopyAbility(a) || isBlockerFilterStatic(a) || isDamageStatic(a) || isGainControl(a) || isPtCount(a);
 
 /** "Nonbasic lands are Mountains." (Blood Moon, Harbinger of the Seas): the basic land type, or null. */
 export function bloodMoonTypeOf(text: string): string | null {
@@ -2125,7 +2522,7 @@ export function resolveDummy(
   if (effect.rule === "copy-spell" && !list(effect.keywords).includes(COPY_THE_SPELL_CAST)) return copySpellLater(game, controller, source, effect);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "attack-as-though-no-defender"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "attack-as-though-no-defender", "attack-block-alone-restriction"].includes(String(effect.rule))) return true;
   if (effect.rule === "players-cant-search-libraries") {
     // Shadow of Doubt: "... this turn" as a resolving instruction (Mindlock Orb is read where searches happen).
     if (/this turn/i.test(String(effect.text ?? ""))) game.turnHistory.set(SEARCH_BAN_KEY, 1);
@@ -2627,6 +3024,7 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
   devourEnters(game, obj);
   sunburstEnters(game, obj);
   entersWithCounters(game, obj);
+  escapesWithCounters(game, obj);
   othersEnterWithCounters(game, obj);
   // CR 722.3a: "This creature enters prepared" (Studious First-Year).
   if (hasPlaceholder(game, obj, "prepared")) becomePrepared(game, obj);
@@ -3954,4 +4352,53 @@ export function attacksDespiteDefender(game: Game, creature: GameObject): boolea
     if (defenderConditionHolds(game, source, creature, rule.condition)) return true;
   }
   return false;
+}
+
+/** "This creature can't attack [or block] alone", "... can't block alone", "... can only attack alone" (CR 506.5). */
+export interface AloneRestriction {
+  /** "not-alone": can't attack alone; "only-alone": can only attack alone. */
+  readonly attack: "not-alone" | "only-alone" | null;
+  readonly block: boolean;
+  /** Pipsqueak: "... unless he has a +1/+1 counter on him." */
+  readonly unlessPlusOneCounter: boolean;
+}
+
+/**
+ * The attack-block-alone-restriction wordings read: "This creature can't
+ * attack or block alone.", "This creature can't attack alone.", "This
+ * creature can't block alone.", "This creature can only attack alone." and
+ * Pipsqueak's "... can't attack alone unless he has a +1/+1 counter on him."
+ */
+export function aloneRestrictionOf(text: string): AloneRestriction | null {
+  const t = text.trim().replace(/\.$/, "").toLowerCase();
+  const plain = { unlessPlusOneCounter: false };
+  if (t === "this creature can't attack or block alone") return { ...plain, attack: "not-alone", block: true };
+  if (t === "this creature can't attack alone") return { ...plain, attack: "not-alone", block: false };
+  if (t === "this creature can't block alone") return { ...plain, attack: null, block: true };
+  if (t === "this creature can only attack alone") return { ...plain, attack: "only-alone", block: false };
+  if (t === "this can't attack alone unless he has a +1/+1 counter on him") return { attack: "not-alone", block: false, unlessPlusOneCounter: true };
+  return null;
+}
+
+const ALONE_RESTRICTION: ReadonlySet<string> = new Set(["attack-block-alone-restriction"]);
+
+function aloneRestrictions(game: Game, obj: GameObject): AloneRestriction[] {
+  return dummiesOf(game, obj, ALONE_RESTRICTION)
+    .map((e) => aloneRestrictionOf(String(e.text ?? "")))
+    .filter((r): r is AloneRestriction => r !== null);
+}
+
+/** CR 506.5, 508.1c: this creature can't be the only creature declared as an attacker. */
+export function cantAttackAlone(game: Game, obj: GameObject): boolean {
+  return aloneRestrictions(game, obj).some((r) => r.attack === "not-alone" && !(r.unlessPlusOneCounter && counterCount(obj, "+1/+1") > 0));
+}
+
+/** CR 506.5, 508.1c: if this creature attacks, it must be the only creature declared as an attacker. */
+export function attacksOnlyAlone(game: Game, obj: GameObject): boolean {
+  return aloneRestrictions(game, obj).some((r) => r.attack === "only-alone");
+}
+
+/** CR 506.5, 509.1b: this creature can't be the only creature declared as a blocker. */
+export function cantBlockAlone(game: Game, obj: GameObject): boolean {
+  return aloneRestrictions(game, obj).some((r) => r.block);
 }

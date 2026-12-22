@@ -1,0 +1,90 @@
+{
+ "ir_version": 2,
+ "oracle_id": "273f5483-b67e-4dd6-bba8-c0a047fa34d7",
+ "name": "Crackle with Power",
+ "card_hash": "a799fc1e190905aa2b41721dbb12b273",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "273f5483-b67e-4dd6-bba8-c0a047fa34d7",
+  "name": "Crackle with Power",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Crackle with Power",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 1,
+       "text": "{X}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 1,
+       "text": "{X}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 1,
+       "text": "{X}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Crackle with Power deals five times X damage to each of up to X targets.",
+    "colors": 8
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 1144,
+  "scryfall_uri": "https://scryfall.com/card/stx/95/crackle-with-power?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "273f5483-b67e-4dd6-bba8-c0a047fa34d7",
+   "name": "Crackle with Power",
+   "face": 0,
+   "face_name": "Crackle with Power",
+   "card_hash": "a799fc1e190905aa2b41721dbb12b273",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "damage-to-each-of-n-targets",
+       "text": "this deals five times X damage to each of up to X targets."
+      }
+     ],
+     "text": "this deals five times X damage to each of up to X targets."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
