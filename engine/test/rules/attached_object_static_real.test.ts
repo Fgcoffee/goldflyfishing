@@ -14,18 +14,18 @@ import type { CardDef } from "../../src/kernel/card";
 import { CardType, Color, Phase, Step, Supertype, Zone } from "../../src/kernel/enums";
 import { createObject, newGame, player, type Game } from "../../src/kernel/game";
 import type { GameObject } from "../../src/kernel/gameobject";
-import { attach } from "../../src/rules/cr100_game_concepts/actions";
+import { attach, detach } from "../../src/rules/cr100_game_concepts/actions";
 import { newPlayer } from "../../src/rules/cr100_game_concepts/player";
 import { addMana, manaKind } from "../../src/rules/cr100_game_concepts/mana_pool";
 import { ActionKind, PassingAgent, perform, settle } from "../../src/rules/cr100_game_concepts/priority";
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
 import { abilityKeyword, type Characteristics } from "../../src/rules/cr200_parts_of_a_card/characteristics";
-import { canAttack, canBlock } from "../../src/rules/cr500_turn_structure/combat";
+import { attackers, canAttack, canBlock, declareAttackers } from "../../src/rules/cr500_turn_structure/combat";
 import { Act, prohibited } from "../../src/rules/cr500_turn_structure/restrictions";
 import { DEFAULT_TURN_OPTIONS, turnBasedActions } from "../../src/rules/cr500_turn_structure/turn";
 import { characteristicsOf } from "../../src/rules/cr600_spells_and_abilities/layers";
 import { manaOptions } from "../../src/rules/cr600_spells_and_abilities/mana_host";
-import { activeAbilities, attachedStaticOf, IMPLEMENTED_DUMMIES, understoodWording } from "../../src/rules/dummies";
+import { activeAbilities, attachedStaticOf, IMPLEMENTED_DUMMIES, staticGoaders, understoodWording } from "../../src/rules/dummies";
 import { legalActions } from "../../src/rules/legality";
 import DOCS from "./attached_object_static_cards.json";
 import { REAL_ABILITIES, realCard } from "./real_cards";
@@ -207,6 +207,37 @@ describe("attached-object-static", () => {
     expect(c.typeLine.supertypes & Supertype.LEGENDARY).toBe(Supertype.LEGENDARY);
     expect([c.power, c.toughness]).toEqual([3, 3]);
     expect(t.keywords(bears)).toEqual(new Set(["flying", "vigilance", "lifelink"]));
+  });
+
+  it("Shiny Impetus: +2/+2, and goaded by the Aura's controller: attacks, and another player if able (CR 701.15b)", () => {
+    const t = new Table(3);
+    t.game.activePlayer = 1;
+    const bears = t.play("Grizzly Bears", 1);
+    const idle = t.play("Grizzly Bears", 1);
+    t.attach("Shiny Impetus", bears, 0);
+    expect([t.chars(bears).power, t.chars(bears).toughness]).toEqual([4, 4]);
+    expect(staticGoaders(t.game, bears)).toEqual([0]);
+    t.game.phase = Phase.COMBAT;
+    t.game.step = Step.DECLARE_ATTACKERS;
+    declareAttackers(t.game);
+    expect(attackers(t.game).get(bears.id)).toBe(2);
+    expect(attackers(t.game).has(idle.id)).toBe(false);
+  });
+
+  it("Bloodthirsty Blade: with two players the goaded creature attacks the goader, the only choice", () => {
+    const t = new Table(2);
+    t.game.activePlayer = 1;
+    const bears = t.play("Grizzly Bears", 1);
+    const blade = t.attach("Bloodthirsty Blade", bears, 0);
+    expect([t.chars(bears).power, t.chars(bears).toughness]).toEqual([4, 2]);
+    t.game.phase = Phase.COMBAT;
+    t.game.step = Step.DECLARE_ATTACKERS;
+    declareAttackers(t.game);
+    expect(attackers(t.game).get(bears.id)).toBe(0);
+    // Unattached, it is no longer goaded.
+    detach(t.game, blade);
+    t.game.epoch += 1;
+    expect(staticGoaders(t.game, bears)).toEqual([]);
   });
 
   it("an unread wording stays inactive: Ethereal Armor gives nothing", () => {
