@@ -1029,6 +1029,23 @@ things, which I haven't started (for the auditor to decide):
   damage that would be dealt to ..." become static prevention effects.
   Targeted and chosen-source wordings stay unread (9 of 46). Test:
   `prevent_all_real.test.ts`. Unlock review: 0 errors, 0 differ.
+- **Built: `damage-to-described-recipients`, first slice** (22 Dec;
+  Earthquake, Hurricane, Magmaquake, Rolling Earthquake, Tectonic Hazard,
+  Soul Immolation, End the Festivities, Char, Psionic Blast, Orcish
+  Cannonade, Arc Trail, Boulder Dash, Shower of Sparks, Hungry Flames,
+  Cunning Strike, Insult // Injury, Punish the Enemy). CR 120.3: expanded in
+  place into the engine's DAMAGE effects. "Each creature with[out]
+  flying|horsemanship and each player", "each creature without flying and
+  each planeswalker" and "each opponent and each creature [and
+  planeswalker] they control" are one effect over one set of recipients,
+  so each is dealt damage once, all at once. Two amounts to two recipients
+  are two effects in order; "any other target" must differ (CR 115.3),
+  "to you" is untargeted. The spell's text is in a static ability in the
+  parser's output, so it becomes the SPELL ability (CR 113.3a). 17 of 63
+  wordings read; Fireball (divided, any number of targets), "where X is",
+  "that creature's controller", "that player or that planeswalker's
+  controller", conditional and "dealt damage this turn" wordings stay
+  rejected. Test: `damage_to_described_recipients_real.test.ts`.
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying
