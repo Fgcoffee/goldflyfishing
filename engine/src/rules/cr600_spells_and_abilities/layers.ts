@@ -377,7 +377,23 @@ function computeOn(game: Game, scope: readonly GameObject[]): LayerRun {
           }));
         }
       }
-      if (layer === Layer.ABILITY) byLayer = groupByLayer((second = liveEffects(game, state, byId, grants)));
+      if (layer === Layer.ABILITY) {
+        second = liveEffects(game, state, byId, grants);
+        // CR 613.8a: a static ability granted in layer 6 whose own effect is a
+        // layer-6 one ("This creature has first strike", quoted in Restless
+        // Spire's animation) depends on the grant, whose application changes
+        // its existence, so it applies after it, still in layer 6. Bounded:
+        // a grant of a grant of a grant is as deep as any card goes.
+        const applied = new Set<Effect>(first.filter((ce) => ce.fromStaticAbility && ce.layer === Layer.ABILITY).map((ce) => ce.effect as Effect));
+        for (let round = 0; round < 4; round += 1) {
+          const fresh = second.filter((ce) => ce.fromStaticAbility && ce.layer === Layer.ABILITY && !applied.has(ce.effect as Effect));
+          if (fresh.length === 0) break;
+          for (const ce of fresh) applied.add(ce.effect as Effect);
+          applyLayer(game, Layer.ABILITY, state, byId, fresh, grants, false);
+          second = liveEffects(game, state, byId, grants);
+        }
+        byLayer = groupByLayer(second);
+      }
     }
     for (const [id, obj] of byId) state.set(id, settleTypeCharacteristics(obj, state.get(id) as Characteristics));
   } finally {
@@ -595,6 +611,8 @@ function applyLayer(
   byId: Map<ObjectId, GameObject>,
   effects: readonly ContinuousEffect[],
   grants: Grants | null,
+  /** False for a second pass over layer 6's dependent grants: keyword counters are already on (CR 122.1b). */
+  withLayerBasics = true,
 ): void {
   if (layer === Layer.CONTROL) {
     applyControl(game, state, byId);
@@ -608,7 +626,7 @@ function applyLayer(
     applyBestowed(state, byId);
     applyImpending(state, byId);
   }
-  if (layer === Layer.ABILITY) {
+  if (layer === Layer.ABILITY && withLayerBasics) {
     for (const [id, obj] of byId) state.set(id, applyKeywordCounters(obj, state.get(id) as Characteristics));
   }
   if (layer === Layer.PT_CDA) {
