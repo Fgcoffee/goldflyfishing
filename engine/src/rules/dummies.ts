@@ -43,9 +43,10 @@ import { MAY_CHOOSE_NEW_TARGETS } from "./cr700_additional_rules/faces";
 import { event, EventKind, LEAVE_BATTLEFIELD_KINDS } from "../kernel/events";
 import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
+import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "max-attackers-blockers"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -136,6 +137,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "chosen-name-cant-be-cast": (e) => chosenNameCastOf(String(e.text ?? "")) !== null,
   "chosen-name-cant-be-activated": (e) => chosenNameActivateOf(String(e.text ?? "")) !== null,
   "spell-cost-increase": (e) => perTargetIncreaseOf(String(e.text ?? "")) !== null || targetTaxOf(String(e.text ?? "")) !== null,
+  "block-additional-creatures": (e) => blockAdditionalOf(String(e.text ?? "")) !== null,
 };
 
 // -- spell-count-limit, damage-cant-be-prevented, mana-production-multiplied ----------------
@@ -1293,6 +1295,8 @@ export function blockerFilterOf(text: string): BlockerFilterRule | null {
   const thisTurn = m[2] !== undefined;
   // A "this turn" restriction from a spell names its creatures; "this creature" would be the spell.
   if (thisTurn && subject === null) return null;
+  // "Greater power" is than the attacker's, and the filter compares with the source: the same object only for "this creature".
+  if (subject !== null && m[4] === "creatures with greater power") return null;
   const counterpart = m[3] !== undefined ? exceptBlockersOf(m[4]!) : byBlockersOf(m[4]!);
   return counterpart === null ? null : { subject, counterpart, thisTurn };
 }
@@ -1755,7 +1759,7 @@ export function resolveDummy(
   if (effect.rule === "copy-spell" && !list(effect.keywords).includes(COPY_THE_SPELL_CAST)) return copySpellLater(game, controller, source, effect);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "blocker-filter-restriction", "min-blockers", "max-attackers-blockers"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers"].includes(String(effect.rule))) return true;
   if (effect.rule === "players-cant-search-libraries") {
     // Shadow of Doubt: "... this turn" as a resolving instruction (Mindlock Orb is read where searches happen).
     if (/this turn/i.test(String(effect.text ?? ""))) game.turnHistory.set(SEARCH_BAN_KEY, 1);
@@ -3168,6 +3172,117 @@ export function attackConditionHolds(game: Game, obj: GameObject, defending?: Pl
     const t = types[kind.toLowerCase()];
     return t !== undefined ? hasType(c, t) : hasSubtype(c, kind);
   });
+}
+
+// -- block-additional-creatures, attack-as-though-no-defender, attack-block-alone-restriction ---
+
+/** Who a combat permission is about, read off its words. */
+type CombatSubject = "self" | "yours" | "enchanted" | "equipped" | "walls" | "enchanted-wall";
+
+const COMBAT_SUBJECTS: Record<string, CombatSubject> = {
+  "this creature": "self",
+  "each creature you control": "yours",
+  "creatures you control": "yours",
+  "enchanted creature": "enchanted",
+  "equipped creature": "equipped",
+  "wall creatures": "walls",
+  "enchanted wall": "enchanted-wall",
+};
+
+/**
+ * Whether `creature` is what the permission on `source` speaks of. An Aura's
+ * or Equipment's "enchanted / equipped creature" is the permanent it is
+ * attached to (CR 301.5, 303.4); "creatures you control", the source
+ * controller's; "Wall creatures", every Wall.
+ */
+function combatSubjectCovers(game: Game, source: GameObject, who: CombatSubject, creature: GameObject): boolean {
+  switch (who) {
+    case "self":
+      return creature.id === source.id;
+    case "yours":
+      return creature.controller === source.controller;
+    case "enchanted":
+    case "equipped":
+      return source.attachedTo === creature.id;
+    case "enchanted-wall":
+      return source.attachedTo === creature.id && hasSubtype(characteristicsOf(game, creature), "Wall");
+    case "walls":
+      return hasSubtype(characteristicsOf(game, creature), "Wall");
+  }
+}
+
+const BLOCK_NUMBERS: Record<string, number> = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+
+/** One "can block an additional creature" or "can block any number of creatures" permission. */
+export interface BlockAdditional {
+  readonly who: CombatSubject;
+  /** Attackers it may block beyond the one CR 509.1a allows; Infinity for "any number". */
+  readonly extra: number;
+  /** Only while the creature has a +1/+1 counter (Cenn's Tactician). */
+  readonly withPlusOneCounter: boolean;
+  /** Once for each Equipment attached to the creature (Kemba's Legion). */
+  readonly perEquipment: boolean;
+  /** Only while the source's controller is the monarch (Entourage of Trest, CR 725). */
+  readonly whileMonarch: boolean;
+}
+
+/**
+ * The block-additional-creatures wordings read: "This creature / Enchanted
+ * creature can block any number of creatures."; "This creature / Equipped
+ * creature / Each creature you control [with a +1/+1 counter on it] can
+ * block an additional [seven] creature[s] each combat [for each Equipment
+ * attached to this creature | as long as you're the monarch]."; Foriysian
+ * Totem's "As long as this artifact is a creature, it can block an
+ * additional creature each combat." (only a creature blocks, CR 509.1a, so
+ * the condition always holds when it matters). Not read: a spell's "this
+ * turn" grant (Valor Made Real).
+ */
+export function blockAdditionalOf(text: string): BlockAdditional | null {
+  const t = text.trim().replace(/\.$/, "").toLowerCase();
+  const base = { withPlusOneCounter: false, perEquipment: false, whileMonarch: false };
+  const any = /^(this creature|enchanted creature|equipped creature) can block any number of creatures$/.exec(t);
+  if (any !== null) return { ...base, who: COMBAT_SUBJECTS[any[1]!]!, extra: Infinity };
+  if (t === "as long as this artifact is a creature, it can block an additional creature each combat") return { ...base, who: "self", extra: 1 };
+  const m =
+    /^(this creature|equipped creature|enchanted creature|each creature you control)( with a \+1\/\+1 counter on it)? can block an additional (?:creature|(two|three|four|five|six|seven|eight|nine|ten) creatures) each combat( for each equipment attached to this creature| as long as you're the monarch)?$/.exec(
+      t,
+    );
+  if (m === null) return null;
+  const who = COMBAT_SUBJECTS[m[1]!]!;
+  const rider = m[4] ?? "";
+  if (rider.includes("equipment") && who !== "self") return null;
+  return {
+    who,
+    extra: m[3] === undefined ? 1 : BLOCK_NUMBERS[m[3]]!,
+    withPlusOneCounter: m[2] !== undefined,
+    perEquipment: rider.includes("equipment"),
+    whileMonarch: rider.includes("monarch"),
+  };
+}
+
+const BLOCK_ADDITIONAL = "block-additional-creatures";
+
+/** Equipment attached to this creature (CR 301.5). */
+function equipmentOn(game: Game, creature: GameObject): number {
+  return permanents(game).filter((p) => p.attachedTo === creature.id && hasSubtype(characteristicsOf(game, p), "Equipment")).length;
+}
+
+/**
+ * CR 509.1a: how many attackers this creature may block. One, unless an
+ * effect lets it block more: each "can block an additional creature" adds
+ * its number (they add up), "any number" lifts the limit. Read as blockers
+ * are declared, which is when the permission matters.
+ */
+export function blockCapacity(game: Game, blocker: GameObject): number {
+  let capacity = 1;
+  for (const [source, effect] of staticDummies(game, BLOCK_ADDITIONAL)) {
+    const rule = blockAdditionalOf(String(effect.text ?? ""));
+    if (rule === null || !combatSubjectCovers(game, source, rule.who, blocker)) continue;
+    if (rule.withPlusOneCounter && counterCount(blocker, "+1/+1") === 0) continue;
+    if (rule.whileMonarch && monarch(game) !== source.controller) continue;
+    capacity += rule.perEquipment ? rule.extra * equipmentOn(game, blocker) : rule.extra;
+  }
+  return capacity;
 }
 
 // -- copy-spell, create-token-copy (CR 707.10, 707.2, 707.9) ------------------------------

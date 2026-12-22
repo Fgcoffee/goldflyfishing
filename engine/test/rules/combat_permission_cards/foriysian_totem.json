@@ -1,0 +1,144 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d053ea00-e727-4030-8c64-0d32ae57f169",
+ "name": "Foriysian Totem",
+ "card_hash": "322bd59dcb5bfcfe541e562806b1db5a",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d053ea00-e727-4030-8c64-0d32ae57f169",
+  "name": "Foriysian Totem",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Foriysian Totem",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1
+    },
+    "oracle_text": "{T}: Add {R}.\n{4}{R}: This artifact becomes a 4/4 red Giant artifact creature with trample until end of turn.\nAs long as this artifact is a creature, it can block an additional creature each combat.",
+    "produced_mana": [
+     "R"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 25116,
+  "scryfall_uri": "https://scryfall.com/card/tsp/254/foriysian-totem?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d053ea00-e727-4030-8c64-0d32ae57f169",
+   "name": "Foriysian Totem",
+   "face": 0,
+   "face_name": "Foriysian Totem",
+   "card_hash": "322bd59dcb5bfcfe541e562806b1db5a",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "mana_produced": [
+        "{R}"
+       ],
+       "colors": 8,
+       "text": "add {R}"
+      }
+     ],
+     "text": "{T}: Add {R}.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "becomes-creature-until-end-of-turn",
+       "text": "This artifact becomes a 4/4 red Giant artifact creature with trample until end of turn."
+      }
+     ],
+     "text": "{4}{R}: This artifact becomes a 4/4 red Giant artifact creature with trample until end of turn.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 4,
+           "text": "{4}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 8,
+           "text": "{R}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "block-additional-creatures",
+       "text": "As long as this artifact is a creature, it can block an additional creature each combat."
+      }
+     ],
+     "text": "As long as this artifact is a creature, it can block an additional creature each combat."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
