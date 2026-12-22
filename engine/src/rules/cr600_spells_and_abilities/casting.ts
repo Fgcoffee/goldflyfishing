@@ -43,6 +43,7 @@ import { newResolution, resolveManaAbility } from "./resolve";
 import { pushAbility } from "./stack";
 import {
   abilityIsTargeted,
+  announceDivision,
   announceTargets,
   chooseTargets,
   spellEffects,
@@ -148,6 +149,8 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action): GameObje
     const chosen = act.targets.length > 0 ? act.targets : chooseTargets(game, spell, targetingEffects(game, spell), playerId);
     validateTargets(game, spell, chosen);
     spell.targets = chosen.map((g) => g.slice());
+    // CR 601.2d: the division of anything divided among those targets, announced now.
+    spell.dividedAmounts = announceDivision(game, spell, targetingEffects(game, spell), spell.targets, playerId);
     announceTargets(game, spell, playerId);
     // CR 601.2f: the total cost, only now.
     const total = computeTotalCost(game, spell, playerId, act, fromCommandZone);
@@ -255,6 +258,8 @@ function activate(game: Game, playerId: PlayerId, act: Action, source: GameObjec
     }
     validateAbilityTargets(game, source, ability, targets, chosenModes);
   }
+  // CR 602.2b, 601.2d: the division of anything divided, announced with the targets.
+  const division = announceDivision(game, source, targetedNodes(effects, chosenModes.length > 0 ? chosenModes : null), targets, playerId);
   // A fresh record per activation.
   source.costPaidObjects = [];
   payActivation(game, source, ability, xValue);
@@ -268,6 +273,7 @@ function activate(game: Game, playerId: PlayerId, act: Action, source: GameObjec
   }
   emit(game, event(EventKind.ABILITY_ACTIVATED, { objectId: source.id, player: playerId }));
   const stackObject = pushAbility(game, source, ability, { targets, xValue, chosenModes });
+  stackObject.dividedAmounts = division;
   announceTargets(game, stackObject, playerId); // CR 602.2b, 702.21a
   stackObject.costPaidObjects = source.costPaidObjects.slice();
   return stackObject;

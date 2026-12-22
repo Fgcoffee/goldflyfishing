@@ -20,7 +20,7 @@ import { abilityKeyword, hasKeyword, hasSubtype, keywordAbilities, type Characte
 import { emit } from "../emit";
 import { flag, ir, list, num } from "../ir_read";
 import { CastError } from "./cast_error";
-import { constantOf, includesPlayers, isTargeted, playerFilter, targetOptional, targetsAPlayer, targetsItsPlayer } from "./effect_props";
+import { constantOf, dividesDamage, includesPlayers, isTargeted, playerFilter, targetOptional, targetsAPlayer, targetsItsPlayer } from "./effect_props";
 import { characteristicsOf } from "./layers";
 
 const CHOOSE_MODE: number = ir("EffectKind.CHOOSE_MODE");
@@ -204,6 +204,55 @@ export function distinctTargetsAvailable(effects: readonly Effect[], candidates:
 
 /** How many targets one node takes (CR 601.2c, 115.1d). */
 export function targetBounds(game: Game, effect: Effect, controller: PlayerId = NO_PLAYER, xValue = 0): Bounds {
+  const [fewest, most] = countBounds(game, effect, controller, xValue);
+  if (!dividesDamage(effect)) return [fewest, most];
+  // CR 601.2d: each target receives at least one of what is divided, so one target at
+  // least and no more targets than the amount.
+  const amount = dividedTotal(game, effect, { controller, xValue });
+  return [Math.max(1, fewest), most === null ? amount : Math.min(most, amount)];
+}
+
+/** The amount a divided instruction divides, as it is announced (CR 601.2d, 608.2d). */
+export function dividedTotal(game: Game, effect: Effect, scope: { source?: number; controller: PlayerId; xValue?: number }): number {
+  if (effect.amount == null) return 0;
+  return Math.max(0, constantOf(effect.amount) ?? matchHooks().evaluate(game, effect.amount, scope));
+}
+
+/** An agent that divides an amount among the chosen targets (CR 601.2d). */
+interface DivisionChooser {
+  chooseDivision?(game: Game, player: PlayerId, source: number, amount: number, targets: readonly number[]): readonly number[] | null;
+}
+
+/**
+ * CR 601.2d: the division of each divided instruction among its chosen
+ * targets, announced now, one group per targeting node (empty for a node
+ * that divides nothing). The agent's `chooseDivision` decides; an answer
+ * that isn't a division (a share under 1, or not summing to the amount) is
+ * replaced by an even split, the remainder to the earliest targets.
+ */
+export function announceDivision(game: Game, source: GameObject, effects: readonly Effect[], targets: Targets, playerId: PlayerId): number[][] {
+  if (!effects.some(dividesDamage)) return [];
+  return effects.map((effect, index) => {
+    const chosen = index < targets.length ? targets[index]! : [];
+    if (!dividesDamage(effect) || chosen.length === 0) return [];
+    const amount = dividedTotal(game, effect, { source: source.id, controller: playerId, xValue: source.xValue });
+    if (amount < chosen.length) throw new CastError("each target must receive at least one of what is divided");
+    const agent = agentFor(game, playerId) as DivisionChooser | null;
+    const offered = agent?.chooseDivision?.(game, playerId, source.id, amount, chosen) ?? null;
+    if (isDivision(offered, amount, chosen.length)) return offered!.slice();
+    const share = Math.floor(amount / chosen.length);
+    const extra = amount % chosen.length;
+    return chosen.map((_, i) => share + (i < extra ? 1 : 0));
+  });
+}
+
+/** A legal division: one whole share of at least 1 per target, summing to the amount (CR 601.2d). */
+export function isDivision(shares: readonly number[] | null | undefined, amount: number, count: number): boolean {
+  return shares != null && shares.length === count && shares.every((n) => Number.isInteger(n) && n >= 1) && shares.reduce((a, b) => a + b, 0) === amount;
+}
+
+/** How many targets one node's words take, before any division (CR 601.2c, 115.1d). */
+function countBounds(game: Game, effect: Effect, controller: PlayerId, xValue: number): Bounds {
   const spec = effect.targets;
   if (spec == null || targetsItsPlayer(effect)) return [1, 1];
   if (spec.count == null) return flag(spec.up_to) ? [0, null] : [1, 1];

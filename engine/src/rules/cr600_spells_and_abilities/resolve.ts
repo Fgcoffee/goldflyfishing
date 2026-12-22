@@ -97,7 +97,7 @@ import { emit } from "../emit";
 import { flag, ir, irEqual, list, num, str } from "../ir_read";
 import { parseManaSymbol } from "../mana/cost";
 import { addMana, manaKind, manaKindKey, poolSnapshot, type ManaKind, type ManaRestriction } from "../mana/pool";
-import { constantOf, isTargeted, targetsAPlayer, targetsItsPlayer, walk } from "./effect_props";
+import { constantOf, dividesDamage, isTargeted, targetsAPlayer, targetsItsPlayer, walk } from "./effect_props";
 import { characteristicsOf, copiableCharacteristics, EFFECT_LAYERS, intrinsicAbilities, layerFor, printedCharacteristics } from "./layers";
 import { attackers } from "../cr500_turn_structure/combat";
 
@@ -1458,6 +1458,7 @@ registerExecutor(EK.DAMAGE, (resolution, effect) => {
   const amount = amountOf(resolution, effect);
   const [dealer, dealerController] = damageDealer(resolution, effect);
   // Read once, split by kind (CR 115.4); the cursor moves even with no dealer.
+  const slot = resolution.targetIndex;
   const chosen = isTargeted(effect) ? targetsFor(resolution, effect) : [];
   if (dealer === null) return; // CR 608.2b
   const sourceObj = game.objects.get(dealer);
@@ -1465,6 +1466,10 @@ registerExecutor(EK.DAMAGE, (resolution, effect) => {
   const deathtouch = chars !== null && hasKeyword(chars, "Deathtouch");
   const lifelink = chars !== null && hasKeyword(chars, "Lifelink");
   const options = { source: dealer, sourceController: dealerController, deathtouch, lifelink };
+  if (dividesDamage(effect)) {
+    dealDivided(resolution, effect, chosen, divisionFor(resolution, slot, chosen.length, amount), options);
+    return;
+  }
   for (const obj of objectsOf(resolution, effect, chosen)) dealDamage(game, obj, amount, options);
   let recipients = targetedPlayers(chosen);
   if (recipients.length > 0) resolution.chosenPlayers = recipients.slice(); // "that player"
@@ -1473,6 +1478,50 @@ registerExecutor(EK.DAMAGE, (resolution, effect) => {
     dealDamage(game, pid, amountFor(resolution, effect, pid, amount), { source: dealer, sourceController: dealerController, lifelink });
   }
 });
+
+/**
+ * CR 601.2d, 608.2d: the division announced as the spell was cast (or the
+ * ability put on the stack), for the targeting node at `slot`. With none
+ * recorded (an ability put on the stack without one), the even split of the
+ * amount among the targets in order, the remainder to the earliest: a fixed
+ * choice that depends only on what was announced.
+ */
+function divisionFor(resolution: Resolution, slot: number, count: number, amount: number): readonly number[] {
+  const stored = resolution.stackObject?.dividedAmounts[slot];
+  if (stored !== undefined && stored.length === count) return stored;
+  if (count === 0) return [];
+  const share = Math.floor(amount / count);
+  const extra = amount % count;
+  return Array.from({ length: count }, (_, i) => share + (i < extra ? 1 : 0));
+}
+
+/**
+ * CR 601.2d: each target is dealt its own share. CR 608.2b: a target that
+ * is illegal now isn't dealt its share, and the share doesn't go to another
+ * target (the division was fixed on announcement).
+ */
+function dealDivided(
+  resolution: Resolution,
+  effect: Effect,
+  chosen: readonly number[],
+  shares: readonly number[],
+  options: { source: ObjectId; sourceController: PlayerId; deathtouch: boolean; lifelink: boolean },
+): void {
+  const game = resolution.game;
+  const players: PlayerId[] = [];
+  chosen.forEach((id, index) => {
+    const share = shares[index] ?? 0;
+    if (isPlayerTarget(id)) {
+      const pid = targetPlayer(id);
+      players.push(pid);
+      if (share > 0 && !player(game, pid).hasLost) dealDamage(game, pid, share, { source: options.source, sourceController: options.sourceController, lifelink: options.lifelink });
+      return;
+    }
+    if (share <= 0) return;
+    for (const obj of objectsOf(resolution, effect, [id])) dealDamage(game, obj, share, options);
+  });
+  if (players.length > 0) resolution.chosenPlayers = players; // "that player"
+}
 
 registerExecutor(EK.GAIN_LIFE, (resolution, effect) => {
   const amount = amountOf(resolution, effect);
