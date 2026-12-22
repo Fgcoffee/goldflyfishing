@@ -1055,6 +1055,21 @@ things, which I haven't started (for the auditor to decide):
   removed (as for menace), and the CR 509.1c search (`blockCountBounds`)
   uses the same minimum. 10 of 10 texts (10 cards). Test:
   `min_blockers_real.test.ts`.
+- **Built: `max-attackers-blockers`** (22 Dec; Silent Arbiter, Dueling
+  Grounds, Caverns of Despair, Crawlspace, Judoon Enforcers, The Eternal
+  Wanderer, Mirri's "As long as this is tapped, ..."). CR 508.1c / 509.1b:
+  a cap on the whole declaration. Attackers past a cap are dropped
+  (`obeyAttackLimits`, combat.ts), those that must attack kept first (CR
+  508.1d), then the player's own order; "attack you" counts attacks on that
+  player, not on a planeswalker or battle (CR 506.3). Blockers: the CR
+  509.1c search takes the cap (`blocksAreLegal`), and `obeyBlockLimit` keeps
+  whole blocks in the defender's order, an attacker's only with as many
+  blockers as it needs (menace, min-blockers). 10 of 10 texts (7 cards).
+  Departures: with several defending players the cap is filled in player
+  order (CR 509.1 has them declare at once); with a cap and attack
+  requirements, the forced creatures are kept greedily, which can miss the
+  CR 508.1d maximum when the caps differ per defender. Test:
+  `max_attackers_blockers_real.test.ts`.
 - **Built: `copy-spell`, 7 of 15 wordings (14 of the 22 card texts)** (22
   Dec). "Copy target instant or sorcery spell twice" (Echo Mage) and "Copy
   target permanent spell you control three times" (Myojin of Cryptic

@@ -11,7 +11,7 @@
  * (CR 510.4), checked at that moment. Blocked stays blocked (CR 509.1h).
  */
 
-import { attackConditionHolds, hasPlaceholder, minimumBlockers } from "../dummies";
+import { attackConditionHolds, combatLimits, hasPlaceholder, minimumBlockers } from "../dummies";
 import type { Ability, Effect } from "../../ir";
 import { CardType, Color, Duration, Phase, Step } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -176,6 +176,7 @@ export function declareAttackers(game: Game): void {
   if (agent?.declareAttackers !== undefined) proposal = new Map(agent.declareAttackers(game, active, candidates) ?? []);
 
   proposal = enforceAttackRequirements(game, active, candidates, proposal);
+  proposal = obeyAttackLimits(game, proposal);
   const costs = attackCosts(game, active, proposal);
 
   const tappedHere: GameObject[] = [];
@@ -358,6 +359,81 @@ function enforceAttackRequirements(
   return result;
 }
 
+/**
+ * CR 508.1c: "no more than N creatures can attack [you / this] each combat"
+ * (max-attackers-blockers, rules/dummies.ts) is a restriction on the whole
+ * declaration. Attackers past a cap are dropped: those that must attack
+ * first kept (CR 508.1d: the most requirements obeyed), then the player's
+ * own order. "Attack you" is attacking that player, not a planeswalker or
+ * battle (CR 506.3, 508.1b).
+ */
+function obeyAttackLimits(game: Game, proposal: Map<ObjectId, Defender>): Map<ObjectId, Defender> {
+  const limits = combatLimits(game, "attack");
+  if (limits.length === 0) return proposal;
+  const forced = (id: ObjectId): number => {
+    const obj = game.objects.get(id);
+    return obj !== undefined && mustAttack(game, obj) ? 0 : 1;
+  };
+  const order = [...proposal.keys()].map((id, i) => [id, i] as const).sort((a, b) => forced(a[0]) - forced(b[0]) || a[1] - b[1]).map(([id]) => id);
+  const counts = limits.map(() => 0);
+  const kept = new Map<ObjectId, Defender>();
+  for (const attackerId of order) {
+    const defender = proposal.get(attackerId)!;
+    const [player, permanent] = resolveDefender(game, defender);
+    const hits = limits.map((l) => l.who === "any" || (l.who === "you" && permanent === NO_OBJECT && player === l.controller) || (l.who === "this" && permanent === l.source));
+    const over = hits.findIndex((hit, i) => hit && counts[i]! >= limits[i]!.count);
+    if (over >= 0) {
+      const obj = game.objects.get(attackerId);
+      if (obj !== undefined) logRecord(game, `${textOf(game, obj)} does not attack: no more than ${limits[over]!.count} can (CR 508.1c)`, { kind: "combat" });
+      continue;
+    }
+    hits.forEach((hit, i) => {
+      if (hit) counts[i]! += 1;
+    });
+    kept.set(attackerId, defender);
+  }
+  return kept;
+}
+
+/**
+ * CR 509.1b: "no more than N creatures can block each combat", across every
+ * defending player's declaration. `remaining` blockers may still be
+ * declared; past that, whole blocks are kept in the defender's order, and
+ * an attacker's block only with as many blockers as it needs (menace, CR
+ * 702.111b; min-blockers).
+ */
+export function blockCap(game: Game): number {
+  const limits = combatLimits(game, "block");
+  return limits.length === 0 ? Number.POSITIVE_INFINITY : Math.min(...limits.map((l) => l.count));
+}
+
+function obeyBlockLimit(game: Game, proposal: Map<ObjectId, readonly ObjectId[]>, remaining: number): Map<ObjectId, readonly ObjectId[]> {
+  if (proposal.size <= remaining) return proposal;
+  const groups = new Map<ObjectId, ObjectId[]>();
+  for (const [blockerId, attackerIds] of proposal) {
+    const first = attackerIds[0];
+    if (first === undefined) continue;
+    let group = groups.get(first);
+    if (group === undefined) groups.set(first, (group = []));
+    group.push(blockerId);
+  }
+  const kept = new Map<ObjectId, readonly ObjectId[]>();
+  for (const [attackerId, group] of groups) {
+    const room = remaining - kept.size;
+    if (room <= 0) break;
+    const attacker = game.objects.get(attackerId);
+    const take = Math.min(group.length, room);
+    if (attacker !== undefined && take < Math.min(group.length, fewestBlockers(game, attacker))) continue;
+    for (const blockerId of group.slice(0, take)) kept.set(blockerId, proposal.get(blockerId)!);
+  }
+  for (const blockerId of proposal.keys()) {
+    if (kept.has(blockerId)) continue;
+    const obj = game.objects.get(blockerId);
+    if (obj !== undefined) logRecord(game, `${textOf(game, obj)} does not block: no more creatures can block this combat (CR 509.1b)`, { kind: "combat" });
+  }
+  return kept;
+}
+
 /** CR 508.1d: never forced to pay to attack. */
 function costsToAttack(game: Game, obj: GameObject, defender: Defender): boolean {
   const [player, permanent] = resolveDefender(game, defender);
@@ -513,13 +589,17 @@ export function declareBlockers(game: Game): void {
     // CR 509.1c: the most requirements, the player's own choices kept where
     // compatible; never forced to pay to block.
     const costs = new Map(available.map((obj) => [obj.id, blockCost(game, obj)] as const));
+    // CR 509.1b: a cap on blockers counts every defending player's (earlier ones first).
+    const remaining = blockCap(game) - combat.blocking.size;
     proposal = enforceBlockRequirements(
       game,
       combat,
       defenderId,
       available.filter((obj) => proposal.has(obj.id) || isEmpty(costs.get(obj.id)!)),
       proposal,
+      remaining,
     );
+    proposal = obeyBlockLimit(game, proposal, Math.max(0, remaining));
     // CR 509.1d-f: the total cost to block, paid all at once.
     const wanted = new Map<ObjectId, ManaCost>();
     for (const blockerId of proposal.keys()) {
