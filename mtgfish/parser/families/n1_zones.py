@@ -9,7 +9,7 @@ the card's name, the "you may" before a sentence left to the reader's glue.
 
 from __future__ import annotations
 
-from ..dummies import Dummy
+from ..dummies import COST, Dummy
 
 #: A described object: everything up to the words that close the phrase, but
 #: never a second instruction, a condition or a duration.
@@ -307,6 +307,288 @@ DUMMIES = (
             r"return all " + _X + r" to their owners' hands(?: except for [^.]+)?\.",
             r"return each " + _X + r" to its owner's hand\.",
             r"return all [a-z]+ target player owns to their hand\.",
+        ),
+    ),
+    # -- Destroying and exiling groups ---------------------------------------------
+    Dummy(
+        "destroy-all-described",
+        "every permanent the words describe is destroyed at once, without targeting: all but the named"
+        " types or commanders, the Auras and Equipment attached to the object or player named, the"
+        " creatures of a colour or type you choose as this resolves, those with a property the filter"
+        " grammar can't state (not all colours, dealt damage this turn, tapped to pay this's cost)",
+        "701.8a",
+        whole=(
+            r"destroy (?:all|each) (?!.*\btokens created with\b)"
+            + _X
+            + r"(?: except for [^.]+)?\.",
+            r"destroy all [^.,]+ you control, all other auras attached to [^.,]+, and all other auras attached to"
+            r" [^.,]+\.",
+        ),
+    ),
+    Dummy(
+        "exile-all-described",
+        "every permanent the words describe is exiled at once, without targeting (this as well, where it"
+        " says so): those that aren't legendary, are one or more colours, share a type with something, or"
+        " all but the named ones"
+        " (related: exile-whole-zone, for cards in hands, graveyards and libraries)",
+        "701.13a",
+        whole=(
+            r"exile (?:all|each) (?!.*\b(?:cards?|graveyards?|tokens? created)\b)" + _X + r"\.",
+            r"exile this and each " + _X + r"\.",
+            r"exile all creatures except those that "
+            + _X
+            + r", all artifacts, and all enchantments\.",
+            r"exile all artifacts, creatures, and lands from the battlefield, all cards from all graveyards, and"
+            r" all cards from all hands\.",
+        ),
+    ),
+    Dummy(
+        "exile-whole-zone",
+        "every card in the zone named is exiled at once: a player's hand, graveyard or library (or all"
+        " but its bottom card), every opponent's, or that of any number of target players; cards of a"
+        " kind the words leave out stay",
+        "701.13a",
+        whole=(
+            r"exile all (?:the )?cards from (?:target player's|target opponent's|all opponents'|that player's|your|all)"
+            r" (?:hands?|librar(?:y|ies)|graveyards?)(?: and (?:hands?|graveyards?))?(?: face down)?"
+            r"(?: other than basic land cards)?\.",
+            r"exile all opponents' graveyards\.",
+            r"exile any number of target players' graveyards\.",
+            r"exile all but the bottom card of (?:target player's|each opponent's|that player's) library\.",
+            r"target player exiles all cards from their hand face down\.",
+        ),
+    ),
+    Dummy(
+        "remove-objects-made-with-this",
+        "the tokens created with this, or the permanent put onto the battlefield with this (linked"
+        " abilities: only those its own ability made), are exiled or destroyed",
+        "607.2c",
+        whole=(
+            r"(?:exile|destroy) all (?:other )?tokens created with (?:this|it)\.",
+            r"exile the token\.",
+            r"exile the (?:creature|permanent|artifact|land) put onto the battlefield with this\.",
+        ),
+    ),
+    # -- Unusual sets of targets -----------------------------------------------------
+    Dummy(
+        "exile-targets-on-battlefield-or-in-graveyards",
+        "one set of targets that may mix permanents of the stated kind on the battlefield and cards in"
+        " graveyards, up to the stated number altogether (or up to one of each), is exiled",
+        "115.2",
+        whole=(
+            r"exile up to "
+            + _N
+            + r" (?:other )?target [a-z]+ from the battlefield (?:and/)?or [a-z]+ cards? from (?:a graveyard|graveyards)\.",
+            r"exile up to one target [a-z ]+ and up to one target [a-z ]+ card from a graveyard\.",
+        ),
+    ),
+    Dummy(
+        "targets-controlled-by-different-players",
+        "the targets must each be controlled by a different player: no two of the chosen objects may"
+        " have the same controller, both as they are chosen and as this resolves; they are exiled,"
+        " destroyed or chosen as stated, until this leaves the battlefield where it says so",
+        "601.2c",
+        whole=(
+            r"(?:exile|destroy|choose) "
+            + _UP_TO
+            + r" (?:other )?target "
+            + _X
+            + r" (?:controlled by different players|with different controllers)"
+            r"(?: until this leaves the battlefield)?\.",
+        ),
+    ),
+    Dummy(
+        "one-target-for-each-player",
+        "for each opponent (or player, or as many of them as you like), one target that player controls,"
+        " or up to one, chosen as this is put on the stack; the instruction (destroy, exile, tap, goad,"
+        " choose) acts on all of them; an exile may last until this leaves the battlefield (CR 610.3)",
+        "601.2c",
+        whole=(
+            r"for (?:each player|each opponent|any number of opponents), (?:destroy|exile|tap|goad|choose)"
+            r" (?:up to one )?(?:other )?target "
+            + _X
+            + r" (?:that player controls|that opponent controls|they control)(?: with (?:an even|an odd) mana value"
+            r"| with an? [a-z]+ counter on it)?(?: until this(?: [a-z]+)? leaves the battlefield)?\.",
+            r"for each player, choose up to one (?:other )?target "
+            + _X
+            + r" in that player's graveyard\.",
+        ),
+    ),
+    Dummy(
+        "several-target-players-each",
+        "the stated number of target players (two, up to two, any number of target opponents, any number"
+        " of target players other than the one named) each do what the instruction says"
+        " (related: any-number-of-target-players)",
+        "601.2c",
+        whole=(
+            r"(?:up to )?(?:two|three) target (?:players|opponents) each " + _X + r"\.",
+            r"any number of target opponents each " + _X + r"\.",
+            r"any number of target players other than that player each draw cards equal to [^.,]+\.",
+        ),
+    ),
+    # -- Hand size, conditional replacements of one's own instruction ------------------
+    Dummy(
+        "maximum-hand-size-set",
+        "the named player's maximum hand size is set to the stated number (eight to twenty, a count, or"
+        " seven minus a count) while this applies"
+        " (related: maximum-hand-size-change)",
+        "402.2",
+        whole=(
+            r"your maximum hand size is (?:six|seven|eight|nine|ten|eleven|twelve|thirteen|fifteen|twenty)\.",
+            r"the chosen player's maximum hand size is (?:one|two|three|four|five|six|eight|ten)\.",
+            r"your maximum hand size is equal to the number of [^.,]+\.",
+            r"as long as [^.,]+, each opponent's maximum hand size is equal to seven minus the number of [^.,]+\.",
+        ),
+    ),
+    Dummy(
+        "previous-effect-instead-if",
+        "a sentence that changes the one before it: if the condition at its end holds as this resolves"
+        " (seven or more cards in your graveyard, a creature died this turn ...), this effect happens in"
+        " place of the earlier one, not after it"
+        " (related: alternative-effect-if, where the condition comes first)",
+        "608.2c",
+        whole=(
+            r"(?!.*\b(?:would|deals?|unless|then)\b)(?:add|return|create|destroy|exile|put|draw|counter|gain control of"
+            r"|you gain|you may|each player sacrifices|that player sacrifices|that player loses|that creature gets"
+            r"|it gets)\b [^.:\"]+? instead if (?:there are|you|a creature|an? [a-z ]+ left|its controller|an opponent|it's|this)"
+            r" ?[^.:\"]+\.",
+            r"put that card onto the battlefield instead of putting it into your hand if [^.,]+\.",
+            r"you may put that card onto the battlefield instead of putting it into your hand if [^.,]+\.",
+        ),
+    ),
+    # -- Searching other players' zones -------------------------------------------------
+    Dummy(
+        "search-players-library-and-exile",
+        "you search the named player's library for as many cards as stated (any cards, or of a kind) and"
+        " exile them, face down where it says so; that player then shuffles",
+        "701.23a",
+        whole=(
+            COST
+            + r"(?:for each player, )?search (?:target player's|target opponent's|that player's) library for"
+            r" (?:an?|(?:up to )?"
+            + _N
+            + r") (?:"
+            + _X
+            + r" )?cards?(?:, where x is [^.,]+,)?(?: and exile (?:it|them)|, exile them)(?: face down)?"
+            r"(?:, then (?:that|the) player shuffles)?\.(?: then that player shuffles\.)?",
+        ),
+    ),
+    Dummy(
+        "search-opponents-library-onto-battlefield",
+        "you search the named player's library for a card of the stated kind (or, for each permanent"
+        " named, one with its name) and put it onto the battlefield under your control; that player"
+        " then shuffles",
+        "701.23a",
+        whole=(
+            r"search (?:target opponent's|target player's|that player's) library for an? [^.:\"]+? card(?: with the same"
+            r" name)?(?: and|\.) put (?:that card|it) onto the battlefield under your control\."
+            r"(?: then that player shuffles\.)?",
+            r"for each "
+            + _X
+            + r", search that player's library for a card with the same name as that permanent\."
+            r" put those cards onto the battlefield under your control, then that player shuffles\.",
+        ),
+    ),
+    Dummy(
+        "exile-same-name-from-graveyard-hand-and-library",
+        "you search the named player's graveyard, hand and library for the cards with a given name (the"
+        " chosen name, or that of the object named) and exile them: any number of them, all of them, or"
+        " up to the stated number, though a card in a hidden zone needn't be found (CR 701.23b); that"
+        " player then shuffles; what comes after may count the cards exiled from the hand",
+        "701.23a",
+        whole=(
+            r"(?:choose target card in a graveyard other than a basic land card\. |choose an? (?:[a-z]+ )?card name"
+            r"(?: other than a basic land card name)?\. |if there are four or more card types among cards in your"
+            r" graveyard, )?"
+            r"search (?:its owner's|its controller's|target opponent's|target player's|that player's) graveyard, hand,"
+            r" and library for (?:any number of|all|up to four) cards with (?:that name|the chosen name|the same name as"
+            r" (?:that|the) [a-z ]+?)(?: and exile them|, exile those cards, then that player shuffles)\."
+            r"(?: then that player shuffles\.| that player shuffles, then creates [^.,]+ for each card exiled from their"
+            r" hand this way\.)?",
+            r"(?:exile all cards from target player's graveyard other than basic land cards\. )?for each card exiled this"
+            r" way, search that player's library for all cards with the same name as that card and exile them\."
+            r"(?: then that player shuffles\.)?",
+        ),
+    ),
+    Dummy(
+        "replace-hand-by-search",
+        "the target opponent puts the cards from their hand on top of their library; you search that"
+        " library for as many cards, which become that player's hand, and the library is shuffled",
+        "701.23a",
+        whole=(
+            COST
+            + r"target opponent puts the cards from their hand on top of their library\. search that player's library"
+            r" for that many cards\. (?:the|that) player puts those cards into their hand, then shuffles\.",
+            r"search that player's library for that many cards\.",
+            r"(?:the|that) player puts those cards into their hand, then shuffles\.",
+        ),
+    ),
+    Dummy(
+        "search-library-into-graveyard",
+        "you search the target player's library for up to the stated number of cards of the kind named"
+        " and put them into that player's graveyard; that player then shuffles",
+        "701.23a",
+        whole=(
+            r"search (?:target player's|target opponent's) library for up to "
+            + _N
+            + r" [^.:\"]+? and put them into (?:that player's|their) graveyard\.(?: then (?:the|that) player shuffles\.)?",
+        ),
+    ),
+    # -- Splitting cards between zones ----------------------------------------------------
+    Dummy(
+        "split-found-cards",
+        "the cards just found, chosen or revealed are split: you put the stated number of them (or the"
+        " chosen ones) in the first place named and the rest in the second (hand, graveyard,"
+        " battlefield, library)",
+        "608.2d",
+        whole=(
+            r"put (?:one|two)(?: of them)? into your hand and the (?:other|rest) into your graveyard\.",
+            r"put (?:one|two)(?: of them)? onto the battlefield(?: tapped)? and the (?:other|rest) into your hand"
+            r"(?:, then shuffle)?\.",
+            r"put the chosen cards? into your (?:graveyard|hand) and the (?:rest|other) (?:into your (?:hand|graveyard)|onto the"
+            r" battlefield(?: tapped)?)(?:, then shuffle)?\.",
+            r"shuffle the chosen cards into your library and put the rest (?:into your hand|onto the battlefield)\.",
+        ),
+    ),
+    Dummy(
+        "look-and-separate-into-piles",
+        "the named player looks at (or reveals, or exiles) the stated cards and separates them into two"
+        " piles, one face down and one face up where it says so; a player who isn't shown a face-down"
+        " pile can't look at it (CR 700.3)"
+        " (related: separate-into-piles, for piles of permanents)",
+        "700.3",
+        whole=(
+            r"(?:look at|reveal|they look at|target opponent looks at|an opponent looks at) the top (?:"
+            + _N
+            + r"|x plus one) cards of your library and separates? them into (?:two(?: face-down)? piles|a face-down pile"
+            r" and a face-up pile)\.",
+            r"exile (?:up to )?" + _N + r" target " + _X + r" and separate them into two piles\.",
+            r"an opponent separates those cards into two piles\.",
+            r"separate all " + _X + r" into two piles\.",
+            r"exile the top "
+            + _N
+            + r" cards of your library in a face-down pile, then exile the top "
+            + _N
+            + r" cards of your library in (?:another face-down|a face-up) pile\.",
+        ),
+    ),
+    Dummy(
+        "choose-between-piles",
+        "the named player chooses one of the piles just made (turning it face up where it says so), and"
+        " each pile's cards go where stated: one pile into your hand and the other into your graveyard,"
+        " one exiled and the other onto the battlefield",
+        "700.3",
+        whole=(
+            r"(?:put (?:one|that) pile into your hand and the other (?:into your graveyard|on the bottom of your library"
+            r" in any order))\.",
+            r"an opponent chooses one of (?:those|the) piles\.",
+            r"look at the cards in each pile, then turn a pile of your choice face up\.",
+            r"exile the pile of an opponent's choice and return the other to the battlefield\.",
+            r"exile one of those piles\.",
+            r"search the other pile for a card, put it into your hand, then shuffle the rest of that pile into your"
+            r" library\.",
+            r"put all cards from the pile of your choice onto the battlefield under your control and the rest into their"
+            r" owners' graveyards\.",
         ),
     ),
 )
