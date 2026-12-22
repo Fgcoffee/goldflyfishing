@@ -1,0 +1,80 @@
+{
+ "ir_version": 2,
+ "oracle_id": "1f499d39-b963-45c0-9604-d3cab98c9e05",
+ "name": "Temple Altisaur",
+ "card_hash": "8033a79877035847273cde128b052771",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "1f499d39-b963-45c0-9604-d3cab98c9e05",
+  "name": "Temple Altisaur",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Temple Altisaur",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Dinosaur"
+     ]
+    },
+    "oracle_text": "If a source would deal damage to another Dinosaur you control, prevent all but 1 of that damage.",
+    "power": "3",
+    "toughness": "4",
+    "colors": 1
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 3153,
+  "scryfall_uri": "https://scryfall.com/card/lcc/138/temple-altisaur?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "1f499d39-b963-45c0-9604-d3cab98c9e05",
+   "name": "Temple Altisaur",
+   "face": 0,
+   "face_name": "Temple Altisaur",
+   "card_hash": "8033a79877035847273cde128b052771",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "prevent-damage-if-would-be-dealt",
+       "text": "If a source would deal damage to another Dinosaur you control, prevent all but 1 of that damage."
+      }
+     ],
+     "text": "If a source would deal damage to another Dinosaur you control, prevent all but 1 of that damage."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

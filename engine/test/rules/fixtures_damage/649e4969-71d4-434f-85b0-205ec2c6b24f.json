@@ -1,0 +1,142 @@
+{
+ "ir_version": 2,
+ "oracle_id": "649e4969-71d4-434f-85b0-205ec2c6b24f",
+ "name": "Collective Inferno",
+ "card_hash": "276bfc7129f8232f126f90b39d4515f9",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "649e4969-71d4-434f-85b0-205ec2c6b24f",
+  "name": "Collective Inferno",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Collective Inferno",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nAs this enchantment enters, choose a creature type.\nDouble all damage that sources you control of the chosen type would deal.",
+    "colors": 8,
+    "keywords": [
+     "Double",
+     "Convoke"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 2900,
+  "scryfall_uri": "https://scryfall.com/card/ecl/132/collective-inferno?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "649e4969-71d4-434f-85b0-205ec2c6b24f",
+   "name": "Collective Inferno",
+   "face": 0,
+   "face_name": "Collective Inferno",
+   "card_hash": "276bfc7129f8232f126f90b39d4515f9",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 151,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "keywords": [
+        "Convoke"
+       ],
+       "text": "Convoke: tap to help pay"
+      }
+     ],
+     "text": "Convoke",
+     "functions_in": {
+      "$set": [
+       1,
+       4
+      ]
+     },
+     "keyword": "Convoke",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 4,
+      "controller": 1
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 214,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "keywords": [
+          "creature type"
+         ],
+         "text": "choose a creature type"
+        }
+       ],
+       "text": "as this enters"
+      }
+     ],
+     "text": "As this enchantment enters, choose a creature type."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "damage-amount-increase",
+       "text": "Double all damage that sources you control of the chosen type would deal."
+      }
+     ],
+     "text": "Double all damage that sources you control of the chosen type would deal."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

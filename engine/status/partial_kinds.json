@@ -6,6 +6,14 @@
   ],
   "rejected": []
  },
+ "additional-land-plays": {
+  "accepted": [
+   "Each player may play an additional land during each of their turns.",
+   "Each player may play an additional land on each of their turns.",
+   "You may play up to three additional lands this turn."
+  ],
+  "rejected": []
+ },
  "becomes-creature-until-end-of-turn": {
   "accepted": [
    "This artifact becomes a 1/1 Construct artifact creature until end of turn.",
@@ -98,6 +106,61 @@
    "If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
    "Until end of turn, this land becomes a 3/2 red Goblin creature with \"Whenever this creature attacks, create a 1/1 red Goblin creature token that's tapped and attacking.\" It's still a land.",
    "Until end of turn, this land becomes a 3/3 black Beholder creature with menace and \"Whenever this creature attacks, exile target card from defending player's graveyard.\" It's still a land."
+  ]
+ },
+ "block-additional-creatures": {
+  "accepted": [
+   "As long as this artifact is a creature, it can block an additional creature each combat.",
+   "Each creature you control can block an additional creature each combat.",
+   "Each creature you control with a +1/+1 counter on it can block an additional creature each combat.",
+   "Enchanted creature can block any number of creatures.",
+   "Equipped creature can block an additional creature each combat.",
+   "This creature can block an additional creature each combat as long as you're the monarch.",
+   "This creature can block an additional creature each combat for each Equipment attached to this creature.",
+   "This creature can block an additional creature each combat.",
+   "This creature can block an additional seven creatures each combat.",
+   "This creature can block any number of creatures."
+  ],
+  "rejected": [
+   "Target creature can block any number of creatures this turn."
+  ]
+ },
+ "blocker-filter-restriction": {
+  "accepted": [
+   "Black creatures you control can't be blocked this turn except by black creatures.",
+   "Creatures with power greater than this creature's power can't block it.",
+   "Creatures with power less than this creature's power can't block it.",
+   "Creatures you control can't be blocked except by legendary creatures.",
+   "Enchanted creature can't be blocked except by Walls.",
+   "Enchanted creature can't be blocked except by artifact creatures and/or white creatures.",
+   "Enchanted creature can't be blocked except by creatures with flying or reach.",
+   "Equipped creature can't be blocked except by Walls.",
+   "Slivers can't be blocked except by Slivers.",
+   "This Vehicle can't be blocked except by Vehicles.",
+   "This creature can't be blocked by Oxen.",
+   "This creature can't be blocked by black and/or red creatures.",
+   "This creature can't be blocked by creatures with greater power.",
+   "This creature can't be blocked by enchanted creatures or enchantment creatures.",
+   "This creature can't be blocked except by Rogues.",
+   "This creature can't be blocked except by Spirits.",
+   "This creature can't be blocked except by Walls and/or creatures with flying.",
+   "This creature can't be blocked except by Walls.",
+   "This creature can't be blocked except by artifact creatures and/or red creatures.",
+   "This creature can't be blocked except by artifact creatures and/or white creatures.",
+   "This creature can't be blocked except by black creatures.",
+   "This creature can't be blocked except by blue creatures.",
+   "This creature can't be blocked except by creatures with defender.",
+   "This creature can't be blocked except by creatures with flying or reach.",
+   "This creature can't be blocked except by creatures with flying.",
+   "this can't be blocked by creatures with greater power.",
+   "this can't be blocked except by artifact creatures.",
+   "this can't be blocked except by legendary creatures."
+  ],
+  "rejected": [
+   "Creatures you control with no abilities can't be blocked by creatures with abilities.",
+   "This creature can't be blocked by creatures that don't have a name.",
+   "This creature can't be blocked by creatures the monarch controls.",
+   "This creature can't be blocked by creatures with power 2 or greater as long as defending player controls a snow land."
   ]
  },
  "cast-only-restriction": {
@@ -432,11 +495,56 @@
    "If there are exactly two permanents named this on the battlefield, the \"legend rule\" doesn't apply to them."
   ]
  },
+ "mana-doesnt-empty": {
+  "accepted": [
+   "Players don't lose unspent mana as steps and phases end.",
+   "Until end of turn, you don't lose unspent red mana as steps and phases end.",
+   "You don't lose unspent green mana as steps and phases end.",
+   "You don't lose unspent red mana as steps and phases end."
+  ],
+  "rejected": []
+ },
  "mana-production-multiplied": {
   "accepted": [
    "If you tap a basic land for mana, it produces three times as much of that mana instead.",
    "If you tap a permanent for mana, it produces three times as much of that mana instead.",
    "If you tap a permanent for mana, it produces twice as much of that mana instead."
+  ],
+  "rejected": []
+ },
+ "max-attackers-blockers": {
+  "accepted": [
+   "As long as this is tapped, no more than one creature can attack you each combat.",
+   "No more than one creature can attack each combat.",
+   "No more than one creature can attack this each combat.",
+   "No more than one creature can attack you each combat.",
+   "No more than one creature can block each combat.",
+   "No more than two creatures can attack each combat.",
+   "No more than two creatures can attack you each combat.",
+   "No more than two creatures can block each combat."
+  ],
+  "rejected": []
+ },
+ "maximum-hand-size-change": {
+  "accepted": [
+   "Each opponent's maximum hand size is reduced by one.",
+   "Each opponent's maximum hand size is reduced by seven.",
+   "Each opponent's maximum hand size is reduced by two.",
+   "Your maximum hand size is five.",
+   "Your maximum hand size is increased by one.",
+   "Your maximum hand size is increased by two.",
+   "Your maximum hand size is reduced by four.",
+   "Your maximum hand size is reduced by three.",
+   "Your maximum hand size is reduced by two.",
+   "Your maximum hand size is two."
+  ],
+  "rejected": []
+ },
+ "min-blockers": {
+  "accepted": [
+   "Each creature you control with menace can't be blocked except by three or more creatures.",
+   "This creature can't be blocked except by six or more creatures.",
+   "This creature can't be blocked except by three or more creatures."
   ],
   "rejected": []
  },
@@ -593,6 +701,36 @@
    "Prevent all damage that would be dealt to you this turn by a source of your choice.",
    "Prevent all noncombat damage that would be dealt to equipped creature.",
    "Until your next turn, prevent all damage target permanent would deal."
+  ]
+ },
+ "prevent-damage-if-would-be-dealt": {
+  "accepted": [
+   "If a black source would deal damage to you, prevent 2 of that damage.",
+   "If a blue source would deal damage to you, prevent 2 of that damage.",
+   "If a creature would deal damage to you, prevent 1 of that damage.",
+   "If a green source would deal damage to you, prevent 2 of that damage.",
+   "If a red source would deal damage to you, prevent 2 of that damage.",
+   "If a source an opponent controls would deal damage to you or a permanent you control, prevent 1 of that damage.",
+   "If a source an opponent controls would deal damage to you, prevent 1 of that damage.",
+   "If a source would deal damage to a Cleric creature you control, prevent 1 of that damage.",
+   "If a source would deal damage to a planeswalker you control, prevent 1 of that damage.",
+   "If a source would deal damage to another Dinosaur you control, prevent all but 1 of that damage.",
+   "If a source would deal damage to equipped creature, prevent 2 of that damage.",
+   "If a source would deal damage to you or a Hero you control, prevent all but 1 of that damage.",
+   "If a source would deal damage to you or a creature you control, prevent 1 of that damage.",
+   "If a source would deal damage to you or a creature you control, prevent 2 of that damage.",
+   "If a source would deal damage to you or a permanent you control, prevent half that damage, rounded up.",
+   "If a source would deal damage to you, prevent 1 of that damage.",
+   "If a spell would deal damage to a permanent or player, prevent 1 damage that spell would deal to that permanent or player.",
+   "If a spell would deal damage to you or another permanent you control, prevent that damage.",
+   "If a white source would deal damage to you, prevent 2 of that damage.",
+   "If an artifact would deal damage to you, prevent 1 of that damage."
+  ],
+  "rejected": [
+   "As long as this artifact is untapped, if a creature would deal combat damage to you, prevent 1 of that damage.",
+   "If a creature would deal combat damage to you and/or one or more creatures you control, prevent X of that damage, where X is the number of age counters on this enchantment.",
+   "If a source would deal 3 or less damage to this creature, prevent that damage.",
+   "If a source would deal damage to equipped creature, prevent X of that damage, where X is the number of creatures you control."
   ]
  },
  "spell-cost-increase": {

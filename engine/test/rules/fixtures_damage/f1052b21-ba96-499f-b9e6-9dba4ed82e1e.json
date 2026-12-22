@@ -1,0 +1,109 @@
+{
+ "ir_version": 2,
+ "oracle_id": "f1052b21-ba96-499f-b9e6-9dba4ed82e1e",
+ "name": "Protector of the Crown",
+ "card_hash": "6aff06f93500ad8230127385b516becd",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "f1052b21-ba96-499f-b9e6-9dba4ed82e1e",
+  "name": "Protector of the Crown",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Protector of the Crown",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 5,
+       "text": "{5}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Giant",
+      "Soldier"
+     ]
+    },
+    "oracle_text": "When this creature enters, you become the monarch.\nAll damage that would be dealt to you is dealt to this creature instead.",
+    "power": "2",
+    "toughness": "5",
+    "colors": 1
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 11469,
+  "scryfall_uri": "https://scryfall.com/card/cn2/21/protector-of-the-crown?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "f1052b21-ba96-499f-b9e6-9dba4ed82e1e",
+   "name": "Protector of the Crown",
+   "face": 0,
+   "face_name": "Protector of the Crown",
+   "card_hash": "6aff06f93500ad8230127385b516becd",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 192,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "become the monarch"
+      }
+     ],
+     "text": "When this creature enters, you become the monarch.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "damage-redirect",
+       "text": "All damage that would be dealt to you is dealt to this creature instead."
+      }
+     ],
+     "text": "All damage that would be dealt to you is dealt to this creature instead."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

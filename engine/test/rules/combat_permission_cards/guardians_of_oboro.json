@@ -1,0 +1,90 @@
+{
+ "ir_version": 2,
+ "oracle_id": "42b28dfb-de4d-4005-b0d7-1db3917cf159",
+ "name": "Guardians of Oboro",
+ "card_hash": "8fae36e74ece6f51870757f3e379b540",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "42b28dfb-de4d-4005-b0d7-1db3917cf159",
+  "name": "Guardians of Oboro",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Guardians of Oboro",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Moonfolk",
+      "Samurai"
+     ]
+    },
+    "oracle_text": "Defender\nModified creatures you control can attack as though they didn't have defender. (Equipment, Auras you control, and counters are modifications.)",
+    "power": "3",
+    "toughness": "4",
+    "colors": 2,
+    "keywords": [
+     "Defender"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 24554,
+  "scryfall_uri": "https://scryfall.com/card/neo/56/guardians-of-oboro?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "42b28dfb-de4d-4005-b0d7-1db3917cf159",
+   "name": "Guardians of Oboro",
+   "face": 0,
+   "face_name": "Guardians of Oboro",
+   "card_hash": "8fae36e74ece6f51870757f3e379b540",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Defender",
+     "keyword": "Defender"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "attack-as-though-no-defender",
+       "text": "Modified creatures you control can attack as though they didn't have defender."
+      }
+     ],
+     "text": "Modified creatures you control can attack as though they didn't have defender."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
