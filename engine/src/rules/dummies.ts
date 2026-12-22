@@ -43,10 +43,11 @@ import { MAY_CHOOSE_NEW_TARGETS } from "./cr700_additional_rules/faces";
 import { event, EventKind, LEAVE_BATTLEFIELD_KINDS } from "../kernel/events";
 import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
+import { QUOTED_ABILITIES } from "./quoted_abilities";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "damage-redirect"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "becomes-creature-with-quoted-ability", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "damage-redirect"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -107,6 +108,7 @@ export function understoodWording(rule: string, text: string): boolean {
 
 const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "becomes-creature-until-end-of-turn": (e) => animationOf(String(e.text ?? "")) !== null,
+  "becomes-creature-with-quoted-ability": (e) => quotedAnimationOf(String(e.text ?? "")) !== null,
   "cast-only-restriction": (e) => castRestrictionOf(String(e.text ?? "")) !== null,
   "next-time-this-turn": (e) => nextTimeShieldOf(String(e.text ?? "")) !== null,
   "extra-tokens-instead": (e) => extraTokensOf(String(e.text ?? "")) !== null,
@@ -1124,6 +1126,71 @@ export function animationOf(text: string): Animation | null {
       if (!ANIMATION_KEYWORDS.has(k)) return null;
       out.keywords.push(k[0]!.toUpperCase() + k.slice(1));
     }
+  }
+  return out;
+}
+
+/** What "this land becomes a 3/3 ... creature with "<ability>"" says (Raging Ravine, the Genju). */
+export interface QuotedAnimation {
+  /** Null when the words set none: the granted ability sets them, in layer 7b (Svogthos, Chimeric Mass). */
+  power: number | null;
+  toughness: number | null;
+  types: CardType;
+  subtypes: string[];
+  colors: number;
+  keywords: string[];
+  /** The quoted ability, as the parser reads it (quoted_abilities.ts). */
+  abilities: Ability[];
+  /** Until end of turn if stated; otherwise until the game ends (CR 611.2a). */
+  duration: number;
+  /** "this land" / "it": the source; "enchanted Plains": the permanent the source (an Aura) enchants. */
+  recipient: "self" | "enchanted";
+  /** "If this land isn't a creature, it becomes ...": nothing happens if it already is one. */
+  onlyIfNotCreature: boolean;
+}
+
+/**
+ * Read "[Until end of turn, ][If this X isn't a creature, ](this X | it |
+ * enchanted W) becomes a [P/T] [colours] [Subtypes] [artifact] creature with
+ * [K and ]"<ability>"[ until end of turn]. [It's still a land.]". The types
+ * must be kept (CR 205.1b: "still a [type]", "artifact creature"), and the
+ * quoted ability must be one the parser reads in full; anything else
+ * returns null. Equipment is not read: an Equipment that becomes a creature
+ * must fall off what it equips (CR 301.5c), a state-based action this engine
+ * doesn't have yet (Iron Man Armor).
+ */
+export function quotedAnimationOf(text: string): QuotedAnimation | null {
+  const m = /^(until end of turn, )?(if this (?:land|artifact|permanent) isn't a creature, )?(this (?:land|artifact|permanent)|it|enchanted [A-Z][a-z]+) becomes an? (?:(\d+)\/(\d+) )?([^."]*?)\bcreature with (?:([a-z ,]+?),? and )?"([^"]+)"( until end of turn)?\.?(?: it's still an? (?:land|artifact|enchantment)\.)?$/i.exec(text.trim());
+  if (m === null) return null;
+  if (!/\b(?:it's|that's) still an? \w+|\bartifact creature\b/i.test(text)) return null; // CR 205.1b
+  const quoted = QUOTED_ABILITIES[m[8]!.trim()];
+  if (quoted === undefined || quoted.length === 0) return null;
+  const out: QuotedAnimation = {
+    power: m[4] === undefined ? null : Number(m[4]),
+    toughness: m[5] === undefined ? null : Number(m[5]),
+    types: CardType.CREATURE,
+    subtypes: [],
+    colors: 0,
+    keywords: [],
+    // CR 604.3a (2), (4): an ability granted by another effect is no characteristic-defining
+    // ability, so a quoted "power and toughness are each equal to ..." applies in layer 7b,
+    // in timestamp order (CR 613.4b, 613.7a), not in 7a.
+    abilities: quoted.map((a) => ({ ...a, is_characteristic_defining: false, functions_in: undefined }) as Ability),
+    duration: m[1] !== undefined || m[9] !== undefined ? Duration.END_OF_TURN : Duration.PERMANENT,
+    recipient: /^enchanted /i.test(m[3]!) ? "enchanted" : "self",
+    onlyIfNotCreature: m[2] !== undefined,
+  };
+  for (const word of m[6]!.split(/\s+/).filter((w) => w.length > 0)) {
+    const lower = word.toLowerCase();
+    if (lower === "and" || lower === "colorless") continue;
+    if (lower in ANIMATION_COLOURS) out.colors |= ANIMATION_COLOURS[lower]!;
+    else if (lower === "artifact") out.types |= CardType.ARTIFACT;
+    else if (/^[A-Z][A-Za-z'-]*$/.test(word)) out.subtypes.push(word);
+    else return null;
+  }
+  for (const k of (m[7] ?? "").toLowerCase().split(/,\s*(?:and\s+)?|\s+and\s+/).map((w) => w.trim()).filter((w) => w.length > 0)) {
+    if (!ANIMATION_KEYWORDS.has(k)) return null;
+    out.keywords.push(k[0]!.toUpperCase() + k.slice(1));
   }
   return out;
 }
