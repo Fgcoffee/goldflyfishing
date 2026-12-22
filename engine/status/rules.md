@@ -1029,6 +1029,24 @@ things, which I haven't started (for the auditor to decide):
   damage that would be dealt to ..." become static prevention effects.
   Targeted and chosen-source wordings stay unread (9 of 46). Test:
   `prevent_all_real.test.ts`. Unlock review: 0 errors, 0 differ.
+- **Built: `pt-defined-by-count`, the counted wordings** (22 Dec; Tarmogoyf
+  and the goyfs, Lhurgoyf, Consuming Aberration, Nighthawk Scavenger, Daxos,
+  Wintermoor Commander, Dauntless Dourbark, Masumaro, Territorial Kavu,
+  Duelist of the Mind, ...). CR 604.3, 613.4a: the placeholder becomes the
+  characteristic-defining ability it is, a static SET_PT on itself (the
+  other value UNCHANGED) that functions in every zone, so it is applied in
+  layer 7a and recomputed whenever characteristics are. Counts are COUNT
+  values (cards in graveyards by owner, CR 400.3; hands; exile; permanents
+  you control or on the battlefield), "card types among" and "basic land
+  types among" are sums of 0/1 terms (CR 205.2a, 305.6), devotion (700.5),
+  party (700.8), counters on it, cards drawn this turn; "twice", "N plus",
+  "X plus Y", "that number plus 1". layers.ts: a CDA's count that meets the
+  object itself (a Tarmogoyf in a graveyard) now reads it without that P/T
+  instead of recursing. Unread: values fixed as it entered (layer 7b),
+  chosen players and colours, "differently named", craft and exiled cards,
+  and life totals (a life change doesn't mark characteristics stale, so the
+  P/T would lag). 43 of 71 texts (43 cards). Test:
+  `pt_defined_by_count_real.test.ts` (cards in test/rules/data/).
 - **Built: `becomes-creature-with-quoted-ability`** (22 Dec; Raging Ravine,
   Restless Spire, Lavaclaw Reaches, Wandering Fumarole, Great Hall of the
   Biblioplex, Svogthos, Chimeric Mass, Genju of the Fields and Fens). The
@@ -1157,6 +1175,22 @@ things, which I haven't started (for the auditor to decide):
   Test: `block_additional_creatures_real.test.ts` (card IR in
   `test/rules/combat_permission_cards/`, exported by `ir_export fixtures
   --names`, since schema/fixtures.txt isn't ours to edit).
+- **Built: `attack-as-though-no-defender`** (22 Dec; High Alert, Felothar
+  the Steadfast, Ghalta the Immovable, Rolling Stones, Animate Wall,
+  Guardians of Oboro, Warmonger's Chariot, and the "as long as" defenders:
+  Demon Wall, Scuttlegator, Skyclave Sentinel, Thoughtbound Phantasm,
+  Faithbound Judge, Karsus Depthguard, Bristlepack Sentry, Drowsing
+  Tyrannodon, Ogre Jailbreaker, Slithering Shade, Novice Knight, Pillar of
+  War, Platypus-Bear, Backstreet Bruiser, Geist of the Lonely Vigil). CR
+  702.3b: a creature with defender can't attack; canAttack now asks
+  `attacksDespiteDefender` (an "as though" permission, CR 609.4b), its
+  conditions read as attackers are declared (CR 508.1a): counters on it,
+  its power, a creature with power N you control, an empty hand, a Gate, an
+  Aura or Equipment on it, a Lesson in your graveyard, counters among your
+  creatures, card types in your graveyard; "modified" is CR 700.9. Read 22
+  of 27 texts; the "this turn" conditions (an artifact entered, you've cast
+  / scried) and "As long as its power is 7 or greater" (whose "its" isn't
+  said) stay unread. Test: `attack_as_though_no_defender_real.test.ts`.
 - **Built: `divided-damage`** (22 Dec; Fire Covenant, Pyrokinesis,
   Electrolyze, Forked Bolt, Arc Lightning, Rolling Thunder ...). The
   sentence becomes a targeted DAMAGE with `divided` (a spell ability), the
