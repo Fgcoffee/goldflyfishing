@@ -15,6 +15,7 @@ opponent" meant every opponent. "Exile up to one other target creature"
 from __future__ import annotations
 
 from mtgfish.parser.compile import understood as _understood
+from mtgfish.parser.compile import working
 
 from dataclasses import replace
 
@@ -506,8 +507,13 @@ def _readable(db, name, fragment):
     ],
 )
 def test_what_the_engine_cannot_say_stays_unread(box, name, fragment):
+    # Unread, or read as a named placeholder the engine hasn't built (Perilous
+    # Predicament): either way it's switched off, never a sacrifice of the wrong things.
     _need(box, name)
-    assert not _readable(box.db, name, fragment)
+    abilities = [
+        a for f in parse_card(box.db.lookup(name)).faces for a in f.abilities if fragment in a.text
+    ]
+    assert abilities and not any(working(a) for a in abilities)
 
 
 @pytest.mark.parametrize(
