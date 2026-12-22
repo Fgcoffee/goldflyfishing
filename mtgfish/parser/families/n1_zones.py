@@ -22,6 +22,8 @@ _X = (
 _N = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|x|\d+)"
 #: A number of targets.
 _UP_TO = r"(?:up to (?:" + _N[3:-1] + r")|any number of|" + _N[3:-1] + r")"
+#: A plain target the grammar reads by itself.
+_PLAIN = r"(?:nonland permanent|creature|artifact|permanent|land|enchantment|planeswalker|creature you control)"
 #: A player who carries out an instruction.
 _PLAYER = (
     r"(?:target player|target opponent|up to one target player|each player|each opponent|each other player"
@@ -29,6 +31,16 @@ _PLAYER = (
 )
 #: Whose hand, library or graveyard a card goes to: its owner's (CR 400.3).
 _OWNERS = r"(?:its owner's|their owner's|their owners'|that card's owner's)"
+
+#: The controller of a target or enchanted permanent sacrifices, and what follows.
+_CONTROLLER_SACRIFICES = (
+    r"(?:the controller of target "
+    + _X
+    + r"|(?:enchanted|target) "
+    + _X
+    + r"'s controller) sacrifices (?:it|an? [a-z ]+ of their choice)"
+    r"(?:,? (?:then that player|and you) (?:creates? (?:a|two|three) [^.\"]+? tokens?(?: with [a-z]+)?|loses? \d life))?\."
+)
 
 DUMMIES = (
     # -- Positions in a library ------------------------------------------------
@@ -321,8 +333,6 @@ DUMMIES = (
             r"destroy (?:all|each) (?!.*\btokens created with\b)"
             + _X
             + r"(?: except for [^.]+)?\.",
-            r"destroy all [^.,]+ you control, all other auras attached to [^.,]+, and all other auras attached to"
-            r" [^.,]+\.",
         ),
     ),
     Dummy(
@@ -355,7 +365,6 @@ DUMMIES = (
             r"exile all opponents' graveyards\.",
             r"exile any number of target players' graveyards\.",
             r"exile all but the bottom card of (?:target player's|each opponent's|that player's) library\.",
-            r"target player exiles all cards from their hand face down\.",
         ),
     ),
     Dummy(
@@ -438,22 +447,6 @@ DUMMIES = (
             r"the chosen player's maximum hand size is (?:one|two|three|four|five|six|eight|ten)\.",
             r"your maximum hand size is equal to the number of [^.,]+\.",
             r"as long as [^.,]+, each opponent's maximum hand size is equal to seven minus the number of [^.,]+\.",
-        ),
-    ),
-    Dummy(
-        "previous-effect-instead-if",
-        "a sentence that changes the one before it: if the condition at its end holds as this resolves"
-        " (seven or more cards in your graveyard, a creature died this turn ...), this effect happens in"
-        " place of the earlier one, not after it"
-        " (related: alternative-effect-if, where the condition comes first)",
-        "608.2c",
-        whole=(
-            r"(?!.*\b(?:would|deals?|unless|then)\b)(?:add|return|create|destroy|exile|put|draw|counter|gain control of"
-            r"|you gain|you may|each player sacrifices|that player sacrifices|that player loses|that creature gets"
-            r"|it gets)\b [^.:\"]+? instead if (?:there are|you|a creature|an? [a-z ]+ left|its controller|an opponent|it's|this)"
-            r" ?[^.:\"]+\.",
-            r"put that card onto the battlefield instead of putting it into your hand if [^.,]+\.",
-            r"you may put that card onto the battlefield instead of putting it into your hand if [^.,]+\.",
         ),
     ),
     # -- Searching other players' zones -------------------------------------------------
@@ -543,8 +536,6 @@ DUMMIES = (
         "608.2d",
         whole=(
             r"put (?:one|two)(?: of them)? into your hand and the (?:other|rest) into your graveyard\.",
-            r"put (?:one|two)(?: of them)? onto the battlefield(?: tapped)? and the (?:other|rest) into your hand"
-            r"(?:, then shuffle)?\.",
             r"put the chosen cards? into your (?:graveyard|hand) and the (?:rest|other) (?:into your (?:hand|graveyard)|onto the"
             r" battlefield(?: tapped)?)(?:, then shuffle)?\.",
             r"shuffle the chosen cards into your library and put the rest (?:into your hand|onto the battlefield)\.",
@@ -589,6 +580,441 @@ DUMMIES = (
             r" library\.",
             r"put all cards from the pile of your choice onto the battlefield under your control and the rest into their"
             r" owners' graveyards\.",
+        ),
+    ),
+    # -- More unusual sets of objects -------------------------------------------------------
+    Dummy(
+        "return-any-number-described",
+        "any number of (or X, two, that many) objects of the kind the words describe - cards in your"
+        " graveyard, targeted where it says so, with a limit on the set as a whole (total mana value or"
+        " power, different names, a shared type, one of each colour), or permanents of a type of your"
+        " choice - are returned to the battlefield or to a hand"
+        " (related: return-up-to-described)",
+        "115.1",
+        whole=(
+            r"return (?:any number of(?: other)?(?: target)?|x target|two target|three target|that many) "
+            + _X
+            + r" from your graveyard to (?:the battlefield|your hand)(?: tapped)?(?:, where x is [^.]+)?\.",
+            r"return (?:any number of|x) target "
+            + _X
+            + r" to their (?:owner's hand|owners' hands)\.",
+            r"for each color, return up to one target (?:[a-z]+ )?card of that color from your graveyard to your hand\.",
+        ),
+    ),
+    Dummy(
+        "exile-targets-from-one-graveyard",
+        "exactly the stated number of target cards, all in the same graveyard, are exiled"
+        " (related: targets-from-single-graveyard, for up to that many)",
+        "601.2c",
+        whole=(r"exile " + _N + r" target (?:[a-z ]+ )?cards from a single graveyard\.",),
+    ),
+    Dummy(
+        "exile-until-event",
+        "the permanent(s) named, targeted or not, are exiled until the stated event (this leaves the"
+        " battlefield, another target leaves it, an opponent becomes the monarch); right after it they"
+        " return, and if it has already happened nothing is exiled (CR 610.3a)",
+        "610.3",
+        whole=(
+            r"exile (?!target "
+            + _PLAIN
+            + r" until this)(?:up to one |any number of )?(?:other )?(?:target )?"
+            + _X
+            + r" until (?:(?:this|it|target "
+            + _X
+            + r")(?: [a-z]+)? leaves the battlefield|an opponent becomes the monarch)\.",
+        ),
+    ),
+    Dummy(
+        "exile-up-to-described",
+        "up to the stated number of targets the words describe are exiled (permanents that are one or"
+        " more colours, cards in the graveyard named, one of each of several kinds, X as the words"
+        " define it)"
+        " (related: destroy-up-to-described)",
+        "115.1",
+        whole=(
+            r"exile (?!up to one target "
+            + _PLAIN
+            + r"\.)(?:up to (?:"
+            + _N[3:-1]
+            + r"|that many|twice x)|any number of|x|two|three) (?:other )?target (?!.*\bsingle graveyard\b)"
+            + _X
+            + r"(?:, where x is [^.]+)?\.",
+        ),
+    ),
+    Dummy(
+        "exile-chosen-graveyard-cards",
+        "without targeting: one card of the stated kind from each graveyard, up to one from the"
+        " graveyard named, or a graveyard's bottom card, is exiled; you choose as this resolves",
+        "608.2d",
+        whole=(
+            r"exile (?:an?|up to one) "
+            + _X
+            + r" card from (?:each|that player's|an opponent's) graveyard\.",
+            r"exile the (?:bottom|top) card of (?:target player's|your|each opponent's) graveyard\.",
+        ),
+    ),
+    Dummy(
+        "this-and-another-move-together",
+        "this (or the enchanted creature, or a target) and the other objects named move at the same"
+        " time to the same place: exile, their owners' hands, or the battlefield",
+        "608.2f",
+        whole=(
+            r"(?:exile|return) this and (?:up to one (?:other )?|another )?target "
+            + _X
+            + r"(?: to (?:their owner's hand|their owners' hands|the battlefield(?: tapped)?))?\.",
+            r"return enchanted (?:creature|permanent) and (?:this|all "
+            + _X
+            + r") to their owners' hands\.",
+            r"return another target " + _X + r" and all " + _X + r" to their owner's hand\.",
+        ),
+    ),
+    # -- Returning to the battlefield in a stated form or at a stated time ------------------
+    Dummy(
+        "return-in-stated-form",
+        "the card returns to the battlefield flipped, face down (or face up, your choice), or"
+        " transformed: with its back face up, and attached to the target the words name where it says"
+        " so; a card without that form stays where it is (CR 712.14a)",
+        "110.5b",
+        whole=(
+            r"return (?:it|this(?: from your graveyard)?) to the battlefield (?:flipped|face up or face down"
+            r"|under your control face down and tapped)\.",
+            r"return (?:it|this) to the battlefield transformed under your control attached to target "
+            + _X
+            + r"\.",
+        ),
+    ),
+    Dummy(
+        "return-at-players-next-step",
+        "the card returns to the battlefield, under the stated player's control and tapped where it says"
+        " so, at the beginning of that player's next upkeep or end step (or the next end step): a delayed"
+        " trigger that follows that one card",
+        "603.7",
+        whole=(
+            r"return (?:it|this|that card|the first card) to the battlefield (?:tapped )?under (?:its owner's|that"
+            r" player's|your) control at the beginning of (?:their|that player's|the) next (?:upkeep|end step)\.",
+        ),
+    ),
+    Dummy(
+        "move-this-from-stated-zone",
+        "an ability that functions in the zone it moves this card from: from the command zone, your"
+        " graveyard, or your graveyard or exile, this card goes onto the battlefield (tapped where"
+        " stated) or on top of your library",
+        "113.6m",
+        whole=(
+            r"put this onto the battlefield from the command zone\.",
+            r"return this from your graveyard or from exile to the battlefield(?: tapped)?\.",
+            r"put this from your graveyard on (?:top|the bottom) of your library\.",
+        ),
+    ),
+    Dummy(
+        "return-target-when-it-dies-this-turn",
+        "a delayed trigger set up for the rest of the turn on one target creature: when it dies (or is"
+        " put into your graveyard) this turn, that card returns to the battlefield, under your control"
+        " where stated",
+        "603.7c",
+        whole=(
+            COST
+            + r"when target creature(?: other than this(?: [a-z]+)?)? (?:dies|is put into your graveyard) this turn, return"
+            r" that card to the battlefield(?: under your control)?\.",
+        ),
+    ),
+    # -- Libraries: tops, bottoms, hands --------------------------------------------------------
+    Dummy(
+        "put-described-on-library",
+        "the objects named (two targets, every permanent of a kind, target cards of a kind in a"
+        " graveyard, the card just looked at) are put on the top or the bottom of their owners'"
+        " libraries; an owner of two or more arranges them, unless the words let you",
+        "401.4",
+        whole=(
+            r"put (?!target "
+            + _PLAIN
+            + r" on )(?:target|two target|three target|all|each|any number of target|up to "
+            + _N
+            + r" target (?!cards\b)) "
+            + _X
+            + r" on (?:top|the bottom) of (?:its owner's library|their owner's library|their owners' libraries"
+            r"|their library in any order)\.",
+            r"put that card on (?:top|the bottom) of (?:that player's|its owner's) library\.",
+            r"put the top card of your graveyard on the bottom of your library\.",
+        ),
+    ),
+    Dummy(
+        "put-this-and-others-on-library-then-shuffle",
+        "this and the creatures named (a target, those it blocks or is blocked by) are put on top of"
+        " their owners' libraries, then each of those players shuffles",
+        "701.24c",
+        whole=(
+            r"put this and (?:each|target) "
+            + _X
+            + r" on top of their owners' libraries, then those players shuffle(?: their libraries)?\.",
+        ),
+    ),
+    Dummy(
+        "player-puts-hand-cards-on-library",
+        "the named player(s) choose the stated number of cards in their hand (or take all of them) and"
+        " put them on the top or the bottom of their library, in the order they like",
+        "401.4",
+        whole=(
+            r"(?:"
+            + _PLAYER[3:-1]
+            + r") puts? (?:an?|two|three|the|any number of) cards? (?:from|in) (?:their|your) hand on (?:top|the bottom) of"
+            r" (?:their|your) library(?: in any order)?\.",
+            r"target player chooses (?:two|three) cards from their hand and puts them on top of their library in any"
+            r" order\.",
+        ),
+    ),
+    Dummy(
+        "bring-card-from-outside-the-game",
+        "you choose a card (or up to the stated number) you own from outside the game - your sideboard, in"
+        " a tournament - and put it into your hand or on top of your library, or shuffle the cards into"
+        " your library",
+        "400.11b",
+        whole=(
+            r"put a card you own from outside the game (?:into your hand|on top of your library)\.",
+            r"shuffle up to " + _N + r" cards you own from outside the game into your library\.",
+        ),
+    ),
+    # -- Going through a library ------------------------------------------------------------------
+    Dummy(
+        "exile-until",
+        "the player exiles cards from the top of their library until they exile a card of the kind named"
+        " (or as many, or as much total mana value, as named); what is done with the exiled cards is"
+        " read apart"
+        " (related: reveal-until)",
+        "701.13a",
+        whole=(
+            r"(?:(?:"
+            + _PLAYER[3:-1]
+            + r"|that spell's controller) )?exiles? cards from the top of (?:your|their) library until (?:you|they) (?:have )?exiled?"
+            r" (?:an?|x|two|three|cards with total) " + _X + r"(?:, where x is [^.]+)?\.",
+        ),
+    ),
+    Dummy(
+        "reveal-until-into-graveyard",
+        "the player reveals cards from the top of their library until the stated number of cards of the"
+        " kind named are revealed; all the revealed cards are put into their graveyard, in this sentence"
+        " or a later one"
+        " (related: reveal-until)",
+        "701.20a",
+        whole=(
+            r"(?:"
+            + _PLAYER[3:-1]
+            + r") reveals? cards from the top of their library until (?:they reveal (?:an?|x|two|three|four) [a-z]+ cards?"
+            r"|(?:two|three|four|x) [a-z]+ cards are revealed)(?:, then puts (?:those cards|all cards revealed this way)"
+            r" into their graveyard)?\.",
+            r"that player puts (?:all cards revealed this way|the revealed cards) into their graveyard\.",
+        ),
+    ),
+    Dummy(
+        "exile-from-library-described",
+        "the stated number of cards (that many, X, one for each opponent) are exiled from the top or the"
+        " bottom of the library named - yours, each opponent's, the player's the ability is about - face"
+        " down where it says so (CR 406.3)",
+        "701.13a",
+        whole=(
+            r"exile the (?:top|bottom) (?:card|(?:"
+            + _N[3:-1]
+            + r") cards) of (?:each opponent's|each player's|target opponent's|target player's|each of those opponents'|their)"
+            r" (?:library|libraries)(?: face down)?(?:, where x is [^.]+)?\.",
+            r"exile that many cards from the (?:top|bottom) of (?:your|their) library\.",
+            r"exile a card from the top of your library face down for each opponent you have\.",
+        ),
+    ),
+    Dummy(
+        "play-exiled-cards-for-duration",
+        "the named player may play (or cast) the cards just exiled for as long as they stay exiled, or"
+        " until the stated time, looking at face-down ones and spending mana as though it were of any"
+        " type where it says so; timing rules and costs still apply"
+        " (related: play-from-exile-with-this)",
+        "601.3",
+        whole=(
+            r"(?:for each of those cards, )?(?:(?:you|they|its owner|that player) may )?(?:look at and )?(?:play|cast)"
+            r" (?:those cards|that card|it|them|up to two of those cards|spells from among those cards)"
+            r" (?:for as long as (?:they remain|it remains) exiled|until the end of (?:your|their) next turn"
+            r"|until your next end step|for as long as you control this)"
+            r"(?:, and (?:you may spend mana as though it were mana of any color to cast"
+            r"|mana of any type can be spent to cast) (?:them|it|that spell|those spells))?\.",
+        ),
+    ),
+    # -- Cards leaving the stack, and cards that can't move ---------------------------------------
+    Dummy(
+        "exile-instead-of-graveyard-as-it-resolves",
+        "the spell the trigger is about goes to exile, not its owner's graveyard, as the last part of its"
+        " resolution, with the stated counter on it where it says so; if it is countered or leaves the"
+        " stack another way nothing changes",
+        "608.2n",
+        whole=(
+            r"exile (?:it|that card|that spell)(?: with an? [a-z]+ counter on it)? instead of putting it into"
+            r" (?:a|your|its owner's) graveyard as it resolves\.",
+        ),
+    ),
+    Dummy(
+        "cards-cant-enter-the-battlefield",
+        "objects of the stated kind (lands, or creature or permanent cards in graveyards or libraries)"
+        " can't enter the battlefield: whatever would put one there leaves it where it is, and a"
+        " resolving spell goes to the graveyard (CR 608.3e)",
+        "101.2",
+        whole=(
+            r"(?:(?:nonland )?(?:permanent|creature|artifact) cards in graveyards(?: and libraries)?|lands|creatures|artifacts)"
+            r" can't enter the battlefield\.",
+        ),
+    ),
+    Dummy(
+        "library-searches-limited",
+        "your opponents can't search libraries (any shuffle they are told to do still happens), or, when"
+        " an opponent would search a library, they look through only the top four cards of it instead"
+        " (CR 614.1a)"
+        " (related: players-cant-search-libraries)",
+        "101.2",
+        whole=(
+            r"your opponents can't search libraries\.",
+            r"if an opponent would search a library, that player searches the top (?:four|three|five) cards of that library"
+            r" instead\.",
+        ),
+    ),
+    Dummy(
+        "reveal-drawn-card",
+        "the named player reveals the first card they draw each turn (or each card they draw) as it is"
+        " drawn, by choice where it says so (CR 121.9); a linked trigger asks what was revealed this way",
+        "603.11",
+        whole=(
+            r"(?:you may )?reveal the first card you draw (?:each turn|on each of your turns)(?: as you draw it)?\.",
+            r"the chosen player reveals each card they draw\.",
+        ),
+    ),
+    # -- Triggers of cards that are not on the battlefield ------------------------------------------
+    Dummy(
+        "cycled-spell-trigger",
+        "an instant or sorcery with a trigger for being cycled: when you discard this card to pay for its"
+        " cycling, the ability triggers from the graveyard (or wherever the card went) and, as it"
+        " resolves, does the one simple thing stated, by choice where it says so",
+        "702.29c",
+        whole=(
+            r"when you cycle this card, (?:you may )?(?:"
+            r"(?:have )?it deals? \d+ damage to (?:each creature|target creature|any target)"
+            r"|(?:have )?target creature (?:gains?|gets?) [^.,]+ until end of turn"
+            r"|all creatures get [^.,]+ until end of turn"
+            r"|each opponent mills (?:two|three|four|five) cards"
+            r"|destroy all (?:artifacts and enchantments|lands|creatures)"
+            r"|gain \d+ life|tap target creature"
+            r"|put (?:a|two|three|four) \+1/\+1 counters? on target creature"
+            r"|counter target spell unless its controller pays \{\d\}"
+            r"|create an? \d/\d [a-z]+ [a-z]+ creature token"
+            r"|pay \{x\}\. if you do, create x \d/\d [a-z]+ [a-z]+ creature tokens"
+            r"|exile up to two target attacking creatures"
+            r"|return two target permanents to their owners' hands"
+            r"|prevent the next \d damage that would be dealt to any target this turn"
+            r"|target player discards (?:two|three) cards at random)\.",
+        ),
+    ),
+    Dummy(
+        "haunted-creature-dies-trigger",
+        "haunt on an instant or sorcery: this card is in exile, and when the creature it haunts dies, its"
+        " effect happens again - the stated player discards, you gain life for each player, or the"
+        " stated creature is destroyed and you create a Spirit",
+        "702.55c",
+        whole=(
+            r"when the creature this card haunts dies, (?:target player discards a card|you gain 1 life for each player"
+            r"|destroy target nonwhite, nonblack creature\. create a 1/1 white spirit creature token with flying)\.",
+        ),
+    ),
+    # -- Sacrifices, discards, and the ways out of them --------------------------------------------
+    Dummy(
+        "controller-sacrifices-named-permanent",
+        "the controller of the permanent named (a target, or the one this Aura enchants or enchanted)"
+        " sacrifices that permanent, or one of their choice of the stated kind; the token made or life"
+        " lost after it goes to the player the words name"
+        " (related: player-moves-own-objects)",
+        "701.21a",
+        whole=(
+            r"(?:when this aura leaves the battlefield, |at the beginning of your upkeep, |-\d: )?"
+            + _CONTROLLER_SACRIFICES,
+        ),
+    ),
+    Dummy(
+        "instruction-unless-player-acts",
+        "the stated thing (a sacrifice, a discard, a return, a card drawn) happens unless the player"
+        " named - each affected player for themselves, any player, a target opponent - pays the stated"
+        " mana or life or does the stated thing as this resolves"
+        " (related: damage-unless-punisher, unless-pays-described-amount)",
+        "118.12a",
+        whole=(
+            r"(?:when this [a-z]+ enters, )?each opponent (?:sacrifices an? [a-z ]+? of their choice|discards (?:a card|two cards))"
+            r" unless they (?:pay \{\d\}|discard an? (?:[a-z]+ )?card)\.",
+            r"for each [a-z]+, (?:its controller sacrifices (?:it|a permanent of their choice)|return it to its owner's hand)"
+            r" unless (?:they pay|that player pays) (?:x life|\{\d\})\.",
+            r"(?:sacrifice this|return two target creature cards from your graveyard to your hand) unless any player pays"
+            r" \{(?:\d|x)\}\.",
+            r"unless you pay (?:\{[^}]+\})+, tap this(?: [a-z]+)? and sacrifice a land of an opponent's choice\.",
+            r"draw a card unless target opponent sacrifices a creature of their choice or pays 3 life\.",
+            r"(?:destroy target [a-z]+|return that card to your hand) unless (?:its controller|target opponent) has this"
+            r"(?: [a-z]+)? deal \d damage to them\.",
+            r"that player returns a permanent they control to its owner's hand unless they pay \d life\.",
+        ),
+    ),
+    Dummy(
+        "sacrifice-described",
+        "you, or the players named, sacrifice as many permanents as the words say: any number, that many"
+        " (the damage dealt), half of a kind, two for a player with the most lands, or one of a stated"
+        " kind; each player chooses their own"
+        " (related: player-moves-own-objects)",
+        "701.21a",
+        whole=(
+            r"sacrifice (?:that many|any number of|half the) "
+            + _X
+            + r"(?:, rounded (?:up|down))?\.",
+            r"sacrifice an? (?:permanent|creature) that's " + _X + r"\.",
+            r"that source's controller sacrifices that many permanents of their choice\.",
+            r"each (?:player|opponent) who controls the most [a-z]+ sacrifices (?:an?|two|three) [a-z]+ of their choice\.",
+            r"their controllers sacrifice them\.",
+        ),
+    ),
+    Dummy(
+        "defending-player-moves-own-permanents",
+        "the player this creature is attacking (or, if it attacks a planeswalker or battle, that"
+        " object's controller or protector) exiles or sacrifices the stated permanents of their own,"
+        " which they choose"
+        " (related: player-moves-own-objects)",
+        "508.5",
+        whole=(
+            r"defending player (?:exiles|sacrifices) (?!an? (?:creature|permanent|land|artifact)(?: of their choice)?\.)(?:an?|two|three) "
+            + _X
+            + r"\.",
+        ),
+    ),
+    Dummy(
+        "discard-described",
+        "the player named (the enchanted one, or the opponent the trigger is about, where it says so)"
+        " discards as many cards as the words say: one, any number they choose (of a kind, where stated),"
+        " half their hand, all but one, one for each time this was kicked or for each counter they have,"
+        " or their whole hand",
+        "701.9a",
+        whole=(
+            r"(?:as this enters, )?discard (?:any number of|one or more|up to (?:x|two|three)) (?:[a-z]+ )?cards\.",
+            r"(?:"
+            + _PLAYER[3:-1]
+            + r"|an opponent) (?:may )?discards? (?:any number of cards|half the cards in their hand, rounded (?:up|down)"
+            r"|a card for each (?:time (?:it|this) was kicked|[a-z]+ counter they have))\.",
+            r"target player chooses a card in their hand and discards the rest\.",
+            r"at the beginning of enchanted player's end step, that player discards their hand\.",
+            r"that opponent discards a card\.",
+        ),
+    ),
+    Dummy(
+        "discard-chosen-from-shown-cards",
+        "the player reveals the stated number of cards from their hand, which they choose (or at random),"
+        " or you look at the hand; you then choose the stated number of the cards you have seen, and"
+        " those are discarded"
+        " (related: choose-discard-from-hand)",
+        "701.9b",
+        whole=(
+            r"target player reveals (?:a card|two cards|three cards|four cards) (?:at random )?from their hand"
+            r"(?:, then discards each nonland card revealed this way)?\.",
+            r"target (?:player|opponent) reveals a number of cards from their hand equal to [^.]+\.",
+            r"you choose two of them\.",
+            r"that player discards those cards\.",
+            r"(?:whenever this [a-z]+ deals combat damage to a player, )?look at that player's hand and choose a card from it\."
+            r" (?:the|that) player discards that card\.",
         ),
     ),
 )

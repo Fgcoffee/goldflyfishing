@@ -1,5 +1,5 @@
 /**
- * Mana kinds and the mana pool (CR 106, 500.4). Ported from ManaKind,
+ * Mana kinds and the mana pool (CR 106, 500.5). Ported from ManaKind,
  * SpendOnlyOn and ManaPool in mtgfish/rules/cr100_game_concepts/cr106_mana.py
  * (first ported by the rules session; payment is in ./payment.ts).
  *
@@ -135,7 +135,7 @@ export interface Bucket {
   count: number;
 }
 
-/** Mana a player has available; empties at each step and phase end (CR 500.4). */
+/** Mana a player has available; empties at each step and phase end (CR 500.5). */
 export interface ManaPool {
   buckets: Map<string, Bucket>;
 }
@@ -192,13 +192,15 @@ export function amountOfColor(pool: ManaPool, color: Color): number {
 }
 
 /**
- * Empty the pool, returning how much was lost (CR 500.4). With
+ * Empty the pool, returning how much was lost (CR 500.5). With
  * `keepCombatMana`, mana an effect keeps until end of combat stays; with
  * `keepTurnMana`, mana kept until end of turn stays.
  */
-export function clearPool(pool: ManaPool, keepCombatMana = false, keepTurnMana = false): number {
+export function clearPool(pool: ManaPool, keepCombatMana = false, keepTurnMana = false, keepColours = 0): number {
   let lost = 0;
   for (const [key, b] of [...pool.buckets]) {
+    // Upwelling (-1: all mana), Ashling (red): kept as steps and phases end.
+    if (keepColours === -1 || (keepColours !== 0 && (Number(b.kind.color) & keepColours) !== 0)) continue;
     if (keepCombatMana && b.kind.untilEndOfCombat) continue;
     if (keepTurnMana && b.kind.untilEndOfTurn) continue;
     lost += b.count;

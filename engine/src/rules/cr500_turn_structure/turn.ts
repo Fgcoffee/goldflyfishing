@@ -8,6 +8,7 @@
  * another cleanup step follows (CR 514.3a).
  */
 
+import { manaKeptAtStepEnd, maximumHandSize } from "../dummies";
 import { untapDuringOthersUntapStep } from "../dummies";
 import { Phase, Step } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -250,7 +251,7 @@ function emptyManaPools(game: Game, step: Step | null = null): void {
   // Mana kept until end of turn goes as the cleanup step ends (called with no step).
   const keepTurnMana = step !== null;
   for (const p of game.players) {
-    const lost = clearPool(p.manaPool, keepCombatMana, keepTurnMana);
+    const lost = clearPool(p.manaPool, keepCombatMana, keepTurnMana, manaKeptAtStepEnd(game, p.id)); // Upwelling (CR 500.5)
     if (lost > 0) emit(game, event(EventKind.MANA_EMPTIED, { player: p.id, amount: lost }));
   }
 }
@@ -369,11 +370,12 @@ function cleanupStep(game: Game): void {
 }
 
 /** CR 514.1: the active player discards down to their maximum hand size. */
-function discardToHandSize(game: Game): void {
+export function discardToHandSize(game: Game): void {
   const p = player(game, game.activePlayer);
   if (permitted(game, Act.DISCARD_TO_HAND_SIZE, { player: p.id }) !== null) return;
   const agent = agentFor(game, p.id) as Agent | undefined;
-  while (p.hand.length > p.maxHandSize) {
+  const maxHand = maximumHandSize(game, p.id, p.maxHandSize); // Reliquary-style changes (rules/dummies.ts)
+  while (p.hand.length > maxHand) {
     const choice = agent !== undefined ? agent.chooseDiscard(game, p.id) : (p.hand[p.hand.length - 1] as number);
     const obj = game.objects.get(choice) ?? (game.objects.get(p.hand[p.hand.length - 1] as number) as GameObject);
     discard(game, obj);

@@ -162,4 +162,9 @@ describe("blocker-filter-restriction", () => {
     const admiral = b.play("Azure Fleet Admiral", 0);
     expect(blocks(b, b.play("Grizzly Bears", 1), admiral)).toBe(true);
   });
+
+  it("\"greater power\" is read only for the source's own attack: an Aura's power isn't the attacker's", () => {
+    expect(understoodWording("blocker-filter-restriction", "This creature can't be blocked by creatures with greater power.")).toBe(true);
+    expect(understoodWording("blocker-filter-restriction", "Enchanted creature can't be blocked by creatures with greater power.")).toBe(false);
+  });
 });

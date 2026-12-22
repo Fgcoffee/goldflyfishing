@@ -267,18 +267,6 @@ MATCHES = [
         "as long as there are four or more card types among cards in your graveyard, each opponent's maximum hand size is equal to seven minus the number of those card types",
     ),
     (
-        "previous-effect-instead-if",
-        "add {b}{b}{b}{b}{b} instead if there are seven or more cards in your graveyard",
-    ),
-    (
-        "previous-effect-instead-if",
-        "put that card onto the battlefield instead of putting it into your hand if a creature died this turn",
-    ),
-    (
-        "previous-effect-instead-if",
-        "you may put that card onto the battlefield instead of putting it into your hand if a creature died this turn",
-    ),
-    (
         "search-players-library-and-exile",
         "{2}, {t}, sacrifice this artifact: search target player's library for three cards and exile them. then that player shuffles",
     ),
@@ -374,6 +362,299 @@ MATCHES = [
         "choose-between-piles",
         "put all cards from the pile of your choice onto the battlefield under your control and the rest into their owners' graveyards",
     ),
+    (
+        "return-any-number-described",
+        "return any number of permanent cards with different names from your graveyard to the battlefield",
+    ),
+    (
+        "return-any-number-described",
+        "return x target creatures of the creature type of your choice to their owner's hand",
+    ),
+    (
+        "return-any-number-described",
+        "for each color, return up to one target creature card of that color from your graveyard to your hand",
+    ),
+    ("exile-targets-from-one-graveyard", "exile two target sorcery cards from a single graveyard"),
+    ("exile-targets-from-one-graveyard", "exile x target cards from a single graveyard"),
+    ("exile-targets-from-one-graveyard", "exile four target cards from a single graveyard"),
+    (
+        "exile-until-event",
+        "exile target creature or enchantment you don't control until target enchantment you control leaves the battlefield",
+    ),
+    (
+        "exile-until-event",
+        "exile any number of other nontoken creatures you control until it leaves the battlefield",
+    ),
+    (
+        "exile-until-event",
+        "exile target creature an opponent controls until an opponent becomes the monarch",
+    ),
+    ("exile-up-to-described", "exile up to one target permanent that's one or more colors"),
+    ("exile-up-to-described", "exile up to two target cards from that player's graveyard"),
+    ("exile-up-to-described", "exile up to x target creatures"),
+    ("exile-chosen-graveyard-cards", "exile an instant or sorcery card from each graveyard"),
+    ("exile-chosen-graveyard-cards", "exile the bottom card of target player's graveyard"),
+    ("exile-chosen-graveyard-cards", "exile a creature or planeswalker card from each graveyard"),
+    (
+        "this-and-another-move-together",
+        "return this and target land card from your graveyard to the battlefield tapped",
+    ),
+    (
+        "this-and-another-move-together",
+        "return enchanted creature and all auras attached to that creature to their owners' hands",
+    ),
+    (
+        "this-and-another-move-together",
+        "return another target permanent you control and all auras you control attached to it to their owner's hand",
+    ),
+    (
+        "return-in-stated-form",
+        "return this from your graveyard to the battlefield face up or face down",
+    ),
+    (
+        "return-in-stated-form",
+        "return this to the battlefield transformed under your control attached to target opponent",
+    ),
+    ("return-in-stated-form", "return it to the battlefield flipped"),
+    (
+        "return-in-stated-form",
+        "return it to the battlefield transformed under your control attached to target creature or planeswalker an opponent controls",
+    ),
+    (
+        "return-at-players-next-step",
+        "return it to the battlefield tapped under its owner's control at the beginning of their next upkeep",
+    ),
+    (
+        "return-at-players-next-step",
+        "return the first card to the battlefield under its owner's control at the beginning of the next end step",
+    ),
+    (
+        "return-at-players-next-step",
+        "return that card to the battlefield under its owner's control at the beginning of that player's next end step",
+    ),
+    ("move-this-from-stated-zone", "put this onto the battlefield from the command zone"),
+    (
+        "move-this-from-stated-zone",
+        "return this from your graveyard or from exile to the battlefield tapped",
+    ),
+    ("move-this-from-stated-zone", "put this from your graveyard on top of your library"),
+    (
+        "return-target-when-it-dies-this-turn",
+        "sacrifice this: when target creature is put into your graveyard this turn, return that card to the battlefield",
+    ),
+    (
+        "return-target-when-it-dies-this-turn",
+        "when target creature is put into your graveyard this turn, return that card to the battlefield",
+    ),
+    (
+        "return-target-when-it-dies-this-turn",
+        "{t}: when target creature other than this creature dies this turn, return that card to the battlefield under your control",
+    ),
+    ("put-described-on-library", "put all creatures on the bottom of their owners' libraries"),
+    ("put-described-on-library", "put that card on the bottom of that player's library"),
+    (
+        "put-described-on-library",
+        "put the top card of your graveyard on the bottom of your library",
+    ),
+    (
+        "put-this-and-others-on-library-then-shuffle",
+        "put this and each creature it's blocking on top of their owners' libraries, then those players shuffle",
+    ),
+    (
+        "put-this-and-others-on-library-then-shuffle",
+        "put this and each creature blocking or blocked by it on top of their owners' libraries, then those players shuffle",
+    ),
+    (
+        "put-this-and-others-on-library-then-shuffle",
+        "put this and target creature on top of their owners' libraries, then those players shuffle their libraries",
+    ),
+    (
+        "player-puts-hand-cards-on-library",
+        "target opponent puts the cards from their hand on top of their library",
+    ),
+    (
+        "player-puts-hand-cards-on-library",
+        "target player chooses three cards from their hand and puts them on top of their library in any order",
+    ),
+    (
+        "player-puts-hand-cards-on-library",
+        "target opponent puts a card from their hand on top of their library",
+    ),
+    (
+        "bring-card-from-outside-the-game",
+        "put a card you own from outside the game on top of your library",
+    ),
+    (
+        "bring-card-from-outside-the-game",
+        "shuffle up to four cards you own from outside the game into your library",
+    ),
+    ("bring-card-from-outside-the-game", "put a card you own from outside the game into your hand"),
+    (
+        "exile-until",
+        "exile cards from the top of your library until you exile a nonland permanent card",
+    ),
+    ("exile-until", "exile cards from the top of your library until you exile a land card"),
+    (
+        "exile-until",
+        "exiles cards from the top of their library until they exile a nonland card with a different name than that spell",
+    ),
+    (
+        "reveal-until-into-graveyard",
+        "each opponent reveals cards from the top of their library until they reveal x land cards, then puts all cards revealed this way into their graveyard",
+    ),
+    ("reveal-until-into-graveyard", "that player puts the revealed cards into their graveyard"),
+    (
+        "reveal-until-into-graveyard",
+        "each opponent reveals cards from the top of their library until they reveal x land cards",
+    ),
+    (
+        "reveal-until-into-graveyard",
+        "that player puts all cards revealed this way into their graveyard",
+    ),
+    ("exile-from-library-described", "exile the top card of each opponent's library face down"),
+    ("exile-from-library-described", "exile that many cards from the bottom of your library"),
+    (
+        "exile-from-library-described",
+        "exile a card from the top of your library face down for each opponent you have",
+    ),
+    (
+        "play-exiled-cards-for-duration",
+        "you may look at and play those cards for as long as they remain exiled",
+    ),
+    ("play-exiled-cards-for-duration", "play those cards for as long as they remain exiled"),
+    (
+        "play-exiled-cards-for-duration",
+        "for each of those cards, its owner may play it for as long as it remains exiled",
+    ),
+    (
+        "exile-instead-of-graveyard-as-it-resolves",
+        "exile it instead of putting it into a graveyard as it resolves",
+    ),
+    (
+        "exile-instead-of-graveyard-as-it-resolves",
+        "exile that card with a dream counter on it instead of putting it into your graveyard as it resolves",
+    ),
+    (
+        "exile-instead-of-graveyard-as-it-resolves",
+        "exile that spell instead of putting it into its owner's graveyard as it resolves",
+    ),
+    (
+        "cards-cant-enter-the-battlefield",
+        "permanent cards in graveyards can't enter the battlefield",
+    ),
+    (
+        "cards-cant-enter-the-battlefield",
+        "creature cards in graveyards can't enter the battlefield",
+    ),
+    ("cards-cant-enter-the-battlefield", "lands can't enter the battlefield"),
+    ("library-searches-limited", "your opponents can't search libraries"),
+    (
+        "library-searches-limited",
+        "if an opponent would search a library, that player searches the top four cards of that library instead",
+    ),
+    ("reveal-drawn-card", "reveal the first card you draw on each of your turns"),
+    ("reveal-drawn-card", "the chosen player reveals each card they draw"),
+    ("reveal-drawn-card", "you may reveal the first card you draw each turn as you draw it"),
+    ("cycled-spell-trigger", "when you cycle this card, each opponent mills four cards"),
+    ("cycled-spell-trigger", "when you cycle this card, destroy all artifacts and enchantments"),
+    ("cycled-spell-trigger", "when you cycle this card, destroy all lands"),
+    (
+        "haunted-creature-dies-trigger",
+        "when the creature this card haunts dies, target player discards a card",
+    ),
+    (
+        "haunted-creature-dies-trigger",
+        "when the creature this card haunts dies, destroy target nonwhite, nonblack creature. create a 1/1 white spirit creature token with flying",
+    ),
+    (
+        "haunted-creature-dies-trigger",
+        "when the creature this card haunts dies, you gain 1 life for each player",
+    ),
+    (
+        "controller-sacrifices-named-permanent",
+        "when this aura leaves the battlefield, enchanted permanent's controller sacrifices it",
+    ),
+    (
+        "controller-sacrifices-named-permanent",
+        "at the beginning of your upkeep, enchanted permanent's controller sacrifices a nonland permanent of their choice, then that player loses 1 life",
+    ),
+    (
+        "controller-sacrifices-named-permanent",
+        "-2: target creature's controller sacrifices it, then that player creates a 5/5 red dragon creature token with flying",
+    ),
+    (
+        "instruction-unless-player-acts",
+        "when this class enters, each opponent discards two cards unless they discard a nonland card",
+    ),
+    (
+        "instruction-unless-player-acts",
+        "for each creature, its controller sacrifices a permanent of their choice unless they pay {1}",
+    ),
+    (
+        "instruction-unless-player-acts",
+        "return two target creature cards from your graveyard to your hand unless any player pays {x}",
+    ),
+    (
+        "instruction-unless-player-acts",
+        "unless you pay {b}{b}{b}, tap this and sacrifice a land of an opponent's choice",
+    ),
+    (
+        "instruction-unless-player-acts",
+        "draw a card unless target opponent sacrifices a creature of their choice or pays 3 life",
+    ),
+    (
+        "instruction-unless-player-acts",
+        "return that card to your hand unless target opponent has this deal 3 damage to them",
+    ),
+    (
+        "instruction-unless-player-acts",
+        "that player returns a permanent they control to its owner's hand unless they pay 2 life",
+    ),
+    ("sacrifice-described", "sacrifice any number of artifacts, enchantments, and/or tokens"),
+    ("sacrifice-described", "sacrifice a permanent that's one or more colors"),
+    (
+        "sacrifice-described",
+        "that source's controller sacrifices that many permanents of their choice",
+    ),
+    (
+        "sacrifice-described",
+        "each player who controls the most lands sacrifices two lands of their choice",
+    ),
+    ("sacrifice-described", "their controllers sacrifice them"),
+    (
+        "defending-player-moves-own-permanents",
+        "defending player exiles two permanents they control",
+    ),
+    (
+        "defending-player-moves-own-permanents",
+        "defending player sacrifices a creature with the least power among creatures they control",
+    ),
+    (
+        "defending-player-moves-own-permanents",
+        "defending player sacrifices a creature of their choice that's blocking it",
+    ),
+    ("discard-described", "discard one or more land cards"),
+    ("discard-described", "target opponent discards half the cards in their hand, rounded down"),
+    ("discard-described", "target player chooses a card in their hand and discards the rest"),
+    (
+        "discard-described",
+        "at the beginning of enchanted player's end step, that player discards their hand",
+    ),
+    ("discard-described", "that opponent discards a card"),
+    (
+        "discard-chosen-from-shown-cards",
+        "target player reveals two cards at random from their hand, then discards each nonland card revealed this way",
+    ),
+    (
+        "discard-chosen-from-shown-cards",
+        "target player reveals a number of cards from their hand equal to the number of allies you control",
+    ),
+    ("discard-chosen-from-shown-cards", "you choose two of them"),
+    ("discard-chosen-from-shown-cards", "that player discards those cards"),
+    (
+        "discard-chosen-from-shown-cards",
+        "whenever this creature deals combat damage to a player, look at that player's hand and choose a card from it. the player discards that card",
+    ),
 ]
 
 NON_MATCHES = [
@@ -424,6 +705,47 @@ NON_MATCHES = [
     "put one of them into your hand",
     "reveal the top five cards of your library",
     "look at the top four cards of your library",
+    "return target creature card from your graveyard to the battlefield",
+    "return up to two target creature cards from your graveyard to your hand",
+    "return target creature to its owner's hand",
+    "exile target creature",
+    "exile target nonland permanent an opponent controls until this leaves the battlefield, then you gain 2 life",
+    "exile up to two target cards from a single graveyard",
+    "exile up to one target creature, then return it to the battlefield under its owner's control",
+    "exile a creature card from your graveyard",
+    "return this from your graveyard to your hand",
+    "return it to the battlefield under your control",
+    "return it to the battlefield under its owner's control at the beginning of combat",
+    "when target creature dies this turn, draw a card",
+    "put target creature on top of its owner's library, then its controller loses 2 life",
+    "put two cards from your hand on top of your library",
+    "target opponent puts a card from their hand on top of their library unless they pay {1}",
+    "you may cast a spell you own from outside the game",
+    "exile the top card of your library",
+    "exile cards from the top of your library until you exile a nonland card, then put that card into your hand",
+    "target player reveals their hand",
+    "you may play that card this turn",
+    "exile it instead of putting it into your graveyard",
+    "creatures your opponents control can't enter tapped",
+    "players can't search libraries",
+    "search your library for a basic land card",
+    "reveal the top card of your library",
+    "when you cycle this card, you may draw a card",
+    "when you cycle a card, this creature gets +1/+1 until end of turn",
+    "when this creature dies, target player discards a card",
+    "target creature's controller loses 2 life",
+    "target player sacrifices a creature of their choice",
+    "sacrifice a creature",
+    "sacrifice this unless you pay {2}",
+    "counter target spell unless its controller pays {3}",
+    "each opponent loses 3 life unless they discard a card",
+    "defending player sacrifices a creature",
+    "defending player loses 2 life",
+    "discard a card",
+    "target player discards two cards",
+    "discard any number of cards, then draw that many cards",
+    "you choose a nonland card from it",
+    "you choose two of those cards",
 ]
 
 

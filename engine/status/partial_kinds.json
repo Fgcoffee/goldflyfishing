@@ -6,6 +6,14 @@
   ],
   "rejected": []
  },
+ "additional-land-plays": {
+  "accepted": [
+   "Each player may play an additional land during each of their turns.",
+   "Each player may play an additional land on each of their turns.",
+   "You may play up to three additional lands this turn."
+  ],
+  "rejected": []
+ },
  "becomes-creature-until-end-of-turn": {
   "accepted": [
    "This artifact becomes a 1/1 Construct artifact creature until end of turn.",
@@ -469,11 +477,48 @@
    "If there are exactly two permanents named this on the battlefield, the \"legend rule\" doesn't apply to them."
   ]
  },
+ "mana-doesnt-empty": {
+  "accepted": [
+   "Players don't lose unspent mana as steps and phases end.",
+   "Until end of turn, you don't lose unspent red mana as steps and phases end.",
+   "You don't lose unspent green mana as steps and phases end.",
+   "You don't lose unspent red mana as steps and phases end."
+  ],
+  "rejected": []
+ },
  "mana-production-multiplied": {
   "accepted": [
    "If you tap a basic land for mana, it produces three times as much of that mana instead.",
    "If you tap a permanent for mana, it produces three times as much of that mana instead.",
    "If you tap a permanent for mana, it produces twice as much of that mana instead."
+  ],
+  "rejected": []
+ },
+ "max-attackers-blockers": {
+  "accepted": [
+   "As long as this is tapped, no more than one creature can attack you each combat.",
+   "No more than one creature can attack each combat.",
+   "No more than one creature can attack this each combat.",
+   "No more than one creature can attack you each combat.",
+   "No more than one creature can block each combat.",
+   "No more than two creatures can attack each combat.",
+   "No more than two creatures can attack you each combat.",
+   "No more than two creatures can block each combat."
+  ],
+  "rejected": []
+ },
+ "maximum-hand-size-change": {
+  "accepted": [
+   "Each opponent's maximum hand size is reduced by one.",
+   "Each opponent's maximum hand size is reduced by seven.",
+   "Each opponent's maximum hand size is reduced by two.",
+   "Your maximum hand size is five.",
+   "Your maximum hand size is increased by one.",
+   "Your maximum hand size is increased by two.",
+   "Your maximum hand size is reduced by four.",
+   "Your maximum hand size is reduced by three.",
+   "Your maximum hand size is reduced by two.",
+   "Your maximum hand size is two."
   ],
   "rejected": []
  },
