@@ -1,0 +1,81 @@
+{
+ "ir_version": 2,
+ "oracle_id": "396efb56-7a54-4d91-b2ce-7f3c62c3238b",
+ "name": "Amrou Seekers",
+ "card_hash": "d8963f513324a2dcbccebaf96d96de03",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "396efb56-7a54-4d91-b2ce-7f3c62c3238b",
+  "name": "Amrou Seekers",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Amrou Seekers",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Kithkin",
+      "Rebel"
+     ]
+    },
+    "oracle_text": "This creature can't be blocked except by artifact creatures and/or white creatures.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 1
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 23416,
+  "scryfall_uri": "https://scryfall.com/card/tsr/2/amrou-seekers?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "396efb56-7a54-4d91-b2ce-7f3c62c3238b",
+   "name": "Amrou Seekers",
+   "face": 0,
+   "face_name": "Amrou Seekers",
+   "card_hash": "d8963f513324a2dcbccebaf96d96de03",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "blocker-filter-restriction",
+       "text": "This creature can't be blocked except by artifact creatures and/or white creatures."
+      }
+     ],
+     "text": "This creature can't be blocked except by artifact creatures and/or white creatures."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
