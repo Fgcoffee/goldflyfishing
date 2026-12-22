@@ -1166,6 +1166,24 @@ things, which I haven't started (for the auditor to decide):
   thresholds on The Eternity Elevator and Uthros, Lavinia's "only during an
   opponent's turn". Unlock review: 123 of 208 user games differ (36
   winners): those cards are in the user's decks and used to pay regardless.
+- **Built: `prevent-damage-if-would-be-dealt`** (22 Dec; Gisela, Temple
+  Altisaur, Reidane, Rem Karolus, Djeru, Orbs of Warding, Heart-Shaped Herb,
+  Hyperion, Urza's Armor, Guardian Seraph, Plated Pegasus, Hedron-Field
+  Purists, Shield of the Realm, Protection of the Hekma, the five Spheres,
+  Daunting Defender). CR 615.1a, 615.6: "If [source] would deal [combat]
+  damage to [recipient], prevent N of that damage / that damage" become
+  static PREVENT_DAMAGE effects (amount N, not a shield: each event, CR
+  615.7 is for spell-made shields). New in replacement.ts: `preventShare`,
+  "half that damage, rounded up" (Gisela) and "all but N" (Temple
+  Altisaur). Sources: "a source [an opponent controls]", a coloured source
+  (any zone), "a spell" (on the stack, CR 112.1), "a creature" / "an
+  artifact" (permanents, CR 109.2). Gisela's halving against a doubling is
+  ordered by the affected player (CR 616.1, the agent's
+  `orderReplacements`). Unread: Thunderstaff ("As long as ..."), Cover of
+  Winter and Shield of the Avatar (X), Callous Giant ("3 or less"): 21 of
+  25 texts (20 of 24 distinct wordings). Test: `prevent_some_real.test.ts`; its cards' IR is in
+  `engine/test/rules/fixtures_damage/` (`addRealDocuments`), since
+  schema/fixtures is others' to regenerate.
 - **Built: `maximum-hand-size-change`, `additional-land-plays`,
   `mana-doesnt-empty`** (22 Dec). CR 402.2 / 514.1: Minamo Scrollkeeper, the
   Misers, Thought Eaters, Null Profusion, Necrodominance change the maximum

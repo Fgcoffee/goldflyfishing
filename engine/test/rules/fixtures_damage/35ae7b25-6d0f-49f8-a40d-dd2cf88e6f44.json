@@ -1,0 +1,254 @@
+{
+ "ir_version": 2,
+ "oracle_id": "35ae7b25-6d0f-49f8-a40d-dd2cf88e6f44",
+ "name": "Reidane, God of the Worthy // Valkmira, Protector's Shield",
+ "card_hash": "2480813c8cff2ce1c01ebdc57e96106d",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "35ae7b25-6d0f-49f8-a40d-dd2cf88e6f44",
+  "name": "Reidane, God of the Worthy // Valkmira, Protector's Shield",
+  "layout": 4,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Reidane, God of the Worthy",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "God"
+     ]
+    },
+    "oracle_text": "Flying, vigilance\nSnow lands your opponents control enter tapped.\nNoncreature spells your opponents cast with mana value 4 or greater cost {2} more to cast.",
+    "power": "2",
+    "toughness": "3",
+    "colors": 1,
+    "keywords": [
+     "Flying",
+     "Vigilance"
+    ]
+   },
+   {
+    "$": "FaceDef",
+    "name": "Valkmira, Protector's Shield",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 1
+    },
+    "oracle_text": "If a source an opponent controls would deal damage to you or a permanent you control, prevent 1 of that damage.\nWhenever you or another permanent you control becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}.",
+    "colors": 1,
+    "keywords": [
+     "Flying",
+     "Vigilance"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 6482,
+  "scryfall_uri": "https://scryfall.com/card/khm/21/reidane-god-of-the-worthy-valkmira-protectors-shield?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "35ae7b25-6d0f-49f8-a40d-dd2cf88e6f44",
+   "name": "Reidane, God of the Worthy // Valkmira, Protector's Shield",
+   "face": 0,
+   "face_name": "Reidane, God of the Worthy",
+   "card_hash": "2480813c8cff2ce1c01ebdc57e96106d",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "vigilance",
+     "keyword": "vigilance"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 153,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 16,
+        "supertypes_all": 8,
+        "controller": 2
+       },
+       "text": "those permanents enter tapped"
+      }
+     ],
+     "text": "Snow lands your opponents control enter tapped."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 152,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_none": 4,
+        "zones": {
+         "$set": [
+          4
+         ]
+        },
+        "controller": 2,
+        "is_ability": false,
+        "mana_value": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 4
+         }
+        }
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "duration": 0,
+       "text": "costs less to cast"
+      }
+     ],
+     "text": "Noncreature spells your opponents cast with mana value 4 or greater cost {2} more to cast."
+    }
+   ],
+   "failures": []
+  },
+  {
+   "ir_version": 2,
+   "oracle_id": "35ae7b25-6d0f-49f8-a40d-dd2cf88e6f44",
+   "name": "Reidane, God of the Worthy // Valkmira, Protector's Shield",
+   "face": 1,
+   "face_name": "Valkmira, Protector's Shield",
+   "card_hash": "2480813c8cff2ce1c01ebdc57e96106d",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "prevent-damage-if-would-be-dealt",
+       "text": "If a source an opponent controls would deal damage to you or a permanent you control, prevent 1 of that damage."
+      }
+     ],
+     "text": "If a source an opponent controls would deal damage to you or a permanent you control, prevent 1 of that damage."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-trigger-you-or-another",
+       "text": "Whenever you or another permanent you control becomes the target of a spell or ability an opponent controls"
+      }
+     ],
+     "text": "Whenever you or another permanent you control becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "text": "Whenever you or another permanent you control becomes the target of a spell or ability an opponent controls"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever you or another permanent you control becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}.",
+     "reason": "unreadable trigger condition",
+     "remaining": [
+      "Whenever",
+      "you",
+      "or",
+      "another",
+      "permanent",
+      "you",
+      "control",
+      "becomes",
+      "the",
+      "target",
+      "of",
+      "a",
+      "spell",
+      "or",
+      "ability",
+      "an",
+      "opponent",
+      "controls",
+      ",",
+      "counter",
+      "that",
+      "spell",
+      "or",
+      "ability",
+      "unless",
+      "its",
+      "controller",
+      "pays",
+      "{1}",
+      "."
+     ],
+     "rule": "trigger"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

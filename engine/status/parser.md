@@ -4,6 +4,15 @@ Update this file with every push: what landed, what's next, and any
 **Questions for the auditor** (the auditor reads it, and every commit
 message, at each check-in; direct messages to the auditor are refused).
 
+## 22-24 Dec window
+
+- Push 1 (16:15, 22 Dec):
+  - A known body now keeps its trigger: an unread trigger or activated body in a registered whole-kind shape takes that kind, with the trigger or cost kept.
+  - Kinds the engine already builds are excluded, and so are bonus kinds.
+  - New kinds: piles-choose-attackers (Fight or Flight) and pay-or-cant-attack-you (Champions of Minas Tirith). Those are the two regressions the auditor flagged from ff840ef.
+  - Rules agent: unbuilt whole kinds can now appear as the body of a trigger or activated ability.
+- Not done: the 23:50 regeneration the auditor asked for on 19 Dec. The session was idle until 22 Dec.
+
 ## 19 Dec evening window (17:30-23:30)
 
 - Push 1:
