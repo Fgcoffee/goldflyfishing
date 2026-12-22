@@ -45,7 +45,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "copy-spell", "create-token-copy"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -114,6 +114,8 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "nonbasic-lands-are-type": (e) => bloodMoonTypeOf(String(e.text ?? "")) !== null,
   "prevent-all-damage": (e) => preventAllOf(String(e.text ?? "")) !== null,
   "lace-colour": (e) => laceColourOf(String(e.text ?? "")) !== null,
+  "copy-spell": (e) => copySpellOf(String(e.text ?? "")) !== null,
+  "create-token-copy": (e) => tokenCopyOf(String(e.text ?? "")) !== null,
   "spell-count-limit": (e) => spellLimitOf(String(e.text ?? "")) !== null,
   "damage-cant-be-prevented": (e) => unpreventableOf(String(e.text ?? "")) !== null,
   "mana-production-multiplied": (e) => manaMultiplierOf(String(e.text ?? "")) !== null,
@@ -1054,7 +1056,7 @@ export function isInactive(ability: Ability): boolean {
 export function activeAbilities(abilities: readonly Ability[]): readonly Ability[] {
   const kept = abilities.some(isInactive) ? abilities.filter((a) => !isInactive(a)) : abilities;
   return kept.some(isExpanded)
-    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : isPreventAllStatic(a) ? preventAllStatic(a) : a))
+    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : isPreventAllStatic(a) ? preventAllStatic(a) : isCopyAbility(a) ? copyAbility(a) : a))
     : kept;
 }
 
@@ -1181,7 +1183,7 @@ function preventAllStatic(a: Ability): Ability {
 }
 
 const isBloodMoon = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "nonbasic-lands-are-type" && bloodMoonTypeOf(String(e.text ?? "")) !== null);
-const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a) || isPreventAllStatic(a);
+const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a) || isPreventAllStatic(a) || isCopyAbility(a);
 
 /** "Nonbasic lands are Mountains." (Blood Moon, Harbinger of the Seas): the basic land type, or null. */
 export function bloodMoonTypeOf(text: string): string | null {
@@ -1534,6 +1536,7 @@ export function resolveDummy(
   remembered: readonly ObjectId[] = [],
 ): boolean {
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
+  if (effect.rule === "copy-spell" && !list(effect.keywords).includes(COPY_THE_SPELL_CAST)) return copySpellLater(game, controller, source, effect);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
   if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage"].includes(String(effect.rule))) return true;
@@ -2860,4 +2863,168 @@ export function attackConditionHolds(game: Game, obj: GameObject, defending?: Pl
     const t = types[kind.toLowerCase()];
     return t !== undefined ? hasType(c, t) : hasSubtype(c, kind);
   });
+}
+
+// -- copy-spell, create-token-copy (CR 707.10, 707.2, 707.9) ------------------------------
+
+const INSTANT_OR_SORCERY = CardType.INSTANT | CardType.SORCERY;
+/** A permanent spell: one of the permanent card types (CR 110.4; a land is never a spell, CR 305.9). */
+const PERMANENT_SPELL_TYPES = CardType.ARTIFACT | CardType.BATTLE | CardType.CREATURE | CardType.ENCHANTMENT | CardType.PLANESWALKER;
+/** The keyword on the copy a "when you next cast" trigger makes: it copies the spell its event was about. */
+export const COPY_THE_SPELL_CAST = "copy the spell that was cast";
+
+export type CopySpellRead =
+  | { next: true; count: number; manaValueMax: number | null }
+  | { next: false; count: number; filter: Record<string, unknown>; newTargets: boolean };
+
+/**
+ * copy-spell wordings read. "When you next cast an instant or sorcery spell
+ * [with mana value N or less] this turn, copy that spell [twice]. You may
+ * choose new targets for the cop(y|ies)." (Galvanic Iteration, Doublecast,
+ * Ral, Storm Conduit, Complete the Circuit, Dual Strike, Gadwick's First
+ * Duel, Rimefire Torque, ...); "Copy target instant or sorcery spell twice.
+ * ..." (Echo Mage); "Copy target permanent spell you control three times."
+ * (Myojin of Cryptic Dreams). Others (copy counts from the game, "X times",
+ * "except ...", "that targets you", "that wasn't cast"): null.
+ */
+export function copySpellOf(text: string): CopySpellRead | null {
+  const t = text.trim().toLowerCase().replace(/\s+/g, " ");
+  const times = (w: string | undefined): number => (w === undefined ? 1 : w === "twice" ? 2 : 3);
+  let m = /^when you next cast an instant or sorcery spell(?: with mana value (\d+) or less)? this turn, copy (?:that spell|it)(?: (twice))?\. you may choose new targets for the cop(?:y|ies)\.?$/.exec(t);
+  if (m !== null) return { next: true, count: times(m[2]), manaValueMax: m[1] === undefined ? null : Number(m[1]) };
+  m = /^copy target instant or sorcery spell(?: (twice|three times))?\. you may choose new targets for the cop(?:y|ies)\.?$/.exec(t);
+  if (m !== null) return { next: false, count: times(m[1]), newTargets: true, filter: { $: "ObjectFilter", types_any: INSTANT_OR_SORCERY, zones: { $set: [Zone.STACK] }, is_ability: false } };
+  m = /^copy target permanent spell you control(?: (twice|three times))?\.?$/.exec(t);
+  if (m !== null) return { next: false, count: times(m[1]), newTargets: false, filter: { $: "ObjectFilter", types_any: PERMANENT_SPELL_TYPES, controller: ir("ControllerRelation.YOU"), zones: { $set: [Zone.STACK] }, is_ability: false } };
+  return null;
+}
+
+export type TokenCopyRead = {
+  filter: Record<string, unknown>;
+  tapped: boolean;
+  notLegendary: boolean;
+  keywords: string[];
+  /** "At the beginning of the end step, sacrifice / exile this token." as an ability of the token (CR 707.9a). */
+  endStep: "SACRIFICE" | "EXILE" | null;
+};
+
+/**
+ * create-token-copy wordings read (CR 707.2, 707.9, 111.1): "Create a
+ * [tapped] token that's a copy of target creature [you control] | target
+ * token you control[, except <exceptions>]." The exceptions read: "it isn't
+ * legendary", "the token has flying and it isn't legendary", "it has haste
+ * and \"At the beginning of the end step, sacrifice|exile this token.\""
+ * (Quantum Misalignment, Multiversal Recruitment, Irenicus's Vile
+ * Duplication, Electroduplicate, Kindle the Inner Flame, Chandra,
+ * Flameshaper, Heat Shimmer, Replicator). Others: null.
+ */
+export function tokenCopyOf(text: string): TokenCopyRead | null {
+  const t = text.trim().toLowerCase().replace(/[“”]/g, '"').replace(/\s+/g, " ");
+  const m = /^create a (tapped )?token that's a copy of target (creature you control|creature|token you control)(?:, except (.+?))?\.?$/.exec(t);
+  if (m === null) return null;
+  const what = m[2]!;
+  const filter =
+    what === "creature"
+      ? { $: "ObjectFilter", types_all: CardType.CREATURE, zones: { $set: [Zone.BATTLEFIELD] } }
+      : what === "creature you control"
+        ? { $: "ObjectFilter", types_all: CardType.CREATURE, controller: ir("ControllerRelation.YOU"), zones: { $set: [Zone.BATTLEFIELD] } }
+        : { $: "ObjectFilter", is_token: true, controller: ir("ControllerRelation.YOU"), zones: { $set: [Zone.BATTLEFIELD] } };
+  const out: TokenCopyRead = { filter, tapped: m[1] !== undefined, notLegendary: false, keywords: [], endStep: null };
+  const except = m[3];
+  if (except === undefined) return out;
+  if (except === "it isn't legendary") return { ...out, notLegendary: true };
+  if (except === "the token has flying and it isn't legendary") return { ...out, notLegendary: true, keywords: ["Flying"] };
+  const e = /^it has haste and "at the beginning of the end step, (sacrifice|exile) this token\.?"$/.exec(except);
+  if (e !== null) return { ...out, keywords: ["Haste"], endStep: e[1] === "exile" ? "EXILE" : "SACRIFICE" };
+  return null;
+}
+
+const isReadCopy = (e: Effect): boolean =>
+  num(e.kind) === DUMMY && ((e.rule === "copy-spell" && copySpellOf(String(e.text ?? "")) !== null) || (e.rule === "create-token-copy" && tokenCopyOf(String(e.text ?? "")) !== null));
+const holdsReadCopy = (effects: readonly Effect[]): boolean => effects.some((e) => isReadCopy(e) || holdsReadCopy(list(e.children)) || holdsReadCopy(list(e.otherwise)));
+const isCopyAbility = (a: Ability): boolean => holdsReadCopy(list(a.effects));
+
+/**
+ * The copy placeholder as IR the engine runs. "Copy target ... spell": the
+ * engine's COPY_SPELL (CR 707.10; "you may choose new targets", 707.10c).
+ * "Create a token that's a copy of target ...": the placeholder, now
+ * targeted (CR 115.1), carried out as it resolves (resolveTokenCopy). "When
+ * you next cast ...": the placeholder, which creates the delayed trigger as
+ * it resolves (copySpellLater). An instant's or sorcery's ability is its
+ * spell ability (CR 113.3a).
+ */
+function copyAbility(a: Ability): Ability {
+  let out = EXPANDED.get(a);
+  if (out !== undefined) return out;
+  const expand = (e: Effect): Effect => {
+    const rebuilt = { ...e, children: list(e.children).map(expand), otherwise: list(e.otherwise).map(expand) } as Effect;
+    if (!isReadCopy(e)) return list(e.children).length || list(e.otherwise).length ? rebuilt : e;
+    const text = String(e.text ?? "");
+    if (e.rule === "create-token-copy") return { ...e, targets: tokenCopyOf(text)!.filter, is_targeted: true } as unknown as Effect;
+    const read = copySpellOf(text)!;
+    if (read.next) return e;
+    return {
+      $: "Effect", kind: ir("EffectKind.COPY_SPELL"), targets: read.filter, is_targeted: true,
+      amount: { $: "Value", constant: read.count }, keywords: read.newTargets ? [MAY_CHOOSE_NEW_TARGETS] : [], text,
+    } as unknown as Effect;
+  };
+  out = {
+    ...a,
+    ...(num(a.kind) === ir("AbilityKind.STATIC") ? { kind: ir("AbilityKind.SPELL") } : {}),
+    effects: list(a.effects).map(expand),
+  } as unknown as Ability;
+  EXPANDED.set(a, out);
+  return out;
+}
+
+/**
+ * "When you next cast an instant or sorcery spell this turn, copy that
+ * spell": a delayed triggered ability (CR 603.7a), triggering once, the next
+ * time (CR 603.7b), and only this turn. Its copy is made even if the spell
+ * has left the stack by then, from the spell as it last existed (Doublecast's
+ * and Galvanic Iteration's rulings).
+ */
+export function copySpellLater(game: Game, controller: PlayerId, source: ObjectId, effect: Effect): boolean {
+  const read = copySpellOf(String(effect.text ?? ""));
+  if (read === null || !read.next) return false;
+  const subject: Record<string, unknown> = { $: "ObjectFilter", types_any: INSTANT_OR_SORCERY, zones: { $set: [Zone.STACK] }, is_ability: false };
+  if (read.manaValueMax !== null) subject.mana_value = { $: "NumericConstraint", comparison: ir("Comparison.LE"), value: { $: "Value", constant: read.manaValueMax } };
+  const trigger = {
+    $: "TriggerCondition", event_kinds: { $set: [EventKind.CAST_SPELL] }, players: { $: "PlayerFilter", scope: ir("PlayerScope.YOU") }, subject,
+    text: "when you next cast an instant or sorcery spell this turn",
+  };
+  const copy = { $: "Effect", kind: DUMMY, rule: "copy-spell", keywords: [COPY_THE_SPELL_CAST], amount: { $: "Value", constant: read.count }, text: String(effect.text ?? "") };
+  const delayed = delayedTrigger(trigger as never, [copy as unknown as Effect], controller, source);
+  delayed.lastTurn = game.turn;
+  game.delayedTriggers.push(delayed);
+  return true;
+}
+
+/**
+ * CR 707.2, 707.9b, 111.1: a token copy of each target, with the read
+ * exceptions as part of its copiable values: no longer legendary, with the
+ * added keywords, and with the end-step ability (CR 707.9a). The tokens.
+ */
+export function makeTokenCopies(game: Game, controller: PlayerId, source: ObjectId, effect: Effect, originals: readonly GameObject[]): ObjectId[] {
+  const read = tokenCopyOf(String(effect.text ?? ""));
+  if (read === null) return [];
+  const made: ObjectId[] = [];
+  for (const original of originals) {
+    const card = copyTokenCard(game, original, { $: "TokenSpec" } as TokenSpec);
+    const faces = card.faces.map((f) => (read.notLegendary ? { ...f, type_line: { ...f.type_line, supertypes: f.type_line.supertypes & ~ir("Supertype.LEGENDARY") } } : f));
+    const added: Ability[] = read.keywords.map((k) => ({ $: "Ability", kind: ir("AbilityKind.STATIC"), keyword: k, text: k }) as unknown as Ability);
+    if (read.endStep !== null) {
+      const verb = read.endStep === "EXILE" ? "exile" : "sacrifice";
+      added.push({
+        $: "Ability",
+        kind: ir("AbilityKind.TRIGGERED"),
+        trigger: { $: "TriggerCondition", event_kinds: { $set: [EventKind.END_STEP] }, text: "at the beginning of the end step" },
+        effects: [{ $: "Effect", kind: ir(`EffectKind.${read.endStep}`), targets: { $: "ObjectFilter", source_only: true }, text: `${verb} this token` }],
+        text: `At the beginning of the end step, ${verb} this token.`,
+      } as unknown as Ability);
+    }
+    const spec = { $: "TokenSpec", enters_tapped: read.tapped } as TokenSpec;
+    for (const token of createTokens(game, spec, controller, 1, { source, card: { ...card, faces, abilities: [...card.abilities, ...added] } })) made.push(token.id);
+  }
+  return made;
 }

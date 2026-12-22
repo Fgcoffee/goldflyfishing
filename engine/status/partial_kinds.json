@@ -134,6 +134,27 @@
   ],
   "rejected": []
  },
+ "copy-spell": {
+  "accepted": [
+   "Copy target instant or sorcery spell twice. You may choose new targets for the copies.",
+   "Copy target permanent spell you control three times.",
+   "When you next cast an instant or sorcery spell this turn, copy it. You may choose new targets for the copy.",
+   "When you next cast an instant or sorcery spell this turn, copy that spell twice. You may choose new targets for the copies.",
+   "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.",
+   "When you next cast an instant or sorcery spell with mana value 3 or less this turn, copy that spell. You may choose new targets for the copy.",
+   "When you next cast an instant or sorcery spell with mana value 4 or less this turn, copy that spell. You may choose new targets for the copy."
+  ],
+  "rejected": [
+   "Copy target creature spell you control, except it isn't legendary if the spell is legendary.",
+   "Copy target instant or sorcery spell that targets you. You may choose new targets for the copy.",
+   "Copy target instant or sorcery spell, except that the copy is red. You may choose new targets for the copy.",
+   "Copy target spell you control that wasn't cast. You may choose new targets for the copy.",
+   "When you next cast a creature spell this turn, copy it, except the copy isn't legendary.",
+   "When you next cast an instant or sorcery spell this turn, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies.",
+   "When you next cast an instant or sorcery spell this turn, copy that spell X times. You may choose new targets for the copies.",
+   "When you next cast an instant or sorcery spell with mana value less than or equal to its power this turn, copy that spell. You may choose new targets for the copy."
+  ]
+ },
  "counter-placement-replacement": {
   "accepted": [
    "If one or more counters would be put on a permanent your team controls, that many plus one of each of those kinds of counters are put on that permanent instead.",
@@ -145,6 +166,31 @@
    "If you would get one or more counters, you get that many plus one of each of those kinds of counters instead.",
    "If you would get one or more {E}, you get that many plus one {E} instead.",
    "If you would get one or more {E}, you get twice that many {E} instead."
+  ]
+ },
+ "create-token-copy": {
+  "accepted": [
+   "Create a tapped token that's a copy of target token you control.",
+   "Create a token that's a copy of target creature you control, except it has haste and \"At the beginning of the end step, sacrifice this token.\"",
+   "Create a token that's a copy of target creature you control, except it isn't legendary.",
+   "Create a token that's a copy of target creature you control, except the token has flying and it isn't legendary.",
+   "Create a token that's a copy of target creature, except it has haste and \"At the beginning of the end step, exile this token.\""
+  ],
+  "rejected": [
+   "Create X tokens that are copies of target creature you control, except they have \"When this token enters, it fights up to one target creature you don't control.\"",
+   "Create a tapped token that's a copy of target token that entered this turn.",
+   "Create a token that's a copy of target artifact you control, except it's a 1/1 Soldier creature in addition to its other types.",
+   "Create a token that's a copy of target creature, except it's a legendary Alien named Prisoner Zero.",
+   "Create a token that's a copy of target non-Frog creature, except it's a 1/1 green Frog.",
+   "Create two tokens that are copies of the sacrificed creature.",
+   "Create two tokens that are copies of this, except they're not legendary.",
+   "For each creature card in your graveyard, create a token that's a copy of it, except it's a 1/1 black and green Insect.",
+   "For each creature target player controls, create a token that's a copy of that creature, except it has haste and \"At the beginning of the end step, if you don't control a planeswalker, sacrifice this token.\"",
+   "For each creature token on the battlefield, its controller creates a token that's a copy of that creature.",
+   "For each nontoken creature you control, create a token that's a copy of that creature, except it isn't legendary.",
+   "For each of X target permanents, create X tokens that are copies of that permanent.",
+   "For each opponent, you create a token that's a copy of up to one target creature that player controls.",
+   "Target player creates a token that's a copy of target creature you control."
   ]
  },
  "damage-cant-be-prevented": {
