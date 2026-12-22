@@ -1,0 +1,163 @@
+{
+ "ir_version": 2,
+ "oracle_id": "2f33aced-c737-4b3c-ba25-aff7b340c2d7",
+ "name": "Infernal Denizen",
+ "card_hash": "07313be28c24ef007174f67cb7dd4b57",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "2f33aced-c737-4b3c-ba25-aff7b340c2d7",
+  "name": "Infernal Denizen",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Infernal Denizen",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 7,
+       "text": "{7}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Demon"
+     ]
+    },
+    "oracle_text": "At the beginning of your upkeep, sacrifice two Swamps. If you can't, tap this creature, and an opponent may gain control of a creature you control of their choice for as long as this creature remains on the battlefield.\n{T}: Gain control of target creature for as long as this creature remains on the battlefield.",
+    "power": "5",
+    "toughness": "7",
+    "colors": 4
+   }
+  ],
+  "mana_value": 8,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 27866,
+  "scryfall_uri": "https://scryfall.com/card/ice/136/infernal-denizen?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "2f33aced-c737-4b3c-ba25-aff7b340c2d7",
+   "name": "Infernal Denizen",
+   "face": 0,
+   "face_name": "Infernal Denizen",
+   "card_hash": "07313be28c24ef007174f67cb7dd4b57",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "keywords": [
+        "drawback"
+       ],
+       "rule": "unread-triggered-if-you-cant",
+       "text": "If you can't , tap this creature , and an opponent may gain control of a creature you control of their choice for as long as this creature remains on the battlefield ."
+      }
+     ],
+     "text": "At the beginning of your upkeep, sacrifice two Swamps. If you can't, tap this creature, and an opponent may gain control of a creature you control of their choice for as long as this creature remains on the battlefield.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        127
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "at the beginning of upkeep"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "gain-control",
+       "text": "Gain control of target creature for as long as this creature remains on the battlefield."
+      }
+     ],
+     "text": "{T}: Gain control of target creature for as long as this creature remains on the battlefield.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "At the beginning of your upkeep, sacrifice two Swamps. If you can't, tap this creature, and an opponent may gain control of a creature you control of their choice for as long as this creature remains on the battlefield.",
+     "reason": "not fully consumed",
+     "consumed": 11,
+     "remaining": [
+      "If",
+      "you",
+      "can't",
+      ",",
+      "tap",
+      "this",
+      "creature",
+      ",",
+      "and",
+      "an",
+      "opponent",
+      "may",
+      "gain",
+      "control",
+      "of",
+      "a",
+      "creature",
+      "you",
+      "control",
+      "of",
+      "their",
+      "choice",
+      "for",
+      "as",
+      "long",
+      "as",
+      "this",
+      "creature",
+      "remains",
+      "on",
+      "the",
+      "battlefield",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

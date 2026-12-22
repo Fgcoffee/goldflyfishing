@@ -1900,6 +1900,8 @@ export function registerContinuous(resolution: Resolution, effect: Effect): void
   const duration = num(effect.duration) || Duration.PERMANENT;
   // CR 611.2b: "If the 'for as long as' duration never starts, the effect does nothing."
   if (duration === Duration.WHILE_SOURCE_PERSISTS && !sourceIsOnTheBattlefield(resolution)) return;
+  // CR 611.2b: "for as long as you control [the source]" never starts if you don't control it now.
+  if (list(effect.keywords).includes("while-you-control-source") && game.objects.get(resolution.source)?.controller !== resolution.controller) return;
   const push = (resolved: Effect): void => {
     game.continuousEffects.push({
       effect: resolved,
