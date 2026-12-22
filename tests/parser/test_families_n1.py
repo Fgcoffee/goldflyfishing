@@ -33,7 +33,7 @@ MATCHES = [
     ),
     (
         "owner-puts-second-from-top-or-bottom",
-        "the owner of target creature an opponent controls puts it into their library second from the top or on the bottom",
+        "the owner of target creature or enchantment puts it into their library second from the top or on the bottom",
     ),
     (
         "put-on-top-or-bottom-by-choice",
@@ -41,7 +41,7 @@ MATCHES = [
     ),
     (
         "put-on-top-or-bottom-by-choice",
-        "target artifact or creature's owner puts it on their choice of the top or bottom of their library",
+        "target creature or spacecraft's owner puts it on their choice of the top or bottom of their library",
     ),
     (
         "put-on-top-or-bottom-by-choice",
@@ -147,7 +147,7 @@ MATCHES = [
     ("put-aura-or-equipment-onto-battlefield-attached", "only creatures can be enchanted this way"),
     (
         "shuffle-target-graveyard-cards-into-library",
-        "target player shuffles up to three target cards from their graveyard into their library",
+        "target player shuffles any number of target cards from their graveyard into their library",
     ),
     (
         "shuffle-target-graveyard-cards-into-library",
@@ -163,7 +163,7 @@ MATCHES = [
     ),
     (
         "shuffle-permanent-into-owners-library",
-        "shuffle enchanted creature into its owner's library",
+        "shuffle target nontoken permanent you control into its owner's library",
     ),
     (
         "shuffle-permanent-into-owners-library",
@@ -343,7 +343,7 @@ MATCHES = [
         "look-and-separate-into-piles",
         "exile the top three cards of your library in a face-down pile, then exile the top three cards of your library in another face-down pile",
     ),
-    ("choose-between-piles", "put one pile into your hand and the other into your graveyard"),
+    ("choose-between-piles", "put that pile into your hand and the other into your graveyard"),
     ("choose-between-piles", "an opponent chooses one of those piles"),
     (
         "choose-between-piles",
@@ -519,12 +519,15 @@ MATCHES = [
     ),
     (
         "play-exiled-cards-for-duration",
-        "you may look at and play those cards for as long as they remain exiled",
+        "for each of those cards, its owner may play it for as long as it remains exiled",
     ),
-    ("play-exiled-cards-for-duration", "play those cards for as long as they remain exiled"),
     (
         "play-exiled-cards-for-duration",
-        "for each of those cards, its owner may play it for as long as it remains exiled",
+        "they may play those cards until the end of their next turn",
+    ),
+    (
+        "play-exiled-cards-for-duration",
+        "you may play those cards for as long as they remain exiled, and you may spend mana as though it were mana of any color to cast them",
     ),
     (
         "exile-instead-of-graveyard-as-it-resolves",
@@ -554,7 +557,7 @@ MATCHES = [
     ),
     ("reveal-drawn-card", "reveal the first card you draw on each of your turns"),
     ("reveal-drawn-card", "the chosen player reveals each card they draw"),
-    ("reveal-drawn-card", "you may reveal the first card you draw each turn as you draw it"),
+    ("reveal-drawn-card", "reveal the first card you draw each turn"),
     ("cycled-spell-trigger", "when you cycle this card, each opponent mills four cards"),
     ("cycled-spell-trigger", "when you cycle this card, destroy all artifacts and enchantments"),
     ("cycled-spell-trigger", "when you cycle this card, destroy all lands"),
@@ -655,6 +658,248 @@ MATCHES = [
         "discard-chosen-from-shown-cards",
         "whenever this creature deals combat damage to a player, look at that player's hand and choose a card from it. the player discards that card",
     ),
+    ("assimilate", "assimilate target creature card from a graveyard"),
+    (
+        "assimilate",
+        "for each opponent, assimilate up to one target creature card from that player's graveyard that was put there from the battlefield this turn",
+    ),
+    ("assimilate", "assimilate target creature card from an opponent's graveyard"),
+    ("meld-pair", "meld them into brisela, voice of nightmares"),
+    (
+        "meld-pair",
+        "at the beginning of your end step, if you both own and control this and a creature named bruna, the fading light, exile them, then meld them into brisela, voice of nightmares",
+    ),
+    ("meld-pair", "meld them into titania, gaea incarnate"),
+    (
+        "meld-pair",
+        "at the beginning of your upkeep, if there are four or more land cards in your graveyard and you both own and control this and a land named argoth, sanctum of nature, exile them, then meld them into titania, gaea incarnate",
+    ),
+    ("morph-reveal-cost", "morph - reveal a black card in your hand"),
+    ("morph-reveal-cost", "morph - reveal a blue card in your hand"),
+    ("morph-reveal-cost", "morph - reveal a green card in your hand"),
+    ("cumulative-upkeep-action", "cumulative upkeep - draw a card"),
+    (
+        "cumulative-upkeep-action",
+        "cumulative upkeep - put two cards from a single graveyard on the bottom of their owner's library",
+    ),
+    ("cumulative-upkeep-action", "cumulative upkeep - add {r}"),
+    ("equip-other-cost", "equip - pay {3} or discard a card"),
+    ("equip-other-cost", "equip - pay {3} or remove a counter from this equipment"),
+    ("equip-other-cost", "equip - pay 1 life for each card in your hand"),
+    (
+        "forecast-ability",
+        "forecast - tap two untapped white and/or blue creatures you control, reveal this card from your hand: draw a card",
+    ),
+    (
+        "forecast-ability",
+        "forecast - {1}{u}, reveal this card from your hand: target creature becomes the color or colors of your choice until end of turn",
+    ),
+    (
+        "forecast-ability",
+        "forecast - {1}{w}, reveal this card from your hand: whenever target creature deals damage this turn, you gain that much life",
+    ),
+    (
+        "case-solve-condition",
+        "to solve - three or more creature cards were put into graveyards from anywhere this turn",
+    ),
+    (
+        "case-solve-condition",
+        "to solve - you've cast four or more instant and sorcery spells this turn",
+    ),
+    ("case-solve-condition", "to solve - you control no suspected skeletons"),
+    (
+        "graveyard-trigger-on-spell-card",
+        "when you roll a natural 20, return this card from your graveyard to your hand",
+    ),
+    (
+        "graveyard-trigger-on-spell-card",
+        "whenever you put an art sticker on a creature, you may return this card from your graveyard to your hand",
+    ),
+    (
+        "graveyard-trigger-on-spell-card",
+        "whenever you scry, if you control an island, you may exile this card from your graveyard. if you do, draw a card",
+    ),
+    ("mill-described-amount", "each opponent mills fourteen cards"),
+    ("mill-described-amount", "up to one target player mills cards equal to this's power"),
+    (
+        "mill-described-amount",
+        "as this creature enters, mill three cards for each time it was kicked",
+    ),
+    ("draw-up-to", "each player may draw up to two cards"),
+    ("draw-up-to", "for each card less than two a player draws this way, that player gains 2 life"),
+    ("draw-up-to", "draw up to two cards"),
+    ("investigate-counted-times", "investigate that many times"),
+    (
+        "investigate-counted-times",
+        "you investigate x times, where x is one plus the number of opponents who investigated this way",
+    ),
+    (
+        "catch-up-with-the-leader",
+        "each player with fewer cards in hand than the player with the most cards in hand draws cards equal to the difference",
+    ),
+    (
+        "catch-up-with-the-leader",
+        "each player who controls fewer lands than the player who controls the most lands searches their library for a number of basic land cards less than or equal to the difference, puts those cards onto the battlefield tapped, then shuffles",
+    ),
+    ("look-at-players-hidden-cards", "you may look at defending player's hand"),
+    ("look-at-players-hidden-cards", "look at a card at random in target player's hand"),
+    (
+        "look-at-players-hidden-cards",
+        "look at target player's hand, the top card of that player's library, and any face-down creatures they control",
+    ),
+    ("player-reveals-top-card", "defending player reveals the top card of their library"),
+    ("player-reveals-top-card", "that player puts it into their hand"),
+    ("player-reveals-top-card", "each player reveals the top card of their library"),
+    (
+        "each-player-reveals-and-deploys",
+        "each player reveals a number of cards from the top of their library equal to the number of nonland permanents they control, puts all permanent cards they revealed this way onto the battlefield, and puts the rest into their graveyard",
+    ),
+    (
+        "each-player-reveals-and-deploys",
+        "each player shuffles all permanents they own into their library, then reveals that many cards from the top of their library. each player puts all artifact, creature, and land cards revealed this way onto the battlefield, then does the same for enchantment cards, then puts all cards revealed this way that weren't put onto the battlefield on the bottom of their library",
+    ),
+    (
+        "each-player-reveals-and-deploys",
+        "each player reveals the top five cards of their library, puts all land cards revealed this way onto the battlefield tapped, and exiles the rest",
+    ),
+    (
+        "cards-to-library-instead-of-graveyard",
+        "if an effect causes you to discard a card, discard it, but you may put it on top of your library instead of into your graveyard",
+    ),
+    (
+        "cards-to-library-instead-of-graveyard",
+        "if a card would be put into enchanted player's graveyard from anywhere, instead that card is revealed and put on the bottom of that player's library",
+    ),
+    ("exchange-hand-with-zone", "exchange your hand and graveyard"),
+    ("exchange-hand-with-zone", "exchange your hand and library, then shuffle"),
+    ("put-same-counters", "they put the same number and kind of counters on this"),
+    ("put-same-counters", "put the same number of each kind of counter on that creature"),
+    ("put-same-counters", "put the same number and kind of counters on this"),
+    ("put-two-kinds-of-counters", "put a +1/+1 counter and a double strike counter on this"),
+    ("put-two-kinds-of-counters", "put two +1/+1 counters and a flying counter on target creature"),
+    ("put-two-kinds-of-counters", "put a +1/+1 counter and a lifelink counter on target creature"),
+    (
+        "sacrificed-target-replaced-from-library",
+        "{t}: target artifact creature's controller sacrifices it. that player may search their library for a noncreature artifact card, put it onto the battlefield, then shuffle",
+    ),
+    (
+        "sacrificed-target-replaced-from-library",
+        "the controller of target artifact sacrifices it, then reveals cards from the top of their library until they reveal an artifact card. that player puts that card onto the battlefield, then shuffles all other cards revealed this way into their library",
+    ),
+    (
+        "sacrificed-target-replaced-from-library",
+        "target permanent's controller sacrifices it. if the player does, they reveal cards from the top of their library until they reveal a permanent card that shares a card type with the sacrificed permanent, put that card onto the battlefield, then shuffle",
+    ),
+    ("cant-be-sacrificed", "you can't sacrifice treasure tokens"),
+    ("cant-be-sacrificed", "this artifact can't be sacrificed"),
+    (
+        "cant-be-sacrificed",
+        "triggered abilities you control can't cause you to sacrifice or exile creature tokens you control",
+    ),
+    ("others-enter-tapped", "creatures enchanted player controls enter tapped"),
+    ("others-enter-tapped", "lands you control enter tapped this turn"),
+    (
+        "described-entering-doesnt-trigger",
+        "artifacts and creatures entering the battlefield don't cause abilities to trigger",
+    ),
+    (
+        "described-entering-doesnt-trigger",
+        "creatures entering or dying don't cause abilities to trigger",
+    ),
+    (
+        "described-entering-doesnt-trigger",
+        "permanents entering don't cause abilities of permanents your opponents control to trigger",
+    ),
+    (
+        "type-change-beyond-the-battlefield",
+        "lands you control and land cards you own that aren't on the battlefield are deserts in addition to their other types",
+    ),
+    (
+        "type-change-beyond-the-battlefield",
+        "each creature card in your graveyard has the chosen creature type in addition to its other types",
+    ),
+    (
+        "type-change-beyond-the-battlefield",
+        "lands you control and land cards in your library are basic",
+    ),
+    (
+        "other-players-play-exiled-cards",
+        "during each player's turn, that player may cast a spell from among the cards they don't own exiled with this, and mana of any type can be spent to cast it",
+    ),
+    (
+        "other-players-play-exiled-cards",
+        "until your next end step each player may play the card they exiled this way",
+    ),
+    (
+        "other-players-play-exiled-cards",
+        "each player may play lands and cast spells from among cards they exiled with this this turn",
+    ),
+    ("move-one-of-those-cards", "put one of them onto the battlefield"),
+    ("move-one-of-those-cards", "put a card you put into your graveyard this way into your hand"),
+    ("move-one-of-those-cards", "exile one of them from your graveyard"),
+    (
+        "return-attached-to-stated",
+        "return it to the battlefield attached to you at the beginning of the next end step",
+    ),
+    (
+        "return-attached-to-stated",
+        "return this from your graveyard to the battlefield attached to target creature",
+    ),
+    (
+        "return-attached-to-stated",
+        "return this from its owner's graveyard to the battlefield attached to that creature",
+    ),
+    (
+        "return-attached-to-stated",
+        "when enchanted creature leaves the battlefield, that creature's controller returns this aura from its owner's graveyard to the battlefield",
+    ),
+    ("manifest-another-players-card", "you manifest the top card of that player's library"),
+    ("manifest-another-players-card", "its controller manifests the top card of their library"),
+    (
+        "each-creature-deals-its-power",
+        "each dragon creature you control deals damage equal to its power to target player or planeswalker",
+    ),
+    (
+        "each-creature-deals-its-power",
+        "each wolf tapped this way deals damage equal to its power to target creature",
+    ),
+    (
+        "each-creature-deals-its-power",
+        "each other bird you control deals damage equal to its power to target creature an opponent controls",
+    ),
+    (
+        "pump-for-each-until-end-of-turn",
+        "the creature gets +1/+0 until end of turn for each card revealed this way",
+    ),
+    (
+        "pump-for-each-until-end-of-turn",
+        "it gets +1/+0 until end of turn for each other attacking creature that shares a creature type with it",
+    ),
+    (
+        "pump-for-each-until-end-of-turn",
+        "then each creature your opponents control gets -1/-1 until end of turn for each poison counter its controller has",
+    ),
+    (
+        "opponents-of-stated-player-draw",
+        "each of its controller's opponents draws a card and gains 2 life",
+    ),
+    ("opponents-of-stated-player-draw", "each of its controller's opponents draws a card"),
+    ("opponents-of-stated-player-draw", "each of that player's opponents draws three cards"),
+    (
+        "draw-at-next-turns-upkeep",
+        "that player draws a card at the beginning of the next turn's upkeep",
+    ),
+    (
+        "draw-at-next-turns-upkeep",
+        "its controller may draw up to two cards at the beginning of the next turn's upkeep",
+    ),
+    (
+        "draw-at-next-turns-upkeep",
+        "draw up to two cards at the beginning of the next turn's upkeep",
+    ),
+    ("rest-back-into-that-library", "then put the rest on top of that library in any order"),
+    ("rest-back-into-that-library", "put the rest on top of that library in any order"),
+    ("rest-back-into-that-library", "put the rest on the bottom of that library in a random order"),
 ]
 
 NON_MATCHES = [
@@ -746,6 +991,35 @@ NON_MATCHES = [
     "discard any number of cards, then draw that many cards",
     "you choose a nonland card from it",
     "you choose two of those cards",
+    "morph {2}{b}",
+    "cumulative upkeep {1}",
+    "cumulative upkeep - pay {b}",
+    "equip {3}",
+    "forecast - {1}{w}, reveal this card from your hand: destroy target creature",
+    "whenever you put an art sticker on a creature, draw a card",
+    "target player mills four cards",
+    "draw two cards",
+    "investigate twice",
+    "look at target player's hand",
+    "reveal the top card of your library and put that card into your hand",
+    "exchange life totals with target opponent",
+    "put a +1/+1 counter on target creature",
+    "put a +1/+1 counter on target creature and a charge counter on this",
+    "creatures you control can't attack",
+    "creatures your opponents control enter tapped",
+    "creatures entering don't cause abilities to trigger",
+    "lands you control are forests in addition to their other types",
+    "you may play cards exiled with this",
+    "put one of them into your hand and the rest on the bottom of your library",
+    "return this from your graveyard to the battlefield attached to that creature",
+    "manifest the top card of your library",
+    "target creature you control deals damage equal to its power to target creature you don't control",
+    "target creature gets +2/+2 until end of turn",
+    "creatures you control get +1/+1 for each artifact you control",
+    "each opponent draws a card",
+    "draw a card at the beginning of your next upkeep",
+    "put the rest on the bottom of your library in a random order",
+    "investigate x times",
 ]
 
 
