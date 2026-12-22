@@ -483,6 +483,15 @@
    "this enters with your choice of a +1/+1, first strike, or vigilance counter on it."
   ]
  },
+ "escapes-with-counters": {
+  "accepted": [
+   "This creature escapes with a +1/+1 counter on it.",
+   "This creature escapes with three +1/+1 counters on it.",
+   "This creature escapes with two +1/+1 counters on it.",
+   "This creature escapes with your choice of a +1/+1 counter or a flying counter on it."
+  ],
+  "rejected": []
+ },
  "exiled-name-cant-be-cast": {
   "accepted": [
    "Your opponents can't cast spells with the same name as a card exiled with this.",

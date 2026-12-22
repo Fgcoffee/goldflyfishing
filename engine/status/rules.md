@@ -1191,6 +1191,18 @@ things, which I haven't started (for the auditor to decide):
   of 27 texts; the "this turn" conditions (an artifact entered, you've cast
   / scried) and "As long as its power is 7 or greater" (whose "its" isn't
   said) stay unread. Test: `attack_as_though_no_defender_real.test.ts`.
+- **Built: `escapes-with-counters`** (22 Dec; Woe Strider, Chainweb
+  Aracnir, Ox of Agonas, Phoenix of Ash, Voracious Typhon, Tizerus Charger,
+  ...). CR 702.138c: "escapes with [counters]" means "if this permanent
+  escaped, it enters with [those counters]" (a replacement effect, CR
+  614.1c); CR 702.138b: it escaped if the spell that became it was cast from
+  a graveyard with escape, read off the payment record the permanent keeps
+  (`alternativeCostPaid` "Escape", `wasCast`). The counters go on in the
+  enters hook, as enters-with-counters' do, but through the replaceable
+  `addCounters` (CR 122.6: counters it enters with are "put" on it), so
+  Hardened Scales adds one. Tizerus Charger's "your choice of a +1/+1
+  counter or a flying counter": the first is taken (no agent decides yet).
+  10 of 10 texts (4 wordings). Test: `escapes_with_counters_real.test.ts`.
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying
