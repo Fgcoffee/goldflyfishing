@@ -206,10 +206,13 @@ export function distinctTargetsAvailable(effects: readonly Effect[], candidates:
 export function targetBounds(game: Game, effect: Effect, controller: PlayerId = NO_PLAYER, xValue = 0): Bounds {
   const [fewest, most] = countBounds(game, effect, controller, xValue);
   if (!dividesDamage(effect)) return [fewest, most];
-  // CR 601.2d: each target receives at least one of what is divided, so one target at
-  // least and no more targets than the amount.
+  // CR 601.2d: each target receives at least one of what is divided, so no more targets
+  // than the amount. "Among one or two targets" (a count) takes one at least; "among any
+  // number of targets" may take none (CR 107.1c, 115.6), as with X = 0.
   const amount = dividedTotal(game, effect, { controller, xValue });
-  return [Math.max(1, fewest), most === null ? amount : Math.min(most, amount)];
+  const least = effect.targets?.count != null ? Math.max(1, fewest) : fewest;
+  const upTo = most === null ? amount : Math.min(most, amount);
+  return [Math.min(least, upTo), upTo];
 }
 
 /** The amount a divided instruction divides, as it is announced (CR 601.2d, 608.2d). */
@@ -285,7 +288,8 @@ export function settleTargetChoices(
     let kept = [...new Set(offered.filter((id) => legal.has(id) && !(distinct && earlier.has(id))))];
     const [fewest, most] = bounds !== undefined && index < bounds.length ? bounds[index]! : [0, null];
     if (most !== null) kept = kept.slice(0, most);
-    const wanted = Math.max(fewest, fillRequired && required(effect) ? 1 : 0);
+    // CR 601.2c: never more than the text's number of targets, which may be 0 ("X targets", X = 0).
+    const wanted = Math.min(Math.max(fewest, fillRequired && required(effect) ? 1 : 0), most ?? Infinity);
     if (kept.length < wanted && legal.size > 0) {
       const free = candidates[index]!.filter((id) => !kept.includes(id) && !(distinct && earlier.has(id)));
       kept = [...kept, ...free.slice(0, wanted - kept.length)];
@@ -293,12 +297,13 @@ export function settleTargetChoices(
     cleaned.push(kept);
     for (const id of kept) earlier.add(id);
   });
+  const takesNone = (index: number): boolean => bounds !== undefined && index < bounds.length && bounds[index]![1] === 0;
   const boxedIn = effects.some(
-    (effect, index) => cleaned[index]!.length === 0 && required(effect) && index < candidates.length && candidates[index]!.length > 0,
+    (effect, index) => cleaned[index]!.length === 0 && required(effect) && !takesNone(index) && index < candidates.length && candidates[index]!.length > 0,
   );
   if (fillRequired && boxedIn) {
     const assignment = distinctAssignment(effects, candidates);
-    if (assignment !== null) cleaned = cleaned.map((kept, index) => (assignment[index] != null ? [assignment[index]!] : kept));
+    if (assignment !== null) cleaned = cleaned.map((kept, index) => (assignment[index] != null && !takesNone(index) ? [assignment[index]!] : kept));
   }
   return cleaned;
 }
@@ -323,8 +328,9 @@ export function validateTargets(game: Game, spell: GameObject, targets: Targets)
   checkDistinctTargets(effects, targets);
   effects.forEach((effect, index) => {
     const chosen = index < targets.length ? targets[index]! : [];
-    if (chosen.length === 0 && !targetOptional(effect)) throw new CastError("a required target was not chosen");
     const [fewest, most] = targetBounds(game, effect, spell.controller, spell.xValue);
+    // CR 601.2c: as many as the text says, which may be none ("X targets" with X = 0).
+    if (chosen.length === 0 && !targetOptional(effect) && most !== 0) throw new CastError("a required target was not chosen");
     if (chosen.length < fewest) throw new CastError(`${fewest} targets are required, ${chosen.length} chosen`);
     if (most !== null && chosen.length > most) throw new CastError(`at most ${most} targets may be chosen`);
     for (const id of chosen) {

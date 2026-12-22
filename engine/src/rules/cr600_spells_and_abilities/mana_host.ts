@@ -45,6 +45,7 @@ import {
   resolveManaAbility,
 } from "./resolve";
 import { resolveManaTriggers } from "./triggers";
+import { Act, prohibited } from "../cr500_turn_structure/restrictions";
 import { constantOf } from "./effect_props";
 import { withColourLimit } from "../dummies";
 
@@ -109,6 +110,8 @@ export function manaOptions(game: Game, playerId: PlayerId): ManaOption[][] {
       if (!isUsableManaAbility(ability) || !canPayActivation(game, obj, ability)) return;
       // F99, CR 602.5 / 605.1a: Phyrexian Revoker stops mana abilities too, paying included.
       if (activationForbiddenByChosenName(game, obj, true)) return;
+      // CR 602.5: a prohibition on activating its mana abilities (Arrest: "its activated abilities can't be activated") holds while paying too.
+      if (prohibited(game, Act.ACTIVATE_MANA_ABILITY, { obj, player: playerId }) !== null) return;
       // CR 602.5b: an "activate only ..." condition applies to a mana ability too (Lavinia: "only during an opponent's turn").
       const condition = ability.activation_condition;
       if (condition != null && num(condition.kind) !== 0 && !matchHooks().holds(game, condition, { source: obj.id, controller: playerId })) return;
@@ -136,6 +139,7 @@ export function stillActivatable(game: Game, option: ManaOption): Ability | null
     if (ability === undefined) return null;
   }
   if (activationForbiddenByChosenName(game, obj, true)) return null; // F99
+  if (prohibited(game, Act.ACTIVATE_MANA_ABILITY, { obj, player: obj.controller }) !== null) return null; // CR 602.5
   return canPayActivation(game, obj, ability!) ? ability! : null;
 }
 
