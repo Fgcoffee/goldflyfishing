@@ -1292,6 +1292,8 @@ export function blockerFilterOf(text: string): BlockerFilterRule | null {
   const thisTurn = m[2] !== undefined;
   // A "this turn" restriction from a spell names its creatures; "this creature" would be the spell.
   if (thisTurn && subject === null) return null;
+  // "Greater power" is than the attacker's, and the filter compares with the source: the same object only for "this creature".
+  if (subject !== null && m[4] === "creatures with greater power") return null;
   const counterpart = m[3] !== undefined ? exceptBlockersOf(m[4]!) : byBlockersOf(m[4]!);
   return counterpart === null ? null : { subject, counterpart, thisTurn };
 }
