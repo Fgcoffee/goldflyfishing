@@ -21,7 +21,7 @@ import {
 } from "./replacement";
 import { CONSUMING_COSTS, CostKind } from "../cr100_game_concepts/costs";
 import { startEngines } from "../cr100_game_concepts/player";
-import { Color, Duration, Layout, LossReason, Phase, Step, Supertype, Zone } from "../../kernel/enums";
+import { CardType, Color, Duration, Layout, LossReason, Phase, Step, Supertype, Zone } from "../../kernel/enums";
 import { becomeSolved, classLevel, flip, setClassLevel } from "../cr300_card_types/card_types";
 import { venture } from "../cr300_card_types/dungeons";
 import { sacrificeBlockersAtEndOfCombat, tempt } from "../cr700_additional_rules/ring";
@@ -90,7 +90,7 @@ import { moveObject, removeFromZone } from "../zones";
 import { linkedObjects } from "../cr100_game_concepts/actions";
 import { chooseNewTargets, copyPermanent, copySpell, MAY_CHOOSE_NEW_TARGETS, transform } from "../cr700_additional_rules/faces";
 import { canPayCost, payCost } from "./paying";
-import { animationOf, COPY_THE_SPELL_CAST, makeTokenCopies, manaProductionFactor, nextTimeShieldOf, protectionColour, searchingForbidden, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
+import { animationOf, quotedAnimationOf, COPY_THE_SPELL_CAST, makeTokenCopies, manaProductionFactor, nextTimeShieldOf, protectionColour, searchingForbidden, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
 import { Act, registerStandingRequirement, requirement } from "../cr500_turn_structure/restrictions";
 import { commanderColorIdentity } from "../cr903_commander/color_identity";
 import { emit } from "../emit";
@@ -1703,6 +1703,10 @@ registerExecutor(ir("EffectKind.DUMMY"), (resolution, effect) => {
     animate(resolution, effect);
     return;
   }
+  if (effect.rule === "becomes-creature-with-quoted-ability") {
+    animateWithQuotedAbility(resolution, effect);
+    return;
+  }
   if (effect.rule === "choose-discard-from-hand") {
     chooseDiscardFromHand(resolution, effect);
     return;
@@ -1756,6 +1760,35 @@ function animate(resolution: Resolution, effect: Effect): void {
   if (a.colors !== 0) parts.push({ ...base, kind: ir("EffectKind.SET_COLOR"), colors: a.colors });
   if (a.keywords.length > 0) parts.push({ ...base, kind: ir("EffectKind.GRANT_ABILITY"), keywords: a.keywords });
   parts.push({ ...base, kind: ir("EffectKind.SET_PT"), amount: { $: "Value", constant: a.power }, amount2: { $: "Value", constant: a.toughness } });
+  for (const part of parts) registerContinuous(resolution, part as unknown as Effect);
+}
+
+/**
+ * Animation with a quoted ability (Raging Ravine, Restless Spire, the Genju,
+ * Great Hall of the Biblioplex): as animate(), plus the quoted ability is
+ * granted in layer 6 (CR 613.1f) with the effect's timestamp (CR 613.7a).
+ * The affected object is fixed as the effect begins (CR 611.2c): the source,
+ * or the permanent the source (an Aura) enchants. With no stated duration
+ * the effect lasts until the game ends (CR 611.2a). "If this land isn't a
+ * creature" is checked as the ability resolves; if it is one, nothing
+ * happens. Colour and P/T change only when the words state them (CR 613.1e,
+ * 613.4b); with no P/T stated, the granted ability sets it (Svogthos).
+ */
+function animateWithQuotedAbility(resolution: Resolution, effect: Effect): void {
+  const a = quotedAnimationOf(str(effect.text));
+  const game = resolution.game;
+  const source = game.objects.get(resolution.source);
+  if (a === null || source === undefined || source.zone !== Zone.BATTLEFIELD) return;
+  const affected = a.recipient === "self" ? source : game.objects.get(source.attachedTo);
+  if (affected === undefined || affected.zone !== Zone.BATTLEFIELD) return;
+  if (a.onlyIfNotCreature && (characteristicsOf(game, affected).typeLine.types & CardType.CREATURE) !== 0) return;
+  const base = { $: "Effect", targets: { $: "ObjectFilter", specific: [affected.id] }, duration: a.duration, text: str(effect.text) };
+  const parts: Record<string, unknown>[] = [{ ...base, kind: ir("EffectKind.ADD_TYPE"), types: a.types, keywords: a.subtypes }];
+  if (a.colors !== 0) parts.push({ ...base, kind: ir("EffectKind.SET_COLOR"), colors: a.colors });
+  parts.push({ ...base, kind: ir("EffectKind.GRANT_ABILITY"), keywords: a.keywords, granted_abilities: a.abilities });
+  if (a.power !== null && a.toughness !== null) {
+    parts.push({ ...base, kind: ir("EffectKind.SET_PT"), amount: { $: "Value", constant: a.power }, amount2: { $: "Value", constant: a.toughness } });
+  }
   for (const part of parts) registerContinuous(resolution, part as unknown as Effect);
 }
 
