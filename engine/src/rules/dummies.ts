@@ -7,7 +7,7 @@
  * Not a Python port: Python had no such abilities.
  */
 
-import { register as registerReplacementEffect, replacementFromEffect } from "./cr600_spells_and_abilities/replacement";
+import { register as registerReplacementEffect, replacementFromEffect, ReplacementKind } from "./cr600_spells_and_abilities/replacement";
 import { isStillPaired, pair } from "./cr700_additional_rules/soulbond";
 import type { Ability, Cost, Effect, ObjectFilter, TokenSpec } from "../ir";
 import { CardType, Color, Duration, Phase, Step, Zone } from "../kernel/enums";
@@ -46,7 +46,7 @@ import { flag, ir, list, num } from "./ir_read";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "damage-redirect"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -115,6 +115,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "nonbasic-lands-are-type": (e) => bloodMoonTypeOf(String(e.text ?? "")) !== null,
   "prevent-all-damage": (e) => preventAllOf(String(e.text ?? "")) !== null,
   "prevent-damage-if-would-be-dealt": (e) => preventSomeOf(String(e.text ?? "")) !== null,
+  "damage-redirect": (e) => damageRedirectOf(String(e.text ?? "")) !== null,
   "blocker-filter-restriction": (e) => blockerFilterOf(String(e.text ?? "")) !== null,
   "min-blockers": (e) => minBlockersOf(String(e.text ?? "")) !== null,
   "max-attackers-blockers": (e) => combatLimitOf(String(e.text ?? "")) !== null,
@@ -1377,12 +1378,43 @@ export function preventSomeOf(text: string): Record<string, unknown> | null {
   return { ...base, ...shape, ...(m[2] !== undefined ? { keywords: ["combat"] } : {}), ...(source !== null ? { damage_source: source } : {}), ...recipient };
 }
 
+/**
+ * damage-redirect (CR 614.9: a redirection effect, a static replacement):
+ * "All [combat] damage that would be dealt to you [and other permanents you
+ * control] is dealt to this creature / enchanted creature / equipped
+ * creature instead" (Pariah, Pariah's Shield, Palisade Giant, Ancient
+ * Adamantoise, Protector of the Crown, Empyrial Archangel, With Great
+ * Power . . .), as REDIRECT_DAMAGE whose destination is read when the damage
+ * would be dealt ("self": the source; "host": what the source is attached
+ * to): replacement.ts checks it is still on the battlefield and a battle,
+ * creature or planeswalker, or the effect does nothing (CR 614.9). Unread:
+ * targeted and "this turn" spells (Mirror Strike, Kor Dirge, Harm's Way),
+ * "As long as ... untapped" (Veteran Bodyguard), to a player (Treacherous
+ * Link).
+ */
+export function damageRedirectOf(text: string): Record<string, unknown> | null {
+  const t = text.trim().replace(/\.$/, "").toLowerCase();
+  const m = /^all (combat )?damage that would be dealt to (you|you and other permanents you control) is dealt to (this creature|enchanted creature|equipped creature) instead$/.exec(t);
+  if (m === null) return null;
+  return {
+    $: "Effect",
+    kind: ir("EffectKind.REPLACEMENT"),
+    replacement_kind: ReplacementKind.REDIRECT_DAMAGE,
+    redirect_rule: m[3] === "this creature" ? "self" : "host",
+    players: YOU_FILTER,
+    ...(m[2] !== "you" ? { targets: yours({ other_than_source: true }) } : {}),
+    ...(m[1] !== undefined ? { keywords: ["combat"] } : {}),
+    text,
+  };
+}
+
 /** The reading of one of the three damage-replacement kinds, or null. */
 function damageStaticOf(rule: unknown, text: string): Record<string, unknown> | null {
   if (rule === "prevent-damage-if-would-be-dealt") return preventSomeOf(text);
+  if (rule === "damage-redirect") return damageRedirectOf(text);
   return null;
 }
-const DAMAGE_STATICS: ReadonlySet<string> = new Set(["prevent-damage-if-would-be-dealt"]);
+const DAMAGE_STATICS: ReadonlySet<string> = new Set(["prevent-damage-if-would-be-dealt", "damage-redirect"]);
 const isDamageStatic = (a: Ability): boolean => num(a.kind) === STATIC && list(a.effects).some((e) => num(e.kind) === DUMMY && DAMAGE_STATICS.has(String(e.rule)) && damageStaticOf(e.rule, String(e.text ?? "")) !== null);
 
 /** The permanent's damage prevention / redirection / increase as the static replacement it is (CR 614, 615). */

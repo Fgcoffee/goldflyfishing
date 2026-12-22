@@ -1161,6 +1161,22 @@ things, which I haven't started (for the auditor to decide):
   25 texts (20 of 24 distinct wordings). Test: `prevent_some_real.test.ts`; its cards' IR is in
   `engine/test/rules/fixtures_damage/` (`addRealDocuments`), since
   schema/fixtures is others' to regenerate.
+- **Built: `damage-redirect`, the static wordings** (22 Dec; Pariah,
+  Pariah's Shield, With Great Power . . ., Protector of the Crown, Empyrial
+  Archangel, Palisade Giant, Ancient Adamantoise). CR 614.9: "All damage
+  that would be dealt to you [and other permanents you control] is dealt to
+  this creature / enchanted creature / equipped creature instead" is a
+  static REDIRECT_DAMAGE whose destination is read as the damage would be
+  dealt (`redirectRule` "self" / "host"); if that permanent has left the
+  battlefield or is no longer a battle, creature or planeswalker, the
+  effect does nothing (CR 614.9). dealDamage deals the redirected damage to
+  the new recipient (same source, still combat damage if it was); then the
+  other replacements are asked again (CR 616.2) and each applies once (CR
+  614.5), so Pariah with Urza's Armor is the affected player's order (CR
+  616.1): 3 or 2 to the creature. Unread: the targeted and "this turn"
+  spells (Mirror Strike, Kor Chant, Harm's Way, Captain's Maneuver ...),
+  the untapped Bodyguards, Treacherous Link (to a player): 7 of 21 texts (4
+  of 17 wordings). Test: `damage_redirect_real.test.ts`.
 - **Built: `maximum-hand-size-change`, `additional-land-plays`,
   `mana-doesnt-empty`** (22 Dec). CR 402.2 / 514.1: Minamo Scrollkeeper, the
   Misers, Thought Eaters, Null Profusion, Necrodominance change the maximum
