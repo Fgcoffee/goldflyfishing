@@ -1029,6 +1029,27 @@ things, which I haven't started (for the auditor to decide):
   damage that would be dealt to ..." become static prevention effects.
   Targeted and chosen-source wordings stay unread (9 of 46). Test:
   `prevent_all_real.test.ts`. Unlock review: 0 errors, 0 differ.
+- **Built: `becomes-creature-with-quoted-ability`** (22 Dec; Raging Ravine,
+  Restless Spire, Lavaclaw Reaches, Wandering Fumarole, Great Hall of the
+  Biblioplex, Svogthos, Chimeric Mass, Genju of the Fields and Fens). The
+  animation as `becomes-creature-until-end-of-turn` (layers 4, 5, 7b; types
+  kept per CR 205.1b), plus the quoted ability granted in layer 6 (CR
+  613.1f) with the effect's timestamp (CR 613.7a). The quoted ability's IR
+  is the parser's own reading of it, generated into
+  `engine/src/rules/quoted_abilities.ts` by `python -m
+  mtgfish.tools.quoted_abilities --write`. Affected object fixed at
+  resolution (CR 611.2c): the source, or the land the Genju enchants. No
+  stated duration: until the game ends (CR 611.2a, Great Hall); "if this
+  land isn't a creature": nothing happens if it is one. A quoted "power
+  and toughness are each equal to" is no CDA once granted (CR 604.3a (2),
+  (4)): it applies in layer 7b, not 7a. Engine fix in layers.ts: a static
+  ability granted in layer 6 whose own effect is a layer-6 grant (Restless
+  Spire's "this creature has first strike") now applies after the grant
+  (CR 613.8a); before, it was collected only for layers 7 on. Unread (3 of
+  12): Den of the Bugbear and Hive of the Eye Tyrant (the parser doesn't
+  read their quoted triggers), Iron Man Armor (an Equipment that becomes a
+  creature must become unattached, CR 301.5c, a state-based action the
+  engine lacks). Test: `quoted_animation_real.test.ts`.
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying
