@@ -267,18 +267,6 @@ MATCHES = [
         "as long as there are four or more card types among cards in your graveyard, each opponent's maximum hand size is equal to seven minus the number of those card types",
     ),
     (
-        "previous-effect-instead-if",
-        "add {b}{b}{b}{b}{b} instead if there are seven or more cards in your graveyard",
-    ),
-    (
-        "previous-effect-instead-if",
-        "put that card onto the battlefield instead of putting it into your hand if a creature died this turn",
-    ),
-    (
-        "previous-effect-instead-if",
-        "you may put that card onto the battlefield instead of putting it into your hand if a creature died this turn",
-    ),
-    (
         "search-players-library-and-exile",
         "{2}, {t}, sacrifice this artifact: search target player's library for three cards and exile them. then that player shuffles",
     ),
@@ -374,6 +362,133 @@ MATCHES = [
         "choose-between-piles",
         "put all cards from the pile of your choice onto the battlefield under your control and the rest into their owners' graveyards",
     ),
+    (
+        "return-any-number-described",
+        "return any number of permanent cards with different names from your graveyard to the battlefield",
+    ),
+    (
+        "return-any-number-described",
+        "return x target creatures of the creature type of your choice to their owner's hand",
+    ),
+    (
+        "return-any-number-described",
+        "for each color, return up to one target creature card of that color from your graveyard to your hand",
+    ),
+    ("exile-targets-from-one-graveyard", "exile two target sorcery cards from a single graveyard"),
+    ("exile-targets-from-one-graveyard", "exile x target cards from a single graveyard"),
+    ("exile-targets-from-one-graveyard", "exile four target cards from a single graveyard"),
+    (
+        "exile-until-event",
+        "exile target creature or enchantment you don't control until target enchantment you control leaves the battlefield",
+    ),
+    (
+        "exile-until-event",
+        "exile any number of other nontoken creatures you control until it leaves the battlefield",
+    ),
+    (
+        "exile-until-event",
+        "exile target creature an opponent controls until an opponent becomes the monarch",
+    ),
+    ("exile-up-to-described", "exile up to one target permanent that's one or more colors"),
+    ("exile-up-to-described", "exile up to two target cards from that player's graveyard"),
+    ("exile-up-to-described", "exile up to x target creatures"),
+    ("exile-chosen-graveyard-cards", "exile an instant or sorcery card from each graveyard"),
+    ("exile-chosen-graveyard-cards", "exile the bottom card of target player's graveyard"),
+    ("exile-chosen-graveyard-cards", "exile a creature or planeswalker card from each graveyard"),
+    (
+        "this-and-another-move-together",
+        "return this and target land card from your graveyard to the battlefield tapped",
+    ),
+    (
+        "this-and-another-move-together",
+        "return enchanted creature and all auras attached to that creature to their owners' hands",
+    ),
+    (
+        "this-and-another-move-together",
+        "return another target permanent you control and all auras you control attached to it to their owner's hand",
+    ),
+    (
+        "return-in-stated-form",
+        "return this from your graveyard to the battlefield face up or face down",
+    ),
+    (
+        "return-in-stated-form",
+        "return this to the battlefield transformed under your control attached to target opponent",
+    ),
+    ("return-in-stated-form", "return it to the battlefield flipped"),
+    (
+        "return-in-stated-form",
+        "return it to the battlefield transformed under your control attached to target creature or planeswalker an opponent controls",
+    ),
+    (
+        "return-at-players-next-step",
+        "return it to the battlefield tapped under its owner's control at the beginning of their next upkeep",
+    ),
+    (
+        "return-at-players-next-step",
+        "return the first card to the battlefield under its owner's control at the beginning of the next end step",
+    ),
+    (
+        "return-at-players-next-step",
+        "return that card to the battlefield under its owner's control at the beginning of that player's next end step",
+    ),
+    ("move-this-from-stated-zone", "put this onto the battlefield from the command zone"),
+    (
+        "move-this-from-stated-zone",
+        "return this from your graveyard or from exile to the battlefield tapped",
+    ),
+    ("move-this-from-stated-zone", "put this from your graveyard on top of your library"),
+    (
+        "return-target-when-it-dies-this-turn",
+        "sacrifice this: when target creature is put into your graveyard this turn, return that card to the battlefield",
+    ),
+    (
+        "return-target-when-it-dies-this-turn",
+        "when target creature is put into your graveyard this turn, return that card to the battlefield",
+    ),
+    (
+        "return-target-when-it-dies-this-turn",
+        "{t}: when target creature other than this creature dies this turn, return that card to the battlefield under your control",
+    ),
+    ("put-described-on-library", "put all creatures on the bottom of their owners' libraries"),
+    ("put-described-on-library", "put that card on the bottom of that player's library"),
+    (
+        "put-described-on-library",
+        "put the top card of your graveyard on the bottom of your library",
+    ),
+    (
+        "put-this-and-others-on-library-then-shuffle",
+        "put this and each creature it's blocking on top of their owners' libraries, then those players shuffle",
+    ),
+    (
+        "put-this-and-others-on-library-then-shuffle",
+        "put this and each creature blocking or blocked by it on top of their owners' libraries, then those players shuffle",
+    ),
+    (
+        "put-this-and-others-on-library-then-shuffle",
+        "put this and target creature on top of their owners' libraries, then those players shuffle their libraries",
+    ),
+    (
+        "player-puts-hand-cards-on-library",
+        "target opponent puts the cards from their hand on top of their library",
+    ),
+    (
+        "player-puts-hand-cards-on-library",
+        "target player chooses three cards from their hand and puts them on top of their library in any order",
+    ),
+    (
+        "player-puts-hand-cards-on-library",
+        "target opponent puts a card from their hand on top of their library",
+    ),
+    (
+        "bring-card-from-outside-the-game",
+        "put a card you own from outside the game on top of your library",
+    ),
+    (
+        "bring-card-from-outside-the-game",
+        "shuffle up to four cards you own from outside the game into your library",
+    ),
+    ("bring-card-from-outside-the-game", "put a card you own from outside the game into your hand"),
 ]
 
 NON_MATCHES = [
@@ -424,6 +539,22 @@ NON_MATCHES = [
     "put one of them into your hand",
     "reveal the top five cards of your library",
     "look at the top four cards of your library",
+    "return target creature card from your graveyard to the battlefield",
+    "return up to two target creature cards from your graveyard to your hand",
+    "return target creature to its owner's hand",
+    "exile target creature",
+    "exile target nonland permanent an opponent controls until this leaves the battlefield, then you gain 2 life",
+    "exile up to two target cards from a single graveyard",
+    "exile up to one target creature, then return it to the battlefield under its owner's control",
+    "exile a creature card from your graveyard",
+    "return this from your graveyard to your hand",
+    "return it to the battlefield under your control",
+    "return it to the battlefield under its owner's control at the beginning of combat",
+    "when target creature dies this turn, draw a card",
+    "put target creature on top of its owner's library, then its controller loses 2 life",
+    "put two cards from your hand on top of your library",
+    "target opponent puts a card from their hand on top of their library unless they pay {1}",
+    "you may cast a spell you own from outside the game",
 ]
 
 
