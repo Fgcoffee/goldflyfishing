@@ -12,10 +12,10 @@ Top   100 by play rate: 97/100 fully read
 Top  1000 by play rate: 875/1000 fully read
 Top  5000 by play rate: 3348/5000 fully read
 Parsed:     cards 32574 of 33032 (98.61%); abilities 63117 of 63613 (99.22%)
-Working:    cards 19651 of 33032 (59.49%); abilities 47861 of 63613 (75.24%)
+Working:    cards 19731 of 33032 (59.73%); abilities 47957 of 63613 (75.39%)
 Top   100: parsed 100, working 97
-Top  1000: parsed 993, working 866
-Top  5000: parsed 4924, working 3169
+Top  1000: parsed 993, working 867
+Top  5000: parsed 4924, working 3181
 ```
 
 ## How placeholders work
@@ -50,18 +50,14 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 
 | kind | status | flags | unlock | cards using it | CR |
 |---|---|---|---|---|---|
-| [`attached-object-static`](#attached-object-static) | not built | - | 3 / 29 / 229 | 4 / 45 / 299 | 613.1 |
-| [`create-token-copy`](#create-token-copy) | not built | - | 1 / 8 / 18 | 1 / 9 / 22 | 707.2 |
-| [`damage-to-described-recipients`](#damage-to-described-recipients) | not built | - | 1 / 6 / 79 | 1 / 6 / 86 | 120.3 |
+| [`attached-object-static`](#attached-object-static) | not built | - | 3 / 30 / 230 | 4 / 45 / 299 | 613.1 |
 | [`action-amount-replacement`](#action-amount-replacement) | not built | - | 1 / 3 / 6 | 1 / 3 / 10 | 614.1a |
 | [`boast-twice`](#boast-twice) | not built | - | 1 / 1 / 1 | 1 / 1 / 1 | 702.142a |
 | [`enters-tapped-unless-early-turn`](#enters-tapped-unless-early-turn) | not built | - | 1 / 1 / 1 | 1 / 1 / 1 | 614.1c |
 | [`alternative-cost`](#alternative-cost) | not built | - | 0 / 6 / 15 | 0 / 6 / 21 | 118.9 |
 | [`commander-creatures-have`](#commander-creatures-have) | not built | - | 0 / 6 / 15 | 0 / 6 / 15 | 903.3 |
 | [`move-described-target`](#move-described-target) | not built | - | 0 / 5 / 58 | 0 / 6 / 65 | 115.1 |
-| [`copy-spell`](#copy-spell) | not built | - | 0 / 4 / 16 | 0 / 4 / 22 | 707.10 |
 | [`pt-defined-by-count`](#pt-defined-by-count) | not built | - | 0 / 3 / 43 | 0 / 6 / 73 | 604.3 |
-| [`blocker-filter-restriction`](#blocker-filter-restriction) | not built | - | 0 / 3 / 40 | 0 / 5 / 48 | 509.1b |
 | [`player-moves-own-objects`](#player-moves-own-objects) | not built | - | 0 / 3 / 19 | 0 / 4 / 24 | 701.21a |
 | [`ability-cost-reduction`](#ability-cost-reduction) | not built | - | 0 / 3 / 17 | 0 / 7 / 24 | 601.2f |
 | [`vote`](#vote) | not built | - | 0 / 3 / 14 | 0 / 3 / 16 | 701.38 |
@@ -89,8 +85,8 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`becomes-copy`](#becomes-copy) | not built | - | 0 / 1 / 11 | 0 / 1 / 15 | 707.2 |
 | [`exchange-control`](#exchange-control) | not built | - | 0 / 1 / 10 | 0 / 1 / 10 | 701.12 |
 | [`damage-event-replacement`](#damage-event-replacement) | not built | - | 0 / 1 / 9 | 0 / 1 / 12 | 614.1a |
+| [`create-role-token`](#create-role-token) | not built | - | 0 / 1 / 9 | 0 / 1 / 10 | 111.10j |
 | [`put-onto-battlefield-with-counters`](#put-onto-battlefield-with-counters) | not built | - | 0 / 1 / 8 | 0 / 2 / 11 | 122.6 |
-| [`create-role-token`](#create-role-token) | not built | - | 0 / 1 / 8 | 0 / 1 / 10 | 111.10j |
 | [`escapes-with-counters`](#escapes-with-counters) | not built | - | 0 / 1 / 8 | 0 / 1 / 10 | 702.138c |
 | [`ability-cost-increase`](#ability-cost-increase) | not built | - | 0 / 1 / 8 | 0 / 1 / 9 | 601.2f |
 | [`damage-amount-instead-if`](#damage-amount-instead-if) | not built | - | 0 / 1 / 8 | 0 / 1 / 8 | 608.2c |
@@ -276,10 +272,13 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`trigger-once-each-turn`](#trigger-once-each-turn) | not built | drawback | 0 / 0 / 0 | 0 / 0 / 0 | 603.2h |
 | [`untap-attackers`](#untap-attackers) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.26 |
 | [`vote-result`](#vote-result) | not built | - | 0 / 0 / 0 | 0 / 0 / 0 | 701.38a |
+| [`damage-to-described-recipients`](#damage-to-described-recipients) | built | - | 1 / 3 / 52 | 1 / 6 / 86 | 120.3 |
 | [`spell-cost-increase`](#spell-cost-increase) | built | - | 1 / 3 / 8 | 1 / 12 / 47 | 601.2f |
+| [`create-token-copy`](#create-token-copy) | built | - | 0 / 4 / 11 | 1 / 9 / 22 | 707.2 |
 | [`others-enter-with-additional-counters`](#others-enter-with-additional-counters) | built | replacement | 0 / 3 / 9 | 1 / 8 / 22 | 614.1c |
 | [`counter-placement-replacement`](#counter-placement-replacement) | built | replacement | 0 / 3 / 3 | 1 / 5 / 7 | 614.1a |
 | [`spell-count-limit`](#spell-count-limit) | built | - | 0 / 3 / 3 | 0 / 6 / 11 | 101.2 |
+| [`copy-spell`](#copy-spell) | built | - | 0 / 2 / 7 | 0 / 4 / 22 | 707.10 |
 | [`extra-tokens-instead`](#extra-tokens-instead) | built | replacement | 0 / 2 / 5 | 2 / 7 / 10 | 614.1a |
 | [`next-time-this-turn`](#next-time-this-turn) | built | - | 0 / 1 / 47 | 0 / 2 / 70 | 615.7 |
 | [`enters-with-counters`](#enters-with-counters) | built | - | 0 / 1 / 26 | 1 / 7 / 70 | 614.1c |
@@ -289,6 +288,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 | [`prevent-all-damage`](#prevent-all-damage) | built | replacement | 0 / 0 / 32 | 0 / 2 / 49 | 615.1a |
 | [`cast-only-restriction`](#cast-only-restriction) | built | - | 0 / 0 / 7 | 0 / 4 / 65 | 601.3 |
 | [`would-die-instead`](#would-die-instead) | built | replacement | 0 / 0 / 5 | 0 / 3 / 24 | 614.1a |
+| [`blocker-filter-restriction`](#blocker-filter-restriction) | built | - | 0 / 0 / 3 | 0 / 5 / 48 | 509.1b |
 | [`graveyard-replacement`](#graveyard-replacement) | built | replacement | 0 / 0 / 2 | 1 / 5 / 13 | 614.1a |
 | [`mana-colour-limit`](#mana-colour-limit) | built | drawback | 0 / 0 / 0 | 8 / 14 / 20 | 106.7 |
 | [`activation-cost-change`](#activation-cost-change) | built | - | 0 / 0 / 0 | 5 / 6 / 29 | 601.2f |
@@ -366,7 +366,7 @@ Unbuilt kinds first, by unlock. Counts are cards: top 1,000 / top 5,000 / all, b
 - **Status:** not built. **Flags:** -. **CR:** 613.1
 - **What the engine needs:** a static ability of an Aura or Equipment that changes the object it's attached to in a way the grammar can't read: several changes in one sentence ("gets +1/+1, is a Ninja in addition to its other types"), a type or base power and toughness, a quoted ability, a restriction, or the same for each equipped or enchanted creature you control (layers 4-7)
 - **Cards using it:** 4 in the top 1,000, 45 in the top 5,000, 299 in all.
-- **Unlock:** building it makes 229 cards fully working (3 in the top 1,000, 29 in the top 5,000).
+- **Unlock:** building it makes 230 cards fully working (3 in the top 1,000, 30 in the top 5,000).
 - **Cards it would switch on:** Commander's Plate, Brotherhood Regalia, Darksteel Mutation, Ethereal Armor, Shiny Impetus, Sting, the Glinting Dagger, Thran Power Suit, Kaldra Compleat
 
 Examples (most played first):
@@ -381,48 +381,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: attached-object-static).
 - **Assault Suit** (#4188): Equipped creature gets +2/+2, has haste, can't attack you or planeswalkers you control, and can't be sacrificed.
   - parser's reading: Continuously: (recognised, not implemented yet: attached-object-static).
-
-### create-token-copy
-
-- **Status:** not built. **Flags:** -. **CR:** 707.2
-- **What the engine needs:** create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1")
-- **Cards using it:** 1 in the top 1,000, 9 in the top 5,000, 22 in all.
-- **Unlock:** building it makes 18 cards fully working (1 in the top 1,000, 8 in the top 5,000).
-- **Cards it would switch on:** Irenicus's Vile Duplication, Quantum Misalignment, Electroduplicate, Doppelgang, Heat Shimmer, Echocasting Symposium, Urza, Prince of Kroog, Cleaver Skaab
-
-Examples (most played first):
-
-- **Irenicus's Vile Duplication** (#966): Create a token that's a copy of target creature you control, except the token has flying and it isn't legendary.
-  - parser's reading: Continuously: (recognised, not implemented yet: create-token-copy).
-- **Quantum Misalignment** (#1725): Create a token that's a copy of target creature you control, except it isn't legendary.
-  - parser's reading: Continuously: (recognised, not implemented yet: create-token-copy).
-- **Electroduplicate** (#2100): Create a token that's a copy of target creature you control, except it has haste and "At the beginning of the end step, sacrifice this token."
-  - parser's reading: Continuously: (recognised, not implemented yet: create-token-copy).
-- **Doppelgang** (#3024): For each of X target permanents, create X tokens that are copies of that permanent.
-  - parser's reading: Continuously: (recognised, not implemented yet: create-token-copy).
-- **Heat Shimmer** (#3339): Create a token that's a copy of target creature, except it has haste and "At the beginning of the end step, exile this token."
-  - parser's reading: Continuously: (recognised, not implemented yet: create-token-copy).
-
-### damage-to-described-recipients
-
-- **Status:** not built. **Flags:** -. **CR:** 120.3
-- **What the engine needs:** the source deals the stated damage (a number, or X as the words define it; each amount to its own recipient where several are stated, Char, Arc Trail) to each recipient the words describe: a group with a rider ("each creature that shares a colour with it", "each opponent who chose silence"), a target with an unusual restriction, or the player or planeswalker named by the event; the damage grammar can't scope them
-- **Cards using it:** 1 in the top 1,000, 6 in the top 5,000, 86 in all.
-- **Unlock:** building it makes 79 cards fully working (1 in the top 1,000, 6 in the top 5,000).
-- **Cards it would switch on:** Chandra's Ignition, End the Festivities, Tectonic Hazard, Earthquake, Volcanic Torrent, Fireball, Magmaquake, Needle Drop
-
-Examples (most played first):
-
-- **Chandra's Ignition** (#470): Target creature you control deals damage equal to its power to each other creature and each opponent.
-  - parser's reading: Continuously: (recognised, not implemented yet: damage-to-described-recipients).
-- **End the Festivities** (#2312): this deals 1 damage to each opponent and each creature and planeswalker they control.
-  - parser's reading: Continuously: (recognised, not implemented yet: damage-to-described-recipients).
-- **Earthquake** (#2959): this deals X damage to each creature without flying and each player.
-  - parser's reading: Continuously: (recognised, not implemented yet: damage-to-described-recipients).
-- **Fireball** (#4552): this deals X damage divided evenly, rounded down, among any number of targets.
-  - parser's reading: Continuously: (recognised, not implemented yet: damage-to-described-recipients).
-- **Hobbit's Sting** (#9305): this deals X damage to target creature, where X is the number of creatures you control plus the number of Foods you control.
-  - parser's reading: Continuously: (recognised, not implemented yet: damage-to-described-recipients).
 
 ### action-amount-replacement
 
@@ -534,27 +492,6 @@ Examples (most played first):
 - **Contraband Livestock** (#5259): Exile target creature, then roll a d20.
   - parser's reading: Continuously: (recognised, not implemented yet: move-described-target).
 
-### copy-spell
-
-- **Status:** not built. **Flags:** -. **CR:** 707.10
-- **What the engine needs:** put a copy of the named spell (or ability) on the stack, once, N times, or once for each of something counted; with the stated exceptions; its controller may choose new targets
-- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 22 in all.
-- **Unlock:** building it makes 16 cards fully working (0 in the top 1,000, 4 in the top 5,000).
-- **Cards it would switch on:** Thunderclap Drake, Galvanic Iteration, Double Major, Ral, Storm Conduit, Storm King's Thunder, Fork, Teach by Example, Errant, Street Artist
-
-Examples (most played first):
-
-- **Thunderclap Drake** (#2210): {2}{U}, Sacrifice this creature: When you next cast an instant or sorcery spell this turn, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies.
-  - parser's reading: Pay {2}{U}, sacrifice this: (recognised, not implemented yet: copy-spell).
-- **Galvanic Iteration** (#3032): When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
-  - parser's reading: Continuously: (recognised, not implemented yet: copy-spell).
-- **Double Major** (#3181): Copy target creature spell you control, except it isn't legendary if the spell is legendary.
-  - parser's reading: Continuously: (recognised, not implemented yet: copy-spell).
-- **Ral, Storm Conduit** (#3833): -2: When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
-  - parser's reading: Pay -2: (recognised, not implemented yet: copy-spell).
-- **Storm King's Thunder** (#5819): When you next cast an instant or sorcery spell this turn, copy that spell X times. You may choose new targets for the copies.
-  - parser's reading: Continuously: (recognised, not implemented yet: copy-spell).
-
 ### pt-defined-by-count
 
 - **Status:** not built. **Flags:** -. **CR:** 604.3
@@ -575,27 +512,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: pt-defined-by-count).
 - **Katilda, Dawnhart Martyr // Katilda's Rising Dawn** (#6165): its power and toughness are each equal to the number of permanents you control that are Spirits and/or enchantments.
   - parser's reading: Continuously: (recognised, not implemented yet: pt-defined-by-count).
-
-### blocker-filter-restriction
-
-- **Status:** not built. **Flags:** -. **CR:** 509.1b
-- **What the engine needs:** a blocking restriction on the attacker side: the subject can't be blocked by creatures matching the filter (or, with "except by", by creatures not matching it), or the filtered creatures can't block it; for the stated duration (static, this turn, this combat)
-- **Cards using it:** 0 in the top 1,000, 5 in the top 5,000, 48 in all.
-- **Unlock:** building it makes 40 cards fully working (0 in the top 1,000, 3 in the top 5,000).
-- **Cards it would switch on:** Prowler's Helm, Feasting Hobbit, Shifting Sliver, Signal Pest, Den Protector, Elusive Otter // Grove's Bounty, Midnight Pathlighter, Silhana Ledgewalker
-
-Examples (most played first):
-
-- **Prowler's Helm** (#3543): Equipped creature can't be blocked except by Walls.
-  - parser's reading: Continuously: (recognised, not implemented yet: blocker-filter-restriction).
-- **Feasting Hobbit** (#4037): Creatures with power less than this creature's power can't block it.
-  - parser's reading: Continuously: (recognised, not implemented yet: blocker-filter-restriction).
-- **Locke, Treasure Hunter** (#4081): this can't be blocked by creatures with greater power.
-  - parser's reading: Continuously: (recognised, not implemented yet: blocker-filter-restriction).
-- **Shifting Sliver** (#4388): Slivers can't be blocked except by Slivers.
-  - parser's reading: Continuously: (recognised, not implemented yet: blocker-filter-restriction).
-- **Canopy Cover** (#4416): Enchanted creature can't be blocked except by creatures with flying or reach.
-  - parser's reading: Continuously: (recognised, not implemented yet: blocker-filter-restriction).
 
 ### player-moves-own-objects
 
@@ -1156,6 +1072,27 @@ Examples (most played first):
 - **Bitter Feud** (#15557): If a source controlled by one of the chosen players would deal damage to the other chosen player or a permanent that player controls, that source deals double that damage to that player or permanent instead.
   - parser's reading: Continuously: (recognised, not implemented yet: damage-event-replacement).
 
+### create-role-token
+
+- **Status:** not built. **Flags:** -. **CR:** 111.10j
+- **What the engine needs:** create the named Role token (Cursed, Monster, Royal, Sorcerer, Virtuous, Wicked, Young Hero) attached to the named creature; a creature keeps only the newest Role its controller put on it
+- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 10 in all.
+- **Unlock:** building it makes 9 cards fully working (0 in the top 1,000, 1 in the top 5,000).
+- **Cards it would switch on:** Witch's Mark, Twisted Fealty, Ferocious Werefox // Guard Change, The Witch's Vanity, Besotted Knight // Betroth the Beast, Gadwick's First Duel, Conceited Witch // Price of Beauty, Embereth Veteran
+
+Examples (most played first):
+
+- **Witch's Mark** (#4308): Create a Wicked Role token attached to up to one target creature you control.
+  - parser's reading: Continuously: (recognised, not implemented yet: create-role-token).
+- **Asinine Antics** (#8314): For each creature your opponents control, create a Cursed Role token attached to that creature.
+  - parser's reading: Continuously: (recognised, not implemented yet: create-role-token).
+- **Twisted Fealty** (#8503): Create a Wicked Role token attached to up to one target creature.
+  - parser's reading: Continuously: (recognised, not implemented yet: create-role-token).
+- **Ferocious Werefox // Guard Change** (#16311): Create a Monster Role token attached to target creature you control.
+  - parser's reading: Continuously: (recognised, not implemented yet: create-role-token).
+- **The Witch's Vanity** (#16502): Create a Wicked Role token attached to target creature you control.
+  - parser's reading: Continuously: (recognised, not implemented yet: create-role-token).
+
 ### put-onto-battlefield-with-counters
 
 - **Status:** not built. **Flags:** -. **CR:** 122.6
@@ -1176,27 +1113,6 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, not implemented yet: put-onto-battlefield-with-counters).
 - **Prison Break** (#10796): Return target creature card from your graveyard to the battlefield with an additional +1/+1 counter on it.
   - parser's reading: Continuously: (recognised, not implemented yet: put-onto-battlefield-with-counters).
-
-### create-role-token
-
-- **Status:** not built. **Flags:** -. **CR:** 111.10j
-- **What the engine needs:** create the named Role token (Cursed, Monster, Royal, Sorcerer, Virtuous, Wicked, Young Hero) attached to the named creature; a creature keeps only the newest Role its controller put on it
-- **Cards using it:** 0 in the top 1,000, 1 in the top 5,000, 10 in all.
-- **Unlock:** building it makes 8 cards fully working (0 in the top 1,000, 1 in the top 5,000).
-- **Cards it would switch on:** Witch's Mark, Twisted Fealty, Ferocious Werefox // Guard Change, The Witch's Vanity, Besotted Knight // Betroth the Beast, Conceited Witch // Price of Beauty, Embereth Veteran, Cut In
-
-Examples (most played first):
-
-- **Witch's Mark** (#4308): Create a Wicked Role token attached to up to one target creature you control.
-  - parser's reading: Continuously: (recognised, not implemented yet: create-role-token).
-- **Asinine Antics** (#8314): For each creature your opponents control, create a Cursed Role token attached to that creature.
-  - parser's reading: Continuously: (recognised, not implemented yet: create-role-token).
-- **Twisted Fealty** (#8503): Create a Wicked Role token attached to up to one target creature.
-  - parser's reading: Continuously: (recognised, not implemented yet: create-role-token).
-- **Ferocious Werefox // Guard Change** (#16311): Create a Monster Role token attached to target creature you control.
-  - parser's reading: Continuously: (recognised, not implemented yet: create-role-token).
-- **The Witch's Vanity** (#16502): Create a Wicked Role token attached to target creature you control.
-  - parser's reading: Continuously: (recognised, not implemented yet: create-role-token).
 
 ### escapes-with-counters
 
@@ -1666,7 +1582,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital (Alchemy) mechanic: `pay_cost`, discard a card of a colour: perpetually specialize (sorcery speed)
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 15 in all.
 - **Unlock:** building it makes 12 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Alora, Rogue Companion, Jaheira, Harper Emissary, Sarevok the Usurper, Vhal, Eager Scholar, Klement, Novice Acolyte, Lae'zel, Githyanki Warrior, Ambergris, Citadel Agent, Wilson, Bear Comrade
+- **Cards it would switch on:** Viconia, Nightsinger's Disciple, Alora, Rogue Companion, Lae'zel, Githyanki Warrior, Sarevok the Usurper, Vhal, Eager Scholar, Klement, Novice Acolyte, Skanos, Dragon Vassal, Wilson, Bear Comrade
 
 Examples (most played first):
 
@@ -1708,7 +1624,7 @@ Examples (most played first):
 - **What the engine needs:** keyword: a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 19 in all.
 - **Unlock:** building it makes 10 cards fully working (0 in the top 1,000, 0 in the top 5,000).
-- **Cards it would switch on:** Lizardfolk Librarians, Tiefling Outcasts, Moradin's Disciples, Dragonblood Twins, Warriors of Tiamat, Ranger Squadron, Terrors of the Track, Amber-Plate Ainok
+- **Cards it would switch on:** Ranger Squadron, Warriors of Tiamat, Giant Fire Beetles, Terrors of the Track, Dragonblood Twins, Tiefling Outcasts, Moradin's Disciples, Lizardfolk Librarians
 
 Examples (most played first):
 
@@ -3807,6 +3723,27 @@ Examples (most played first):
 - **Cards using it:** 0 in the top 1,000, 0 in the top 5,000, 0 in all.
 - **Unlock:** building it makes 0 cards fully working (0 in the top 1,000, 0 in the top 5,000).
 
+### damage-to-described-recipients
+
+- **Status:** built. **Flags:** -. **CR:** 120.3
+- **What the engine needs:** the source deals the stated damage (a number, or X as the words define it; each amount to its own recipient where several are stated, Char, Arc Trail) to each recipient the words describe: a group with a rider ("each creature that shares a colour with it", "each opponent who chose silence"), a target with an unusual restriction, or the player or planeswalker named by the event; the damage grammar can't scope them
+- **Cards using it:** 1 in the top 1,000, 6 in the top 5,000, 86 in all.
+- **Unlock:** building it makes 52 cards fully working (1 in the top 1,000, 3 in the top 5,000).
+- **Cards it would switch on:** Chandra's Ignition, Volcanic Torrent, Fireball, Needle Drop, Hobbit's Sting, Impending Flux, Lavalanche, Let the Galaxy Burn
+
+Examples (most played first):
+
+- **Chandra's Ignition** (#470): Target creature you control deals damage equal to its power to each other creature and each opponent.
+  - parser's reading: Continuously: (recognised, done by the engine: damage-to-described-recipients).
+- **End the Festivities** (#2312): this deals 1 damage to each opponent and each creature and planeswalker they control.
+  - parser's reading: Continuously: (recognised, done by the engine: damage-to-described-recipients).
+- **Earthquake** (#2959): this deals X damage to each creature without flying and each player.
+  - parser's reading: Continuously: (recognised, done by the engine: damage-to-described-recipients).
+- **Fireball** (#4552): this deals X damage divided evenly, rounded down, among any number of targets.
+  - parser's reading: Continuously: (recognised, done by the engine: damage-to-described-recipients).
+- **Hobbit's Sting** (#9305): this deals X damage to target creature, where X is the number of creatures you control plus the number of Foods you control.
+  - parser's reading: Continuously: (recognised, done by the engine: damage-to-described-recipients).
+
 ### spell-cost-increase
 
 - **Status:** built. **Flags:** -. **CR:** 601.2f
@@ -3827,6 +3764,27 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: spell-cost-increase).
 - **Esior, Wardwing Familiar** (#3474): Spells your opponents cast that target one or more commanders you control cost {3} more to cast.
   - parser's reading: Continuously: (recognised, done by the engine: spell-cost-increase).
+
+### create-token-copy
+
+- **Status:** built. **Flags:** -. **CR:** 707.2
+- **What the engine needs:** create N tokens that are copies of the named object (tapped, attacking, if stated), with the stated exceptions to the copiable values ("except it isn't legendary", "except it's a 1/1")
+- **Cards using it:** 1 in the top 1,000, 9 in the top 5,000, 22 in all.
+- **Unlock:** building it makes 11 cards fully working (0 in the top 1,000, 4 in the top 5,000).
+- **Cards it would switch on:** Doppelgang, Echocasting Symposium, Urza, Prince of Kroog, Cleaver Skaab, Croaking Counterpart, Aggressive Biomancy, Elminster's Simulacrum, Multiversal Incursion
+
+Examples (most played first):
+
+- **Irenicus's Vile Duplication** (#966): Create a token that's a copy of target creature you control, except the token has flying and it isn't legendary.
+  - parser's reading: Continuously: (recognised, done by the engine: create-token-copy).
+- **Quantum Misalignment** (#1725): Create a token that's a copy of target creature you control, except it isn't legendary.
+  - parser's reading: Continuously: (recognised, done by the engine: create-token-copy).
+- **Electroduplicate** (#2100): Create a token that's a copy of target creature you control, except it has haste and "At the beginning of the end step, sacrifice this token."
+  - parser's reading: Continuously: (recognised, done by the engine: create-token-copy).
+- **Doppelgang** (#3024): For each of X target permanents, create X tokens that are copies of that permanent.
+  - parser's reading: Continuously: (recognised, done by the engine: create-token-copy).
+- **Heat Shimmer** (#3339): Create a token that's a copy of target creature, except it has haste and "At the beginning of the end step, exile this token."
+  - parser's reading: Continuously: (recognised, done by the engine: create-token-copy).
 
 ### others-enter-with-additional-counters
 
@@ -3890,6 +3848,27 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: spell-count-limit).
 - **Eidolon of Rhetoric** (#3590): Each player can't cast more than one spell each turn.
   - parser's reading: Continuously: (recognised, done by the engine: spell-count-limit).
+
+### copy-spell
+
+- **Status:** built. **Flags:** -. **CR:** 707.10
+- **What the engine needs:** put a copy of the named spell (or ability) on the stack, once, N times, or once for each of something counted; with the stated exceptions; its controller may choose new targets
+- **Cards using it:** 0 in the top 1,000, 4 in the top 5,000, 22 in all.
+- **Unlock:** building it makes 7 cards fully working (0 in the top 1,000, 2 in the top 5,000).
+- **Cards it would switch on:** Thunderclap Drake, Double Major, Storm King's Thunder, Fork, Errant, Street Artist, Loki Laufeyson, Mirror Sheen
+
+Examples (most played first):
+
+- **Thunderclap Drake** (#2210): {2}{U}, Sacrifice this creature: When you next cast an instant or sorcery spell this turn, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies.
+  - parser's reading: Pay {2}{U}, sacrifice this: (recognised, done by the engine: copy-spell).
+- **Galvanic Iteration** (#3032): When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
+  - parser's reading: Continuously: (recognised, done by the engine: copy-spell).
+- **Double Major** (#3181): Copy target creature spell you control, except it isn't legendary if the spell is legendary.
+  - parser's reading: Continuously: (recognised, done by the engine: copy-spell).
+- **Ral, Storm Conduit** (#3833): -2: When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
+  - parser's reading: Pay -2: (recognised, done by the engine: copy-spell).
+- **Storm King's Thunder** (#5819): When you next cast an instant or sorcery spell this turn, copy that spell X times. You may choose new targets for the copies.
+  - parser's reading: Continuously: (recognised, done by the engine: copy-spell).
 
 ### extra-tokens-instead
 
@@ -4079,6 +4058,27 @@ Examples (most played first):
   - parser's reading: Continuously: (recognised, done by the engine: would-die-instead).
 - **Gloomshrieker** (#7681): If this creature would die, exile it instead.
   - parser's reading: Continuously: (recognised, done by the engine: would-die-instead).
+
+### blocker-filter-restriction
+
+- **Status:** built. **Flags:** -. **CR:** 509.1b
+- **What the engine needs:** a blocking restriction on the attacker side: the subject can't be blocked by creatures matching the filter (or, with "except by", by creatures not matching it), or the filtered creatures can't block it; for the stated duration (static, this turn, this combat)
+- **Cards using it:** 0 in the top 1,000, 5 in the top 5,000, 48 in all.
+- **Unlock:** building it makes 3 cards fully working (0 in the top 1,000, 0 in the top 5,000).
+- **Cards it would switch on:** Azure Fleet Admiral, Arctic Foxes, Pompous Gadabout
+
+Examples (most played first):
+
+- **Prowler's Helm** (#3543): Equipped creature can't be blocked except by Walls.
+  - parser's reading: Continuously: (recognised, done by the engine: blocker-filter-restriction).
+- **Feasting Hobbit** (#4037): Creatures with power less than this creature's power can't block it.
+  - parser's reading: Continuously: (recognised, done by the engine: blocker-filter-restriction).
+- **Locke, Treasure Hunter** (#4081): this can't be blocked by creatures with greater power.
+  - parser's reading: Continuously: (recognised, done by the engine: blocker-filter-restriction).
+- **Shifting Sliver** (#4388): Slivers can't be blocked except by Slivers.
+  - parser's reading: Continuously: (recognised, done by the engine: blocker-filter-restriction).
+- **Canopy Cover** (#4416): Enchanted creature can't be blocked except by creatures with flying or reach.
+  - parser's reading: Continuously: (recognised, done by the engine: blocker-filter-restriction).
 
 ### graveyard-replacement
 
