@@ -13,7 +13,7 @@ import type { Ability, Cost, Effect, ObjectFilter, TokenSpec } from "../ir";
 import { CardType, cardTypesOf, Color, Duration, Phase, SPELL_TYPES, Step, Zone } from "../kernel/enums";
 import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, turnHistoryCountKey, type Game, type SpellRider } from "../kernel/game";
 import { addCounters, ANY_COUNTER, counterCount, isLive, ObjectKind, removeCounters } from "../kernel/gameobject";
-import { attach, exile, linkedObjects, sacrifice } from "./cr100_game_concepts/actions";
+import { addCounters as addCountersReplaceable, attach, exile, linkedObjects, sacrifice } from "./cr100_game_concepts/actions";
 import { legalActions } from "./legality";
 import { ActionKind } from "./cr100_game_concepts/priority";
 import { castSpell } from "./cr600_spells_and_abilities/casting";
@@ -47,7 +47,7 @@ import { QUOTED_ABILITIES } from "./quoted_abilities";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "damage-to-each-of-n-targets"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -113,6 +113,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "next-time-this-turn": (e) => nextTimeShieldOf(String(e.text ?? "")) !== null,
   "extra-tokens-instead": (e) => extraTokensOf(String(e.text ?? "")) !== null,
   "enters-with-counters": (e) => enteringCountersOf(String(e.text ?? "")) !== null,
+  "escapes-with-counters": (e) => escapeCountersOf(String(e.text ?? "")) !== null,
   "others-enter-with-additional-counters": (e) => othersEnteringCountersOf(String(e.text ?? "")) !== null,
   "nonbasic-lands-are-type": (e) => bloodMoonTypeOf(String(e.text ?? "")) !== null,
   "prevent-all-damage": (e) => preventAllOf(String(e.text ?? "")) !== null,
@@ -150,6 +151,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "spell-cost-increase": (e) => perTargetIncreaseOf(String(e.text ?? "")) !== null || targetTaxOf(String(e.text ?? "")) !== null,
   "block-additional-creatures": (e) => blockAdditionalOf(String(e.text ?? "")) !== null,
   "attack-as-though-no-defender": (e) => attackDespiteDefenderOf(String(e.text ?? "")) !== null,
+  "attack-block-alone-restriction": (e) => aloneRestrictionOf(String(e.text ?? "")) !== null,
 };
 
 // -- maximum-hand-size-change, additional-land-plays, mana-doesnt-empty --------------------
@@ -904,6 +906,51 @@ function entersWithCounters(game: Game, obj: GameObject): void {
   if (changed) invalidateObjects(game, [obj.id]);
 }
 const ENTERS_WITH: ReadonlySet<string> = new Set(["enters-with-counters"]);
+
+// -- escapes-with-counters --------------------------------------------------
+
+/**
+ * "This creature escapes with two +1/+1 counters on it." (Woe Strider, Ox of
+ * Agonas, ...) and "... escapes with your choice of a +1/+1 counter or a
+ * flying counter on it" (Tizerus Charger; the first is taken, as for
+ * enters-with-counters): the kind and how many. Others: null.
+ */
+export function escapeCountersOf(text: string): { kind: string; count: number } | null {
+  const t = text.trim().replace(/\.$/, "");
+  const head = /^this(?: creature| artifact| enchantment| permanent)? escapes with (.+) on it$/i.exec(t);
+  if (head === null) return null;
+  const what = head[1]!;
+  const choice = /^your choice of an? ([+\-\w/]+) counter or an? ([+\-\w/]+) counter$/i.exec(what);
+  if (choice !== null) return { kind: choice[1]!.toLowerCase(), count: 1 };
+  const fixed = /^(a|an|one|two|three|four|five|six|\d+) ([+\-\w/]+) counters?$/i.exec(what);
+  if (fixed === null) return null;
+  return { kind: fixed[2]!.toLowerCase(), count: COUNT_WORDS[fixed[1]!.toLowerCase()] ?? Number(fixed[1]) };
+}
+
+/**
+ * CR 702.138b: a permanent escaped if the spell that became it as it
+ * resolved was cast from a graveyard with an escape ability. Escape's
+ * alternative cost is only offered there (CR 702.138a), and the permanent
+ * keeps the spell's payment record (zones.ts `carryPaymentRecord`).
+ */
+const escaped = (obj: GameObject): boolean => obj.wasCast && obj.alternativeCostPaid.toLowerCase() === "escape";
+
+/**
+ * CR 702.138c: "[This permanent] escapes with [counters]" means "If this
+ * permanent escaped, it enters with [those counters]", a replacement effect
+ * (CR 614.1c), so the counters are on it as it enters (put on in the enters
+ * hook, as enters-with-counters' are). CR 122.6: counters it enters with are
+ * "put" on it, so counter replacements (Hardened Scales, Doubling Season)
+ * apply and "whenever counters are put" triggers see them.
+ */
+function escapesWithCounters(game: Game, obj: GameObject): void {
+  if (!escaped(obj)) return;
+  for (const effect of dummiesOf(game, obj, ESCAPES_WITH)) {
+    const rule = escapeCountersOf(String(effect.text ?? ""));
+    if (rule !== null) addCountersReplaceable(game, obj, rule.kind, rule.count, { source: obj.id });
+  }
+}
+const ESCAPES_WITH: ReadonlySet<string> = new Set(["escapes-with-counters"]);
 
 // -- extra-tokens-instead -----------------------------------------------------------------
 
@@ -2475,7 +2522,7 @@ export function resolveDummy(
   if (effect.rule === "copy-spell" && !list(effect.keywords).includes(COPY_THE_SPELL_CAST)) return copySpellLater(game, controller, source, effect);
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "attack-as-though-no-defender"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "attack-as-though-no-defender", "attack-block-alone-restriction"].includes(String(effect.rule))) return true;
   if (effect.rule === "players-cant-search-libraries") {
     // Shadow of Doubt: "... this turn" as a resolving instruction (Mindlock Orb is read where searches happen).
     if (/this turn/i.test(String(effect.text ?? ""))) game.turnHistory.set(SEARCH_BAN_KEY, 1);
@@ -2977,6 +3024,7 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
   devourEnters(game, obj);
   sunburstEnters(game, obj);
   entersWithCounters(game, obj);
+  escapesWithCounters(game, obj);
   othersEnterWithCounters(game, obj);
   // CR 722.3a: "This creature enters prepared" (Studious First-Year).
   if (hasPlaceholder(game, obj, "prepared")) becomePrepared(game, obj);
@@ -4304,4 +4352,53 @@ export function attacksDespiteDefender(game: Game, creature: GameObject): boolea
     if (defenderConditionHolds(game, source, creature, rule.condition)) return true;
   }
   return false;
+}
+
+/** "This creature can't attack [or block] alone", "... can't block alone", "... can only attack alone" (CR 506.5). */
+export interface AloneRestriction {
+  /** "not-alone": can't attack alone; "only-alone": can only attack alone. */
+  readonly attack: "not-alone" | "only-alone" | null;
+  readonly block: boolean;
+  /** Pipsqueak: "... unless he has a +1/+1 counter on him." */
+  readonly unlessPlusOneCounter: boolean;
+}
+
+/**
+ * The attack-block-alone-restriction wordings read: "This creature can't
+ * attack or block alone.", "This creature can't attack alone.", "This
+ * creature can't block alone.", "This creature can only attack alone." and
+ * Pipsqueak's "... can't attack alone unless he has a +1/+1 counter on him."
+ */
+export function aloneRestrictionOf(text: string): AloneRestriction | null {
+  const t = text.trim().replace(/\.$/, "").toLowerCase();
+  const plain = { unlessPlusOneCounter: false };
+  if (t === "this creature can't attack or block alone") return { ...plain, attack: "not-alone", block: true };
+  if (t === "this creature can't attack alone") return { ...plain, attack: "not-alone", block: false };
+  if (t === "this creature can't block alone") return { ...plain, attack: null, block: true };
+  if (t === "this creature can only attack alone") return { ...plain, attack: "only-alone", block: false };
+  if (t === "this can't attack alone unless he has a +1/+1 counter on him") return { attack: "not-alone", block: false, unlessPlusOneCounter: true };
+  return null;
+}
+
+const ALONE_RESTRICTION: ReadonlySet<string> = new Set(["attack-block-alone-restriction"]);
+
+function aloneRestrictions(game: Game, obj: GameObject): AloneRestriction[] {
+  return dummiesOf(game, obj, ALONE_RESTRICTION)
+    .map((e) => aloneRestrictionOf(String(e.text ?? "")))
+    .filter((r): r is AloneRestriction => r !== null);
+}
+
+/** CR 506.5, 508.1c: this creature can't be the only creature declared as an attacker. */
+export function cantAttackAlone(game: Game, obj: GameObject): boolean {
+  return aloneRestrictions(game, obj).some((r) => r.attack === "not-alone" && !(r.unlessPlusOneCounter && counterCount(obj, "+1/+1") > 0));
+}
+
+/** CR 506.5, 508.1c: if this creature attacks, it must be the only creature declared as an attacker. */
+export function attacksOnlyAlone(game: Game, obj: GameObject): boolean {
+  return aloneRestrictions(game, obj).some((r) => r.attack === "only-alone");
+}
+
+/** CR 506.5, 509.1b: this creature can't be the only creature declared as a blocker. */
+export function cantBlockAlone(game: Game, obj: GameObject): boolean {
+  return aloneRestrictions(game, obj).some((r) => r.block);
 }

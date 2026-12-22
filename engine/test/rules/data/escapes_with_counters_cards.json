@@ -1,0 +1,793 @@
+[
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 9821,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Reach",
+      "Escape"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Chainweb Aracnir",
+     "oracle_text": "Reach\nWhen this creature enters, it deals damage equal to its power to target creature with flying an opponent controls.\nEscape\u2014{3}{G}{G}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\nThis creature escapes with three +1/+1 counters on it.",
+     "power": "1",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Spider"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Chainweb Aracnir",
+   "oracle_id": "c45423ad-1920-46f7-bcc1-ecade5880821",
+   "scryfall_uri": "https://scryfall.com/card/thb/167/chainweb-aracnir?utm_source=api"
+  },
+  "card_hash": "e0e24c016a3221200644efee57013cdd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Reach",
+      "kind": 3,
+      "text": "Reach"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-triggered-an-opponent-controls",
+        "text": "an opponent controls ."
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, it deals damage equal to its power to target creature with flying an opponent controls.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 3,
+             "kind": 0,
+             "text": "{3}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 16,
+             "kind": 2,
+             "text": "{G}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 16,
+             "kind": 2,
+             "text": "{G}"
+            }
+           ]
+          }
+         },
+         {
+          "$": "CostComponent",
+          "amount": {
+           "$": "Value",
+           "constant": 4
+          },
+          "filter": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 4
+           },
+           "other_than_source": true,
+           "owner": 1,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "kind": 12,
+          "text": "exile a card"
+         }
+        ]
+       },
+       "from_zone": 3,
+       "keyword": "Escape",
+       "text": "Escape - {3}{G}{G}, Exile four other cards from your graveyard"
+      },
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "keyword": "Escape",
+      "kind": 3,
+      "text": "Escape - {3}{G}{G}, Exile four other cards from your graveyard"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "escapes-with-counters",
+        "text": "This creature escapes with three +1/+1 counters on it."
+       }
+      ],
+      "kind": 3,
+      "text": "This creature escapes with three +1/+1 counters on it."
+     }
+    ],
+    "card_hash": "e0e24c016a3221200644efee57013cdd",
+    "face": 0,
+    "face_name": "Chainweb Aracnir",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "consumed": 17,
+      "reason": "not fully consumed",
+      "remaining": [
+       "an",
+       "opponent",
+       "controls",
+       "."
+      ],
+      "rule": "triggered",
+      "text": "When this creature enters, it deals damage equal to its power to target creature with flying an opponent controls."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Chainweb Aracnir",
+    "oracle_id": "c45423ad-1920-46f7-bcc1-ecade5880821"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Chainweb Aracnir",
+  "oracle_id": "c45423ad-1920-46f7-bcc1-ecade5880821"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 9966,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Escape"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Ox of Agonas",
+     "oracle_text": "When this creature enters, discard your hand, then draw three cards.\nEscape\u2014{R}{R}, Exile eight other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\nThis creature escapes with a +1/+1 counter on it.",
+     "power": "4",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Ox"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Ox of Agonas",
+   "oracle_id": "22113051-c971-4108-953b-95356d21323a",
+   "scryfall_uri": "https://scryfall.com/card/nec/108/ox-of-agonas?utm_source=api"
+  },
+  "card_hash": "8c197e2812a8fae260d7b4fd2a03b5c9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 7,
+         "players": {
+          "$": "PlayerFilter"
+         }
+        },
+        "kind": 21,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "discard your hand"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, discard your hand, then draw three cards.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "colors": 8,
+             "kind": 2,
+             "text": "{R}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 8,
+             "kind": 2,
+             "text": "{R}"
+            }
+           ]
+          }
+         },
+         {
+          "$": "CostComponent",
+          "amount": {
+           "$": "Value",
+           "constant": 8
+          },
+          "filter": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 8
+           },
+           "other_than_source": true,
+           "owner": 1,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "kind": 12,
+          "text": "exile a card"
+         }
+        ]
+       },
+       "from_zone": 3,
+       "keyword": "Escape",
+       "text": "Escape - {R}{R}, Exile eight other cards from your graveyard"
+      },
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "keyword": "Escape",
+      "kind": 3,
+      "text": "Escape - {R}{R}, Exile eight other cards from your graveyard"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "escapes-with-counters",
+        "text": "This creature escapes with a +1/+1 counter on it."
+       }
+      ],
+      "kind": 3,
+      "text": "This creature escapes with a +1/+1 counter on it."
+     }
+    ],
+    "card_hash": "8c197e2812a8fae260d7b4fd2a03b5c9",
+    "face": 0,
+    "face_name": "Ox of Agonas",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ox of Agonas",
+    "oracle_id": "22113051-c971-4108-953b-95356d21323a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ox of Agonas",
+  "oracle_id": "22113051-c971-4108-953b-95356d21323a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 30923,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Escape"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Tizerus Charger",
+     "oracle_text": "Escape\u2014{4}{B}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\nThis creature escapes with your choice of a +1/+1 counter or a flying counter on it.",
+     "power": "3",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Pegasus"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Tizerus Charger",
+   "oracle_id": "8f94754d-fb2a-4634-a1de-049c82fa6f30",
+   "scryfall_uri": "https://scryfall.com/card/mh2/101/tizerus-charger?utm_source=api"
+  },
+  "card_hash": "5415e978979f6dd52654d30d0f4ab900",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 4,
+             "kind": 0,
+             "text": "{4}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 4,
+             "kind": 2,
+             "text": "{B}"
+            }
+           ]
+          }
+         },
+         {
+          "$": "CostComponent",
+          "amount": {
+           "$": "Value",
+           "constant": 5
+          },
+          "filter": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 5
+           },
+           "other_than_source": true,
+           "owner": 1,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "kind": 12,
+          "text": "exile a card"
+         }
+        ]
+       },
+       "from_zone": 3,
+       "keyword": "Escape",
+       "text": "Escape - {4}{B}, Exile five other cards from your graveyard"
+      },
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "keyword": "Escape",
+      "kind": 3,
+      "text": "Escape - {4}{B}, Exile five other cards from your graveyard"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "escapes-with-counters",
+        "text": "This creature escapes with your choice of a +1/+1 counter or a flying counter on it."
+       }
+      ],
+      "kind": 3,
+      "text": "This creature escapes with your choice of a +1/+1 counter or a flying counter on it."
+     }
+    ],
+    "card_hash": "5415e978979f6dd52654d30d0f4ab900",
+    "face": 0,
+    "face_name": "Tizerus Charger",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Tizerus Charger",
+    "oracle_id": "8f94754d-fb2a-4634-a1de-049c82fa6f30"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Tizerus Charger",
+  "oracle_id": "8f94754d-fb2a-4634-a1de-049c82fa6f30"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 1675,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Escape",
+      "Scry"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Woe Strider",
+     "oracle_text": "When this creature enters, create a 0/1 white Goat creature token.\nSacrifice another creature: Scry 1.\nEscape\u2014{3}{B}{B}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\nThis creature escapes with two +1/+1 counters on it.",
+     "power": "3",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Horror"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Woe Strider",
+   "oracle_id": "3adbd963-e85d-4569-963a-4472594f06f9",
+   "scryfall_uri": "https://scryfall.com/card/soc/231/woe-strider?utm_source=api"
+  },
+  "card_hash": "e2fe83149aaaa7e3001aad5843d244f4",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 1,
+         "name": "Goat",
+         "subtypes": [
+          "Goat"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, create a 0/1 white Goat creature token.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "other_than_source": true,
+          "types_all": 4
+         },
+         "kind": 10,
+         "text": "sacrifice"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 26,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "scry/surveil"
+       }
+      ],
+      "kind": 1,
+      "text": "Sacrifice another creature: Scry 1."
+     },
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 3,
+             "kind": 0,
+             "text": "{3}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 4,
+             "kind": 2,
+             "text": "{B}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 4,
+             "kind": 2,
+             "text": "{B}"
+            }
+           ]
+          }
+         },
+         {
+          "$": "CostComponent",
+          "amount": {
+           "$": "Value",
+           "constant": 4
+          },
+          "filter": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 4
+           },
+           "other_than_source": true,
+           "owner": 1,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "kind": 12,
+          "text": "exile a card"
+         }
+        ]
+       },
+       "from_zone": 3,
+       "keyword": "Escape",
+       "text": "Escape - {3}{B}{B}, Exile four other cards from your graveyard"
+      },
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "keyword": "Escape",
+      "kind": 3,
+      "text": "Escape - {3}{B}{B}, Exile four other cards from your graveyard"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "escapes-with-counters",
+        "text": "This creature escapes with two +1/+1 counters on it."
+       }
+      ],
+      "kind": 3,
+      "text": "This creature escapes with two +1/+1 counters on it."
+     }
+    ],
+    "card_hash": "e2fe83149aaaa7e3001aad5843d244f4",
+    "face": 0,
+    "face_name": "Woe Strider",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Woe Strider",
+    "oracle_id": "3adbd963-e85d-4569-963a-4472594f06f9"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Woe Strider",
+  "oracle_id": "3adbd963-e85d-4569-963a-4472594f06f9"
+ }
+]

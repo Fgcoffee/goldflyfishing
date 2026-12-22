@@ -1191,6 +1191,18 @@ things, which I haven't started (for the auditor to decide):
   of 27 texts; the "this turn" conditions (an artifact entered, you've cast
   / scried) and "As long as its power is 7 or greater" (whose "its" isn't
   said) stay unread. Test: `attack_as_though_no_defender_real.test.ts`.
+- **Built: `escapes-with-counters`** (22 Dec; Woe Strider, Chainweb
+  Aracnir, Ox of Agonas, Phoenix of Ash, Voracious Typhon, Tizerus Charger,
+  ...). CR 702.138c: "escapes with [counters]" means "if this permanent
+  escaped, it enters with [those counters]" (a replacement effect, CR
+  614.1c); CR 702.138b: it escaped if the spell that became it was cast from
+  a graveyard with escape, read off the payment record the permanent keeps
+  (`alternativeCostPaid` "Escape", `wasCast`). The counters go on in the
+  enters hook, as enters-with-counters' do, but through the replaceable
+  `addCounters` (CR 122.6: counters it enters with are "put" on it), so
+  Hardened Scales adds one. Tizerus Charger's "your choice of a +1/+1
+  counter or a flying counter": the first is taken (no agent decides yet).
+  10 of 10 texts (4 wordings). Test: `escapes_with_counters_real.test.ts`.
 - **Built: `divided-damage`** (22 Dec; Fire Covenant, Pyrokinesis,
   Electrolyze, Forked Bolt, Arc Lightning, Rolling Thunder ...). The
   sentence becomes a targeted DAMAGE with `divided` (a spell ability), the
@@ -1214,6 +1226,24 @@ things, which I haven't started (for the auditor to decide):
   AI casts X spells with X = 0, which a divided spell can't be (no target
   could get 1), so it doesn't cast Fire Covenant or Rolling Thunder yet.
   Test: `divided_damage_real.test.ts`.
+- **Built: `attack-block-alone-restriction`** (22 Dec; Mogg Flunkies, Loyal
+  Pegasus, Wojek Bodyguard, Bonded Horncrest, Jackal Familiar, Ember Beast,
+  Bonded Construct, Militia Rallier, Sightless Brawler, Raging Kronch,
+  Trusty Companion, Pet Sehlat, Pipsqueak, Craven Hulk, Master of
+  Cruelties). CR 506.5: a creature attacks / blocks alone if it's the only
+  creature declared as an attacker / blocker; CR 508.1c, 509.1b: these are
+  restrictions on the whole declaration (two that can't attack alone may
+  attack together, 508.1c's example). declareAttackers drops a lone
+  "can't attack alone" attacker (also when another attacker's unpaid cost
+  leaves it alone) and a "can only attack alone" one declared with others;
+  CR 508.1d: a goaded one that can't attack alone brings along another
+  creature that can attack at no cost, and a goaded "only alone" one is kept
+  alone when none of the others must attack. declareBlockers drops a lone
+  "can't block alone" blocker, counting every defending player's blockers.
+  All 15 texts (5 wordings) read; Pipsqueak's "unless he has a +1/+1
+  counter" read as attackers are declared. Not done: a "blocks each combat
+  if able" requirement on a creature that can't block alone doesn't pull in
+  a second blocker. Test: `attack_block_alone_restriction_real.test.ts`.
 - **Built: `damage-to-each-of-n-targets`** (22 Dec; Crackle with Power,
   Jaya's Immolating Inferno, Fall of the Titans, Firestorm, Meteor Blast,
   Furious Reprisal, Shower of Coals, Pinnacle of Rage). "This deals N (X,
