@@ -11,7 +11,7 @@
  * (CR 510.4), checked at that moment. Blocked stays blocked (CR 509.1h).
  */
 
-import { attackConditionHolds, attacksDespiteDefender, blockCapacity, combatLimits, hasPlaceholder, minimumBlockers } from "../dummies";
+import { attackConditionHolds, attacksDespiteDefender, attacksOnlyAlone, blockCapacity, cantAttackAlone, cantBlockAlone, combatLimits, hasPlaceholder, minimumBlockers } from "../dummies";
 import type { Ability, Effect } from "../../ir";
 import { CardType, Color, Duration, Phase, Step } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -177,7 +177,15 @@ export function declareAttackers(game: Game): void {
 
   proposal = enforceAttackRequirements(game, active, candidates, proposal);
   proposal = obeyAttackLimits(game, proposal);
+  proposal = obeyAloneRestrictions(game, active, candidates, proposal);
   const costs = attackCosts(game, active, proposal);
+  // CR 508.1c again: an attacker whose cost won't be paid can leave one that can't attack alone.
+  const lone = loneAttacker(game, proposal);
+  if (lone !== null) {
+    proposal.delete(lone.id);
+    costs.delete(lone.id);
+    logRecord(game, `${textOf(game, lone)} does not attack: it can't attack alone (CR 506.5)`, { kind: "combat" });
+  }
 
   const tappedHere: GameObject[] = [];
   for (const attackerId of sortedIds(proposal.keys())) {
@@ -434,6 +442,69 @@ function obeyBlockLimit(game: Game, proposal: Map<ObjectId, readonly ObjectId[]>
   return kept;
 }
 
+/** The one attacker of a declaration, when it can't attack alone (CR 506.5). */
+function loneAttacker(game: Game, proposal: ReadonlyMap<ObjectId, Defender>): GameObject | null {
+  if (proposal.size !== 1) return null;
+  const obj = game.objects.get([...proposal.keys()][0]!);
+  return obj !== undefined && cantAttackAlone(game, obj) ? obj : null;
+}
+
+/**
+ * CR 506.5, 508.1c-d: "can't attack alone" and "can only attack alone" are
+ * restrictions on the declaration as a whole (two creatures that can't
+ * attack alone may attack together: 508.1c's example). A creature that can
+ * only attack alone leaves a declaration with others in it, unless it must
+ * attack and none of them must (the most requirements obeyed, 508.1d). One
+ * that can't attack alone and is declared alone doesn't attack; if it must
+ * attack, another creature that can attack at no cost joins it instead
+ * (508.1d again: that obeys one more requirement).
+ */
+function obeyAloneRestrictions(
+  game: Game,
+  active: PlayerId,
+  candidates: readonly GameObject[],
+  proposal: Map<ObjectId, Defender>,
+): Map<ObjectId, Defender> {
+  let result = new Map(proposal);
+  const objOf = (id: ObjectId): GameObject | undefined => game.objects.get(id);
+  const onlyAlone = [...result.keys()].filter((id) => {
+    const obj = objOf(id);
+    return obj !== undefined && attacksOnlyAlone(game, obj);
+  });
+  if (onlyAlone.length > 0 && result.size > 1) {
+    const required = (id: ObjectId): boolean => {
+      const obj = objOf(id);
+      return obj !== undefined && mustAttack(game, obj);
+    };
+    const others = [...result.keys()].filter((id) => !onlyAlone.includes(id));
+    const forcedAlone = onlyAlone.find(required);
+    const dropped = others.length > 0 && (others.some(required) || forcedAlone === undefined) ? onlyAlone : [...result.keys()].filter((id) => id !== (forcedAlone ?? onlyAlone[0]));
+    for (const id of dropped) {
+      result.delete(id);
+      const obj = objOf(id);
+      if (obj !== undefined) logRecord(game, `${textOf(game, obj)} does not attack: a creature that can only attack alone (CR 506.5)`, { kind: "combat" });
+    }
+  }
+  const lone = loneAttacker(game, result);
+  if (lone !== null) {
+    const companion =
+      mustAttack(game, lone) && combatLimits(game, "attack").length === 0
+        ? candidates
+            .filter((c) => c.id !== lone.id && !attacksOnlyAlone(game, c))
+            .map((c) => [c, opponents(game, active).find((p) => attackIsPermitted(game, c, p) && !costsToAttack(game, c, p))] as const)
+            .find(([, p]) => p !== undefined)
+        : undefined;
+    if (companion !== undefined) {
+      result.set(companion[0].id, companion[1]!);
+      logRecord(game, `${textOf(game, companion[0])} attacks too: ${textOf(game, lone)} must attack and can't attack alone (CR 508.1d)`, { kind: "combat" });
+    } else {
+      result = new Map();
+      logRecord(game, `${textOf(game, lone)} does not attack: it can't attack alone (CR 506.5)`, { kind: "combat" });
+    }
+  }
+  return result;
+}
+
 /** CR 508.1d: never forced to pay to attack. */
 function costsToAttack(game: Game, obj: GameObject, defender: Defender): boolean {
   const [player, permanent] = resolveDefender(game, defender);
@@ -637,6 +708,7 @@ export function declareBlockers(game: Game): void {
 
   enforceMenace(game, combat);
   enforceMaxOneBlocker(game, combat);
+  enforceBlockAlone(game, combat);
 
   for (const [attackerId, blockers] of combat.blockers) {
     if (blockers.length === 0) continue;
@@ -758,6 +830,21 @@ function enforceMaxOneBlocker(game: Game, combat: Combat): void {
     }
     combat.blockers.set(attackerId, blockers.slice(0, 1));
   }
+}
+
+/**
+ * CR 506.5, 509.1b: "can't block alone": the only creature declared as a
+ * blocker in this declare blockers step (every defending player's
+ * declarations together) doesn't block.
+ */
+function enforceBlockAlone(game: Game, combat: Combat): void {
+  const declared = [...combat.blocking.keys()].filter((id) => (combat.blocking.get(id) ?? []).length > 0);
+  if (declared.length !== 1) return;
+  const blocker = game.objects.get(declared[0]!);
+  if (blocker === undefined || !cantBlockAlone(game, blocker)) return;
+  for (const attackerId of combat.blocking.get(blocker.id)!) removeFirst(combat.blockers.get(attackerId) ?? [], blocker.id);
+  combat.blocking.delete(blocker.id);
+  logRecord(game, `${textOf(game, blocker)} does not block: it can't block alone (CR 506.5)`, { kind: "combat" });
 }
 
 /** CR 702.22b: banding, or "bands with other". */

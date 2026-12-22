@@ -1173,6 +1173,24 @@ things, which I haven't started (for the auditor to decide):
   of 27 texts; the "this turn" conditions (an artifact entered, you've cast
   / scried) and "As long as its power is 7 or greater" (whose "its" isn't
   said) stay unread. Test: `attack_as_though_no_defender_real.test.ts`.
+- **Built: `attack-block-alone-restriction`** (22 Dec; Mogg Flunkies, Loyal
+  Pegasus, Wojek Bodyguard, Bonded Horncrest, Jackal Familiar, Ember Beast,
+  Bonded Construct, Militia Rallier, Sightless Brawler, Raging Kronch,
+  Trusty Companion, Pet Sehlat, Pipsqueak, Craven Hulk, Master of
+  Cruelties). CR 506.5: a creature attacks / blocks alone if it's the only
+  creature declared as an attacker / blocker; CR 508.1c, 509.1b: these are
+  restrictions on the whole declaration (two that can't attack alone may
+  attack together, 508.1c's example). declareAttackers drops a lone
+  "can't attack alone" attacker (also when another attacker's unpaid cost
+  leaves it alone) and a "can only attack alone" one declared with others;
+  CR 508.1d: a goaded one that can't attack alone brings along another
+  creature that can attack at no cost, and a goaded "only alone" one is kept
+  alone when none of the others must attack. declareBlockers drops a lone
+  "can't block alone" blocker, counting every defending player's blockers.
+  All 15 texts (5 wordings) read; Pipsqueak's "unless he has a +1/+1
+  counter" read as attackers are declared. Not done: a "blocks each combat
+  if able" requirement on a creature that can't block alone doesn't pull in
+  a second blocker. Test: `attack_block_alone_restriction_real.test.ts`.
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying

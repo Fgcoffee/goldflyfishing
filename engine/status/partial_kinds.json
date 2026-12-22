@@ -43,6 +43,16 @@
    "As long as you've scried or surveilled this turn, this creature can attack as though it didn't have defender."
   ]
  },
+ "attack-block-alone-restriction": {
+  "accepted": [
+   "This creature can only attack alone.",
+   "This creature can't attack alone.",
+   "This creature can't attack or block alone.",
+   "This creature can't block alone.",
+   "this can't attack alone unless he has a +1/+1 counter on him."
+  ],
+  "rejected": []
+ },
  "becomes-creature-until-end-of-turn": {
   "accepted": [
    "This artifact becomes a 1/1 Construct artifact creature until end of turn.",
