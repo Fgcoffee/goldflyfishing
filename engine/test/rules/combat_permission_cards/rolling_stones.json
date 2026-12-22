@@ -1,0 +1,75 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7ce533d0-8b6e-46d8-b21e-a2932bdffb67",
+ "name": "Rolling Stones",
+ "card_hash": "3f1a8acd705bbdd97ecd4c084f0930d6",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7ce533d0-8b6e-46d8-b21e-a2932bdffb67",
+  "name": "Rolling Stones",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Rolling Stones",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "Wall creatures can attack as though they didn't have defender.",
+    "colors": 1
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 14963,
+  "scryfall_uri": "https://scryfall.com/card/8ed/38/rolling-stones?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7ce533d0-8b6e-46d8-b21e-a2932bdffb67",
+   "name": "Rolling Stones",
+   "face": 0,
+   "face_name": "Rolling Stones",
+   "card_hash": "3f1a8acd705bbdd97ecd4c084f0930d6",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "attack-as-though-no-defender",
+       "text": "Wall creatures can attack as though they didn't have defender."
+      }
+     ],
+     "text": "Wall creatures can attack as though they didn't have defender."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
