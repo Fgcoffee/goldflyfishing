@@ -172,6 +172,27 @@
   ],
   "rejected": []
  },
+ "copy-spell": {
+  "accepted": [
+   "Copy target instant or sorcery spell twice. You may choose new targets for the copies.",
+   "Copy target permanent spell you control three times.",
+   "When you next cast an instant or sorcery spell this turn, copy it. You may choose new targets for the copy.",
+   "When you next cast an instant or sorcery spell this turn, copy that spell twice. You may choose new targets for the copies.",
+   "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.",
+   "When you next cast an instant or sorcery spell with mana value 3 or less this turn, copy that spell. You may choose new targets for the copy.",
+   "When you next cast an instant or sorcery spell with mana value 4 or less this turn, copy that spell. You may choose new targets for the copy."
+  ],
+  "rejected": [
+   "Copy target creature spell you control, except it isn't legendary if the spell is legendary.",
+   "Copy target instant or sorcery spell that targets you. You may choose new targets for the copy.",
+   "Copy target instant or sorcery spell, except that the copy is red. You may choose new targets for the copy.",
+   "Copy target spell you control that wasn't cast. You may choose new targets for the copy.",
+   "When you next cast a creature spell this turn, copy it, except the copy isn't legendary.",
+   "When you next cast an instant or sorcery spell this turn, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies.",
+   "When you next cast an instant or sorcery spell this turn, copy that spell X times. You may choose new targets for the copies.",
+   "When you next cast an instant or sorcery spell with mana value less than or equal to its power this turn, copy that spell. You may choose new targets for the copy."
+  ]
+ },
  "counter-placement-replacement": {
   "accepted": [
    "If one or more counters would be put on a permanent your team controls, that many plus one of each of those kinds of counters are put on that permanent instead.",
@@ -185,6 +206,31 @@
    "If you would get one or more {E}, you get twice that many {E} instead."
   ]
  },
+ "create-token-copy": {
+  "accepted": [
+   "Create a tapped token that's a copy of target token you control.",
+   "Create a token that's a copy of target creature you control, except it has haste and \"At the beginning of the end step, sacrifice this token.\"",
+   "Create a token that's a copy of target creature you control, except it isn't legendary.",
+   "Create a token that's a copy of target creature you control, except the token has flying and it isn't legendary.",
+   "Create a token that's a copy of target creature, except it has haste and \"At the beginning of the end step, exile this token.\""
+  ],
+  "rejected": [
+   "Create X tokens that are copies of target creature you control, except they have \"When this token enters, it fights up to one target creature you don't control.\"",
+   "Create a tapped token that's a copy of target token that entered this turn.",
+   "Create a token that's a copy of target artifact you control, except it's a 1/1 Soldier creature in addition to its other types.",
+   "Create a token that's a copy of target creature, except it's a legendary Alien named Prisoner Zero.",
+   "Create a token that's a copy of target non-Frog creature, except it's a 1/1 green Frog.",
+   "Create two tokens that are copies of the sacrificed creature.",
+   "Create two tokens that are copies of this, except they're not legendary.",
+   "For each creature card in your graveyard, create a token that's a copy of it, except it's a 1/1 black and green Insect.",
+   "For each creature target player controls, create a token that's a copy of that creature, except it has haste and \"At the beginning of the end step, if you don't control a planeswalker, sacrifice this token.\"",
+   "For each creature token on the battlefield, its controller creates a token that's a copy of that creature.",
+   "For each nontoken creature you control, create a token that's a copy of that creature, except it isn't legendary.",
+   "For each of X target permanents, create X tokens that are copies of that permanent.",
+   "For each opponent, you create a token that's a copy of up to one target creature that player controls.",
+   "Target player creates a token that's a copy of target creature you control."
+  ]
+ },
  "damage-cant-be-prevented": {
   "accepted": [
    "Combat damage can't be prevented.",
@@ -194,6 +240,75 @@
    "Damage that would be dealt by this creature can't be prevented."
   ],
   "rejected": []
+ },
+ "damage-to-described-recipients": {
+  "accepted": [
+   "this deals 1 damage to each creature without flying and each player.",
+   "this deals 1 damage to each opponent and each creature and planeswalker they control.",
+   "this deals 1 damage to each opponent and each creature they control.",
+   "this deals 1 damage to target creature and 1 damage to target player or planeswalker.",
+   "this deals 1 damage to target creature and 1 damage to that creature's controller.",
+   "this deals 1 damage to target creature or planeswalker and 1 damage to that permanent's controller.",
+   "this deals 2 damage to any target and 1 damage to any other target.",
+   "this deals 2 damage to any target and 3 damage to you.",
+   "this deals 2 damage to target creature and 2 damage to target player or planeswalker.",
+   "this deals 3 damage to each creature with flying and each player.",
+   "this deals 3 damage to target creature and 2 damage to target player or planeswalker.",
+   "this deals 3 damage to target player or planeswalker and 3 damage to target creature.",
+   "this deals 4 damage to any target and 2 damage to you.",
+   "this deals 4 damage to target creature and 2 damage to that creature's controller.",
+   "this deals 5 damage to target creature or planeswalker and 2 damage to that permanent's controller.",
+   "this deals X damage to each creature with flying and each player.",
+   "this deals X damage to each creature with horsemanship and each player.",
+   "this deals X damage to each creature without flying and each planeswalker.",
+   "this deals X damage to each creature without flying and each player.",
+   "this deals X damage to each creature without horsemanship and each player.",
+   "this deals X damage to each opponent and each creature they control."
+  ],
+  "rejected": [
+   "Target creature you control deals damage equal to its power to each other creature and each opponent.",
+   "this deals 1 damage to any target that was dealt damage this turn.",
+   "this deals 1 damage to any target, 2 damage to another target, and 3 damage to a third target.",
+   "this deals 1 damage to target player or planeswalker and 1 damage to target creature that player or that planeswalker's controller controls.",
+   "this deals 2 damage to any target and 1 damage to each nonartifact creature target opponent controls.",
+   "this deals 2 damage to each attacking creature and 1 damage to you and each creature you control.",
+   "this deals 2 damage to each creature dealt damage this turn.",
+   "this deals 2 damage to each creature except for creatures you control with flying.",
+   "this deals 2 damage to target creature and each other creature that shares a color with it.",
+   "this deals 3 damage to each creature without flying if {R} was spent to cast this spell and 3 damage to each creature with flying if {G} was spent to cast this spell.",
+   "this deals 3 damage to target creature and each other creature that shares a creature type with it.",
+   "this deals 3 damage to target player and 1 damage to each creature that player controls.",
+   "this deals 4 damage to target creature and X damage to that creature's controller, where X is the number of creatures in your party.",
+   "this deals 4 damage to target creature and each other creature with the same name as that creature.",
+   "this deals 4 damage to target creature that blocked this turn.",
+   "this deals 4 damage to target creature you don't control and 2 damage to target creature you control.",
+   "this deals 4 damage to target player or planeswalker and 1 damage to each creature that player or that planeswalker's controller controls.",
+   "this deals 4 damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.",
+   "this deals 4 damage to target white or blue creature.",
+   "this deals 5 damage to target creature and X damage to that creature's controller, where X is the number of Equipment you control.",
+   "this deals 6 damage to target creature and 2 damage to up to one other target creature token.",
+   "this deals 6 damage to target creature and 2 damage to up to one target creature token.",
+   "this deals 7 damage to target creature you don't control and 7 damage to target creature of an opponent's choice you don't control.",
+   "this deals X damage divided evenly, rounded down, among all creatures target opponent controls.",
+   "this deals X damage divided evenly, rounded down, among any number of targets.",
+   "this deals X damage to any target and you gain X life, where X is the number of cards with a cycling ability in your graveyard.",
+   "this deals X damage to any target, where X is the number of basic land types among lands you control.",
+   "this deals X damage to any target, where X is the number of colors of mana spent to cast this spell.",
+   "this deals X damage to each creature and each planeswalker, where X is the number of Caves you control plus the number of Cave cards in your graveyard.",
+   "this deals X damage to each creature and planeswalker your opponents control, where X is the number of spells you've cast this turn.",
+   "this deals X damage to each creature your opponents control, where X is the revealed card's mana value.",
+   "this deals X damage to each creature, where X is the number of colors of mana spent to cast this spell.",
+   "this deals X damage to each opponent and each creature they control, where X is 1 plus the number of spells you've cast from anywhere other than your hand this turn.",
+   "this deals X damage to target creature without flying you don't control.",
+   "this deals X damage to target creature, where X is 2 plus the number of cards in your graveyard that are instant cards, sorcery cards, and/or have an Adventure.",
+   "this deals X damage to target creature, where X is 2 plus the number of cards named this in your graveyard.",
+   "this deals X damage to target creature, where X is 2 plus the number of other spells you've cast this turn.",
+   "this deals X damage to target creature, where X is the number of creatures you control plus the number of Foods you control.",
+   "this deals X damage to target opponent or planeswalker and half X damage, rounded up, to you, where X is the number of Mountains you control.",
+   "this deals X damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.",
+   "this deals X damage to target tapped creature, where X is 1 plus the number of basic land types among lands you control.",
+   "this deals X plus 2 damage to each creature that didn't enter this turn."
+  ]
  },
  "delayed-trigger-for-duration": {
   "accepted": [
