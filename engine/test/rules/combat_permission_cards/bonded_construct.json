@@ -1,0 +1,73 @@
+{
+ "ir_version": 2,
+ "oracle_id": "c7556be3-649a-4994-8aaa-a0f258856682",
+ "name": "Bonded Construct",
+ "card_hash": "f141f28dea4b261e1eb52bfef90ce9be",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "c7556be3-649a-4994-8aaa-a0f258856682",
+  "name": "Bonded Construct",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Bonded Construct",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 5,
+     "subtypes": [
+      "Construct"
+     ]
+    },
+    "oracle_text": "This creature can't attack alone.",
+    "power": "2",
+    "toughness": "1"
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 23023,
+  "scryfall_uri": "https://scryfall.com/card/ori/223/bonded-construct?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "c7556be3-649a-4994-8aaa-a0f258856682",
+   "name": "Bonded Construct",
+   "face": 0,
+   "face_name": "Bonded Construct",
+   "card_hash": "f141f28dea4b261e1eb52bfef90ce9be",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "attack-block-alone-restriction",
+       "text": "This creature can't attack alone."
+      }
+     ],
+     "text": "This creature can't attack alone."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

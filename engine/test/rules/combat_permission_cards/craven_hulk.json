@@ -1,0 +1,81 @@
+{
+ "ir_version": 2,
+ "oracle_id": "3cd13364-3ee8-4a00-986a-489b0ccf90c7",
+ "name": "Craven Hulk",
+ "card_hash": "9fe5a93d2e8da16694a6bfda3e888c9c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "3cd13364-3ee8-4a00-986a-489b0ccf90c7",
+  "name": "Craven Hulk",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Craven Hulk",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Giant",
+      "Coward"
+     ]
+    },
+    "oracle_text": "This creature can't block alone.",
+    "power": "4",
+    "toughness": "4",
+    "colors": 8
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 30363,
+  "scryfall_uri": "https://scryfall.com/card/khm/127/craven-hulk?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "3cd13364-3ee8-4a00-986a-489b0ccf90c7",
+   "name": "Craven Hulk",
+   "face": 0,
+   "face_name": "Craven Hulk",
+   "card_hash": "9fe5a93d2e8da16694a6bfda3e888c9c",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "attack-block-alone-restriction",
+       "text": "This creature can't block alone."
+      }
+     ],
+     "text": "This creature can't block alone."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

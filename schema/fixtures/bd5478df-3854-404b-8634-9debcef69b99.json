@@ -52,17 +52,17 @@
    "face": 0,
    "face_name": "Gaea's Blessing",
    "card_hash": "c8f020c0f79465678bf2a007d273db80",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
-     "kind": 0,
+     "kind": 3,
      "effects": [
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-plain-up-to-three",
-       "text": "up to three target cards from their graveyard into their library ."
+       "rule": "shuffle-target-graveyard-cards-into-library",
+       "text": "Target player shuffles up to three target cards from their graveyard into their library."
       }
      ],
      "text": "Target player shuffles up to three target cards from their graveyard into their library."
@@ -132,32 +132,8 @@
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Target player shuffles up to three target cards from their graveyard into their library.",
-     "reason": "not fully consumed",
-     "consumed": 3,
-     "remaining": [
-      "up",
-      "to",
-      "three",
-      "target",
-      "cards",
-      "from",
-      "their",
-      "graveyard",
-      "into",
-      "their",
-      "library",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

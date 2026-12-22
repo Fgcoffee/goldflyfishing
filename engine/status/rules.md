@@ -1107,6 +1107,20 @@ things, which I haven't started (for the auditor to decide):
   Outrage, First Volley, Carnival // Carnage, Unleash Shell): the second
   effect is dealt to the controller of the object the first was dealt to,
   as last known (CR 608.2h); 21 of 63 wordings read.
+- **Built: `block-additional-creatures`** (22 Dec; Brave the Sands, High
+  Ground, Wall of Glare, Entangler, Echo Circlet, Watcher in the Web, Kemba's
+  Legion, Entourage of Trest, Cenn's Tactician, Foriysian Totem). CR 509.1a:
+  each blocker blocks one attacker unless an effect allows more; the engine
+  now holds every blocker to that (`blockCapacity`, applied in
+  declareBlockers; extra attackers proposed beyond it are dropped, as before
+  it took any number). "Can block an additional [seven] creature[s] each
+  combat" adds its number, several add up; "any number" lifts the limit;
+  riders read as blocks are declared (a +1/+1 counter, Equipment attached,
+  being the monarch). Read 28 of 29 texts; Valor Made Real's "this turn"
+  grant stays unread. The bot still blocks one attacker with each creature.
+  Test: `block_additional_creatures_real.test.ts` (card IR in
+  `test/rules/combat_permission_cards/`, exported by `ir_export fixtures
+  --names`, since schema/fixtures.txt isn't ours to edit).
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying

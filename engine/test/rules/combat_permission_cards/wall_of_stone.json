@@ -1,0 +1,82 @@
+{
+ "ir_version": 2,
+ "oracle_id": "cd4cadb4-3156-49bd-b36e-12ba5c85938b",
+ "name": "Wall of Stone",
+ "card_hash": "113b7db2f43728ab2e2fe0b50e376f32",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "cd4cadb4-3156-49bd-b36e-12ba5c85938b",
+  "name": "Wall of Stone",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Wall of Stone",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Wall"
+     ]
+    },
+    "oracle_text": "Defender (This creature can't attack.)",
+    "power": "0",
+    "toughness": "8",
+    "colors": 8,
+    "keywords": [
+     "Defender"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 21760,
+  "scryfall_uri": "https://scryfall.com/card/8ed/232/wall-of-stone?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "cd4cadb4-3156-49bd-b36e-12ba5c85938b",
+   "name": "Wall of Stone",
+   "face": 0,
+   "face_name": "Wall of Stone",
+   "card_hash": "113b7db2f43728ab2e2fe0b50e376f32",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Defender",
+     "keyword": "Defender"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

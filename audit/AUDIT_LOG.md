@@ -1220,3 +1220,17 @@ Before each commit I compared the old parser's readings of every card that moved
 **Auditor, 22 Dec.**
 - c121262: two "stays unread" tests failed after the 19 Dec push, because Chandra's Ignition and Perilous Predicament are named placeholders now. The tests check `working`, which is what they guard.
 - 1bac2dd (mesh): the longest run inside a sentence that is one registered kind is kept whole, so "you may <kind>" and "..., then <kind>" are no longer cut at the kind's own "and".
+
+**Parser, 3277759 and 2b03854 (family N1, 35 kinds for zone moves): right.**
+- Each `needs` line says who, what and when, and the cited rules fit: CR 401.7 for "Nth from the top", 607.2a and 607.2c for "exiled with this" and "created with this", 303.4f for an Aura put onto the battlefield, 701.24c-d for shuffling objects into a library.
+- One duplicate: previous-effect-instead-if is effect-instead-if (639fb7a) under another name. The agent is dropping it.
+
+**Rules, a3c97ab (blocker-filter-restriction, 45 of 49 texts): right, with one guard added by the auditor.**
+- "Can't be blocked except by A and/or B" forbids blockers that are neither (CR 509.1b). Dread Charge's restriction changes no characteristics, so it isn't locked to the creatures present when it resolves (CR 611.2c).
+- F107 (MINOR, fixed): "creatures with greater power" compares with the restriction's source, so on an Aura or Equipment it would have compared with the wrong object. No printed card has that wording. The reader now refuses it.
+
+**Rules, 6831237 (min-blockers, 10 of 10 texts): right.** The largest of menace's two and every restriction naming the attacker applies (CR 509.1b, 702.111b), and the CR 509.1c requirement search uses the same minimum.
+
+**Auditor, 22 Dec (639fb7a and the mesh change after it).**
+- 14 family M kinds for the most-played unread cards: the pacts, the chain spells, Mana Drain, Cabal Ritual, Scrap Trawler, Promise of Loyalty. All 79 replaced readings were unread dummies or unparsed.
+- The mesh holds only the sentence that gets an ability refused, and keeps the rest. I read 80 of the 188 cards by eye. The first version counted "Activate only once each turn" beside an unread "Equip - Pay 3 life" as a reading, so it now needs a real instruction to survive.
