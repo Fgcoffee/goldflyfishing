@@ -160,22 +160,21 @@ const NUMBER_WORDS: Record<string, number> = { zero: 0, one: 1, two: 2, three: 3
  * CR 402.2: "Each player has a maximum hand size, which is normally seven
  * cards"; CR 514.1 discards down to it. Null Profusion, Necrodominance ("Your
  * maximum hand size is N"), Minamo Scrollkeeper, the Misers and Thought Eaters
- * ("... increased / reduced by N"): set values apply first, then the changes.
+ * ("... increased / reduced by N"). They change a game rule, so they apply in
+ * timestamp order (CR 613.11): a later "is two" overrides an earlier "+1".
  */
 export function maximumHandSize(game: Game, playerId: PlayerId, base: number): number {
   let size = base;
-  const deltas: number[] = [];
-  for (const p of permanents(game)) {
+  for (const p of [...permanents(game)].sort((x, y) => Number(x.timestamp) - Number(y.timestamp))) {
     for (const d of dummiesOf(game, p, HAND_SIZE)) {
       const rule = handSizeOf(String(d.text ?? ""));
       if (rule === null) continue;
       const applies = rule.who === "you" ? p.controller === playerId : p.controller !== playerId;
       if (!applies) continue;
-      if (rule.set !== undefined) size = rule.set;
-      if (rule.delta !== undefined) deltas.push(rule.delta);
+      size = rule.set ?? size + (rule.delta ?? 0);
     }
   }
-  return Math.max(0, deltas.reduce((a, b) => a + b, size));
+  return Math.max(0, size);
 }
 const HAND_SIZE: ReadonlySet<string> = new Set(["maximum-hand-size-change"]);
 
@@ -211,7 +210,7 @@ const manaKeptOf = (text: string): { colours: number; thisTurn: boolean; everyon
 /**
  * Upwelling ("Players don't lose unspent mana as steps and phases end."),
  * Ashling, Fangorn (one colour), The Last Agni Kai (until end of turn, as it
- * resolves). CR 500.4: unused mana empties as each step and phase ends;
+ * resolves). CR 500.5: unused mana empties as each step and phase ends;
  * these say it doesn't. The colours kept for this player (-1: all mana).
  */
 export function manaKeptAtStepEnd(game: Game, playerId: PlayerId): number {
@@ -1923,7 +1922,7 @@ export function spellRiderOf(effect: Effect): { spells: string; rider: string } 
 }
 
 /**
- * mana-not-lost (Birgi, Savage Ventmaw, CR 500.4): "this mana", what the
+ * mana-not-lost (Birgi, Savage Ventmaw, CR 500.5): "this mana", what the
  * same resolution just added, is kept as steps and phases end until the
  * turn ends (it goes as the cleanup step ends). Mana already spent from it
  * isn't touched.
