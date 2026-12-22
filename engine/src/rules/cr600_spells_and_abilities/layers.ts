@@ -1374,6 +1374,22 @@ function applyCounters(obj: GameObject, current: Characteristics): Characteristi
  * CDA defines settles at zero on the battlefield.
  */
 function applyCda(game: Game, obj: GameObject, current: Characteristics): Characteristics {
+  // A count that meets the object itself (a Tarmogoyf in a graveyard counts
+  // the card types among cards there, itself included) reads it without
+  // this ability's P/T: the count asks for types, zone and owner, never P/T,
+  // so the inner read can stop here instead of recursing.
+  if (CDA_IN_PROGRESS.has(obj.id)) return current;
+  CDA_IN_PROGRESS.add(obj.id);
+  try {
+    return definedByCda(game, obj, current);
+  } finally {
+    CDA_IN_PROGRESS.delete(obj.id);
+  }
+}
+
+const CDA_IN_PROGRESS = new Set<ObjectId>();
+
+function definedByCda(game: Game, obj: GameObject, current: Characteristics): Characteristics {
   let chars = current;
   for (const ability of current.abilities) {
     if (!flag(ability.is_characteristic_defining)) continue;

@@ -1029,6 +1029,24 @@ things, which I haven't started (for the auditor to decide):
   damage that would be dealt to ..." become static prevention effects.
   Targeted and chosen-source wordings stay unread (9 of 46). Test:
   `prevent_all_real.test.ts`. Unlock review: 0 errors, 0 differ.
+- **Built: `pt-defined-by-count`, the counted wordings** (22 Dec; Tarmogoyf
+  and the goyfs, Lhurgoyf, Consuming Aberration, Nighthawk Scavenger, Daxos,
+  Wintermoor Commander, Dauntless Dourbark, Masumaro, Territorial Kavu,
+  Duelist of the Mind, ...). CR 604.3, 613.4a: the placeholder becomes the
+  characteristic-defining ability it is, a static SET_PT on itself (the
+  other value UNCHANGED) that functions in every zone, so it is applied in
+  layer 7a and recomputed whenever characteristics are. Counts are COUNT
+  values (cards in graveyards by owner, CR 400.3; hands; exile; permanents
+  you control or on the battlefield), "card types among" and "basic land
+  types among" are sums of 0/1 terms (CR 205.2a, 305.6), devotion (700.5),
+  party (700.8), counters on it, cards drawn this turn; "twice", "N plus",
+  "X plus Y", "that number plus 1". layers.ts: a CDA's count that meets the
+  object itself (a Tarmogoyf in a graveyard) now reads it without that P/T
+  instead of recursing. Unread: values fixed as it entered (layer 7b),
+  chosen players and colours, "differently named", craft and exiled cards,
+  and life totals (a life change doesn't mark characteristics stale, so the
+  P/T would lag). 43 of 71 texts (43 cards). Test:
+  `pt_defined_by_count_real.test.ts` (cards in test/rules/data/).
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying
