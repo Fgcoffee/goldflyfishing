@@ -72,7 +72,7 @@
    "face": 0,
    "face_name": "Jaya Ballard",
    "card_hash": "5dbdaedf458b52a55ec4f119f20ef61c",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -196,8 +196,8 @@
        "keywords": [
         "replacement"
        ],
-       "rule": "unread-activated-you-get-an",
-       "text": "You get an emblem with \" You may cast instant and sorcery spells from your graveyard . If a spell cast this way would be put into your graveyard , exile it instead . \""
+       "rule": "emblem-with-ability",
+       "text": "You get an emblem with \" You may cast instant and sorcery spells from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead. \""
       }
      ],
      "text": "-8: You get an emblem with \"You may cast instant and sorcery spells from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead.\"",
@@ -220,54 +220,8 @@
      "once_each_turn": true
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "-8: You get an emblem with \"You may cast instant and sorcery spells from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead.\"",
-     "reason": "not fully consumed",
-     "remaining": [
-      "You",
-      "get",
-      "an",
-      "emblem",
-      "with",
-      "\"",
-      "You",
-      "may",
-      "cast",
-      "instant",
-      "and",
-      "sorcery",
-      "spells",
-      "from",
-      "your",
-      "graveyard",
-      ".",
-      "If",
-      "a",
-      "spell",
-      "cast",
-      "this",
-      "way",
-      "would",
-      "be",
-      "put",
-      "into",
-      "your",
-      "graveyard",
-      ",",
-      "exile",
-      "it",
-      "instead",
-      ".",
-      "\""
-     ],
-     "rule": "activated"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

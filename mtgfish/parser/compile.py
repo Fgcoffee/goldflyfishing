@@ -157,7 +157,7 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
             continue
         ability = _parse_line(line, result, is_permanent=is_permanent)
         if len(ability) == 1 and (ability[0].unparsed or has_unread_placeholder(ability[0])):
-            recognised = _dummy(line, is_permanent=is_permanent)
+            recognised = _dummy(line, is_permanent=is_permanent) or _named_body(ability[0])
             if recognised is not None:
                 # Recognised, not implemented: no longer a parse failure.
                 del result.failures[failed:]
@@ -332,6 +332,42 @@ def _bind_to(effect, subject: str):
         children=tuple(_bind_to(c, subject) for c in effect.children),
         otherwise=tuple(_bind_to(c, subject) for c in effect.otherwise),
     )
+
+
+def _named_body(ability: Ability) -> Ability | None:
+    """A triggered or activated ability whose trigger or cost read whole and
+    whose body is one unread placeholder in a known shape the engine can't
+    do yet ("At the beginning of combat on each opponent's turn, separate
+    all creatures that player controls into two piles ..."): that kind for
+    the body, with the trigger or cost kept, as ``_dummy`` does for a whole
+    line. None otherwise."""
+    from dataclasses import replace as _replace
+
+    from . import dummies
+    from .dummies import UNREAD_PREFIX
+
+    if ability.kind not in (AbilityKind.TRIGGERED, AbilityKind.ACTIVATED) or len(ability.effects) != 1:
+        return None
+    body = ability.effects[0]
+    if body.kind is not EffectKind.DUMMY or not body.rule.startswith(UNREAD_PREFIX):
+        return None
+    # The unread words were kept token by token ("piles . Only"); joined
+    # back as written before matching.
+    words = re.sub(r"\s+([,.:;])", r"\1", body.text)
+    found = dummies.whole(words)
+    if found is None:
+        return None
+    if (
+        found.name in dummies.ENGINE_IMPLEMENTED
+        or found.name in dummies.PARTIAL_KINDS
+        or dummies.BONUS in dummies.flags_of(found.name, body.keywords)
+    ):
+        # A kind the engine already builds was built for the line on its
+        # own; in a trigger's or cost's body it would run in a context its
+        # builder hasn't seen. And a bonus would be skipped, leaving the
+        # ability doing nothing while counted as working. Left unread.
+        return None
+    return _replace(ability, effects=(_replace(body, rule=found.name, text=words),))
 
 
 def _dummy(line: Line, *, is_permanent: bool) -> Ability | None:

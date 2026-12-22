@@ -46,13 +46,24 @@ def test_sacrifice_of_their_choice_unless_they_pay(card_db):
 
 
 def test_misread_shapes_are_unread(card_db):
+    """Not misread: either unread, or the shape's triggered abilities are a
+    named placeholder (a kind the engine doesn't run until it's built), not
+    a reading of their own."""
+    from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
+
     for name in (
         "Curse of Oblivion",
         "Witness the End",
         "Torment of Scarabs",
         "Curse of the Pierced Heart",
     ):
-        assert not parse_card(card_db.lookup(name)).fully_parsed, name
+        parsed = parse_card(card_db.lookup(name))
+        if not parsed.fully_parsed:
+            continue
+        triggered = [a for a in parsed.faces[0].abilities if a.trigger is not None]
+        assert triggered and all(
+            len(a.effects) == 1 and a.effects[0].kind is EffectKind.DUMMY for a in triggered
+        ), name
 
 
 def test_defending_player_exiles_from_their_own_library(card_db):

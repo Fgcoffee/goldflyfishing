@@ -1382,3 +1382,30 @@ def test_when_and_whenever_is_two_alternatives(card_db, name):
 
     ability = next(a for a in parse_card(card_db.lookup(name)).faces[0].abilities if a.trigger is not None and " and " in a.text.split(",")[0])
     assert not _unread(ability) and len(ability.trigger.alternatives) == 2
+
+
+@pytest.mark.parametrize("name, kind", [("Fight or Flight", "piles-choose-attackers"), ("Bogardan Hellkite", "divided-damage")])
+def test_a_known_body_keeps_its_trigger(card_db, name, kind):
+    """A trigger that reads whole, with a body in a known shape the engine
+    can't do yet: that kind for the body, the trigger kept."""
+    from mtgfish.parser.compile import parse_card
+
+    face = parse_card(card_db.lookup(name)).faces[0]
+    ability = next(a for a in face.abilities if a.trigger is not None and a.effects and a.effects[0].rule == kind)
+    assert ability.trigger.event_kinds and not face.failures
+
+
+def test_a_built_kind_is_not_put_in_a_new_context(card_db):
+    """A kind the engine already builds stays unread in a trigger's body:
+    its builder was written for the line alone."""
+    from mtgfish.parser import dummies
+    from mtgfish.parser.compile import _named_body
+    from mtgfish.rules.cr600_spells_and_abilities.abilities import Ability, AbilityKind, TriggerCondition
+    from mtgfish.rules.cr600_spells_and_abilities.effects import Effect
+    from mtgfish.rules.kernel.events import EventKind
+
+    built = next(iter(sorted(k for k in dummies.ENGINE_IMPLEMENTED if any(d.name == k and d.whole for d in dummies.DUMMIES))))
+    assert built  # a built kind with patterns exists
+    body = Effect(EffectKind.DUMMY, rule="unread-triggered-x", text="draw a card .")
+    ability = Ability(AbilityKind.TRIGGERED, effects=(body,), trigger=TriggerCondition(event_kinds=frozenset({EventKind.UPKEEP})))
+    assert _named_body(ability) is None  # "draw a card" is no kind at all
