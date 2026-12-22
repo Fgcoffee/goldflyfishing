@@ -45,7 +45,7 @@ import { commanderIdentity } from "./zones";
 import { flag, ir, list, num } from "./ir_read";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "copy-spell", "create-token-copy"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -116,6 +116,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "lace-colour": (e) => laceColourOf(String(e.text ?? "")) !== null,
   "copy-spell": (e) => copySpellOf(String(e.text ?? "")) !== null,
   "create-token-copy": (e) => tokenCopyOf(String(e.text ?? "")) !== null,
+  "damage-to-described-recipients": (e) => describedDamageOf(String(e.text ?? "")) !== null,
   "spell-count-limit": (e) => spellLimitOf(String(e.text ?? "")) !== null,
   "damage-cant-be-prevented": (e) => unpreventableOf(String(e.text ?? "")) !== null,
   "mana-production-multiplied": (e) => manaMultiplierOf(String(e.text ?? "")) !== null,
@@ -1056,7 +1057,7 @@ export function isInactive(ability: Ability): boolean {
 export function activeAbilities(abilities: readonly Ability[]): readonly Ability[] {
   const kept = abilities.some(isInactive) ? abilities.filter((a) => !isInactive(a)) : abilities;
   return kept.some(isExpanded)
-    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : isPreventAllStatic(a) ? preventAllStatic(a) : isCopyAbility(a) ? copyAbility(a) : a))
+    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : isPreventAllStatic(a) ? preventAllStatic(a) : isDescribedDamage(a) ? describedDamageAbility(a) : isCopyAbility(a) ? copyAbility(a) : a))
     : kept;
 }
 
@@ -1182,8 +1183,88 @@ function preventAllStatic(a: Ability): Ability {
   return out;
 }
 
+/** A damage amount as the engine's Value: a number, or X (CR 107.3). */
+function damageAmount(word: string): Record<string, unknown> {
+  return word === "x" ? { $: "Value", kind: ir("ValueKind.X") } : { $: "Value", constant: Number(word) };
+}
+const damageEffect = (amount: string, extra: Record<string, unknown>, text: string): Record<string, unknown> => ({ $: "Effect", kind: ir("EffectKind.DAMAGE"), amount: damageAmount(amount), text, ...extra });
+const ANY_TARGET = { $: "ObjectFilter", types_any: CardType.CREATURE | CardType.PLANESWALKER | CardType.BATTLE, includes_players: true };
+const PLAYER_OR_PLANESWALKER = { $: "ObjectFilter", types_all: CardType.PLANESWALKER, includes_players: true };
+const TARGET_CREATURE = { $: "ObjectFilter", types_all: CardType.CREATURE };
+const playersIn = (scope: string) => ({ $: "PlayerFilter", scope: ir(`PlayerScope.${scope}`) });
+
+/**
+ * damage-to-described-recipients wordings read (CR 120.3: damage dealt to a
+ * creature, planeswalker or player), as the engine's DAMAGE effects, or null:
+ * - "each creature with[out] flying|horsemanship and each player" (Earthquake,
+ *   Hurricane, Rolling Earthquake, ...): one effect, so each recipient is dealt
+ *   damage once and all of it at the same time (CR 120.3, 608.2h);
+ * - "each creature without flying and each planeswalker" (Magmaquake): one set,
+ *   so a creature planeswalker with flying is still dealt damage once;
+ * - "each opponent and each creature [and planeswalker] they control" (Tectonic
+ *   Hazard, Soul Immolation, End the Festivities);
+ * - two amounts to two recipients (Char, Arc Trail, Shower of Sparks, Punish the
+ *   Enemy): two targeted effects in order, "other" as a distinct target (CR 115.3);
+ *   "to you" untargeted;
+ * - "... and N damage to that creature's / that permanent's controller".
+ * Every other wording (divided, "where X is", "that player or that
+ * planeswalker's controller", ...) stays rejected.
+ */
+export function describedDamageOf(text: string): Record<string, unknown>[] | null {
+  const t = text.trim().replace(/\.$/, "").toLowerCase();
+  const N = "(\\d+|x)";
+  let m = new RegExp(`^this deals ${N} damage to each creature (with|without) (flying|horsemanship) and each player$`).exec(t);
+  if (m !== null) {
+    const kw = m[3] === "flying" ? "Flying" : "Horsemanship";
+    return [damageEffect(m[1]!, { targets: { ...TARGET_CREATURE, [m[2] === "with" ? "has_keyword" : "lacks_keyword"]: [kw] }, players: playersIn("EACH_PLAYER") }, text)];
+  }
+  m = new RegExp(`^this deals ${N} damage to each creature without flying and each planeswalker$`).exec(t);
+  if (m !== null) return [damageEffect(m[1]!, { targets: { $: "ObjectFilter", any_of: [{ ...TARGET_CREATURE, lacks_keyword: ["Flying"] }, { $: "ObjectFilter", types_all: CardType.PLANESWALKER }] } }, text)];
+  m = new RegExp(`^this deals ${N} damage to each opponent and each creature( and planeswalker)? they control$`).exec(t);
+  if (m !== null) {
+    const types = m[2] === undefined ? { types_all: CardType.CREATURE } : { types_any: CardType.CREATURE | CardType.PLANESWALKER };
+    return [damageEffect(m[1]!, { targets: { $: "ObjectFilter", ...types, controller: ir("ControllerRelation.OPPONENT") }, players: playersIn("EACH_OPPONENT") }, text)];
+  }
+  m = /^this deals (\d+) damage to any target and (\d+) damage to (you|any other target)$/.exec(t);
+  if (m !== null) {
+    const second = m[3] === "you" ? { players: playersIn("YOU") } : { targets: ANY_TARGET, is_targeted: true, distinct_from_earlier_targets: true };
+    return [damageEffect(m[1]!, { targets: ANY_TARGET, is_targeted: true }, text), damageEffect(m[2]!, second, text)];
+  }
+  m = /^this deals (\d+) damage to target (creature|player or planeswalker) and (\d+) damage to target (creature|player or planeswalker)$/.exec(t);
+  if (m !== null && m[2] !== m[4]) {
+    const filter = (w: string) => (w === "creature" ? TARGET_CREATURE : PLAYER_OR_PLANESWALKER);
+    return [damageEffect(m[1]!, { targets: filter(m[2]!), is_targeted: true }, text), damageEffect(m[3]!, { targets: filter(m[4]!), is_targeted: true }, text)];
+  }
+  // "... and N damage to that creature's / that permanent's controller" (Chandra's Outrage,
+  // First Volley, Carnival // Carnage, Unleash Shell): the controller of the target the first
+  // effect dealt damage to, as last known (CR 608.2h); an illegal target fizzles the spell (CR 608.2b).
+  m = /^this deals (\d+) damage to target (creature|creature or planeswalker) and (\d+) damage to that (creature|permanent)'s controller$/.exec(t);
+  if (m !== null && (m[2] === "creature") === (m[4] === "creature")) {
+    const first = m[2] === "creature" ? TARGET_CREATURE : { $: "ObjectFilter", types_any: CardType.CREATURE | CardType.PLANESWALKER };
+    return [damageEffect(m[1]!, { targets: first, is_targeted: true }, text), damageEffect(m[3]!, { players: playersIn("REMEMBERED_CONTROLLER") }, text)];
+  }
+  return null;
+}
+const isDescribedDamage = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "damage-to-described-recipients" && describedDamageOf(String(e.text ?? "")) !== null);
+
+/**
+ * The placeholder in place: its DAMAGE effects where it stood, the rest kept.
+ * An instant's or sorcery's words reach the parser's fallback as a static
+ * ability; they are the spell's effect (CR 113.3a), so it becomes a SPELL.
+ */
+function describedDamageAbility(a: Ability): Ability {
+  let out = EXPANDED.get(a);
+  if (out !== undefined) return out;
+  const effects = list(a.effects).flatMap((e) =>
+    num(e.kind) === DUMMY && e.rule === "damage-to-described-recipients" ? (describedDamageOf(String(e.text ?? ""))! as unknown as Effect[]) : [e],
+  );
+  out = { ...a, ...(num(a.kind) === STATIC ? { kind: ir("AbilityKind.SPELL") } : {}), effects } as unknown as Ability;
+  EXPANDED.set(a, out);
+  return out;
+}
+
 const isBloodMoon = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "nonbasic-lands-are-type" && bloodMoonTypeOf(String(e.text ?? "")) !== null);
-const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a) || isPreventAllStatic(a) || isCopyAbility(a);
+const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a) || isPreventAllStatic(a) || isDescribedDamage(a) || isCopyAbility(a);
 
 /** "Nonbasic lands are Mountains." (Blood Moon, Harbinger of the Seas): the basic land type, or null. */
 export function bloodMoonTypeOf(text: string): string | null {

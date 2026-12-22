@@ -1059,6 +1059,28 @@ things, which I haven't started (for the auditor to decide):
   111.1, token doublers apply (CR 614.1c). Unread: "for each ...", "target
   player creates", "except it's a 1/1 ...", named exceptions. Test:
   `create_token_copy_real.test.ts`.
+- **Built: `damage-to-described-recipients`, first slice** (22 Dec;
+  Earthquake, Hurricane, Magmaquake, Rolling Earthquake, Tectonic Hazard,
+  Soul Immolation, End the Festivities, Char, Psionic Blast, Orcish
+  Cannonade, Arc Trail, Boulder Dash, Shower of Sparks, Hungry Flames,
+  Cunning Strike, Insult // Injury, Punish the Enemy). CR 120.3: expanded in
+  place into the engine's DAMAGE effects. "Each creature with[out]
+  flying|horsemanship and each player", "each creature without flying and
+  each planeswalker" and "each opponent and each creature [and
+  planeswalker] they control" are one effect over one set of recipients,
+  so each is dealt damage once, all at once. Two amounts to two recipients
+  are two effects in order; "any other target" must differ (CR 115.3),
+  "to you" is untargeted. The spell's text is in a static ability in the
+  parser's output, so it becomes the SPELL ability (CR 113.3a). 17 of 63
+  wordings read; Fireball (divided, any number of targets), "where X is",
+  "that creature's controller", "that player or that planeswalker's
+  controller", conditional and "dealt damage this turn" wordings stay
+  rejected. Test: `damage_to_described_recipients_real.test.ts`.
+  Second slice (22 Dec): "N damage to target creature [or planeswalker]
+  and N damage to that creature's / that permanent's controller" (Chandra's
+  Outrage, First Volley, Carnival // Carnage, Unleash Shell): the second
+  effect is dealt to the controller of the object the first was dealt to,
+  as last known (CR 608.2h); 21 of 63 wordings read.
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying
