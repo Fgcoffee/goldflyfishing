@@ -32,17 +32,17 @@ life-change-counted	Souls of the Faultless	you gain that much life and attacking
 life-total-set-by-words	Resolute Archangel	it becomes equal to your starting life total.
 life-total-set-by-words	Soulgorger Orgg	you lose all but 1 life.
 life-total-set-by-words	Reverse the Sands	Redistribute any number of players' life totals.
-described-player-loses	Nicol Bolas, Dragon-God	Each opponent who doesn't control a legendary creature or planeswalker loses the game.
-described-player-loses	Hidetsugu Consumes All // Vessel of the All-Consuming	they lose the game.
-described-player-loses	Atemsis, All-Seeing	that player loses the game.
-described-player-loses	Angel of Destiny	each player this creature attacked this turn loses the game.
+described-players-lose-the-game	Nicol Bolas, Dragon-God	Each opponent who doesn't control a legendary creature or planeswalker loses the game.
+described-players-lose-the-game	Hidetsugu Consumes All // Vessel of the All-Consuming	they lose the game.
+described-players-lose-the-game	Atemsis, All-Seeing	that player loses the game.
+described-players-lose-the-game	Angel of Destiny	each player this creature attacked this turn loses the game.
 game-is-a-draw	Divine Intervention	the game is a draw.
 described-players-act	Tinybones, Trinket Thief	Each opponent with no cards in hand loses 10 life.
 described-players-act	Bonder's Ornament	Each player who controls a permanent named this draws a card.
 described-players-act	Thornbow Archer	each opponent who doesn't control an Elf loses 1 life.
 described-players-act	Foolish Fate	that creature's controller loses 3 life.
 described-players-act	Mercy Killing	Target creature's controller sacrifices it, then creates X 1/1 green and white Elf Warrior creature tokens, where X is that creature's power.
-described-players-act	Death by Dragons	Each player other than target player creates a 5/5 red Dragon creature token with flying.
+create-described-tokens	Death by Dragons	Each player other than target player creates a 5/5 red Dragon creature token with flying.
 described-players-act	Wicked Akuba	Target player dealt damage by this creature this turn loses 1 life.
 described-players-act	Gollum, Obsessed Stalker	each opponent dealt combat damage this game by a creature named this loses life equal to the amount of life you gained this turn.
 several-extra-turns	Time Stretch	Target player takes two extra turns after this one.
@@ -71,48 +71,48 @@ targets-changed-as-described	Boltbender	you may choose new targets for any numbe
 targets-changed-as-described	Quicksilver Dragon	If target spell has only one target and that target is this creature, change that spell's target to another creature.
 targets-changed-as-described	Reroute	Change the target of target activated ability with a single target.
 targets-changed-as-described	Mizzium Meddler	you may change a target of target spell or ability to this creature.
-choose-described-targets	Xanathar, Guild Kingpin	choose target opponent.
-choose-described-targets	Jared Carthalion	Choose up to two target creatures.
-choose-described-targets	Cryptek	Choose another target artifact creature you control.
-choose-described-targets	The Brothers' War	Choose two target players.
-choose-described-targets	Decoy Gambit	For each opponent, choose up to one target creature that player controls, then return that creature to its owner's hand unless its controller has you draw a card.
-choose-described-targets	Elspeth Resplendent	Choose up to one target creature.
-choose-described-targets	Exchange of Words	choose two target creatures.
-choose-described-targets	Cruel Entertainment	Choose target player and another target player.
-choose-counter-kind	Clockspinning	Choose a counter on target permanent or suspended card.
-choose-counter-kind	Clockspinning	Remove that counter from that permanent or card or put another of those counters on it.
+choose-targets-for-later	Xanathar, Guild Kingpin	choose target opponent.
+choose-targets-for-later	Jared Carthalion	Choose up to two target creatures.
+choose-targets-for-later	Cryptek	Choose another target artifact creature you control.
+choose-targets-for-later	The Brothers' War	Choose two target players.
+choose-targets-for-later	Decoy Gambit	For each opponent, choose up to one target creature that player controls, then return that creature to its owner's hand unless its controller has you draw a card.
+choose-targets-for-later	Elspeth Resplendent	Choose up to one target creature.
+choose-targets-for-later	Exchange of Words	choose two target creatures.
+choose-targets-for-later	Cruel Entertainment	Choose target player and another target player.
+another-counter-of-chosen-kind	Clockspinning	Choose a counter on target permanent or suspended card.
+put-stated-counters	Clockspinning	Remove that counter from that permanent or card or put another of those counters on it.
 choose-counter-kind	Crystalline Giant	choose a kind of counter at random that this creature doesn't have on it from among flying, first strike, deathtouch, hexproof, lifelink, menace, reach, trample, vigilance, and +1/+1.
-choose-counter-kind	Crystalline Giant	Put a counter of that kind on this creature.
-choose-counter-kind	Ichormoon Gauntlet	Put an additional counter of that kind on that permanent.
-choose-counter-kind	The Caves of Androzani	For each non-Saga permanent, choose a counter on it.
-choose-counter-kind	The Caves of Androzani	You may put an additional counter of that kind on that permanent.
-choose-counter-kind	Bribe Taker	for each kind of counter on permanents you control, you may put your choice of a +1/+1 counter or a counter of that kind on this creature.
-choose-from-stated-words	Master of Ceremonies	each opponent chooses money, friends, or secrets.
-choose-from-stated-words	Teyo, Geometric Tactician	Choose left or right.
-choose-from-stated-words	Twins of Discord	choose odd or even.
-choose-from-stated-words	Gabriel Angelfire	choose flying, first strike, trample, or rampage 3.
-choose-from-stated-words	Angelic Skirmisher	choose first strike, vigilance, or lifelink.
-choose-from-stated-words	Pir's Whim	For each player, choose friend or foe.
-choose-from-stated-words	Linvala, Shield of Sea Gate	Choose hexproof or indestructible.
+another-counter-of-chosen-kind	Crystalline Giant	Put a counter of that kind on this creature.
+another-counter-of-chosen-kind	Ichormoon Gauntlet	Put an additional counter of that kind on that permanent.
+another-counter-of-chosen-kind	The Caves of Androzani	For each non-Saga permanent, choose a counter on it.
+another-counter-of-chosen-kind	The Caves of Androzani	You may put an additional counter of that kind on that permanent.
+put-stated-counters	Bribe Taker	for each kind of counter on permanents you control, you may put your choice of a +1/+1 counter or a counter of that kind on this creature.
+players-choose-words	Master of Ceremonies	each opponent chooses money, friends, or secrets.
+choose-direction	Teyo, Geometric Tactician	Choose left or right.
+choose-odd-or-even	Twins of Discord	choose odd or even.
+gains-keyword-of-choice	Gabriel Angelfire	choose flying, first strike, trample, or rampage 3.
+gains-keyword-of-choice	Angelic Skirmisher	choose first strike, vigilance, or lifelink.
+friend-or-foe	Pir's Whim	For each player, choose friend or foe.
+gains-keyword-of-choice	Linvala, Shield of Sea Gate	Choose hexproof or indestructible.
 choose-from-stated-words	Fatespinner	that player chooses draw step, main phase, or combat phase.
-choose-stated-quality	Unnatural Selection	Choose a creature type other than Wall.
+creature-types-replaced	Unnatural Selection	Choose a creature type other than Wall.
 choose-stated-quality	Petrified Hamlet	choose a land card name.
-choose-objects-described	Duneblast	Choose up to one creature.
+destroy-all-but-chosen	Duneblast	Choose up to one creature.
 choose-objects-described	Ghastlord of Fugue	You choose a card from it.
 choose-objects-described	Equipoise	for each land target player controls in excess of the number you control, choose a land that player controls, then the chosen permanents phase out.
 choose-objects-described	Shimian Specter	You choose a nonland card from it.
-choose-objects-described	Tyrant of Discord	target opponent chooses a permanent they control at random and sacrifices it.
-choose-objects-described	Cultural Exchange	Choose any number of creatures target player controls.
-choose-objects-described	Cultural Exchange	Choose the same number of creatures another target player controls.
-choose-objects-described	Order of Succession	Starting with you and proceeding in the chosen direction, each player chooses a creature controlled by the next player in that direction.
+sacrifice-at-random-and-repeat	Tyrant of Discord	target opponent chooses a permanent they control at random and sacrifices it.
+exchange-control	Cultural Exchange	Choose any number of creatures target player controls.
+exchange-control	Cultural Exchange	Choose the same number of creatures another target player controls.
+choose-direction	Order of Succession	Starting with you and proceeding in the chosen direction, each player chooses a creature controlled by the next player in that direction.
 secret-number-or-bid	Illicit Auction	Each player may bid life for control of target creature.
 secret-number-or-bid	Illicit Auction	You start the bidding with a bid of 0.
 secret-number-or-bid	Illicit Auction	In turn order, each player may top the high bid.
 secret-number-or-bid	Illicit Auction	The bidding ends if the high bid stands.
 secret-number-or-bid	Illicit Auction	The high bidder loses life equal to the high bid and gains control of the creature.
-secret-number-or-bid	Wheel of Misfortune	Each player secretly chooses a number 0 or greater, then all players reveal those numbers simultaneously and determine the highest and lowest numbers revealed this way.
+choose-number	Wheel of Misfortune	Each player secretly chooses a number 0 or greater, then all players reveal those numbers simultaneously and determine the highest and lowest numbers revealed this way.
 players-pay-into-shared-x	Collective Voyage	Starting with you, each player may pay any amount of mana.
-keyword-action-as-described	March of Swirling Mist	Up to X target creatures phase out.
+described-permanents-phase-out	March of Swirling Mist	Up to X target creatures phase out.
 keyword-action-as-described	The Queen of Dale	you recruit.
 keyword-action-as-described	Aang, Swift Savior // Aang and La, Ocean's Fury	airbend up to one other target creature or spell.
 keyword-action-as-described	Raffine, Scheming Seer	target attacking creature connives X, where X is the number of attacking creatures.
@@ -120,14 +120,14 @@ keyword-action-as-described	Blitzball Stadium	support X.
 keyword-action-as-described	Boxing Ring	it fights up to one target creature you don't control with the same mana value.
 keyword-action-as-described	Appa, Steadfast Guardian	airbend any number of other target nonland permanents you control.
 keyword-action-as-described	Unidentified Hovership	the exiled card's owner manifests dread.
-attach-described	Thieving Skydiver	attach it to this creature.
-attach-described	Archnemesis	you may attach this Aura to that player.
-attach-described	Rhuk, Hexgold Nabber	you may attach all Equipment attached to that creature to this.
-attach-described	Simic Guildmage	Attach target Aura attached to a permanent to another permanent with the same controller.
-attach-described	Helm of Kaldra	Attach those Equipment to it.
-attach-described	Frodo, Determined Hero	you may attach target Equipment you control with mana value 2 or 3 to this.
-attach-described	Thorin, Mountain-king	attach any number of target Equipment you control to target creature you control.
-attach-described	Glamer Spinners	attach all Auras enchanting target permanent to another permanent with the same controller.
+move-attachment	Thieving Skydiver	attach it to this creature.
+move-attachment	Archnemesis	you may attach this Aura to that player.
+move-attachment	Rhuk, Hexgold Nabber	you may attach all Equipment attached to that creature to this.
+move-attachment	Simic Guildmage	Attach target Aura attached to a permanent to another permanent with the same controller.
+move-attachment	Helm of Kaldra	Attach those Equipment to it.
+move-attachment	Frodo, Determined Hero	you may attach target Equipment you control with mana value 2 or 3 to this.
+move-attachment	Thorin, Mountain-king	attach any number of target Equipment you control to target creature you control.
+move-attachment	Glamer Spinners	attach all Auras enchanting target permanent to another permanent with the same controller.
 put-stated-counters	Inspirit, Flagship Vessel	put your choice of a +1/+1 counter or two charge counters on up to one other target artifact.
 put-stated-counters	Quicksilver Fountain	that player puts a flood counter on target non-Island land they control of their choice.
 put-stated-counters	Parallax Inhibitor	Put a fade counter on each permanent with fading you control.
@@ -136,22 +136,22 @@ put-stated-counters	Jinxed Choker	Put a charge counter on this artifact or remov
 put-stated-counters	Edgar, Moonlit Sovereign	put two +1/+1 counters on this.
 put-stated-counters	Sigurd, Jarl of Ravensthorpe	Put a lore counter on target Saga you control or remove one from it.
 put-stated-counters	Hunted Nightmare	target opponent puts a deathtouch counter on a creature they control.
-remove-counters-as-described	Render Inert	Remove up to five counters from target permanent.
-remove-counters-as-described	Mabel, Bitter Recluse	remove up to three counters from another target creature or planeswalker.
-remove-counters-as-described	Giant Oyster	remove all -1/-1 counters from the creature.
-remove-counters-as-described	Temporal Distortion	remove all hourglass counters from permanents that player controls.
-remove-counters-as-described	Purging Stormbrood // Absorb Essence	remove all counters from up to one target creature.
-remove-counters-as-described	Sporogenesis	remove all fungus counters from all creatures.
-remove-counters-as-described	Aurification	remove all gold counters from all creatures.
-remove-counters-as-described	Mine Layer	remove all mine counters from all lands.
+remove-counters-from-described	Render Inert	Remove up to five counters from target permanent.
+remove-counters-from-described	Mabel, Bitter Recluse	remove up to three counters from another target creature or planeswalker.
+remove-counters-from-described	Giant Oyster	remove all -1/-1 counters from the creature.
+remove-counters-from-described	Temporal Distortion	remove all hourglass counters from permanents that player controls.
+remove-counters-from-described	Purging Stormbrood // Absorb Essence	remove all counters from up to one target creature.
+remove-counters-from-described	Sporogenesis	remove all fungus counters from all creatures.
+remove-counters-from-described	Aurification	remove all gold counters from all creatures.
+remove-counters-from-described	Mine Layer	remove all mine counters from all lands.
 enters-with-several-kinds-of-counters	Agent's Toolkit	This artifact enters with a +1/+1 counter, a flying counter, a deathtouch counter, and a shield counter on it.
 enters-with-several-kinds-of-counters	Grimdancer	This creature enters with your choice of two different counters on it from among menace, deathtouch, and lifelink.
 cast-creature-enters-with-counters	Chorus of the Conclave	that creature enters with that many additional +1/+1 counters on it.
-cast-creature-enters-with-counters	Bloodspore Thrinax	Each other creature you control enters with an additional X +1/+1 counters on it, where X is the number of +1/+1 counters on this creature.
-cast-creature-enters-with-counters	Blue, Loyal Raptor	For each kind of counter on this, each other Dinosaur you control enters with a counter of that kind on it.
+others-enter-with-stated-counters	Bloodspore Thrinax	Each other creature you control enters with an additional X +1/+1 counters on it, where X is the number of +1/+1 counters on this creature.
+others-enter-with-stated-counters	Blue, Loyal Raptor	For each kind of counter on this, each other Dinosaur you control enters with a counter of that kind on it.
 becomes-blocked	Curtain of Light	Target unblocked attacking creature becomes blocked.
 becomes-blocked	Fog Patch	Attacking creatures become blocked.
-blocks-or-attacks-as-told	Teyo, Geometric Tactician	Until your next turn, each player may attack only the nearest opponent in the last chosen direction and planeswalkers controlled by that opponent.
+attack-only-in-chosen-direction	Teyo, Geometric Tactician	Until your next turn, each player may attack only the nearest opponent in the last chosen direction and planeswalkers controlled by that opponent.
 blocks-or-attacks-as-told	Trove of Temptation	Each opponent must attack you or a planeswalker you control with at least one creature each combat if able.
 blocks-or-attacks-as-told	Pramikon, Sky Rampart	Each player may attack only the nearest opponent in the chosen direction and planeswalkers controlled by that opponent.
 blocks-or-attacks-as-told	Silver Surfer, Galactus's Herald	until the end of your next turn, target creature attacks that player each combat if able.
@@ -165,20 +165,20 @@ assigns-combat-damage-as-told	Loot, the Anomaly	If its power is negative, he ass
 assigns-combat-damage-as-told	Cunning Giant	If this creature is unblocked, you may have it assign its combat damage to a creature defending player controls.
 assigns-combat-damage-as-told	Butcher Orgg	You may assign this creature's combat damage divided as you choose among defending player and/or any number of creatures they control.
 becomes-saddled-or-crewed	Kolodin, Triumph Caster	it becomes saddled until end of turn.
-loses-designation	Frantic Scapegoat	this creature is no longer suspected.
-loses-designation	Serene Sleuth	Then each creature you control is no longer goaded.
-loses-designation	Absolving Lammasu	all suspected creatures are no longer suspected.
+no-longer-suspected-or-goaded	Frantic Scapegoat	this creature is no longer suspected.
+no-longer-suspected-or-goaded	Serene Sleuth	Then each creature you control is no longer goaded.
+no-longer-suspected-or-goaded	Absolving Lammasu	all suspected creatures are no longer suspected.
 becomes-stated-characteristics	Vraska, Betrayal's Sting	Target creature becomes a Treasure artifact with "{T}, Sacrifice this artifact: Add one mana of any color" and loses all other card types and abilities.
 becomes-stated-characteristics	Kellan, Planar Trailblazer	If this is a Detective, it becomes a 3/2 Human Faerie Rogue and gains double strike.
-becomes-stated-characteristics	Quicksilver Fountain	That land is an Island for as long as it has a flood counter on it.
+is-stated-type	Quicksilver Fountain	That land is an Island for as long as it has a flood counter on it.
 becomes-stated-characteristics	Fractalize	Until end of turn, target creature becomes a green and blue Fractal with base power and toughness each equal to X plus 1.
 becomes-stated-characteristics	Tenth District Hero	If this creature is a Detective, it becomes a legendary creature named Mileva, the Stalwart, it has base power and toughness 5/5, and it gains "Other creatures you control have indestructible."
-becomes-stated-characteristics	Rusted Relic	This artifact is a 5/5 Golem artifact creature as long as you control three or more artifacts.
+is-stated-type	Rusted Relic	This artifact is a 5/5 Golem artifact creature as long as you control three or more artifacts.
 becomes-stated-characteristics	Tangletrove Kelp	other Clues you control become 6/6 Plant creatures in addition to their other types until end of turn.
 becomes-stated-characteristics	Shadow Puppeteers	you may have it become a red Dragon with base power and toughness 4/4 in addition to its other colors and types until end of turn.
 loses-stated-ability	Phyrexian Splicer	Until end of turn, target creature with the chosen ability loses it and another target creature gains it.
 loses-stated-ability	Cephalid Snitch	Target creature loses protection from black until end of turn.
-loses-stated-ability	Amoeboid Changeling	Target creature loses all creature types until end of turn.
+creature-types-replaced	Amoeboid Changeling	Target creature loses all creature types until end of turn.
 loses-stated-ability	Curious Colossus	each creature target opponent controls loses all abilities, becomes a Coward in addition to its other types, and has base power and toughness 1/1.
 loses-stated-ability	Urborg	Target creature loses first strike or swampwalk until end of turn.
 loses-stated-ability	Takklemaggot	It loses "enchant creature" and gains "At the beginning of that player's upkeep, this enchantment deals 1 damage to that player."
@@ -206,9 +206,9 @@ player-reveals-hand	Walker of Secret Ways	look at that player's hand.
 player-reveals-hand	Mindleech Mass	you may look at that player's hand.
 look-at-counted-top-cards	Medomai's Prophecy	Look at the top card of each player's library.
 look-at-counted-top-cards	Choco, Seeker of Paradise	look at that many cards from the top of your library.
-look-at-counted-top-cards	Evelyn, the Covetous	exile the top card of each player's library with a collection counter on it.
+exile-with-counter	Evelyn, the Covetous	exile the top card of each player's library with a collection counter on it.
 look-at-counted-top-cards	Glint Raker	you may reveal that many cards from the top of your library.
-look-at-counted-top-cards	Enhanced Surveillance	You may look at an additional two cards each time you surveil.
+surveil-looks-at-more	Enhanced Surveillance	You may look at an additional two cards each time you surveil.
 described-player-searches	Maralen of the Mornsong	that player loses 3 life, searches their library for a card, puts it into their hand, then shuffles.
 described-player-searches	Invasive Surgery	If there are four or more card types among cards in your graveyard, search the graveyard, hand, and library of that spell's controller for any number of cards with the same name as that spell, exile those cards, then that player shuffles.
 described-player-searches	Navigation Orb	Search your library for up to two basic land cards and/or Gate cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.
@@ -219,24 +219,24 @@ turn-described-face-down-or-up	Illithid Harvester // Plant Tadpoles	turn any num
 turn-described-face-down-or-up	Illithid Harvester // Plant Tadpoles	They're 2/2 Horror creatures.
 turn-described-face-down-or-up	Grimoire Thief	Turn all cards exiled with this creature face up.
 turn-described-face-down-or-up	Break Open	Turn target face-down creature an opponent controls face up.
-unlock-door	Ghostly Dancers	return an enchantment card from your graveyard to your hand or unlock a locked door of a Room you control.
-unlock-door	Ghostly Keybearer	unlock a locked door of up to one target Room you control.
+unlock-locked-door	Ghostly Dancers	return an enchantment card from your graveyard to your hand or unlock a locked door of a Room you control.
+unlock-locked-door	Ghostly Keybearer	unlock a locked door of up to one target Room you control.
 player-becomes-designated	Starscream, Power Hungry // Starscream, Seeker Leader	that player becomes the monarch.
 players-gain-control-around-the-table	Inniaz, the Gale Force	each player gains control of a nonland permanent of your choice controlled by the player to their right.
 ward-other-cost	Auntie Ool, Cursewretch	Ward - Blight 2
 ward-other-cost	The Serpent Society	Ward - Get five poison counters
 ward-other-cost	Axebane Ferox	Ward - Collect evidence 4
 ward-other-cost	Titania, Rugged Rumbler	Ward - Discard a card or pay {2}
-x-limited	Soul Burn	Spend only black and/or red mana on X.
-x-limited	Emblazoned Golem	Spend only colored mana on X.
-x-limited	Consume Spirit	Spend only black mana on X.
-x-limited	Winter's Chill	X can't be greater than the number of snow lands you control.
-x-limited	Ertai's Meddling	X can't be 0.
+x-value-limited	Soul Burn	Spend only black and/or red mana on X.
+x-value-limited	Emblazoned Golem	Spend only colored mana on X.
+x-value-limited	Consume Spirit	Spend only black mana on X.
+x-value-limited	Winter's Chill	X can't be greater than the number of snow lands you control.
+x-value-limited	Ertai's Meddling	X can't be 0.
 cost-paid-another-way	Asmoranomardicadaistinaculdacar	As long as you've discarded a card this turn, you may pay {B/R} to cast this spell.
 cost-paid-another-way	Liesa, Shroud of Dusk	Rather than pay {2} for each previous time you've cast this spell from the command zone this game, pay 2 life that many times.
 cost-paid-another-way	Weftwalking	The first spell each player casts during each of their turns may be cast without paying its mana cost.
 cost-paid-another-way	Dream Halls	Rather than pay the mana cost for a spell, its controller may discard a card that shares a color with that spell.
-cost-paid-another-way	Eye of Ojer Taq // Apex Observatory	The next spell you cast this turn of the chosen type can be cast without paying its mana cost.
+next-spell-of-chosen-type-free	Eye of Ojer Taq // Apex Observatory	The next spell you cast this turn of the chosen type can be cast without paying its mana cost.
 cast-as-though-flash-described	The Blue Spirit	You may cast the first creature spell you cast each turn as though it had flash.
 cast-as-though-flash-described	Tegwyll's Scouring	You may cast this spell as though it had flash by tapping three untapped creatures you control with flying in addition to paying its other costs.
 cast-as-though-flash-described	Progenitor's Icon	The next spell of the chosen type you cast this turn can be cast as though it had flash.
@@ -247,14 +247,14 @@ cast-as-though-flash-described	Rootwater Shaman	You may cast Aura spells with en
 costs-cant-be-paid-with	Angel of Jubilation	Players can't pay life or sacrifice creatures to cast spells or activate abilities.
 loyalty-permission-described	Jace's Machinations	Until end of turn, you may activate loyalty abilities of Jace planeswalkers you control on any player's turn any time you could cast an instant.
 loyalty-permission-described	The Chain Veil	For each planeswalker you control, you may activate one of its loyalty abilities once this turn as though none of its loyalty abilities have been activated this turn.
-delayed-trigger-this-turn	Narset Transcendent	When you next cast an instant or sorcery spell from your hand this turn, it gains rebound.
-delayed-trigger-this-turn	Showdown of the Skalds	Whenever you cast a spell this turn, put a +1/+1 counter on target creature you control.
+delayed-trigger-described	Narset Transcendent	When you next cast an instant or sorcery spell from your hand this turn, it gains rebound.
+delayed-trigger-described	Showdown of the Skalds	Whenever you cast a spell this turn, put a +1/+1 counter on target creature you control.
 delayed-trigger-this-turn	Cryptek	When that creature dies this turn, return it to the battlefield tapped under your control.
-delayed-trigger-this-turn	Glorious End	At the beginning of your next end step, you lose the game.
+lose-game-at-next-end-step	Glorious End	At the beginning of your next end step, you lose the game.
 delayed-trigger-this-turn	The Girl in the Fireplace	Whenever a creature you control deals combat damage to a player this turn, time travel.
-delayed-trigger-this-turn	Medomai's Prophecy	When you cast a spell with the chosen name for the first time this turn, draw two cards.
-delayed-trigger-this-turn	Basri, Devoted Paladin	Whenever a creature attacks this turn, put a +1/+1 counter on it.
-delayed-trigger-this-turn	Harsh Justice	This turn, whenever an attacking creature deals combat damage to you, it deals that much damage to its controller.
+delayed-trigger-described	Medomai's Prophecy	When you cast a spell with the chosen name for the first time this turn, draw two cards.
+delayed-trigger-described	Basri, Devoted Paladin	Whenever a creature attacks this turn, put a +1/+1 counter on it.
+delayed-trigger-described	Harsh Justice	This turn, whenever an attacking creature deals combat damage to you, it deals that much damage to its controller.
 text-changed-as-described	Exchange of Words	For as long as this enchantment remains on the battlefield, exchange the text boxes of those creatures.
 text-changed-as-described	Artificial Evolution	Change the text of target spell or permanent by replacing all instances of one creature type with another.
 text-changed-as-described	Swirl the Mists	All instances of color words in the text of spells and permanents are changed to the chosen color word.
@@ -277,17 +277,17 @@ mana-spending-described	Sunken Citadel	Spend this mana only to activate abilitie
 mana-spending-described	Emblazoned Golem	No more than one mana of each color may be spent this way.
 player-may-pay-described	Hylda of the Icy Crown	you may pay {1}.
 player-may-pay-described	Arcum's Whistle	That player may pay {X}, where X is that creature's mana value.
-player-may-pay-described	Ice Cave	any other player may pay that spell's mana cost.
+other-player-may-act	Ice Cave	any other player may pay that spell's mana cost.
 player-may-pay-described	Voltstorm Angel	you may pay {E}{E}.
-unattach-described	Carry Away	unattach enchanted Equipment.
-unattach-described	Disarm	Unattach all Equipment from target creature.
-look-at-face-down-permanent	Smoke Teller	Look at target face-down creature.
-taps-or-untaps-described	Early Harvest	Target player untaps all basic lands they control.
-taps-or-untaps-described	Piracy	you may tap lands you don't control for mana.
-taps-or-untaps-described	Tangle Wire	that player taps an untapped artifact, creature, or land they control for each fade counter on this artifact.
-taps-or-untaps-described	Rising Waters	that player untaps a land they control.
-taps-or-untaps-described	Hidden Strings	You may tap or untap target permanent, then you may tap or untap another target permanent.
-taps-or-untaps-described	Shriekwood Devourer	untap up to X lands, where X is the greatest power among those creatures.
+unattach-equipment	Carry Away	unattach enchanted Equipment.
+unattach-equipment	Disarm	Unattach all Equipment from target creature.
+may-look-at-hidden-cards	Smoke Teller	Look at target face-down creature.
+tap-or-untap-described	Early Harvest	Target player untaps all basic lands they control.
+tap-or-untap-described	Piracy	you may tap lands you don't control for mana.
+tap-or-untap-described	Tangle Wire	that player taps an untapped artifact, creature, or land they control for each fade counter on this artifact.
+tap-or-untap-described	Rising Waters	that player untaps a land they control.
+tap-or-untap-described	Hidden Strings	You may tap or untap target permanent, then you may tap or untap another target permanent.
+tap-or-untap-described	Shriekwood Devourer	untap up to X lands, where X is the greatest power among those creatures.
 goad-described	Death Kiss	goad up to X target creatures your opponents control.
 additional-cost-for-group	Chorus of the Conclave	As an additional cost to cast creature spells, you may pay any amount of mana.
 additional-cost-for-group	Drought	Spells cost an additional "Sacrifice a Swamp" to cast for each black mana symbol in their mana costs.
@@ -330,14 +330,14 @@ stated-replacement-effect	Undead Alchemist	If a Zombie you control would deal co
 stated-replacement-effect	Reed Richards, Smartest Man	The first time you would draw a card each turn except the first card you draw during each of your draw steps, you draw four cards instead.
 stated-replacement-effect	Abandoned Sarcophagus	If a card that has a cycling ability would be put into your graveyard from anywhere and it wasn't cycled, exile it instead.
 stated-replacement-effect	Parallel Thoughts	If you would draw a card, you may instead put the top card of the pile you exiled into your hand.
-stated-replacement-effect	Topography Tracker	If a creature you control would explore, instead it explores, then it explores again.
+action-repeated-instead	Topography Tracker	If a creature you control would explore, instead it explores, then it explores again.
 stated-replacement-effect	Land Equilibrium	If an opponent who controls at least as many lands as you do would put a land onto the battlefield, that player instead puts that land onto the battlefield then sacrifices a land of their choice.
-stated-replacement-effect	Freyalise's Winds	If a permanent with a wind counter on it would untap during its controller's untap step, remove all wind counters from it instead.
+remove-counters-instead	Freyalise's Winds	If a permanent with a wind counter on it would untap during its controller's untap step, remove all wind counters from it instead.
 stated-replacement-effect	Harsh Judgment	If an instant or sorcery spell of the chosen color would deal damage to you, it deals that damage to its controller instead.
 stated-restriction	Bothersome Quasit	Goaded creatures your opponents control can't block.
 stated-restriction	Autumn's Veil	Spells you control can't be countered by blue or black spells this turn, and creatures you control can't be the targets of blue or black spells this turn.
 stated-restriction	Eriette of the Charmed Apple	Each creature that's enchanted by an Aura you control can't attack you or planeswalkers you control.
-stated-restriction	Twins of Discord	Creatures with mana value of that quality can't block this turn.
+choose-odd-or-even	Twins of Discord	Creatures with mana value of that quality can't block this turn.
 stated-restriction	Xanathar, Guild Kingpin	Until end of turn, that player can't cast spells, you may look at the top card of their library any time, you may play the top card of their library, and you may spend mana as though it were mana of any color to cast spells this way.
 stated-restriction	Garland, Royal Kidnapper	Creatures you control but don't own get +2/+2 and can't be sacrificed.
 stated-restriction	Hawkeye, Master Marksman	Net - Target creature can't block this turn.
@@ -357,8 +357,8 @@ stated-conditional-static	Deadly Wanderings	As long as you control exactly one c
 stated-conditional-static	Sheltering Prayers	Basic lands each player controls have shroud as long as that player controls three or fewer lands.
 stated-conditional-static	Duplicant	As long as a card exiled with this creature is a creature card, this creature has the power, toughness, and creature types of the last creature card exiled with it.
 stated-conditional-static	Goddric, Cloaked Reveler	As long as two or more nonland permanents entered the battlefield under your control this turn, this is a Dragon with base power and toughness 4/4, flying, and "{R}: Dragons you control get +1/+0 until end of turn."
-stated-conditional-static	Olinda the Oblivious	Each of those creatures has "At the beginning of your upkeep, you lose 2 life" for as long as it has an odor counter on it.
-repeat-for-each-described	Master of Ceremonies	For each player who chose money, you and that player each create a Treasure token.
+ability-while-counter-remains	Olinda the Oblivious	Each of those creatures has "At the beginning of your upkeep, you lose 2 life" for as long as it has an odor counter on it.
+players-choose-words	Master of Ceremonies	For each player who chose money, you and that player each create a Treasure token.
 repeat-for-each-described	Jared Carthalion	For each of them, put a number of +1/+1 counters on it equal to the number of colors it is.
 repeat-for-each-described	Geth's Summons	For each opponent who has three or more poison counters as you cast this spell, put up to one target creature card from that player's graveyard onto the battlefield under your control.
 repeat-for-each-described	Liberated Livestock	For each of those tokens, you may put an Aura card from your hand and/or graveyard onto the battlefield attached to it.
@@ -406,7 +406,7 @@ group-has-quoted-ability	Martyrdom	Until end of turn, target creature you contro
 group-has-quoted-ability	Balduvian Shaman	That enchantment gains "Cumulative upkeep {1}."
 group-has-quoted-ability	Smoke Spirits' Aid	Those tokens have enchant creature and "When enchanted creature dies, it deals 1 damage to its controller and you create a Treasure token."
 group-has-quoted-ability	Llanowar Greenwidow	It gains "If this permanent would leave the battlefield, exile it instead of putting it anywhere else."
-group-has-quoted-ability	Obsidian Fireheart	For as long as that land has a blaze counter on it, it has "At the beginning of your upkeep, this land deals 1 damage to you."
+ability-while-counter-remains	Obsidian Fireheart	For as long as that land has a blaze counter on it, it has "At the beginning of your upkeep, this land deals 1 damage to you."
 your-spells-have-keyword	Saheeli, the Gifted	The next spell you cast this turn has affinity for artifacts.
 your-spells-have-keyword	Don & Raph, Hard Science	the next noncreature spell you cast this turn has affinity for artifacts.
 your-spells-have-keyword	Yume, Chronicler of Valor	The first spell you cast during each of your turns has assist.

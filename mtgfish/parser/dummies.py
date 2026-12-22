@@ -341,12 +341,17 @@ COST = _COST
 #: family modules imported next.
 DRAWBACK, BONUS, REPLACEMENT = "drawback", "bonus", "replacement"
 
-from .families import family_dummies as _family_dummies  # noqa: E402  (needs Dummy and COST)
+from .families import family_declarations as _family_declarations  # noqa: E402  (needs Dummy and COST)
+from .families import merged as _merged  # noqa: E402
 
-DUMMIES = DUMMIES + _family_dummies()
+_DECLARED = DUMMIES + _family_declarations()
+DUMMIES = _merged(_DECLARED)
+_KIND = {d.name: d for d in DUMMIES}
 
-_WHOLE = [(d, re.compile(p)) for d in DUMMIES for p in d.whole]
-_RIDER = [(d, re.compile(p)) for d in DUMMIES for p in d.rider]
+#: Tried in the order declared, so a later family's general pattern for a kind
+#: doesn't come before an earlier family's exact one for another.
+_WHOLE = [(_KIND[d.name], re.compile(p)) for d in _DECLARED for p in d.whole]
+_RIDER = [(_KIND[d.name], re.compile(p)) for d in _DECLARED for p in d.rider]
 
 
 #: Dummy shapes the browser engine now carries out (engine/src/rules/

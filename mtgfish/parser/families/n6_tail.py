@@ -89,7 +89,7 @@ _KINDS = (
         ),
     ),
     Dummy(
-        "described-player-loses",
+        "described-players-lose-the-game",
         "each player the words describe loses the game",
         "104.3e",
         whole=(
@@ -187,7 +187,7 @@ _KINDS = (
     ),
     # -- Choices -------------------------------------------------------------------------
     Dummy(
-        "choose-described-targets",
+        "choose-targets-for-later",
         "choose the stated number of targets of the stated kind; a later sentence acts on them",
         "601.2c",
         whole=(
@@ -277,7 +277,7 @@ _KINDS = (
     ),
     # -- Attaching ----------------------------------------------------------------------------
     Dummy(
-        "attach-described",
+        "move-attachment",
         "attach the Auras or Equipment named to the object or player named, if they can legally be"
         " attached to it",
         "701.3a",
@@ -300,7 +300,7 @@ _KINDS = (
         ),
     ),
     Dummy(
-        "remove-counters-as-described",
+        "remove-counters-from-described",
         "remove the stated counters from the objects named, or all of them",
         "122.1",
         whole=(rf"removes? (?:up to {_N} |all |{_N} )?(?:{_COUNTER} )?counters? from [^.\"]+\.",),
@@ -373,7 +373,7 @@ _KINDS = (
         whole=(r"[^.,\"]+? becomes saddled(?: until end of turn)?[^.\"]*\.",),
     ),
     Dummy(
-        "loses-designation",
+        "no-longer-suspected-or-goaded",
         "the creatures named are no longer goaded, suspected or attached to that designation",
         "701.15a",
         whole=(
@@ -398,7 +398,7 @@ _KINDS = (
         " the stated time",
         "613.1f",
         whole=(
-            rf"(?:until end of turn, )?(?!(?:if|when|whenever|as long as|until|as)\b)[^.,\"]+? loses? (?!the game|[\w,]+ life|life|that much|all poison|all unspent){_S}+\.",
+            rf"(?:until end of turn, )?(?!(?:if|when|whenever|as long as|until|as)\b)[^.,\"]+? loses? (?!the game|(?:all but )?[\w,]+ life|life|that much|all poison|all unspent){_S}+\.",
         ),
     ),
     # -- Mana ------------------------------------------------------------------------------------------------
@@ -477,7 +477,7 @@ _KINDS = (
         ),
     ),
     Dummy(
-        "unlock-door",
+        "unlock-locked-door",
         "unlock a locked door of a Room you control, for no mana",
         "709.5f",
         whole=(r"(?:[^.\"]+? or )?unlock a locked door [^.\"]+\.",),
@@ -513,7 +513,7 @@ _KINDS = (
         whole=(r"[a-z]+ (?:\{[^}]+\})+\. this (?:ability|cost) (?:costs|is reduced) [^\"]+\.",),
     ),
     Dummy(
-        "x-limited",
+        "x-value-limited",
         "the value chosen for X is limited: it can't be 0, can't be more than the number stated, or may be"
         " paid only with the mana stated",
         "107.3a",
@@ -553,7 +553,7 @@ _KINDS = (
     ),
     # -- Triggers made by an effect -----------------------------------------------------------------------------------------
     Dummy(
-        "delayed-trigger-this-turn",
+        "delayed-trigger-described",
         "a delayed triggered ability made by the effect: each time (or the next time) the event happens"
         " within the stated time, do the stated instruction",
         "603.7a",
@@ -656,19 +656,19 @@ _KINDS = (
         whole=(rf"{_WHO} may pay [^.\"]+\.",),
     ),
     Dummy(
-        "unattach-described",
+        "unattach-equipment",
         "the Aura or Equipment named stops being attached and stays on the battlefield",
         "701.3d",
         whole=(r"unattach [^.\"]+\.",),
     ),
     Dummy(
-        "look-at-face-down-permanent",
+        "look-at-face-down",
         "look at the face of the targeted face-down permanent",
         "701.20e",
         whole=(r"look at target face-down [^.\"]+\.",),
     ),
     Dummy(
-        "taps-or-untaps-described",
+        "tap-or-untap-described",
         "the player named taps or untaps the stated number of permanents of the stated kind",
         "701.26a",
         whole=(
@@ -883,7 +883,7 @@ BROAD = frozenset(
         "stated-conditional-static",
         "repeat-for-each-described",
         "becomes-stated-characteristics",
-        "delayed-trigger-this-turn",
+        "delayed-trigger-described",
     }
 )
 
@@ -919,7 +919,7 @@ _SPEAKS_OF = {
     "stated-conditional-static": (_THING, rf"(?:{_DEED}|is|are|it's)"),
     "repeat-for-each-described": (_THING, _DEED),
     "becomes-stated-characteristics": (_WHAT_IT_IS,),
-    "delayed-trigger-this-turn": (_THING, _DEED),
+    "delayed-trigger-described": (_THING, _DEED),
     "loses-stated-ability": (
         rf"(?:{_THING}|flying|trample|haste|vigilance|reach|menace|defender|shroud|hexproof"
         r"|indestructible|lifelink|deathtouch|infect|toxic|(?:first|double) strike|fear"
@@ -940,7 +940,7 @@ DUMMIES = tuple(
         broad=kind.name in BROAD,
         whole=tuple(
             _speaks_of_the_game(kind.name)
-            + (_NO_COST if kind.name == "delayed-trigger-this-turn" else _NO_COST + _NOT_A_TRIGGER)
+            + (_NO_COST if kind.name == "delayed-trigger-described" else _NO_COST + _NOT_A_TRIGGER)
             + pattern
             for pattern in kind.whole
         ),
