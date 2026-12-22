@@ -19,7 +19,6 @@ import type { Game } from "../../kernel/game";
 import type { GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
-import { hasKeyword } from "../cr200_parts_of_a_card/characteristics";
 import * as combatModule from "./combat";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { flag, ir, list, num, numSet } from "../ir_read";
@@ -422,6 +421,7 @@ export function enforceBlockRequirements(
   defender: PlayerId,
   candidates: readonly GameObject[],
   proposal: ReadonlyMap<ObjectId, readonly ObjectId[]>,
+  cap = UNBOUNDED,
 ): Map<ObjectId, readonly ObjectId[]> {
   const blockers = candidates.filter((obj) => obj.controller === defender && combatModule.canBlockAtAll(game, obj));
   const obligations = blockObligations(game, combat, defender, blockers);
@@ -439,7 +439,7 @@ export function enforceBlockRequirements(
   for (const [blockerId, legal] of options) {
     preferred.set(blockerId, (proposal.get(blockerId) ?? []).find((a) => legal.includes(a)) ?? null);
   }
-  const assignment = maximiseBlocks(obligations, options, bounds, preferred);
+  const assignment = maximiseBlocks(obligations, options, bounds, preferred, Math.max(0, Math.min(cap, UNBOUNDED)));
   const result = new Map<ObjectId, readonly ObjectId[]>();
   for (const blockerId of [...assignment.keys()].sort((a, b) => a - b)) {
     const attackerId = assignment.get(blockerId)!;
@@ -450,13 +450,15 @@ export function enforceBlockRequirements(
   return result;
 }
 
-/** How many may block this attacker at once: menace needs two (CR 702.111b). */
+/** How many may block this attacker at once: menace needs two (CR 702.111b), min-blockers more (CR 509.1b). */
 function blockCountBounds(game: Game, attacker: GameObject): [number, number] {
-  return [hasKeyword(characteristicsOf(game, attacker), "Menace") ? 2 : 1, UNBOUNDED];
+  return [combatModule.fewestBlockers(game, attacker), UNBOUNDED];
 }
 
 /** CR 509.1b, applied to a whole declaration. */
-function blocksAreLegal(assignment: Assignment, bounds: ReadonlyMap<ObjectId, [number, number]>): boolean {
+function blocksAreLegal(assignment: Assignment, bounds: ReadonlyMap<ObjectId, [number, number]>, cap = UNBOUNDED): boolean {
+  // "No more than N creatures can block each combat" (CR 509.1b).
+  if (assignment.size > cap) return false;
   const counts = new Map<ObjectId, number>();
   for (const attackerId of assignment.values()) counts.set(attackerId, (counts.get(attackerId) ?? 0) + 1);
   for (const [attackerId, count] of counts) {
@@ -476,6 +478,7 @@ function maximiseBlocks(
   options: ReadonlyMap<ObjectId, readonly ObjectId[]>,
   bounds: ReadonlyMap<ObjectId, [number, number]>,
   preferred: ReadonlyMap<ObjectId, ObjectId | null>,
+  cap = UNBOUNDED,
 ): Map<ObjectId, ObjectId> {
   const order = [...options.keys()].sort((a, b) => {
     const pa = (preferred.get(a) ?? null) === null ? 1 : 0;
@@ -485,7 +488,7 @@ function maximiseBlocks(
   const total = obligations.length;
   let best = new Map<ObjectId, ObjectId>();
   let bestCount = 0;
-  if (blocksAreLegal(new Map(), bounds)) bestCount = countObeyed(obligations, new Map());
+  if (blocksAreLegal(new Map(), bounds, cap)) bestCount = countObeyed(obligations, new Map());
   const assignment = new Map<ObjectId, ObjectId>();
   let budget = SEARCH_BUDGET;
 
@@ -493,7 +496,7 @@ function maximiseBlocks(
     if (budget <= 0 || bestCount >= total) return;
     budget -= 1;
     if (index === order.length) {
-      if (!blocksAreLegal(assignment, bounds)) return;
+      if (!blocksAreLegal(assignment, bounds, cap)) return;
       const obeyed = countObeyed(obligations, assignment);
       if (obeyed > bestCount) {
         bestCount = obeyed;

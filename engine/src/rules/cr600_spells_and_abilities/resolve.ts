@@ -90,7 +90,7 @@ import { moveObject, removeFromZone } from "../zones";
 import { linkedObjects } from "../cr100_game_concepts/actions";
 import { chooseNewTargets, copyPermanent, copySpell, MAY_CHOOSE_NEW_TARGETS, transform } from "../cr700_additional_rules/faces";
 import { canPayCost, payCost } from "./paying";
-import { animationOf, manaProductionFactor, nextTimeShieldOf, protectionColour, searchingForbidden, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
+import { animationOf, COPY_THE_SPELL_CAST, makeTokenCopies, manaProductionFactor, nextTimeShieldOf, protectionColour, searchingForbidden, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
 import { Act, registerStandingRequirement, requirement } from "../cr500_turn_structure/restrictions";
 import { commanderColorIdentity } from "../cr903_commander/color_identity";
 import { emit } from "../emit";
@@ -1680,7 +1680,9 @@ registerExecutor(ir("EffectKind.COPY_PERMANENT"), (resolution, effect) => {
 /** A copy made from the spell as it last existed if it has left the stack (Pyromancer's Goggles' rulings; F74). */
 export const COPY_LAST_KNOWN = "copy-from-last-known-information";
 
-registerExecutor(ir("EffectKind.COPY_SPELL"), (resolution, effect) => {
+registerExecutor(ir("EffectKind.COPY_SPELL"), (resolution, effect) => copySpells(resolution, effect));
+
+function copySpells(resolution: Resolution, effect: Effect): void {
   const count = countOf(resolution, effect);
   const made: ObjectId[] = [];
   let originals = objectsOf(resolution, effect);
@@ -1706,7 +1708,7 @@ registerExecutor(ir("EffectKind.COPY_SPELL"), (resolution, effect) => {
     }
   }
   if (made.length > 0) resolution.remembered = made;
-});
+}
 
 /** CR 702.144a: the opponent who also copies it; the agent's pick, else the first in turn order. */
 function chooseCopyingOpponent(resolution: Resolution, spell: GameObject): PlayerId | null {
@@ -1752,6 +1754,24 @@ registerExecutor(ir("EffectKind.DUMMY"), (resolution, effect) => {
   }
   if (effect.rule === "choose-discard-from-hand") {
     chooseDiscardFromHand(resolution, effect);
+    return;
+  }
+  if (effect.rule === "copy-spell" && list(effect.keywords).includes(COPY_THE_SPELL_CAST)) {
+    // The delayed "when you next cast" trigger (dummies.ts copySpellLater): copy the spell its event was about,
+    // as it last existed if it has left the stack (CR 707.10, 707.10c).
+    const spell = triggerEventOf(resolution)?.objectId ?? NO_OBJECT;
+    copySpells(resolution, {
+      ...effect, kind: ir("EffectKind.COPY_SPELL"), is_targeted: false,
+      targets: { $: "ObjectFilter", specific: [spell], zones: { $set: [Zone.STACK] } },
+      keywords: [MAY_CHOOSE_NEW_TARGETS, COPY_LAST_KNOWN],
+    } as unknown as Effect);
+    return;
+  }
+  if (effect.rule === "create-token-copy") {
+    // CR 707.2, 707.9: token copies of the targets (dummies.ts makeTokenCopies); "them" is what was made (CR 608.2c).
+    const made = makeTokenCopies(resolution.game, resolution.controller, resolution.source, effect, objectsOf(resolution, effect));
+    for (const id of made) recordLink(resolution.game, resolution.source, id, linkOf(resolution)); // CR 607.2c
+    if (made.length > 0) resolution.remembered = made;
     return;
   }
   if (effect.rule === "doesnt-untap-next-untap-step") {

@@ -1,0 +1,96 @@
+{
+ "ir_version": 2,
+ "oracle_id": "89645420-1a14-46bf-b27d-966553a95463",
+ "name": "Sonorous Howlbonder",
+ "card_hash": "60187fb3bb3c0628571822babbfe4fd4",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "89645420-1a14-46bf-b27d-966553a95463",
+  "name": "Sonorous Howlbonder",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Sonorous Howlbonder",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 5,
+       "colors": 12,
+       "text": "{B/R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 5,
+       "colors": 12,
+       "text": "{B/R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Warrior"
+     ]
+    },
+    "oracle_text": "Menace\nEach creature you control with menace can't be blocked except by three or more creatures.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 12,
+    "keywords": [
+     "Menace"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 12,
+  "commander_legal": true,
+  "edhrec_rank": 18185,
+  "scryfall_uri": "https://scryfall.com/card/iko/230/sonorous-howlbonder?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "89645420-1a14-46bf-b27d-966553a95463",
+   "name": "Sonorous Howlbonder",
+   "face": 0,
+   "face_name": "Sonorous Howlbonder",
+   "card_hash": "60187fb3bb3c0628571822babbfe4fd4",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Menace",
+     "keyword": "Menace"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "min-blockers",
+       "text": "Each creature you control with menace can't be blocked except by three or more creatures."
+      }
+     ],
+     "text": "Each creature you control with menace can't be blocked except by three or more creatures."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -1,0 +1,137 @@
+{
+ "ir_version": 2,
+ "oracle_id": "ca14f1b6-e8c2-4ea5-9375-5ed63f355052",
+ "name": "Thoughtbound Phantasm",
+ "card_hash": "18bb44ea979a1b5ae7bb6aa1c6e2952b",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "ca14f1b6-e8c2-4ea5-9375-5ed63f355052",
+  "name": "Thoughtbound Phantasm",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Thoughtbound Phantasm",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Spirit"
+     ]
+    },
+    "oracle_text": "Defender\nWhenever you surveil, put a +1/+1 counter on this creature.\nAs long as this creature has three or more +1/+1 counters on it, it can attack as though it didn't have defender.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 2,
+    "keywords": [
+     "Defender"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 17244,
+  "scryfall_uri": "https://scryfall.com/card/mkc/122/thoughtbound-phantasm?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "ca14f1b6-e8c2-4ea5-9375-5ed63f355052",
+   "name": "Thoughtbound Phantasm",
+   "face": 0,
+   "face_name": "Thoughtbound Phantasm",
+   "card_hash": "18bb44ea979a1b5ae7bb6aa1c6e2952b",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Defender",
+     "keyword": "Defender"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-trigger-you-surveil",
+       "text": "Whenever you surveil"
+      },
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever you surveil, put a +1/+1 counter on this creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "text": "Whenever you surveil"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "attack-as-though-no-defender",
+       "text": "As long as this creature has three or more +1/+1 counters on it, it can attack as though it didn't have defender."
+      }
+     ],
+     "text": "As long as this creature has three or more +1/+1 counters on it, it can attack as though it didn't have defender."
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever you surveil, put a +1/+1 counter on this creature.",
+     "reason": "unreadable trigger condition",
+     "remaining": [
+      "Whenever",
+      "you",
+      "surveil",
+      ",",
+      "put",
+      "a",
+      "+1/+1",
+      "counter",
+      "on",
+      "this",
+      "creature",
+      "."
+     ],
+     "rule": "trigger"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}
