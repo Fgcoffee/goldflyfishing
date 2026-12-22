@@ -1157,6 +1157,22 @@ things, which I haven't started (for the auditor to decide):
   Test: `block_additional_creatures_real.test.ts` (card IR in
   `test/rules/combat_permission_cards/`, exported by `ir_export fixtures
   --names`, since schema/fixtures.txt isn't ours to edit).
+- **Built: `attack-as-though-no-defender`** (22 Dec; High Alert, Felothar
+  the Steadfast, Ghalta the Immovable, Rolling Stones, Animate Wall,
+  Guardians of Oboro, Warmonger's Chariot, and the "as long as" defenders:
+  Demon Wall, Scuttlegator, Skyclave Sentinel, Thoughtbound Phantasm,
+  Faithbound Judge, Karsus Depthguard, Bristlepack Sentry, Drowsing
+  Tyrannodon, Ogre Jailbreaker, Slithering Shade, Novice Knight, Pillar of
+  War, Platypus-Bear, Backstreet Bruiser, Geist of the Lonely Vigil). CR
+  702.3b: a creature with defender can't attack; canAttack now asks
+  `attacksDespiteDefender` (an "as though" permission, CR 609.4b), its
+  conditions read as attackers are declared (CR 508.1a): counters on it,
+  its power, a creature with power N you control, an empty hand, a Gate, an
+  Aura or Equipment on it, a Lesson in your graveyard, counters among your
+  creatures, card types in your graveyard; "modified" is CR 700.9. Read 22
+  of 27 texts; the "this turn" conditions (an artifact entered, you've cast
+  / scried) and "As long as its power is 7 or greater" (whose "its" isn't
+  said) stay unread. Test: `attack_as_though_no_defender_real.test.ts`.
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying

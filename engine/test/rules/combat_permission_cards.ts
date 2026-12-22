@@ -84,8 +84,9 @@ export class CombatBoard {
   get combat(): Combat {
     return this.game.combat as Combat;
   }
-  /** Player 0 proposes these attackers (at player 1); returns who attacks. */
+  /** A fresh combat: player 0 proposes these attackers (at player 1), its creatures untapped first; returns who attacks. */
   attack(...attackers: GameObject[]): ObjectId[] {
+    for (const obj of this.game.objects.values()) if (obj.controller === 0 && obj.zone === Zone.BATTLEFIELD) obj.tapped = false;
     const agent = this.game.agents.get(0) as PassingAgent & Record<string, unknown>;
     agent.declareAttackers = () => new Map(attackers.map((a) => [a.id, 1 as PlayerId]));
     this.game.step = Step.DECLARE_ATTACKERS;

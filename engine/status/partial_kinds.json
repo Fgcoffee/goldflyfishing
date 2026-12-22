@@ -14,6 +14,35 @@
   ],
   "rejected": []
  },
+ "attack-as-though-no-defender": {
+  "accepted": [
+   "As long as equipped creature has defender, it can attack as though it didn't have defender.",
+   "As long as there are two or more counters among creatures you control, this creature can attack as though it didn't have defender.",
+   "As long as there is a Lesson card in your graveyard, this creature can attack as though it didn't have defender.",
+   "As long as this creature has a +1/+1 counter on it, it can attack as though it didn't have defender.",
+   "As long as this creature has a counter on it, it can attack as though it didn't have defender.",
+   "As long as this creature has three or more +1/+1 counters on it, it can attack as though it didn't have defender.",
+   "As long as this creature has three or more judgment counters on it, it can attack as though it didn't have defender.",
+   "As long as this creature is enchanted or equipped, it can attack as though it didn't have defender.",
+   "As long as this creature is enchanted, it can attack as though it didn't have defender.",
+   "As long as this creature's power is 5 or greater, it can attack as though it didn't have defender.",
+   "As long as you control a creature with power 4 or greater, this creature can attack as though it didn't have defender.",
+   "Creatures you control can attack as though they didn't have defender.",
+   "Enchanted Wall can attack as though it didn't have defender.",
+   "Modified creatures you control can attack as though they didn't have defender.",
+   "This creature can attack as though it didn't have defender as long as there are four or more card types among cards in your graveyard.",
+   "This creature can attack as though it didn't have defender as long as you control a Gate.",
+   "This creature can attack as though it didn't have defender as long as you have no cards in hand.",
+   "Wall creatures can attack as though they didn't have defender."
+  ],
+  "rejected": [
+   "As long as an artifact entered the battlefield under your control this turn, this creature can attack as though it didn't have defender.",
+   "As long as its power is 7 or greater, it can attack as though it didn't have defender.",
+   "As long as you've cast a noncreature spell this turn, this creature can attack as though it didn't have defender.",
+   "As long as you've cast an instant or sorcery spell this turn, this creature can attack as though it didn't have defender.",
+   "As long as you've scried or surveilled this turn, this creature can attack as though it didn't have defender."
+  ]
+ },
  "becomes-creature-until-end-of-turn": {
   "accepted": [
    "This artifact becomes a 1/1 Construct artifact creature until end of turn.",
