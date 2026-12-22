@@ -1,0 +1,76 @@
+{
+ "ir_version": 2,
+ "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+ "name": "Giant Spider",
+ "card_hash": "e910154947d69111f318ffdbefdf57a9",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+  "name": "Giant Spider",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Giant Spider",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Spider"
+     ]
+    },
+    "oracle_text": "Reach (This creature can block creatures with flying.)",
+    "power": "2",
+    "toughness": "4",
+    "colors": 16,
+    "keywords": [
+     "Reach"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 19683,
+  "scryfall_uri": "https://scryfall.com/card/dmr/163/giant-spider?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+   "name": "Giant Spider",
+   "face": 0,
+   "face_name": "Giant Spider",
+   "card_hash": "e910154947d69111f318ffdbefdf57a9",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Reach",
+     "keyword": "Reach"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

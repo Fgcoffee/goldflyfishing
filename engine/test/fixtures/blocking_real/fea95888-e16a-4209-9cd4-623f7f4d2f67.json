@@ -1,0 +1,66 @@
+{
+ "ir_version": 2,
+ "oracle_id": "fea95888-e16a-4209-9cd4-623f7f4d2f67",
+ "name": "Walking Corpse",
+ "card_hash": "358e1e76b960d7d4ef5cdea4e14fe2e1",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "fea95888-e16a-4209-9cd4-623f7f4d2f67",
+  "name": "Walking Corpse",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Walking Corpse",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Zombie"
+     ]
+    },
+    "oracle_text": "",
+    "power": "2",
+    "toughness": "2",
+    "colors": 4
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 24245,
+  "scryfall_uri": "https://scryfall.com/card/m21/128/walking-corpse?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "fea95888-e16a-4209-9cd4-623f7f4d2f67",
+   "name": "Walking Corpse",
+   "face": 0,
+   "face_name": "Walking Corpse",
+   "card_hash": "358e1e76b960d7d4ef5cdea4e14fe2e1",
+   "fully_read": true,
+   "abilities": [],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
