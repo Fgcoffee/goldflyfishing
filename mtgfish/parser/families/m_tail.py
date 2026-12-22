@@ -19,6 +19,15 @@ _PLAYER = r"(?:you|each player|each opponent|each other player|your opponents|pl
 _UNTIL = r"(?:until end of turn, |this turn, )?"
 _UNTIL_TAIL = r"(?: until end of turn| this turn)?"
 
+_BECOMES_COLOUR_OR_TYPE = (
+    r"[^.,\"]+? becomes? (?:an? (?:(?:white|blue|black|red|green|colorless)(?: and [a-z]+)? )?"
+    r"(?!copy\b|creature\b|[a-z]+ creature\b)[a-z-]+"
+    r"|(?:white|blue|black|red|green|colorless)(?: and [a-z]+)?(?: [a-z-]+s)?)"
+    r"(?: in addition to (?:its|their) other (?:colors and types|creature types|colors|types))?"
+    r"(?: with base power and toughness \d+/\d+(?:, (?!loses|gains|gets|has|is)[a-z ]+)*"
+    r"(?:,? and (?!loses|gains|gets|has|is)[a-z ]+)?)?"
+)
+
 DUMMIES = (
     # -- Mana -----------------------------------------------------------------
     Dummy(
@@ -1305,6 +1314,18 @@ DUMMIES = (
         whole=(
             r"(?:for each (?:attacking creature|of them), )?you may reselect which player or permanent"
             r" (?:that creature|this|this creature|target [^.,]+?|it) is attacking\.",
+        ),
+    ),
+    Dummy(
+        "becomes-stated-colour-or-type",
+        "until end of turn the object named is the stated colour(s), creature type, or both, in place"
+        ' of the ones it had unless the words say "in addition", with the stated base power and'
+        " toughness and abilities where given"
+        " (related: becomes-chosen-colour, target-becomes-creature)",
+        "205.1a",
+        whole=(
+            rf"{_BECOMES_COLOUR_OR_TYPE} until end of turn\.",
+            rf"until end of turn, {_BECOMES_COLOUR_OR_TYPE}\.",
         ),
     ),
 )

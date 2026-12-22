@@ -11,6 +11,16 @@ from mtgfish.parser import dummies
 from mtgfish.parser.families import m_tail
 
 MATCHES = [
+    ("becomes-stated-colour-or-type", "this becomes a Dragon until end of turn"),
+    (
+        "becomes-stated-colour-or-type",
+        "target creature becomes a blue and red Dragon with base power and toughness 4/4 until end of turn",
+    ),
+    (
+        "becomes-stated-colour-or-type",
+        "those creatures become blue Illusions in addition to their other colors and types until end of turn",
+    ),
+    ("becomes-stated-colour-or-type", "target artifact creature becomes blue until end of turn"),
     ("keyword-cost-in-words", "Madness - Pay six {C}"),
     ("keyword-cost-in-words", "Reconfigure - Pay {2} or {E}{E}{E}"),
     (
@@ -739,6 +749,9 @@ def test_matches(kind, words):
 
 
 NON_MATCHES = [
+    "until end of turn, target creature becomes a Dragon with base power and toughness 4/4, loses all abilities, and gains flying",
+    "this becomes a copy of target creature until end of turn",
+    "target Mount you control becomes saddled until end of turn",
     "this creature enters with a +1/+1 counter on it",
     "creatures can't attack you unless their controller pays {2} for each",
     "this deals 2 damage to each creature",

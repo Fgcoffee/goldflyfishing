@@ -1232,11 +1232,74 @@ def _refers_back(instruction: str) -> bool:
 _WHERE_TAIL = re.compile(r"(?is)(?P<body>[^,]*?\bX\b[^.]*?),? where X is [^.]+?\.?")
 
 
+_EOT_VERB = r"(?:becomes?|gets?|gains?|has|have|loses?|lose|is|are)"
+_EOT_LIST = re.compile(
+    r"(?is)until end of turn, (?P<subj>(?:up to [a-z]+ )?target [^,.\"]+?|this(?: [a-z]+)?|it|they"
+    r"|(?:enchanted|equipped|that) [a-z]+|(?:each|all|other|each other)? ?[^,.\"]*?creatures? you control)"
+    rf"(?: each)? (?P<verbs>{_EOT_VERB}\b.+?)\.?"
+)
+_EOT_NEXT = re.compile(rf",? and (?={_EOT_VERB}\b)|, (?={_EOT_VERB}\b)")
+
+
+def _until_eot_list(words: str) -> list[Effect] | None:
+    """ "Until end of turn, this becomes a Dragon, gets +5/+3, and gains flying and
+    trample": each verb read as its own sentence about the same object. They
+    begin and end together, in the order written, so the reading is the same
+    (CR 611.2a, 613.7)."""
+    m = _EOT_LIST.fullmatch(words.strip())
+    if m is None or re.search(r"\bX\b|\bif\b", m["verbs"]):
+        return None
+    parts = _EOT_NEXT.split(m["verbs"])
+    if len(parts) < 2 and m["subj"].lower().startswith("this"):
+        return None
+    joined = []
+    for part in parts:
+        if joined and re.fullmatch(r"loses? all abilities", joined[-1]) and part.startswith("gain"):
+            joined[-1] += " and " + part  # the parser reads these two as one (CR 613.1f)
+        else:
+            joined.append(part)
+    parts = joined
+    subj = m["subj"]
+    low = subj.lower()
+    if low.startswith("up to") and not low.startswith("up to one"):
+        again = "those creatures"
+    elif "target" in low:
+        again = "it"
+    else:
+        again = subj
+    said, held = [], []
+    for n, part in enumerate(parts):
+        who = again if n else subj
+        if re.match(r"(?:is|are) an? ", part):
+            part = re.sub(r"^(?:is|are)", "becomes", part)
+        if re.match(r"becomes? ", part):
+            # a named kind, not a reading: a stand-in keeps "it" bound to its object
+            kind = placeholder("effect", f"{who} {part} until end of turn")
+            if kind.rule.startswith(PHRASE_PREFIX):
+                return None
+            held.append(kind)
+            part = ("get" if part.startswith("become ") else "gets") + f" +97/+{97 + len(held)}"
+        said.append(f"{who} {part} until end of turn.")
+    effects = old_read(" ".join(w[0].upper() + w[1:] for w in said))
+    if effects is None or not held:
+        return effects
+
+    def named(e):
+        if e.kind is EffectKind.MODIFY_PT and getattr(e.amount, "constant", None) == 97:
+            return held[e.amount2.constant - 98]
+        return e
+
+    return _remap(effects, named)
+
+
 def old_read_rephrased(words: str) -> list[Effect] | None:
     """The old parser's reading, or that of a wording it knows that says the same;
     failing those, the instruction read with an amount it can't count left as a
     placeholder."""
     effects = _rephrased(words)
+    if effects is not None:
+        return effects
+    effects = _until_eot_list(words)
     if effects is not None:
         return effects
     first = _EACH_FIRST.fullmatch(words.strip())
