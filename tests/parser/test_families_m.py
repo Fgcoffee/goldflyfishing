@@ -11,6 +11,80 @@ from mtgfish.parser import dummies
 from mtgfish.parser.families import m_tail
 
 MATCHES = [
+    ("becomes-stated-colour-or-type", "this becomes a Dragon until end of turn"),
+    (
+        "becomes-stated-colour-or-type",
+        "target creature becomes a blue and red Dragon with base power and toughness 4/4 until end of turn",
+    ),
+    (
+        "becomes-stated-colour-or-type",
+        "those creatures become blue Illusions in addition to their other colors and types until end of turn",
+    ),
+    ("becomes-stated-colour-or-type", "target artifact creature becomes blue until end of turn"),
+    ("keyword-cost-in-words", "Madness - Pay six {C}"),
+    ("keyword-cost-in-words", "Reconfigure - Pay {2} or {E}{E}{E}"),
+    (
+        "creatures-deal-damage-by-own-stat",
+        "Each creature you control deals damage equal to its power to each opponent",
+    ),
+    (
+        "creatures-deal-damage-by-own-stat",
+        "Each creature deals damage to itself equal to its power.",
+    ),
+    (
+        "creatures-deal-damage-by-own-stat",
+        "you may have it deal damage equal to its power to you and any target",
+    ),
+    (
+        "base-pt-becomes-equal-to",
+        "you may have this creature's base power become equal to that creature's power until end of turn",
+    ),
+    (
+        "base-pt-becomes-equal-to",
+        "Creatures you control have base power and toughness each equal to the number of creatures you control.",
+    ),
+    (
+        "others-enter-with-counters-scaled",
+        "Nontoken creatures you control enter with an additional +1/+1 counter on them for each creature that died under your control this turn.",
+    ),
+    (
+        "others-enter-with-counters-scaled",
+        "that creature enters with an additional +1/+1 counter on it for each Dog and/or Wolf you control",
+    ),
+    (
+        "attack-or-block-cost-for-each",
+        "Nonblack creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you.",
+    ),
+    (
+        "attack-or-block-cost-for-each",
+        "Nonblue creatures can't block creatures you control unless their controller pays 1 life for each blocking creature they control.",
+    ),
+    (
+        "reselect-attacked-player-or-permanent",
+        "For each of them, you may reselect which player or permanent that creature is attacking.",
+    ),
+    (
+        "reselect-attacked-player-or-permanent",
+        "for each attacking creature, you may reselect which player or permanent that creature is attacking",
+    ),
+    ("equip-described", "Equip planeswalker {1}"),
+    ("equip-described", "Equip worthy {1}"),
+    ("protection-from-described", "protection from mana value 3 or greater"),
+    ("protection-from-described", "Protection from snow"),
+    ("hexproof-from-described", "hexproof from activated and triggered abilities"),
+    ("affinity-for-described", "Affinity for outlaws"),
+    ("suspend-x", "Suspend X - {X}{3}{U}. X can't be 0"),
+    ("craft-with-described", "Craft with two that share a card type {6}"),
+    ("craft-with-described", "Craft with four or more nonlands with activated abilities {8}{U}"),
+    ("emerge-from-quality", "Emerge from artifact {5}{B}{B}"),
+    ("trample-over-planeswalkers", "Trample over planeswalkers"),
+    ("bloodthirst-x", "Bloodthirst X"),
+    ("modular-sunburst", "Modular - Sunburst"),
+    ("attack-cost-other-than-mana", "This creature can't attack unless you sacrifice two Islands."),
+    (
+        "attack-cost-other-than-mana",
+        "This creature can't attack unless you return an enchantment you control to its owner's hand.",
+    ),
     (
         "spend-mana-as-any-type",
         "you may spend mana as though it were mana of any color to activate those abilities",
@@ -675,6 +749,17 @@ def test_matches(kind, words):
 
 
 NON_MATCHES = [
+    "until end of turn, target creature becomes a Dragon with base power and toughness 4/4, loses all abilities, and gains flying",
+    "this becomes a copy of target creature until end of turn",
+    "target Mount you control becomes saddled until end of turn",
+    "this creature enters with a +1/+1 counter on it",
+    "creatures can't attack you unless their controller pays {2} for each",
+    "this deals 2 damage to each creature",
+    "equip {2}",
+    "suspend 4 - {U}",
+    "bloodthirst 2",
+    "modular 3",
+    "this creature can't attack unless you control another creature",
     "enchant creature",
     "enchant player",
     "counter target spell unless its controller pays {X}",
@@ -756,3 +841,8 @@ def test_riders(kind, words):
 def test_each_kind_cites_a_rule():
     for d in m_tail.DUMMIES:
         assert d.rule and d.needs and (d.whole or d.rider), d.name
+
+
+def test_no_kind_is_registered_twice():
+    names = [d.name for d in dummies.DUMMIES]
+    assert sorted(n for n in set(names) if names.count(n) > 1) == []

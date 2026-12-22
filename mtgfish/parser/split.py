@@ -268,6 +268,12 @@ def _keyword_line(paragraph: str) -> list[str] | None:
                 return [stripped]
         return None
 
+    if paragraph.endswith('."') and " - " not in paragraph:
+        # A sentence that ends inside a quoted ability: "Create two 1/1 ...
+        # tokens. They have "Sacrifice this token: Add {C}."" Create, Destroy
+        # and Reveal are keyword actions, so the test below took it for a keyword.
+        return None
+
     if re.match(r"(?i)partner with \S", paragraph) and not re.search(r"[;]", paragraph):
         # "Partner with Shabraz, the Skyshark" (CR 702.124j): the argument is a card
         # name, which runs to the end of the line, comma and all. Split at the
