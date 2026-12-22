@@ -1735,3 +1735,17 @@ every step costs more.
   now. paying.ts's note on a null payment context was also marked F61; it
   is no crash (no caller reaches it), so it is a plain comment now.
 - Answered (auditor): no build fingerprint per record; the run's is enough.
+- **Built: `gain-control`, 6 of 25 wordings** (22 Dec; Olivia Voldaren,
+  Infernal Denizen, Cytoplast Manipulator, Aladdin, Thrull Champion, Ritual
+  of the Machine). Read into the engine's GAIN_CONTROL (CR 613.1b, layer 2;
+  timestamp order, CR 613.7; summoning sick, CR 302.6): no duration lasts
+  indefinitely (CR 611.2a); "for as long as this [creature] remains on the
+  battlefield" is WHILE_SOURCE_PERSISTS; "for as long as you control this
+  [creature]" is that plus the keyword `while-you-control-source`, which
+  `applyControl` ends once the source's controller isn't the effect's, for
+  good (CR 611.2b), and which does nothing if you don't control the source
+  as it resolves. A spell's (static-kind) ability is read as the spell.
+  Not read: "this Saga" (the parser gives chapter I no trigger: The Akroan
+  War, Vault 87, The Horus Heresy, The Super Hero Civil War - for the
+  parser), "remains tapped", "is enchanted", opponent's choice, power
+  comparisons, "unless an opponent pays". Test: `gain_control_real.test.ts`.

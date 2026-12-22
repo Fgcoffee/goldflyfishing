@@ -1,0 +1,175 @@
+{
+ "ir_version": 2,
+ "oracle_id": "8c0b9596-c44f-44fb-89c9-056da0db33d3",
+ "name": "The Akroan War",
+ "card_hash": "8fbfb9c835d7375a0be26667f095e3b3",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "8c0b9596-c44f-44fb-89c9-056da0db33d3",
+  "name": "The Akroan War",
+  "layout": 8,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "The Akroan War",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Saga"
+     ]
+    },
+    "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Gain control of target creature for as long as this Saga remains on the battlefield.\nII — Until your next turn, creatures your opponents control attack each combat if able.\nIII — Each tapped creature deals damage to itself equal to its power.",
+    "colors": 8
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 7763,
+  "scryfall_uri": "https://scryfall.com/card/clb/777/the-akroan-war?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "8c0b9596-c44f-44fb-89c9-056da0db33d3",
+   "name": "The Akroan War",
+   "face": 0,
+   "face_name": "The Akroan War",
+   "card_hash": "8fbfb9c835d7375a0be26667f095e3b3",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "gain-control",
+       "text": "Gain control of target creature for as long as this Saga remains on the battlefield."
+      }
+     ],
+     "text": "Gain control of target creature for as long as this Saga remains on the battlefield."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 0,
+       "duration": 3,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 143,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "controller": 2
+         },
+         "duration": 3,
+         "keywords": [
+          "Attacks each combat if able"
+         ],
+         "text": "attacks each combat if able"
+        }
+       ],
+       "text": "for a duration"
+      }
+     ],
+     "text": "Until your next turn, creatures your opponents control attack each combat if able.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        42
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "chapter": 2,
+      "counter_kind": "lore",
+      "text": "lore counters reach 2"
+     },
+     "chapter": 2
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-chapter-each-tapped-creature",
+       "text": "Each tapped creature deals damage to itself equal to its power ."
+      }
+     ],
+     "text": "Each tapped creature deals damage to itself equal to its power.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        42
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "chapter": 3,
+      "counter_kind": "lore",
+      "text": "lore counters reach 3"
+     },
+     "chapter": 3
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Each tapped creature deals damage to itself equal to its power.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "Each",
+      "tapped",
+      "creature",
+      "deals",
+      "damage",
+      "to",
+      "itself",
+      "equal",
+      "to",
+      "its",
+      "power",
+      "."
+     ],
+     "rule": "chapter"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

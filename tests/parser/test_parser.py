@@ -561,6 +561,24 @@ def test_flavor_words_are_dropped():
     )
 
 
+def test_a_flavor_word_may_open_with_a_keywords_name():
+    # "Fear Gas" isn't fear, "Echo of the Lost" isn't echo (CR 207.2d).
+    assert normalize("Fear Gas — Wraith can't be blocked.", card_name="Wraith") == (
+        "this can't be blocked."
+    )
+    assert normalize("Echo of the Lost — During your turn, you may draw a card.", card_name="X") == (
+        "During your turn, you may draw a card."
+    )
+    assert normalize("Cumulative upkeep—Pay 1 life.", card_name="X").startswith("Cumulative upkeep")
+    assert normalize("Suspend X—{X}{3}{U}. X can't be 0.", card_name="X").startswith("Suspend")
+
+
+def test_a_sentence_ending_in_a_quoted_ability_is_not_a_keyword_line():
+    # Create, Destroy and Reveal are keyword actions, not keyword abilities.
+    text = 'Create two 1/1 black Rat creature tokens with "This token can\'t block."'
+    assert [line.kind for line in split_abilities(text)] == [LineKind.PLAIN]
+
+
 def test_a_label_that_is_not_flavor_is_kept():
     # Keywords with dash costs, sentences, and a label the card refers to.
     assert normalize("Ward—Pay 2 life.", card_name="X") == "Ward - Pay 2 life."

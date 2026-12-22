@@ -1292,6 +1292,25 @@ function valueOf(game: Game, value: Value | undefined, ce: ContinuousEffect, obj
  * time so an expired effect hands the permanent back.
  */
 function applyControl(game: Game, state: Board, byId: Map<ObjectId, GameObject>): void {
+  // CR 611.2b: an effect "for as long as you control [its source]" ends once
+  // the source's controller (as layer 2 now has it) isn't the effect's, and
+  // stays ended. Ending one can hand back what it took, so control is
+  // worked out again until no such effect ends.
+  for (;;) {
+    controlPass(game, state, byId);
+    let ended = false;
+    for (const ce of game.continuousEffects) {
+      if (ce.expired || kindOf(ce.effect as Effect) !== EK.GAIN_CONTROL || !list((ce.effect as Effect).keywords).includes("while-you-control-source")) continue;
+      const source = game.objects.get(ce.source);
+      if (source !== undefined && source.zone === Zone.BATTLEFIELD && source.controller === ce.controller) continue;
+      ce.expired = true;
+      ended = true;
+    }
+    if (!ended) return;
+  }
+}
+
+function controlPass(game: Game, state: Board, byId: Map<ObjectId, GameObject>): void {
   const changes = new Map<ObjectId, [number, PlayerId]>();
   for (const ce of game.continuousEffects) {
     if (ce.expired || kindOf(ce.effect as Effect) !== EK.GAIN_CONTROL) continue;

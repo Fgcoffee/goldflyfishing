@@ -476,6 +476,37 @@
    "If you would create one or more tokens, instead create those tokens plus an additional Food token."
   ]
  },
+ "gain-control": {
+  "accepted": [
+   "Gain control of target Thrull for as long as you control this creature.",
+   "Gain control of target Vampire for as long as you control this.",
+   "Gain control of target artifact for as long as you control this creature.",
+   "Gain control of target creature for as long as this creature remains on the battlefield.",
+   "Gain control of target creature with a +1/+1 counter on it for as long as this creature remains on the battlefield.",
+   "Gain control of target nonartifact, nonblack creature."
+  ],
+  "rejected": [
+   "For as long as this creature remains tapped, gain control of target creature of an opponent's choice they control.",
+   "For each opponent, gain control of up to one target nonlegendary creature that player controls for as long as this Saga remains on the battlefield.",
+   "Gain control of target Dragon for as long as you control this and this remains tapped.",
+   "Gain control of target creature for as long as that creature is enchanted.",
+   "Gain control of target creature for as long as this Saga remains on the battlefield.",
+   "Gain control of target creature for as long as you control this and this remains tapped.",
+   "Gain control of target creature for as long as you control this artifact and this artifact remains tapped.",
+   "Gain control of target creature if its power is less than or equal to the number of colors of mana spent to cast this spell.",
+   "Gain control of target creature of an opponent's choice they control.",
+   "Gain control of target creature that isn't of the chosen type for as long as this creature remains tapped.",
+   "Gain control of target creature whose controller controls an Island for as long as you control this creature and this creature remains tapped.",
+   "Gain control of target creature with power less than or equal to the number of Islands you control for as long as this artifact remains tapped.",
+   "Gain control of target creature with power less than or equal to this creature's power for as long as this creature remains tapped and that creature's power remains less than or equal to this creature's power.",
+   "Gain control of target legendary creature for as long as you control this creature and this creature remains tapped.",
+   "Gain control of target non-Mutant creature for as long as you control this Saga.",
+   "Gain control of target nonartifact, nonblack creature that attacked you this turn and put a -1/-0 counter on it.",
+   "Gain control of up to two target creatures with total mana value 6 or less for as long as this Saga remains on the battlefield.",
+   "Unless an opponent pays {2}, gain control of target artifact for as long as this creature remains on the battlefield.",
+   "{T}, Remove one or more +1/+1 counters from this creature: Gain control of target creature with power less than or equal to the number of +1/+1 counters removed this way."
+  ]
+ },
  "graveyard-replacement": {
   "accepted": [
    "If a card or token would be put into a graveyard from anywhere, exile it instead.",
