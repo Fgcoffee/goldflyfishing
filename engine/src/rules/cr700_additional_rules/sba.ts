@@ -50,6 +50,7 @@ import { chooseProtector, eligibleProtectors, moveObject, removeFromZone } from 
 import { wantsCommandZone } from "../cr600_spells_and_abilities/replacement";
 import { completeDungeon, finishedDungeons } from "../cr300_card_types/dungeons";
 import { checkRemovalFromCombat } from "../cr500_turn_structure/combat";
+import { getCityBlessing } from "./designations";
 import { keepsItsPrepareCopy } from "./preparation";
 import { endBrokenPairs, isStillPaired } from "./soulbond";
 
@@ -94,6 +95,7 @@ function onePass(game: Game): boolean {
   const commanderMoves = checkCommanderZoneChoice(game);
 
   grantEnduringStories(game);
+  grantCityBlessings(game);
   // CR 702.95e: a pair ends the moment either creature stops qualifying.
   endBrokenPairs(game);
   checkPlayers(game, losers);
@@ -443,6 +445,20 @@ function grantEnduringStories(game: Game): void {
       invalidateAllCharacteristics(game);
       logRecord(game, `${p.name} has an enduring story`, { kind: "designation" });
     }
+  }
+}
+
+/**
+ * CR 702.131b: ascend on a permanent. Any time its controller controls ten or
+ * more permanents, they get the city's blessing for the rest of the game. A
+ * static ability, like storied: nothing triggers and nothing uses the stack.
+ */
+function grantCityBlessings(game: Game): void {
+  for (const p of game.players) {
+    if (p.hasCityBlessing) continue;
+    const mine = permanents(game, p.id);
+    if (mine.length < 10 || !mine.some((o) => hasKeyword(characteristicsOf(game, o), "Ascend"))) continue;
+    getCityBlessing(game, p.id);
   }
 }
 

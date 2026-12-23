@@ -5,13 +5,15 @@
 
 import type { ObjectFilter, Value } from "../../ir";
 import { CardType, Zone } from "../../kernel/enums";
-import { player as playerOf, turnHistoryCountKey, turnHistoryKey, type Game } from "../../kernel/game";
+import { BoardRead, noteBoardRead, player as playerOf, turnHistoryCountKey, turnHistoryKey, type Game } from "../../kernel/game";
 import { counterCount, type GameObject } from "../../kernel/gameobject";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { charsManaValue, hasSubtype, hasType, type Characteristics } from "../cr200_parts_of_a_card/characteristics";
+import { COMMANDER_STARTING_LIFE } from "../cr100_game_concepts/player";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { list, num, numSet } from "../ir_read";
 import { fromIR } from "../mana/cost";
+import { turnObjectCount } from "../turn_objects";
 import { ValueKind, PlayerScope } from "./enums";
 import { combatOf, find, matches, resolvePlayers } from "./matching";
 
@@ -124,6 +126,30 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
       colours |= characteristicsOf(game, obj).colors;
     }
     return popcount(colours);
+  }
+  // CR 205.2a: each card type counts once, however many objects have it.
+  if (kind === ValueKind.CARD_TYPES_AMONG) {
+    if (!value.filter) return 0;
+    let types = 0;
+    for (const obj of among(game, value.filter, source, controller, remembered)) {
+      types |= characteristicsOf(game, obj).typeLine.types;
+    }
+    return popcount(types);
+  }
+  // CR 202.3: a card with no mana cost has mana value 0, one value like any other.
+  if (kind === ValueKind.MANA_VALUES_AMONG) {
+    if (!value.filter) return 0;
+    const seen = new Set<number>();
+    for (const obj of among(game, value.filter, source, controller, remembered)) {
+      seen.add(charsManaValue(characteristicsOf(game, obj)));
+    }
+    return seen.size;
+  }
+  // CR 103.4c: every game here is Commander.
+  if (kind === ValueKind.STARTING_LIFE) return COMMANDER_STARTING_LIFE;
+  if (kind === ValueKind.OBJECT_EVENTS_THIS_TURN) {
+    const players = resolvePlayers(game, value.players ?? YOU, { controller });
+    return turnObjectCount(game, list(value.event_kinds).map(num), value.filter, players, { source, controller });
   }
   // CR 903.4: fixed before the game; CR 903.4f: undefined with no commander.
   if (kind === ValueKind.COMMANDER_COLOUR_IDENTITY) {
@@ -262,6 +288,7 @@ export function among(
 
 /** How many times (or, with `amounts`, how much) an event happened this turn, for the named players. */
 function thisTurn(game: Game, value: Value, controller: PlayerId, amounts: boolean): number {
+  noteBoardRead(game, BoardRead.ANYTHING);
   const players = resolvePlayers(game, value.players ?? YOU, { controller });
   let total = 0;
   for (const eventKind of list(value.event_kinds)) {
@@ -317,6 +344,7 @@ function superlative(
 function playerValue(game: Game, value: Value, kind: number, controller: PlayerId): number {
   const players = resolvePlayers(game, value.players ?? YOU, { controller });
   if (players.length === 0) return 0;
+  if (kind !== ValueKind.CARDS_IN_HAND) noteBoardRead(game, kind === ValueKind.LIFE_TOTAL ? BoardRead.LIFE : BoardRead.ANYTHING);
   const amounts = players.map((id) => {
     const p = playerOf(game, id);
     if (kind === ValueKind.LIFE_TOTAL) return p.life;
