@@ -1,0 +1,152 @@
+{
+ "ir_version": 2,
+ "oracle_id": "97bb1589-2941-4a75-a5f6-916871e51e9e",
+ "name": "Alandra, Sky Dreamer",
+ "card_hash": "1e22583721c4347a6a9858c0b88fa990",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "97bb1589-2941-4a75-a5f6-916871e51e9e",
+  "name": "Alandra, Sky Dreamer",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Alandra, Sky Dreamer",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Merfolk",
+      "Wizard"
+     ]
+    },
+    "oracle_text": "Whenever you draw your second card each turn, create a 2/2 blue Drake creature token with flying.\nWhenever you draw your fifth card each turn, Alandra and Drakes you control each get +X/+X until end of turn, where X is the number of cards in your hand.",
+    "power": "2",
+    "toughness": "4",
+    "colors": 2
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 2510,
+  "scryfall_uri": "https://scryfall.com/card/mkc/94/alandra-sky-dreamer?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "97bb1589-2941-4a75-a5f6-916871e51e9e",
+   "name": "Alandra, Sky Dreamer",
+   "face": 0,
+   "face_name": "Alandra, Sky Dreamer",
+   "card_hash": "1e22583721c4347a6a9858c0b88fa990",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Drake",
+        "subtypes": [
+         "Drake"
+        ],
+        "colors": 2,
+        "power": {
+         "$": "Value",
+         "constant": 2
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 2
+        },
+        "keywords": [
+         "flying"
+        ]
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "Whenever you draw your second card each turn, create a 2/2 blue Drake creature token with flying.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        80
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "ordinal": 2,
+      "text": "whenever a player draws"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "several-subjects-get-or-have",
+       "text": "this and Drakes you control each get +X/+X until end of turn, where X is the number of cards in your hand."
+      }
+     ],
+     "text": "Whenever you draw your fifth card each turn, this and Drakes you control each get +X/+X until end of turn, where X is the number of cards in your hand.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        80
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "ordinal": 5,
+      "text": "whenever a player draws"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

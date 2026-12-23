@@ -404,6 +404,15 @@ export function targetedCountKey(objectId: ObjectId, who: PlayerId | "any"): str
   return `targeted|${objectId}|${who}`;
 }
 
+/**
+ * How many cards a player had drawn this turn as their draw step began (CR
+ * 504.1): "the first one they draw in each of their draw steps" is the one
+ * that takes them one past it. Python `draw_step_start_key`.
+ */
+export function drawStepStartKey(player: PlayerId): string {
+  return `drawstep|${player}|start`;
+}
+
 export function turnHistoryCountKey(kind: number, player: PlayerId): string {
   return `${kind}|${player}|count`;
 }

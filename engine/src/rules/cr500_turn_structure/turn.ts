@@ -14,7 +14,9 @@ import { Phase, Step } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
 import {
   agentFor,
+  drawStepStartKey,
   invalidateAllCharacteristics,
+  turnHistoryCountKey,
   logRecord,
   nextPlayer,
   permanents,
@@ -349,6 +351,8 @@ function untapStep(game: Game): void {
 
 /** CR 504.1: the active player draws (CR 103.8a in some formats skips it). */
 function drawStep(game: Game, options: TurnOptions): void {
+  const drawn = game.turnHistory.get(turnHistoryCountKey(EventKind.DREW_CARD, game.activePlayer)) ?? 0;
+  game.turnHistory.set(drawStepStartKey(game.activePlayer), drawn);
   if (options.firstPlayerSkipsFirstDraw && game.turn === 1 && game.activePlayer === game.turnOrder[0]) {
     logRecord(game, "First player skips their first draw step");
     return;

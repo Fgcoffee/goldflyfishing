@@ -285,6 +285,25 @@ describe("attached-object-static", () => {
     expect(t.game.players.map((p) => p.life)).toEqual([40, 39, 39]);
   });
 
+  it("Astrologian's Planisphere: a Wizard; Brainstorm is a noncreature spell and draws a third card: two counters", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Astrologian's Planisphere", bears);
+    expect(t.chars(bears).typeLine.subtypes).toContain("Wizard");
+    const brainstorm = createObject(t.game, cardOf("Brainstorm"), 0, Zone.HAND);
+    for (let i = 0; i < 5; i += 1) createObject(t.game, cardOf("Grizzly Bears"), 0, Zone.LIBRARY);
+    t.game.epoch += 1;
+    addMana(player(t.game, 0).manaPool, manaKind(Color.BLUE), 1);
+    const act = legalActions(t.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === brainstorm.id)!;
+    expect(perform(t.game, 0, act)).toBe(true);
+    settle(t.game);
+    while (t.game.stack.length > 0) {
+      resolveTop(t.game);
+      settle(t.game);
+    }
+    expect(pt(t, bears)).toEqual([4, 4]);
+  });
+
   it("Dancer's Chakrams: +2/+2, lifelink, the quoted static, a Performer", () => {
     const t = new Table();
     const bears = t.play("Grizzly Bears");
@@ -571,6 +590,24 @@ describe("attached-object-static", () => {
     expect(t.chars(forest).typeLine.subtypes).toEqual(["Forest"]);
     expect(t.chars(forest).typeLine.supertypes & Supertype.BASIC).toBe(Supertype.BASIC);
     expect(options(t, forest)).toEqual([Color.NONE]);
+  });
+
+  it("Lush Growth on Shivan Reef: a Mountain Forest Plains, its own mana abilities gone (CR 305.7)", () => {
+    const t = new Table();
+    const reef = t.play("Shivan Reef");
+    expect(options(t, reef)).toContain(Color.NONE);
+    t.attach("Lush Growth", reef);
+    expect(new Set(t.chars(reef).typeLine.subtypes)).toEqual(new Set(["Mountain", "Forest", "Plains"]));
+    expect(new Set(options(t, reef))).toEqual(new Set([Color.RED, Color.GREEN, Color.WHITE]));
+  });
+
+  it("Lush Growth on Dryad Arbor: loses Forest's place to the three types, still a Dryad creature (CR 305.7 keeps other types)", () => {
+    const t = new Table();
+    const arbor = t.play("Dryad Arbor");
+    t.attach("Lush Growth", arbor);
+    const c = t.chars(arbor);
+    expect(c.typeLine.types).toBe(CardType.LAND | CardType.CREATURE);
+    expect(new Set(c.typeLine.subtypes)).toEqual(new Set(["Dryad", "Mountain", "Forest", "Plains"]));
   });
 
   it("Lignify on Sublime Archangel: a 0/4 Treefolk creature with no abilities (CR 205.1a)", () => {
@@ -893,6 +930,57 @@ describe("attached-object-static", () => {
 
   it("the opposite-halves wording reads only a quality of the creature: 'as long as it's attacking' stays unread", () => {
     expect(attachedStaticOf("Enchanted creature gets +3/+0 as long as it's attacking. Otherwise, it gets -2/-1.")).toBeNull();
+  });
+
+  // "... as long as <condition>." ending the whole ability: the parser's condition, asked at every moment (CR 611.3a);
+  // "you" is the Aura's controller (CR 109.5), whoever controls the creature.
+  it("Taste for Mayhem: +2/+0, and another +2/+0 while its controller has no cards in hand", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Taste for Mayhem", bears);
+    expect(pt(t, bears)).toEqual([6, 2]);
+    createObject(t.game, cardOf("Forest"), 0, Zone.HAND);
+    t.game.epoch += 1;
+    expect(pt(t, bears)).toEqual([4, 2]);
+    // An opponent's Taste for Mayhem on my creature: the Aura's controller's hand (empty), not mine (a Forest).
+    const other = t.play("Grizzly Bears");
+    t.attach("Taste for Mayhem", other, 1);
+    expect(pt(t, other)).toEqual([6, 2]);
+  });
+
+  it("Patriarch's Desire: +2/-2, and another +2/-2 with seven or more cards in its controller's graveyard (threshold)", () => {
+    const t = new Table();
+    const wurm = t.play("Craw Wurm");
+    t.attach("Patriarch's Desire", wurm);
+    expect(pt(t, wurm)).toEqual([8, 2]);
+    for (let i = 0; i < 6; i += 1) createObject(t.game, cardOf("Forest"), 0, Zone.GRAVEYARD);
+    t.game.epoch += 1;
+    expect(pt(t, wurm)).toEqual([8, 2]);
+    createObject(t.game, cardOf("Forest"), 0, Zone.GRAVEYARD);
+    t.game.epoch += 1;
+    expect(pt(t, wurm)).toEqual([10, 0]);
+  });
+
+  it("Strange Augmentation: +1/+1, and another +2/+2 with four card types in its controller's graveyard (delirium)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears", 1);
+    t.attach("Strange Augmentation", bears);
+    expect(pt(t, bears)).toEqual([3, 3]);
+    // The creature's controller's graveyard doesn't count.
+    for (const name of ["Forest", "Grizzly Bears", "Sol Ring", "Ghoulflesh"]) createObject(t.game, cardOf(name), 1, Zone.GRAVEYARD);
+    t.game.epoch += 1;
+    expect(pt(t, bears)).toEqual([3, 3]);
+    for (const name of ["Forest", "Grizzly Bears", "Sol Ring"]) createObject(t.game, cardOf(name), 0, Zone.GRAVEYARD);
+    t.game.epoch += 1;
+    expect(pt(t, bears)).toEqual([3, 3]);
+    createObject(t.game, cardOf("Ghoulflesh"), 0, Zone.GRAVEYARD);
+    t.game.epoch += 1;
+    expect(pt(t, bears)).toEqual([5, 5]);
+  });
+
+  it("a condition about the creature itself isn't read: Favorable Destiny, Brass Knuckles", () => {
+    expect(attachedStaticOf("Enchanted creature has shroud as long as its controller controls another creature.")).toBeNull();
+    expect(attachedStaticOf("Equipped creature has double strike as long as two or more Equipment are attached to it.")).toBeNull();
   });
 
   it("an unread wording stays inactive: Commander's Plate gives nothing", () => {
