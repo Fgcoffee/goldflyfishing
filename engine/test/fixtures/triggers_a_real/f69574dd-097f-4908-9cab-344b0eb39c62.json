@@ -1,0 +1,140 @@
+{
+ "ir_version": 2,
+ "oracle_id": "f69574dd-097f-4908-9cab-344b0eb39c62",
+ "name": "Leyline of Resonance",
+ "card_hash": "9f5df2608df3a3239d42828b6b58759c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "f69574dd-097f-4908-9cab-344b0eb39c62",
+  "name": "Leyline of Resonance",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Leyline of Resonance",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "If this card is in your opening hand, you may begin the game with it on the battlefield.\nWhenever you cast an instant or sorcery spell that targets only a single creature you control, copy that spell. You may choose new targets for the copy.",
+    "colors": 8
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 5480,
+  "scryfall_uri": "https://scryfall.com/card/dsk/143/leyline-of-resonance?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "f69574dd-097f-4908-9cab-344b0eb39c62",
+   "name": "Leyline of Resonance",
+   "face": 0,
+   "face_name": "Leyline of Resonance",
+   "card_hash": "9f5df2608df3a3239d42828b6b58759c",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "begin-game-on-battlefield",
+       "text": "If this card is in your opening hand, you may begin the game with it on the battlefield."
+      }
+     ],
+     "text": "If this card is in your opening hand, you may begin the game with it on the battlefield."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 101,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "keywords": [
+        "may choose new targets"
+       ],
+       "text": "copy"
+      }
+     ],
+     "text": "Whenever you cast an instant or sorcery spell that targets only a single creature you control, copy that spell. You may choose new targets for the copy.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_any": 192,
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "targets_matching": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "targets_only": true,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

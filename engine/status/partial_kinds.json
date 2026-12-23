@@ -116,6 +116,7 @@
    "Enchanted creature loses all abilities and has base power and toughness 1/1.",
    "Enchanted creature loses all abilities and is a Toy artifact creature with base power and toughness 0/2 in addition to its other types.",
    "Enchanted land is a 5/6 green Treefolk creature that's still a land.",
+   "Enchanted land is a Mountain, Forest, and Plains.",
    "Enchanted permanent can't attack or block, and its activated abilities can't be activated unless they're mana abilities.",
    "Enchanted permanent can't attack or block, and its activated abilities can't be activated.",
    "Enchanted permanent is a Construct creature with base power and toughness 5/5 in addition to its other types.",
@@ -174,6 +175,7 @@
    "Equipped creature has hexproof and can't be blocked.",
    "Equipped creature has trample and can't be blocked by more than one creature.",
    "Equipped creature has ward {2}, is an Assassin in addition to its other types, and can't be blocked.",
+   "Equipped creature is a Wizard in addition to its other types and has \"Whenever you cast a noncreature spell and whenever you draw your third card each turn, put a +1/+1 counter on this creature.\"",
    "Equipped creatures you control have flying and haste."
   ],
   "rejected": [
@@ -233,7 +235,6 @@
    "Enchanted land has \"{T}: Add two mana of any one color. Spend this mana only to cast outlaw spells or activate abilities of outlaw sources.\"",
    "Enchanted land has \"{T}: Counter target spell if it would destroy a land you control.\"",
    "Enchanted land has indestructible and can't be enchanted by other Auras.",
-   "Enchanted land is a Mountain, Forest, and Plains.",
    "Enchanted land is the chosen color.",
    "Enchanted land is the chosen type.",
    "Enchanted land loses all land types and abilities and has \"{T}: Add {C}\" and \"{T}, Pay 1 life: Add one mana of any color.\"",
@@ -286,7 +287,6 @@
    "Equipped creature has menace and mobilize X, where X is its power.",
    "Equipped creature has ward {1}, it can't be blocked, and its name and creature type are the last chosen name and creature type.",
    "Equipped creature is a Shaman in addition to its other types and has \"Whenever this creature attacks, you may put a creature card from your hand onto the battlefield. If that card is an enchantment card, it enters tapped and attacking.\"",
-   "Equipped creature is a Wizard in addition to its other types and has \"Whenever you cast a noncreature spell and whenever you draw your third card each turn, put a +1/+1 counter on this creature.\"",
    "Equipped creatures you control gain indestructible until end of turn."
   ]
  },

@@ -2587,6 +2587,14 @@ export function attachedStaticOf(text: string): { effects: Record<string, unknow
     const equipped = { $: "ObjectFilter", types_all: CardType.CREATURE, controller: ir("ControllerRelation.YOU"), has_attached: { $: "ObjectFilter", subtypes_any: ["Equipment"] } };
     return { ...read, effects: read.effects.map((e) => ({ ...e, targets: equipped })) };
   }
+  // "Enchanted land is a Mountain, Forest, and Plains." (Lush Growth): a land's subtypes set to basic land types (CR
+  // 305.7): it loses its other land types and the abilities from its rules text and has each type's mana ability, its
+  // other types kept (layer 4; SET_TYPE's basic land type form, as for Blood Moon).
+  const basics = /^[Ee]nchanted land is an? ((?:Plains|Island|Swamp|Mountain|Forest)(?:,? (?:and )?(?:Plains|Island|Swamp|Mountain|Forest))*)\.?$/.exec(text.trim());
+  if (basics !== null) {
+    const words = basics[1]!.match(/Plains|Island|Swamp|Mountain|Forest/g)!;
+    return { effects: [{ $: "Effect", kind: ir("EffectKind.SET_TYPE"), targets: ATTACHED_OBJECT(), types: CardType.LAND, keywords: words, duration: 0, text: text.trim() }], goaded: false, placeholders: [] };
+  }
   // The noun only says what the Aura can enchant (CR 303.4a); the effect is on the object it's attached to.
   const m = /^(?:enchanted (?:creature|permanent|artifact|land)|equipped creature) (.+?)\.?$/i.exec(text.trim());
   if (m === null) return null;

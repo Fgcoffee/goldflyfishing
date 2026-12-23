@@ -665,6 +665,80 @@ export const ATTACHED_QUOTED: Readonly<Record<string, readonly Ability[]>> = {
    }
   }
  ],
+ "Whenever you cast a noncreature spell and whenever you draw your third card each turn, put a +1/+1 counter on this creature.": [
+  {
+   "$": "Ability",
+   "effects": [
+    {
+     "$": "Effect",
+     "amount": {
+      "$": "Value",
+      "constant": 1
+     },
+     "counter_type": "+1/+1",
+     "kind": 72,
+     "targets": {
+      "$": "ObjectFilter",
+      "source_only": true
+     },
+     "text": "add counters"
+    }
+   ],
+   "kind": 2,
+   "text": "Whenever you cast a noncreature spell and whenever you draw your third card each turn, put a +1/+1 counter on this creature.",
+   "trigger": {
+    "$": "TriggerCondition",
+    "alternatives": [
+     {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "count": {
+        "$": "Value",
+        "constant": 1
+       },
+       "is_ability": false,
+       "types_none": 4,
+       "zones": {
+        "$set": [
+         4
+        ]
+       }
+      },
+      "text": "whenever a player casts a spell"
+     },
+     {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        80
+       ]
+      },
+      "ordinal": 3,
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player draws"
+     }
+    ],
+    "event_kinds": {
+     "$set": [
+      20,
+      80
+     ]
+    },
+    "text": "whenever a player casts a spell and whenever a player draws"
+   }
+  }
+ ],
  "Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent": [
   {
    "$": "Ability",

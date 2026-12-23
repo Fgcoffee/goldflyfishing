@@ -1,0 +1,180 @@
+{
+ "ir_version": 2,
+ "oracle_id": "b284913e-3530-4a7e-8c75-efb18788dad0",
+ "name": "Social Snub",
+ "card_hash": "3192fb2d17a698cab8f4a8264d9c8a7c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "b284913e-3530-4a7e-8c75-efb18788dad0",
+  "name": "Social Snub",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Social Snub",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "When you cast this spell while you control a creature, you may copy this spell.\nEach player sacrifices a creature of their choice. Each opponent loses 1 life and you gain 1 life.",
+    "colors": 5
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 5,
+  "commander_legal": true,
+  "edhrec_rank": 19726,
+  "scryfall_uri": "https://scryfall.com/card/sos/228/social-snub?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "b284913e-3530-4a7e-8c75-efb18788dad0",
+   "name": "Social Snub",
+   "face": 0,
+   "face_name": "Social Snub",
+   "card_hash": "3192fb2d17a698cab8f4a8264d9c8a7c",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 84,
+         "targets": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "text": "copy"
+        }
+       ],
+       "text": "may"
+      }
+     ],
+     "text": "When you cast this spell while you control a creature, you may copy this spell.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "trigger_if": {
+       "$": "Condition",
+       "kind": 5,
+       "filter": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "text": "you control ..."
+      },
+      "text": "whenever a player casts a spell"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 31,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "text": "sacrifice"
+      },
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 3
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "lose life"
+      },
+      {
+       "$": "Effect",
+       "kind": 51,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "gain life"
+      }
+     ],
+     "text": "Each player sacrifices a creature of their choice. Each opponent loses 1 life and you gain 1 life."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

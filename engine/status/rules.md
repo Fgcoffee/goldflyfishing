@@ -1287,6 +1287,71 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "cast a spell while ...".** "Whenever you
+  cast a spell while this is attacking" (Fire Lord Azula), "while this
+  enchantment has two or more quest counters on it" (Pyromancer
+  Ascension), "When you cast this spell while you control a creature /
+  your commander" (Social Snub, Ancestral Communion): part of the trigger
+  event (CR 603.2), checked as the spell is cast and not again; only an
+  "if" right after the condition is an intervening "if" (CR 603.4).
+  `trigger_if`, as `_attacks_while` already writes it, read with the
+  clause condition reader, whole and ending the condition; refused when
+  it names something referred to earlier ("its power"). Fire Lord Azula
+  and Social Snub read whole; Ancestral Communion stops at its effect.
+  Tests: `triggers_a_real.test.ts` (Azula: Shock not attacking, then
+  copied while attacking; Social Snub with and without a creature).
+- **Triggers, list A (23 Dec): "during their turn", "during each of your
+  turns", "for the first time during each of ... turns".** An intervening
+  if (CR 603.4; a turn can't end while the ability waits, CR 500.2, so the
+  same on resolution). "During your turn / each of your turns": it's your
+  turn. "During their turn / each of their turns", after a trigger about
+  another player ("a player casts their second spell", "an opponent loses
+  life"): it's that player's turn - EVENT_PLAYERS_TURN (built for draws
+  and life by the list C triggers, 23 Dec), here extended to a cast by
+  another player.
+  With an ordinal the count is per player per turn, so "their second spell
+  during their turn" is the second that turn, in their turn. "For the
+  first time during ..." is the ordinal 1 and the "during" reader. Refused:
+  "during their turn" after "you cast", and when the effect says "they",
+  "them" or "their" (the body read Unstable Glyphbridge's "they can't
+  attack you" as the spell). The Council of Four (both abilities), Cat
+  Collector and Valgavoth read whole; Rashmi and Ragavan stops at its
+  effect. Tests: `triggers_a_real.test.ts` (The Council of Four: the
+  other player's two spells don't, the active player's second does).
+- **Triggers, list A (23 Dec): "a spell that targets only this creature /
+  only a single creature you control"; fix to "a spell that targets".**
+  CR 115.9c: one different object or player was chosen as its targets (the
+  same object chosen twice is one), and its current state matches (CR
+  115.9b: an object gone from its zone is ignored). New ObjectFilter field
+  `targets_only` (default false) beside `targets_matching`; Python and TS
+  matchers. "A single" reads as "a". Refused: "only you", "only one or
+  more ...", Ivy's "a single creature other than this" (the noun doesn't
+  read). Fix: the effect's "it", "its", "those", "that creature" were read
+  by the body as the spell the trigger is about, so Fabled Hero, Favored
+  Hoplite, Lagonna-Band Trailblazer, Sage of Hours and Bloodcrazed
+  Hoplite ("put a +1/+1 counter on it": the creature) were putting
+  counters on the spell, and Loki's "gain control of that creature" would
+  take the spell: such effects are refused again, unless the effect named
+  a thing of its own first ("tap target creature ... that creature",
+  "reveal a card ... put it") or says "its owner/controller/power".
+  Leyline of Resonance and Reflective Golem read whole; Zada, Mirrorwing
+  Dragon, Precursor Golem, Feather, Frontline Heroism and Exterminator
+  Magmarch stop at their effects. Tests: `triggers_a_real.test.ts`
+  (Leyline of Resonance with Giant Growth on your Bears and theirs, Shock;
+  the matcher with one target twice, two targets, a player).
+- **Triggers, list A (23 Dec): "When you cast this spell and whenever this
+  creature attacks".** CR 113.6k: a trigger condition that can't trigger
+  from the battlefield functions in the zones it can trigger from, and
+  other conditions of the same ability may function in different zones.
+  The parser now keeps the two halves as `alternatives` when the first is
+  "when you cast this spell" and the second a battlefield trigger; the
+  engine (`triggers.ts` `alternativeFunctionsHere`) checks the cast half
+  only while the object is on the stack and the other half only off it
+  (unless the ability says it functions on the stack). Cityscape Leveler
+  and Titans' Vanguard read whole. Refused: Eldrazi Repurposer's "and when
+  this creature dies" (both halves off the battlefield; the departed-card
+  path isn't checked for it). Tests: `triggers_a_real.test.ts` (Titans'
+  Vanguard cast with another on the battlefield, then that one attacks).
 - **Triggers, list A (23 Dec): "other than your first spell each turn",
   "cast a black spell or a Swamp you control enters".** "A spell other than
   your first spell each turn / that turn" (Arcbound Tracker; Geralf with
@@ -2323,3 +2388,24 @@ every step costs more.
   merged parser reads them itself (GRANT_ABILITY with static_condition).
 - `attachedReads` (goad and the creature's own placeholders) now uses
   static_effects.ts `functionsHere` and `standingConditionHolds`.
+- **Built: `attached-object-static`, Astrologian's Planisphere and Lush
+  Growth: 191 of 303 texts now (161 wordings, 191 cards)** (23 Dec). The
+  Planisphere's quoted "Whenever you cast a noncreature spell and whenever
+  you draw your third card each turn, put a +1/+1 counter on this
+  creature." is now read in full by the parser (one trigger with two
+  alternatives, CR 603.2; the third draw by ordinal), so it's in
+  attached_clauses.ts; "you" is the creature's controller, the granted
+  ability's controller. Test: Brainstorm on its own puts two counters (the
+  noncreature spell, the third card drawn). Lush Growth: "Enchanted land is
+  a Mountain, Forest, and Plains." is CR 305.7: the land loses its other
+  land types and its rules-text abilities, keeps its other types, and has
+  the three mana abilities (SET_TYPE's basic land type form, layer 4, as
+  Blood Moon is built). Tests: Shivan Reef taps for {R}, {G} or {W} only;
+  Dryad Arbor stays a Dryad creature land. Refused: Instill Furor (its
+  quote now reads in full, but "unless it attacked this turn" is read as
+  the remembered object, and an end step trigger remembers none, so it
+  would sacrifice the creature even after it attacked); "Put a blood/aim
+  counter on this" (a bare "this" on an Equipment is the Equipment, CR
+  201.5); Blossombind's "can't have counters put on it" (counters are put
+  on outside the one function that could check it: costs, the stack,
+  replacement effects).
