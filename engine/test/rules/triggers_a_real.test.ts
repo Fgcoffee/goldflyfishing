@@ -14,6 +14,11 @@ import { ActionKind, PassingAgent, perform, settle } from "../../src/rules/cr100
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
 import { legalActions } from "../../src/rules/legality";
 import { moveObject } from "../../src/rules/zones";
+import { playLand } from "../../src/rules/cr600_spells_and_abilities/casting";
+import { matches } from "../../src/rules/match/matching";
+import type { ObjectFilter } from "../../src/ir/types";
+import { characteristicsOf } from "../../src/rules/cr600_spells_and_abilities/layers";
+import { declareAttackers } from "../../src/rules/cr500_turn_structure/combat";
 import { ExtraBoard, extraCard } from "./extra_cards";
 
 function board(active: PlayerId = 0): ExtraBoard {
@@ -351,5 +356,167 @@ describe("a player casts a spell or a creature attacks: Norin the Wary", () => {
     resolveTop(b.game);
     settle(b.game);
     expect(current(b, norin).zone).toBe(Zone.EXILE);
+  });
+});
+
+describe("when you cast this spell and whenever this creature attacks: Titans' Vanguard", () => {
+  it("triggers from the stack as it is cast, and again from the battlefield as it attacks", () => {
+    const b = board();
+    const other = b.play("Titans' Vanguard", 0); // devoid: a colorless creature you control
+    expect(castPlain(b, 0, "Titans' Vanguard", [Color.RED, Color.GREEN], 3)).toBe(1);
+    resolveTop(b.game); // the cast trigger, the spell still below it
+    settle(b.game);
+    expect(counterCount(current(b, other), "+1/+1")).toBe(1);
+    resolveAll(b);
+    const cast = zoneList(b.game, Zone.BATTLEFIELD)
+      .map((id) => b.game.objects.get(id)!)
+      .filter((o) => o.controller === 0 && o.id !== current(b, other).id);
+    expect(cast).toHaveLength(1);
+    expect(counterCount(cast[0]!, "+1/+1")).toBe(0);
+
+    b.game.phase = Phase.COMBAT;
+    b.game.step = Step.DECLARE_ATTACKERS;
+    const attacker = current(b, other);
+    attacker.summoningSick = false;
+    b.game.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map([[attacker.id, 1]]) }));
+    declareAttackers(b.game);
+    settle(b.game);
+    resolveAll(b);
+    // Only the attacker's own ability: one more counter on each colorless creature.
+    expect(counterCount(current(b, other), "+1/+1")).toBe(2);
+    expect(counterCount(current(b, cast[0]!), "+1/+1")).toBe(1);
+  });
+});
+
+describe("a spell that targets only a single creature you control: Leyline of Resonance", () => {
+  it("Giant Growth on your Bears is copied: +6/+6", () => {
+    const b = board();
+    b.play("Leyline of Resonance", 0);
+    const bears = b.play("Grizzly Bears", 0);
+    expect(cast(b, 0, "Giant Growth", Color.GREEN, 0, [bears.id])).toBe(1);
+    resolveAll(b);
+    expect(characteristicsOf(b.game, current(b, bears)).power).toBe(8);
+  });
+
+  it("Giant Growth on an opponent's Bears, or Shock at a player, isn't", () => {
+    const b = board();
+    b.play("Leyline of Resonance", 0);
+    const theirs = b.play("Grizzly Bears", 1);
+    expect(cast(b, 0, "Giant Growth", Color.GREEN, 0, [theirs.id])).toBe(0);
+    resolveAll(b);
+    expect(characteristicsOf(b.game, current(b, theirs)).power).toBe(5);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+  });
+});
+
+describe("targets only (CR 115.9c): the matcher", () => {
+  it("one object chosen twice is one; two objects, or a player, aren't", () => {
+    const b = board();
+    const bears = b.play("Grizzly Bears", 0);
+    const other = b.play("Grizzly Bears", 0);
+    const spell = createObject(b.game, extraCard("Giant Growth"), 0, Zone.STACK);
+    const only = {
+      $: "ObjectFilter",
+      zones: { $set: [Zone.STACK] },
+      targets_only: true,
+      targets_matching: { $: "ObjectFilter", types_all: 4, controller: 1 },
+    } as unknown as ObjectFilter;
+    const ask = (targets: number[][]): boolean => {
+      spell.targets = targets;
+      return matches(b.game, spell, only, { source: bears.id, controller: 0 });
+    };
+    expect(ask([[bears.id]])).toBe(true);
+    expect(ask([[bears.id], [bears.id]])).toBe(true);
+    expect(ask([[bears.id], [other.id]])).toBe(false);
+    expect(ask([[bears.id], [playerTarget(1)]])).toBe(false);
+    expect(ask([])).toBe(false);
+  });
+});
+
+describe("a player casts their second spell during their turn: The Council of Four", () => {
+  it("the active player's second spell makes you a Knight; the other player's spells that turn don't", () => {
+    const b = board(1);
+    b.play("The Council of Four", 0);
+    const before = yours(b, 0);
+    b.game.priorityPlayer = 0;
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    b.game.priorityPlayer = 0;
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    b.game.priorityPlayer = 1;
+    expect(castPlain(b, 1, "Shock", [Color.RED], 0, [[playerTarget(0)]])).toBe(0);
+    resolveAll(b);
+    b.game.priorityPlayer = 1;
+    expect(castPlain(b, 1, "Shock", [Color.RED], 0, [[playerTarget(0)]])).toBe(1);
+    resolveAll(b);
+    expect(yours(b, 0)).toBe(before + 1);
+  });
+});
+
+describe("cast a spell while this is attacking: Fire Lord Azula", () => {
+  it("not attacking: Shock isn't copied", () => {
+    const b = board();
+    b.play("Fire Lord Azula", 0);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+  });
+
+  it("attacking: Shock is copied, 4 damage", () => {
+    const b = board();
+    const azula = b.play("Fire Lord Azula", 0);
+    azula.summoningSick = false;
+    b.game.phase = Phase.COMBAT;
+    b.game.step = Step.DECLARE_ATTACKERS;
+    b.game.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map([[azula.id, 1]]) }));
+    declareAttackers(b.game);
+    settle(b.game);
+    resolveAll(b);
+    const theirs = life(b, 1);
+    b.game.priorityPlayer = 0;
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(1);
+    resolveAll(b);
+    expect(life(b, 1)).toBe(theirs - 4);
+  });
+});
+
+describe("when you cast this spell while you control a creature: Social Snub", () => {
+  it("with a creature it triggers; without, it doesn't", () => {
+    const b = board();
+    b.play("Grizzly Bears", 0);
+    expect(castPlain(b, 0, "Social Snub", [Color.WHITE, Color.BLACK], 1)).toBe(1);
+    const c = board();
+    expect(castPlain(c, 0, "Social Snub", [Color.WHITE, Color.BLACK], 1)).toBe(0);
+  });
+});
+
+describe("play a land or cast a spell: The Endstone, Pia Nalaar", () => {
+  const playFrom = (b: ExtraBoard, zone: Zone): void => {
+    const swamp = createObject(b.game, extraCard("Swamp"), 0, zone);
+    expect(playLand(b.game, 0, { kind: ActionKind.PLAY_LAND, source: swamp.id, faceIndex: 0 } as never)).toBe(true);
+    settle(b.game);
+  };
+
+  it("The Endstone: a land played and a spell cast each draw a card", () => {
+    const b = board();
+    b.play("The Endstone", 0);
+    const before = player(b.game, 0).hand.length;
+    playFrom(b, Zone.HAND);
+    expect(b.game.stack.length).toBe(1);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(1);
+    resolveAll(b);
+    expect(player(b.game, 0).hand.length).toBe(before + 2);
+  });
+
+  it("Pia Nalaar: only a land played from exile; a land or spell from the hand doesn't", () => {
+    const b = board();
+    b.play("Pia Nalaar, Consul of Revival", 0);
+    playFrom(b, Zone.HAND);
+    expect(b.game.stack.length).toBe(0);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    player(b.game, 0).landsPlayed = 0;
+    playFrom(b, Zone.EXILE);
+    expect(b.game.stack.length).toBe(1);
   });
 });

@@ -722,6 +722,10 @@ class ObjectFilter:
     #: 601.2c): a spell or ability on the stack one of whose chosen object
     #: targets matches this filter, read with the same source and controller.
     targets_matching: ObjectFilter | None = None
+    #: CR 115.9c: "a spell that targets *only* [something]" - one different
+    #: object or player was chosen as its targets, and it is
+    #: ``targets_matching``. False is no constraint.
+    targets_only: bool = False
     #: "A spell *from your graveyard*", "*from exile*" (CR 601.2a): the
     #: spell was cast from one of these zones. A hand, graveyard or library
     #: is its caster's own ("your", "their"): a card there is its owner's
@@ -936,7 +940,7 @@ class ObjectFilter:
         if self.has_attached is not None:
             parts.append(f"with {self.has_attached.describe()} attached")
         if self.targets_matching is not None:
-            parts.append(f"that targets {self.targets_matching.describe()}")
+            parts.append(f"that targets {'only ' if self.targets_only else ''}{self.targets_matching.describe()}")
         if self.cast_from:
             parts.append("cast from " + " or ".join(sorted(z.name.lower() for z in self.cast_from)))
         if self.mana_cost_has_x is not None:

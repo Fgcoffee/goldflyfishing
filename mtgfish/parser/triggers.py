@@ -13,6 +13,8 @@ is a table rather than a grammar.
 
 from __future__ import annotations
 
+import re
+
 from ..rules.cr600_spells_and_abilities.abilities import TriggerCondition
 from ..rules.kernel.enums import CardType, Color, Phase, Zone
 from ..rules.kernel.events import EventKind
@@ -445,6 +447,26 @@ def _entry_origin(stream: Stream, subject):
     return subject, frozenset()
 
 
+_NAMES_TARGET = re.compile(
+    r"\b(it|those)\b|\bits (?!owner|controller|power|toughness)|\bthat (creature|creatures|permanent|permanents|artifact|land|planeswalker|golem|enchantment)\b"
+)
+
+
+def _effect_names_target(stream: Stream) -> bool:
+    """Whether the effect after the condition may mean the spell's target
+    with "it", "its", "those" or "that creature": the body reads those as
+    what the trigger is about, the spell (Fabled Hero's "put a +1/+1 counter
+    on it" is the creature, Loki's "gain control of that creature" the
+    target). Not when the effect has named a thing of its own first ("tap
+    target creature ... that creature", "reveal a card ... put it"), nor
+    "its owner", "its controller", "its power" (the source's). Reminder text
+    in parentheses is left out."""
+    effect = " ".join(t.lower for t in stream.tokens[stream.mark() :])
+    effect = re.sub(r"\([^)]*(\)|$)", " ", effect)
+    found = _NAMES_TARGET.search(effect)
+    return found is not None and re.search(r"\b(target|cards?)\b", effect[: found.start()]) is None
+
+
 def _spell_that_targets(stream: Stream, spec):
     """"a spell *that targets this creature*", "an instant or sorcery spell
     *that targets a creature you control*" (heroic, CR 207.2c): one of the
@@ -460,12 +482,29 @@ def _spell_that_targets(stream: Stream, spec):
     look = stream.mark()
     if not stream.accept_phrase("that targets"):
         return spec
+    # CR 115.9c: "targets only this creature", "targets only a single
+    # creature you control" - one different object chosen as its targets,
+    # and it is such an object ("a single" says the same again).
+    only = stream.accept("only")
+    if only and stream.accept_phrase("a single"):
+        # Read as "a <noun>": the words after "single", the comma included.
+        only_noun = Stream.of("a " + " ".join(t.text for t in stream.tokens[stream.mark() :]))
+        targeted = parse_object_filter(only_noun)
+        if targeted is None or not only_noun.at(","):
+            stream.reset(look)
+            return spec
+        consumed = only_noun.mark() - 1
+        stream.reset(stream.mark() + consumed)
+        if targeted.includes_players or targeted.count is None or targeted.up_to or _effect_names_target(stream):
+            stream.reset(look)
+            return spec
+        return replace(spec, targets_matching=replace(targeted, count=None, up_to=False), targets_only=True)
     words = [t.lower for t in stream.tokens[stream.mark() :]]
     noun = words[: words.index(",")] if "," in words else words
     multiple = noun[:3] == ["one", "or", "more"]
     players = noun[:1] == ["you"] or noun[:2] == ["an", "opponent"]
     targeted = None
-    if not (players or "only" in noun or "modified" in noun):
+    if not (players or "only" in noun or "modified" in noun or (only and multiple)):
         targeted = parse_object_filter(stream)
     effect = " ".join(t.lower for t in stream.tokens[stream.mark() :])
     refers_to_targets = " those " in f" {effect} " or "that many" in effect
@@ -474,10 +513,15 @@ def _spell_that_targets(stream: Stream, spec):
         or not stream.at(",")
         or targeted.includes_players
         or (multiple and refers_to_targets)
+        or (targeted is not None and _effect_names_target(stream))
     ):
         stream.reset(look)
         return spec
-    return replace(spec, targets_matching=replace(targeted, count=None, up_to=False))
+    if only and not targeted.source_only:
+        # "targets only a creature" without "a single" isn't printed; only "this".
+        stream.reset(look)
+        return spec
+    return replace(spec, targets_matching=replace(targeted, count=None, up_to=False), targets_only=only)
 
 
 def _spell_disjunction(stream: Stream):
@@ -606,6 +650,62 @@ def _spell_relative(stream: Stream, spec):
             return ObjectFilter(zones=frozenset({Zone.STACK}), any_of=(replace(spec, count=None), replace(other, count=None)))
     stream.reset(look)
     return spec
+
+
+def _play_or_cast(stream: Stream, played: TriggerCondition, players) -> TriggerCondition | None:
+    """"Whenever you play a land or cast a spell" (The Endstone, Flubs),
+    "plays a land from exile or casts a spell from exile" (Pia Nalaar,
+    Urianger, Rocco): two events (CR 305.1, 601.2i), either of which
+    triggers it (CR 603.2), as ``alternatives``. "From exile" on the land
+    is where it was played from (the event's origin zone). Refused when only
+    one half says where from ("play a land or cast a spell from anywhere
+    other than your hand", Shadow of the Goblin: the words may cover both).
+    Null, with nothing consumed, unless the cast half reads whole."""
+    look = stream.mark()
+    land_from = played.from_zones
+    if not (stream.accept("or") and stream.accept("cast", "casts")):
+        stream.reset(look)
+        return None
+    spec = parse_object_filter(stream)
+    if spec is not None:
+        spec = _spell_cast_from(stream, spec, players)
+    if spec is None or spec.zones != frozenset({Zone.STACK}):
+        stream.reset(look)
+        return None
+    spell_from = spec.cast_from or spec.not_cast_from
+    if not stream.at(",") or bool(land_from) != bool(spell_from) or (land_from and spec.cast_from != land_from):
+        stream.reset(look)
+        return None
+    cast = TriggerCondition(
+        event_kinds=frozenset({EventKind.CAST_SPELL}), subject=spec, players=players, text="whenever a player casts a spell"
+    )
+    land = played
+    return TriggerCondition(
+        event_kinds=land.event_kinds | cast.event_kinds,
+        alternatives=(land, cast),
+        text=f"{land.text} or {cast.text}",
+    )
+
+
+def _cast_while(stream: Stream) -> Condition | None:
+    """"Whenever you cast a spell *while this is attacking*" (Fire Lord
+    Azula), "*while this enchantment has two or more quest counters on it*"
+    (Pyromancer Ascension), "When you cast this spell *while you control a
+    creature*" (Social Snub): part of the trigger event (CR 603.2), checked
+    as the spell is cast and not again - only an "if" right after the
+    condition is an intervening "if" (CR 603.4). ``trigger_if``, as
+    ``_attacks_while``. Read whole, ending the condition, and naming nothing
+    referred to earlier."""
+    from .clauses import _condition
+
+    look = stream.mark()
+    if not stream.accept("while"):
+        return None
+    condition = _condition(stream)
+    if condition is None or not stream.at(",") or _refers_back(condition):
+        stream.reset(look)
+        return None
+    return condition
 
 
 def _not_first_spell(stream: Stream, players) -> Condition | None:
@@ -749,7 +849,19 @@ def _and_whenever(stream: Stream, first: TriggerCondition) -> TriggerCondition |
         stream.reset(mark)
         return first
     off_battlefield = {EventKind.CAST_SPELL, EventKind.DIES, EventKind.LEAVES_BATTLEFIELD, EventKind.PUT_INTO_GRAVEYARD}
-    for half in (first, second):
+    # "When you cast this spell and whenever this creature attacks"
+    # (Cityscape Leveler): CR 113.6k, a trigger condition that can't trigger
+    # from the battlefield functions where it can, the other condition of the
+    # same ability on the battlefield; the engine checks each half in its own
+    # zone. Only with a battlefield half ("and when this creature dies" stays
+    # refused: both halves off the battlefield).
+    cast_this = (
+        first.subject is not None
+        and first.subject.source_only
+        and first.event_kinds == frozenset({EventKind.CAST_SPELL})
+        and first.intervening_if.kind is ConditionKind.ALWAYS
+    )
+    for half in (second,) if cast_this else (first, second):
         # An ordinal half ("whenever you draw your third card each turn") is
         # checked within its own alternative, which both matchers do; a
         # batch is folded on the whole ability, so a batched half isn't.
@@ -768,11 +880,20 @@ def _and_whenever(stream: Stream, first: TriggerCondition) -> TriggerCondition |
     )
 
 
+def _effect_says_they(stream: Stream) -> bool:
+    """Whether the effect after the condition speaks of the player with
+    "they", "them" or "their": the body has read Sandswirl Wanderglyph's
+    "they can't attack you" as the spell, so such effects are left unread."""
+    words = {t.lower for t in stream.tokens[stream.mark() :]}
+    return bool(words & {"they", "them", "their", "they're"})
+
+
 #: The player events whose event carries the acting player (who drew, or
-#: gained or lost life), which "during their turn" asks about. Not yet a
-#: cast: "an opponent casts a spell during their turn, they can't attack
-#: you" (Sandswirl Wanderglyph) has a body whose "they" is read as the
-#: spell, and it stays off until that is read.
+#: gained or lost life), which "during their turn" asks about. A cast too,
+#: by another player ("a player casts their second spell during their
+#: turn", The Council of Four), unless the effect says "they": "an opponent
+#: casts a spell during their turn, they can't attack you" (Sandswirl
+#: Wanderglyph) has a body whose "they" is read as the spell.
 _THEIR_TURN_EVENTS = frozenset({EventKind.DREW_CARD, EventKind.LIFE_GAINED, EventKind.LIFE_LOST})
 
 
@@ -815,9 +936,15 @@ def _during_tail(stream: Stream, condition: TriggerCondition | None = None) -> C
         and trigger.players is not None
         and not trigger.alternatives
         and trigger.event_kinds
-        and trigger.event_kinds <= _THEIR_TURN_EVENTS
+        and (
+            trigger.event_kinds <= _THEIR_TURN_EVENTS
+            or (trigger.event_kinds == frozenset({EventKind.CAST_SPELL}) and trigger.players.scope is not PlayerScope.YOU)
+        )
         and (stream.accept_phrase("their turn") or stream.accept_phrase("each of their turns"))
     ):
+        if EventKind.CAST_SPELL in trigger.event_kinds and _effect_says_they(stream):
+            stream.reset(mark)
+            return None
         condition = Condition(kind=ConditionKind.EVENT_PLAYERS_TURN, text="during their turn")
     elif stream.accept("combat"):
         condition = Condition(
@@ -2247,13 +2374,12 @@ def _acting_source(stream: Stream, spells: bool):
 
 
 #: "their second spell", "their first noncreature spell" - the ordinal words
-#: cards actually use. Beyond the third there are no printed examples.
-_ORDINALS = {"first": 1, "second": 2, "third": 3}
-#: Further ordinals, read only where every occurrence is counted: a draw
-#: ("your fifth card each turn", Alandra). A spell's ordinal comes with a
-#: noun the count doesn't honour ("your fourth noncreature spell"), so not
-#: there.
-_DRAW_ORDINALS = {**_ORDINALS, "fourth": 4, "fifth": 5}
+#: cards actually use; "your fourth noncreature spell" is The Fantasticar's
+#: (the engines count only the spells the noun names, F132).
+_ORDINALS = {"first": 1, "second": 2, "third": 3, "fourth": 4}
+#: Further ordinals, read where every occurrence is counted: a draw ("your
+#: fifth card each turn", Alandra).
+_DRAW_ORDINALS = {**_ORDINALS, "fifth": 5}
 
 
 def _ordinal_prefix(stream: Stream, ordinals: dict[str, int] = _ORDINALS) -> int:
@@ -2272,6 +2398,21 @@ def _ordinal_prefix(stream: Stream, ordinals: dict[str, int] = _ORDINALS) -> int
         return 0
     stream.next()
     return ordinals[word]
+
+
+def _judged_as_cast(spec: ObjectFilter) -> bool:
+    """Whether an ordinal's noun is about the spell alone, as it was cast
+    (F132): its characteristics, compared with fixed numbers. "With mana
+    value less than this creature's power" would be judged later, not then."""
+    from .conditions import _known_afterwards
+
+    def fixed(each: ObjectFilter) -> bool:
+        return all(
+            bound is None or bound.value.is_constant
+            for bound in (each.mana_value, each.power, each.toughness)
+        ) and all(fixed(alt) for alt in each.any_of)
+
+    return _known_afterwards(spec) and fixed(spec)
 
 
 def _each_turn_tail(stream: Stream) -> None:
@@ -2457,9 +2598,20 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             later = _not_first_spell(stream, players)
             if later is not None:
                 kicked, extra_if = False, later
+            meanwhile = _cast_while(stream)
+        else:
+            meanwhile = None
         if not _cast_spell_on_stack(spec):
             return None
         if ordinal:
+            # F132: "their first *noncreature* spell each turn" counts only
+            # such spells, each judged as it was cast (CR 603.2) - which the
+            # engines can do for what the spell itself was. A noun that needs
+            # anything else ("of the chosen type", "that shares a type with a
+            # creature you control") couldn't be judged for the spells cast
+            # before: unread rather than counted wrong.
+            if not _judged_as_cast(spec):
+                return None
             _each_turn_tail(stream)
         return TriggerCondition(
             event_kinds=frozenset(kinds),
@@ -2468,6 +2620,7 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             ordinal=ordinal,
             text="whenever a player casts a spell",
             **({"intervening_if": extra_if} if extra_if is not None else {}),
+            **({"trigger_if": meanwhile} if meanwhile is not None else {}),
         )
     look = stream.mark()
     if stream.accept("tap", "taps"):
@@ -2534,12 +2687,24 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         if land is None or land is _UNREADABLE or batched or not (land.types_all & CardType.LAND or land.types_any & CardType.LAND):
             stream.reset(look)
         else:
-            return TriggerCondition(
+            origin = frozenset()
+            if land.zones == frozenset({Zone.EXILE}):
+                # "plays a land from exile": the land is on the battlefield once
+                # played; where it was played from is the event's origin.
+                from dataclasses import replace as _replace
+
+                land, origin = _replace(land, zones=frozenset({Zone.BATTLEFIELD})), land.zones
+            played = TriggerCondition(
                 event_kinds=frozenset({EventKind.LAND_PLAYED}),
                 subject=land,
                 players=players,
+                from_zones=origin,
                 text="whenever a player plays a land",
             )
+            either = _play_or_cast(stream, played, players)
+            if either is not None:
+                return either
+            return played
     if stream.accept_phrase("commit a crime") or stream.accept_phrase("commits a crime"):
         # CR 700.13: targeting an opponent, their stuff, or their graveyard's
         # cards; the engine sends CRIME_COMMITTED for the criminal.

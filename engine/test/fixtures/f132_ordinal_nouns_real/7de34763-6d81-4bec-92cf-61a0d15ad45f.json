@@ -1,0 +1,248 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7de34763-6d81-4bec-92cf-61a0d15ad45f",
+ "name": "Sapphire Collector",
+ "card_hash": "c60db52c5ee6f1e1ad12bc59daeb01ea",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7de34763-6d81-4bec-92cf-61a0d15ad45f",
+  "name": "Sapphire Collector",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Sapphire Collector",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Mercenary"
+     ]
+    },
+    "oracle_text": "Prowess\nWhen you cast your second noncreature spell in a turn, conjure a card named Mox Sapphire into your hand. This ability triggers only once.\n{2}{U}: Target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost.",
+    "power": "3",
+    "toughness": "3",
+    "colors": 8,
+    "keywords": [
+     "Prowess",
+     "Conjure"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 10,
+  "commander_legal": false,
+  "edhrec_rank": 32608,
+  "scryfall_uri": "https://scryfall.com/card/mbc/68/sapphire-collector?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7de34763-6d81-4bec-92cf-61a0d15ad45f",
+   "name": "Sapphire Collector",
+   "face": 0,
+   "face_name": "Sapphire Collector",
+   "card_hash": "c60db52c5ee6f1e1ad12bc59daeb01ea",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "amount2": {
+        "$": "Value",
+        "constant": 1
+       },
+       "duration": {
+        "$int": 1
+       }
+      }
+     ],
+     "text": "Prowess",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_none": 4,
+       "zones": {
+        "$set": [
+         4
+        ]
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever you cast a noncreature spell"
+     },
+     "keyword": "Prowess"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-this-ability-triggers",
+       "text": "This ability triggers only once ."
+      }
+     ],
+     "text": "When you cast your second noncreature spell in a turn, conjure a card named Mox Sapphire into your hand. This ability triggers only once.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_none": 4,
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "ordinal": 2,
+      "text": "whenever a player casts a spell"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_any": 192,
+        "zones": {
+         "$set": [
+          3
+         ]
+        },
+        "owner": 1
+       },
+       "is_targeted": true,
+       "duration": 1,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "flashback",
+         "functions_in": {
+          "$set": [
+           3
+          ]
+         },
+         "keyword": "flashback",
+         "alternative_cost": {
+          "$": "AlternativeCost",
+          "cost": {
+           "$": "Cost"
+          },
+          "from_zone": 3,
+          "keyword": "flashback",
+          "text": "flashback"
+         }
+        }
+       ],
+       "text": "gains flashback"
+      },
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "grants-keyword-to-cards",
+       "text": "The flashback cost is equal to its mana cost."
+      }
+     ],
+     "text": "{2}{U}: Target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 2,
+           "text": "{2}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 2,
+           "text": "{U}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "When you cast your second noncreature spell in a turn, conjure a card named Mox Sapphire into your hand. This ability triggers only once.",
+     "reason": "not fully consumed",
+     "consumed": 21,
+     "remaining": [
+      "This",
+      "ability",
+      "triggers",
+      "only",
+      "once",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

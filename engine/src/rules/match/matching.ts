@@ -307,7 +307,16 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   const notCastFrom = numSet(spec.not_cast_from);
   if (notCastFrom.size > 0 && (obj.castFrom === null || castFromAny(obj, notCastFrom))) return false;
 
-  if (spec.targets_matching) {
+  if (spec.targets_matching && spec.targets_only) {
+    // CR 115.9c: "targets only [something]" - one different object or player was
+    // chosen as its targets, and it is that; CR 115.9b: an object no longer in
+    // the zone it was in is ignored (not live, so it doesn't match).
+    const chosen = new Set(obj.targets.flat());
+    if (chosen.size !== 1) return false;
+    const [only] = [...chosen];
+    const target = only !== undefined && only > 0 ? game.objects.get(only) : undefined;
+    if (target === undefined || !matches(game, target, spec.targets_matching, { source, controller })) return false;
+  } else if (spec.targets_matching) {
     // "A spell that targets a creature you control" (CR 115.1): one of the spell's or
     // ability's object targets, as chosen (CR 601.2c), is such a thing. Players are
     // encoded as negative ids and are not objects.

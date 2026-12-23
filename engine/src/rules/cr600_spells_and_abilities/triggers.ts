@@ -30,6 +30,7 @@ import { chooseModes, modalEffect } from "./modes";
 import { execute, newResolution } from "./resolve";
 import { includesPlayers, targetsAPlayer, walk } from "./effect_props";
 import { CastError } from "./cast_error";
+import { TURN_OBJECT_EVENTS, turnObjectCount } from "../turn_objects";
 import { abilityIsTargeted, announceDivision, announceTargets, candidatesFor, settleTargetChoices, targetablePlayers, targetBounds, targetedNodes } from "./targeting";
 
 const TRIGGERED: number = ir("AbilityKind.TRIGGERED");
@@ -143,7 +144,7 @@ export function collectTriggers(game: Game, e: GameEvent): void {
     const obj = game.objects.get(objectId);
     if (obj === undefined || obj.phasedOut) continue;
     const trigger = ability.trigger!;
-    if (!functionsIn(trigger).has(obj.zone) && !castTriggerOnTheStack(obj, trigger)) continue;
+    if (!functionsIn(trigger).has(obj.zone) && !castTriggerOnTheStack(obj, trigger) && !castAlternativeOnTheStack(obj, trigger)) continue;
     if (!hasTheAbilityNow(game, obj, ability)) continue;
     if (!conditionMet(game, obj, trigger, e)) continue;
     found.push([obj, ability]);
@@ -232,6 +233,22 @@ function sourceFor(game: Game, obj: GameObject, ability: Ability, e: GameEvent):
 /** CR 113.6k: "when you cast this spell" functions on the stack. */
 function castTriggerOnTheStack(obj: GameObject, trigger: TriggerCondition): boolean {
   return obj.zone === Zone.STACK && eventKinds(trigger).has(EventKind.CAST_SPELL) && trigger.subject != null && flag(trigger.subject.source_only);
+}
+
+/** "When you cast this spell and whenever this creature attacks": the cast half of a disjunction, on the stack. */
+function castAlternativeOnTheStack(obj: GameObject, trigger: TriggerCondition): boolean {
+  return list(trigger.alternatives).some((alt) => castTriggerOnTheStack(obj, alt));
+}
+
+/**
+ * CR 113.6k: each trigger condition of one ability functions where it can
+ * trigger from: "when you cast this spell" on the stack only, the other
+ * half where the ability says (the battlefield unless it names zones).
+ */
+function alternativeFunctionsHere(source: GameObject, trigger: TriggerCondition, alt: TriggerCondition): boolean {
+  const castThis = eventKinds(alt).has(EventKind.CAST_SPELL) && alt.subject != null && flag(alt.subject.source_only);
+  if (castThis) return source.zone === Zone.STACK;
+  return source.zone !== Zone.STACK || functionsIn(trigger).has(Zone.STACK);
 }
 
 /**
@@ -563,7 +580,10 @@ export function conditionMet(game: Game, source: GameObject, trigger: TriggerCon
   const alternatives = list(trigger.alternatives);
   if (alternatives.length > 0) {
     // A disjunction; an intervening-if written after it belongs to the whole (CR 603.4).
-    return alternatives.some((alt) => conditionMet(game, source, alt, e)) && checkInterveningIf(game, source, trigger, e);
+    return (
+      alternatives.some((alt) => alternativeFunctionsHere(source, trigger, alt) && conditionMet(game, source, alt, e)) &&
+      checkInterveningIf(game, source, trigger, e)
+    );
   }
   if (!eventKinds(trigger).has(e.kind)) return false;
   if (!rightPhase(trigger, e)) return false;
@@ -634,11 +654,23 @@ export function conditionMet(game: Game, source: GameObject, trigger: TriggerCon
  * Whether this is the nth such event for this player this turn (counted after
  * recording). Becoming a target is counted per object: by your spells and
  * abilities with "you control", else anyone's (CR 603.2). Python `_is_nth_this_turn`.
+ *
+ * F132: an ordinal that names what it counts - "their first *noncreature*
+ * spell each turn", "when *this creature* attacks for the first time each
+ * turn" - counts only the events about such a thing, each judged as it was
+ * when it happened (`turnObjects`): the creature spell cast earlier doesn't
+ * use up Esper Sentinel's first, and another attacker declared first doesn't
+ * use up Aurelia's (CR 603.2). A spell countered or resolved since still
+ * counts; a copy put on the stack was never cast (CR 707.10) and isn't there.
  */
 function isNthThisTurn(game: Game, trigger: TriggerCondition, e: GameEvent, source: GameObject): boolean {
   if (e.kind === EventKind.TARGETED) {
     const who = trigger.source != null ? source.controller : "any";
     return (game.turnHistory.get(targetedCountKey(e.objectId, who)) ?? 0) === num(trigger.ordinal);
+  }
+  if (trigger.subject != null && TURN_OBJECT_EVENTS.has(e.kind)) {
+    const seen = turnObjectCount(game, [e.kind], trigger.subject, [e.player], { source: source.id, controller: source.controller });
+    return seen === num(trigger.ordinal);
   }
   const total = game.turnHistory.get(turnHistoryCountKey(e.kind, e.player)) ?? 0;
   return total === num(trigger.ordinal);

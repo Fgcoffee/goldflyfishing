@@ -1287,6 +1287,86 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "play a land or cast a spell", "plays a land
+  from exile or casts a spell from exile".** Two events (CR 305.1 playing
+  a land, 601.2i casting), either of which triggers it (CR 603.2), as
+  `alternatives`. The land is on the battlefield once played; "from exile"
+  is where it was played from: the LAND_PLAYED event now carries its
+  origin (`fromZone`, both engines) and the trigger's `from_zones` asks it.
+  Before, these read as the land half alone, silently dropping "or cast a
+  spell" (The Endstone, Infernal Sovereign fired on lands only), and "a
+  land from exile" asked for a land still in exile, which never matched
+  (Pia Nalaar, Urianger, Gwen Stacy never fired). Refused: one half only
+  saying where from (Shadow of the Goblin's "or cast a spell from anywhere
+  other than your hand" may cover both). Flubs, Rocco and the Cemetery
+  pair now stop at their effects. Tests: `triggers_a_real.test.ts` (The
+  Endstone: a land and a Shock each draw; Pia Nalaar: a land from the hand
+  and a Shock don't, a land from exile does).
+- **Triggers, list A (23 Dec): "cast a spell while ...".** "Whenever you
+  cast a spell while this is attacking" (Fire Lord Azula), "while this
+  enchantment has two or more quest counters on it" (Pyromancer
+  Ascension), "When you cast this spell while you control a creature /
+  your commander" (Social Snub, Ancestral Communion): part of the trigger
+  event (CR 603.2), checked as the spell is cast and not again; only an
+  "if" right after the condition is an intervening "if" (CR 603.4).
+  `trigger_if`, as `_attacks_while` already writes it, read with the
+  clause condition reader, whole and ending the condition; refused when
+  it names something referred to earlier ("its power"). Fire Lord Azula
+  and Social Snub read whole; Ancestral Communion stops at its effect.
+  Tests: `triggers_a_real.test.ts` (Azula: Shock not attacking, then
+  copied while attacking; Social Snub with and without a creature).
+- **Triggers, list A (23 Dec): "during their turn", "during each of your
+  turns", "for the first time during each of ... turns".** An intervening
+  if (CR 603.4; a turn can't end while the ability waits, CR 500.2, so the
+  same on resolution). "During your turn / each of your turns": it's your
+  turn. "During their turn / each of their turns", after a trigger about
+  another player ("a player casts their second spell", "an opponent loses
+  life"): it's that player's turn - EVENT_PLAYERS_TURN (built for draws
+  and life by the list C triggers, 23 Dec), here extended to a cast by
+  another player.
+  With an ordinal the count is per player per turn, so "their second spell
+  during their turn" is the second that turn, in their turn. "For the
+  first time during ..." is the ordinal 1 and the "during" reader. Refused:
+  "during their turn" after "you cast", and when the effect says "they",
+  "them" or "their" (the body read Unstable Glyphbridge's "they can't
+  attack you" as the spell). The Council of Four (both abilities), Cat
+  Collector and Valgavoth read whole; Rashmi and Ragavan stops at its
+  effect. Tests: `triggers_a_real.test.ts` (The Council of Four: the
+  other player's two spells don't, the active player's second does).
+- **Triggers, list A (23 Dec): "a spell that targets only this creature /
+  only a single creature you control"; fix to "a spell that targets".**
+  CR 115.9c: one different object or player was chosen as its targets (the
+  same object chosen twice is one), and its current state matches (CR
+  115.9b: an object gone from its zone is ignored). New ObjectFilter field
+  `targets_only` (default false) beside `targets_matching`; Python and TS
+  matchers. "A single" reads as "a". Refused: "only you", "only one or
+  more ...", Ivy's "a single creature other than this" (the noun doesn't
+  read). Fix: the effect's "it", "its", "those", "that creature" were read
+  by the body as the spell the trigger is about, so Fabled Hero, Favored
+  Hoplite, Lagonna-Band Trailblazer, Sage of Hours and Bloodcrazed
+  Hoplite ("put a +1/+1 counter on it": the creature) were putting
+  counters on the spell, and Loki's "gain control of that creature" would
+  take the spell: such effects are refused again, unless the effect named
+  a thing of its own first ("tap target creature ... that creature",
+  "reveal a card ... put it") or says "its owner/controller/power".
+  Leyline of Resonance and Reflective Golem read whole; Zada, Mirrorwing
+  Dragon, Precursor Golem, Feather, Frontline Heroism and Exterminator
+  Magmarch stop at their effects. Tests: `triggers_a_real.test.ts`
+  (Leyline of Resonance with Giant Growth on your Bears and theirs, Shock;
+  the matcher with one target twice, two targets, a player).
+- **Triggers, list A (23 Dec): "When you cast this spell and whenever this
+  creature attacks".** CR 113.6k: a trigger condition that can't trigger
+  from the battlefield functions in the zones it can trigger from, and
+  other conditions of the same ability may function in different zones.
+  The parser now keeps the two halves as `alternatives` when the first is
+  "when you cast this spell" and the second a battlefield trigger; the
+  engine (`triggers.ts` `alternativeFunctionsHere`) checks the cast half
+  only while the object is on the stack and the other half only off it
+  (unless the ability says it functions on the stack). Cityscape Leveler
+  and Titans' Vanguard read whole. Refused: Eldrazi Repurposer's "and when
+  this creature dies" (both halves off the battlefield; the departed-card
+  path isn't checked for it). Tests: `triggers_a_real.test.ts` (Titans'
+  Vanguard cast with another on the battlefield, then that one attacks).
 - **Triggers, list A (23 Dec): "other than your first spell each turn",
   "cast a black spell or a Swamp you control enters".** "A spell other than
   your first spell each turn / that turn" (Arcbound Tracker; Geralf with
@@ -1487,6 +1567,36 @@ things, which I haven't started (for the auditor to decide):
   Gorespawn, Frontier Warmonger, Firkraag, Squall: whether that is one
   trigger or one per opponent attacked isn't settled by the CR text, and
   "those creatures" again), Coveted Jewel ("and aren't blocked").
+- **F132 (23 Dec): an ordinal that names what it counts.** "Whenever an
+  opponent casts their first noncreature spell each turn" fires on that
+  player's first *noncreature* spell this turn, not their first spell (CR
+  603.2: the ability's own words); both engines counted every spell, so a
+  creature spell first switched Esper Sentinel off for the turn. Now
+  `isNthThisTurn` / `_is_nth_this_turn` count, for an ordinal with a
+  subject, only this turn's events of that kind by that player about
+  something the subject matches, each as it was then: TS `turnObjects`,
+  Python's new `Game.turn_objects` (CAST_SPELL and ATTACKS, characteristics
+  taken when the event happened; cleared with `turn_history`). The spell is
+  on the stack when it becomes cast (CR 601.2i), so it is judged then; one
+  that resolved or was countered since still counted, spells cast before
+  the permanent arrived count, and a copy put on the stack was never cast
+  (CR 707.10). The same bug hit "whenever this creature attacks for the
+  first time each turn" (Aurelia, Fear of Missing Out): every attacker the
+  player declared counted, so another creature earlier in the declaration
+  used up Aurelia's first attack; it now counts this creature's attacks.
+  Cards: Esper Sentinel (condition; its effect is still unread), Shadow in
+  the Warp, The Frightful Four, Queen of Dale, Valeria Richards, Tuvasa,
+  Arcane Bombardment, Double Vision, Kalamax, Psemilla, Aquatic Alchemist,
+  Zenith Chronicler, Torgal, Lady Loki, Sapphire Collector ("second ... in a
+  turn"), The Fantasticar ("fourth", now read). Refused in the parser: a
+  noun that couldn't be judged from the spell as cast (anything outside
+  what `_known_afterwards` keeps, or a mana value / power compared with
+  something other than a number, e.g. "of the chosen type", "greater than
+  this creature's power"; no printed card yet). Not touched: Sevinne ("from
+  your graveyard", unread as before), Discreet Retreat ("outlaw spell"
+  isn't a noun the reader knows), "draws their second card" (no noun). Not
+  scaled by a loop shortcut: Python's `turn_objects` keeps only the cycles
+  actually played.
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying

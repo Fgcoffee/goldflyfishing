@@ -9,7 +9,7 @@ from mtgfish.parser.tokens import Stream
 from mtgfish.parser.triggers import parse_trigger
 from mtgfish.rules.kernel.enums import CardType, Zone
 from mtgfish.rules.kernel.events import EventKind
-from mtgfish.rules.kernel.query import ControllerRelation, PlayerScope
+from mtgfish.rules.kernel.query import ConditionKind, ControllerRelation, PlayerScope
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -73,9 +73,8 @@ def test_one_or_more_permanents_without_those():
 @pytest.mark.parametrize(
     "text",
     [
-        # "only" (a single target, CR 115.1) isn't the existence check.
-        "Whenever you cast an instant or sorcery spell that targets only this creature, copy that spell.",
-        "Whenever you cast a spell that targets only a single creature you control, copy that spell.",
+        # "only" is read (CR 115.9c, test_targets_only below), but not "only you".
+        "Whenever you cast a spell that targets only you, copy that spell.",
         # Players among the targets.
         "Whenever an opponent casts a spell that targets you or a creature you control, you may draw a card.",
         # CR 700.9: modified also means equipped or enchanted by its controller's Aura.
@@ -295,3 +294,139 @@ def test_exactly_two_colors_refused():
     stream = Stream.of("Whenever you cast a spell that's exactly two colors, draw a card.")
     t = parse_trigger(stream)
     assert t is None or stream.tokens[stream.mark() - 1].text != ","
+
+
+# -- "When you cast this spell and whenever this creature attacks" ----------
+
+
+def test_cast_this_and_attacks():
+    t, whole = _read(
+        "When you cast this spell and whenever this creature attacks, put a +1/+1 counter on each colorless creature you control."
+    )
+    assert whole
+    cast, attacks = t.alternatives
+    assert cast.event_kinds == frozenset({EventKind.CAST_SPELL}) and cast.subject.source_only
+    assert attacks.event_kinds == frozenset({EventKind.ATTACKS})
+
+
+def test_cast_this_and_dies_refused():
+    stream = Stream.of("When you cast this spell and when this creature dies, create a 0/1 colorless Eldrazi Spawn creature token.")
+    t = parse_trigger(stream)
+    assert t is None or not t.alternatives
+
+
+# -- "a spell that targets only ..." (CR 115.9c) -----------------------------
+
+
+@pytest.mark.parametrize(
+    ("text", "source_only"),
+    [
+        ("Whenever a player casts an instant or sorcery spell that targets only this creature, draw a card.", True),
+        ("Whenever you cast an instant or sorcery spell that targets only this, draw a card.", True),
+        ("Whenever you cast a spell that targets only a single creature you control, draw a card.", False),
+        ("Whenever a player casts an instant or sorcery spell that targets only a single Golem, draw a card.", False),
+    ],
+)
+def test_targets_only(text, source_only):
+    t, whole = _read(text)
+    assert whole
+    assert t.subject.targets_only and t.subject.targets_matching is not None
+    assert bool(t.subject.targets_matching.source_only) is source_only
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Whenever you cast a spell that targets only you, draw a card.",
+        "Whenever you cast a spell that targets only one or more creatures, draw a card.",
+    ],
+)
+def test_targets_only_refused(text):
+    stream = Stream.of(text)
+    t = parse_trigger(stream)
+    assert t is None or stream.tokens[stream.mark() - 1].text != ","
+
+
+# -- "during their turn", "during each of your turns" -----------------------
+
+
+@pytest.mark.parametrize(
+    ("text", "ordinal", "theirs"),
+    [
+        ("Whenever a player casts their second spell during their turn, you create a 2/2 white Knight creature token.", 2, True),
+        ("Whenever an opponent casts a spell during their turn, draw a card.", 0, True),
+        ("Whenever an opponent loses life for the first time during each of their turns, draw a card.", 1, True),
+        ("Whenever you cast your first spell during each of your turns, draw a card.", 1, False),
+        ("Whenever you gain life for the first time during each of your turns, draw a card.", 1, False),
+    ],
+)
+def test_during_their_turn(text, ordinal, theirs):
+    t, whole = _read(text)
+    assert whole and t.ordinal == ordinal
+    expected = ConditionKind.EVENT_PLAYERS_TURN if theirs else ConditionKind.IS_YOUR_TURN
+    assert t.intervening_if.kind is expected
+
+
+def test_during_their_turn_needs_another_player():
+    stream = Stream.of("Whenever you cast a spell during their turn, draw a card.")
+    t = parse_trigger(stream)
+    assert t is None or stream.tokens[stream.mark() - 1].text != ","
+
+
+def test_during_their_turn_refused_when_the_effect_says_they():
+    stream = Stream.of(
+        "Whenever an opponent casts a spell during their turn, they can't attack you or planeswalkers you control this turn."
+    )
+    t = parse_trigger(stream)
+    assert t is None or stream.tokens[stream.mark() - 1].text != ","
+
+
+# -- "cast a spell while ..." (CR 603.2: part of the trigger event) ---------
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Whenever you cast a spell while this is attacking, copy that spell. You may choose new targets for the copy.",
+        "Whenever you cast an instant or sorcery spell while this enchantment has two or more quest counters on it, you may copy that spell.",
+        "When you cast this spell while you control a creature, you may copy this spell.",
+    ],
+)
+def test_cast_while(text):
+    t, whole = _read(text)
+    assert whole and t.trigger_if is not None and not t.trigger_if.is_always
+    assert t.intervening_if.is_always
+
+
+def test_cast_while_refers_back_refused():
+    stream = Stream.of("Whenever you cast a spell while its power is 4 or greater, draw a card.")
+    t = parse_trigger(stream)
+    assert t is None or stream.tokens[stream.mark() - 1].text != ","
+
+
+# -- "play a land or cast a spell" ------------------------------------------
+
+
+def test_play_or_cast():
+    t, whole = _read("Whenever you play a land or cast a spell, draw a card.")
+    assert whole
+    land, cast = t.alternatives
+    assert land.event_kinds == frozenset({EventKind.LAND_PLAYED}) and not land.from_zones
+    assert cast.event_kinds == frozenset({EventKind.CAST_SPELL}) and not cast.subject.cast_from
+
+
+def test_play_or_cast_from_exile():
+    t, whole = _read("Whenever a player plays a land from exile or casts a spell from exile, draw a card.")
+    assert whole
+    land, cast = t.alternatives
+    assert land.from_zones == frozenset({Zone.EXILE}) and land.subject.zones == frozenset({Zone.BATTLEFIELD})
+    assert cast.subject.cast_from == frozenset({Zone.EXILE})
+    assert cast.players.scope is PlayerScope.EACH_PLAYER
+
+
+def test_play_or_cast_one_sided_origin_refused():
+    stream = Stream.of(
+        "Whenever you play a land or cast a spell from anywhere other than your hand, this enchantment deals 1 damage to each opponent."
+    )
+    t = parse_trigger(stream)
+    assert t is None or not t.alternatives

@@ -1,0 +1,125 @@
+{
+ "ir_version": 2,
+ "oracle_id": "4d81db0d-2f56-42ac-92ce-249a34d262d4",
+ "name": "Shadow in the Warp",
+ "card_hash": "2b597896f58bad69455efb8ca3df0e24",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "4d81db0d-2f56-42ac-92ce-249a34d262d4",
+  "name": "Shadow in the Warp",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Shadow in the Warp",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "The first creature spell you cast each turn costs {2} less to cast.\nWhenever an opponent casts their first noncreature spell each turn, this enchantment deals 2 damage to that player.",
+    "colors": 24
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 24,
+  "commander_legal": true,
+  "edhrec_rank": 3660,
+  "scryfall_uri": "https://scryfall.com/card/40k/140/shadow-in-the-warp?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "4d81db0d-2f56-42ac-92ce-249a34d262d4",
+   "name": "Shadow in the Warp",
+   "face": 0,
+   "face_name": "Shadow in the Warp",
+   "card_hash": "2b597896f58bad69455efb8ca3df0e24",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "spell-cost-reduction",
+       "text": "The first creature spell you cast each turn costs {2} less to cast."
+      }
+     ],
+     "text": "The first creature spell you cast each turn costs {2} less to cast."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 50,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13002
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "text": "deal damage"
+      }
+     ],
+     "text": "Whenever an opponent casts their first noncreature spell each turn, this enchantment deals 2 damage to that player.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_none": 4,
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 1
+      },
+      "ordinal": 1,
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
