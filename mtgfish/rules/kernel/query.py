@@ -717,6 +717,10 @@ class ObjectFilter:
     counter_constraint: NumericConstraint | None = None
     attached_to: ObjectFilter | None = None
     has_attached: ObjectFilter | None = None
+    #: "A spell *that targets a creature you control*" (heroic, CR 115.1,
+    #: 601.2c): a spell or ability on the stack one of whose chosen object
+    #: targets matches this filter, read with the same source and controller.
+    targets_matching: ObjectFilter | None = None
 
     # -- abilities ----------------------------------------------------------
     has_keyword: tuple[str, ...] = ()
@@ -919,6 +923,8 @@ class ObjectFilter:
             parts.append(f"attached to {self.attached_to.describe()}")
         if self.has_attached is not None:
             parts.append(f"with {self.has_attached.describe()} attached")
+        if self.targets_matching is not None:
+            parts.append(f"that targets {self.targets_matching.describe()}")
         return parts
 
     def _zone_phrase(self) -> list[str]:

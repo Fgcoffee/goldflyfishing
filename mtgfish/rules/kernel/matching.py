@@ -357,6 +357,16 @@ def matches(
         ):
             return False
 
+    if spec.targets_matching is not None:
+        # CR 115.1: one of the spell's or ability's object targets is such a thing.
+        if not any(
+            matches(game, game.objects[t], spec.targets_matching, source=source, controller=controller)
+            for group in obj.targets
+            for t in group
+            if isinstance(t, int) and t in game.objects
+        ):
+            return False
+
     return True
 
 
