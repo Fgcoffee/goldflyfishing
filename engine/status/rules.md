@@ -1287,6 +1287,30 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "your first spell with {X} in its mana
+  cost each turn", "your first outlaw spell each turn".** Ordinals that
+  count only what they name (F132, CR 603.2): the mana cost is a
+  characteristic (CR 202.1, 107.3), judged from the spell as it was cast,
+  so `mana_cost_has_x` joins what an ordinal may ask; "outlaw" (CR 700.12)
+  after an ordinal has no article. Zimone, Owlin Spiralmancer, Discreet
+  Retreat and Lattice Library's trigger read whole. Refused: an X in the
+  effect (Nev, the Practical Dean's "put X counters": the spell's X).
+  Tests: `triggers_a_real.test.ts` (Zimone: a Shock first doesn't use up
+  the first, the first Blaze triggers, the second doesn't; Discreet
+  Retreat the same with Spectral Sailor).
+- **Triggers, list A (23 Dec): "an Aura spell that targets a modified
+  permanent you control", "a spell they don't own".** Modified is CR
+  700.9: a counter on it, an Equipment attached, or an Aura its controller
+  controls attached (the matchers' `modified`); the noun reader writes only
+  the first ("with a counter on it"), so the trigger reader puts
+  `modified` back for the spell's target (Pearl-Ear). "A spell they don't
+  own" (Gonti, Night Minister): new ObjectFilter field
+  `owned_by_controller` (default null), false here: the spell's owner
+  (CR 108.3) isn't its controller, who cast it (CR 601.2a); both
+  matchers, schema regenerated. Tests: `triggers_a_real.test.ts`
+  (Pearl-Ear: Pacifism on plain Bears doesn't, on Bears with a counter
+  does; Gonti: a Shock its caster owns doesn't, one owned by the other
+  player does).
 - **Triggers, list A (23 Dec): "play a land or cast a spell", "plays a land
   from exile or casts a spell from exile".** Two events (CR 305.1 playing
   a land, 601.2i casting), either of which triggers it (CR 603.2), as

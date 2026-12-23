@@ -235,6 +235,8 @@ _STILL_KNOWN = frozenset(
         "colors_none", "must_be_colorless", "must_be_coloured", "must_be_multicolored",
         "must_be_monocolored", "named", "not_named", "other_than_source", "is_token",
         "is_ability", "mana_value", "power", "toughness", "zones", "any_of",
+        # "with {X} in its mana cost" (CR 107.3): the mana cost, a characteristic.
+        "mana_cost_has_x",
     }
 )  # fmt: skip
 

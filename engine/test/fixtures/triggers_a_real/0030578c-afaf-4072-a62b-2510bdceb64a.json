@@ -1,0 +1,162 @@
+{
+ "ir_version": 2,
+ "oracle_id": "0030578c-afaf-4072-a62b-2510bdceb64a",
+ "name": "Lattice Library",
+ "card_hash": "e913ff5e9ad4fdf7c1d5117bce1149e8",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "0030578c-afaf-4072-a62b-2510bdceb64a",
+  "name": "Lattice Library",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Lattice Library",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 1,
+       "text": "{X}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "This enchantment enters with X study counters on it.\nWhen this enchantment enters and whenever you cast your first spell with {X} in its mana cost each turn, create a 0/0 green and blue Fractal creature token. Put a number of +1/+1 counters on it equal to the number of study counters on this enchantment.",
+    "colors": 16
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 9373,
+  "scryfall_uri": "https://scryfall.com/card/soc/40/lattice-library?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "0030578c-afaf-4072-a62b-2510bdceb64a",
+   "name": "Lattice Library",
+   "face": 0,
+   "face_name": "Lattice Library",
+   "card_hash": "e913ff5e9ad4fdf7c1d5117bce1149e8",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "amount": {
+        "$": "Value",
+        "kind": 1
+       },
+       "counter_type": "study",
+       "text": "enters with counters"
+      }
+     ],
+     "text": "This enchantment enters with X study counters on it."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Token",
+        "colors": 18
+       },
+       "text": "create token"
+      },
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "put-counters-counted",
+       "text": "Put a number of +1/+1 counters on it equal to the number of study counters on this enchantment."
+      }
+     ],
+     "text": "When this enchantment enters and whenever you cast your first spell with {X} in its mana cost each turn, create a 0/0 green and blue Fractal creature token. Put a number of +1/+1 counters on it equal to the number of study counters on this enchantment.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1,
+        20
+       ]
+      },
+      "alternatives": [
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          1
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "when this enters"
+       },
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          20
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "zones": {
+          "$set": [
+           4
+          ]
+         },
+         "is_ability": false,
+         "mana_cost_has_x": true
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "ordinal": 1,
+        "text": "whenever a player casts a spell"
+       }
+      ],
+      "text": "when this enters and whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

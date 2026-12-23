@@ -307,6 +307,9 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   const notCastFrom = numSet(spec.not_cast_from);
   if (notCastFrom.size > 0 && (obj.castFrom === null || castFromAny(obj, notCastFrom))) return false;
 
+  // "a spell they don't own" (CR 108.3; a spell's controller is who cast it, CR 601.2a).
+  if (spec.owned_by_controller != null && (obj.owner === obj.controller) !== spec.owned_by_controller) return false;
+
   if (spec.targets_matching && spec.targets_only) {
     // CR 115.9c: "targets only [something]" - one different object or player was
     // chosen as its targets, and it is that; CR 115.9b: an object no longer in

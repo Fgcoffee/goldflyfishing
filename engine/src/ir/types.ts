@@ -291,6 +291,7 @@ export interface ObjectFilter {
   attached_to?: ObjectFilter | null;  // default null
   has_attached?: ObjectFilter | null;  // default null
   targets_matching?: ObjectFilter | null;  // default null
+  owned_by_controller?: boolean | null;  // default null
   targets_only?: boolean;  // default false
   cast_from?: { $set: Array<EnumZone> };  // default {"$set": []}
   not_cast_from?: { $set: Array<EnumZone> };  // default {"$set": []}
