@@ -40,6 +40,9 @@ class Resolution:
     #: Targets chosen at announcement (CR 601.2c), one tuple per targeting
     #: effect in the order the effects appear.
     targets: tuple = ()
+    #: The illegal ones among them, as (slot, target), found once as the spell
+    #: or ability began to resolve (CR 608.2b); None with nothing on the stack.
+    illegal_targets: frozenset | None = None
     x_value: int = 0
     #: How big the triggering event was, for "that many" and "that much".
     event_amount: int = 0
@@ -460,13 +463,21 @@ def _objects(
             obj = game.objects.get(object_id)
             if obj is None:
                 continue
-            if effect.targets is not None and not matches(
-                game,
-                obj,
-                effect.targets,
-                source=resolution.source,
-                controller=resolution.controller,
-            ):
+            if resolution.illegal_targets is not None:
+                # Asked once, as the resolution began: a target that an
+                # earlier instruction of the same spell changed is still its
+                # target.
+                slot = resolution.target_index - 1
+                legal = obj.is_live and (slot, object_id) not in resolution.illegal_targets
+            else:
+                legal = effect.targets is None or matches(
+                    game,
+                    obj,
+                    effect.targets,
+                    source=resolution.source,
+                    controller=resolution.controller,
+                )
+            if not legal:
                 # CR 608.2b: an illegal target is skipped, not substituted.
                 game.log.record(game, f"Target {obj} is no longer legal", kind="fizzle")
                 continue
@@ -625,7 +636,14 @@ def _targeted_players(resolution: Resolution, effect: Effect, chosen) -> list[Pl
     """
     from ..kernel.ids import is_player_target, target_player
 
-    return [target_player(target) for target in chosen if is_player_target(target)]
+    # CR 608.2b: a player who gained hexproof since is no longer legal.
+    illegal = resolution.illegal_targets or ()
+    slot = resolution.target_index - 1
+    return [
+        target_player(target)
+        for target in chosen
+        if is_player_target(target) and (slot, target) not in illegal
+    ]
 
 
 def _trigger_event(resolution: Resolution):
@@ -1342,12 +1360,17 @@ def _do_restriction(resolution: Resolution, effect: Effect) -> None:
         found = tuple(obj.id for obj in _objects(resolution, effect))
         if not found:
             return
-        pinned_objects = ObjectFilter(
-            specific=found, zones=frozenset({Zone.BATTLEFIELD})
-        )
+        pinned_objects = ObjectFilter(specific=found, zones=frozenset())
     for restriction in effect.restrictions:
         if pinned_objects is not None and restriction.subject in (None, effect.targets):
             restriction = replace(restriction, subject=pinned_objects)
+        # "That creature can't block": which one is known only now, and
+        # nothing could answer it later.
+        subject = _named_now(resolution, effect, restriction.subject or effect.targets)
+        counterpart = _named_now(resolution, effect, restriction.counterpart)
+        if subject is _NOTHING or counterpart is _NOTHING:
+            continue
+        restriction = replace(restriction, subject=subject, counterpart=counterpart)
         players = restriction.players or effect.players
         if chosen is not None:
             pinned = chosen
@@ -1373,6 +1396,20 @@ def _do_restriction(resolution: Resolution, effect: Effect) -> None:
                 )
             continue
         _register_restriction(resolution, effect, restriction)
+
+
+_NOTHING = object()
+
+
+def _named_now(resolution: Resolution, effect: Effect, spec):
+    """A filter that refers to what this resolution acted on, or was
+    triggered by, as the objects it means; any other as it is."""
+    from ..kernel.query import ObjectFilter
+
+    if spec is None or not (spec.remembered or spec.trigger_source or spec.from_pile):
+        return spec
+    found = tuple(o.id for o in _objects(resolution, replace(effect, targets=spec, is_targeted=False, same_target=False)))
+    return ObjectFilter(specific=found, zones=frozenset()) if found else _NOTHING
 
 
 def _register_restriction(resolution: Resolution, effect: Effect, restriction) -> None:
@@ -2270,13 +2307,17 @@ def _do_goad(resolution: Resolution, effect: Effect) -> None:
 
 
 def _do_counter_spell(resolution: Resolution, effect: Effect) -> None:
-    """CR 701.5: remove a spell from the stack and put it in its graveyard."""
+    """CR 701.6a: remove a spell from the stack and put it in its graveyard."""
+    from ..cr500_turn_structure.restrictions import Act, prohibited
+
     game = resolution.game
     for obj in _objects(resolution, effect):
         if obj.zone is not Zone.STACK:
             continue
         chars = game.characteristics(obj)
-        if chars.has_keyword("Can't be countered"):
+        if chars.has_keyword("Can't be countered") or prohibited(
+            game, Act.BE_COUNTERED, obj=obj, counterpart=game.objects.get(resolution.source)
+        ):
             game.log.record(game, f"{obj} can't be countered", kind="effect")
             continue
         game.emit(Event(EventKind.COUNTERED, object_id=obj.id, source=resolution.source))
@@ -3428,9 +3469,14 @@ def _do_prevent_damage(resolution: Resolution, effect: Effect) -> None:
     # registered with the *targeting filter* as its subject, so "prevent all
     # damage that would be dealt to target creature this turn" protected
     # every creature on the battlefield.
+    # "Damage that would be dealt by it" (Ignoble Soldier): which one is known
+    # only now.
+    dealer = _named_now(resolution, effect, effect.damage_source)
+    if dealer is _NOTHING:
+        return
     for targets, players in _bound_recipients(resolution, effect, each=not everything):
         built = replacement_from_effect(
-            _replace(effect, targets=targets, players=players, is_targeted=False),
+            _replace(effect, targets=targets, players=players, damage_source=dealer, is_targeted=False),
             source=resolution.source,
             controller=resolution.controller,
             duration=int(effect.duration),

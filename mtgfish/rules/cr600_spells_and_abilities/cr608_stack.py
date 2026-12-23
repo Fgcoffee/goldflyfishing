@@ -92,6 +92,7 @@ def _resolve_ability(game: Game, obj: GameObject) -> None:
         controller=obj.controller,
         stack_object=obj,
         targets=obj.targets,
+        illegal_targets=_illegal_targets(game, obj),
         x_value=obj.x_value,
         event_amount=getattr(obj.trigger_event, "amount", 0) or 0,
         # CR 603.7c: a delayed ability's "it" was fixed when it was created.
@@ -274,6 +275,7 @@ def _resolve_spell(game: Game, obj: GameObject) -> None:
         controller=obj.controller,
         stack_object=obj,
         targets=obj.targets,
+        illegal_targets=_illegal_targets(game, obj),
         x_value=obj.x_value,
     )
     # CR 608.2: from here to the move below is the spell's resolution, which
@@ -450,65 +452,78 @@ def _apply_enters_with_counters(game: Game, permanent: GameObject) -> None:
 # ---------------------------------------------------------------------------
 
 
+def _targeting_nodes(game: Game, obj: GameObject) -> list:
+    """The targeting instructions of something on the stack, one per slot of
+    its targets. A spell's, with what an Aura enchants (CR 303.4a): an Aura
+    whose target is illegal does not enter the battlefield (CR 608.3b)."""
+    from .cr601_casting import targeted_nodes, targeting_effects
+
+    if obj.ability is None:
+        return targeting_effects(game, obj)
+    # CR 700.2c: the targets belong to the modes that were chosen, so the
+    # unchosen ones are not walked - their slots do not exist.
+    return targeted_nodes(obj.ability.effects, obj.chosen_modes or None)
+
+
+def _target_still_legal(game: Game, on_stack: GameObject, effect, object_id: int) -> bool:
+    """CR 608.2b: whether something chosen as a target for this instruction is
+    still a legal one. What it gained since counts: hexproof, shroud and
+    protection (F137)."""
+    from ..cr100_game_concepts.actions import player_shielded_from
+    from ..kernel.ids import target_player
+    from ..kernel.matching import matches
+    from .cr601_casting import _has_protection_from
+
+    # The source of an ability that left is asked as it last was.
+    source = game.objects.get(on_stack.source) if on_stack.ability is not None else None
+    if source is None:
+        source = on_stack
+    if object_id < 0:
+        # CR 115.4: a player target, legal while in the game.
+        pid = target_player(object_id)
+        return not game.player(pid).has_lost and not player_shielded_from(
+            game, pid, source, on_stack.controller
+        )
+    candidate = game.objects.get(object_id)
+    if candidate is None:
+        return False
+    if effect.targets is not None and not matches(
+        game,
+        candidate,
+        effect.targets,
+        source=on_stack.source or on_stack.id,
+        controller=on_stack.controller,
+    ):
+        return False
+    return not _has_protection_from(game, candidate, source, on_stack.controller)
+
+
+def _illegal_targets(game: Game, on_stack: GameObject) -> frozenset:
+    """The illegal ones among the chosen targets, as (slot, target)."""
+    return frozenset(
+        (slot, object_id)
+        for slot, (effect, chosen) in enumerate(
+            zip(_targeting_nodes(game, on_stack), on_stack.targets, strict=False)
+        )
+        for object_id in chosen
+        if not _target_still_legal(game, on_stack, effect, object_id)
+    )
+
+
 def _all_targets_illegal(game: Game, obj: GameObject) -> bool:
     """CR 608.2b: countered only when *every* target is illegal.
 
     A spell with no targets at all never fizzles, and a spell with two targets
     where one died still resolves and does what it can to the survivor.
     """
-    if not obj.targets:
-        return False
-
-    from ..kernel.matching import matches
-
-    ability = obj.ability
-    if ability is not None:
-        effects = ability.effects
-    else:
-        effects = tuple(
-            effect
-            for a in game.characteristics(obj).abilities
-            if a.kind is AbilityKind.SPELL
-            for effect in a.effects
+    chosen = {
+        (slot, object_id)
+        for slot, (_, group) in enumerate(
+            zip(_targeting_nodes(game, obj), obj.targets, strict=False)
         )
-
-    # CR 700.2c: the targets belong to the modes that were chosen, so the
-    # unchosen ones are not walked - their slots do not exist.
-    from .cr601_casting import targeted_nodes
-
-    targeting_effects = targeted_nodes(effects, obj.chosen_modes or None)
-    if not targeting_effects:
-        return False
-
-    any_legal = False
-    for index, effect in enumerate(targeting_effects):
-        if index >= len(obj.targets):
-            break
-        for object_id in obj.targets[index]:
-            if object_id < 0:
-                # CR 115.4: a player target. A player is a legal target for as
-                # long as they are in the game - they cannot be destroyed,
-                # bounced or given hexproof by leaving the battlefield.
-                from ..kernel.ids import target_player
-
-                if not game.player(target_player(object_id)).has_lost:
-                    any_legal = True
-                continue
-            candidate = game.objects.get(object_id)
-            if candidate is None:
-                continue
-            if effect.targets is None or matches(
-                game,
-                candidate,
-                effect.targets,
-                source=obj.source or obj.id,
-                controller=obj.controller,
-            ):
-                any_legal = True
-                break
-        if any_legal:
-            break
-    return not any_legal
+        for object_id in group
+    }
+    return bool(chosen) and chosen <= _illegal_targets(game, obj)
 
 
 # ---------------------------------------------------------------------------

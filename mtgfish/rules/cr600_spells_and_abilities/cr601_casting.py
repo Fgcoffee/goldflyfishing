@@ -963,7 +963,9 @@ def _candidates_for(
         for candidate in find(
             game, effect.targets, source=source.id, controller=player_id
         )
-        if not _has_protection_from(game, candidate, source)
+        # CR 115.5: a spell on the stack is an illegal target for itself.
+        if not (candidate.id == source.id and source.zone is Zone.STACK)
+        and not _has_protection_from(game, candidate, source)
     ]
     if effect.targets is not None and effect.targets.includes_players:
         out.extend(
@@ -1316,25 +1318,32 @@ def _announce_targets(game: Game, spell: GameObject, controller: PlayerId) -> No
             )
 
 
-def _has_protection_from(game: Game, target: GameObject, source: GameObject) -> bool:
+def _has_protection_from(
+    game: Game, target: GameObject, source: GameObject, controller: PlayerId | None = None
+) -> bool:
     """Hexproof, shroud, and protection, as they apply to targeting (CR 702.11,
     702.16, 702.18).
 
     Ward is not here: ward does not stop the target being chosen, it adds a
     cost that must be paid or the spell is countered (CR 702.21).
+
+    ``controller`` is whose spell or ability it is: an ability on the stack
+    may have another controller than its source.
     """
     from ..cr100_game_concepts.actions import protected_from
     from ..kernel.matching import matches
 
     chars = game.characteristics(target)
+    if controller is None:
+        controller = source.controller
     if chars.has_keyword("Shroud"):
         return True
-    if chars.has_keyword("Hexproof") and target.controller != source.controller:
+    if chars.has_keyword("Hexproof") and target.controller != controller:
         return True
 
     # CR 702.11c: "hexproof from [quality]" only stops sources with it.
     for ability in chars.keyword_abilities("Hexproof from"):
-        if target.controller == source.controller:
+        if target.controller == controller:
             continue
         if ability.quality is None or matches(game, source, ability.quality):
             return True

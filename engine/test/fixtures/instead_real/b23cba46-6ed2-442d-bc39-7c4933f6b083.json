@@ -1,0 +1,136 @@
+{
+ "ir_version": 2,
+ "oracle_id": "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+ "name": "Unholy Heat",
+ "card_hash": "a7b0553861f0aa27b230f90d7e58ff3b",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+  "name": "Unholy Heat",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Unholy Heat",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Unholy Heat deals 2 damage to target creature or planeswalker.\nDelirium — Unholy Heat deals 6 damage instead if there are four or more card types among cards in your graveyard.",
+    "colors": 8,
+    "keywords": [
+     "Delirium"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 9457,
+  "scryfall_uri": "https://scryfall.com/card/otc/182/unholy-heat?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+   "name": "Unholy Heat",
+   "face": 0,
+   "face_name": "Unholy Heat",
+   "card_hash": "a7b0553861f0aa27b230f90d7e58ff3b",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 1,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_any": 36
+       },
+       "is_targeted": true,
+       "condition": {
+        "$": "Condition",
+        "kind": 2003,
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 4
+         }
+        },
+        "text": "a count among ...",
+        "value": {
+         "$": "Value",
+         "kind": 22001,
+         "filter": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": [
+            3
+           ]
+          },
+          "owner": 1
+         }
+        }
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 50,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_any": 36
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 6
+         },
+         "is_targeted": true,
+         "same_target": true,
+         "text": "deal damage"
+        }
+       ],
+       "otherwise": [
+        {
+         "$": "Effect",
+         "kind": 50,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_any": 36
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 2
+         },
+         "is_targeted": true,
+         "same_target": true,
+         "text": "deal damage"
+        }
+       ],
+       "text": "target, then if ... instead"
+      }
+     ],
+     "text": "this deals 2 damage to target creature or planeswalker. this deals 6 damage instead if there are four or more card types among cards in your graveyard."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

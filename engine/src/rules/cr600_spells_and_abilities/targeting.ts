@@ -9,6 +9,7 @@
 
 import { PlayerScopeValues } from "../../ir";
 import type { Ability, Effect, PlayerFilter } from "../../ir";
+import { Zone } from "../../kernel/enums";
 import { EventKind, event } from "../../kernel/events";
 import { agentFor, livingPlayers, player, type Game } from "../../kernel/game";
 import type { GameObject } from "../../kernel/gameobject";
@@ -136,7 +137,8 @@ export function candidatesFor(game: Game, source: GameObject, effect: Effect, pl
   const thatPlayer = boundPlayer !== NO_PLAYER ? boundPlayer : ((source.triggerEvent as { player?: PlayerId } | null)?.player ?? NO_PLAYER);
   const out = matchHooks()
     .find(game, effect.targets!, { source: source.id, controller: playerId, thatPlayer })
-    .filter((c) => !hasProtectionFrom(game, c, source))
+    // CR 115.5: a spell on the stack is an illegal target for itself.
+    .filter((c) => !(c.id === source.id && source.zone === Zone.STACK) && !hasProtectionFrom(game, c, source))
     .map((c) => c.id);
   if (includesPlayers(effect.targets)) {
     for (const p of livingPlayers(game)) {
@@ -382,18 +384,52 @@ export function announceTargets(game: Game, spell: GameObject, controller: Playe
   }
 }
 
-/** Shroud, hexproof, "hexproof from", protection, as they apply to targeting (CR 702.11, 702.16, 702.18). */
-export function hasProtectionFrom(game: Game, target: GameObject, source: GameObject): boolean {
+/**
+ * Shroud, hexproof, "hexproof from", protection, as they apply to targeting
+ * (CR 702.11, 702.16, 702.18). `controller` is whose spell or ability it is:
+ * an ability on the stack may have another controller than its source.
+ */
+export function hasProtectionFrom(game: Game, target: GameObject, source: GameObject, controller: PlayerId = source.controller): boolean {
   const chars = characteristicsOf(game, target);
   if (hasKeyword(chars, "Shroud")) return true;
-  if (hasKeyword(chars, "Hexproof") && target.controller !== source.controller) return true;
+  if (hasKeyword(chars, "Hexproof") && target.controller !== controller) return true;
   for (const ability of keywordAbilities(chars, "Hexproof from")) {
-    if (target.controller === source.controller) continue;
+    if (target.controller === controller) continue;
     const quality = ability.quality as { $?: string } | null | undefined;
     if (quality == null) return true;
     if (quality.$ === "ObjectFilter" && matchHooks().matches(game, source, ability.quality as never, {})) return true;
   }
   return protectedFrom(game, target, source);
+}
+
+/**
+ * CR 608.2b: whether something chosen as a target for this instruction is
+ * still a legal one, as the spell or ability on the stack begins to resolve.
+ * What it gained since counts: hexproof, shroud, protection (F137).
+ */
+export function targetStillLegal(game: Game, onStack: GameObject, effect: Effect, id: number): boolean {
+  // The source of an ability that left is asked as it last was.
+  const source = (onStack.ability !== null ? game.objects.get(onStack.source) : undefined) ?? onStack;
+  if (isPlayerTarget(id)) {
+    const pid = targetPlayer(id);
+    return !player(game, pid).hasLost && !playerShieldedFrom(game, pid, source, onStack.controller); // CR 115.4
+  }
+  const candidate = game.objects.get(id);
+  if (candidate === undefined) return false;
+  // "Target creature that player controls": the trigger event's player, as when it was chosen.
+  const thatPlayer = (onStack.triggerEvent as { player?: PlayerId } | null)?.player ?? NO_PLAYER;
+  const scope = { source: onStack.source || onStack.id, controller: onStack.controller, thatPlayer };
+  if (effect.targets != null && !matchHooks().matches(game, candidate, effect.targets, scope)) return false;
+  return !hasProtectionFrom(game, candidate, source, onStack.controller);
+}
+
+/** The illegal ones among the chosen targets, as "slot:target"; none for something that targets nothing. */
+export function illegalTargets(game: Game, onStack: GameObject, nodes: readonly Effect[]): Set<string> {
+  const out = new Set<string>();
+  nodes.forEach((node, slot) => {
+    for (const id of onStack.targets[slot] ?? []) if (!targetStillLegal(game, onStack, node, id)) out.add(`${slot}:${id}`);
+  });
+  return out;
 }
 
 /** Whether any of an ability's effects is targeted (Python `Ability.is_targeted`). */
