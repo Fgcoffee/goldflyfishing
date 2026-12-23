@@ -1,0 +1,221 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a9002245-0f33-48cb-96d3-fde884236eb5",
+ "name": "Absolver Thrull",
+ "card_hash": "987db5dab5b10a7a1c9438e2089b8aa5",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a9002245-0f33-48cb-96d3-fde884236eb5",
+  "name": "Absolver Thrull",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Absolver Thrull",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Thrull",
+      "Cleric"
+     ]
+    },
+    "oracle_text": "Haunt (When this creature dies, exile it haunting target creature.)\nWhen this creature enters or the creature it haunts dies, destroy target enchantment.",
+    "power": "2",
+    "toughness": "3",
+    "colors": 1,
+    "keywords": [
+     "Haunt"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 25658,
+  "scryfall_uri": "https://scryfall.com/card/gpt/1/absolver-thrull?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a9002245-0f33-48cb-96d3-fde884236eb5",
+   "name": "Absolver Thrull",
+   "face": 0,
+   "face_name": "Absolver Thrull",
+   "card_hash": "987db5dab5b10a7a1c9438e2089b8aa5",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 18003,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "is_targeted": true,
+       "text": "exile it haunting target creature"
+      }
+     ],
+     "text": "Haunt",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        3
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "uses_last_known_information": true,
+      "text": "when this permanent dies"
+     },
+     "keyword": "Haunt"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 18003,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "is_targeted": true,
+       "text": "exile it haunting target creature"
+      }
+     ],
+     "text": "Haunt",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        4
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "from_zones": {
+       "$set": [
+        4
+       ]
+      },
+      "during_own_resolution": true,
+      "text": "when this spell is put into a graveyard during its resolution"
+     },
+     "functions_in": {
+      "$set": [
+       3
+      ]
+     },
+     "keyword": "Haunt"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 29,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 8
+       },
+       "is_targeted": true,
+       "text": "destroy"
+      }
+     ],
+     "text": "When this creature enters or the creature it haunts dies, destroy target enchantment.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "alternatives": [
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          1
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "when this enters"
+       },
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          3
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "haunted_by_source": true
+        },
+        "functions_in": {
+         "$set": [
+          5
+         ]
+        },
+        "uses_last_known_information": true,
+        "text": "when the creature it haunts dies"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        2,
+        5
+       ]
+      },
+      "text": "when this enters"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

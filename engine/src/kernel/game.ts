@@ -394,6 +394,16 @@ export function turnHistoryKey(kind: number, player: PlayerId): string {
   return `${kind}|${player}`;
 }
 
+/**
+ * How many times this turn an object became the target of a spell or ability
+ * controlled by `who` (a player, or "any" for anyone's): "becomes the target
+ * of a spell or ability [you control] for the first time each turn" (CR
+ * 603.2). Python `targeted_count_key`. A new object is a new id (CR 400.7).
+ */
+export function targetedCountKey(objectId: ObjectId, who: PlayerId | "any"): string {
+  return `targeted|${objectId}|${who}`;
+}
+
 export function turnHistoryCountKey(kind: number, player: PlayerId): string {
   return `${kind}|${player}|count`;
 }

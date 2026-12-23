@@ -1,0 +1,172 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d04d2434-121e-4420-abfc-fa21ad5577c3",
+ "name": "Shard of the Void Dragon",
+ "card_hash": "058ca18c1323d623eefed55e26d51ef4",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d04d2434-121e-4420-abfc-fa21ad5577c3",
+  "name": "Shard of the Void Dragon",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Shard of the Void Dragon",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "C'tan"
+     ]
+    },
+    "oracle_text": "Flying\nSpear of the Void Dragon — Whenever this creature attacks, each opponent sacrifices a nonland permanent of their choice.\nMatter Absorption — Whenever an artifact is put into a graveyard from the battlefield or is put into exile from the battlefield, put two +1/+1 counters on this creature.",
+    "power": "7",
+    "toughness": "7",
+    "colors": 4,
+    "keywords": [
+     "Flying",
+     "Matter Absorption",
+     "Spear of the Void Dragon"
+    ]
+   }
+  ],
+  "mana_value": 7,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 10086,
+  "scryfall_uri": "https://scryfall.com/card/40k/56/shard-of-the-void-dragon?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d04d2434-121e-4420-abfc-fa21ad5577c3",
+   "name": "Shard of the Void Dragon",
+   "face": 0,
+   "face_name": "Shard of the Void Dragon",
+   "card_hash": "058ca18c1323d623eefed55e26d51ef4",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 31,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_none": 16,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 3
+       },
+       "text": "sacrifice"
+      }
+     ],
+     "text": "Whenever this creature attacks, each opponent sacrifices a nonland permanent of their choice.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this attacks"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever an artifact is put into a graveyard from the battlefield or is put into exile from the battlefield, put two +1/+1 counters on this creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        2
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 1,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "to_zones": {
+       "$set": [
+        3,
+        5
+       ]
+      },
+      "uses_last_known_information": true,
+      "text": "whenever something leaves the battlefield for exile/graveyard"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -1,0 +1,154 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a9596b05-e0bb-4e70-82fe-5db60f87bf3d",
+ "name": "Vine Gecko",
+ "card_hash": "d2e5569b3d8a3364ca6aa45358d0cad7",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a9596b05-e0bb-4e70-82fe-5db60f87bf3d",
+  "name": "Vine Gecko",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Vine Gecko",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Elemental",
+      "Lizard"
+     ]
+    },
+    "oracle_text": "The first kicked spell you cast each turn costs {1} less to cast.\nWhenever you cast a kicked spell, put a +1/+1 counter on this creature.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 16
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 20163,
+  "scryfall_uri": "https://scryfall.com/card/znr/219/vine-gecko?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a9596b05-e0bb-4e70-82fe-5db60f87bf3d",
+   "name": "Vine Gecko",
+   "face": 0,
+   "face_name": "Vine Gecko",
+   "card_hash": "d2e5569b3d8a3364ca6aa45358d0cad7",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "spell-cost-reduction",
+       "text": "The first kicked spell you cast each turn costs {1} less to cast."
+      }
+     ],
+     "text": "The first kicked spell you cast each turn costs {1} less to cast."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever you cast a kicked spell, put a +1/+1 counter on this creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 21,
+       "operands": [
+        {
+         "$": "Condition",
+         "kind": 14,
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "keyword": "kicker",
+         "text": "it was kicked"
+        },
+        {
+         "$": "Condition",
+         "kind": 14,
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "keyword": "multikicker",
+         "text": "it was kicked"
+        }
+       ],
+       "text": "that spell was kicked"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

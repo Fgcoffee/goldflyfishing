@@ -298,6 +298,9 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
     if (!any) return false;
   }
 
+  // CR 107.3: "a spell with {X} in its mana cost".
+  if (spec.mana_cost_has_x != null && (chars.manaCost.symbols ?? []).some((sym) => (sym.text ?? "").toUpperCase() === "{X}") !== spec.mana_cost_has_x) return false;
+
   // CR 601.2a: where the spell was cast from; a hand, graveyard or library its caster's own.
   const castFrom = numSet(spec.cast_from);
   if (castFrom.size > 0 && !castFromAny(obj, castFrom)) return false;

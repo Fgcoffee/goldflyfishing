@@ -1,0 +1,134 @@
+{
+ "ir_version": 2,
+ "oracle_id": "cd8bab2c-b04f-43a2-9786-df5f7411bf16",
+ "name": "Kaijin of the Vanishing Touch",
+ "card_hash": "d96f0afc9178f09283213da077fe41e5",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "cd8bab2c-b04f-43a2-9786-df5f7411bf16",
+  "name": "Kaijin of the Vanishing Touch",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Kaijin of the Vanishing Touch",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Spirit"
+     ]
+    },
+    "oracle_text": "Defender (This creature can't attack.)\nWhenever this creature blocks a creature, return that creature to its owner's hand at end of combat. (Return it only if it's on the battlefield.)",
+    "power": "0",
+    "toughness": "3",
+    "colors": 2,
+    "keywords": [
+     "Defender"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 23576,
+  "scryfall_uri": "https://scryfall.com/card/bok/39/kaijin-of-the-vanishing-touch?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "cd8bab2c-b04f-43a2-9786-df5f7411bf16",
+   "name": "Kaijin of the Vanishing Touch",
+   "face": 0,
+   "face_name": "Kaijin of the Vanishing Touch",
+   "card_hash": "d96f0afc9178f09283213da077fe41e5",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Defender",
+     "keyword": "Defender"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 213,
+       "targets": {
+        "$": "ObjectFilter",
+        "trigger_source": true
+       },
+       "trigger": {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          122
+         ]
+        },
+        "steps": {
+         "$set": [
+          9
+         ]
+        },
+        "text": "at end of combat"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 32,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "text": "return to hand"
+        }
+       ],
+       "text": "later"
+      }
+     ],
+     "text": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        18021
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "whenever something blocks a creature"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

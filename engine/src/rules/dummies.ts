@@ -9,7 +9,7 @@
 
 import { register as registerReplacementEffect, replacementFromEffect, ReplacementKind } from "./cr600_spells_and_abilities/replacement";
 import { isStillPaired, pair } from "./cr700_additional_rules/soulbond";
-import type { Ability, Cost, Effect, ObjectFilter, TokenSpec } from "../ir";
+import type { Ability, Condition, Cost, Effect, ObjectFilter, TokenSpec } from "../ir";
 import { CardType, cardTypesOf, Color, Duration, Phase, SPELL_TYPES, Step, Zone } from "../kernel/enums";
 import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, turnHistoryCountKey, type Game, type SpellRider } from "../kernel/game";
 import { addCounters, ANY_COUNTER, counterCount, isLive, ObjectKind, removeCounters } from "../kernel/gameobject";
@@ -44,7 +44,8 @@ import { event, EventKind, LEAVE_BATTLEFIELD_KINDS } from "../kernel/events";
 import { commanderIdentity } from "./zones";
 import { flag, ir, list, num, strs } from "./ir_read";
 import { QUOTED_ABILITIES } from "./quoted_abilities";
-import { ATTACHED_CLAUSES, ATTACHED_QUOTED } from "./attached_clauses";
+import { ATTACHED_CLAUSES, ATTACHED_CONDITIONS, ATTACHED_QUOTED } from "./attached_clauses";
+import { functionsHere, standingConditionHolds } from "./static_effects";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
@@ -2337,12 +2338,14 @@ function attachedCount(words: string): Record<string, unknown> | null {
     return { $: "Value", kind: ir("ValueKind.SUM"), operands: BASIC_LAND_TYPES.map((t) => ({ $: "Value", kind: ir("ValueKind.MINIMUM"), operands: [{ $: "Value", constant: 1 }, count({ types_all: CardType.LAND, subtypes_any: [t], controller: you })] })) };
   // CR 105.1, 202.2: the colours the enchanted or equipped creature has (layer 5, before 7c).
   if (words === "of its colors") return { $: "Value", kind: ir("ValueKind.COLOURS_AMONG"), filter: ATTACHED_OBJECT() };
+  // CR 122.1: counters of any kind on the enchanted or equipped creature.
+  if (words === "counter on it") return { $: "Value", kind: ir("ValueKind.COUNTERS"), counter_type: ANY_COUNTER, filter: ATTACHED_OBJECT() };
   // CR 122.1: counters of any kind on the Aura or Equipment itself.
   if (words === "counter on this Equipment" || words === "counter on this Aura") return { $: "Value", kind: ir("ValueKind.COUNTERS"), counter_type: ANY_COUNTER };
   return null;
 }
 
-const ATTACHED_CARD_TYPES: Readonly<Record<string, CardType>> = { artifact: CardType.ARTIFACT, creature: CardType.CREATURE, land: CardType.LAND };
+const ATTACHED_CARD_TYPES: Readonly<Record<string, CardType>> = { artifact: CardType.ARTIFACT, creature: CardType.CREATURE, enchantment: CardType.ENCHANTMENT, land: CardType.LAND };
 
 /**
  * "is a [colour] [subtypes] [card types] [with base power and toughness N/M] [with "ability"] [in addition to its
@@ -2360,8 +2363,11 @@ function attachedTypePhrase(p: string, read: AttachedRead, quotes: readonly stri
   const words = /^is an? (.+)$/.exec(p);
   if (words === null) return undefined;
   let rest = words[1]!;
-  const addition = / in addition to its other (?:creature )?types$/.exec(rest);
+  // CR 205.1b: "in addition to its other types", or "that's still a [type]".
+  // ... and CR 105.3: "in addition to its other colors and types" keeps its colours too.
+  const addition = / in addition to its other (?:creature |colors and )?types$| that's still an? (?:land|artifact|enchantment|creature)$/.exec(rest);
   const adding = addition !== null;
+  const addsColours = addition !== null && addition[0].includes("colors");
   if (addition !== null) rest = rest.slice(0, addition.index);
   let quote: string | undefined;
   const q = / with QUOTE(\d+)$/.exec(rest);
@@ -2376,6 +2382,13 @@ function attachedTypePhrase(p: string, read: AttachedRead, quotes: readonly stri
     rest = rest.slice(0, b.index);
   }
   const tokens = rest.split(" ");
+  // "is a 5/6 green Treefolk creature": base power and toughness (CR 613.4b).
+  const size = /^(\d+)\/(\d+)$/.exec(tokens[0] ?? "");
+  if (size !== null) {
+    if (base !== undefined) return null;
+    base = [Number(size[1]), Number(size[2])];
+    tokens.shift();
+  }
   let colour: number | undefined;
   if (tokens[0] === "colorless") colour = Color.NONE;
   else if (tokens[0] !== undefined && ATTACHED_COLOURS[tokens[0]] !== undefined) colour = ATTACHED_COLOURS[tokens[0]];
@@ -2389,19 +2402,18 @@ function attachedTypePhrase(p: string, read: AttachedRead, quotes: readonly stri
     else if (/^[A-Z][a-z]+$/.test(w) && types === CardType.NONE && subtypeKind(w) !== CardType.NONE) subtypes.push(w);
     else return undefined;
   }
-  if (types === CardType.NONE && base === undefined && quote === undefined) return undefined;
+  if (types === CardType.NONE && base === undefined && quote === undefined && !addsColours) return undefined;
   // CR 305.7 when an effect makes something a land and sets a basic land type (Song of the Dryads): whether a
   // nonland permanent then also loses its abilities isn't settled here; not read.
   if ((types & CardType.LAND) !== 0 && subtypes.some((s) => (BASIC_LAND_TYPES as readonly string[]).includes(s))) return null;
   if (subtypes.some((s) => (subtypeKind(s) & (types === CardType.NONE ? CardType.CREATURE : types)) === 0)) return null;
   const artifactCreature = (types & (CardType.ARTIFACT | CardType.CREATURE)) === (CardType.ARTIFACT | CardType.CREATURE);
   if (!adding && artifactCreature && !read.losesOtherTypes) return null;
-  if (adding && colour !== undefined) return null;
   const target = ATTACHED_OBJECT;
   const out: Record<string, unknown>[] = [];
   if (types !== CardType.NONE || subtypes.length > 0)
     out.push({ $: "Effect", kind: ir("EffectKind.ADD_TYPE"), ...(adding ? {} : { rule: "replaces-types" }), targets: target(), duration: 0, ...(types !== CardType.NONE ? { types } : {}), keywords: subtypes, text: p });
-  if (colour !== undefined) out.push({ $: "Effect", kind: ir("EffectKind.SET_COLOR"), targets: target(), duration: 0, colors: colour, text: p });
+  if (colour !== undefined) out.push({ $: "Effect", kind: ir("EffectKind.SET_COLOR"), ...(addsColours ? { rule: "adds-colours" } : {}), targets: target(), duration: 0, colors: colour, text: p });
   if (base !== undefined) out.push({ $: "Effect", kind: ir("EffectKind.SET_PT"), targets: target(), amount: { $: "Value", constant: base[0] }, amount2: { $: "Value", constant: base[1] }, duration: 0, text: p });
   if (quote !== undefined) {
     const ability = ATTACHED_QUOTED[quote];
@@ -2415,7 +2427,8 @@ function attachedPiece(piece: string, read: AttachedRead, quotes: readonly strin
   const p = piece.trim();
   const lower = p.toLowerCase();
   const target = ATTACHED_OBJECT;
-  let m = /^gets ([+-]\d+)\/([+-]\d+)$/.exec(p);
+  // "gets an additional +2/+0" (Taste for Mayhem, after the Aura's own "gets +2/+0"): one more modification.
+  let m = /^gets (?:an additional )?([+-]\d+)\/([+-]\d+)$/.exec(p);
   // CR 613.4c, layer 7c.
   if (m !== null) return [{ $: "Effect", kind: ir("EffectKind.MODIFY_PT"), targets: target(), amount: { $: "Value", constant: Number(m[1]) }, amount2: { $: "Value", constant: Number(m[2]) }, duration: 0, text: p }];
   m = /^has base power and toughness (\d+)\/(\d+)$/.exec(p);
@@ -2459,6 +2472,10 @@ function attachedPiece(piece: string, read: AttachedRead, quotes: readonly strin
   // CR 701.26b: an effect that says it can't become untapped, in its untap step or otherwise.
   if (lower === "can't become untapped") return [attachedRestriction([["UNTAP"]], p)];
   // CR 509.1b: "you" is the Aura's controller (the restriction's).
+  // CR 509.1b: "can't block Detectives".
+  const blocks = /^can't block ([A-Z][a-z]+)s$/.exec(p);
+  if (blocks !== null && (subtypeKind(blocks[1]!) & CardType.CREATURE) !== 0)
+    return [attachedRestriction([["BLOCK", { counterpart: { $: "ObjectFilter", types_all: CardType.CREATURE, subtypes_any: [blocks[1]!] } }]], p)];
   if (lower === "can't block creatures you control") return [attachedRestriction([["BLOCK", { counterpart: { $: "ObjectFilter", controller: ir("ControllerRelation.YOU") } }]], p)];
   // CR 613.4c, 611.3a: a count, read again whenever the power and toughness are.
   m = /^gets ([+-]\d+)\/([+-]\d+) for each (.+)$/.exec(p);
@@ -2490,6 +2507,8 @@ function attachedPiece(piece: string, read: AttachedRead, quotes: readonly strin
   // phrase, `losesOtherTypes`).
   if (/^loses all other (?:abilities|abilities, card types, and creature types|card types and abilities)$/.test(lower))
     return [{ $: "Effect", kind: ir("EffectKind.REMOVE_ABILITIES"), rule: "all-other-abilities", targets: target(), duration: 0, text: p }];
+  // What a card type set by the same sentence does anyway (CR 205.1a); `losesOtherTypes` asks for that type phrase.
+  if (lower === "loses all other card types") return [];
   const typed = attachedTypePhrase(p, read, quotes);
   if (typed !== undefined) return typed;
   if (lower === "is legendary") return [{ $: "Effect", kind: ir("EffectKind.ADD_TYPE"), targets: target(), duration: 0, supertypes: ir("Supertype.LEGENDARY"), text: p }];
@@ -2547,7 +2566,18 @@ interface AttachedPlaceholder {
  * block."), all from one static ability of the Aura or Equipment, with its
  * timestamp (CR 613.7e). Null unless every piece is read.
  */
-export function attachedStaticOf(text: string): { effects: Record<string, unknown>[]; goaded: boolean; placeholders: AttachedPlaceholder[] } | null {
+export function attachedStaticOf(text: string): { effects: Record<string, unknown>[]; goaded: boolean; placeholders: AttachedPlaceholder[]; condition?: Condition } | null {
+  const either = attachedOtherwiseOf(text);
+  if (either !== undefined) return either;
+  // "Enchanted creature gets an additional +2/+0 as long as you have no cards in hand." (Taste for Mayhem): the condition
+  // is the whole ability's, asked at every moment (CR 611.3a), as the parser reads it (attached_clauses.ts); only
+  // conditions about the Aura's controller and the game, none about the creature itself.
+  const standing = /^(.+?) as long as (.+?)\.?$/i.exec(text.trim());
+  if (standing !== null && ATTACHED_CONDITIONS[standing[2]!] !== undefined) {
+    const read = attachedStaticOf(`${standing[1]}.`);
+    if (read === null || read.goaded || read.placeholders.length > 0 || read.condition !== undefined) return null;
+    return { ...read, condition: ATTACHED_CONDITIONS[standing[2]!] };
+  }
   // "Equipped creatures you control have flying and haste." (Dalakos): each creature you control with an Equipment
   // attached to it (CR 301.5), keywords only.
   const each = /^equipped creatures you control have ([a-z ,]+?)\.?$/i.exec(text.trim());
@@ -2564,6 +2594,7 @@ export function attachedStaticOf(text: string): { effects: Record<string, unknow
   const body = m[1]!
     .replace(/power and toughness/g, "power&toughness")
     .replace(/Aura and Equipment/g, "Aura&Equipment")
+    .replace(/colors and types/g, "colors&types")
     .replace(/loses all other abilities, card types, and creature types/g, "loses all other abilities&card types&creature types")
     .replace(/loses all other card types and abilities/g, "loses all other card types&abilities");
   // Quoted abilities are kept whole: "has "Whenever this creature attacks, you gain 1 life," and ...".
@@ -2573,6 +2604,15 @@ export function attachedStaticOf(text: string): { effects: Record<string, unknow
     // A second sentence about the same creature (Draconic Destiny: '... "{1}: ... end of turn." It's a Dragon ...').
     .replace(/(QUOTE(\d+)) It's /, (all, token: string, n: string) => (quotes[Number(n)]!.endsWith(".") ? `${token}, is ` : all));
   if (unquoted.includes('"')) return null;
+  // Aspect of Wolf: "gets +X/+Y, where X is half the number of Forests you control, rounded down, and Y is half the
+  // number of Forests you control, rounded up" (CR 107.1a: the text says which way to round).
+  const halves = /^gets \+X\/\+Y, where X is half the number of (Plains|Islands|Swamps|Mountains|Forests) you control, rounded (down|up), and Y is half the number of \1 you control, rounded (down|up)$/.exec(unquoted);
+  if (halves !== null) {
+    const per = attachedCount(`${halves[1] === "Plains" ? "Plains" : halves[1]!.slice(0, -1)} you control`);
+    if (per === null) return null;
+    const half = (way: string) => ({ $: "Value", kind: ir(way === "down" ? "ValueKind.HALF_ROUNDED_DOWN" : "ValueKind.HALF_ROUNDED_UP"), operands: [per] });
+    return { effects: [{ $: "Effect", kind: ir("EffectKind.MODIFY_PT"), targets: ATTACHED_OBJECT(), amount: half(halves[2]!), amount2: half(halves[3]!), duration: 0, text: unquoted }], goaded: false, placeholders: [] };
+  }
   const pieces: string[] = [];
   for (const raw of unquoted.split(/,\s*(?:and\s+)?|\s+and\s+/)) {
     const part = raw
@@ -2580,6 +2620,7 @@ export function attachedStaticOf(text: string): { effects: Record<string, unknow
       .replace(/^it (?=loses )/, "")
       .replace("power&toughness", "power and toughness")
       .replace("Aura&Equipment", "Aura and Equipment")
+      .replace("colors&types", "colors and types")
       .replace("abilities&card types&creature types", "abilities, card types, and creature types")
       .replace("card types&abilities", "card types and abilities");
     if (part === "") return null;
@@ -2629,7 +2670,9 @@ function attachedStatic(a: Ability): Ability {
   if (out !== undefined) return out;
   const effect = list(a.effects).find((e) => num(e.kind) === DUMMY && e.rule === "attached-object-static")!;
   const read = attachedStaticOf(String(effect.text ?? ""))!;
-  out = { ...a, effects: [...read.effects, ...(read.goaded || read.placeholders.length > 0 ? [effect] : [])] } as unknown as Ability;
+  const own = a.static_condition !== undefined && num(a.static_condition.kind) !== 0 ? a.static_condition : undefined;
+  const condition = read.condition === undefined ? own : own === undefined ? read.condition : ({ $: "Condition", kind: ir("ConditionKind.AND"), operands: [own, read.condition] } as unknown as Condition);
+  out = { ...a, ...(condition !== undefined ? { static_condition: condition } : {}), effects: [...read.effects, ...(read.goaded || read.placeholders.length > 0 ? [effect] : [])] } as unknown as Ability;
   EXPANDED.set(a, out);
   return out;
 }
@@ -2652,7 +2695,7 @@ function attachedReads(game: Game, obj: GameObject): [GameObject, NonNullable<Re
     const attachment = game.objects.get(id);
     if (attachment === undefined || attachment.zone !== Zone.BATTLEFIELD || attachment.phasedOut || attachment.attachedTo !== obj.id) continue;
     for (const ability of characteristicsOf(game, attachment).abilities as readonly Ability[]) {
-      if (num(ability.kind) !== STATIC || flag(ability.unparsed)) continue;
+      if (!functionsHere(attachment, ability) || !standingConditionHolds(game, attachment, ability)) continue;
       for (const e of list(ability.effects)) {
         if (num(e.kind) !== DUMMY || e.rule !== "attached-object-static") continue;
         const read = attachedStaticOf(String(e.text ?? ""));
@@ -2661,6 +2704,54 @@ function attachedReads(game: Game, obj: GameObject): [GameObject, NonNullable<Re
     }
   }
   return out;
+}
+
+/**
+ * "Enchanted creature gets +2/+2 as long as it's a Human. Otherwise, it gets -2/-2." (Gift of Fangs, Serra's Boon,
+ * Bonds of Faith, Burden of Proof): two halves whose conditions, about the creature itself, are opposites. Each is
+ * asked at every moment (CR 611.3a) of the creature as it is in that half's layer (CR 613.1d-g; "it's a Human" is
+ * its type after layer 4, "it's white" its colour after layer 5), so each half's subject is the enchanted creature
+ * narrowed by the condition or by its negation. undefined: not this shape; null: this shape, not read.
+ */
+function attachedOtherwiseOf(text: string): ReturnType<typeof attachedStaticOf> | undefined {
+  const m = /^(enchanted|equipped) creature gets ([+-]\d+)\/([+-]\d+) as long as it's (.+?)\. otherwise, it (.+?)\.?$/i.exec(text.trim());
+  if (m === null) return undefined;
+  const quality = attachedQuality(m[4]!);
+  if (quality === null) return null;
+  const otherwise = attachedStaticOf(`Enchanted creature ${m[5]}.`);
+  if (otherwise === null || otherwise.goaded || otherwise.placeholders.length > 0) return null;
+  const first = { $: "Effect", kind: ir("EffectKind.MODIFY_PT"), targets: { ...ATTACHED_OBJECT(), ...quality.is }, amount: { $: "Value", constant: Number(m[2]) }, amount2: { $: "Value", constant: Number(m[3]) }, duration: 0, text: `gets ${m[2]}/${m[3]}` };
+  const narrowed = (filter: unknown): unknown => {
+    const f = filter as Record<string, unknown> | null;
+    return f !== null && typeof f === "object" && (f.has_attached as Record<string, unknown> | undefined)?.source_only === true ? { ...f, ...quality.isnt } : filter;
+  };
+  const second = otherwise.effects.map((e) => ({
+    ...e,
+    targets: narrowed(e.targets),
+    ...(e.restrictions !== undefined ? { restrictions: list(e.restrictions as never).map((r) => ({ ...(r as Record<string, unknown>), subject: narrowed((r as Record<string, unknown>).subject) })) } : {}),
+  }));
+  return { effects: [first, ...second], goaded: false, placeholders: [] };
+}
+
+/** "a Human", "an enchantment", "white", "a Detective you control": the filter fields for it and for its negation. */
+function attachedQuality(words: string): { is: Record<string, unknown>; isnt: Record<string, unknown> } | null {
+  const w = words.trim();
+  const colour = ATTACHED_COLOURS[w];
+  if (colour !== undefined) return { is: { colors_any: colour }, isnt: { colors_none: colour } };
+  const card = /^an? (artifact|enchantment|land)$/.exec(w);
+  if (card !== null) {
+    const t = ATTACHED_CARD_TYPES[card[1]!]!;
+    return { is: { types_all: t }, isnt: { types_none: t } };
+  }
+  const sub = /^an? ([A-Z][a-z]+)( you control)?$/.exec(w);
+  if (sub === null || (subtypeKind(sub[1]!) & CardType.CREATURE) === 0) return null;
+  if (sub[2] === undefined) return { is: { subtypes_any: [sub[1]!] }, isnt: { subtypes_none: [sub[1]!] } };
+  // "a Detective you control" (the Aura's controller): either half of the "and" failing is "otherwise".
+  const you = ir("ControllerRelation.YOU");
+  return {
+    is: { subtypes_any: [sub[1]!], controller: you },
+    isnt: { any_of: [{ $: "ObjectFilter", subtypes_none: [sub[1]!] }, { $: "ObjectFilter", controller: ir("ControllerRelation.OPPONENT") }] },
+  };
 }
 
 /** Placeholder rules an attached Aura's or Equipment's static gives `obj` ("can't be blocked by more than one creature"). */

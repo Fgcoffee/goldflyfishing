@@ -1604,11 +1604,18 @@ def _do_delayed_trigger(resolution: Resolution, effect: Effect) -> None:
     """
     if effect.trigger is None:
         return
+    # CR 603.7c: "destroy that creature at end of combat" from a block
+    # trigger is about the other creature in the block (the trigger event's
+    # source), fixed now: what the delayed ability remembers.
+    about = None
+    if effect.targets is not None and effect.targets.trigger_source:
+        about = tuple(obj.id for obj in _objects(resolution, effect))
     create_delayed_trigger(
         resolution,
         effect.trigger,
         effect.children,
         repeating=effect.repeats,
+        remembered=about,
     )
 
 
@@ -1847,7 +1854,12 @@ def _current_incarnations(resolution: Resolution) -> list[ObjectId]:
 
 
 def create_delayed_trigger(
-    resolution: Resolution, trigger, effects: tuple[Effect, ...], *, repeating: bool = False
+    resolution: Resolution,
+    trigger,
+    effects: tuple[Effect, ...],
+    *,
+    repeating: bool = False,
+    remembered: tuple | None = None,
 ) -> None:
     """CR 603.7: set up an ability that fires later.
 
@@ -1871,7 +1883,11 @@ def create_delayed_trigger(
             # this resolution was talking about when it made the ability, as
             # they are now: "exile it, then return it at the next end step"
             # means the card in exile, not the permanent it was (CR 400.7).
-            remembered=tuple(_current_incarnations(resolution)),
+            remembered=(
+                tuple(remembered)
+                if remembered is not None
+                else tuple(_current_incarnations(resolution))
+            ),
         )
     )
 

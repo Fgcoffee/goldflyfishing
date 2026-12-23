@@ -138,6 +138,7 @@ export interface TriggerCondition {
   to_player?: boolean;  // default false
   attacked?: number;  // default 0
   from_zones?: { $set: Array<EnumZone> };  // default {"$set": []}
+  to_zones?: { $set: Array<EnumZone> };  // default {"$set": []}
   expend?: number;  // default 0
   uses_last_known_information?: boolean;  // default false
   during_own_resolution?: boolean;  // default false
@@ -292,6 +293,7 @@ export interface ObjectFilter {
   targets_matching?: ObjectFilter | null;  // default null
   cast_from?: { $set: Array<EnumZone> };  // default {"$set": []}
   not_cast_from?: { $set: Array<EnumZone> };  // default {"$set": []}
+  mana_cost_has_x?: boolean | null;  // default null
   has_keyword?: Array<string>;  // default []
   lacks_keyword?: Array<string>;  // default []
   count?: Value | number | null;  // default null

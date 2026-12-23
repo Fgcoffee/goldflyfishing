@@ -60,7 +60,7 @@
    "face": 0,
    "face_name": "Wall of Tears",
    "card_hash": "bf11be50132561624798df450ee186da",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -74,9 +74,37 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "approximate-trigger",
-       "text": "a creature , return that creature to its owner's hand at end of combat ."
+       "kind": 213,
+       "targets": {
+        "$": "ObjectFilter",
+        "trigger_source": true
+       },
+       "trigger": {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          122
+         ]
+        },
+        "steps": {
+         "$set": [
+          9
+         ]
+        },
+        "text": "at end of combat"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 32,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "text": "return to hand"
+        }
+       ],
+       "text": "later"
       }
      ],
      "text": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat.",
@@ -84,46 +112,23 @@
       "$": "TriggerCondition",
       "event_kinds": {
        "$set": [
-        103
+        18021
        ]
       },
       "subject": {
        "$": "ObjectFilter",
        "source_only": true
       },
-      "text": "when this blocks"
+      "source": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "whenever something blocks a creature"
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat.",
-     "reason": "not fully consumed",
-     "consumed": 4,
-     "remaining": [
-      "a",
-      "creature",
-      ",",
-      "return",
-      "that",
-      "creature",
-      "to",
-      "its",
-      "owner's",
-      "hand",
-      "at",
-      "end",
-      "of",
-      "combat",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }
