@@ -1,0 +1,130 @@
+{
+ "ir_version": 2,
+ "oracle_id": "bf65e547-9d81-4f4b-8adb-46aee9088906",
+ "name": "Mindless Conscription",
+ "card_hash": "850b46494cda4961cf26ec70db2e6ce4",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "bf65e547-9d81-4f4b-8adb-46aee9088906",
+  "name": "Mindless Conscription",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Mindless Conscription",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "When this enchantment enters and whenever you draw your third card each turn, amass Zombies 3. (Put three +1/+1 counters on an Army you control. It's also a Zombie. If you don't control an Army, create a 0/0 black Zombie Army creature token first.)",
+    "colors": 4,
+    "keywords": [
+     "Amass"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 13306,
+  "scryfall_uri": "https://scryfall.com/card/mh3/101/mindless-conscription?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "bf65e547-9d81-4f4b-8adb-46aee9088906",
+   "name": "Mindless Conscription",
+   "face": 0,
+   "face_name": "Mindless Conscription",
+   "card_hash": "850b46494cda4961cf26ec70db2e6ce4",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered",
+       "text": "3 ."
+      }
+     ],
+     "text": "When this enchantment enters and whenever you draw your third card each turn, amass Zombies 3.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1,
+        80
+       ]
+      },
+      "alternatives": [
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          1
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "when this enters"
+       },
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          80
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "ordinal": 3,
+        "text": "whenever a player draws"
+       }
+      ],
+      "text": "when this enters and whenever a player draws"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "When this enchantment enters and whenever you draw your third card each turn, amass Zombies 3.",
+     "reason": "not fully consumed",
+     "consumed": 16,
+     "remaining": [
+      "3",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

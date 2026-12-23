@@ -1222,6 +1222,9 @@ def _triggered_once(line: Line, result: ParsedFace, *, is_permanent: bool = True
     stream.blocker_is_trigger_source = False
     if effects is not None and trigger.subject is not None and trigger.subject.source_only:
         effects = _end_of_combat_it_is_source(effects)
+    if effects is not None and trigger.alternatives:
+        effects, it_read = _compound_it(trigger, effects)
+        whole_trigger = whole_trigger and it_read
     if effects is not None and _has_once_each_turn(effects):
         # CR 603.2f: the limit belongs to the trigger, not to the effect that
         # carried the words.
@@ -1243,6 +1246,40 @@ def _triggered_once(line: Line, result: ParsedFace, *, is_permanent: bool = True
         approximate=None if whole_trigger else "approximate-trigger",
     )
     return [ability]
+
+
+def _compound_it(trigger, effects):
+    """"It" in the body of a trigger with two halves (CR 603.2): ``(effects,
+    read)``. "It" is what the resolution remembers, the object the event
+    names, which is right only if every half's event names one. "When this
+    enchantment enters and whenever you expend 4, put a stash counter on it"
+    (Hoarder's Overflow): expending names no object, and "it" is this
+    enchantment in both halves, so it is bound to the source. When a half
+    names another object and another names none, "it" can't be read:
+    ``read`` is False and the ability stays approximate.
+
+    Only a body of one instruction: after an earlier one ("exile the top
+    four cards ..., then put it onto the battlefield", Deep Space 9), "it"
+    is what that instruction remembered, which nothing here tells apart."""
+    nodes = [node for effect in effects for node in effect.walk()]
+    if len(nodes) != 1 or not _refers_back(nodes[0]):
+        return effects, True
+    names = set()
+    for half in trigger.alternatives:
+        if half.subject is not None:
+            names.add("this" if half.subject.source_only else "event")
+        elif half.source is not None and half.source.source_only:
+            names.add("this, not the event's")  # "whenever it deals combat damage"
+        else:
+            names.add("nothing")
+    if names <= {"this", "event"}:
+        return effects, True
+    if "event" in names or not names & {"this", "this, not the event's"}:
+        return effects, False
+    bound = tuple(_bind_to(effect, "source") for effect in effects)
+    if any(_refers_back(node) for effect in bound for node in effect.walk()):
+        return effects, False
+    return bound, True
 
 
 def _unread_placeholder(rule: str, remaining, text: str) -> Effect:
