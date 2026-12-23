@@ -2215,8 +2215,8 @@ def _acting_source(stream: Stream, spells: bool):
 
 
 #: "their second spell", "their first noncreature spell" - the ordinal words
-#: cards actually use. Beyond the third there are no printed examples.
-_ORDINALS = {"first": 1, "second": 2, "third": 3}
+#: cards actually use; "your fourth noncreature spell" is The Fantasticar's.
+_ORDINALS = {"first": 1, "second": 2, "third": 3, "fourth": 4}
 
 
 def _ordinal_prefix(stream: Stream) -> int:
@@ -2235,6 +2235,21 @@ def _ordinal_prefix(stream: Stream) -> int:
         return 0
     stream.next()
     return _ORDINALS[word]
+
+
+def _judged_as_cast(spec: ObjectFilter) -> bool:
+    """Whether an ordinal's noun is about the spell alone, as it was cast
+    (F132): its characteristics, compared with fixed numbers. "With mana
+    value less than this creature's power" would be judged later, not then."""
+    from .conditions import _known_afterwards
+
+    def fixed(each: ObjectFilter) -> bool:
+        return all(
+            bound is None or bound.value.is_constant
+            for bound in (each.mana_value, each.power, each.toughness)
+        ) and all(fixed(alt) for alt in each.any_of)
+
+    return _known_afterwards(spec) and fixed(spec)
 
 
 def _each_turn_tail(stream: Stream) -> None:
@@ -2383,6 +2398,14 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         if not _cast_spell_on_stack(spec):
             return None
         if ordinal:
+            # F132: "their first *noncreature* spell each turn" counts only
+            # such spells, each judged as it was cast (CR 603.2) - which the
+            # engines can do for what the spell itself was. A noun that needs
+            # anything else ("of the chosen type", "that shares a type with a
+            # creature you control") couldn't be judged for the spells cast
+            # before: unread rather than counted wrong.
+            if not _judged_as_cast(spec):
+                return None
             _each_turn_tail(stream)
         return TriggerCondition(
             event_kinds=frozenset(kinds),

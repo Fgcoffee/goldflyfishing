@@ -1,0 +1,118 @@
+{
+ "ir_version": 2,
+ "oracle_id": "6629a48b-be9a-4636-8add-69d096a1ca7e",
+ "name": "Double Vision",
+ "card_hash": "bc0caf803c58e40de71740489f698402",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "6629a48b-be9a-4636-8add-69d096a1ca7e",
+  "name": "Double Vision",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Double Vision",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "Whenever you cast your first instant or sorcery spell each turn, copy that spell. You may choose new targets for the copy.",
+    "colors": 8
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 2839,
+  "scryfall_uri": "https://scryfall.com/card/ncc/267/double-vision?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "6629a48b-be9a-4636-8add-69d096a1ca7e",
+   "name": "Double Vision",
+   "face": 0,
+   "face_name": "Double Vision",
+   "card_hash": "bc0caf803c58e40de71740489f698402",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 101,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "keywords": [
+        "may choose new targets"
+       ],
+       "text": "copy"
+      }
+     ],
+     "text": "Whenever you cast your first instant or sorcery spell each turn, copy that spell. You may choose new targets for the copy.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_any": 192,
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "ordinal": 1,
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
