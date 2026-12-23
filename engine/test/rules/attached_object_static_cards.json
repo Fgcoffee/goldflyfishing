@@ -5429,5 +5429,1247 @@
    }
   ],
   "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "ba71eb8a-f9f8-4608-88d8-963a1770d8d4",
+  "name": "Treetop Bracers",
+  "card_hash": "cd7ed341edfbb3c3e2c6ae6b9fc26a7c",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "ba71eb8a-f9f8-4608-88d8-963a1770d8d4",
+   "name": "Treetop Bracers",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Treetop Bracers",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature (Target a creature as you cast this. This card enters attached to that creature.)\nEnchanted creature gets +1/+1 and can't be blocked except by creatures with flying.",
+     "colors": 16,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 20377,
+   "scryfall_uri": "https://scryfall.com/card/10e/304/treetop-bracers?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "ba71eb8a-f9f8-4608-88d8-963a1770d8d4",
+    "name": "Treetop Bracers",
+    "face": 0,
+    "face_name": "Treetop Bracers",
+    "card_hash": "cd7ed341edfbb3c3e2c6ae6b9fc26a7c",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +1/+1 and can't be blocked except by creatures with flying."
+       }
+      ],
+      "text": "Enchanted creature gets +1/+1 and can't be blocked except by creatures with flying."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "de0edcc8-1595-4dbb-ac8a-46dcd96299cb",
+  "name": "Spirespine",
+  "card_hash": "c3bbd29b0b9016d7273395b81463e48a",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "de0edcc8-1595-4dbb-ac8a-46dcd96299cb",
+   "name": "Spirespine",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Spirespine",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 12,
+      "subtypes": [
+       "Beast"
+      ]
+     },
+     "oracle_text": "Bestow {4}{G} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nThis creature blocks each combat if able.\nEnchanted creature gets +4/+1 and blocks each combat if able.",
+     "power": "4",
+     "toughness": "1",
+     "colors": 16,
+     "keywords": [
+      "Bestow"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 28019,
+   "scryfall_uri": "https://scryfall.com/card/jou/142/spirespine?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "de0edcc8-1595-4dbb-ac8a-46dcd96299cb",
+    "name": "Spirespine",
+    "face": 0,
+    "face_name": "Spirespine",
+    "card_hash": "c3bbd29b0b9016d7273395b81463e48a",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Bestow {4}{G}",
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Bestow",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "kind": 0,
+             "generic": 4,
+             "text": "{4}"
+            },
+            {
+             "$": "ManaSymbol",
+             "kind": 2,
+             "colors": 16,
+             "text": "{G}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "keyword": "Bestow",
+       "text": "Bestow {4}{G}"
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "block-requirement",
+        "text": "This creature blocks each combat if able."
+       }
+      ],
+      "text": "This creature blocks each combat if able."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +4/+1 and blocks each combat if able."
+       }
+      ],
+      "text": "Enchanted creature gets +4/+1 and blocks each combat if able."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "79441673-6e43-41bc-936c-958dbb9d92da",
+  "name": "Civic Saber",
+  "card_hash": "adfee744be59ab059ea88128ee587f2f",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "79441673-6e43-41bc-936c-958dbb9d92da",
+   "name": "Civic Saber",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Civic Saber",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1,
+      "subtypes": [
+       "Equipment"
+      ]
+     },
+     "oracle_text": "Equipped creature gets +1/+0 for each of its colors.\nEquip {1}",
+     "keywords": [
+      "Equip"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 16827,
+   "scryfall_uri": "https://scryfall.com/card/rvr/254/civic-saber?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "79441673-6e43-41bc-936c-958dbb9d92da",
+    "name": "Civic Saber",
+    "face": 0,
+    "face_name": "Civic Saber",
+    "card_hash": "adfee744be59ab059ea88128ee587f2f",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creature gets +1/+0 for each of its colors."
+       }
+      ],
+      "text": "Equipped creature gets +1/+0 for each of its colors."
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip {1}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 1,
+            "text": "{1}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "0904cc0e-e2c9-4a85-89c7-4254fd423bf8",
+  "name": "Blessing of the Nephilim",
+  "card_hash": "5a50c684cccaece149a2a98e93b53d70",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "0904cc0e-e2c9-4a85-89c7-4254fd423bf8",
+   "name": "Blessing of the Nephilim",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Blessing of the Nephilim",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 1,
+        "text": "{W}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each of its colors.",
+     "colors": 1,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 17778,
+   "scryfall_uri": "https://scryfall.com/card/dis/4/blessing-of-the-nephilim?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "0904cc0e-e2c9-4a85-89c7-4254fd423bf8",
+    "name": "Blessing of the Nephilim",
+    "face": 0,
+    "face_name": "Blessing of the Nephilim",
+    "card_hash": "5a50c684cccaece149a2a98e93b53d70",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +1/+1 for each of its colors."
+       }
+      ],
+      "text": "Enchanted creature gets +1/+1 for each of its colors."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "f034137e-c19f-48af-a2f2-f767bf87a275",
+  "name": "Draconic Destiny",
+  "card_hash": "103cf31556fc410f93084679d0db14a0",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "f034137e-c19f-48af-a2f2-f767bf87a275",
+   "name": "Draconic Destiny",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Draconic Destiny",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 8,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 8,
+        "text": "{R}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has flying, haste, and \"{1}: This creature gets +1/+0 until end of turn.\" It's a Dragon in addition to its other types.\nWhen enchanted creature dies, return this card to its owner's hand.",
+     "colors": 8,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 11896,
+   "scryfall_uri": "https://scryfall.com/card/bro/130/draconic-destiny?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "f034137e-c19f-48af-a2f2-f767bf87a275",
+    "name": "Draconic Destiny",
+    "face": 0,
+    "face_name": "Draconic Destiny",
+    "card_hash": "103cf31556fc410f93084679d0db14a0",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +1/+1 and has flying, haste, and \"{1}: This creature gets +1/+0 until end of turn.\" It's a Dragon in addition to its other types."
+       }
+      ],
+      "text": "Enchanted creature gets +1/+1 and has flying, haste, and \"{1}: This creature gets +1/+0 until end of turn.\" It's a Dragon in addition to its other types."
+     },
+     {
+      "$": "Ability",
+      "kind": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 32,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "return to hand"
+       }
+      ],
+      "text": "When enchanted creature dies, return this card to its owner's hand.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "uses_last_known_information": true,
+       "text": "whenever something dies"
+      }
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "bc700a38-7467-41fd-861f-940e0e5982bd",
+  "name": "Withercrown",
+  "card_hash": "16af063f739bd58dad2d01c13e40c4f7",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "bc700a38-7467-41fd-861f-940e0e5982bd",
+   "name": "Withercrown",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Withercrown",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature has base power 0 and has \"At the beginning of your upkeep, you lose 1 life unless you sacrifice this creature.\"",
+     "colors": 4,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 19263,
+   "scryfall_uri": "https://scryfall.com/card/khm/119/withercrown?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "bc700a38-7467-41fd-861f-940e0e5982bd",
+    "name": "Withercrown",
+    "face": 0,
+    "face_name": "Withercrown",
+    "card_hash": "16af063f739bd58dad2d01c13e40c4f7",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature has base power 0 and has \"At the beginning of your upkeep, you lose 1 life unless you sacrifice this creature.\""
+       }
+      ],
+      "text": "Enchanted creature has base power 0 and has \"At the beginning of your upkeep, you lose 1 life unless you sacrifice this creature.\""
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "211814a5-195d-41c6-b96c-4c26b2cbb33c",
+  "name": "Dalakos, Crafter of Wonders",
+  "card_hash": "0a95e998a4e64a7b4bbc854fb425e5f9",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "211814a5-195d-41c6-b96c-4c26b2cbb33c",
+   "name": "Dalakos, Crafter of Wonders",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Dalakos, Crafter of Wonders",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 8,
+        "text": "{R}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "supertypes": 2,
+      "types": 4,
+      "subtypes": [
+       "Merfolk",
+       "Artificer"
+      ]
+     },
+     "oracle_text": "{T}: Add {C}{C}. Spend this mana only to cast artifact spells or activate abilities of artifacts.\nEquipped creatures you control have flying and haste.",
+     "power": "2",
+     "toughness": "4",
+     "colors": 10,
+     "produced_mana": [
+      "C"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 10,
+   "commander_legal": true,
+   "edhrec_rank": 7246,
+   "scryfall_uri": "https://scryfall.com/card/thb/212/dalakos-crafter-of-wonders?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "211814a5-195d-41c6-b96c-4c26b2cbb33c",
+    "name": "Dalakos, Crafter of Wonders",
+    "face": 0,
+    "face_name": "Dalakos, Crafter of Wonders",
+    "card_hash": "0a95e998a4e64a7b4bbc854fb425e5f9",
+    "fully_read": false,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-activated-activate-abilities-of",
+        "text": "activate abilities of artifacts ."
+       }
+      ],
+      "text": "{T}: Add {C}{C}. Spend this mana only to cast artifact spells or activate abilities of artifacts.",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creatures you control have flying and haste."
+       }
+      ],
+      "text": "Equipped creatures you control have flying and haste."
+     }
+    ],
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "text": "{T}: Add {C}{C}. Spend this mana only to cast artifact spells or activate abilities of artifacts.",
+      "reason": "not fully consumed",
+      "consumed": 13,
+      "remaining": [
+       "activate",
+       "abilities",
+       "of",
+       "artifacts",
+       "."
+      ],
+      "rule": "activated"
+     }
+    ]
+   }
+  ],
+  "bracket": [
+   "unread"
+  ]
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "2f9263d7-916f-4535-95d2-888ab73cf339",
+  "name": "Luxior, Giada's Gift",
+  "card_hash": "f706d0454bdf2fab68e4544412da3007",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "2f9263d7-916f-4535-95d2-888ab73cf339",
+   "name": "Luxior, Giada's Gift",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Luxior, Giada's Gift",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "supertypes": 2,
+      "types": 1,
+      "subtypes": [
+       "Equipment"
+      ]
+     },
+     "oracle_text": "Equipped creature gets +1/+1 for each counter on it.\nEquipped permanent isn't a planeswalker and is a creature in addition to its other types. (Loyalty abilities can still be activated.)\nEquip planeswalker {1}\nEquip {3}",
+     "keywords": [
+      "Equip"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 4414,
+   "scryfall_uri": "https://scryfall.com/card/snc/240/luxior-giadas-gift?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "2f9263d7-916f-4535-95d2-888ab73cf339",
+    "name": "Luxior, Giada's Gift",
+    "face": 0,
+    "face_name": "Luxior, Giada's Gift",
+    "card_hash": "f706d0454bdf2fab68e4544412da3007",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creature gets +1/+1 for each counter on it."
+       }
+      ],
+      "text": "Equipped creature gets +1/+1 for each counter on it."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "is-stated-type",
+        "text": "Equipped permanent isn't a planeswalker and is a creature in addition to its other types."
+       }
+      ],
+      "text": "Equipped permanent isn't a planeswalker and is a creature in addition to its other types."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "equip-described",
+        "text": "Equip planeswalker {1}"
+       }
+      ],
+      "text": "Equip planeswalker {1}"
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip {3}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 3,
+            "text": "{3}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "77b7277d-90a1-4774-a998-8c35c3f94e4a",
+  "name": "Aspect of Wolf",
+  "card_hash": "6d7f730dd6a9699db989cef0f7344f42",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "77b7277d-90a1-4774-a998-8c35c3f94e4a",
+   "name": "Aspect of Wolf",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Aspect of Wolf",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +X/+Y, where X is half the number of Forests you control, rounded down, and Y is half the number of Forests you control, rounded up.",
+     "colors": 16,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 23554,
+   "scryfall_uri": "https://scryfall.com/card/5ed/278/aspect-of-wolf?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "77b7277d-90a1-4774-a998-8c35c3f94e4a",
+    "name": "Aspect of Wolf",
+    "face": 0,
+    "face_name": "Aspect of Wolf",
+    "card_hash": "6d7f730dd6a9699db989cef0f7344f42",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +X/+Y, where X is half the number of Forests you control, rounded down, and Y is half the number of Forests you control, rounded up."
+       }
+      ],
+      "text": "Enchanted creature gets +X/+Y, where X is half the number of Forests you control, rounded down, and Y is half the number of Forests you control, rounded up."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "0ab43fc3-53ec-4686-873d-8dbeee2634f4",
+  "name": "One with the Stars",
+  "card_hash": "51c6c3f71f0f8ad0ccc6b19c4869351c",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "0ab43fc3-53ec-4686-873d-8dbeee2634f4",
+   "name": "One with the Stars",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "One with the Stars",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 3,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature or enchantment\nEnchanted permanent is an enchantment and loses all other card types. (It still has its abilities, but it's no longer a creature.)",
+     "colors": 2,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 4,
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 22739,
+   "scryfall_uri": "https://scryfall.com/card/thb/59/one-with-the-stars?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "0ab43fc3-53ec-4686-873d-8dbeee2634f4",
+    "name": "One with the Stars",
+    "face": 0,
+    "face_name": "One with the Stars",
+    "card_hash": "51c6c3f71f0f8ad0ccc6b19c4869351c",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature or enchantment",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_any": 12
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted permanent is an enchantment and loses all other card types."
+       }
+      ],
+      "text": "Enchanted permanent is an enchantment and loses all other card types."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "ffa40f10-4efb-48d8-b16e-8a5711fcfad1",
+  "name": "Living Terrain",
+  "card_hash": "5be7272d3ac26c8c7d043d54decf274a",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "ffa40f10-4efb-48d8-b16e-8a5711fcfad1",
+   "name": "Living Terrain",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Living Terrain",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant land\nEnchanted land is a 5/6 green Treefolk creature that's still a land.",
+     "colors": 16,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 4,
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 27109,
+   "scryfall_uri": "https://scryfall.com/card/8ed/260/living-terrain?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "ffa40f10-4efb-48d8-b16e-8a5711fcfad1",
+    "name": "Living Terrain",
+    "face": 0,
+    "face_name": "Living Terrain",
+    "card_hash": "5be7272d3ac26c8c7d043d54decf274a",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant land",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 16
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted land is a 5/6 green Treefolk creature that's still a land."
+       }
+      ],
+      "text": "Enchanted land is a 5/6 green Treefolk creature that's still a land."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
  }
 ]

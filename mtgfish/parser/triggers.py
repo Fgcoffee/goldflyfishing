@@ -468,6 +468,45 @@ def _spell_that_targets(stream: Stream, spec):
     return replace(spec, targets_matching=replace(targeted, count=None, up_to=False))
 
 
+def _spell_disjunction(stream: Stream):
+    """"a blue or black spell", "a noncreature or Dragon spell", "a blue,
+    black, or red spell": one head noun, "spell", after alternatives the
+    noun reader takes one at a time. Each alternative is read as "a <word>
+    spell" on its own and the spell matches any of them (``any_of``); null,
+    with nothing consumed, unless every one reads whole."""
+    from dataclasses import replace
+
+    look = stream.mark()
+    if stream.accept_phrase("an outlaw spell"):
+        # CR 700.12: an outlaw has the Assassin, Mercenary, Pirate, Rogue, and/or Warlock type.
+        outlaw = parse_object_filter(Stream.of("an Assassin, Mercenary, Pirate, Rogue, or Warlock spell ,"))
+        if outlaw is not None and len(outlaw.subtypes_any) == 5:
+            return outlaw
+        stream.reset(look)
+        return None
+    if not stream.accept("a", "an"):
+        return None
+    words = []
+    while stream.peek().kind is TokenKind.WORD and not stream.at("spell", "or"):
+        words.append(stream.next().text)
+        if stream.accept(","):
+            stream.accept("or")
+        elif not stream.accept("or"):
+            break
+    if len(words) < 2 or not stream.accept("spell"):
+        stream.reset(look)
+        return None
+    alternatives = []
+    for word in words:
+        alone = Stream.of(f"a {word} spell ,")
+        spec = parse_object_filter(alone)
+        if spec is None or not alone.at(",") or spec.zones != frozenset({Zone.STACK}):
+            stream.reset(look)
+            return None
+        alternatives.append(replace(spec, count=None))
+    return ObjectFilter(zones=frozenset({Zone.STACK}), any_of=tuple(alternatives))
+
+
 _CAST_FROM_OWN = frozenset({Zone.HAND, Zone.GRAVEYARD, Zone.LIBRARY})
 
 
@@ -2009,7 +2048,7 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         # the format, and the reason a whole family of tax and draw engines
         # could not be read.
         ordinal = _ordinal_prefix(stream)
-        spec = parse_object_filter(stream) or ObjectFilter(
+        spec = parse_object_filter(stream) or _spell_disjunction(stream) or ObjectFilter(
             zones=frozenset({Zone.STACK})
         )
         if spec.is_commander and spec.zones == frozenset({Zone.BATTLEFIELD}):

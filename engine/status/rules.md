@@ -1287,6 +1287,15 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "a noncreature or Dragon spell", "an outlaw
+  spell".** The cast trigger reads a spell noun whose alternatives the noun
+  reader doesn't join ("a noncreature or Dragon spell", "a noncreature or
+  Otter spell"; colours alone it reads itself): each read alone as "a
+  <word> spell", the spell matching any of them (`any_of`); refused unless
+  every word reads. "An outlaw spell" is an Assassin, Mercenary, Pirate,
+  Rogue, and/or Warlock spell (CR 700.12). Tests: `triggers_a_real.test.ts`
+  (Firespitter Whelp with Giant Growth, Grizzly Bears and Shivan Dragon;
+  God-Pharaoh's Faithful with Shock, Giant Growth and Think Twice).
 - **Triggers, list A (23 Dec): where the spell was cast from.** Cast
   triggers read "a spell from anywhere other than your (their) hand", "from
   your graveyard", "from exile", "this spell from your hand", "this spell
@@ -2090,3 +2099,40 @@ every step costs more.
   by mana it can make; Lignify; Eye of Nidhogg goaded; Unable to Scream;
   Puppet Crafting and Ensoul Artifact on Sol Ring; Minimus Containment;
   Stasis Field; Song of the Dryads inactive).
+- **Built: `attached-object-static`, seven more wordings: 170 of 295 texts
+  now (140 wordings, 170 cards)** (23 Dec; Treetop Bracers, Spirespine,
+  Blessing of the Nephilim, Civic Saber, Draconic Destiny, Withercrown,
+  Dalakos, Crafter of Wonders). "can't be blocked except by ..." is read as
+  blocker-filter-restriction reads it for "enchanted creature" (CR 509.1b:
+  the creatures that aren't the exception can't block it). "blocks each
+  combat if able" is the requirement the engine reads from that ability
+  (CR 509.1c). "for each of its colors": the colours the creature has, after
+  layer 5 (CR 613.1e, 613.4c). "has base power N" sets the power only (CR
+  613.4b). A second sentence after a quoted ability ("... end of turn."
+  It's a Dragon in addition to its other types") is about the same
+  creature. "Equipped creatures you control have <keywords>": each creature
+  you control with an Equipment attached (CR 301.5), keywords only. Two
+  more quoted abilities are parsed into `attached_clauses.ts`. Not read:
+  Cloak of Invisibility's phasing (the engine's untap step phases the
+  creature out but not its Auras and Equipment with it, CR 702.26g),
+  Commander's Plate (protection from colours outside the Equipment's
+  controller's commander's identity: the engine's protection quality can't
+  name that player), Assault Suit's "can't be sacrificed" (no prohibition on
+  sacrifice in the engine). Tests: six more cases (Treetop Bracers against
+  Elves and Birds; Spirespine's requirement in combat; the colour count
+  before and after Eye of Nidhogg; Draconic Destiny; Withercrown with
+  Ethereal Armor; Dalakos against an unequipped and an opponent's creature).
+- **Built: `attached-object-static`, four more wordings: 174 of 295 texts
+  now (144 wordings, 174 cards)** (23 Dec; Luxior, Giada's Gift, Aspect of
+  Wolf, One with the Stars, Living Terrain). "for each counter on it":
+  counters of any kind on the equipped creature, not on the Equipment (CR
+  122.1). Aspect of Wolf's "+X/+Y, where X is half the number of Forests
+  you control, rounded down, and Y is half ..., rounded up" (CR 107.1a).
+  "is an enchantment and loses all other card types": the card type set,
+  its creature types going with the creature type (CR 205.1a). "is a 5/6
+  green Treefolk creature that's still a land": "still a [type]" keeps the
+  old types (CR 205.1b), the size is its base power and toughness (CR
+  613.4b), the colour replaces its colours (CR 105.3). Tests: four more
+  cases (Luxior with counters on the creature and on itself; Aspect of Wolf
+  at one and three Forests; One with the Stars can't attack; Living Terrain
+  on a Forest still taps for {G}).
