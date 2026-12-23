@@ -381,6 +381,67 @@ export const ATTACHED_CLAUSES: Readonly<Record<string, readonly Effect[]>> = {
 } as unknown as Record<string, readonly Effect[]>;
 
 export const ATTACHED_QUOTED: Readonly<Record<string, readonly Ability[]>> = {
+ "At the beginning of your upkeep, you lose 1 life unless you sacrifice this creature.": [
+  {
+   "$": "Ability",
+   "effects": [
+    {
+     "$": "Effect",
+     "children": [
+      {
+       "$": "Effect",
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "lose life"
+      }
+     ],
+     "kind": 6,
+     "pay_cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "kind": 10,
+        "text": "sacrifice object (this permanent itself)"
+       }
+      ]
+     },
+     "players": {
+      "$": "PlayerFilter"
+     },
+     "text": "unless you pays sacrifice this"
+    }
+   ],
+   "kind": 2,
+   "text": "At the beginning of your upkeep, you lose 1 life unless you sacrifice this creature.",
+   "trigger": {
+    "$": "TriggerCondition",
+    "event_kinds": {
+     "$set": [
+      127
+     ]
+    },
+    "players": {
+     "$": "PlayerFilter"
+    },
+    "text": "at the beginning of upkeep"
+   }
+  }
+ ],
  "Other commanders you control get +2/+2 and have lifelink": [
   {
    "$": "Ability",
@@ -698,6 +759,49 @@ export const ATTACHED_QUOTED: Readonly<Record<string, readonly Ability[]>> = {
     },
     "text": "whenever a player casts a spell"
    }
+  }
+ ],
+ "{1}: This creature gets +1/+0 until end of turn.": [
+  {
+   "$": "Ability",
+   "cost": {
+    "$": "Cost",
+    "components": [
+     {
+      "$": "CostComponent",
+      "kind": 0,
+      "mana": {
+       "$": "ManaCost",
+       "symbols": [
+        {
+         "$": "ManaSymbol",
+         "generic": 1,
+         "kind": 0,
+         "text": "{1}"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "effects": [
+    {
+     "$": "Effect",
+     "amount": {
+      "$": "Value",
+      "constant": 1
+     },
+     "duration": 1,
+     "kind": 140,
+     "targets": {
+      "$": "ObjectFilter",
+      "source_only": true
+     },
+     "text": "gets +1/+0"
+    }
+   ],
+   "kind": 1,
+   "text": "{1}: This creature gets +1/+0 until end of turn."
   }
  ],
  "{2}, Sacrifice this artifact: Draw a card": [
