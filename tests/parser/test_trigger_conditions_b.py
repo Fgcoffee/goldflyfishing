@@ -67,3 +67,61 @@ def test_that_creature_is_the_other_creature():
     ability = next(a for a in parse_card(db.lookup("Ashmouth Hound")).faces[0].abilities if a.trigger is not None)
     damage = ability.effects[0]
     assert damage.targets is not None and damage.targets.trigger_source
+
+
+# -- group 2: attacks you / a planeswalker you control / one of your opponents (CR 508.3a)
+
+
+def test_attacks_you_or_a_planeswalker_you_control():
+    t, whole = _read("Whenever a creature attacks you or a planeswalker you control, that creature's controller loses 1 life.")
+    assert whole and t.event_kinds == frozenset({EventKind.ATTACKS}) and t.attacked == 2
+
+
+def test_attacks_you_is_the_player_only():
+    t, whole = _read("Whenever a creature attacks you, its controller loses 1 life.")
+    assert whole and t.attacked == 1
+
+
+def test_attacks_one_of_your_opponents_with_and_without_planeswalkers():
+    t, whole = _read("Whenever a creature attacks one of your opponents, that player loses 1 life.")
+    assert whole and t.attacked == 3
+    t, whole = _read("Whenever a creature attacks one of your opponents or a planeswalker an opponent controls, that creature gets +2/+0 until end of turn.")
+    assert whole and t.attacked == 4
+    t, whole = _read("Whenever this attacks an opponent, draw a card.")
+    assert whole and t.attacked == 3 and t.subject.source_only
+
+
+def test_creature_with_or_without_flying_attacks_you():
+    t, whole = _read("Whenever a creature with flying attacks you, this enchantment deals 4 damage to it.")
+    assert whole and t.attacked == 1 and t.subject is not None and not t.subject.source_only
+    t, whole = _read("Whenever a creature without flying attacks you or a planeswalker you control, this enchantment deals 1 damage to that creature.")
+    assert whole and t.attacked == 2
+
+
+def test_attacks_a_battle():
+    t, whole = _read("Whenever this creature attacks a battle, double its power until end of turn.")
+    assert whole and t.attacked == 5
+
+
+def test_attack_near_misses_stay_partly_read():
+    for text in (
+        # One trigger for the declaration (CR 603.2c): its batch isn't kept.
+        "Whenever one or more creatures attack one of your opponents, those creatures gain menace until end of turn.",
+        "Whenever one or more creatures attack you, you gain 1 life for each attacking creature.",
+        # More words after the player: not the whole condition.
+        "Whenever one or more creatures an opponent controls attack you and aren't blocked, that player draws three cards.",
+    ):
+        t, whole = _read(text)
+        assert t.attacked == 0 and not whole, text
+
+
+def test_that_player_is_the_player_attacked():
+    from mtgfish.data.db import CardDatabase
+    from mtgfish.parser.compile import parse_card
+    from mtgfish.rules.kernel.query import PlayerScope
+
+    db = CardDatabase()
+    db.registry()
+    ability = next(a for a in parse_card(db.lookup("Calculating Lich")).faces[0].abilities if a.trigger is not None)
+    assert ability.trigger.attacked == 3
+    assert ability.effects[0].players.scope is PlayerScope.ATTACKED_PLAYER

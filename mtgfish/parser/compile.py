@@ -16,7 +16,7 @@ from ..rules.cr600_spells_and_abilities.abilities import BATTLEFIELD_ONLY, Abili
 from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
 from ..rules.cr700_additional_rules.keywords import lookup as keyword_lookup
 from ..rules.kernel.enums import Timing, Zone
-from ..rules.kernel.query import ALWAYS
+from ..rules.kernel.query import ALWAYS, ConditionKind, NumericConstraint, ObjectFilter
 from .clauses import parse_effects, pile_references_ok
 from .errors import ParseFailure
 from .normalize import normalize
@@ -169,7 +169,10 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
                 ability = [recognised]
         abilities.extend(ability)
 
-    abilities = [_on_the_stack(_bind_it(ability, result)) for ability in abilities]
+    abilities = [
+        _on_the_stack(_bind_cast(_bind_it(_bind_gate(ability, result), result), result))
+        for ability in abilities
+    ]
     abilities = [_inert_to_placeholders(ability) for ability in abilities]
     result.abilities = tuple(_refuse_borrowed_kicker(abilities, result))
     return result
@@ -301,6 +304,213 @@ def _bind_it(ability: Ability, result: ParsedFace) -> Ability:
     return _replace(ability, effects=(placeholder,))
 
 
+def _bind_gate(ability: Ability, result: ParsedFace) -> Ability:
+    """"It" in the condition of a static ability: "This creature has hexproof
+    as long as it's untapped", "Each land gets +2/+2 as long as it's a
+    creature".
+
+    A static ability never resolves, so nothing has been acted on and a
+    condition about "whatever was acted on" never holds: the bonus was read,
+    counted as working and never applied. "It" is what the ability's own
+    effect is about: the source, the permanent the source is attached to, or
+    each object of a described group, for which the condition is one more
+    part of the description (CR 604.4: such an effect applies to whatever its
+    text indicates at the moment).
+    """
+    from dataclasses import replace as _replace
+
+    gate = ability.static_condition
+    if ability.unparsed or ability.kind is not AbilityKind.STATIC or not _asks_about_it(gate):
+        return ability
+    subjects = [effect.targets for effect in ability.effects]
+    if subjects and all(s is None or s.source_only for s in subjects):
+        bound = _gate_about(gate, ObjectFilter(source_only=True))
+        if bound is not None:
+            return _replace(ability, static_condition=bound)
+    elif subjects and None not in subjects and all(
+        s.has_attached is not None and s.has_attached.source_only for s in subjects
+    ):
+        bound = _gate_about(gate, subjects[0])
+        if bound is not None:
+            return _replace(ability, static_condition=bound)
+    elif subjects and None not in subjects and gate.filter is not None and not gate.operands:
+        narrowed = [_narrowed(s, _gate_filter(gate)) for s in subjects]
+        if None not in narrowed:
+            return _replace(
+                ability,
+                static_condition=ALWAYS,
+                effects=tuple(
+                    _replace(effect, targets=spec)
+                    for effect, spec in zip(ability.effects, narrowed, strict=True)
+                ),
+            )
+    result.failures.append(
+        ParseFailure(ability.text, '"it" in the condition names nothing here', rule="static-it")
+    )
+    from .dummies import UNREAD_PREFIX, placeholder_flags
+
+    placeholder = Effect(
+        EffectKind.DUMMY,
+        rule=UNREAD_PREFIX + "static-it",
+        text=ability.text,
+        keywords=placeholder_flags(ability.text),
+    )
+    return _replace(ability, static_condition=ALWAYS, effects=(placeholder,))
+
+
+def _bind_cast(ability: Ability, result: ParsedFace) -> Ability:
+    """"It" in a question about how something was cast, in an ability that
+    triggers on another object: "Whenever a player casts a spell, if no mana
+    was spent to cast it, counter that spell" asks about that spell, not
+    about the permanent with the ability.
+
+    Such a condition asks about the ability's own source unless its filter is
+    the remembered object, which is what this writes. Only the trigger's own
+    object can be meant, so the question is refused once an earlier
+    instruction has acted on something else.
+    """
+    from dataclasses import replace as _replace
+
+    trigger = ability.trigger
+    if ability.unparsed or trigger is None or trigger.subject is None or trigger.subject.source_only:
+        return ability
+    if not re.search(r"\bcast it\b|\bit (?:was|wasn't|were) (?:cast|kicked|bargained)\b", ability.text, re.I):
+        return ability
+    gate = _cast_about_it(trigger.intervening_if)
+    effects = tuple(
+        _replace(effect, condition=_cast_about_it(effect.condition)) for effect in ability.effects
+    )
+    if any(_asks_how_it_was_cast(node.condition) for e in effects[1:] for node in e.walk()) or any(
+        _asks_how_it_was_cast(node.condition)
+        for e in ability.effects
+        for child in e.children
+        for node in child.walk()
+    ):
+        result.failures.append(
+            ParseFailure(ability.text, '"it" was cast: which object is not known', rule="cast-it")
+        )
+        from .dummies import UNREAD_PREFIX, placeholder_flags
+
+        placeholder = Effect(
+            EffectKind.DUMMY,
+            rule=UNREAD_PREFIX + "cast-it",
+            text=ability.text,
+            keywords=placeholder_flags(ability.text),
+        )
+        return _replace(ability, effects=(placeholder,))
+    return _replace(ability, trigger=_replace(trigger, intervening_if=gate), effects=effects)
+
+
+#: Questions about how a spell was cast, answered from the record the spell
+#: and the permanent it becomes carry (CR 400.7d).
+_CAST_QUESTIONS = frozenset(
+    {
+        ConditionKind.WAS_CAST,
+        ConditionKind.CAST_FROM,
+        ConditionKind.NO_MANA_SPENT,
+        ConditionKind.WAS_KICKED,
+        ConditionKind.ALTERNATIVE_COST_PAID,
+    }
+)
+
+
+def _asks_how_it_was_cast(condition) -> bool:
+    return condition.kind in _CAST_QUESTIONS or any(map(_asks_how_it_was_cast, condition.operands))
+
+
+def _cast_about_it(condition):
+    """The condition with every question about a cast asked of the object the
+    trigger was about."""
+    from dataclasses import replace as _replace
+
+    if condition.operands:
+        return _replace(condition, operands=tuple(map(_cast_about_it, condition.operands)))
+    if condition.kind in _CAST_QUESTIONS:
+        return _replace(condition, filter=ObjectFilter(remembered=True))
+    return condition
+
+
+def _asks_about_it(condition) -> bool:
+    """Whether a condition asks about "it", "that creature": the object just
+    acted on."""
+    from ..rules.kernel.query import ConditionKind
+
+    return (
+        condition.kind is ConditionKind.REMEMBERED_MATCHES
+        or (condition.filter is not None and condition.filter.remembered)
+        or any(_asks_about_it(each) for each in condition.operands)
+    )
+
+
+def _gate_filter(condition) -> ObjectFilter:
+    """What a condition on "it" asks of it, as a description."""
+    from dataclasses import replace as _replace
+
+    spec = _replace(condition.filter, remembered=False, count=None, zones=ObjectFilter().zones)
+    if condition.counter_type:
+        spec = _replace(
+            spec, has_counter=condition.counter_type, counter_constraint=condition.constraint
+        )
+    return spec
+
+
+def _gate_about(condition, subject):
+    """The condition with "it" as the one object ``subject`` names, or None
+    where the two descriptions can't be told as one."""
+    from dataclasses import replace as _replace
+
+    from ..rules.kernel.query import Condition, ConditionKind, NumericConstraint
+
+    if condition.operands:
+        operands = tuple(_gate_about(each, subject) for each in condition.operands)
+        return None if None in operands else _replace(condition, operands=operands)
+    if not _asks_about_it(condition):
+        return condition
+    if condition.kind is ConditionKind.COUNTER_COUNT and subject.source_only:
+        return _replace(condition, filter=subject)
+    if condition.kind not in (ConditionKind.COUNTER_COUNT, ConditionKind.REMEMBERED_MATCHES):
+        return None
+    spec = _narrowed(_replace(subject, count=None), _gate_filter(condition))
+    if spec is None:
+        return None
+    return Condition(
+        kind=ConditionKind.CONTROLS_MATCHING,
+        filter=spec,
+        constraint=NumericConstraint.at_least(1),
+        text=condition.text,
+    )
+
+
+#: Parts of a description that add up when two descriptions of one object are
+#: told as one; any other part may be stated by only one of them.
+_ADDITIVE = {
+    "types_all", "types_none", "supertypes_all", "supertypes_none",
+    "colors_none", "subtypes_all", "subtypes_none", "has_keyword", "lacks_keyword",
+}
+
+
+def _narrowed(spec: ObjectFilter, also: ObjectFilter) -> ObjectFilter | None:
+    """``spec`` with everything ``also`` asks as well, or None where both
+    state the same part."""
+    from dataclasses import fields
+    from dataclasses import replace as _replace
+
+    plain = ObjectFilter()
+    changes = {}
+    for f in fields(ObjectFilter):
+        wanted, default = getattr(also, f.name), getattr(plain, f.name)
+        if f.name == "zones" or wanted == default:
+            continue
+        have = getattr(spec, f.name)
+        if have in (default, wanted):
+            changes[f.name] = wanted
+        elif f.name in _ADDITIVE:
+            changes[f.name] = have + wanted if isinstance(have, tuple) else have | wanted
+        else:
+            return None
+    return _replace(spec, **changes)
+
+
 def _one_object(condition):
     """The one object a condition is about, when it's the source ("this
     creature is equipped") or what the source is attached to ("enchanted
@@ -320,8 +530,6 @@ def _one_object(condition):
 def _bind_to(effect, subject: str):
     """"It" in ``effect`` (and its branches) as the condition's object."""
     from dataclasses import replace as _replace
-
-    from ..rules.kernel.query import ObjectFilter
 
     targets = effect.targets
     if targets is not None and targets.remembered:
@@ -1339,8 +1547,14 @@ def _trigger_zones(trigger, effects):
     Not when the trigger is about this card itself ("When this creature dies,
     return it from your graveyard") or what it enchants: that one triggers on
     the battlefield and looks back in time (CR 603.10a)."""
+    from dataclasses import replace as _replace
+
     if trigger.functions_in != BATTLEFIELD_ONLY:
         return trigger
+    if trigger.intervening_if is not None and _from_the_graveyard(trigger.intervening_if):
+        # "At the beginning of your upkeep, if this card is in your
+        # graveyard, ...": it says where it functions (CR 113.6b).
+        return _replace(trigger, functions_in=GRAVEYARD_ONLY)
     subject = trigger.subject
     if subject is not None and (
         subject.source_only
@@ -1354,8 +1568,6 @@ def _trigger_zones(trigger, effects):
 
     if _zones_paid_from(Cost(), effects) != GRAVEYARD_ONLY:
         return trigger
-    from dataclasses import replace as _replace
-
     return _replace(trigger, functions_in=GRAVEYARD_ONLY)
 
 
@@ -2051,13 +2263,34 @@ def _plain(line: Line, result: ParsedFace, *, is_permanent: bool) -> list[Abilit
             is_characteristic_defining=_is_cda(body),
             # CR 604.3: a CDA functions in every zone, not just on the
             # battlefield. Tarmogoyf has to be 0/1 in a graveyard.
-            functions_in=frozenset(Zone) if _is_cda(body) else BATTLEFIELD_ONLY,
+            functions_in=(
+                frozenset(Zone)
+                if _is_cda(body)
+                else GRAVEYARD_ONLY
+                if _from_the_graveyard(gate)
+                else BATTLEFIELD_ONLY
+            ),
             text=line.text,
         )
 
     return [
         _finish(line.text, stream, effects, result, rule="plain", build=build_plain)
     ]
+
+
+def _from_the_graveyard(gate) -> bool:
+    """"As long as this card is in your graveyard, ..." (Anger, Wonder): the
+    ability says where it functions, and that is the only place it does (CR
+    113.6b)."""
+    if gate.kind is ConditionKind.AND:
+        return any(_from_the_graveyard(each) for each in gate.operands)
+    return (
+        gate.kind is ConditionKind.OBJECT_COUNT
+        and gate.filter is not None
+        and gate.filter.source_only
+        and gate.filter.zones == GRAVEYARD_ONLY
+        and gate.constraint == NumericConstraint.at_least(1)
+    )
 
 
 def _lift_static_condition(body):
@@ -2090,11 +2323,22 @@ def _lift_static_condition(body):
         return ALWAYS, body
     if node.condition.is_always or node.condition.is_unparsed:
         return ALWAYS, body
-    if not node.children:
+    parts = _opened(node.children)
+    if not parts:
         return ALWAYS, body
-    if not all(child.kind in CONTINUOUS_KINDS for child in node.children):
+    if not all(part.kind in CONTINUOUS_KINDS for part in parts):
         return ALWAYS, body
-    return node.condition, list(node.children)
+    return node.condition, parts
+
+
+def _opened(effects) -> list[Effect]:
+    """The effects with every SEQUENCE opened up: "gets +5/+5 and has flying"
+    is two effects under one condition. Asking the SEQUENCE itself whether it
+    was continuous left the condition in place, and the bonus with it."""
+    out: list[Effect] = []
+    for effect in effects:
+        out.extend(_opened(effect.children) if effect.kind is EffectKind.SEQUENCE else (effect,))
+    return out
 
 
 #: Cost components the engine records the object of (``cr601_casting``), so

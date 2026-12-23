@@ -136,6 +136,16 @@ class TriggerCondition:
     #: combat damage to a blocking creature is combat damage too.
     to_player: bool = False
 
+    #: CR 508.3a: "whenever [a creature] attacks [a player, planeswalker, or
+    #: battle]" triggers only if it is declared attacking that player or
+    #: permanent. Read off the ATTACKS event (``amount`` the defending player,
+    #: ``data[0]`` the planeswalker or battle attacked, no object for a
+    #: player). 0: no constraint; 1: you; 2: you or a planeswalker you
+    #: control; 3: an opponent; 4: an opponent or a planeswalker an opponent
+    #: controls; 5: a battle. "Attacks you" is attacking that player, not a
+    #: planeswalker or battle (CR 506.2, 508.1b).
+    attacked: int = 0
+
     #: "Is put into your graveyard *from your library*": the zones the object
     #: must have come from, read off the event's ``from_zone``. Empty means
     #: anywhere - "from anywhere" (CR 603.6c) or no origin named.

@@ -1,0 +1,112 @@
+{
+ "ir_version": 2,
+ "oracle_id": "dd96f145-73eb-4a6d-bcfd-5d6313fac1f9",
+ "name": "Revenge of Ravens",
+ "card_hash": "80891512f8064618f14259d363868511",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "dd96f145-73eb-4a6d-bcfd-5d6313fac1f9",
+  "name": "Revenge of Ravens",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Revenge of Ravens",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "Whenever a creature attacks you or a planeswalker you control, that creature's controller loses 1 life and you gain 1 life.",
+    "colors": 4
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 2964,
+  "scryfall_uri": "https://scryfall.com/card/eld/104/revenge-of-ravens?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "dd96f145-73eb-4a6d-bcfd-5d6313fac1f9",
+   "name": "Revenge of Ravens",
+   "face": 0,
+   "face_name": "Revenge of Ravens",
+   "card_hash": "80891512f8064618f14259d363868511",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13005
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "lose life"
+      },
+      {
+       "$": "Effect",
+       "kind": 51,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "gain life"
+      }
+     ],
+     "text": "Whenever a creature attacks you or a planeswalker you control, that creature's controller loses 1 life and you gain 1 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "attacked": 2,
+      "text": "whenever something attacks"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

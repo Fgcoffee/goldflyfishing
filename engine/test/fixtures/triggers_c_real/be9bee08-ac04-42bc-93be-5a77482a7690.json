@@ -1,0 +1,149 @@
+{
+ "ir_version": 2,
+ "oracle_id": "be9bee08-ac04-42bc-93be-5a77482a7690",
+ "name": "Contortionist Troupe",
+ "card_hash": "558146012971272019c0a280cc730399",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "be9bee08-ac04-42bc-93be-5a77482a7690",
+  "name": "Contortionist Troupe",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Contortionist Troupe",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 1,
+       "text": "{X}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human"
+     ]
+    },
+    "oracle_text": "This creature enters with X +1/+1 counters on it.\nCoven — At the beginning of your end step, if you control three or more creatures with different powers, put a +1/+1 counter on target creature you control.",
+    "power": "0",
+    "toughness": "0",
+    "colors": 16,
+    "keywords": [
+     "Coven"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 17592,
+  "scryfall_uri": "https://scryfall.com/card/mid/178/contortionist-troupe?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "be9bee08-ac04-42bc-93be-5a77482a7690",
+   "name": "Contortionist Troupe",
+   "face": 0,
+   "face_name": "Contortionist Troupe",
+   "card_hash": "558146012971272019c0a280cc730399",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "amount": {
+        "$": "Value",
+        "kind": 1
+       },
+       "counter_type": "+1/+1",
+       "text": "enters with counters"
+      }
+     ],
+     "text": "This creature enters with X +1/+1 counters on it."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "is_targeted": true,
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "At the beginning of your end step, if you control three or more creatures with different powers, put a +1/+1 counter on target creature you control.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        129
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 2003,
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 3
+        }
+       },
+       "text": "if you control 3 or more with different powers",
+       "value": {
+        "$": "Value",
+        "kind": 7102,
+        "filter": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "operands": [
+         {
+          "$": "Value",
+          "kind": 3
+         }
+        ]
+       }
+      },
+      "text": "at the beginning of end step"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

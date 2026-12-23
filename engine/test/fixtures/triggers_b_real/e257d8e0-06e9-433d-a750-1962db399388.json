@@ -1,0 +1,106 @@
+{
+ "ir_version": 2,
+ "oracle_id": "e257d8e0-06e9-433d-a750-1962db399388",
+ "name": "Hissing Miasma",
+ "card_hash": "bd045b3c0b001f55c53287c88edbb0a0",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "e257d8e0-06e9-433d-a750-1962db399388",
+  "name": "Hissing Miasma",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Hissing Miasma",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "Whenever a creature attacks you, its controller loses 1 life.",
+    "colors": 4
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 10109,
+  "scryfall_uri": "https://scryfall.com/card/gpt/51/hissing-miasma?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "e257d8e0-06e9-433d-a750-1962db399388",
+   "name": "Hissing Miasma",
+   "face": 0,
+   "face_name": "Hissing Miasma",
+   "card_hash": "bd045b3c0b001f55c53287c88edbb0a0",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13005
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "lose life"
+      }
+     ],
+     "text": "Whenever a creature attacks you, its controller loses 1 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "attacked": 1,
+      "text": "whenever something attacks"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

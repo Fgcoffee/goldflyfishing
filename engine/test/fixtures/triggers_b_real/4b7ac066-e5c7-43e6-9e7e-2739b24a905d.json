@@ -1,0 +1,89 @@
+{
+ "ir_version": 2,
+ "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+ "name": "Serra Angel",
+ "card_hash": "2db958bc2aacd123412190342a4f9774",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+  "name": "Serra Angel",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Serra Angel",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Angel"
+     ]
+    },
+    "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+    "power": "4",
+    "toughness": "4",
+    "colors": 1,
+    "keywords": [
+     "Flying",
+     "Vigilance"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 9465,
+  "scryfall_uri": "https://scryfall.com/card/fdn/740/serra-angel?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+   "name": "Serra Angel",
+   "face": 0,
+   "face_name": "Serra Angel",
+   "card_hash": "2db958bc2aacd123412190342a4f9774",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Vigilance",
+     "keyword": "Vigilance"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

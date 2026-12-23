@@ -514,6 +514,141 @@ describe("attached-object-static", () => {
     expect([...((t.game.combat as { blockers: Map<number, number[]> }).blockers.get(bears.id) ?? [])].sort()).toEqual(blockers.map((b) => b.id).sort());
   });
 
+  const kw = (t: Table, o: GameObject): string[] => t.chars(o).abilities.map((a) => abilityKeyword(a).toLowerCase() || String(a.text));
+  const colours = (t: Table, o: GameObject): number => t.chars(o).colors;
+  const options = (t: Table, o: GameObject, p = 0): number[] => manaOptions(t.game, p).flat().filter((m) => m.source === o.id).map((m) => m.color);
+
+  it("Darksteel Mutation on Birds of Paradise: an 0/1 Insect artifact creature with indestructible only, still green (CR 205.1a-b, 613.1f, 613.4b)", () => {
+    const t = new Table();
+    const birds = t.play("Birds of Paradise");
+    t.attach("Darksteel Mutation", birds, 1);
+    const c = t.chars(birds);
+    expect(c.typeLine.types).toBe(CardType.ARTIFACT | CardType.CREATURE);
+    expect(c.typeLine.subtypes).toEqual(["Insect"]);
+    expect(pt(t, birds)).toEqual([0, 1]);
+    expect(kw(t, birds)).toEqual(["indestructible"]);
+    expect(colours(t, birds)).toBe(Color.GREEN);
+    expect(options(t, birds)).toEqual([]);
+  });
+
+  it("Darksteel Mutation and Angelic Destiny: each applies in timestamp order (CR 613.7)", () => {
+    // Destiny first: Darksteel's later loss takes Destiny's flying and first strike, its type replaces the Angel.
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Angelic Destiny", bears);
+    t.attach("Darksteel Mutation", bears, 1);
+    expect(kw(t, bears)).toEqual(["indestructible"]);
+    expect(t.chars(bears).typeLine.subtypes).toEqual(["Insect"]);
+    expect(pt(t, bears)).toEqual([4, 5]);
+    // Darksteel first: Destiny's later grant and added type stay.
+    const u = new Table();
+    const other = u.play("Grizzly Bears");
+    u.attach("Darksteel Mutation", other, 1);
+    u.attach("Angelic Destiny", other);
+    expect(new Set(kw(u, other))).toEqual(new Set(["indestructible", "flying", "first strike"]));
+    expect(u.chars(other).typeLine.subtypes).toEqual(["Insect", "Angel"]);
+    expect(pt(u, other)).toEqual([4, 5]);
+  });
+
+  it("Imprisoned in the Moon on Llanowar Elves: a colorless land, no longer a creature or an Elf, tapping only for {C}", () => {
+    const t = new Table();
+    const elves = t.play("Llanowar Elves");
+    t.attach("Imprisoned in the Moon", elves, 1);
+    const c = t.chars(elves);
+    expect(c.typeLine.types).toBe(CardType.LAND);
+    expect(c.typeLine.subtypes).toEqual([]);
+    expect(colours(t, elves)).toBe(Color.NONE);
+    expect(c.abilities).toHaveLength(1);
+    expect(options(t, elves)).toEqual([Color.NONE]);
+    expect(canAttack(t.game, elves)).toBe(false);
+  });
+
+  it("Imprisoned in the Moon on a Forest: still a basic Forest, but it taps only for {C} (CR 305.6, 613.1f)", () => {
+    const t = new Table();
+    const forest = t.play("Forest");
+    expect(options(t, forest)).toEqual([Color.GREEN]);
+    t.attach("Imprisoned in the Moon", forest, 1);
+    expect(t.chars(forest).typeLine.subtypes).toEqual(["Forest"]);
+    expect(t.chars(forest).typeLine.supertypes & Supertype.BASIC).toBe(Supertype.BASIC);
+    expect(options(t, forest)).toEqual([Color.NONE]);
+  });
+
+  it("Lignify on Sublime Archangel: a 0/4 Treefolk creature with no abilities (CR 205.1a)", () => {
+    const t = new Table();
+    const angel = t.play("Sublime Archangel");
+    t.attach("Lignify", angel, 1);
+    expect(t.chars(angel).typeLine.types).toBe(CardType.CREATURE);
+    expect(t.chars(angel).typeLine.subtypes).toEqual(["Treefolk"]);
+    expect(t.chars(angel).abilities).toEqual([]);
+    expect(pt(t, angel)).toEqual([0, 4]);
+  });
+
+  it("Eye of Nidhogg: a black 4/2 Dragon with flying and deathtouch, goaded by the Aura's controller", () => {
+    const t = new Table(3);
+    const bears = t.play("Grizzly Bears", 1);
+    t.attach("Eye of Nidhogg", bears, 0);
+    expect(colours(t, bears)).toBe(Color.BLACK);
+    expect(t.chars(bears).typeLine.subtypes).toEqual(["Dragon"]);
+    expect(pt(t, bears)).toEqual([4, 2]);
+    expect(new Set(kw(t, bears))).toEqual(new Set(["flying", "deathtouch"]));
+    expect(staticGoaders(t.game, bears)).toEqual([0]);
+  });
+
+  it("Unable to Scream: no abilities, and a 0/2 Toy artifact creature still a Bear (CR 205.1b)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Unable to Scream", bears, 1);
+    expect(t.chars(bears).typeLine.types).toBe(CardType.ARTIFACT | CardType.CREATURE);
+    expect(new Set(t.chars(bears).typeLine.subtypes)).toEqual(new Set(["Bear", "Toy"]));
+    expect(t.chars(bears).abilities).toEqual([]);
+    expect(pt(t, bears)).toEqual([0, 2]);
+  });
+
+  it("Puppet Crafting and Ensoul Artifact on Sol Ring: a 5/5 artifact creature that keeps its mana ability", () => {
+    const t = new Table();
+    const ring = t.play("Sol Ring");
+    t.attach("Puppet Crafting", ring);
+    expect(t.chars(ring).typeLine.types).toBe(CardType.ARTIFACT | CardType.CREATURE);
+    expect(t.chars(ring).typeLine.subtypes).toEqual(["Construct"]);
+    expect(pt(t, ring)).toEqual([5, 5]);
+    expect(options(t, ring).length).toBeGreaterThan(0);
+    const u = new Table();
+    const other = u.play("Sol Ring");
+    u.attach("Ensoul Artifact", other);
+    expect(u.chars(other).typeLine.types).toBe(CardType.ARTIFACT | CardType.CREATURE);
+    expect(pt(u, other)).toEqual([5, 5]);
+    expect(understoodWording("attached-object-static", "Enchanted artifact is a creature with base power and toughness 5/5 in addition to its other types.")).toBe(true);
+  });
+
+  it("Minimus Containment on Grizzly Bears: a green Treasure artifact, not a creature, whose only ability makes mana", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears", 1);
+    t.attach("Minimus Containment", bears, 0);
+    const c = t.chars(bears);
+    expect(c.typeLine.types).toBe(CardType.ARTIFACT);
+    expect(c.typeLine.subtypes).toEqual(["Treasure"]);
+    expect(colours(t, bears)).toBe(Color.GREEN);
+    expect(c.abilities).toHaveLength(1);
+    expect(options(t, bears, 1)).toHaveLength(5);
+  });
+
+  it("Stasis Field on Sublime Archangel: a 0/2 with defender and nothing else", () => {
+    const t = new Table();
+    const angel = t.play("Sublime Archangel");
+    t.attach("Stasis Field", angel, 1);
+    expect(kw(t, angel)).toEqual(["defender"]);
+    expect(pt(t, angel)).toEqual([0, 2]);
+  });
+
+  it("Song of the Dryads stays inactive (CR 305.7 on a nonland permanent not settled here)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Song of the Dryads", bears, 1);
+    expect(t.chars(bears).typeLine.types).toBe(CardType.CREATURE);
+    expect(attachedStaticOf("Enchanted permanent is a colorless Forest land.")).toBeNull();
+    expect(attachedStaticOf("Enchanted creature is an Insect artifact creature with base power and toughness 0/1.")).toBeNull();
+  });
+
   it("an unread wording stays inactive: Commander's Plate gives nothing", () => {
     const t = new Table();
     const bears = t.play("Grizzly Bears");

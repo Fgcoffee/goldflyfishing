@@ -11,7 +11,7 @@ import { compleatedEnters } from "../dummies";
 import type { Ability, Effect } from "../../ir";
 import { CardType, Zone } from "../../kernel/enums";
 import { event, EventKind, type GameEvent } from "../../kernel/events";
-import { invalidateAllCharacteristics, invalidateObjects, logRecord, player, type Game } from "../../kernel/game";
+import { invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, type Game } from "../../kernel/game";
 import { addCounters, counterCount, isLive, newGameObject, objectText, ObjectKind, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { allocateObjectId, allocateTimestamp, isPlayerTarget, NO_PLAYER, targetPlayer, type ObjectId, type PlayerId } from "../../kernel/ids";
@@ -21,6 +21,7 @@ import { hasType } from "../cr200_parts_of_a_card/characteristics";
 import { isPermanentType } from "../cr200_parts_of_a_card/typeline";
 import { CastMode, RESOLUTION_ZONE } from "../cr300_card_types/card_types";
 import { enterAttacking } from "../cr500_turn_structure/combat";
+import { getCityBlessing } from "../cr700_additional_rules/designations";
 import { onPermanentSpellResolved, resolutionDestination } from "../cr700_additional_rules/paid_costs";
 import { emit } from "../emit";
 import { ir, list, num } from "../ir_read";
@@ -213,6 +214,8 @@ function resolveSpell(game: Game, obj: GameObject): void {
 function resolveNonpermanent(game: Game, obj: GameObject, chars: Characteristics, resolution: Resolution): void {
   const overloaded = isOverloaded(obj); // CR 702.96b
   for (const ability of chars.abilities as readonly Ability[]) {
+    // CR 702.131a: ascend is one of the spell's own abilities, followed where it's printed.
+    if (ability.keyword === "Ascend" && permanents(game, obj.controller).length >= 10) getCityBlessing(game, obj.controller);
     if (num(ability.kind) === SPELL) execute(resolution, overloaded ? asOverloaded(list(ability.effects)) : list(ability.effects));
   }
   recordResolution(game, obj, chars);
