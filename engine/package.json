@@ -7,6 +7,7 @@
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:verify": "vitest run --config vitest.verify.config.ts",
     "typecheck": "tsc --noEmit",
     "build:replay": "esbuild src/cli/replay.ts --bundle --platform=node --format=cjs --target=node18 --outfile=dist/replay.cjs"
   },

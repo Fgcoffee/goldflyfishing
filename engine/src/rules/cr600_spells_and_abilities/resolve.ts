@@ -2046,6 +2046,7 @@ registerExecutor(ir("EffectKind.BECOME_MONARCH"), (resolution, effect) => {
   const game = resolution.game;
   for (const pid of playersOf(resolution, effect)) {
     for (const p of game.players) p.isMonarch = p.id === pid;
+    invalidateAllCharacteristics(game); // "as long as you're the monarch"
     emit(game, event(EventKind.BECAME_MONARCH, { player: pid }));
   }
 });

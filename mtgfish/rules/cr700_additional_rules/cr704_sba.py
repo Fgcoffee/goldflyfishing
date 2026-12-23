@@ -87,6 +87,7 @@ def _one_pass(game: Game) -> bool:
     commander_moves = _check_commander_zone_choice(game)
 
     _grant_enduring_stories(game)
+    _grant_city_blessings(game)
     # CR 702.95e: a pair ends the moment either creature stops qualifying;
     # checked here, where the board is looked at before each priority.
     from .cr702_soulbond import end_broken_pairs
@@ -623,6 +624,22 @@ def _grant_enduring_stories(game: Game) -> None:
             player.has_enduring_story = True
             game.invalidate_characteristics()
             game.log.record(game, f"{player.name} has an enduring story", kind="designation")
+
+
+def _grant_city_blessings(game: Game) -> None:
+    """CR 702.131b: ascend on a permanent, asked where storied is: ten or more
+    permanents give the city's blessing for the rest of the game."""
+    for player in game.players:
+        if player.has_city_blessing:
+            continue
+        permanents = game.permanents(player.id)
+        if len(permanents) < 10 or not any(
+            game.characteristics(o).has_keyword("Ascend") for o in permanents
+        ):
+            continue
+        player.has_city_blessing = True
+        game.invalidate_characteristics()
+        game.log.record(game, f"{player.name} gets the city's blessing", kind="designation")
 
 
 def _check_legend_rule(

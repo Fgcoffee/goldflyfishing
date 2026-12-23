@@ -12,7 +12,7 @@
 
 import type { NumericConstraint, ObjectFilter, PlayerFilter, Value } from "../../ir";
 import { CardType, Color, Zone } from "../../kernel/enums";
-import { apnapOrder, player as playerOf, zoneList, type Game } from "../../kernel/game";
+import { apnapOrder, BoardRead, noteBoardRead, player as playerOf, zoneList, type Game } from "../../kernel/game";
 import { counterCount, enteredThisTurn, isLive, isToken, ObjectKind, type GameObject } from "../../kernel/gameobject";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
 import {
@@ -148,7 +148,10 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   const notNamed = strs(spec.not_named);
   if (notNamed.length > 0 && notNamed.includes(chars.name)) return false;
 
-  if (spec.tapped !== undefined && spec.tapped !== null && obj.tapped !== spec.tapped) return false;
+  if (spec.tapped !== undefined && spec.tapped !== null) {
+    noteBoardRead(game, BoardRead.TAPPED);
+    if (obj.tapped !== spec.tapped) return false;
+  }
   if (spec.face_down !== undefined && spec.face_down !== null && obj.faceDown !== spec.face_down) return false;
   const inset = str(spec.has_inset);
   if (inset && !hasInset(game, obj, inset)) return false;
@@ -172,6 +175,10 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   }
   if (spec.entered_this_turn !== undefined && spec.entered_this_turn !== null) {
     if (enteredThisTurn(obj, game.turn) !== spec.entered_this_turn) return false;
+  }
+
+  if (spec.attacked_this_turn !== undefined && spec.attacked_this_turn !== null) {
+    if (obj.attackedThisTurn !== spec.attacked_this_turn) return false;
   }
 
   if (spec.in_pair_with_source !== undefined && spec.in_pair_with_source !== null) {

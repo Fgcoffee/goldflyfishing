@@ -346,6 +346,7 @@ export function carryPaymentRecord(spell: GameObject, permanent: GameObject): vo
   permanent.phyrexianPaidWithLife = spell.phyrexianPaidWithLife;
   permanent.chosenPlayer = spell.chosenPlayer;
   permanent.wasCast = spell.wasCast;
+  permanent.castFrom = spell.castFrom; // CR 400.7d: "if you cast it from your hand"
 }
 
 /** CR 306.5b, 310.4b: the counters a permanent of this type enters with. */

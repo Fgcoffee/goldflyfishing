@@ -15,6 +15,7 @@
 
 import type { Ability } from "../ir";
 import type { Characteristics } from "../rules/cr200_parts_of_a_card/characteristics";
+import type { TurnObject } from "../rules/turn_objects";
 import {
   clonePlayer,
   type Player,
@@ -126,6 +127,20 @@ export interface Game {
    * many events.
    */
   turnHistory: Map<string, number>;
+  /** The tally of the turn before this one: "if no spells were cast last turn". */
+  lastTurnHistory: ReadonlyMap<string, number>;
+  /**
+   * The objects this turn's events were about, as they were when it happened:
+   * "two or more nonland permanents entered under your control this turn" is
+   * still true after they leave (CR 608.2h). See rules/turn_objects.
+   */
+  turnObjects: readonly TurnObject[];
+  /**
+   * What the board as last computed was read from besides the objects
+   * themselves (`BoardRead` bits): a static ability applies at any given
+   * moment (CR 611.3a), so when one of these changes the board is stale.
+   */
+  boardReads: number;
   /** The simulator's statistics callback, given every event. */
   observer: ((game: Game, event: GameEvent) => void) | null;
   eventBatch: number;
@@ -239,6 +254,9 @@ export function newGame(players: Player[], options: NewGameOptions = {}): Game {
     actionsTaken: 0,
     runaway: "",
     turnHistory: new Map(),
+    lastTurnHistory: new Map(),
+    turnObjects: [],
+    boardReads: 0,
     observer: null,
     eventBatch: 0,
     departedInBatch: [],
@@ -387,6 +405,28 @@ export function logRecord(
   options: { kind?: string; player?: PlayerId } = {},
 ): void {
   record(game.log, game, text, options);
+}
+
+/** The changing state a board can be read from (`game.boardReads`). */
+export const BoardRead = {
+  /** Whether something is tapped: "as long as it's untapped". */
+  TAPPED: 1,
+  /** A life total: "as long as you have 30 or more life". */
+  LIFE: 2,
+  /** What happened this turn, the step, a player's designations and counters. */
+  ANYTHING: 4,
+  /** A static ability's condition, held or not: a change anywhere may turn it on. */
+  CONDITION: 8,
+} as const;
+
+/** Note that the board being computed was read from this; other reads don't last. */
+export function noteBoardRead(game: Game, what: number): void {
+  if (game.boardInProgress !== null) game.boardReads |= what;
+}
+
+/** That state changed: the cached board is stale if it was read from it. */
+export function boardStateChanged(game: Game, what: number): void {
+  if ((game.boardReads & what) !== 0) invalidateAllCharacteristics(game);
 }
 
 /** Mark every cached characteristic stale. */
