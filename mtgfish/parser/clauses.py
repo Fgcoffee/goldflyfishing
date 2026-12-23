@@ -1317,6 +1317,37 @@ def _discard(stream: Stream) -> Effect | None:
     )
 
 
+@clause("discard-described")
+def _discard_described(stream: Stream) -> Effect | None:
+    """"Discard a creature card", "discards all nonland cards", "discard up
+    to two cards", "discard any number of cards" (CR 701.9).
+
+    The cards are described, so they go on the filter: one of them ("a"),
+    all of them, or as many as the player likes. The keyword action read
+    these too, but with neither the player nor how many: Amnesia's caster
+    discarded one card of their own.
+    """
+    players, targeted = parse_player_filter(stream)
+    if not stream.accept("discard", "discards"):
+        return None
+    one = stream.at("a") or stream.at("an")
+    if not (one or stream.at("all") or stream.at("up", "to") or stream.at("any", "number")):
+        return None
+    spec, aimed = parse_target(stream)
+    if spec is None or aimed or spec.includes_players or spec.remembered or spec.source_only:
+        return None
+    if spec.zones - {Zone.HAND} or (spec.up_to and spec.count is not None and not spec.count.is_constant):
+        return None
+    return Effect(
+        EffectKind.DISCARD,
+        players=players or YOU,
+        targets=replace(spec, count=Value.of(1)) if one else spec,
+        amount=Value.of(1),
+        is_targeted=targeted,
+        text="discard",
+    )
+
+
 @clause("mill")
 def _mill(stream: Stream) -> Effect | None:
     players, targeted = parse_player_filter(stream)
@@ -8454,6 +8485,7 @@ def _for_each_do(stream: Stream) -> Effect | None:
     look = stream.mark()
     players, _ = parse_player_filter(stream)
     spec = None
+    targeted = None
     if players is None:
         stream.reset(look)
         if not stream.accept("each", "every"):
@@ -8463,12 +8495,37 @@ def _for_each_do(stream: Stream) -> Effect | None:
         if spec is None:
             stream.reset(mark)
             return None
+        words = [t.lower for t in stream.tokens[look : stream.mark()]]
+        if "target" in words:
+            # "For each creature target player controls" (Clone Legion): the
+            # player is this instruction's target (CR 115.1).
+            whom = words[words.index("target") + 1 : words.index("target") + 2]
+            targeted = {
+                "player": PlayerScope.TARGET_PLAYER,
+                "player's": PlayerScope.TARGET_PLAYER,
+                "opponent": PlayerScope.TARGET_OPPONENT,
+                "opponent's": PlayerScope.TARGET_OPPONENT,
+            }.get(whom[0] if whom else "")
+            if targeted is None or words.count("target") > 1:
+                stream.reset(mark)
+                return None
+            spec = _that_players(spec)
+            if spec is None:
+                stream.reset(mark)
+                return None
     stream.skip_punct(",")
 
-    body = parse_effects(stream)
+    # Only this sentence is done once for each: "Untap those creatures", "The
+    # Ring tempts you" after it happen once, about all of them.
+    start = stream.mark()
+    end = next((i for i in range(start, len(stream.tokens)) if stream.tokens[i].text == "."), len(stream.tokens))
+    sentence = replace(stream, tokens=stream.tokens[:end], pos=start)
+    body = parse_effects(sentence)
     if body is None:
+        stream.blocked = max(stream.blocked, sentence.blocked)
         stream.reset(mark)
         return None
+    stream.reset(end)
 
     count = (
         Value(kind=ValueKind.COUNT, filter=spec)
@@ -8479,8 +8536,20 @@ def _for_each_do(stream: Stream) -> Effect | None:
         EffectKind.REPEAT,
         amount=count,
         children=tuple(body),
+        players=PlayerFilter(targeted) if targeted is not None else None,
+        is_targeted=targeted is not None,
         text="for each ...",
     )
+
+
+def _that_players(spec: ObjectFilter) -> ObjectFilter | None:
+    """The description with the player it names made "that player": who
+    controls the objects, or owns the cards in a zone of theirs (CR 108.4)."""
+    if spec.zones & {Zone.GRAVEYARD, Zone.HAND, Zone.LIBRARY}:
+        return replace(spec, owner=ControllerRelation.SPECIFIC, controller=ControllerRelation.ANY)
+    if spec.controller in (ControllerRelation.SPECIFIC, ControllerRelation.OPPONENT):
+        return replace(spec, controller=ControllerRelation.SPECIFIC)
+    return None
 
 
 @clause("others-enter-tapped")

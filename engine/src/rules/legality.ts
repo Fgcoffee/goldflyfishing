@@ -314,7 +314,7 @@ function targetsAvailable(game: Game, obj: GameObject, playerId: PlayerId): bool
     nodes = targetingEffects(game, obj);
   } else {
     if (legalModes(game, obj, modal, playerId).length === 0) return false; // CR 700.2b
-    nodes = targetedNodes(effects, []);
+    nodes = targetedNodes(effects, [], { game, controller: playerId, source: obj });
     const enchant = auraTargetEffect(characteristicsOf(game, obj));
     if (enchant !== null) nodes.unshift(enchant);
   }

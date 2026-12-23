@@ -818,7 +818,11 @@ export function putTriggersOnStack(game: Game): number {
 function triggerDivision(game: Game, stackObject: GameObject, controller: PlayerId): number[][] {
   const ability = stackObject.ability;
   if (ability === null || controller === NO_PLAYER || stackObject.targets.length === 0) return [];
-  const effects = targetedNodes(list(ability.effects), stackObject.chosenModes.length > 0 ? stackObject.chosenModes : null);
+  const effects = targetedNodes(list(ability.effects), stackObject.chosenModes.length > 0 ? stackObject.chosenModes : null, {
+    game,
+    controller,
+    source: game.objects.get(stackObject.source) ?? stackObject,
+  });
   const source = game.objects.get(stackObject.source) ?? stackObject;
   try {
     return announceDivision(game, source, effects, stackObject.targets, controller);
@@ -843,7 +847,11 @@ function chooseTriggerTargets(game: Game, stackObject: GameObject, controller: P
   const ability = stackObject.ability;
   if (ability === null || controller === NO_PLAYER) return [];
   // CR 700.2c: only a chosen mode's targets are chosen.
-  const effects = targetedNodes(list(ability.effects), stackObject.chosenModes.length > 0 ? stackObject.chosenModes : null);
+  const effects = targetedNodes(list(ability.effects), stackObject.chosenModes.length > 0 ? stackObject.chosenModes : null, {
+    game,
+    controller,
+    source: game.objects.get(stackObject.source) ?? stackObject,
+  });
   if (effects.length === 0) return [];
   const source = game.objects.get(stackObject.source);
   const hooks = matchHooks();

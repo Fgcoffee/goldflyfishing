@@ -297,7 +297,11 @@ function targetingNodes(game: Game, obj: GameObject): Effect[] {
   // illegal doesn't enter the battlefield (CR 608.2b, 608.3b).
   if (obj.ability === null) return targetingEffects(game, obj);
   // CR 700.2c: only the chosen modes' slots exist.
-  return targetedNodes(list(obj.ability.effects), obj.chosenModes.length > 0 ? obj.chosenModes : null);
+  return targetedNodes(list(obj.ability.effects), obj.chosenModes.length > 0 ? obj.chosenModes : null, {
+    game,
+    controller: obj.controller,
+    source: game.objects.get(obj.source) ?? obj,
+  });
 }
 
 /** Countered only when every target is illegal; no targets never fizzles. */

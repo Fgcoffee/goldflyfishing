@@ -3083,6 +3083,12 @@ def _perpetual_objects(resolution: Resolution, effect: Effect) -> list[GameObjec
 def _do_reveal(resolution: Resolution, effect: Effect) -> None:
     """CR 701.20b. Revealing changes no zone; it only makes information public."""
     game = resolution.game
+    if effect.targets is None and effect.from_zone is Zone.HAND:
+        # "Target player reveals their hand": every card in it (CR 701.20a).
+        for player_id in _players(resolution, effect):
+            for object_id in tuple(game.player(player_id).hand):
+                game.emit(Event(EventKind.REVEALED, object_id=object_id, player=player_id))
+        return
     for obj in _objects(resolution, effect):
         game.emit(Event(EventKind.REVEALED, object_id=obj.id, player=obj.owner))
 
