@@ -1934,3 +1934,37 @@ every step costs more.
   `attached_object_static_real.test.ts` (Black Mage's Rod's quoted trigger
   dealt by Brainstorm, Mace's counters on the Equipment only, Sky Tether
   keeps exalted, the two blocking restrictions).
+- **Built: `attached-object-static`, counts and the attacker's own combat
+  rules: 148 of 295 texts now (119 wordings, 148 cards)** (23 Dec; Strong
+  Back, Mantle of the Ancients, With Great Power . . ., Thran Power Suit,
+  Auramancer's Guise, Golem-Skin Gauntlets, Sage's Reverie, Armored
+  Ascension, Crown of Skemfar, Claws of Valakut, Glaive of the Guildpact,
+  Strength of Unity, Manaforce Mace, Exotic Curse, Blazing Sunsteel,
+  Ravager's Mace, Gavel of the Righteous, Vorrac Battlehorns, Rope, Alpha
+  Authority, Meltstrider's Resolve, Wolfrider's Saddle, Predatory Impetus,
+  Indrik Umbra, Vanguard's Shield, Iona's Blessing, Errantry, Sightless
+  Brawler, Frozen in Ice, Spectral Grasp). "gets +N/+M for each ..." is
+  read by the engine (CR 613.4c; a static's count is read again whenever
+  the power and toughness are, CR 611.3a): Auras and/or Equipment attached
+  to it, this one included (CR 301.5, 303.4); Auras you control attached to
+  a creature; permanents of one subtype you control (Plains, Elf, Gate);
+  opponents still in the game (CR 102.3, 800.4a); your party (CR 700.8);
+  basic land types among lands you control, each counted once (CR 305.6:
+  the sum over the five types of min(1, lands of that type)); counters of
+  any kind on the Aura or Equipment itself (CR 122.1); other counts are the
+  parser's, as before. "can't be blocked by more than one creature" (CR
+  509.1b), "must be blocked if able", "all creatures able to block it do
+  so" (CR 509.1c), "can block an additional creature each combat" (CR
+  509.1a), "can only attack alone" / "can't attack alone" (CR 506.5, 508.1c)
+  are the placeholders the engine already runs for "This creature ...",
+  read for the attached creature while the Aura or Equipment is attached
+  (`hasPlaceholder`, `isLured`, `blockCapacity`, `aloneRestrictions`).
+  "can't become untapped": a restriction on untapping (CR 701.26b), in the
+  untap step or by an effect. "can't block creatures you control": "you" is
+  the Aura's controller (CR 509.1b). Tests: fifteen more cases in
+  `attached_object_static_real.test.ts` (two blockers cut to one; Predatory
+  Impetus attacks and must be blocked; Strong Back counting Auras and
+  Equipment of either player on it; domain with an opponent's Island not
+  counted; Blazing Sunsteel after a player loses; party; Frozen in Ice in
+  the untap step and by an untap effect; Spectral Grasp in three players;
+  Indrik Umbra blocked by both).

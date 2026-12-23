@@ -2257,7 +2257,53 @@ function creatureTypeWords(words: string): string[] | null {
 }
 
 /** The continuous effects one piece of the sentence makes, or null if the piece isn't read. */
-function attachedPiece(piece: string, read: { goaded: boolean }, quotes: readonly string[]): Record<string, unknown>[] | null {
+/**
+ * Clauses that are a rule the engine keeps as a placeholder on the creature itself, read as the creature's own
+ * ("This creature can't be blocked by more than one creature.") while the Aura or Equipment is attached: CR 509.1b
+ * (max-one-blocker), 509.1c (must-be-blocked-if-able, lure), 509.1a (block-additional-creatures), 506.5 and 508.1c
+ * (attack-block-alone-restriction).
+ */
+const ATTACHED_AS_OWN: Readonly<Record<string, string>> = {
+  "can't be blocked by more than one creature": "max-one-blocker",
+  "must be blocked if able": "must-be-blocked-if-able",
+  "all creatures able to block it do so": "lure",
+  "can block an additional creature each combat": "block-additional-creatures",
+  "can only attack alone": "attack-block-alone-restriction",
+  "can't attack alone": "attack-block-alone-restriction",
+};
+
+const BASIC_LAND_TYPES = ["Plains", "Island", "Swamp", "Mountain", "Forest"] as const;
+
+/** n times a count, as the parser writes it ("gets +2/+2 for each artifact you control"). */
+function timesCount(n: number, per: Record<string, unknown>): Record<string, unknown> {
+  if (n === 0) return { $: "Value", constant: 0 };
+  return n === 1 ? per : { $: "Value", kind: ir("ValueKind.PRODUCT"), operands: [{ $: "Value", constant: n }, per] };
+}
+
+/** What a "for each ..." counts, for the wordings of the kind's texts; null for any other. */
+function attachedCount(words: string): Record<string, unknown> | null {
+  const count = (filter: Record<string, unknown>): Record<string, unknown> => ({ $: "Value", kind: ir("ValueKind.COUNT"), filter: { $: "ObjectFilter", ...filter } });
+  const you = ir("ControllerRelation.YOU");
+  // CR 301.5, 303.4: the Auras and/or Equipment attached to the enchanted or equipped creature, this one included.
+  const onIt = /^(Aura|Equipment|Aura and Equipment) attached to it$/.exec(words);
+  if (onIt !== null) return count({ subtypes_any: onIt[1]!.split(" and "), attached_to: ATTACHED_OBJECT() });
+  if (words === "Aura you control that's attached to a creature") return count({ subtypes_any: ["Aura"], controller: you, attached_to: { $: "ObjectFilter", types_all: CardType.CREATURE } });
+  // "for each Plains / Elf / Gate you control": the permanents with that subtype (CR 205.3).
+  const typed = /^([A-Z][a-z]+) you control$/.exec(words);
+  if (typed !== null && subtypeKind(typed[1]!) !== CardType.NONE) return count({ subtypes_any: [typed[1]!], controller: you });
+  // CR 102.3: the source's controller's opponents still in the game.
+  if (words === "opponent you have") return { $: "Value", kind: ir("ValueKind.PLAYER_COUNT"), players: { $: "PlayerFilter", scope: ir("PlayerScope.EACH_OPPONENT") } };
+  // CR 700.8: the party of the source's controller.
+  if (words === "creature in your party") return { $: "Value", kind: ir("ValueKind.PARTY_SIZE") };
+  // CR 305.6: each basic land type is counted once, if some land you control has it ("domain").
+  if (words === "basic land type among lands you control")
+    return { $: "Value", kind: ir("ValueKind.SUM"), operands: BASIC_LAND_TYPES.map((t) => ({ $: "Value", kind: ir("ValueKind.MINIMUM"), operands: [{ $: "Value", constant: 1 }, count({ types_all: CardType.LAND, subtypes_any: [t], controller: you })] })) };
+  // CR 122.1: counters of any kind on the Aura or Equipment itself.
+  if (words === "counter on this Equipment" || words === "counter on this Aura") return { $: "Value", kind: ir("ValueKind.COUNTERS"), counter_type: ANY_COUNTER };
+  return null;
+}
+
+function attachedPiece(piece: string, read: AttachedRead, quotes: readonly string[]): Record<string, unknown>[] | null {
   const p = piece.trim();
   const lower = p.toLowerCase();
   const target = ATTACHED_OBJECT;
@@ -2291,6 +2337,24 @@ function attachedPiece(piece: string, read: { goaded: boolean }, quotes: readonl
   if (lower === "is goaded") {
     read.goaded = true;
     return [];
+  }
+  // CR 509.1b, 509.1c: the blocking rules the engine keeps as placeholders on the attacker (`hasPlaceholder`); here
+  // they hold for the attached creature while it is attached (`attachedPlaceholders`).
+  const asOwn = ATTACHED_AS_OWN[lower];
+  if (asOwn !== undefined) {
+    read.placeholders.push({ rule: asOwn, text: `This creature ${lower}.` });
+    return [];
+  }
+  // CR 701.26b: an effect that says it can't become untapped, in its untap step or otherwise.
+  if (lower === "can't become untapped") return [attachedRestriction([["UNTAP"]], p)];
+  // CR 509.1b: "you" is the Aura's controller (the restriction's).
+  if (lower === "can't block creatures you control") return [attachedRestriction([["BLOCK", { counterpart: { $: "ObjectFilter", controller: ir("ControllerRelation.YOU") } }]], p)];
+  // CR 613.4c, 611.3a: a count, read again whenever the power and toughness are.
+  m = /^gets ([+-]\d+)\/([+-]\d+) for each (.+)$/.exec(p);
+  if (m !== null) {
+    const per = attachedCount(m[3]!);
+    // Other counts are the parser's (ATTACHED_CLAUSES, below).
+    if (per !== null) return [{ $: "Effect", kind: ir("EffectKind.MODIFY_PT"), targets: target(), amount: timesCount(Number(m[1]), per), amount2: timesCount(Number(m[2]), per), duration: 0, text: p }];
   }
   // CR 508.1d, as the parser reads "Enchanted creature attacks each combat if able." (Skin Invasion).
   if (lower === "attacks each combat if able") return [{ $: "Effect", kind: ir("EffectKind.GRANT_ABILITY"), targets: target(), duration: 0, keywords: ["Attacks each combat if able"], text: p }];
@@ -2337,7 +2401,18 @@ function attachedPiece(piece: string, read: { goaded: boolean }, quotes: readonl
   return null;
 }
 
-const ATTACHED_PIECE_START = /^(?:gets|has|is|can't|doesn't|loses|attacks|its activated)\b/;
+const ATTACHED_PIECE_START = /^(?:gets|has|is|can't|can|doesn't|loses|attacks|must|its activated|all creatures able to block it)\b/;
+
+interface AttachedRead {
+  goaded: boolean;
+  /** Rules kept as placeholders that hold for the attached creature, worded as its own ("This creature can only attack alone"). */
+  placeholders: AttachedPlaceholder[];
+}
+
+interface AttachedPlaceholder {
+  readonly rule: string;
+  readonly text: string;
+}
 
 /**
  * "Enchanted creature gets +2/+2, has menace, and is goaded." and the like:
@@ -2347,18 +2422,18 @@ const ATTACHED_PIECE_START = /^(?:gets|has|is|can't|doesn't|loses|attacks|its ac
  * block."), all from one static ability of the Aura or Equipment, with its
  * timestamp (CR 613.7e). Null unless every piece is read.
  */
-export function attachedStaticOf(text: string): { effects: Record<string, unknown>[]; goaded: boolean } | null {
+export function attachedStaticOf(text: string): { effects: Record<string, unknown>[]; goaded: boolean; placeholders: AttachedPlaceholder[] } | null {
   const m = /^(?:enchanted|equipped) (?:creature|permanent) (.+?)\.?$/i.exec(text.trim());
   if (m === null) return null;
   // "power and toughness" is one phrase; protect it from the "and" split.
-  const body = m[1]!.replace(/power and toughness/g, "power&toughness");
+  const body = m[1]!.replace(/power and toughness/g, "power&toughness").replace(/Aura and Equipment/g, "Aura&Equipment");
   // Quoted abilities are kept whole: "has "Whenever this creature attacks, you gain 1 life," and ...".
   const quotes: string[] = [];
   const unquoted = body.replace(/"([^"]*)"/g, (_, q: string) => `QUOTE${quotes.push(q.replace(/,$/, "")) - 1}`);
   if (unquoted.includes('"')) return null;
   const pieces: string[] = [];
   for (const raw of unquoted.split(/,\s*(?:and\s+)?|\s+and\s+/)) {
-    const part = raw.trim().replace("power&toughness", "power and toughness");
+    const part = raw.trim().replace("power&toughness", "power and toughness").replace("Aura&Equipment", "Aura and Equipment");
     if (part === "") return null;
     if (ATTACHED_PIECE_START.test(part)) pieces.push(part);
     // A keyword list goes on ("has flying, vigilance, and lifelink").
@@ -2366,7 +2441,7 @@ export function attachedStaticOf(text: string): { effects: Record<string, unknow
     else return null;
   }
   if (pieces.length < 1) return null;
-  const read = { goaded: false };
+  const read: AttachedRead = { goaded: false, placeholders: [] };
   const effects: Record<string, unknown>[] = [];
   for (const piece of pieces) {
     const out = attachedPiece(piece, read, quotes);
@@ -2383,7 +2458,7 @@ export function attachedStaticOf(text: string): { effects: Record<string, unknow
     const given = grants.flatMap((e) => [...strs(e.keywords as never), ...(list(e.granted_abilities as never) as Ability[]).map((a) => abilityKeyword(a))].map((k) => k.toLowerCase()));
     if (given.some((k) => k === "" || lost.includes(k))) return null;
   }
-  return { effects, goaded: read.goaded };
+  return { effects, goaded: read.goaded, placeholders: read.placeholders };
 }
 
 const isAttachedStatic = (a: Ability): boolean => num(a.kind) === STATIC && list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "attached-object-static" && attachedStaticOf(String(e.text ?? "")) !== null);
@@ -2398,7 +2473,7 @@ function attachedStatic(a: Ability): Ability {
   if (out !== undefined) return out;
   const effect = list(a.effects).find((e) => num(e.kind) === DUMMY && e.rule === "attached-object-static")!;
   const read = attachedStaticOf(String(effect.text ?? ""))!;
-  out = { ...a, effects: [...read.effects, ...(read.goaded ? [effect] : [])] } as unknown as Ability;
+  out = { ...a, effects: [...read.effects, ...(read.goaded || read.placeholders.length > 0 ? [effect] : [])] } as unknown as Ability;
   EXPANDED.set(a, out);
   return out;
 }
@@ -2410,16 +2485,31 @@ function attachedStatic(a: Ability): Ability {
  */
 export function staticGoaders(game: Game, obj: GameObject): PlayerId[] {
   const out: PlayerId[] = [];
+  for (const [attachment, read] of attachedReads(game, obj)) if (read.goaded && !out.includes(attachment.controller)) out.push(attachment.controller);
+  return out;
+}
+
+/** The attached-object statics in force on `obj`: each Aura or Equipment attached to it that has one, with its reading. */
+function attachedReads(game: Game, obj: GameObject): [GameObject, NonNullable<ReturnType<typeof attachedStaticOf>>][] {
+  const out: [GameObject, NonNullable<ReturnType<typeof attachedStaticOf>>][] = [];
   for (const id of obj.attachments) {
     const attachment = game.objects.get(id);
     if (attachment === undefined || attachment.zone !== Zone.BATTLEFIELD || attachment.phasedOut || attachment.attachedTo !== obj.id) continue;
     for (const ability of characteristicsOf(game, attachment).abilities as readonly Ability[]) {
       if (num(ability.kind) !== STATIC || flag(ability.unparsed)) continue;
-      const goads = list(ability.effects).some((e) => num(e.kind) === DUMMY && e.rule === "attached-object-static" && attachedStaticOf(String(e.text ?? ""))?.goaded === true);
-      if (goads && !out.includes(attachment.controller)) out.push(attachment.controller);
+      for (const e of list(ability.effects)) {
+        if (num(e.kind) !== DUMMY || e.rule !== "attached-object-static") continue;
+        const read = attachedStaticOf(String(e.text ?? ""));
+        if (read !== null) out.push([attachment, read]);
+      }
     }
   }
   return out;
+}
+
+/** Placeholder rules an attached Aura's or Equipment's static gives `obj` ("can't be blocked by more than one creature"). */
+function attachedPlaceholders(game: Game, obj: GameObject): AttachedPlaceholder[] {
+  return obj.attachments.length === 0 ? [] : attachedReads(game, obj).flatMap(([, read]) => read.placeholders);
 }
 
 /** Miracle (CR 702.94a) as an alternative cost, only while its trigger resolves (`miracleOpenFor`); the dummy stays for the trigger. */
@@ -4034,6 +4124,7 @@ function recover(game: Game, source: ObjectId, controller: PlayerId, effect: Eff
  */
 export function isLured(game: Game, attacker: GameObject): boolean {
   if (dummiesOf(game, attacker, LURE).some((e) => !/\b(enchanted|equipped) creature\b/i.test(String(e.text ?? "")))) return true;
+  if (attachedPlaceholders(game, attacker).some((p) => p.rule === "lure")) return true;
   return attacker.attachments.some((id) => {
     const host = game.objects.get(id);
     return host !== undefined && dummiesOf(game, host, LURE).some((e) => /\b(enchanted|equipped) creature\b/i.test(String(e.text ?? "")));
@@ -4042,7 +4133,7 @@ export function isLured(game: Game, attacker: GameObject): boolean {
 const LURE: ReadonlySet<string> = new Set(["lure"]);
 
 export function hasPlaceholder(game: Game, obj: GameObject, rule: string): boolean {
-  return dummiesOf(game, obj, new Set([rule])).length > 0;
+  return dummiesOf(game, obj, new Set([rule])).length > 0 || attachedPlaceholders(game, obj).some((p) => p.rule === rule);
 }
 
 // -- max-attackers-blockers (CR 508.1c, 509.1b) ---------------------------------------------
@@ -4264,6 +4355,8 @@ export function blockCapacity(game: Game, blocker: GameObject): number {
     if (rule.whileMonarch && monarch(game) !== source.controller) continue;
     capacity += rule.perEquipment ? rule.extra * equipmentOn(game, blocker) : rule.extra;
   }
+  // An Aura's or Equipment's "Equipped creature can block an additional creature each combat." (attached-object-static).
+  for (const p of attachedPlaceholders(game, blocker)) if (p.rule === BLOCK_ADDITIONAL) capacity += blockAdditionalOf(p.text)?.extra ?? 0;
   return capacity;
 }
 
@@ -4601,8 +4694,8 @@ export function aloneRestrictionOf(text: string): AloneRestriction | null {
 const ALONE_RESTRICTION: ReadonlySet<string> = new Set(["attack-block-alone-restriction"]);
 
 function aloneRestrictions(game: Game, obj: GameObject): AloneRestriction[] {
-  return dummiesOf(game, obj, ALONE_RESTRICTION)
-    .map((e) => aloneRestrictionOf(String(e.text ?? "")))
+  return [...dummiesOf(game, obj, ALONE_RESTRICTION).map((e) => String(e.text ?? "")), ...attachedPlaceholders(game, obj).filter((p) => ALONE_RESTRICTION.has(p.rule)).map((p) => p.text)]
+    .map((t) => aloneRestrictionOf(t))
     .filter((r): r is AloneRestriction => r !== null);
 }
 
