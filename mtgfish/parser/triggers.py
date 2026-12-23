@@ -507,6 +507,36 @@ def _spell_disjunction(stream: Stream):
     return ObjectFilter(zones=frozenset({Zone.STACK}), any_of=tuple(alternatives))
 
 
+#: "a kicked spell": any of its kicker costs was paid (CR 702.33d; a
+#: multikicker cost is a kicker cost, CR 702.33c). Asked of the spell the
+#: trigger is about (``remembered``); a fact of its casting, so the same
+#: when checked again on resolution (CR 603.4).
+_KICKED = Condition(
+    kind=ConditionKind.OR,
+    operands=(
+        Condition(kind=ConditionKind.WAS_KICKED, filter=ObjectFilter(remembered=True), keyword="kicker", text="it was kicked"),
+        Condition(kind=ConditionKind.WAS_KICKED, filter=ObjectFilter(remembered=True), keyword="multikicker", text="it was kicked"),
+    ),
+    text="that spell was kicked",
+)
+
+
+def _spell_with_x(stream: Stream, spec):
+    """"a spell *with {X} in its mana cost*" (CR 107.3): ``mana_cost_has_x``.
+    Refused when the effect speaks of X: that is the spell's X, which the
+    effect would read as the trigger source's."""
+    from dataclasses import replace
+
+    look = stream.mark()
+    if not stream.accept_phrase("with {X} in its mana cost"):
+        return spec
+    effect = [t.text for t in stream.tokens[stream.mark() :]]
+    if not stream.at(",") or "X" in effect:
+        stream.reset(look)
+        return spec
+    return replace(spec, mana_cost_has_x=True)
+
+
 _CAST_FROM_OWN = frozenset({Zone.HAND, Zone.GRAVEYARD, Zone.LIBRARY})
 
 
@@ -1267,10 +1297,22 @@ def _self_event(stream: Stream) -> TriggerCondition | None:
     simple = _simple_event(stream)
     if simple is not None:
         kinds, last_known, acting = simple
+        ordinal = 0
+        if (
+            kinds == frozenset({EventKind.TARGETED})
+            and (acting is None or acting == ObjectFilter(zones=frozenset({Zone.STACK}), controller=ControllerRelation.YOU))
+            and stream.accept_phrase("for the first time each turn")
+        ):
+            # "becomes the target of a spell or ability [you control] for the
+            # first time each turn" (CR 603.2): the first such targeting of
+            # this object this turn, the engines counting per object - by
+            # your spells and abilities with "you control", else anyone's.
+            ordinal = 1
         return TriggerCondition(
             event_kinds=kinds,
             subject=SELF,
             source=acting,
+            ordinal=ordinal,
             uses_last_known_information=last_known,
             text="when this has something happen to it",
         )
@@ -2036,7 +2078,9 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         # the format, and the reason a whole family of tax and draw engines
         # could not be read.
         ordinal = _ordinal_prefix(stream)
-        spec = parse_object_filter(stream) or _spell_disjunction(stream) or ObjectFilter(
+        # "a kicked spell" (CR 702.33d): a spell, and the kicker is asked about below.
+        kicked = not ordinal and stream.accept_phrase("a kicked spell")
+        spec = (kicked and parse_object_filter(Stream.of("a spell ,"))) or parse_object_filter(stream) or _spell_disjunction(stream) or ObjectFilter(
             zones=frozenset({Zone.STACK})
         )
         if spec.is_commander and spec.zones == frozenset({Zone.BATTLEFIELD}):
@@ -2051,6 +2095,7 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             # spells, which the ordinal (every spell cast) doesn't: unread.
             spec = _spell_that_targets(stream, spec)
             spec = _spell_cast_from(stream, spec, players)
+            spec = _spell_with_x(stream, spec)
         if not _cast_spell_on_stack(spec):
             return None
         if ordinal:
@@ -2061,6 +2106,7 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             players=players,
             ordinal=ordinal,
             text="whenever a player casts a spell",
+            **({"intervening_if": _KICKED} if kicked else {}),
         )
     look = stream.mark()
     if stream.accept("tap", "taps"):
