@@ -105,6 +105,8 @@ import { attackers } from "../cr500_turn_structure/combat";
 
 const EK = {
   SEQUENCE: ir("EffectKind.SEQUENCE") as number,
+  MILL: ir("EffectKind.MILL") as number,
+  CONDITIONAL: ir("EffectKind.CONDITIONAL") as number,
   DESTROY: ir("EffectKind.DESTROY") as number,
   RESTRICTION: ir("EffectKind.RESTRICTION") as number,
   ADD_MANA: ir("EffectKind.ADD_MANA") as number,
@@ -219,6 +221,11 @@ export function execute(resolution: Resolution, effects: readonly Effect[]): voi
     // payment here records its own answer.
     if (asked) resolution.didIt = null;
     const before = eventsEmitted;
+    // "If you do, A. If you don't, B.": questions side by side are about the
+    // same step, whatever A did.
+    const again = following !== undefined && ASKS_WHETHER_DONE.has(num(following.kind)) && ASKS_WHETHER_DONE.has(num(effect.kind));
+    const step = again ? { remembered: resolution.remembered, didIt: resolution.didIt } : null;
+    if (step !== null) resolution.remembered = resolution.remembered.slice();
     // CR 701.19c: "Destroy all creatures. They can't be regenerated."
     if (num(effect.kind) === EK.DESTROY && forbidsRegeneratingThem(effects.slice(index + 1, index + 2))) {
       resolution.unregenerable = true;
@@ -230,8 +237,19 @@ export function execute(resolution: Resolution, effects: readonly Effect[]): voi
     } else {
       executeOne(resolution, effect);
     }
+    if (step !== null) {
+      resolution.remembered = step.remembered;
+      resolution.didIt = step.didIt;
+    }
     // "Sacrifice a creature. If you do, ..." (CR 608.2c).
-    if (asked && resolution.didIt === null && ANNOUNCED_IF_DONE.has(num(effect.kind))) resolution.didIt = eventsEmitted !== before;
+    // "If a land card is milled this way": the cards milled, which "it" doesn't name.
+    if (asked && num(effect.kind) === EK.MILL && !isAlways(following!.condition)) resolution.remembered = (resolution.pile ?? []).slice();
+    if (asked && resolution.didIt === null) {
+      if (ANNOUNCED_IF_DONE.has(num(effect.kind))) resolution.didIt = eventsEmitted !== before;
+      // "If it's a land card, you may put it onto the battlefield. If you don't put the card onto the
+      // battlefield, ...": no land card, no offer.
+      else if (num(effect.kind) === EK.CONDITIONAL && eventsEmitted === before) resolution.didIt = false;
+    }
   });
 }
 
@@ -912,7 +930,7 @@ registerExecutor(ir("EffectKind.OPTIONAL"), (resolution, effect) => {
     return;
   }
   resolution.beforeTheMay = null;
-  const possible = list(effect.children).every((child) => canBeDone(resolution, child));
+  const possible = allCanBeDone(resolution, list(effect.children));
   const agent = agentOf(resolution.game, resolution.controller);
   if (possible && (agent?.chooseOptional === undefined || agent.chooseOptional(resolution.game, resolution.controller, effect))) {
     resolution.didIt = true;
@@ -948,8 +966,12 @@ function canBeDone(resolution: Resolution, effect: Effect): boolean {
   const { game, controller } = resolution;
   if (effect.players != null && num(effect.players.scope) !== PS.YOU) return true;
   const kind = num(effect.kind);
-  if (kind === EK.SEQUENCE) return list(effect.children).every((child) => canBeDone(resolution, child));
-  if (kind === ir("EffectKind.PAY_COST")) return effect.pay_cost == null || canPayCost(game, controller, costToPay(resolution, effect)!);
+  if (kind === EK.SEQUENCE) return allCanBeDone(resolution, list(effect.children));
+  if (kind === EK.CONDITIONAL && list(effect.otherwise).length === 0 && !flag(effect.is_targeted)) {
+    // "You may put it onto the battlefield if it's a creature card."
+    return conditionHolds(resolution, effect) && allCanBeDone(resolution, list(effect.children));
+  }
+  if (kind === ir("EffectKind.PAY_COST")) return effect.pay_cost == null || canPayCost(game, controller, costToPay(resolution, effect)!, { source: resolution.source });
   if (kind === EK.LOSE_LIFE && str(effect.text).startsWith("pay ")) return player(game, controller).life >= amountOf(resolution, effect);
   const spec = effect.targets;
   if (kind === ir("EffectKind.DISCARD") && spec == null) return player(game, controller).hand.length >= Math.max(1, amountOf(resolution, effect));
@@ -958,6 +980,21 @@ function canBeDone(resolution: Resolution, effect: Effect): boolean {
   const wanted = spec.count == null ? 1 : typeof spec.count === "number" ? spec.count : Math.max(1, matchHooks().evaluate(game, spec.count, { source: resolution.source, controller }));
   return matchHooks().find(game, spec, { source: resolution.source, controller }).length >= wanted;
 }
+
+/**
+ * "You may pay {1} and discard a card": each part, up to one that gives the
+ * player something the rest may use ("draw a card, then discard a card").
+ */
+function allCanBeDone(resolution: Resolution, effects: readonly Effect[]): boolean {
+  for (const effect of effects) {
+    if (!canBeDone(resolution, effect)) return false;
+    if (!GIVES_UP.has(num(effect.kind))) return true;
+  }
+  return true;
+}
+const GIVES_UP: ReadonlySet<number> = new Set(
+  ["PAY_COST", "SACRIFICE", "DISCARD", "EXILE", "REVEAL", "LOSE_LIFE"].map((name) => ir(`EffectKind.${name}`)),
+);
 
 /** "That player may ...": the player named chooses and carries it out as "you" (CR 608.2d). */
 function anotherPlayerMay(resolution: Resolution, effect: Effect): void {
@@ -1160,6 +1197,7 @@ function wasDone(resolution: Resolution, effect: Effect): boolean {
 registerExecutor(ir("EffectKind.IF_YOU_DO"), (resolution, effect) => {
   if (!wasDone(resolution, effect)) {
     skipTargets(resolution, list(effect.children));
+    execute(resolution, list(effect.otherwise)); // "If you do or if you control a Dinosaur"
     return;
   }
   const done = resolution.didIt;
@@ -2181,7 +2219,7 @@ registerExecutor(ir("EffectKind.PAY_COST"), (resolution, effect) => {
   if (cost === null) return;
   let paid = false;
   for (const pid of playersOf(resolution, effect)) {
-    if (canPayCost(game, pid, cost) && payCost(game, pid, cost)) paid = true;
+    if (canPayCost(game, pid, cost, { source: resolution.source }) && payCost(game, pid, cost, { source: resolution.source })) paid = true;
   }
   if (paid && resolution.remembered.length === 0) resolution.remembered.push(resolution.source);
   resolution.didIt = paid;

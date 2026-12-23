@@ -151,10 +151,29 @@ def execute(resolution: Resolution, effects: tuple[Effect, ...]) -> None:
             # "may" or a payment here records its own answer.
             resolution.did_it = None
         before = resolution.game.events_emitted
+        # "If you do, A. If you don't, B.": questions side by side are about
+        # the same step, whatever A did.
+        again = following is not None and effect.kind in _ASKS_WHETHER_DONE and following.kind in _ASKS_WHETHER_DONE
+        step = (list(resolution.remembered), resolution.did_it) if again else None
         _execute_at(resolution, effects, index)
+        if step is not None:
+            resolution.remembered[:], resolution.did_it = step
+        if asked and effect.kind is EffectKind.MILL and not following.condition.is_always:
+            # "If a land card is milled this way": the cards milled, which
+            # "it" doesn't name.
+            resolution.remembered[:] = resolution.pile or []
         if asked and resolution.did_it is None and effect.kind in _ANNOUNCED_IF_DONE:
             # "Sacrifice a creature. If you do, ..." (CR 608.2c).
             resolution.did_it = resolution.game.events_emitted != before
+        elif (
+            asked
+            and resolution.did_it is None
+            and effect.kind is EffectKind.CONDITIONAL
+            and resolution.game.events_emitted == before
+        ):
+            # "If it's a land card, you may put it onto the battlefield. If
+            # you don't ...": no land card, no offer.
+            resolution.did_it = False
 
 
 def _execute_at(resolution: Resolution, effects: tuple[Effect, ...], index: int) -> None:
@@ -2652,6 +2671,7 @@ def _do_if_you_do(resolution: Resolution, effect: Effect) -> None:
         not resolution.remembered and effect.condition.is_always is False
     ):
         _skip_targets(resolution, effect.children)
+        execute(resolution, effect.otherwise)  # "If you do or if ..."
         return
     done = resolution.did_it
     execute(resolution, effect.children)

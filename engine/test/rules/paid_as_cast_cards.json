@@ -1,0 +1,2472 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 20056,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Bayou Groff",
+     "oracle_text": "As an additional cost to cast this spell, sacrifice a creature or pay {3}.",
+     "power": "5",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Plant",
+       "Dog"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Bayou Groff",
+   "oracle_id": "e83b2790-3cec-429c-a65d-6f4c7d025d37",
+   "scryfall_uri": "https://scryfall.com/card/stx/121/bayou-groff?utm_source=api"
+  },
+  "card_hash": "2e71129f01f5d44ba450ffd81982568e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "choices": [
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "count": {
+              "$": "Value",
+              "constant": 1
+             },
+             "types_all": 4
+            },
+            "kind": 10,
+            "text": "sacrifice"
+           }
+          ]
+         },
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "generic": 3,
+               "kind": 0,
+               "text": "{3}"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       },
+       "text": "as an additional cost"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "As an additional cost to cast this spell, sacrifice a creature or pay {3}."
+     }
+    ],
+    "card_hash": "2e71129f01f5d44ba450ffd81982568e",
+    "face": 0,
+    "face_name": "Bayou Groff",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Bayou Groff",
+    "oracle_id": "e83b2790-3cec-429c-a65d-6f4c7d025d37"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Bayou Groff",
+  "oracle_id": "e83b2790-3cec-429c-a65d-6f4c7d025d37"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 7911,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Annihilating Glare",
+     "oracle_text": "As an additional cost to cast this spell, pay {4} or sacrifice an artifact or creature.\nDestroy target creature or planeswalker.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Annihilating Glare",
+   "oracle_id": "a75087aa-41bd-4e0f-a118-61b5209356f5",
+   "scryfall_uri": "https://scryfall.com/card/one/80/annihilating-glare?utm_source=api"
+  },
+  "card_hash": "1bf92c55e6d8133243caf07258ba64fa",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "choices": [
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "generic": 4,
+               "kind": 0,
+               "text": "{4}"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "count": {
+              "$": "Value",
+              "constant": 1
+             },
+             "types_any": 5
+            },
+            "kind": 10,
+            "text": "sacrifice"
+           }
+          ]
+         }
+        ]
+       },
+       "text": "as an additional cost"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "As an additional cost to cast this spell, pay {4} or sacrifice an artifact or creature."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_any": 36
+        },
+        "text": "destroy"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy target creature or planeswalker."
+     }
+    ],
+    "card_hash": "1bf92c55e6d8133243caf07258ba64fa",
+    "face": 0,
+    "face_name": "Annihilating Glare",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Annihilating Glare",
+    "oracle_id": "a75087aa-41bd-4e0f-a118-61b5209356f5"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Annihilating Glare",
+  "oracle_id": "a75087aa-41bd-4e0f-a118-61b5209356f5"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 816,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Bitter Triumph",
+     "oracle_text": "As an additional cost to cast this spell, discard a card or pay 3 life.\nDestroy target creature or planeswalker.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Bitter Triumph",
+   "oracle_id": "776341cb-d2ec-423f-9250-92dc8bd8d503",
+   "scryfall_uri": "https://scryfall.com/card/trc/445/bitter-triumph?utm_source=api"
+  },
+  "card_hash": "e27b79dd5321425671c491e0d88743d8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "choices": [
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "zones": {
+              "$set": []
+             }
+            },
+            "kind": 11,
+            "text": "discard"
+           }
+          ]
+         },
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "amount": {
+             "$": "Value",
+             "constant": 3
+            },
+            "kind": 30,
+            "text": "pay life"
+           }
+          ]
+         }
+        ]
+       },
+       "text": "as an additional cost"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "As an additional cost to cast this spell, discard a card or pay 3 life."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_any": 36
+        },
+        "text": "destroy"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy target creature or planeswalker."
+     }
+    ],
+    "card_hash": "e27b79dd5321425671c491e0d88743d8",
+    "face": 0,
+    "face_name": "Bitter Triumph",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Bitter Triumph",
+    "oracle_id": "776341cb-d2ec-423f-9250-92dc8bd8d503"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Bitter Triumph",
+  "oracle_id": "776341cb-d2ec-423f-9250-92dc8bd8d503"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 12977,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Silvergill Adept",
+     "oracle_text": "As an additional cost to cast this spell, reveal a Merfolk card from your hand or pay {3}.\nWhen this creature enters, draw a card.",
+     "power": "2",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Merfolk",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Silvergill Adept",
+   "oracle_id": "cb66c5ec-e7a4-4bd2-b825-6c9b846ba40d",
+   "scryfall_uri": "https://scryfall.com/card/rix/53/silvergill-adept?utm_source=api"
+  },
+  "card_hash": "c20a9cdd536c700a24ab4ff6c1c095ab",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "choices": [
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "count": {
+              "$": "Value",
+              "constant": 1
+             },
+             "owner": 1,
+             "subtypes_all": [
+              "Merfolk"
+             ],
+             "zones": {
+              "$set": [
+               1
+              ]
+             }
+            },
+            "kind": 18,
+            "text": "reveal"
+           }
+          ]
+         },
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "generic": 3,
+               "kind": 0,
+               "text": "{3}"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       },
+       "text": "as an additional cost"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "As an additional cost to cast this spell, reveal a Merfolk card from your hand or pay {3}."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "c20a9cdd536c700a24ab4ff6c1c095ab",
+    "face": 0,
+    "face_name": "Silvergill Adept",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Silvergill Adept",
+    "oracle_id": "cb66c5ec-e7a4-4bd2-b825-6c9b846ba40d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Silvergill Adept",
+  "oracle_id": "cb66c5ec-e7a4-4bd2-b825-6c9b846ba40d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 16708,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Behold"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Caustic Exhale",
+     "oracle_text": "As an additional cost to cast this spell, behold a Dragon or pay {1}. (To behold a Dragon, choose a Dragon you control or reveal a Dragon card from your hand.)\nTarget creature gets -3/-3 until end of turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Caustic Exhale",
+   "oracle_id": "c4023e1f-26e3-4225-98d0-3d33f6654616",
+   "scryfall_uri": "https://scryfall.com/card/tdm/74/caustic-exhale?utm_source=api"
+  },
+  "card_hash": "cd1a704c38d09ca002f20b665857bcdf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "choices": [
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "count": {
+              "$": "Value",
+              "constant": 1
+             },
+             "subtypes_all": [
+              "Dragon"
+             ]
+            },
+            "kind": 4003,
+            "text": "behold"
+           }
+          ]
+         },
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "generic": 1,
+               "kind": 0,
+               "text": "{1}"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       },
+       "text": "as an additional cost"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "As an additional cost to cast this spell, behold a Dragon or pay {1}."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -3
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": -3
+        },
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "gets -3/-3"
+       }
+      ],
+      "kind": 0,
+      "text": "Target creature gets -3/-3 until end of turn."
+     }
+    ],
+    "card_hash": "cd1a704c38d09ca002f20b665857bcdf",
+    "face": 0,
+    "face_name": "Caustic Exhale",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Caustic Exhale",
+    "oracle_id": "c4023e1f-26e3-4225-98d0-3d33f6654616"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Caustic Exhale",
+  "oracle_id": "c4023e1f-26e3-4225-98d0-3d33f6654616"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 26473,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Collect evidence",
+      "Reach"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Vitu-Ghazi Inspector",
+     "oracle_text": "As an additional cost to cast this spell, you may collect evidence 6. (Exile cards with total mana value 6 or greater from your graveyard.)\nReach\nWhen this creature enters, if evidence was collected, put a +1/+1 counter on target creature and you gain 2 life.",
+     "power": "1",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Detective"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Vitu-Ghazi Inspector",
+   "oracle_id": "22a33139-a730-4792-9dd5-2c0f99f96855",
+   "scryfall_uri": "https://scryfall.com/card/mkm/183/vitu-ghazi-inspector?utm_source=api"
+  },
+  "card_hash": "35dcc4ca3f660da77a1cf653ba5385e1",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "amount": {
+           "$": "Value",
+           "constant": 6
+          },
+          "kind": 4004,
+          "text": "collect evidence"
+         }
+        ]
+       },
+       "keyword": "collect evidence",
+       "optional": true,
+       "text": "as an additional cost"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "As an additional cost to cast this spell, you may collect evidence 6."
+     },
+     {
+      "$": "Ability",
+      "keyword": "Reach",
+      "kind": 3,
+      "text": "Reach"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "is_targeted": true,
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "add counters"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 51,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "gain life"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, if evidence was collected, put a +1/+1 counter on target creature and you gain 2 life.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "keyword": "collect evidence",
+        "kind": 14,
+        "text": "evidence was collected"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "35dcc4ca3f660da77a1cf653ba5385e1",
+    "face": 0,
+    "face_name": "Vitu-Ghazi Inspector",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Vitu-Ghazi Inspector",
+    "oracle_id": "22a33139-a730-4792-9dd5-2c0f99f96855"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Vitu-Ghazi Inspector",
+  "oracle_id": "22a33139-a730-4792-9dd5-2c0f99f96855"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 19069,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Lethal Sting",
+     "oracle_text": "As an additional cost to cast this spell, put a -1/-1 counter on a creature you control.\nDestroy target creature.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Lethal Sting",
+   "oracle_id": "464749e1-9df2-47d0-8fcd-516f566022b5",
+   "scryfall_uri": "https://scryfall.com/card/hou/67/lethal-sting?utm_source=api"
+  },
+  "card_hash": "53976c34d5d25a5ade9f8401b35606a6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "-1/-1",
+          "filter": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 4
+          },
+          "kind": 33,
+          "text": "put counters"
+         }
+        ]
+       },
+       "text": "as an additional cost"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "As an additional cost to cast this spell, put a -1/-1 counter on a creature you control."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "destroy"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy target creature."
+     }
+    ],
+    "card_hash": "53976c34d5d25a5ade9f8401b35606a6",
+    "face": 0,
+    "face_name": "Lethal Sting",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lethal Sting",
+    "oracle_id": "464749e1-9df2-47d0-8fcd-516f566022b5"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lethal Sting",
+  "oracle_id": "464749e1-9df2-47d0-8fcd-516f566022b5"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 16040,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Blight"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Requiting Hex",
+     "oracle_text": "As an additional cost to cast this spell, you may blight 1. (You may put a -1/-1 counter on a creature you control.)\nDestroy target creature with mana value 2 or less. If this spell's additional cost was paid, you gain 2 life.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Requiting Hex",
+   "oracle_id": "eda16b31-33db-4ad2-901a-80fbe6273733",
+   "scryfall_uri": "https://scryfall.com/card/ecl/116/requiting-hex?utm_source=api"
+  },
+  "card_hash": "33c087cd803f7500c61ae11aa1468d85",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "-1/-1",
+          "filter": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 4
+          },
+          "kind": 33,
+          "text": "blight"
+         }
+        ]
+       },
+       "optional": true,
+       "text": "as an additional cost"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "As an additional cost to cast this spell, you may blight 1."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "mana_value": {
+          "$": "NumericConstraint",
+          "comparison": 3,
+          "value": {
+           "$": "Value",
+           "constant": 2
+          }
+         },
+         "types_all": 4
+        },
+        "text": "destroy"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "kind": 51,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "gain life"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 14,
+         "text": "this spell's additional cost was paid"
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy target creature with mana value 2 or less. If this spell's additional cost was paid, you gain 2 life."
+     }
+    ],
+    "card_hash": "33c087cd803f7500c61ae11aa1468d85",
+    "face": 0,
+    "face_name": "Requiting Hex",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Requiting Hex",
+    "oracle_id": "eda16b31-33db-4ad2-901a-80fbe6273733"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Requiting Hex",
+  "oracle_id": "eda16b31-33db-4ad2-901a-80fbe6273733"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 7665,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Forage"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Feed the Cycle",
+     "oracle_text": "As an additional cost to cast this spell, forage or pay {B}. (To forage, exile three cards from your graveyard or sacrifice a Food.)\nDestroy target creature or planeswalker.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Feed the Cycle",
+   "oracle_id": "c338eedb-9b70-4b77-b5d6-8ea74b7bea3e",
+   "scryfall_uri": "https://scryfall.com/card/blb/94/feed-the-cycle?utm_source=api"
+  },
+  "card_hash": "1913b5938c8ab2a1a72303d38c3e60e8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "choices": [
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 4005,
+            "text": "forage"
+           }
+          ]
+         },
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "colors": 4,
+               "kind": 2,
+               "text": "{B}"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       },
+       "text": "as an additional cost"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "As an additional cost to cast this spell, forage or pay {B}."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_any": 36
+        },
+        "text": "destroy"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy target creature or planeswalker."
+     }
+    ],
+    "card_hash": "1913b5938c8ab2a1a72303d38c3e60e8",
+    "face": 0,
+    "face_name": "Feed the Cycle",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Feed the Cycle",
+    "oracle_id": "c338eedb-9b70-4b77-b5d6-8ea74b7bea3e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Feed the Cycle",
+  "oracle_id": "c338eedb-9b70-4b77-b5d6-8ea74b7bea3e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 28907,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Induce Despair",
+     "oracle_text": "As an additional cost to cast this spell, reveal a creature card from your hand.\nTarget creature gets -X/-X until end of turn, where X is the revealed card's mana value.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Induce Despair",
+   "oracle_id": "1e8ff8b3-5b7f-47f2-9321-7a3b6f6e88aa",
+   "scryfall_uri": "https://scryfall.com/card/ddp/53/induce-despair?utm_source=api"
+  },
+  "card_hash": "e319ec65ee06a6d2fd4263ac4f4f77db",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "filter": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "owner": 1,
+           "types_all": 4,
+           "zones": {
+            "$set": [
+             1
+            ]
+           }
+          },
+          "kind": 18,
+          "text": "reveal"
+         }
+        ]
+       },
+       "text": "as an additional cost"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "As an additional cost to cast this spell, reveal a creature card from your hand."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 13,
+         "operands": [
+          {
+           "$": "Value"
+          },
+          {
+           "$": "Value",
+           "kind": 30,
+           "operands": [
+            {
+             "$": "Value",
+             "kind": 5
+            }
+           ]
+          }
+         ]
+        },
+        "amount2": {
+         "$": "Value",
+         "kind": 13,
+         "operands": [
+          {
+           "$": "Value"
+          },
+          {
+           "$": "Value",
+           "kind": 30,
+           "operands": [
+            {
+             "$": "Value",
+             "kind": 5
+            }
+           ]
+          }
+         ]
+        },
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "gets -X/-X"
+       }
+      ],
+      "kind": 0,
+      "text": "Target creature gets -X/-X until end of turn, where X is the revealed card's mana value."
+     }
+    ],
+    "card_hash": "e319ec65ee06a6d2fd4263ac4f4f77db",
+    "face": 0,
+    "face_name": "Induce Despair",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Induce Despair",
+    "oracle_id": "1e8ff8b3-5b7f-47f2-9321-7a3b6f6e88aa"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Induce Despair",
+  "oracle_id": "1e8ff8b3-5b7f-47f2-9321-7a3b6f6e88aa"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 10603,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Colossal Dreadmaw",
+     "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+     "power": "6",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dinosaur"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Colossal Dreadmaw",
+   "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2",
+   "scryfall_uri": "https://scryfall.com/card/j25/646/colossal-dreadmaw?utm_source=api"
+  },
+  "card_hash": "a862e3af541a86b73d8a4e18095c1095",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     }
+    ],
+    "card_hash": "a862e3af541a86b73d8a4e18095c1095",
+    "face": 0,
+    "face_name": "Colossal Dreadmaw",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Colossal Dreadmaw",
+    "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Colossal Dreadmaw",
+  "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Swamp",
+     "oracle_text": "({T}: Add {B}.)",
+     "produced_mana": [
+      "B"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Swamp"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Swamp",
+   "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+   "scryfall_uri": "https://scryfall.com/card/mdd/296/swamp?utm_source=api"
+  },
+  "card_hash": "3ce0b6f23b8bcd0344b558d489306fbf",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "3ce0b6f23b8bcd0344b558d489306fbf",
+    "face": 0,
+    "face_name": "Swamp",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Swamp",
+    "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Swamp",
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Island",
+     "oracle_text": "({T}: Add {U}.)",
+     "produced_mana": [
+      "U"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Island"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Island",
+   "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+   "scryfall_uri": "https://scryfall.com/card/mdd/294/island?utm_source=api"
+  },
+  "card_hash": "b352a3c8d6e72f8aa5408d035e4e9211",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "b352a3c8d6e72f8aa5408d035e4e9211",
+    "face": 0,
+    "face_name": "Island",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Island",
+    "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Island",
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 798,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "text": "{0}"
+       }
+      ]
+     },
+     "name": "Ornithopter",
+     "oracle_text": "Flying",
+     "power": "0",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Thopter"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Ornithopter",
+   "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+   "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+  },
+  "card_hash": "3fa7d66a82f26be4b47835075b6dca57",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     }
+    ],
+    "card_hash": "3fa7d66a82f26be4b47835075b6dca57",
+    "face": 0,
+    "face_name": "Ornithopter",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ornithopter",
+    "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ornithopter",
+  "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 25995,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Merfolk of the Pearl Trident",
+     "oracle_text": "",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Merfolk"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Merfolk of the Pearl Trident",
+   "oracle_id": "218d9277-c179-4de3-9c7f-79b5a6d4fa38",
+   "scryfall_uri": "https://scryfall.com/card/m13/60/merfolk-of-the-pearl-trident?utm_source=api"
+  },
+  "card_hash": "64f4087d2ae4ffdd277cb9ddd28d0e2e",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "64f4087d2ae4ffdd277cb9ddd28d0e2e",
+    "face": 0,
+    "face_name": "Merfolk of the Pearl Trident",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Merfolk of the Pearl Trident",
+    "oracle_id": "218d9277-c179-4de3-9c7f-79b5a6d4fa38"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Merfolk of the Pearl Trident",
+  "oracle_id": "218d9277-c179-4de3-9c7f-79b5a6d4fa38"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 11200,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Shivan Dragon",
+     "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+     "power": "5",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dragon"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Shivan Dragon",
+   "oracle_id": "711eea87-0fa3-46e0-a42b-fa5a86455f04",
+   "scryfall_uri": "https://scryfall.com/card/fdn/763/shivan-dragon?utm_source=api"
+  },
+  "card_hash": "dc08cd91726541d93b6c051040f060e2",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "colors": 8,
+            "kind": 2,
+            "text": "{R}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +1/+0"
+       }
+      ],
+      "kind": 1,
+      "text": "{R}: This creature gets +1/+0 until end of turn."
+     }
+    ],
+    "card_hash": "dc08cd91726541d93b6c051040f060e2",
+    "face": 0,
+    "face_name": "Shivan Dragon",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shivan Dragon",
+    "oracle_id": "711eea87-0fa3-46e0-a42b-fa5a86455f04"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shivan Dragon",
+  "oracle_id": "711eea87-0fa3-46e0-a42b-fa5a86455f04"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 54,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Llanowar Elves",
+     "oracle_text": "{T}: Add {G}.",
+     "power": "1",
+     "produced_mana": [
+      "G"
+     ],
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Druid"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Llanowar Elves",
+   "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3",
+   "scryfall_uri": "https://scryfall.com/card/fdn/227/llanowar-elves?utm_source=api"
+  },
+  "card_hash": "6a062a94c65db7f2c17551d5a59f2b52",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 16,
+        "kind": 120,
+        "mana_produced": [
+         "{G}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {G}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {G}."
+     }
+    ],
+    "card_hash": "6a062a94c65db7f2c17551d5a59f2b52",
+    "face": 0,
+    "face_name": "Llanowar Elves",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Llanowar Elves",
+    "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Llanowar Elves",
+  "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 3476,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Titan's Presence",
+     "oracle_text": "As an additional cost to cast this spell, reveal a colorless creature card from your hand.\nExile target creature if its power is less than or equal to the revealed card's power.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Titan's Presence",
+   "oracle_id": "b011d6b2-8930-4192-aa94-82869faa991b",
+   "scryfall_uri": "https://scryfall.com/card/cmm/810/titans-presence?utm_source=api"
+  },
+  "card_hash": "0656c46b82a1bebb7748f81cfc3d1050",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "filter": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "must_be_colorless": true,
+           "owner": 1,
+           "types_all": 4,
+           "zones": {
+            "$set": [
+             1
+            ]
+           }
+          },
+          "kind": 18,
+          "text": "reveal"
+         }
+        ]
+       },
+       "text": "as an additional cost"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "As an additional cost to cast this spell, reveal a colorless creature card from your hand."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "kind": 30,
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "text": "exile"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "power": {
+           "$": "NumericConstraint",
+           "comparison": 3,
+           "value": {
+            "$": "Value",
+            "kind": 21
+           }
+          },
+          "remembered": true,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 2002,
+         "text": "its power ..."
+        },
+        "kind": 1,
+        "text": "if ..."
+       }
+      ],
+      "kind": 0,
+      "text": "Exile target creature if its power is less than or equal to the revealed card's power."
+     }
+    ],
+    "card_hash": "0656c46b82a1bebb7748f81cfc3d1050",
+    "face": 0,
+    "face_name": "Titan's Presence",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Titan's Presence",
+    "oracle_id": "b011d6b2-8930-4192-aa94-82869faa991b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Titan's Presence",
+  "oracle_id": "b011d6b2-8930-4192-aa94-82869faa991b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 27535,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Cumulative upkeep"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Aboroth",
+     "oracle_text": "Cumulative upkeep—Put a -1/-1 counter on this creature. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)",
+     "power": "9",
+     "toughness": "9",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elemental"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Aboroth",
+   "oracle_id": "28f70f86-19a9-4811-bc10-423a05842d39",
+   "scryfall_uri": "https://scryfall.com/card/wth/117/aboroth?utm_source=api"
+  },
+  "card_hash": "8357525b0571511039bb4f1bba4e89d5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "age",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "put an age counter on it"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "counter_type": "age",
+           "kind": 10
+          },
+          "kind": 200,
+          "pay_cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "counter_type": "-1/-1",
+             "filter": {
+              "$": "ObjectFilter",
+              "source_only": true
+             },
+             "kind": 33,
+             "text": "put counters"
+            }
+           ]
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "pay the upkeep cost for each age counter"
+         }
+        ],
+        "kind": 4,
+        "text": "you may pay the upkeep cost for each age counter"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "sacrifice it"
+         }
+        ],
+        "kind": 201,
+        "text": "if you don't, sacrifice it"
+       }
+      ],
+      "keyword": "Cumulative upkeep",
+      "kind": 2,
+      "text": "Cumulative upkeep - Put a -1/-1 counter on this creature",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of your upkeep"
+      }
+     }
+    ],
+    "card_hash": "8357525b0571511039bb4f1bba4e89d5",
+    "face": 0,
+    "face_name": "Aboroth",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Aboroth",
+    "oracle_id": "28f70f86-19a9-4811-bc10-423a05842d39"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Aboroth",
+  "oracle_id": "28f70f86-19a9-4811-bc10-423a05842d39"
+ }
+]

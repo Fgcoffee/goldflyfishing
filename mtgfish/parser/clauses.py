@@ -381,12 +381,97 @@ def _effect_run(stream: Stream, *, allow_or: bool, joins: list[str] | None = Non
             EffectKind.PUT_ONTO_BATTLEFIELD, EffectKind.MOVE_ZONE,
         ):
             effects[-1] = replace(effects[-1], under_owners_control=True)
+        if (
+            same_sentence
+            and joined != "or"
+            and len(effects) > 1
+            and effects[-2].kind is EffectKind.OPTIONAL
+            and effects[-1].kind not in _APART_FROM_A_MAY
+            and not _is_the_rest(effects[-1])
+        ):
+            # "You may pay {1} and discard a card": one offer, taken or
+            # declined whole. Left outside it, the discard happened anyway.
+            last = effects.pop()
+            effects[-1] = replace(effects[-1], children=(*effects[-1].children, last))
+            if joins is not None:
+                joins.pop()
+        effects[-1:] = _questions_apart(effects[-1])
+        if joins is not None:
+            joins.extend(["seq"] * (len(effects) - len(joins)))
     if not effects:
         return None
     if allow_or and not used_or:
         # Nothing changed, so let the caller keep the ordinary reading.
         return None
     return _bind_x(_attach_mana_restriction(effects))
+
+
+#: What an "and" or "then" after "you may ..." starts afresh rather than adds
+#: to the offer: another offer ("and you may play lands from ..."), and a
+#: question about the one just made. "Then put the rest on the bottom" isn't
+#: part of an offer to reveal some of them either.
+_APART_FROM_A_MAY = frozenset(
+    {
+        EffectKind.OPTIONAL,
+        EffectKind.IF_YOU_DO,
+        EffectKind.IF_YOU_DONT,
+        EffectKind.REFLEXIVE_TRIGGER,
+        EffectKind.PERMISSION,
+        EffectKind.NOTHING,
+    }
+)
+
+
+def _stands_alone(effect: Effect) -> bool:
+    """A later sentence in "if you do, A. B." that doesn't hang on A or on the
+    answer: "Then if this enchantment has no hope counters on it, sacrifice
+    it" (Dawn of a New Age)."""
+    from ..rules.kernel.query import ConditionKind
+
+    return (
+        effect.kind is EffectKind.CONDITIONAL
+        and effect.text == "if"
+        and effect.condition.kind is ConditionKind.COUNTER_COUNT
+    )
+
+
+def _questions_apart(effect: Effect) -> list[Effect]:
+    """"If you do, A. If you don't, B." and "If a land card was milled this
+    way, A. If a creature card was milled this way, B.": two questions about
+    the same step, side by side. "If you do" reads on to the end of the
+    text, which put the second question inside the first, asked only when
+    the answer to that one was yes (F130).
+    """
+    kind = effect.kind
+    if kind is EffectKind.CONDITIONAL and not effect.otherwise:
+        # "If it's a land card, you may put it onto the battlefield. If you
+        # don't put the card onto the battlefield, put it into your hand":
+        # nor do you when it's no land card.
+        for index, child in enumerate(effect.children):
+            if index and child.kind is EffectKind.IF_YOU_DONT:
+                return [replace(effect, children=effect.children[:index]), *effect.children[index:]]
+        return [effect]
+    if kind not in (EffectKind.IF_YOU_DO, EffectKind.REFLEXIVE_TRIGGER) or effect.otherwise:
+        return [effect]
+    this_way = not effect.condition.is_always
+    children = effect.children
+    inside = children[0] if this_way and len(children) == 1 and children[0].kind is EffectKind.CONDITIONAL else None
+    body = inside.children if inside is not None else children
+    for index, child in enumerate(body):
+        if child.kind is EffectKind.OPTIONAL:
+            # A question after this one is about this offer.
+            return [effect]
+        again = child.kind is EffectKind.IF_YOU_DONT or (
+            this_way and child.kind is EffectKind.IF_YOU_DO and not child.condition.is_always
+        )
+        # "Until end of turn, you may cast a spell from among those cards"
+        # (Locke) isn't only for when one of them was a land.
+        of_them_all = this_way and any(map(_uses_pile, child.walk())) and not any(e.kind in PILE_MAKERS for e in body[:index])
+        if index and (again or of_them_all or _stands_alone(child)):
+            kept, rest = body[:index], body[index:]
+            children = (replace(inside, children=kept),) if inside is not None else kept
+            return [replace(effect, children=children), *rest]
+    return [effect]
 
 
 #: Verbs in the third person that open a clause with no subject of its own:
@@ -834,12 +919,28 @@ def _if_tail(stream: Stream, effect: Effect) -> Effect | None:
     if condition is None:
         stream.reset(mark)
         return None
+    if effect.is_targeted and effect.targets is not None:
+        condition = _asked_of_the_target(condition)
     return Effect(
         EffectKind.CONDITIONAL,
         condition=condition,
         children=(effect,),
         text="if ...",
     )
+
+
+def _asked_of_the_target(condition):
+    """"Destroy target creature if it's white", "exile target creature if its
+    power is less than ...": "it" is the target of the very instruction the
+    condition is on, which nothing has acted on yet, so nothing remembers it
+    (F131)."""
+    from ..rules.kernel.query import ConditionKind
+
+    if condition.kind is ConditionKind.REMEMBERED_MATCHES:
+        return replace(condition, kind=ConditionKind.AFFECTED_MATCHES)
+    if not condition.operands:
+        return condition
+    return replace(condition, operands=tuple(map(_asked_of_the_target, condition.operands)))
 
 
 class CostKindName:
@@ -4388,6 +4489,36 @@ def _this_way_object(stream: Stream):
     return bare
 
 
+#: How "if you don't" may spell out the step it asks about: "you may put it
+#: onto the battlefield. If you don't put the card onto the battlefield, ...".
+_OFFERS_NAMED = (
+    ("put", ("it", "the card", "that card"), ("into your hand", "onto the battlefield")),
+    ("reveal", ("it", "the card", "that card"), ("",)),
+    ("draw", ("a card",), ("",)),
+)
+
+
+def _names_the_offer(stream: Stream) -> bool:
+    """The rest of "if you don't <do what was just offered>," read up to its
+    comma. "If you *didn't* put a card into your hand this way" is not among
+    them: another instruction stands between that and the offer."""
+    mark = stream.mark()
+    for verb, things, places in _OFFERS_NAMED:
+        for thing in things:
+            for place in places:
+                if stream.accept_phrase(f"{verb} {thing} {place}".strip()):
+                    stream.accept_phrase("this way")
+                    if stream.at(","):
+                        return True
+                stream.reset(mark)
+    if stream.accept("sacrifice") and stream.at("a", "an"):
+        spec = parse_object_filter(stream)
+        if spec is not None and stream.at(","):
+            return True
+    stream.reset(mark)
+    return False
+
+
 @clause("if-you-dont")
 def _if_you_dont(stream: Stream) -> Effect | None:
     """"If you don't, <effect>." - the other half of an optional action.
@@ -4410,6 +4541,10 @@ def _if_you_dont(stream: Stream) -> Effect | None:
         or stream.accept_phrase("that player does not")
         or stream.accept_phrase("they do not")
     ):
+        stream.reset(mark)
+        return None
+    if not stream.at(",") and not _names_the_offer(stream):
+        # "If you don't control a Forest, ..." asks about something else.
         stream.reset(mark)
         return None
     stream.skip_punct(",")
@@ -4504,12 +4639,31 @@ def _if_you_do(stream: Stream) -> Effect | None:
         kind, text = EffectKind.REFLEXIVE_TRIGGER, "when you do"
     else:
         return None
+    other = None
+    if stream.accept_phrase("or if"):
+        # "If you do or if you control another Dinosaur, you gain 3 life"
+        # (Armored Kincaller): either will do.
+        other = parse_condition_text(stream)
+        if other is None or not stream.at(",") or kind is not EffectKind.IF_YOU_DO:
+            stream.reset(mark)
+            return None
     stream.skip_punct(",")
     inner = parse_effects(stream)
     if inner is None:
         stream.reset(mark)
         return None
-    return Effect(kind, children=tuple(inner), text=text)
+    if other is None:
+        return Effect(kind, children=tuple(inner), text=text)
+    if any(node.is_targeted for effect in inner for node in effect.walk()):
+        # Two copies would ask for two sets of targets.
+        stream.reset(mark)
+        return None
+    return Effect(
+        kind,
+        children=tuple(inner),
+        otherwise=(Effect(EffectKind.CONDITIONAL, condition=other, children=tuple(inner), text="or if"),),
+        text=text,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -5407,6 +5561,16 @@ def _optional_cost_paid(stream: Stream):
     from ..rules.kernel.query import Condition, ConditionKind
 
     mark = stream.mark()
+    # An optional additional cost by what it asked for (CR 607.1, 701.4b, 701.59c).
+    if stream.accept_phrase("this spell's additional cost was paid"):
+        return Condition(kind=ConditionKind.WAS_KICKED, text="this spell's additional cost was paid")
+    if stream.accept_phrase("evidence was collected"):
+        return Condition(kind=ConditionKind.WAS_KICKED, keyword="collect evidence", text="evidence was collected")
+    if stream.accept("a", "an"):
+        if stream.next().kind is TokenKind.WORD and stream.accept_phrase("was beheld"):
+            return Condition(kind=ConditionKind.WAS_KICKED, keyword="behold", text="one was beheld")
+        stream.reset(mark)
+        return None
     if stream.accept("this"):
         stream.accept("spell", "creature", "permanent", "artifact", "enchantment")
     elif not stream.accept("it"):
@@ -10136,59 +10300,6 @@ def _may_play(stream: Stream) -> Effect | None:
         players=YOU,
         is_targeted=targeted,
         text="you may play it",
-    )
-
-
-@clause("additional-cost")
-def _additional_cost(stream: Stream) -> Effect | None:
-    """"As an additional cost to cast this spell, sacrifice a creature."
-
-    CR 601.2f: an additional cost is paid while casting, not on resolution.
-    The compiler lifts it onto the ability; the clause exists so the sentence
-    is fully consumed and the ability is not failed for carrying one.
-    """
-    if not stream.accept("as"):
-        return None
-    if not (
-        stream.accept_phrase("an additional cost to cast this spell")
-        or stream.accept_phrase("an additional cost to cast this ability")
-        or stream.accept_phrase("an additional cost")
-    ):
-        return None
-    stream.skip_punct(",")
-
-    inner = parse_effects(stream)
-    if inner is None:
-        return None
-
-    # "sacrifice an artifact *or* discard a card" - an additional cost
-    # written as a choice (CR 601.2b). The payer picks one; reading only the
-    # first half failed the sentence on the word "or".
-    alternatives = [Effect(EffectKind.SEQUENCE, children=tuple(inner), text="cost")]
-    while True:
-        look = stream.mark()
-        if not stream.accept("or"):
-            stream.reset(look)
-            break
-        other = parse_effects(stream)
-        if not other:
-            stream.reset(look)
-            break
-        alternatives.append(
-            Effect(EffectKind.SEQUENCE, children=tuple(other), text="cost")
-        )
-
-    if len(alternatives) == 1:
-        return Effect(
-            EffectKind.SEQUENCE,
-            children=tuple(inner),
-            text="as an additional cost",
-        )
-    return Effect(
-        EffectKind.CHOOSE_MODE,
-        children=tuple(alternatives),
-        players=YOU,
-        text="as an additional cost, one of several",
     )
 
 

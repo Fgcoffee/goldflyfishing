@@ -232,7 +232,22 @@ def _initial_state(ability: Ability) -> _State:
 
 
 def _bind_run(effects, state: _State) -> list[Effect]:
-    return [_bind_node(effect, state) for effect in effects]
+    out = []
+    for effect in effects:
+        if effect.kind in _ASKS_WHETHER_DONE:
+            # Every question side by side is about the same step, so each
+            # goes on from that step and not from the answer before it.
+            if state.done is None:
+                state.done = _State(state.player, state.obj)
+        elif effect.kind is not EffectKind.OPTIONAL:
+            state.done = None
+        out.append(_bind_node(effect, state))
+    return out
+
+
+_ASKS_WHETHER_DONE = frozenset(
+    {EffectKind.IF_YOU_DO, EffectKind.IF_YOU_DONT, EffectKind.REFLEXIVE_TRIGGER}
+)
 
 
 def _bind_node(effect: Effect, state: _State) -> Effect:
@@ -299,6 +314,8 @@ def _bind_children(effect: Effect, state: _State) -> dict:
         # certain here (CR 608.2c).
         local = _State(state.done.player, state.done.obj)
         out["children"] = tuple(_bind_run(effect.children, local))
+        if effect.otherwise:
+            out["otherwise"] = tuple(_bind_run(effect.otherwise, _State(state.player, state.obj)))
         state.player = state.player if local.player == state.player else AMBIGUOUS
         state.obj = state.obj if local.obj == state.obj else AMBIGUOUS
         return out

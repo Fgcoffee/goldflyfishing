@@ -53,12 +53,12 @@ function attackingTheMostLife(game: Game, source: ObjectId): boolean {
 }
 
 /** Whether something the resolution last acted on fits the description, as it was (last-known information). */
-function rememberedMatches(game: Game, condition: Condition, remembered: readonly ObjectId[], controller: PlayerId): boolean {
+function rememberedMatches(game: Game, condition: Condition, remembered: readonly ObjectId[], controller: PlayerId, source: ObjectId): boolean {
   if (remembered.length === 0 || !condition.filter) return false;
   const filter = condition.filter;
   return remembered.some((id) => {
     const obj = game.objects.get(id);
-    return obj !== undefined && matches(game, obj, filter, { controller, allowStale: true });
+    return obj !== undefined && matches(game, obj, filter, { controller, source, allowStale: true });
   });
 }
 
@@ -178,7 +178,7 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
   switch (kind) {
     case ConditionKind.REMEMBERED_MATCHES:
     case ConditionKind.AFFECTED_MATCHES: // the caller passes the guarded effect's objects as `remembered`
-      return rememberedMatches(game, condition, remembered, controller);
+      return rememberedMatches(game, condition, remembered, controller, source);
     case ConditionKind.TRIGGER_OBJECT_MATCHES:
       return triggerObjectMatches(game, condition, event, source, controller);
     case ConditionKind.VALUE_COMPARE: {

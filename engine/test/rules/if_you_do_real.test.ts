@@ -9,12 +9,14 @@ import "../../src/rules/match";
 import "../../src/rules/cr600_spells_and_abilities/replacement";
 import { Phase, Step, Zone } from "../../src/kernel/enums";
 import { createObject, player } from "../../src/kernel/game";
+import { EventKind, event } from "../../src/kernel/events";
 import type { GameObject } from "../../src/kernel/gameobject";
-import { settle } from "../../src/rules/cr100_game_concepts/priority";
 import { declareAttackers } from "../../src/rules/cr500_turn_structure/combat";
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
+import { hasSubtype } from "../../src/rules/cr200_parts_of_a_card/characteristics";
+import { emit } from "../../src/rules/emit";
 import { legalActions } from "../../src/rules/legality";
-import { ActionKind, perform } from "../../src/rules/cr100_game_concepts/priority";
+import { ActionKind, perform, settle } from "../../src/rules/cr100_game_concepts/priority";
 import { poolTotal } from "../../src/rules/mana/pool";
 import { moveObject } from "../../src/rules/zones";
 import { setAgent } from "./agent_util";
@@ -117,6 +119,146 @@ describe("if you do", () => {
     resolveTop(b.game);
     expect(b.game.stack.length).toBe(0);
     expect(poolTotal(player(b.game, 0).manaPool)).toBe(4);
+  });
+});
+
+describe("two questions about the same step (F130)", () => {
+  const cards = (b: RealBoard, name: string): number =>
+    b.game.battlefield.filter((id) => hasSubtype(b.chars(b.game.objects.get(id)!), name)).length;
+
+  it("Old Rutstein: what was milled answers each \"if a ... card is milled this way\"", () => {
+    for (const [top, token] of [["Forest", "Treasure"], ["Hill Giant", "Insect"], ["Lightning Bolt", "Blood"]] as const) {
+      const b = board();
+      const card = createObject(b.game, realCard(top), 0, Zone.LIBRARY);
+      const library = player(b.game, 0).library;
+      library.splice(library.indexOf(card.id), 1);
+      library.unshift(card.id); // the top
+      moveObject(b.game, b.hand("Old Rutstein"), Zone.BATTLEFIELD);
+      settle(b.game);
+      while (b.game.stack.length > 0) {
+        resolveTop(b.game);
+        settle(b.game);
+      }
+      expect(player(b.game, 0).graveyard.length).toBe(1);
+      expect([cards(b, "Treasure"), cards(b, "Insect"), cards(b, "Blood")]).toEqual(["Treasure", "Insect", "Blood"].map((t) => Number(t === token)));
+    }
+  });
+
+  it("Crovax: a counter if you do, one fewer if you don't", () => {
+    for (const may of [true, false]) {
+      const b = board(may);
+      const crovax = b.play("Crovax the Cursed");
+      crovax.counters.set("+1/+1", 4);
+      b.play("Grizzly Bears");
+      b.game.phase = Phase.BEGINNING;
+      b.game.step = Step.UPKEEP;
+      emit(b.game, event(EventKind.UPKEEP, { player: 0 }));
+      settle(b.game);
+      expect(b.game.stack.length).toBe(1);
+      resolveTop(b.game);
+      expect(crovax.counters.get("+1/+1")).toBe(may ? 5 : 3);
+    }
+  });
+
+  it("Dawn of a New Age is sacrificed once it has no counters, whether or not one was removed", () => {
+    for (const [counters, drawn, gained] of [[2, 1, 0], [1, 1, 4], [0, 0, 4]] as const) {
+      const b = board();
+      const dawn = b.play("Dawn of a New Age");
+      dawn.counters.clear();
+      if (counters > 0) dawn.counters.set("hope", counters);
+      const [life, before] = [player(b.game, 0).life, hand(b)];
+      b.game.phase = Phase.ENDING;
+      b.game.step = Step.END_STEP;
+      emit(b.game, event(EventKind.END_STEP, { player: 0 }));
+      settle(b.game);
+      expect(b.game.stack.length).toBe(1);
+      resolveTop(b.game);
+      expect([hand(b) - before, player(b.game, 0).life - life]).toEqual([drawn, gained]);
+      expect(b.game.battlefield.includes(dawn.id)).toBe(gained === 0);
+    }
+  });
+
+  it("Armored Kincaller: \"if you do or if you control another Dinosaur\"", () => {
+    for (const [reveal, other, gained] of [[true, false, 3], [false, true, 3], [false, false, 0], [true, true, 3]] as const) {
+      const b = board(reveal);
+      if (other) b.play("Deathgorge Scavenger");
+      b.hand("Deathgorge Scavenger");
+      const life = player(b.game, 0).life;
+      moveObject(b.game, b.hand("Armored Kincaller"), Zone.BATTLEFIELD);
+      settle(b.game);
+      resolveTop(b.game);
+      expect(player(b.game, 0).life - life).toBe(gained);
+    }
+  });
+});
+
+describe("\"if there are no mining counters on this land, sacrifice it\"", () => {
+  it("Gemstone Mine goes to the graveyard with its last counter, and not before", () => {
+    for (const counters of [2, 1]) {
+      const b = board();
+      const mine = b.play("Gemstone Mine");
+      mine.counters.clear();
+      mine.counters.set("mining", counters);
+      const act = legalActions(b.game, 0).find((a) => a.source === mine.id);
+      expect(act).toBeDefined();
+      expect(perform(b.game, 0, act!)).toBe(true);
+      settle(b.game);
+      expect(b.game.battlefield.includes(mine.id)).toBe(counters === 2);
+    }
+  });
+});
+
+describe("\"if you don't put the card onto the battlefield\" (F130)", () => {
+  it("Risen Reef: a declined land and a nonland card both go to hand", () => {
+    for (const [top, may, where] of [["Forest", true, Zone.BATTLEFIELD], ["Forest", false, Zone.HAND], ["Hill Giant", true, Zone.HAND]] as const) {
+      const b = board(may);
+      const card = createObject(b.game, realCard(top), 0, Zone.LIBRARY);
+      const library = player(b.game, 0).library;
+      library.splice(library.indexOf(card.id), 1);
+      library.unshift(card.id); // the top
+      moveObject(b.game, b.hand("Risen Reef"), Zone.BATTLEFIELD);
+      settle(b.game);
+      expect(b.game.stack.length).toBe(1);
+      resolveTop(b.game);
+      expect(library.includes(card.id)).toBe(false);
+      const now = b.game.objects.get(b.game.objects.get(card.id)!.supersededBy ?? card.id)!;
+      expect(now.zone).toBe(where);
+      expect(now.tapped).toBe(where === Zone.BATTLEFIELD);
+    }
+  });
+
+  it("Trade Route Envoy: a counter only when no card was drawn", () => {
+    for (const countered of [true, false]) {
+      const b = board();
+      if (countered) b.play("Grizzly Bears").counters.set("+1/+1", 1);
+      const envoy = moveObject(b.game, b.hand("Trade Route Envoy"), Zone.BATTLEFIELD)!;
+      settle(b.game);
+      const before = hand(b);
+      resolveTop(b.game);
+      expect(hand(b) - before).toBe(countered ? 1 : 0);
+      expect(envoy.counters.get("+1/+1") ?? 0).toBe(countered ? 0 : 1);
+    }
+  });
+});
+
+describe("\"you may A and B\" is one offer (F130)", () => {
+  it("Banon: unable to pay {1}, no card is discarded either", () => {
+    for (const mana of [0, 1]) {
+      const b = board();
+      lands(b, "Forest", mana);
+      b.hand("Mountain");
+      const attacker = b.play("Banon, the Returners' Leader");
+      attacker.summoningSick = false;
+      b.game.phase = Phase.COMBAT;
+      b.game.step = Step.DECLARE_ATTACKERS;
+      setAgent(b.game, 0, { chooseOptional: () => true, declareAttackers: () => new Map([[attacker.id, 1]]) });
+      declareAttackers(b.game);
+      settle(b.game);
+      expect(b.game.stack.length).toBe(1);
+      resolveTop(b.game);
+      expect(player(b.game, 0).graveyard.length).toBe(mana);
+      expect(hand(b)).toBe(1);
+    }
   });
 });
 

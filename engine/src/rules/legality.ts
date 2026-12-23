@@ -23,7 +23,7 @@ import { includesPlayers, targetOptional, targetsAPlayer } from "./cr600_spells_
 import { characteristicsOf, faceCharacteristics, faceDownCharacteristics } from "./cr600_spells_and_abilities/layers";
 import { canProduceFor } from "./cr600_spells_and_abilities/mana_host";
 import { abilityTargetsAvailable, legalModes, modalEffect } from "./cr600_spells_and_abilities/modes";
-import { activationLimitReached, activationRefusal, canPayActivation, costLeftForSources, helperCapacity } from "./cr600_spells_and_abilities/paying";
+import { activationLimitReached, activationRefusal, canPayActivation, manaPayable } from "./cr600_spells_and_abilities/paying";
 import {
   abilityIsTargeted,
   auraTargetEffect,
@@ -34,14 +34,13 @@ import {
   targetedNodes,
   targetingEffects,
 } from "./cr600_spells_and_abilities/targeting";
-import { asItWouldBeCast, cheapestModeCost, chosenCost, costIncreases, costReductions } from "./cr600_spells_and_abilities/total_cost";
+import { asItWouldBeCast, cheapestModeCost, costIncreases, costReductions, payableAlternatives } from "./cr600_spells_and_abilities/total_cost";
 import { castableFaceIndices, playableLandFaceIndices } from "./cr700_additional_rules/faces";
 import { emergeDiscount } from "./cr700_additional_rules/paid_costs";
 import { flag, ir, num, str } from "./ir_read";
 import { cardsNamedByPermissions, FREE_CAST, mayPlayAnotherLand, permissionsToPlay } from "./play_permissions";
-import { fromIR, increasedBy, manaValue, ofAnyType, plus, reducedBy, type ManaCost } from "./mana/cost";
+import { costKey, fromIR, increasedBy, isEmpty, manaValue, ofAnyType, plus, reducedBy, type ManaCost } from "./mana/cost";
 import { findPayment } from "./mana/payment";
-import { paymentContextOf } from "./cr600_spells_and_abilities/mana_host";
 import { commanderIdentity } from "./zones";
 
 const ACTIVATED: number = ir("AbilityKind.ACTIVATED");
@@ -281,36 +280,30 @@ function affordable(
   const p = player(game, playerId);
   const chars = charsIn ?? characteristicsOf(game, obj);
   // CR 118.5: "without paying its mana cost" (a plotted card) skips only the mana cost.
-  let cost = obj.castWithoutPaying || manaIs === "not paid" ? fromIR(null) : fromIR(chars.manaCost);
-  // CR 601.2h: a mandatory additional cost is paid with the rest.
+  let cost: ManaCost = obj.castWithoutPaying || manaIs === "not paid" ? fromIR(null) : fromIR(chars.manaCost);
+  const cheapest = cheapestModeCost(game, obj); // CR 702.172a
+  if (cheapest !== null) cost = plus(cost, manaComponent(cheapest));
+  // CR 601.2h: a mandatory additional cost is paid with the rest; one written
+  // as a choice makes a total for each alternative (CR 601.2b).
+  let totals = [cost];
   const additional = additionalCosts(chars) as { optional?: boolean; cost: never }[];
   for (let index = 0; index < additional.length; index += 1) {
     const a = additional[index]!;
     const times = flag(a.optional) ? optional.filter((i) => i === index).length : 1;
     if (!times) continue;
-    const charged = chosenCost(game, playerId, a.cost, obj);
-    for (let i = 0; i < times; i += 1) cost = plus(cost, manaComponent(charged));
-    for (const component of nonManaComponents(charged)) {
-      try {
-        checkPayable(game, playerId, component, obj, { spell: obj });
-      } catch (e) {
-        if (e instanceof CastError) return false;
-        throw e;
-      }
-    }
+    const mana = payableAlternatives(game, playerId, a.cost, obj).map(manaComponent);
+    if (mana.length === 0) return false;
+    for (let i = 0; i < times; i += 1) totals = totals.flatMap((t) => mana.map((m) => (isEmpty(m) ? t : plus(t, m))));
+    // The same total twice is one question.
+    totals = [...new Map(totals.map((t) => [costKey(t), t])).values()];
   }
-  const cheapest = cheapestModeCost(game, obj); // CR 702.172a
-  if (cheapest !== null) cost = plus(cost, manaComponent(cheapest));
   let increase = costIncreases(game, obj, playerId).reduce((a, b) => a + b, 0);
   if (zone === Zone.COMMAND && obj.isCommander) increase += commanderTax(p, commanderIdentity(game, obj.id));
   const reduction = costReductions(game, obj, playerId).reduce((a, b) => a + b, 0);
-  cost = reducedBy(increasedBy(cost, increase), reduction);
-  if (manaIs === "any type") cost = ofAnyType(cost); // CR 609.4b
-  // The spell is the context "spend this mana only on creature spells" asks about.
-  if (findPayment(p.manaPool, cost, { lifeAvailable: p.life, context: paymentContextOf(obj) }) !== null) return true;
-  // CR 702.51a and friends: what helpers can stand in for comes off what sources must make.
-  if (helperCapacity(game, obj, playerId)) cost = costLeftForSources(game, obj, playerId, cost);
-  return canProduceFor(game, playerId, cost, obj);
+  return totals.some((each) => {
+    const total = reducedBy(increasedBy(each, increase), reduction);
+    return manaPayable(game, playerId, manaIs === "any type" ? ofAnyType(total) : total, obj); // CR 609.4b
+  });
 }
 
 /** CR 601.2c: a spell needing a target needs a legal one; a charm needs one legal mode (CR 700.2a). */

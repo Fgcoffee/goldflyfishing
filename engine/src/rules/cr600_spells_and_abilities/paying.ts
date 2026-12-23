@@ -55,6 +55,7 @@ import { moveObject } from "../zones";
 import { CastError } from "./cast_error";
 import {
   checkPayable,
+  chooseCounterBearer,
   chooseExiled,
   choosePermanents,
   componentAmount,
@@ -62,10 +63,13 @@ import {
   costSubjectId,
   creaturesWithTotalPower,
   discardCandidates,
+  evidenceFor,
+  forageWith,
   isThisCard,
   materialCandidates,
   PAYABLE_KINDS,
   pickDiscard,
+  shownFor,
   type CostPermanentChooser,
 } from "./cost_checks";
 import { walk } from "./effect_props";
@@ -133,6 +137,16 @@ export function pay(game: Game, playerId: PlayerId, total: TotalCost, context: G
     emit(game, event(EventKind.MANA_SPENT, { player: playerId, amount: paymentTotalMana(payment) }));
   }
   for (const component of total.additional) payComponent(game, playerId, component, context!);
+}
+
+/** Whether this mana could be paid for this spell now, convoke and its kin included. */
+export function manaPayable(game: Game, playerId: PlayerId, cost: ManaCost, spell: GameObject): boolean {
+  const p = player(game, playerId);
+  // The spell is the context "spend this mana only on creature spells" asks about.
+  if (findPayment(p.manaPool, cost, { lifeAvailable: p.life, context: paymentContextOf(spell) }) !== null) return true;
+  // CR 702.51a and friends: what helpers can stand in for comes off what sources must make.
+  const left = helperCapacity(game, spell, playerId) ? costLeftForSources(game, spell, playerId, cost) : cost;
+  return canProduceFor(game, playerId, left, spell);
 }
 
 /** Which keyword draws on which resource, and whether its mana takes the source's colour. */
@@ -386,11 +400,37 @@ export function payComponent(game: Game, playerId: PlayerId, component: CostComp
     const type = component.counter_type ?? "";
     if (obj === undefined || counterCount(obj, type) < amount) throw new CastError(`not enough ${type} counters`);
     removeCounters(game, obj, type, amount);
+  } else if (kind === CostKind.REVEAL || kind === CostKind.BEHOLD) {
+    const shown = shownFor(game, playerId, component, context.id, amount);
+    if (shown === null) throw new CastError("nothing to reveal or behold");
+    for (const obj of shown) {
+      recordPaid(game, context, obj); // "the revealed card's mana value" (CR 608.2h)
+      if (obj.zone === Zone.HAND) emit(game, event(EventKind.REVEALED, { objectId: obj.id, player: playerId }));
+    }
+  } else if (kind === CostKind.COLLECT_EVIDENCE) {
+    const cards = evidenceFor(game, playerId, amount);
+    if (cards === null) throw new CastError(`not enough mana value in the graveyard to collect evidence ${amount}`);
+    for (const obj of cards) {
+      recordPaid(game, context, obj);
+      exile(game, obj, { source: context.id });
+    }
+  } else if (kind === CostKind.FORAGE) {
+    const used = forageWith(game, playerId, context.id);
+    if (used === null) throw new CastError("cannot forage");
+    for (const obj of used) {
+      recordPaid(game, context, obj);
+      if (obj.zone === Zone.BATTLEFIELD) sacrifice(game, obj, { source: context.id });
+      else exile(game, obj, { source: context.id });
+    }
+  } else if (kind === CostKind.PUT_COUNTERS && component.filter != null && !isThisCard(component)) {
+    const obj = chooseCounterBearer(game, playerId, component, amount, context);
+    recordPaid(game, context, obj);
+    addCounters(game, obj, component.counter_type ?? "", amount);
   } else if (kind === CostKind.PUT_COUNTERS) {
     const obj = subject();
     if (obj !== undefined) addCounters(game, obj, component.counter_type ?? "", amount);
   }
-  // REVEAL, CHOOSE: nothing is spent; the choice is the cost.
+  // CHOOSE: nothing is spent; the choice is the cost.
 }
 
 // -- costs charged to a player (CR 118.12, 702.21a) -----------------------------------
@@ -414,7 +454,14 @@ function scaledMana(game: Game, playerId: PlayerId, cost: Cost): ManaCost {
  */
 export const PLAYER_PAYABLE_KINDS: ReadonlySet<number> = new Set([
   CostKind.MANA, CostKind.PAY_LIFE, CostKind.DISCARD, CostKind.DISCARD_AT_RANDOM, CostKind.SACRIFICE, CostKind.RETURN_TO_HAND,
+  CostKind.PUT_COUNTERS,
 ]);
+
+/** The permanent a "put a -1/-1 counter on this creature" payment is made on (Aboroth's cumulative upkeep). */
+function counterBearer(game: Game, component: CostComponent, source: ObjectId): GameObject | null {
+  const obj = game.objects.get(source);
+  return obj !== undefined && obj.zone === Zone.BATTLEFIELD && (component.filter == null || isThisCard(component)) ? obj : null;
+}
 
 function playerAmount(game: Game, playerId: PlayerId, component: CostComponent, source: ObjectId): number {
   const hooks = matchHooks();
@@ -439,7 +486,9 @@ export function canPayCost(game: Game, playerId: PlayerId, cost: Cost, options: 
       throw e;
     }
     if (kind === CostKind.PAY_LIFE) {
-      if (p.life <= amount) return false;
+      if (p.life <= amount) return false; // CR 119.4 allows paying down to 0; that this never does is a policy
+    } else if (kind === CostKind.PUT_COUNTERS) {
+      if (counterBearer(game, component, source) === null) return false;
     } else if (kind === CostKind.DISCARD || kind === CostKind.DISCARD_AT_RANDOM) {
       if (discardCandidates(game, playerId, component).length < amount) return false;
     } else if (kind === CostKind.SACRIFICE || kind === CostKind.RETURN_TO_HAND) {
@@ -494,6 +543,9 @@ export function payCost(game: Game, playerId: PlayerId, cost: Cost, options: { s
     const kind = componentKind(component);
     if (kind === CostKind.PAY_LIFE) {
       payLife(game, playerId, amount, source);
+    } else if (kind === CostKind.PUT_COUNTERS) {
+      const obj = counterBearer(game, component, source);
+      if (obj !== null) addCounters(game, obj, component.counter_type ?? "", amount);
     } else if (kind === CostKind.DISCARD || kind === CostKind.DISCARD_AT_RANDOM) {
       const candidates = discardCandidates(game, playerId, component);
       for (let i = 0, n = Math.min(amount, candidates.length); i < n; i += 1) {

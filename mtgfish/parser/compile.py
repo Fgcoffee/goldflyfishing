@@ -22,6 +22,7 @@ from .errors import ParseFailure
 from .normalize import normalize
 from .permissions import standing
 from .split import Line, LineKind, split_abilities
+from .nouns import REVEALED_AS_A_COST
 from .tokens import Stream
 from .triggers import parse_trigger
 
@@ -147,6 +148,7 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
     abilities: list[Ability] = []
 
     anchors: set[str] = set()
+    REVEALED_AS_A_COST.set(False)
     for line in split_abilities(text, is_permanent=is_permanent):
         failed = len(result.failures)
         header = re.fullmatch(r"as this(?: [a-z]+)? enters, choose ([A-Za-z']+) or ([A-Za-z']+)\.", line.text, re.I)
@@ -171,7 +173,7 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
         abilities.extend(ability)
 
     abilities = [
-        _on_the_stack(_bind_cast(_bind_it(_bind_gate(ability, result), result), result))
+        _on_the_stack(_bind_cast(_bind_named_in_if(_bind_it(_bind_gate(ability, result), result)), result))
         for ability in abilities
     ]
     abilities = [_inert_to_placeholders(ability) for ability in abilities]
@@ -303,6 +305,42 @@ def _bind_it(ability: Ability, result: ParsedFace) -> Ability:
         keywords=placeholder_flags(ability.text),
     )
     return _replace(ability, effects=(placeholder,))
+
+
+def _bind_named_in_if(ability: Ability) -> Ability:
+    """"If there are no mining counters on this land, sacrifice it" (Gemstone
+    Mine), "Then if this enchantment has no hope counters on it, sacrifice
+    it": the condition has just named the source, and "it" is the source,
+    not what an earlier instruction acted on (which may be nothing)."""
+    from dataclasses import replace as _replace
+
+    from .object_referents import REMEMBERS
+
+    def first_bound(effects, subject: str) -> tuple:
+        out = list(effects)
+        for index, effect in enumerate(out):
+            if effect.children or effect.otherwise:
+                break
+            out[index] = _bind_to(effect, subject)
+            if effect.kind in REMEMBERS:
+                break  # "exile it, then return it": the card exiled
+        return tuple(out)
+
+    def bind(effect):
+        children = tuple(bind(child) for child in effect.children)
+        if effect.kind is EffectKind.CONDITIONAL and effect.text == "if" and _opens_with_a_back_reference(children):
+            subject = _one_object(effect.condition)
+            if subject is not None:
+                children = first_bound(children, subject)
+        otherwise = tuple(bind(child) for child in effect.otherwise)
+        if children == effect.children and otherwise == effect.otherwise:
+            return effect
+        return _replace(effect, children=children, otherwise=otherwise)
+
+    if ability.unparsed:
+        return ability
+    effects = tuple(bind(effect) for effect in ability.effects)
+    return ability if effects == ability.effects else _replace(ability, effects=effects)
 
 
 def _bind_gate(ability: Ability, result: ParsedFace) -> Ability:
@@ -714,7 +752,10 @@ def _refuse_borrowed_kicker(abilities: list[Ability], result: ParsedFace) -> lis
     kicked" as the card's own payment, so on such a face the ability is
     refused rather than read about the wrong spell (auditor's F25).
     """
-    if any(a.keyword.lower() in _PAID_KEYWORDS for a in abilities):
+    if any(
+        a.keyword.lower() in _PAID_KEYWORDS or (a.additional_cost is not None and a.additional_cost.optional)
+        for a in abilities
+    ):
         return abilities
     out = []
     for ability in abilities:
@@ -2100,7 +2141,7 @@ def _mode_upgrade(
 
     if not stream.accept("if"):
         return None
-    if stream.accept_phrase("this spell was kicked"):
+    if stream.accept_phrase("this spell was kicked") or stream.accept_phrase("this spell's additional cost was paid"):
         if not is_spell:
             return None
         condition = Condition(
@@ -2226,6 +2267,8 @@ def _plain(line: Line, result: ParsedFace, *, is_permanent: bool) -> list[Abilit
         # 601.2h and records on the spell what the payment consumed.
         if _consumes_an_object(additional.cost):
             result.pays_with_objects = True
+        if any(c.kind.name == "REVEAL" for c in additional.cost.components):
+            REVEALED_AS_A_COST.set(True)
         return [
             Ability(
                 AbilityKind.STATIC,
@@ -2403,6 +2446,7 @@ _CONSUMING_COSTS = frozenset(
         "EXILE_FROM_HAND",
         "EXILE_FROM_LIBRARY",
         "EXILE_FROM_BATTLEFIELD",
+        "REVEAL",
         "RETURN_TO_HAND",
         "TAP_OTHER",
     }
@@ -2410,6 +2454,9 @@ _CONSUMING_COSTS = frozenset(
 
 
 def _consumes_an_object(cost) -> bool:
+    if cost.choices:
+        # "Sacrifice a creature or pay {3}": there may be no such object.
+        return False
     return any(component.kind.name in _CONSUMING_COSTS for component in cost.components)
 
 
@@ -2435,16 +2482,24 @@ def _mentions_x(thing, depth: int = 0) -> bool:
     return False
 
 
+#: The verbs a cost can start with: where "sacrifice a creature or enchantment
+#: or pay {2}" goes from one alternative to the next.
+_NEXT_ALTERNATIVE = re.compile(
+    r"(?:, or|,| or) (?=(?:sacrifice|discard|pay|reveal|behold|blight|forage|collect|exile|tap|put|return)\b)", re.I
+)
+
+
 def _additional_cost_line(text: str):
     """"As an additional cost to cast this spell, sacrifice a creature."
 
-    A mandatory additional cost (CR 118.8), read with the cost grammar so it
-    is charged exactly as an activated ability's cost is. ``None`` for
-    anything else - an optional one ("you may sacrifice"), a choice between
-    two ("sacrifice a creature or pay 3 life") - which the clause grammar
-    goes on to read as before. An amount of X is the spell's announced X.
+    An additional cost (CR 118.8), read with the cost grammar so it is
+    charged exactly as an activated ability's cost is: mandatory, a choice
+    ("sacrifice a creature or pay {3}", ``Cost.choices``, CR 601.2b), or
+    optional ("you may collect evidence 6", CR 118.8b), whose keyword is what
+    "if evidence was collected" asks about. ``None`` for anything else. An
+    amount of X is the spell's announced X.
     """
-    from ..rules.cr100_game_concepts.cr118_costs import AdditionalCost, CostKind
+    from ..rules.cr100_game_concepts.cr118_costs import AdditionalCost, Cost, CostKind
     from .costs import parse_cost
 
     stream = Stream.of(text)
@@ -2454,6 +2509,7 @@ def _additional_cost_line(text: str):
     ):
         return None
     stream.skip_punct(",")
+    optional = stream.accept_phrase("you may")
     words: list[str] = []
     while not stream.done:
         token = stream.next()
@@ -2462,23 +2518,41 @@ def _additional_cost_line(text: str):
         words.append(token.text)
     if not stream.done or not words:
         return None
-    cost, _reason = parse_cost(" ".join(words))
-    if cost is None:
-        return None
+    said = " ".join(words).replace(" ,", ",")
+    parts = _NEXT_ALTERNATIVE.split(said) if re.search(r" or \w+", said) else [said]
+    alternatives = []
+    for part in parts:
+        cost, _reason = parse_cost(part)
+        if cost is None:
+            # "Sacrifice any number of creatures", "choose a creature type"
+            # and the like: read as an effect, the spell would do it as it
+            # resolved, and be cast for free (F126).
+            return None
+        alternatives.append(cost)
     # "Pay X life", "discard X cards", "sacrifice X creatures": X is the
     # spell's own, announced as it is cast (CR 601.2b, 107.3a) and then
     # paid here (601.2h). Read as the cost it is; offering the X is the
     # engine's job. (It used to stay with the clause grammar, which read it
     # as an effect on resolution - F37, Toxic Deluge.)
     if any(
-        component.kind in (CostKind.MANA, CostKind.TAP_SELF, CostKind.UNTAP_SELF)
+        component.kind in (CostKind.TAP_SELF, CostKind.UNTAP_SELF)
         or getattr(component.filter, "source_only", False)
+        for cost in alternatives
         for component in cost.components
     ):
         # "{T}" or "sacrifice this" names nothing a spell on the stack can
-        # pay with, and a mana additional cost stays with the clause grammar.
+        # pay with.
         return None
-    return AdditionalCost(cost=cost, text="as an additional cost")
+    cost = alternatives[0] if len(alternatives) == 1 else Cost(choices=tuple(alternatives))
+    keyword = ""
+    if optional and len(alternatives) == 1 and len(cost.components) == 1:
+        keyword = _OPTIONAL_COST_KEYWORDS.get(cost.components[0].kind.name, "")
+    return AdditionalCost(cost=cost, optional=optional, keyword=keyword, text="as an additional cost")
+
+
+#: What a rider about an optional additional cost calls it: "if evidence was
+#: collected", "if a Dragon was beheld" (CR 607.1, 701.4b, 701.59c).
+_OPTIONAL_COST_KEYWORDS = {"COLLECT_EVIDENCE": "collect evidence", "BEHOLD": "behold"}
 
 
 def _alternative_cost_line(text: str):
