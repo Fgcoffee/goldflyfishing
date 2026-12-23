@@ -24,6 +24,7 @@ import { hasKeyword, hasType } from "../cr200_parts_of_a_card/characteristics";
 import type { Agent } from "../cr100_game_concepts/priority";
 import { emit } from "../emit";
 import { flag, ir, irEqual, list, num, numSet } from "../ir_read";
+import { standingConditionHolds } from "../static_effects";
 import { characteristicsOf, printedCharacteristics } from "./layers";
 import { chooseModes, modalEffect } from "./modes";
 import { execute, newResolution } from "./resolve";
@@ -317,7 +318,7 @@ function extraTriggers(game: Game, obj: GameObject, e: GameEvent): number {
     for (const ability of characteristicsOf(game, source).abilities) {
       if (num(ability.kind) !== STATIC || flag(ability.unparsed)) continue;
       for (const effect of list(ability.effects)) {
-        if (num(effect.kind) !== EXTRA_TRIGGER) continue;
+        if (num(effect.kind) !== EXTRA_TRIGGER || !standingConditionHolds(game, source, ability)) continue;
         // "If a creature *dying* causes ...": the event that did the causing
         // (Teysa doubles dies triggers, not a creature entering).
         const event = (effect.trigger ?? null) as TriggerCondition | null;
@@ -574,6 +575,8 @@ export function conditionMet(game: Game, source: GameObject, trigger: TriggerCon
   if (e.kind === EventKind.ATTACKERS_DECLARED && e.amount <= 0) return false;
   const attacked = num(trigger.attacked);
   if (attacked && !attacksWhatItNames(game, source, attacked, e)) return false;
+  const toZones = numSet(trigger.to_zones);
+  if (toZones.size > 0 && (e.toZone === null || !toZones.has(e.toZone))) return false;
   const fromZones = numSet(trigger.from_zones);
   if (fromZones.size > 0 && (e.fromZone === null || !fromZones.has(e.fromZone))) return false;
   // A counter trigger that names a kind fires for that kind alone.

@@ -462,6 +462,11 @@ class Duration(IntEnum):
     END_OF_YOUR_NEXT_TURN = 4
     WHILE_SOURCE_PERSISTS = 5
     CUSTOM = 6
+    #: "Until your next end step" (Riveteers Charm): over as that step begins.
+    YOUR_NEXT_END_STEP = 7
+    #: "For as long as it remains exiled": over when the object leaves, which
+    #: makes it a new object (CR 400.7).
+    WHILE_IN_ZONE = 8
 
 
 # ---------------------------------------------------------------------------

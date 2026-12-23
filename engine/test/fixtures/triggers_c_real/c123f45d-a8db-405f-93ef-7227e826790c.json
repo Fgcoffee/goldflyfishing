@@ -1,0 +1,182 @@
+{
+ "ir_version": 2,
+ "oracle_id": "c123f45d-a8db-405f-93ef-7227e826790c",
+ "name": "Brood Keeper",
+ "card_hash": "5c1a1a80fe1fe7917c3d79665e150a19",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "c123f45d-a8db-405f-93ef-7227e826790c",
+  "name": "Brood Keeper",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Brood Keeper",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Shaman"
+     ]
+    },
+    "oracle_text": "Whenever an Aura becomes attached to this creature, create a 2/2 red Dragon creature token with flying. It has \"{R}: This creature gets +1/+0 until end of turn.\"",
+    "power": "2",
+    "toughness": "3",
+    "colors": 8
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 26777,
+  "scryfall_uri": "https://scryfall.com/card/m15/132/brood-keeper?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "c123f45d-a8db-405f-93ef-7227e826790c",
+   "name": "Brood Keeper",
+   "face": 0,
+   "face_name": "Brood Keeper",
+   "card_hash": "5c1a1a80fe1fe7917c3d79665e150a19",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Dragon",
+        "subtypes": [
+         "Dragon"
+        ],
+        "colors": 8,
+        "power": {
+         "$": "Value",
+         "constant": 2
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 2
+        },
+        "keywords": [
+         "flying"
+        ]
+       },
+       "text": "create token"
+      },
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "duration": 0,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 1,
+         "effects": [
+          {
+           "$": "Effect",
+           "kind": 140,
+           "targets": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "amount": {
+            "$": "Value",
+            "constant": 1
+           },
+           "duration": 1,
+           "text": "gets +1/+0"
+          }
+         ],
+         "text": "{R} : This creature gets +1/+0 until end of turn .",
+         "cost": {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "kind": 2,
+               "colors": 8,
+               "text": "{R}"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ],
+       "text": "gains {R} : This creature gets +1/+0 until end of turn ."
+      }
+     ],
+     "text": "Whenever an Aura becomes attached to this creature, create a 2/2 red Dragon creature token with flying. It has \"{R}: This creature gets +1/+0 until end of turn.\"",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        44
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "subtypes_all": [
+        "Aura"
+       ],
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "whenever something becomes attached to something"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

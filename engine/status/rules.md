@@ -1328,6 +1328,47 @@ things, which I haven't started (for the auditor to decide):
   "one or more creatures" with "those"/"that many" in the effect. Tests:
   `triggers_a_real.test.ts` (Hero of Iroas, Season of Growth, Informed
   Inkwright, Grakk the Pacifist), `tests/parser/test_trigger_conditions_a.py`.
+- **Triggers, list C (23 Dec): compound triggers.** "When this enters and
+  whenever ..." (CR 603.2): each half its own condition under
+  `alternatives`. New: "whenever you expend N" (CR 700.14, the EXPENDED
+  event both engines emit per total crossed), alone (Junkblade Bruiser and
+  11 more) and as a half (Hoarder's Overflow); an ordinal half (Mindless
+  Conscription's third draw); "whenever it ..." in the second half is this
+  (Autarch Mammoth, Ivora); "it" in a one-instruction body whose halves
+  name this or nothing is bound to the source. Refused, still
+  approximate-trigger: "whenever you fully unlock a Room" (CR 709.5:
+  unlocking isn't built, so nothing would emit it; ~18 cards), "an
+  opponent loses the game" (no loss event emitted), "you solve a Case",
+  "you play a card with two or more card types", power-up abilities,
+  batched halves (Layla Hassan, Inspired Skypainter), a self dies/discard
+  half (Bartered Cow).
+- **Triggers, list C (23 Dec): intervening "if you control ..." counts.**
+  CR 603.4 (checked on trigger and on resolution, as both engines do):
+  "N or more <X> with different names" (Field of the Dead, Liliana's
+  Contract; ValueKind DISTINCT_NAMES_AMONG, a nameless face-down object
+  adds none, CR 708.2a), "N or more creatures with different powers"
+  (Contortionist Troupe, Redemption Choir, Wall of Mourning, Sigarda;
+  DISTINCT_AMONG over POWER), "N or more creatures that share a creature
+  type" (Littjara Kinseekers; MOST_SHARING_A_CREATURE_TYPE, a changeling
+  has every type, CR 702.73a), "a creature with power greater than its
+  base power" (Baird; power > BASE_POWER of the object, CR 613.4b).
+  Refused: words after the tail ("... and toughnesses", "... with it").
+- **Triggers, list C (23 Dec): zone changes, haunt, attach, transform.**
+  "dies or is put into exile from the battlefield" (God-Eternals), "is put
+  into a graveyard from the battlefield or is put into exile from the
+  battlefield" (Shard of the Void Dragon, Psychomancer, Slagstone
+  Refinery), "is exiled from the battlefield" (Soulherder, Urza's Sylex),
+  "leave(s) the battlefield without dying" (Dour Port-Mage, Aang, Three
+  Tree Scribe, Imperial Cosmographer): LEAVES_BATTLEFIELD with the new
+  TriggerCondition `to_zones` (CR 603.6c leaves-the-battlefield, looking
+  back, CR 603.10a; "dies" is to a graveyard, CR 700.4). "When this enters
+  or the creature it haunts dies" (CR 702.55c): the haunt half works from
+  exile. "<Aura/Equipment> becomes attached to <X>" (CR 701.3): ATTACHED,
+  the host as the event's source, "that creature" in the body is the host
+  (Enormous Energy Blade); refused when the host is bounded by the Aura
+  (Eriette). "A permanent you control transforms into <X>" (Norn's
+  Inquisitor, Cult of the Waxing Moon; CR 701.28). Tests:
+  `triggers_c_real.test.ts`, `tests/parser/test_trigger_conditions_c.py`.
 - **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
   blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
   both engines once for each (blocker, attacker) pair with the attacker as
@@ -2161,3 +2202,12 @@ every step costs more.
   cases (Luxior with counters on the creature and on itself; Aspect of Wolf
   at one and three Forests; One with the Stars can't attack; Living Terrain
   on a Forest still taps for {G}).
+- **Built: `attached-object-static`, "in addition to its other colors and
+  types": 178 of 295 texts now (148 wordings, 178 cards)** (23 Dec; Blade
+  of the Oni, Angelic Armaments, Deep Freeze, Ghoulflesh). CR 105.3: a new
+  colour replaces the old ones unless the effect says "in addition to its
+  other colors"; the engine's SET_COLOR now has that form (`rule:
+  "adds-colours"`, layers.ts, layer 5), and the type half keeps the old
+  types (CR 205.1b). Tests: three more cases (Angelic Armaments on Grizzly
+  Bears: green and white, Bear Angel; Deep Freeze on Sublime Archangel:
+  white and blue, Angel Wall, defender only; Ghoulflesh).

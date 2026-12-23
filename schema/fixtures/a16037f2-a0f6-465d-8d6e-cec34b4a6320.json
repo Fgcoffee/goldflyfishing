@@ -128,7 +128,7 @@
       },
       {
        "$": "Effect",
-       "kind": 104,
+       "kind": 151,
        "targets": {
         "$": "ObjectFilter",
         "remembered": true
@@ -136,7 +136,26 @@
        "players": {
         "$": "PlayerFilter"
        },
-       "text": "you may play it"
+       "duration": 1,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 1,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "text": "may play from elsewhere"
+        },
+        {
+         "$": "Restriction",
+         "act": 0,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "text": "may play from elsewhere"
+        }
+       ],
+       "text": "may play from elsewhere"
       }
      ],
      "text": "Whenever a modified creature you control deals combat damage to a player, exile the top card of your library. You may play that card this turn.",

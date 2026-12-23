@@ -608,7 +608,7 @@ def _grant_enduring_stories(game: Game) -> None:
     for player in game.players:
         if player.has_enduring_story:
             continue
-        permanents = game.permanents(player.id)
+        permanents = list(game.permanents(player.id))
         if not any(game.characteristics(o).has_keyword("Storied") for o in permanents):
             continue
         storied = 0
@@ -632,7 +632,7 @@ def _grant_city_blessings(game: Game) -> None:
     for player in game.players:
         if player.has_city_blessing:
             continue
-        permanents = game.permanents(player.id)
+        permanents = list(game.permanents(player.id))
         if len(permanents) < 10 or not any(
             game.characteristics(o).has_keyword("Ascend") for o in permanents
         ):

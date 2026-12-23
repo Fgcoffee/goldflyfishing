@@ -136,11 +136,14 @@ def test_firebending_adds_red_mana_kept_until_end_of_combat(card_db):
     assert effect.duration == int(Duration.END_OF_COMBAT)
 
 
-def test_firebending_x_is_left_unread(card_db):
-    """"Firebending X, where X is its power": the X is not read, so the
-    ability stays unread rather than adding some other amount."""
-    parsed = parse_face(card_db.lookup("Fire Lord Zuko"), 0)
-    assert not parsed.fully_parsed
+def test_firebending_x_is_a_named_placeholder(card_db):
+    """"Firebending X, where X is its power": no engine rule counts the X
+    yet, so the ability is a placeholder rather than adding some other amount."""
+    from mtgfish.parser.compile import working
+
+    firebending = next(a for a in parse_face(card_db.lookup("Fire Lord Zuko"), 0).abilities if a.text.startswith("Firebending"))
+    assert [e.rule for e in firebending.effects] == ["keyword-number-counted"]
+    assert not working(firebending)
 
 
 # ---------------------------------------------------------------------------

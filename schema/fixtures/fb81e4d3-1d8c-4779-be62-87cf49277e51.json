@@ -199,7 +199,7 @@
       },
       {
        "$": "Effect",
-       "kind": 104,
+       "kind": 151,
        "targets": {
         "$": "ObjectFilter",
         "remembered": true
@@ -207,7 +207,26 @@
        "players": {
         "$": "PlayerFilter"
        },
-       "text": "you may play it"
+       "duration": 1,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 1,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "text": "may play from elsewhere"
+        },
+        {
+         "$": "Restriction",
+         "act": 0,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "text": "may play from elsewhere"
+        }
+       ],
+       "text": "may play from elsewhere"
       }
      ],
      "text": "Discard a card: Exile the top two cards of your library. You may play those cards this turn.",

@@ -16,7 +16,7 @@ import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
 import { conditionMet } from "../../src/rules/cr600_spells_and_abilities/triggers";
 import { legalActions } from "../../src/rules/legality";
 import { moveObject } from "../../src/rules/zones";
-import { addCounters } from "../../src/rules/cr100_game_concepts/actions";
+import { addCounters, attach, destroy, exile } from "../../src/rules/cr100_game_concepts/actions";
 import { ExtraBoard, extraCard, extraDocument } from "./extra_cards";
 
 function board(): ExtraBoard {
@@ -273,5 +273,135 @@ describe("intervening \"if you control ...\" conditions (CR 603.4)", () => {
     const bears = b.play("Grizzly Bears", 1);
     addCounters(b.game, bears, "+1/+1", 1);
     expect(conditionMet(b.game, baird, trigger, event(EventKind.END_STEP, { player: 0 }))).toBe(false);
+  });
+});
+
+describe("zone-change, haunt, attach and transform triggers", () => {
+  it("Soulherder: a creature exiled from the battlefield, not one that dies or a card exiled from a graveyard", () => {
+    const b = board();
+    const herder = b.play("Soulherder", 0);
+    const bears = b.play("Grizzly Bears", 1);
+    exile(b.game, bears);
+    settle(b.game);
+    expect(triggersFrom(b, herder)).toBe(1);
+    resolveAll(b);
+    destroy(b.game, b.play("Grizzly Bears", 1));
+    settle(b.game);
+    expect(triggersFrom(b, herder)).toBe(0);
+    const card = createObject(b.game, extraCard("Grizzly Bears"), 1, Zone.GRAVEYARD);
+    exile(b.game, card);
+    settle(b.game);
+    expect(triggersFrom(b, herder)).toBe(0);
+  });
+
+  it("Dour Port-Mage: other creatures you control leaving without dying - once for the batch; dying doesn't count", () => {
+    const b = board();
+    const mage = b.play("Dour Port-Mage", 0);
+    const a = b.play("Grizzly Bears", 0);
+    const c = b.play("Grizzly Bears", 0);
+    b.game.eventBatch += 1;
+    moveObject(b.game, a, Zone.HAND);
+    moveObject(b.game, c, Zone.HAND);
+    settle(b.game);
+    expect(triggersFrom(b, mage)).toBe(1);
+    resolveAll(b);
+    destroy(b.game, b.play("Grizzly Bears", 0));
+    settle(b.game);
+    expect(triggersFrom(b, mage)).toBe(0);
+    moveObject(b.game, b.play("Grizzly Bears", 1), Zone.HAND); // not yours
+    settle(b.game);
+    expect(triggersFrom(b, mage)).toBe(0);
+  });
+
+  it("Psychomancer: itself put into a graveyard or exile from the battlefield (looking back), not returned to hand", () => {
+    for (const [how, fires] of [["dies", 1], ["exiled", 1], ["bounced", 0]] as const) {
+      const b = board();
+      const mancer = b.play("Psychomancer", 0);
+      if (how === "dies") destroy(b.game, mancer);
+      else if (how === "exiled") exile(b.game, mancer);
+      else moveObject(b.game, mancer, Zone.HAND);
+      settle(b.game);
+      expect(b.game.stack.length, how).toBe(fires);
+    }
+  });
+
+  it("God-Eternal Oketra: dies or is exiled from the battlefield - not bounced", () => {
+    const b = board();
+    const oketra = b.play("God-Eternal Oketra", 0);
+    const trigger = extraDocument("God-Eternal Oketra").faces[0]!.abilities!.find((a) => (a.text ?? "").startsWith("When this dies"))!.trigger!;
+    const left = (toZone: Zone) => event(EventKind.LEAVES_BATTLEFIELD, { objectId: oketra.id, player: 0, toZone, data: [oketra.id] });
+    expect(conditionMet(b.game, oketra, trigger, left(Zone.GRAVEYARD))).toBe(true);
+    expect(conditionMet(b.game, oketra, trigger, left(Zone.EXILE))).toBe(true);
+    expect(conditionMet(b.game, oketra, trigger, left(Zone.HAND))).toBe(false);
+    expect(conditionMet(b.game, oketra, trigger, left(Zone.LIBRARY))).toBe(false);
+  });
+
+  it("Absolver Thrull: from exile, the creature it haunts dying triggers it; another creature dying doesn't", () => {
+    const b = board();
+    const bears = b.play("Grizzly Bears", 1);
+    const other = b.play("Grizzly Bears", 1);
+    const thrull = createObject(b.game, extraCard("Absolver Thrull"), 0, Zone.EXILE);
+    thrull.haunting = bears.id;
+    b.game.epoch += 1;
+    destroy(b.game, other);
+    settle(b.game);
+    expect(triggersFrom(b, thrull)).toBe(0);
+    destroy(b.game, bears);
+    settle(b.game);
+    expect(triggersFrom(b, thrull)).toBe(1);
+  });
+
+  it("Absolver Thrull: entering the battlefield triggers the first half", () => {
+    const b = board();
+    const thrull = moveObject(b.game, b.hand("Absolver Thrull", 0), Zone.BATTLEFIELD);
+    settle(b.game);
+    expect(triggersFrom(b, thrull)).toBe(1);
+  });
+
+  it("Enormous Energy Blade: attached to a creature, \"tap that creature\" taps the creature, not the Equipment", () => {
+    const b = board();
+    const blade = b.play("Enormous Energy Blade", 0);
+    const bears = b.play("Grizzly Bears", 0);
+    attach(b.game, blade, bears);
+    settle(b.game);
+    expect(triggersFrom(b, blade)).toBe(1);
+    resolveAll(b);
+    expect(now(b.game, bears).tapped).toBe(true);
+    expect(now(b.game, blade).tapped).toBe(false);
+  });
+
+  it("Brood Keeper: an Aura attached to it, not to another creature", () => {
+    const b = board();
+    const keeper = b.play("Brood Keeper", 0);
+    const bears = b.play("Grizzly Bears", 0);
+    attach(b.game, b.play("Pacifism", 1), bears);
+    settle(b.game);
+    expect(triggersFrom(b, keeper)).toBe(0);
+    attach(b.game, b.play("Pacifism", 1), keeper);
+    settle(b.game);
+    expect(triggersFrom(b, keeper)).toBe(1);
+  });
+
+  it("Siona: an Aura you control attached to a creature you control - not your Aura on theirs", () => {
+    const b = board();
+    const siona = b.play("Siona, Captain of the Pyleas", 0);
+    attach(b.game, b.play("Pacifism", 0), b.play("Grizzly Bears", 1));
+    settle(b.game);
+    expect(triggersFrom(b, siona)).toBe(0);
+    attach(b.game, b.play("Pacifism", 0), b.play("Grizzly Bears", 0));
+    settle(b.game);
+    expect(triggersFrom(b, siona)).toBe(1);
+  });
+
+  it("Norn's Inquisitor: a permanent you control transforming into a Phyrexian", () => {
+    const b = board();
+    const inquisitor = b.play("Norn's Inquisitor", 0);
+    const trigger = extraDocument("Norn's Inquisitor").faces[0]!.abilities!.find((a) => (a.text ?? "").includes("transforms into"))!.trigger!;
+    const mine = b.play("Grizzly Bears", 0);
+    const transformed = (o: GameObject) => event(EventKind.TRANSFORMED, { objectId: o.id, player: o.controller });
+    expect(conditionMet(b.game, inquisitor, trigger, transformed(mine))).toBe(false); // a Bear
+    expect(conditionMet(b.game, inquisitor, trigger, transformed(inquisitor))).toBe(true); // a Phyrexian, yours
+    const theirs = b.play("Norn's Inquisitor", 1);
+    expect(conditionMet(b.game, inquisitor, trigger, transformed(theirs))).toBe(false);
   });
 });
