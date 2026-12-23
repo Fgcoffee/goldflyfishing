@@ -1,1 +1,21 @@
-{}
+{
+  "damage-to-each-of-n-targets": [
+    "this deals 6 damage to each of up to six targets.",
+    "this deals X damage to each of up to three targets.",
+    "this deals X damage to each of up to two targets."
+  ],
+  "divided-damage": [
+    "It deals 3 damage divided as you choose among one, two, or three targets.",
+    "he deals 3 damage divided as you choose among one, two, or three targets.",
+    "it deals 3 damage divided as you choose among one, two, or three target creatures.",
+    "it deals 3 damage divided as you choose among one, two, or three targets.",
+    "it deals 4 damage divided as you choose among any number of target creatures and or planeswalkers.",
+    "it deals 5 damage divided as you choose among any number of target creatures and or planeswalkers your opponents control.",
+    "it deals 5 damage divided as you choose among any number of targets.",
+    "it deals X damage divided as you choose among any number of target creatures and or planeswalkers your opponents control, where X is the number of lands you control.",
+    "this deals 2 damage divided as you choose among one or two targets.",
+    "this deals 3 damage divided as you choose among one, two, or three targets.",
+    "this deals 8 damage divided as you choose among any number of target creatures and or planeswalkers.",
+    "this deals X damage divided as you choose among any number of target creatures and or planeswalkers, where X is the greatest power among creatures you control as you activate this ability."
+  ]
+}

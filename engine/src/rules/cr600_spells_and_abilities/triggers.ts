@@ -14,13 +14,13 @@
 
 import { additionalTriggers, enteringTriggersNothing, putHideawayTriggers } from "../dummies";
 import type { Ability, Condition, Effect, ObjectFilter, TriggerCondition } from "../../ir";
-import { Zone } from "../../kernel/enums";
+import { CardType, Zone } from "../../kernel/enums";
 import { event, EventKind, looksBackInTime, withAmount, type GameEvent } from "../../kernel/events";
-import { agentFor, apnapOrder, livingPlayers, logRecord, turnHistoryCountKey, zoneList, type Game } from "../../kernel/game";
+import { agentFor, apnapOrder, livingPlayers, logRecord, opponents, turnHistoryCountKey, zoneList, type Game } from "../../kernel/game";
 import { counterCount, isLive, newGameObject, ObjectKind, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { allocateObjectId, allocateTimestamp, NO_OBJECT, NO_PLAYER, playerTarget, type ObjectId, type PlayerId } from "../../kernel/ids";
-import { hasKeyword } from "../cr200_parts_of_a_card/characteristics";
+import { hasKeyword, hasType } from "../cr200_parts_of_a_card/characteristics";
 import type { Agent } from "../cr100_game_concepts/priority";
 import { emit } from "../emit";
 import { flag, ir, irEqual, list, num, numSet } from "../ir_read";
@@ -29,7 +29,8 @@ import { characteristicsOf, printedCharacteristics } from "./layers";
 import { chooseModes, modalEffect } from "./modes";
 import { execute, newResolution } from "./resolve";
 import { includesPlayers, targetsAPlayer, walk } from "./effect_props";
-import { abilityIsTargeted, announceTargets, candidatesFor, settleTargetChoices, targetablePlayers, targetBounds, targetedNodes } from "./targeting";
+import { CastError } from "./cast_error";
+import { abilityIsTargeted, announceDivision, announceTargets, candidatesFor, settleTargetChoices, targetablePlayers, targetBounds, targetedNodes } from "./targeting";
 
 const TRIGGERED: number = ir("AbilityKind.TRIGGERED");
 const STATIC: number = ir("AbilityKind.STATIC");
@@ -535,6 +536,28 @@ export function subjectOf(game: Game, e: GameEvent): GameObject | null {
   return game.objects.get(e.objectId) ?? null;
 }
 
+/**
+ * CR 508.3a: the attacker is attacking the player or permanent the trigger
+ * names (TriggerCondition.attacked: 1 you, 2 you or a planeswalker you
+ * control, 3 an opponent, 4 an opponent or a planeswalker an opponent
+ * controls, 5 a battle), as it is declared. Python `_attacks_what_it_names`.
+ */
+function attacksWhatItNames(game: Game, source: GameObject, attacked: number, e: GameEvent): boolean {
+  if (e.kind !== EventKind.ATTACKS) return false;
+  const permanentId = (e.data[0] as ObjectId | undefined) ?? NO_OBJECT;
+  const permanent = permanentId === NO_OBJECT ? undefined : game.objects.get(permanentId);
+  if (attacked === 5) return permanent !== undefined && hasType(characteristicsOf(game, permanent), CardType.BATTLE);
+  const defender = e.amount as PlayerId;
+  if (attacked === 1 || attacked === 2) {
+    if (defender !== source.controller) return false;
+  } else if (attacked === 3 || attacked === 4) {
+    if (!opponents(game, source.controller).includes(defender)) return false;
+  } else return false;
+  if (permanentId === NO_OBJECT) return true;
+  // A planeswalker's defending player is its controller (CR 506.2).
+  return (attacked === 2 || attacked === 4) && permanent !== undefined && hasType(characteristicsOf(game, permanent), CardType.PLANESWALKER);
+}
+
 /** Whether this trigger fires for this event. */
 export function conditionMet(game: Game, source: GameObject, trigger: TriggerCondition, e: GameEvent): boolean {
   const alternatives = list(trigger.alternatives);
@@ -550,6 +573,8 @@ export function conditionMet(game: Game, source: GameObject, trigger: TriggerCon
   if (flag(trigger.to_player) && e.objectId !== NO_OBJECT) return false;
   // CR 508.3d: "whenever [a player] attacks" - not on a declaration of none.
   if (e.kind === EventKind.ATTACKERS_DECLARED && e.amount <= 0) return false;
+  const attacked = num(trigger.attacked);
+  if (attacked && !attacksWhatItNames(game, source, attacked, e)) return false;
   const fromZones = numSet(trigger.from_zones);
   if (fromZones.size > 0 && (e.fromZone === null || !fromZones.has(e.fromZone))) return false;
   // A counter trigger that names a kind fires for that kind alone.
@@ -719,6 +744,8 @@ export function putTriggersOnStack(game: Game): number {
       continue;
     }
     stackObject.targets = chooseTriggerTargets(game, stackObject, controller);
+    // CR 603.3d, 601.2d: the division of anything divided, announced with the targets.
+    stackObject.dividedAmounts = triggerDivision(game, stackObject, controller);
 
     game.objects.set(stackObject.id, stackObject);
     game.stack.push(stackObject.id);
@@ -729,6 +756,26 @@ export function putTriggersOnStack(game: Game): number {
     count += 1;
   }
   return count;
+}
+
+/**
+ * CR 603.3d, 601.2d: a triggered ability's division among its targets,
+ * announced by its controller (the agent's `chooseDivision`) as it goes on
+ * the stack. The targets were already cut to what the amount allows; if
+ * they can't each get one, nothing is announced and resolution splits
+ * evenly (resolve.ts `divisionFor`).
+ */
+function triggerDivision(game: Game, stackObject: GameObject, controller: PlayerId): number[][] {
+  const ability = stackObject.ability;
+  if (ability === null || controller === NO_PLAYER || stackObject.targets.length === 0) return [];
+  const effects = targetedNodes(list(ability.effects), stackObject.chosenModes.length > 0 ? stackObject.chosenModes : null);
+  const source = game.objects.get(stackObject.source) ?? stackObject;
+  try {
+    return announceDivision(game, source, effects, stackObject.targets, controller);
+  } catch (e) {
+    if (e instanceof CastError) return [];
+    throw e;
+  }
 }
 
 /** CR 603.3c: the same modal choice a spell makes at CR 601.2b. */
@@ -770,7 +817,7 @@ function chooseTriggerTargets(game: Game, stackObject: GameObject, controller: P
     chooser === undefined
       ? candidates.map((group) => (group.length > 0 ? [group[0]!] : []))
       : chooser.call(agent, game, controller, stackObject.source, candidates);
-  const bounds = effects.map((effect) => targetBounds(game, effect, controller, stackObject.xValue));
+  const bounds = effects.map((effect) => targetBounds(game, effect, controller, stackObject.xValue, stackObject.source));
   return settleTargetChoices(effects, candidates, chosen, { fillRequired: chooser === undefined, bounds });
 }
 

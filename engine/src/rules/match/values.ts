@@ -8,7 +8,8 @@ import { CardType, Zone } from "../../kernel/enums";
 import { BoardRead, noteBoardRead, player as playerOf, turnHistoryCountKey, turnHistoryKey, type Game } from "../../kernel/game";
 import { counterCount, type GameObject } from "../../kernel/gameobject";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
-import { charsManaValue, hasSubtype, hasType, type Characteristics } from "../cr200_parts_of_a_card/characteristics";
+import { basePower, charsManaValue, hasKeyword, hasSubtype, hasType, type Characteristics } from "../cr200_parts_of_a_card/characteristics";
+import { creatureTypesOf } from "../cr200_parts_of_a_card/typeline";
 import { COMMANDER_STARTING_LIFE } from "../cr100_game_concepts/player";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { list, num, numSet } from "../ir_read";
@@ -189,8 +190,25 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
     }
     return total;
   }
-  if (kind === ValueKind.GREATEST_AMONG || kind === ValueKind.LEAST_AMONG || kind === ValueKind.TOTAL_AMONG) {
+  if (kind === ValueKind.GREATEST_AMONG || kind === ValueKind.LEAST_AMONG || kind === ValueKind.TOTAL_AMONG || kind === ValueKind.DISTINCT_AMONG) {
     return superlative(game, value, kind, source, controller, options.xValue ?? 0, remembered);
+  }
+  if (kind === ValueKind.DISTINCT_NAMES_AMONG) {
+    // An object with no name (face down, CR 708.2a) adds none.
+    if (!value.filter) return 0;
+    const names = new Set(among(game, value.filter, source, controller, remembered).map((obj) => characteristicsOf(game, obj).name));
+    names.delete("");
+    return names.size;
+  }
+  if (kind === ValueKind.MOST_SHARING_A_CREATURE_TYPE) {
+    if (!value.filter) return 0;
+    return mostSharingACreatureType(game, among(game, value.filter, source, controller, remembered));
+  }
+  if (kind === ValueKind.BASE_POWER) {
+    // CR 613.4b: what the layers set, before counters and modifiers.
+    const subject = value.of_affected && remembered.length > 0 ? (remembered[0] as ObjectId) : source;
+    const obj = game.objects.get(subject);
+    return obj === undefined ? 0 : (basePower(characteristicsOf(game, obj)) ?? 0);
   }
   if (
     kind === ValueKind.LIFE_TOTAL ||
@@ -337,7 +355,23 @@ function superlative(
   if (found.length === 0) return 0;
   const amounts = found.map((obj) => evaluateInner(game, inner, { source: obj.id, controller, xValue }));
   if (kind === ValueKind.TOTAL_AMONG) return amounts.reduce((a, b) => a + b, 0);
+  if (kind === ValueKind.DISTINCT_AMONG) return new Set(amounts).size;
   return kind === ValueKind.GREATEST_AMONG ? Math.max(...amounts) : Math.min(...amounts);
+}
+
+/** The most of `found` sharing one creature type; a changeling has them all (CR 702.73a). */
+function mostSharingACreatureType(game: Game, found: readonly GameObject[]): number {
+  let every = 0;
+  const counts = new Map<string, number>();
+  for (const obj of found) {
+    const chars = characteristicsOf(game, obj);
+    if (hasKeyword(chars, "Changeling")) {
+      every += 1;
+      continue;
+    }
+    for (const name of new Set(creatureTypesOf(chars.typeLine))) counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+  return every + Math.max(0, ...counts.values());
 }
 
 /** A player-scoped value; several players give the largest. */

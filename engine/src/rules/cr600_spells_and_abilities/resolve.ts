@@ -524,6 +524,8 @@ function referredPlayers(resolution: Resolution, effect: Effect): PlayerId[] | n
   if (scope === PS.CHOSEN_PLAYER) return living(resolution.game, resolution.chosenPlayers);
   const e = triggerEventOf(resolution);
   if (scope === PS.TRIGGER_PLAYER) return e === null || e.player === NO_PLAYER ? [] : [e.player];
+  // CR 508.3a: the ATTACKS event's defending player, as it attacked.
+  if (scope === PS.ATTACKED_PLAYER) return e === null || e.kind !== EventKind.ATTACKS || e.amount === NO_PLAYER ? [] : [e.amount as PlayerId];
   if (scope === PS.TRIGGER_OBJECT_CONTROLLER || scope === PS.TRIGGER_OBJECT_OWNER) {
     if (e === null || e.objectId === NO_OBJECT) return [];
     const found = lastKnown(resolution, e.objectId, scope === PS.TRIGGER_OBJECT_OWNER);

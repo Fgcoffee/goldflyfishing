@@ -243,6 +243,8 @@ def declare_attackers(game: Game) -> None:
                 object_id=attacker_id,
                 player=active,
                 amount=combat.attacking[attacker_id],
+                # CR 508.3a: the planeswalker or battle it attacks, if any.
+                data=(combat.attacking_permanent.get(attacker_id, NO_OBJECT),),
             )
         )
     game.emit(

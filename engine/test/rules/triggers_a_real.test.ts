@@ -1,0 +1,203 @@
+// List A cast triggers on real cards. "Whenever you cast a spell that targets
+// this creature / a creature you control / a creature" (heroic, CR 207.2c):
+// the trigger event is the casting (CR 603.2, 601.2i); the targets it looks
+// at are the ones chosen while the spell was cast (CR 601.2c, 115.1).
+import "../../src/rules/match";
+import "../../src/rules/cr600_spells_and_abilities/replacement";
+import { describe, expect, it } from "vitest";
+import { Color, Phase, Step, Zone } from "../../src/kernel/enums";
+import { createObject, player, zoneList, type Game } from "../../src/kernel/game";
+import { counterCount, type GameObject } from "../../src/kernel/gameobject";
+import { playerTarget, type PlayerId } from "../../src/kernel/ids";
+import { addMana, manaKind } from "../../src/rules/cr100_game_concepts/mana_pool";
+import { ActionKind, PassingAgent, perform, settle } from "../../src/rules/cr100_game_concepts/priority";
+import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
+import { legalActions } from "../../src/rules/legality";
+import { ExtraBoard, extraCard } from "./extra_cards";
+
+function board(active: PlayerId = 0): ExtraBoard {
+  const b = new ExtraBoard();
+  b.game.activePlayer = active;
+  b.game.priorityPlayer = active;
+  b.game.phase = Phase.PRECOMBAT_MAIN;
+  b.game.step = Step.MAIN;
+  b.game.agents.set(0, new PassingAgent());
+  b.game.agents.set(1, new PassingAgent());
+  for (let i = 0; i < 5; i++) {
+    createObject(b.game, extraCard("Grizzly Bears"), 0, Zone.LIBRARY);
+    createObject(b.game, extraCard("Grizzly Bears"), 1, Zone.LIBRARY);
+  }
+  return b;
+}
+
+/** Cast it with these targets (one group); how many triggered abilities went on the stack above it. */
+function cast(b: ExtraBoard, who: PlayerId, name: string, color: Color, generic: number, targets: number[]): number {
+  const card = b.hand(name, who);
+  addMana(player(b.game, who).manaPool, manaKind(color), 1);
+  if (generic) addMana(player(b.game, who).manaPool, manaKind(Color.NONE), generic);
+  const act = legalActions(b.game, who).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === card.id);
+  expect(act).toBeDefined();
+  expect(perform(b.game, who, { ...act!, targets: [targets] })).toBe(true);
+  const before = b.game.stack.length;
+  settle(b.game);
+  return b.game.stack.length - before;
+}
+function resolveAll(b: { game: Game }): void {
+  settle(b.game);
+  while (b.game.stack.length > 0) {
+    resolveTop(b.game);
+    settle(b.game);
+  }
+}
+const handSize = (b: ExtraBoard, p: PlayerId): number => zoneList(b.game, Zone.HAND, p).length;
+/** Permanents this player controls. */
+const yours = (b: ExtraBoard, p: PlayerId): number =>
+  zoneList(b.game, Zone.BATTLEFIELD).filter((id) => b.game.objects.get(id)?.controller === p).length;
+const current = (b: ExtraBoard, o: GameObject): GameObject => {
+  let obj = o;
+  while (obj.supersededBy && b.game.objects.get(obj.supersededBy)) obj = b.game.objects.get(obj.supersededBy)!;
+  return obj;
+};
+
+describe("cast a spell that targets this creature: Hero of Iroas", () => {
+  it("Giant Growth on Hero of Iroas triggers heroic: a +1/+1 counter", () => {
+    const b = board();
+    const hero = b.play("Hero of Iroas", 0);
+    expect(cast(b, 0, "Giant Growth", Color.GREEN, 0, [hero.id])).toBe(1);
+    resolveAll(b);
+    expect(counterCount(current(b, hero), "+1/+1")).toBe(1);
+  });
+
+  it("Giant Growth on another creature doesn't", () => {
+    const b = board();
+    const hero = b.play("Hero of Iroas", 0);
+    const bears = b.play("Grizzly Bears", 0);
+    expect(cast(b, 0, "Giant Growth", Color.GREEN, 0, [bears.id])).toBe(0);
+    resolveAll(b);
+    expect(counterCount(current(b, hero), "+1/+1")).toBe(0);
+  });
+
+  it("an opponent's spell that targets it doesn't: 'you cast'", () => {
+    const b = board(1);
+    const hero = b.play("Hero of Iroas", 0);
+    expect(cast(b, 1, "Shock", Color.RED, 0, [hero.id])).toBe(0);
+  });
+});
+
+describe("cast a spell that targets a creature you control: Season of Growth", () => {
+  it("Giant Growth on your creature draws a card", () => {
+    const b = board();
+    b.play("Season of Growth", 0);
+    const bears = b.play("Grizzly Bears", 0);
+    const hand = handSize(b, 0);
+    expect(cast(b, 0, "Giant Growth", Color.GREEN, 0, [bears.id])).toBe(1);
+    resolveAll(b);
+    expect(handSize(b, 0)).toBe(hand + 1);
+  });
+
+  it("Shock on an opponent's creature, or on a player, draws nothing", () => {
+    const b = board();
+    b.play("Season of Growth", 0);
+    const theirs = b.play("Grizzly Bears", 1);
+    expect(cast(b, 0, "Shock", Color.RED, 0, [theirs.id])).toBe(0);
+    resolveAll(b);
+    expect(cast(b, 0, "Shock", Color.RED, 0, [playerTarget(1)])).toBe(0);
+  });
+});
+
+describe("cast an instant or sorcery spell that targets a creature: Informed Inkwright", () => {
+  it("Shock on any creature makes an Inkling", () => {
+    const b = board();
+    b.play("Informed Inkwright", 0);
+    const theirs = b.play("Grizzly Bears", 1);
+    expect(cast(b, 0, "Shock", Color.RED, 0, [theirs.id])).toBe(1);
+    const before = yours(b, 0);
+    resolveAll(b);
+    expect(yours(b, 0)).toBe(before + 1);
+  });
+
+  it("Shock on a player, or Pacifism (an Aura, not an instant or sorcery) on a creature, doesn't", () => {
+    const b = board();
+    b.play("Informed Inkwright", 0);
+    const theirs = b.play("Grizzly Bears", 1);
+    expect(cast(b, 0, "Shock", Color.RED, 0, [playerTarget(1)])).toBe(0);
+    resolveAll(b);
+    expect(cast(b, 0, "Pacifism", Color.WHITE, 1, [theirs.id])).toBe(0);
+  });
+});
+
+describe("cast an Aura spell that targets a creature an opponent controls: Grakk the Pacifist", () => {
+  it("Pacifism on an opponent's creature draws; on your own it doesn't", () => {
+    const b = board();
+    b.play("Grakk the Pacifist", 0);
+    const mine = b.play("Grizzly Bears", 0);
+    const theirs = b.play("Grizzly Bears", 1);
+    expect(cast(b, 0, "Pacifism", Color.WHITE, 1, [mine.id])).toBe(0);
+    resolveAll(b);
+    const hand = handSize(b, 0);
+    expect(cast(b, 0, "Pacifism", Color.WHITE, 1, [theirs.id])).toBe(1);
+    resolveAll(b);
+    expect(handSize(b, 0)).toBe(hand + 1);
+  });
+});
+
+// Where the spell was cast from (CR 601.2a). A card in a hand or graveyard
+// is in its owner's (CR 400.3), so "your hand" is the caster's own.
+/** Cast Think Twice from this zone for this player; how many triggers went on the stack above it. */
+function castThinkTwice(b: ExtraBoard, who: PlayerId, zone: Zone): number {
+  const card = createObject(b.game, extraCard("Think Twice"), who, zone);
+  b.game.epoch += 1;
+  addMana(player(b.game, who).manaPool, manaKind(Color.BLUE), 1);
+  addMana(player(b.game, who).manaPool, manaKind(Color.NONE), 2);
+  const act = legalActions(b.game, who).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === card.id);
+  expect(act, `Think Twice offered from zone ${zone}`).toBeDefined();
+  expect(perform(b.game, who, { ...act! })).toBe(true);
+  const before = b.game.stack.length;
+  settle(b.game);
+  return b.game.stack.length - before;
+}
+
+describe("cast a spell from anywhere other than your hand: Vega, the Watcher", () => {
+  it("from your hand: nothing; flashed back from your graveyard: draws", () => {
+    const b = board();
+    b.play("Vega, the Watcher", 0);
+    expect(castThinkTwice(b, 0, Zone.HAND)).toBe(0);
+    resolveAll(b);
+    const hand = handSize(b, 0);
+    expect(castThinkTwice(b, 0, Zone.GRAVEYARD)).toBe(1);
+    resolveAll(b);
+    expect(handSize(b, 0)).toBe(hand + 2); // Vega's card and Think Twice's
+  });
+});
+
+describe("an opponent casts a spell from anywhere other than their hand: Ghostly Pilferer", () => {
+  it("their flashback draws you a card; their spell from hand, or yours from a graveyard, doesn't", () => {
+    const b = board(1);
+    b.play("Ghostly Pilferer", 0);
+    expect(castThinkTwice(b, 1, Zone.HAND)).toBe(0);
+    resolveAll(b);
+    const hand = handSize(b, 0);
+    expect(castThinkTwice(b, 1, Zone.GRAVEYARD)).toBe(1);
+    resolveAll(b);
+    expect(handSize(b, 0)).toBe(hand + 1);
+  });
+
+  it("your own flashback doesn't (an opponent casts)", () => {
+    const b = board();
+    b.play("Ghostly Pilferer", 0);
+    expect(castThinkTwice(b, 0, Zone.GRAVEYARD)).toBe(0);
+  });
+});
+
+describe("cast a spell from your graveyard: Ominous Roost", () => {
+  it("flashback makes a Bird; a spell from hand doesn't", () => {
+    const b = board();
+    b.play("Ominous Roost", 0);
+    expect(castThinkTwice(b, 0, Zone.HAND)).toBe(0);
+    resolveAll(b);
+    const before = yours(b, 0);
+    expect(castThinkTwice(b, 0, Zone.GRAVEYARD)).toBe(1);
+    resolveAll(b);
+    expect(yours(b, 0)).toBe(before + 1);
+  });
+});
