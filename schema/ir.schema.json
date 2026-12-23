@@ -1410,6 +1410,17 @@
      ],
      "default": null
     },
+    "targets_matching": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ObjectFilter"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
     "has_keyword": {
      "type": "array",
      "items": {

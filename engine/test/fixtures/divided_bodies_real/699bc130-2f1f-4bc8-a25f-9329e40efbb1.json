@@ -1,0 +1,115 @@
+{
+ "ir_version": 2,
+ "oracle_id": "699bc130-2f1f-4bc8-a25f-9329e40efbb1",
+ "name": "Bogardan Hellkite",
+ "card_hash": "bbb5ea9bbb58459d1ec9ad190d7077ff",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "699bc130-2f1f-4bc8-a25f-9329e40efbb1",
+  "name": "Bogardan Hellkite",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Bogardan Hellkite",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 6,
+       "text": "{6}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Dragon"
+     ]
+    },
+    "oracle_text": "Flash\nFlying\nWhen this creature enters, it deals 5 damage divided as you choose among any number of targets.",
+    "power": "5",
+    "toughness": "5",
+    "colors": 8,
+    "keywords": [
+     "Flying",
+     "Flash"
+    ]
+   }
+  ],
+  "mana_value": 8,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 8718,
+  "scryfall_uri": "https://scryfall.com/card/afc/115/bogardan-hellkite?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "699bc130-2f1f-4bc8-a25f-9329e40efbb1",
+   "name": "Bogardan Hellkite",
+   "face": 0,
+   "face_name": "Bogardan Hellkite",
+   "card_hash": "bbb5ea9bbb58459d1ec9ad190d7077ff",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flash",
+     "keyword": "Flash"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "divided-damage",
+       "text": "it deals 5 damage divided as you choose among any number of targets."
+      }
+     ],
+     "text": "When this creature enters, it deals 5 damage divided as you choose among any number of targets.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

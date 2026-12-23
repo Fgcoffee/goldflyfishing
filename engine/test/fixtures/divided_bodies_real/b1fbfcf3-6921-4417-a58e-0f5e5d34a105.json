@@ -1,0 +1,225 @@
+{
+ "ir_version": 2,
+ "oracle_id": "b1fbfcf3-6921-4417-a58e-0f5e5d34a105",
+ "name": "Jeska, Thrice Reborn",
+ "card_hash": "2a62e13e9c7925e4c3fce27a63b96ec2",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "b1fbfcf3-6921-4417-a58e-0f5e5d34a105",
+  "name": "Jeska, Thrice Reborn",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Jeska, Thrice Reborn",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 32,
+     "subtypes": [
+      "Jeska"
+     ]
+    },
+    "oracle_text": "Jeska enters with a loyalty counter on her for each time you've cast a commander from the command zone this game.\n0: Choose target creature. Until your next turn, if that creature would deal combat damage to one of your opponents, it deals triple that damage to that player instead.\n−X: Jeska deals X damage to each of up to three targets.\nJeska, Thrice Reborn can be your commander.\nPartner",
+    "loyalty": "0",
+    "colors": 8,
+    "keywords": [
+     "Triple",
+     "Partner"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 4757,
+  "scryfall_uri": "https://scryfall.com/card/cmr/186/jeska-thrice-reborn?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "b1fbfcf3-6921-4417-a58e-0f5e5d34a105",
+   "name": "Jeska, Thrice Reborn",
+   "face": 0,
+   "face_name": "Jeska, Thrice Reborn",
+   "card_hash": "2a62e13e9c7925e4c3fce27a63b96ec2",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "enters-with-counters",
+       "text": "this enters with a loyalty counter on her for each time you've cast a commander from the command zone this game."
+      }
+     ],
+     "text": "this enters with a loyalty counter on her for each time you've cast a commander from the command zone this game."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "keywords": [
+        "replacement"
+       ],
+       "rule": "unread-activated-choose-target-creature",
+       "text": "Choose target creature . Until your next turn , if that creature would deal combat damage to one of your opponents , it deals triple that damage to that player instead ."
+      }
+     ],
+     "text": "0: Choose target creature. Until your next turn, if that creature would deal combat damage to one of your opponents, it deals triple that damage to that player instead.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "text": "+0"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "damage-to-each-of-n-targets",
+       "text": "this deals X damage to each of up to three targets."
+      }
+     ],
+     "text": "-X: this deals X damage to each of up to three targets.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "kind": 13,
+         "operands": [
+          {
+           "$": "Value"
+          },
+          {
+           "$": "Value",
+           "kind": 1
+          }
+         ]
+        },
+        "text": "-X"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "can-be-your-commander",
+       "text": "this can be your commander."
+      }
+     ],
+     "text": "this can be your commander."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Partner",
+     "functions_in": {
+      "$set": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     "keyword": "Partner"
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "0: Choose target creature. Until your next turn, if that creature would deal combat damage to one of your opponents, it deals triple that damage to that player instead.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "Choose",
+      "target",
+      "creature",
+      ".",
+      "Until",
+      "your",
+      "next",
+      "turn",
+      ",",
+      "if",
+      "that",
+      "creature",
+      "would",
+      "deal",
+      "combat",
+      "damage",
+      "to",
+      "one",
+      "of",
+      "your",
+      "opponents",
+      ",",
+      "it",
+      "deals",
+      "triple",
+      "that",
+      "damage",
+      "to",
+      "that",
+      "player",
+      "instead",
+      "."
+     ],
+     "rule": "activated"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}
