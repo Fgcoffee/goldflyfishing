@@ -798,6 +798,103 @@ describe("attached-object-static", () => {
     expect(new Set(t.chars(bears).typeLine.subtypes)).toEqual(new Set(["Bear", "Zombie"]));
   });
 
+  // "... as long as it's X. Otherwise, it ...": two halves with opposite conditions on the creature itself, each
+  // asked continuously (CR 611.3a) of the creature as it is when its layer applies (CR 613.1, 613.6).
+  it("Gift of Fangs: +2/+2 on a Vampire, -2/-2 on anything else", () => {
+    const t = new Table();
+    const nighthawk = t.play("Vampire Nighthawk");
+    t.attach("Gift of Fangs", nighthawk);
+    expect(pt(t, nighthawk)).toEqual([4, 5]);
+    const wurm = t.play("Craw Wurm");
+    t.attach("Gift of Fangs", wurm);
+    expect(pt(t, wurm)).toEqual([4, 2]);
+  });
+
+  it("Clutch of Undeath: Ghoulflesh making the creature a Zombie (layer 4) moves it to the first half", () => {
+    const t = new Table();
+    const wurm = t.play("Craw Wurm");
+    t.attach("Clutch of Undeath", wurm);
+    expect(pt(t, wurm)).toEqual([3, 1]);
+    const ghoulflesh = t.attach("Ghoulflesh", wurm);
+    // 6/4, a Zombie now: +3/+3 from Clutch of Undeath, -1/-1 from Ghoulflesh.
+    expect(pt(t, wurm)).toEqual([8, 6]);
+    detach(t.game, ghoulflesh);
+    t.game.epoch += 1;
+    expect(pt(t, wurm)).toEqual([3, 1]);
+  });
+
+  it("Serra's Boon: Angelic Armaments making the creature white (layer 5) moves it to the first half", () => {
+    const t = new Table();
+    const wurm = t.play("Craw Wurm");
+    t.attach("Serra's Boon", wurm);
+    expect(pt(t, wurm)).toEqual([4, 3]);
+    t.attach("Angelic Armaments", wurm);
+    // Green and white now: +1/+2 from Serra's Boon, +2/+2 from Angelic Armaments.
+    expect(pt(t, wurm)).toEqual([9, 8]);
+    const angel = t.play("Serra Angel");
+    t.attach("Serra's Boon", angel);
+    expect(pt(t, angel)).toEqual([5, 6]);
+  });
+
+  it("Phyrexian Boon: Ghoulflesh making the creature black moves it to the first half", () => {
+    const t = new Table();
+    const wurm = t.play("Craw Wurm");
+    t.attach("Phyrexian Boon", wurm);
+    expect(pt(t, wurm)).toEqual([5, 2]);
+    t.attach("Ghoulflesh", wurm);
+    expect(pt(t, wurm)).toEqual([7, 4]);
+  });
+
+  it("Nyx Infusion: +2/+2 on an enchantment creature, -2/-2 on another", () => {
+    const t = new Table();
+    const courser = t.play("Courser of Kruphix");
+    t.attach("Nyx Infusion", courser);
+    expect(pt(t, courser)).toEqual([4, 6]);
+    const wurm = t.play("Craw Wurm");
+    t.attach("Nyx Infusion", wurm);
+    expect(pt(t, wurm)).toEqual([4, 2]);
+  });
+
+  it("Sea Legs: +0/+2 on a Pirate, -2/-0 on another", () => {
+    const t = new Table();
+    const wurm = t.play("Craw Wurm");
+    t.attach("Sea Legs", wurm);
+    expect(pt(t, wurm)).toEqual([4, 4]);
+  });
+
+  it("Bonds of Faith: +2/+2 on a Human, which still attacks; any other creature can't attack or block", () => {
+    const t = new Table();
+    const vanguard = t.play("Elite Vanguard");
+    t.attach("Bonds of Faith", vanguard);
+    expect(pt(t, vanguard)).toEqual([4, 3]);
+    expect(canAttack(t.game, vanguard)).toBe(true);
+    const wurm = t.play("Craw Wurm");
+    t.attach("Bonds of Faith", wurm);
+    expect(pt(t, wurm)).toEqual([6, 4]);
+    expect(canAttack(t.game, wurm)).toBe(false);
+    expect(canBlock(t.game, wurm, t.play("Grizzly Bears", 1))).toBe(false);
+  });
+
+  it("Burden of Proof: +2/+2 on a Detective you control; on an opponent's Detective, base 1/1 and can't block Detectives", () => {
+    const t = new Table();
+    const mine = t.play("Novice Inspector");
+    t.attach("Burden of Proof", mine);
+    expect(pt(t, mine)).toEqual([3, 4]);
+    const theirs = t.play("Novice Inspector", 1);
+    t.attach("Burden of Proof", theirs);
+    expect(pt(t, theirs)).toEqual([1, 1]);
+    expect(canBlock(t.game, theirs, mine)).toBe(false);
+    expect(canBlock(t.game, theirs, t.play("Grizzly Bears"))).toBe(true);
+    // Not a Detective at all: the second half, whoever controls it.
+    const wurm = t.play("Craw Wurm");
+    t.attach("Burden of Proof", wurm);
+    expect(pt(t, wurm)).toEqual([1, 1]);
+  });
+
+  it("the opposite-halves wording reads only a quality of the creature: 'as long as it's attacking' stays unread", () => {
+    expect(attachedStaticOf("Enchanted creature gets +3/+0 as long as it's attacking. Otherwise, it gets -2/-1.")).toBeNull();
+  });
+
   it("an unread wording stays inactive: Commander's Plate gives nothing", () => {
     const t = new Table();
     const bears = t.play("Grizzly Bears");

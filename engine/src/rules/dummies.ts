@@ -2470,6 +2470,10 @@ function attachedPiece(piece: string, read: AttachedRead, quotes: readonly strin
   // CR 701.26b: an effect that says it can't become untapped, in its untap step or otherwise.
   if (lower === "can't become untapped") return [attachedRestriction([["UNTAP"]], p)];
   // CR 509.1b: "you" is the Aura's controller (the restriction's).
+  // CR 509.1b: "can't block Detectives".
+  const blocks = /^can't block ([A-Z][a-z]+)s$/.exec(p);
+  if (blocks !== null && (subtypeKind(blocks[1]!) & CardType.CREATURE) !== 0)
+    return [attachedRestriction([["BLOCK", { counterpart: { $: "ObjectFilter", types_all: CardType.CREATURE, subtypes_any: [blocks[1]!] } }]], p)];
   if (lower === "can't block creatures you control") return [attachedRestriction([["BLOCK", { counterpart: { $: "ObjectFilter", controller: ir("ControllerRelation.YOU") } }]], p)];
   // CR 613.4c, 611.3a: a count, read again whenever the power and toughness are.
   m = /^gets ([+-]\d+)\/([+-]\d+) for each (.+)$/.exec(p);
@@ -2561,6 +2565,8 @@ interface AttachedPlaceholder {
  * timestamp (CR 613.7e). Null unless every piece is read.
  */
 export function attachedStaticOf(text: string): { effects: Record<string, unknown>[]; goaded: boolean; placeholders: AttachedPlaceholder[] } | null {
+  const either = attachedOtherwiseOf(text);
+  if (either !== undefined) return either;
   // "Equipped creatures you control have flying and haste." (Dalakos): each creature you control with an Equipment
   // attached to it (CR 301.5), keywords only.
   const each = /^equipped creatures you control have ([a-z ,]+?)\.?$/i.exec(text.trim());
@@ -2685,6 +2691,54 @@ function attachedReads(game: Game, obj: GameObject): [GameObject, NonNullable<Re
     }
   }
   return out;
+}
+
+/**
+ * "Enchanted creature gets +2/+2 as long as it's a Human. Otherwise, it gets -2/-2." (Gift of Fangs, Serra's Boon,
+ * Bonds of Faith, Burden of Proof): two halves whose conditions, about the creature itself, are opposites. Each is
+ * asked at every moment (CR 611.3a) of the creature as it is in that half's layer (CR 613.1d-g; "it's a Human" is
+ * its type after layer 4, "it's white" its colour after layer 5), so each half's subject is the enchanted creature
+ * narrowed by the condition or by its negation. undefined: not this shape; null: this shape, not read.
+ */
+function attachedOtherwiseOf(text: string): ReturnType<typeof attachedStaticOf> | undefined {
+  const m = /^(enchanted|equipped) creature gets ([+-]\d+)\/([+-]\d+) as long as it's (.+?)\. otherwise, it (.+?)\.?$/i.exec(text.trim());
+  if (m === null) return undefined;
+  const quality = attachedQuality(m[4]!);
+  if (quality === null) return null;
+  const otherwise = attachedStaticOf(`Enchanted creature ${m[5]}.`);
+  if (otherwise === null || otherwise.goaded || otherwise.placeholders.length > 0) return null;
+  const first = { $: "Effect", kind: ir("EffectKind.MODIFY_PT"), targets: { ...ATTACHED_OBJECT(), ...quality.is }, amount: { $: "Value", constant: Number(m[2]) }, amount2: { $: "Value", constant: Number(m[3]) }, duration: 0, text: `gets ${m[2]}/${m[3]}` };
+  const narrowed = (filter: unknown): unknown => {
+    const f = filter as Record<string, unknown> | null;
+    return f !== null && typeof f === "object" && (f.has_attached as Record<string, unknown> | undefined)?.source_only === true ? { ...f, ...quality.isnt } : filter;
+  };
+  const second = otherwise.effects.map((e) => ({
+    ...e,
+    targets: narrowed(e.targets),
+    ...(e.restrictions !== undefined ? { restrictions: list(e.restrictions as never).map((r) => ({ ...(r as Record<string, unknown>), subject: narrowed((r as Record<string, unknown>).subject) })) } : {}),
+  }));
+  return { effects: [first, ...second], goaded: false, placeholders: [] };
+}
+
+/** "a Human", "an enchantment", "white", "a Detective you control": the filter fields for it and for its negation. */
+function attachedQuality(words: string): { is: Record<string, unknown>; isnt: Record<string, unknown> } | null {
+  const w = words.trim();
+  const colour = ATTACHED_COLOURS[w];
+  if (colour !== undefined) return { is: { colors_any: colour }, isnt: { colors_none: colour } };
+  const card = /^an? (artifact|enchantment|land)$/.exec(w);
+  if (card !== null) {
+    const t = ATTACHED_CARD_TYPES[card[1]!]!;
+    return { is: { types_all: t }, isnt: { types_none: t } };
+  }
+  const sub = /^an? ([A-Z][a-z]+)( you control)?$/.exec(w);
+  if (sub === null || (subtypeKind(sub[1]!) & CardType.CREATURE) === 0) return null;
+  if (sub[2] === undefined) return { is: { subtypes_any: [sub[1]!] }, isnt: { subtypes_none: [sub[1]!] } };
+  // "a Detective you control" (the Aura's controller): either half of the "and" failing is "otherwise".
+  const you = ir("ControllerRelation.YOU");
+  return {
+    is: { subtypes_any: [sub[1]!], controller: you },
+    isnt: { any_of: [{ $: "ObjectFilter", subtypes_none: [sub[1]!] }, { $: "ObjectFilter", controller: ir("ControllerRelation.OPPONENT") }] },
+  };
 }
 
 /** Placeholder rules an attached Aura's or Equipment's static gives `obj` ("can't be blocked by more than one creature"). */
