@@ -67,8 +67,13 @@ def test_equip_hero_reaches_only_your_heroes(card_db):
     assert found == {hero.id}
 
 
-def test_equip_planeswalker_is_not_read(card_db):
+def test_equip_planeswalker_is_not_working(card_db):
     """Luxior attaches to a planeswalker, which a condition on "creature you
-    control" cannot say."""
+    control" cannot say: the ability is a placeholder, and off."""
+    from mtgfish.parser.compile import working
+
     parsed = parse_card(card_db.lookup("Luxior, Giada's Gift"))
-    assert any("Equip planeswalker" in f.text for f in parsed.faces[0].failures)
+    (equip,) = [
+        a for a in parsed.faces[0].abilities if a.text.startswith("Equip planeswalker")
+    ]
+    assert not working(equip)

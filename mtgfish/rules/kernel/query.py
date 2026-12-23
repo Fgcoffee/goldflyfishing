@@ -187,6 +187,22 @@ class ValueKind(IntEnum):
     #: With ``of_affected`` in a filter's bound, the tested object's own:
     #: "a creature with power greater than its base power" (Baird).
     BASE_POWER = 7104
+    #: CR 205.2a: "four or more card types among cards in your graveyard"
+    #: (delirium): the number of different card types among the objects the
+    #: filter matches.
+    CARD_TYPES_AMONG = 22001
+    #: "five or more mana values among cards in your graveyard": the number of
+    #: different mana values (CR 202.3) among the objects the filter matches.
+    MANA_VALUES_AMONG = 22002
+    #: CR 103.4: the life total each player began the game with.
+    STARTING_LIFE = 22003
+    #: "Two or more nonland permanents entered the battlefield under your
+    #: control this turn", "a creature died this turn", "you've cast an
+    #: instant or sorcery spell this turn": how many events of ``event_kinds``
+    #: this turn were about an object that fits the filter, as it was when it
+    #: happened, under the control of one of ``players``. The per-turn tallies
+    #: behind EVENT_COUNT_THIS_TURN know who and how many, not what.
+    OBJECT_EVENTS_THIS_TURN = 22004
 
 
 @dataclass(frozen=True, slots=True)
@@ -257,6 +273,18 @@ class Value:
             return f"the number of different values of {self.operands[0]} among {self.filter}"
         if self.kind is ValueKind.MOST_SHARING_A_CREATURE_TYPE:
             return f"the most {self.filter} sharing a creature type"
+        if self.kind is ValueKind.CARD_TYPES_AMONG:
+            return f"the number of card types among {self.filter}"
+        if self.kind is ValueKind.MANA_VALUES_AMONG:
+            return f"the number of different mana values among {self.filter}"
+        if self.kind is ValueKind.STARTING_LIFE:
+            return "the starting life total"
+        if self.kind is ValueKind.OBJECT_EVENTS_THIS_TURN:
+            from .events import EventKind
+
+            what = "/".join(EventKind(k).name.lower().replace("_", " ") for k in self.event_kinds)
+            who = str(self.players) if self.players is not None else "you"
+            return f"how many times this turn ({what}, by {who}) it was {self.filter}"
         if self.kind in (ValueKind.AMOUNT_THIS_WAY, ValueKind.EVENT_AMOUNT_THIS_TURN):
             what = _event_amount_phrase(self.event_kinds)
             if self.kind is ValueKind.AMOUNT_THIS_WAY:
@@ -667,6 +695,9 @@ class ObjectFilter:
     phased_out: bool | None = None
     #: "a creature that entered the battlefield this turn", etc.
     entered_this_turn: bool | None = None
+    #: "It attacked this turn": it was declared as an attacker (CR 508.1). A
+    #: creature put onto the battlefield attacking never attacked (CR 508.4).
+    attacked_this_turn: bool | None = field(default=None, repr=False)
     summoning_sick: bool | None = None
     #: CR 702.30a: "came under your control since the beginning of your last
     #: upkeep", as recorded by the untap step.
@@ -859,6 +890,7 @@ class ObjectFilter:
                 "that didn't enter this turn",
                 self.entered_this_turn,
             ),
+            ("that attacked this turn", "that didn't attack this turn", self.attacked_this_turn),
             ("summoning sick", "not summoning sick", self.summoning_sick),
             (
                 "that came under its controller's control since their last upkeep",
@@ -995,6 +1027,20 @@ class ConditionKind(IntEnum):
     COMPLETED_DUNGEON = 30
     #: CR 726.1: "if you have the initiative".
     HAS_INITIATIVE = 31
+    #: CR 702.131c: "if you have the city's blessing".
+    HAS_CITYS_BLESSING = 22001
+    #: CR 725.1: "if you're the monarch".
+    IS_MONARCH = 22002
+    #: "If a player cast two or more spells last turn": EVENT_THIS_TURN asked
+    #: of the turn before this one.
+    EVENT_LAST_TURN = 22003
+    #: CR 601.2a: "if you cast it from your hand", "if this spell was cast
+    #: from a graveyard". ``Condition.keyword`` is the zone's name; the
+    #: permanent a spell became still knows it (CR 400.7d).
+    CAST_FROM = 22004
+    #: CR 731.1: "if it's night", "as long as it's day", "if it's neither day
+    #: nor night". ``Condition.keyword`` is "day", "night" or "neither".
+    DAY_OR_NIGHT = 22005
     #: CR 601.2b / 118.9: "if its [keyword] cost was paid" - which alternative
     #: cost the spell was cast for, named by ``Condition.keyword``. An empty
     #: keyword asks whether any alternative cost was paid.

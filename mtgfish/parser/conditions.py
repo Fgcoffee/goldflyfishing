@@ -1,0 +1,640 @@
+"""More of the conditions "if", "as long as" and "unless" ask about.
+
+``clauses._single_condition`` reads the everyday ones and turns to
+:func:`more_conditions` for the rest: designations (the city's blessing, the
+monarch, day and night), what happened this turn or last turn and to what
+(morbid, revolt, celebration, "you've cast a noncreature spell this turn"),
+counts among a zone (delirium), graveyards, poison, life against the starting
+total, and where a spell was cast from.
+
+The same rule holds here as there: a condition that can't be read exactly is
+``None``, never a guess.
+"""
+
+from __future__ import annotations
+
+from dataclasses import fields, replace
+
+from ..rules.kernel.enums import Zone
+from ..rules.kernel.events import EventKind
+from ..rules.kernel.gameobject import GameObject
+from ..rules.kernel.query import (
+    YOU,
+    Comparison,
+    Condition,
+    ConditionKind,
+    ControllerRelation,
+    NumericConstraint,
+    ObjectFilter,
+    PlayerFilter,
+    PlayerScope,
+    Value,
+    ValueKind,
+)
+from .nouns import parse_object_filter, parse_value
+from .tokens import Stream
+
+OPPONENT = PlayerFilter(PlayerScope.OPPONENT)
+EACH_OPPONENT = PlayerFilter(PlayerScope.EACH_OPPONENT)
+EACH_PLAYER = PlayerFilter(PlayerScope.EACH_PLAYER)
+
+
+def more_conditions(stream: Stream) -> Condition | None:
+    """One condition of the kinds above, or ``None`` with the stream where it
+    was."""
+    for reader in (
+        _designations,
+        _day_or_night,
+        _spells_last_turn,
+        _objects_this_turn,
+        _in_a_graveyard,
+        _their_graveyard,
+        _counters_there_are,
+        _poison,
+        _hands_compared,
+        _against_starting_life,
+        _top_card,
+        _entered_or_attacked,
+    ):
+        mark = stream.mark()
+        found = reader(stream)
+        if found is not None:
+            return found
+        stream.reset(mark)
+    return None
+
+
+def where_it_was_cast(stream: Stream) -> Condition | None:
+    """"You cast it from your hand", tried before the bare "you cast it"."""
+    return _or_back(stream, _cast_from)
+
+
+def counts_among(stream: Stream) -> Condition | None:
+    """"There are four or more card types among cards in your graveyard",
+    tried before a count of cards."""
+    return _or_back(stream, _among)
+
+
+def _or_back(stream: Stream, reader) -> Condition | None:
+    mark = stream.mark()
+    found = reader(stream)
+    if found is None:
+        stream.reset(mark)
+    return found
+
+
+def _not(condition: Condition) -> Condition:
+    return Condition(
+        kind=ConditionKind.NOT, operands=(condition,), text=f"not {condition.text}"
+    )
+
+
+def _compare(value: Value, constraint: NumericConstraint, text: str) -> Condition:
+    return Condition(
+        kind=ConditionKind.VALUE_COMPARE, value=value, constraint=constraint, text=text
+    )
+
+
+# ---------------------------------------------------------------------------
+# Designations
+# ---------------------------------------------------------------------------
+
+
+def _designations(stream: Stream) -> Condition | None:
+    """"You have the city's blessing" (CR 702.131c), "you're the monarch" (CR
+    725.1), "you have an enduring story" (CR 702.195b), "you have a full
+    party" (CR 700.8), and their negations; "there is no monarch"."""
+    if stream.accept_phrase("there is no monarch"):
+        return Condition(
+            kind=ConditionKind.PLAYER_COUNT,
+            players=PlayerFilter(PlayerScope.MONARCH),
+            constraint=NumericConstraint.exactly(0),
+            text="there is no monarch",
+        )
+    if stream.accept_phrase("you're the monarch") or stream.accept_phrase("you are the monarch"):
+        return Condition(kind=ConditionKind.IS_MONARCH, text="you're the monarch")
+    if stream.accept_phrase("you aren't the monarch") or stream.accept_phrase(
+        "you're not the monarch"
+    ):
+        return _not(Condition(kind=ConditionKind.IS_MONARCH, text="you're the monarch"))
+
+    negated = False
+    if stream.accept_phrase("you have"):
+        pass
+    elif stream.accept_phrase("you don't have"):
+        negated = True
+    else:
+        return None
+    if stream.accept_phrase("the city's blessing"):
+        found = Condition(
+            kind=ConditionKind.HAS_CITYS_BLESSING, text="you have the city's blessing"
+        )
+    elif stream.accept_phrase("an enduring story"):
+        found = Condition(
+            kind=ConditionKind.HAS_ENDURING_STORY, text="you have an enduring story"
+        )
+    elif stream.accept_phrase("a full party"):
+        found = _compare(
+            Value(kind=ValueKind.PARTY_SIZE), NumericConstraint.at_least(4), "you have a full party"
+        )
+    else:
+        return None
+    return _not(found) if negated else found
+
+
+def _day_or_night(stream: Stream) -> Condition | None:
+    """"It's night", "it's neither day nor night" (CR 731.1)."""
+    for phrase, asked in (
+        ("it's neither day nor night", "neither"),
+        ("it is neither day nor night", "neither"),
+        ("it's day", "day"),
+        ("it's night", "night"),
+    ):
+        if stream.accept_phrase(phrase):
+            return Condition(kind=ConditionKind.DAY_OR_NIGHT, keyword=asked, text=phrase)
+    return None
+
+
+_CAST_ZONES = (
+    ("your hand", "hand"),
+    ("your graveyard", "graveyard"),
+    ("a graveyard", "graveyard"),
+    ("your library", "library"),
+    ("exile", "exile"),
+)
+
+
+def _cast_from(stream: Stream) -> Condition | None:
+    """"You cast it from your hand", "this spell was cast from a graveyard",
+    "it was cast from exile", "it was cast" (CR 601.2a, 400.7d)."""
+    if stream.accept_phrase("you cast it") or stream.accept_phrase("you cast this spell"):
+        cast_by_you = True
+    elif (
+        stream.accept_phrase("this spell was cast")
+        or stream.accept_phrase("it was cast")
+        or stream.accept_phrase("this creature was cast")
+    ):
+        cast_by_you = False
+    else:
+        return None
+    if not stream.accept("from"):
+        if cast_by_you or not (stream.done or stream.at(",")):
+            # "you cast it" alone is read where the everyday ones are; "it was
+            # cast using teamwork" is another question.
+            return None
+        return Condition(kind=ConditionKind.WAS_CAST, text="it was cast")
+    # "Your hand", "your graveyard": a spell is cast from its caster's own
+    # zones unless something said otherwise, so whose says nothing more.
+    for words, zone in _CAST_ZONES:
+        if stream.accept_phrase(words):
+            return Condition(kind=ConditionKind.CAST_FROM, keyword=zone, text=f"cast from {zone}")
+    return None
+
+
+# ---------------------------------------------------------------------------
+# What happened, this turn and last
+# ---------------------------------------------------------------------------
+
+
+def _spells_last_turn(stream: Stream) -> Condition | None:
+    """"No spells were cast last turn", "a player cast two or more spells last
+    turn" (the Innistrad Werewolves)."""
+    from .clauses import _condition_quantity
+
+    def asked(players: PlayerFilter, constraint: NumericConstraint) -> Condition:
+        return Condition(
+            kind=ConditionKind.EVENT_LAST_TURN,
+            players=players,
+            constraint=constraint,
+            counter_type="count",
+            event_kinds=(int(EventKind.CAST_SPELL),),
+            text="spells cast last turn",
+        )
+
+    if stream.accept_phrase("no spells were cast last turn"):
+        return asked(EACH_PLAYER, NumericConstraint.exactly(0))
+    if not stream.accept_phrase("a player cast"):
+        return None
+    constraint = _condition_quantity(stream)
+    if constraint is None or not stream.accept_phrase("spells last turn"):
+        return None
+    # "A player": you or some one opponent, never the table's total.
+    return Condition(
+        kind=ConditionKind.OR,
+        operands=(asked(YOU, constraint), asked(OPPONENT, constraint)),
+        text="a player cast spells last turn",
+    )
+
+
+#: What an object that has since moved can still be asked: what it was, not
+#: what was happening to it.
+_STILL_KNOWN = frozenset(
+    {
+        "types_any", "types_all", "types_none", "supertypes_all", "supertypes_none",
+        "subtypes_any", "subtypes_all", "subtypes_none", "colors_any", "colors_all",
+        "colors_none", "must_be_colorless", "must_be_coloured", "must_be_multicolored",
+        "must_be_monocolored", "named", "not_named", "other_than_source", "is_token",
+        "is_ability", "mana_value", "power", "toughness", "zones", "any_of",
+    }
+)  # fmt: skip
+
+
+def _known_afterwards(spec: ObjectFilter) -> bool:
+    plain = ObjectFilter()
+    return all(
+        f.name in _STILL_KNOWN or getattr(spec, f.name) == getattr(plain, f.name)
+        for f in fields(ObjectFilter)
+    ) and all(_known_afterwards(each) for each in spec.any_of)
+
+
+def _objects_this_turn(stream: Stream) -> Condition | None:
+    """"A creature died this turn" (morbid), "a permanent left the battlefield
+    under your control this turn" (revolt), "two or more nonland permanents
+    entered the battlefield under your control this turn" (celebration),
+    "you've cast a noncreature spell this turn", "you attacked with three or
+    more Merfolk this turn".
+
+    Asked of each object as it was then (``turn_objects`` in the engine), so
+    it stays true after the object is gone.
+    """
+    from .clauses import _counted_filter
+
+    verb: EventKind | None = None
+    players = YOU
+    negated = False
+    if stream.accept_phrase("you had"):
+        # "you had another creature enter the battlefield under your control"
+        verb = EventKind.ENTERS_BATTLEFIELD
+    elif stream.accept_phrase("you've cast") or stream.accept_phrase("you cast"):
+        verb = EventKind.CAST_SPELL
+    elif stream.accept_phrase("you haven't cast"):
+        verb, negated = EventKind.CAST_SPELL, True
+    elif stream.accept_phrase("you attacked with") or stream.accept_phrase("you've attacked with"):
+        verb = EventKind.ATTACKS
+    elif stream.accept_phrase("you've sacrificed") or stream.accept_phrase("you sacrificed"):
+        verb = EventKind.SACRIFICED
+
+    constraint, spec = _counted_filter(stream)
+    if spec is None or constraint is None:
+        return None
+
+    if verb is EventKind.ENTERS_BATTLEFIELD:
+        if not (
+            stream.accept_phrase("enter the battlefield under your control")
+            or stream.accept_phrase("enter under your control")
+        ):
+            return None
+    elif verb is None:
+        controlled = bool(stream.accept_phrase("you controlled"))
+        if stream.accept_phrase("entered the battlefield under your control") or stream.accept_phrase(
+            "entered under your control"
+        ):
+            verb = EventKind.ENTERS_BATTLEFIELD
+        elif stream.accept_phrase("died under your control"):
+            verb = EventKind.DIES
+        elif stream.accept("died"):
+            verb = EventKind.DIES
+            players = YOU if controlled else EACH_PLAYER
+        elif stream.accept_phrase("left the battlefield under your control"):
+            verb = EventKind.LEAVES_BATTLEFIELD
+        elif stream.accept_phrase("left the battlefield"):
+            verb = EventKind.LEAVES_BATTLEFIELD
+            players = YOU if controlled else EACH_PLAYER
+        else:
+            return None
+    if not stream.accept_phrase("this turn"):
+        return None
+    if spec.controller is ControllerRelation.YOU:
+        players, spec = YOU, replace(spec, controller=ControllerRelation.ANY)
+    if not _known_afterwards(spec):
+        return None
+    if negated:
+        if constraint != NumericConstraint.at_least(1):
+            return None
+        constraint = NumericConstraint.exactly(0)
+    return _compare(
+        Value(
+            kind=ValueKind.OBJECT_EVENTS_THIS_TURN,
+            # wherever it is now
+            filter=replace(spec, zones=frozenset()),
+            players=players,
+            event_kinds=(int(verb),),
+        ),
+        constraint,
+        "it happened this turn",
+    )
+
+
+def _entered_or_attacked(stream: Stream) -> Condition | None:
+    """"This creature entered this turn", "it attacked this turn"."""
+    from .clauses import _about_one_object
+
+    subject = parse_object_filter(stream)
+    if subject is None:
+        return None
+    if stream.accept("entered"):
+        stream.accept_phrase("the battlefield")
+        narrowed = replace(subject, entered_this_turn=True)
+    elif stream.accept("attacked"):
+        narrowed = replace(subject, attacked_this_turn=True)
+    else:
+        return None
+    if not stream.accept_phrase("this turn"):
+        return None
+    if not (subject.source_only or subject.remembered or subject.has_attached is not None):
+        # "a creature entered this turn" is asked of the turn, not the board
+        return None
+    return _about_one_object(subject, narrowed, "it entered or attacked this turn")
+
+
+# ---------------------------------------------------------------------------
+# Counts
+# ---------------------------------------------------------------------------
+
+
+def _among(stream: Stream) -> Condition | None:
+    """"There are four or more card types among cards in your graveyard"
+    (delirium), "... mana values among ...", "... colors among ..."."""
+    from .clauses import _condition_quantity
+
+    stream.accept_phrase("there are")
+    constraint = _condition_quantity(stream)
+    if constraint is None:
+        return None
+    if stream.accept_phrase("card types"):
+        kind = ValueKind.CARD_TYPES_AMONG
+    elif stream.accept_phrase("mana values") or stream.accept_phrase("different mana values"):
+        kind = ValueKind.MANA_VALUES_AMONG
+    elif stream.accept("colors"):
+        kind = ValueKind.COLOURS_AMONG
+    else:
+        return None
+    if not stream.accept("among"):
+        return None
+    spec = parse_object_filter(stream)
+    if spec is None or spec.count is not None:
+        return None
+    return _compare(Value(kind=kind, filter=spec), constraint, "a count among ...")
+
+
+#: Whose graveyard, by the words for it.
+_GRAVEYARDS = (
+    ("in your graveyard", ControllerRelation.YOU),
+    ("in a graveyard", ControllerRelation.ANY),
+)
+
+
+def _in_a_graveyard(stream: Stream) -> Condition | None:
+    """"Seven or more cards are in your graveyard", "a creature card is in
+    your graveyard", "an instant card and a sorcery card are in your
+    graveyard", "there's a Lesson card in your graveyard", "this card is in
+    your graveyard"."""
+    from .clauses import _counted_filter
+
+    if stream.accept_phrase("this card is in your graveyard"):
+        return Condition(
+            kind=ConditionKind.OBJECT_COUNT,
+            filter=ObjectFilter(source_only=True, zones=frozenset({Zone.GRAVEYARD})),
+            constraint=NumericConstraint.at_least(1),
+            text="this card is in your graveyard",
+        )
+
+    there = bool(stream.accept("there's"))
+    parts = []
+    while True:
+        constraint, spec = _counted_filter(stream)
+        if spec is None or constraint is None:
+            return None
+        parts.append((constraint, spec))
+        if there or not stream.accept("and"):
+            break
+    if not there:
+        if not stream.accept("is", "are"):
+            return None
+        for phrase, whose in _GRAVEYARDS:
+            if stream.accept_phrase(phrase):
+                parts = [
+                    (c, replace(s, owner=whose, zones=frozenset({Zone.GRAVEYARD})))
+                    for c, s in parts
+                ]
+                break
+        else:
+            return None
+    elif parts[0][1].zones != frozenset({Zone.GRAVEYARD}):
+        return None
+    asked = tuple(
+        Condition(
+            kind=ConditionKind.OBJECT_COUNT, filter=s, constraint=c, text="cards in a graveyard"
+        )
+        for c, s in parts
+    )
+    if len(asked) == 1:
+        return asked[0]
+    return Condition(kind=ConditionKind.AND, operands=asked, text="cards in a graveyard")
+
+
+def _their_graveyard(stream: Stream) -> Condition | None:
+    """"An opponent has eight or more cards in their graveyard": some one
+    opponent (CR 102.3), so asked opponent by opponent."""
+    from .clauses import _condition_quantity
+
+    if stream.accept_phrase("an opponent has"):
+        players, theirs = OPPONENT, "in their graveyard"
+    elif stream.accept_phrase("you have"):
+        players, theirs = YOU, "in your graveyard"
+    else:
+        return None
+    constraint = _condition_quantity(stream)
+    if constraint is None or not stream.accept("card", "cards"):
+        return None
+    if not stream.accept_phrase(theirs):
+        return None
+    return Condition(
+        kind=ConditionKind.COMPARE_COUNTS,
+        players=players,
+        filter=ObjectFilter(zones=frozenset({Zone.GRAVEYARD})),
+        constraint=constraint,
+        text="cards in a graveyard",
+    )
+
+
+_SELF_NOUNS = (
+    "creature", "permanent", "artifact", "enchantment", "land", "planeswalker",
+    "equipment", "aura", "vehicle", "saga", "case",
+)  # fmt: skip
+
+
+def _counters_there_are(stream: Stream) -> Condition | None:
+    """"There are three or more quest counters on this enchantment", "there
+    is exactly one tide counter on this creature", "it had counters on it"."""
+    from .clauses import _condition_quantity, _counter_word
+
+    if not (stream.accept_phrase("there are") or stream.accept_phrase("there is")):
+        return None
+    constraint = _condition_quantity(stream)
+    if constraint is None:
+        return None
+    if stream.accept("counter", "counters"):
+        counter = GameObject.ANY_COUNTER
+    else:
+        counter = _counter_word(stream)
+        if counter is None:
+            return None
+    if not stream.accept_phrase("on this"):
+        return None
+    stream.accept(*_SELF_NOUNS)
+    return Condition(
+        kind=ConditionKind.COUNTER_COUNT,
+        filter=ObjectFilter(source_only=True),
+        counter_type=counter,
+        constraint=constraint,
+        text="counters on this",
+    )
+
+
+def _poison(stream: Stream) -> Condition | None:
+    """"An opponent has three or more poison counters" (corrupted), "an
+    opponent is poisoned" (CR 122.1f). The value over several players is the
+    largest, which answers "some one opponent has at least N"."""
+    from .clauses import _condition_quantity
+
+    if stream.accept_phrase("an opponent is poisoned"):
+        constraint = NumericConstraint.at_least(1)
+    elif stream.accept_phrase("an opponent has"):
+        constraint = _condition_quantity(stream)
+        if constraint is None or constraint.comparison is not Comparison.GE:
+            return None
+        if not (stream.accept_phrase("poison counters") or stream.accept_phrase("poison counter")):
+            return None
+    else:
+        return None
+    return _compare(
+        Value(kind=ValueKind.POISON_COUNTERS, players=EACH_OPPONENT),
+        constraint,
+        "an opponent has poison counters",
+    )
+
+
+def _hands_compared(stream: Stream) -> Condition | None:
+    """"You have more cards in hand than each opponent", "you have fewer than
+    seven cards in hand"."""
+    # Of several players' totals the engine takes the largest, so "an opponent
+    # has more than you" is that largest against yours.
+    for words, kind in (
+        ("an opponent has more cards in hand than you", ValueKind.CARDS_IN_HAND),
+        ("an opponent has more life than you", ValueKind.LIFE_TOTAL),
+    ):
+        if stream.accept_phrase(words):
+            return _compare(
+                Value(kind=kind, players=EACH_OPPONENT),
+                NumericConstraint(Comparison.GT, Value(kind=kind, players=YOU)),
+                words,
+            )
+    mine = Value(kind=ValueKind.CARDS_IN_HAND, players=YOU)
+    if stream.accept_phrase("you have more cards in hand than each opponent"):
+        return _compare(
+            mine,
+            NumericConstraint(
+                Comparison.GT, Value(kind=ValueKind.CARDS_IN_HAND, players=EACH_OPPONENT)
+            ),
+            "you have more cards in hand than each opponent",
+        )
+    if stream.accept_phrase("you have fewer than"):
+        amount = parse_value(stream)
+        if amount is None or not stream.accept_phrase("cards in hand"):
+            return None
+        return _compare(
+            mine, NumericConstraint(Comparison.LT, amount), "you have fewer than N cards in hand"
+        )
+    return None
+
+
+def _against_starting_life(stream: Stream) -> Condition | None:
+    """"Your life total is less than or equal to half your starting life
+    total", "you have at least 7 life more than your starting life total",
+    "an opponent's life total is less than half their starting life total"
+    (CR 103.4)."""
+    start = Value(kind=ValueKind.STARTING_LIFE)
+    mine = Value(kind=ValueKind.LIFE_TOTAL, players=YOU)
+    if stream.accept_phrase("you have at least"):
+        amount = stream.accept_number()
+        if amount is None:
+            return None
+        if stream.accept_phrase("life more than your starting life total"):
+            bound = Value(kind=ValueKind.SUM, operands=(start, Value.of(amount)))
+            return _compare(
+                mine, NumericConstraint(Comparison.GE, bound), "your life against the starting total"
+            )
+        return None
+    if stream.accept_phrase("your life total is"):
+        whose = "your"
+    elif stream.accept_phrase("an opponent's life total is"):
+        whose = "their"
+    else:
+        return None
+    for words, comparison in (
+        ("greater than or equal to", Comparison.GE),
+        ("less than or equal to", Comparison.LE),
+        ("greater than", Comparison.GT),
+        ("less than", Comparison.LT),
+    ):
+        if stream.accept_phrase(words):
+            break
+    else:
+        return None
+    halved = bool(stream.accept("half"))
+    if not stream.accept_phrase(f"{whose} starting life total"):
+        return None
+    if halved:
+        # Half of 40 is whole; an odd starting total would be compared as a
+        # fraction, which the doubled life total is.
+        start = Value(kind=ValueKind.HALF_ROUNDED_DOWN, operands=(start,))
+    constraint = NumericConstraint(comparison, start)
+    if whose == "your":
+        return _compare(mine, constraint, "your life against the starting total")
+    return Condition(
+        kind=ConditionKind.LIFE,
+        players=OPPONENT,
+        constraint=constraint,
+        text="an opponent's life against the starting total",
+    )
+
+
+def _top_card(stream: Stream) -> Condition | None:
+    """"The top card of your library is a creature card", "... is black"."""
+    from .nouns import qualifiers_only
+
+    if not stream.accept_phrase("the top card of your library is"):
+        return None
+    if stream.accept("a", "an"):
+        spec = parse_object_filter(stream)
+    else:
+        spec = qualifiers_only(stream)
+    if spec is None or spec.count is not None:
+        return None
+    described = replace(
+        ObjectFilter(),
+        types_all=spec.types_all,
+        types_any=spec.types_any,
+        types_none=spec.types_none,
+        subtypes_any=spec.subtypes_any,
+        subtypes_all=spec.subtypes_all,
+        colors_any=spec.colors_any,
+        supertypes_all=spec.supertypes_all,
+    )
+    if replace(spec, zones=described.zones) != described:
+        return None
+    return Condition(
+        kind=ConditionKind.OBJECT_COUNT,
+        filter=replace(
+            described,
+            controller=ControllerRelation.YOU,
+            zones=frozenset({Zone.LIBRARY}),
+            from_top=1,
+        ),
+        constraint=NumericConstraint.at_least(1),
+        text="the top card of your library is ...",
+    )
+
+
+__all__ = ["more_conditions"]

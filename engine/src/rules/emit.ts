@@ -10,11 +10,12 @@
  */
 
 import { event, EventKind, eventText, type GameEvent } from "../kernel/events";
-import { logRecord, player, turnHistoryCountKey, turnHistoryKey, type Game } from "../kernel/game";
+import { BoardRead, boardStateChanged, logRecord, player, turnHistoryCountKey, turnHistoryKey, type Game } from "../kernel/game";
 import { NO_OBJECT, NO_PLAYER } from "../kernel/ids";
 import { increaseSpeed } from "./cr100_game_concepts/player";
 import { GENERAL_TERM_EVENTS, note } from "./cr700_additional_rules/general";
 import { collectTriggers as collectFromTriggers } from "./cr600_spells_and_abilities/triggers";
+import { recordTurnObject } from "./turn_objects";
 
 type TriggerCollector = (game: Game, e: GameEvent) => void;
 
@@ -39,6 +40,15 @@ export function emit(game: Game, e: GameEvent): void {
   collectTriggers(game, e);
 }
 
+/** Which state an event says has changed, for a board computed from it. */
+const CHANGES: ReadonlyMap<number, number> = new Map([
+  [EventKind.TAPPED, BoardRead.TAPPED],
+  [EventKind.UNTAPPED, BoardRead.TAPPED],
+  [EventKind.REGENERATED, BoardRead.TAPPED], // CR 701.19a: tapped by it
+  [EventKind.LIFE_GAINED, BoardRead.LIFE],
+  [EventKind.LIFE_LOST, BoardRead.LIFE],
+]);
+
 /** Tally an event so "did this happen this turn" can be answered. */
 function recordThisTurn(game: Game, e: GameEvent): void {
   const history = game.turnHistory;
@@ -46,6 +56,8 @@ function recordThisTurn(game: Game, e: GameEvent): void {
   history.set(key, (history.get(key) ?? 0) + Math.max(1, Math.trunc(e.amount || 0)));
   const counted = turnHistoryCountKey(e.kind, e.player);
   history.set(counted, (history.get(counted) ?? 0) + 1);
+  recordTurnObject(game, e);
+  boardStateChanged(game, BoardRead.ANYTHING | (CHANGES.get(e.kind) ?? 0));
 }
 
 /**
