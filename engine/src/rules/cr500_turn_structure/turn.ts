@@ -30,7 +30,9 @@ import { discard, draw } from "../cr100_game_concepts/actions";
 import { runPriority, settle, type Agent } from "../cr100_game_concepts/priority";
 import { hasKeyword } from "../cr200_parts_of_a_card/characteristics";
 import { sagaLoreCounters } from "../cr300_card_types/card_types";
-import { expireAtCleanup, expireAtEndOfCombat, expireAtStartOfTurn } from "../cr600_spells_and_abilities/durations";
+import { ir, num } from "../ir_read";
+import { isAbout, staticEffects } from "../static_effects";
+import { expireAsEndStepBegins, expireAtCleanup, expireAtEndOfCombat, expireAtStartOfTurn } from "../cr600_spells_and_abilities/durations";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { controlsAnAttraction, rollToVisit } from "../cr700_additional_rules/attractions";
 import {
@@ -179,7 +181,7 @@ export function takeTurn(game: Game, options: TurnOptions = DEFAULT_TURN_OPTIONS
   for (const [phase, step] of TURN_SEQUENCE) {
     if (game.gameOver) return;
     if (game.endTurnRequested && step !== Step.CLEANUP) continue;
-    if (game.skippedSteps.has(step)) continue;
+    if (game.skippedSteps.has(step) || skippedByStaticAbility(game, step)) continue;
     runStep(game, phase, step, options, progress);
     runExtras(game, options, progress);
   }
@@ -221,6 +223,7 @@ function runStep(game: Game, phaseIn: Phase, step: Step, options: TurnOptions, p
   const phase = mainPhaseKind(phaseIn, step, progress);
   game.phase = phase;
   game.step = step;
+  if (step === Step.END_STEP) expireAsEndStepBegins(game);
   if (FIRST_STEP_OF_PHASE.has(step)) emit(game, event(EventKind.PHASE_BEGAN, { player: game.activePlayer, amount: phase }));
   emit(game, event(EventKind.STEP_BEGAN, { player: game.activePlayer, amount: step }));
   turnBasedActions(game, step, options);
@@ -233,6 +236,16 @@ function runStep(game: Game, phaseIn: Phase, step: Step, options: TurnOptions, p
   if (step === Step.END_OF_COMBAT) endOfCombat(game); // CR 511.3: as the step ends
   emptyManaPools(game, step);
   emit(game, event(EventKind.STEP_ENDED, { player: game.activePlayer, amount: step }));
+}
+
+const SKIP_STEP: number = ir("EffectKind.SKIP_STEP");
+
+/** "Skip your draw step" (Necropotence): CR 614.10, asked as the step would begin (CR 614.10a). */
+function skippedByStaticAbility(game: Game, step: Step): boolean {
+  for (const standing of staticEffects(game, SKIP_STEP)) {
+    if (num(standing.effect.amount?.constant) === step && isAbout(game, standing, game.activePlayer)) return true;
+  }
+  return false;
 }
 
 /** CR 505.1a: only the turn's first main phase is precombat. */

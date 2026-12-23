@@ -104,36 +104,26 @@
       },
       {
        "$": "Effect",
-       "kind": 0,
+       "kind": 151,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
        "duration": 1,
-       "children": [
+       "restrictions": [
         {
-         "$": "Effect",
-         "kind": 4,
+         "$": "Restriction",
+         "act": 0,
          "players": {
           "$": "PlayerFilter"
          },
-         "duration": 1,
-         "children": [
-          {
-           "$": "Effect",
-           "kind": 104,
-           "targets": {
-            "$": "ObjectFilter",
-            "types_none": 16,
-            "remembered": true
-           },
-           "players": {
-            "$": "PlayerFilter"
-           },
-           "duration": 1,
-           "text": "cast"
-          }
-         ],
-         "text": "may"
+         "text": "may play from elsewhere"
         }
        ],
-       "text": "for a duration"
+       "text": "may play from elsewhere"
       }
      ],
      "text": "Whenever this deals combat damage to a player, create a Treasure token and exile the top card of that player's library. Until end of turn, you may cast that card.",

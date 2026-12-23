@@ -157,6 +157,13 @@ class TriggerCondition:
     #: anywhere - "from anywhere" (CR 603.6c) or no origin named.
     from_zones: frozenset[Zone] = frozenset()
 
+    #: "Is put into exile *from the battlefield*", "leaves the battlefield
+    #: *without dying*": the zones the object must have gone to, read off
+    #: the event's ``to_zone`` (a LEAVES_BATTLEFIELD event carries it).
+    #: Empty means anywhere. Left out of ``repr``, so adding it didn't
+    #: change the census hash of every trigger.
+    to_zones: frozenset[Zone] = field(default=frozenset(), repr=False)
+
     #: CR 700.14: "whenever you expend N" - the EXPENDED event for total N.
     expend: int = 0
 

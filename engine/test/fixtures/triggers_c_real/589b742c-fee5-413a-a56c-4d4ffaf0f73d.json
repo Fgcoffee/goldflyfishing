@@ -1,0 +1,137 @@
+{
+ "ir_version": 2,
+ "oracle_id": "589b742c-fee5-413a-a56c-4d4ffaf0f73d",
+ "name": "Psychomancer",
+ "card_hash": "57cfb7a409f2f8e08b3e0b0f3792dc3e",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "589b742c-fee5-413a-a56c-4d4ffaf0f73d",
+  "name": "Psychomancer",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Psychomancer",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 5,
+     "subtypes": [
+      "Necron",
+      "Wizard"
+     ]
+    },
+    "oracle_text": "Flying\nHarbinger of Despair — Whenever this creature or another nontoken artifact you control is put into a graveyard from the battlefield or is put into exile from the battlefield, target opponent loses 1 life and you gain 1 life.",
+    "power": "1",
+    "toughness": "1",
+    "colors": 4,
+    "keywords": [
+     "Flying",
+     "Harbinger of Despair"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 9216,
+  "scryfall_uri": "https://scryfall.com/card/40k/51/psychomancer?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "589b742c-fee5-413a-a56c-4d4ffaf0f73d",
+   "name": "Psychomancer",
+   "face": 0,
+   "face_name": "Psychomancer",
+   "card_hash": "57cfb7a409f2f8e08b3e0b0f3792dc3e",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 5
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "is_targeted": true,
+       "text": "lose life"
+      },
+      {
+       "$": "Effect",
+       "kind": 51,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "gain life"
+      }
+     ],
+     "text": "Whenever this creature or another nontoken artifact you control is put into a graveyard from the battlefield or is put into exile from the battlefield, target opponent loses 1 life and you gain 1 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        2
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 1,
+       "controller": 1,
+       "is_token": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "to_zones": {
+       "$set": [
+        3,
+        5
+       ]
+      },
+      "uses_last_known_information": true,
+      "text": "whenever something leaves the battlefield for exile/graveyard"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

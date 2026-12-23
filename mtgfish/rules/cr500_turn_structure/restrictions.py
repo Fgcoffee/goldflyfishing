@@ -130,6 +130,17 @@ class Restriction:
     duration: int = 0
     #: The turn the prohibition started on; see ``ContinuousEffect``.
     created_turn: int = 0
+    #: Of a permission to play cards from elsewhere (CR 305.1, 601.3):
+    #: how many times it may be used each turn ("once during each of your
+    #: turns"), 0 for any number;
+    per_turn: int = 0
+    #: whether the spell is cast "without paying its mana cost" (CR 118.9);
+    without_paying: bool = False
+    #: whether mana of any type can be spent to cast it (CR 609.4b).
+    any_mana: bool = False
+    #: whether the card is exiled if it would be put into a graveyard after
+    #: being cast this way (CR 614.1a).
+    exile_after: bool = False
 
     def __str__(self) -> str:
         return self.text or f"can't {self.act.name.lower().replace('_', ' ')}"

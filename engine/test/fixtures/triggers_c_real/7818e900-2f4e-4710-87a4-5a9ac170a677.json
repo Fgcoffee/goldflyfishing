@@ -1,0 +1,165 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7818e900-2f4e-4710-87a4-5a9ac170a677",
+ "name": "Enormous Energy Blade",
+ "card_hash": "238c8734a07c537bfcb6470f95ec0634",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7818e900-2f4e-4710-87a4-5a9ac170a677",
+  "name": "Enormous Energy Blade",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Enormous Energy Blade",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1,
+     "subtypes": [
+      "Equipment"
+     ]
+    },
+    "oracle_text": "Equipped creature gets +4/+0.\nWhenever this Equipment becomes attached to a creature, tap that creature.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+    "colors": 4,
+    "keywords": [
+     "Equip"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 24042,
+  "scryfall_uri": "https://scryfall.com/card/neo/96/enormous-energy-blade?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7818e900-2f4e-4710-87a4-5a9ac170a677",
+   "name": "Enormous Energy Blade",
+   "face": 0,
+   "face_name": "Enormous Energy Blade",
+   "card_hash": "238c8734a07c537bfcb6470f95ec0634",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 4
+       },
+       "duration": 0,
+       "text": "gets +4/+0"
+      }
+     ],
+     "text": "Equipped creature gets +4/+0."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 70,
+       "targets": {
+        "$": "ObjectFilter",
+        "trigger_source": true
+       },
+       "text": "tap/untap"
+      }
+     ],
+     "text": "Whenever this Equipment becomes attached to a creature, tap that creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        44
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "whenever something becomes attached to something"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 75,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "is_targeted": true,
+       "text": "attach to target creature you control"
+      }
+     ],
+     "text": "Equip {2}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 2,
+           "text": "{2}"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "timing": 0,
+     "keyword": "Equip"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

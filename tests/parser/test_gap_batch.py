@@ -532,7 +532,8 @@ def test_cast_pays_unless_it_says_free(card_db, name, free):
     kinds = {n.kind for a in face.abilities for e in a.effects for n in e.walk()}
     assert (EffectKind.CAST_WITHOUT_PAYING in kinds) is free
     if not free:
-        assert EffectKind.PLAY_FROM_ZONE in kinds
+        permitted = [r for a in face.abilities for e in a.effects for n in e.walk() for r in n.restrictions]
+        assert permitted and not any(r.without_paying for r in permitted)
 
 
 def test_a_free_cast_keeps_its_count(card_db):
@@ -1327,12 +1328,16 @@ def test_enters_from_a_graveyard(card_db):
 @pytest.mark.parametrize("name", ["Ash Zealot", "Burning Vengeance"])
 def test_cast_from_a_zone_is_not_read_as_a_spell_in_that_zone(card_db, name):
     """CR 601.2a: the cast spell is on the stack; "from your graveyard" is
-    where it was cast from, which no filter asks yet."""
+    where it was cast from, which a filter asks with ``cast_from``."""
     from mtgfish.ir.codec import _unread
     from mtgfish.parser.compile import parse_card
+    from mtgfish.rules.kernel.enums import Zone
 
     ability = next(a for a in parse_card(card_db.lookup(name)).faces[0].abilities if "cast" in a.text and "from" in a.text)
-    assert _unread(ability)
+    assert _unread(ability) or (
+        ability.trigger.subject.zones == frozenset({Zone.STACK})
+        and ability.trigger.subject.cast_from == frozenset({Zone.GRAVEYARD})
+    )
 
 
 def test_keyword_or_is_any_of():

@@ -81,6 +81,15 @@ def clause(name: str):
     return decorate
 
 
+@clause("play-permission")
+def _play_permission(stream: Stream) -> Effect | None:
+    """Permission to play cards from elsewhere; first, so that a sentence the
+    general "you may" also reads to its end is read as the permission."""
+    from .permissions import play_permission
+
+    return play_permission(stream)
+
+
 def parse_effect(stream: Stream) -> Effect | None:
     """One effect, or ``None`` with the cursor untouched.
 
@@ -3457,7 +3466,9 @@ def _duration(stream: Stream) -> Duration:
         return Duration.YOUR_NEXT_TURN
     if stream.accept_phrase("until end of combat"):
         return Duration.END_OF_COMBAT
-    if stream.accept_phrase("until end of your next turn"):
+    if stream.accept_phrase("until end of your next turn") or stream.accept_phrase(
+        "until the end of your next turn"
+    ):
         return Duration.END_OF_YOUR_NEXT_TURN
     return Duration.PERMANENT
 
@@ -7894,55 +7905,6 @@ def _for_each_colour(stream: Stream) -> Effect | None:
         amount=Value(kind=ValueKind.COLOURS_AMONG, filter=spec),
         colors=_any_colour(),
         text="one mana of each colour present",
-    )
-
-
-@clause("play-from-zone")
-def _play_from_zone(stream: Stream) -> Effect | None:
-    """"You may play lands from the top of your library." (CR 118.6, 601.3.)
-
-    A standing permission rather than an action: Oracle of Mul Daya and
-    Bolas's Citadel let you play from somewhere other than your hand for as
-    long as they are around.
-    """
-    from ..rules.cr500_turn_structure.restrictions import Act, Restriction
-
-    mark = stream.mark()
-    players, _ = parse_player_filter(stream)
-    stream.accept("may")
-    if not stream.accept("play", "cast"):
-        stream.reset(mark)
-        return None
-
-    spec = parse_object_filter(stream)
-    if spec is None:
-        stream.reset(mark)
-        return None
-    if not stream.accept("from"):
-        stream.reset(mark)
-        return None
-
-    origin = parse_object_filter(stream)
-    if origin is None or not origin.from_top:
-        stream.reset(mark)
-        return None
-
-    from dataclasses import replace as _replace
-
-    scoped = _replace(spec, zones=origin.zones, from_top=origin.from_top)
-    return Effect(
-        EffectKind.PERMISSION,
-        targets=scoped,
-        players=players or YOU,
-        restrictions=(
-            Restriction(
-                act=Act.PLAY_LAND if spec.types_all else Act.CAST_SPELL,
-                subject=scoped,
-                players=players or YOU,
-                text="play from the top of your library",
-            ),
-        ),
-        text="may play from elsewhere",
     )
 
 
