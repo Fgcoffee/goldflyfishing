@@ -1,0 +1,195 @@
+{
+ "ir_version": 2,
+ "oracle_id": "75f7d9c7-5d52-4bfe-a730-62fef187b8b8",
+ "name": "Hoarder's Overflow",
+ "card_hash": "04f87a135d0470e61305f0f2983e8bbe",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "75f7d9c7-5d52-4bfe-a730-62fef187b8b8",
+  "name": "Hoarder's Overflow",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Hoarder's Overflow",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "When this enchantment enters and whenever you expend 4, put a stash counter on it. (You expend 4 as you spend your fourth total mana to cast spells during a turn.)\n{1}{R}, Sacrifice this enchantment: Discard your hand, then draw cards equal to the number of stash counters on this enchantment.",
+    "colors": 8
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 12955,
+  "scryfall_uri": "https://scryfall.com/card/blb/141/hoarders-overflow?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "75f7d9c7-5d52-4bfe-a730-62fef187b8b8",
+   "name": "Hoarder's Overflow",
+   "face": 0,
+   "face_name": "Hoarder's Overflow",
+   "card_hash": "04f87a135d0470e61305f0f2983e8bbe",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "stash",
+       "text": "add counters"
+      }
+     ],
+     "text": "When this enchantment enters and whenever you expend 4, put a stash counter on it.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1,
+        332
+       ]
+      },
+      "alternatives": [
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          1
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "when this enters"
+       },
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          332
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "expend": 4,
+        "text": "whenever a player expends 4"
+       }
+      ],
+      "text": "when this enters and whenever a player expends 4"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 21,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 7,
+        "players": {
+         "$": "PlayerFilter"
+        }
+       },
+       "text": "discard your hand"
+      },
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 10,
+        "counter_type": "stash"
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "{1}{R}, Sacrifice this enchantment: Discard your hand, then draw cards equal to the number of stash counters on this enchantment.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 1,
+           "text": "{1}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 8,
+           "text": "{R}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 10,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "sacrifice this"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

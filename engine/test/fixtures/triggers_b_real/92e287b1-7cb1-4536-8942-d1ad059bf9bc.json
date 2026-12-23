@@ -1,0 +1,132 @@
+{
+ "ir_version": 2,
+ "oracle_id": "92e287b1-7cb1-4536-8942-d1ad059bf9bc",
+ "name": "Meglonoth",
+ "card_hash": "53b11ddb711af2d278e327038e3a74f7",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "92e287b1-7cb1-4536-8942-d1ad059bf9bc",
+  "name": "Meglonoth",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Meglonoth",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Beast"
+     ]
+    },
+    "oracle_text": "Vigilance, trample\nWhenever this creature blocks a creature, this creature deals damage to that creature's controller equal to this creature's power.",
+    "power": "6",
+    "toughness": "6",
+    "colors": 25,
+    "keywords": [
+     "Vigilance",
+     "Trample"
+    ]
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 25,
+  "commander_legal": true,
+  "edhrec_rank": 22482,
+  "scryfall_uri": "https://scryfall.com/card/con/118/meglonoth?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "92e287b1-7cb1-4536-8942-d1ad059bf9bc",
+   "name": "Meglonoth",
+   "face": 0,
+   "face_name": "Meglonoth",
+   "card_hash": "53b11ddb711af2d278e327038e3a74f7",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Vigilance",
+     "keyword": "Vigilance"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "trample",
+     "keyword": "trample"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 50,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 4001
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 3
+       },
+       "text": "deal damage"
+      }
+     ],
+     "text": "Whenever this creature blocks a creature, this creature deals damage to that creature's controller equal to this creature's power.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        18021
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "whenever something blocks a creature"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

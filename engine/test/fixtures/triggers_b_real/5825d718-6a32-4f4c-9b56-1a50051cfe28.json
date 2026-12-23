@@ -1,0 +1,129 @@
+{
+ "ir_version": 2,
+ "oracle_id": "5825d718-6a32-4f4c-9b56-1a50051cfe28",
+ "name": "Wall of Tears",
+ "card_hash": "bf11be50132561624798df450ee186da",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "5825d718-6a32-4f4c-9b56-1a50051cfe28",
+  "name": "Wall of Tears",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Wall of Tears",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Wall"
+     ]
+    },
+    "oracle_text": "Defender (This creature can't attack.)\nWhenever this creature blocks a creature, return that creature to its owner's hand at end of combat.",
+    "power": "0",
+    "toughness": "4",
+    "colors": 2,
+    "keywords": [
+     "Defender"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 12766,
+  "scryfall_uri": "https://scryfall.com/card/sth/50/wall-of-tears?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "5825d718-6a32-4f4c-9b56-1a50051cfe28",
+   "name": "Wall of Tears",
+   "face": 0,
+   "face_name": "Wall of Tears",
+   "card_hash": "bf11be50132561624798df450ee186da",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Defender",
+     "keyword": "Defender"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "approximate-trigger",
+       "text": "a creature , return that creature to its owner's hand at end of combat ."
+      }
+     ],
+     "text": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        103
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this blocks"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat.",
+     "reason": "not fully consumed",
+     "consumed": 4,
+     "remaining": [
+      "a",
+      "creature",
+      ",",
+      "return",
+      "that",
+      "creature",
+      "to",
+      "its",
+      "owner's",
+      "hand",
+      "at",
+      "end",
+      "of",
+      "combat",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

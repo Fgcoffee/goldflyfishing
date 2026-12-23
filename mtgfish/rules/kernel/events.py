@@ -101,6 +101,11 @@ class EventKind(IntEnum):
     #: creature blocking it, so this is emitted once per (attacker, blocker)
     #: pair: ``object_id`` is the attacker and ``source`` the blocker.
     BECOMES_BLOCKED_BY = 18001
+    #: CR 509.3b: "blocks a creature" triggers once for each attacking
+    #: creature the blocker blocks, so this is emitted once per (blocker,
+    #: attacker) pair: ``object_id`` is the blocker and ``source`` the
+    #: attacker it blocks.
+    BLOCKS_CREATURE = 18021
     #: CR 509.3g: "attacks and isn't blocked" - emitted as blockers are
     #: declared for each attacking creature no blocker was declared for
     #: (``object_id``). Not emitted later, so an attacker whose blockers are

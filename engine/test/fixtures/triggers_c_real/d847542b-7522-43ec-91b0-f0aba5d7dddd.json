@@ -1,0 +1,187 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d847542b-7522-43ec-91b0-f0aba5d7dddd",
+ "name": "Ivora, Insatiable Heir",
+ "card_hash": "3b9678ffe2d23e7d8b11eebe74949c01",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d847542b-7522-43ec-91b0-f0aba5d7dddd",
+  "name": "Ivora, Insatiable Heir",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Ivora, Insatiable Heir",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Vampire",
+      "Warrior"
+     ]
+    },
+    "oracle_text": "Trample\nWhen Ivora enters and whenever it deals combat damage to a player, create a Blood token. (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")\nWhenever you discard a card, put a +1/+1 counter on Ivora.",
+    "power": "1",
+    "toughness": "1",
+    "colors": 8,
+    "keywords": [
+     "Trample"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 5737,
+  "scryfall_uri": "https://scryfall.com/card/j25/50/ivora-insatiable-heir?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d847542b-7522-43ec-91b0-f0aba5d7dddd",
+   "name": "Ivora, Insatiable Heir",
+   "face": 0,
+   "face_name": "Ivora, Insatiable Heir",
+   "card_hash": "3b9678ffe2d23e7d8b11eebe74949c01",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Trample",
+     "keyword": "Trample"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Blood",
+        "types": 1,
+        "subtypes": [
+         "Blood"
+        ]
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "When this enters and whenever it deals combat damage to a player, create a Blood token.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1,
+        61
+       ]
+      },
+      "alternatives": [
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          1
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "when this enters"
+       },
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          61
+         ]
+        },
+        "source": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "to_player": true,
+        "text": "when this deals combat damage to a player"
+       }
+      ],
+      "text": "when this enters and when this deals combat damage to a player"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever you discard a card, put a +1/+1 counter on this.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        81
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": []
+       },
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player discards"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

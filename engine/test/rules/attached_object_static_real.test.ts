@@ -13,7 +13,7 @@ import { complete, faceAbilities } from "../../src/ir";
 import type { CardDef } from "../../src/kernel/card";
 import { CardType, Color, Phase, Step, Supertype, Zone } from "../../src/kernel/enums";
 import { createObject, newGame, player, type Game } from "../../src/kernel/game";
-import type { GameObject } from "../../src/kernel/gameobject";
+import { addCounters, type GameObject } from "../../src/kernel/gameobject";
 import { attach, detach } from "../../src/rules/cr100_game_concepts/actions";
 import { newPlayer } from "../../src/rules/cr100_game_concepts/player";
 import { addMana, manaKind } from "../../src/rules/cr100_game_concepts/mana_pool";
@@ -84,7 +84,7 @@ describe("attached-object-static", () => {
   it("is built, for the wordings read", () => {
     expect(IMPLEMENTED_DUMMIES.has("attached-object-static")).toBe(true);
     expect(understoodWording("attached-object-static", "Enchanted creature gets +2/+2, has vigilance, and can't attack you or planeswalkers you control.")).toBe(true);
-    expect(understoodWording("attached-object-static", "Enchanted creature gets +1/+1 for each enchantment you control and has first strike.")).toBe(false);
+    expect(understoodWording("attached-object-static", "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity.")).toBe(false);
     // Grants beside "loses all abilities" in one ability depend on their order (CR 613.7): not read.
     expect(attachedStaticOf("Enchanted creature has base power and toughness 0/2, has defender, and loses all abilities.")).toBeNull();
     // "in addition to its other colors and types" adds a colour, which no effect does yet: not read.
@@ -240,12 +240,90 @@ describe("attached-object-static", () => {
     expect(staticGoaders(t.game, bears)).toEqual([]);
   });
 
-  it("an unread wording stays inactive: Ethereal Armor gives nothing", () => {
+  it("Ethereal Armor: +1/+1 for each enchantment you control, itself included, and first strike (parser's clause)", () => {
     const t = new Table();
     const bears = t.play("Grizzly Bears");
+    const other = t.play("Grizzly Bears");
     t.attach("Ethereal Armor", bears);
+    expect([t.chars(bears).power, t.chars(bears).toughness]).toEqual([3, 3]);
+    expect(t.keywords(bears).has("first strike")).toBe(true);
+    t.attach("Ethereal Armor", other);
+    expect([t.chars(bears).power, t.chars(bears).toughness]).toEqual([4, 4]);
+  });
+
+  it("Mace of the Valiant: +1/+1 for each charge counter on the Equipment (not the creature), and vigilance", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    const mace = t.attach("Mace of the Valiant", bears);
+    expect([t.chars(bears).power, t.chars(bears).toughness]).toEqual([2, 2]);
+    addCounters(mace, "charge", 2);
+    t.game.epoch += 1;
+    expect([t.chars(bears).power, t.chars(bears).toughness]).toEqual([4, 4]);
+    addCounters(bears, "charge", 3);
+    t.game.epoch += 1;
+    expect([t.chars(bears).power, t.chars(bears).toughness]).toEqual([4, 4]);
+    expect(t.keywords(bears).has("vigilance")).toBe(true);
+  });
+
+  it("Black Mage's Rod: the quoted trigger works for the creature: a noncreature spell deals 1 damage to each opponent", () => {
+    const t = new Table(3);
+    const bears = t.play("Grizzly Bears");
+    t.attach("Black Mage's Rod", bears);
+    expect([t.chars(bears).power, t.chars(bears).toughness]).toEqual([3, 2]);
+    expect(t.chars(bears).typeLine.subtypes).toContain("Wizard");
+    const brainstorm = createObject(t.game, cardOf("Brainstorm"), 0, Zone.HAND);
+    for (let i = 0; i < 5; i += 1) createObject(t.game, cardOf("Grizzly Bears"), 0, Zone.LIBRARY);
+    t.game.epoch += 1;
+    addMana(player(t.game, 0).manaPool, manaKind(Color.BLUE), 1);
+    const act = legalActions(t.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === brainstorm.id)!;
+    expect(perform(t.game, 0, act)).toBe(true);
+    settle(t.game);
+    while (t.game.stack.length > 0) {
+      resolveTop(t.game);
+      settle(t.game);
+    }
+    expect(t.game.players.map((p) => p.life)).toEqual([40, 39, 39]);
+  });
+
+  it("Dancer's Chakrams: +2/+2, lifelink, the quoted static, a Performer", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Dancer's Chakrams", bears);
     const c = t.chars(bears);
-    expect([c.power, c.toughness]).toEqual([2, 2]);
-    expect(t.keywords(bears).has("first strike")).toBe(false);
+    expect([c.power, c.toughness]).toEqual([4, 4]);
+    expect(t.keywords(bears).has("lifelink")).toBe(true);
+    expect(c.abilities.some((a) => a.text === "Other commanders you control get +2/+2 and have lifelink")).toBe(true);
+    expect(c.typeLine.subtypes).toContain("Performer");
+  });
+
+  it("Sky Tether: Sublime Archangel has defender and loses flying, and keeps exalted (CR 613.1f)", () => {
+    const t = new Table();
+    const angel = t.play("Sublime Archangel");
+    t.attach("Sky Tether", angel);
+    expect(t.keywords(angel)).toEqual(new Set(["defender", "exalted"]));
+  });
+
+  it("Wrecking Ball Arm: base 7/7; power 2 or less can't block it, Sublime Archangel (4) can", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Wrecking Ball Arm", bears);
+    expect([t.chars(bears).power, t.chars(bears).toughness]).toEqual([7, 7]);
+    expect(canBlock(t.game, t.play("Llanowar Elves", 1), bears)).toBe(false);
+    expect(canBlock(t.game, t.play("Sublime Archangel", 1), bears)).toBe(true);
+  });
+
+  it("Skyblinder Staff: creatures with flying can't block it, others can", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Skyblinder Staff", bears);
+    expect(canBlock(t.game, t.play("Birds of Paradise", 1), bears)).toBe(false);
+    expect(canBlock(t.game, t.play("Llanowar Elves", 1), bears)).toBe(true);
+  });
+
+  it("an unread wording stays inactive: Commander's Plate gives nothing", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Commander's Plate", bears);
+    expect([t.chars(bears).power, t.chars(bears).toughness]).toEqual([2, 2]);
   });
 });
