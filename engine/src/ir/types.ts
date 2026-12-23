@@ -29,7 +29,7 @@ export const ComparisonValues: Record<string, number> = { EQ: 0, NE: 1, LT: 2, L
 
 /** Enum ConditionKind: one of the numbers in ConditionKindValues. */
 export type EnumConditionKind = number;
-export const ConditionKindValues: Record<string, number> = { ALWAYS: 0, NEVER: 1, OBJECT_COUNT: 2, LIFE: 3, CARDS_IN_HAND: 4, CONTROLS_MATCHING: 5, IS_YOUR_TURN: 6, IS_MAIN_PHASE: 7, EVENT_THIS_TURN: 8, CLASS_LEVEL: 9, IS_SOLVED: 10, AT_MAX_SPEED: 16, REMEMBERED_MATCHES: 18, PLAYER_COUNT: 17, IS_STEP: 13, WAS_CAST: 23, NO_MANA_SPENT: 15, WAS_KICKED: 14, RING_TEMPTED_TIMES: 26, HAS_ENDURING_STORY: 27, IS_HARNESSED: 28, ATTACKING_PLAYER_WITH_MOST_LIFE: 85, IS_SADDLED: 86, IS_PAIRED: 87, IS_RENOWNED: 18001, SPELL_MANA_EXCEEDS_POWER_OR_TOUGHNESS: 18002, COMPLETED_DUNGEON: 30, HAS_INITIATIVE: 31, HAS_CITYS_BLESSING: 22001, IS_MONARCH: 22002, EVENT_LAST_TURN: 22003, CAST_FROM: 22004, DAY_OR_NIGHT: 22005, ALTERNATIVE_COST_PAID: 24, COMBAT_DAMAGE_DEALT_BY: 75, COMBAT_DAMAGE_BY_SHARED_CREATURE_TYPE: 76, FIRST_RESOLUTION_OF_NAME: 25, COUNTER_COUNT: 11, COMPARE_COUNTS: 19, AND: 20, OR: 21, NOT: 22, TRIGGER_OBJECT_MATCHES: 2001, AFFECTED_MATCHES: 2002, VALUE_COMPARE: 2003, UNPARSED: 99 };
+export const ConditionKindValues: Record<string, number> = { ALWAYS: 0, NEVER: 1, OBJECT_COUNT: 2, LIFE: 3, CARDS_IN_HAND: 4, CONTROLS_MATCHING: 5, IS_YOUR_TURN: 6, IS_MAIN_PHASE: 7, EVENT_THIS_TURN: 8, CLASS_LEVEL: 9, IS_SOLVED: 10, AT_MAX_SPEED: 16, REMEMBERED_MATCHES: 18, PLAYER_COUNT: 17, IS_STEP: 13, WAS_CAST: 23, NO_MANA_SPENT: 15, WAS_KICKED: 14, RING_TEMPTED_TIMES: 26, HAS_ENDURING_STORY: 27, IS_HARNESSED: 28, ATTACKING_PLAYER_WITH_MOST_LIFE: 85, IS_SADDLED: 86, IS_PAIRED: 87, YOU_HAVE_MOST_LIFE: 2201, IS_RENOWNED: 18001, SPELL_MANA_EXCEEDS_POWER_OR_TOUGHNESS: 18002, COMPLETED_DUNGEON: 30, HAS_INITIATIVE: 31, HAS_CITYS_BLESSING: 22001, IS_MONARCH: 22002, EVENT_LAST_TURN: 22003, CAST_FROM: 22004, DAY_OR_NIGHT: 22005, ALTERNATIVE_COST_PAID: 24, COMBAT_DAMAGE_DEALT_BY: 75, COMBAT_DAMAGE_BY_SHARED_CREATURE_TYPE: 76, FIRST_RESOLUTION_OF_NAME: 25, COUNTER_COUNT: 11, COMPARE_COUNTS: 19, AND: 20, OR: 21, NOT: 22, TRIGGER_OBJECT_MATCHES: 2001, AFFECTED_MATCHES: 2002, VALUE_COMPARE: 2003, UNPARSED: 99 };
 
 /** Enum ControllerRelation: one of the numbers in ControllerRelationValues. */
 export type EnumControllerRelation = number;
@@ -122,6 +122,7 @@ export interface TriggerCondition {
   source?: ObjectFilter | null;  // default null
   players?: PlayerFilter | null;  // default null
   intervening_if?: Condition;  // default {"$": "Condition"}
+  trigger_if?: Condition;  // default {"$": "Condition"}
   ordinal?: number;  // default 0
   alternatives?: Array<TriggerCondition>;  // default []
   functions_in?: { $set: Array<EnumZone> };  // default {"$set": [2]}
@@ -289,6 +290,8 @@ export interface ObjectFilter {
   attached_to?: ObjectFilter | null;  // default null
   has_attached?: ObjectFilter | null;  // default null
   targets_matching?: ObjectFilter | null;  // default null
+  cast_from?: { $set: Array<EnumZone> };  // default {"$set": []}
+  not_cast_from?: { $set: Array<EnumZone> };  // default {"$set": []}
   has_keyword?: Array<string>;  // default []
   lacks_keyword?: Array<string>;  // default []
   count?: Value | number | null;  // default null

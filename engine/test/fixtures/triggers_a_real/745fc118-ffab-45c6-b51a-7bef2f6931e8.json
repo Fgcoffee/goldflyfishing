@@ -1,0 +1,191 @@
+{
+ "ir_version": 2,
+ "oracle_id": "745fc118-ffab-45c6-b51a-7bef2f6931e8",
+ "name": "Ominous Roost",
+ "card_hash": "5b0498e235381194d788bd47cc555c99",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "745fc118-ffab-45c6-b51a-7bef2f6931e8",
+  "name": "Ominous Roost",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Ominous Roost",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "When this enchantment enters and whenever you cast a spell from your graveyard, create a 1/1 blue Bird creature token with flying and \"This token can block only creatures with flying.\"",
+    "colors": 2
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 19996,
+  "scryfall_uri": "https://scryfall.com/card/mid/65/ominous-roost?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "745fc118-ffab-45c6-b51a-7bef2f6931e8",
+   "name": "Ominous Roost",
+   "face": 0,
+   "face_name": "Ominous Roost",
+   "card_hash": "5b0498e235381194d788bd47cc555c99",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Bird",
+        "subtypes": [
+         "Bird"
+        ],
+        "colors": 2,
+        "power": {
+         "$": "Value",
+         "constant": 1
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 1
+        },
+        "keywords": [
+         "flying"
+        ],
+        "abilities": [
+         {
+          "$": "Ability",
+          "kind": 3,
+          "effects": [
+           {
+            "$": "Effect",
+            "kind": 150,
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "duration": 0,
+            "restrictions": [
+             {
+              "$": "Restriction",
+              "act": 23,
+              "subject": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "counterpart": {
+               "$": "ObjectFilter",
+               "lacks_keyword": [
+                "flying"
+               ]
+              },
+              "text": "can't block anything it isn't allowed to block"
+             }
+            ],
+            "text": "can block only"
+           }
+          ],
+          "text": "This token can block only creatures with flying ."
+         }
+        ]
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "When this enchantment enters and whenever you cast a spell from your graveyard, create a 1/1 blue Bird creature token with flying and \"This token can block only creatures with flying.\"",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1,
+        20
+       ]
+      },
+      "alternatives": [
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          1
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "when this enters"
+       },
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          20
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "zones": {
+          "$set": [
+           4
+          ]
+         },
+         "is_ability": false,
+         "cast_from": {
+          "$set": [
+           3
+          ]
+         },
+         "count": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "whenever a player casts a spell"
+       }
+      ],
+      "text": "when this enters and whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

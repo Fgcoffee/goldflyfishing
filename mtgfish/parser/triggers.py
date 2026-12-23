@@ -238,6 +238,53 @@ def _attacked(stream: Stream, subject) -> int:
     return 0
 
 
+def _attacks_while(stream: Stream, subject) -> TriggerCondition | None:
+    """"Whenever this creature attacks while you control a creature with
+    power 4 or greater, ...": the state is part of the trigger event (CR
+    603.2), checked as the creature attacks and not again on resolution -
+    only an "if" right after the trigger condition is an intervening "if"
+    (CR 603.4), and "while" is not one. ``trigger_if``. The condition must
+    be read whole and end the trigger condition (a comma follows); one that
+    names an object referred to earlier ("its power") has nothing to name
+    yet and is refused."""
+    from ..rules.kernel.query import ConditionKind as _CK
+
+    mark = stream.mark()
+    if stream.accept_phrase("attacks the player with the most life or tied for most life"):
+        # CR 508.3a, 702.105a (dethrone's wording): the player it attacks
+        # has the most life as it attacks - part of the trigger event.
+        if not subject.source_only or not stream.at(","):
+            stream.reset(mark)
+            return None
+        return TriggerCondition(
+            event_kinds=frozenset({EventKind.ATTACKS}),
+            subject=subject,
+            trigger_if=Condition(kind=_CK.ATTACKING_PLAYER_WITH_MOST_LIFE, text="it attacks the player with the most life"),
+            text="when this attacks the player with the most life",
+        )
+    if not stream.accept_phrase("attacks while"):
+        return None
+    if stream.accept_phrase("you have the most life or are tied for most life"):
+        condition = Condition(kind=_CK.YOU_HAVE_MOST_LIFE, text="you have the most life or are tied for it")
+    else:
+        look = stream.mark()
+        condition = _count_condition(stream)
+        if condition is None or not stream.at(","):
+            from .clauses import _condition
+
+            stream.reset(look)
+            condition = _condition(stream)
+    if condition is None or not stream.at(",") or _refers_back(condition):
+        stream.reset(mark)
+        return None
+    return TriggerCondition(
+        event_kinds=frozenset({EventKind.ATTACKS}),
+        subject=subject,
+        trigger_if=condition,
+        text="when this attacks while ...",
+    )
+
+
 def _blocks_a_creature(stream: Stream, subject) -> TriggerCondition | None:
     """"blocks a creature" (CR 509.3b): once for each attacking creature it
     blocks, the BLOCKS_CREATURE event both engines emit with the attacker as
@@ -419,6 +466,50 @@ def _spell_that_targets(stream: Stream, spec):
         stream.reset(look)
         return spec
     return replace(spec, targets_matching=replace(targeted, count=None, up_to=False))
+
+
+_CAST_FROM_OWN = frozenset({Zone.HAND, Zone.GRAVEYARD, Zone.LIBRARY})
+
+
+def _spell_cast_from(stream: Stream, spec, players):
+    """"a spell *from your graveyard*", "*from exile*", "this spell *from your
+    hand*", "*from anywhere other than your (their) hand*", "*other than
+    exile*" (CR 601.2a: where it was cast from): ``cast_from`` /
+    ``not_cast_from`` on the spell, which is on the stack. A hand, graveyard
+    or library must be the caster's own ("your" when you cast it, "their"
+    when another player does). Left as before (refused): "from a graveyard"
+    and any other owner."""
+    from dataclasses import replace
+
+    you_cast = players is not None and players.scope is PlayerScope.YOU
+    own = "your" if you_cast else "their"
+    zones = spec.zones
+    if len(zones) == 1 and zones <= _CAST_FROM_OWN | {Zone.EXILE}:
+        # The noun reader took "from your graveyard" as where the spell is.
+        (zone,) = zones
+        if zone is Zone.EXILE and spec.owner is ControllerRelation.ANY:
+            return replace(spec, zones=frozenset({Zone.STACK}), cast_from=zones)
+        if zone in _CAST_FROM_OWN and you_cast and spec.owner is ControllerRelation.YOU:
+            return replace(spec, zones=frozenset({Zone.STACK}), owner=ControllerRelation.ANY, cast_from=zones)
+        return spec
+    # "this spell" is the source, wherever the noun reader put it.
+    if spec.zones != frozenset({Zone.STACK}) and not spec.source_only:
+        return spec
+    look = stream.mark()
+    if stream.accept("from"):
+        other = stream.accept_phrase("anywhere other than")
+        if stream.accept_phrase(f"{own} hand"):
+            zone = Zone.HAND
+        elif other and stream.accept("exile"):
+            zone = Zone.EXILE
+        else:
+            stream.reset(look)
+            return spec
+        if stream.at(","):
+            field = "not_cast_from" if other else "cast_from"
+            return replace(spec, **{field: frozenset({zone})})
+    stream.reset(look)
+    return spec
 
 
 def _cast_spell_on_stack(spec) -> bool:
@@ -1005,6 +1096,9 @@ def _self_event(stream: Stream) -> TriggerCondition | None:
             intervening_if=Condition(kind=_CK.IS_SADDLED, text="it's saddled"),
             text="when this attacks while saddled",
         )
+    attacks_while = _attacks_while(stream, SELF)
+    if attacks_while is not None:
+        return attacks_while
     if stream.accept("attacks"):
         return TriggerCondition(
             event_kinds=frozenset({EventKind.ATTACKS}),
@@ -1913,7 +2007,11 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             from dataclasses import replace
 
             spec = replace(spec, zones=frozenset({Zone.STACK}))
-        spec = _spell_that_targets(stream, spec)
+        if not ordinal:
+            # "your first spell from your graveyard each turn" counts only such
+            # spells, which the ordinal (every spell cast) doesn't: unread.
+            spec = _spell_that_targets(stream, spec)
+            spec = _spell_cast_from(stream, spec, players)
         if not _cast_spell_on_stack(spec):
             return None
         if ordinal:

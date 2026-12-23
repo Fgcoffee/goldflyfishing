@@ -726,6 +726,14 @@ class ObjectFilter:
     #: 601.2c): a spell or ability on the stack one of whose chosen object
     #: targets matches this filter, read with the same source and controller.
     targets_matching: ObjectFilter | None = None
+    #: "A spell *from your graveyard*", "*from exile*" (CR 601.2a): the
+    #: spell was cast from one of these zones. A hand, graveyard or library
+    #: is its caster's own ("your", "their"): a card there is its owner's
+    #: (CR 400.3), so the spell's owner is its controller.
+    cast_from: frozenset[Zone] = frozenset()
+    #: "A spell *from anywhere other than your hand*": it was cast, and not
+    #: from one of these zones (read as ``cast_from`` is).
+    not_cast_from: frozenset[Zone] = frozenset()
 
     # -- abilities ----------------------------------------------------------
     has_keyword: tuple[str, ...] = ()
@@ -930,6 +938,10 @@ class ObjectFilter:
             parts.append(f"with {self.has_attached.describe()} attached")
         if self.targets_matching is not None:
             parts.append(f"that targets {self.targets_matching.describe()}")
+        if self.cast_from:
+            parts.append("cast from " + " or ".join(sorted(z.name.lower() for z in self.cast_from)))
+        if self.not_cast_from:
+            parts.append("cast from anywhere other than " + " or ".join(sorted(z.name.lower() for z in self.not_cast_from)))
         return parts
 
     def _zone_phrase(self) -> list[str]:
@@ -1025,6 +1037,9 @@ class ConditionKind(IntEnum):
     IS_SADDLED = 86
     #: CR 702.95b: whether this creature is paired.
     IS_PAIRED = 87
+    #: "You have the most life or are tied for most life": no player still
+    #: in the game has more life than you (Preacher of the Schism).
+    YOU_HAVE_MOST_LIFE = 2201
     #: CR 702.112b: whether this permanent is renowned.
     IS_RENOWNED = 18001
     #: CR 702.191a (increment): "if this permanent is a creature and the
