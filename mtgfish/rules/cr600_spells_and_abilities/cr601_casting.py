@@ -84,6 +84,7 @@ def play_land(game: Game, player_id: PlayerId, action: Action) -> bool:
     if prohibited(game, Act.PLAY_LAND, obj=obj, player=player_id) is not None:
         raise CastError("an effect prohibits playing that land")
 
+    played_from = obj.zone  # "play a land from exile" asks where it was played from
     permanent = game.move_object(obj, Zone.BATTLEFIELD, to_player=player_id)
     permanent.controller = player_id
     # CR 712.12: an MDFC played as a land enters with the chosen face up.
@@ -91,7 +92,9 @@ def play_land(game: Game, player_id: PlayerId, action: Action) -> bool:
     game.invalidate_characteristics()
     player.lands_played += 1
     game.log.record(game, f"{player.name} plays {permanent}", kind="land", player=player_id)
-    game.emit(Event(EventKind.LAND_PLAYED, object_id=permanent.id, player=player_id))
+    game.emit(
+        Event(EventKind.LAND_PLAYED, object_id=permanent.id, player=player_id, from_zone=played_from)
+    )
     return True
 
 

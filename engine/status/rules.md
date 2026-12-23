@@ -1287,6 +1287,21 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "play a land or cast a spell", "plays a land
+  from exile or casts a spell from exile".** Two events (CR 305.1 playing
+  a land, 601.2i casting), either of which triggers it (CR 603.2), as
+  `alternatives`. The land is on the battlefield once played; "from exile"
+  is where it was played from: the LAND_PLAYED event now carries its
+  origin (`fromZone`, both engines) and the trigger's `from_zones` asks it.
+  Before, these read as the land half alone, silently dropping "or cast a
+  spell" (The Endstone, Infernal Sovereign fired on lands only), and "a
+  land from exile" asked for a land still in exile, which never matched
+  (Pia Nalaar, Urianger, Gwen Stacy never fired). Refused: one half only
+  saying where from (Shadow of the Goblin's "or cast a spell from anywhere
+  other than your hand" may cover both). Flubs, Rocco and the Cemetery
+  pair now stop at their effects. Tests: `triggers_a_real.test.ts` (The
+  Endstone: a land and a Shock each draw; Pia Nalaar: a land from the hand
+  and a Shock don't, a land from exile does).
 - **Triggers, list A (23 Dec): "cast a spell while ...".** "Whenever you
   cast a spell while this is attacking" (Fire Lord Azula), "while this
   enchantment has two or more quest counters on it" (Pyromancer

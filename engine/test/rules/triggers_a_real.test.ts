@@ -14,6 +14,7 @@ import { ActionKind, PassingAgent, perform, settle } from "../../src/rules/cr100
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
 import { legalActions } from "../../src/rules/legality";
 import { moveObject } from "../../src/rules/zones";
+import { playLand } from "../../src/rules/cr600_spells_and_abilities/casting";
 import { matches } from "../../src/rules/match/matching";
 import type { ObjectFilter } from "../../src/ir/types";
 import { characteristicsOf } from "../../src/rules/cr600_spells_and_abilities/layers";
@@ -485,5 +486,37 @@ describe("when you cast this spell while you control a creature: Social Snub", (
     expect(castPlain(b, 0, "Social Snub", [Color.WHITE, Color.BLACK], 1)).toBe(1);
     const c = board();
     expect(castPlain(c, 0, "Social Snub", [Color.WHITE, Color.BLACK], 1)).toBe(0);
+  });
+});
+
+describe("play a land or cast a spell: The Endstone, Pia Nalaar", () => {
+  const playFrom = (b: ExtraBoard, zone: Zone): void => {
+    const swamp = createObject(b.game, extraCard("Swamp"), 0, zone);
+    expect(playLand(b.game, 0, { kind: ActionKind.PLAY_LAND, source: swamp.id, faceIndex: 0 } as never)).toBe(true);
+    settle(b.game);
+  };
+
+  it("The Endstone: a land played and a spell cast each draw a card", () => {
+    const b = board();
+    b.play("The Endstone", 0);
+    const before = player(b.game, 0).hand.length;
+    playFrom(b, Zone.HAND);
+    expect(b.game.stack.length).toBe(1);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(1);
+    resolveAll(b);
+    expect(player(b.game, 0).hand.length).toBe(before + 2);
+  });
+
+  it("Pia Nalaar: only a land played from exile; a land or spell from the hand doesn't", () => {
+    const b = board();
+    b.play("Pia Nalaar, Consul of Revival", 0);
+    playFrom(b, Zone.HAND);
+    expect(b.game.stack.length).toBe(0);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    player(b.game, 0).landsPlayed = 0;
+    playFrom(b, Zone.EXILE);
+    expect(b.game.stack.length).toBe(1);
   });
 });

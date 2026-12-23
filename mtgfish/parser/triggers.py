@@ -652,6 +652,41 @@ def _spell_relative(stream: Stream, spec):
     return spec
 
 
+def _play_or_cast(stream: Stream, played: TriggerCondition, players) -> TriggerCondition | None:
+    """"Whenever you play a land or cast a spell" (The Endstone, Flubs),
+    "plays a land from exile or casts a spell from exile" (Pia Nalaar,
+    Urianger, Rocco): two events (CR 305.1, 601.2i), either of which
+    triggers it (CR 603.2), as ``alternatives``. "From exile" on the land
+    is where it was played from (the event's origin zone). Refused when only
+    one half says where from ("play a land or cast a spell from anywhere
+    other than your hand", Shadow of the Goblin: the words may cover both).
+    Null, with nothing consumed, unless the cast half reads whole."""
+    look = stream.mark()
+    land_from = played.from_zones
+    if not (stream.accept("or") and stream.accept("cast", "casts")):
+        stream.reset(look)
+        return None
+    spec = parse_object_filter(stream)
+    if spec is not None:
+        spec = _spell_cast_from(stream, spec, players)
+    if spec is None or spec.zones != frozenset({Zone.STACK}):
+        stream.reset(look)
+        return None
+    spell_from = spec.cast_from or spec.not_cast_from
+    if not stream.at(",") or bool(land_from) != bool(spell_from) or (land_from and spec.cast_from != land_from):
+        stream.reset(look)
+        return None
+    cast = TriggerCondition(
+        event_kinds=frozenset({EventKind.CAST_SPELL}), subject=spec, players=players, text="whenever a player casts a spell"
+    )
+    land = played
+    return TriggerCondition(
+        event_kinds=land.event_kinds | cast.event_kinds,
+        alternatives=(land, cast),
+        text=f"{land.text} or {cast.text}",
+    )
+
+
 def _cast_while(stream: Stream) -> Condition | None:
     """"Whenever you cast a spell *while this is attacking*" (Fire Lord
     Azula), "*while this enchantment has two or more quest counters on it*"
@@ -2630,12 +2665,24 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         if land is None or land is _UNREADABLE or batched or not (land.types_all & CardType.LAND or land.types_any & CardType.LAND):
             stream.reset(look)
         else:
-            return TriggerCondition(
+            origin = frozenset()
+            if land.zones == frozenset({Zone.EXILE}):
+                # "plays a land from exile": the land is on the battlefield once
+                # played; where it was played from is the event's origin.
+                from dataclasses import replace as _replace
+
+                land, origin = _replace(land, zones=frozenset({Zone.BATTLEFIELD})), land.zones
+            played = TriggerCondition(
                 event_kinds=frozenset({EventKind.LAND_PLAYED}),
                 subject=land,
                 players=players,
+                from_zones=origin,
                 text="whenever a player plays a land",
             )
+            either = _play_or_cast(stream, played, players)
+            if either is not None:
+                return either
+            return played
     if stream.accept_phrase("commit a crime") or stream.accept_phrase("commits a crime"):
         # CR 700.13: targeting an opponent, their stuff, or their graveyard's
         # cards; the engine sends CRIME_COMMITTED for the criminal.
