@@ -357,6 +357,9 @@ def matches(
         ):
             return False
 
+    if spec.mana_cost_has_x is not None and _has_x(chars) != spec.mana_cost_has_x:
+        return False
+
     if spec.cast_from and not _cast_from(obj, spec.cast_from):
         return False
     if spec.not_cast_from and (obj.cast_from is None or _cast_from(obj, spec.not_cast_from)):
@@ -801,3 +804,8 @@ def _cast_from(obj, zones) -> bool:
     if zone is None or zone not in zones:
         return False
     return zone not in _OWN_ZONES or obj.owner == obj.controller
+
+
+def _has_x(chars) -> bool:
+    """Whether an {X} is among the mana cost's symbols (CR 107.3)."""
+    return any(sym.text.upper() == "{X}" for sym in chars.mana_cost.symbols)

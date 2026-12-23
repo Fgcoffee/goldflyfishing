@@ -1,0 +1,171 @@
+{
+ "ir_version": 2,
+ "oracle_id": "710a3499-64f8-4d2c-8c9c-d58950e47ea7",
+ "name": "Eriette, the Beguiler",
+ "card_hash": "a4f4053f7109f39fd7524359ef3c9daf",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "710a3499-64f8-4d2c-8c9c-d58950e47ea7",
+  "name": "Eriette, the Beguiler",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Eriette, the Beguiler",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Warlock"
+     ]
+    },
+    "oracle_text": "Lifelink\nWhenever an Aura you control becomes attached to a nonland permanent an opponent controls with mana value less than or equal to that Aura's mana value, gain control of that permanent for as long as that Aura is attached to it.",
+    "power": "4",
+    "toughness": "4",
+    "colors": 7,
+    "keywords": [
+     "Lifelink"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 7,
+  "commander_legal": true,
+  "edhrec_rank": 15274,
+  "scryfall_uri": "https://scryfall.com/card/otj/202/eriette-the-beguiler?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "710a3499-64f8-4d2c-8c9c-d58950e47ea7",
+   "name": "Eriette, the Beguiler",
+   "face": 0,
+   "face_name": "Eriette, the Beguiler",
+   "card_hash": "a4f4053f7109f39fd7524359ef3c9daf",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Lifelink",
+     "keyword": "Lifelink"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "approximate-trigger",
+       "text": "to a nonland permanent an opponent controls with mana value less than or equal to that Aura's mana value , gain control of that permanent for as long as that Aura is attached to it ."
+      }
+     ],
+     "text": "Whenever an Aura you control becomes attached to a nonland permanent an opponent controls with mana value less than or equal to that Aura's mana value, gain control of that permanent for as long as that Aura is attached to it.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        44
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "subtypes_all": [
+        "Aura"
+       ],
+       "controller": 1,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "text": "whenever something happens to it"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever an Aura you control becomes attached to a nonland permanent an opponent controls with mana value less than or equal to that Aura's mana value, gain control of that permanent for as long as that Aura is attached to it.",
+     "reason": "not fully consumed",
+     "consumed": 7,
+     "remaining": [
+      "to",
+      "a",
+      "nonland",
+      "permanent",
+      "an",
+      "opponent",
+      "controls",
+      "with",
+      "mana",
+      "value",
+      "less",
+      "than",
+      "or",
+      "equal",
+      "to",
+      "that",
+      "Aura's",
+      "mana",
+      "value",
+      ",",
+      "gain",
+      "control",
+      "of",
+      "that",
+      "permanent",
+      "for",
+      "as",
+      "long",
+      "as",
+      "that",
+      "Aura",
+      "is",
+      "attached",
+      "to",
+      "it",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

@@ -16,7 +16,7 @@ import { additionalTriggers, enteringTriggersNothing, putHideawayTriggers } from
 import type { Ability, Condition, Effect, ObjectFilter, TriggerCondition } from "../../ir";
 import { CardType, Zone } from "../../kernel/enums";
 import { event, EventKind, looksBackInTime, withAmount, type GameEvent } from "../../kernel/events";
-import { agentFor, apnapOrder, livingPlayers, logRecord, opponents, turnHistoryCountKey, zoneList, type Game } from "../../kernel/game";
+import { agentFor, apnapOrder, livingPlayers, logRecord, opponents, targetedCountKey, turnHistoryCountKey, zoneList, type Game } from "../../kernel/game";
 import { counterCount, isLive, newGameObject, ObjectKind, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { allocateObjectId, allocateTimestamp, NO_OBJECT, NO_PLAYER, playerTarget, type ObjectId, type PlayerId } from "../../kernel/ids";
@@ -575,6 +575,8 @@ export function conditionMet(game: Game, source: GameObject, trigger: TriggerCon
   if (e.kind === EventKind.ATTACKERS_DECLARED && e.amount <= 0) return false;
   const attacked = num(trigger.attacked);
   if (attacked && !attacksWhatItNames(game, source, attacked, e)) return false;
+  const toZones = numSet(trigger.to_zones);
+  if (toZones.size > 0 && (e.toZone === null || !toZones.has(e.toZone))) return false;
   const fromZones = numSet(trigger.from_zones);
   if (fromZones.size > 0 && (e.fromZone === null || !fromZones.has(e.fromZone))) return false;
   // A counter trigger that names a kind fires for that kind alone.
@@ -614,7 +616,7 @@ export function conditionMet(game: Game, source: GameObject, trigger: TriggerCon
   const room = num(trigger.room);
   if (room && (e.objectId !== source.id || e.amount !== room)) return false;
 
-  if (num(trigger.ordinal) && !isNthThisTurn(game, trigger, e)) return false;
+  if (num(trigger.ordinal) && !isNthThisTurn(game, trigger, e, source)) return false;
 
   // CR 702.55a
   if (flag(trigger.during_own_resolution) && (e.data.length === 0 || e.data[0] !== game.resolvingSpell)) return false;
@@ -628,8 +630,16 @@ export function conditionMet(game: Game, source: GameObject, trigger: TriggerCon
   return checkInterveningIf(game, source, trigger, e);
 }
 
-/** Whether this is the nth such event for this player this turn (counted after recording). */
-function isNthThisTurn(game: Game, trigger: TriggerCondition, e: GameEvent): boolean {
+/**
+ * Whether this is the nth such event for this player this turn (counted after
+ * recording). Becoming a target is counted per object: by your spells and
+ * abilities with "you control", else anyone's (CR 603.2). Python `_is_nth_this_turn`.
+ */
+function isNthThisTurn(game: Game, trigger: TriggerCondition, e: GameEvent, source: GameObject): boolean {
+  if (e.kind === EventKind.TARGETED) {
+    const who = trigger.source != null ? source.controller : "any";
+    return (game.turnHistory.get(targetedCountKey(e.objectId, who)) ?? 0) === num(trigger.ordinal);
+  }
   const total = game.turnHistory.get(turnHistoryCountKey(e.kind, e.player)) ?? 0;
   return total === num(trigger.ordinal);
 }

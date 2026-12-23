@@ -1,0 +1,214 @@
+{
+ "ir_version": 2,
+ "oracle_id": "89e17ccf-cde7-428d-bd64-47e2f79b40d7",
+ "name": "Siona, Captain of the Pyleas",
+ "card_hash": "da624558a91076997867860815c2647c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "89e17ccf-cde7-428d-bd64-47e2f79b40d7",
+  "name": "Siona, Captain of the Pyleas",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Siona, Captain of the Pyleas",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Soldier"
+     ]
+    },
+    "oracle_text": "When Siona enters, look at the top seven cards of your library. You may reveal an Aura card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\nWhenever an Aura you control becomes attached to a creature you control, create a 1/1 white Human Soldier creature token.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 17
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 17,
+  "commander_legal": true,
+  "edhrec_rank": 9493,
+  "scryfall_uri": "https://scryfall.com/card/thb/226/siona-captain-of-the-pyleas?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "89e17ccf-cde7-428d-bd64-47e2f79b40d7",
+   "name": "Siona, Captain of the Pyleas",
+   "face": 0,
+   "face_name": "Siona, Captain of the Pyleas",
+   "card_hash": "da624558a91076997867860815c2647c",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 10001,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 7
+       },
+       "text": "look at the top"
+      },
+      {
+       "$": "Effect",
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 28,
+         "targets": {
+          "$": "ObjectFilter",
+          "subtypes_all": [
+           "Aura"
+          ],
+          "from_pile": true,
+          "zones": {
+           "$set": []
+          },
+          "count": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "zone": 1,
+         "keywords": [
+          "reveal"
+         ],
+         "text": "reveal and put"
+        }
+       ],
+       "text": "may"
+      },
+      {
+       "$": "Effect",
+       "kind": 34,
+       "targets": {
+        "$": "ObjectFilter",
+        "from_pile": true
+       },
+       "keywords": [
+        "bottom",
+        "random"
+       ],
+       "text": "put on the bottom of library"
+      }
+     ],
+     "text": "When this enters, look at the top seven cards of your library. You may reveal an Aura card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Human",
+        "subtypes": [
+         "Human",
+         "Soldier"
+        ],
+        "colors": 1,
+        "power": {
+         "$": "Value",
+         "constant": 1
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "Whenever an Aura you control becomes attached to a creature you control, create a 1/1 white Human Soldier creature token.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        44
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "subtypes_all": [
+        "Aura"
+       ],
+       "controller": 1,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "controller": 1
+      },
+      "text": "whenever something becomes attached to something"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

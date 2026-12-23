@@ -87,8 +87,8 @@ describe("attached-object-static", () => {
     expect(understoodWording("attached-object-static", "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity.")).toBe(false);
     // Grants beside "loses all abilities" in one ability depend on their order (CR 613.7): not read.
     expect(attachedStaticOf("Enchanted creature has base power and toughness 0/2, has defender, and loses all abilities.")).toBeNull();
-    // "in addition to its other colors and types" adds a colour, which no effect does yet: not read.
-    expect(attachedStaticOf("Equipped creature gets +2/+2, has flying, and is a white Angel in addition to its other colors and types.")).toBeNull();
+    // "in addition to its other colors" alone (no types) isn't a wording of the kind: not read.
+    expect(attachedStaticOf("Equipped creature gets +2/+2 and is white in addition to its other colors.")).toBeNull();
   });
 
   it("Angelic Destiny: +4/+4, flying and first strike, an Angel as well as a Bear (CR 613.4c, 613.1f, 205.1b)", () => {
@@ -723,6 +723,79 @@ describe("attached-object-static", () => {
     expect(t.keywords(equipped)).toEqual(new Set(["flying", "haste", "vigilance"]));
     expect(t.keywords(bare).has("flying")).toBe(false);
     expect(t.keywords(theirs).has("flying")).toBe(false);
+  });
+
+  it("Luxior: +1/+1 for each counter of any kind on the equipped creature, not on Luxior (CR 122.1)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    const luxior = t.attach("Luxior, Giada's Gift", bears);
+    addCounters(bears, "+1/+1", 2);
+    addCounters(bears, "charge", 1);
+    addCounters(luxior, "loyalty", 4);
+    t.game.epoch += 1;
+    expect(pt(t, bears)).toEqual([2 + 2 + 3, 2 + 2 + 3]);
+  });
+
+  it("Aspect of Wolf: +X/+Y, half the Forests you control rounded down and up (CR 107.1a)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Aspect of Wolf", bears);
+    expect(pt(t, bears)).toEqual([2, 2]);
+    t.play("Forest");
+    expect(pt(t, bears)).toEqual([2, 3]);
+    t.play("Forest");
+    t.play("Forest");
+    t.play("Forest", 1);
+    expect(pt(t, bears)).toEqual([3, 4]);
+  });
+
+  it("One with the Stars: an enchantment and nothing else; the creature types go with the creature type (CR 205.1a)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears", 1);
+    t.attach("One with the Stars", bears, 0);
+    expect(t.chars(bears).typeLine.types).toBe(CardType.ENCHANTMENT);
+    expect(t.chars(bears).typeLine.subtypes).toEqual([]);
+    expect(canAttack(t.game, bears)).toBe(false);
+  });
+
+  it("Living Terrain on a Forest: a 5/6 green Treefolk creature that's still a Forest land (CR 205.1b)", () => {
+    const t = new Table();
+    const forest = t.play("Forest");
+    t.attach("Living Terrain", forest);
+    expect(t.chars(forest).typeLine.types).toBe(CardType.LAND | CardType.CREATURE);
+    expect(new Set(t.chars(forest).typeLine.subtypes)).toEqual(new Set(["Forest", "Treefolk"]));
+    expect(colours(t, forest)).toBe(Color.GREEN);
+    expect(pt(t, forest)).toEqual([5, 6]);
+    expect(options(t, forest)).toEqual([Color.GREEN]);
+  });
+
+  it("Angelic Armaments: +2/+2, flying, and white and an Angel in addition to its other colours and types (CR 105.3, 205.1b)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Angelic Armaments", bears);
+    expect(pt(t, bears)).toEqual([4, 4]);
+    expect(colours(t, bears)).toBe(Color.GREEN | Color.WHITE);
+    expect(new Set(t.chars(bears).typeLine.subtypes)).toEqual(new Set(["Bear", "Angel"]));
+    expect(t.keywords(bears).has("flying")).toBe(true);
+  });
+
+  it("Deep Freeze on Sublime Archangel: a 0/4 white and blue Angel Wall with defender only", () => {
+    const t = new Table();
+    const angel = t.play("Sublime Archangel");
+    t.attach("Deep Freeze", angel, 1);
+    expect(pt(t, angel)).toEqual([0, 4]);
+    expect(colours(t, angel)).toBe(Color.WHITE | Color.BLUE);
+    expect(new Set(t.chars(angel).typeLine.subtypes)).toEqual(new Set(["Angel", "Wall"]));
+    expect(kw(t, angel)).toEqual(["defender"]);
+  });
+
+  it("Ghoulflesh: -1/-1, and black and a Zombie besides", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Ghoulflesh", bears, 1);
+    expect(pt(t, bears)).toEqual([1, 1]);
+    expect(colours(t, bears)).toBe(Color.GREEN | Color.BLACK);
+    expect(new Set(t.chars(bears).typeLine.subtypes)).toEqual(new Set(["Bear", "Zombie"]));
   });
 
   it("an unread wording stays inactive: Commander's Plate gives nothing", () => {
