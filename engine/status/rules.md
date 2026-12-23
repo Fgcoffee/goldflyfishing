@@ -2229,3 +2229,24 @@ every step costs more.
   long as it's attacking", not a quality of the creature's characteristics,
   waits on conditions) and Armament of Nyx ("Otherwise, prevent all damage
   ...": prevention, not this kind). Both stay unread in the parser.
+- **Built: `attached-object-static`, "... gets an additional +N/+M as long
+  as <condition>.": 189 of 303 texts now (159 wordings, 189 cards)** (23
+  Dec; Taste for Mayhem, Patriarch's Desire, Strange Augmentation). CR
+  611.3a: the condition is the whole ability's, asked at every moment; it
+  is the parser's own reading of the phrase ("This creature has flying as
+  long as <condition>.", generated into attached_clauses.ts
+  ATTACHED_CONDITIONS by mtgfish.tools.attached_clauses), put on the
+  expanded ability's static_condition, so the layer system checks it as it
+  does any other. "You" and "your graveyard" are the Aura's controller's
+  (CR 109.5): the generator refuses a condition with any field that names
+  the object with the ability, which in the engine is the Aura and not the
+  creature. Tests: hand emptied and filled; a seventh card for threshold;
+  four card types for delirium, with the creature's controller's graveyard
+  not counting; an opponent's Taste for Mayhem on my creature reads the
+  opponent's hand. Refused: Favorable Destiny and Predator's Gambit ("its
+  controller controls another creature": the creature, read on the Aura,
+  would be the wrong object) and Brass Knuckles ("two or more Equipment are
+  attached to it", the same). The Runemarks are no longer this kind: the
+  merged parser reads them itself (GRANT_ABILITY with static_condition).
+- `attachedReads` (goad and the creature's own placeholders) now uses
+  static_effects.ts `functionsHere` and `standingConditionHolds`.

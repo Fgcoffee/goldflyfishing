@@ -8385,5 +8385,367 @@
    }
   ],
   "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "60e7517f-7cc5-4073-9f2c-3e6acb891128",
+  "name": "Taste for Mayhem",
+  "card_hash": "0f50940a63a1c27989688a217376a167",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "60e7517f-7cc5-4073-9f2c-3e6acb891128",
+   "name": "Taste for Mayhem",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Taste for Mayhem",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 8,
+        "text": "{R}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +2/+0.\nHellbent — Enchanted creature gets an additional +2/+0 as long as you have no cards in hand.",
+     "colors": 8,
+     "keywords": [
+      "Enchant",
+      "Hellbent"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 21294,
+   "scryfall_uri": "https://scryfall.com/card/rvr/127/taste-for-mayhem?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "60e7517f-7cc5-4073-9f2c-3e6acb891128",
+    "name": "Taste for Mayhem",
+    "face": 0,
+    "face_name": "Taste for Mayhem",
+    "card_hash": "0f50940a63a1c27989688a217376a167",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 0,
+        "text": "gets +2/+0"
+       }
+      ],
+      "text": "Enchanted creature gets +2/+0."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets an additional +2/+0 as long as you have no cards in hand."
+       }
+      ],
+      "text": "Enchanted creature gets an additional +2/+0 as long as you have no cards in hand."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "23b518ab-561f-4551-8270-082cde99b993",
+  "name": "Patriarch's Desire",
+  "card_hash": "962bd70b9fe6e99b7c2c428743939a8d",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "23b518ab-561f-4551-8270-082cde99b993",
+   "name": "Patriarch's Desire",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Patriarch's Desire",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 3,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +2/-2.\nThreshold — Enchanted creature gets an additional +2/-2 as long as there are seven or more cards in your graveyard.",
+     "colors": 4,
+     "keywords": [
+      "Enchant",
+      "Threshold"
+     ]
+    }
+   ],
+   "mana_value": 4,
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 31474,
+   "scryfall_uri": "https://scryfall.com/card/ody/156/patriarchs-desire?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "23b518ab-561f-4551-8270-082cde99b993",
+    "name": "Patriarch's Desire",
+    "face": 0,
+    "face_name": "Patriarch's Desire",
+    "card_hash": "962bd70b9fe6e99b7c2c428743939a8d",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": -2
+        },
+        "duration": 0,
+        "text": "gets +2/-2"
+       }
+      ],
+      "text": "Enchanted creature gets +2/-2."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets an additional +2/-2 as long as there are seven or more cards in your graveyard."
+       }
+      ],
+      "text": "Enchanted creature gets an additional +2/-2 as long as there are seven or more cards in your graveyard."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "5a499546-eab4-40e7-8f7b-4d318aa25810",
+  "name": "Strange Augmentation",
+  "card_hash": "240a6d853145e425a9ed55b093a97401",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "5a499546-eab4-40e7-8f7b-4d318aa25810",
+   "name": "Strange Augmentation",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Strange Augmentation",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1.\nDelirium — Enchanted creature gets an additional +2/+2 as long as there are four or more card types among cards in your graveyard.",
+     "colors": 4,
+     "keywords": [
+      "Delirium",
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 26536,
+   "scryfall_uri": "https://scryfall.com/card/emn/105/strange-augmentation?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "5a499546-eab4-40e7-8f7b-4d318aa25810",
+    "name": "Strange Augmentation",
+    "face": 0,
+    "face_name": "Strange Augmentation",
+    "card_hash": "240a6d853145e425a9ed55b093a97401",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "text": "gets +1/+1"
+       }
+      ],
+      "text": "Enchanted creature gets +1/+1."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets an additional +2/+2 as long as there are four or more card types among cards in your graveyard."
+       }
+      ],
+      "text": "Enchanted creature gets an additional +2/+2 as long as there are four or more card types among cards in your graveyard."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
  }
 ]

@@ -9,7 +9,7 @@
 
 import { register as registerReplacementEffect, replacementFromEffect, ReplacementKind } from "./cr600_spells_and_abilities/replacement";
 import { isStillPaired, pair } from "./cr700_additional_rules/soulbond";
-import type { Ability, Cost, Effect, ObjectFilter, TokenSpec } from "../ir";
+import type { Ability, Condition, Cost, Effect, ObjectFilter, TokenSpec } from "../ir";
 import { CardType, cardTypesOf, Color, Duration, Phase, SPELL_TYPES, Step, Zone } from "../kernel/enums";
 import { agentFor, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, turnHistoryCountKey, type Game, type SpellRider } from "../kernel/game";
 import { addCounters, ANY_COUNTER, counterCount, isLive, ObjectKind, removeCounters } from "../kernel/gameobject";
@@ -44,7 +44,8 @@ import { event, EventKind, LEAVE_BATTLEFIELD_KINDS } from "../kernel/events";
 import { commanderIdentity } from "./zones";
 import { flag, ir, list, num, strs } from "./ir_read";
 import { QUOTED_ABILITIES } from "./quoted_abilities";
-import { ATTACHED_CLAUSES, ATTACHED_QUOTED } from "./attached_clauses";
+import { ATTACHED_CLAUSES, ATTACHED_CONDITIONS, ATTACHED_QUOTED } from "./attached_clauses";
+import { functionsHere, standingConditionHolds } from "./static_effects";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
@@ -2426,7 +2427,8 @@ function attachedPiece(piece: string, read: AttachedRead, quotes: readonly strin
   const p = piece.trim();
   const lower = p.toLowerCase();
   const target = ATTACHED_OBJECT;
-  let m = /^gets ([+-]\d+)\/([+-]\d+)$/.exec(p);
+  // "gets an additional +2/+0" (Taste for Mayhem, after the Aura's own "gets +2/+0"): one more modification.
+  let m = /^gets (?:an additional )?([+-]\d+)\/([+-]\d+)$/.exec(p);
   // CR 613.4c, layer 7c.
   if (m !== null) return [{ $: "Effect", kind: ir("EffectKind.MODIFY_PT"), targets: target(), amount: { $: "Value", constant: Number(m[1]) }, amount2: { $: "Value", constant: Number(m[2]) }, duration: 0, text: p }];
   m = /^has base power and toughness (\d+)\/(\d+)$/.exec(p);
@@ -2564,9 +2566,18 @@ interface AttachedPlaceholder {
  * block."), all from one static ability of the Aura or Equipment, with its
  * timestamp (CR 613.7e). Null unless every piece is read.
  */
-export function attachedStaticOf(text: string): { effects: Record<string, unknown>[]; goaded: boolean; placeholders: AttachedPlaceholder[] } | null {
+export function attachedStaticOf(text: string): { effects: Record<string, unknown>[]; goaded: boolean; placeholders: AttachedPlaceholder[]; condition?: Condition } | null {
   const either = attachedOtherwiseOf(text);
   if (either !== undefined) return either;
+  // "Enchanted creature gets an additional +2/+0 as long as you have no cards in hand." (Taste for Mayhem): the condition
+  // is the whole ability's, asked at every moment (CR 611.3a), as the parser reads it (attached_clauses.ts); only
+  // conditions about the Aura's controller and the game, none about the creature itself.
+  const standing = /^(.+?) as long as (.+?)\.?$/i.exec(text.trim());
+  if (standing !== null && ATTACHED_CONDITIONS[standing[2]!] !== undefined) {
+    const read = attachedStaticOf(`${standing[1]}.`);
+    if (read === null || read.goaded || read.placeholders.length > 0 || read.condition !== undefined) return null;
+    return { ...read, condition: ATTACHED_CONDITIONS[standing[2]!] };
+  }
   // "Equipped creatures you control have flying and haste." (Dalakos): each creature you control with an Equipment
   // attached to it (CR 301.5), keywords only.
   const each = /^equipped creatures you control have ([a-z ,]+?)\.?$/i.exec(text.trim());
@@ -2659,7 +2670,9 @@ function attachedStatic(a: Ability): Ability {
   if (out !== undefined) return out;
   const effect = list(a.effects).find((e) => num(e.kind) === DUMMY && e.rule === "attached-object-static")!;
   const read = attachedStaticOf(String(effect.text ?? ""))!;
-  out = { ...a, effects: [...read.effects, ...(read.goaded || read.placeholders.length > 0 ? [effect] : [])] } as unknown as Ability;
+  const own = a.static_condition !== undefined && num(a.static_condition.kind) !== 0 ? a.static_condition : undefined;
+  const condition = read.condition === undefined ? own : own === undefined ? read.condition : ({ $: "Condition", kind: ir("ConditionKind.AND"), operands: [own, read.condition] } as unknown as Condition);
+  out = { ...a, ...(condition !== undefined ? { static_condition: condition } : {}), effects: [...read.effects, ...(read.goaded || read.placeholders.length > 0 ? [effect] : [])] } as unknown as Ability;
   EXPANDED.set(a, out);
   return out;
 }
@@ -2682,7 +2695,7 @@ function attachedReads(game: Game, obj: GameObject): [GameObject, NonNullable<Re
     const attachment = game.objects.get(id);
     if (attachment === undefined || attachment.zone !== Zone.BATTLEFIELD || attachment.phasedOut || attachment.attachedTo !== obj.id) continue;
     for (const ability of characteristicsOf(game, attachment).abilities as readonly Ability[]) {
-      if (num(ability.kind) !== STATIC || flag(ability.unparsed)) continue;
+      if (!functionsHere(attachment, ability) || !standingConditionHolds(game, attachment, ability)) continue;
       for (const e of list(ability.effects)) {
         if (num(e.kind) !== DUMMY || e.rule !== "attached-object-static") continue;
         const read = attachedStaticOf(String(e.text ?? ""));

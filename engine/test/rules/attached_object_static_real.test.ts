@@ -895,6 +895,57 @@ describe("attached-object-static", () => {
     expect(attachedStaticOf("Enchanted creature gets +3/+0 as long as it's attacking. Otherwise, it gets -2/-1.")).toBeNull();
   });
 
+  // "... as long as <condition>." ending the whole ability: the parser's condition, asked at every moment (CR 611.3a);
+  // "you" is the Aura's controller (CR 109.5), whoever controls the creature.
+  it("Taste for Mayhem: +2/+0, and another +2/+0 while its controller has no cards in hand", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Taste for Mayhem", bears);
+    expect(pt(t, bears)).toEqual([6, 2]);
+    createObject(t.game, cardOf("Forest"), 0, Zone.HAND);
+    t.game.epoch += 1;
+    expect(pt(t, bears)).toEqual([4, 2]);
+    // An opponent's Taste for Mayhem on my creature: the Aura's controller's hand (empty), not mine (a Forest).
+    const other = t.play("Grizzly Bears");
+    t.attach("Taste for Mayhem", other, 1);
+    expect(pt(t, other)).toEqual([6, 2]);
+  });
+
+  it("Patriarch's Desire: +2/-2, and another +2/-2 with seven or more cards in its controller's graveyard (threshold)", () => {
+    const t = new Table();
+    const wurm = t.play("Craw Wurm");
+    t.attach("Patriarch's Desire", wurm);
+    expect(pt(t, wurm)).toEqual([8, 2]);
+    for (let i = 0; i < 6; i += 1) createObject(t.game, cardOf("Forest"), 0, Zone.GRAVEYARD);
+    t.game.epoch += 1;
+    expect(pt(t, wurm)).toEqual([8, 2]);
+    createObject(t.game, cardOf("Forest"), 0, Zone.GRAVEYARD);
+    t.game.epoch += 1;
+    expect(pt(t, wurm)).toEqual([10, 0]);
+  });
+
+  it("Strange Augmentation: +1/+1, and another +2/+2 with four card types in its controller's graveyard (delirium)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears", 1);
+    t.attach("Strange Augmentation", bears);
+    expect(pt(t, bears)).toEqual([3, 3]);
+    // The creature's controller's graveyard doesn't count.
+    for (const name of ["Forest", "Grizzly Bears", "Sol Ring", "Ghoulflesh"]) createObject(t.game, cardOf(name), 1, Zone.GRAVEYARD);
+    t.game.epoch += 1;
+    expect(pt(t, bears)).toEqual([3, 3]);
+    for (const name of ["Forest", "Grizzly Bears", "Sol Ring"]) createObject(t.game, cardOf(name), 0, Zone.GRAVEYARD);
+    t.game.epoch += 1;
+    expect(pt(t, bears)).toEqual([3, 3]);
+    createObject(t.game, cardOf("Ghoulflesh"), 0, Zone.GRAVEYARD);
+    t.game.epoch += 1;
+    expect(pt(t, bears)).toEqual([5, 5]);
+  });
+
+  it("a condition about the creature itself isn't read: Favorable Destiny, Brass Knuckles", () => {
+    expect(attachedStaticOf("Enchanted creature has shroud as long as its controller controls another creature.")).toBeNull();
+    expect(attachedStaticOf("Equipped creature has double strike as long as two or more Equipment are attached to it.")).toBeNull();
+  });
+
   it("an unread wording stays inactive: Commander's Plate gives nothing", () => {
     const t = new Table();
     const bears = t.play("Grizzly Bears");
