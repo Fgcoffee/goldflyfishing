@@ -478,6 +478,15 @@ def _effect_names_target(stream: Stream) -> bool:
     return found is not None and re.search(r"\b(target|cards?)\b", effect[: found.start()]) is None
 
 
+def _names_targets_plurally(stream: Stream) -> bool:
+    """Whether the effect names the targets only as "those <noun>", never
+    "it" or "that <noun>" (which of them?)."""
+    effect = " ".join(t.lower for t in stream.tokens[stream.mark() :])
+    effect = re.sub(r"\([^)]*(\)|$)", " ", effect)
+    found = [m.group(0) for m in _NAMES_TARGET.finditer(effect)]
+    return bool(found) and all(word.startswith("those") for word in found)
+
+
 def _target_named_safely(stream: Stream) -> bool:
     """Whether an effect that names the spell's one target ("it", "that
     creature") can be read as naming it (``remembers_target``): only when the
@@ -539,13 +548,16 @@ def _spell_that_targets(stream: Stream, spec):
             return spec
         targeted = replace(targeted, has_counter="", modified=True)
     effect = " ".join(t.lower for t in stream.tokens[stream.mark() :])
-    refers_to_targets = " those " in f" {effect} " or "that many" in effect
+    # "one or more creatures, those creatures gain flying" (Storm, Windrider):
+    # the spell's targets that are such things; "that many" is a count of
+    # them, which no amount here says.
+    plural = multiple and _names_targets_plurally(stream)
     if (
         targeted is None
         or not stream.at(",")
         or targeted.includes_players
-        or (multiple and refers_to_targets)
-        or (_effect_names_target(stream) and not (targeted.source_only and _target_named_safely(stream)))
+        or (multiple and "that many" in effect)
+        or (_effect_names_target(stream) and not ((targeted.source_only or plural) and _target_named_safely(stream)))
     ):
         stream.reset(look)
         return spec
@@ -859,9 +871,10 @@ def _and_whenever(stream: Stream, first: TriggerCondition) -> TriggerCondition |
     ``alternatives`` as an "or" between subjects is. Returns ``first``
     untouched (the trigger then reads only partly, as before) when no "and
     when/whenever/at" follows, when the second half doesn't read, or when
-    the halves can't share one ability: a cast trigger works on the stack and a dies trigger from the
-    graveyard, while the other half works on the battlefield, and one
-    ability has one set of zones it functions in."""
+    the halves can't share one ability: "when this is put into a graveyard"
+    works from the graveyard while the other half works on the battlefield.
+    A "when you cast this spell" half works on the stack (CR 113.6k), which
+    the engines check per half."""
     from dataclasses import replace
 
     mark = stream.mark()
@@ -892,7 +905,17 @@ def _and_whenever(stream: Stream, first: TriggerCondition) -> TriggerCondition |
     if not stream.at(","):
         stream.reset(mark)
         return first
-    off_battlefield = {EventKind.CAST_SPELL, EventKind.DIES, EventKind.LEAVES_BATTLEFIELD, EventKind.PUT_INTO_GRAVEYARD}
+    # What this object's own event triggers from somewhere other than the
+    # battlefield: cast on the stack, discarded or put into a graveyard from
+    # the graveyard it went to (CR 113.6k). Its dying or leaving the
+    # battlefield isn't among these: a leaves-the-battlefield ability looks
+    # back in time and triggers from the battlefield (CR 603.10a, 603.6c), as
+    # the other half does ("when you cast this spell and when this creature
+    # dies", Eldrazi Repurposer).
+    off_battlefield = {
+        EventKind.CAST_SPELL, EventKind.PUT_INTO_GRAVEYARD, EventKind.DISCARDED, EventKind.EXILED,
+        EventKind.RETURNED_TO_HAND, EventKind.SHUFFLED_INTO_LIBRARY, EventKind.REVEALED,
+    }  # fmt: skip
     # "When you cast this spell and whenever this creature attacks"
     # (Cityscape Leveler): CR 113.6k, a trigger condition that can't trigger
     # from the battlefield functions where it can, the other condition of the
@@ -1056,7 +1079,10 @@ def _during_tail(stream: Stream, condition: TriggerCondition | None = None) -> C
     else:
         stream.reset(mark)
         return None
-    if not (stream.at(",") or stream.at("if")):
+    # "Whenever an opponent casts a spell during your turn and when this
+    # creature dies" (Voice of Resurgence): the tail ends the first half.
+    and_when = stream.at("and") and stream.tokens[stream.mark() + 1].lower in ("when", "whenever")
+    if not (stream.at(",") or stream.at("if") or and_when):
         stream.reset(mark)
         return None
     return condition

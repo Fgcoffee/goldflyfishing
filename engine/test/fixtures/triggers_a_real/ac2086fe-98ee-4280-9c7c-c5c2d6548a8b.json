@@ -49,7 +49,7 @@
    "face": 0,
    "face_name": "Burst Lightning",
    "card_hash": "6e2e58091a87cd647aaab77e50f2f625",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -95,34 +95,62 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-plain-it-deals-damage",
-       "text": "it deals 4 damage instead ."
+       "kind": 1,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_any": 38,
+        "includes_players": true
+       },
+       "is_targeted": true,
+       "condition": {
+        "$": "Condition",
+        "kind": 14,
+        "text": "it was kicked"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 50,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_any": 38,
+          "includes_players": true
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 4
+         },
+         "is_targeted": true,
+         "same_target": true,
+         "text": "deal damage to any target"
+        }
+       ],
+       "otherwise": [
+        {
+         "$": "Effect",
+         "kind": 50,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_any": 38,
+          "includes_players": true
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 2
+         },
+         "is_targeted": true,
+         "same_target": true,
+         "text": "deal damage to any target"
+        }
+       ],
+       "text": "target, then if ... instead"
       }
      ],
      "text": "this deals 2 damage to any target. If this spell was kicked, it deals 4 damage instead."
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "this deals 2 damage to any target. If this spell was kicked, it deals 4 damage instead.",
-     "reason": "not fully consumed",
-     "consumed": 14,
-     "remaining": [
-      "it",
-      "deals",
-      "4",
-      "damage",
-      "instead",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

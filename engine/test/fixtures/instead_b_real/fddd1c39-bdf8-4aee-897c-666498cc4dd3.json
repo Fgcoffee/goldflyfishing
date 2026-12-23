@@ -1,0 +1,127 @@
+{
+ "ir_version": 2,
+ "oracle_id": "fddd1c39-bdf8-4aee-897c-666498cc4dd3",
+ "name": "Withering Curse",
+ "card_hash": "836fc8497fa20bea0689a08c335c726f",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "fddd1c39-bdf8-4aee-897c-666498cc4dd3",
+  "name": "Withering Curse",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Withering Curse",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "All creatures get -2/-2 until end of turn.\nInfusion — If you gained life this turn, destroy all creatures instead.",
+    "colors": 4,
+    "keywords": [
+     "Infusion"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 9456,
+  "scryfall_uri": "https://scryfall.com/card/sos/105/withering-curse?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "fddd1c39-bdf8-4aee-897c-666498cc4dd3",
+   "name": "Withering Curse",
+   "face": 0,
+   "face_name": "Withering Curse",
+   "card_hash": "836fc8497fa20bea0689a08c335c726f",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 8,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "event_kinds": [
+         {
+          "$int": 62
+         }
+        ],
+        "text": "gained ... this turn"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 29,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 4
+         },
+         "text": "destroy"
+        }
+       ],
+       "otherwise": [
+        {
+         "$": "Effect",
+         "kind": 140,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 4
+         },
+         "amount": {
+          "$": "Value",
+          "constant": -2
+         },
+         "amount2": {
+          "$": "Value",
+          "constant": -2
+         },
+         "duration": 1,
+         "text": "gets -2/-2"
+        }
+       ],
+       "text": "if ... instead"
+      }
+     ],
+     "text": "All creatures get -2/-2 until end of turn. If you gained life this turn, destroy all creatures instead."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
