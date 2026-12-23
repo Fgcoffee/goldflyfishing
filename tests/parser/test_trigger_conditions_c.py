@@ -293,3 +293,43 @@ def test_zone_change_near_misses():
     assert _whole("Whenever a creature you control transforms into a Phyrexian, draw a card.") is None
     assert _whole("Whenever an Aura becomes attached to this creature or another creature, draw a card.") is None
     assert _whole("Whenever a creature leaves the battlefield without dying or being sacrificed, draw a card.") is None
+
+
+# -- group 4 -----------------------------------------------------------------
+
+
+def test_draws_except_the_first_in_their_draw_step(card_db):
+    ability = _ability(card_db, "Xyris, the Writhing Storm", "Whenever an opponent draws")
+    t = ability.trigger
+    assert t.event_kinds == frozenset({EventKind.DREW_CARD})
+    assert t.players.scope is PlayerScope.OPPONENT
+    assert t.trigger_if.kind is ConditionKind.NOT
+    assert t.trigger_if.operands[0].kind is ConditionKind.FIRST_DRAW_IN_OWN_DRAW_STEP
+    assert not t.intervening_if.operands and t.intervening_if.kind is ConditionKind.ALWAYS
+    assert _dummies(ability) == []
+
+
+def test_during_their_turn_after_a_players_event(card_db):
+    t = _ability(card_db, "The Council of Four", "Whenever a player draws their second").trigger
+    assert t.event_kinds == frozenset({EventKind.DREW_CARD}) and t.ordinal == 2
+    assert t.intervening_if.kind is ConditionKind.EVENT_PLAYERS_TURN
+    t = _ability(card_db, "Valgavoth, Harrower of Souls", "Whenever an opponent loses life").trigger
+    assert t.event_kinds == frozenset({EventKind.LIFE_LOST}) and t.ordinal == 1
+    assert t.intervening_if.kind is ConditionKind.EVENT_PLAYERS_TURN
+    t = _ability(card_db, "Cat Collector", "Whenever you gain life").trigger
+    assert t.ordinal == 1 and t.intervening_if.kind is ConditionKind.IS_YOUR_TURN
+
+
+def test_first_or_second_and_fifth_card(card_db):
+    t = _ability(card_db, "Lady Octopus, Inspired Inventor", "Whenever you draw").trigger
+    assert sorted(a.ordinal for a in t.alternatives) == [1, 2]
+    t = _ability(card_db, "Alandra, Sky Dreamer", "Whenever you draw your fifth").trigger
+    assert t.ordinal == 5
+
+
+def test_during_their_turn_near_misses():
+    # A cast stays off (its body's "they"); a fourth spell isn't counted by noun.
+    assert _whole("Whenever an opponent casts a spell during their turn, they can't attack you.") is None
+    assert _whole("Whenever you cast your fourth noncreature spell each turn, draw a card.") is None
+    # "for the first time" alone, without "each turn" or a turn of theirs.
+    assert _whole("Whenever an opponent loses life for the first time, draw a card.") is None

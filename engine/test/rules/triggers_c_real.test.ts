@@ -7,16 +7,17 @@ import { describe, expect, it } from "vitest";
 import type { TriggerCondition } from "../../src/ir";
 import { Phase, Step, Zone } from "../../src/kernel/enums";
 import { createObject, type Game } from "../../src/kernel/game";
-import type { GameObject } from "../../src/kernel/gameobject";
+import { isToken, type GameObject } from "../../src/kernel/gameobject";
 import { EventKind, event } from "../../src/kernel/events";
 import { draw } from "../../src/rules/cr100_game_concepts/actions";
 import { ActionKind, PassingAgent, perform, settle } from "../../src/rules/cr100_game_concepts/priority";
 import { declareAttackers } from "../../src/rules/cr500_turn_structure/combat";
+import { DEFAULT_TURN_OPTIONS, turnBasedActions } from "../../src/rules/cr500_turn_structure/turn";
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
 import { conditionMet } from "../../src/rules/cr600_spells_and_abilities/triggers";
 import { legalActions } from "../../src/rules/legality";
 import { moveObject } from "../../src/rules/zones";
-import { addCounters, attach, destroy, exile } from "../../src/rules/cr100_game_concepts/actions";
+import { addCounters, attach, destroy, exile, gainLife, loseLife } from "../../src/rules/cr100_game_concepts/actions";
 import { ExtraBoard, extraCard, extraDocument } from "./extra_cards";
 
 function board(): ExtraBoard {
@@ -403,5 +404,154 @@ describe("zone-change, haunt, attach and transform triggers", () => {
     expect(conditionMet(b.game, inquisitor, trigger, transformed(inquisitor))).toBe(true); // a Phyrexian, yours
     const theirs = b.play("Norn's Inquisitor", 1);
     expect(conditionMet(b.game, inquisitor, trigger, transformed(theirs))).toBe(false);
+  });
+});
+
+describe("draws except the first in a player's own draw step (CR 504.1)", () => {
+  function drawBoard(): [ExtraBoard, GameObject] {
+    const b = board();
+    const xyris = b.play("Xyris, the Writhing Storm", 0);
+    for (const p of [0, 1]) for (let i = 0; i < 10; i += 1) createObject(b.game, extraCard("Forest"), p, Zone.LIBRARY);
+    return [b, xyris];
+  }
+  function snakes(b: ExtraBoard): number {
+    return [...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && isToken(o) && o.controller === 0).length;
+  }
+
+  it("Xyris: an opponent's draw-step draw doesn't trigger it; their second card in that step does", () => {
+    const [b, xyris] = drawBoard();
+    b.game.activePlayer = 1;
+    b.game.phase = Phase.BEGINNING;
+    b.game.step = Step.DRAW;
+    turnBasedActions(b.game, Step.DRAW, DEFAULT_TURN_OPTIONS);
+    settle(b.game);
+    expect(triggersFrom(b, xyris)).toBe(0);
+    draw(b.game, 1, 1); // a second card in the same draw step
+    settle(b.game);
+    expect(triggersFrom(b, xyris)).toBe(1);
+    resolveAll(b);
+    expect(snakes(b)).toBe(1);
+  });
+
+  it("Xyris: an opponent's draw outside their draw step triggers it, and so does the first card of a draw step that isn't theirs", () => {
+    const [b, xyris] = drawBoard();
+    draw(b.game, 1, 1); // player 0's main phase
+    settle(b.game);
+    expect(triggersFrom(b, xyris)).toBe(1);
+    resolveAll(b);
+    b.game.phase = Phase.BEGINNING;
+    b.game.step = Step.DRAW;
+    turnBasedActions(b.game, Step.DRAW, DEFAULT_TURN_OPTIONS); // player 0's own draw: not an opponent
+    settle(b.game);
+    expect(triggersFrom(b, xyris)).toBe(0);
+    draw(b.game, 1, 1); // player 1 draws during player 0's draw step
+    settle(b.game);
+    expect(triggersFrom(b, xyris)).toBe(1);
+  });
+
+  it("Xyris: a player who drew earlier in the turn still has a first card in their draw step", () => {
+    const [b, xyris] = drawBoard();
+    b.game.activePlayer = 1;
+    b.game.phase = Phase.BEGINNING;
+    b.game.step = Step.UPKEEP;
+    draw(b.game, 1, 1); // in their upkeep: triggers
+    settle(b.game);
+    expect(triggersFrom(b, xyris)).toBe(1);
+    resolveAll(b);
+    b.game.step = Step.DRAW;
+    turnBasedActions(b.game, Step.DRAW, DEFAULT_TURN_OPTIONS);
+    settle(b.game);
+    expect(triggersFrom(b, xyris)).toBe(0);
+  });
+});
+
+describe('"during their turn", "for the first time during each of their turns", more ordinals', () => {
+  function libraries(b: ExtraBoard): void {
+    for (const p of [0, 1]) for (let i = 0; i < 10; i += 1) createObject(b.game, extraCard("Forest"), p, Zone.LIBRARY);
+  }
+
+  it("The Council of Four: a player's second card on their own turn triggers it; on another's turn it doesn't", () => {
+    const b = board();
+    libraries(b);
+    const council = b.play("The Council of Four", 0);
+    b.game.activePlayer = 1;
+    draw(b.game, 0, 2); // player 0's second card, on player 1's turn
+    settle(b.game);
+    expect(triggersFrom(b, council)).toBe(0);
+    draw(b.game, 1, 1);
+    settle(b.game);
+    expect(triggersFrom(b, council)).toBe(0);
+    draw(b.game, 1, 1); // player 1's second, on their turn
+    settle(b.game);
+    expect(triggersFrom(b, council)).toBe(1);
+    resolveAll(b);
+    draw(b.game, 1, 1); // their third
+    settle(b.game);
+    expect(triggersFrom(b, council)).toBe(0);
+  });
+
+  it("Valgavoth: an opponent's first life loss on their own turn triggers it, once; on your turn it doesn't", () => {
+    const b = board();
+    libraries(b);
+    const valgavoth = b.play("Valgavoth, Harrower of Souls", 0);
+    loseLife(b.game, 1, 2); // your turn
+    settle(b.game);
+    expect(triggersFrom(b, valgavoth)).toBe(0);
+    b.game.turnHistory.clear(); // a new turn: theirs
+    b.game.activePlayer = 1;
+    loseLife(b.game, 1, 2);
+    settle(b.game);
+    expect(triggersFrom(b, valgavoth)).toBe(1);
+    resolveAll(b);
+    expect(counters(now(b.game, valgavoth), "+1/+1")).toBe(1);
+    loseLife(b.game, 1, 2); // the second time this turn
+    settle(b.game);
+    expect(triggersFrom(b, valgavoth)).toBe(0);
+  });
+
+  it("Cat Collector: your first life gain on your turn makes a Cat; on an opponent's turn nothing", () => {
+    const b = board();
+    const collector = b.play("Cat Collector", 0);
+    b.game.activePlayer = 1;
+    gainLife(b.game, 0, 3);
+    settle(b.game);
+    expect(triggersFrom(b, collector)).toBe(0);
+    b.game.turnHistory.clear();
+    b.game.activePlayer = 0;
+    gainLife(b.game, 0, 3);
+    settle(b.game);
+    expect(triggersFrom(b, collector)).toBe(1);
+    gainLife(b.game, 0, 3);
+    settle(b.game);
+    expect(triggersFrom(b, collector)).toBe(1); // still the one
+  });
+
+  it("Lady Octopus: your first and your second card each trigger it, the third doesn't", () => {
+    const b = board();
+    libraries(b);
+    const octopus = b.play("Lady Octopus, Inspired Inventor", 0);
+    const seen: number[] = [];
+    for (let i = 0; i < 3; i += 1) {
+      draw(b.game, 0, 1);
+      settle(b.game);
+      seen.push(triggersFrom(b, octopus));
+      resolveAll(b);
+    }
+    expect(seen).toEqual([1, 1, 0]);
+    expect(counters(now(b.game, octopus), "ingenuity")).toBe(2);
+  });
+
+  it("Alandra: your fifth card each turn meets its trigger, not the fourth or sixth (its body is still a placeholder)", () => {
+    const b = board();
+    libraries(b);
+    const alandra = b.play("Alandra, Sky Dreamer", 0);
+    const ability = extraDocument("Alandra, Sky Dreamer").faces[0]!.abilities!.find((a) => (a.text ?? "").includes("fifth"))!;
+    const seen: boolean[] = [];
+    for (let i = 0; i < 6; i += 1) {
+      const [card] = draw(b.game, 0, 1);
+      seen.push(conditionMet(b.game, alandra, ability.trigger as TriggerCondition, event(EventKind.DREW_CARD, { objectId: card!.id, player: 0, amount: 1 })));
+      resolveAll(b);
+    }
+    expect(seen).toEqual([false, false, false, false, true, false]);
   });
 });

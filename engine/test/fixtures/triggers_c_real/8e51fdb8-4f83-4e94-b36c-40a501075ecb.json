@@ -1,0 +1,171 @@
+{
+ "ir_version": 2,
+ "oracle_id": "8e51fdb8-4f83-4e94-b36c-40a501075ecb",
+ "name": "Lady Octopus, Inspired Inventor",
+ "card_hash": "d88d1ae00d6256d0b44743b3cead5e59",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "8e51fdb8-4f83-4e94-b36c-40a501075ecb",
+  "name": "Lady Octopus, Inspired Inventor",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Lady Octopus, Inspired Inventor",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Scientist",
+      "Villain"
+     ]
+    },
+    "oracle_text": "Whenever you draw your first or second card each turn, put an ingenuity counter on Lady Octopus.\n{T}: You may cast an artifact spell from your hand with mana value less than or equal to the number of ingenuity counters on Lady Octopus without paying its mana cost.",
+    "power": "0",
+    "toughness": "2",
+    "colors": 2
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 5061,
+  "scryfall_uri": "https://scryfall.com/card/spm/35/lady-octopus-inspired-inventor?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "8e51fdb8-4f83-4e94-b36c-40a501075ecb",
+   "name": "Lady Octopus, Inspired Inventor",
+   "face": 0,
+   "face_name": "Lady Octopus, Inspired Inventor",
+   "card_hash": "d88d1ae00d6256d0b44743b3cead5e59",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "ingenuity",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever you draw your first or second card each turn, put an ingenuity counter on this.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        80
+       ]
+      },
+      "alternatives": [
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          80
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "ordinal": 1,
+        "text": "whenever a player draws"
+       },
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          80
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "ordinal": 2,
+        "text": "whenever a player draws"
+       }
+      ],
+      "text": "whenever a player draws one of those cards"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 103,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 1,
+        "zones": {
+         "$set": [
+          1
+         ]
+        },
+        "owner": 1,
+        "is_ability": false,
+        "mana_value": {
+         "$": "NumericConstraint",
+         "comparison": 3,
+         "value": {
+          "$": "Value",
+          "kind": 10,
+          "counter_type": "ingenuity"
+         }
+        },
+        "count": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "you may play it"
+      }
+     ],
+     "text": "{T}: You may cast an artifact spell from your hand with mana value less than or equal to the number of ingenuity counters on this without paying its mana cost.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

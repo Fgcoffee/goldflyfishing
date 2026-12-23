@@ -1122,6 +1122,15 @@ class ConditionKind(IntEnum):
     VALUE_COMPARE = 2003
     #: The parser could not read the clause. A condition that is never true is
     #: the safe failure: the ability simply does not apply.
+    #: "except the first one they draw in each of their draw steps" (CR
+    #: 504.1): the draw being matched (the trigger's DREW_CARD event) is the
+    #: first card its player has drawn in this step, and this is their own
+    #: draw step. Asked of the event, as part of the trigger event.
+    FIRST_DRAW_IN_OWN_DRAW_STEP = 7101
+    #: "during their turn", "during each of their turns" after a player's
+    #: event: the trigger event's player (who drew, gained or lost life, or
+    #: cast the spell) is the active player (CR 102.1).
+    EVENT_PLAYERS_TURN = 7102
     UNPARSED = 99
 
 

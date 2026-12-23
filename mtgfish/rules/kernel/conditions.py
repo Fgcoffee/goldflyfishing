@@ -406,6 +406,25 @@ def holds(
     if kind is ConditionKind.ATTACKING_PLAYER_WITH_MOST_LIFE:
         return _attacking_the_most_life(game, source)
 
+    if kind is ConditionKind.EVENT_PLAYERS_TURN:
+        return event is not None and int(event.player) >= 0 and int(event.player) == int(game.active_player)
+
+    if kind is ConditionKind.FIRST_DRAW_IN_OWN_DRAW_STEP:
+        # CR 504.1: in the drawing player's own draw step, the card that
+        # takes their draws this turn one past the count as the step began.
+        from .enums import Step
+        from .events import EventKind
+        from .game import draw_step_start_key
+
+        if event is None or event.kind is not EventKind.DREW_CARD:
+            return False
+        who = int(event.player)
+        if game.step is not Step.DRAW or int(game.active_player) != who:
+            return False
+        start = game.turn_history.get(draw_step_start_key(who))
+        drawn = game.turn_history.get((int(EventKind.DREW_CARD), who, "count"), 0)
+        return start is not None and drawn == start + 1
+
     if kind is ConditionKind.YOU_HAVE_MOST_LIFE:
         # No player still in the game has more life than you (a tie counts).
         living = [p.life for p in game.players if not p.has_lost]

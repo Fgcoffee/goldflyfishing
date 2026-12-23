@@ -1397,6 +1397,25 @@ things, which I haven't started (for the auditor to decide):
   (Eriette). "A permanent you control transforms into <X>" (Norn's
   Inquisitor, Cult of the Waxing Moon; CR 701.27). Tests:
   `triggers_c_real.test.ts`, `tests/parser/test_trigger_conditions_c.py`.
+- **Triggers, list C (23 Dec): draws and turns.** "Whenever an opponent
+  draws a card except the first one they draw in each of their draw steps"
+  (Xyris, Leela; CR 504.1): DREW_CARD with `trigger_if` NOT
+  FIRST_DRAW_IN_OWN_DRAW_STEP, the draw step noting each active player's
+  draws so far as it begins (turn history), so the first card of the step
+  is the one past that count, in their own draw step only. Orcish
+  Bowmasters' trigger now reads but its body doesn't ("amass Orcs 1", the
+  subtype form of CR 701.47a, isn't built): still off. "During their turn",
+  "during each of their (your) turns" after a draw or a life gain or loss
+  (ConditionKind EVENT_PLAYERS_TURN, the event's player is the active
+  player): The Council of Four's draw half, Valgavoth, Cat Collector ("for
+  the first time during each of ..." is the first this turn, on their
+  turn). "Your fifth card" (Alandra) and "your first or second card" (Lady
+  Octopus, two halves). Refused: "during their turn" after a cast (Sandswirl
+  Wanderglyph's "they can't attack you" reads "they" as the spell; Council
+  of Four's cast half waits with it), "your fourth noncreature spell" (the
+  spell count isn't by noun, F132). Doubt: a first draw that a replacement
+  skips (Notion Thief) leaves the next draw in the step counted as the
+  first. Tests: `triggers_c_real.test.ts`, `tests/rules/test_triggers_c_board.py`.
 - **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
   blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
   both engines once for each (blocker, attacker) pair with the attacker as
@@ -2288,3 +2307,24 @@ every step costs more.
   merged parser reads them itself (GRANT_ABILITY with static_condition).
 - `attachedReads` (goad and the creature's own placeholders) now uses
   static_effects.ts `functionsHere` and `standingConditionHolds`.
+- **Built: `attached-object-static`, Astrologian's Planisphere and Lush
+  Growth: 191 of 303 texts now (161 wordings, 191 cards)** (23 Dec). The
+  Planisphere's quoted "Whenever you cast a noncreature spell and whenever
+  you draw your third card each turn, put a +1/+1 counter on this
+  creature." is now read in full by the parser (one trigger with two
+  alternatives, CR 603.2; the third draw by ordinal), so it's in
+  attached_clauses.ts; "you" is the creature's controller, the granted
+  ability's controller. Test: Brainstorm on its own puts two counters (the
+  noncreature spell, the third card drawn). Lush Growth: "Enchanted land is
+  a Mountain, Forest, and Plains." is CR 305.7: the land loses its other
+  land types and its rules-text abilities, keeps its other types, and has
+  the three mana abilities (SET_TYPE's basic land type form, layer 4, as
+  Blood Moon is built). Tests: Shivan Reef taps for {R}, {G} or {W} only;
+  Dryad Arbor stays a Dryad creature land. Refused: Instill Furor (its
+  quote now reads in full, but "unless it attacked this turn" is read as
+  the remembered object, and an end step trigger remembers none, so it
+  would sacrifice the creature even after it attacked); "Put a blood/aim
+  counter on this" (a bare "this" on an Equipment is the Equipment, CR
+  201.5); Blossombind's "can't have counters put on it" (counters are put
+  on outside the one function that could check it: costs, the stack,
+  replacement effects).
