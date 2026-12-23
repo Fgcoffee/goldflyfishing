@@ -248,3 +248,48 @@ describe("a blue, black, or red spell: God-Pharaoh's Faithful", () => {
     expect(life(b, 0)).toBe(before + 2);
   });
 });
+
+describe("a spell with {X} in its mana cost: Elementalist's Palette", () => {
+  it("Blaze (X) puts two charge counters; Shock doesn't", () => {
+    const b = board();
+    const palette = b.play("Elementalist's Palette", 0);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    const blaze = b.hand("Blaze", 0);
+    addMana(player(b.game, 0).manaPool, manaKind(Color.RED), 1);
+    addMana(player(b.game, 0).manaPool, manaKind(Color.NONE), 2);
+    const act = legalActions(b.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === blaze.id);
+    expect(act).toBeDefined();
+    expect(perform(b.game, 0, { ...act!, xValue: 2, targets: [[playerTarget(1)]] })).toBe(true);
+    const before = b.game.stack.length;
+    settle(b.game);
+    expect(b.game.stack.length - before).toBe(1);
+    resolveAll(b);
+    expect(counterCount(current(b, palette), "charge")).toBe(2);
+  });
+});
+
+describe("a kicked spell: Vine Gecko", () => {
+  it("Burst Lightning kicked puts a +1/+1 counter; unkicked doesn't", () => {
+    const b = board();
+    const gecko = b.play("Vine Gecko", 0);
+    const cast = (kicked: boolean): number => {
+      const card = b.hand("Burst Lightning", 0);
+      addMana(player(b.game, 0).manaPool, manaKind(Color.RED), 1);
+      addMana(player(b.game, 0).manaPool, manaKind(Color.NONE), 4);
+      const act = legalActions(b.game, 0).find(
+        (a) => a.kind === ActionKind.CAST_SPELL && a.source === card.id && a.additionalCosts.length > 0 === kicked,
+      );
+      expect(act, `kicked ${kicked}`).toBeDefined();
+      expect(perform(b.game, 0, { ...act!, targets: [[playerTarget(1)]] })).toBe(true);
+      const before = b.game.stack.length;
+      settle(b.game);
+      return b.game.stack.length - before;
+    };
+    expect(cast(false)).toBe(0);
+    resolveAll(b);
+    expect(cast(true)).toBe(1);
+    resolveAll(b);
+    expect(counterCount(current(b, gecko), "+1/+1")).toBe(1);
+  });
+});

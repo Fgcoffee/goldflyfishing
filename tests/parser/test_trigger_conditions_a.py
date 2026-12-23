@@ -191,3 +191,39 @@ def test_outlaw_spell():
     assert whole
     assert set(t.subject.subtypes_any) == {"Assassin", "Mercenary", "Pirate", "Rogue", "Warlock"}
     assert t.subject.zones == frozenset({Zone.STACK})
+
+
+# -- "a spell with {X} in its mana cost", "a kicked spell" -------------------
+
+
+def test_spell_with_x():
+    t, whole = _read("Whenever you cast a spell with {X} in its mana cost, put two charge counters on this artifact.")
+    assert whole and t.subject.mana_cost_has_x is True
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # The effect's X is the spell's, not the source's.
+        "Whenever you cast a spell with {X} in its mana cost, create a 0/0 green Hydra creature token, then put X +1/+1 counters on it.",
+        # The ordinal would count every spell, not only those with {X}.
+        "Whenever you cast your first spell with {X} in its mana cost each turn, put two +1/+1 counters on this.",
+    ],
+)
+def test_spell_with_x_refused(text):
+    stream = Stream.of(text)
+    t = parse_trigger(stream)
+    assert t is None or stream.tokens[stream.mark() - 1].text != ","
+
+
+def test_kicked_spell():
+    from mtgfish.rules.kernel.query import ConditionKind
+
+    t, whole = _read("Whenever you cast a kicked spell, put a +1/+1 counter on this creature.")
+    assert whole
+    assert t.subject.zones == frozenset({Zone.STACK})
+    cond = t.intervening_if
+    assert cond.kind is ConditionKind.OR
+    # CR 702.33c-d: a multikicker cost is a kicker cost.
+    assert {c.keyword for c in cond.operands} == {"kicker", "multikicker"}
+    assert all(c.kind is ConditionKind.WAS_KICKED and c.filter.remembered for c in cond.operands)

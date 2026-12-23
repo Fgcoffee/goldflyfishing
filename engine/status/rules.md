@@ -1287,6 +1287,17 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "a spell with {X} in its mana cost", "a
+  kicked spell".** ObjectFilter `mana_cost_has_x` (CR 107.3): an {X} among
+  the spell's mana cost symbols. Refused when the effect speaks of X (the
+  spell's X, which the effect would read as the source's: Zaxara,
+  Geometer's Arthropod) and with an ordinal ("your first spell with {X}
+  ... each turn" counts only those; the ordinal counts every spell). "A
+  kicked spell": an intervening-if on the spell the trigger is about, any
+  of its kicker costs paid (CR 702.33d; multikicker is kicker, 702.33c), a
+  fact of its casting, so the same on resolution. Tests:
+  `triggers_a_real.test.ts` (Elementalist's Palette with Blaze and Shock;
+  Vine Gecko with Burst Lightning kicked and not).
 - **Triggers, list A (23 Dec): "a noncreature or Dragon spell", "an outlaw
   spell".** The cast trigger reads a spell noun whose alternatives the noun
   reader doesn't join ("a noncreature or Dragon spell", "a noncreature or

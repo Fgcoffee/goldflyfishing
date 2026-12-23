@@ -1,0 +1,128 @@
+{
+ "ir_version": 2,
+ "oracle_id": "ac2086fe-98ee-4280-9c7c-c5c2d6548a8b",
+ "name": "Burst Lightning",
+ "card_hash": "6e2e58091a87cd647aaab77e50f2f625",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "ac2086fe-98ee-4280-9c7c-c5c2d6548a8b",
+  "name": "Burst Lightning",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Burst Lightning",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Kicker {4} (You may pay an additional {4} as you cast this spell.)\nBurst Lightning deals 2 damage to any target. If this spell was kicked, it deals 4 damage instead.",
+    "colors": 8,
+    "keywords": [
+     "Kicker"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 5058,
+  "scryfall_uri": "https://scryfall.com/card/fdn/192/burst-lightning?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "ac2086fe-98ee-4280-9c7c-c5c2d6548a8b",
+   "name": "Burst Lightning",
+   "face": 0,
+   "face_name": "Burst Lightning",
+   "card_hash": "6e2e58091a87cd647aaab77e50f2f625",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Kicker {4}",
+     "functions_in": {
+      "$set": [
+       1,
+       4
+      ]
+     },
+     "keyword": "Kicker",
+     "additional_cost": {
+      "$": "AdditionalCost",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 4,
+            "text": "{4}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "optional": true,
+      "keyword": "Kicker",
+      "text": "Kicker {4}"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-plain-it-deals-damage",
+       "text": "it deals 4 damage instead ."
+      }
+     ],
+     "text": "this deals 2 damage to any target. If this spell was kicked, it deals 4 damage instead."
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "this deals 2 damage to any target. If this spell was kicked, it deals 4 damage instead.",
+     "reason": "not fully consumed",
+     "consumed": 14,
+     "remaining": [
+      "it",
+      "deals",
+      "4",
+      "damage",
+      "instead",
+      "."
+     ],
+     "rule": "plain"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}
