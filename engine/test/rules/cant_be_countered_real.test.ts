@@ -13,7 +13,7 @@ import { playerTarget } from "../../src/kernel/ids";
 import type { GameObject } from "../../src/kernel/gameobject";
 import { addMana, manaKind } from "../../src/rules/cr100_game_concepts/mana_pool";
 import { ActionKind, perform, settle } from "../../src/rules/cr100_game_concepts/priority";
-import { canBlock } from "../../src/rules/cr500_turn_structure/combat";
+import { canBlock, dealCombatDamage, declareAttackers, declareBlockers } from "../../src/rules/cr500_turn_structure/combat";
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
 import { legalActions } from "../../src/rules/legality";
 import { moveObject } from "../../src/rules/zones";
@@ -186,5 +186,51 @@ describe("that creature alone", () => {
     resolveAll(b);
     expect(canBlock(b.game, giant, attacker)).toBe(false);
     expect(canBlock(b.game, other, attacker)).toBe(true);
+  });
+  it("deals no combat damage, and the others do: Ignoble Soldier", () => {
+    const b = board();
+    const [soldier, giant] = [b.play("Ignoble Soldier"), b.play("Hill Giant")];
+    const [blocker, other] = [b.play("Grizzly Bears", 1), b.play("Hill Giant", 1)];
+    b.game.phase = Phase.COMBAT;
+    setAgent(b.game, 0, { declareAttackers: () => new Map([[soldier.id, 1], [giant.id, 1]]) });
+    setAgent(b.game, 1, { declareBlockers: () => new Map([[blocker.id, [soldier.id]], [other.id, [giant.id]]]) });
+    declareAttackers(b.game);
+    declareBlockers(b.game);
+    resolveAll(b);
+    dealCombatDamage(b.game);
+    settle(b.game);
+    expect(b.game.battlefield).toContain(blocker.id); // 3 damage from the Soldier prevented
+    expect(b.game.battlefield).not.toContain(other.id); // 3 damage from the Giant dealt
+  });
+});
+
+describe("that player alone", () => {
+  it("can't cast spells: the defending player of Xantid Swarm", () => {
+    const b = new RealBoard(3);
+    b.game.turn = 3;
+    b.game.activePlayer = 0;
+    const swarm = b.play("Xantid Swarm");
+    b.game.phase = Phase.COMBAT;
+    setAgent(b.game, 0, { declareAttackers: () => new Map([[swarm.id, 1]]) });
+    declareAttackers(b.game);
+    resolveAll(b);
+    const castable = (who: number) => {
+      const card = b.hand("Shock", who);
+      addMana(player(b.game, who).manaPool, manaKind(Color.RED), 1);
+      return legalActions(b.game, who).some((a) => a.kind === ActionKind.CAST_SPELL && a.source === card.id);
+    };
+    expect([castable(1), castable(2)]).toEqual([false, true]);
+  });
+  it("can't cast spells: the controller of the spell countered with Render Silent", () => {
+    const b = board();
+    const giant = cast(b, 0, "Hill Giant");
+    cast(b, 1, "Render Silent", [giant]);
+    resolveAll(b);
+    const castable = (who: number) => {
+      const card = b.hand("Shock", who);
+      addMana(player(b.game, who).manaPool, manaKind(Color.RED), 1);
+      return legalActions(b.game, who).some((a) => a.kind === ActionKind.CAST_SPELL && a.source === card.id);
+    };
+    expect([castable(0), castable(1)]).toEqual([false, true]);
   });
 });

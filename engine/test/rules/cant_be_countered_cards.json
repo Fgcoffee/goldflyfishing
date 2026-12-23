@@ -2217,5 +2217,368 @@
   "ir_version": 2,
   "name": "Pongify",
   "oracle_id": "05849bd6-8f38-4031-be2b-e2aa03beb8cc"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 32243,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Ignoble Soldier",
+     "oracle_text": "Whenever this creature becomes blocked, prevent all combat damage that would be dealt by it this turn.",
+     "power": "3",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Soldier"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Ignoble Soldier",
+   "oracle_id": "52a61983-53e2-440f-af03-cebe57b102f2",
+   "scryfall_uri": "https://scryfall.com/card/mmq/22/ignoble-soldier?utm_source=api"
+  },
+  "card_hash": "1a74d6b10932844035fea841d9831361",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "damage_source": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "duration": 1,
+        "keywords": [
+         "combat"
+        ],
+        "kind": 55,
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature becomes blocked, prevent all combat damage that would be dealt by it this turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         104
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this becomes blocked"
+      }
+     }
+    ],
+    "card_hash": "1a74d6b10932844035fea841d9831361",
+    "face": 0,
+    "face_name": "Ignoble Soldier",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ignoble Soldier",
+    "oracle_id": "52a61983-53e2-440f-af03-cebe57b102f2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ignoble Soldier",
+  "oracle_id": "52a61983-53e2-440f-af03-cebe57b102f2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 14559,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Xantid Swarm",
+     "oracle_text": "Flying\nWhenever this creature attacks, defending player can't cast spells this turn.",
+     "power": "0",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Insect"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Xantid Swarm",
+   "oracle_id": "13ba9ef8-2010-4d3f-8c62-85b7c5620031",
+   "scryfall_uri": "https://scryfall.com/card/ema/193/xantid-swarm?utm_source=api"
+  },
+  "card_hash": "b5b11565a98af67ab7d7121e29289adb",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "kind": 150,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 11
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 0,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 11
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "is_ability": false,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          "text": "can't cast_spell"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "is_ability": false,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "a player can't ..."
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature attacks, defending player can't cast spells this turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     }
+    ],
+    "card_hash": "b5b11565a98af67ab7d7121e29289adb",
+    "face": 0,
+    "face_name": "Xantid Swarm",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Xantid Swarm",
+    "oracle_id": "13ba9ef8-2010-4d3f-8c62-85b7c5620031"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Xantid Swarm",
+  "oracle_id": "13ba9ef8-2010-4d3f-8c62-85b7c5620031"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 3,
+   "commander_legal": true,
+   "edhrec_rank": 3135,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 3,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Render Silent",
+     "oracle_text": "Counter target spell. Its controller can't cast spells this turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Render Silent",
+   "oracle_id": "3966bd03-a98e-43b6-a0c0-10d4d81c173c",
+   "scryfall_uri": "https://scryfall.com/card/dgm/96/render-silent?utm_source=api"
+  },
+  "card_hash": "c68a831831d41ca6e06b199ffdd787d8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 100,
+        "targets": {
+         "$": "ObjectFilter",
+         "is_ability": false,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "counter"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "kind": 150,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13003
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 0,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 13003
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "is_ability": false,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          "text": "can't cast_spell"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "is_ability": false,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "a player can't ..."
+       }
+      ],
+      "kind": 0,
+      "text": "Counter target spell. Its controller can't cast spells this turn."
+     }
+    ],
+    "card_hash": "c68a831831d41ca6e06b199ffdd787d8",
+    "face": 0,
+    "face_name": "Render Silent",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Render Silent",
+    "oracle_id": "3966bd03-a98e-43b6-a0c0-10d4d81c173c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Render Silent",
+  "oracle_id": "3966bd03-a98e-43b6-a0c0-10d4d81c173c"
  }
 ]

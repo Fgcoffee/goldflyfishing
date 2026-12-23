@@ -31,7 +31,7 @@ import { timesPaid, WARPED } from "../cr700_additional_rules/paid_costs";
 import { delayedTrigger, pendingTrigger } from "./triggers";
 import { CastError } from "./cast_error";
 import { castSpell, playLand } from "./casting";
-import { targetedNodes } from "./targeting";
+import { candidatesFor, targetedNodes } from "./targeting";
 import { manifest, manifestDread, turnFaceDown, turnFaceUp } from "../cr700_additional_rules/face_down";
 import { isStillPaired, pair } from "../cr700_additional_rules/soulbond";
 import { randint, randrange, shuffle } from "../../kernel/random";
@@ -126,6 +126,11 @@ export interface Resolution {
   stackObject: GameObject | null;
   /** Targets chosen at announcement, one group per targeting node. */
   targets: readonly (readonly number[])[];
+  /**
+   * The illegal ones among them, as "slot:target", found once as the spell or
+   * ability began to resolve (CR 608.2b); null when nothing was on the stack.
+   */
+  illegalTargets: ReadonlySet<string> | null;
   xValue: number;
   eventAmount: number;
   /** What the resolution last acted on: "it", "that creature" (CR 608.2c). */
@@ -166,6 +171,7 @@ export function newResolution(
     controller,
     stackObject: null,
     targets: [],
+    illegalTargets: null,
     xValue: 0,
     eventAmount: 0,
     remembered: [],
@@ -199,6 +205,22 @@ export function targetsFor(resolution: Resolution, effect: Effect): readonly num
     return chosen;
   }
   return [];
+}
+
+/** Those of an instruction's chosen targets it may still affect (CR 608.2b); for the slot just read. */
+function legalOnes(resolution: Resolution, effect: Effect, chosen: readonly number[]): readonly number[] {
+  const game = resolution.game;
+  const slot = resolution.targetIndex - 1;
+  return chosen.filter((id) => {
+    if (isPlayerTarget(id)) return !player(game, targetPlayer(id)).hasLost && !resolution.illegalTargets?.has(`${slot}:${id}`);
+    const obj = game.objects.get(id);
+    if (obj === undefined) return false;
+    // Asked once, as the resolution began: a target that an earlier instruction
+    // of the same spell changed is still its target.
+    if (resolution.illegalTargets !== null) return isLive(obj) && !resolution.illegalTargets.has(`${slot}:${id}`);
+    const scope = { source: resolution.source, controller: resolution.controller, thatPlayer: boundPlayer(resolution) };
+    return effect.targets == null || matchHooks().matches(game, obj, effect.targets, scope);
+  });
 }
 
 // -- dispatch -------------------------------------------------------------------
@@ -412,7 +434,7 @@ export function objectsOf(resolution: Resolution, effect: Effect, chosen: readon
     if (chosen === null) {
       players = new Set(playersOf(resolution, effect));
     } else {
-      players = new Set(targetedPlayers(chosen).filter((p) => !player(game, p).hasLost));
+      players = new Set(targetedPlayers(legalOnes(resolution, effect, chosen)));
       resolution.chosenPlayers = [...players];
     }
     return matchHooks()
@@ -420,19 +442,12 @@ export function objectsOf(resolution: Resolution, effect: Effect, chosen: readon
       .filter((obj) => players.has(obj.zone === Zone.BATTLEFIELD ? obj.controller : obj.owner));
   }
   if (isTargeted(effect)) {
-    const out: GameObject[] = [];
     const picked = chosen ?? targetsFor(resolution, effect);
+    const legal = legalOnes(resolution, effect, picked);
     for (const id of picked) {
-      if (id < 0) continue; // a player target
-      const obj = game.objects.get(id);
-      if (obj === undefined) continue;
-      if (spec != null && !matchHooks().matches(game, obj, spec, scope)) {
-        logRecord(game, `Target #${obj.id} is no longer legal`, { kind: "fizzle" }); // CR 608.2b
-        continue;
-      }
-      out.push(obj);
+      if (!isPlayerTarget(id) && !legal.includes(id)) logRecord(game, `Target #${id} is no longer legal`, { kind: "fizzle" }); // CR 608.2b
     }
-    return out;
+    return legal.filter((id) => !isPlayerTarget(id)).map((id) => game.objects.get(id)!);
   }
   if (spec == null) {
     const obj = game.objects.get(resolution.source);
@@ -603,7 +618,7 @@ function referredPlayers(resolution: Resolution, effect: Effect): PlayerId[] | n
 export function playersOf(resolution: Resolution, effect: Effect): PlayerId[] {
   if (targetsAPlayer(effect)) {
     // Chosen on announcement (CR 601.2c, 603.3d); gone players are illegal (CR 608.2b).
-    const picked = living(resolution.game, targetedPlayers(targetsFor(resolution, effect)));
+    const picked = targetedPlayers(legalOnes(resolution, effect, targetsFor(resolution, effect)));
     resolution.chosenPlayers = picked.slice();
     return picked;
   }
@@ -896,11 +911,7 @@ registerExecutor(ir("EffectKind.CONDITIONAL"), (resolution, effect) => {
     // the branch chosen as it resolves (CR 608.2c). The conditional holds the
     // slot; each branch acts on it (same_target), and "that creature" in the
     // condition is it.
-    const chosen = targetsFor(resolution, effect).filter((id) => id >= 0) as ObjectId[];
-    mine = chosen.filter((id) => {
-      const obj = resolution.game.objects.get(id);
-      return obj !== undefined && (effect.targets == null || matchHooks().matches(resolution.game, obj, effect.targets, { source: resolution.source, controller: resolution.controller }));
-    });
+    mine = legalOnes(resolution, effect, targetsFor(resolution, effect)).filter((id) => id >= 0) as ObjectId[];
     resolution.remembered = mine;
   }
   if (conditionHolds(resolution, effect)) {
@@ -1637,7 +1648,7 @@ registerExecutor(EK.DAMAGE, (resolution, effect) => {
     return;
   }
   for (const obj of objectsOf(resolution, effect, chosen)) dealDamage(game, obj, amount, options);
-  let recipients = targetedPlayers(chosen);
+  let recipients = targetedPlayers(legalOnes(resolution, effect, chosen));
   if (recipients.length > 0) resolution.chosenPlayers = recipients.slice(); // "that player"
   if (recipients.length === 0 && effect.players != null && !isTargeted(effect)) recipients = playersOf(resolution, effect);
   for (const pid of recipients) {
@@ -1679,8 +1690,9 @@ function dealDivided(
     const share = shares[index] ?? 0;
     if (isPlayerTarget(id)) {
       const pid = targetPlayer(id);
+      if (legalOnes(resolution, effect, [id]).length === 0) return;
       players.push(pid);
-      if (share > 0 && !player(game, pid).hasLost) dealDamage(game, pid, share, { source: options.source, sourceController: options.sourceController, lifelink: options.lifelink });
+      if (share > 0) dealDamage(game, pid, share, { source: options.source, sourceController: options.sourceController, lifelink: options.lifelink });
       return;
     }
     if (share <= 0) return;
@@ -2590,8 +2602,10 @@ registerExecutor(ir("EffectKind.REPLACEMENT"), (resolution, effect) => {
 /** CR 611.2, 614: lasts its duration whether or not its source survives; named objects settled now. */
 function registerReplacement(resolution: Resolution, effect: Effect): void {
   const game = resolution.game;
+  const damage_source = namedNow(resolution, effect, effect.damage_source ?? null);
+  if (damage_source === "nothing") return;
   for (const [targets, players] of boundRecipients(resolution, effect)) {
-    const built = replacementFromEffect({ ...effect, targets, players, is_targeted: false }, {
+    const built = replacementFromEffect({ ...effect, targets, players, damage_source, is_targeted: false }, {
       source: resolution.source, controller: resolution.controller, duration: num(effect.duration), createdTurn: game.turn,
     });
     if (built !== null) registerReplacementEffect(game, built);
@@ -2614,7 +2628,7 @@ function boundRecipients(resolution: Resolution, effect: Effect, each = false): 
     if (targetsAPlayer(effect)) return playersOf(resolution, effect).map(who);
     const chosen = targetsFor(resolution, effect);
     const objects = objectsOf(resolution, effect, chosen);
-    return [...objects.map((o) => one(o.id)), ...targetedPlayers(chosen).map(who)];
+    return [...objects.map((o) => one(o.id)), ...targetedPlayers(legalOnes(resolution, effect, chosen)).map(who)];
   }
   if (spec !== null && flag(spec.remembered)) return objectsOf(resolution, effect).map((o) => one(o.id));
   if (each && spec !== null && !flag(spec.source_only)) {
@@ -2633,8 +2647,11 @@ registerExecutor(ir("EffectKind.PREVENT_DAMAGE"), (resolution, effect) => {
   const everything = constant !== null && constant < 0;
   const size = everything ? -1 : amountOf(resolution, effect);
   if (!everything && size <= 0) return;
+  // "Damage that would be dealt by it" (Ignoble Soldier): which one is known only now.
+  const damage_source = namedNow(resolution, effect, effect.damage_source ?? null);
+  if (damage_source === "nothing") return;
   for (const [targets, players] of boundRecipients(resolution, effect, !everything)) {
-    const built = replacementFromEffect({ ...effect, targets, players, is_targeted: false }, {
+    const built = replacementFromEffect({ ...effect, targets, players, damage_source, is_targeted: false }, {
       source: resolution.source, controller: resolution.controller, duration: num(effect.duration), createdTurn: game.turn,
     });
     if (built === null) continue;
@@ -2955,7 +2972,9 @@ registerExecutor(ir("EffectKind.CHANGE_TARGETS"), (resolution, effect) => {
     let changed = false;
     nodes.forEach((node, index) => {
       const current = index < obj.targets.length ? obj.targets[index]! : [];
-      const legal = matchHooks().find(game, node.targets!, { source: obj.id, controller: obj.controller }).map((c) => c.id).filter((id) => !current.includes(id));
+      const source = game.objects.get(obj.source) ?? obj;
+      const legal = candidatesFor(game, source, node, obj.controller, (obj.triggerEvent as { player?: PlayerId } | null)?.player ?? NO_PLAYER)
+        .filter((id) => id !== obj.id && !current.includes(id)); // CR 115.5, 115.7a
       if (legal.length === 0) {
         rebuilt.push(current.slice());
         return;

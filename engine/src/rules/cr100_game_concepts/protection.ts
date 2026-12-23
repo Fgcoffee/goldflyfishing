@@ -21,7 +21,9 @@ const isObjectFilter = (q: unknown): q is ObjectFilter => (q as { $?: string } |
 
 function sourceMatches(game: Game, source: GameObject, quality: unknown): boolean {
   if (!isObjectFilter(quality)) return false;
-  return matchHooks().matches(game, source, quality, { allowStale: true });
+  // CR 702.16a: a quality, wherever the source is: "protection from black"
+  // is from black spells as from black creatures.
+  return matchHooks().matches(game, source, { ...quality, zones: { $set: [] } }, { allowStale: true });
 }
 
 /** CR 702.16: whether `target` has protection from `source`. */

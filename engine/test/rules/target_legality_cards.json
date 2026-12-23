@@ -1,0 +1,1371 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 16,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Counterspell",
+     "oracle_text": "Counter target spell.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Counterspell",
+   "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+   "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+  },
+  "card_hash": "519917f01246d0617d107eedfd99d49d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 100,
+        "targets": {
+         "$": "ObjectFilter",
+         "is_ability": false,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "counter"
+       }
+      ],
+      "kind": 0,
+      "text": "Counter target spell."
+     }
+    ],
+    "card_hash": "519917f01246d0617d107eedfd99d49d",
+    "face": 0,
+    "face_name": "Counterspell",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Counterspell",
+    "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Counterspell",
+  "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 425,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Snakeskin Veil",
+     "oracle_text": "Put a +1/+1 counter on target creature you control. It gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Snakeskin Veil",
+   "oracle_id": "1e6a24be-8281-41c1-a5ba-b68f0ef1d7b8",
+   "scryfall_uri": "https://scryfall.com/card/tdm/159/snakeskin-veil?utm_source=api"
+  },
+  "card_hash": "995a03915e897d027f0a4587ea7aa855",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "is_targeted": true,
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "add counters"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "hexproof",
+          "kind": 3,
+          "text": "hexproof"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "gains hexproof"
+       }
+      ],
+      "kind": 0,
+      "text": "Put a +1/+1 counter on target creature you control. It gains hexproof until end of turn."
+     }
+    ],
+    "card_hash": "995a03915e897d027f0a4587ea7aa855",
+    "face": 0,
+    "face_name": "Snakeskin Veil",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Snakeskin Veil",
+    "oracle_id": "1e6a24be-8281-41c1-a5ba-b68f0ef1d7b8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Snakeskin Veil",
+  "oracle_id": "1e6a24be-8281-41c1-a5ba-b68f0ef1d7b8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 3358,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Scry"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Gods Willing",
+     "oracle_text": "Target creature you control gains protection from the color of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that color.)\nScry 1.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Gods Willing",
+   "oracle_id": "48e603a2-b965-4fbc-ad57-4388bce5ac8b",
+   "scryfall_uri": "https://scryfall.com/card/clu/63/gods-willing?utm_source=api"
+  },
+  "card_hash": "a94473132cc52b846ca6305253204083",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 998,
+        "rule": "protection-chosen-colour",
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "gains protection from the color of your choice"
+       }
+      ],
+      "kind": 0,
+      "text": "Target creature you control gains protection from the color of your choice until end of turn."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 26,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "scry/surveil"
+       }
+      ],
+      "kind": 0,
+      "text": "Scry 1."
+     }
+    ],
+    "card_hash": "a94473132cc52b846ca6305253204083",
+    "face": 0,
+    "face_name": "Gods Willing",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Gods Willing",
+    "oracle_id": "48e603a2-b965-4fbc-ad57-4388bce5ac8b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Gods Willing",
+  "oracle_id": "48e603a2-b965-4fbc-ad57-4388bce5ac8b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 159,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Lightning Bolt",
+     "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Lightning Bolt",
+   "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+   "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+  },
+  "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 3 damage to any target."
+     }
+    ],
+    "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+    "face": 0,
+    "face_name": "Lightning Bolt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lightning Bolt",
+    "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lightning Bolt",
+  "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 11838,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Prodigal Pyromancer",
+     "oracle_text": "{T}: This creature deals 1 damage to any target.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Prodigal Pyromancer",
+   "oracle_id": "29b3cb3e-aeb1-43eb-8095-9f7881aa34bd",
+   "scryfall_uri": "https://scryfall.com/card/tsr/180/prodigal-pyromancer?utm_source=api"
+  },
+  "card_hash": "432ecbcd9691878b9a2a786978a32d31",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 1,
+      "text": "{T}: This creature deals 1 damage to any target."
+     }
+    ],
+    "card_hash": "432ecbcd9691878b9a2a786978a32d31",
+    "face": 0,
+    "face_name": "Prodigal Pyromancer",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Prodigal Pyromancer",
+    "oracle_id": "29b3cb3e-aeb1-43eb-8095-9f7881aa34bd"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Prodigal Pyromancer",
+  "oracle_id": "29b3cb3e-aeb1-43eb-8095-9f7881aa34bd"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 12468,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Forked Bolt",
+     "oracle_text": "Forked Bolt deals 2 damage divided as you choose among one or two targets.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Forked Bolt",
+   "oracle_id": "e0548f0d-4aec-4c39-8c34-52bfa2bf7c60",
+   "scryfall_uri": "https://scryfall.com/card/ddp/60/forked-bolt?utm_source=api"
+  },
+  "card_hash": "bceecddcece301e1fe61808d66a1d639",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "divided-damage",
+        "text": "this deals 2 damage divided as you choose among one or two targets."
+       }
+      ],
+      "kind": 3,
+      "text": "this deals 2 damage divided as you choose among one or two targets."
+     }
+    ],
+    "card_hash": "bceecddcece301e1fe61808d66a1d639",
+    "face": 0,
+    "face_name": "Forked Bolt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forked Bolt",
+    "oracle_id": "e0548f0d-4aec-4c39-8c34-52bfa2bf7c60"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forked Bolt",
+  "oracle_id": "e0548f0d-4aec-4c39-8c34-52bfa2bf7c60"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 32590,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Swelter",
+     "oracle_text": "Swelter deals 2 damage to each of two target creatures.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Swelter",
+   "oracle_id": "e1169108-1bc8-42ca-a056-a9358fba10cb",
+   "scryfall_uri": "https://scryfall.com/card/jud/101/swelter?utm_source=api"
+  },
+  "card_hash": "0f34232602636dc7e4ccc6f2e7d7e024",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 2
+         },
+         "types_all": 4
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to each of two target creatures."
+     }
+    ],
+    "card_hash": "0f34232602636dc7e4ccc6f2e7d7e024",
+    "face": 0,
+    "face_name": "Swelter",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Swelter",
+    "oracle_id": "e1169108-1bc8-42ca-a056-a9358fba10cb"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Swelter",
+  "oracle_id": "e1169108-1bc8-42ca-a056-a9358fba10cb"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 5251,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Pacifism",
+     "oracle_text": "Enchant creature\nEnchanted creature can't attack or block.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Pacifism",
+   "oracle_id": "5f5e0b10-c8cf-450c-bfd3-bcb0528ec330",
+   "scryfall_uri": "https://scryfall.com/card/msc/575/pacifism?utm_source=api"
+  },
+  "card_hash": "879ff5b62b1a3ead3e754c36b9594f25",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "Enchant creature"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 20,
+          "subject": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "can't attack"
+         },
+         {
+          "$": "Restriction",
+          "act": 23,
+          "subject": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "can't block"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "can't"
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted creature can't attack or block."
+     }
+    ],
+    "card_hash": "879ff5b62b1a3ead3e754c36b9594f25",
+    "face": 0,
+    "face_name": "Pacifism",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Pacifism",
+    "oracle_id": "5f5e0b10-c8cf-450c-bfd3-bcb0528ec330"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Pacifism",
+  "oracle_id": "5f5e0b10-c8cf-450c-bfd3-bcb0528ec330"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 18362,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Sorin's Thirst",
+     "oracle_text": "Sorin's Thirst deals 2 damage to target creature and you gain 2 life.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Sorin's Thirst",
+   "oracle_id": "ff27ff37-96c0-41af-8881-a078e884e67b",
+   "scryfall_uri": "https://scryfall.com/card/m20/325/sorins-thirst?utm_source=api"
+  },
+  "card_hash": "6fbfbd2d74245987f8cfa857a5bcee45",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_all": 4
+        },
+        "text": "deal damage"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 51,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "gain life"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to target creature and you gain 2 life."
+     }
+    ],
+    "card_hash": "6fbfbd2d74245987f8cfa857a5bcee45",
+    "face": 0,
+    "face_name": "Sorin's Thirst",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sorin's Thirst",
+    "oracle_id": "ff27ff37-96c0-41af-8881-a078e884e67b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sorin's Thirst",
+  "oracle_id": "ff27ff37-96c0-41af-8881-a078e884e67b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 2229,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Shock",
+     "oracle_text": "Shock deals 2 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Shock",
+   "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+   "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+  },
+  "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to any target."
+     }
+    ],
+    "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+    "face": 0,
+    "face_name": "Shock",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shock",
+    "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shock",
+  "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 506,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Bolt Bend",
+     "oracle_text": "This spell costs {3} less to cast if you control a creature with power 4 or greater.\nChange the target of target spell or ability with a single target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Bolt Bend",
+   "oracle_id": "c20a96f7-aa5a-4c15-b8b1-806685c99b27",
+   "scryfall_uri": "https://scryfall.com/card/tle/163/bolt-bend?utm_source=api"
+  },
+  "card_hash": "6ca627727d4d2ad704e76c3a7c322267",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": -3
+          },
+          "duration": 0,
+          "kind": 152,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "costs less to cast"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "power": {
+           "$": "NumericConstraint",
+           "comparison": 5,
+           "value": {
+            "$": "Value",
+            "constant": 4
+           }
+          },
+          "types_all": 4
+         },
+         "kind": 5,
+         "text": "you control ..."
+        },
+        "kind": 1,
+        "text": "if ..."
+       }
+      ],
+      "kind": 0,
+      "text": "This spell costs {3} less to cast if you control a creature with power 4 or greater."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 102,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "change targets"
+       }
+      ],
+      "kind": 0,
+      "text": "Change the target of target spell or ability with a single target."
+     }
+    ],
+    "card_hash": "6ca627727d4d2ad704e76c3a7c322267",
+    "face": 0,
+    "face_name": "Bolt Bend",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Bolt Bend",
+    "oracle_id": "c20a96f7-aa5a-4c15-b8b1-806685c99b27"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Bolt Bend",
+  "oracle_id": "c20a96f7-aa5a-4c15-b8b1-806685c99b27"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 6606,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Titanic Growth",
+     "oracle_text": "Target creature gets +4/+4 until end of turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Titanic Growth",
+   "oracle_id": "61e09dd9-7870-48c2-9177-d6abc3162692",
+   "scryfall_uri": "https://scryfall.com/card/woe/191/titanic-growth?utm_source=api"
+  },
+  "card_hash": "a05c6c15d5c286c9ab4a4455275626dc",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 4
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 4
+        },
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "gets +4/+4"
+       }
+      ],
+      "kind": 0,
+      "text": "Target creature gets +4/+4 until end of turn."
+     }
+    ],
+    "card_hash": "a05c6c15d5c286c9ab4a4455275626dc",
+    "face": 0,
+    "face_name": "Titanic Growth",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Titanic Growth",
+    "oracle_id": "61e09dd9-7870-48c2-9177-d6abc3162692"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Titanic Growth",
+  "oracle_id": "61e09dd9-7870-48c2-9177-d6abc3162692"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 7636,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Aegis of the Gods",
+     "oracle_text": "You have hexproof. (You can't be the target of spells or abilities your opponents control.)",
+     "power": "2",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Soldier"
+      ],
+      "types": 12
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Aegis of the Gods",
+   "oracle_id": "c5bfc1b9-a55d-4608-a6f7-bb62cb8dc3c6",
+   "scryfall_uri": "https://scryfall.com/card/jou/1/aegis-of-the-gods?utm_source=api"
+  },
+  "card_hash": "4bc953d6f8a0cbe83f5bbe00a902ef79",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "hexproof",
+          "kind": 3,
+          "text": "hexproof"
+         }
+        ],
+        "kind": 143,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "a player gains hexproof"
+       }
+      ],
+      "kind": 3,
+      "text": "You have hexproof."
+     }
+    ],
+    "card_hash": "4bc953d6f8a0cbe83f5bbe00a902ef79",
+    "face": 0,
+    "face_name": "Aegis of the Gods",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Aegis of the Gods",
+    "oracle_id": "c5bfc1b9-a55d-4608-a6f7-bb62cb8dc3c6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Aegis of the Gods",
+  "oracle_id": "c5bfc1b9-a55d-4608-a6f7-bb62cb8dc3c6"
+ }
+]

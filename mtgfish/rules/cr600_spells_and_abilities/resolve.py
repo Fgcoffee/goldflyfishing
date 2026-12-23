@@ -40,6 +40,9 @@ class Resolution:
     #: Targets chosen at announcement (CR 601.2c), one tuple per targeting
     #: effect in the order the effects appear.
     targets: tuple = ()
+    #: The illegal ones among them, as (slot, target), found once as the spell
+    #: or ability began to resolve (CR 608.2b); None with nothing on the stack.
+    illegal_targets: frozenset | None = None
     x_value: int = 0
     #: How big the triggering event was, for "that many" and "that much".
     event_amount: int = 0
@@ -460,13 +463,21 @@ def _objects(
             obj = game.objects.get(object_id)
             if obj is None:
                 continue
-            if effect.targets is not None and not matches(
-                game,
-                obj,
-                effect.targets,
-                source=resolution.source,
-                controller=resolution.controller,
-            ):
+            if resolution.illegal_targets is not None:
+                # Asked once, as the resolution began: a target that an
+                # earlier instruction of the same spell changed is still its
+                # target.
+                slot = resolution.target_index - 1
+                legal = obj.is_live and (slot, object_id) not in resolution.illegal_targets
+            else:
+                legal = effect.targets is None or matches(
+                    game,
+                    obj,
+                    effect.targets,
+                    source=resolution.source,
+                    controller=resolution.controller,
+                )
+            if not legal:
                 # CR 608.2b: an illegal target is skipped, not substituted.
                 game.log.record(game, f"Target {obj} is no longer legal", kind="fizzle")
                 continue
@@ -625,7 +636,14 @@ def _targeted_players(resolution: Resolution, effect: Effect, chosen) -> list[Pl
     """
     from ..kernel.ids import is_player_target, target_player
 
-    return [target_player(target) for target in chosen if is_player_target(target)]
+    # CR 608.2b: a player who gained hexproof since is no longer legal.
+    illegal = resolution.illegal_targets or ()
+    slot = resolution.target_index - 1
+    return [
+        target_player(target)
+        for target in chosen
+        if is_player_target(target) and (slot, target) not in illegal
+    ]
 
 
 def _trigger_event(resolution: Resolution):
@@ -3451,9 +3469,14 @@ def _do_prevent_damage(resolution: Resolution, effect: Effect) -> None:
     # registered with the *targeting filter* as its subject, so "prevent all
     # damage that would be dealt to target creature this turn" protected
     # every creature on the battlefield.
+    # "Damage that would be dealt by it" (Ignoble Soldier): which one is known
+    # only now.
+    dealer = _named_now(resolution, effect, effect.damage_source)
+    if dealer is _NOTHING:
+        return
     for targets, players in _bound_recipients(resolution, effect, each=not everything):
         built = replacement_from_effect(
-            _replace(effect, targets=targets, players=players, is_targeted=False),
+            _replace(effect, targets=targets, players=players, damage_source=dealer, is_targeted=False),
             source=resolution.source,
             controller=resolution.controller,
             duration=int(effect.duration),

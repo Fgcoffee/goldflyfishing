@@ -3491,7 +3491,7 @@ export function protectionGrant(effect: Effect, colour: number): Effect {
     $: "Ability",
     kind: STATIC,
     keyword: "Protection",
-    quality: { $: "ObjectFilter", colors_any: colour },
+    quality: { $: "ObjectFilter", colors_any: colour, zones: { $set: [] } }, // spells on the stack too
     text: `Protection from ${word}`,
   } as unknown as Ability;
   return { ...effect, kind: ir("EffectKind.GRANT_ABILITY") as never, rule: "", granted_abilities: [protection], text: `gains protection from ${word}` };
