@@ -1,0 +1,119 @@
+{
+ "ir_version": 2,
+ "oracle_id": "110d5d45-7174-4d1b-9e9c-e1ccd950ee3b",
+ "name": "Gahiji, Honored One",
+ "card_hash": "aa882053cfbe845947506c5c907b4981",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "110d5d45-7174-4d1b-9e9c-e1ccd950ee3b",
+  "name": "Gahiji, Honored One",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Gahiji, Honored One",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Beast"
+     ]
+    },
+    "oracle_text": "Whenever a creature attacks one of your opponents or a planeswalker an opponent controls, that creature gets +2/+0 until end of turn.",
+    "power": "4",
+    "toughness": "4",
+    "colors": 25
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 25,
+  "commander_legal": true,
+  "edhrec_rank": 11912,
+  "scryfall_uri": "https://scryfall.com/card/ncc/340/gahiji-honored-one?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "110d5d45-7174-4d1b-9e9c-e1ccd950ee3b",
+   "name": "Gahiji, Honored One",
+   "face": 0,
+   "face_name": "Gahiji, Honored One",
+   "card_hash": "aa882053cfbe845947506c5c907b4981",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "duration": 1,
+       "text": "gets +2/+0"
+      }
+     ],
+     "text": "Whenever a creature attacks one of your opponents or a planeswalker an opponent controls, that creature gets +2/+0 until end of turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "attacked": 4,
+      "text": "whenever something attacks"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

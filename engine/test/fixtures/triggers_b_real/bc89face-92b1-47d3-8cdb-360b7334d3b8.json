@@ -1,0 +1,114 @@
+{
+ "ir_version": 2,
+ "oracle_id": "bc89face-92b1-47d3-8cdb-360b7334d3b8",
+ "name": "War-Trained Slasher",
+ "card_hash": "5f1bcfe33b6aa35da07f1156060cbca0",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "bc89face-92b1-47d3-8cdb-360b7334d3b8",
+  "name": "War-Trained Slasher",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "War-Trained Slasher",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Wolverine",
+      "Dinosaur"
+     ]
+    },
+    "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nWhenever this creature attacks a battle, double its power until end of turn.",
+    "power": "4",
+    "toughness": "3",
+    "colors": 8,
+    "keywords": [
+     "Menace",
+     "Double"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 25310,
+  "scryfall_uri": "https://scryfall.com/card/mom/172/war-trained-slasher?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "bc89face-92b1-47d3-8cdb-360b7334d3b8",
+   "name": "War-Trained Slasher",
+   "face": 0,
+   "face_name": "War-Trained Slasher",
+   "card_hash": "5f1bcfe33b6aa35da07f1156060cbca0",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Menace",
+     "keyword": "Menace"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 3,
+        "of_affected": true
+       },
+       "duration": 1,
+       "text": "double power"
+      }
+     ],
+     "text": "Whenever this creature attacks a battle, double its power until end of turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "attacked": 5,
+      "text": "when this attacks"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

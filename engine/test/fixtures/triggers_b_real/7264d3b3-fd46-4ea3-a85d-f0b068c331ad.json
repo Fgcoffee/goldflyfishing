@@ -1,0 +1,121 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7264d3b3-fd46-4ea3-a85d-f0b068c331ad",
+ "name": "Calculating Lich",
+ "card_hash": "e1298726e3b11204fd2ead7ea034fc8b",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7264d3b3-fd46-4ea3-a85d-f0b068c331ad",
+  "name": "Calculating Lich",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Calculating Lich",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Zombie",
+      "Wizard"
+     ]
+    },
+    "oracle_text": "Menace\nWhenever a creature attacks one of your opponents, that player loses 1 life.",
+    "power": "5",
+    "toughness": "5",
+    "colors": 4,
+    "keywords": [
+     "Menace"
+    ]
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 13711,
+  "scryfall_uri": "https://scryfall.com/card/clb/742/calculating-lich?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7264d3b3-fd46-4ea3-a85d-f0b068c331ad",
+   "name": "Calculating Lich",
+   "face": 0,
+   "face_name": "Calculating Lich",
+   "card_hash": "e1298726e3b11204fd2ead7ea034fc8b",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Menace",
+     "keyword": "Menace"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13020
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "lose life"
+      }
+     ],
+     "text": "Whenever a creature attacks one of your opponents, that player loses 1 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "attacked": 3,
+      "text": "whenever something attacks"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

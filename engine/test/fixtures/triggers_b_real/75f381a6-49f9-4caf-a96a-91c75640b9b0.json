@@ -1,0 +1,109 @@
+{
+ "ir_version": 2,
+ "oracle_id": "75f381a6-49f9-4caf-a96a-91c75640b9b0",
+ "name": "Raking Canopy",
+ "card_hash": "5f1728124f9f812ef06f0d8bb1f1cf09",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "75f381a6-49f9-4caf-a96a-91c75640b9b0",
+  "name": "Raking Canopy",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Raking Canopy",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "Whenever a creature with flying attacks you, this enchantment deals 4 damage to it.",
+    "colors": 16
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 17156,
+  "scryfall_uri": "https://scryfall.com/card/shm/127/raking-canopy?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "75f381a6-49f9-4caf-a96a-91c75640b9b0",
+   "name": "Raking Canopy",
+   "face": 0,
+   "face_name": "Raking Canopy",
+   "card_hash": "5f1728124f9f812ef06f0d8bb1f1cf09",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 50,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 4
+       },
+       "text": "deal damage"
+      }
+     ],
+     "text": "Whenever a creature with flying attacks you, this enchantment deals 4 damage to it.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "has_keyword": [
+        "flying"
+       ],
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "attacked": 1,
+      "text": "whenever something attacks"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

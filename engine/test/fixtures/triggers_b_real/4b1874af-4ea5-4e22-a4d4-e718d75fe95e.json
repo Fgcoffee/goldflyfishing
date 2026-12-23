@@ -1,0 +1,261 @@
+{
+ "ir_version": 2,
+ "oracle_id": "4b1874af-4ea5-4e22-a4d4-e718d75fe95e",
+ "name": "Invasion of Zendikar // Awakened Skyclave",
+ "card_hash": "a9a6f52ebedb9cd00070f68a39c54878",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "4b1874af-4ea5-4e22-a4d4-e718d75fe95e",
+  "name": "Invasion of Zendikar // Awakened Skyclave",
+  "layout": 3,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Invasion of Zendikar",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 2,
+     "subtypes": [
+      "Siege"
+     ]
+    },
+    "oracle_text": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+    "defense": "3",
+    "colors": 16,
+    "keywords": [
+     "Vigilance",
+     "Transform",
+     "Haste"
+    ],
+    "produced_mana": [
+     "B",
+     "G",
+     "R",
+     "U",
+     "W"
+    ]
+   },
+   {
+    "$": "FaceDef",
+    "name": "Awakened Skyclave",
+    "mana_cost": {
+     "$": "ManaCost"
+    },
+    "has_mana_cost": false,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Elemental"
+     ]
+    },
+    "oracle_text": "Vigilance, haste\nAs long as this creature is on the battlefield, it's a land in addition to its other types.\n{T}: Add one mana of any color.",
+    "power": "4",
+    "toughness": "4",
+    "colors": 16,
+    "color_indicator": 16,
+    "keywords": [
+     "Vigilance",
+     "Transform",
+     "Haste"
+    ],
+    "produced_mana": [
+     "B",
+     "G",
+     "R",
+     "U",
+     "W"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 3698,
+  "scryfall_uri": "https://scryfall.com/card/mom/194/invasion-of-zendikar-awakened-skyclave?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "4b1874af-4ea5-4e22-a4d4-e718d75fe95e",
+   "name": "Invasion of Zendikar // Awakened Skyclave",
+   "face": 0,
+   "face_name": "Invasion of Zendikar",
+   "card_hash": "a9a6f52ebedb9cd00070f68a39c54878",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-trigger-this-siege-enters",
+       "text": "When this Siege enters"
+      },
+      {
+       "$": "Effect",
+       "kind": 23,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 16,
+        "supertypes_all": 1,
+        "zones": {
+         "$set": []
+        },
+        "count": {
+         "$": "Value",
+         "constant": 2
+        },
+        "up_to": true
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "zone": 2,
+       "keywords": [
+        "tapped"
+       ],
+       "text": "search library"
+      }
+     ],
+     "text": "When this Siege enters, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "text": "When this Siege enters"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "When this Siege enters, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+     "reason": "unreadable trigger condition",
+     "remaining": [
+      "When",
+      "this",
+      "Siege",
+      "enters",
+      ",",
+      "search",
+      "your",
+      "library",
+      "for",
+      "up",
+      "to",
+      "two",
+      "basic",
+      "land",
+      "cards",
+      ",",
+      "put",
+      "them",
+      "onto",
+      "the",
+      "battlefield",
+      "tapped",
+      ",",
+      "then",
+      "shuffle",
+      "."
+     ],
+     "rule": "trigger"
+    }
+   ]
+  },
+  {
+   "ir_version": 2,
+   "oracle_id": "4b1874af-4ea5-4e22-a4d4-e718d75fe95e",
+   "name": "Invasion of Zendikar // Awakened Skyclave",
+   "face": 1,
+   "face_name": "Awakened Skyclave",
+   "card_hash": "a9a6f52ebedb9cd00070f68a39c54878",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Vigilance",
+     "keyword": "Vigilance"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "haste",
+     "keyword": "haste"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "stated-conditional-static",
+       "text": "As long as this creature is on the battlefield, it's a land in addition to its other types."
+      }
+     ],
+     "text": "As long as this creature is on the battlefield, it's a land in addition to its other types."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "colors": 31,
+       "text": "add mana of any color"
+      }
+     ],
+     "text": "{T}: Add one mana of any color.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

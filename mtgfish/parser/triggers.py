@@ -201,6 +201,43 @@ def _becomes_blocked_by_a_creature(stream: Stream, subject) -> TriggerCondition 
     )
 
 
+#: What "attacks ..." names, longest first (``TriggerCondition.attacked``).
+_ATTACKED = tuple(
+    sorted(
+        (
+            ("you or a planeswalker you control", 2),
+            ("one of your opponents or a planeswalker they control", 4),
+            ("one of your opponents or a planeswalker an opponent controls", 4),
+            ("an opponent or a planeswalker they control", 4),
+            ("an opponent or a planeswalker an opponent controls", 4),
+            ("one of your opponents", 3),
+            ("an opponent", 3),
+            ("a battle", 5),
+            ("you", 1),
+        ),
+        key=lambda entry: -len(entry[0].split()),
+    )
+)
+
+
+def _attacked(stream: Stream, subject) -> int:
+    """CR 508.3a: "whenever [a creature] attacks [a player, planeswalker, or
+    battle]" - what it must be attacking, when the words are the whole rest
+    of the condition (a comma follows). Only for one creature at a time:
+    "one or more creatures attack you" is one trigger for the declaration
+    (CR 603.2c) whose batch neither engine keeps, so it is left unread.
+    Zero, with nothing consumed, when no such words are there."""
+    if not (subject.source_only or (subject.count is not None and subject.count == Value.of(1) and not subject.up_to)):
+        return 0
+    for phrase, value in _ATTACKED:
+        mark = stream.mark()
+        if stream.accept_phrase(phrase):
+            if stream.peek().kind is TokenKind.PUNCT and stream.peek().text == ",":
+                return value
+            stream.reset(mark)
+    return 0
+
+
 def _blocks_a_creature(stream: Stream, subject) -> TriggerCondition | None:
     """"blocks a creature" (CR 509.3b): once for each attacking creature it
     blocks, the BLOCKS_CREATURE event both engines emit with the attacker as
@@ -972,6 +1009,7 @@ def _self_event(stream: Stream) -> TriggerCondition | None:
         return TriggerCondition(
             event_kinds=frozenset({EventKind.ATTACKS}),
             subject=SELF,
+            attacked=_attacked(stream, SELF),
             text="when this attacks",
         )
     if stream.accept("blocks", "block"):
@@ -1175,6 +1213,7 @@ def _subject_event(stream: Stream, subject: ObjectFilter) -> TriggerCondition | 
         return TriggerCondition(
             event_kinds=frozenset({EventKind.ATTACKS}),
             subject=subject,
+            attacked=_attacked(stream, subject),
             text="whenever something attacks",
         )
     for_mana = _tapped_for_mana(stream, subject)
