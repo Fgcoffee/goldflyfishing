@@ -8385,5 +8385,809 @@
    }
   ],
   "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "60e7517f-7cc5-4073-9f2c-3e6acb891128",
+  "name": "Taste for Mayhem",
+  "card_hash": "0f50940a63a1c27989688a217376a167",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "60e7517f-7cc5-4073-9f2c-3e6acb891128",
+   "name": "Taste for Mayhem",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Taste for Mayhem",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 8,
+        "text": "{R}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +2/+0.\nHellbent — Enchanted creature gets an additional +2/+0 as long as you have no cards in hand.",
+     "colors": 8,
+     "keywords": [
+      "Enchant",
+      "Hellbent"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 21294,
+   "scryfall_uri": "https://scryfall.com/card/rvr/127/taste-for-mayhem?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "60e7517f-7cc5-4073-9f2c-3e6acb891128",
+    "name": "Taste for Mayhem",
+    "face": 0,
+    "face_name": "Taste for Mayhem",
+    "card_hash": "0f50940a63a1c27989688a217376a167",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 0,
+        "text": "gets +2/+0"
+       }
+      ],
+      "text": "Enchanted creature gets +2/+0."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets an additional +2/+0 as long as you have no cards in hand."
+       }
+      ],
+      "text": "Enchanted creature gets an additional +2/+0 as long as you have no cards in hand."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "23b518ab-561f-4551-8270-082cde99b993",
+  "name": "Patriarch's Desire",
+  "card_hash": "962bd70b9fe6e99b7c2c428743939a8d",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "23b518ab-561f-4551-8270-082cde99b993",
+   "name": "Patriarch's Desire",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Patriarch's Desire",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 3,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +2/-2.\nThreshold — Enchanted creature gets an additional +2/-2 as long as there are seven or more cards in your graveyard.",
+     "colors": 4,
+     "keywords": [
+      "Enchant",
+      "Threshold"
+     ]
+    }
+   ],
+   "mana_value": 4,
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 31474,
+   "scryfall_uri": "https://scryfall.com/card/ody/156/patriarchs-desire?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "23b518ab-561f-4551-8270-082cde99b993",
+    "name": "Patriarch's Desire",
+    "face": 0,
+    "face_name": "Patriarch's Desire",
+    "card_hash": "962bd70b9fe6e99b7c2c428743939a8d",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": -2
+        },
+        "duration": 0,
+        "text": "gets +2/-2"
+       }
+      ],
+      "text": "Enchanted creature gets +2/-2."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets an additional +2/-2 as long as there are seven or more cards in your graveyard."
+       }
+      ],
+      "text": "Enchanted creature gets an additional +2/-2 as long as there are seven or more cards in your graveyard."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "5a499546-eab4-40e7-8f7b-4d318aa25810",
+  "name": "Strange Augmentation",
+  "card_hash": "240a6d853145e425a9ed55b093a97401",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "5a499546-eab4-40e7-8f7b-4d318aa25810",
+   "name": "Strange Augmentation",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Strange Augmentation",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1.\nDelirium — Enchanted creature gets an additional +2/+2 as long as there are four or more card types among cards in your graveyard.",
+     "colors": 4,
+     "keywords": [
+      "Delirium",
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 26536,
+   "scryfall_uri": "https://scryfall.com/card/emn/105/strange-augmentation?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "5a499546-eab4-40e7-8f7b-4d318aa25810",
+    "name": "Strange Augmentation",
+    "face": 0,
+    "face_name": "Strange Augmentation",
+    "card_hash": "240a6d853145e425a9ed55b093a97401",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "text": "gets +1/+1"
+       }
+      ],
+      "text": "Enchanted creature gets +1/+1."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets an additional +2/+2 as long as there are four or more card types among cards in your graveyard."
+       }
+      ],
+      "text": "Enchanted creature gets an additional +2/+2 as long as there are four or more card types among cards in your graveyard."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "4dcd0583-cee0-46a6-ba43-93bca5eb0428",
+  "name": "Astrologian's Planisphere",
+  "card_hash": "368a8db9c4675a92b7bb588df45e8fac",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "4dcd0583-cee0-46a6-ba43-93bca5eb0428",
+   "name": "Astrologian's Planisphere",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Astrologian's Planisphere",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1,
+      "subtypes": [
+       "Equipment"
+      ]
+     },
+     "oracle_text": "Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)\nEquipped creature is a Wizard in addition to its other types and has \"Whenever you cast a noncreature spell and whenever you draw your third card each turn, put a +1/+1 counter on this creature.\"\nDiana — Equip {2}",
+     "colors": 2,
+     "keywords": [
+      "Job select",
+      "Diana",
+      "Equip"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 5063,
+   "scryfall_uri": "https://scryfall.com/card/fin/46/astrologians-planisphere?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "4dcd0583-cee0-46a6-ba43-93bca5eb0428",
+    "name": "Astrologian's Planisphere",
+    "face": 0,
+    "face_name": "Astrologian's Planisphere",
+    "card_hash": "368a8db9c4675a92b7bb588df45e8fac",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "keyword-job-select",
+        "text": "Job select"
+       }
+      ],
+      "text": "Job select",
+      "keyword": "Job select"
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creature is a Wizard in addition to its other types and has \"Whenever you cast a noncreature spell and whenever you draw your third card each turn, put a +1/+1 counter on this creature.\""
+       }
+      ],
+      "text": "Equipped creature is a Wizard in addition to its other types and has \"Whenever you cast a noncreature spell and whenever you draw your third card each turn, put a +1/+1 counter on this creature.\""
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip {2}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 2,
+            "text": "{2}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "c8f8fbf0-4f51-4a5c-82f9-99917513df6d",
+  "name": "Lush Growth",
+  "card_hash": "3d4a0f72e3f06854c94a80469ffee988",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "c8f8fbf0-4f51-4a5c-82f9-99917513df6d",
+   "name": "Lush Growth",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Lush Growth",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant land\nEnchanted land is a Mountain, Forest, and Plains.",
+     "colors": 16,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 22336,
+   "scryfall_uri": "https://scryfall.com/card/ala/136/lush-growth?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "c8f8fbf0-4f51-4a5c-82f9-99917513df6d",
+    "name": "Lush Growth",
+    "face": 0,
+    "face_name": "Lush Growth",
+    "card_hash": "3d4a0f72e3f06854c94a80469ffee988",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant land",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 16
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted land is a Mountain, Forest, and Plains."
+       }
+      ],
+      "text": "Enchanted land is a Mountain, Forest, and Plains."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "0fe16212-66c3-4e45-a641-7391e9b2e304",
+  "name": "Shivan Reef",
+  "card_hash": "ea386e03a3883de976758d7da9f231a4",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "0fe16212-66c3-4e45-a641-7391e9b2e304",
+   "name": "Shivan Reef",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Shivan Reef",
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "has_mana_cost": false,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 16
+     },
+     "oracle_text": "{T}: Add {C}.\n{T}: Add {U} or {R}. This land deals 1 damage to you.",
+     "produced_mana": [
+      "C",
+      "R",
+      "U"
+     ]
+    }
+   ],
+   "mana_value": 0,
+   "color_identity": 10,
+   "commander_legal": true,
+   "edhrec_rank": 113,
+   "scryfall_uri": "https://scryfall.com/card/frc/83/shivan-reef?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "0fe16212-66c3-4e45-a641-7391e9b2e304",
+    "name": "Shivan Reef",
+    "face": 0,
+    "face_name": "Shivan Reef",
+    "card_hash": "ea386e03a3883de976758d7da9f231a4",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 120,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "mana_produced": [
+         "{C}"
+        ],
+        "text": "add {C}"
+       }
+      ],
+      "text": "{T}: Add {C}.",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "is_mana_ability": true
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 3,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 120,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "mana_produced": [
+           "{U}"
+          ],
+          "colors": 2,
+          "text": "add {U}"
+         },
+         {
+          "$": "Effect",
+          "kind": 120,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "mana_produced": [
+           "{R}"
+          ],
+          "colors": 8,
+          "text": "add {R}"
+         }
+        ],
+        "text": "add one of several"
+       },
+       {
+        "$": "Effect",
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "text": "deal damage"
+       }
+      ],
+      "text": "{T}: Add {U} or {R}. This land deals 1 damage to you.",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "is_mana_ability": true
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "e996cd67-739c-40f4-b276-0042acf26c71",
+  "name": "Dryad Arbor",
+  "card_hash": "d4eabb2ce04e2884fe78b5fbd4e43c5e",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "e996cd67-739c-40f4-b276-0042acf26c71",
+   "name": "Dryad Arbor",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Dryad Arbor",
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "has_mana_cost": false,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 20,
+      "subtypes": [
+       "Forest",
+       "Dryad"
+      ]
+     },
+     "oracle_text": "(This land isn't a spell, it's affected by summoning sickness, and it has \"{T}: Add {G}.\")",
+     "power": "1",
+     "toughness": "1",
+     "colors": 16,
+     "color_indicator": 16,
+     "produced_mana": [
+      "G"
+     ]
+    }
+   ],
+   "mana_value": 0,
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 790,
+   "scryfall_uri": "https://scryfall.com/card/dsc/273/dryad-arbor?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "e996cd67-739c-40f4-b276-0042acf26c71",
+    "name": "Dryad Arbor",
+    "face": 0,
+    "face_name": "Dryad Arbor",
+    "card_hash": "d4eabb2ce04e2884fe78b5fbd4e43c5e",
+    "fully_read": true,
+    "abilities": [],
+    "failures": []
+   }
+  ],
+  "bracket": []
  }
 ]

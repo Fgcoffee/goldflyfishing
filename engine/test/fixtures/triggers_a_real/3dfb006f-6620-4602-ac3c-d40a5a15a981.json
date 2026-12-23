@@ -98,11 +98,7 @@
       },
       "intervening_if": {
        "$": "Condition",
-       "kind": 6,
-       "players": {
-        "$": "PlayerFilter",
-        "scope": 13002
-       },
+       "kind": 7102,
        "text": "during their turn"
       },
       "ordinal": 2,
@@ -165,11 +161,7 @@
       },
       "intervening_if": {
        "$": "Condition",
-       "kind": 6,
-       "players": {
-        "$": "PlayerFilter",
-        "scope": 13002
-       },
+       "kind": 7102,
        "text": "during their turn"
       },
       "ordinal": 2,

@@ -161,6 +161,10 @@ def _combat_damage_to_player_or(stream: Stream, source) -> TriggerCondition | No
 #: Turned off by ``compile._triggered`` to read a line the old way when its
 #: body doesn't read with "that creature" as the blocker.
 READ_BLOCKED_BY = True
+#: Whether "one or more creatures attack you" is read (``_attacked``); off
+#: for a re-read when the body names "those creatures", the batch neither
+#: engine keeps.
+READ_BATCHED_ATTACKED = True
 
 
 def _becomes_blocked_by_a_creature(stream: Stream, subject) -> TriggerCondition | None:
@@ -225,13 +229,21 @@ _ATTACKED = tuple(
 def _attacked(stream: Stream, subject) -> int:
     """CR 508.3a: "whenever [a creature] attacks [a player, planeswalker, or
     battle]" - what it must be attacking, when the words are the whole rest
-    of the condition (a comma follows). Only for one creature at a time:
-    "one or more creatures attack you" is one trigger for the declaration
-    (CR 603.2c) whose batch neither engine keeps, so it is left unread.
-    Zero, with nothing consumed, when no such words are there."""
-    if not (subject.source_only or (subject.count is not None and subject.count == Value.of(1) and not subject.up_to)):
+    of the condition (a comma follows). For one creature at a time, and for
+    "one or more creatures attack you": one trigger for the declaration
+    (CR 603.2c, 508.3b), which ``_event_trigger`` keeps only when "one or
+    more" was written; its "those creatures" isn't bound, the batch being
+    kept by neither engine. Zero, with nothing consumed, when no such words
+    are there."""
+    one = subject.source_only or (subject.count is not None and subject.count == Value.of(1) and not subject.up_to)
+    if not one and (subject.count is not None or subject.up_to):
         return 0
     for phrase, value in _ATTACKED:
+        if not one and (value != 1 or not READ_BATCHED_ATTACKED):
+            # "One or more creatures attack you" only (see _event_trigger):
+            # with "one of your opponents" it isn't settled whether that is
+            # one trigger or one for each opponent attacked.
+            continue
         mark = stream.mark()
         if stream.accept_phrase(phrase):
             if stream.peek().kind is TokenKind.PUNCT and stream.peek().text == ",":
@@ -791,7 +803,7 @@ def _and_whenever(stream: Stream, first: TriggerCondition) -> TriggerCondition |
     if second is None:
         stream.reset(mark)
         return first
-    during = _during_tail(stream)
+    during = _during_tail(stream, second)
     if during is not None:
         if second.intervening_if.kind is not ConditionKind.ALWAYS:
             # Two conditions on one half; only one has a place.
@@ -835,13 +847,22 @@ def _and_whenever(stream: Stream, first: TriggerCondition) -> TriggerCondition |
 
 def _effect_says_they(stream: Stream) -> bool:
     """Whether the effect after the condition speaks of the player with
-    "they", "them" or "their": the body has read Unstable Glyphbridge's
+    "they", "them" or "their": the body has read Sandswirl Wanderglyph's
     "they can't attack you" as the spell, so such effects are left unread."""
     words = {t.lower for t in stream.tokens[stream.mark() :]}
     return bool(words & {"they", "them", "their", "they're"})
 
 
-def _during_tail(stream: Stream, trigger: TriggerCondition | None = None) -> Condition | None:
+#: The player events whose event carries the acting player (who drew, or
+#: gained or lost life), which "during their turn" asks about. A cast too,
+#: by another player ("a player casts their second spell during their
+#: turn", The Council of Four), unless the effect says "they": "an opponent
+#: casts a spell during their turn, they can't attack you" (Sandswirl
+#: Wanderglyph) has a body whose "they" is read as the spell.
+_THEIR_TURN_EVENTS = frozenset({EventKind.DREW_CARD, EventKind.LIFE_GAINED, EventKind.LIFE_LOST})
+
+
+def _during_tail(stream: Stream, condition: TriggerCondition | None = None) -> Condition | None:
     """"... during your turn", "during each opponent's turn", "during
     combat", "during the declare attackers step" after the event, before
     the comma (Wavebreak Hippocamp, Alela, Misleading Signpost).
@@ -851,7 +872,10 @@ def _during_tail(stream: Stream, trigger: TriggerCondition | None = None) -> Con
     turn, ends only once the stack is empty (CR 500.2), so the ability
     resolves in the same turn, phase and step it triggered in. Nothing else
     after "during" is read: "during their turn" would need the event's
-    player, which IS_YOUR_TURN can't ask about."""
+    player, which IS_YOUR_TURN can't ask about: read as EVENT_PLAYERS_TURN,
+    and only after a player's own event (``_THEIR_TURN_EVENTS``) whose
+    player is named ("an opponent draws their second card during their
+    turn", "loses life for the first time during each of their turns")."""
     from ..rules.kernel.enums import Step
     from ..rules.kernel.query import Comparison, NumericConstraint, Value
 
@@ -867,27 +891,26 @@ def _during_tail(stream: Stream, trigger: TriggerCondition | None = None) -> Con
             text=text,
         )
 
-    theirs = (
-        trigger is not None
-        and trigger.players is not None
-        and trigger.players.scope in (PlayerScope.EACH_PLAYER, PlayerScope.OPPONENT, PlayerScope.EACH_OPPONENT)
-    )
+    trigger = condition
     if stream.accept_phrase("your turn") or stream.accept_phrase("each of your turns"):
         condition = yours
-    elif (
-        theirs
-        and (stream.accept_phrase("their turn") or stream.accept_phrase("each of their turns"))
-        and not _effect_says_they(stream)
-    ):
-        # "Whenever a player casts their second spell during their turn"
-        # (The Council of Four): the turn of the player the event is about.
-        condition = Condition(
-            kind=ConditionKind.IS_YOUR_TURN,
-            players=PlayerFilter(scope=PlayerScope.TRIGGER_PLAYER),
-            text="during their turn",
-        )
     elif stream.accept_phrase("each opponent's turn") or stream.accept_phrase("an opponent's turn"):
         condition = Condition(kind=ConditionKind.NOT, operands=(yours,), text="during an opponent's turn")
+    elif (
+        trigger is not None
+        and trigger.players is not None
+        and not trigger.alternatives
+        and trigger.event_kinds
+        and (
+            trigger.event_kinds <= _THEIR_TURN_EVENTS
+            or (trigger.event_kinds == frozenset({EventKind.CAST_SPELL}) and trigger.players.scope is not PlayerScope.YOU)
+        )
+        and (stream.accept_phrase("their turn") or stream.accept_phrase("each of their turns"))
+    ):
+        if EventKind.CAST_SPELL in trigger.event_kinds and _effect_says_they(stream):
+            stream.reset(mark)
+            return None
+        condition = Condition(kind=ConditionKind.EVENT_PLAYERS_TURN, text="during their turn")
     elif stream.accept("combat"):
         condition = Condition(
             kind=ConditionKind.AND,
@@ -1132,6 +1155,11 @@ def _event_trigger(stream: Stream) -> TriggerCondition | None:
             # battle" is one trigger for the batch (CR 603.2c); a batch
             # over two alternative halves isn't checked in either engine.
             return _reset(stream, mark)
+        if condition.attacked and not batched and not (
+            subject.source_only or subject.count is not None
+        ):
+            # "Creatures attack you" without "one or more": not read.
+            return _reset(stream, mark)
         return _batch(condition, batched)
 
     # "Whenever one or more players discard one or more cards" is one
@@ -1170,23 +1198,24 @@ def _haunted_creature_dies(stream: Stream) -> TriggerCondition | None:
 
 
 def _first_time_each_turn(stream: Stream) -> int:
-    # "for the first time during each of your turns": the first this turn,
-    # and the turn is asked about by the "during" reader after the event.
-    look = stream.mark()
-    if stream.accept_phrase("for the first time") and stream.at("during"):
-        return 1
-    stream.reset(look)
-    return _first_time_each_turn_plain(stream)
-
-
-def _first_time_each_turn_plain(stream: Stream) -> int:
     """"for the first time each turn" after a player event (CR 603.2): 1,
     the ordinal the engines count per event kind and player for the turn,
     which is what "you gain life for the first time each turn" asks. Only
     for player events: the count isn't kept per object, so "this creature
     becomes the target ... for the first time each turn" isn't read this
     way. Zero when the words aren't there."""
-    return 1 if stream.accept_phrase("for the first time each turn") else 0
+    if stream.accept_phrase("for the first time each turn"):
+        return 1
+    # "for the first time during each of their turns" (Valgavoth, Cat
+    # Collector): the first this turn, and the turn is theirs - which the
+    # "during" tail read next asks; refused without it.
+    mark = stream.mark()
+    if stream.accept_phrase("for the first time") and (
+        stream.at_phrase("during each of their turns") or stream.at_phrase("during each of your turns")
+    ):
+        return 1
+    stream.reset(mark)
+    return 0
 
 
 def _batch(condition: TriggerCondition, batched: bool) -> TriggerCondition:
@@ -2312,9 +2341,14 @@ def _acting_source(stream: Stream, spells: bool):
 #: "their second spell", "their first noncreature spell" - the ordinal words
 #: cards actually use. Beyond the third there are no printed examples.
 _ORDINALS = {"first": 1, "second": 2, "third": 3}
+#: Further ordinals, read only where every occurrence is counted: a draw
+#: ("your fifth card each turn", Alandra). A spell's ordinal comes with a
+#: noun the count doesn't honour ("your fourth noncreature spell"), so not
+#: there.
+_DRAW_ORDINALS = {**_ORDINALS, "fourth": 4, "fifth": 5}
 
 
-def _ordinal_prefix(stream: Stream) -> int:
+def _ordinal_prefix(stream: Stream, ordinals: dict[str, int] = _ORDINALS) -> int:
     """"their second ..." - which occurrence of the event this turn fires it.
 
     Read before the noun, and paired with the "each turn" that always closes
@@ -2325,11 +2359,11 @@ def _ordinal_prefix(stream: Stream) -> int:
     if not stream.accept("their", "his", "her", "your", "its"):
         return 0
     word = stream.peek().lower
-    if word not in _ORDINALS:
+    if word not in ordinals:
         stream.reset(mark)
         return 0
     stream.next()
-    return _ORDINALS[word]
+    return ordinals[word]
 
 
 def _each_turn_tail(stream: Stream) -> None:
@@ -2418,10 +2452,50 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
     ):
         # "draws *their second card* each turn" - the same event, restricted
         # to one occurrence per turn.
-        ordinal = _ordinal_prefix(stream)
+        ordinal = _ordinal_prefix(stream, _DRAW_ORDINALS)
         if ordinal:
+            look = stream.mark()
+            if stream.accept("or") and stream.peek().lower in _DRAW_ORDINALS:
+                # "your first or second card each turn" (Lady Octopus): either
+                # occurrence, each half its own count (CR 603.2).
+                other = _DRAW_ORDINALS[stream.next().lower]
+                stream.accept("card", "cards")
+                _each_turn_tail(stream)
+                halves = tuple(
+                    TriggerCondition(
+                        event_kinds=frozenset({EventKind.DREW_CARD}),
+                        players=players,
+                        ordinal=n,
+                        text="whenever a player draws",
+                    )
+                    for n in sorted({ordinal, other})
+                )
+                return TriggerCondition(
+                    event_kinds=frozenset({EventKind.DREW_CARD}),
+                    alternatives=halves,
+                    text="whenever a player draws one of those cards",
+                )
+            stream.reset(look)
             stream.accept("card", "cards")
             _each_turn_tail(stream)
+        elif stream.accept_phrase("except the first one they draw in each of their draw steps") or stream.accept_phrase(
+            "except the first one you draw in each of your draw steps"
+        ):
+            # CR 504.1 (Orcish Bowmasters, Xyris): every draw but the first
+            # card of the player's own draw step - part of the trigger event
+            # (CR 603.2), so asked as it happens and not again.
+            from ..rules.kernel.query import ConditionKind as _CK
+
+            return TriggerCondition(
+                event_kinds=frozenset({EventKind.DREW_CARD}),
+                players=players,
+                trigger_if=Condition(
+                    kind=_CK.NOT,
+                    operands=(Condition(kind=_CK.FIRST_DRAW_IN_OWN_DRAW_STEP, text="the first card of their draw step"),),
+                    text="not the first card of their draw step",
+                ),
+                text="whenever a player draws a card, except the first in their draw step",
+            )
         return TriggerCondition(
             event_kinds=frozenset({EventKind.DREW_CARD}),
             players=players,

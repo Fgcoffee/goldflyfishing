@@ -1,0 +1,113 @@
+"""List C trigger conditions on a Python board: "whenever an opponent draws a
+card except the first one they draw in each of their draw steps" (CR 504.1,
+Xyris, the Writhing Storm). Part of the trigger event (CR 603.2)."""
+
+from __future__ import annotations
+
+from harness import ScriptedAbilities, make_board
+
+from mtgfish.parser.compile import parse_card
+from mtgfish.rules.cr100_game_concepts import actions
+from mtgfish.rules.cr500_turn_structure.cr500_turn import TurnOptions, _turn_based_actions
+from mtgfish.rules.kernel.enums import Phase, Step
+from mtgfish.rules.kernel.ids import PlayerId
+
+XYRIS = "Xyris, the Writhing Storm"
+
+
+def _board(card_db):
+    card = parse_card(card_db.lookup(XYRIS))
+    board = make_board(card_db, ScriptedAbilities().add(XYRIS, *card.faces[0].abilities))
+    xyris = board.play(XYRIS, 0)
+    return board, xyris
+
+
+def _xyris_triggers(board, xyris) -> int:
+    return sum(1 for i in board.game.stack if board.game.objects[i].source == xyris.id)
+
+
+def _draw_step(board, player: int) -> None:
+    game = board.game
+    game.active_player = PlayerId(player)
+    game.phase, game.step = Phase.BEGINNING, Step.DRAW
+    _turn_based_actions(game, Step.DRAW, TurnOptions())
+    board.settle()
+
+
+def test_the_first_card_of_their_draw_step_does_not_trigger_the_second_does(card_db):
+    board, xyris = _board(card_db)
+    _draw_step(board, 1)
+    assert _xyris_triggers(board, xyris) == 0
+    board.game.draw(PlayerId(1), 1)
+    board.settle()
+    assert _xyris_triggers(board, xyris) == 1
+
+
+def test_a_draw_outside_their_draw_step_triggers(card_db):
+    board, xyris = _board(card_db)
+    board.game.step = Step.UPKEEP
+    board.game.active_player = PlayerId(1)
+    board.game.draw(PlayerId(1), 1)
+    board.settle()
+    assert _xyris_triggers(board, xyris) == 1
+    board.resolve_stack()
+    _draw_step(board, 1)  # drew earlier this turn: this is still their first in the step
+    assert _xyris_triggers(board, xyris) == 0
+
+
+def test_a_draw_in_someone_elses_draw_step_triggers(card_db):
+    board, xyris = _board(card_db)
+    _draw_step(board, 0)  # your own draw: not an opponent's
+    assert _xyris_triggers(board, xyris) == 0
+    board.game.draw(PlayerId(1), 1)
+    board.settle()
+    assert _xyris_triggers(board, xyris) == 1
+
+
+def _scripted(card_db, name):
+    card = parse_card(card_db.lookup(name))
+    board = make_board(card_db, ScriptedAbilities().add(name, *card.faces[0].abilities))
+    board.game.turn_history.clear()  # the opening hands were drawn "this turn"
+    return board, board.play(name, 0)
+
+
+def _from(board, source) -> int:
+    return sum(1 for i in board.game.stack if board.game.objects[i].source == source.id)
+
+
+def test_valgavoth_counts_the_first_life_loss_of_their_own_turn(card_db):
+    board, valgavoth = _scripted(card_db, "Valgavoth, Harrower of Souls")
+    actions.lose_life(board.game, PlayerId(1), 2)  # your turn
+    board.settle()
+    assert _from(board, valgavoth) == 0
+    board.game.turn_history.clear()  # a new turn: theirs
+    board.game.active_player = PlayerId(1)
+    actions.lose_life(board.game, PlayerId(1), 2)
+    board.settle()
+    assert _from(board, valgavoth) == 1
+    board.resolve_stack()
+    actions.lose_life(board.game, PlayerId(1), 2)
+    board.settle()
+    assert _from(board, valgavoth) == 0
+
+
+def test_council_of_four_second_card_on_their_own_turn(card_db):
+    board, council = _scripted(card_db, "The Council of Four")
+    board.game.active_player = PlayerId(1)
+    board.game.draw(PlayerId(0), 2)  # player 0's second card, on player 1's turn
+    board.settle()
+    assert _from(board, council) == 0
+    board.game.draw(PlayerId(1), 2)
+    board.settle()
+    assert _from(board, council) == 1
+
+
+def test_lady_octopus_first_or_second_card(card_db):
+    board, octopus = _scripted(card_db, "Lady Octopus, Inspired Inventor")
+    seen = []
+    for _ in range(3):
+        board.game.draw(PlayerId(0), 1)
+        board.settle()
+        seen.append(_from(board, octopus))
+        board.resolve_stack()
+    assert seen == [1, 1, 0]

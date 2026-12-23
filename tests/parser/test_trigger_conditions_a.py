@@ -363,9 +363,8 @@ def test_targets_only_refused(text):
 def test_during_their_turn(text, ordinal, theirs):
     t, whole = _read(text)
     assert whole and t.ordinal == ordinal
-    assert t.intervening_if.kind is ConditionKind.IS_YOUR_TURN
-    scope = t.intervening_if.players.scope if t.intervening_if.players is not None else None
-    assert (scope is PlayerScope.TRIGGER_PLAYER) is theirs
+    expected = ConditionKind.EVENT_PLAYERS_TURN if theirs else ConditionKind.IS_YOUR_TURN
+    assert t.intervening_if.kind is expected
 
 
 def test_during_their_turn_needs_another_player():

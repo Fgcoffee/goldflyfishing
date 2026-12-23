@@ -7,9 +7,9 @@
  */
 
 import type { Condition, ObjectFilter, PlayerFilter } from "../../ir";
-import { CardType, Phase, Zone } from "../../kernel/enums";
-import { looksBackInTime, type GameEvent } from "../../kernel/events";
-import { BoardRead, noteBoardRead, player as playerOf, turnHistoryCountKey, turnHistoryKey, type Game } from "../../kernel/game";
+import { CardType, Phase, Step, Zone } from "../../kernel/enums";
+import { EventKind, looksBackInTime, type GameEvent } from "../../kernel/events";
+import { BoardRead, drawStepStartKey, noteBoardRead, player as playerOf, turnHistoryCountKey, turnHistoryKey, type Game } from "../../kernel/game";
 import { counterCount, type GameObject } from "../../kernel/gameobject";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { hasType } from "../cr200_parts_of_a_card/characteristics";
@@ -241,11 +241,6 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
       return existential(condition.players) ? results.some(Boolean) : results.every(Boolean);
     }
     case ConditionKind.IS_YOUR_TURN:
-      // "Whenever a player casts their second spell during their turn": the turn of
-      // the player the trigger event is about (PlayerScope.TRIGGER_PLAYER).
-      if (condition.players != null && num(condition.players.scope) === PlayerScope.TRIGGER_PLAYER) {
-        return event !== null && event.player !== NO_PLAYER && game.activePlayer === event.player;
-      }
       return game.activePlayer === controller;
     case ConditionKind.COUNTER_COUNT: {
       if (!constraint) return false;
@@ -278,6 +273,21 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
     }
     case ConditionKind.ATTACKING_PLAYER_WITH_MOST_LIFE:
       return attackingTheMostLife(game, source);
+    case ConditionKind.EVENT_PLAYERS_TURN: {
+      // "during their turn": the trigger event's player is the active player (CR 102.1).
+      const e = options.event ?? null;
+      return e !== null && e.player >= 0 && e.player === game.activePlayer;
+    }
+    case ConditionKind.FIRST_DRAW_IN_OWN_DRAW_STEP: {
+      // CR 504.1: in the drawing player's own draw step, the card that takes
+      // their draws this turn one past the count as the step began.
+      const e = options.event ?? null;
+      if (e === null || e.kind !== EventKind.DREW_CARD) return false;
+      if (game.step !== Step.DRAW || game.activePlayer !== e.player) return false;
+      const start = game.turnHistory.get(drawStepStartKey(e.player));
+      const drawn = game.turnHistory.get(turnHistoryCountKey(EventKind.DREW_CARD, e.player)) ?? 0;
+      return start !== undefined && drawn === start + 1;
+    }
     case ConditionKind.YOU_HAVE_MOST_LIFE: {
       // No player still in the game has more life than you (a tie counts).
       const living = game.players.filter((p) => !p.hasLost).map((p) => p.life);
