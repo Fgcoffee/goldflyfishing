@@ -267,6 +267,12 @@ function foldIntoBatch(game: Game, obj: GameObject, ability: Ability, e: GameEve
       irEqual(p.ability, ability) &&
       (p.event.player === e.player || !(flag(trigger.to_player) || trigger.players != null))
     ) {
+      if (e.kind === EventKind.ATTACKS && num(trigger.attacked) === 6) {
+        // "One or more creatures attack a player": one trigger for each player
+        // attacked, its amount that player ("that player"). Python `_fold_into_batch`.
+        if (p.event.amount === e.amount) folded = true;
+        return;
+      }
       pending[index] = { ...p, event: withAmount(p.event, p.event.amount + Math.max(1, e.amount)) };
       folded = true;
     }
@@ -565,6 +571,8 @@ function attacksWhatItNames(game: Game, source: GameObject, attacked: number, e:
   const permanent = permanentId === NO_OBJECT ? undefined : game.objects.get(permanentId);
   if (attacked === 5) return permanent !== undefined && hasType(characteristicsOf(game, permanent), CardType.BATTLE);
   const defender = e.amount as PlayerId;
+  // "attacks a player": a player, not a planeswalker or battle (CR 506.2).
+  if (attacked === 6) return permanentId === NO_OBJECT && defender >= 0;
   if (attacked === 1 || attacked === 2) {
     if (defender !== source.controller) return false;
   } else if (attacked === 3 || attacked === 4) {

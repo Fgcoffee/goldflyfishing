@@ -1,0 +1,217 @@
+{
+ "ir_version": 2,
+ "oracle_id": "e16f79c1-ffbb-4893-b62a-d4e9d15e2b16",
+ "name": "Gonti, Night Minister",
+ "card_hash": "415892e484d272e5ba299c936c798224",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "e16f79c1-ffbb-4893-b62a-d4e9d15e2b16",
+  "name": "Gonti, Night Minister",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Gonti, Night Minister",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Aetherborn",
+      "Rogue"
+     ]
+    },
+    "oracle_text": "Whenever a player casts a spell they don't own, that player creates a Treasure token.\nWhenever a creature deals combat damage to one of your opponents, its controller looks at the top card of that opponent's library and exiles it face down. They may play that card for as long as it remains exiled. Mana of any type can be spent to cast a spell this way.",
+    "power": "3",
+    "toughness": "4",
+    "colors": 4,
+    "keywords": [
+     "Treasure"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 2373,
+  "scryfall_uri": "https://scryfall.com/card/dft/87/gonti-night-minister?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "e16f79c1-ffbb-4893-b62a-d4e9d15e2b16",
+   "name": "Gonti, Night Minister",
+   "face": 0,
+   "face_name": "Gonti, Night Minister",
+   "card_hash": "415892e484d272e5ba299c936c798224",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13002
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Treasure",
+        "types": 1,
+        "subtypes": [
+         "Treasure"
+        ]
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "Whenever a player casts a spell they don't own, that player creates a Treasure token.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "owned_by_controller": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 2
+      },
+      "text": "whenever a player casts a spell"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-trigger-a-creature-deals",
+       "text": "Whenever a creature deals combat damage to one of your opponents"
+      }
+     ],
+     "text": "Whenever a creature deals combat damage to one of your opponents, its controller looks at the top card of that opponent's library and exiles it face down. They may play that card for as long as it remains exiled. Mana of any type can be spent to cast a spell this way.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "text": "Whenever a creature deals combat damage to one of your opponents"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever a creature deals combat damage to one of your opponents, its controller looks at the top card of that opponent's library and exiles it face down. They may play that card for as long as it remains exiled. Mana of any type can be spent to cast a spell this way.",
+     "reason": "unreadable trigger condition",
+     "remaining": [
+      "Whenever",
+      "a",
+      "creature",
+      "deals",
+      "combat",
+      "damage",
+      "to",
+      "one",
+      "of",
+      "your",
+      "opponents",
+      ",",
+      "its",
+      "controller",
+      "looks",
+      "at",
+      "the",
+      "top",
+      "card",
+      "of",
+      "that",
+      "opponent's",
+      "library",
+      "and",
+      "exiles",
+      "it",
+      "face",
+      "down",
+      ".",
+      "They",
+      "may",
+      "play",
+      "that",
+      "card",
+      "for",
+      "as",
+      "long",
+      "as",
+      "it",
+      "remains",
+      "exiled",
+      ".",
+      "Mana",
+      "of",
+      "any",
+      "type",
+      "can",
+      "be",
+      "spent",
+      "to",
+      "cast",
+      "a",
+      "spell",
+      "this",
+      "way",
+      "."
+     ],
+     "rule": "trigger"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

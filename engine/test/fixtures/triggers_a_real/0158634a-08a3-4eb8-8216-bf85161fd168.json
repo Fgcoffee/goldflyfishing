@@ -1,0 +1,164 @@
+{
+ "ir_version": 2,
+ "oracle_id": "0158634a-08a3-4eb8-8216-bf85161fd168",
+ "name": "Discreet Retreat",
+ "card_hash": "ebef5491581d75027f69a2bd60889adb",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "0158634a-08a3-4eb8-8216-bf85161fd168",
+  "name": "Discreet Retreat",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Discreet Retreat",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura"
+     ]
+    },
+    "oracle_text": "Enchant land\nEnchanted land has \"{T}: Add two mana of any one color. Spend this mana only to cast outlaw spells or activate abilities of outlaw sources.\" (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws.)\nWhenever you cast your first outlaw spell each turn, you draw a card and you lose 1 life.",
+    "colors": 4,
+    "keywords": [
+     "Enchant"
+    ],
+    "produced_mana": [
+     "B",
+     "G",
+     "R",
+     "U",
+     "W"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 11317,
+  "scryfall_uri": "https://scryfall.com/card/otc/20/discreet-retreat?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "0158634a-08a3-4eb8-8216-bf85161fd168",
+   "name": "Discreet Retreat",
+   "face": 0,
+   "face_name": "Discreet Retreat",
+   "card_hash": "ebef5491581d75027f69a2bd60889adb",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant land",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 16
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "attached-object-static",
+       "text": "Enchanted land has \"{T}: Add two mana of any one color. Spend this mana only to cast outlaw spells or activate abilities of outlaw sources.\""
+      }
+     ],
+     "text": "Enchanted land has \"{T}: Add two mana of any one color. Spend this mana only to cast outlaw spells or activate abilities of outlaw sources.\""
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      },
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "lose life"
+      }
+     ],
+     "text": "Whenever you cast your first outlaw spell each turn, you draw a card and you lose 1 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "subtypes_any": [
+        "Assassin",
+        "Mercenary",
+        "Pirate",
+        "Rogue",
+        "Warlock"
+       ],
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "ordinal": 1,
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

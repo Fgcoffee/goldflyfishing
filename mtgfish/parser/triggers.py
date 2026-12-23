@@ -165,6 +165,10 @@ READ_BLOCKED_BY = True
 #: for a re-read when the body names "those creatures", the batch neither
 #: engine keeps.
 READ_BATCHED_ATTACKED = True
+#: Whether "attacks a player" is read (``_attacked``, value 6); off for a
+#: re-read when the body names something "that player controls", which
+#: isn't bound to the player attacked.
+READ_ATTACKS_A_PLAYER = True
 
 
 def _becomes_blocked_by_a_creature(stream: Stream, subject) -> TriggerCondition | None:
@@ -219,6 +223,7 @@ _ATTACKED = tuple(
             ("one of your opponents", 3),
             ("an opponent", 3),
             ("a battle", 5),
+            ("a player", 6),
             ("you", 1),
         ),
         key=lambda entry: -len(entry[0].split()),
@@ -239,9 +244,13 @@ def _attacked(stream: Stream, subject) -> int:
     if not one and (subject.count is not None or subject.up_to):
         return 0
     for phrase, value in _ATTACKED:
-        if not one and (value != 1 or not READ_BATCHED_ATTACKED):
-            # "One or more creatures attack you" only (see _event_trigger):
-            # with "one of your opponents" it isn't settled whether that is
+        if value == 6 and not READ_ATTACKS_A_PLAYER:
+            continue
+        if not one and (value not in (1, 6) or not READ_BATCHED_ATTACKED):
+            # "One or more creatures attack you" and "... attack a player"
+            # only (see _event_trigger): the second triggers once for each
+            # player attacked (both engines batch it by defending player).
+            # With "one of your opponents" it isn't settled whether that is
             # one trigger or one for each opponent attacked.
             continue
         mark = stream.mark()
@@ -504,8 +513,16 @@ def _spell_that_targets(stream: Stream, spec):
     multiple = noun[:3] == ["one", "or", "more"]
     players = noun[:1] == ["you"] or noun[:2] == ["an", "opponent"]
     targeted = None
-    if not (players or "only" in noun or "modified" in noun or (only and multiple)):
+    if not (players or "only" in noun or (only and multiple)):
         targeted = parse_object_filter(stream)
+    if targeted is not None and "modified" in noun:
+        # CR 700.9: modified is a counter on it, an Equipment attached, or an
+        # Aura its controller controls attached; the noun reader writes the
+        # first alone ("with a counter"), so it is put back as ``modified``.
+        if targeted.has_counter != "*" or noun.count("modified") != 1:
+            stream.reset(look)
+            return spec
+        targeted = replace(targeted, has_counter="", modified=True)
     effect = " ".join(t.lower for t in stream.tokens[stream.mark() :])
     refers_to_targets = " those " in f" {effect} " or "that many" in effect
     if (
@@ -533,11 +550,13 @@ def _spell_disjunction(stream: Stream):
     from dataclasses import replace
 
     look = stream.mark()
-    if stream.accept_phrase("an outlaw spell"):
+    # "your first outlaw spell each turn" (Discreet Retreat): no article after the ordinal.
+    article = stream.accept_phrase("an outlaw spell")
+    if article or stream.accept_phrase("outlaw spell"):
         # CR 700.12: an outlaw has the Assassin, Mercenary, Pirate, Rogue, and/or Warlock type.
         outlaw = parse_object_filter(Stream.of("an Assassin, Mercenary, Pirate, Rogue, or Warlock spell ,"))
         if outlaw is not None and len(outlaw.subtypes_any) == 5:
-            return outlaw
+            return outlaw if article else replace(outlaw, count=None)
         stream.reset(look)
         return None
     if not stream.accept("a", "an"):
@@ -640,6 +659,15 @@ def _spell_relative(stream: Stream, spec):
     elif stream.accept_phrase("that's one or more colors"):
         if stream.at(","):
             return replace(spec, must_be_coloured=True)
+    elif (
+        stream.accept_phrase("they don't own")
+        or stream.accept_phrase("they do not own")
+        # The noun reader stops after "they" (looking for "they control").
+        or (look > 0 and stream.tokens[look - 1].lower == "they" and stream.accept_phrase("don't own"))
+    ):
+        # CR 108.3, 601.2a: who cast it controls it; owned by someone else.
+        if stream.at(","):
+            return replace(spec, owned_by_controller=False)
     elif stream.accept_phrase("that has"):
         names, any_one = _keyword_run(stream)
         if len(names) == 1 and stream.at(","):
@@ -739,7 +767,7 @@ def _not_first_spell(stream: Stream, players) -> Condition | None:
     return Condition(kind=ConditionKind.AND, operands=(yours, second), text="during your turn, other than your first spell")
 
 
-def _spell_with_x(stream: Stream, spec):
+def _spell_with_x(stream: Stream, spec, ordinal: bool = False):
     """"a spell *with {X} in its mana cost*" (CR 107.3): ``mana_cost_has_x``.
     Refused when the effect speaks of X: that is the spell's X, which the
     effect would read as the trigger source's."""
@@ -749,7 +777,8 @@ def _spell_with_x(stream: Stream, spec):
     if not stream.accept_phrase("with {X} in its mana cost"):
         return spec
     effect = [t.text for t in stream.tokens[stream.mark() :]]
-    if not stream.at(",") or "X" in effect:
+    ends = stream.at(",") or (ordinal and stream.at_phrase("each turn"))
+    if not ends or "X" in effect:
         stream.reset(look)
         return spec
     return replace(spec, mana_cost_has_x=True)
@@ -2600,6 +2629,9 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
                 kicked, extra_if = False, later
             meanwhile = _cast_while(stream)
         else:
+            # "your first spell *with {X} in its mana cost* each turn": what the
+            # spell is, judged as it was cast (F132), before the "each turn".
+            spec = _spell_with_x(stream, spec, ordinal=True)
             meanwhile = None
         if not _cast_spell_on_stack(spec):
             return None
@@ -2939,6 +2971,20 @@ def _count_condition(stream: Stream) -> Condition | None:
         if spec is None:
             stream.reset(mark)
             return None
+        look = stream.mark()
+        if (
+            stream.accept_phrase("other than this creature")
+            or stream.accept_phrase("other than this permanent")
+            or stream.accept_phrase("other than this")
+        ):
+            # "if you control no Thopters other than this creature" (Thopter
+            # Assembly): "no other Thopters" in other words.
+            if stream.at(",") and not spec.source_only:
+                from dataclasses import replace
+
+                spec = replace(spec, other_than_source=True)
+            else:
+                stream.reset(look)
         return Condition(
             kind=ConditionKind.CONTROLS_MATCHING,
             filter=_owned(spec),

@@ -1433,7 +1433,12 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
         a.trigger is not None
         and a.trigger.batched
         and a.trigger.attacked
-        and _names_in(a.effects, lambda n: isinstance(n, ObjectFilter) and n.remembered)
+        and (
+            _names_in(a.effects, lambda n: isinstance(n, ObjectFilter) and n.remembered)
+            # "... attack a player": the batch's amount is the player
+            # attacked, so "that many" has nothing to count.
+            or (a.trigger.attacked == 6 and _names_in(a.effects, _event_amount))
+        )
         for a in abilities
     ):
         # "One or more creatures attack you, those creatures get -1/-0": the
@@ -1445,7 +1450,37 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
             abilities = _triggered_once(line, result, is_permanent=is_permanent)
         finally:
             _triggers.READ_BATCHED_ATTACKED = True
+    if any(
+        a.trigger is not None
+        and a.trigger.attacked == 6
+        and _names_in(a.effects, _specific_party)
+        for a in abilities
+    ):
+        # "Whenever one or more Warriors you control attack a player, target
+        # creature that player controls ..." (Gornog): "that player controls"
+        # isn't bound to the player attacked - the old (off) reading.
+        del result.failures[before:]
+        _triggers.READ_ATTACKS_A_PLAYER = False
+        try:
+            abilities = _triggered_once(line, result, is_permanent=is_permanent)
+        finally:
+            _triggers.READ_ATTACKS_A_PLAYER = True
     return abilities
+
+
+def _specific_party(node) -> bool:
+    """An object filter bounded by a player named elsewhere ("that player
+    controls"): controller or owner SPECIFIC."""
+    from ..rules.kernel.query import ControllerRelation
+
+    return isinstance(node, ObjectFilter) and ControllerRelation.SPECIFIC in (node.controller, node.owner)
+
+
+def _event_amount(node) -> bool:
+    """A Value reading the trigger event's amount ("that many")."""
+    from ..rules.kernel.query import Value, ValueKind
+
+    return isinstance(node, Value) and node.kind is ValueKind.EVENT_AMOUNT
 
 
 def _names_in(value, test) -> bool:

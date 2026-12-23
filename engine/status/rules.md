@@ -1287,6 +1287,30 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "your first spell with {X} in its mana
+  cost each turn", "your first outlaw spell each turn".** Ordinals that
+  count only what they name (F132, CR 603.2): the mana cost is a
+  characteristic (CR 202.1, 107.3), judged from the spell as it was cast,
+  so `mana_cost_has_x` joins what an ordinal may ask; "outlaw" (CR 700.12)
+  after an ordinal has no article. Zimone, Owlin Spiralmancer, Discreet
+  Retreat and Lattice Library's trigger read whole. Refused: an X in the
+  effect (Nev, the Practical Dean's "put X counters": the spell's X).
+  Tests: `triggers_a_real.test.ts` (Zimone: a Shock first doesn't use up
+  the first, the first Blaze triggers, the second doesn't; Discreet
+  Retreat the same with Spectral Sailor).
+- **Triggers, list A (23 Dec): "an Aura spell that targets a modified
+  permanent you control", "a spell they don't own".** Modified is CR
+  700.9: a counter on it, an Equipment attached, or an Aura its controller
+  controls attached (the matchers' `modified`); the noun reader writes only
+  the first ("with a counter on it"), so the trigger reader puts
+  `modified` back for the spell's target (Pearl-Ear). "A spell they don't
+  own" (Gonti, Night Minister): new ObjectFilter field
+  `owned_by_controller` (default null), false here: the spell's owner
+  (CR 108.3) isn't its controller, who cast it (CR 601.2a); both
+  matchers, schema regenerated. Tests: `triggers_a_real.test.ts`
+  (Pearl-Ear: Pacifism on plain Bears doesn't, on Bears with a counter
+  does; Gonti: a Shock its caster owns doesn't, one owned by the other
+  player does).
 - **Triggers, list A (23 Dec): "play a land or cast a spell", "plays a land
   from exile or casts a spell from exile".** Two events (CR 305.1 playing
   a land, 601.2i casting), either of which triggers it (CR 603.2), as
@@ -1493,9 +1517,25 @@ things, which I haven't started (for the auditor to decide):
   Octopus, two halves). Refused: "during their turn" after a cast (Sandswirl
   Wanderglyph's "they can't attack you" reads "they" as the spell; Council
   of Four's cast half waits with it), "your fourth noncreature spell" (the
-  spell count isn't by noun, F132). Doubt: a first draw that a replacement
-  skips (Notion Thief) leaves the next draw in the step counted as the
-  first. Tests: `triggers_c_real.test.ts`, `tests/rules/test_triggers_c_board.py`.
+  spell count isn't by noun, F132). (A first draw that a replacement skips,
+  Notion Thief, leaves the next card the first one drawn in the step, as
+  the text says.) Tests: `triggers_c_real.test.ts`, `tests/rules/test_triggers_c_board.py`.
+- **Triggers, list C (23 Dec): "attack a player", "no X other than this".**
+  "Whenever one or more <X> you control attack a player" (Meriadoc, Demonic
+  Covenant, Dollmaker's Shop, Attuma, Crimson Cowl): TriggerCondition
+  `attacked` 6, a player and not a planeswalker or battle (CR 506.2,
+  508.3a); batched, one trigger for each player attacked (both engines fold
+  ATTACKS events of one declaration by defending player, the trigger's
+  amount that player, "that player" ATTACKED_PLAYER). Refused (off): a body
+  with something "that player controls" (Gornog: SPECIFIC isn't bound to
+  the player attacked), "that many" with it, "those creatures" (as
+  before). Single "this creature attacks a player" reads too; Elder Brain,
+  Shredder and Owlbear Cub stay off on their bodies. "If you control no
+  Thopters other than this creature" (Thopter Assembly): "no other
+  Thopters". Refused: "four or more creatures named this" (Biovisionary;
+  "named this" isn't a noun the reader has), Reyhan's "dies or is put into
+  the command zone, if it had counters ... that many" ("that many" reads as
+  the event's amount, not the counters it had).
 - **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
   blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
   both engines once for each (blocker, attacker) pair with the attacker as

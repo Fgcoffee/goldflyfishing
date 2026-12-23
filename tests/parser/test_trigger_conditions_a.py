@@ -77,8 +77,6 @@ def test_one_or_more_permanents_without_those():
         "Whenever you cast a spell that targets only you, copy that spell.",
         # Players among the targets.
         "Whenever an opponent casts a spell that targets you or a creature you control, you may draw a card.",
-        # CR 700.9: modified also means equipped or enchanted by its controller's Aura.
-        "Whenever you cast an Aura spell that targets a modified permanent you control, draw a card.",
         # The effect speaks of the targets, not the spell.
         "Whenever you cast a spell that targets one or more creatures, those creatures gain flying until end of turn.",
         "Whenever you cast a spell that targets one or more creatures or Vehicles you control, put that many +1/+1 counters on this.",
@@ -205,8 +203,8 @@ def test_spell_with_x():
     [
         # The effect's X is the spell's, not the source's.
         "Whenever you cast a spell with {X} in its mana cost, create a 0/0 green Hydra creature token, then put X +1/+1 counters on it.",
-        # The ordinal would count every spell, not only those with {X}.
-        "Whenever you cast your first spell with {X} in its mana cost each turn, put two +1/+1 counters on this.",
+        # The ordinal's X is the spell's too (Nev, the Practical Dean).
+        "Whenever you cast your first spell with {X} in its mana cost each turn, put X +1/+1 counters on this.",
     ],
 )
 def test_spell_with_x_refused(text):
@@ -430,3 +428,36 @@ def test_play_or_cast_one_sided_origin_refused():
     )
     t = parse_trigger(stream)
     assert t is None or not t.alternatives
+
+
+# -- "targets a modified permanent" (CR 700.9), "a spell they don't own" ----
+
+
+def test_targets_a_modified_permanent():
+    t, whole = _read("Whenever you cast an Aura spell that targets a modified permanent you control, draw a card.")
+    assert whole
+    assert t.subject.targets_matching.modified is True and t.subject.targets_matching.has_counter == ""
+
+
+def test_spell_they_dont_own():
+    t, whole = _read("Whenever a player casts a spell they don't own, that player creates a Treasure token.")
+    assert whole and t.subject.owned_by_controller is False
+
+
+# -- ordinals: "your first spell with {X} in its mana cost", "your first outlaw spell" (F132) --
+
+
+def test_first_spell_with_x_each_turn():
+    t, whole = _read("Whenever you cast your first spell with {X} in its mana cost each turn, put two +1/+1 counters on this.")
+    assert whole and t.ordinal == 1 and t.subject.mana_cost_has_x is True
+
+
+def test_first_spell_with_x_and_x_in_the_effect_refused():
+    # The effect's X is the spell's: not something the body can read.
+    _, whole = _read("Whenever you cast your first spell with {X} in its mana cost each turn, put X +1/+1 counters on this.")
+    assert not whole
+
+
+def test_first_outlaw_spell_each_turn():
+    t, whole = _read("Whenever you cast your first outlaw spell each turn, you draw a card and you lose 1 life.")
+    assert whole and t.ordinal == 1 and len(t.subject.subtypes_any) == 5 and t.subject.count is None

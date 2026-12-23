@@ -1456,6 +1456,17 @@
      ],
      "default": null
     },
+    "owned_by_controller": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
     "targets_only": {
      "type": "boolean",
      "default": false

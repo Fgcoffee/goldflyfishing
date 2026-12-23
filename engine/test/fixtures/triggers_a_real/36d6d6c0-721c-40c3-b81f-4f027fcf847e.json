@@ -1,0 +1,139 @@
+{
+ "ir_version": 2,
+ "oracle_id": "36d6d6c0-721c-40c3-b81f-4f027fcf847e",
+ "name": "Owlin Spiralmancer",
+ "card_hash": "7acacabe1b71c110790f3b0987a2d03b",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "36d6d6c0-721c-40c3-b81f-4f027fcf847e",
+  "name": "Owlin Spiralmancer",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Owlin Spiralmancer",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Bird",
+      "Wizard"
+     ]
+    },
+    "oracle_text": "Flying, vigilance\nWhenever you cast your first spell with {X} in its mana cost each turn, you may copy it. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)",
+    "power": "3",
+    "toughness": "4",
+    "colors": 2,
+    "keywords": [
+     "Flying",
+     "Vigilance"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 7702,
+  "scryfall_uri": "https://scryfall.com/card/soc/22/owlin-spiralmancer?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "36d6d6c0-721c-40c3-b81f-4f027fcf847e",
+   "name": "Owlin Spiralmancer",
+   "face": 0,
+   "face_name": "Owlin Spiralmancer",
+   "card_hash": "7acacabe1b71c110790f3b0987a2d03b",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "vigilance",
+     "keyword": "vigilance"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 101,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "keywords": [
+          "may choose new targets"
+         ],
+         "text": "copy"
+        }
+       ],
+       "text": "may"
+      }
+     ],
+     "text": "Whenever you cast your first spell with {X} in its mana cost each turn, you may copy it. You may choose new targets for the copy.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "mana_cost_has_x": true
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "ordinal": 1,
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
