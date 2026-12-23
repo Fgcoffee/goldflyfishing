@@ -172,3 +172,30 @@ def test_attacks_while_a_count_of_card_types():
 
     t, whole = _read("Whenever this creature attacks while there are four or more card types among cards in your graveyard, it gets +2/+0 and gains menace until end of turn.")
     assert whole and t.trigger_if.kind is ConditionKind.VALUE_COMPARE
+
+
+# -- group 4: becomes the target of a spell or ability [you control] for the first time each turn (CR 603.2)
+
+
+def test_valiant_first_time_each_turn_by_your_spells():
+    from mtgfish.rules.kernel.query import ControllerRelation
+
+    t, whole = _read("Whenever this creature becomes the target of a spell or ability you control for the first time each turn, put a +1/+1 counter on it.")
+    assert whole and t.event_kinds == frozenset({EventKind.TARGETED}) and t.ordinal == 1
+    assert t.source is not None and t.source.controller is ControllerRelation.YOU
+    assert t.subject.source_only
+
+
+def test_first_time_each_turn_by_anyone():
+    t, whole = _read("Whenever this creature becomes the target of a spell or ability for the first time each turn, put a +1/+1 counter on it.")
+    assert whole and t.ordinal == 1 and t.source is None
+
+
+def test_first_time_each_turn_near_misses():
+    for text in (
+        # An opponent's spells: not counted per object by controller here.
+        "Whenever this creature becomes the target of a spell or ability an opponent controls for the first time each turn, draw a card.",
+        "Whenever this creature becomes the target of a spell for the first time each turn, draw a card.",
+    ):
+        t, whole = _read(text)
+        assert t.ordinal == 0 and not whole, text

@@ -1228,10 +1228,22 @@ def _self_event(stream: Stream) -> TriggerCondition | None:
     simple = _simple_event(stream)
     if simple is not None:
         kinds, last_known, acting = simple
+        ordinal = 0
+        if (
+            kinds == frozenset({EventKind.TARGETED})
+            and (acting is None or acting == ObjectFilter(zones=frozenset({Zone.STACK}), controller=ControllerRelation.YOU))
+            and stream.accept_phrase("for the first time each turn")
+        ):
+            # "becomes the target of a spell or ability [you control] for the
+            # first time each turn" (CR 603.2): the first such targeting of
+            # this object this turn, the engines counting per object - by
+            # your spells and abilities with "you control", else anyone's.
+            ordinal = 1
         return TriggerCondition(
             event_kinds=kinds,
             subject=SELF,
             source=acting,
+            ordinal=ordinal,
             uses_last_known_information=last_known,
             text="when this has something happen to it",
         )

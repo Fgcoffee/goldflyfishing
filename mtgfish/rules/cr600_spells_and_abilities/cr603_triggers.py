@@ -805,7 +805,7 @@ def condition_met(
     ):
         return False
 
-    if trigger.ordinal and not _is_nth_this_turn(game, trigger, event):
+    if trigger.ordinal and not _is_nth_this_turn(game, trigger, event, source):
         return False
 
     # CR 702.55a
@@ -827,13 +827,23 @@ def condition_met(
     return check_intervening_if(game, source, trigger, event)
 
 
-def _is_nth_this_turn(game: Game, trigger: TriggerCondition, event: Event) -> bool:
+def _is_nth_this_turn(game: Game, trigger: TriggerCondition, event: Event, source: GameObject | None = None) -> bool:
     """Whether this is the nth such event for this player this turn.
 
     The tally is taken *after* the event is recorded, so the event being
     tested is already counted - the second spell is the one for which the
     running total reads two.
+
+    Becoming a target is counted per object instead: "whenever this creature
+    becomes the target of a spell or ability you control for the first time
+    each turn" counts the targetings by your spells and abilities alone, and
+    without "you control" everyone's (CR 603.2).
     """
+    if event.kind is EventKind.TARGETED:
+        from ..kernel.game import targeted_count_key
+
+        who = source.controller if source is not None and trigger.source is not None else "any"
+        return game.turn_history.get(targeted_count_key(event.object_id, who), 0) == trigger.ordinal
     total = game.turn_history.get(
         (int(event.kind), int(event.player), "count"), 0
     )
