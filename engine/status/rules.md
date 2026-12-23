@@ -1413,9 +1413,25 @@ things, which I haven't started (for the auditor to decide):
   Octopus, two halves). Refused: "during their turn" after a cast (Sandswirl
   Wanderglyph's "they can't attack you" reads "they" as the spell; Council
   of Four's cast half waits with it), "your fourth noncreature spell" (the
-  spell count isn't by noun, F132). Doubt: a first draw that a replacement
-  skips (Notion Thief) leaves the next draw in the step counted as the
-  first. Tests: `triggers_c_real.test.ts`, `tests/rules/test_triggers_c_board.py`.
+  spell count isn't by noun, F132). (A first draw that a replacement skips,
+  Notion Thief, leaves the next card the first one drawn in the step, as
+  the text says.) Tests: `triggers_c_real.test.ts`, `tests/rules/test_triggers_c_board.py`.
+- **Triggers, list C (23 Dec): "attack a player", "no X other than this".**
+  "Whenever one or more <X> you control attack a player" (Meriadoc, Demonic
+  Covenant, Dollmaker's Shop, Attuma, Crimson Cowl): TriggerCondition
+  `attacked` 6, a player and not a planeswalker or battle (CR 506.2,
+  508.3a); batched, one trigger for each player attacked (both engines fold
+  ATTACKS events of one declaration by defending player, the trigger's
+  amount that player, "that player" ATTACKED_PLAYER). Refused (off): a body
+  with something "that player controls" (Gornog: SPECIFIC isn't bound to
+  the player attacked), "that many" with it, "those creatures" (as
+  before). Single "this creature attacks a player" reads too; Elder Brain,
+  Shredder and Owlbear Cub stay off on their bodies. "If you control no
+  Thopters other than this creature" (Thopter Assembly): "no other
+  Thopters". Refused: "four or more creatures named this" (Biovisionary;
+  "named this" isn't a noun the reader has), Reyhan's "dies or is put into
+  the command zone, if it had counters ... that many" ("that many" reads as
+  the event's amount, not the counters it had).
 - **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
   blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
   both engines once for each (blocker, attacker) pair with the attacker as

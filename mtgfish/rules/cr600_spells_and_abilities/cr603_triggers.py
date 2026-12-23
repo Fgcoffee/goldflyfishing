@@ -208,6 +208,14 @@ def _fold_into_batch(game: Game, obj: GameObject, ability: Ability, event: Event
                 or not (ability.trigger.to_player or ability.trigger.players)
             )
         ):
+            if event.kind is EventKind.ATTACKS and ability.trigger.attacked == 6:
+                # "One or more creatures attack a player": one trigger for
+                # each player attacked, its amount that player ("that
+                # player", ATTACKED_PLAYER). Another player's attackers are
+                # another batch.
+                if pending.event.amount == event.amount:
+                    folded = True
+                continue
             grown = pending.event.with_amount(
                 pending.event.amount + max(1, event.amount)
             )
@@ -676,6 +684,9 @@ def _attacks_what_it_names(game: Game, source: GameObject, attacked: int, event:
     if attacked == 5:
         return permanent is not None and game.characteristics(permanent).has_type(CardType.BATTLE)
     defender = event.amount
+    if attacked == 6:
+        # "attacks a player": a player, not a planeswalker or battle (CR 506.2).
+        return permanent_id == NO_OBJECT and int(defender) >= 0
     if attacked in (1, 2):
         if defender != source.controller:
             return False

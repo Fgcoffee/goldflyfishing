@@ -180,6 +180,18 @@ def _initial_state(ability: Ability) -> _State:
             and (trigger.subject is None or trigger.subject.controller is ControllerRelation.ANY)
             else AMBIGUOUS
         )
+    elif getattr(trigger, "attacked", 0) == 6:
+        # "Whenever one or more Warriors you control attack a player, ...
+        # that player" (Gornog): the player attacked, one trigger each.
+        state.player = (
+            PlayerFilter(PlayerScope.ATTACKED_PLAYER)
+            if players is None
+            and (
+                trigger.subject is None
+                or trigger.subject.controller in (ControllerRelation.ANY, ControllerRelation.YOU)
+            )
+            else AMBIGUOUS
+        )
     elif players is not None and players.scope is not PlayerScope.YOU:
         # CR 603.2: the event matched the trigger's player filter, so the
         # event's player is the player the trigger names.

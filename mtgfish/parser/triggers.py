@@ -163,6 +163,10 @@ READ_BLOCKED_BY = True
 #: for a re-read when the body names "those creatures", the batch neither
 #: engine keeps.
 READ_BATCHED_ATTACKED = True
+#: Whether "attacks a player" is read (``_attacked``, value 6); off for a
+#: re-read when the body names something "that player controls", which
+#: isn't bound to the player attacked.
+READ_ATTACKS_A_PLAYER = True
 
 
 def _becomes_blocked_by_a_creature(stream: Stream, subject) -> TriggerCondition | None:
@@ -217,6 +221,7 @@ _ATTACKED = tuple(
             ("one of your opponents", 3),
             ("an opponent", 3),
             ("a battle", 5),
+            ("a player", 6),
             ("you", 1),
         ),
         key=lambda entry: -len(entry[0].split()),
@@ -237,9 +242,13 @@ def _attacked(stream: Stream, subject) -> int:
     if not one and (subject.count is not None or subject.up_to):
         return 0
     for phrase, value in _ATTACKED:
-        if not one and (value != 1 or not READ_BATCHED_ATTACKED):
-            # "One or more creatures attack you" only (see _event_trigger):
-            # with "one of your opponents" it isn't settled whether that is
+        if value == 6 and not READ_ATTACKS_A_PLAYER:
+            continue
+        if not one and (value not in (1, 6) or not READ_BATCHED_ATTACKED):
+            # "One or more creatures attack you" and "... attack a player"
+            # only (see _event_trigger): the second triggers once for each
+            # player attacked (both engines batch it by defending player).
+            # With "one of your opponents" it isn't settled whether that is
             # one trigger or one for each opponent attacked.
             continue
         mark = stream.mark()
@@ -2774,6 +2783,20 @@ def _count_condition(stream: Stream) -> Condition | None:
         if spec is None:
             stream.reset(mark)
             return None
+        look = stream.mark()
+        if (
+            stream.accept_phrase("other than this creature")
+            or stream.accept_phrase("other than this permanent")
+            or stream.accept_phrase("other than this")
+        ):
+            # "if you control no Thopters other than this creature" (Thopter
+            # Assembly): "no other Thopters" in other words.
+            if stream.at(",") and not spec.source_only:
+                from dataclasses import replace
+
+                spec = replace(spec, other_than_source=True)
+            else:
+                stream.reset(look)
         return Condition(
             kind=ConditionKind.CONTROLS_MATCHING,
             filter=_owned(spec),
