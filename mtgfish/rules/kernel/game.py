@@ -85,6 +85,13 @@ _GENERAL_TERM_EVENTS = frozenset(
 )
 
 
+def draw_step_start_key(player_id: int) -> tuple:
+    """The turn-history key holding how many cards a player had drawn this
+    turn as their draw step began (CR 504.1): "the first one they draw in
+    each of their draw steps" is the one that takes them one past it."""
+    return ("draw_step", int(player_id), "start")
+
+
 def targeted_count_key(object_id: int, who) -> tuple:
     """The turn-history key counting how many times this turn an object
     became the target of a spell or ability controlled by ``who`` (a player
