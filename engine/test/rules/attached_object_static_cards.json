@@ -2406,5 +2406,1940 @@
    }
   ],
   "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "89750d72-d1c0-4c8a-aa72-fdd48570aa92",
+  "name": "Vorrac Battlehorns",
+  "card_hash": "b4278b15ca2a360aed3e57799f5f5f98",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "89750d72-d1c0-4c8a-aa72-fdd48570aa92",
+   "name": "Vorrac Battlehorns",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Vorrac Battlehorns",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1,
+      "subtypes": [
+       "Equipment"
+      ]
+     },
+     "oracle_text": "Equipped creature has trample and can't be blocked by more than one creature.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+     "keywords": [
+      "Equip"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 6055,
+   "scryfall_uri": "https://scryfall.com/card/mrd/271/vorrac-battlehorns?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "89750d72-d1c0-4c8a-aa72-fdd48570aa92",
+    "name": "Vorrac Battlehorns",
+    "face": 0,
+    "face_name": "Vorrac Battlehorns",
+    "card_hash": "b4278b15ca2a360aed3e57799f5f5f98",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creature has trample and can't be blocked by more than one creature."
+       }
+      ],
+      "text": "Equipped creature has trample and can't be blocked by more than one creature."
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip {1}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 1,
+            "text": "{1}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "87f22ec6-6668-4e15-b38c-fa1ac0292c6b",
+  "name": "Predatory Impetus",
+  "card_hash": "e167af016c88a9c90880d9574f6a032c",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "87f22ec6-6668-4e15-b38c-fa1ac0292c6b",
+   "name": "Predatory Impetus",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Predatory Impetus",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 4,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +3/+3, must be blocked if able, and is goaded. (It attacks each combat if able and attacks a player other than you if able.)",
+     "colors": 16,
+     "keywords": [
+      "Goad",
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 5,
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 13972,
+   "scryfall_uri": "https://scryfall.com/card/clu/172/predatory-impetus?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "87f22ec6-6668-4e15-b38c-fa1ac0292c6b",
+    "name": "Predatory Impetus",
+    "face": 0,
+    "face_name": "Predatory Impetus",
+    "card_hash": "e167af016c88a9c90880d9574f6a032c",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +3/+3, must be blocked if able, and is goaded."
+       }
+      ],
+      "text": "Enchanted creature gets +3/+3, must be blocked if able, and is goaded."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "bd92cacd-c7d8-43a2-a261-ea4754fefdc5",
+  "name": "Sage's Reverie",
+  "card_hash": "8ab57cdc2c3768cab802148f4a729317",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "bd92cacd-c7d8-43a2-a261-ea4754fefdc5",
+   "name": "Sage's Reverie",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Sage's Reverie",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 3,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 1,
+        "text": "{W}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nWhen this Aura enters, draw a card for each Aura you control that's attached to a creature.\nEnchanted creature gets +1/+1 for each Aura you control that's attached to a creature.",
+     "colors": 1,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 4,
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1873,
+   "scryfall_uri": "https://scryfall.com/card/soc/165/sages-reverie?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "bd92cacd-c7d8-43a2-a261-ea4754fefdc5",
+    "name": "Sage's Reverie",
+    "face": 0,
+    "face_name": "Sage's Reverie",
+    "card_hash": "8ab57cdc2c3768cab802148f4a729317",
+    "fully_read": false,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-triggered-thats-attached-to",
+        "text": "that's attached to a creature ."
+       }
+      ],
+      "text": "When this Aura enters, draw a card for each Aura you control that's attached to a creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +1/+1 for each Aura you control that's attached to a creature."
+       }
+      ],
+      "text": "Enchanted creature gets +1/+1 for each Aura you control that's attached to a creature."
+     }
+    ],
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "text": "When this Aura enters, draw a card for each Aura you control that's attached to a creature.",
+      "reason": "not fully consumed",
+      "consumed": 13,
+      "remaining": [
+       "that's",
+       "attached",
+       "to",
+       "a",
+       "creature",
+       "."
+      ],
+      "rule": "triggered"
+     }
+    ]
+   }
+  ],
+  "bracket": [
+   "unread"
+  ]
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "097992a9-7b88-4c3f-8191-1ff10a4a735d",
+  "name": "Strong Back",
+  "card_hash": "439dc5ef6a0355e50ce813dc0e33c523",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "097992a9-7b88-4c3f-8191-1ff10a4a735d",
+   "name": "Strong Back",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Strong Back",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEquip abilities you activate that target enchanted creature cost {3} less to activate.\nAura spells you cast that target enchanted creature cost {3} less to cast.\nEnchanted creature gets +2/+2 for each Aura and Equipment attached to it.",
+     "colors": 16,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 3272,
+   "scryfall_uri": "https://scryfall.com/card/pip/83/strong-back?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "097992a9-7b88-4c3f-8191-1ff10a4a735d",
+    "name": "Strong Back",
+    "face": 0,
+    "face_name": "Strong Back",
+    "card_hash": "439dc5ef6a0355e50ce813dc0e33c523",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "ability-cost-reduction",
+        "text": "Equip abilities you activate that target enchanted creature cost {3} less to activate."
+       }
+      ],
+      "text": "Equip abilities you activate that target enchanted creature cost {3} less to activate."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "spell-cost-reduction",
+        "text": "Aura spells you cast that target enchanted creature cost {3} less to cast."
+       }
+      ],
+      "text": "Aura spells you cast that target enchanted creature cost {3} less to cast."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +2/+2 for each Aura and Equipment attached to it."
+       }
+      ],
+      "text": "Enchanted creature gets +2/+2 for each Aura and Equipment attached to it."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "204a5616-9f19-4d4c-aeb0-d1ec486b9ace",
+  "name": "Gavel of the Righteous",
+  "card_hash": "c551ad0b16cfd5e415b769c0970f54e8",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "204a5616-9f19-4d4c-aeb0-d1ec486b9ace",
+   "name": "Gavel of the Righteous",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Gavel of the Righteous",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1,
+      "subtypes": [
+       "Equipment"
+      ]
+     },
+     "oracle_text": "At the beginning of combat on your turn, put a charge counter on this Equipment.\nEquipped creature gets +1/+1 for each counter on this Equipment.\nAs long as this Equipment has four or more counters on it, equipped creature has double strike.\nEquip—Pay {3} or remove a counter from this Equipment.",
+     "keywords": [
+      "Equip"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 5165,
+   "scryfall_uri": "https://scryfall.com/card/eoc/55/gavel-of-the-righteous?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "204a5616-9f19-4d4c-aeb0-d1ec486b9ace",
+    "name": "Gavel of the Righteous",
+    "face": 0,
+    "face_name": "Gavel of the Righteous",
+    "card_hash": "c551ad0b16cfd5e415b769c0970f54e8",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 1,
+        "condition": {
+         "$": "Condition",
+         "kind": 6,
+         "text": "during your turn"
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "charge",
+          "text": "add counters"
+         }
+        ],
+        "text": "during your turn"
+       }
+      ],
+      "text": "At the beginning of combat on your turn, put a charge counter on this Equipment.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         121
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "phases": {
+        "$set": [
+         {
+          "$int": 2
+         }
+        ]
+       },
+       "text": "at the beginning of combat"
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creature gets +1/+1 for each counter on this Equipment."
+       }
+      ],
+      "text": "Equipped creature gets +1/+1 for each counter on this Equipment."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "kind": 3,
+          "text": "double strike",
+          "keyword": "double strike"
+         }
+        ],
+        "text": "gains double strike"
+       }
+      ],
+      "text": "As long as this Equipment has four or more counters on it, equipped creature has double strike.",
+      "static_condition": {
+       "$": "Condition",
+       "kind": 11,
+       "filter": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 4
+        }
+       },
+       "counter_type": "*",
+       "text": "a counter condition"
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "equip-other-cost",
+        "text": "Equip - Pay {3} or remove a counter from this Equipment"
+       }
+      ],
+      "text": "Equip - Pay {3} or remove a counter from this Equipment"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "46c77100-ab2e-43eb-b1cb-c22ed114213e",
+  "name": "Blazing Sunsteel",
+  "card_hash": "c5142458389fbf16517b92a708b13719",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "46c77100-ab2e-43eb-b1cb-c22ed114213e",
+   "name": "Blazing Sunsteel",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Blazing Sunsteel",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 8,
+        "text": "{R}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1,
+      "subtypes": [
+       "Equipment"
+      ]
+     },
+     "oracle_text": "Equipped creature gets +1/+0 for each opponent you have.\nWhenever equipped creature is dealt damage, it deals that much damage to any target.\nEquip {4}",
+     "colors": 8,
+     "keywords": [
+      "Equip"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 6386,
+   "scryfall_uri": "https://scryfall.com/card/cmr/364/blazing-sunsteel?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "46c77100-ab2e-43eb-b1cb-c22ed114213e",
+    "name": "Blazing Sunsteel",
+    "face": 0,
+    "face_name": "Blazing Sunsteel",
+    "card_hash": "c5142458389fbf16517b92a708b13719",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creature gets +1/+0 for each opponent you have."
+       }
+      ],
+      "text": "Equipped creature gets +1/+0 for each opponent you have."
+     },
+     {
+      "$": "Ability",
+      "kind": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_any": 38,
+         "includes_players": true
+        },
+        "amount": {
+         "$": "Value",
+         "kind": 25
+        },
+        "is_targeted": true,
+        "damage_source": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "text": "Whenever equipped creature is dealt damage, it deals that much damage to any target.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         60,
+         61
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "text": "whenever something happens to it"
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip {4}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 4,
+            "text": "{4}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "2a956224-8bdb-40d8-8405-2aa29eb228e0",
+  "name": "Golem-Skin Gauntlets",
+  "card_hash": "fbaa406121de155b35c70ee109895a18",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "2a956224-8bdb-40d8-8405-2aa29eb228e0",
+   "name": "Golem-Skin Gauntlets",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Golem-Skin Gauntlets",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1,
+      "subtypes": [
+       "Equipment"
+      ]
+     },
+     "oracle_text": "Equipped creature gets +1/+0 for each Equipment attached to it.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+     "keywords": [
+      "Equip"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 7443,
+   "scryfall_uri": "https://scryfall.com/card/2xm/259/golem-skin-gauntlets?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "2a956224-8bdb-40d8-8405-2aa29eb228e0",
+    "name": "Golem-Skin Gauntlets",
+    "face": 0,
+    "face_name": "Golem-Skin Gauntlets",
+    "card_hash": "fbaa406121de155b35c70ee109895a18",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creature gets +1/+0 for each Equipment attached to it."
+       }
+      ],
+      "text": "Equipped creature gets +1/+0 for each Equipment attached to it."
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip {2}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 2,
+            "text": "{2}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "916db499-7f0a-45f7-8abe-94818a53e494",
+  "name": "Armored Ascension",
+  "card_hash": "2d8661be9e52f206c5cd70bf23f219bd",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "916db499-7f0a-45f7-8abe-94818a53e494",
+   "name": "Armored Ascension",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Armored Ascension",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 3,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 1,
+        "text": "{W}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each Plains you control and has flying.",
+     "colors": 1,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 4,
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 7812,
+   "scryfall_uri": "https://scryfall.com/card/m11/5/armored-ascension?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "916db499-7f0a-45f7-8abe-94818a53e494",
+    "name": "Armored Ascension",
+    "face": 0,
+    "face_name": "Armored Ascension",
+    "card_hash": "2d8661be9e52f206c5cd70bf23f219bd",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +1/+1 for each Plains you control and has flying."
+       }
+      ],
+      "text": "Enchanted creature gets +1/+1 for each Plains you control and has flying."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "82fa14d8-5019-4e1b-a86c-923d9292b87a",
+  "name": "Frozen in Ice",
+  "card_hash": "b3add8c6f504a5898d994c63e12fac92",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "82fa14d8-5019-4e1b-a86c-923d9292b87a",
+   "name": "Frozen in Ice",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Frozen in Ice",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature loses all abilities and can't become untapped.",
+     "colors": 2,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 13746,
+   "scryfall_uri": "https://scryfall.com/card/msh/54/frozen-in-ice?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "82fa14d8-5019-4e1b-a86c-923d9292b87a",
+    "name": "Frozen in Ice",
+    "face": 0,
+    "face_name": "Frozen in Ice",
+    "card_hash": "b3add8c6f504a5898d994c63e12fac92",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 70,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "tap/untap"
+       }
+      ],
+      "text": "When this Aura enters, tap enchanted creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature loses all abilities and can't become untapped."
+       }
+      ],
+      "text": "Enchanted creature loses all abilities and can't become untapped."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "4d2377fb-ac3b-453b-b632-abe918d72529",
+  "name": "Spectral Grasp",
+  "card_hash": "f809023f72eec0204efa47864ab4801c",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "4d2377fb-ac3b-453b-b632-abe918d72529",
+   "name": "Spectral Grasp",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Spectral Grasp",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 1,
+        "text": "{W}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature can't attack you or planeswalkers you control.\nEnchanted creature can't block creatures you control.",
+     "colors": 1,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 15871,
+   "scryfall_uri": "https://scryfall.com/card/cmm/58/spectral-grasp?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "4d2377fb-ac3b-453b-b632-abe918d72529",
+    "name": "Spectral Grasp",
+    "face": 0,
+    "face_name": "Spectral Grasp",
+    "card_hash": "f809023f72eec0204efa47864ab4801c",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 150,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "duration": 0,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 21,
+          "subject": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "can't attack you"
+         },
+         {
+          "$": "Restriction",
+          "act": 22,
+          "subject": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "counterpart": {
+           "$": "ObjectFilter",
+           "types_all": 32,
+           "controller": 1
+          },
+          "text": "can't attack planeswalkers you control"
+         }
+        ],
+        "text": "can't"
+       }
+      ],
+      "text": "Enchanted creature can't attack you or planeswalkers you control."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature can't block creatures you control."
+       }
+      ],
+      "text": "Enchanted creature can't block creatures you control."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "bc628018-f5d0-4bd2-91e7-ee4e4a5af9aa",
+  "name": "Vanguard's Shield",
+  "card_hash": "b5ab57fc442ff613b39337c77a6dc2bd",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "bc628018-f5d0-4bd2-91e7-ee4e4a5af9aa",
+   "name": "Vanguard's Shield",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Vanguard's Shield",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1,
+      "subtypes": [
+       "Equipment"
+      ]
+     },
+     "oracle_text": "Equipped creature gets +0/+3 and can block an additional creature each combat.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+     "keywords": [
+      "Equip"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 18648,
+   "scryfall_uri": "https://scryfall.com/card/avr/223/vanguards-shield?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "bc628018-f5d0-4bd2-91e7-ee4e4a5af9aa",
+    "name": "Vanguard's Shield",
+    "face": 0,
+    "face_name": "Vanguard's Shield",
+    "card_hash": "b5ab57fc442ff613b39337c77a6dc2bd",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creature gets +0/+3 and can block an additional creature each combat."
+       }
+      ],
+      "text": "Equipped creature gets +0/+3 and can block an additional creature each combat."
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip {3}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 3,
+            "text": "{3}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "fee455f2-fcc4-47b1-a533-92fa1ae8ae63",
+  "name": "Errantry",
+  "card_hash": "dc4a1070684eba01cda022a1ff815626",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "fee455f2-fcc4-47b1-a533-92fa1ae8ae63",
+   "name": "Errantry",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Errantry",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 8,
+        "text": "{R}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +3/+0 and can only attack alone.",
+     "colors": 8,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 18982,
+   "scryfall_uri": "https://scryfall.com/card/me2/124/errantry?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "fee455f2-fcc4-47b1-a533-92fa1ae8ae63",
+    "name": "Errantry",
+    "face": 0,
+    "face_name": "Errantry",
+    "card_hash": "dc4a1070684eba01cda022a1ff815626",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +3/+0 and can only attack alone."
+       }
+      ],
+      "text": "Enchanted creature gets +3/+0 and can only attack alone."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "b585c218-1793-49a0-8a16-cb23b6efcc3c",
+  "name": "Indrik Umbra",
+  "card_hash": "bbcd5d3274b58666df639d9bd9814045",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "b585c218-1793-49a0-8a16-cb23b6efcc3c",
+   "name": "Indrik Umbra",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Indrik Umbra",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 4,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 1,
+        "text": "{W}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +4/+4 and has first strike, and all creatures able to block it do so.\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+     "colors": 17,
+     "keywords": [
+      "Umbra armor",
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 6,
+   "color_identity": 17,
+   "commander_legal": true,
+   "edhrec_rank": 19828,
+   "scryfall_uri": "https://scryfall.com/card/pca/96/indrik-umbra?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "b585c218-1793-49a0-8a16-cb23b6efcc3c",
+    "name": "Indrik Umbra",
+    "face": 0,
+    "face_name": "Indrik Umbra",
+    "card_hash": "bbcd5d3274b58666df639d9bd9814045",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +4/+4 and has first strike, and all creatures able to block it do so."
+       }
+      ],
+      "text": "Enchanted creature gets +4/+4 and has first strike, and all creatures able to block it do so."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 153,
+        "targets": {
+         "$": "ObjectFilter",
+         "attached_to": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "duration": 5,
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 29,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "destroy this Aura instead"
+         }
+        ],
+        "text": "totem armor"
+       }
+      ],
+      "text": "Umbra armor",
+      "keyword": "Umbra armor"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "f3e0aaa1-f624-4dc7-a425-7dbf27cba1ce",
+  "name": "Ravager's Mace",
+  "card_hash": "9bc7541542ca7b0aa4e9eaf0e9b02966",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "f3e0aaa1-f624-4dc7-a425-7dbf27cba1ce",
+   "name": "Ravager's Mace",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Ravager's Mace",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 8,
+        "text": "{R}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1,
+      "subtypes": [
+       "Equipment"
+      ]
+     },
+     "oracle_text": "When this Equipment enters, attach it to target creature you control.\nEquipped creature gets +1/+0 for each creature in your party and has menace. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)\nEquip {2}{B}{R}",
+     "colors": 12,
+     "keywords": [
+      "Equip"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 12,
+   "commander_legal": true,
+   "edhrec_rank": 25076,
+   "scryfall_uri": "https://scryfall.com/card/znr/235/ravagers-mace?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "f3e0aaa1-f624-4dc7-a425-7dbf27cba1ce",
+    "name": "Ravager's Mace",
+    "face": 0,
+    "face_name": "Ravager's Mace",
+    "card_hash": "9bc7541542ca7b0aa4e9eaf0e9b02966",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "is_targeted": true,
+        "attached_to": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "attach it to something"
+       }
+      ],
+      "text": "When this Equipment enters, attach it to target creature you control.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creature gets +1/+0 for each creature in your party and has menace."
+       }
+      ],
+      "text": "Equipped creature gets +1/+0 for each creature in your party and has menace."
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip {2}{B}{R}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 2,
+            "text": "{2}"
+           },
+           {
+            "$": "ManaSymbol",
+            "kind": 2,
+            "colors": 4,
+            "text": "{B}"
+           },
+           {
+            "$": "ManaSymbol",
+            "kind": 2,
+            "colors": 8,
+            "text": "{R}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "00606d5e-a134-4363-9ee6-05e03d58f234",
+  "name": "Strength of Unity",
+  "card_hash": "164c3cc81a142c693f47c50a37d4732a",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "00606d5e-a134-4363-9ee6-05e03d58f234",
+   "name": "Strength of Unity",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Strength of Unity",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 3,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 1,
+        "text": "{W}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nDomain — Enchanted creature gets +1/+1 for each basic land type among lands you control.",
+     "colors": 1,
+     "keywords": [
+      "Enchant",
+      "Domain"
+     ]
+    }
+   ],
+   "mana_value": 4,
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 30289,
+   "scryfall_uri": "https://scryfall.com/card/inv/40/strength-of-unity?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "00606d5e-a134-4363-9ee6-05e03d58f234",
+    "name": "Strength of Unity",
+    "face": 0,
+    "face_name": "Strength of Unity",
+    "card_hash": "164c3cc81a142c693f47c50a37d4732a",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +1/+1 for each basic land type among lands you control."
+       }
+      ],
+      "text": "Enchanted creature gets +1/+1 for each basic land type among lands you control."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
  }
 ]

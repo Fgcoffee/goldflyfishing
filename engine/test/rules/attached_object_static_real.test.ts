@@ -14,18 +14,18 @@ import type { CardDef } from "../../src/kernel/card";
 import { CardType, Color, Phase, Step, Supertype, Zone } from "../../src/kernel/enums";
 import { createObject, newGame, player, type Game } from "../../src/kernel/game";
 import { addCounters, type GameObject } from "../../src/kernel/gameobject";
-import { attach, detach } from "../../src/rules/cr100_game_concepts/actions";
+import { attach, detach, untap } from "../../src/rules/cr100_game_concepts/actions";
 import { newPlayer } from "../../src/rules/cr100_game_concepts/player";
 import { addMana, manaKind } from "../../src/rules/cr100_game_concepts/mana_pool";
 import { ActionKind, PassingAgent, perform, settle } from "../../src/rules/cr100_game_concepts/priority";
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
 import { abilityKeyword, type Characteristics } from "../../src/rules/cr200_parts_of_a_card/characteristics";
-import { attackers, canAttack, canBlock, declareAttackers } from "../../src/rules/cr500_turn_structure/combat";
+import { attackers, canAttack, canBlock, declareAttackers, declareBlockers } from "../../src/rules/cr500_turn_structure/combat";
 import { Act, prohibited } from "../../src/rules/cr500_turn_structure/restrictions";
 import { DEFAULT_TURN_OPTIONS, turnBasedActions } from "../../src/rules/cr500_turn_structure/turn";
 import { characteristicsOf } from "../../src/rules/cr600_spells_and_abilities/layers";
 import { manaOptions } from "../../src/rules/cr600_spells_and_abilities/mana_host";
-import { activeAbilities, attachedStaticOf, IMPLEMENTED_DUMMIES, staticGoaders, understoodWording } from "../../src/rules/dummies";
+import { activeAbilities, attachedStaticOf, attacksOnlyAlone, blockCapacity, hasPlaceholder, IMPLEMENTED_DUMMIES, staticGoaders, understoodWording } from "../../src/rules/dummies";
 import { legalActions } from "../../src/rules/legality";
 import DOCS from "./attached_object_static_cards.json";
 import { REAL_ABILITIES, realCard } from "./real_cards";
@@ -318,6 +318,200 @@ describe("attached-object-static", () => {
     t.attach("Skyblinder Staff", bears);
     expect(canBlock(t.game, t.play("Birds of Paradise", 1), bears)).toBe(false);
     expect(canBlock(t.game, t.play("Llanowar Elves", 1), bears)).toBe(true);
+  });
+
+  it("Vorrac Battlehorns: trample, and two blockers declared: only one stays (CR 509.1b)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears", 0);
+    const horns = t.attach("Vorrac Battlehorns", bears);
+    expect(t.keywords(bears).has("trample")).toBe(true);
+    const blockers = [t.play("Grizzly Bears", 1), t.play("Grizzly Bears", 1)];
+    t.game.phase = Phase.COMBAT;
+    t.game.step = Step.DECLARE_ATTACKERS;
+    t.game.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map([[bears.id, 1]]) }));
+    t.game.agents.set(1, Object.assign(new PassingAgent(), { declareBlockers: () => new Map(blockers.map((x) => [x.id, [bears.id]])) }));
+    declareAttackers(t.game);
+    t.game.step = Step.DECLARE_BLOCKERS;
+    declareBlockers(t.game);
+    expect((t.game.combat as { blockers: Map<number, number[]> }).blockers.get(bears.id)).toHaveLength(1);
+    detach(t.game, horns);
+    t.game.epoch += 1;
+    expect(hasPlaceholder(t.game, bears, "max-one-blocker")).toBe(false);
+  });
+
+  it("Predatory Impetus: +3/+3, goaded, and must be blocked if able (CR 509.1c)", () => {
+    const t = new Table(2);
+    t.game.activePlayer = 1;
+    const bears = t.play("Grizzly Bears", 1);
+    t.attach("Predatory Impetus", bears, 0);
+    expect([t.chars(bears).power, t.chars(bears).toughness]).toEqual([5, 5]);
+    const blocker = t.play("Grizzly Bears", 0);
+    t.game.phase = Phase.COMBAT;
+    t.game.step = Step.DECLARE_ATTACKERS;
+    declareAttackers(t.game);
+    expect(attackers(t.game).get(bears.id)).toBe(0);
+    t.game.agents.set(0, Object.assign(new PassingAgent(), { declareBlockers: () => new Map() }));
+    t.game.step = Step.DECLARE_BLOCKERS;
+    declareBlockers(t.game);
+    expect((t.game.combat as { blockers: Map<number, number[]> }).blockers.get(bears.id)).toEqual([blocker.id]);
+  });
+
+  const pt = (t: Table, o: GameObject): [number, number] => [t.chars(o).power ?? 0, t.chars(o).toughness ?? 0];
+
+  it("Strong Back: +2/+2 for each Aura and Equipment attached to it, itself included (CR 301.5, 303.4)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    const other = t.play("Grizzly Bears");
+    t.attach("Strong Back", bears);
+    expect(pt(t, bears)).toEqual([4, 4]);
+    t.attach("Mace of the Valiant", bears);
+    t.attach("Ethereal Armor", bears, 1);
+    // Strong Back x3, Ethereal Armor (one enchantment its controller controls), Mace (no counters).
+    expect(pt(t, bears)).toEqual([2 + 6 + 1, 2 + 6 + 1]);
+    t.attach("Ethereal Armor", other);
+    expect(pt(t, bears)).toEqual([9, 9]);
+  });
+
+  it("Golem-Skin Gauntlets: +1/+0 for each Equipment attached to it, Auras not counted", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Golem-Skin Gauntlets", bears);
+    expect(pt(t, bears)).toEqual([3, 2]);
+    t.attach("Mace of the Valiant", bears);
+    t.attach("Ethereal Armor", bears);
+    expect(pt(t, bears)).toEqual([2 + 2 + 1, 2 + 1]);
+  });
+
+  it("Sage's Reverie: +1/+1 for each Aura you control attached to a creature; an opponent's doesn't count", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    const other = t.play("Grizzly Bears");
+    const theirs = t.play("Grizzly Bears", 1);
+    t.attach("Sage's Reverie", bears);
+    expect(pt(t, bears)).toEqual([3, 3]);
+    t.attach("Ethereal Armor", other);
+    expect(pt(t, bears)).toEqual([4, 4]);
+    t.attach("Ethereal Armor", theirs, 1);
+    expect(pt(t, bears)).toEqual([4, 4]);
+  });
+
+  it("Armored Ascension: +1/+1 for each Plains you control, and flying", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.play("Plains");
+    t.play("Plains");
+    t.play("Forest");
+    t.play("Plains", 1);
+    t.attach("Armored Ascension", bears);
+    expect(pt(t, bears)).toEqual([4, 4]);
+    expect(t.keywords(bears).has("flying")).toBe(true);
+  });
+
+  it("Strength of Unity: +1/+1 for each basic land type among lands you control (CR 305.6)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Strength of Unity", bears);
+    expect(pt(t, bears)).toEqual([2, 2]);
+    t.play("Forest");
+    t.play("Forest");
+    t.play("Plains");
+    t.play("Island", 1);
+    expect(pt(t, bears)).toEqual([4, 4]);
+    t.play("Swamp");
+    expect(pt(t, bears)).toEqual([5, 5]);
+  });
+
+  it("Blazing Sunsteel: +1/+0 for each opponent; one who has lost isn't counted (CR 102.3, 800.4a)", () => {
+    const t = new Table(4);
+    const bears = t.play("Grizzly Bears");
+    t.attach("Blazing Sunsteel", bears);
+    expect(pt(t, bears)).toEqual([5, 2]);
+    player(t.game, 2).hasLost = true;
+    t.game.epoch += 1;
+    expect(pt(t, bears)).toEqual([4, 2]);
+  });
+
+  it("Ravager's Mace: +1/+0 for each creature in your party (CR 700.8), and menace", () => {
+    const t = new Table();
+    const sorcerer = t.play("Prodigal Sorcerer");
+    t.attach("Ravager's Mace", sorcerer);
+    expect(pt(t, sorcerer)).toEqual([2, 1]);
+    t.play("Mother of Runes");
+    expect(pt(t, sorcerer)).toEqual([3, 1]);
+    t.play("Mother of Runes");
+    expect(pt(t, sorcerer)).toEqual([3, 1]);
+    expect(t.keywords(sorcerer).has("menace")).toBe(true);
+  });
+
+  it("Gavel of the Righteous: +1/+1 for each counter of any kind on the Equipment", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    const gavel = t.attach("Gavel of the Righteous", bears);
+    addCounters(gavel, "charge", 2);
+    addCounters(gavel, "+1/+1", 1);
+    addCounters(bears, "charge", 5);
+    t.game.epoch += 1;
+    expect(pt(t, bears)).toEqual([5, 5]);
+  });
+
+  it("Frozen in Ice: no abilities, and it can't become untapped, in its untap step or otherwise (CR 701.26b)", () => {
+    const t = new Table();
+    const elves = t.play("Llanowar Elves");
+    t.attach("Frozen in Ice", elves, 1);
+    expect(t.chars(elves).abilities).toEqual([]);
+    elves.tapped = true;
+    t.game.step = Step.UNTAP;
+    turnBasedActions(t.game, Step.UNTAP, DEFAULT_TURN_OPTIONS);
+    expect(elves.tapped).toBe(true);
+    expect(untap(t.game, elves)).toBe(false);
+    expect(elves.tapped).toBe(true);
+  });
+
+  it("Vanguard's Shield: +0/+3 and the equipped creature can block two attackers (CR 509.1a)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    const other = t.play("Grizzly Bears");
+    t.attach("Vanguard's Shield", bears);
+    expect(pt(t, bears)).toEqual([2, 5]);
+    expect(blockCapacity(t.game, bears)).toBe(2);
+    expect(blockCapacity(t.game, other)).toBe(1);
+  });
+
+  it("Errantry: +3/+0 and the creature can only attack alone (CR 506.5)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    const other = t.play("Grizzly Bears");
+    t.attach("Errantry", bears);
+    expect(pt(t, bears)).toEqual([5, 2]);
+    expect(attacksOnlyAlone(t.game, bears)).toBe(true);
+    expect(attacksOnlyAlone(t.game, other)).toBe(false);
+  });
+
+  it("Spectral Grasp: the enchanted creature can't block the Aura's controller's creatures, may block another player's (CR 509.1b)", () => {
+    const t = new Table(3);
+    const mine = t.play("Grizzly Bears", 0);
+    const third = t.play("Grizzly Bears", 2);
+    const theirs = t.play("Grizzly Bears", 1);
+    t.attach("Spectral Grasp", theirs, 0);
+    expect(canBlock(t.game, theirs, mine)).toBe(false);
+    expect(canBlock(t.game, theirs, third)).toBe(true);
+  });
+
+  it("Indrik Umbra: +4/+4, first strike, and every creature able to block it does (CR 509.1c)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Indrik Umbra", bears);
+    expect(pt(t, bears)).toEqual([6, 6]);
+    expect(t.keywords(bears).has("first strike")).toBe(true);
+    const blockers = [t.play("Grizzly Bears", 1), t.play("Llanowar Elves", 1)];
+    t.game.phase = Phase.COMBAT;
+    t.game.step = Step.DECLARE_ATTACKERS;
+    t.game.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map([[bears.id, 1]]) }));
+    t.game.agents.set(1, Object.assign(new PassingAgent(), { declareBlockers: () => new Map() }));
+    declareAttackers(t.game);
+    t.game.step = Step.DECLARE_BLOCKERS;
+    declareBlockers(t.game);
+    expect([...((t.game.combat as { blockers: Map<number, number[]> }).blockers.get(bears.id) ?? [])].sort()).toEqual(blockers.map((b) => b.id).sort());
   });
 
   it("an unread wording stays inactive: Commander's Plate gives nothing", () => {
