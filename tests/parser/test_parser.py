@@ -361,7 +361,17 @@ def test_lightning_bolt_is_a_spell_ability(card_db):
 # ---------------------------------------------------------------------------
 
 
-def test_corpus_coverage_does_not_regress(card_db):
+@pytest.fixture(scope="module")
+def pool_report(card_db):
+    """The coverage report over the whole card pool: minutes to make, so made
+    once."""
+    from mtgfish.parser import measure
+
+    card_db.registry()  # install the real subtype catalogs
+    return measure(card_db.iter_cards(commander_legal_only=True))
+
+
+def test_corpus_coverage_does_not_regress(pool_report):
     """A floor, not a target.
 
     The number only goes up as the grammar grows, so a change that drops it is
@@ -370,27 +380,20 @@ def test_corpus_coverage_does_not_regress(card_db):
     that breaks a hundred other rules, which is the failure mode a
     first-token-wins parser has.
     """
-    from mtgfish.parser import measure
-
-    card_db.registry()  # install the real subtype catalogs
-    report = measure(card_db.iter_cards(commander_legal_only=True))
-    assert report.card_percent >= 32.0, report.render()
-    assert report.ability_percent >= 54.0, report.render()
+    assert pool_report.card_percent >= 32.0, pool_report.render()
+    assert pool_report.ability_percent >= 54.0, pool_report.render()
 
 
-def test_the_report_names_where_the_grammar_stops(card_db):
+def test_the_report_names_where_the_grammar_stops(pool_report):
     """The report has to be a work queue, not a score.
 
     "3,412 abilities failed" is useless. "988 of them stopped at the token
     'the'" is a morning's work.
     """
-    from mtgfish.parser import measure
-
-    report = measure(card_db.iter_cards(commander_legal_only=True))
-    stops = report.stopped_at(5)
+    stops = pool_report.stopped_at(5)
     assert stops
     assert all(count > 0 for _, count in stops)
-    assert report.by_rule()
+    assert pool_report.by_rule()
 
 
 # ---------------------------------------------------------------------------

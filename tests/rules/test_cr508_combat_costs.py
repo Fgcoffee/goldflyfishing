@@ -12,7 +12,7 @@ from __future__ import annotations
 import pytest
 from harness import FixedAgent, make_board
 
-from mtgfish.parser.compile import OracleAbilities, parse_card
+from mtgfish.parser.compile import OracleAbilities, parse_card, working
 from mtgfish.rules.cr500_turn_structure.cr506_combat import (
     AttackPermanent,
     declare_attackers,
@@ -328,8 +328,13 @@ def _read(card_db, name, fragment):
 
 def test_a_tax_scaled_by_creatures_it_does_not_cover_is_refused(card_db):
     """Elephant Grass taxes nonblack attackers "for each creature they control
-    that's attacking you" - black ones included. Neither reading is charged."""
-    assert not _read(card_db, "Elephant Grass", "Nonblack")
+    that's attacking you" - black ones included. Neither reading is charged:
+    the ability is named, and off until its kind is built."""
+    parsed = parse_card(card_db.lookup("Elephant Grass"))
+    ability = next(
+        a for face in parsed.faces for a in face.abilities if "Nonblack" in a.text
+    )
+    assert not working(ability)
 
 
 def test_the_taxes_the_engine_charges_are_read(card_db):
