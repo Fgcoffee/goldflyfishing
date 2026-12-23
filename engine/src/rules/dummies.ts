@@ -2337,12 +2337,14 @@ function attachedCount(words: string): Record<string, unknown> | null {
     return { $: "Value", kind: ir("ValueKind.SUM"), operands: BASIC_LAND_TYPES.map((t) => ({ $: "Value", kind: ir("ValueKind.MINIMUM"), operands: [{ $: "Value", constant: 1 }, count({ types_all: CardType.LAND, subtypes_any: [t], controller: you })] })) };
   // CR 105.1, 202.2: the colours the enchanted or equipped creature has (layer 5, before 7c).
   if (words === "of its colors") return { $: "Value", kind: ir("ValueKind.COLOURS_AMONG"), filter: ATTACHED_OBJECT() };
+  // CR 122.1: counters of any kind on the enchanted or equipped creature.
+  if (words === "counter on it") return { $: "Value", kind: ir("ValueKind.COUNTERS"), counter_type: ANY_COUNTER, filter: ATTACHED_OBJECT() };
   // CR 122.1: counters of any kind on the Aura or Equipment itself.
   if (words === "counter on this Equipment" || words === "counter on this Aura") return { $: "Value", kind: ir("ValueKind.COUNTERS"), counter_type: ANY_COUNTER };
   return null;
 }
 
-const ATTACHED_CARD_TYPES: Readonly<Record<string, CardType>> = { artifact: CardType.ARTIFACT, creature: CardType.CREATURE, land: CardType.LAND };
+const ATTACHED_CARD_TYPES: Readonly<Record<string, CardType>> = { artifact: CardType.ARTIFACT, creature: CardType.CREATURE, enchantment: CardType.ENCHANTMENT, land: CardType.LAND };
 
 /**
  * "is a [colour] [subtypes] [card types] [with base power and toughness N/M] [with "ability"] [in addition to its
@@ -2360,7 +2362,8 @@ function attachedTypePhrase(p: string, read: AttachedRead, quotes: readonly stri
   const words = /^is an? (.+)$/.exec(p);
   if (words === null) return undefined;
   let rest = words[1]!;
-  const addition = / in addition to its other (?:creature )?types$/.exec(rest);
+  // CR 205.1b: "in addition to its other types", or "that's still a [type]".
+  const addition = / in addition to its other (?:creature )?types$| that's still an? (?:land|artifact|enchantment|creature)$/.exec(rest);
   const adding = addition !== null;
   if (addition !== null) rest = rest.slice(0, addition.index);
   let quote: string | undefined;
@@ -2376,6 +2379,13 @@ function attachedTypePhrase(p: string, read: AttachedRead, quotes: readonly stri
     rest = rest.slice(0, b.index);
   }
   const tokens = rest.split(" ");
+  // "is a 5/6 green Treefolk creature": base power and toughness (CR 613.4b).
+  const size = /^(\d+)\/(\d+)$/.exec(tokens[0] ?? "");
+  if (size !== null) {
+    if (base !== undefined) return null;
+    base = [Number(size[1]), Number(size[2])];
+    tokens.shift();
+  }
   let colour: number | undefined;
   if (tokens[0] === "colorless") colour = Color.NONE;
   else if (tokens[0] !== undefined && ATTACHED_COLOURS[tokens[0]] !== undefined) colour = ATTACHED_COLOURS[tokens[0]];
@@ -2396,7 +2406,6 @@ function attachedTypePhrase(p: string, read: AttachedRead, quotes: readonly stri
   if (subtypes.some((s) => (subtypeKind(s) & (types === CardType.NONE ? CardType.CREATURE : types)) === 0)) return null;
   const artifactCreature = (types & (CardType.ARTIFACT | CardType.CREATURE)) === (CardType.ARTIFACT | CardType.CREATURE);
   if (!adding && artifactCreature && !read.losesOtherTypes) return null;
-  if (adding && colour !== undefined) return null;
   const target = ATTACHED_OBJECT;
   const out: Record<string, unknown>[] = [];
   if (types !== CardType.NONE || subtypes.length > 0)
@@ -2490,6 +2499,8 @@ function attachedPiece(piece: string, read: AttachedRead, quotes: readonly strin
   // phrase, `losesOtherTypes`).
   if (/^loses all other (?:abilities|abilities, card types, and creature types|card types and abilities)$/.test(lower))
     return [{ $: "Effect", kind: ir("EffectKind.REMOVE_ABILITIES"), rule: "all-other-abilities", targets: target(), duration: 0, text: p }];
+  // What a card type set by the same sentence does anyway (CR 205.1a); `losesOtherTypes` asks for that type phrase.
+  if (lower === "loses all other card types") return [];
   const typed = attachedTypePhrase(p, read, quotes);
   if (typed !== undefined) return typed;
   if (lower === "is legendary") return [{ $: "Effect", kind: ir("EffectKind.ADD_TYPE"), targets: target(), duration: 0, supertypes: ir("Supertype.LEGENDARY"), text: p }];
@@ -2573,6 +2584,15 @@ export function attachedStaticOf(text: string): { effects: Record<string, unknow
     // A second sentence about the same creature (Draconic Destiny: '... "{1}: ... end of turn." It's a Dragon ...').
     .replace(/(QUOTE(\d+)) It's /, (all, token: string, n: string) => (quotes[Number(n)]!.endsWith(".") ? `${token}, is ` : all));
   if (unquoted.includes('"')) return null;
+  // Aspect of Wolf: "gets +X/+Y, where X is half the number of Forests you control, rounded down, and Y is half the
+  // number of Forests you control, rounded up" (CR 107.1a: the text says which way to round).
+  const halves = /^gets \+X\/\+Y, where X is half the number of (Plains|Islands|Swamps|Mountains|Forests) you control, rounded (down|up), and Y is half the number of \1 you control, rounded (down|up)$/.exec(unquoted);
+  if (halves !== null) {
+    const per = attachedCount(`${halves[1] === "Plains" ? "Plains" : halves[1]!.slice(0, -1)} you control`);
+    if (per === null) return null;
+    const half = (way: string) => ({ $: "Value", kind: ir(way === "down" ? "ValueKind.HALF_ROUNDED_DOWN" : "ValueKind.HALF_ROUNDED_UP"), operands: [per] });
+    return { effects: [{ $: "Effect", kind: ir("EffectKind.MODIFY_PT"), targets: ATTACHED_OBJECT(), amount: half(halves[2]!), amount2: half(halves[3]!), duration: 0, text: unquoted }], goaded: false, placeholders: [] };
+  }
   const pieces: string[] = [];
   for (const raw of unquoted.split(/,\s*(?:and\s+)?|\s+and\s+/)) {
     const part = raw

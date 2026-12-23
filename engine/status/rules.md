@@ -2075,3 +2075,17 @@ every step costs more.
   Elves and Birds; Spirespine's requirement in combat; the colour count
   before and after Eye of Nidhogg; Draconic Destiny; Withercrown with
   Ethereal Armor; Dalakos against an unequipped and an opponent's creature).
+- **Built: `attached-object-static`, four more wordings: 174 of 295 texts
+  now (144 wordings, 174 cards)** (23 Dec; Luxior, Giada's Gift, Aspect of
+  Wolf, One with the Stars, Living Terrain). "for each counter on it":
+  counters of any kind on the equipped creature, not on the Equipment (CR
+  122.1). Aspect of Wolf's "+X/+Y, where X is half the number of Forests
+  you control, rounded down, and Y is half ..., rounded up" (CR 107.1a).
+  "is an enchantment and loses all other card types": the card type set,
+  its creature types going with the creature type (CR 205.1a). "is a 5/6
+  green Treefolk creature that's still a land": "still a [type]" keeps the
+  old types (CR 205.1b), the size is its base power and toughness (CR
+  613.4b), the colour replaces its colours (CR 105.3). Tests: four more
+  cases (Luxior with counters on the creature and on itself; Aspect of Wolf
+  at one and three Forests; One with the Stars can't attack; Living Terrain
+  on a Forest still taps for {G}).

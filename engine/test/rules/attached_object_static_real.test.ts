@@ -725,6 +725,50 @@ describe("attached-object-static", () => {
     expect(t.keywords(theirs).has("flying")).toBe(false);
   });
 
+  it("Luxior: +1/+1 for each counter of any kind on the equipped creature, not on Luxior (CR 122.1)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    const luxior = t.attach("Luxior, Giada's Gift", bears);
+    addCounters(bears, "+1/+1", 2);
+    addCounters(bears, "charge", 1);
+    addCounters(luxior, "loyalty", 4);
+    t.game.epoch += 1;
+    expect(pt(t, bears)).toEqual([2 + 2 + 3, 2 + 2 + 3]);
+  });
+
+  it("Aspect of Wolf: +X/+Y, half the Forests you control rounded down and up (CR 107.1a)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Aspect of Wolf", bears);
+    expect(pt(t, bears)).toEqual([2, 2]);
+    t.play("Forest");
+    expect(pt(t, bears)).toEqual([2, 3]);
+    t.play("Forest");
+    t.play("Forest");
+    t.play("Forest", 1);
+    expect(pt(t, bears)).toEqual([3, 4]);
+  });
+
+  it("One with the Stars: an enchantment and nothing else; the creature types go with the creature type (CR 205.1a)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears", 1);
+    t.attach("One with the Stars", bears, 0);
+    expect(t.chars(bears).typeLine.types).toBe(CardType.ENCHANTMENT);
+    expect(t.chars(bears).typeLine.subtypes).toEqual([]);
+    expect(canAttack(t.game, bears)).toBe(false);
+  });
+
+  it("Living Terrain on a Forest: a 5/6 green Treefolk creature that's still a Forest land (CR 205.1b)", () => {
+    const t = new Table();
+    const forest = t.play("Forest");
+    t.attach("Living Terrain", forest);
+    expect(t.chars(forest).typeLine.types).toBe(CardType.LAND | CardType.CREATURE);
+    expect(new Set(t.chars(forest).typeLine.subtypes)).toEqual(new Set(["Forest", "Treefolk"]));
+    expect(colours(t, forest)).toBe(Color.GREEN);
+    expect(pt(t, forest)).toEqual([5, 6]);
+    expect(options(t, forest)).toEqual([Color.GREEN]);
+  });
+
   it("an unread wording stays inactive: Commander's Plate gives nothing", () => {
     const t = new Table();
     const bears = t.play("Grizzly Bears");

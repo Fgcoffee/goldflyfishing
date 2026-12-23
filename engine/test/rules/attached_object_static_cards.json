@@ -6233,5 +6233,443 @@
   "bracket": [
    "unread"
   ]
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "2f9263d7-916f-4535-95d2-888ab73cf339",
+  "name": "Luxior, Giada's Gift",
+  "card_hash": "f706d0454bdf2fab68e4544412da3007",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "2f9263d7-916f-4535-95d2-888ab73cf339",
+   "name": "Luxior, Giada's Gift",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Luxior, Giada's Gift",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "supertypes": 2,
+      "types": 1,
+      "subtypes": [
+       "Equipment"
+      ]
+     },
+     "oracle_text": "Equipped creature gets +1/+1 for each counter on it.\nEquipped permanent isn't a planeswalker and is a creature in addition to its other types. (Loyalty abilities can still be activated.)\nEquip planeswalker {1}\nEquip {3}",
+     "keywords": [
+      "Equip"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 4414,
+   "scryfall_uri": "https://scryfall.com/card/snc/240/luxior-giadas-gift?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "2f9263d7-916f-4535-95d2-888ab73cf339",
+    "name": "Luxior, Giada's Gift",
+    "face": 0,
+    "face_name": "Luxior, Giada's Gift",
+    "card_hash": "f706d0454bdf2fab68e4544412da3007",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creature gets +1/+1 for each counter on it."
+       }
+      ],
+      "text": "Equipped creature gets +1/+1 for each counter on it."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "is-stated-type",
+        "text": "Equipped permanent isn't a planeswalker and is a creature in addition to its other types."
+       }
+      ],
+      "text": "Equipped permanent isn't a planeswalker and is a creature in addition to its other types."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "equip-described",
+        "text": "Equip planeswalker {1}"
+       }
+      ],
+      "text": "Equip planeswalker {1}"
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip {3}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 3,
+            "text": "{3}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "77b7277d-90a1-4774-a998-8c35c3f94e4a",
+  "name": "Aspect of Wolf",
+  "card_hash": "6d7f730dd6a9699db989cef0f7344f42",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "77b7277d-90a1-4774-a998-8c35c3f94e4a",
+   "name": "Aspect of Wolf",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Aspect of Wolf",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +X/+Y, where X is half the number of Forests you control, rounded down, and Y is half the number of Forests you control, rounded up.",
+     "colors": 16,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 23554,
+   "scryfall_uri": "https://scryfall.com/card/5ed/278/aspect-of-wolf?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "77b7277d-90a1-4774-a998-8c35c3f94e4a",
+    "name": "Aspect of Wolf",
+    "face": 0,
+    "face_name": "Aspect of Wolf",
+    "card_hash": "6d7f730dd6a9699db989cef0f7344f42",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +X/+Y, where X is half the number of Forests you control, rounded down, and Y is half the number of Forests you control, rounded up."
+       }
+      ],
+      "text": "Enchanted creature gets +X/+Y, where X is half the number of Forests you control, rounded down, and Y is half the number of Forests you control, rounded up."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "0ab43fc3-53ec-4686-873d-8dbeee2634f4",
+  "name": "One with the Stars",
+  "card_hash": "51c6c3f71f0f8ad0ccc6b19c4869351c",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "0ab43fc3-53ec-4686-873d-8dbeee2634f4",
+   "name": "One with the Stars",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "One with the Stars",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 3,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature or enchantment\nEnchanted permanent is an enchantment and loses all other card types. (It still has its abilities, but it's no longer a creature.)",
+     "colors": 2,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 4,
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 22739,
+   "scryfall_uri": "https://scryfall.com/card/thb/59/one-with-the-stars?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "0ab43fc3-53ec-4686-873d-8dbeee2634f4",
+    "name": "One with the Stars",
+    "face": 0,
+    "face_name": "One with the Stars",
+    "card_hash": "51c6c3f71f0f8ad0ccc6b19c4869351c",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature or enchantment",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_any": 12
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted permanent is an enchantment and loses all other card types."
+       }
+      ],
+      "text": "Enchanted permanent is an enchantment and loses all other card types."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "ffa40f10-4efb-48d8-b16e-8a5711fcfad1",
+  "name": "Living Terrain",
+  "card_hash": "5be7272d3ac26c8c7d043d54decf274a",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "ffa40f10-4efb-48d8-b16e-8a5711fcfad1",
+   "name": "Living Terrain",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Living Terrain",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant land\nEnchanted land is a 5/6 green Treefolk creature that's still a land.",
+     "colors": 16,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 4,
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 27109,
+   "scryfall_uri": "https://scryfall.com/card/8ed/260/living-terrain?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "ffa40f10-4efb-48d8-b16e-8a5711fcfad1",
+    "name": "Living Terrain",
+    "face": 0,
+    "face_name": "Living Terrain",
+    "card_hash": "5be7272d3ac26c8c7d043d54decf274a",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant land",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 16
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted land is a 5/6 green Treefolk creature that's still a land."
+       }
+      ],
+      "text": "Enchanted land is a 5/6 green Treefolk creature that's still a land."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
  }
 ]
