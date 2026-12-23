@@ -99,7 +99,7 @@ def _resolve_ability(game: Game, obj: GameObject) -> None:
         remembered=_still_where_expected(game, ability, obj.trigger_event),
     )
     if not resolution.remembered and not ability.remembered:
-        resolution.remembered = _trigger_subject(game, ability, obj.trigger_event)
+        resolution.remembered = _trigger_subject(game, ability, obj.trigger_event, obj.source)
     from .cr601_casting import announced_x
 
     # CR 107.3a: while an activated ability is on the stack, an X in its
@@ -112,7 +112,32 @@ def _resolve_ability(game: Game, obj: GameObject) -> None:
     _cease(game, obj)
 
 
-def _trigger_subject(game: Game, ability, event) -> list[ObjectId]:
+def _spell_target(game: Game, trigger, event, source) -> list[ObjectId]:
+    """"Whenever you cast a spell that targets this creature, put a +1/+1
+    counter on it": the one object the spell targets that the trigger asked
+    about, as chosen while it was cast (CR 601.2c, 115.1) - this creature, or
+    the single target of "targets only a single creature". One that has
+    since changed zones is a new object (CR 400.7), and is not it. TS
+    `spellsTarget`."""
+    spell = game.objects.get(event.object_id)
+    named = trigger.subject.targets_matching if trigger.subject is not None else None
+    if spell is None or named is None:
+        return []
+    chosen: list[ObjectId] = []
+    for group in spell.targets:
+        for target in group if isinstance(group, (list, tuple)) else (group,):
+            if isinstance(target, int) and target > 0 and target not in chosen:
+                chosen.append(target)
+    if named.source_only:
+        wanted = [t for t in chosen if t == source]
+    elif trigger.subject.targets_only:
+        wanted = chosen
+    else:
+        wanted = []
+    return [t for t in wanted if t in game.objects and game.objects[t].is_live]
+
+
+def _trigger_subject(game: Game, ability, event, source=None) -> list[ObjectId]:
     """What "it" and "that creature" mean in a triggered ability: the object
     its trigger event was about (CR 603.2, 608.2h).
 
@@ -136,6 +161,8 @@ def _trigger_subject(game: Game, ability, event) -> list[ObjectId]:
         # created it had just acted on, which its event carries.
         return [object_id for object_id in event.data if isinstance(object_id, int)]
     trigger = ability.trigger
+    if trigger is not None and trigger.remembers_target:
+        return _spell_target(game, trigger, event, source)
     if trigger is not None and trigger.subject is None and trigger.source is not None:
         # "Whenever a creature you control deals combat damage to a player,
         # ... that creature": the event's cause, not the player it hit.

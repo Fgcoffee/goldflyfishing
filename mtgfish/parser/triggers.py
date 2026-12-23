@@ -478,6 +478,19 @@ def _effect_names_target(stream: Stream) -> bool:
     return found is not None and re.search(r"\b(target|cards?)\b", effect[: found.start()]) is None
 
 
+def _target_named_safely(stream: Stream) -> bool:
+    """Whether an effect that names the spell's one target ("it", "that
+    creature") can be read as naming it (``remembers_target``): only when the
+    spell has one such target - "this creature", "only a single creature" -
+    and the effect says nothing of spells or copies, where "it" could be the
+    spell itself."""
+    if not _effect_names_target(stream):
+        return True
+    effect = " ".join(t.lower for t in stream.tokens[stream.mark() :])
+    effect = re.sub(r"\([^)]*(\)|$)", " ", effect)
+    return re.search(r"\b(spells?|cop(y|ies))\b", effect) is None
+
+
 def _spell_that_targets(stream: Stream, spec):
     """"a spell *that targets this creature*", "an instant or sorcery spell
     *that targets a creature you control*" (heroic, CR 207.2c): one of the
@@ -506,7 +519,7 @@ def _spell_that_targets(stream: Stream, spec):
             return spec
         consumed = only_noun.mark() - 1
         stream.reset(stream.mark() + consumed)
-        if targeted.includes_players or targeted.count is None or targeted.up_to or _effect_names_target(stream):
+        if targeted.includes_players or targeted.count is None or targeted.up_to or not _target_named_safely(stream):
             stream.reset(look)
             return spec
         return replace(spec, targets_matching=replace(targeted, count=None, up_to=False), targets_only=True)
@@ -532,7 +545,7 @@ def _spell_that_targets(stream: Stream, spec):
         or not stream.at(",")
         or targeted.includes_players
         or (multiple and refers_to_targets)
-        or (targeted is not None and _effect_names_target(stream))
+        or (_effect_names_target(stream) and not (targeted.source_only and _target_named_safely(stream)))
     ):
         stream.reset(look)
         return spec
@@ -1020,6 +1033,13 @@ def _during_tail(stream: Stream, condition: TriggerCondition | None = None) -> C
             stream.reset(mark)
             return None
         condition = Condition(kind=ConditionKind.EVENT_PLAYERS_TURN, text="during their turn")
+    elif stream.accept_phrase("your main phase") or stream.accept_phrase("one of your main phases"):
+        # CR 505.1: either main phase of your turn (Dovin's Acuity).
+        condition = Condition(
+            kind=ConditionKind.AND,
+            operands=(yours, Condition(kind=ConditionKind.IS_MAIN_PHASE, text="during a main phase")),
+            text="during your main phase",
+        )
     elif stream.accept("combat"):
         condition = Condition(
             kind=ConditionKind.AND,
@@ -2696,12 +2716,15 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             if not _judged_as_cast(spec):
                 return None
             _each_turn_tail(stream)
+        # "put a +1/+1 counter on it": the target the spell has (see above).
+        remembers = spec.targets_matching is not None and _effect_names_target(stream)
         return TriggerCondition(
             event_kinds=frozenset(kinds),
             subject=spec,
             players=players,
             ordinal=ordinal,
             text="whenever a player casts a spell",
+            **({"remembers_target": True} if remembers else {}),
             **({"intervening_if": extra_if} if extra_if is not None else {}),
             **({"trigger_if": meanwhile} if meanwhile is not None else {}),
         )

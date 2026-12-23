@@ -1,0 +1,163 @@
+{
+ "ir_version": 2,
+ "oracle_id": "6f72ce67-3c17-4338-904b-26e2bf4aecdc",
+ "name": "Loki, God of Lies",
+ "card_hash": "d01332b214370e736c4cfd1dd80b5172",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "6f72ce67-3c17-4338-904b-26e2bf4aecdc",
+  "name": "Loki, God of Lies",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Loki, God of Lies",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "God",
+      "Sorcerer",
+      "Villain"
+     ]
+    },
+    "oracle_text": "Whenever you cast a spell that targets only a single creature, gain control of that creature until end of turn. If it's your turn, untap that creature and it gains haste until end of turn.",
+    "power": "3",
+    "toughness": "3",
+    "colors": 8
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 19518,
+  "scryfall_uri": "https://scryfall.com/card/msc/512/loki-god-of-lies?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "6f72ce67-3c17-4338-904b-26e2bf4aecdc",
+   "name": "Loki, God of Lies",
+   "face": 0,
+   "face_name": "Loki, God of Lies",
+   "card_hash": "d01332b214370e736c4cfd1dd80b5172",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 77,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "duration": 1,
+       "text": "gain control"
+      },
+      {
+       "$": "Effect",
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 6,
+        "text": "it's your turn"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 71,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "text": "tap/untap"
+        },
+        {
+         "$": "Effect",
+         "kind": 143,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "duration": 1,
+         "granted_abilities": [
+          {
+           "$": "Ability",
+           "kind": 3,
+           "text": "haste",
+           "keyword": "haste"
+          }
+         ],
+         "text": "gains haste"
+        }
+       ],
+       "text": "if"
+      }
+     ],
+     "text": "Whenever you cast a spell that targets only a single creature, gain control of that creature until end of turn. If it's your turn, untap that creature and it gains haste until end of turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "targets_matching": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "targets_only": true,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "remembers_target": true,
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
