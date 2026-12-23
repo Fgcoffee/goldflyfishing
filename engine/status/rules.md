@@ -1430,6 +1430,16 @@ things, which I haven't started (for the auditor to decide):
   something else ("it", "its controller") or names the other creature other
   than as what an instruction acts on; Venom's "the other creature", Basalt
   Golem, Infinite Authority, Battering Ram (bodies not read).
+- **Triggers, list B (23 Dec): "one or more creatures attack you".** One
+  trigger for the declaration if at least one creature is declared
+  attacking you (CR 603.2c; as "whenever [a player] is attacked", 508.3b):
+  ATTACKS `batched` with `attacked` 1, folded into one trigger per event
+  batch. 2 cards (Orim's Prayer, Reveille Squad). Refused: a body naming
+  "those creatures" (Sabotage Strategist: the batch isn't kept by either
+  engine), "one or more creatures attack one of your opponents" (Frenzied
+  Gorespawn, Frontier Warmonger, Firkraag, Squall: whether that is one
+  trigger or one per opponent attacked isn't settled by the CR text, and
+  "those creatures" again), Coveted Jewel ("and aren't blocked").
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying

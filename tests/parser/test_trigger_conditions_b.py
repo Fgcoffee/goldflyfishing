@@ -107,7 +107,6 @@ def test_attack_near_misses_stay_partly_read():
     for text in (
         # One trigger for the declaration (CR 603.2c): its batch isn't kept.
         "Whenever one or more creatures attack one of your opponents, those creatures gain menace until end of turn.",
-        "Whenever one or more creatures attack you, you gain 1 life for each attacking creature.",
         # More words after the player: not the whole condition.
         "Whenever one or more creatures an opponent controls attack you and aren't blocked, that player draws three cards.",
     ):
@@ -239,3 +238,21 @@ def test_a_delayed_body_that_already_remembers_something_else_is_refused():
         Effect(kind=EffectKind.DESTROY, targets=ObjectFilter(remembered=True)),
     ))
     assert _carry_other_creature(replace(ability, effects=(raw,))) is None
+
+
+# -- group 6: one or more creatures attack you (CR 603.2c, 508.3b)
+
+
+def test_one_or_more_creatures_attack_you_is_one_trigger():
+    t, whole = _read("Whenever one or more creatures attack you, you gain 1 life for each attacking creature.")
+    assert whole and t.batched and t.attacked == 1
+
+
+def test_those_creatures_after_a_batched_attack_stays_off():
+    ability = _ability("Sabotage Strategist", "attack you")
+    assert any(getattr(e, "rule", "") == "approximate-trigger" for e in ability.effects)
+
+
+def test_plural_without_one_or_more_and_opponents_stay_unread():
+    t, whole = _read("Whenever one or more creatures attack one of your opponents, you draw a card.")
+    assert t.attacked == 0 and not whole

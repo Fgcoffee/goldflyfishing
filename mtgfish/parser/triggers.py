@@ -159,6 +159,10 @@ def _combat_damage_to_player_or(stream: Stream, source) -> TriggerCondition | No
 #: Turned off by ``compile._triggered`` to read a line the old way when its
 #: body doesn't read with "that creature" as the blocker.
 READ_BLOCKED_BY = True
+#: Whether "one or more creatures attack you" is read (``_attacked``); off
+#: for a re-read when the body names "those creatures", the batch neither
+#: engine keeps.
+READ_BATCHED_ATTACKED = True
 
 
 def _becomes_blocked_by_a_creature(stream: Stream, subject) -> TriggerCondition | None:
@@ -223,13 +227,21 @@ _ATTACKED = tuple(
 def _attacked(stream: Stream, subject) -> int:
     """CR 508.3a: "whenever [a creature] attacks [a player, planeswalker, or
     battle]" - what it must be attacking, when the words are the whole rest
-    of the condition (a comma follows). Only for one creature at a time:
-    "one or more creatures attack you" is one trigger for the declaration
-    (CR 603.2c) whose batch neither engine keeps, so it is left unread.
-    Zero, with nothing consumed, when no such words are there."""
-    if not (subject.source_only or (subject.count is not None and subject.count == Value.of(1) and not subject.up_to)):
+    of the condition (a comma follows). For one creature at a time, and for
+    "one or more creatures attack you": one trigger for the declaration
+    (CR 603.2c, 508.3b), which ``_event_trigger`` keeps only when "one or
+    more" was written; its "those creatures" isn't bound, the batch being
+    kept by neither engine. Zero, with nothing consumed, when no such words
+    are there."""
+    one = subject.source_only or (subject.count is not None and subject.count == Value.of(1) and not subject.up_to)
+    if not one and (subject.count is not None or subject.up_to):
         return 0
     for phrase, value in _ATTACKED:
+        if not one and (value != 1 or not READ_BATCHED_ATTACKED):
+            # "One or more creatures attack you" only (see _event_trigger):
+            # with "one of your opponents" it isn't settled whether that is
+            # one trigger or one for each opponent attacked.
+            continue
         mark = stream.mark()
         if stream.accept_phrase(phrase):
             if stream.peek().kind is TokenKind.PUNCT and stream.peek().text == ",":
@@ -923,6 +935,11 @@ def _event_trigger(stream: Stream) -> TriggerCondition | None:
             # "One or more creatures deal combat damage to a player or
             # battle" is one trigger for the batch (CR 603.2c); a batch
             # over two alternative halves isn't checked in either engine.
+            return _reset(stream, mark)
+        if condition.attacked and not batched and not (
+            subject.source_only or subject.count is not None
+        ):
+            # "Creatures attack you" without "one or more": not read.
             return _reset(stream, mark)
         return _batch(condition, batched)
 

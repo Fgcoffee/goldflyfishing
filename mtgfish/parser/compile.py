@@ -1366,6 +1366,22 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
             abilities = _triggered_once(line, result, is_permanent=is_permanent)
         finally:
             _triggers.READ_BLOCKED_BY = True
+    if any(
+        a.trigger is not None
+        and a.trigger.batched
+        and a.trigger.attacked
+        and _names_in(a.effects, lambda n: isinstance(n, ObjectFilter) and n.remembered)
+        for a in abilities
+    ):
+        # "One or more creatures attack you, those creatures get -1/-0": the
+        # batch isn't kept, so "those creatures" can't be named - the old
+        # (partly read, off) reading.
+        del result.failures[before:]
+        _triggers.READ_BATCHED_ATTACKED = False
+        try:
+            abilities = _triggered_once(line, result, is_permanent=is_permanent)
+        finally:
+            _triggers.READ_BATCHED_ATTACKED = True
     return abilities
 
 
