@@ -97,7 +97,6 @@ _ALWAYS_RUNS = frozenset({EffectKind.SEQUENCE})
 _CLOBBERS_REMEMBERED = frozenset(
     {
         EffectKind.DISCARD,
-        EffectKind.PAY_COST,
         EffectKind.SEEK,
         EffectKind.CONJURE,
         EffectKind.PERPETUALLY,
@@ -113,6 +112,9 @@ class _State:
     player: object = None
     #: What "its" would mean: one of the referent names above, or None.
     obj: object = None
+    #: The state at the end of the last "you may ...", had it been done:
+    #: what an "if you do" after it goes on from.
+    done: "_State | None" = None
 
 
 class Unbound(Exception):
@@ -180,6 +182,18 @@ def _initial_state(ability: Ability) -> _State:
             and (trigger.subject is None or trigger.subject.controller is ControllerRelation.ANY)
             else AMBIGUOUS
         )
+    elif getattr(trigger, "attacked", 0) == 6:
+        # "Whenever one or more Warriors you control attack a player, ...
+        # that player" (Gornog): the player attacked, one trigger each.
+        state.player = (
+            PlayerFilter(PlayerScope.ATTACKED_PLAYER)
+            if players is None
+            and (
+                trigger.subject is None
+                or trigger.subject.controller in (ControllerRelation.ANY, ControllerRelation.YOU)
+            )
+            else AMBIGUOUS
+        )
     elif players is not None and players.scope is not PlayerScope.YOU:
         # CR 603.2: the event matched the trigger's player filter, so the
         # event's player is the player the trigger names.
@@ -230,7 +244,22 @@ def _initial_state(ability: Ability) -> _State:
 
 
 def _bind_run(effects, state: _State) -> list[Effect]:
-    return [_bind_node(effect, state) for effect in effects]
+    out = []
+    for effect in effects:
+        if effect.kind in _ASKS_WHETHER_DONE:
+            # Every question side by side is about the same step, so each
+            # goes on from that step and not from the answer before it.
+            if state.done is None:
+                state.done = _State(state.player, state.obj)
+        elif effect.kind is not EffectKind.OPTIONAL:
+            state.done = None
+        out.append(_bind_node(effect, state))
+    return out
+
+
+_ASKS_WHETHER_DONE = frozenset(
+    {EffectKind.IF_YOU_DO, EffectKind.IF_YOU_DONT, EffectKind.REFLEXIVE_TRIGGER}
+)
 
 
 def _bind_node(effect: Effect, state: _State) -> Effect:
@@ -292,6 +321,16 @@ def _bind_children(effect: Effect, state: _State) -> dict:
     # same thing.
     out = {}
     after: list[_State] = []
+    if kind is EffectKind.IF_YOU_DO and state.done is not None:
+        # The "may" before it was carried out, so what that established is
+        # certain here (CR 608.2c).
+        local = _State(state.done.player, state.done.obj)
+        out["children"] = tuple(_bind_run(effect.children, local))
+        if effect.otherwise:
+            out["otherwise"] = tuple(_bind_run(effect.otherwise, _State(state.player, state.obj)))
+        state.player = state.player if local.player == state.player else AMBIGUOUS
+        state.obj = state.obj if local.obj == state.obj else AMBIGUOUS
+        return out
     for name in ("children", "otherwise"):
         branch = getattr(effect, name)
         if not branch:
@@ -307,6 +346,8 @@ def _bind_children(effect: Effect, state: _State) -> dict:
         local = _State(state.player, state.obj)
         out[name] = tuple(_bind_run(branch, local))
         after.append(local)
+    if kind is EffectKind.OPTIONAL and after:
+        state.done = after[0]
     for local in after:
         if local.player != state.player:
             state.player = AMBIGUOUS

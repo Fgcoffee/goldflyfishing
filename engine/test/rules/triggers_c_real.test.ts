@@ -555,3 +555,88 @@ describe('"during their turn", "for the first time during each of their turns", 
     expect(seen).toEqual([false, false, false, false, true, false]);
   });
 });
+
+describe('"one or more ... you control attack a player": one trigger for each player attacked (CR 508.3a, 603.2c)', () => {
+  function threePlayers(): ExtraBoard {
+    const b = new ExtraBoard(3);
+    b.game.turn = 1;
+    b.game.activePlayer = 0;
+    b.game.phase = Phase.PRECOMBAT_MAIN;
+    b.game.step = Step.MAIN;
+    for (const p of b.game.players) b.game.agents.set(p.id, new PassingAgent());
+    for (const p of [0, 1, 2]) for (let i = 0; i < 10; i += 1) createObject(b.game, extraCard("Forest"), p, Zone.LIBRARY);
+    return b;
+  }
+  function attack(b: ExtraBoard, plan: [GameObject, number | { permanent: number }][]): void {
+    b.game.phase = Phase.COMBAT;
+    b.game.step = Step.DECLARE_ATTACKERS;
+    b.game.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map(plan.map(([o, d]) => [o.id, d])) }));
+    declareAttackers(b.game);
+    settle(b.game);
+  }
+
+  it("Meriadoc: Halflings attacking two players make two triggers; two Halflings at one player one", () => {
+    const b = threePlayers();
+    const meriadoc = b.play("Meriadoc Brandybuck", 0);
+    const samwise = b.play("Samwise Gamgee", 0);
+    attack(b, [[meriadoc, 1], [samwise, 2]]);
+    expect(triggersFrom(b, meriadoc)).toBe(2);
+
+    const c = threePlayers();
+    const m2 = c.play("Meriadoc Brandybuck", 0);
+    const s2 = c.play("Samwise Gamgee", 0);
+    attack(c, [[m2, 1], [s2, 1]]);
+    expect(triggersFrom(c, m2)).toBe(1);
+  });
+
+  it("Meriadoc: a Halfling attacking a planeswalker, or a non-Halfling attacking a player, doesn't trigger it", () => {
+    const b = threePlayers();
+    const meriadoc = b.play("Meriadoc Brandybuck", 0);
+    const samwise = b.play("Samwise Gamgee", 0);
+    const bears = b.play("Grizzly Bears", 0);
+    const jace = b.play("Jace Beleren", 1);
+    attack(b, [[samwise, { permanent: jace.id }], [bears, 2]]);
+    expect(triggersFrom(b, meriadoc)).toBe(0);
+  });
+
+  it("Demonic Covenant: a Demon attacking a player draws a card and loses 1 life", () => {
+    const b = threePlayers();
+    const covenant = b.play("Demonic Covenant", 0);
+    const demon = b.play("Bloodgift Demon", 0);
+    attack(b, [[demon, 2]]);
+    expect(triggersFrom(b, covenant)).toBe(1);
+  });
+
+  it("Gornog stays off: \"target creature that player controls\" isn't bound to the player attacked", () => {
+    const ability = extraDocument("Gornog, the Red Reaper").faces[0]!.abilities!.find((a) => (a.text ?? "").includes("attack a player"))!;
+    expect(JSON.stringify(ability.effects)).toContain("approximate-trigger");
+  });
+});
+
+describe('"if you control no Thopters other than this creature" (CR 603.4)', () => {
+  function upkeep(b: ExtraBoard): void {
+    b.game.phase = Phase.BEGINNING;
+    b.game.step = Step.UPKEEP;
+    turnBasedActions(b.game, Step.UPKEEP, DEFAULT_TURN_OPTIONS);
+    settle(b.game);
+  }
+
+  it("Thopter Assembly alone: triggers, returns to hand, five Thopters", () => {
+    const b = board();
+    const assembly = b.play("Thopter Assembly", 0);
+    upkeep(b);
+    expect(triggersFrom(b, assembly)).toBe(1);
+    resolveAll(b);
+    expect(now(b.game, assembly).zone).toBe(Zone.HAND);
+    const thopters = [...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && isToken(o) && o.controller === 0);
+    expect(thopters).toHaveLength(5);
+  });
+
+  it("Thopter Assembly with another Thopter: no trigger", () => {
+    const b = board();
+    const assembly = b.play("Thopter Assembly", 0);
+    b.play("Thopter Assembly", 0);
+    upkeep(b);
+    expect(triggersFrom(b, assembly)).toBe(0);
+  });
+});

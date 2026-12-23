@@ -333,3 +333,18 @@ def test_during_their_turn_near_misses():
     assert _whole("Whenever an opponent casts a spell during their turn, they can't attack you.") is None
     # "for the first time" alone, without "each turn" or a turn of theirs.
     assert _whole("Whenever an opponent loses life for the first time, draw a card.") is None
+
+
+def test_attack_a_player(card_db):
+    t = _ability(card_db, "Meriadoc Brandybuck", "Whenever one or more Halflings").trigger
+    assert t.attacked == 6 and t.batched
+    assert _dummies(_ability(card_db, "Meriadoc Brandybuck", "Whenever one or more Halflings")) == []
+    # "target creature that player controls" isn't bound to the player attacked: off.
+    assert "approximate-trigger" in _dummies(_ability(card_db, "Gornog, the Red Reaper", "Whenever one or more Warriors"))
+
+
+def test_no_thopters_other_than_this_creature(card_db):
+    t = _ability(card_db, "Thopter Assembly", "At the beginning of your upkeep").trigger
+    assert t.intervening_if.kind is ConditionKind.CONTROLS_MATCHING
+    assert t.intervening_if.filter.other_than_source
+    assert t.intervening_if.filter.subtypes_all == ("Thopter",)

@@ -361,10 +361,11 @@ def _among(stream: Stream) -> Condition | None:
     constraint = _condition_quantity(stream)
     if constraint is None:
         return None
+    each: tuple[Value, ...] = ()
     if stream.accept_phrase("card types"):
         kind = ValueKind.CARD_TYPES_AMONG
     elif stream.accept_phrase("mana values") or stream.accept_phrase("different mana values"):
-        kind = ValueKind.MANA_VALUES_AMONG
+        kind, each = ValueKind.DISTINCT_AMONG, (Value(kind=ValueKind.MANA_VALUE),)
     elif stream.accept("colors"):
         kind = ValueKind.COLOURS_AMONG
     else:
@@ -374,7 +375,7 @@ def _among(stream: Stream) -> Condition | None:
     spec = parse_object_filter(stream)
     if spec is None or spec.count is not None:
         return None
-    return _compare(Value(kind=kind, filter=spec), constraint, "a count among ...")
+    return _compare(Value(kind=kind, filter=spec, operands=each), constraint, "a count among ...")
 
 
 #: Whose graveyard, by the words for it.

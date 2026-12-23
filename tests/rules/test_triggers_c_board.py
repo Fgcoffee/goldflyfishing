@@ -111,3 +111,53 @@ def test_lady_octopus_first_or_second_card(card_db):
         seen.append(_from(board, octopus))
         board.resolve_stack()
     assert seen == [1, 1, 0]
+
+
+def _attack_board(card_db, names):
+    from harness import FixedAgent
+
+    scripts = ScriptedAbilities()
+    for name in names:
+        card = parse_card(card_db.lookup(name))
+        scripts.add(name, *card.faces[0].abilities)
+    board = make_board(card_db, scripts, players=3)
+    for p in board.game.players:
+        board.game.agents[p.id] = FixedAgent()
+    board.game.active_player = PlayerId(0)
+    return board
+
+
+def _attack(board, plan) -> None:
+    from harness import FixedAgent
+
+    from mtgfish.rules.cr500_turn_structure.cr506_combat import declare_attackers
+
+    board.game.agents[PlayerId(0)] = FixedAgent(attackers={o.id: d for o, d in plan})
+    board.game.phase, board.game.step = Phase.COMBAT, Step.DECLARE_ATTACKERS
+    declare_attackers(board.game)
+    board.settle()
+
+
+def test_meriadoc_one_trigger_for_each_player_attacked(card_db):
+    board = _attack_board(card_db, ["Meriadoc Brandybuck", "Samwise Gamgee"])
+    meriadoc = board.play("Meriadoc Brandybuck", 0)
+    samwise = board.play("Samwise Gamgee", 0)
+    _attack(board, [(meriadoc, PlayerId(1)), (samwise, PlayerId(2))])
+    assert _from(board, meriadoc) == 2
+
+    board = _attack_board(card_db, ["Meriadoc Brandybuck", "Samwise Gamgee"])
+    meriadoc = board.play("Meriadoc Brandybuck", 0)
+    samwise = board.play("Samwise Gamgee", 0)
+    _attack(board, [(meriadoc, PlayerId(1)), (samwise, PlayerId(1))])
+    assert _from(board, meriadoc) == 1
+
+
+def test_meriadoc_a_planeswalker_attacked_is_not_a_player(card_db):
+    from mtgfish.rules.cr500_turn_structure.cr506_combat import AttackPermanent
+
+    board = _attack_board(card_db, ["Meriadoc Brandybuck", "Samwise Gamgee", "Jace Beleren"])
+    meriadoc = board.play("Meriadoc Brandybuck", 0)
+    samwise = board.play("Samwise Gamgee", 0)
+    jace = board.play("Jace Beleren", 1)
+    _attack(board, [(samwise, AttackPermanent(jace.id))])
+    assert _from(board, meriadoc) == 0

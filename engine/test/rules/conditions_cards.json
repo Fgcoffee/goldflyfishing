@@ -5181,5 +5181,145 @@
   "ir_version": 2,
   "name": "Raging Goblin",
   "oracle_id": "30997b43-fc13-41d3-8064-1ccc2cb6fd2b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 6,
+   "commander_legal": true,
+   "edhrec_rank": 27909,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 6,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Syndicate Infiltrator",
+     "oracle_text": "Flying\nAs long as there are five or more mana values among cards in your graveyard, this creature gets +2/+2.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Vampire",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Syndicate Infiltrator",
+   "oracle_id": "0d6be8a4-b05b-40fb-a653-5aabf71809e0",
+   "scryfall_uri": "https://scryfall.com/card/snc/226/syndicate-infiltrator?utm_source=api"
+  },
+  "card_hash": "08cca2a7db84263b770795c0a68bea71",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +2/+2"
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 5
+        }
+       },
+       "kind": 2003,
+       "text": "a count among ...",
+       "value": {
+        "$": "Value",
+        "filter": {
+         "$": "ObjectFilter",
+         "owner": 1,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "kind": 7102,
+        "operands": [
+         {
+          "$": "Value",
+          "kind": 5
+         }
+        ]
+       }
+      },
+      "text": "As long as there are five or more mana values among cards in your graveyard, this creature gets +2/+2."
+     }
+    ],
+    "card_hash": "08cca2a7db84263b770795c0a68bea71",
+    "face": 0,
+    "face_name": "Syndicate Infiltrator",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Syndicate Infiltrator",
+    "oracle_id": "0d6be8a4-b05b-40fb-a653-5aabf71809e0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Syndicate Infiltrator",
+  "oracle_id": "0d6be8a4-b05b-40fb-a653-5aabf71809e0"
  }
 ]

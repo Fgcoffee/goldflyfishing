@@ -98,10 +98,21 @@ def test_a_disjunction_along_one_dimension_still_reads(card_db, phrase):
 
 
 @pytest.mark.parametrize(
-    "name", ["Harnesser of Storms", "Satsuki, the Living Lore", "Anje, Maid of Dishonor"],
+    "name", ["Satsuki, the Living Lore", "Anje, Maid of Dishonor"],
 )
 def test_the_ambiguous_cards_stay_unread(card_db, name):
     assert not parse_card(card_db.lookup(name)).fully_parsed
+
+
+def test_a_noncreature_or_otter_spell_is_either(card_db):
+    """Harnesser of Storms: a noncreature spell, or an Otter spell (which is
+    a creature spell), and not a noncreature Otter."""
+    from mtgfish.rules.kernel.enums import CardType
+
+    trigger = parse_card(card_db.lookup("Harnesser of Storms")).faces[0].abilities[-1].trigger
+    one, other = trigger.subject.any_of
+    assert one.types_none is CardType.CREATURE and not one.subtypes_all
+    assert other.subtypes_all == ("Otter",) and not other.types_none
 
 
 def test_affinity_counts_its_quality(card_db):

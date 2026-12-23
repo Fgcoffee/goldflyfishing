@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from ..rules.cr100_game_concepts.cr106_mana import ManaCost, UnknownManaSymbol
 from ..rules.cr100_game_concepts.cr118_costs import EXILE_ZONES, Cost, CostComponent, CostKind
+from ..rules.kernel.enums import Zone
 from ..rules.kernel.query import ObjectFilter, Value, ValueKind
 from .nouns import SELF_NOUNS, chosen_count, parse_object_filter, parse_value
 from .tokens import Stream, TokenKind
@@ -114,6 +115,11 @@ def _component(stream: Stream) -> CostComponent | None:
         or _waterbend(stream)
         or _mill(stream)
         or _put_counters(stream)
+        or _blight(stream)
+        or _reveal(stream)
+        or _behold(stream)
+        or _collect_evidence(stream)
+        or _forage(stream)
         or _remove_counters(stream)
         or _exile_self(stream)
         or _exile_from_zone(stream)
@@ -590,9 +596,9 @@ def _mill(stream: Stream) -> CostComponent | None:
 
 def _put_counters(stream: Stream) -> CostComponent | None:
     """"Put a -1/-1 counter on this creature" (Devoted Druid), "Put a page
-    counter on this artifact" (Mazemind Tome): counters on the source. On
-    another permanent ("on a creature you control") the engine has nowhere
-    to put them, so that stays unread."""
+    counter on this artifact" (Mazemind Tome): counters on the source. "Put
+    a -1/-1 counter on a creature you control" (Lethal Sting): on one the
+    payer chooses, which ``filter`` describes."""
     mark = stream.mark()
     if not stream.accept("put"):
         return None
@@ -603,7 +609,18 @@ def _put_counters(stream: Stream) -> CostComponent | None:
         return None
     stream.next()
     counter = token.text if token.kind is TokenKind.PT else token.lower
-    if not stream.accept("counter", "counters") or not stream.accept("on") or not stream.accept("this"):
+    if not stream.accept("counter", "counters") or not stream.accept("on"):
+        stream.reset(mark)
+        return None
+    if stream.at_phrase("a creature you control"):
+        return CostComponent(
+            CostKind.PUT_COUNTERS,
+            counter_type=counter,
+            amount=Value.of(number),
+            filter=parse_object_filter(stream),
+            text="put counters",
+        )
+    if not stream.accept("this"):
         stream.reset(mark)
         return None
     stream.accept(*SELF_NOUNS)
@@ -614,3 +631,65 @@ def _put_counters(stream: Stream) -> CostComponent | None:
         filter=SELF,
         text="put counters",
     )
+
+
+def _blight(stream: Stream) -> CostComponent | None:
+    """"Blight 2": put two -1/-1 counters on a creature you control (CR
+    701.68a)."""
+    mark = stream.mark()
+    if not stream.accept("blight"):
+        return None
+    number = stream.accept_number()
+    if number is None:
+        stream.reset(mark)
+        return None
+    return CostComponent(
+        CostKind.PUT_COUNTERS,
+        counter_type="-1/-1",
+        amount=Value.of(number),
+        filter=parse_object_filter(Stream.of("a creature you control")),
+        text="blight",
+    )
+
+
+def _reveal(stream: Stream) -> CostComponent | None:
+    """"Reveal a Pirate card from your hand" (Daring Buccaneer)."""
+    mark = stream.mark()
+    if not stream.accept("reveal") or stream.at("this"):
+        stream.reset(mark)
+        return None
+    spec = parse_object_filter(stream)
+    if spec is None or chosen_count(spec) or _uncounted(spec) or _only_zone(spec) is not Zone.HAND:
+        stream.reset(mark)
+        return None
+    return CostComponent(CostKind.REVEAL, filter=spec, amount=spec.count, text="reveal")
+
+
+def _behold(stream: Stream) -> CostComponent | None:
+    """"Behold a Dragon" (CR 701.4a). "Behold a Kithkin and exile it" goes on
+    with what was beheld, which no cost here can name: unread."""
+    mark = stream.mark()
+    if not stream.accept("behold"):
+        return None
+    spec = parse_object_filter(stream)
+    if spec is None or chosen_count(spec) or _uncounted(spec) or stream.at("of", "and"):
+        stream.reset(mark)
+        return None
+    return CostComponent(CostKind.BEHOLD, filter=spec, amount=spec.count, text="behold")
+
+
+def _collect_evidence(stream: Stream) -> CostComponent | None:
+    """"Collect evidence 6" (CR 701.59a)."""
+    mark = stream.mark()
+    if not stream.accept_phrase("collect evidence"):
+        return None
+    number = stream.accept_number()
+    if number is None:
+        stream.reset(mark)
+        return None
+    return CostComponent(CostKind.COLLECT_EVIDENCE, amount=Value.of(number), text="collect evidence")
+
+
+def _forage(stream: Stream) -> CostComponent | None:
+    """"Forage" (CR 701.61a)."""
+    return CostComponent(CostKind.FORAGE, amount=Value.of(1), text="forage") if stream.accept("forage") else None

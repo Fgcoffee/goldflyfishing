@@ -1,0 +1,117 @@
+{
+ "ir_version": 2,
+ "oracle_id": "fec6a4a7-4ded-4062-b99b-c1826dea7113",
+ "name": "Meriadoc Brandybuck",
+ "card_hash": "aa7bd079143c6e86da7466865938092e",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "fec6a4a7-4ded-4062-b99b-c1826dea7113",
+  "name": "Meriadoc Brandybuck",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Meriadoc Brandybuck",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Halfling",
+      "Citizen"
+     ]
+    },
+    "oracle_text": "Whenever one or more Halflings you control attack a player, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")",
+    "power": "2",
+    "toughness": "2",
+    "colors": 16,
+    "keywords": [
+     "Food"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 6132,
+  "scryfall_uri": "https://scryfall.com/card/ltr/177/meriadoc-brandybuck?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "fec6a4a7-4ded-4062-b99b-c1826dea7113",
+   "name": "Meriadoc Brandybuck",
+   "face": 0,
+   "face_name": "Meriadoc Brandybuck",
+   "card_hash": "aa7bd079143c6e86da7466865938092e",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Food",
+        "types": 1,
+        "subtypes": [
+         "Food"
+        ]
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "Whenever one or more Halflings you control attack a player, create a Food token.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "subtypes_all": [
+        "Halfling"
+       ],
+       "controller": 1
+      },
+      "batched": true,
+      "attacked": 6,
+      "text": "whenever something attacks"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

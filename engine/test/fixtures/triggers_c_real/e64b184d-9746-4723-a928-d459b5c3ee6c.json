@@ -1,0 +1,128 @@
+{
+ "ir_version": 2,
+ "oracle_id": "e64b184d-9746-4723-a928-d459b5c3ee6c",
+ "name": "Bloodgift Demon",
+ "card_hash": "27849bbe51d35f084dfc563f228b76c7",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "e64b184d-9746-4723-a928-d459b5c3ee6c",
+  "name": "Bloodgift Demon",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Bloodgift Demon",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Demon"
+     ]
+    },
+    "oracle_text": "Flying\nAt the beginning of your upkeep, target player draws a card and loses 1 life.",
+    "power": "5",
+    "toughness": "4",
+    "colors": 4,
+    "keywords": [
+     "Flying"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 3640,
+  "scryfall_uri": "https://scryfall.com/card/j25/408/bloodgift-demon?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "e64b184d-9746-4723-a928-d459b5c3ee6c",
+   "name": "Bloodgift Demon",
+   "face": 0,
+   "face_name": "Bloodgift Demon",
+   "card_hash": "27849bbe51d35f084dfc563f228b76c7",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 4
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "is_targeted": true,
+       "text": "draw"
+      },
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13008
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "lose life"
+      }
+     ],
+     "text": "At the beginning of your upkeep, target player draws a card and loses 1 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        127
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "at the beginning of upkeep"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

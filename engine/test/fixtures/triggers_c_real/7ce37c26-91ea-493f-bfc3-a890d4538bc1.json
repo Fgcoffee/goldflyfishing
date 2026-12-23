@@ -1,0 +1,190 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7ce37c26-91ea-493f-bfc3-a890d4538bc1",
+ "name": "Samwise Gamgee",
+ "card_hash": "ae552a8319f847ccb75df1ad74a30dde",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7ce37c26-91ea-493f-bfc3-a890d4538bc1",
+  "name": "Samwise Gamgee",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Samwise Gamgee",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Halfling",
+      "Peasant"
+     ]
+    },
+    "oracle_text": "Whenever another nontoken creature you control enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nSacrifice three Foods: Return target historic card from your graveyard to your hand. (Artifacts, legendaries, and Sagas are historic.)",
+    "power": "2",
+    "toughness": "2",
+    "colors": 17,
+    "keywords": [
+     "Food"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 17,
+  "commander_legal": true,
+  "edhrec_rank": 2383,
+  "scryfall_uri": "https://scryfall.com/card/ltr/222/samwise-gamgee?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7ce37c26-91ea-493f-bfc3-a890d4538bc1",
+   "name": "Samwise Gamgee",
+   "face": 0,
+   "face_name": "Samwise Gamgee",
+   "card_hash": "ae552a8319f847ccb75df1ad74a30dde",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Food",
+        "types": 1,
+        "subtypes": [
+         "Food"
+        ]
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "Whenever another nontoken creature you control enters, create a Food token.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "other_than_source": true,
+       "controller": 1,
+       "is_token": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "text": "whenever something enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 32,
+       "targets": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": [
+          3
+         ]
+        },
+        "owner": 1,
+        "any_of": [
+         {
+          "$": "ObjectFilter",
+          "types_all": 1,
+          "zones": {
+           "$set": []
+          }
+         },
+         {
+          "$": "ObjectFilter",
+          "supertypes_all": 2,
+          "zones": {
+           "$set": []
+          }
+         },
+         {
+          "$": "ObjectFilter",
+          "subtypes_any": [
+           "Saga"
+          ],
+          "zones": {
+           "$set": []
+          }
+         }
+        ]
+       },
+       "is_targeted": true,
+       "text": "return to hand"
+      }
+     ],
+     "text": "Sacrifice three Foods: Return target historic card from your graveyard to your hand.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 10,
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "subtypes_all": [
+          "Food"
+         ],
+         "count": {
+          "$": "Value",
+          "constant": 3
+         }
+        },
+        "text": "sacrifice"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

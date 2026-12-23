@@ -70,7 +70,7 @@ _PER_OBJECT = frozenset(
 #: Instructions after which the resolution remembers what they acted on, and
 #: so what a later "it" names (``resolve._REMEMBERING``, plus the ones that
 #: record their objects themselves).
-_REMEMBERS = frozenset(
+REMEMBERS = frozenset(
     {
         EffectKind.DESTROY,
         EffectKind.EXILE,
@@ -234,10 +234,23 @@ def _settle_all(
     effects: tuple[Effect, ...], state: int, it_is_source: bool = False
 ) -> tuple[tuple[Effect, ...], int]:
     out = []
+    asked = None
     for effect in effects:
-        settled, state = _settle(effect, state, it_is_source)
+        if effect.kind in _ASKS_WHETHER_DONE:
+            # "If you do, A. If you don't, B.": both go on from the step they
+            # ask about, not one from the other.
+            asked = state if asked is None else asked
+            settled, state = _settle(effect, asked, it_is_source)
+        else:
+            asked = None
+            settled, state = _settle(effect, state, it_is_source)
         out.append(settled)
     return tuple(out), state
+
+
+_ASKS_WHETHER_DONE = frozenset(
+    {EffectKind.IF_YOU_DO, EffectKind.IF_YOU_DONT, EffectKind.REFLEXIVE_TRIGGER}
+)
 
 
 def _settle(effect: Effect, state: int, it_is_source: bool = False) -> tuple[Effect, int]:
@@ -288,7 +301,7 @@ def _settle(effect: Effect, state: int, it_is_source: bool = False) -> tuple[Eff
     elif not effect.children:
         changes.update(_settle_continuous(effect, state))
 
-    if effect.kind in _REMEMBERS or effect.kind is EffectKind.DISCARD:
+    if effect.kind in REMEMBERS or effect.kind is EffectKind.DISCARD:
         # An instruction that acted on the source itself ("sacrifice this
         # artifact") leaves the source remembered, and a later "that
         # creature's" cannot mean the object the trigger was about.

@@ -148,8 +148,10 @@ class TriggerCondition:
     #: ``data[0]`` the planeswalker or battle attacked, no object for a
     #: player). 0: no constraint; 1: you; 2: you or a planeswalker you
     #: control; 3: an opponent; 4: an opponent or a planeswalker an opponent
-    #: controls; 5: a battle. "Attacks you" is attacking that player, not a
-    #: planeswalker or battle (CR 506.2, 508.1b).
+    #: controls; 5: a battle; 6: a player, any player. "Attacks you" is
+    #: attacking that player, not a planeswalker or battle (CR 506.2,
+    #: 508.1b). "One or more creatures attack a player" with 6 triggers once
+    #: for each player they attack (one batch per defending player).
     attacked: int = 0
 
     #: "Is put into your graveyard *from your library*": the zones the object

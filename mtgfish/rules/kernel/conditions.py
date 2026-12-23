@@ -35,7 +35,7 @@ def _attacking_the_most_life(game, source) -> bool:
     return bool(living) and game.player(defender).life >= max(living)
 
 
-def _remembered_matches(game, condition, remembered, controller) -> bool:
+def _remembered_matches(game, condition, remembered, controller, source=NO_OBJECT) -> bool:
     """Whether the object the resolution last acted on fits the description.
 
     Uses last-known information deliberately: "when this dies, if it was a
@@ -54,6 +54,7 @@ def _remembered_matches(game, condition, remembered, controller) -> bool:
             game,
             obj,
             condition.filter,
+            source=source,
             controller=controller,
             allow_stale=True,
         ):
@@ -231,13 +232,13 @@ def holds(
     kind = condition.kind
 
     if kind is ConditionKind.REMEMBERED_MATCHES:
-        return _remembered_matches(game, condition, remembered, controller)
+        return _remembered_matches(game, condition, remembered, controller, source)
     if kind is ConditionKind.TRIGGER_OBJECT_MATCHES:
         return _trigger_object_matches(game, condition, event, source, controller)
     if kind is ConditionKind.AFFECTED_MATCHES:
         # The caller passes the guarded effect's objects as ``remembered``;
         # see ``resolve._condition_holds``.
-        return _remembered_matches(game, condition, remembered, controller)
+        return _remembered_matches(game, condition, remembered, controller, source)
     if kind is ConditionKind.VALUE_COMPARE:
         if condition.value is None or condition.constraint is None:
             return False

@@ -636,6 +636,10 @@ export function applySelfEntryReplacements(game: Game, obj: GameObject): void {
       // 614.1c). Walking every branch tapped every such land.
       for (const node of walkTaken(game, obj, top)) {
         const kind = num(node.kind);
+        if (isAsThisEnters(node)) {
+          asItEnters(game, obj, children(node));
+          continue;
+        }
         if (kind === EK.COPY_PERMANENT && isEntryCopy(node)) {
           enterAsCopy(game, obj, node);
           continue;
@@ -703,7 +707,33 @@ function* walkTaken(game: Game, obj: GameObject, effect: Effect): Generator<Effe
     return;
   }
   yield effect;
+  if (isAsThisEnters(effect)) return;
   for (const child of [...children(effect), ...otherwise(effect)]) yield* walkTaken(game, obj, child);
+}
+
+/**
+ * CR 614.1c, 614.12a: "As this land enters, you may pay 2 life. If you don't,
+ * it enters tapped." - all of it before the permanent is there, so it can't
+ * be what's returned or sacrificed (Rescuer Sphinx).
+ */
+function asItEnters(game: Game, obj: GameObject, instructions: readonly Effect[]): void {
+  const at = game.battlefield.indexOf(obj.id);
+  if (at >= 0) game.battlefield.splice(at, 1);
+  try {
+    execute(newResolution(game, obj.id, obj.controller, { xValue: obj.xValue }), instructions);
+  } finally {
+    if (at >= 0) game.battlefield.splice(Math.min(at, game.battlefield.length), 0, obj.id);
+    invalidateAllCharacteristics(game);
+  }
+}
+
+/**
+ * "As this enters, [instructions]" (CR 614.1c), marked so by the parser. One
+ * that says what the permanent itself enters as is applied node by node.
+ */
+function isAsThisEnters(effect: Effect): boolean {
+  if (num(effect.kind) !== EK.SEQUENCE || str(effect.text) !== "as this enters") return false;
+  return !children(effect).some((child) => num(child.kind) === EK.ENTERS_AS_CHOICE || num(child.kind) === EK.COPY_PERMANENT);
 }
 
 function entryConditionHolds(game: Game, obj: GameObject, node: Effect): boolean {

@@ -1,0 +1,67 @@
+{
+ "ir_version": 2,
+ "oracle_id": "da587161-da7e-48ae-8af6-7f02ee71afd8",
+ "name": "Elvish Warrior",
+ "card_hash": "ac4d4801b044969c2d4afe87086f7b9c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "da587161-da7e-48ae-8af6-7f02ee71afd8",
+  "name": "Elvish Warrior",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Elvish Warrior",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Elf",
+      "Warrior"
+     ]
+    },
+    "oracle_text": "",
+    "power": "2",
+    "toughness": "3",
+    "colors": 16
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 18265,
+  "scryfall_uri": "https://scryfall.com/card/evg/5/elvish-warrior?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "da587161-da7e-48ae-8af6-7f02ee71afd8",
+   "name": "Elvish Warrior",
+   "face": 0,
+   "face_name": "Elvish Warrior",
+   "card_hash": "ac4d4801b044969c2d4afe87086f7b9c",
+   "fully_read": true,
+   "abilities": [],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

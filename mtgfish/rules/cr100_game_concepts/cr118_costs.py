@@ -51,6 +51,14 @@ class CostKind(IntEnum):
     #: permanents you control and/or cards in your graveyard" - one cost
     #: paid from two zones in any mix.
     EXILE_MATERIALS = 4002
+    #: CR 701.4a: "behold a Dragon" - reveal one from your hand or choose one
+    #: you control. ``filter`` is the quality alone, asked in either zone.
+    BEHOLD = 4003
+    #: CR 701.59a: exile cards with total mana value ``amount`` or greater
+    #: from your graveyard.
+    COLLECT_EVIDENCE = 4004
+    #: CR 701.61a: exile three cards from your graveyard or sacrifice a Food.
+    FORAGE = 4005
 
     PAY_LIFE = 30
     #: CR 107.14: {E} is one energy counter, paid by removing it from the
