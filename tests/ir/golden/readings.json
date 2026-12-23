@@ -1148,7 +1148,7 @@
   },
   {
    "oracle": "At the beginning of your upkeep, you may pay {4}. If you do, untap this artifact.",
-   "understood": "Whenever upkeep (player: you), you may you pays {4}, then when you do, untap object (this permanent itself)."
+   "understood": "Whenever upkeep (player: you), you may you pays {4}, then if that was done, untap object (this permanent itself)."
   },
   {
    "oracle": "At the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you.",

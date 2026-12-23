@@ -1297,7 +1297,7 @@ export function isInactive(ability: Ability): boolean {
 export function activeAbilities(abilities: readonly Ability[]): readonly Ability[] {
   const kept = abilities.some(isInactive) ? abilities.filter((a) => !isInactive(a)) : abilities;
   return kept.some(isExpanded)
-    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : isDividedDamage(a) ? dividedDamageSpell(a) : isEachTargetDamage(a) ? eachTargetDamageSpell(a) : isPreventAllStatic(a) ? preventAllStatic(a) : isDescribedDamage(a) ? describedDamageAbility(a) : isCopyAbility(a) ? copyAbility(a) : isBlockerFilterStatic(a) ? blockerFilterStatic(a) : isDamageStatic(a) ? damageStatic(a) : isGainControl(a) ? gainControlAbility(a) : isPtCount(a) ? ptCountStatic(a) : isAttachedStatic(a) ? attachedStatic(a) : a))
+    ? kept.map((a) => (isOneShotLine(a) ? oneShotLine(a) : isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : isDividedDamage(a) ? dividedDamageSpell(a) : isEachTargetDamage(a) ? eachTargetDamageSpell(a) : isPreventAllStatic(a) ? preventAllStatic(a) : isDescribedDamage(a) ? describedDamageAbility(a) : isCopyAbility(a) ? copyAbility(a) : isBlockerFilterStatic(a) ? blockerFilterStatic(a) : isDamageStatic(a) ? damageStatic(a) : isGainControl(a) ? gainControlAbility(a) : isPtCount(a) ? ptCountStatic(a) : isAttachedStatic(a) ? attachedStatic(a) : a))
     : kept;
 }
 
@@ -2209,7 +2209,23 @@ function ptCountStatic(a: Ability): Ability {
 }
 
 const isBloodMoon = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "nonbasic-lands-are-type" && bloodMoonTypeOf(String(e.text ?? "")) !== null);
-const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a) || isDividedDamage(a) || isEachTargetDamage(a) || isPreventAllStatic(a) || isDescribedDamage(a) || isCopyAbility(a) || isBlockerFilterStatic(a) || isDamageStatic(a) || isGainControl(a) || isPtCount(a) || isAttachedStatic(a);
+/**
+ * "The next creature spell you cast this turn can't be countered" (Insist),
+ * "The next time a source of your choice would deal damage ..."
+ * (Invulnerability) on an instant or sorcery: an instruction followed as the
+ * spell resolves (CR 113.3a, 608.2c). The parser leaves a whole line static.
+ */
+const ONE_SHOT_LINES: ReadonlySet<string> = new Set(["next-spell-rider", "next-time-this-turn"]);
+const isOneShotLine = (a: Ability): boolean =>
+  num(a.kind) === STATIC && list(a.effects).length > 0 && list(a.effects).every((e) => num(e.kind) === DUMMY && ONE_SHOT_LINES.has(String(e.rule)));
+
+function oneShotLine(a: Ability): Ability {
+  let out = EXPANDED.get(a);
+  if (out === undefined) EXPANDED.set(a, (out = { ...a, kind: ir("AbilityKind.SPELL") } as unknown as Ability));
+  return out;
+}
+
+const isExpanded = (a: Ability): boolean => isOneShotLine(a) || isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a) || isDividedDamage(a) || isEachTargetDamage(a) || isPreventAllStatic(a) || isDescribedDamage(a) || isCopyAbility(a) || isBlockerFilterStatic(a) || isDamageStatic(a) || isGainControl(a) || isPtCount(a) || isAttachedStatic(a);
 
 /** "Nonbasic lands are Mountains." (Blood Moon, Harbinger of the Seas): the basic land type, or null. */
 export function bloodMoonTypeOf(text: string): string | null {
@@ -3234,16 +3250,24 @@ export function spentRiderOf(
 function tagSpentRider(game: Game, effect: Effect, manaAdded: readonly [PlayerId, ManaKind, number][], source: ObjectId): boolean {
   const text = String(effect.text ?? "");
   if (spentRiderOf(text) === null) return false;
+  tagMana(game, manaAdded, { source, text });
+  return true;
+}
+
+/** Marks the mana just added, for when it is spent. */
+export function tagMana(game: Game, manaAdded: readonly [PlayerId, ManaKind, number][], spentRider: ManaRider): void {
   for (const [pid, kind, amount] of manaAdded) {
     if (kind.spentRider !== null) continue;
     const pool = player(game, pid).manaPool;
     const n = Math.min(amount, manaOfKind(pool, kind));
     if (n <= 0) continue;
     removeMana(pool, kind, n);
-    addMana(pool, { ...kind, spentRider: { source, text } }, n);
+    addMana(pool, { ...kind, spentRider }, n);
   }
-  return true;
 }
+
+/** The rider of mana that says of whatever spell it is spent on: it can't be countered (Cavern of Souls). */
+export const ITS_SPELL_IS_SAFE = "that spell can't be countered";
 
 /** Creature types of an object's characteristics; changeling is every one (CR 702.73a). Null means all. */
 function creatureTypesFor(c: ReturnType<typeof characteristicsOf>): Set<string> | null {
@@ -3295,6 +3319,10 @@ const countBits = (n: number): number => {
  * Bandit Lord, Carnelian Orb of Dragonkind: it gains haste.
  */
 export function manaSpentOn(game: Game, payer: PlayerId, spell: GameObject, rider: ManaRider, amount: number): void {
+  if (rider.text === ITS_SPELL_IS_SAFE) {
+    grantToSpell(game, spell, payer, [{ $: "Ability", kind: STATIC as never, keyword: "Can't be countered", text: "Can't be countered" }], rider.text);
+    return;
+  }
   const read = spentRiderOf(rider.text);
   if (read === null || !spentRiderFits(game, spell, payer, read)) return;
   if (read.does === "haste") {
@@ -3463,7 +3491,7 @@ export function protectionGrant(effect: Effect, colour: number): Effect {
     $: "Ability",
     kind: STATIC,
     keyword: "Protection",
-    quality: { $: "ObjectFilter", colors_any: colour },
+    quality: { $: "ObjectFilter", colors_any: colour, zones: { $set: [] } }, // spells on the stack too
     text: `Protection from ${word}`,
   } as unknown as Ability;
   return { ...effect, kind: ir("EffectKind.GRANT_ABILITY") as never, rule: "", granted_abilities: [protection], text: `gains protection from ${word}` };

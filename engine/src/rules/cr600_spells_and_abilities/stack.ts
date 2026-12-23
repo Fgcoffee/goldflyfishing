@@ -29,7 +29,7 @@ import { moveObject } from "../zones";
 import { withAnnouncedX } from "./casting";
 import { characteristicsOf } from "./layers";
 import { execute, newResolution, type Resolution } from "./resolve";
-import { asOverloaded, auraTargetEffect, isOverloaded, spellEffects, targetedNodes } from "./targeting";
+import { asOverloaded, auraTargetEffect, illegalTargets, isOverloaded, spellEffects, targetedNodes, targetingEffects, targetStillLegal } from "./targeting";
 import { checkInterveningIf, subjectOf } from "./triggers";
 import type { Characteristics } from "../cr200_parts_of_a_card/characteristics";
 
@@ -107,6 +107,7 @@ function resolveAbility(game: Game, obj: GameObject): void {
   const resolution = newResolution(game, obj.source || obj.id, obj.controller, {
     stackObject: obj,
     targets: obj.targets,
+    illegalTargets: illegalTargets(game, obj, targetingNodes(game, obj)),
     xValue: obj.xValue,
     eventAmount: triggerEvent?.amount || 0,
     remembered: stillWhereExpected(game, ability, triggerEvent), // CR 603.7c
@@ -199,7 +200,12 @@ function resolveSpell(game: Game, obj: GameObject): void {
     return;
   }
   spellStaticsAsItResolves(game, obj); // Shadow of Doubt (rules/dummies.ts)
-  const resolution = newResolution(game, obj.id, obj.controller, { stackObject: obj, targets: obj.targets, xValue: obj.xValue });
+  const resolution = newResolution(game, obj.id, obj.controller, {
+    stackObject: obj,
+    targets: obj.targets,
+    illegalTargets: illegalTargets(game, obj, targetingNodes(game, obj)),
+    xValue: obj.xValue,
+  });
   // CR 608.2, 702.55a: "put into a graveyard during its resolution".
   const outer = game.resolvingSpell;
   game.resolvingSpell = obj.id;
@@ -285,33 +291,22 @@ function applyEntersWithCounters(game: Game, permanent: GameObject): void {
 
 // -- target legality (CR 608.2b) --------------------------------------------------------
 
+/** The targeting instructions of something on the stack, one per slot of its `targets`. */
+function targetingNodes(game: Game, obj: GameObject): Effect[] {
+  // A spell's, with what an Aura enchants (CR 303.4a); an Aura whose target is
+  // illegal doesn't enter the battlefield (CR 608.2b, 608.3b).
+  if (obj.ability === null) return targetingEffects(game, obj);
+  // CR 700.2c: only the chosen modes' slots exist.
+  return targetedNodes(list(obj.ability.effects), obj.chosenModes.length > 0 ? obj.chosenModes : null);
+}
+
 /** Countered only when every target is illegal; no targets never fizzles. */
 export function allTargetsIllegal(game: Game, obj: GameObject): boolean {
+  const nodes = targetingNodes(game, obj);
+  const chosen = nodes.reduce((n, _, slot) => n + (obj.targets[slot]?.length ?? 0), 0);
   // CR 115.6: with no target chosen (zero allowed), it isn't targeted, so it resolves.
-  if (obj.targets.every((group) => group.length === 0)) return false;
-  const effects: readonly Effect[] = obj.ability !== null
-    ? list(obj.ability.effects)
-    : spellEffects(game, obj);
-  // CR 700.2c: only the chosen modes' slots exist.
-  const nodes = targetedNodes(effects, obj.chosenModes.length > 0 ? obj.chosenModes : null);
-  if (nodes.length === 0) return false;
-  for (let index = 0; index < nodes.length && index < obj.targets.length; index += 1) {
-    const effect = nodes[index]!;
-    for (const id of obj.targets[index]!) {
-      if (isPlayerTarget(id)) {
-        if (!player(game, targetPlayer(id)).hasLost) return false; // CR 115.4
-        continue;
-      }
-      const candidate = game.objects.get(id);
-      if (candidate === undefined) continue;
-      // "Target creature that player controls": the trigger event's player, as when it was chosen.
-      const thatPlayer = (obj.triggerEvent as { player?: PlayerId } | null)?.player ?? NO_PLAYER;
-      if (effect.targets == null || matchHooks().matches(game, candidate, effect.targets, { source: obj.source || obj.id, controller: obj.controller, thatPlayer })) {
-        return false;
-      }
-    }
-  }
-  return true;
+  if (chosen === 0) return false;
+  return nodes.every((node, slot) => (obj.targets[slot] ?? []).every((id) => !targetStillLegal(game, obj, node, id)));
 }
 
 // -- putting abilities on the stack -----------------------------------------------------
