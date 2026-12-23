@@ -305,6 +305,41 @@ def _entry_origin(stream: Stream, subject):
     return subject, frozenset()
 
 
+def _spell_that_targets(stream: Stream, spec):
+    """"a spell *that targets this creature*", "an instant or sorcery spell
+    *that targets a creature you control*" (heroic, CR 207.2c): one of the
+    spell's targets, as chosen while it was cast (CR 601.2c, 115.1), is such
+    an object; the trigger is checked once the spell is cast (CR 601.2i).
+    Read whole or not at all: only an object noun that ends the condition.
+    Left unread (the trigger stays partly read): "targets *only* ...",
+    "you or ..." (players), "a modified permanent" (CR 700.9 asks about
+    Equipment and Auras too), and "one or more creatures" when the effect
+    speaks of "those" or "that many", the targets rather than the spell."""
+    from dataclasses import replace
+
+    look = stream.mark()
+    if not stream.accept_phrase("that targets"):
+        return spec
+    words = [t.lower for t in stream.tokens[stream.mark() :]]
+    noun = words[: words.index(",")] if "," in words else words
+    multiple = noun[:3] == ["one", "or", "more"]
+    players = noun[:1] == ["you"] or noun[:2] == ["an", "opponent"]
+    targeted = None
+    if not (players or "only" in noun or "modified" in noun):
+        targeted = parse_object_filter(stream)
+    effect = " ".join(t.lower for t in stream.tokens[stream.mark() :])
+    refers_to_targets = " those " in f" {effect} " or "that many" in effect
+    if (
+        targeted is None
+        or not stream.at(",")
+        or targeted.includes_players
+        or (multiple and refers_to_targets)
+    ):
+        stream.reset(look)
+        return spec
+    return replace(spec, targets_matching=replace(targeted, count=None, up_to=False))
+
+
 def _cast_spell_on_stack(spec) -> bool:
     """Whether a cast trigger's spell filter asks for the stack. A cast
     spell is on the stack as the trigger is checked (CR 601.2a); "a spell
@@ -1760,6 +1795,7 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             from dataclasses import replace
 
             spec = replace(spec, zones=frozenset({Zone.STACK}))
+        spec = _spell_that_targets(stream, spec)
         if not _cast_spell_on_stack(spec):
             return None
         if ordinal:

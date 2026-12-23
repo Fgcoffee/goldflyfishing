@@ -1,0 +1,167 @@
+{
+ "ir_version": 2,
+ "oracle_id": "022624eb-c9d7-4110-bcc3-465c8d48fcd7",
+ "name": "Ravenous Gigantotherium",
+ "card_hash": "2f10bd8f0af229db3e539c976f161410",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "022624eb-c9d7-4110-bcc3-465c8d48fcd7",
+  "name": "Ravenous Gigantotherium",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Ravenous Gigantotherium",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 5,
+       "text": "{5}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Beast"
+     ]
+    },
+    "oracle_text": "Devour 3 (As this creature enters, you may sacrifice any number of creatures. It enters with three times that many +1/+1 counters on it.)\nWhen this creature enters, it deals X damage divided as you choose among up to X target creatures, where X is its power. Each of those creatures deals damage equal to its power to this creature.",
+    "power": "3",
+    "toughness": "3",
+    "colors": 16,
+    "keywords": [
+     "Devour"
+    ]
+   }
+  ],
+  "mana_value": 7,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 21972,
+  "scryfall_uri": "https://scryfall.com/card/c20/63/ravenous-gigantotherium?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "022624eb-c9d7-4110-bcc3-465c8d48fcd7",
+   "name": "Ravenous Gigantotherium",
+   "face": 0,
+   "face_name": "Ravenous Gigantotherium",
+   "card_hash": "2f10bd8f0af229db3e539c976f161410",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "rule": "keyword-devour",
+       "text": "Devour 3"
+      }
+     ],
+     "text": "Devour 3",
+     "keyword": "Devour"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-it-deals-x",
+       "text": "it deals X damage divided as you choose among up to X target creatures , where X is its power . Each of those creatures deals damage equal to its power to this creature ."
+      }
+     ],
+     "text": "When this creature enters, it deals X damage divided as you choose among up to X target creatures, where X is its power. Each of those creatures deals damage equal to its power to this creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "When this creature enters, it deals X damage divided as you choose among up to X target creatures, where X is its power. Each of those creatures deals damage equal to its power to this creature.",
+     "reason": "not fully consumed",
+     "consumed": 5,
+     "remaining": [
+      "it",
+      "deals",
+      "X",
+      "damage",
+      "divided",
+      "as",
+      "you",
+      "choose",
+      "among",
+      "up",
+      "to",
+      "X",
+      "target",
+      "creatures",
+      ",",
+      "where",
+      "X",
+      "is",
+      "its",
+      "power",
+      ".",
+      "Each",
+      "of",
+      "those",
+      "creatures",
+      "deals",
+      "damage",
+      "equal",
+      "to",
+      "its",
+      "power",
+      "to",
+      "this",
+      "creature",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

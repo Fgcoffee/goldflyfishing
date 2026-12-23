@@ -286,6 +286,7 @@ export interface ObjectFilter {
   counter_constraint?: NumericConstraint | null;  // default null
   attached_to?: ObjectFilter | null;  // default null
   has_attached?: ObjectFilter | null;  // default null
+  targets_matching?: ObjectFilter | null;  // default null
   has_keyword?: Array<string>;  // default []
   lacks_keyword?: Array<string>;  // default []
   count?: Value | number | null;  // default null

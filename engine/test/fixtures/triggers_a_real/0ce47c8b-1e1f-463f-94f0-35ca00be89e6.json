@@ -1,0 +1,170 @@
+{
+ "ir_version": 2,
+ "oracle_id": "0ce47c8b-1e1f-463f-94f0-35ca00be89e6",
+ "name": "Inferno Titan",
+ "card_hash": "d7134e178a2bd18da3e83bbec90b681c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "0ce47c8b-1e1f-463f-94f0-35ca00be89e6",
+  "name": "Inferno Titan",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Inferno Titan",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Giant"
+     ]
+    },
+    "oracle_text": "{R}: This creature gets +1/+0 until end of turn.\nWhenever this creature enters or attacks, it deals 3 damage divided as you choose among one, two, or three targets.",
+    "power": "6",
+    "toughness": "6",
+    "colors": 8
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 3235,
+  "scryfall_uri": "https://scryfall.com/card/hoc/198/inferno-titan?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "0ce47c8b-1e1f-463f-94f0-35ca00be89e6",
+   "name": "Inferno Titan",
+   "face": 0,
+   "face_name": "Inferno Titan",
+   "card_hash": "d7134e178a2bd18da3e83bbec90b681c",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "duration": 1,
+       "text": "gets +1/+0"
+      }
+     ],
+     "text": "{R}: This creature gets +1/+0 until end of turn.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 8,
+           "text": "{R}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-it-deals-damage",
+       "text": "it deals 3 damage divided as you choose among one , two , or three targets ."
+      }
+     ],
+     "text": "Whenever this creature enters or attacks, it deals 3 damage divided as you choose among one, two, or three targets.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1,
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this does one of two things"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever this creature enters or attacks, it deals 3 damage divided as you choose among one, two, or three targets.",
+     "reason": "not fully consumed",
+     "consumed": 7,
+     "remaining": [
+      "it",
+      "deals",
+      "3",
+      "damage",
+      "divided",
+      "as",
+      "you",
+      "choose",
+      "among",
+      "one",
+      ",",
+      "two",
+      ",",
+      "or",
+      "three",
+      "targets",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

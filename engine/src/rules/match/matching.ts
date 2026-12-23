@@ -285,6 +285,20 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
     if (!any) return false;
   }
 
+  if (spec.targets_matching) {
+    // "A spell that targets a creature you control" (CR 115.1): one of the spell's or
+    // ability's object targets, as chosen (CR 601.2c), is such a thing. Players are
+    // encoded as negative ids and are not objects.
+    const wanted = spec.targets_matching;
+    const any = obj.targets.some((group) =>
+      group.some((t) => {
+        const target = t > 0 ? game.objects.get(t) : undefined;
+        return target !== undefined && matches(game, target, wanted, { source, controller });
+      }),
+    );
+    if (!any) return false;
+  }
+
   return true;
 }
 

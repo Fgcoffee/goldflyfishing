@@ -1,0 +1,217 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d7b10518-b6dc-4a39-881a-edd346034f28",
+ "name": "Ral, Caller of Storms",
+ "card_hash": "53470e6c49dea6fe14cd18f03261d444",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d7b10518-b6dc-4a39-881a-edd346034f28",
+  "name": "Ral, Caller of Storms",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Ral, Caller of Storms",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 32,
+     "subtypes": [
+      "Ral"
+     ]
+    },
+    "oracle_text": "+1: Draw a card.\n−2: Ral deals 3 damage divided as you choose among one, two, or three targets.\n−7: Draw seven cards. Ral deals 7 damage to each creature your opponents control.",
+    "loyalty": "4",
+    "colors": 10
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 10,
+  "commander_legal": true,
+  "edhrec_rank": 20772,
+  "scryfall_uri": "https://scryfall.com/card/grn/265/ral-caller-of-storms?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d7b10518-b6dc-4a39-881a-edd346034f28",
+   "name": "Ral, Caller of Storms",
+   "face": 0,
+   "face_name": "Ral, Caller of Storms",
+   "card_hash": "53470e6c49dea6fe14cd18f03261d444",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "+1: Draw a card.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "text": "+1"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-activated-this-deals-damage",
+       "text": "this deals 3 damage divided as you choose among one , two , or three targets ."
+      }
+     ],
+     "text": "-2: this deals 3 damage divided as you choose among one, two, or three targets.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -2
+        },
+        "text": "-2"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 7
+       },
+       "text": "draw"
+      },
+      {
+       "$": "Effect",
+       "kind": 50,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 2
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 7
+       },
+       "text": "deal damage"
+      }
+     ],
+     "text": "-7: Draw seven cards. this deals 7 damage to each creature your opponents control.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -7
+        },
+        "text": "-7"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "-2: this deals 3 damage divided as you choose among one, two, or three targets.",
+     "reason": "not fully consumed",
+     "remaining": [
+      "this",
+      "deals",
+      "3",
+      "damage",
+      "divided",
+      "as",
+      "you",
+      "choose",
+      "among",
+      "one",
+      ",",
+      "two",
+      ",",
+      "or",
+      "three",
+      "targets",
+      "."
+     ],
+     "rule": "activated"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}
