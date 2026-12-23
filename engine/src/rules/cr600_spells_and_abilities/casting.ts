@@ -48,6 +48,7 @@ import {
   announceTargets,
   chooseTargets,
   spellEffects,
+  targetBounds,
   targetedNodes,
   targetingEffects,
   validateAbilityTargets,
@@ -254,7 +255,8 @@ function activate(game: Game, playerId: PlayerId, act: Action, source: GameObjec
       const nodes = targetedNodes(effects, chosenModes.length > 0 ? chosenModes : null);
       targets = chooseTargets(game, source, nodes, playerId);
       nodes.forEach((node, i) => {
-        if ((targets[i]?.length ?? 0) === 0 && !targetOptional(node)) throw new CastError("no legal target for this ability");
+        // CR 601.2c: unless the text's number of targets is 0 ("X targets", X = 0).
+        if ((targets[i]?.length ?? 0) === 0 && !targetOptional(node) && targetBounds(game, node, playerId, xValue)[1] !== 0) throw new CastError("no legal target for this ability");
       });
     }
     validateAbilityTargets(game, source, ability, targets, chosenModes);

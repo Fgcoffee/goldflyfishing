@@ -91,17 +91,22 @@ def test_an_ability_that_parses_into_nothing_is_not_fully_parsed(card_db):
     behind: the shape was built and every token was consumed. Counting that as
     understood is how Djinn of Fool's Fall - flying, plus a Plot ability that
     did nothing at all - scored as a fully-read card. (Plot is a named dummy
-    now; ward with a cost the builder can't charge is still hollow.)
+    now, and so is ward with a cost the builder can't charge; an effect the
+    builder leaves UNPARSED must still count as unread.)
     """
+    from dataclasses import replace
+
     from mtgfish.parser import parse_card
+    from mtgfish.rules.cr600_spells_and_abilities.effects import Effect, EffectKind
 
-    card = card_db.lookup("Axebane Ferox")
-    if card is None:
-        pytest.skip("card not in this snapshot")
-
+    card = card_db.lookup("Serra Angel")
     parsed = parse_card(card)
+    assert parsed.fully_parsed
+    face = parsed.faces[0]
+    hollow = replace(face.abilities[0], effects=(Effect(EffectKind.UNPARSED, text="?"),))
+    face.abilities = (hollow, *face.abilities[1:])
+    assert not face.failures
     assert not parsed.fully_parsed
-    assert parsed.faces[0].abilities, "it still produces abilities, just hollow ones"
 
 
 def test_a_genuinely_complete_card_is_still_fully_parsed(card_db):

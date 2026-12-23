@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from mtgfish.parser import parse_card
+from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
 from mtgfish.rules.cr700_additional_rules.cr702_keyword_impl import KeywordInstance, build
 from mtgfish.rules.kernel.enums import Zone
 
@@ -50,11 +51,11 @@ def test_the_copy_rider_is_carried_onto_the_copy(card_db):
     assert keywords == [("may choose new targets",)]
 
 
-def test_a_rider_after_another_instruction_is_refused(card_db):
+def test_a_rider_after_another_instruction_is_a_named_kind(card_db):
     """Narset's Reversal: "Copy target instant or sorcery spell, then return it
     to its owner's hand. You may choose new targets for the copy." The rider
-    is not carried onto the copy there, so the card is refused."""
+    is not carried onto the copy there, so the words are never read as a plain
+    copy: they are a kind of their own."""
     parsed = parse_card(card_db.lookup("Narset's Reversal"))
-    assert not parsed.fully_parsed
-    reasons = {f.reason for face in parsed.faces for f in face.failures}
-    assert "a copy's 'choose new targets' is not carried onto the copy" in reasons
+    effects = [n for f in parsed.faces for a in f.abilities for e in a.effects for n in e.walk()]
+    assert [(e.kind, e.rule) for e in effects] == [(EffectKind.DUMMY, "copy-then-return-spell")]

@@ -66,7 +66,7 @@
    "face": 0,
    "face_name": "Hellrider",
    "card_hash": "0e5f1759eef6cfc7479a1a9d1930e5ae",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -81,8 +81,11 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-triggered-this-creature-deals",
-       "text": "this creature deals 1 damage to the player or planeswalker it's attacking ."
+       "keywords": [
+        "unchecked-context"
+       ],
+       "rule": "damage-to-described-recipients",
+       "text": "this creature deals 1 damage to the player or planeswalker it's attacking."
       }
      ],
      "text": "Whenever a creature you control attacks, this creature deals 1 damage to the player or planeswalker it's attacking.",
@@ -106,33 +109,8 @@
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Whenever a creature you control attacks, this creature deals 1 damage to the player or planeswalker it's attacking.",
-     "reason": "not fully consumed",
-     "consumed": 7,
-     "remaining": [
-      "this",
-      "creature",
-      "deals",
-      "1",
-      "damage",
-      "to",
-      "the",
-      "player",
-      "or",
-      "planeswalker",
-      "it's",
-      "attacking",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

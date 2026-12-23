@@ -40,8 +40,9 @@ export function targetsAPlayer(e: Effect): boolean {
 
 /** "Up to one target": the target may be left unchosen (CR 601.2c). */
 export function targetOptional(e: Effect): boolean {
-  // CR 601.2d: what is divided is divided "among one or more targets".
-  return e.targets != null && flag(e.targets.up_to) && !targetsItsPlayer(e) && !dividesDamage(e);
+  // CR 601.2d: divided "among one or two targets" takes one at least; "among any number of
+  // targets" may take none (CR 107.1c, 115.6).
+  return e.targets != null && flag(e.targets.up_to) && !targetsItsPlayer(e) && !(dividesDamage(e) && e.targets.count != null);
 }
 
 export const includesPlayers = (spec: ObjectFilter | null | undefined): boolean => spec != null && flag(spec.includes_players);

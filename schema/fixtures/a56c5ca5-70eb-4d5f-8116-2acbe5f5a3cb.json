@@ -193,9 +193,6 @@
       {
        "$": "Effect",
        "kind": 998,
-       "keywords": [
-        "replacement"
-       ],
        "rule": "emblem-with-ability",
        "text": "You get an emblem with \" You may cast instant and sorcery spells from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead. \""
       }

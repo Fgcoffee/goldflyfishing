@@ -1267,11 +1267,14 @@ def _until_eot_list(words: str) -> list[Effect] | None:
         again = "it"
     else:
         again = subj
+    parts = [re.sub(r"^(?:is|are)(?= an? )", "becomes", part) for part in parts]
+    said = [f"{again if n else subj} {part} until end of turn." for n, part in enumerate(parts)]
+    effects = old_read(" ".join(w[0].upper() + w[1:] for w in said))
+    if effects is not None:
+        return effects
     said, held = [], []
     for n, part in enumerate(parts):
         who = again if n else subj
-        if re.match(r"(?:is|are) an? ", part):
-            part = re.sub(r"^(?:is|are)", "becomes", part)
         if re.match(r"becomes? ", part):
             # a named kind, not a reading: a stand-in keeps "it" bound to its object
             kind = placeholder("effect", f"{who} {part} until end of turn")
@@ -1281,8 +1284,8 @@ def _until_eot_list(words: str) -> list[Effect] | None:
             part = ("get" if part.startswith("become ") else "gets") + f" +97/+{97 + len(held)}"
         said.append(f"{who} {part} until end of turn.")
     effects = old_read(" ".join(w[0].upper() + w[1:] for w in said))
-    if effects is None or not held:
-        return effects
+    if effects is None:
+        return None
 
     def named(e):
         if e.kind is EffectKind.MODIFY_PT and getattr(e.amount, "constant", None) == 97:
@@ -1292,16 +1295,339 @@ def _until_eot_list(words: str) -> list[Effect] | None:
     return _remap(effects, named)
 
 
+_SUBJECT = re.compile(
+    r"(?is)(?P<pre>(?:until end of turn, )?)(?P<subj>[^.:\"]+?)"
+    r" (?P<pred>(?:gets?|gains?|has|have|loses?|becomes?|can't|don't|doesn't) .+?)\.?"
+)
+#: subjects that aren't objects: a player, or words standing for something else
+_NOT_OBJECTS = re.compile(
+    r"(?i)^(?:(?:each|target|any|every|that|the|your|an?|its|their|this|another|attacking|defending|enchanted|active|next|other|all"
+    r"|monarch|chosen|two|three|up to [a-z]+|any number of)\b ?)*(?:[a-z' ]*'s? )?"
+    r"(?:players?|opponents?|controllers?|owners?|you|teammates?|they|it|this|who|that|those|he|she)\b(?: who .*)?$"
+    r"|^(?:you|they|it|its|this|that|those|if|then|when|whenever|at|as|until|for|may|instead|spells?|this [a-z]+)\b"
+)
+_PLURAL_VERB = re.compile(r"(?i)^(?:get|gain|have|lose|become|can't|don't) ")
+UNREAD_SUBJECT = "Unread subject"
+
+
+def _ouphes_unread(effects: list[Effect], held: Effect) -> list[Effect] | None:
+    """A reading made with Ouphes standing in for a noun phrase: their filter
+    becomes one that matches nothing, beside the placeholder for the phrase."""
+    found = []
+
+    def swap(e):
+        f = e.targets
+        if f is None or "Ouphe" not in (*f.subtypes_any, *f.subtypes_all):
+            return e
+        found.append(e)
+        return dataclasses.replace(
+            e, targets=dataclasses.replace(f, subtypes_any=(UNREAD_SUBJECT,), subtypes_all=())
+        )
+
+    effects = _remap(effects, swap)
+    if not found or "Ouphe" in repr(effects):
+        return None
+    return [*effects, held]
+
+
+def _subject_unread(words: str) -> list[Effect] | None:
+    """What happens is read, who it happens to is the placeholder: "creatures you
+    control that are enchanted or equipped get +1/+1 and have flying". Read with
+    Ouphes for the noun phrase, whose filter is then one that matches nothing."""
+    if "ouphe" in words.lower():
+        return None
+    m = _SUBJECT.fullmatch(words.strip())
+    if m is None:
+        return None
+    subj, low = m["subj"], m["subj"].lower()
+    if _NOT_OBJECTS.search(low) and not re.match(
+        r"this(?: [a-z]+)? and (?:each other|other|another|up to) ", low
+    ):
+        return None
+    if re.search(
+        r"^(?:and|or)\b| - |\b(?:when|whenever|during|at the|as long as|as though|can|didn't)\b",
+        low,
+    ):
+        return None  # a trigger, a time or another verb, not only a noun phrase
+    many = re.match(r"(one or more|any number of|up to [a-z]+(?: other)?|two|three) target\b", low)
+    if many is not None:
+        stand_in = f"{many.group(1)} target Ouphes" if "one" != low.split()[-1] else "target Ouphe"
+        if low.startswith("up to one"):
+            stand_in = "up to one target Ouphe"
+    elif re.match(r"(?:another )?target\b", low):
+        stand_in = "target Ouphe"
+    elif low.startswith("each ") or re.match(r"the (?:last )?chosen [a-z]+$", low):
+        stand_in = "Ouphes" if low.endswith("s") and low.startswith("the") else "each Ouphe"
+    elif _PLURAL_VERB.match(m["pred"]):
+        stand_in = "Ouphes"
+    else:
+        return None
+    # a phrase that isn't one noun phrase: another verb, a choice, an amount
+    if re.search(r"\b(?:if|then|may|chooses?|deals?|gets?|gains?|equal|for each|x)\b", low):
+        return None
+    singular = stand_in in ("target Ouphe", "each Ouphe", "up to one target Ouphe")
+    probe = "gains flying" if singular else "gain flying"
+    if old_read(f"{subj} {probe} until end of turn.") is not None:
+        return None  # the subject reads: the trouble is elsewhere
+    effects = old_read_rephrased(f"{m['pre']}{stand_in} {m['pred']}.")
+    if effects is None:
+        return None
+    return _ouphes_unread(effects, placeholder("subject", subj))
+
+
+#: a duration the old parser doesn't know: "until its controller's next untap
+#: step", "for as long as this Saga remains on the battlefield" (CR 611.2a-b)
+_DURATION_TAIL = re.compile(
+    r"(?is)(?P<body>[^\".]*\b(?:gets?|gains?|has|have|loses?|becomes?|can't|doesn't|don't)\b[^\".]*?)"
+    r",? (?P<dur>(?:until (?!end of turn|your next turn)|for as long as |for the rest of )[^\".]+?)\.?"
+)
+
+
+def _duration_unread(words: str) -> list[Effect] | None:
+    """The effect read as lasting until end of turn, and its real duration kept
+    as a placeholder."""
+    m = _DURATION_TAIL.fullmatch(words.strip())
+    if m is None or re.search(r"\b(?:until|as long as)\b", m["body"]):
+        return None
+    effects = old_read_rephrased(f"{m['body']} until end of turn.")
+    if effects is None:
+        return None
+    leaves = [n for e in effects for n in e.walk() if not n.children]
+    if not any(getattr(n, "duration", 0) == int(Duration.END_OF_TURN) for n in leaves):
+        return None
+    return [*effects, placeholder("duration", m["dur"])]
+
+
+#: what an instruction does something to: "return to its owner's hand each
+#: creature that player controls with power greater than ..."
+_OBJECT_VERBS = (
+    (
+        re.compile(
+            r"(?is)(?P<pre>(?:you may )?return) (?P<to>to (?:its owner's hand|their owners' hands|their owner's hand)) (?P<obj>[^,.\"]+?)\.?"
+        ),
+        "{pre} {obj} {to}.",
+    ),
+    (
+        re.compile(
+            r"(?is)(?P<pre>(?:you may )?(?:return|put)) (?P<obj>[^,.\"]+?)"
+            r" (?P<to>(?:from (?:your|a|their|its owner's|an opponent's) (?:graveyard|hand|library) )?"
+            r"(?:to|onto|into) (?:its owner's hand|their owners' hands|your hand|the battlefield)[^,.\"]*?)\.?"
+        ),
+        "{pre} {obj} {to}.",
+    ),
+    (
+        re.compile(
+            r"(?is)(?P<pre>(?:you may )?(?:destroy|exile|tap|untap|sacrifice|goad|regenerate)) (?P<obj>[^,.\"]+?)\.?"
+        ),
+        "{pre} {obj}.",
+    ),
+)
+
+
+#: words in a noun phrase that belong to something else: a second instruction,
+#: a time, an amount, a choice
+_MORE_THAN_AN_OBJECT = re.compile(
+    r"\b(?:if|then|may|chooses?|or have|unless|instead|until|during|for each|with (?:a number of|[a-z]+) [a-z]+ counters? on (?:it|them) equal"
+    r"|(?:and|or) (?:put|exile|return|destroy|tap|untap|sacrifice|draw|create)s?"
+    r"|(?:and|or) (?:this|it|you|they|that player) [a-z]+s?|deals?)\b"
+)
+
+
+def _object_unread(words: str) -> list[Effect] | None:
+    """What is done is read, what it is done to is the placeholder: "exile a
+    creature with the greatest power among creatures target opponent controls".
+    As with an unread subject, Ouphes stand in for the noun phrase."""
+    text = words.strip()
+    if "ouphe" in text.lower():
+        return None
+    for pattern, form in _OBJECT_VERBS:
+        m = pattern.fullmatch(text)
+        if m is None:
+            continue
+        g = m.groupdict()
+        obj, low = g["obj"], g["obj"].lower()
+        if _MORE_THAN_AN_OBJECT.search(low):
+            return None
+        card = " card" if re.search(r"\bcards?\b", low.split(" with ")[0]) else ""
+        many = re.match(
+            r"(one or more|any number of|up to (?:two|three|four|x)|two|three|x) (other )?target\b",
+            low,
+        )
+        if many is not None:
+            stand_in = f"{many.group(1)} target Ouphe{card}s"
+        elif re.match(r"up to one (?:other )?target\b", low):
+            stand_in = f"up to one target Ouphe{card}"
+        elif re.match(r"(?:another )?target\b", low):
+            stand_in = f"target Ouphe{card}"
+        elif re.match(r"(?:each|the chosen)\b", low):
+            stand_in = f"each Ouphe{card}"
+        elif re.match(r"all\b", low):
+            stand_in = f"all Ouphe{card}s" if card else "all Ouphes"
+        elif re.match(r"(?:an?|another)\b", low):
+            stand_in = f"an Ouphe{card}"
+        else:
+            return None
+        effects = old_read(form.format(**{**{k: v or "" for k, v in g.items()}, "obj": stand_in}))
+        if effects is None:
+            return None
+        return _ouphes_unread(effects, placeholder("object", obj))
+    return None
+
+
+#: "have this become a 3/3 Vampire", "have you draw a card": what "you may have"
+#: asks for, said as the thing itself (CR 608.2d: the choice is the "may")
+_HAVE = re.compile(
+    r"(?is)(?P<may>(?:you may |then )?)have (?P<subj>this(?: [a-z]+)?|it|you|that creature|(?:up to [a-z]+ |another )?target [^,.\"]+?|[^,.\"]+? you control)"
+    r" (?P<verb>become|gain|get|draw|lose|deal|fight|enter|assign|explore|connive) (?P<rest>.+?)\.?"
+)
+_ADDITIONAL_PT = re.compile(r"(?i)\b(gets?) an additional ([+-]\d+/[+-]\d+)")
+_PT_AND_KEYWORDS = re.compile(
+    r"(?i)\b(?P<v>has|have) (?P<pt>base power and toughness \d+/\d+)(?:, | and |, and )(?P<kw>(?!has\b|have\b|is\b|are\b|gains?\b|loses?\b|gets?\b|becomes?\b)[a-z, ]+?)(?=\.?$| until end of turn)"
+)
+_TURN_LAST = re.compile(
+    rf"(?is)(?P<list>[^,.\"]+? {_EOT_VERB}\b[^.\"]*\bbecomes? [^.\"]+?|[^,.\"]+? becomes? [^.\"]+?) until end of turn\.?"
+)
+
+
+#: "as long as this creature is renowned, it has menace": what "it" is, said
+#: outright, for a condition the old parser's own binding can't see through
+_IT_IS = re.compile(
+    r"(?is)(?P<lead>as long as (?:[^,]*? )??(?P<it>this(?: (?:creature|permanent|artifact|enchantment|land|vehicle|spacecraft))?|enchanted [a-z]+|equipped creature)\b[^,]*, )it (?=\w)"
+)
+#: "as long as you control exactly one creature, that creature gets ...": the
+#: creatures you control are then that one
+_EXACTLY_ONE = re.compile(
+    r"(?is)(?P<lead>as long as you control exactly one (?P<what>[a-z]+), )that (?P=what) (?P<verb>gets|has) (?P<rest>[^.]+)"
+)
+
+
+def _it_named(words: str) -> str:
+    said = _IT_IS.sub(lambda m: f"{m['lead']}{m['it']} ", words)
+    m = _EXACTLY_ONE.fullmatch(said.strip().rstrip("."))
+    if m is not None:
+        rest = re.sub(r"\band has\b", "and have", m["rest"])
+        verb = "get" if m["verb"].lower() == "gets" else "have"
+        said = f"{m['lead']}{m['what']}s you control {verb} {rest}."
+    return said
+
+
+def _said_otherwise(words: str) -> list[Effect] | None:
+    """The same instruction in words the readers know."""
+    text = words.strip()
+    changed = _ADDITIONAL_PT.sub(r"\1 \2", text)  # it adds to what's there either way (CR 613.4c)
+    changed = _PT_AND_KEYWORDS.sub(r"\g<v> \g<pt> and \g<v> \g<kw>", changed)
+    m = _HAVE.fullmatch(changed)
+    if m is not None:
+        subj, verb = m["subj"], m["verb"]
+        if subj.lower() != "you" and re.match(
+            r"(?i)(?:this|it|that|another|target|up to one)\b", subj
+        ):
+            verb += "es" if verb.endswith(("ss",)) else "s"
+        changed = f"{m['may']}{subj} {verb} {m['rest']}."
+    if changed != text:
+        effects = old_read_rephrased(changed)
+        named = _named_sentence(changed) if effects is None else None
+        return [named] if named is not None else effects
+    m = _TURN_LAST.fullmatch(text)
+    if m is not None and len(_EOT_NEXT.split(m["list"])) > 1:
+        # "target creature becomes green and gets +1/+0 until end of turn"
+        return _until_eot_list(f"until end of turn, {m['list']}.")
+    return None
+
+
+_STATIC_LIST = re.compile(
+    r"(?is)(?P<lead>(?:as long as [^,]+, |during your turn, )?)"
+    r"(?P<subj>(?!you\b|if\b|when|at\b|until\b)[^,.\"]+?)"
+    r" (?P<verbs>(?:gets?|has|have|is|are|loses?|can't|isn't|doesn't)\b.+?)\.?"
+)
+_STATIC_VERB = r"(?:gets?|has|have|is|are|loses?|can't|isn't|aren't|doesn't|don't)"
+_STATIC_NEXT = re.compile(rf",? and (?={_STATIC_VERB}\b)|, (?={_STATIC_VERB}\b)")
+
+
+def _quoted_spans(text: str) -> list[tuple[int, int]]:
+    return [m.span() for m in re.finditer(r"\"[^\"]*\"", text)]
+
+
+def _static_list(words: str) -> list[Effect] | None:
+    """A static ability's list of things true of one object: "this creature gets
+    +1/+1, is black, and has "..."", each read as its own sentence (CR 604.1,
+    613.1: each part applies in its own layer whichever sentence says it). A part
+    that is a named kind stays one."""
+    text = words.strip()
+    if re.search(
+        r"\buntil\b|\binstead\b|\bX\b|\btarget\b(?=[^\"]*$)", re.sub(r"\"[^\"]*\"", "", text)
+    ):
+        return None
+    m = _STATIC_LIST.fullmatch(text)
+    if m is None:
+        return None
+    verbs, spans = m["verbs"], _quoted_spans(m["verbs"])
+    cuts = [c for c in _STATIC_NEXT.finditer(verbs) if not any(a < c.start() < b for a, b in spans)]
+    if not cuts:
+        return None
+    parts, at = [], 0
+    for c in cuts:
+        parts.append(verbs[at : c.start()])
+        at = c.end()
+    parts.append(verbs[at:])
+    if any(re.search(r"\bas long as\b", p) for p in parts):
+        return None
+    out: list[Effect] = []
+    for part in parts:
+        said = f"{m['subj']} {part}."
+        effects = old_read_rephrased(said)
+        if effects is None:
+            kind = placeholder("effect", said)
+            if kind.rule.startswith(PHRASE_PREFIX):
+                return None
+            effects = [kind]
+        out.extend(effects)
+    if m["lead"]:
+        return _under_condition(m["lead"].strip(" ,"), out)
+    return out
+
+
+def _under_condition(lead: str, effects: list[Effect]) -> list[Effect] | None:
+    """The effects under "as long as ..." or "during your turn" (CR 604.2), the
+    condition the old parser's own when it reads it."""
+    probe = old_read(f"{lead}, creatures you control get +1/+1.")
+    if (
+        probe
+        and len(probe) == 1
+        and probe[0].kind is EffectKind.CONDITIONAL
+        and not probe[0].otherwise
+    ):
+        return [dataclasses.replace(probe[0], children=tuple(effects))]
+    if probe is not None or not lead.lower().startswith("as long as "):
+        return None
+    probe = old_read(f"as long as {_PROBE_CONDITION}, creatures you control get +1/+1.")
+    from mtgfish.rules.kernel.query import Condition, ConditionKind
+
+    unread = Condition(kind=ConditionKind.UNPARSED, text=lead)
+    return [dataclasses.replace(probe[0], condition=unread, children=tuple(effects))]
+
+
 def old_read_rephrased(words: str) -> list[Effect] | None:
     """The old parser's reading, or that of a wording it knows that says the same;
     failing those, the instruction read with an amount it can't count left as a
     placeholder."""
+    words = _it_named(re.sub(r"\bnon- (?=[A-Z])", "non-", words))
     effects = _rephrased(words)
     if effects is not None:
         return effects
     effects = _until_eot_list(words)
     if effects is not None:
         return effects
+    for reader in (
+        _said_otherwise,
+        _static_list,
+        _subject_unread,
+        _object_unread,
+        _duration_unread,
+    ):
+        effects = reader(words)
+        if effects is not None:
+            return effects
     first = _EACH_FIRST.fullmatch(words.strip())
     if first is not None:
         return old_read_rephrased(f"{first['body']} for each {first['val']}.")
@@ -1714,11 +2040,13 @@ def frame_condition(lead: str, quotes):
 PHRASE_PREFIX = "phrase-"
 
 
-def _named_sentence(words: str) -> Effect | None:
-    """A whole sentence that is a registered kind, as its placeholder."""
+def _named_sentence(words: str, broad: bool = False) -> Effect | None:
+    """A whole sentence that is a registered kind, as its placeholder. A kind that
+    only names a class of effect ("a restriction") waits until nothing reads more
+    of the words."""
     from mtgfish.parser import dummies
 
-    named = dummies.whole(words)
+    named = dummies.whole(words, broad=broad)
     if named is None:
         return None
     return Effect(kind=EffectKind.DUMMY, rule=named.name, text=words)
@@ -1736,6 +2064,21 @@ def _named_run(units: list[tuple], i: int, quotes) -> tuple[int, Effect] | None:
         named = _named_sentence(unfuzz(" ".join(u[3] for u in units[i:j]), quotes))
         if named is not None:
             return j, named
+    return None
+
+
+def _named_piece(units: list[tuple], quotes) -> object | None:
+    """Whether some unit of the sentence reads, or is a kind, by itself: then the
+    pieces say more than the class of effect the whole sentence belongs to."""
+    if len(units) < 2:
+        return None
+    for unit in units:
+        if unit[0] in ("seq", "may"):
+            continue
+        words = unfuzz(unit[3], quotes)
+        found = old_read_rephrased(words) or _named_sentence(words)
+        if found:
+            return found
     return None
 
 
@@ -1831,7 +2174,11 @@ def condition_glue(words: str, reading: Reading) -> list[Effect] | None:
     after it the condition could swallow (a comma, another "if", "able")."""
     m = _COND_HEAD.match(words)
     if m:
-        cond, probe = m["cond"], f"as long as {_PROBE_CONDITION}, {m['eff']}"
+        cond, eff = m["cond"], m["eff"]
+        about = re.search(r"\b(?:enchanted|equipped) creature\b|\bthis\b", cond)
+        if about is not None and re.match(r"(?i)it ", eff):
+            eff = about.group(0) + eff[2:]
+        probe = f"as long as {_PROBE_CONDITION}, {eff}"
         text = "as long as " + cond
     else:
         m = _COND_TAIL.match(words)
@@ -1902,6 +2249,10 @@ def read_sentence(units: list[tuple], quotes, mode: str, reading: Reading) -> li
                 glued = condition_glue(words, reading)
                 if glued is not None:
                     return glued
+            named = _named_sentence(words, broad=True)
+            if named is not None and _named_piece(units, quotes) is None:
+                reading.unread.append(words)
+                return [named]
     out: list[Effect] = []
     may = None
     i = 0
@@ -2641,6 +2992,17 @@ def placeheld(ab, outlines: bool = False) -> bool:
     return True
 
 
+def _only_broad(ab) -> bool:
+    """An ability that is nothing but the name of a class of effect."""
+    from mtgfish.parser import dummies
+
+    leaves = [n for e in ab.effects for n in e.walk() if not n.children]
+    return bool(leaves) and all(
+        n.kind is EffectKind.DUMMY and (kind := dummies.by_name(n.rule)) is not None and kind.broad
+        for n in leaves
+    )
+
+
 def parse_full(card):
     """The card read by the old parser, with each ability it doesn't fully read
     replaced by the mesh's reading with named placeholders. Per ability, not per
@@ -2673,7 +3035,9 @@ def parse_full(card):
         if len(fr) != len(ff.abilities):
             fr = ff.abilities
         abilities = tuple(
-            o if understood(o) else _bind_its(f if placeheld(f) or not placeheld(r) else r)
+            o
+            if understood(o) and not (_only_broad(o) and placeheld(f) and not _only_broad(f))
+            else _bind_its(f if placeheld(f) or not placeheld(r) else r)
             for o, f, r in zip(fo.abilities, ff.abilities, fr)
         )
         kept = {a.text for a in abilities}
@@ -2687,6 +3051,7 @@ def parse_full(card):
     faces = _restricted_headers(card, faces)
     faces = _held_sentences(card, faces)
     faces = _held_triggers(card, faces)
+    faces = _held_riders(card, faces)
     return old, dataclasses.replace(old, faces=tuple(faces)), state
 
 
@@ -2787,20 +3152,87 @@ def _swapped(effects, held: Effect) -> tuple:
     )
 
 
+def _sentences(text: str) -> list[str]:
+    """The sentences of a line, a quoted ability's own full stops not among them."""
+    out, start, quoted = [], 0, False
+    for at, ch in enumerate(text):
+        if ch in '"\u201c\u201d':
+            quoted = not quoted
+        ends = (ch == "." and not quoted) or (
+            ch in '"\u201d' and not quoted and text[at - 1] == "."
+        )
+        if ends and re.match(r"\s+[A-Z{]", text[at + 1 :]):
+            out.append(text[start : at + 1].strip())
+            start = at + 1
+    if text[start:].strip():
+        out.append(text[start:].strip())
+    return out
+
+
+#: The player an event or an earlier line names, when the old parser can't tell which
+_PLAYER_NAMED = re.compile(
+    r"(?i)^(?:then )?(?P<who>that player|that opponent|the player|its controller|its owner"
+    r"|(?:that|the|target) [a-z' ]+?'s (?:controller|owner)|each other player)(?P<may> may)? (?P<rest>.+)$"
+)
+
+
+def _player_unread(words: str) -> list[Effect] | None:
+    """ "that player loses 1 life" where nothing says which player: the instruction
+    is read as a target player's and the player is a placeholder. No target is
+    left: "that player" is never one (CR 115.10a)."""
+    m = _PLAYER_NAMED.match(words)
+    if m is None:
+        return None
+    effects = old_read(f"Target player{m['may'] or ''} {m['rest']}")
+    if not effects:
+        return None
+
+    def untargeted(e: Effect) -> Effect:
+        return dataclasses.replace(
+            e,
+            is_targeted=False,
+            children=tuple(untargeted(c) for c in e.children),
+            otherwise=tuple(untargeted(c) for c in e.otherwise),
+        )
+
+    held = Effect(kind=EffectKind.DUMMY, rule=PHRASE_PREFIX + "player", text=m["who"])
+    return [held, *(untargeted(e) for e in effects)]
+
+
+def _held_hole(words: str) -> Effect:
+    """The held words as one node: a named kind, or each of their sentences as far
+    as it can be named or read by itself."""
+    whole = placeholder("held", words)
+    if not whole.rule.startswith(PHRASE_PREFIX):
+        return whole
+    pieces: list[Effect] = []
+    for sentence in _sentences(words):
+        piece = placeholder("held", sentence)
+        if piece.rule.startswith(PHRASE_PREFIX):
+            pieces += _player_unread(sentence) or [piece]
+        else:
+            pieces.append(piece)
+    if len(pieces) == 1:
+        return pieces[0]
+    return Effect(kind=EffectKind.SEQUENCE, children=tuple(pieces), text=words)
+
+
 def _held_ranges(line: str):
     """(line with a stand-in, held words), the smallest stretches first. A stretch
     is whole sentences, and none kept after it refers back to it; one that opens
     the ability starts after its cost or trigger."""
     text = re.sub(r"\s*\([^)]*\)", "", line).strip()
-    if '"' in text or "\u201c" in text:
+    sentences = _sentences(text)
+    if not sentences:
         return
-    sentences = _SENTENCE_END.split(text)
     heads = [""]
     cost = re.match(r"^[^.:]+: ", sentences[0])
     if cost:
         heads = [cost.group(0)]
     elif re.match(r"(?i)^(?:[\w' ]+ [\u2014-] )?(?:when|whenever|at) ", sentences[0]):
-        heads = [sentences[0][: m.end()] for m in _TRIGGER_COMMA.finditer(sentences[0])]
+        heads = [
+            sentences[0][: m.end()] for m in _TRIGGER_COMMA.finditer(sentences[0].partition('"')[0])
+        ]
     n = len(sentences)
     for size in range(1, n + 1):
         for k in range(n - size, -1, -1):
@@ -2827,6 +3259,12 @@ def _keeps_an_instruction(ab) -> bool:
     )
 
 
+def _settled(ab) -> bool:
+    """An ability with nothing left to hold: it counts as read, or an instruction
+    was read beside its placeholders and what refuses it is something else."""
+    return placeheld(ab) or has_phrase_placeholder(ab) and _keeps_an_instruction(ab)
+
+
 def _held_sentences(card, faces: list) -> list:
     """An ability refused whole because one sentence names what the old parser
     can't bind ("that player" with two candidates, "its controller", a pile it
@@ -2841,7 +3279,7 @@ def _held_sentences(card, faces: list) -> list:
         lines = (getattr(src, "oracle_text", "") or "").split("\n")
         abilities = list(face.abilities)
         for at, line in enumerate(lines):
-            if all(placeheld(a) or has_phrase_placeholder(a) for a in abilities):
+            if all(map(_settled, abilities)):
                 break
             for changed, held in _held_ranges(line):
                 text = "\n".join([*lines[:at], changed, *lines[at + 1 :]])
@@ -2862,8 +3300,8 @@ def _held_sentences(card, faces: list) -> list:
                     (
                         i
                         for i, (a, b) in enumerate(zip(abilities, read))
-                        if not placeheld(a)
-                        and not has_phrase_placeholder(a)
+                        if not _settled(a)
+                        and a.text != b.text
                         and placeheld(b)
                         and any(_is_stand_in(x) for e in b.effects for x in e.walk())
                     ),
@@ -2873,16 +3311,127 @@ def _held_sentences(card, faces: list) -> list:
                     continue
                 words = held.replace(getattr(src, "name", card.name), "this")
                 words = re.sub(r"(?i)^then ", "", words)
-                hole = placeholder("held", words)
+                hole = _held_hole(words)
                 swapped = dataclasses.replace(
                     read[hit],
                     effects=_swapped(read[hit].effects, hole),
                     text=abilities[hit].text,
                 )
-                named = not hole.rule.startswith(PHRASE_PREFIX)
+                named = any(
+                    not n.children
+                    and not (n.kind is EffectKind.DUMMY and n.rule.startswith(PHRASE_PREFIX))
+                    for n in hole.walk()
+                )
                 if placeheld(swapped) and (named or _keeps_an_instruction(swapped)):
                     abilities[hit] = swapped
                     break
+        kept = {a.text for a in abilities if placeheld(a)}
+        failures = tuple(x for x in face.failures if x.text not in kept)
+        out.append(dataclasses.replace(face, abilities=tuple(abilities), failures=failures))
+    return out
+
+
+#: Words the old parser refuses whose removal leaves an ability it reads: a rider
+#: on a modal choice, or an "if" condition. They are taken out, the rest is read,
+#: and they stay as a placeholder ahead of it, so the engine keeps the ability off.
+_HELD_RIDERS = (
+    # "Choose one at random —" / "choose one that hasn't been chosen and you lose 2 life —"
+    (
+        re.compile(
+            r"(?i)\b(?P<keep>choose (?:one|two)) (?P<held>(?:at random|that hasn't)[^—\n]*) —"
+        ),
+        "{keep} —",
+    ),
+    (
+        re.compile(
+            r"(?i)\b(?P<keep>choose one) (?P<held>at random\. if [^.\n]+, you choose one instead)\."
+        ),
+        "{keep} —",
+    ),
+    # "An opponent chooses one —"
+    (re.compile(r"(?i)(?P<held>\ban opponent) chooses (?P<keep>one|two) —"), "choose {keep} —"),
+    # "choose up to one —", "choose up to X, where X is ... —"
+    (re.compile(r"(?i)\bchoose (?P<held>up to (?:one|two|x)\b[^—\n]*?) —"), "choose one —"),
+    # "you may choose two. Each mode must target a different player."
+    (
+        re.compile(r"(?i)\b(?P<held>you may) choose (?P<keep>one|two)\. (?:each mode [^.\n]+\.)"),
+        "choose {keep} —",
+    ),
+    # "{T}: Choose one. X is the number of spells you've cast this turn."
+    (re.compile(r"(?i)\b(?P<keep>choose one)\. (?P<held>x is [^.\n]+)\.$"), "{keep} —"),
+    # "..., you may sacrifice another creature. When you do, choose two —": reflexive (CR 603.12)
+    (
+        re.compile(
+            r"(?i)(?P<held>\b(?:you may|exile|put|discard|sacrifice)\b[^—\n]*?\. when you [^,\n]+),"
+            r" choose (?P<keep>one|two) —"
+        ),
+        "choose {keep} —",
+    ),
+    # an "if" clause the condition reader can't read
+    (
+        re.compile(
+            r"(?i)(?P<lead>^|, |: |\. )(?P<held>(?:if|unless) [^,.\n\"]+(?:, [^,.\n\"]+ or [^,.\n\"]+)?), (?=\S)"
+        ),
+        "{lead}",
+    ),
+)
+
+
+def _held_riders(card, faces: list) -> list:
+    """An ability refused for one rider or condition: read without it, the words
+    taken out kept as a placeholder ahead of what was read."""
+    global _holding
+    sources = getattr(card, "faces", ())
+    if _holding or len(sources) != len(faces):
+        return faces
+    out = []
+    for n, (face, src) in enumerate(zip(faces, sources)):
+        lines = (getattr(src, "oracle_text", "") or "").split("\n")
+        abilities = list(face.abilities)
+        for at, line in enumerate(lines):
+            if all(placeheld(a) for a in abilities):
+                break
+            line = re.sub(r"\s*\([^)]*\)", "", line).strip()
+            for rx, keep in _HELD_RIDERS:
+                m = rx.search(line)
+                if not m or _NEEDS_EARLIER.search(m["held"].partition(".")[0]):
+                    continue
+                said = {k: v or "" for k, v in m.groupdict().items()}
+                rest = line[m.end() :]
+                if "lead" in said and said["lead"] != ", ":
+                    rest = rest[:1].upper() + rest[1:]
+                changed = line[: m.start()] + keep.format(**said) + rest
+                text = "\n".join([*lines[:at], changed, *lines[at + 1 :]])
+                bare = dataclasses.replace(
+                    card,
+                    faces=tuple(
+                        dataclasses.replace(f, oracle_text=text) if f is src else f for f in sources
+                    ),
+                )
+                _holding = True
+                try:
+                    read = parse_full(bare)[1].faces[n].abilities
+                finally:
+                    _holding = False
+                if len(read) != len(abilities):
+                    continue
+                hit = next(
+                    (
+                        i
+                        for i, (a, b) in enumerate(zip(abilities, read))
+                        if not placeheld(a) and placeheld(b) and a.text != b.text and b.effects
+                    ),
+                    None,
+                )
+                if hit is None or not _keeps_an_instruction(read[hit]):
+                    continue
+                words = m["held"].replace(getattr(src, "name", card.name), "this")
+                abilities[hit] = dataclasses.replace(
+                    read[hit],
+                    effects=(placeholder("rider", words), *read[hit].effects),
+                    text=abilities[hit].text,
+                )
+                break
         kept = {a.text for a in abilities if placeheld(a)}
         failures = tuple(x for x in face.failures if x.text not in kept)
         out.append(dataclasses.replace(face, abilities=tuple(abilities), failures=failures))
@@ -2916,9 +3465,11 @@ def _reads_as_trigger(condition: str) -> bool:
 
     stream = Stream.of(condition + ", you gain 97 life.")
     trigger = parse_trigger(stream)
-    return (
-        trigger is not None and stream.mark() > 0 and stream.tokens[stream.mark() - 1].text == ","
-    )
+    if trigger is None or stream.mark() == 0:
+        return False
+    # the whole condition, not "with power 4" of "with power 4, 5, or 6"
+    rest = [t.text for t in stream.tokens[stream.mark() - 1 :][:3]]
+    return rest == [",", "you", "gain"]
 
 
 def _stand_in_triggers(condition: str):
@@ -2960,10 +3511,7 @@ def _held_triggers(card, faces: list) -> list:
         is_permanent = not re.search(r"\b(?:Instant|Sorcery)\b", types)
         abilities = list(face.abilities)
         for at, line in enumerate(lines):
-            if all(
-                placeheld(a) or has_phrase_placeholder(a) and not _unread_trigger(a)
-                for a in abilities
-            ):
+            if all(placeheld(a) or _settled(a) and not _unread_trigger(a) for a in abilities):
                 break
             line = re.sub(r"\s*\([^)]*\)", "", line).strip()
             if not _TRIGGER_LINE.match(line) or re.search(r"\bnext\b", line.partition(",")[0]):
@@ -2973,11 +3521,11 @@ def _held_triggers(card, faces: list) -> list:
             hit = body = None
             for comma in _TRIGGER_COMMA.finditer(line):
                 condition = line[: comma.start()]
+                if _LIST_GOES_ON.match(line[comma.end() :]):
+                    continue
                 if "." in condition or '"' in condition or _reads_as_trigger(condition):
                     break  # the trigger is readable: what's refused is the body
                 if "," in condition and not _LIST_END.search(condition):
-                    continue
-                if _LIST_GOES_ON.match(line[comma.end() :]):
                     continue
                 body_words = line[comma.end() :].replace("that attacking player", "that player")
                 for stand_in in _stand_in_triggers(condition):

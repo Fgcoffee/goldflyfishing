@@ -1,0 +1,437 @@
+# kind	card	instruction (trigger or cost split off, the card's name already "this")
+create-token-of-named-card	Mutable Explorer	create a tapped Mutavault token.
+create-token-of-named-card	Disa the Restless	create a Tarmogoyf token.
+create-token-of-named-card	Ginger, Queen of Sweets	create a Gingerbrute token.
+create-token-of-named-card	Worzel, the Protector	Create ten Scryb Sprites tokens.
+create-token-of-named-card	Thomil, the Destroyer	Create a Lord of the Pit token.
+create-token-of-named-card	Greensleeves	Create a Giant Badger token.
+create-token-of-named-card	Arzakon	Create a Black Lotus token.
+create-token-of-named-card	Feroz, Ulgrotha's Warden	Create a Feroz's Ban token.
+deals-event-amount-of-damage	All Will Be One	this enchantment deals that much damage to target opponent, creature an opponent controls, or planeswalker an opponent controls.
+deals-event-amount-of-damage	Stuffy Doll	it deals that much damage to the chosen player.
+deals-event-amount-of-damage	Black Panther, Most Dangerous	he deals that much damage to any other target.
+deals-event-amount-of-damage	Tephraderm	this creature deals that much damage to that spell's controller.
+deals-event-amount-of-damage	Leeches	this deals that much damage to that player.
+deals-event-amount-of-damage	Toralf, God of Fury // Toralf's Hammer	this deals damage equal to the excess to any target other than that permanent.
+deals-event-amount-of-damage	Greatbow Doyen	that Archer deals that much damage to that creature's controller.
+deals-counted-damage	Lozhan, Dragons' Legacy	this deals damage equal to that spell's mana value to any target that isn't a commander.
+deals-counted-damage	Self-Destruct	Target creature you control deals X damage to any other target and X damage to itself, where X is its power.
+deals-counted-damage	Refuse // Cooperate	this deals damage to target spell's controller equal to that spell's mana value.
+deals-counted-damage	Batroc the Leaper	he deals damage equal to his power to each of up to X targets, where X is the number of times he was kicked.
+deals-counted-damage	Fathom Fleet Swordjack	it deals damage to the player or planeswalker it's attacking equal to the number of artifacts you control.
+deals-counted-damage	Enchanter's Bane	target enchantment deals damage equal to its mana value to its controller unless that player sacrifices it.
+deals-counted-damage	Freyalise Supplicant	This creature deals damage to any target equal to half the sacrificed creature's power, rounded down.
+life-change-counted	Dawnglow Infusion	You gain X life if {G} was spent to cast this spell and X life if {W} was spent to cast this spell.
+life-change-counted	Sower of Discord	the other chosen player also loses that much life.
+life-change-counted	Strong, the Brutish Thespian	You gain life rather than lose life from radiation.
+life-change-counted	Archfiend of Spite	that source's controller loses that much life unless they sacrifice that many permanents of their choice.
+life-change-counted	An-Havva Inn	You gain X plus 1 life, where X is the number of green creatures on the battlefield.
+life-change-counted	Planeswalker's Mirth	You gain life equal to that card's mana value.
+life-change-counted	Hydroid Krasis	you gain half X life and draw half X cards.
+life-change-counted	Souls of the Faultless	you gain that much life and attacking player loses that much life.
+life-total-set-by-words	Resolute Archangel	it becomes equal to your starting life total.
+life-total-set-by-words	Soulgorger Orgg	you lose all but 1 life.
+life-total-set-by-words	Reverse the Sands	Redistribute any number of players' life totals.
+described-players-lose-the-game	Nicol Bolas, Dragon-God	Each opponent who doesn't control a legendary creature or planeswalker loses the game.
+described-players-lose-the-game	Hidetsugu Consumes All // Vessel of the All-Consuming	they lose the game.
+described-players-lose-the-game	Atemsis, All-Seeing	that player loses the game.
+described-players-lose-the-game	Angel of Destiny	each player this creature attacked this turn loses the game.
+game-is-a-draw	Divine Intervention	the game is a draw.
+described-players-act	Tinybones, Trinket Thief	Each opponent with no cards in hand loses 10 life.
+described-players-act	Bonder's Ornament	Each player who controls a permanent named this draws a card.
+described-players-act	Thornbow Archer	each opponent who doesn't control an Elf loses 1 life.
+described-players-act	Foolish Fate	that creature's controller loses 3 life.
+described-players-act	Mercy Killing	Target creature's controller sacrifices it, then creates X 1/1 green and white Elf Warrior creature tokens, where X is that creature's power.
+create-described-tokens	Death by Dragons	Each player other than target player creates a 5/5 red Dragon creature token with flying.
+described-players-act	Wicked Akuba	Target player dealt damage by this creature this turn loses 1 life.
+described-players-act	Gollum, Obsessed Stalker	each opponent dealt combat damage this game by a creature named this loses life equal to the amount of life you gained this turn.
+several-extra-turns	Time Stretch	Target player takes two extra turns after this one.
+several-extra-turns	Sage of Hours	For each five counters removed this way, take an extra turn after this one.
+several-extra-turns	Teferi, Master of Time	Take two extra turns after this one.
+additional-steps	Paradox Haze	that player gets an additional upkeep step after this step.
+additional-steps	Obeka, Splitter of Seconds	you get that many additional upkeep steps after this phase.
+end-the-combat-phase	Mandate of Peace	End the combat phase.
+reverse-turn-order	Aeon Engine	Reverse the game's turn order.
+counter-described-target	Spider-Sense	Counter target instant spell, sorcery spell, or triggered ability.
+counter-described-target	Wash Away	Counter target spell [that wasn't cast from its owner's hand].
+counter-described-target	Emerald Dragon // Dissonant Wave	Counter target activated or triggered ability from a noncreature source.
+counter-described-target	Ayesha Tanaka	Counter target activated ability from an artifact source unless that ability's controller pays {W}.
+counter-described-target	Second Guess	Counter target spell that's the second spell cast this turn.
+counter-described-target	Mindreaver	Counter target spell with the same name as a card exiled with this creature.
+counter-described-target	Tale's End	Counter target activated ability, triggered ability, or legendary spell.
+counter-described-target	Stern Scolding	Counter target creature spell with power or toughness 2 or less.
+counter-that-unless-pays	Unsettled Mariner	counter that spell or ability unless its controller pays {1}.
+counter-that-unless-pays	Whirlwind Denial	For each spell and ability your opponents control, counter it unless its controller pays {4}.
+counter-that-unless-pays	Ice Cave	counter the spell.
+counter-that-unless-pays	Grimoire Thief	Counter all spells with those names.
+copy-described	Meletis Charlatan	The controller of target instant or sorcery spell copies it.
+targets-changed-as-described	Spellskite	Change a target of target spell or ability to this creature.
+targets-changed-as-described	Grip of Chaos	if it has a single target, reselect its target at random.
+targets-changed-as-described	Boltbender	you may choose new targets for any number of other spells and/or abilities.
+targets-changed-as-described	Quicksilver Dragon	If target spell has only one target and that target is this creature, change that spell's target to another creature.
+targets-changed-as-described	Reroute	Change the target of target activated ability with a single target.
+targets-changed-as-described	Mizzium Meddler	you may change a target of target spell or ability to this creature.
+choose-targets-for-later	Xanathar, Guild Kingpin	choose target opponent.
+choose-targets-for-later	Jared Carthalion	Choose up to two target creatures.
+choose-targets-for-later	Cryptek	Choose another target artifact creature you control.
+choose-targets-for-later	The Brothers' War	Choose two target players.
+choose-targets-for-later	Decoy Gambit	For each opponent, choose up to one target creature that player controls, then return that creature to its owner's hand unless its controller has you draw a card.
+choose-targets-for-later	Elspeth Resplendent	Choose up to one target creature.
+choose-targets-for-later	Exchange of Words	choose two target creatures.
+choose-targets-for-later	Cruel Entertainment	Choose target player and another target player.
+another-counter-of-chosen-kind	Clockspinning	Choose a counter on target permanent or suspended card.
+put-stated-counters	Clockspinning	Remove that counter from that permanent or card or put another of those counters on it.
+choose-counter-kind	Crystalline Giant	choose a kind of counter at random that this creature doesn't have on it from among flying, first strike, deathtouch, hexproof, lifelink, menace, reach, trample, vigilance, and +1/+1.
+another-counter-of-chosen-kind	Crystalline Giant	Put a counter of that kind on this creature.
+another-counter-of-chosen-kind	Ichormoon Gauntlet	Put an additional counter of that kind on that permanent.
+another-counter-of-chosen-kind	The Caves of Androzani	For each non-Saga permanent, choose a counter on it.
+another-counter-of-chosen-kind	The Caves of Androzani	You may put an additional counter of that kind on that permanent.
+put-stated-counters	Bribe Taker	for each kind of counter on permanents you control, you may put your choice of a +1/+1 counter or a counter of that kind on this creature.
+players-choose-words	Master of Ceremonies	each opponent chooses money, friends, or secrets.
+choose-direction	Teyo, Geometric Tactician	Choose left or right.
+choose-odd-or-even	Twins of Discord	choose odd or even.
+gains-keyword-of-choice	Gabriel Angelfire	choose flying, first strike, trample, or rampage 3.
+gains-keyword-of-choice	Angelic Skirmisher	choose first strike, vigilance, or lifelink.
+friend-or-foe	Pir's Whim	For each player, choose friend or foe.
+gains-keyword-of-choice	Linvala, Shield of Sea Gate	Choose hexproof or indestructible.
+choose-from-stated-words	Fatespinner	that player chooses draw step, main phase, or combat phase.
+creature-types-replaced	Unnatural Selection	Choose a creature type other than Wall.
+choose-stated-quality	Petrified Hamlet	choose a land card name.
+destroy-all-but-chosen	Duneblast	Choose up to one creature.
+choose-objects-described	Ghastlord of Fugue	You choose a card from it.
+choose-objects-described	Equipoise	for each land target player controls in excess of the number you control, choose a land that player controls, then the chosen permanents phase out.
+choose-objects-described	Shimian Specter	You choose a nonland card from it.
+sacrifice-at-random-and-repeat	Tyrant of Discord	target opponent chooses a permanent they control at random and sacrifices it.
+exchange-control	Cultural Exchange	Choose any number of creatures target player controls.
+exchange-control	Cultural Exchange	Choose the same number of creatures another target player controls.
+choose-direction	Order of Succession	Starting with you and proceeding in the chosen direction, each player chooses a creature controlled by the next player in that direction.
+secret-number-or-bid	Illicit Auction	Each player may bid life for control of target creature.
+secret-number-or-bid	Illicit Auction	You start the bidding with a bid of 0.
+secret-number-or-bid	Illicit Auction	In turn order, each player may top the high bid.
+secret-number-or-bid	Illicit Auction	The bidding ends if the high bid stands.
+secret-number-or-bid	Illicit Auction	The high bidder loses life equal to the high bid and gains control of the creature.
+choose-number	Wheel of Misfortune	Each player secretly chooses a number 0 or greater, then all players reveal those numbers simultaneously and determine the highest and lowest numbers revealed this way.
+players-pay-into-shared-x	Collective Voyage	Starting with you, each player may pay any amount of mana.
+described-permanents-phase-out	March of Swirling Mist	Up to X target creatures phase out.
+keyword-action-as-described	The Queen of Dale	you recruit.
+keyword-action-as-described	Aang, Swift Savior // Aang and La, Ocean's Fury	airbend up to one other target creature or spell.
+keyword-action-as-described	Raffine, Scheming Seer	target attacking creature connives X, where X is the number of attacking creatures.
+keyword-action-as-described	Blitzball Stadium	support X.
+keyword-action-as-described	Boxing Ring	it fights up to one target creature you don't control with the same mana value.
+keyword-action-as-described	Appa, Steadfast Guardian	airbend any number of other target nonland permanents you control.
+keyword-action-as-described	Unidentified Hovership	the exiled card's owner manifests dread.
+move-attachment	Thieving Skydiver	attach it to this creature.
+move-attachment	Archnemesis	you may attach this Aura to that player.
+move-attachment	Rhuk, Hexgold Nabber	you may attach all Equipment attached to that creature to this.
+move-attachment	Simic Guildmage	Attach target Aura attached to a permanent to another permanent with the same controller.
+move-attachment	Helm of Kaldra	Attach those Equipment to it.
+move-attachment	Frodo, Determined Hero	you may attach target Equipment you control with mana value 2 or 3 to this.
+move-attachment	Thorin, Mountain-king	attach any number of target Equipment you control to target creature you control.
+move-attachment	Glamer Spinners	attach all Auras enchanting target permanent to another permanent with the same controller.
+put-stated-counters	Inspirit, Flagship Vessel	put your choice of a +1/+1 counter or two charge counters on up to one other target artifact.
+put-stated-counters	Quicksilver Fountain	that player puts a flood counter on target non-Island land they control of their choice.
+put-stated-counters	Parallax Inhibitor	Put a fade counter on each permanent with fading you control.
+put-stated-counters	Elspeth Resplendent	Put a +1/+1 counter and a counter from among flying, first strike, lifelink, or vigilance on it.
+put-stated-counters	Jinxed Choker	Put a charge counter on this artifact or remove one from it.
+put-stated-counters	Edgar, Moonlit Sovereign	put two +1/+1 counters on this.
+put-stated-counters	Sigurd, Jarl of Ravensthorpe	Put a lore counter on target Saga you control or remove one from it.
+put-stated-counters	Hunted Nightmare	target opponent puts a deathtouch counter on a creature they control.
+remove-counters-from-described	Render Inert	Remove up to five counters from target permanent.
+remove-counters-from-described	Mabel, Bitter Recluse	remove up to three counters from another target creature or planeswalker.
+remove-counters-from-described	Giant Oyster	remove all -1/-1 counters from the creature.
+remove-counters-from-described	Temporal Distortion	remove all hourglass counters from permanents that player controls.
+remove-counters-from-described	Purging Stormbrood // Absorb Essence	remove all counters from up to one target creature.
+remove-counters-from-described	Sporogenesis	remove all fungus counters from all creatures.
+remove-counters-from-described	Aurification	remove all gold counters from all creatures.
+remove-counters-from-described	Mine Layer	remove all mine counters from all lands.
+enters-with-several-kinds-of-counters	Agent's Toolkit	This artifact enters with a +1/+1 counter, a flying counter, a deathtouch counter, and a shield counter on it.
+enters-with-several-kinds-of-counters	Grimdancer	This creature enters with your choice of two different counters on it from among menace, deathtouch, and lifelink.
+cast-creature-enters-with-counters	Chorus of the Conclave	that creature enters with that many additional +1/+1 counters on it.
+others-enter-with-stated-counters	Bloodspore Thrinax	Each other creature you control enters with an additional X +1/+1 counters on it, where X is the number of +1/+1 counters on this creature.
+others-enter-with-stated-counters	Blue, Loyal Raptor	For each kind of counter on this, each other Dinosaur you control enters with a counter of that kind on it.
+becomes-blocked	Curtain of Light	Target unblocked attacking creature becomes blocked.
+becomes-blocked	Fog Patch	Attacking creatures become blocked.
+attack-only-in-chosen-direction	Teyo, Geometric Tactician	Until your next turn, each player may attack only the nearest opponent in the last chosen direction and planeswalkers controlled by that opponent.
+blocks-or-attacks-as-told	Trove of Temptation	Each opponent must attack you or a planeswalker you control with at least one creature each combat if able.
+blocks-or-attacks-as-told	Pramikon, Sky Rampart	Each player may attack only the nearest opponent in the chosen direction and planeswalkers controlled by that opponent.
+blocks-or-attacks-as-told	Silver Surfer, Galactus's Herald	until the end of your next turn, target creature attacks that player each combat if able.
+blocks-or-attacks-as-told	Lineprancers	Target creature you don't control blocks target creature you control with a power and toughness sticker on it other than this this turn if able.
+attack-tax-for-a-time	Sivitri, Dragon Master	Until your next turn, creatures can't attack you or planeswalkers you control unless their controller pays 2 life for each of those creatures.
+attack-tax-for-a-time	War Cadence	This turn, creatures can't block unless their controller pays {X} for each blocking creature they control.
+assigns-combat-damage-as-told	Defensive Formation	Rather than the attacking player, you assign the combat damage of each creature attacking you.
+assigns-combat-damage-as-told	Defensive Formation	You can divide that creature's combat damage as you choose among any of the creatures blocking it.
+assigns-combat-damage-as-told	Arcades, the Strategist	Each creature you control with defender assigns combat damage equal to its toughness rather than its power and can attack as though it didn't have defender.
+assigns-combat-damage-as-told	Loot, the Anomaly	If its power is negative, he assigns combat damage as though his power were positive.
+assigns-combat-damage-as-told	Cunning Giant	If this creature is unblocked, you may have it assign its combat damage to a creature defending player controls.
+assigns-combat-damage-as-told	Butcher Orgg	You may assign this creature's combat damage divided as you choose among defending player and/or any number of creatures they control.
+becomes-saddled-or-crewed	Kolodin, Triumph Caster	it becomes saddled until end of turn.
+no-longer-suspected-or-goaded	Frantic Scapegoat	this creature is no longer suspected.
+no-longer-suspected-or-goaded	Serene Sleuth	Then each creature you control is no longer goaded.
+no-longer-suspected-or-goaded	Absolving Lammasu	all suspected creatures are no longer suspected.
+becomes-stated-characteristics	Vraska, Betrayal's Sting	Target creature becomes a Treasure artifact with "{T}, Sacrifice this artifact: Add one mana of any color" and loses all other card types and abilities.
+becomes-stated-characteristics	Kellan, Planar Trailblazer	If this is a Detective, it becomes a 3/2 Human Faerie Rogue and gains double strike.
+is-stated-type	Quicksilver Fountain	That land is an Island for as long as it has a flood counter on it.
+becomes-stated-characteristics	Fractalize	Until end of turn, target creature becomes a green and blue Fractal with base power and toughness each equal to X plus 1.
+becomes-stated-characteristics	Tenth District Hero	If this creature is a Detective, it becomes a legendary creature named Mileva, the Stalwart, it has base power and toughness 5/5, and it gains "Other creatures you control have indestructible."
+is-stated-type	Rusted Relic	This artifact is a 5/5 Golem artifact creature as long as you control three or more artifacts.
+becomes-stated-characteristics	Tangletrove Kelp	other Clues you control become 6/6 Plant creatures in addition to their other types until end of turn.
+becomes-stated-characteristics	Shadow Puppeteers	you may have it become a red Dragon with base power and toughness 4/4 in addition to its other colors and types until end of turn.
+loses-stated-ability	Phyrexian Splicer	Until end of turn, target creature with the chosen ability loses it and another target creature gains it.
+loses-stated-ability	Cephalid Snitch	Target creature loses protection from black until end of turn.
+creature-types-replaced	Amoeboid Changeling	Target creature loses all creature types until end of turn.
+loses-stated-ability	Curious Colossus	each creature target opponent controls loses all abilities, becomes a Coward in addition to its other types, and has base power and toughness 1/1.
+loses-stated-ability	Urborg	Target creature loses first strike or swampwalk until end of turn.
+loses-stated-ability	Takklemaggot	It loses "enchant creature" and gains "At the beginning of that player's upkeep, this enchantment deals 1 damage to that player."
+loses-stated-ability	Walking Sponge	Target creature loses your choice of flying, first strike, or trample until end of turn.
+adds-mana-described	Kinnan, Bonder Prodigy	add one mana of any type that permanent produced.
+adds-mana-described	Sunken Citadel	Add two mana of the chosen color.
+adds-mana-described	Ice Cauldron	Add this artifact's last noted type and amount of mana.
+adds-mana-described	Overabundance	that player adds one mana of any type that land produced, and this enchantment deals 1 damage to the player.
+adds-mana-described	Kyren Toy	Add an amount of {C} equal to X plus one.
+adds-mana-described	Neheb, the Eternal	add {R} for each 1 life your opponents have lost this turn.
+adds-mana-described	Doubling Cube	Double the amount of each type of unspent mana you have.
+adds-mana-described	Belbe, Corrupted Observer	the active player adds {C}{C} for each of your opponents who lost life this turn.
+draws-counted-cards	Soul's Majesty	Draw cards equal to the power of target creature you control.
+draws-counted-cards	Commander's Insight	Target player draws X cards plus an additional card for each time they've cast a commander from the command zone this game.
+draws-counted-cards	Hymn of the Faller	If a nonland permanent left the battlefield this turn or a spell was warped this turn, draw another card.
+draws-counted-cards	Shadowheart, Dark Justiciar	Draw X cards, where X is that creature's power.
+draws-counted-cards	Oft-Nabbed Goat	its owner draws that many cards and each other player loses that much life.
+draws-counted-cards	Heed the Mists	Mill a card, then draw cards equal to the milled card's mana value.
+discards-counted-cards	Nicol Bolas	that player discards their hand.
+discards-counted-cards	Jagged Poppet	that player discards cards equal to the damage.
+discards-counted-cards	Barbed Shocker	that player discards all the cards in their hand, then draws that many cards.
+player-reveals-hand	Ghastlord of Fugue	that player reveals their hand.
+player-reveals-hand	Atemsis, All-Seeing	you may reveal your hand.
+player-reveals-hand	Walker of Secret Ways	look at that player's hand.
+player-reveals-hand	Mindleech Mass	you may look at that player's hand.
+look-at-counted-top-cards	Medomai's Prophecy	Look at the top card of each player's library.
+look-at-counted-top-cards	Choco, Seeker of Paradise	look at that many cards from the top of your library.
+exile-with-counter	Evelyn, the Covetous	exile the top card of each player's library with a collection counter on it.
+look-at-counted-top-cards	Glint Raker	you may reveal that many cards from the top of your library.
+surveil-looks-at-more	Enhanced Surveillance	You may look at an additional two cards each time you surveil.
+described-player-searches	Maralen of the Mornsong	that player loses 3 life, searches their library for a card, puts it into their hand, then shuffles.
+described-player-searches	Invasive Surgery	If there are four or more card types among cards in your graveyard, search the graveyard, hand, and library of that spell's controller for any number of cards with the same name as that spell, exile those cards, then that player shuffles.
+described-player-searches	Navigation Orb	Search your library for up to two basic land cards and/or Gate cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.
+described-player-searches	Collective Voyage	Each player searches their library for up to X basic land cards, where X is the total amount of mana paid this way, puts them onto the battlefield tapped, then shuffles.
+described-player-searches	Scheming Symmetry	Each of them searches their library for a card, then shuffles and puts that card on top.
+turn-described-face-down-or-up	Experimental Lab // Staff Room	turn that creature face up or put a +1/+1 counter on it.
+turn-described-face-down-or-up	Illithid Harvester // Plant Tadpoles	turn any number of target tapped nontoken creatures face down.
+turn-described-face-down-or-up	Illithid Harvester // Plant Tadpoles	They're 2/2 Horror creatures.
+turn-described-face-down-or-up	Grimoire Thief	Turn all cards exiled with this creature face up.
+turn-described-face-down-or-up	Break Open	Turn target face-down creature an opponent controls face up.
+unlock-locked-door	Ghostly Dancers	return an enchantment card from your graveyard to your hand or unlock a locked door of a Room you control.
+unlock-locked-door	Ghostly Keybearer	unlock a locked door of up to one target Room you control.
+player-becomes-designated	Starscream, Power Hungry // Starscream, Seeker Leader	that player becomes the monarch.
+players-gain-control-around-the-table	Inniaz, the Gale Force	each player gains control of a nonland permanent of your choice controlled by the player to their right.
+ward-other-cost	Auntie Ool, Cursewretch	Ward - Blight 2
+ward-other-cost	The Serpent Society	Ward - Get five poison counters
+ward-other-cost	Axebane Ferox	Ward - Collect evidence 4
+ward-other-cost	Titania, Rugged Rumbler	Ward - Discard a card or pay {2}
+x-value-limited	Soul Burn	Spend only black and/or red mana on X.
+x-value-limited	Emblazoned Golem	Spend only colored mana on X.
+x-value-limited	Consume Spirit	Spend only black mana on X.
+x-value-limited	Winter's Chill	X can't be greater than the number of snow lands you control.
+x-value-limited	Ertai's Meddling	X can't be 0.
+cost-paid-another-way	Asmoranomardicadaistinaculdacar	As long as you've discarded a card this turn, you may pay {B/R} to cast this spell.
+cost-paid-another-way	Liesa, Shroud of Dusk	Rather than pay {2} for each previous time you've cast this spell from the command zone this game, pay 2 life that many times.
+cost-paid-another-way	Weftwalking	The first spell each player casts during each of their turns may be cast without paying its mana cost.
+cost-paid-another-way	Dream Halls	Rather than pay the mana cost for a spell, its controller may discard a card that shares a color with that spell.
+next-spell-of-chosen-type-free	Eye of Ojer Taq // Apex Observatory	The next spell you cast this turn of the chosen type can be cast without paying its mana cost.
+cast-as-though-flash-described	The Blue Spirit	You may cast the first creature spell you cast each turn as though it had flash.
+cast-as-though-flash-described	Tegwyll's Scouring	You may cast this spell as though it had flash by tapping three untapped creatures you control with flying in addition to paying its other costs.
+cast-as-though-flash-described	Progenitor's Icon	The next spell of the chosen type you cast this turn can be cast as though it had flash.
+cast-as-though-flash-described	Quicken	The next sorcery spell you cast this turn can be cast as though it had flash.
+cast-as-though-flash-described	Scout's Warning	The next creature card you play this turn can be played as though it had flash.
+cast-as-though-flash-described	Ride the Avalanche	The next spell you cast this turn can be cast as though it had flash.
+cast-as-though-flash-described	Rootwater Shaman	You may cast Aura spells with enchant creature as though they had flash.
+costs-cant-be-paid-with	Angel of Jubilation	Players can't pay life or sacrifice creatures to cast spells or activate abilities.
+loyalty-permission-described	Jace's Machinations	Until end of turn, you may activate loyalty abilities of Jace planeswalkers you control on any player's turn any time you could cast an instant.
+loyalty-permission-described	The Chain Veil	For each planeswalker you control, you may activate one of its loyalty abilities once this turn as though none of its loyalty abilities have been activated this turn.
+delayed-trigger-described	Narset Transcendent	When you next cast an instant or sorcery spell from your hand this turn, it gains rebound.
+delayed-trigger-described	Showdown of the Skalds	Whenever you cast a spell this turn, put a +1/+1 counter on target creature you control.
+delayed-trigger-this-turn	Cryptek	When that creature dies this turn, return it to the battlefield tapped under your control.
+lose-game-at-next-end-step	Glorious End	At the beginning of your next end step, you lose the game.
+delayed-trigger-this-turn	The Girl in the Fireplace	Whenever a creature you control deals combat damage to a player this turn, time travel.
+delayed-trigger-described	Medomai's Prophecy	When you cast a spell with the chosen name for the first time this turn, draw two cards.
+delayed-trigger-described	Basri, Devoted Paladin	Whenever a creature attacks this turn, put a +1/+1 counter on it.
+delayed-trigger-described	Harsh Justice	This turn, whenever an attacking creature deals combat damage to you, it deals that much damage to its controller.
+text-changed-as-described	Exchange of Words	For as long as this enchantment remains on the battlefield, exchange the text boxes of those creatures.
+text-changed-as-described	Artificial Evolution	Change the text of target spell or permanent by replacing all instances of one creature type with another.
+text-changed-as-described	Swirl the Mists	All instances of color words in the text of spells and permanents are changed to the chosen color word.
+text-changed-as-described	Volrath's Shapeshifter	As long as the top card of your graveyard is a creature card, this creature has the full text of that card and has the text "{2}: Discard a card."
+power-exchanged-for-a-time	Serene Master	exchange its power and the power of target creature it's blocking until end of combat.
+deck-or-command-zone-rule	Cryptic Spires	As you create your deck, circle two of the colors below.
+deck-or-command-zone-rule	Tolabow, Loch Rascal	If this is your commander, the color identity of instant and sorcery cards in your deck can include one color of your choice not in your commander's color identity, and your deck can have any basic land cards.
+coin-flips-come-up-heads	Edgar, King of Figaro	The first time you flip one or more coins each turn, those coins come up heads and you win those flips.
+devotion-increased	Altar of the Pantheon	Your devotion to each color and each combination of colors is increased by one.
+described-player-wins	Hedron Alignment	If you do, you win the game if you own a card named this in exile, in your hand, in your graveyard, and on the battlefield.
+gives-emblem	Rowan Kenrith	Target player gets an emblem with "Whenever you activate an ability that isn't a mana ability, copy it. You may choose new targets for the copy."
+gives-emblem	Garruk, Apex Predator	Target opponent gets an emblem with "Whenever a creature attacks you, it gets +5/+5 and gains trample until end of turn."
+repeat-process	Equipoise	Repeat this process for artifacts and creatures.
+repeat-process	Tyrant of Discord	If a nonland permanent is sacrificed this way, repeat this process.
+repeat-process	Scalpelexis	If two or more of those cards have the same name, repeat this process.
+x-defined-by-words	Spoils of War	X is the number of artifact and/or creature cards in an opponent's graveyard as you cast this spell.
+round-each-time	Pox	Round up each time.
+round-each-time	Hydroid Krasis	Round down each time.
+mana-spending-described	Sunken Citadel	Spend this mana only to activate abilities of land sources.
+mana-spending-described	Emblazoned Golem	No more than one mana of each color may be spent this way.
+player-may-pay-described	Hylda of the Icy Crown	you may pay {1}.
+player-may-pay-described	Arcum's Whistle	That player may pay {X}, where X is that creature's mana value.
+other-player-may-act	Ice Cave	any other player may pay that spell's mana cost.
+player-may-pay-described	Voltstorm Angel	you may pay {E}{E}.
+unattach-equipment	Carry Away	unattach enchanted Equipment.
+unattach-equipment	Disarm	Unattach all Equipment from target creature.
+may-look-at-hidden-cards	Smoke Teller	Look at target face-down creature.
+tap-or-untap-described	Early Harvest	Target player untaps all basic lands they control.
+tap-or-untap-described	Piracy	you may tap lands you don't control for mana.
+tap-or-untap-described	Tangle Wire	that player taps an untapped artifact, creature, or land they control for each fade counter on this artifact.
+tap-or-untap-described	Rising Waters	that player untaps a land they control.
+tap-or-untap-described	Hidden Strings	You may tap or untap target permanent, then you may tap or untap another target permanent.
+tap-or-untap-described	Shriekwood Devourer	untap up to X lands, where X is the greatest power among those creatures.
+goad-described	Death Kiss	goad up to X target creatures your opponents control.
+additional-cost-for-group	Chorus of the Conclave	As an additional cost to cast creature spells, you may pay any amount of mana.
+additional-cost-for-group	Drought	Spells cost an additional "Sacrifice a Swamp" to cast for each black mana symbol in their mana costs.
+additional-cost-for-group	Drought	Activated abilities cost an additional "Sacrifice a Swamp" to activate for each black mana symbol in their activation costs.
+additional-cost-for-group	Carth the Lion	Planeswalkers' loyalty abilities you activate cost an additional [+1] to activate.
+additional-cost-for-group	Phyrexian Purge	This spell costs 3 life more to cast for each target.
+described-creature-deals-damage	Asmoranomardicadaistinaculdacar	Target creature deals 6 damage to itself.
+described-creature-deals-damage	Aura Barbs	Each enchantment deals 2 damage to its controller, then each Aura attached to a creature deals 2 damage to the creature it's attached to.
+keywords-by-own-quality	Scion of Draco	Each creature you control has vigilance if it's white, hexproof if it's blue, lifelink if it's black, first strike if it's red, and trample if it's green.
+keywords-by-own-quality	Aurelia, Exemplar of Justice	Until end of turn, that creature gets +2/+0, gains trample if it's red, and gains vigilance if it's white.
+gets-counted-bonus	Embiggen	Until end of turn, target non-Brushwagg creature gets +1/+1 for each supertype, card type, and subtype it has.
+gets-counted-bonus	Diligent Zookeeper	Each non-Human creature you control gets +1/+1 for each of its creature types, to a maximum of 10.
+gets-counted-bonus	Phyrexian Ingester	This creature gets +X/+Y, where X is the exiled creature card's power and Y is its toughness.
+gets-counted-bonus	Dark Matter Manipulator	This creature gets +2/+0 for every seven cards in your graveyard.
+must-target-flagbearer	Coalition Flag	While an opponent is choosing targets as part of casting a spell they control or activating an ability they control, that player must choose at least one Flagbearer on the battlefield if able.
+lethal-damage-by-power	Zilortha, Strength Incarnate	Lethal damage dealt to creatures you control is determined by their power rather than their toughness.
+stays-with-no-loyalty	Sanctum Lurker	Planeswalkers you control aren't put into their owners' graveyards for having 0 loyalty.
+draws-from-the-bottom	River Song	You draw cards from the bottom of your library rather than the top.
+losing-unspent-mana-costs-life	Yurlok of Scorch Thrash	A player losing unspent mana causes that player to lose that much life.
+noted-or-counted-for-later	Rumbling Ruin	count the number of +1/+1 counters on creatures you control.
+noted-or-counted-for-later	Bell Borca, Spectral Sergeant	Note the mana value of each card as it's put into exile.
+counts-as-another-card-name	Diligent Farmhand	If this card is in a graveyard, effects from spells named Muscle Burst count it as a card named Muscle Burst.
+ignore-this-effect-for	Damping Engine	That player may sacrifice a permanent of their choice for that player to ignore this effect until end of turn.
+ignore-this-effect-for	Siren's Call	Ignore this effect for each creature the player didn't control continuously since the beginning of the turn.
+put-seen-cards-as-described	Gelatinous Cube	Put target creature card with mana value X exiled with this creature into its owner's graveyard.
+put-seen-cards-as-described	Choco, Seeker of Paradise	You may put one of them into your hand.
+put-seen-cards-as-described	Choco, Seeker of Paradise	Then put any number of land cards from among them onto the battlefield tapped and the rest into your graveyard.
+put-seen-cards-as-described	The Creation of Avacyn	You may put the exiled card onto the battlefield if it's a creature card.
+put-seen-cards-as-described	Glint Raker	Put an artifact card revealed this way into your hand and the rest into your graveyard.
+put-seen-cards-as-described	Eye of Yawgmoth	Put one into your hand and exile the rest.
+put-seen-cards-as-described	Pull from Eternity	Put target face-up exiled card into its owner's graveyard.
+put-seen-cards-as-described	Prince of Thralls	put that card onto the battlefield under your control unless that opponent pays 3 life.
+return-described-objects	Call Damage Control	Return those cards from your graveyard to your hand.
+return-described-objects	Squirming Emergence	Return to the battlefield target nonland permanent card in your graveyard with mana value less than or equal to the number of permanent cards in your graveyard.
+return-described-objects	Split the Party	Return half the creatures they control to their owner's hand, rounded up.
+return-described-objects	Takklemaggot	If the player does, return this card to the battlefield under your control attached to that creature.
+return-described-objects	Takklemaggot	If they don't, return this card to the battlefield under your control as a non-Aura enchantment.
+return-described-objects	Trial // Error	Return all creatures blocking or blocked by target creature to their owner's hand.
+stated-replacement-effect	Undead Alchemist	If a Zombie you control would deal combat damage to a player, instead that player mills that many cards.
+stated-replacement-effect	Reed Richards, Smartest Man	The first time you would draw a card each turn except the first card you draw during each of your draw steps, you draw four cards instead.
+stated-replacement-effect	Abandoned Sarcophagus	If a card that has a cycling ability would be put into your graveyard from anywhere and it wasn't cycled, exile it instead.
+stated-replacement-effect	Parallel Thoughts	If you would draw a card, you may instead put the top card of the pile you exiled into your hand.
+action-repeated-instead	Topography Tracker	If a creature you control would explore, instead it explores, then it explores again.
+stated-replacement-effect	Land Equilibrium	If an opponent who controls at least as many lands as you do would put a land onto the battlefield, that player instead puts that land onto the battlefield then sacrifices a land of their choice.
+remove-counters-instead	Freyalise's Winds	If a permanent with a wind counter on it would untap during its controller's untap step, remove all wind counters from it instead.
+stated-replacement-effect	Harsh Judgment	If an instant or sorcery spell of the chosen color would deal damage to you, it deals that damage to its controller instead.
+stated-restriction	Bothersome Quasit	Goaded creatures your opponents control can't block.
+stated-restriction	Autumn's Veil	Spells you control can't be countered by blue or black spells this turn, and creatures you control can't be the targets of blue or black spells this turn.
+stated-restriction	Eriette of the Charmed Apple	Each creature that's enchanted by an Aura you control can't attack you or planeswalkers you control.
+choose-odd-or-even	Twins of Discord	Creatures with mana value of that quality can't block this turn.
+stated-restriction	Xanathar, Guild Kingpin	Until end of turn, that player can't cast spells, you may look at the top card of their library any time, you may play the top card of their library, and you may spend mana as though it were mana of any color to cast spells this way.
+stated-restriction	Garland, Royal Kidnapper	Creatures you control but don't own get +2/+2 and can't be sacrificed.
+stated-restriction	Hawkeye, Master Marksman	Net - Target creature can't block this turn.
+stated-restriction	Sash and Waistcoat, Unmen	it can't be blocked this combat.
+stated-permission	Fblthp, Lost on the Range	You may plot nonland cards from the top of your library.
+stated-permission	Into the Pit	You may cast spells from the top of your library by sacrificing a nonland permanent in addition to paying their other costs.
+stated-permission	Curse of Hospitality	Until end of turn, that creature's controller may play that card and they may spend mana as though it were mana of any color to cast that spell.
+stated-permission	Chandra, Dressed to Kill	You may cast red spells from among them this turn.
+stated-permission	Galea, Kindler of Hope	You may cast Aura and Equipment spells from the top of your library.
+stated-permission	Wish	You may play a card you own from outside the game this turn.
+stated-permission	Harness the Storm	you may cast target card with the same name as that spell from your graveyard.
+stated-permission	Null Summoner	As long as there are seven or more cards in your graveyard, you may cast the exiled card, and mana of any type can be spent to cast that spell.
+stated-conditional-static	Storage Matrix	As long as this artifact is untapped, each player chooses artifact, creature, or land during their untap step.
+stated-conditional-static	The Muckslinger Gang	Each other creature you control gets +3/+3 as long as it's not attacking or blocking.
+stated-conditional-static	Seton's Desire	As long as there are seven or more cards in your graveyard, all creatures able to block enchanted creature do so.
+stated-conditional-static	Deadly Wanderings	As long as you control exactly one creature, that creature gets +2/+0 and has deathtouch and lifelink.
+stated-conditional-static	Sheltering Prayers	Basic lands each player controls have shroud as long as that player controls three or fewer lands.
+stated-conditional-static	Duplicant	As long as a card exiled with this creature is a creature card, this creature has the power, toughness, and creature types of the last creature card exiled with it.
+stated-conditional-static	Goddric, Cloaked Reveler	As long as two or more nonland permanents entered the battlefield under your control this turn, this is a Dragon with base power and toughness 4/4, flying, and "{R}: Dragons you control get +1/+0 until end of turn."
+ability-while-counter-remains	Olinda the Oblivious	Each of those creatures has "At the beginning of your upkeep, you lose 2 life" for as long as it has an odor counter on it.
+players-choose-words	Master of Ceremonies	For each player who chose money, you and that player each create a Treasure token.
+repeat-for-each-described	Jared Carthalion	For each of them, put a number of +1/+1 counters on it equal to the number of colors it is.
+repeat-for-each-described	Geth's Summons	For each opponent who has three or more poison counters as you cast this spell, put up to one target creature card from that player's graveyard onto the battlefield under your control.
+repeat-for-each-described	Liberated Livestock	For each of those tokens, you may put an Aura card from your hand and/or graveyard onto the battlefield attached to it.
+repeat-for-each-described	Rock Hydra	For each 1 damage that would be dealt to this creature, if it has a +1/+1 counter on it, remove a +1/+1 counter from it and prevent that 1 damage.
+repeat-for-each-described	Rite of Ascension	for each opponent you attacked this turn, create a tapped and attacking 2/1 red Klingon Warrior creature token with haste.
+repeat-for-each-described	Incite Rebellion	For each player, this deals damage to that player and each creature that player controls equal to the number of creatures they control.
+repeat-for-each-described	Olinda the Oblivious	for each opponent, put an odor counter on up to one target creature that player controls without an odor counter on it.
+create-described-tokens	Minsc & Boo, Timeless Heroes	you may create Boo, a legendary 1/1 red Hamster creature token with trample and haste.
+create-described-tokens	Battle at the Helvault	Create Avacyn, a legendary 8/8 white Angel creature token with flying, vigilance, and indestructible.
+create-described-tokens	Tamiyo, Compleated Sage	Create Tamiyo's Notebook, a legendary colorless Book artifact token with "Spells you cast cost {2} less to cast" and "{T}: Draw a card."
+create-described-tokens	Volo, Itinerant Scholar	create Volo's Journal, a legendary colorless Book artifact token with hexproof and "Whenever you cast a creature spell, note one of its creature types that hasn't been noted for Volo's Journal."
+create-predefined-token	Overencumbered	enchanted opponent creates a Clue token, a Food token, and a Junk token.
+create-described-tokens	Ellie, Brick Master	that attacking player creates a tapped 1/1 black Fungus Zombie creature token named Cordyceps Infected that's attacking that opponent.
+create-described-tokens	Rufus Shinra	create Darkstar, a legendary 2/2 white and black Dog creature token.
+create-described-tokens	The War Games	Each player creates three tapped 1/1 white Warrior creature tokens.
+create-predefined-token	Visions of Phyrexia	create a tapped Powerstone token.
+skip-step	Stonehorn Dignitary	target opponent skips their next combat phase.
+skip-step	Blinding Angel	that player skips their next combat phase.
+skip-step	Moment of Silence	Target player skips their next combat phase this turn.
+skip-step	Empty City Ruse	Target opponent skips all combat phases of their next turn.
+skip-step	Fatespinner	The player skips each instance of the chosen step or phase this turn.
+skip-step	False Peace	Target player skips all combat phases of their next turn.
+skip-step	Eater of Days	you skip your next two turns.
+lose-half-life	Pox	Each player loses a third of their life, then discards a third of the cards in their hand, then sacrifices a third of the creatures they control of their choice, then sacrifices a third of the lands they control of their choice.
+die-result-row	Celebr-8000	2 - menace
+die-result-row	Celebr-8000	3 - vigilance
+die-result-row	Celebr-8000	4 - lifelink
+die-result-row	Celebr-8000	5 - flying
+die-result-row	Celebr-8000	6 - indestructible
+die-result-row	Six-Sided Die	2 - Put two -1/-1 counters on it.
+die-result-row	Six-Sided Die	3 - this deals 3 damage to it and you gain 3 life.
+die-result-row	Six-Sided Die	4 - It gets -4/-4 until end of turn.
+others-enter-tapped	Due Respect	Permanents enter tapped this turn.
+play-with-revealed	Enduring Renewal	Play with your hand revealed.
+gains-keyword-of-choice	Gabriel Angelfire	this gains that ability until your next upkeep.
+gains-keyword-of-choice	Angelic Skirmisher	Creatures you control gain that ability until end of turn.
+gains-keyword-of-choice	Ballroom Brawlers	this creature and up to one other target creature you control both gain your choice of first strike or lifelink until end of turn.
+gains-keyword-of-choice	Gideon Blackblade	Up to one other target creature you control gains your choice of vigilance, lifelink, or indestructible until end of turn.
+is-stated-colour	Mycosynth Lattice	All cards that aren't on the battlefield, spells, and permanents are colorless.
+is-stated-type	Duplicant	It's still a Shapeshifter.
+landcycling-described	Hobbit Hole	Halflingcycling {4}
+group-is-goaded	The War Games	The tokens are goaded for as long as this Saga remains on the battlefield.
+group-is-goaded	Balefang the Unslayable	The token is goaded for the rest of the game.
+group-has-quoted-ability	Martyrdom	Until end of turn, target creature you control gains "{0}: The next 1 damage that would be dealt to target creature, planeswalker, or player this turn is dealt to this creature instead."
+group-has-quoted-ability	Balduvian Shaman	That enchantment gains "Cumulative upkeep {1}."
+group-has-quoted-ability	Smoke Spirits' Aid	Those tokens have enchant creature and "When enchanted creature dies, it deals 1 damage to its controller and you create a Treasure token."
+group-has-quoted-ability	Llanowar Greenwidow	It gains "If this permanent would leave the battlefield, exile it instead of putting it anywhere else."
+ability-while-counter-remains	Obsidian Fireheart	For as long as that land has a blaze counter on it, it has "At the beginning of your upkeep, this land deals 1 damage to you."
+your-spells-have-keyword	Saheeli, the Gifted	The next spell you cast this turn has affinity for artifacts.
+your-spells-have-keyword	Don & Raph, Hard Science	the next noncreature spell you cast this turn has affinity for artifacts.
+your-spells-have-keyword	Yume, Chronicler of Valor	The first spell you cast during each of your turns has assist.
+must-be-blocked-described	Gorm the Great	this must be blocked if able, and this must be blocked by two or more creatures if able.
+exile-all-described	Calamity of the Titans	Exile each creature and planeswalker with mana value less than the revealed card's mana value.
+exile-all-described	Sphere of Annihilation	exile this artifact, all creatures and planeswalkers with mana value less than or equal to the number of void counters on it, and all creature and planeswalker cards in graveyards with mana value less than or equal to the number of void counters on it.
+destroy-all-described	Duneblast	Destroy the rest.
+destroy-all-described	Venomous Fangs	destroy the other creature.
+exile-with-counter	All Hallow's Eve	Exile this with two scream counters on it.
+exile-with-counter	Epochrasite	exile it with three time counters on it and it gains suspend.
+control-player-turn	Cruel Entertainment	The first player controls the second player during the second player's next turn, and the second player controls the first player during the first player's next turn.
+exchange-control	Cultural Exchange	Those players exchange control of those creatures.
+reselect-attacked-player-or-permanent	Portal Manipulator	Those creatures are now attacking that player.
+base-pt-becomes-equal-to	Wall of Tombstones	this creature's base toughness becomes equal to 1 plus the number of creature cards in your graveyard.
+base-pt-becomes-equal-to	Sentinel	{0}: This creature's base toughness becomes equal to 1 plus the power of target creature blocking or blocked by this creature.
+base-pt-becomes-equal-to	Sworn Defender	{1}: This creature's power becomes the toughness of target creature blocking or being blocked by this creature minus 1 until end of turn, and its toughness becomes 1 plus the power of that creature until end of turn.
+random-choice	Sinister Waltz	Return two of them at random to the battlefield and put the other on the bottom of your library.
+move-counters	Simic Guildmage	Move a +1/+1 counter from target creature onto another target creature with the same controller.
+move-counters	Bioshift	Move any number of +1/+1 counters from target creature onto another target creature with the same controller.
+grants-keyword-to-cards	Desdemona, Freedom's Edge	target creature card in your graveyard that's an artifact or that has mana value 3 or less gains escape until end of turn.
+grants-keyword-to-cards	Desdemona, Freedom's Edge	The escape cost is equal to its mana cost plus exile two other cards from your graveyard.
+grants-keyword-to-cards	Scotty, Miracle Worker	The beam me up cost is equal to that spell's mana cost.
+villainous-choice	Midnight Crusader Shuttle	defending player faces a villainous choice - That player sacrifices a creature of their choice, or you gain control of a creature of your choice that player controls until end of turn.
+keyword-cost-reduced-as-described	Dragonfire Blade	Equip {4}. This ability costs {1} less to activate for each color of the creature it targets.
+keyword-cost-reduced-as-described	Belt of Giant Strength	Equip {10}. This ability costs {X} less to activate, where X is the power of the creature it targets.
+keyword-cost-reduced-as-described	Fugitive Codebreaker	Disguise {5}{R}. This cost is reduced by {1} for each instant and sorcery card in your graveyard.
+double-power-toughness	Tifa's Limit Break	Triple target creature's power and toughness until end of turn.
+instruction-unless-player-acts	Rhystic Syphon	Unless target player pays {3}, that player loses 5 life and you gain 5 life.

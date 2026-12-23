@@ -33,7 +33,7 @@ import { characteristicsOf, layerFor } from "./cr600_spells_and_abilities/layers
 import { allocateTimestamp, NO_OBJECT, type ObjectId } from "../kernel/ids";
 import { charsManaValue, hasKeyword, hasSubtype, hasType } from "./cr200_parts_of_a_card/characteristics";
 import { shuffle } from "../kernel/random";
-import { creatureTypesOf } from "./cr200_parts_of_a_card/typeline";
+import { creatureTypesOf, subtypeKind } from "./cr200_parts_of_a_card/typeline";
 import { addMana, manaOfKind, removeMana, type ManaKind, type ManaRider } from "./mana/pool";
 import { fromIR, increasedBy, parseCost, plus, reducedBy, reducedByMana, type ManaCost } from "./mana/cost";
 import { canProduceFor } from "./cr600_spells_and_abilities/mana_host";
@@ -47,7 +47,7 @@ import { QUOTED_ABILITIES } from "./quoted_abilities";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -133,6 +133,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "damage-to-described-recipients": (e) => describedDamageOf(String(e.text ?? "")) !== null,
   "divided-damage": (e) => dividedDamageOf(String(e.text ?? "")) !== null,
   "damage-to-each-of-n-targets": (e) => eachTargetDamageOf(String(e.text ?? "")) !== null,
+  "attached-object-static": (e) => attachedStaticOf(String(e.text ?? "")) !== null,
   "spell-count-limit": (e) => spellLimitOf(String(e.text ?? "")) !== null,
   "damage-cant-be-prevented": (e) => unpreventableOf(String(e.text ?? "")) !== null,
   "mana-production-multiplied": (e) => manaMultiplierOf(String(e.text ?? "")) !== null,
@@ -1262,7 +1263,10 @@ export function unbuiltPlaceholders(ability: Ability, wantFlag = ""): string[] {
       const rule = String(obj.rule ?? "");
       const flags = placeholderFlags(obj);
       const built = IMPLEMENTED_DUMMIES.has(rule) && (UNDERSTOOD[rule]?.(obj as unknown as Effect) ?? true);
-      if (!built && !flags.has("bonus") && (wantFlag === "" || flags.has(wantFlag))) out.push(rule);
+      // Named in a trigger's, cost's or chapter's body where its builder hasn't checked it
+      // (dummies.py UNCHECKED, engine/status/body_kinds.json): off, built or bonus alike.
+      const unchecked = (list(obj.keywords as never) as unknown[]).includes("unchecked-context");
+      if ((unchecked || (!built && !flags.has("bonus"))) && (wantFlag === "" || flags.has(wantFlag))) out.push(rule);
     }
     // A placeholder cost component (a `rule` on it), when the parser writes one.
     if (obj.$ === "CostComponent" && typeof obj.rule === "string" && obj.rule !== "" && !IMPLEMENTED_DUMMIES.has(obj.rule)) out.push(obj.rule);
@@ -1291,7 +1295,7 @@ export function isInactive(ability: Ability): boolean {
 export function activeAbilities(abilities: readonly Ability[]): readonly Ability[] {
   const kept = abilities.some(isInactive) ? abilities.filter((a) => !isInactive(a)) : abilities;
   return kept.some(isExpanded)
-    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : isDividedDamage(a) ? dividedDamageSpell(a) : isEachTargetDamage(a) ? eachTargetDamageSpell(a) : isPreventAllStatic(a) ? preventAllStatic(a) : isDescribedDamage(a) ? describedDamageAbility(a) : isCopyAbility(a) ? copyAbility(a) : isBlockerFilterStatic(a) ? blockerFilterStatic(a) : isDamageStatic(a) ? damageStatic(a) : isGainControl(a) ? gainControlAbility(a) : isPtCount(a) ? ptCountStatic(a) : a))
+    ? kept.map((a) => (isGraveyardKeyword(a) ? graveyardActivation(a) : isHarmonize(a) ? harmonizeCost(a) : isImpending(a) ? impendingCost(a) : isMiracle(a) ? miracleCost(a) : isPlot(a) ? plotActivation(a) : isBloodMoon(a) ? bloodMoonStatic(a) : isCounterReplacement(a) ? counterReplacementStatic(a) : isLace(a) ? laceSpell(a) : isDividedDamage(a) ? dividedDamageSpell(a) : isEachTargetDamage(a) ? eachTargetDamageSpell(a) : isPreventAllStatic(a) ? preventAllStatic(a) : isDescribedDamage(a) ? describedDamageAbility(a) : isCopyAbility(a) ? copyAbility(a) : isBlockerFilterStatic(a) ? blockerFilterStatic(a) : isDamageStatic(a) ? damageStatic(a) : isGainControl(a) ? gainControlAbility(a) : isPtCount(a) ? ptCountStatic(a) : isAttachedStatic(a) ? attachedStatic(a) : a))
     : kept;
 }
 
@@ -2166,7 +2170,7 @@ function ptCountStatic(a: Ability): Ability {
 }
 
 const isBloodMoon = (a: Ability): boolean => list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "nonbasic-lands-are-type" && bloodMoonTypeOf(String(e.text ?? "")) !== null);
-const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a) || isDividedDamage(a) || isEachTargetDamage(a) || isPreventAllStatic(a) || isDescribedDamage(a) || isCopyAbility(a) || isBlockerFilterStatic(a) || isDamageStatic(a) || isGainControl(a) || isPtCount(a);
+const isExpanded = (a: Ability): boolean => isGraveyardKeyword(a) || isHarmonize(a) || isPlot(a) || isImpending(a) || isMiracle(a) || isBloodMoon(a) || isCounterReplacement(a) || isLace(a) || isDividedDamage(a) || isEachTargetDamage(a) || isPreventAllStatic(a) || isDescribedDamage(a) || isCopyAbility(a) || isBlockerFilterStatic(a) || isDamageStatic(a) || isGainControl(a) || isPtCount(a) || isAttachedStatic(a);
 
 /** "Nonbasic lands are Mountains." (Blood Moon, Harbinger of the Seas): the basic land type, or null. */
 export function bloodMoonTypeOf(text: string): string | null {
@@ -2201,6 +2205,199 @@ function bloodMoonStatic(a: Ability): Ability {
     ],
   } as unknown as Ability;
   EXPANDED.set(a, out);
+  return out;
+}
+
+// -- attached-object-static (CR 613.1, 301.5, 303.4) ------------------------------------
+
+/** The object an Aura or Equipment is attached to, as the parser's own readings name it. */
+const ATTACHED_OBJECT = (): Record<string, unknown> => ({ $: "ObjectFilter", has_attached: { $: "ObjectFilter", source_only: true } });
+
+/** Keywords the engine carries out when granted by name (the parser's IR for "has flying" etc.). */
+const ATTACHED_KEYWORDS = new Set([
+  "flying", "first strike", "double strike", "deathtouch", "defender", "haste", "hexproof", "indestructible", "lifelink",
+  "menace", "reach", "trample", "vigilance", "shroud", "intimidate", "fear", "shadow", "horsemanship", "skulk", "infect", "wither",
+]);
+
+/** "ward {N}" as the parser grants it (Secret Invasion: "Enchanted creature has ward {2}."), CR 702.21a. */
+function wardAbility(n: number): Record<string, unknown> {
+  return {
+    $: "Ability", kind: ir("AbilityKind.TRIGGERED"), keyword: "Ward", text: "Ward",
+    trigger: {
+      $: "TriggerCondition", event_kinds: { $set: [ir("EventKind.TARGETED")] }, subject: { $: "ObjectFilter", source_only: true },
+      source: { $: "ObjectFilter", zones: { $set: [Zone.STACK] }, controller: ir("ControllerRelation.OPPONENT") },
+      text: "whenever this becomes the target of a spell or ability an opponent controls",
+    },
+    effects: [
+      {
+        $: "Effect", kind: ir("EffectKind.UNLESS_PAYS"), players: { $: "PlayerFilter", scope: ir("PlayerScope.TRIGGER_SOURCE_CONTROLLER") },
+        pay_cost: { $: "Cost", components: [{ $: "CostComponent", kind: ir("CostKind.MANA"), mana: { $: "ManaCost", symbols: [{ $: "ManaSymbol", kind: ir("ManaSymbolKind.GENERIC"), generic: n, text: `{${n}}` }] } }] },
+        children: [{ $: "Effect", kind: ir("EffectKind.COUNTER_SPELL"), targets: { $: "ObjectFilter", trigger_source: true, zones: { $set: [Zone.STACK] } }, text: "counter that spell or ability" }],
+        text: "unless that player pays the ward cost",
+      },
+    ],
+  };
+}
+
+const ATTACHED_COLOURS: Record<string, number> = { white: Color.WHITE, blue: Color.BLUE, black: Color.BLACK, red: Color.RED, green: Color.GREEN };
+
+/** One restriction on the attached object, as the parser writes "Enchanted creature can't block." (CR 101.2). */
+function attachedRestriction(acts: readonly [string, Record<string, unknown>?][], text: string): Record<string, unknown> {
+  return {
+    $: "Effect", kind: ir("EffectKind.RESTRICTION"), targets: ATTACHED_OBJECT(), duration: 0, text,
+    restrictions: acts.map(([act, extra]) => ({ $: "Restriction", act: ir(`Act.${act}`), subject: ATTACHED_OBJECT(), ...(extra ?? {}), text })),
+  };
+}
+
+/** Words naming creature types only ("Angel", "Spider Hero"), capitalised as printed (CR 205.3m). */
+function creatureTypeWords(words: string): string[] | null {
+  const out = words.split(" ");
+  return out.every((w) => /^[A-Z][a-z]+(?:-[a-z]+)?$/.test(w) && (subtypeKind(w) & CardType.CREATURE) !== 0) ? out : null;
+}
+
+/** The continuous effects one piece of the sentence makes, or null if the piece isn't read. */
+function attachedPiece(piece: string, read: { goaded: boolean }): Record<string, unknown>[] | null {
+  const p = piece.trim();
+  const lower = p.toLowerCase();
+  const target = ATTACHED_OBJECT;
+  let m = /^gets ([+-]\d+)\/([+-]\d+)$/.exec(p);
+  // CR 613.4c, layer 7c.
+  if (m !== null) return [{ $: "Effect", kind: ir("EffectKind.MODIFY_PT"), targets: target(), amount: { $: "Value", constant: Number(m[1]) }, amount2: { $: "Value", constant: Number(m[2]) }, duration: 0, text: p }];
+  m = /^has base power and toughness (\d+)\/(\d+)$/.exec(p);
+  // CR 613.4b, layer 7b.
+  if (m !== null) return [{ $: "Effect", kind: ir("EffectKind.SET_PT"), targets: target(), amount: { $: "Value", constant: Number(m[1]) }, amount2: { $: "Value", constant: Number(m[2]) }, duration: 0, text: p }];
+  m = /^has (.+)$/.exec(p);
+  if (m !== null) {
+    // CR 613.1f, layer 6: keyword abilities granted as the parser grants them.
+    const granted: Record<string, unknown>[] = [];
+    for (const word of m[1]!.split("|")) {
+      const w = word.trim();
+      const ward = /^ward \{(\d+)\}$/.exec(w);
+      if (ward !== null) granted.push(wardAbility(Number(ward[1])));
+      else if (ATTACHED_KEYWORDS.has(w)) granted.push({ $: "Ability", kind: STATIC, text: w, keyword: w });
+      else return null;
+    }
+    return [{ $: "Effect", kind: ir("EffectKind.GRANT_ABILITY"), targets: target(), duration: 0, granted_abilities: granted, text: p }];
+  }
+  // CR 701.15b: goaded by the Aura's or Equipment's controller while attached (`staticGoaders`, read in combat.ts).
+  if (lower === "is goaded") {
+    read.goaded = true;
+    return [];
+  }
+  // CR 508.1d, as the parser reads "Enchanted creature attacks each combat if able." (Skin Invasion).
+  if (lower === "attacks each combat if able") return [{ $: "Effect", kind: ir("EffectKind.GRANT_ABILITY"), targets: target(), duration: 0, keywords: ["Attacks each combat if able"], text: p }];
+  // CR 508.1c, 509.1b, 509.1c (101.2: "can't" wins).
+  if (lower === "can't attack or block") return [attachedRestriction([["ATTACK"], ["BLOCK"]], p)];
+  if (lower === "can't attack") return [attachedRestriction([["ATTACK"]], p)];
+  if (lower === "can't block") return [attachedRestriction([["BLOCK"]], p)];
+  if (lower === "can't be blocked") return [attachedRestriction([["BE_BLOCKED"]], p)];
+  if (lower === "can't attack you or planeswalkers you control")
+    return [attachedRestriction([["ATTACK_PLAYER", { players: { $: "PlayerFilter" } }], ["ATTACK_PLANESWALKER", { counterpart: { $: "ObjectFilter", types_all: CardType.PLANESWALKER, controller: ir("ControllerRelation.YOU") } }]], p)];
+  // CR 502.3: it isn't untapped during its controller's untap step.
+  if (lower === "doesn't untap during its controller's untap step") return [attachedRestriction([["UNTAP_DURING_UNTAP_STEP"]], p)];
+  // CR 602.5: its activated abilities (mana and loyalty abilities among them, CR 605.1a, 606.3) can't be activated.
+  if (lower === "its activated abilities can't be activated") return [attachedRestriction([["ACTIVATE_ABILITY"], ["ACTIVATE_MANA_ABILITY"], ["ACTIVATE_LOYALTY_ABILITY"]], p)];
+  if (lower === "its activated abilities can't be activated unless they're mana abilities") return [attachedRestriction([["ACTIVATE_ABILITY"], ["ACTIVATE_LOYALTY_ABILITY"]], p)];
+  // CR 613.1f, layer 6: all its abilities, including ones granted earlier (CR 613.7).
+  if (lower === "loses all abilities") return [{ $: "Effect", kind: ir("EffectKind.REMOVE_ABILITIES"), targets: target(), duration: 0, text: p }];
+  // CR 205.4, 613.1d: a supertype added.
+  if (lower === "is legendary") return [{ $: "Effect", kind: ir("EffectKind.ADD_TYPE"), targets: target(), duration: 0, supertypes: ir("Supertype.LEGENDARY"), text: p }];
+  // CR 105.3, 613.1e: its colour is set ("is black").
+  m = /^is (white|blue|black|red|green)$/.exec(p);
+  if (m !== null) return [{ $: "Effect", kind: ir("EffectKind.SET_COLOR"), targets: target(), duration: 0, colors: ATTACHED_COLOURS[m[1]!], text: p }];
+  // CR 205.1b, 613.1d: "is a Knight in addition to its other types" adds creature types; "is an artifact ..." a card type.
+  m = /^is an? (.+) in addition to its other (?:creature )?types$/.exec(p);
+  if (m !== null) {
+    if (m[1] === "artifact") return [{ $: "Effect", kind: ir("EffectKind.ADD_TYPE"), targets: target(), duration: 0, types: CardType.ARTIFACT, text: p }];
+    const legendary = m[1]!.startsWith("legendary ");
+    const types = creatureTypeWords(legendary ? m[1]!.slice("legendary ".length) : m[1]!);
+    if (types === null) return null;
+    return [{ $: "Effect", kind: ir("EffectKind.ADD_TYPE"), targets: target(), duration: 0, keywords: types, ...(legendary ? { supertypes: ir("Supertype.LEGENDARY") } : {}), text: p }];
+  }
+  // CR 205.1a, 613.1d (and 105.3, 613.1e): "is a [colour] Zombie" sets its creature types (and colour); its card types stay.
+  m = /^is an? (?:(white|blue|black|red|green) )?([A-Z][A-Za-z -]*)$/.exec(p);
+  if (m !== null) {
+    const types = creatureTypeWords(m[2]!);
+    if (types === null) return null;
+    const out: Record<string, unknown>[] = [{ $: "Effect", kind: ir("EffectKind.ADD_TYPE"), rule: "replaces-types", targets: target(), duration: 0, keywords: types, text: p }];
+    if (m[1] !== undefined) out.push({ $: "Effect", kind: ir("EffectKind.SET_COLOR"), targets: target(), duration: 0, colors: ATTACHED_COLOURS[m[1]], text: p });
+    return out;
+  }
+  return null;
+}
+
+const ATTACHED_PIECE_START = /^(?:gets|has|is|can't|doesn't|loses|attacks|its activated)\b/;
+
+/**
+ * "Enchanted creature gets +2/+2, has menace, and is goaded." and the like:
+ * the sentence split into its comma/"and" pieces, each read as the
+ * continuous effect, restriction or requirement the parser builds for that
+ * piece alone ("Equipped creature gets +2/+0.", "Enchanted creature can't
+ * block."), all from one static ability of the Aura or Equipment, with its
+ * timestamp (CR 613.7e). Null unless every piece is read.
+ */
+export function attachedStaticOf(text: string): { effects: Record<string, unknown>[]; goaded: boolean } | null {
+  const m = /^(?:enchanted|equipped) (?:creature|permanent) (.+?)\.?$/i.exec(text.trim());
+  if (m === null) return null;
+  // "power and toughness" is one phrase; protect it from the "and" split.
+  const body = m[1]!.replace(/power and toughness/g, "power&toughness");
+  if (body.includes('"')) return null;
+  const pieces: string[] = [];
+  for (const raw of body.split(/,\s*(?:and\s+)?|\s+and\s+/)) {
+    const part = raw.trim().replace("power&toughness", "power and toughness");
+    if (part === "") return null;
+    if (ATTACHED_PIECE_START.test(part)) pieces.push(part);
+    // A keyword list goes on ("has flying, vigilance, and lifelink").
+    else if (pieces.length > 0 && /^has (?!base )/.test(pieces[pieces.length - 1]!)) pieces[pieces.length - 1] += `|${part}`;
+    else return null;
+  }
+  if (pieces.length < 1) return null;
+  const read = { goaded: false };
+  const effects: Record<string, unknown>[] = [];
+  for (const piece of pieces) {
+    const out = attachedPiece(piece, read);
+    if (out === null) return null;
+    effects.push(...out);
+  }
+  // Layer 6 in one ability: losing all abilities beside a grant would depend on their order (CR 613.7); not read.
+  const kinds = new Set(effects.map((e) => num(e.kind as never)));
+  if (kinds.has(ir("EffectKind.REMOVE_ABILITIES")) && kinds.has(ir("EffectKind.GRANT_ABILITY"))) return null;
+  return { effects, goaded: read.goaded };
+}
+
+const isAttachedStatic = (a: Ability): boolean => num(a.kind) === STATIC && list(a.effects).some((e) => num(e.kind) === DUMMY && e.rule === "attached-object-static" && attachedStaticOf(String(e.text ?? "")) !== null);
+
+/**
+ * The Aura's or Equipment's static ability as the pieces it is made of. A
+ * goad piece keeps the placeholder in the ability, where `staticGoaders`
+ * finds it (it is no continuous effect: CR 701.15b, goaded is a designation).
+ */
+function attachedStatic(a: Ability): Ability {
+  let out = EXPANDED.get(a);
+  if (out !== undefined) return out;
+  const effect = list(a.effects).find((e) => num(e.kind) === DUMMY && e.rule === "attached-object-static")!;
+  const read = attachedStaticOf(String(effect.text ?? ""))!;
+  out = { ...a, effects: [...read.effects, ...(read.goaded ? [effect] : [])] } as unknown as Ability;
+  EXPANDED.set(a, out);
+  return out;
+}
+
+/**
+ * CR 701.15b: the players goading this creature through a static "is
+ * goaded" of an Aura or Equipment attached to it: that permanent's
+ * controller, while it is attached and has the ability.
+ */
+export function staticGoaders(game: Game, obj: GameObject): PlayerId[] {
+  const out: PlayerId[] = [];
+  for (const id of obj.attachments) {
+    const attachment = game.objects.get(id);
+    if (attachment === undefined || attachment.zone !== Zone.BATTLEFIELD || attachment.phasedOut || attachment.attachedTo !== obj.id) continue;
+    for (const ability of characteristicsOf(game, attachment).abilities as readonly Ability[]) {
+      if (num(ability.kind) !== STATIC || flag(ability.unparsed)) continue;
+      const goads = list(ability.effects).some((e) => num(e.kind) === DUMMY && e.rule === "attached-object-static" && attachedStaticOf(String(e.text ?? ""))?.goaded === true);
+      if (goads && !out.includes(attachment.controller)) out.push(attachment.controller);
+    }
+  }
   return out;
 }
 
@@ -4254,7 +4451,7 @@ function defenderConditionOf(clause: string): DefenderCondition | null {
 
 /**
  * The attack-as-though-no-defender wordings read (CR 702.3b: a creature
- * with defender can't attack; these let it, CR 609.4b): "Creatures you
+ * with defender can't attack; these let it, CR 609.4): "Creatures you
  * control / Modified creatures you control / Wall creatures can attack as
  * though they didn't have defender."; "Enchanted Wall can ..."; "As long as
  * equipped creature has defender, it can ..." (only one with defender needs
@@ -4341,7 +4538,7 @@ function defenderConditionHolds(game: Game, source: GameObject, creature: GameOb
 }
 
 /**
- * CR 702.3b with a permission (CR 609.4b): whether something lets this
+ * CR 702.3b with a permission (CR 609.4): whether something lets this
  * creature attack as though it didn't have defender, checked as attackers
  * are declared (CR 508.1a).
  */

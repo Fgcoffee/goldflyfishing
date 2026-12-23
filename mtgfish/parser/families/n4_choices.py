@@ -42,12 +42,9 @@ _NO_SECOND = (
 DUMMIES = (
     # -- Tokens -----------------------------------------------------------------
     Dummy(
-        "create-named-legendary-token",
-        "create one token with the stated name (the words before the comma), the supertype legendary,"
-        " and the stated power, toughness, colours, types and abilities (keywords, a quoted ability);"
-        " the legend rule applies to it by that name (Boo, Angelo, Voja); where it says so, only if"
-        " you don't already control a creature with that name",
-        "111.4",
+        "create-described-tokens",
+        "",
+        "",
         whole=(
             _NO_SECOND
             + r"(?:if you don't control a creature named [^,.\"]+, )?create [^.:\"]+?, an? legendary"
@@ -56,10 +53,8 @@ DUMMIES = (
     ),
     Dummy(
         "create-token-of-named-card",
-        "create the stated number of tokens that are the card with the stated name (a Tarmogoyf"
-        " token, ten Scryb Sprites tokens), tapped if stated: each has the characteristics that card"
-        " has in the Oracle card reference; created by the player named",
-        "111.11",
+        "",
+        "",
         whole=(
             r"(?:(?:target (?:opponent|player)|each player|you) )?creates? "
             + _NUM
@@ -70,11 +65,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "create-several-different-tokens",
-        "create one token of each kind listed, all at once, each with its own power, toughness,"
-        " colours, types and keywords"
-        " (related: create-described-tokens, for the lists it matches)",
-        "111.3",
+        "create-described-tokens",
+        "",
+        "",
         whole=(
             _NO_SECOND
             + r"create an? (?:\d+/\d+ )?[^.,:\"]+? token(?: with [^.,:\"]+)?(?:, an? (?:\d+/\d+ )?[^.,:\"]+?"
@@ -82,22 +75,18 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "create-token-of-your-choice",
-        "as this resolves, choose one of the listed kinds of token and create one of it",
-        "608.2d",
+        "create-predefined-token",
+        "",
+        "",
         whole=(
             r"create your choice of an? [^.,:\"]+? token(?:, an? [^.,:\"]+? token)*,? or an? [^.,:\"]+?"
             r" token\.",
         ),
     ),
     Dummy(
-        "player-creates-tokens",
-        "the player or players named (each player, each opponent, the owner of this, the enchanted"
-        " opponent; those a clause picks out: who controls the fewest creatures, other than the"
-        " target) each create the stated tokens and own and control them; the number may be counted"
-        ' as this resolves ("for each quest counter on it", "X minus one", per life that player'
-        " paid)",
-        "111.2",
+        "create-described-tokens",
+        "",
+        "",
         whole=(
             r"(?!.*\bwhere x is\b)"
             + _NO_SECOND
@@ -107,10 +96,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "create-multicolored-tokens",
-        "create the stated tokens, each of which is all of the three or more colours listed"
-        ' ("that\'s red, green, and white")',
-        "105.2",
+        "create-described-tokens",
+        "",
+        "",
         whole=(
             rf"create {_NUM} \d+/\d+ {_COLOR}(?:, {_COLOR})+,? and {_COLOR} [^.,:\"]+? tokens?"
             r"(?: with [^.,:\"]+)?\.",
@@ -120,67 +108,54 @@ DUMMIES = (
     ),
     # -- Keyword abilities with an odd quality, cost or number --------------------
     Dummy(
-        "equip-quality",
-        "equip whose target must be one of the creature types listed, for the stated cost; at"
-        " sorcery speed"
-        " (related: equip-described, for one quality)",
-        "702.6c",
+        "equip-described",
+        "",
+        "",
         whole=(rf"equip [a-z]+(?:, [a-z]+)*,? or [a-z]+ {_COSTS}\.",),
     ),
     Dummy(
-        "equip-with-cost-reduction",
-        "an equip ability with the stated cost, reduced as it's activated by the stated amount for"
-        " each thing counted, or by {X} as defined (colours, counters or power of the creature it"
-        " targets; other Equipment you control)",
-        "601.2f",
+        "keyword-cost-reduced-as-described",
+        "",
+        "",
         whole=(
             rf"equip {_COSTS}\. this ability costs {_COSTS} less to activate"
             r"(?: for each [^.:\"]+|, where x is [^.:\"]+)\.",
         ),
     ),
     Dummy(
-        "typecycling-other-type",
-        "typecycling for the type named (a creature type, or two card types together, as in"
-        " artifact landcycling): the cost, discard this card, then search your library for a card"
-        " of that type, reveal it, put it into your hand and shuffle",
-        "702.29e",
+        "landcycling-described",
+        "",
+        "",
         whole=(rf"(?:[a-z]+ )?[a-z]+cycling {_COSTS}\.",),
     ),
     Dummy(
         "offering",
-        "[quality] offering: you may sacrifice a permanent of that quality as an additional cost;"
-        " then the spell costs its mana cost less and may be cast any time you could cast an"
-        " instant",
-        "702.48a",
+        "",
+        "",
         whole=(r"[a-z]+ offering\.",),
     ),
     Dummy(
-        "snow-landwalk",
-        "the creature can't be blocked as long as the defending player controls a snow land (of the"
-        " stated basic type, if one is stated)",
-        "702.14c",
+        "described-landwalk",
+        "",
+        "",
         whole=(r"snow (?:land|plains|island|swamp|mountain|forest)walk\.",),
     ),
     Dummy(
-        "ward-action-cost",
-        "ward whose cost is a keyword action (blight N, collect evidence N): the spell or ability is"
-        " countered unless its controller does it",
-        "702.21a",
+        "ward-other-cost",
+        "",
+        "",
         whole=(r"ward ?[-–—] ?(?:blight|collect evidence) \d+\.",),
     ),
     Dummy(
-        "keyword-with-counted-x",
-        "the keyword ability with its number X as the words define it, counted as its triggered"
-        " ability resolves (firebending, mobilize) or as the creature enters (devour)",
-        "608.2h",
+        "keyword-number-counted",
+        "",
+        "",
         whole=(r"(?:firebending|mobilize|devour) x(?:,? where x is [^.:\"]+)?\.",),
     ),
     Dummy(
-        "keyword-action-with-counted-x",
-        "do the keyword action named (amass, bolster, connive, discover, endure, incubate,"
-        " monstrosity, support) with its number X as the words define it, counted once as this"
-        ' resolves; "twice" or "X times" repeats the whole action',
-        "608.2h",
+        "keyword-action-as-described",
+        "",
+        "",
         whole=(
             r"(?:(?:target [^.,:\"]+|it|this) (?:connives|endures|explores)|amass [a-z]+|bolster|discover"
             r"|incubate|monstrosity|support) x(?: twice)?(?:,? where x is [^.:\"]+)?\.",
@@ -199,10 +174,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "other-player-does-keyword-action",
-        "the player named (each opponent, the exiled card's owner; you, for recruit) does the keyword action"
-        " (blight N, recruit, scry N, manifest dread) with their own cards and permanents",
-        "701.1",
+        "keyword-action-as-described",
+        "",
+        "",
         whole=(
             r"you recruit\.",
             r"(?:each (?:other )?(?:player|opponent)|(?:that|the) [a-z' ]+?)"
@@ -212,9 +186,8 @@ DUMMIES = (
     # -- Designations -------------------------------------------------------------
     Dummy(
         "goad-described",
-        "goad the creatures described (up to X targets, every creature with a chosen name): until"
-        " your next turn each attacks each combat if able, and a player other than you if able",
-        "701.15a",
+        "",
+        "",
         whole=(
             r"goad (?:all|each|any number of|up to (?:x|one|two|three|four)) [^.,:\"]+?"
             + _WHERE
@@ -222,11 +195,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "is-goaded-for-duration",
-        "the creature named (the enchanted one, the tokens just created) is goaded for as long as"
-        " stated (while the Aura is attached, while this remains, for the rest of the game) rather"
-        " than until a player's next turn",
-        "701.15b",
+        "group-is-goaded",
+        "",
+        "",
         whole=(
             r"(?:enchanted creature|the tokens?|those tokens|it) (?:is|are) goaded"
             r"(?: for (?:as long as|the rest of) [^.,:\"]+)?\.",
@@ -234,9 +205,8 @@ DUMMIES = (
     ),
     Dummy(
         "no-longer-suspected-or-goaded",
-        "the creatures named (this, every suspected creature, each creature you control) lose the"
-        " suspected or goaded designation",
-        "701.60a",
+        "",
+        "",
         whole=(
             r"(?:this|it|all suspected creatures|each creature you control) (?:is|are) no longer"
             r" (?:suspected|goaded)\.",
@@ -245,12 +215,8 @@ DUMMIES = (
     # -- Standing rules and restrictions --------------------------------------------
     Dummy(
         "activated-abilities-cant-be-activated",
-        "no player can activate the activated abilities (mana abilities included, unless the words"
-        " except them) of the permanents described: every artifact, your opponents' creatures, the"
-        " chosen or enchanted permanent; or the enchanted player can't activate the kinds of"
-        " ability stated"
-        " (related: chosen-name-cant-be-activated (built))",
-        "602.5",
+        "",
+        "",
         whole=(
             r"activated abilities of [^.:\"]+? can't be activated\.",
             r"enchanted (?:creature|permanent|artifact|land)'s activated abilities can't be activated\.",
@@ -260,31 +226,26 @@ DUMMIES = (
     ),
     Dummy(
         "several-extra-turns",
-        "the player named takes the stated number of extra turns after this one (or one for each"
-        " thing counted), added one at a time",
-        "500.7",
+        "",
+        "",
         whole=(
             r"(?:target player )?takes? (?:two|three|four|x) extra turns after this one\.",
             r"for each [^.,:\"]+, take an extra turn after this one\.",
         ),
     ),
     Dummy(
-        "skips-steps-or-turns",
-        "the players named skip the stated step of every turn (their untap or upkeep steps), or the"
-        " next one, or their next two turns; nothing scheduled in a skipped one happens"
-        " (related: skip-step)",
-        "614.10",
+        "skip-step",
+        "",
+        "",
         whole=(
             r"(?:players|each player|that player|you|target player) skips? (?:their|your)"
             r" (?:next )?(?:(?:two|three) )?(?:(?:untap|upkeep|draw) steps?|combat phases?|turns)\.",
         ),
     ),
     Dummy(
-        "untap-described-during-others-untap-step",
-        "untap the permanents described (each creature you control with a +1/+1 counter, all Archers"
-        " you control) during each other player's untap step, while the stated condition holds"
-        " (related: untap-during-others-untap-step (built), for its plainer groups)",
-        "502.3",
+        "untap-group-during-others-untap-step",
+        "",
+        "",
         whole=(
             r"(?:as long as [^.,:\"]+, )?untap (?:all|each) [^.,:\"]+? during each other player's untap"
             r" step\.",
@@ -298,20 +259,17 @@ DUMMIES = (
         whole=(r"(?:up to (?:x|one|two|three) (?:other )?target|all) [^.,:\"]+? phase out\.",),
     ),
     Dummy(
-        "cant-phase-in-or-out",
-        "the permanents named can't phase out (until your next upkeep), or no permanent can phase"
-        " in",
-        "101.2",
+        "cant-have-done-to-it",
+        "",
+        "",
         whole=(
             r"(?:until your next upkeep, )?(?:target permanent|this|permanents) can't phase (?:in|out)\.",
         ),
     ),
     Dummy(
-        "permanent-cant-be-acted-on",
-        "what's stated can't be done to the permanents named: be equipped, transform,"
-        " be turned face up (at any time, or during your turn), or have stun counters removed; an"
-        " effect or player that would do it does nothing",
-        "101.2",
+        "cant-have-done-to-it",
+        "",
+        "",
         whole=(
             r"(?:as long as enchanted creature is face down, it"
             r"|(?:this|stun counters|permanents your opponents control|[a-z -]+ you control)) can't (?:be"
@@ -331,11 +289,9 @@ DUMMIES = (
     ),
     # -- Types, colours and abilities (layers 4 to 7) -------------------------------
     Dummy(
-        "lands-become-land-type",
-        "the lands named are the stated basic land type (or the chosen one): it replaces their land"
-        " types and the abilities from their rules text, and they have its mana ability"
-        " (related: nonbasic-lands-are-type (built))",
-        "305.7",
+        "is-stated-type",
+        "",
+        "",
         whole=(
             rf"(?:lands you control|all {_BASIC}|basic lands of the first chosen type|this(?: land)?"
             rf"|that land) (?:are|is)(?: an?)? (?:{_BASIC}|the (?:first |second )?chosen type)"
@@ -343,11 +299,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "group-has-types-in-addition",
-        "the objects described have the stated types too: a creature type, the chosen one, every"
-        " creature type or every (nonbasic) land type, on top of the types they have; a basic land"
-        " type brings its mana ability",
-        "205.1b",
+        "is-stated-type",
+        "",
+        "",
         whole=(
             r"are (?!artifacts\b)[a-z]+ in addition to their other (?:creature )?types\.",
             r"(?!(?:as long|if|until)\b)(?!.*\b(?:have|has|gets?|gains?|loses?)\b)[^.,:\"]+? (?:is|are)"
@@ -358,11 +312,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "group-are-creatures",
-        "each permanent of the kind described is also a creature with the stated power and toughness"
-        " (or ones equal to its mana value or loyalty counters), colours, types and abilities,"
-        " keeping its other types where stated; while the stated turn lasts, if one is stated",
-        "613.1d",
+        "is-creature-with-stated-pt",
+        "",
+        "",
         whole=(
             r"(?:all [a-z]+|[a-z]+ you control) are \d+/\d+ (?:[a-z]+ )*creatures that are still"
             r" lands\.",
@@ -375,12 +327,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "this-is-creature-while",
-        "during the stated turns (yours, or everyone else's), or while the stated condition holds,"
-        " this is a creature with the stated power, toughness, types and abilities (still a"
-        " planeswalker, if stated)"
-        " (related: conditional-becomes-creature)",
-        "613.1d",
+        "is-stated-type",
+        "",
+        "",
         whole=(
             r"during (?:your turn|turns other than yours), this(?: [a-z]+)? is an? [^.,:\"]*?\bcreature\b"
             r"[^.,:\"]*\.",
@@ -388,11 +337,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "supertype-gained-or-lost",
-        "the objects named gain or lose the supertype legendary or snow: a permanent that becomes"
-        " legendary is subject to the legend rule, a snow land's mana is snow mana; from the static"
-        " ability for as long as it lasts, or from a resolved ability indefinitely",
-        "205.4b",
+        "is-stated-type",
+        "",
+        "",
         whole=(
             r"(?:all nonland permanents|enchanted (?:permanent|land|creature)|permanents with [a-z]+"
             r" counters on them|all lands|target (?:snow|nonsnow basic) land) (?:is|are|becomes?)"
@@ -402,10 +349,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "group-set-to-colour",
-        "every object of the kind described is the stated colour (or the chosen one, or colorless),"
-        " replacing its colours; and has the stated creature type too, where stated",
-        "105.3",
+        "is-stated-colour",
+        "",
+        "",
         whole=(
             rf"all [^.,:\"]+? are (?:{_COLOR}|colorless|the chosen color)"
             r"(?: and are [a-z]+ in addition to their other creature types)?\.",
@@ -425,10 +371,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "target-loses-named-ability",
-        "the target creature loses the abilities named (one of two listed, your choice of those"
-        " listed, all landwalk, protection from a colour) until end of turn",
-        "613.1f",
+        "loses-stated-ability",
+        "",
+        "",
         whole=(
             r"target creature loses (?!all (?:other )?abilities|all creature types|[a-z]+ and all\b)"
             r"(?:(?!\band (?:gets?|gains?|becomes?|has|is)\b)[^.])+?(?: until end of turn)?\.",
@@ -487,12 +432,9 @@ DUMMIES = (
     ),
     # -- Counters -------------------------------------------------------------------
     Dummy(
-        "group-enters-with-counters",
-        "a replacement: each permanent described (nontoken, legendary, colorless, face-down, of a"
-        " type) you control enters with the stated counters, the number fixed or counted as it"
-        " enters, or one of each kind on this"
-        " (related: others-enter-with-additional-counters (built), for its plainer wordings)",
-        "614.1c",
+        "others-enter-with-stated-counters",
+        "",
+        "",
         whole=(
             r"(?:each other )?(?:[a-z-]+ )*?you control enters? with (?:an additional|(?:one|two|three|x)"
             rf" additional|an additional x|an?) {_CTR} counters? on (?:it|them)"
@@ -503,9 +445,8 @@ DUMMIES = (
     ),
     Dummy(
         "cast-creature-enters-with-counters",
-        "the creature the trigger's (or this) spell becomes or returns enters with the stated"
-        " number of additional +1/+1 counters, fixed or counted as this resolves",
-        "614.1c",
+        "",
+        "",
         whole=(
             rf"that creature enters with (?:an|{_NUM}) additional [+-]\d+/[+-]\d+ counters? on it"
             r"(?: for each [^.:\"]+|,? where x is [^.:\"]+)?\.",
@@ -523,10 +464,8 @@ DUMMIES = (
     ),
     Dummy(
         "enters-with-several-kinds-of-counters",
-        "a replacement: this enters with one of each kind of counter listed, or with your choice of"
-        " two different counters from the list, or with a keyword and counted +1/+1 counters"
-        " (related: enters-with-counters (built), for one kind)",
-        "614.1c",
+        "",
+        "",
         whole=(
             rf"(?:this|it) enters with an? {_CTR} counter(?:, an? {_CTR} counter)*,? and an? {_CTR}"
             r" counter on it\.",
@@ -536,10 +475,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "put-counter-of-your-choice",
-        "as this resolves, choose one of the listed kinds (or numbers) of counters and put it on"
-        " the permanent named; done once for each thing counted, where stated",
-        "608.2d",
+        "put-stated-counters",
+        "",
+        "",
         whole=(
             r"(?:for each kind of counter on permanents you control, )?(?:you may )?put your choice of"
             r" (?:an?|one|two|three) [^.:\"]*?\bcounters?\b[^.:\"]* on [^.,:\"]+\.",
@@ -561,10 +499,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "put-or-remove-counter",
-        "as this resolves, choose to put one more of the counter named on the permanent (or card)"
-        " or to remove one from it",
-        "608.2d",
+        "put-stated-counters",
+        "",
+        "",
         whole=(
             r"put an? [a-z]+ counter on [^.,:\"]+? or remove one from it\.",
             r"remove (?:an? [a-z]+|that) counter from [^.,:\"]+? or put another [^.,:\"]+? on it\.",
@@ -572,10 +509,8 @@ DUMMIES = (
     ),
     Dummy(
         "remove-counters-from-described",
-        "remove all counters (of the kind named, or of every kind), or up to the stated number,"
-        " from what's named: a target, every creature or land, the permanents that player controls"
-        " (related: remove-counters)",
-        "122.1",
+        "",
+        "",
         whole=(
             r"remove all of them\.",
             rf"remove (?:all|up to {_NUM})(?: [a-z]+)? counters from (?:(?:up to one )?(?:another |other )?"
@@ -583,23 +518,18 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "move-counters-to-another",
-        "move +1/+1 counters (one, or any number) from the first object onto the target: remove them"
-        " from one and put them on the other; for a permanent that has left, put as many as it had"
-        " (related: move-counters)",
-        "122.5",
+        "move-counters",
+        "",
+        "",
         whole=(
             r"move (?:a|any number of|all) [+-]\d+/[+-]\d+ counters? from [^.,:\"]+? onto [^.,:\"]+\.",
             r"put its [+-]\d+/[+-]\d+ counters on [^.,:\"]+\.",
         ),
     ),
     Dummy(
-        "put-named-counters-on-described",
-        "put the stated number of the named counters (aim, blaze, divinity, fade) on what's named:"
-        " a target with a restriction, each permanent described, each of those just chosen; the"
-        " counter does nothing by itself, other text checks for it"
-        " (related: counters-on-described-recipients, for +1/+1 counters)",
-        "122.1",
+        "put-stated-counters",
+        "",
+        "",
         whole=(
             rf"put {_NUM} {_NAMED_CTR} counters? on (?!(?:this|it|target (?:creature|permanent|land"
             r"|artifact))\.)(?:(?!\band (?!\w+ed\b)[a-z]+)[^.,:\"])+\.",
@@ -607,10 +537,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "player-puts-counters",
-        "the player named puts the stated counter on a permanent they choose of their own (or on"
-        " each creature they control)",
-        "122.1",
+        "put-stated-counters",
+        "",
+        "",
         whole=(
             r"(?:target opponent|that player|each opponent|each player|each friend) puts an?"
             rf" {_CTR} counter on (?:an?|each|target) [^.,:\"]+? they control(?: of their choice)?\.",
@@ -628,11 +557,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "exile-with-named-counters",
-        "exile what's named (this, the top card of each player's library) with the stated counters on"
-        " it, which other abilities check for"
-        " (related: exile-with-counter)",
-        "122.6",
+        "exile-with-counter",
+        "",
+        "",
         whole=(
             r"exile (?:this|the top card of [^.,:\"]+?) with (?:an?|two|three) [a-z]+ counters? on it\.",
         ),
@@ -640,10 +567,8 @@ DUMMIES = (
     # -- Choices --------------------------------------------------------------------
     Dummy(
         "choose-targets-for-later",
-        "the sentence only declares targets, chosen as the spell is cast or the ability is put on the"
-        " stack: the stated number (up to one, up to two, any number) of the kinds described, which"
-        ' the sentences after it act on ("that creature", "the chosen player", "each of them")',
-        "115.1",
+        "",
+        "",
         whole=(
             r"(?!choose target creature you control and target |choose up to four target cards in your\b)"
             r"choose (?:any number of |up to (?:one|two|three|four|five|x) |two |three )?(?:an)?(?:other )?"
@@ -720,11 +645,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "each-player-pays-any-amount",
-        "starting with you and going around in turn order, each player may pay any amount of mana or"
-        " life as this resolves (the whole round repeated until nobody pays, where stated); later"
-        " text counts what was paid",
-        "608.2g",
+        "players-pay-into-shared-x",
+        "",
+        "",
         whole=(
             r"starting with you, each player may pay any amount of (?:mana|life)\.",
             r"repeat this process until no one pays life\.",
@@ -784,18 +707,15 @@ DUMMIES = (
         whole=(r"as this transforms into this, (?:choose an opponent|attach it to a player)\.",),
     ),
     Dummy(
-        "choose-card-name",
-        "choose the name of a card of the stated kind in the Oracle card reference as this resolves;"
-        " later text refers to objects with that name",
-        "201.4a",
+        "choose-stated-quality",
+        "",
+        "",
         whole=(r"choose an? (?:[a-z]+ )+card name(?: other than [^.,:\"]+)?\.",),
     ),
     Dummy(
-        "grant-keyword-of-choice",
-        "choose one of the keyword abilities listed as this resolves; the creatures named (those you"
-        " control, a target, this) gain it until end of turn, or until your next upkeep if stated"
-        " (related: gains-keyword-of-choice, for this alone)",
-        "608.2d",
+        "gains-keyword-of-choice",
+        "",
+        "",
         whole=(
             rf"choose {_KW_LIST}\.",
             r"(?:creatures you control|this|that creature) gains? that ability"
@@ -808,11 +728,8 @@ DUMMIES = (
     # -- Taps, untaps, attachments, faces -------------------------------------------
     Dummy(
         "tap-or-untap-described",
-        "tap or untap what's described: every permanent that fits (enchanted permanents you control,"
-        " creatures of the type you choose, all lands that player controls, those that share a type"
-        " with the creature that died), up to X targets, or what the player named chooses among"
-        " their own",
-        "701.26a",
+        "",
+        "",
         whole=(
             r"(?:(?:that|target|each) player )?(?:un)?taps? (?:all|each|up to x target|an?) "
             r"(?:(?!\bduring\b|\bthen\b|\binstead\b|\bif\b|\bunless\b|\band\b)"
@@ -821,10 +738,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "tap-or-untap-two-targets",
-        "for each of two different targets, chosen as the spell is cast, you may tap or untap it as"
-        " this resolves",
-        "701.26a",
+        "tap-or-untap-described",
+        "",
+        "",
         whole=(
             r"you may tap or untap target permanent, then you may tap or untap another target"
             r" permanent\.",
@@ -832,10 +748,8 @@ DUMMIES = (
     ),
     Dummy(
         "move-attachment",
-        "attach the Aura or Equipment named (a target Aura, every Aura on the target permanent, any"
-        " number of target Equipment you control, this Aura) to the object named, if it can legally"
-        " be attached there; otherwise it doesn't move",
-        "701.3a",
+        "",
+        "",
         whole=(
             r"attach (?!this(?: aura)? to target creature(?: you control)?\.)"
             r"(?:target aura|all auras|all equipment|any number of target equipment|up to one target"
@@ -846,19 +760,14 @@ DUMMIES = (
     ),
     Dummy(
         "unattach-equipment",
-        "unattach the Equipment named (the enchanted one, every Equipment on the target creature):"
-        " it stays on the battlefield, attached to nothing",
-        "701.3d",
+        "",
+        "",
         whole=(r"unattach (?:enchanted equipment|all equipment from [^.,:\"]+)\.",),
     ),
     Dummy(
         "turn-described-face-down-or-up",
-        "turn the permanents (or exiled cards) named face down, each a 2/2 creature with no other"
-        " characteristics but those stated, or face up: any number of targets, every other nontoken"
-        " creature as this enters, the cards exiled with this; or a +1/+1 counter instead, your"
-        " choice, where stated"
-        " (related: turn-face-down-or-up)",
-        "708.2",
+        "",
+        "",
         whole=(
             r"(?:as this enters, )?turn (?:any number of target|all(?: other)?|target face-down) [^.,:\"]+?"
             r" face (?:down|up)\.",
@@ -866,10 +775,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "look-at-face-down",
-        "you may look at the face-down creatures named (any you don't control, at any time, while"
-        " this lasts; or one target)",
-        "708.5",
+        "may-look-at-hidden-cards",
+        "",
+        "",
         whole=(
             r"(?:until end of turn, )?you may look at face-down creatures (?:your opponents|you don't)"
             r" control any time\.",
@@ -879,9 +787,8 @@ DUMMIES = (
     # -- Instructions to players, groups and game rules -------------------------------
     Dummy(
         "described-players-lose-the-game",
-        "each player who fits the words as this resolves (those this attacked this turn, each"
-        " opponent who controls none of the permanents named) loses the game",
-        "104.3e",
+        "",
+        "",
         whole=(r"each (?:player|opponent) (?:who |this )[^.,:\"]+? loses the game\.",),
     ),
     Dummy(
@@ -912,16 +819,14 @@ DUMMIES = (
     ),
     Dummy(
         "x-value-limited",
-        "the value chosen for X as the spell is cast (or its kicker cost paid) can't be 0, or can't"
-        " be greater than the number counted",
-        "601.2b",
+        "",
+        "",
         whole=(r"(?:kicker \{x\}\. )?x can't be (?:0|greater than [^.,:\"]+)\.",),
     ),
     Dummy(
-        "add-counted-mana",
-        "add the stated mana as many times as the words count (that much, twice that much, X, one"
-        " for each counter on this), or X of either of two colours",
-        "106.4",
+        "adds-mana-described",
+        "",
+        "",
         whole=(
             r"add (?:twice )?that much \{[^}]+\}\.",
             r"add \{[^}]+\} for each (?!creature\b)[^.,:\"]+\.",
@@ -930,11 +835,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "create-tokens-at-next-upkeep",
-        "a delayed trigger: at the beginning of your next upkeep, once, create the stated tokens, X"
-        " counted at that time"
-        " (related: mana-at-next-main-phase, return-at-players-next-step)",
-        "603.7a",
+        "create-described-tokens",
+        "",
+        "",
         whole=(
             r"create x [^.:\"]+? tokens [^.:\"]*?at the beginning of your next upkeep"
             r"(?:, where x is [^.:\"]+)?\.",
@@ -982,12 +885,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "change-target-of-described",
-        "change the target of the spell or ability named (a target activated ability, the spell the"
-        " trigger is about) to another legal one: your choice, the enchanted creature, or one picked"
-        " at random"
-        " (related: change-target-of-spell)",
-        "115.7a",
+        "targets-changed-as-described",
+        "",
+        "",
         whole=(
             r"change the target of target activated ability with a single target\.",
             r"change the target to [^.,:\"]+? if able\.",
@@ -995,11 +895,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "counter-ability-from-described-source",
-        "counter the target activated (or triggered) ability whose source is of the kind stated,"
-        " unless its controller pays the stated cost, where there is one"
-        " (related: counter-activated-ability)",
-        "701.6a",
+        "counter-described-target",
+        "",
+        "",
         whole=(
             r"counter target activated (?:or triggered )?ability from an? [^.,:\"]+? source"
             r"(?: unless that ability's controller pays (?:\{[^}]+\})+)?\.",
@@ -1039,12 +937,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "deck-building-choice",
-        "a choice made as the deck is built, kept for the game (two colours circled on the card), or"
-        " a change to which cards the commander's deck may contain; during play only the choice"
-        " matters"
-        " (related: deck-construction-only (built))",
-        "903.5",
+        "deck-or-command-zone-rule",
+        "",
+        "",
         whole=(
             r"as you create your deck, circle two of the colors below\.",
             r"the color identity of [^.:\"]+? in your deck can include [^.:\"]+\.",
@@ -1061,19 +956,18 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "player-controls-enchanted",
-        "the player named (you, the monarch at any moment) controls the enchanted permanent",
-        "613.1b",
+        "controls-enchanted-described",
+        "",
+        "",
         whole=(
             r"the monarch controls enchanted creature\.",
             r"you control enchanted artifact creature\.",
         ),
     ),
     Dummy(
-        "group-enters-tapped",
-        "a replacement: every permanent described (all of them, this turn; creatures your opponents"
-        " play) enters tapped",
-        "614.1d",
+        "others-enter-tapped",
+        "",
+        "",
         whole=(
             r"permanents enter tapped this turn\.",
             r"creatures played by your opponents enter tapped\.",
@@ -1081,24 +975,21 @@ DUMMIES = (
     ),
     # -- Variants and rules a card or two needs --------------------------------------
     Dummy(
-        "disguise-with-cost-reduction",
-        "disguise whose cost to turn this face up is reduced by the stated amount for each thing"
-        " counted",
-        "702.168a",
+        "keyword-cost-reduced-as-described",
+        "",
+        "",
         whole=(rf"disguise {_COSTS}\. this cost is reduced by {_COSTS} for each [^.,:\"]+\.",),
     ),
     Dummy(
         "space-sculptor",
-        "space sculptor: each creature without a sector designation is given alpha, beta or gamma by"
-        " its controller while this is on the battlefield",
-        "702.158a",
+        "",
+        "",
         whole=(r"space sculptor\.",),
     ),
     Dummy(
-        "airbend-targets",
-        "airbend the targets described: exile them; while each stays exiled, its owner may cast it"
-        " for {2} rather than its mana cost",
-        "701.65a",
+        "keyword-action-as-described",
+        "",
+        "",
         whole=(r"airbend (?:any number of|up to [a-z]+) (?:other )?target [^.,:\"]+\.",),
     ),
     Dummy(
@@ -1116,9 +1007,8 @@ DUMMIES = (
     ),
     Dummy(
         "unlock-locked-door",
-        "choose a locked half of the target Room and give it the unlocked designation, without paying"
-        " its cost",
-        "709.5f",
+        "",
+        "",
         whole=(r"unlock a locked door of (?:up to one )?target room you control\.",),
     ),
     Dummy(
@@ -1146,18 +1036,16 @@ DUMMIES = (
     ),
     Dummy(
         "devotion-increased",
-        "your devotion to each colour and each combination of colours counts as one more",
-        "700.5a",
+        "",
+        "",
         whole=(
             r"your devotion to each color and each combination of colors is increased by one\.",
         ),
     ),
     Dummy(
-        "triple-power-and-toughness",
-        "the target creature gets +X/+Y until end of turn, twice its power and twice its toughness as"
-        " this resolves"
-        " (related: double-power-toughness)",
-        "701.11b",
+        "double-power-toughness",
+        "",
+        "",
         whole=(r"triple target creature's power and toughness(?: until end of turn)?\.",),
     ),
     Dummy(
@@ -1179,11 +1067,9 @@ DUMMIES = (
         whole=(r"target creature that crewed it this turn (?:explores|connives)\.",),
     ),
     Dummy(
-        "described-abilities-trigger-again",
-        "triggered abilities of the source named (room abilities of dungeons you own; the creature"
-        " just chosen, while this stays tapped) trigger one additional time"
-        " (related: triggers-additional-time)",
-        "603.2d",
+        "abilities-trigger-additional-time-described",
+        "",
+        "",
         whole=(
             r"room abilities of dungeons you own trigger an additional time\.",
             r"for as long as this remains tapped, if a triggered ability of that creature triggers, that"
@@ -1192,32 +1078,26 @@ DUMMIES = (
     ),
     Dummy(
         "coin-flips-come-up-heads",
-        "a replacement: the first time each turn you flip coins, they all come up heads and you win"
-        " those flips"
-        " (related: coin-flip-replacement)",
-        "614.1a",
+        "",
+        "",
         whole=(
             r"the first time you flip one or more coins each turn, those coins come up heads and you win"
             r" those flips\.",
         ),
     ),
     Dummy(
-        "has-chosen-cards-abilities",
-        "choose a card exiled with this as the cost's ability resolves; this has every activated and"
-        " triggered ability of the last card chosen that way"
-        " (related: has-abilities-of-others)",
-        "613.1f",
+        "has-abilities-of-others",
+        "",
+        "",
         whole=(
             r"choose an? [a-z]+ card exiled with this\.",
             r"this has all activated and triggered abilities of the last chosen card\.",
         ),
     ),
     Dummy(
-        "secretly-choose-player",
-        "as the enters trigger resolves, choose an opponent without revealing who; the choice is"
-        " revealed by the ability that uses it"
-        " (related: secretly-choose-opponent, made as the permanent enters)",
-        "608.2d",
+        "secretly-choose-opponent",
+        "",
+        "",
         whole=(r"secretly choose an opponent\.",),
     ),
     Dummy(
@@ -1304,11 +1184,9 @@ DUMMIES = (
         whole=(r"when they do, exile the top card of their library\.",),
     ),
     Dummy(
-        "alternative-cost-while",
-        "while the stated condition holds, you may pay the stated cost to cast this, instead of its"
-        " (missing) mana cost"
-        " (related: alternative-cost)",
-        "118.9",
+        "cost-paid-another-way",
+        "",
+        "",
         whole=(rf"as long as [^.,:\"]+, you may pay {_COSTS} to cast this(?: spell)?\.",),
     ),
     Dummy(
@@ -1334,10 +1212,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "exchange-control-of-chosen-groups",
-        "choose any number of creatures the first target player controls and the same number the"
-        " second controls; those players exchange control of them, all or none",
-        "701.12b",
+        "exchange-control",
+        "",
+        "",
         whole=(
             r"choose (?:any number|the same number) of creatures (?:another )?target player controls\.",
             r"those players exchange control of those creatures\.",
@@ -1428,11 +1305,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "result-row-grants-keyword",
-        "a row of this card's die table: for that result, the creature gains the keyword shown until"
-        " end of turn"
-        " (related: die-result-row)",
-        "706.3a",
+        "die-result-row",
+        "",
+        "",
         whole=(rf"(?:• ?)?\d+ ?[-–—] ?{_KW}\.",),
     ),
     Dummy(
@@ -1448,11 +1323,9 @@ DUMMIES = (
         whole=(r"you choose how each player votes this turn\.",),
     ),
     Dummy(
-        "create-tokens-equal-to-count",
-        "create as many of the stated tokens as the words count (that many, from the instruction"
-        " before; the number of counters among the creatures the target player controls), the count"
-        " taken once as this resolves",
-        "608.2h",
+        "create-described-tokens",
+        "",
+        "",
         whole=(
             _NO_SECOND + r"create that many (?:tapped )?[^.:\"]+? tokens?(?: with [^.:\"]+)?\.",
             _NO_SECOND
@@ -1461,10 +1334,9 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "target-damages-itself",
-        "the target creature is the source of the stated damage and also what it's dealt to: its"
-        " own abilities (lifelink, deathtouch) apply",
-        "120.2b",
+        "described-creature-deals-damage",
+        "",
+        "",
         whole=(r"target creature deals \d+ damage to itself\.",),
     ),
 )

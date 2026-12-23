@@ -43,6 +43,10 @@ class Dummy:
     #: Emitted by a grammar rule rather than matched by a pattern (the words
     #: are read, with their amounts, and only the engine side is missing).
     grammar: bool = False
+    #: Names a class of effect the rules define (a restriction, a replacement
+    #: effect) rather than one instruction. A reader that can say more about the
+    #: words goes first; ``whole(..., broad=False)`` leaves these out.
+    broad: bool = False
 
 
 #: Costs before a colon, so an activated ability's effect can be matched.
@@ -182,7 +186,10 @@ DUMMIES: tuple[Dummy, ...] = (
         "exchange-control",
         "exchange control of the two named permanents (both must be legal, or nothing happens)",
         "701.12",
-        whole=(_COST + r"exchange control of [^.]+\.",),
+        whole=(
+            _COST + r"exchange control of [^.]+\.",
+            r"those players exchange control of [^.\"]+\.",
+        ),
     ),
     Dummy(
         "next-time-this-turn",
@@ -334,12 +341,17 @@ COST = _COST
 #: family modules imported next.
 DRAWBACK, BONUS, REPLACEMENT = "drawback", "bonus", "replacement"
 
-from .families import family_dummies as _family_dummies  # noqa: E402  (needs Dummy and COST)
+from .families import family_declarations as _family_declarations  # noqa: E402  (needs Dummy and COST)
+from .families import merged as _merged  # noqa: E402
 
-DUMMIES = DUMMIES + _family_dummies()
+_DECLARED = DUMMIES + _family_declarations()
+DUMMIES = _merged(_DECLARED)
+_KIND = {d.name: d for d in DUMMIES}
 
-_WHOLE = [(d, re.compile(p)) for d in DUMMIES for p in d.whole]
-_RIDER = [(d, re.compile(p)) for d in DUMMIES for p in d.rider]
+#: Tried in the order declared, so a later family's general pattern for a kind
+#: doesn't come before an earlier family's exact one for another.
+_WHOLE = [(_KIND[d.name], re.compile(p)) for d in _DECLARED for p in d.whole]
+_RIDER = [(_KIND[d.name], re.compile(p)) for d in _DECLARED for p in d.rider]
 
 
 #: Dummy shapes the browser engine now carries out (engine/src/rules/
@@ -347,7 +359,7 @@ _RIDER = [(d, re.compile(p)) for d in DUMMIES for p in d.rider]
 #: is unchanged - the engine reads the dummy by its ``rule`` - but the site
 #: no longer calls them "not implemented yet".
 ENGINE_IMPLEMENTED: frozenset[str] = frozenset(
-    {"untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets"}
+    {"untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static"}
 )
 
 
@@ -357,11 +369,11 @@ ENGINE_IMPLEMENTED: frozenset[str] = frozenset(
 VERIFIED: frozenset[str] = frozenset()
 
 
-def whole(text: str) -> Dummy | None:
+def whole(text: str, *, broad: bool = True) -> Dummy | None:
     """The dummy the whole ability is, if it is one."""
     norm = _norm(text)
     for dummy, pattern in _WHOLE:
-        if pattern.fullmatch(norm):
+        if (broad or not dummy.broad) and pattern.fullmatch(norm):
             return dummy
     return None
 
@@ -489,11 +501,46 @@ def _partial_kinds() -> dict[str, frozenset[str]]:
 
 PARTIAL_KINDS: dict[str, frozenset[str]] = _partial_kinds()
 
+#: On a named placeholder in the body of a trigger, a cost or a chapter ("When
+#: this enters, it deals 3 damage divided as you choose ..."): the kind is one
+#: the engine builds (or skips as a bonus), but nobody has checked it in such a
+#: body. The words are read and named; the ability stays off (dummies.ts
+#: ``unbuiltPlaceholders``) until its builder signs the context off.
+UNCHECKED = "unchecked-context"
+
+
+def _body_kinds() -> dict[str, frozenset[str] | None]:
+    """engine/status/body_kinds.json: per kind, the wordings its builder has
+    checked in a trigger's, cost's or chapter's body, or ``"*"`` (None here)
+    when every wording it reads works there."""
+    import json
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[2] / "engine" / "status" / "body_kinds.json"
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {kind: None if texts == "*" else frozenset(texts) for kind, texts in data.items()}
+
+
+BODY_KINDS: dict[str, frozenset[str] | None] = _body_kinds()
+
+
+def body_flags(rule: str, text: str) -> tuple[str, ...]:
+    """The ``keywords`` of a named placeholder put in a body: ``UNCHECKED``
+    where the engine would run it (or skip it) unchecked, else none."""
+    if rule not in ENGINE_IMPLEMENTED and BONUS not in flags_of(rule):
+        return ()  # unbuilt: off either way
+    checked = BODY_KINDS.get(rule, frozenset())
+    return () if checked is None or text in checked else (UNCHECKED,)
+
 
 def is_working(rule: str, keywords: tuple[str, ...] = (), text: str | None = None) -> bool:
     """Whether a placeholder lets its ability play: built by the engine, or
     a bonus (skipped while the rest runs). A partly built kind works only
     for the wordings the engine reads (F95); with no text, it doesn't."""
+    if UNCHECKED in keywords:
+        return False
     if BONUS in flags_of(rule, keywords):
         return True
     if rule in PARTIAL_KINDS:
