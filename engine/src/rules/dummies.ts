@@ -1387,10 +1387,16 @@ const IN_COMBAT = [
   { $: "ObjectFilter", blocking: true },
 ];
 
+const CREATURES_PLANESWALKERS = { $: "ObjectFilter", types_any: CardType.CREATURE | CardType.PLANESWALKER };
+const OPPONENTS = { controller: ir("ControllerRelation.OPPONENT") };
+
 /** What "among ... targets" may point at, by the words after "among <how many>" (CR 115.4: "any target"). */
 const DIVIDED_TARGETS: Record<string, Record<string, unknown>> = {
   targets: { $: "ObjectFilter", types_any: CardType.CREATURE | CardType.PLANESWALKER | CardType.BATTLE, includes_players: true },
   "target creatures": CREATURES,
+  "target creatures your opponents control": { ...CREATURES, ...OPPONENTS },
+  "target creatures and/or planeswalkers": CREATURES_PLANESWALKERS,
+  "target creatures and/or planeswalkers your opponents control": { ...CREATURES_PLANESWALKERS, ...OPPONENTS },
   "target attacking creatures": { ...CREATURES, attacking: true },
   "target attacking or blocking creatures": { ...CREATURES, any_of: IN_COMBAT },
   "target attacking or blocking creatures without flying": { ...CREATURES, any_of: IN_COMBAT, lacks_keyword: ["Flying"] },
@@ -1398,43 +1404,58 @@ const DIVIDED_TARGETS: Record<string, Record<string, unknown>> = {
   "target white and/or blue creatures": { ...CREATURES, colors_any: Color.WHITE | Color.BLUE },
 };
 
-/** How many targets "among one or two ..." allows (null: "any number of", bounded by the amount). */
-const DIVIDED_COUNTS: Record<string, number | null> = { "one or two": 2, "one, two, or three": 3, "any number of": null };
-
 const X_VALUE = { $: "Value", kind: ir("ValueKind.X") };
 
-/** "where X is ... as you cast this spell": the X the card defines (counted as it is cast, CR 601.2d). */
+/**
+ * "where X is ...": the X the card defines. CR 601.2d, 608.2d: counted as
+ * the division is announced (as it is cast, or the ability put on the
+ * stack), and not again.
+ */
 const DEFINED_X: Record<string, Record<string, unknown>> = {
-  "the greatest power among creatures you control": {
+  "the greatest power among creatures you control as you cast this spell": {
     $: "Value", kind: ir("ValueKind.GREATEST_AMONG"),
     filter: { ...CREATURES, controller: ir("ControllerRelation.YOU") }, operands: [{ $: "Value", kind: ir("ValueKind.POWER") }],
   },
-  "the number of creatures on the battlefield": { $: "Value", kind: ir("ValueKind.COUNT"), filter: CREATURES },
-  "the number of mountains you control": {
+  "the number of creatures on the battlefield as you cast this spell": { $: "Value", kind: ir("ValueKind.COUNT"), filter: CREATURES },
+  "the number of mountains you control as you cast this spell": {
     $: "Value", kind: ir("ValueKind.COUNT"), filter: { $: "ObjectFilter", subtypes_all: ["Mountain"], controller: ir("ControllerRelation.YOU") },
   },
+  // The source's power (Ravenous Gigantotherium, Vampire Champion Fury): as it is announced.
+  "its power": { $: "Value", kind: ir("ValueKind.POWER") },
 };
 
+/** Who "deals" it: the source itself, by name ("this"), pronoun or noun (CR 109.5: the object the ability is on). */
+const SELF_DEALER = "(?:this|it|he|she|this (?:creature|enchantment|artifact|planeswalker|permanent|vehicle))";
+
+const DIVIDED_RE = new RegExp(
+  `^${SELF_DEALER} deals (\\d+|x|x plus \\d+) damage divided as you choose among (one or two|one, two, or three|any number of|up to (?:x|\\d+|two|three|four|five|six|seven|eight)) (targets|target [a-z/ ]+?)(?:, where x is (.+?))?\\.$`,
+);
+
+/** The words as the parser's tokens give them ("one , two , or three targets ."), joined back. */
+const joined = (text: string): string => text.trim().toLowerCase().replace(/\s+([,.])/g, "$1");
+
 /**
- * divided-damage wordings read: "this deals N (or X, or X plus N) damage
- * divided as you choose among one or two / one, two, or three / any number
- * of targets" (Electrolyze, Forked Bolt, Arc Lightning, Fire Covenant,
- * Pyrokinesis, Rolling Thunder ...), the targets any target or the creatures
- * named, X the spell's own or as "where X is ... as you cast this spell"
- * defines it. As the DAMAGE effect, divided (CR 601.2d), with the number of
- * targets; null for other wordings (Meteor Swarm's "X target creatures",
- * Impact Resonance's damage this turn, "damage equal to ...").
+ * divided-damage wordings read: "this (it, he, this creature ...) deals N
+ * (X, X plus N) damage divided as you choose among one or two / one, two,
+ * or three / up to N / any number of targets" (Electrolyze, Forked Bolt,
+ * Arc Lightning, Fire Covenant, Pyrokinesis, Rolling Thunder; Inferno
+ * Titan, Bogardan Hellkite, Gang of Devils, Mogg Mob, Ral ...), the targets
+ * any target or the creatures (and planeswalkers) named, X the spell's own
+ * or as "where X is ..." defines it. As the DAMAGE effect, divided (CR
+ * 601.2d), with the number of targets: "one or two" as count 2 without
+ * up_to (one at least), "up to N" with up_to, "any number of" no count
+ * (targetBounds). Null for other wordings (Meteor Swarm's exact "X target
+ * creatures", Impact Resonance's damage this turn, "damage equal to ...").
  */
 export function dividedDamageOf(text: string): Record<string, unknown> | null {
-  const t = text.trim().toLowerCase();
-  const m = /^this deals (\d+|x|x plus \d+) damage divided as you choose among (one or two|one, two, or three|any number of) (targets|target [a-z/ ]+?)(?:, where x is (.+?) as you cast this spell)?\.$/.exec(t);
+  const m = DIVIDED_RE.exec(joined(text));
   if (m === null) return null;
   const filter = DIVIDED_TARGETS[m[3]!];
   if (filter === undefined) return null;
   let x: Record<string, unknown> = X_VALUE;
   if (m[4] !== undefined) {
     const defined = DEFINED_X[m[4]];
-    if (defined === undefined || m[1] !== "x") return null;
+    if (defined === undefined || !(m[1] === "x" || m[2] === "up to x")) return null;
     x = defined;
   }
   const words = m[1]!;
@@ -1443,12 +1464,16 @@ export function dividedDamageOf(text: string): Record<string, unknown> | null {
     : words === "x"
       ? x
       : { $: "Value", kind: ir("ValueKind.SUM"), operands: [x], constant: Number(words.slice("x plus ".length)) };
-  const count = DIVIDED_COUNTS[m[2]!]!;
-  return {
-    $: "Effect", kind: ir("EffectKind.DAMAGE"), is_targeted: true, divided: true, amount,
-    targets: { ...filter, up_to: true, ...(count !== null ? { count: { $: "Value", constant: count } } : {}) },
-    text,
-  };
+  const among = m[2]!;
+  let targets: Record<string, unknown>;
+  if (among === "any number of") targets = { ...filter, up_to: true };
+  else if (among === "one or two") targets = { ...filter, count: { $: "Value", constant: 2 } };
+  else if (among === "one, two, or three") targets = { ...filter, count: { $: "Value", constant: 3 } };
+  else {
+    const n = among.slice("up to ".length);
+    targets = { ...filter, up_to: true, count: n === "x" ? x : { $: "Value", constant: /^\d+$/.test(n) ? Number(n) : NUMBER_WORDS[n]! } };
+  }
+  return { $: "Effect", kind: ir("EffectKind.DAMAGE"), is_targeted: true, divided: true, amount, targets, text };
 }
 
 const EACH_COUNTS: Record<string, Record<string, unknown>> = {
@@ -1466,8 +1491,10 @@ const EACH_COUNTS: Record<string, Record<string, unknown>> = {
  * different object or player for each, CR 115.3), any target each (CR
  * 115.4), and each dealt the whole amount. Null for other wordings.
  */
+const EACH_TARGET_RE = new RegExp(`^${SELF_DEALER} deals (\\d+|x|five times x) damage to each of (up to )?(two|three|x) targets\\.$`);
+
 export function eachTargetDamageOf(text: string): Record<string, unknown> | null {
-  const m = /^this deals (\d+|x|five times x) damage to each of (up to )?(two|three|x) targets\.$/.exec(text.trim().toLowerCase());
+  const m = EACH_TARGET_RE.exec(joined(text));
   if (m === null) return null;
   const words = m[1]!;
   const amount = /^\d+$/.test(words)

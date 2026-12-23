@@ -28,7 +28,8 @@ import { characteristicsOf, printedCharacteristics } from "./layers";
 import { chooseModes, modalEffect } from "./modes";
 import { execute, newResolution } from "./resolve";
 import { includesPlayers, targetsAPlayer, walk } from "./effect_props";
-import { abilityIsTargeted, announceTargets, candidatesFor, settleTargetChoices, targetablePlayers, targetBounds, targetedNodes } from "./targeting";
+import { CastError } from "./cast_error";
+import { abilityIsTargeted, announceDivision, announceTargets, candidatesFor, settleTargetChoices, targetablePlayers, targetBounds, targetedNodes } from "./targeting";
 
 const TRIGGERED: number = ir("AbilityKind.TRIGGERED");
 const STATIC: number = ir("AbilityKind.STATIC");
@@ -718,6 +719,8 @@ export function putTriggersOnStack(game: Game): number {
       continue;
     }
     stackObject.targets = chooseTriggerTargets(game, stackObject, controller);
+    // CR 603.3d, 601.2d: the division of anything divided, announced with the targets.
+    stackObject.dividedAmounts = triggerDivision(game, stackObject, controller);
 
     game.objects.set(stackObject.id, stackObject);
     game.stack.push(stackObject.id);
@@ -728,6 +731,26 @@ export function putTriggersOnStack(game: Game): number {
     count += 1;
   }
   return count;
+}
+
+/**
+ * CR 603.3d, 601.2d: a triggered ability's division among its targets,
+ * announced by its controller (the agent's `chooseDivision`) as it goes on
+ * the stack. The targets were already cut to what the amount allows; if
+ * they can't each get one, nothing is announced and resolution splits
+ * evenly (resolve.ts `divisionFor`).
+ */
+function triggerDivision(game: Game, stackObject: GameObject, controller: PlayerId): number[][] {
+  const ability = stackObject.ability;
+  if (ability === null || controller === NO_PLAYER || stackObject.targets.length === 0) return [];
+  const effects = targetedNodes(list(ability.effects), stackObject.chosenModes.length > 0 ? stackObject.chosenModes : null);
+  const source = game.objects.get(stackObject.source) ?? stackObject;
+  try {
+    return announceDivision(game, source, effects, stackObject.targets, controller);
+  } catch (e) {
+    if (e instanceof CastError) return [];
+    throw e;
+  }
 }
 
 /** CR 603.3c: the same modal choice a spell makes at CR 601.2b. */
@@ -769,7 +792,7 @@ function chooseTriggerTargets(game: Game, stackObject: GameObject, controller: P
     chooser === undefined
       ? candidates.map((group) => (group.length > 0 ? [group[0]!] : []))
       : chooser.call(agent, game, controller, stackObject.source, candidates);
-  const bounds = effects.map((effect) => targetBounds(game, effect, controller, stackObject.xValue));
+  const bounds = effects.map((effect) => targetBounds(game, effect, controller, stackObject.xValue, stackObject.source));
   return settleTargetChoices(effects, candidates, chosen, { fillRequired: chooser === undefined, bounds });
 }
 

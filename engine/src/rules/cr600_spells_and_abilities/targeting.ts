@@ -164,7 +164,7 @@ export function chooseTargets(game: Game, source: GameObject, effects: readonly 
     agent?.chooseTargets === undefined
       ? candidates.map((group) => (group.length > 0 ? [group[0]!] : []))
       : agent.chooseTargets(game, playerId, source.id, candidates);
-  const bounds = effects.map((e) => targetBounds(game, e, playerId, source.xValue));
+  const bounds = effects.map((e) => targetBounds(game, e, playerId, source.xValue, source.id));
   return settleTargetChoices(effects, candidates, picked, { fillRequired: true, bounds });
 }
 
@@ -202,15 +202,21 @@ export function distinctTargetsAvailable(effects: readonly Effect[], candidates:
   return distinctAssignment(effects, candidates) !== null;
 }
 
-/** How many targets one node takes (CR 601.2c, 115.1d). */
-export function targetBounds(game: Game, effect: Effect, controller: PlayerId = NO_PLAYER, xValue = 0): Bounds {
-  const [fewest, most] = countBounds(game, effect, controller, xValue);
-  if (!dividesDamage(effect)) return [fewest, most];
+/**
+ * How many targets one node takes (CR 601.2c, 115.1d). `source` is what a
+ * divided instruction's amount and count are read from ("where X is its
+ * power"); other instructions are read as before.
+ */
+export function targetBounds(game: Game, effect: Effect, controller: PlayerId = NO_PLAYER, xValue = 0, source?: number): Bounds {
+  if (!dividesDamage(effect)) return countBounds(game, effect, controller, xValue);
+  const scope = { controller, xValue, ...(source !== undefined ? { source } : {}) };
+  const [fewest, most] = countBounds(game, effect, controller, xValue, scope);
   // CR 601.2d: each target receives at least one of what is divided, so no more targets
-  // than the amount. "Among one or two targets" (a count) takes one at least; "among any
-  // number of targets" may take none (CR 107.1c, 115.6), as with X = 0.
-  const amount = dividedTotal(game, effect, { controller, xValue });
-  const least = effect.targets?.count != null ? Math.max(1, fewest) : fewest;
+  // than the amount. "Among one or two (one, two, or three) targets" is read as that
+  // count without up_to: one at least. "Among up to N" and "among any number of"
+  // targets may take none (CR 107.1c, 115.6), as may anything with X = 0.
+  const amount = dividedTotal(game, effect, scope);
+  const least = flag(effect.targets?.up_to) ? 0 : Math.min(1, fewest);
   const upTo = most === null ? amount : Math.min(most, amount);
   return [Math.min(least, upTo), upTo];
 }
@@ -255,14 +261,14 @@ export function isDivision(shares: readonly number[] | null | undefined, amount:
 }
 
 /** How many targets one node's words take, before any division (CR 601.2c, 115.1d). */
-function countBounds(game: Game, effect: Effect, controller: PlayerId, xValue: number): Bounds {
+function countBounds(game: Game, effect: Effect, controller: PlayerId, xValue: number, scope: { controller: PlayerId; xValue: number; source?: number } = { controller, xValue }): Bounds {
   const spec = effect.targets;
   if (spec == null || targetsItsPlayer(effect)) return [1, 1];
   if (spec.count == null) return flag(spec.up_to) ? [0, null] : [1, 1];
   const count = spec.count;
   const most = Math.max(
     0,
-    typeof count === "number" ? count : (constantOf(count) ?? matchHooks().evaluate(game, count, { controller, xValue })),
+    typeof count === "number" ? count : (constantOf(count) ?? matchHooks().evaluate(game, count, scope)),
   );
   return [flag(spec.up_to) ? 0 : most, most];
 }
@@ -328,7 +334,7 @@ export function validateTargets(game: Game, spell: GameObject, targets: Targets)
   checkDistinctTargets(effects, targets);
   effects.forEach((effect, index) => {
     const chosen = index < targets.length ? targets[index]! : [];
-    const [fewest, most] = targetBounds(game, effect, spell.controller, spell.xValue);
+    const [fewest, most] = targetBounds(game, effect, spell.controller, spell.xValue, spell.id);
     // CR 601.2c: as many as the text says, which may be none ("X targets" with X = 0).
     if (chosen.length === 0 && !targetOptional(effect) && most !== 0) throw new CastError("a required target was not chosen");
     if (chosen.length < fewest) throw new CastError(`${fewest} targets are required, ${chosen.length} chosen`);
