@@ -200,6 +200,49 @@ def _becomes_blocked_by_a_creature(stream: Stream, subject) -> TriggerCondition 
     )
 
 
+def _blocks_a_creature(stream: Stream, subject) -> TriggerCondition | None:
+    """"blocks a creature" (CR 509.3b): once for each attacking creature it
+    blocks, the BLOCKS_CREATURE event both engines emit with the attacker as
+    its source; "blocks or becomes blocked by a creature" (509.3b, 509.3d):
+    either event, so once for each creature on the other side of the block,
+    which is the event's source. The body's "that creature" is that other
+    creature (``compile``). The other creature's kind is read as for
+    "becomes blocked by" (one creature, of that kind, any controller), and
+    is checked as the event happens (CR 509.3f)."""
+    from ..rules.kernel.enums import CardType
+
+    if not READ_BLOCKED_BY:
+        return None
+    mark = stream.mark()
+    if stream.accept_phrase("blocks or becomes blocked by"):
+        kinds = frozenset({EventKind.BLOCKS_CREATURE, EventKind.BECOMES_BLOCKED_BY})
+        text = "whenever something blocks or becomes blocked by a creature"
+    elif stream.accept("blocks"):
+        kinds = frozenset({EventKind.BLOCKS_CREATURE})
+        text = "whenever something blocks a creature"
+    else:
+        return None
+    if not stream.at("a", "an"):
+        stream.reset(mark)
+        return None
+    from dataclasses import replace as _r
+
+    other = parse_object_filter(stream)
+    if (
+        other is None
+        or stream.peek().kind is not TokenKind.PUNCT
+        or stream.peek().text != ","
+        or not (other.types_all & CardType.CREATURE)
+        or other.up_to
+        or (other.count is not None and other.count != Value.of(1))
+        or other.controller is not ControllerRelation.ANY
+        or other.any_of
+    ):
+        stream.reset(mark)
+        return None
+    return TriggerCondition(event_kinds=kinds, subject=subject, source=_r(other, count=None), text=text)
+
+
 def _deals_damage(stream: Stream, source, text: str) -> TriggerCondition:
     """"[source] deals damage", optionally "to a player", "to an opponent",
     "to a creature". The recipient narrows the trigger; it was read and
@@ -777,6 +820,9 @@ def _reset(stream: Stream, mark: int) -> None:
 
 
 def _self_event(stream: Stream) -> TriggerCondition | None:
+    against = _blocks_a_creature(stream, SELF)
+    if against is not None:
+        return against
     compound = _compound_event(stream)
     if compound is not None:
         return TriggerCondition(
@@ -1031,6 +1077,9 @@ def _compound_event(stream: Stream) -> frozenset[EventKind] | None:
 
 def _subject_event(stream: Stream, subject: ObjectFilter) -> TriggerCondition | None:
     """"Whenever a creature you control dies" and its family."""
+    against = _blocks_a_creature(stream, subject)
+    if against is not None:
+        return against
     compound = _compound_event(stream)
     if compound is not None:
         return TriggerCondition(

@@ -1,0 +1,116 @@
+{
+ "ir_version": 2,
+ "oracle_id": "741e4f32-0587-40fa-a73d-5bcf66b52348",
+ "name": "Wall of Frost",
+ "card_hash": "653d049cc7d201bebee63627d6d8e8b2",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "741e4f32-0587-40fa-a73d-5bcf66b52348",
+  "name": "Wall of Frost",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Wall of Frost",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Wall"
+     ]
+    },
+    "oracle_text": "Defender\nWhenever this creature blocks a creature, that creature doesn't untap during its controller's next untap step.",
+    "power": "0",
+    "toughness": "7",
+    "colors": 2,
+    "keywords": [
+     "Defender"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 4991,
+  "scryfall_uri": "https://scryfall.com/card/mm3/56/wall-of-frost?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "741e4f32-0587-40fa-a73d-5bcf66b52348",
+   "name": "Wall of Frost",
+   "face": 0,
+   "face_name": "Wall of Frost",
+   "card_hash": "653d049cc7d201bebee63627d6d8e8b2",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Defender",
+     "keyword": "Defender"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "targets": {
+        "$": "ObjectFilter",
+        "trigger_source": true
+       },
+       "rule": "doesnt-untap-next-untap-step",
+       "text": "doesn't untap during its controller's next untap step"
+      }
+     ],
+     "text": "Whenever this creature blocks a creature, that creature doesn't untap during its controller's next untap step.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        18021
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "whenever something blocks a creature"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

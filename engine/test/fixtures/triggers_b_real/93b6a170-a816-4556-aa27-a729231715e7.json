@@ -1,0 +1,119 @@
+{
+ "ir_version": 2,
+ "oracle_id": "93b6a170-a816-4556-aa27-a729231715e7",
+ "name": "Flailing Drake",
+ "card_hash": "386ff0f44e12d427b945282ba59df156",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "93b6a170-a816-4556-aa27-a729231715e7",
+  "name": "Flailing Drake",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Flailing Drake",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Drake"
+     ]
+    },
+    "oracle_text": "Flying\nWhenever this creature blocks or becomes blocked by a creature, that creature gets +1/+1 until end of turn.",
+    "power": "2",
+    "toughness": "3",
+    "colors": 16,
+    "keywords": [
+     "Flying"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 32658,
+  "scryfall_uri": "https://scryfall.com/card/tmp/227/flailing-drake?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "93b6a170-a816-4556-aa27-a729231715e7",
+   "name": "Flailing Drake",
+   "face": 0,
+   "face_name": "Flailing Drake",
+   "card_hash": "386ff0f44e12d427b945282ba59df156",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "trigger_source": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "amount2": {
+        "$": "Value",
+        "constant": 1
+       },
+       "duration": 1,
+       "text": "gets +1/+1"
+      }
+     ],
+     "text": "Whenever this creature blocks or becomes blocked by a creature, that creature gets +1/+1 until end of turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        18001,
+        18021
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "whenever something blocks or becomes blocked by a creature"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
