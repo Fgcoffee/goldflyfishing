@@ -649,6 +649,82 @@ describe("attached-object-static", () => {
     expect(attachedStaticOf("Enchanted creature is an Insect artifact creature with base power and toughness 0/1.")).toBeNull();
   });
 
+  it("Treetop Bracers: +1/+1, and only creatures with flying can block it (CR 509.1b)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Treetop Bracers", bears);
+    expect(pt(t, bears)).toEqual([3, 3]);
+    expect(canBlock(t.game, t.play("Llanowar Elves", 1), bears)).toBe(false);
+    expect(canBlock(t.game, t.play("Birds of Paradise", 1), bears)).toBe(true);
+  });
+
+  it("Spirespine's Aura half: +4/+1, and the enchanted creature blocks each combat if able (CR 509.1c)", () => {
+    const t = new Table();
+    const attacker = t.play("Grizzly Bears", 0);
+    const bears = t.play("Grizzly Bears", 1);
+    t.attach("Spirespine", bears, 1);
+    expect(pt(t, bears)).toEqual([6, 3]);
+    t.game.phase = Phase.COMBAT;
+    t.game.step = Step.DECLARE_ATTACKERS;
+    t.game.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map([[attacker.id, 1]]) }));
+    t.game.agents.set(1, Object.assign(new PassingAgent(), { declareBlockers: () => new Map() }));
+    declareAttackers(t.game);
+    t.game.step = Step.DECLARE_BLOCKERS;
+    declareBlockers(t.game);
+    expect((t.game.combat as { blockers: Map<number, number[]> }).blockers.get(attacker.id) ?? []).toContain(bears.id);
+  });
+
+  it("Blessing of the Nephilim and Civic Saber: a count of the creature's own colours, after layer 5 (CR 613.1e, 613.4c)", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Blessing of the Nephilim", bears);
+    expect(pt(t, bears)).toEqual([3, 3]);
+    t.attach("Civic Saber", bears);
+    expect(pt(t, bears)).toEqual([4, 3]);
+    const thopter = t.play("Ornithopter");
+    t.attach("Civic Saber", thopter);
+    expect(pt(t, thopter)).toEqual([0, 2]);
+    // Eye of Nidhogg makes the Bears black (and 4/2): still one colour.
+    t.attach("Eye of Nidhogg", bears, 1);
+    expect(colours(t, bears)).toBe(Color.BLACK);
+    expect(pt(t, bears)).toEqual([6, 3]);
+  });
+
+  it("Draconic Destiny: +1/+1, flying, haste, firebreathing, and the second sentence's Dragon type", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Draconic Destiny", bears);
+    expect(pt(t, bears)).toEqual([3, 3]);
+    expect(t.keywords(bears)).toEqual(new Set(["flying", "haste"]));
+    expect(t.chars(bears).abilities.some((a) => String(a.text) === "{1}: This creature gets +1/+0 until end of turn.")).toBe(true);
+    expect(new Set(t.chars(bears).typeLine.subtypes)).toEqual(new Set(["Bear", "Dragon"]));
+  });
+
+  it("Withercrown: base power 0, toughness as it was (CR 613.4b), and the upkeep trigger", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears", 1);
+    t.attach("Withercrown", bears, 0);
+    expect(pt(t, bears)).toEqual([0, 2]);
+    t.attach("Ethereal Armor", bears, 1);
+    expect(pt(t, bears)).toEqual([1, 3]);
+    expect(t.chars(bears).abilities.some((a) => String(a.text).startsWith("At the beginning of your upkeep, you lose 1 life"))).toBe(true);
+  });
+
+  it("Dalakos: its controller's equipped creatures have flying and haste; not an unequipped one or an opponent's (CR 301.5)", () => {
+    const t = new Table();
+    t.play("Dalakos, Crafter of Wonders");
+    const equipped = t.play("Grizzly Bears");
+    const bare = t.play("Grizzly Bears");
+    const theirs = t.play("Grizzly Bears", 1);
+    expect(t.keywords(equipped).has("flying")).toBe(false);
+    t.attach("Mace of the Valiant", equipped);
+    t.attach("Mace of the Valiant", theirs, 1);
+    t.attach("Ethereal Armor", bare);
+    expect(t.keywords(equipped)).toEqual(new Set(["flying", "haste", "vigilance"]));
+    expect(t.keywords(bare).has("flying")).toBe(false);
+    expect(t.keywords(theirs).has("flying")).toBe(false);
+  });
+
   it("an unread wording stays inactive: Commander's Plate gives nothing", () => {
     const t = new Table();
     const bears = t.play("Grizzly Bears");

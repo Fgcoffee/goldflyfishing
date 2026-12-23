@@ -51,6 +51,7 @@ function resolveAll(b: { game: Game }): void {
 }
 const handSize = (b: ExtraBoard, p: PlayerId): number => zoneList(b.game, Zone.HAND, p).length;
 /** Permanents this player controls. */
+const life = (b: ExtraBoard, p: PlayerId): number => player(b.game, p).life;
 const yours = (b: ExtraBoard, p: PlayerId): number =>
   zoneList(b.game, Zone.BATTLEFIELD).filter((id) => b.game.objects.get(id)?.controller === p).length;
 const current = (b: ExtraBoard, o: GameObject): GameObject => {
@@ -199,5 +200,51 @@ describe("cast a spell from your graveyard: Ominous Roost", () => {
     expect(castThinkTwice(b, 0, Zone.GRAVEYARD)).toBe(1);
     resolveAll(b);
     expect(yours(b, 0)).toBe(before + 1);
+  });
+});
+
+/** Cast a card from hand with one coloured mana and some generic; how many triggers went on the stack above it. */
+function castPlain(b: ExtraBoard, who: PlayerId, name: string, colors: Color[], generic: number, targets: number[][] = []): number {
+  const card = b.hand(name, who);
+  for (const c of colors) addMana(player(b.game, who).manaPool, manaKind(c), 1);
+  if (generic) addMana(player(b.game, who).manaPool, manaKind(Color.NONE), generic);
+  const act = legalActions(b.game, who).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === card.id);
+  expect(act, `${name} offered`).toBeDefined();
+  expect(perform(b.game, who, { ...act!, targets })).toBe(true);
+  const before = b.game.stack.length;
+  settle(b.game);
+  return b.game.stack.length - before;
+}
+
+describe("a noncreature or Dragon spell: Firespitter Whelp", () => {
+  it("Giant Growth (noncreature) and Shivan Dragon (a Dragon) trigger; Grizzly Bears doesn't", () => {
+    const b = board();
+    b.play("Firespitter Whelp", 0);
+    const bears = b.play("Grizzly Bears", 0);
+    const before = life(b, 1);
+    expect(castPlain(b, 0, "Giant Growth", [Color.GREEN], 0, [[bears.id]])).toBe(1);
+    resolveAll(b);
+    expect(life(b, 1)).toBe(before - 1);
+    expect(castPlain(b, 0, "Grizzly Bears", [Color.GREEN], 1)).toBe(0);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Shivan Dragon", [Color.RED, Color.RED], 4)).toBe(1);
+    resolveAll(b);
+    expect(life(b, 1)).toBe(before - 2);
+  });
+});
+
+describe("a blue, black, or red spell: God-Pharaoh's Faithful", () => {
+  it("Shock (red) and Think Twice (blue) gain 1 life each; Giant Growth (green) doesn't", () => {
+    const b = board();
+    b.play("God-Pharaoh's Faithful", 0);
+    const bears = b.play("Grizzly Bears", 0);
+    const before = life(b, 0);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(1);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Giant Growth", [Color.GREEN], 0, [[bears.id]])).toBe(0);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Think Twice", [Color.BLUE], 1)).toBe(1);
+    resolveAll(b);
+    expect(life(b, 0)).toBe(before + 2);
   });
 });

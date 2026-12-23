@@ -1037,6 +1037,9 @@ class ConditionKind(IntEnum):
     IS_SADDLED = 86
     #: CR 702.95b: whether this creature is paired.
     IS_PAIRED = 87
+    #: "You have the most life or are tied for most life": no player still
+    #: in the game has more life than you (Preacher of the Schism).
+    YOU_HAVE_MOST_LIFE = 2201
     #: CR 702.112b: whether this permanent is renowned.
     IS_RENOWNED = 18001
     #: CR 702.191a (increment): "if this permanent is a creature and the

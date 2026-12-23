@@ -238,6 +238,53 @@ def _attacked(stream: Stream, subject) -> int:
     return 0
 
 
+def _attacks_while(stream: Stream, subject) -> TriggerCondition | None:
+    """"Whenever this creature attacks while you control a creature with
+    power 4 or greater, ...": the state is part of the trigger event (CR
+    603.2), checked as the creature attacks and not again on resolution -
+    only an "if" right after the trigger condition is an intervening "if"
+    (CR 603.4), and "while" is not one. ``trigger_if``. The condition must
+    be read whole and end the trigger condition (a comma follows); one that
+    names an object referred to earlier ("its power") has nothing to name
+    yet and is refused."""
+    from ..rules.kernel.query import ConditionKind as _CK
+
+    mark = stream.mark()
+    if stream.accept_phrase("attacks the player with the most life or tied for most life"):
+        # CR 508.3a, 702.105a (dethrone's wording): the player it attacks
+        # has the most life as it attacks - part of the trigger event.
+        if not subject.source_only or not stream.at(","):
+            stream.reset(mark)
+            return None
+        return TriggerCondition(
+            event_kinds=frozenset({EventKind.ATTACKS}),
+            subject=subject,
+            trigger_if=Condition(kind=_CK.ATTACKING_PLAYER_WITH_MOST_LIFE, text="it attacks the player with the most life"),
+            text="when this attacks the player with the most life",
+        )
+    if not stream.accept_phrase("attacks while"):
+        return None
+    if stream.accept_phrase("you have the most life or are tied for most life"):
+        condition = Condition(kind=_CK.YOU_HAVE_MOST_LIFE, text="you have the most life or are tied for it")
+    else:
+        look = stream.mark()
+        condition = _count_condition(stream)
+        if condition is None or not stream.at(","):
+            from .clauses import _condition
+
+            stream.reset(look)
+            condition = _condition(stream)
+    if condition is None or not stream.at(",") or _refers_back(condition):
+        stream.reset(mark)
+        return None
+    return TriggerCondition(
+        event_kinds=frozenset({EventKind.ATTACKS}),
+        subject=subject,
+        trigger_if=condition,
+        text="when this attacks while ...",
+    )
+
+
 def _blocks_a_creature(stream: Stream, subject) -> TriggerCondition | None:
     """"blocks a creature" (CR 509.3b): once for each attacking creature it
     blocks, the BLOCKS_CREATURE event both engines emit with the attacker as
@@ -419,6 +466,45 @@ def _spell_that_targets(stream: Stream, spec):
         stream.reset(look)
         return spec
     return replace(spec, targets_matching=replace(targeted, count=None, up_to=False))
+
+
+def _spell_disjunction(stream: Stream):
+    """"a blue or black spell", "a noncreature or Dragon spell", "a blue,
+    black, or red spell": one head noun, "spell", after alternatives the
+    noun reader takes one at a time. Each alternative is read as "a <word>
+    spell" on its own and the spell matches any of them (``any_of``); null,
+    with nothing consumed, unless every one reads whole."""
+    from dataclasses import replace
+
+    look = stream.mark()
+    if stream.accept_phrase("an outlaw spell"):
+        # CR 700.12: an outlaw has the Assassin, Mercenary, Pirate, Rogue, and/or Warlock type.
+        outlaw = parse_object_filter(Stream.of("an Assassin, Mercenary, Pirate, Rogue, or Warlock spell ,"))
+        if outlaw is not None and len(outlaw.subtypes_any) == 5:
+            return outlaw
+        stream.reset(look)
+        return None
+    if not stream.accept("a", "an"):
+        return None
+    words = []
+    while stream.peek().kind is TokenKind.WORD and not stream.at("spell", "or"):
+        words.append(stream.next().text)
+        if stream.accept(","):
+            stream.accept("or")
+        elif not stream.accept("or"):
+            break
+    if len(words) < 2 or not stream.accept("spell"):
+        stream.reset(look)
+        return None
+    alternatives = []
+    for word in words:
+        alone = Stream.of(f"a {word} spell ,")
+        spec = parse_object_filter(alone)
+        if spec is None or not alone.at(",") or spec.zones != frozenset({Zone.STACK}):
+            stream.reset(look)
+            return None
+        alternatives.append(replace(spec, count=None))
+    return ObjectFilter(zones=frozenset({Zone.STACK}), any_of=tuple(alternatives))
 
 
 _CAST_FROM_OWN = frozenset({Zone.HAND, Zone.GRAVEYARD, Zone.LIBRARY})
@@ -1049,6 +1135,9 @@ def _self_event(stream: Stream) -> TriggerCondition | None:
             intervening_if=Condition(kind=_CK.IS_SADDLED, text="it's saddled"),
             text="when this attacks while saddled",
         )
+    attacks_while = _attacks_while(stream, SELF)
+    if attacks_while is not None:
+        return attacks_while
     if stream.accept("attacks"):
         return TriggerCondition(
             event_kinds=frozenset({EventKind.ATTACKS}),
@@ -1947,7 +2036,7 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         # the format, and the reason a whole family of tax and draw engines
         # could not be read.
         ordinal = _ordinal_prefix(stream)
-        spec = parse_object_filter(stream) or ObjectFilter(
+        spec = parse_object_filter(stream) or _spell_disjunction(stream) or ObjectFilter(
             zones=frozenset({Zone.STACK})
         )
         if spec.is_commander and spec.zones == frozenset({Zone.BATTLEFIELD}):
