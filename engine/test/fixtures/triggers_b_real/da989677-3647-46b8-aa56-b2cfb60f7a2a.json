@@ -1,0 +1,121 @@
+{
+ "ir_version": 2,
+ "oracle_id": "da989677-3647-46b8-aa56-b2cfb60f7a2a",
+ "name": "Pugnacious Hammerskull",
+ "card_hash": "e8560ce6c5553502b15c4fc7df11a69d",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "da989677-3647-46b8-aa56-b2cfb60f7a2a",
+  "name": "Pugnacious Hammerskull",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Pugnacious Hammerskull",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Dinosaur"
+     ]
+    },
+    "oracle_text": "Whenever this creature attacks while you don't control another Dinosaur, put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+    "power": "6",
+    "toughness": "6",
+    "colors": 16
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 5171,
+  "scryfall_uri": "https://scryfall.com/card/lci/208/pugnacious-hammerskull?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "da989677-3647-46b8-aa56-b2cfb60f7a2a",
+   "name": "Pugnacious Hammerskull",
+   "face": 0,
+   "face_name": "Pugnacious Hammerskull",
+   "card_hash": "e8560ce6c5553502b15c4fc7df11a69d",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "stun",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever this creature attacks while you don't control another Dinosaur, put a stun counter on it.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "trigger_if": {
+       "$": "Condition",
+       "kind": 5,
+       "filter": {
+        "$": "ObjectFilter",
+        "subtypes_all": [
+         "Dinosaur"
+        ],
+        "other_than_source": true,
+        "controller": 1
+       },
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 0,
+        "value": {
+         "$": "Value"
+        }
+       },
+       "text": "you control ..."
+      },
+      "text": "when this attacks while ..."
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

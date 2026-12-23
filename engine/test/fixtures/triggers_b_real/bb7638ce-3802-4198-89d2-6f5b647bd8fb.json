@@ -1,0 +1,157 @@
+{
+ "ir_version": 2,
+ "oracle_id": "bb7638ce-3802-4198-89d2-6f5b647bd8fb",
+ "name": "Moon-Boy, Dino Rider",
+ "card_hash": "2ecde7528f2dd01e7d6888b329936746",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "bb7638ce-3802-4198-89d2-6f5b647bd8fb",
+  "name": "Moon-Boy, Dino Rider",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Moon-Boy, Dino Rider",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Ape",
+      "Human"
+     ]
+    },
+    "oracle_text": "Dinosaur spells you cast cost {1} less to cast.\nWhenever Moon-Boy attacks while you control a Dinosaur, Moon-Boy gets +1/+1 until end of turn.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 16
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 23081,
+  "scryfall_uri": "https://scryfall.com/card/msc/563/moon-boy-dino-rider?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "bb7638ce-3802-4198-89d2-6f5b647bd8fb",
+   "name": "Moon-Boy, Dino Rider",
+   "face": 0,
+   "face_name": "Moon-Boy, Dino Rider",
+   "card_hash": "2ecde7528f2dd01e7d6888b329936746",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 152,
+       "targets": {
+        "$": "ObjectFilter",
+        "subtypes_all": [
+         "Dinosaur"
+        ],
+        "zones": {
+         "$set": [
+          4
+         ]
+        },
+        "controller": 1,
+        "is_ability": false
+       },
+       "amount": {
+        "$": "Value",
+        "constant": -1
+       },
+       "duration": 0,
+       "text": "costs less to cast"
+      }
+     ],
+     "text": "Dinosaur spells you cast cost {1} less to cast."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "amount2": {
+        "$": "Value",
+        "constant": 1
+       },
+       "duration": 1,
+       "text": "gets +1/+1"
+      }
+     ],
+     "text": "Whenever this attacks while you control a Dinosaur, this gets +1/+1 until end of turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "trigger_if": {
+       "$": "Condition",
+       "kind": 5,
+       "filter": {
+        "$": "ObjectFilter",
+        "subtypes_all": [
+         "Dinosaur"
+        ],
+        "controller": 1
+       },
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "text": "if you control ..."
+      },
+      "text": "when this attacks while ..."
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -1,0 +1,182 @@
+{
+ "ir_version": 2,
+ "oracle_id": "74947e47-c4ff-4f47-9845-befa7403cbde",
+ "name": "Preacher of the Schism",
+ "card_hash": "ceb5f526201052a6ffc9564fa3d8f862",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "74947e47-c4ff-4f47-9845-befa7403cbde",
+  "name": "Preacher of the Schism",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Preacher of the Schism",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Vampire",
+      "Cleric"
+     ]
+    },
+    "oracle_text": "Deathtouch\nWhenever this creature attacks the player with the most life or tied for most life, create a 1/1 white Vampire creature token with lifelink.\nWhenever this creature attacks while you have the most life or are tied for most life, you draw a card and you lose 1 life.",
+    "power": "2",
+    "toughness": "4",
+    "colors": 4,
+    "keywords": [
+     "Deathtouch"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 4754,
+  "scryfall_uri": "https://scryfall.com/card/lci/113/preacher-of-the-schism?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "74947e47-c4ff-4f47-9845-befa7403cbde",
+   "name": "Preacher of the Schism",
+   "face": 0,
+   "face_name": "Preacher of the Schism",
+   "card_hash": "ceb5f526201052a6ffc9564fa3d8f862",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Deathtouch",
+     "keyword": "Deathtouch"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Vampire",
+        "subtypes": [
+         "Vampire"
+        ],
+        "colors": 1,
+        "power": {
+         "$": "Value",
+         "constant": 1
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 1
+        },
+        "keywords": [
+         "lifelink"
+        ]
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "Whenever this creature attacks the player with the most life or tied for most life, create a 1/1 white Vampire creature token with lifelink.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "trigger_if": {
+       "$": "Condition",
+       "kind": 85,
+       "text": "it attacks the player with the most life"
+      },
+      "text": "when this attacks the player with the most life"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      },
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "lose life"
+      }
+     ],
+     "text": "Whenever this creature attacks while you have the most life or are tied for most life, you draw a card and you lose 1 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "trigger_if": {
+       "$": "Condition",
+       "kind": 2201,
+       "text": "you have the most life or are tied for it"
+      },
+      "text": "when this attacks while ..."
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

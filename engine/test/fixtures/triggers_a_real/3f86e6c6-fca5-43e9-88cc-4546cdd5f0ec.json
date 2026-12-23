@@ -1,0 +1,107 @@
+{
+ "ir_version": 2,
+ "oracle_id": "3f86e6c6-fca5-43e9-88cc-4546cdd5f0ec",
+ "name": "God-Pharaoh's Faithful",
+ "card_hash": "ece6430bdc6f626cff74ea6c9f41efa1",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "3f86e6c6-fca5-43e9-88cc-4546cdd5f0ec",
+  "name": "God-Pharaoh's Faithful",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "God-Pharaoh's Faithful",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Wizard"
+     ]
+    },
+    "oracle_text": "Whenever you cast a blue, black, or red spell, you gain 1 life.",
+    "power": "0",
+    "toughness": "4",
+    "colors": 1
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 21102,
+  "scryfall_uri": "https://scryfall.com/card/hou/14/god-pharaohs-faithful?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "3f86e6c6-fca5-43e9-88cc-4546cdd5f0ec",
+   "name": "God-Pharaoh's Faithful",
+   "face": 0,
+   "face_name": "God-Pharaoh's Faithful",
+   "card_hash": "ece6430bdc6f626cff74ea6c9f41efa1",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 51,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "gain life"
+      }
+     ],
+     "text": "Whenever you cast a blue, black, or red spell, you gain 1 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "colors_any": 14,
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
