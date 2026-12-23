@@ -45,7 +45,7 @@
    "face": 0,
    "face_name": "Mirror Box",
    "card_hash": "963bc196c328c5960d0c23bc710b9d57",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -94,35 +94,15 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-plain-with-the-same",
-       "text": "with the same name as that creature ."
+       "rule": "gets-counted-bonus",
+       "text": "Each nontoken creature you control gets +1/+1 for each other creature you control with the same name as that creature."
       }
      ],
      "text": "Each nontoken creature you control gets +1/+1 for each other creature you control with the same name as that creature."
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Each nontoken creature you control gets +1/+1 for each other creature you control with the same name as that creature.",
-     "reason": "not fully consumed",
-     "consumed": 13,
-     "remaining": [
-      "with",
-      "the",
-      "same",
-      "name",
-      "as",
-      "that",
-      "creature",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }
