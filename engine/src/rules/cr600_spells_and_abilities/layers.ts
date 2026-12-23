@@ -1115,7 +1115,8 @@ export function applyEffect(game: Game, obj: GameObject, current: Characteristic
     case EK.SWITCH_PT:
       return replaceCharacteristics(current, { power: current.toughness, toughness: current.power });
     case EK.SET_COLOR:
-      return replaceCharacteristics(current, { colors: num(effect.colors) });
+      // CR 105.3: a new colour replaces the old ones, unless the effect gives it "in addition" to its other colours.
+      return replaceCharacteristics(current, { colors: effect.rule === "adds-colours" ? current.colors | num(effect.colors) : num(effect.colors) });
     case EK.TEXT_CHANGE:
       return applyTextChange(current, effect);
     case EK.ADD_TYPE: {

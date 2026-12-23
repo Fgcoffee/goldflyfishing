@@ -6671,5 +6671,307 @@
    }
   ],
   "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "c2042b38-1f06-44d4-b56f-2cb4d9197712",
+  "name": "Angelic Armaments",
+  "card_hash": "0311b5244cd2839a751db409cebf3429",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "c2042b38-1f06-44d4-b56f-2cb4d9197712",
+   "name": "Angelic Armaments",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Angelic Armaments",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 3,
+        "text": "{3}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1,
+      "subtypes": [
+       "Equipment"
+      ]
+     },
+     "oracle_text": "Equipped creature gets +2/+2, has flying, and is a white Angel in addition to its other colors and types.\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+     "keywords": [
+      "Equip"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 16514,
+   "scryfall_uri": "https://scryfall.com/card/cmr/296/angelic-armaments?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "c2042b38-1f06-44d4-b56f-2cb4d9197712",
+    "name": "Angelic Armaments",
+    "face": 0,
+    "face_name": "Angelic Armaments",
+    "card_hash": "0311b5244cd2839a751db409cebf3429",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creature gets +2/+2, has flying, and is a white Angel in addition to its other colors and types."
+       }
+      ],
+      "text": "Equipped creature gets +2/+2, has flying, and is a white Angel in addition to its other colors and types."
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip {4}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 4,
+            "text": "{4}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "648aead4-dc0b-47bc-911c-8dcd2cfd32d3",
+  "name": "Deep Freeze",
+  "card_hash": "f8c80381fc0f8fe2c762d4984afe02cf",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "648aead4-dc0b-47bc-911c-8dcd2cfd32d3",
+   "name": "Deep Freeze",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Deep Freeze",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature has base power and toughness 0/4, has defender, loses all other abilities, and is a blue Wall in addition to its other colors and types.",
+     "colors": 2,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 18455,
+   "scryfall_uri": "https://scryfall.com/card/dom/50/deep-freeze?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "648aead4-dc0b-47bc-911c-8dcd2cfd32d3",
+    "name": "Deep Freeze",
+    "face": 0,
+    "face_name": "Deep Freeze",
+    "card_hash": "f8c80381fc0f8fe2c762d4984afe02cf",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature has base power and toughness 0/4, has defender, loses all other abilities, and is a blue Wall in addition to its other colors and types."
+       }
+      ],
+      "text": "Enchanted creature has base power and toughness 0/4, has defender, loses all other abilities, and is a blue Wall in addition to its other colors and types."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "640c0424-b862-438f-a527-ff606151040a",
+  "name": "Ghoulflesh",
+  "card_hash": "e7c749d5200413ff89e4eb56f45c1e4f",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "640c0424-b862-438f-a527-ff606151040a",
+   "name": "Ghoulflesh",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Ghoulflesh",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets -1/-1 and is a black Zombie in addition to its other colors and types.",
+     "colors": 4,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 29212,
+   "scryfall_uri": "https://scryfall.com/card/avr/103/ghoulflesh?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "640c0424-b862-438f-a527-ff606151040a",
+    "name": "Ghoulflesh",
+    "face": 0,
+    "face_name": "Ghoulflesh",
+    "card_hash": "e7c749d5200413ff89e4eb56f45c1e4f",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets -1/-1 and is a black Zombie in addition to its other colors and types."
+       }
+      ],
+      "text": "Enchanted creature gets -1/-1 and is a black Zombie in addition to its other colors and types."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
  }
 ]
