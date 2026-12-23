@@ -1,0 +1,144 @@
+{
+ "ir_version": 2,
+ "oracle_id": "ccc4f21f-cf8c-40bb-a6d6-1f624320c5b2",
+ "name": "Slitherwisp",
+ "card_hash": "7cbdde250ddda101af9487b6fbc950d7",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "ccc4f21f-cf8c-40bb-a6d6-1f624320c5b2",
+  "name": "Slitherwisp",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Slitherwisp",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Elemental",
+      "Nightmare"
+     ]
+    },
+    "oracle_text": "Flash\nWhenever you cast another spell that has flash, you draw a card and each opponent loses 1 life.",
+    "power": "3",
+    "toughness": "2",
+    "colors": 6,
+    "keywords": [
+     "Flash"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 6,
+  "commander_legal": true,
+  "edhrec_rank": 13119,
+  "scryfall_uri": "https://scryfall.com/card/iko/208/slitherwisp?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "ccc4f21f-cf8c-40bb-a6d6-1f624320c5b2",
+   "name": "Slitherwisp",
+   "face": 0,
+   "face_name": "Slitherwisp",
+   "card_hash": "7cbdde250ddda101af9487b6fbc950d7",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flash",
+     "keyword": "Flash"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      },
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 3
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "lose life"
+      }
+     ],
+     "text": "Whenever you cast another spell that has flash, you draw a card and each opponent loses 1 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "other_than_source": true,
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "has_keyword": [
+        "flash"
+       ],
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
