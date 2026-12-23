@@ -1242,10 +1242,11 @@ def test_blocked_by_that_creatures_controller(card_db):
     assert ability.effects[0].players.scope is PlayerScope.TRIGGER_SOURCE_CONTROLLER
 
 
-@pytest.mark.parametrize("name", ["Tolarian Entrancer", "Acolyte of the Inferno"])
+@pytest.mark.parametrize("name", ["Acolyte of the Inferno"])
 def test_blocked_by_falls_back_when_the_body_cant_name_the_blocker(card_db, name):
-    """A delayed trigger can't carry the blocker, and "it deals 2 damage to
-    that creature" names the attacker with "it": both stay as they were."""
+    """"It deals 2 damage to that creature" names the attacker with "it": it
+    stays as it was. (A delayed trigger carries the blocker since list B
+    group 6: Tolarian Entrancer, tests/parser/test_trigger_conditions_b.py.)"""
     from mtgfish.parser.compile import parse_card
     from mtgfish.rules.kernel.events import EventKind
 

@@ -1,0 +1,97 @@
+{
+ "ir_version": 2,
+ "oracle_id": "713332c1-5bd8-400f-bfff-c1ca0697a043",
+ "name": "Opt",
+ "card_hash": "820291a6b49d22b4f98bf6d0b4cf583f",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "713332c1-5bd8-400f-bfff-c1ca0697a043",
+  "name": "Opt",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Opt",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Scry 1. (Look at the top card of your library. You may put that card on the bottom.)\nDraw a card.",
+    "colors": 2,
+    "keywords": [
+     "Scry"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 217,
+  "scryfall_uri": "https://scryfall.com/card/tdc/158/opt?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "713332c1-5bd8-400f-bfff-c1ca0697a043",
+   "name": "Opt",
+   "face": 0,
+   "face_name": "Opt",
+   "card_hash": "820291a6b49d22b4f98bf6d0b4cf583f",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 26,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "scry/surveil"
+      }
+     ],
+     "text": "Scry 1."
+    },
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "Draw a card."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

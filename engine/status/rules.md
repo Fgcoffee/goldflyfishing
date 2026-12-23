@@ -1567,6 +1567,36 @@ things, which I haven't started (for the auditor to decide):
   Gorespawn, Frontier Warmonger, Firkraag, Squall: whether that is one
   trigger or one per opponent attacked isn't settled by the CR text, and
   "those creatures" again), Coveted Jewel ("and aren't blocked").
+- **F132 (23 Dec): an ordinal that names what it counts.** "Whenever an
+  opponent casts their first noncreature spell each turn" fires on that
+  player's first *noncreature* spell this turn, not their first spell (CR
+  603.2: the ability's own words); both engines counted every spell, so a
+  creature spell first switched Esper Sentinel off for the turn. Now
+  `isNthThisTurn` / `_is_nth_this_turn` count, for an ordinal with a
+  subject, only this turn's events of that kind by that player about
+  something the subject matches, each as it was then: TS `turnObjects`,
+  Python's new `Game.turn_objects` (CAST_SPELL and ATTACKS, characteristics
+  taken when the event happened; cleared with `turn_history`). The spell is
+  on the stack when it becomes cast (CR 601.2i), so it is judged then; one
+  that resolved or was countered since still counted, spells cast before
+  the permanent arrived count, and a copy put on the stack was never cast
+  (CR 707.10). The same bug hit "whenever this creature attacks for the
+  first time each turn" (Aurelia, Fear of Missing Out): every attacker the
+  player declared counted, so another creature earlier in the declaration
+  used up Aurelia's first attack; it now counts this creature's attacks.
+  Cards: Esper Sentinel (condition; its effect is still unread), Shadow in
+  the Warp, The Frightful Four, Queen of Dale, Valeria Richards, Tuvasa,
+  Arcane Bombardment, Double Vision, Kalamax, Psemilla, Aquatic Alchemist,
+  Zenith Chronicler, Torgal, Lady Loki, Sapphire Collector ("second ... in a
+  turn"), The Fantasticar ("fourth", now read). Refused in the parser: a
+  noun that couldn't be judged from the spell as cast (anything outside
+  what `_known_afterwards` keeps, or a mana value / power compared with
+  something other than a number, e.g. "of the chosen type", "greater than
+  this creature's power"; no printed card yet). Not touched: Sevinne ("from
+  your graveyard", unread as before), Discreet Retreat ("outlaw spell"
+  isn't a noun the reader knows), "draws their second card" (no noun). Not
+  scaled by a loop shortcut: Python's `turn_objects` keeps only the cycles
+  actually played.
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying
