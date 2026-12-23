@@ -1,0 +1,131 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d211c03a-03cd-40c5-b7c8-ada352fd01a6",
+ "name": "Galvanic Blast",
+ "card_hash": "006b0472014c4ab2cbd7b1e6c6b69ae5",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d211c03a-03cd-40c5-b7c8-ada352fd01a6",
+  "name": "Galvanic Blast",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Galvanic Blast",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Galvanic Blast deals 2 damage to any target.\nMetalcraft — Galvanic Blast deals 4 damage instead if you control three or more artifacts.",
+    "colors": 8,
+    "keywords": [
+     "Metalcraft"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 4760,
+  "scryfall_uri": "https://scryfall.com/card/2xm/125/galvanic-blast?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d211c03a-03cd-40c5-b7c8-ada352fd01a6",
+   "name": "Galvanic Blast",
+   "face": 0,
+   "face_name": "Galvanic Blast",
+   "card_hash": "006b0472014c4ab2cbd7b1e6c6b69ae5",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 1,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_any": 38,
+        "includes_players": true
+       },
+       "is_targeted": true,
+       "condition": {
+        "$": "Condition",
+        "kind": 5,
+        "filter": {
+         "$": "ObjectFilter",
+         "types_all": 1,
+         "controller": 1
+        },
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 3
+         }
+        },
+        "text": "you control ..."
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 50,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_any": 38,
+          "includes_players": true
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 4
+         },
+         "is_targeted": true,
+         "same_target": true,
+         "text": "deal damage to any target"
+        }
+       ],
+       "otherwise": [
+        {
+         "$": "Effect",
+         "kind": 50,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_any": 38,
+          "includes_players": true
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 2
+         },
+         "is_targeted": true,
+         "same_target": true,
+         "text": "deal damage to any target"
+        }
+       ],
+       "text": "target, then if ... instead"
+      }
+     ],
+     "text": "this deals 2 damage to any target. this deals 4 damage instead if you control three or more artifacts."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

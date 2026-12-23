@@ -1637,6 +1637,33 @@ things, which I haven't started (for the auditor to decide):
   isn't a noun the reader knows), "draws their second card" (no noun). Not
   scaled by a loop shortcut: Python's `turn_objects` keeps only the cycles
   actually played.
+- **"Instead", group 1 (23 Dec): read as a CONDITIONAL with otherwise, not
+  built as placeholders** (`effect-instead-if`, `damage-amount-instead-if`,
+  `alternative-effect-if`). The parser already folded "If X, Y instead"
+  into the instruction before it (CR 608.2c: asked once, as it is followed;
+  only that instruction replaced). New: (1) the condition written after
+  ("Y instead if X", Tragic Slip, Feed the Clan); (2) "it deals 4 damage
+  instead" with no recipient: the damage before it with another amount, to
+  the same one target, chosen once by the conditional (Galvanic Blast,
+  Court of Ire); (3) an instant's or sorcery's ability-word paragraph that
+  does something instead joins the paragraph before it, both being one
+  spell ability (CR 113.3a; Galvanic Blast's metalcraft, Fiery Impulse's
+  spell mastery). 34 cards newly read, no read card changed (text search
+  over every card with "instead"): Tragic Slip, Galvanic Blast, Court of
+  Ire, Burst Lightning, Unholy Heat, Demonic Counsel, Traverse the
+  Ulvenwald, Far Wanderings, Groundswell, Winds of Qal Sisma, Grizzly Fate,
+  Join the Dead, Feed the Clan, That's Rough Buddy, Chandra's Triumph,
+  Predator's Howl, Hunger of the Howlpack, Fiery Impulse, Brimstone Volley,
+  Voltage Surge, Invasive Maneuvers, Frost Bite, Roil Eruption, Tragic
+  Fall, Mysteries of the Deep, Firecannon Blast, Shivan Fire, Tomb Hex,
+  Might Beyond Reason, Mirran Mettle, Cackling Flames, Raka Sanctuary,
+  Thermal Blast, Planetary Bombardment. Refused: a condition about "that
+  ..." when the conditional holds a damage target (Akoum Hellkite's "if that
+  land is a Mountain" would ask about the target; Burning Hands too), a
+  replacement that drops the duration (Festering Newt's "gets -4/-4
+  instead"), "X plus 2 damage" (Crater's Claws: the amount isn't read), and
+  conditions not read (Slaying Fire's mana spent, Summary Judgment's main
+  phase, Plasma Bolt's "or a spell was warped", poison counters).
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying

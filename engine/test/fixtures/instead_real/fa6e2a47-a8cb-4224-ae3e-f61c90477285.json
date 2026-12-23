@@ -1,0 +1,151 @@
+{
+ "ir_version": 2,
+ "oracle_id": "fa6e2a47-a8cb-4224-ae3e-f61c90477285",
+ "name": "Tragic Slip",
+ "card_hash": "d4d5215cca6e32a84c7a72307d820c02",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "fa6e2a47-a8cb-4224-ae3e-f61c90477285",
+  "name": "Tragic Slip",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Tragic Slip",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Target creature gets -1/-1 until end of turn.\nMorbid — That creature gets -13/-13 until end of turn instead if a creature died this turn.",
+    "colors": 4,
+    "keywords": [
+     "Morbid"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 893,
+  "scryfall_uri": "https://scryfall.com/card/inr/134/tragic-slip?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "fa6e2a47-a8cb-4224-ae3e-f61c90477285",
+   "name": "Tragic Slip",
+   "face": 0,
+   "face_name": "Tragic Slip",
+   "card_hash": "d4d5215cca6e32a84c7a72307d820c02",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 1,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "is_targeted": true,
+       "condition": {
+        "$": "Condition",
+        "kind": 2003,
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "text": "it happened this turn",
+        "value": {
+         "$": "Value",
+         "kind": 22004,
+         "filter": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "zones": {
+           "$set": []
+          }
+         },
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 2
+         },
+         "event_kinds": [
+          3
+         ]
+        }
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 140,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 4
+         },
+         "amount": {
+          "$": "Value",
+          "constant": -13
+         },
+         "amount2": {
+          "$": "Value",
+          "constant": -13
+         },
+         "is_targeted": true,
+         "same_target": true,
+         "duration": 1,
+         "text": "gets -13/-13"
+        }
+       ],
+       "otherwise": [
+        {
+         "$": "Effect",
+         "kind": 140,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 4
+         },
+         "amount": {
+          "$": "Value",
+          "constant": -1
+         },
+         "amount2": {
+          "$": "Value",
+          "constant": -1
+         },
+         "is_targeted": true,
+         "same_target": true,
+         "duration": 1,
+         "text": "gets -1/-1"
+        }
+       ],
+       "text": "target, then if ... instead"
+      }
+     ],
+     "text": "Target creature gets -1/-1 until end of turn. That creature gets -13/-13 until end of turn instead if a creature died this turn."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
