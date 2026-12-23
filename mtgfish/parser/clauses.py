@@ -5309,7 +5309,11 @@ def _if_condition(stream: Stream) -> Effect | None:
         body = Stream(stream.tokens[stream.mark() : instead])
         inner = parse_effects(body)
         if inner is None or not body.done:
-            return None
+            body = Stream(stream.tokens[stream.mark() : instead])
+            same = _same_damage_instead(body)
+            if same is None:
+                return None
+            inner = [same]
         stream.reset(instead + 1)
         return Effect(
             EffectKind.CONDITIONAL,
@@ -5329,16 +5333,123 @@ def _if_condition(stream: Stream) -> Effect | None:
     )
 
 
+#: The text of the replacement "it deals 4 damage instead" stands for: the
+#: damage before it with only the amount changed (``_same_damage_instead``).
+_SAME_DAMAGE = "that damage, another amount"
+
+
+def _same_damage_instead(stream: Stream) -> Effect | None:
+    """"This deals 4 damage", "it deals 7 damage", "this deals X plus 2
+    damage" - with no recipient, before "instead": the instruction before it
+    with only the amount changed (Galvanic Blast, Court of Ire; CR 608.2c).
+    The whole stream or nothing. Only ``_fold_instead`` can place it, and a
+    fold that can't makes the sentence unread."""
+    mark = stream.mark()
+    if stream.accept("this"):
+        stream.accept(*SELF_NOUNS, "source")
+    elif not stream.accept("it"):
+        return None
+    amount = parse_value(stream) if stream.accept("deals") else None
+    if amount is None or not stream.accept("damage") or not stream.done:
+        stream.reset(mark)
+        return None
+    return Effect(EffectKind.DAMAGE, amount=amount, text=_SAME_DAMAGE)
+
+
+@clause("effect-instead-if")
+def _effect_instead_if(stream: Stream) -> Effect | None:
+    """"Add {B}{B}{B}{B}{B} instead if there are seven or more cards in your
+    graveyard." (Cabal Ritual), "That creature gets -13/-13 until end of turn
+    instead if a creature died this turn." (Tragic Slip), "This deals 4
+    damage instead if you control three or more artifacts." (Galvanic Blast):
+    the condition written after the instruction, the same as "If <condition>,
+    <instruction> instead." - checked once as the instruction is followed,
+    and the instruction before it is the otherwise branch (CR 608.2c,
+    ``_fold_instead``)."""
+    start = stream.mark()
+    tokens = stream.tokens
+    at = start
+    while at + 1 < len(tokens) and tokens[at].text != ".":
+        if tokens[at].lower == "instead" and tokens[at + 1].lower == "if":
+            break
+        at += 1
+    else:
+        return None
+    if at == start or tokens[at].text == ".":
+        return None
+    body = Stream(tokens[start:at])
+    inner = parse_effects(body)
+    if inner is None or not body.done:
+        body = Stream(tokens[start:at])
+        same = _same_damage_instead(body)
+        if same is None:
+            return None
+        inner = [same]
+    stream.reset(at + 2)
+    condition = _condition(stream)
+    if condition is None or not (stream.done or stream.at(".")):
+        stream.reset(start)
+        return None
+    return Effect(
+        EffectKind.CONDITIONAL,
+        condition=condition,
+        children=tuple(inner),
+        keywords=("instead",),
+        text="if ... instead",
+    )
+
+
+def _same_damage_branch(before: Effect, last: Effect) -> Effect | None:
+    """"This deals 2 damage to any target. ... This deals 4 damage instead if
+    ..." (CR 608.2c): the same damage to the same recipients, another amount.
+    A target is chosen once, as the spell is cast, by the conditional, and
+    both branches deal damage to it (``same_target``, as Explosive Growth's).
+    ``None`` unless the damage before is dealt by this object to one target,
+    or to recipients no one chooses."""
+    amount = last.children[0].amount
+    if before.kind is not EffectKind.DAMAGE or before.damage_source is not None:
+        return None
+    if not before.is_targeted:
+        return replace(
+            last,
+            keywords=(),
+            children=(replace(before, amount=amount),),
+            otherwise=(before,),
+            text="if ... instead",
+        )
+    if before.same_target or before.targets is None or before.players is not None:
+        return None
+    if _condition_refers(last.condition):
+        # "... deals 1 damage to any target. If that land is a Mountain, this
+        # deals 2 damage instead" (Akoum Hellkite): the conditional holding the
+        # target makes the target what the condition calls "that", and that
+        # land isn't the target.
+        return None
+    return replace(
+        last,
+        keywords=(),
+        targets=before.targets,
+        is_targeted=True,
+        children=(replace(before, amount=amount, same_target=True),),
+        otherwise=(replace(before, same_target=True),),
+        text="target, then if ... instead",
+    )
+
+
+def _condition_refers(condition) -> bool:
+    """Whether a condition asks about something remembered ("that land")."""
+    if condition is None:
+        return False
+    spec = getattr(condition, "filter", None)
+    if spec is not None and (spec.remembered):
+        return True
+    return any(_condition_refers(op) for op in getattr(condition, "operands", ()) or ())
+
+
 def _refers_back(effect: Effect) -> bool:
     """Whether an "if ... instead" names what an earlier effect acted on, or
     chooses targets of its own."""
-    def condition_refers(condition) -> bool:
-        if condition is None:
-            return False
-        spec = getattr(condition, "filter", None)
-        if spec is not None and (spec.remembered):
-            return True
-        return any(condition_refers(op) for op in getattr(condition, "operands", ()) or ())
+    condition_refers = _condition_refers
 
     if condition_refers(effect.condition):
         return True
@@ -5383,7 +5494,18 @@ def _fold_instead(effects: list[Effect]) -> bool:
     if len(effects) < 2 or len(last.children) != 1:
         return False
     before = effects[-2]
+    if last.children[0].kind is EffectKind.DAMAGE and last.children[0].text == _SAME_DAMAGE:
+        folded = _same_damage_branch(before, last)
+        if folded is None:
+            return False
+        effects[-2:] = [folded]
+        return True
     if before.kind is not last.children[0].kind or before.kind is EffectKind.CONDITIONAL:
+        return False
+    if last.children[0].duration != before.duration:
+        # "Target creature gets -1/-1 until end of turn. That creature gets
+        # -4/-4 instead if ..." (Festering Newt): the replacement doesn't say
+        # how long, and read as written it would last forever.
         return False
     if _refers_back(last):
         # "If that creature is a Human, put two counters on it instead": "that

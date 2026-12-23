@@ -1,0 +1,131 @@
+{
+ "ir_version": 2,
+ "oracle_id": "f70f1f2e-7277-4bc9-b0bb-b44a1da2c62f",
+ "name": "Feed the Clan",
+ "card_hash": "3b12433abb72e3ae87739cc3c605be87",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "f70f1f2e-7277-4bc9-b0bb-b44a1da2c62f",
+  "name": "Feed the Clan",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Feed the Clan",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "You gain 5 life.\nFerocious — You gain 10 life instead if you control a creature with power 4 or greater.",
+    "colors": 16,
+    "keywords": [
+     "Ferocious"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 13758,
+  "scryfall_uri": "https://scryfall.com/card/ktk/132/feed-the-clan?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "f70f1f2e-7277-4bc9-b0bb-b44a1da2c62f",
+   "name": "Feed the Clan",
+   "face": 0,
+   "face_name": "Feed the Clan",
+   "card_hash": "3b12433abb72e3ae87739cc3c605be87",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 5,
+        "filter": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1,
+         "power": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 4
+          }
+         }
+        },
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "text": "you control ..."
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 51,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 10
+         },
+         "text": "gain life"
+        }
+       ],
+       "otherwise": [
+        {
+         "$": "Effect",
+         "kind": 51,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 5
+         },
+         "text": "gain life"
+        }
+       ],
+       "text": "if ... instead"
+      }
+     ],
+     "text": "You gain 5 life. You gain 10 life instead if you control a creature with power 4 or greater."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
