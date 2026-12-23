@@ -1,0 +1,212 @@
+{
+ "ir_version": 2,
+ "oracle_id": "ff86f385-dc3e-4bfe-83e7-9229afab4aa9",
+ "name": "Arcbound Tracker",
+ "card_hash": "a72772d1f6c4ad6c0e4f34f11a3e57ee",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "ff86f385-dc3e-4bfe-83e7-9229afab4aa9",
+  "name": "Arcbound Tracker",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Arcbound Tracker",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 5,
+     "subtypes": [
+      "Dog"
+     ]
+    },
+    "oracle_text": "Menace\nModular 2 (This creature enters with two +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)\nWhenever you cast a spell other than your first spell each turn, put a +1/+1 counter on this creature.",
+    "power": "0",
+    "toughness": "0",
+    "colors": 8,
+    "keywords": [
+     "Modular",
+     "Menace"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 10062,
+  "scryfall_uri": "https://scryfall.com/card/mh2/112/arcbound-tracker?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "ff86f385-dc3e-4bfe-83e7-9229afab4aa9",
+   "name": "Arcbound Tracker",
+   "face": 0,
+   "face_name": "Arcbound Tracker",
+   "card_hash": "a72772d1f6c4ad6c0e4f34f11a3e57ee",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Menace",
+     "keyword": "Menace"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "counter_type": "+1/+1",
+       "text": "enters with 2 +1/+1 counters"
+      }
+     ],
+     "text": "Modular 2",
+     "keyword": "Modular"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 4,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 72,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 5,
+          "other_than_source": true
+         },
+         "amount": {
+          "$": "Value",
+          "kind": 10,
+          "counter_type": "+1/+1"
+         },
+         "is_targeted": true,
+         "counter_type": "+1/+1"
+        }
+       ],
+       "text": "you may move its +1/+1 counters to target artifact creature"
+      }
+     ],
+     "text": "Modular 2",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        3
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true,
+       "zones": {
+        "$set": []
+       }
+      },
+      "uses_last_known_information": true,
+      "text": "when this dies (Modular)"
+     },
+     "keyword": "Modular"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever you cast a spell other than your first spell each turn, put a +1/+1 counter on this creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 2003,
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 2
+        }
+       },
+       "text": "other than your first spell this turn",
+       "value": {
+        "$": "Value",
+        "kind": 26,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "event_kinds": [
+         20
+        ]
+       }
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

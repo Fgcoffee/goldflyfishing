@@ -227,3 +227,71 @@ def test_kicked_spell():
     # CR 702.33c-d: a multikicker cost is a kicker cost.
     assert {c.keyword for c in cond.operands} == {"kicker", "multikicker"}
     assert all(c.kind is ConditionKind.WAS_KICKED and c.filter.remembered for c in cond.operands)
+
+
+# -- "other than your first spell each turn" ---------------------------------
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Whenever you cast a spell other than your first spell each turn, put a +1/+1 counter on this creature.",
+        "Whenever you cast a spell during your turn other than your first spell that turn, create a 2/2 blue and black Zombie Rogue creature token.",
+    ],
+)
+def test_not_first_spell(text):
+    t, whole = _read(text)
+    assert whole
+    assert "first spell" in t.intervening_if.text
+
+
+def test_not_first_spell_needs_you():
+    stream = Stream.of("Whenever an opponent casts a spell other than their first spell each turn, draw a card.")
+    t = parse_trigger(stream)
+    assert t is None or stream.tokens[stream.mark() - 1].text != ","
+
+
+# -- "cast a black spell or a Swamp you control enters" ----------------------
+
+
+def test_cast_or_enters():
+    t, whole = _read("Whenever you cast a black spell or a Swamp you control enters, you gain 1 life.")
+    assert whole
+    cast, enters = t.alternatives
+    assert cast.event_kinds == frozenset({EventKind.CAST_SPELL}) and cast.subject.zones == frozenset({Zone.STACK})
+    assert cast.players.scope is PlayerScope.YOU
+    assert EventKind.ENTERS_BATTLEFIELD in enters.event_kinds
+    assert "Swamp" in enters.subject.subtypes_any + enters.subject.subtypes_all
+    assert enters.subject.controller is ControllerRelation.YOU
+
+
+# -- "that's both red and white", "that has flash", "or a Dragon spell" -----
+
+
+def test_spell_both_colors():
+    from mtgfish.rules.kernel.enums import Color
+
+    t, whole = _read("Whenever you cast a spell that's both red and white, this creature gets +1/+1 until end of turn.")
+    assert whole and t.subject.colors_all == Color.RED | Color.WHITE
+
+
+def test_spell_one_or_more_colors():
+    t, whole = _read("Whenever you cast a spell that's one or more colors, draw a card.")
+    assert whole and t.subject.must_be_coloured
+
+
+@pytest.mark.parametrize("keyword", ["flash", "convoke"])
+def test_spell_that_has_keyword(keyword):
+    t, whole = _read(f"Whenever you cast another spell that has {keyword}, draw a card.")
+    assert whole and [k.lower() for k in t.subject.has_keyword] == [keyword]
+
+
+def test_second_spell_noun():
+    t, whole = _read("Whenever you cast a noncreature spell or a Dragon spell, this creature gets +2/+0 until end of turn.")
+    assert whole and len(t.subject.any_of) == 2
+
+
+def test_exactly_two_colors_refused():
+    stream = Stream.of("Whenever you cast a spell that's exactly two colors, draw a card.")
+    t = parse_trigger(stream)
+    assert t is None or stream.tokens[stream.mark() - 1].text != ","
