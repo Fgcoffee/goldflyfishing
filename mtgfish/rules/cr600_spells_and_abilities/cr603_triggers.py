@@ -733,6 +733,8 @@ def condition_met(
     if trigger.attacked and not _attacks_what_it_names(game, source, trigger.attacked, event):
         return False
 
+    if trigger.to_zones and event.to_zone not in trigger.to_zones:
+        return False
     if trigger.from_zones and event.from_zone not in trigger.from_zones:
         return False
 

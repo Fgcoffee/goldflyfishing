@@ -1,0 +1,169 @@
+{
+ "ir_version": 2,
+ "oracle_id": "92019547-f6db-4ea6-8356-d0a90ace5662",
+ "name": "Soulherder",
+ "card_hash": "ca078772aac51c0a3d8a0cbb29eaf350",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "92019547-f6db-4ea6-8356-d0a90ace5662",
+  "name": "Soulherder",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Soulherder",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Spirit"
+     ]
+    },
+    "oracle_text": "Whenever a creature is exiled from the battlefield, put a +1/+1 counter on this creature.\nAt the beginning of your end step, you may exile another target creature you control, then return that card to the battlefield under its owner's control.",
+    "power": "1",
+    "toughness": "1",
+    "colors": 3
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 3,
+  "commander_legal": true,
+  "edhrec_rank": 1719,
+  "scryfall_uri": "https://scryfall.com/card/khc/93/soulherder?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "92019547-f6db-4ea6-8356-d0a90ace5662",
+   "name": "Soulherder",
+   "face": 0,
+   "face_name": "Soulherder",
+   "card_hash": "ca078772aac51c0a3d8a0cbb29eaf350",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever a creature is exiled from the battlefield, put a +1/+1 counter on this creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        2
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "to_zones": {
+       "$set": [
+        5
+       ]
+      },
+      "uses_last_known_information": true,
+      "text": "whenever something leaves the battlefield for exile"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 30,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "other_than_source": true,
+          "controller": 1
+         },
+         "is_targeted": true,
+         "text": "exile"
+        }
+       ],
+       "text": "may"
+      },
+      {
+       "$": "Effect",
+       "kind": 33,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "zone": 2,
+       "under_owners_control": true,
+       "text": "return"
+      }
+     ],
+     "text": "At the beginning of your end step, you may exile another target creature you control, then return that card to the battlefield under its owner's control.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        129
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "at the beginning of end step"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

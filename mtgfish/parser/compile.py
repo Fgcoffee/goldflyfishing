@@ -1425,7 +1425,11 @@ def _triggered_once(line: Line, result: ParsedFace, *, is_permanent: bool = True
 
     # "that creature": the other creature in the block, the event's source
     # (BECOMES_BLOCKED_BY: the blocker; BLOCKS_CREATURE: the attacker).
-    stream.blocker_is_trigger_source = bool(trigger.event_kinds & {_EK.BECOMES_BLOCKED_BY, _EK.BLOCKS_CREATURE})
+    stream.blocker_is_trigger_source = bool(trigger.event_kinds & {_EK.BECOMES_BLOCKED_BY, _EK.BLOCKS_CREATURE}) or (
+        # "Whenever this Equipment becomes attached to a creature, tap that
+        # creature": what it was attached to, the ATTACHED event's source.
+        trigger.event_kinds == frozenset({_EK.ATTACHED}) and trigger.source is not None and not trigger.alternatives
+    )
     effects = _modal_effects(line, stream, result) if line.modes else parse_effects(stream)
     stream.blocker_is_trigger_source = False
     if effects is not None and trigger.subject is not None and trigger.subject.source_only:

@@ -137,6 +137,7 @@ export interface TriggerCondition {
   to_player?: boolean;  // default false
   attacked?: number;  // default 0
   from_zones?: { $set: Array<EnumZone> };  // default {"$set": []}
+  to_zones?: { $set: Array<EnumZone> };  // default {"$set": []}
   expend?: number;  // default 0
   uses_last_known_information?: boolean;  // default false
   during_own_resolution?: boolean;  // default false

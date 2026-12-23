@@ -1,0 +1,119 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7d2a7741-1dff-4fac-92d8-abea24f23f97",
+ "name": "Three Tree Scribe",
+ "card_hash": "02ecb76208bc36c3b617931ed75d1efe",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7d2a7741-1dff-4fac-92d8-abea24f23f97",
+  "name": "Three Tree Scribe",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Three Tree Scribe",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Frog",
+      "Druid"
+     ]
+    },
+    "oracle_text": "Whenever this creature or another creature you control leaves the battlefield without dying, put a +1/+1 counter on target creature you control.",
+    "power": "2",
+    "toughness": "3",
+    "colors": 16
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 8800,
+  "scryfall_uri": "https://scryfall.com/card/blb/199/three-tree-scribe?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7d2a7741-1dff-4fac-92d8-abea24f23f97",
+   "name": "Three Tree Scribe",
+   "face": 0,
+   "face_name": "Three Tree Scribe",
+   "card_hash": "02ecb76208bc36c3b617931ed75d1efe",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "is_targeted": true,
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever this creature or another creature you control leaves the battlefield without dying, put a +1/+1 counter on target creature you control.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        2
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "controller": 1,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "to_zones": {
+       "$set": [
+        0,
+        1,
+        4,
+        5,
+        6
+       ]
+      },
+      "uses_last_known_information": true,
+      "text": "whenever something leaves the battlefield for command/exile/hand/library/stack"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

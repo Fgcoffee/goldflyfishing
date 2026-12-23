@@ -574,6 +574,8 @@ export function conditionMet(game: Game, source: GameObject, trigger: TriggerCon
   if (e.kind === EventKind.ATTACKERS_DECLARED && e.amount <= 0) return false;
   const attacked = num(trigger.attacked);
   if (attacked && !attacksWhatItNames(game, source, attacked, e)) return false;
+  const toZones = numSet(trigger.to_zones);
+  if (toZones.size > 0 && (e.toZone === null || !toZones.has(e.toZone))) return false;
   const fromZones = numSet(trigger.from_zones);
   if (fromZones.size > 0 && (e.fromZone === null || !fromZones.has(e.fromZone))) return false;
   // A counter trigger that names a kind fires for that kind alone.

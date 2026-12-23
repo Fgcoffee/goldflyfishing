@@ -1,0 +1,199 @@
+{
+ "ir_version": 2,
+ "oracle_id": "3b03358d-f87e-4939-afc9-5ee3f044146a",
+ "name": "God-Eternal Oketra",
+ "card_hash": "a4659c91b67e9b0eb1ee260b8c052950",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "3b03358d-f87e-4939-afc9-5ee3f044146a",
+  "name": "God-Eternal Oketra",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "God-Eternal Oketra",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Zombie",
+      "God"
+     ]
+    },
+    "oracle_text": "Double strike\nWhenever you cast a creature spell, create a 4/4 black Zombie Warrior creature token with vigilance.\nWhen God-Eternal Oketra dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.",
+    "power": "3",
+    "toughness": "6",
+    "colors": 1,
+    "keywords": [
+     "Double strike"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 2402,
+  "scryfall_uri": "https://scryfall.com/card/war/16/god-eternal-oketra?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "3b03358d-f87e-4939-afc9-5ee3f044146a",
+   "name": "God-Eternal Oketra",
+   "face": 0,
+   "face_name": "God-Eternal Oketra",
+   "card_hash": "a4659c91b67e9b0eb1ee260b8c052950",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Double strike",
+     "keyword": "Double strike"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Zombie",
+        "subtypes": [
+         "Zombie",
+         "Warrior"
+        ],
+        "colors": 4,
+        "power": {
+         "$": "Value",
+         "constant": 4
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 4
+        },
+        "keywords": [
+         "vigilance"
+        ]
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "Whenever you cast a creature spell, create a 4/4 black Zombie Warrior creature token with vigilance.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-third-from-the",
+       "text": "third from the top ."
+      }
+     ],
+     "text": "When this dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        2
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "to_zones": {
+       "$set": [
+        3,
+        5
+       ]
+      },
+      "uses_last_known_information": true,
+      "text": "whenever something leaves the battlefield for exile/graveyard"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "When this dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.",
+     "reason": "not fully consumed",
+     "consumed": 20,
+     "remaining": [
+      "third",
+      "from",
+      "the",
+      "top",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}
