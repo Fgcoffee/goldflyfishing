@@ -1578,6 +1578,20 @@ things, which I haven't started (for the auditor to decide):
   turn" (Warrior's Resolve). "A creature you control attacks a player
   alone" (Yuriko, Blade of the Mighty): attacks alone (CR 506.5) and
   `attacked` 6; Jiang Yanggu stays off on its body.
+- **Triggers, list C (23 Dec): "the upkeep of enchanted creature's
+  controller".** "At the beginning of the upkeep / draw step / end step of
+  enchanted creature's (land's, artifact's, enchantment's, permanent's)
+  controller": the step of that player only (CR 303.4, 301.5), new
+  PlayerScope ENCHANTED_PERMANENT_CONTROLLER (14002) - the controller of
+  the permanent the source is attached to, nobody when it's attached to
+  nothing. "That creature" in the body is the enchanted permanent. 21
+  cards read whole (Righteous Authority, Lingering Death, Unstable
+  Mutation, Cursed Land, Stab Wound, Super Intelligence, Takklemaggot,
+  Festering Wound, Slow Motion, Power Taint, ...). Refused, off as before:
+  a body that doesn't read whole (Apathy, Erosion, Paralyze, Aggression's
+  "if it didn't attack", Soul Tithe keeps its named placeholder), "that
+  player may pay ... If they don't" (Mind Whip: the body reads you as the
+  payer), and any remembered object other than the enchanted permanent.
 - **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
   blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
   both engines once for each (blocker, attacker) pair with the attacker as

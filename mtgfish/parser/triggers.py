@@ -1128,6 +1128,24 @@ def _step_trigger(stream: Stream) -> TriggerCondition | None:
         stream.reset(mark)
         return None
 
+    # "At the beginning of the upkeep of enchanted creature's controller"
+    # (Unstable Mutation, Cursed Land, Lingering Death): that player's step.
+    # Read first: the player reader takes "the upkeep of enchanted
+    # creature's controller" for a player of its own.
+    look = stream.mark()
+    if READ_ENCHANTED_CONTROLLER_STEP and stream.accept("the"):
+        for phrase, kind in _STEP_TRIGGERS:
+            if kind is EventKind.PHASE_BEGAN or not stream.accept_phrase(phrase):
+                continue
+            if any(stream.accept_phrase(f"of enchanted {noun}'s controller") for noun in _ENCHANTED_NOUNS):
+                return TriggerCondition(
+                    event_kinds=frozenset({kind}),
+                    players=PlayerFilter(PlayerScope.ENCHANTED_PERMANENT_CONTROLLER),
+                    text=f"at the beginning of the {phrase} of enchanted permanent's controller",
+                )
+            break
+    stream.reset(look)
+
     # "your upkeep", "each opponent's upkeep", "each end step". The possessive
     # forms are the same player phrases with an apostrophe-s, which the
     # tokenizer keeps attached to the word.
@@ -1167,6 +1185,7 @@ def _step_trigger(stream: Stream) -> TriggerCondition | None:
                         players = PlayerFilter(PlayerScope.EACH_OPPONENT)
                     elif stream.accept_phrase("on each player's turn"):
                         players = PlayerFilter(PlayerScope.EACH_PLAYER)
+
             return TriggerCondition(
                 event_kinds=frozenset({kind}),
                 players=players,
@@ -1176,6 +1195,13 @@ def _step_trigger(stream: Stream) -> TriggerCondition | None:
 
     stream.reset(mark)
     return None
+
+
+#: "the upkeep of enchanted <noun>'s controller".
+_ENCHANTED_NOUNS = ("creature", "land", "artifact", "enchantment", "permanent")
+#: Off for a re-read when the body names an object ("that creature") that
+#: isn't bound to the enchanted permanent.
+READ_ENCHANTED_CONTROLLER_STEP = True
 
 
 #: Whose step it is, including the possessive forms oracle text uses in

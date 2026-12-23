@@ -38,6 +38,7 @@ export const PlayerScope = {
   AFFECTED_CONTROLLER: 13007,
   CHOSEN_PLAYER: 13008,
   ENCHANTED_PLAYER: 14001,
+  ENCHANTED_PERMANENT_CONTROLLER: 14002,
 } as const;
 
 export const ValueKind = {

@@ -779,3 +779,52 @@ describe('"attacks a player alone" (CR 506.5, 508.3a)', () => {
     expect(triggersFrom(c, y2)).toBe(0);
   });
 });
+
+describe('"at the beginning of the upkeep of enchanted creature\'s controller"', () => {
+  function step(b: ExtraBoard, active: number, which: Step): void {
+    b.game.activePlayer = active;
+    b.game.phase = which === Step.END_STEP ? Phase.ENDING : Phase.BEGINNING;
+    b.game.step = which;
+    turnBasedActions(b.game, which, DEFAULT_TURN_OPTIONS);
+    settle(b.game);
+  }
+
+  it("Unstable Mutation on an opponent's creature: their upkeep puts a -1/-1 counter on it; yours doesn't", () => {
+    const b = board();
+    const bears = b.play("Grizzly Bears", 1);
+    const mutation = b.play("Unstable Mutation", 0);
+    attach(b.game, mutation, bears);
+    step(b, 0, Step.UPKEEP);
+    expect(triggersFrom(b, mutation)).toBe(0);
+    step(b, 1, Step.UPKEEP);
+    expect(triggersFrom(b, mutation)).toBe(1);
+    resolveAll(b);
+    expect(counters(now(b.game, bears), "-1/-1")).toBe(1);
+  });
+
+  it("Cursed Land: deals 1 damage to the enchanted land's controller on their upkeep", () => {
+    const b = board();
+    const forest = b.play("Forest", 1);
+    const curse = b.play("Cursed Land", 0);
+    attach(b.game, curse, forest);
+    const life = b.game.players[1]!.life;
+    step(b, 1, Step.UPKEEP);
+    resolveAll(b);
+    expect(b.game.players[1]!.life).toBe(life - 1);
+  });
+
+  it("Lingering Death: the enchanted creature's controller sacrifices it at their end step", () => {
+    const b = board();
+    const bears = b.play("Grizzly Bears", 1);
+    const death = b.play("Lingering Death", 0);
+    attach(b.game, death, bears);
+    step(b, 1, Step.END_STEP);
+    resolveAll(b);
+    expect(now(b.game, bears).zone).toBe(Zone.GRAVEYARD);
+  });
+
+  it("Mind Whip stays off: 'that player may pay {3}. If they don't' is read with you as the payer", () => {
+    const ability = extraDocument("Mind Whip").faces[0]!.abilities!.find((a) => (a.text ?? "").startsWith("At the beginning"))!;
+    expect(JSON.stringify(ability.effects)).toContain("unread-trigger");
+  });
+});

@@ -182,3 +182,15 @@ def test_bristlebane_battler_while_it_has_a_counter(card_db):
     board.game.move_object(board.hand("Grizzly Bears", 0), Zone.BATTLEFIELD)
     board.settle()
     assert _from(board, battler) == 1
+
+
+def test_unstable_mutation_on_the_upkeep_of_enchanted_creatures_controller(card_db):
+    board, mutation = _scripted(card_db, "Unstable Mutation")
+    bears = board.play("Grizzly Bears", 1)
+    actions.attach(board.game, mutation, bears)
+    for active, expected in ((0, 0), (1, 1)):
+        board.game.active_player = PlayerId(active)
+        board.game.phase, board.game.step = Phase.BEGINNING, Step.UPKEEP
+        _turn_based_actions(board.game, Step.UPKEEP, TurnOptions())
+        board.settle()
+        assert _from(board, mutation) == expected
