@@ -1,0 +1,123 @@
+{
+ "ir_version": 2,
+ "oracle_id": "e00f8d6b-5bb1-4625-9fa4-114cdc381bd4",
+ "name": "Curse of the Forsaken",
+ "card_hash": "4399c44c0628e85b8358c9472b25f78f",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "e00f8d6b-5bb1-4625-9fa4-114cdc381bd4",
+  "name": "Curse of the Forsaken",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Curse of the Forsaken",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura",
+      "Curse"
+     ]
+    },
+    "oracle_text": "Enchant player\nWhenever a creature attacks enchanted player, its controller gains 1 life.",
+    "colors": 1,
+    "keywords": [
+     "Enchant"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 17272,
+  "scryfall_uri": "https://scryfall.com/card/cma/8/curse-of-the-forsaken?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "e00f8d6b-5bb1-4625-9fa4-114cdc381bd4",
+   "name": "Curse of the Forsaken",
+   "face": 0,
+   "face_name": "Curse of the Forsaken",
+   "card_hash": "4399c44c0628e85b8358c9472b25f78f",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant player",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "PlayerFilter",
+      "scope": 2
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 51,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13005
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "gain life"
+      }
+     ],
+     "text": "Whenever a creature attacks enchanted player, its controller gains 1 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "attacked": 7,
+      "text": "whenever something attacks"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

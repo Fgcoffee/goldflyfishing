@@ -172,7 +172,7 @@ describe("fixed after the triage", () => {
   it("F49 Chandra, Spark Hunter's +2: you may choose one of two, then 'if you do, draw'", () => {
     const plus = ability("Chandra, Spark Hunter", "+2");
     const top = plus.effects as Effect[];
-    expect(top.map((e) => e.kind)).toEqual([EK.OPTIONAL, EK.REFLEXIVE_TRIGGER]);
+    expect(top.map((e) => e.kind)).toEqual([EK.OPTIONAL, EK.IF_YOU_DO]);
     const choice = top[0]!.children![0]!;
     expect(choice.kind).toBe(EK.CHOOSE_MODE);
     expect(choice.children!.map((e) => e.kind)).toEqual([EK.SACRIFICE, EK.DISCARD]);
