@@ -99,6 +99,12 @@ def evaluate(
     if value.filter is not None and kind in _NAMED_OBJECT_VALUES:
         return _of_named_objects(game, value, source, controller, remembered)
 
+    if kind is ValueKind.BASE_POWER:
+        # CR 613.4b: what the layers set, before counters and modifiers.
+        subject = remembered[0] if value.of_affected and remembered else source
+        obj = game.objects.get(subject)
+        return (game.characteristics(obj).base_power or 0) if obj is not None else 0
+
     if kind in (ValueKind.POWER, ValueKind.TOUGHNESS, ValueKind.MANA_VALUE):
         # "Its controller gains life equal to its power", "then gains life
         # equal to that creature's toughness": in a resolving instruction
@@ -204,8 +210,21 @@ def evaluate(
         ValueKind.GREATEST_AMONG,
         ValueKind.LEAST_AMONG,
         ValueKind.TOTAL_AMONG,
+        ValueKind.DISTINCT_AMONG,
     ):
         return _superlative(game, value, kind, source, controller, x_value, remembered)
+
+    if kind is ValueKind.DISTINCT_NAMES_AMONG:
+        if value.filter is None:
+            return 0
+        names = {game.characteristics(obj).name for obj in _among(game, value.filter, source, controller, remembered)}
+        names.discard("")
+        return len(names)
+
+    if kind is ValueKind.MOST_SHARING_A_CREATURE_TYPE:
+        if value.filter is None:
+            return 0
+        return _most_sharing_a_creature_type(game, _among(game, value.filter, source, controller, remembered))
 
     if kind in (
         ValueKind.LIFE_TOTAL,
@@ -453,7 +472,25 @@ def _superlative(
     ]
     if kind is ValueKind.TOTAL_AMONG:
         return sum(amounts)
+    if kind is ValueKind.DISTINCT_AMONG:
+        return len(set(amounts))
     return max(amounts) if kind is ValueKind.GREATEST_AMONG else min(amounts)
+
+
+def _most_sharing_a_creature_type(game: Game, found) -> int:
+    """The most of ``found`` that share one creature type. A changeling has
+    every creature type (CR 702.73a), so it counts towards whichever type
+    the others share most."""
+    every = 0
+    counts: dict[str, int] = {}
+    for obj in found:
+        chars = game.characteristics(obj)
+        if chars.has_keyword("Changeling"):
+            every += 1
+            continue
+        for name in set(chars.type_line.creature_types()):
+            counts[name] = counts.get(name, 0) + 1
+    return every + max(counts.values(), default=0)
 
 
 def _player_value(game: Game, value: Value, kind: ValueKind, controller: PlayerId) -> int:

@@ -407,8 +407,9 @@ const CHARACTERISTIC_VALUES = new Set<number>([
   ValueKind.TOUGHNESS,
   ValueKind.MANA_VALUE,
   ValueKind.COUNTERS,
+  ValueKind.BASE_POWER,
 ]);
-const PER_OBJECT_VALUES = new Set<number>([ValueKind.GREATEST_AMONG, ValueKind.LEAST_AMONG, ValueKind.TOTAL_AMONG]);
+const PER_OBJECT_VALUES = new Set<number>([ValueKind.GREATEST_AMONG, ValueKind.LEAST_AMONG, ValueKind.TOTAL_AMONG, ValueKind.DISTINCT_AMONG]);
 const SOURCE_VALUES = new Set<number>([
   ValueKind.X,
   ValueKind.MANA_SPENT,

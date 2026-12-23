@@ -170,6 +170,23 @@ class ValueKind(IntEnum):
     #: game: "for each opponent you have" (CR 702.125a-b, undaunted). Players
     #: who have left are not opponents any more.
     PLAYER_COUNT = 18002
+    #: "if you control seven or more lands *with different names*" (Field of
+    #: the Dead): how many different names appear among the objects matching
+    #: ``filter``. An object with no name (face down, CR 708.2a) adds none.
+    DISTINCT_NAMES_AMONG = 7101
+    #: "three or more creatures *with different powers*": how many different
+    #: values ``operands[0]`` takes, read once per object matching ``filter``
+    #: with that object as the source (as GREATEST_AMONG reads it).
+    DISTINCT_AMONG = 7102
+    #: "three or more creatures *that share a creature type*": the most
+    #: objects matching ``filter`` that all have one creature type. A
+    #: changeling has every creature type (CR 702.73a).
+    MOST_SHARING_A_CREATURE_TYPE = 7103
+    #: A creature's base power: its power before counters and effects that
+    #: raise or lower it, after effects that set it (layer 7b, CR 613.4b).
+    #: With ``of_affected`` in a filter's bound, the tested object's own:
+    #: "a creature with power greater than its base power" (Baird).
+    BASE_POWER = 7104
 
 
 @dataclass(frozen=True, slots=True)
@@ -234,6 +251,12 @@ class Value:
             return f"the number of players ({self.players}) still in the game"
         if self.kind is ValueKind.COLOURS_AMONG:
             return f"the number of colors among {self.filter}"
+        if self.kind is ValueKind.DISTINCT_NAMES_AMONG:
+            return f"the number of different names among {self.filter}"
+        if self.kind is ValueKind.DISTINCT_AMONG and self.operands:
+            return f"the number of different values of {self.operands[0]} among {self.filter}"
+        if self.kind is ValueKind.MOST_SHARING_A_CREATURE_TYPE:
+            return f"the most {self.filter} sharing a creature type"
         if self.kind in (ValueKind.AMOUNT_THIS_WAY, ValueKind.EVENT_AMOUNT_THIS_TURN):
             what = _event_amount_phrase(self.event_kinds)
             if self.kind is ValueKind.AMOUNT_THIS_WAY:
