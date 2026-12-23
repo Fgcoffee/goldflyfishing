@@ -1,0 +1,183 @@
+{
+ "ir_version": 2,
+ "oracle_id": "236ce592-1321-4a7c-b695-fd84496f8924",
+ "name": "Fear of Missing Out",
+ "card_hash": "8f39de9dc60afdf9380f4ed007094b64",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "236ce592-1321-4a7c-b695-fd84496f8924",
+  "name": "Fear of Missing Out",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Fear of Missing Out",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 12,
+     "subtypes": [
+      "Nightmare"
+     ]
+    },
+    "oracle_text": "When this creature enters, discard a card, then draw a card.\nDelirium — Whenever this creature attacks for the first time each turn, if there are four or more card types among cards in your graveyard, untap target creature. After this phase, there is an additional combat phase.",
+    "power": "2",
+    "toughness": "3",
+    "colors": 8,
+    "keywords": [
+     "Delirium"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 2509,
+  "scryfall_uri": "https://scryfall.com/card/dsk/136/fear-of-missing-out?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "236ce592-1321-4a7c-b695-fd84496f8924",
+   "name": "Fear of Missing Out",
+   "face": 0,
+   "face_name": "Fear of Missing Out",
+   "card_hash": "8f39de9dc60afdf9380f4ed007094b64",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 21,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "discard"
+      },
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "When this creature enters, discard a card, then draw a card.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 71,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "is_targeted": true,
+       "text": "tap/untap"
+      },
+      {
+       "$": "Effect",
+       "kind": 171,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "text": "an additional phase"
+      }
+     ],
+     "text": "Whenever this creature attacks for the first time each turn, if there are four or more card types among cards in your graveyard, untap target creature. After this phase, there is an additional combat phase.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 2003,
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 4
+        }
+       },
+       "text": "a count among ...",
+       "value": {
+        "$": "Value",
+        "kind": 22001,
+        "filter": {
+         "$": "ObjectFilter",
+         "zones": {
+          "$set": [
+           3
+          ]
+         },
+         "owner": 1
+        }
+       }
+      },
+      "ordinal": 1,
+      "text": "when this attacks for the nth time"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

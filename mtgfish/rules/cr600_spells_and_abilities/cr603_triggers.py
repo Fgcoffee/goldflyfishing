@@ -857,6 +857,35 @@ def _is_nth_this_turn(game: Game, trigger: TriggerCondition, event: Event, sourc
 
         who = source.controller if source is not None and trigger.source is not None else "any"
         return game.turn_history.get(targeted_count_key(event.object_id, who), 0) == trigger.ordinal
+    from ..kernel.game import TURN_OBJECT_EVENTS
+
+    if trigger.subject is not None and event.kind in TURN_OBJECT_EVENTS:
+        # F132: an ordinal that names what it counts - "their first
+        # noncreature spell", "this creature attacks for the first time" -
+        # counts only the events about such a thing, each as it was then
+        # (CR 603.2). A copy put on the stack was never cast (CR 707.10).
+        from dataclasses import replace
+
+        from ..kernel.matching import matches
+        from ..kernel.query import ControllerRelation
+
+        described = replace(trigger.subject, zones=frozenset(), controller=ControllerRelation.ANY)
+        seen = 0
+        for kind, player, object_id, chars in game.turn_objects:
+            if kind != int(event.kind) or player != int(event.player):
+                continue
+            obj = game.objects.get(object_id)
+            if obj is not None and matches(
+                game,
+                obj,
+                described,
+                source=source.id if source is not None else NO_OBJECT,
+                controller=source.controller if source is not None else NO_PLAYER,
+                override=chars,
+                allow_stale=True,
+            ):
+                seen += 1
+        return seen == trigger.ordinal
     total = game.turn_history.get(
         (int(event.kind), int(event.player), "count"), 0
     )

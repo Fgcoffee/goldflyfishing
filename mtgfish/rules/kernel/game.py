@@ -85,6 +85,11 @@ _GENERAL_TERM_EVENTS = frozenset(
 )
 
 
+#: The events ``Game.turn_objects`` keeps (F132): the ones an ordinal
+#: trigger can name the object of.
+TURN_OBJECT_EVENTS = frozenset({EventKind.CAST_SPELL, EventKind.ATTACKS})
+
+
 def draw_step_start_key(player_id: int) -> tuple:
     """The turn-history key holding how many cards a player had drawn this
     turn as their draw step began (CR 504.1): "the first one they draw in
@@ -260,6 +265,14 @@ class Game:
     #: ask about this want "how many" or "did it happen", and a 100-turn
     #: stall-out would otherwise accumulate a lot of nothing.
     turn_history: dict = field(default_factory=dict)
+    #: F132: what this turn's spells and attacks were about, as (event kind,
+    #: player, object id, characteristics then) - for an ordinal that names
+    #: what it counts ("their first noncreature spell each turn", "this
+    #: creature attacks for the first time each turn", CR 603.2). Each object
+    #: is kept as it was then: the spell has since resolved or been countered,
+    #: or the creature changed, and it still counted. Cleared with
+    #: ``turn_history``. The engine's ``turnObjects`` keeps more kinds.
+    turn_objects: list = field(default_factory=list)
     #: CR 603.2c: which events happened *at the same time*. Bumped wherever
     #: one simultaneous action ends and the next begins - each instruction
     #: of a resolving spell or ability (CR 608.2c), each round of
@@ -1240,6 +1253,13 @@ class Game:
         history[key] = history.get(key, 0) + max(1, int(event.amount or 0))
         counted = (int(event.kind), int(event.player), "count")
         history[counted] = history.get(counted, 0) + 1
+        if event.kind in TURN_OBJECT_EVENTS:
+            obj = self.objects.get(event.object_id)
+            if obj is not None:
+                # CR 601.2: whoever cast the spell, whatever happened to it since.
+                self.turn_objects.append(
+                    (int(event.kind), int(event.player), obj.id, self.characteristics(obj))
+                )
         if event.kind is EventKind.TARGETED:
             # Per object, by the targeting spell or ability's controller and
             # by anyone: "becomes the target of a spell or ability [you

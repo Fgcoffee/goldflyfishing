@@ -1,0 +1,152 @@
+{
+ "ir_version": 2,
+ "oracle_id": "0f5a3a09-2f07-4774-9e0f-e99d9a444166",
+ "name": "Aurelia, the Warleader",
+ "card_hash": "698448f2af29dc6a5077bf3e9e255c6c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "0f5a3a09-2f07-4774-9e0f-e99d9a444166",
+  "name": "Aurelia, the Warleader",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Aurelia, the Warleader",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Angel"
+     ]
+    },
+    "oracle_text": "Flying, vigilance, haste\nWhenever Aurelia attacks for the first time each turn, untap all creatures you control. After this phase, there is an additional combat phase.",
+    "power": "3",
+    "toughness": "4",
+    "colors": 9,
+    "keywords": [
+     "Flying",
+     "Vigilance",
+     "Haste"
+    ]
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 9,
+  "commander_legal": true,
+  "edhrec_rank": 804,
+  "scryfall_uri": "https://scryfall.com/card/fdn/651/aurelia-the-warleader?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "0f5a3a09-2f07-4774-9e0f-e99d9a444166",
+   "name": "Aurelia, the Warleader",
+   "face": 0,
+   "face_name": "Aurelia, the Warleader",
+   "card_hash": "698448f2af29dc6a5077bf3e9e255c6c",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "vigilance",
+     "keyword": "vigilance"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "haste",
+     "keyword": "haste"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 71,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "text": "tap/untap"
+      },
+      {
+       "$": "Effect",
+       "kind": 171,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "text": "an additional phase"
+      }
+     ],
+     "text": "Whenever this attacks for the first time each turn, untap all creatures you control. After this phase, there is an additional combat phase.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "ordinal": 1,
+      "text": "when this attacks for the nth time"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

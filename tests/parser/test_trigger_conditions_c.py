@@ -328,9 +328,9 @@ def test_first_or_second_and_fifth_card(card_db):
 
 
 def test_during_their_turn_near_misses():
-    # A cast stays off (its body's "they"); a fourth spell isn't counted by noun.
+    # A cast stays off (its body's "they"). (A fourth noncreature spell is now
+    # counted by its noun, F132: tests/parser/test_trigger_ordinal_nouns.py.)
     assert _whole("Whenever an opponent casts a spell during their turn, they can't attack you.") is None
-    assert _whole("Whenever you cast your fourth noncreature spell each turn, draw a card.") is None
     # "for the first time" alone, without "each turn" or a turn of theirs.
     assert _whole("Whenever an opponent loses life for the first time, draw a card.") is None
 
