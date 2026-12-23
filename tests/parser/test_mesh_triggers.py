@@ -1,5 +1,5 @@
-"""The mesh's held triggers: an unreadable trigger condition is the placeholder, and
-the body after it is read (prototypes/bricks/mesh.py, _held_triggers)."""
+"""The mesh's held parts (prototypes/bricks/mesh.py): an unreadable trigger condition,
+player or sentence is the placeholder, and the rest of the ability is read."""
 
 import sys
 from pathlib import Path
@@ -24,6 +24,12 @@ def cards():
         "Shocker",
         "Laquatus's Champion",
         "Glorious End",
+        "Sarkhan's Unsealing",
+        "Liability",
+        "Fallen Shinobi",
+        "Demonic Pact",
+        "Lose Calm",
+        "Chandra, Dressed to Kill",
     }
     found = {c.name: c for c in db.iter_by_play_rate() if c.name in names}
     if len(found) < len(names):
@@ -56,3 +62,52 @@ def test_left_alone(cards, name):
     # A trigger the parser reads (what's refused is the body), and a delayed
     # trigger a spell creates (CR 603.7), aren't held.
     assert held(cards[name]) == []
+
+
+def test_a_condition_is_not_cut_inside_its_list(cards):
+    """ "with power 4, 5, or 6" was read as "with power 4"."""
+    ability = held(cards["Sarkhan's Unsealing"])[0]
+    assert ability.trigger.text.endswith("with power 4, 5, or 6")
+    assert EffectKind.DAMAGE in kinds(ability)
+
+
+def kinds(ability):
+    return [n.kind for e in ability.effects for n in e.walk()]
+
+
+def rules(ability):
+    return [n.rule for e in ability.effects for n in e.walk() if n.kind is EffectKind.DUMMY]
+
+
+def test_an_unnamed_player_is_held_and_never_a_target(cards):
+    """CR 115.10a: "that player" isn't a target, so the reading made with "target
+    player" in its place keeps no target."""
+    _, read, _ = mesh.parse_full(cards["Liability"])
+    (ability,) = read.faces[0].abilities
+    assert rules(ability) == ["phrase-player"]
+    lose = next(n for e in ability.effects for n in e.walk() if n.kind is EffectKind.LOSE_LIFE)
+    assert not lose.is_targeted
+
+
+def test_sentences_keep_a_quoted_ability_whole():
+    text = 'Create a token with "{T}: Add {G}. You lose 1 life." Then draw a card. You win.'
+    assert mesh._sentences(text) == [
+        'Create a token with "{T}: Add {G}. You lose 1 life."',
+        "Then draw a card.",
+        "You win.",
+    ]
+
+
+def test_a_broad_kind_gives_way_to_a_fuller_reading(cards):
+    """Kinds that only name a class of effect (Dummy.broad) are the last resort."""
+    _, read, _ = mesh.parse_full(cards["Lose Calm"])
+    assert not any(mesh._only_broad(a) for f in read.faces for a in f.abilities)
+    _, read, _ = mesh.parse_full(cards["Chandra, Dressed to Kill"])
+    last = read.faces[0].abilities[-1]
+    assert EffectKind.EXILE in kinds(last) and "create-emblem" in rules(last)
+
+
+def test_a_modal_header_rider_is_held(cards):
+    _, read, _ = mesh.parse_full(cards["Demonic Pact"])
+    ability = next(a for a in read.faces[0].abilities if a.trigger)
+    assert mesh.placeheld(ability) and EffectKind.DRAW in kinds(ability)

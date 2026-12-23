@@ -55,7 +55,10 @@ DUMMIES: tuple[Dummy, ...] = (
         "one row of a die-roll results table: if the roll's result is the stated number or in the"
         " stated range (N1-N2, or N+), do the row's effect (the words after \"|\")",
         "706.3a",
-        whole=(_RANGE + r" \| [^|]+\.",),
+        whole=(
+            _RANGE + r" \| [^|]+\.",
+            r"(?:• ?)?\d+(?: or \d+)? - [^|]+?\.?",
+        ),
     ),
     Dummy(
         "die-result-value",
@@ -290,6 +293,7 @@ DUMMIES: tuple[Dummy, ...] = (
             r"(?:destroy|exile) one of (?:them|those [a-z]+) (?:chosen )?at random\.",
             r"[^.|]* to (?:a|an|any|another one of) [^.]* chosen at random\.",
             r"attach this (?:aura|equipment) to another one of your opponents chosen at random\.",
+            r"return two of them at random [^.\"]+\.",
         ),
     ),
     Dummy(

@@ -109,10 +109,15 @@ def test_mobilize_reads_its_amount_and_sacrifices_what_it_made(card_db):
     assert sacrifice.kind is EffectKind.SACRIFICE and sacrifice.targets.remembered
 
 
-def test_mobilize_x_is_left_unread(card_db):
-    """"Mobilize X, where X is ..." has a definition of X no builder reads."""
+def test_mobilize_x_is_named_but_not_working(card_db):
+    """"Mobilize X, where X is ..." has a definition of X no builder reads: it
+    is a placeholder, and the ability doesn't count as working."""
+    from mtgfish.parser.compile import working
+
     parsed = parse_face(card_db.lookup("Avenger of the Fallen"), 0)
-    assert not parsed.fully_parsed
+    (mobilize,) = [a for a in parsed.abilities if a.text.startswith("Mobilize")]
+    assert [e.rule for e in mobilize.effects] == ["keyword-number-counted"]
+    assert not working(mobilize)
 
 
 # ---------------------------------------------------------------------------
