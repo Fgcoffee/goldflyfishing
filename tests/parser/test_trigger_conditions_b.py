@@ -158,10 +158,17 @@ def test_preacher_of_the_schism_both_triggers():
 
 def test_attacks_while_near_misses_stay_partly_read():
     for text in (
-        # Not a condition either engine reads.
-        "Whenever this creature attacks while there are four or more card types among cards in your graveyard, it gets +2/+0 and gains menace until end of turn.",
+        # "its power" names an object nothing has referred to yet as it attacks.
+        "Whenever this creature attacks while its power is 3 or greater, draw a card.",
         # "the player with the most life" for another creature: the condition asks about the source.
         "Whenever a creature you control attacks the player with the most life or tied for most life, draw a card.",
     ):
         t, whole = _read(text)
         assert t.trigger_if.is_always and not whole, text
+
+
+def test_attacks_while_a_count_of_card_types():
+    from mtgfish.rules.kernel.query import ConditionKind
+
+    t, whole = _read("Whenever this creature attacks while there are four or more card types among cards in your graveyard, it gets +2/+0 and gains menace until end of turn.")
+    assert whole and t.trigger_if.kind is ConditionKind.VALUE_COMPARE
