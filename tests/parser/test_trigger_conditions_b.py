@@ -125,3 +125,43 @@ def test_that_player_is_the_player_attacked():
     ability = next(a for a in parse_card(db.lookup("Calculating Lich")).faces[0].abilities if a.trigger is not None)
     assert ability.trigger.attacked == 3
     assert ability.effects[0].players.scope is PlayerScope.ATTACKED_PLAYER
+
+
+# -- group 3: attacks while ..., attacks the player with the most life (CR 603.2, 603.4, 508.3a)
+
+
+def test_attacks_while_is_part_of_the_trigger_event_not_an_intervening_if():
+    from mtgfish.rules.kernel.query import ConditionKind
+
+    t, whole = _read("Whenever this creature attacks while you control a creature with power 4 or greater, you gain 2 life.")
+    assert whole and t.event_kinds == frozenset({EventKind.ATTACKS})
+    assert t.trigger_if.kind is ConditionKind.CONTROLS_MATCHING
+    assert t.intervening_if.is_always  # not rechecked on resolution (CR 603.4 is "if" alone)
+
+
+def test_attacks_while_you_dont_control_another():
+    from mtgfish.rules.kernel.query import ConditionKind
+
+    t, whole = _read("Whenever this creature attacks while you don't control another Dinosaur, put a stun counter on it.")
+    assert whole and t.trigger_if.kind is ConditionKind.CONTROLS_MATCHING
+    assert t.trigger_if.constraint.value.constant == 0
+
+
+def test_preacher_of_the_schism_both_triggers():
+    from mtgfish.rules.kernel.query import ConditionKind
+
+    t, whole = _read("Whenever this creature attacks the player with the most life or tied for most life, create a 1/1 white Vampire creature token with lifelink.")
+    assert whole and t.trigger_if.kind is ConditionKind.ATTACKING_PLAYER_WITH_MOST_LIFE and t.subject.source_only
+    t, whole = _read("Whenever this creature attacks while you have the most life or are tied for most life, you draw a card and you lose 1 life.")
+    assert whole and t.trigger_if.kind is ConditionKind.YOU_HAVE_MOST_LIFE
+
+
+def test_attacks_while_near_misses_stay_partly_read():
+    for text in (
+        # Not a condition either engine reads.
+        "Whenever this creature attacks while there are four or more card types among cards in your graveyard, it gets +2/+0 and gains menace until end of turn.",
+        # "the player with the most life" for another creature: the condition asks about the source.
+        "Whenever a creature you control attacks the player with the most life or tied for most life, draw a card.",
+    ):
+        t, whole = _read(text)
+        assert t.trigger_if.is_always and not whole, text

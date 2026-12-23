@@ -220,6 +220,11 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
     }
     case ConditionKind.ATTACKING_PLAYER_WITH_MOST_LIFE:
       return attackingTheMostLife(game, source);
+    case ConditionKind.YOU_HAVE_MOST_LIFE: {
+      // No player still in the game has more life than you (a tie counts).
+      const living = game.players.filter((p) => !p.hasLost).map((p) => p.life);
+      return controller !== NO_PLAYER && living.length > 0 && playerOf(game, controller).life >= Math.max(...living);
+    }
     case ConditionKind.IS_HARNESSED: {
       const obj = game.objects.get(source);
       return obj !== undefined && obj.harnessed && obj.zone === Zone.BATTLEFIELD;
