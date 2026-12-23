@@ -170,6 +170,23 @@ class ValueKind(IntEnum):
     #: game: "for each opponent you have" (CR 702.125a-b, undaunted). Players
     #: who have left are not opponents any more.
     PLAYER_COUNT = 18002
+    #: "if you control seven or more lands *with different names*" (Field of
+    #: the Dead): how many different names appear among the objects matching
+    #: ``filter``. An object with no name (face down, CR 708.2a) adds none.
+    DISTINCT_NAMES_AMONG = 7101
+    #: "three or more creatures *with different powers*": how many different
+    #: values ``operands[0]`` takes, read once per object matching ``filter``
+    #: with that object as the source (as GREATEST_AMONG reads it).
+    DISTINCT_AMONG = 7102
+    #: "three or more creatures *that share a creature type*": the most
+    #: objects matching ``filter`` that all have one creature type. A
+    #: changeling has every creature type (CR 702.73a).
+    MOST_SHARING_A_CREATURE_TYPE = 7103
+    #: A creature's base power: its power before counters and effects that
+    #: raise or lower it, after effects that set it (layer 7b, CR 613.4b).
+    #: With ``of_affected`` in a filter's bound, the tested object's own:
+    #: "a creature with power greater than its base power" (Baird).
+    BASE_POWER = 7104
     #: CR 205.2a: "four or more card types among cards in your graveyard"
     #: (delirium): the number of different card types among the objects the
     #: filter matches.
@@ -250,6 +267,12 @@ class Value:
             return f"the number of players ({self.players}) still in the game"
         if self.kind is ValueKind.COLOURS_AMONG:
             return f"the number of colors among {self.filter}"
+        if self.kind is ValueKind.DISTINCT_NAMES_AMONG:
+            return f"the number of different names among {self.filter}"
+        if self.kind is ValueKind.DISTINCT_AMONG and self.operands:
+            return f"the number of different values of {self.operands[0]} among {self.filter}"
+        if self.kind is ValueKind.MOST_SHARING_A_CREATURE_TYPE:
+            return f"the most {self.filter} sharing a creature type"
         if self.kind is ValueKind.CARD_TYPES_AMONG:
             return f"the number of card types among {self.filter}"
         if self.kind is ValueKind.MANA_VALUES_AMONG:
@@ -441,6 +464,10 @@ class PlayerScope(IntEnum):
     #: a card, *that player* ...". ``Event.player`` is the player the
     #: trigger's player filter matched (CR 603.2), so it is read off the event.
     TRIGGER_PLAYER = 13002
+    #: CR 508.3a: the player the attacking creature attacks - "whenever a
+    #: creature attacks one of your opponents, *that player* ...". The ATTACKS
+    #: event carries the defending player as its ``amount``.
+    ATTACKED_PLAYER = 13020
     #: The controller / owner of the object(s) the resolution last acted on -
     #: "Destroy target creature. *Its controller* ...". CR 608.2h: an object
     #: that has left its zone is asked about as it last existed there.
@@ -499,6 +526,7 @@ class PlayerFilter:
             ),
             PlayerScope.REFERRED_PLAYER: "that player (unresolved)",
             PlayerScope.TRIGGER_PLAYER: "the player the trigger is about",
+            PlayerScope.ATTACKED_PLAYER: "the player it attacks",
             PlayerScope.REMEMBERED_CONTROLLER: "the controller of that object",
             PlayerScope.REMEMBERED_OWNER: "the owner of that object",
             PlayerScope.TRIGGER_OBJECT_CONTROLLER: (
@@ -694,6 +722,18 @@ class ObjectFilter:
     counter_constraint: NumericConstraint | None = None
     attached_to: ObjectFilter | None = None
     has_attached: ObjectFilter | None = None
+    #: "A spell *that targets a creature you control*" (heroic, CR 115.1,
+    #: 601.2c): a spell or ability on the stack one of whose chosen object
+    #: targets matches this filter, read with the same source and controller.
+    targets_matching: ObjectFilter | None = None
+    #: "A spell *from your graveyard*", "*from exile*" (CR 601.2a): the
+    #: spell was cast from one of these zones. A hand, graveyard or library
+    #: is its caster's own ("your", "their"): a card there is its owner's
+    #: (CR 400.3), so the spell's owner is its controller.
+    cast_from: frozenset[Zone] = frozenset()
+    #: "A spell *from anywhere other than your hand*": it was cast, and not
+    #: from one of these zones (read as ``cast_from`` is).
+    not_cast_from: frozenset[Zone] = frozenset()
 
     # -- abilities ----------------------------------------------------------
     has_keyword: tuple[str, ...] = ()
@@ -896,6 +936,12 @@ class ObjectFilter:
             parts.append(f"attached to {self.attached_to.describe()}")
         if self.has_attached is not None:
             parts.append(f"with {self.has_attached.describe()} attached")
+        if self.targets_matching is not None:
+            parts.append(f"that targets {self.targets_matching.describe()}")
+        if self.cast_from:
+            parts.append("cast from " + " or ".join(sorted(z.name.lower() for z in self.cast_from)))
+        if self.not_cast_from:
+            parts.append("cast from anywhere other than " + " or ".join(sorted(z.name.lower() for z in self.not_cast_from)))
         return parts
 
     def _zone_phrase(self) -> list[str]:

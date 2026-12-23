@@ -1,0 +1,143 @@
+{
+ "ir_version": 2,
+ "oracle_id": "1c995c80-3301-409b-822b-9297aa260823",
+ "name": "Ureni, the Song Unending",
+ "card_hash": "114e9c7ff23bc078876dd9b9bcce375c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "1c995c80-3301-409b-822b-9297aa260823",
+  "name": "Ureni, the Song Unending",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Ureni, the Song Unending",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 5,
+       "text": "{5}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Spirit",
+      "Dragon"
+     ]
+    },
+    "oracle_text": "Flying, protection from white and from black\nWhen Ureni enters, it deals X damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control, where X is the number of lands you control.",
+    "power": "10",
+    "toughness": "10",
+    "colors": 26,
+    "keywords": [
+     "Flying",
+     "Protection"
+    ]
+   }
+  ],
+  "mana_value": 8,
+  "color_identity": 26,
+  "commander_legal": true,
+  "edhrec_rank": 5180,
+  "scryfall_uri": "https://scryfall.com/card/tdm/233/ureni-the-song-unending?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "1c995c80-3301-409b-822b-9297aa260823",
+   "name": "Ureni, the Song Unending",
+   "face": 0,
+   "face_name": "Ureni, the Song Unending",
+   "card_hash": "114e9c7ff23bc078876dd9b9bcce375c",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "protection from white and from black",
+     "keyword": "protection",
+     "quality": {
+      "$": "ObjectFilter",
+      "colors_any": 1,
+      "zones": {
+       "$set": []
+      }
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "protection from white and from black",
+     "keyword": "protection",
+     "quality": {
+      "$": "ObjectFilter",
+      "colors_any": 4,
+      "zones": {
+       "$set": []
+      }
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "divided-damage",
+       "text": "it deals X damage divided as you choose among any number of target creatures and or planeswalkers your opponents control, where X is the number of lands you control."
+      }
+     ],
+     "text": "When this enters, it deals X damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control, where X is the number of lands you control.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

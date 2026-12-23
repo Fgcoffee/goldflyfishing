@@ -256,7 +256,7 @@ function activate(game: Game, playerId: PlayerId, act: Action, source: GameObjec
       targets = chooseTargets(game, source, nodes, playerId);
       nodes.forEach((node, i) => {
         // CR 601.2c: unless the text's number of targets is 0 ("X targets", X = 0).
-        if ((targets[i]?.length ?? 0) === 0 && !targetOptional(node) && targetBounds(game, node, playerId, xValue)[1] !== 0) throw new CastError("no legal target for this ability");
+        if ((targets[i]?.length ?? 0) === 0 && !targetOptional(node) && targetBounds(game, node, playerId, xValue, source.id)[1] !== 0) throw new CastError("no legal target for this ability");
       });
     }
     validateAbilityTargets(game, source, ability, targets, chosenModes);

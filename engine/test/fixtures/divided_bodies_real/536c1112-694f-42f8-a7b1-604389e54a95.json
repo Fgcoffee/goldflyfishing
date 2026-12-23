@@ -1,0 +1,163 @@
+{
+ "ir_version": 2,
+ "oracle_id": "536c1112-694f-42f8-a7b1-604389e54a95",
+ "name": "Chandra, the Firebrand",
+ "card_hash": "e52e0ec63f5fae5de4c866529f0c059b",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "536c1112-694f-42f8-a7b1-604389e54a95",
+  "name": "Chandra, the Firebrand",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Chandra, the Firebrand",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 32,
+     "subtypes": [
+      "Chandra"
+     ]
+    },
+    "oracle_text": "+1: Chandra deals 1 damage to any target.\n−2: When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.\n−6: Chandra deals 6 damage to each of up to six targets.",
+    "loyalty": "3",
+    "colors": 8
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 14060,
+  "scryfall_uri": "https://scryfall.com/card/m13/123/chandra-the-firebrand?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "536c1112-694f-42f8-a7b1-604389e54a95",
+   "name": "Chandra, the Firebrand",
+   "face": 0,
+   "face_name": "Chandra, the Firebrand",
+   "card_hash": "e52e0ec63f5fae5de4c866529f0c059b",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 50,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_any": 38,
+        "includes_players": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "is_targeted": true,
+       "text": "deal damage to any target"
+      }
+     ],
+     "text": "+1: this deals 1 damage to any target.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "text": "+1"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "copy-spell",
+       "text": "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy."
+      }
+     ],
+     "text": "-2: When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -2
+        },
+        "text": "-2"
+       }
+      ]
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "damage-to-each-of-n-targets",
+       "text": "this deals 6 damage to each of up to six targets."
+      }
+     ],
+     "text": "-6: this deals 6 damage to each of up to six targets.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -6
+        },
+        "text": "-6"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -1,0 +1,151 @@
+{
+ "ir_version": 2,
+ "oracle_id": "0d44bd43-77da-449e-b771-8a14da88b677",
+ "name": "Hero of Iroas",
+ "card_hash": "df2f33ee25e540d56b788e96eaae7110",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "0d44bd43-77da-449e-b771-8a14da88b677",
+  "name": "Hero of Iroas",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Hero of Iroas",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Soldier"
+     ]
+    },
+    "oracle_text": "Aura spells you cast cost {1} less to cast.\nHeroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 1,
+    "keywords": [
+     "Heroic"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 7346,
+  "scryfall_uri": "https://scryfall.com/card/uma/20/hero-of-iroas?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "0d44bd43-77da-449e-b771-8a14da88b677",
+   "name": "Hero of Iroas",
+   "face": 0,
+   "face_name": "Hero of Iroas",
+   "card_hash": "df2f33ee25e540d56b788e96eaae7110",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 152,
+       "targets": {
+        "$": "ObjectFilter",
+        "subtypes_all": [
+         "Aura"
+        ],
+        "zones": {
+         "$set": [
+          4
+         ]
+        },
+        "controller": 1,
+        "is_ability": false
+       },
+       "amount": {
+        "$": "Value",
+        "constant": -1
+       },
+       "duration": 0,
+       "text": "costs less to cast"
+      }
+     ],
+     "text": "Aura spells you cast cost {1} less to cast."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "targets_matching": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

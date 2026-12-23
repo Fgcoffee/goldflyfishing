@@ -1270,6 +1270,44 @@ things, which I haven't started (for the auditor to decide):
   being removed for illegal targets (CR 115.6, 608.2b; `allTargetsIllegal`).
   Tests: Pyrokinesis with no creature, Rolling Thunder X = 0 and 2, Meteor
   Blast X = 0 (cards in `engine/test/fixtures/divided_real/`).
+- **Bodies (23 Dec): divided damage and damage to each of N targets in
+  triggers and activated abilities.** The readers take the source as dealer
+  ("this", "it", "he", "this creature" ...), "among up to N targets",
+  creatures and/or planeswalkers (your opponents control), and X as "the
+  number of lands you control" or "the greatest power among creatures you
+  control as you activate this ability". CR 603.3d, 601.2d: a triggered
+  ability's division is announced by its controller (the agent's
+  `chooseDivision`) as it goes on the stack, with its targets
+  (`triggerDivision`, triggers.ts), so its amount is counted then (Ureni);
+  an activated ability's as it is activated (CR 602.2b). Signed off in
+  `body_kinds.json`: 12 divided wordings (Inferno Titan, Gang of Devils,
+  Bogardan Hellkite, Dragonlord Atarka, Ureni, Fury, Skirk Volcanist,
+  Gandalf, Mogg Mob, Ral, Samut, Chandra Flameshaper, Lukka) and 3 of "each
+  of up to N targets" (Chandra, the Firebrand; Jeska; Chandra, Hope's
+  Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
+  (its last known power, CR 608.2h, not checked). Tests:
+  `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): where the spell was cast from.** Cast
+  triggers read "a spell from anywhere other than your (their) hand", "from
+  your graveyard", "from exile", "this spell from your hand", "this spell
+  from anywhere other than exile" (CR 601.2a): ObjectFilter `cast_from` /
+  `not_cast_from` against the spell's `castFrom`. A hand, graveyard or
+  library is the caster's own: a card there is its owner's (CR 400.3), so
+  the spell's owner is its controller; a commander cast from the command
+  zone is "other than your hand". Refused (as before): "from a graveyard",
+  "an opponent casts a spell from your graveyard". Tests:
+  `triggers_a_real.test.ts` (Vega, the Watcher; Ghostly Pilferer; Ominous
+  Roost; Think Twice's flashback).
+- **Triggers, list A (23 Dec): "a spell that targets ...".** Cast triggers
+  read "a spell that targets this creature / a creature you control / a
+  creature an opponent controls / an artifact or land" (heroic, CR
+  207.2c): ObjectFilter `targets_matching`, one of the spell's object
+  targets as chosen while it was cast (CR 601.2c, 115.1), checked when it
+  becomes cast (CR 601.2i, 603.2). Refused (partly read, off): "targets
+  only ...", players among the targets, "a modified permanent" (CR 700.9),
+  "one or more creatures" with "those"/"that many" in the effect. Tests:
+  `triggers_a_real.test.ts` (Hero of Iroas, Season of Growth, Informed
+  Inkwright, Grakk the Pacifist), `tests/parser/test_trigger_conditions_a.py`.
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying
@@ -1934,3 +1972,74 @@ every step costs more.
   `attached_object_static_real.test.ts` (Black Mage's Rod's quoted trigger
   dealt by Brainstorm, Mace's counters on the Equipment only, Sky Tether
   keeps exalted, the two blocking restrictions).
+- **Built: `attached-object-static`, counts and the attacker's own combat
+  rules: 148 of 295 texts now (119 wordings, 148 cards)** (23 Dec; Strong
+  Back, Mantle of the Ancients, With Great Power . . ., Thran Power Suit,
+  Auramancer's Guise, Golem-Skin Gauntlets, Sage's Reverie, Armored
+  Ascension, Crown of Skemfar, Claws of Valakut, Glaive of the Guildpact,
+  Strength of Unity, Manaforce Mace, Exotic Curse, Blazing Sunsteel,
+  Ravager's Mace, Gavel of the Righteous, Vorrac Battlehorns, Rope, Alpha
+  Authority, Meltstrider's Resolve, Wolfrider's Saddle, Predatory Impetus,
+  Indrik Umbra, Vanguard's Shield, Iona's Blessing, Errantry, Sightless
+  Brawler, Frozen in Ice, Spectral Grasp). "gets +N/+M for each ..." is
+  read by the engine (CR 613.4c; a static's count is read again whenever
+  the power and toughness are, CR 611.3a): Auras and/or Equipment attached
+  to it, this one included (CR 301.5, 303.4); Auras you control attached to
+  a creature; permanents of one subtype you control (Plains, Elf, Gate);
+  opponents still in the game (CR 102.3, 800.4a); your party (CR 700.8);
+  basic land types among lands you control, each counted once (CR 305.6:
+  the sum over the five types of min(1, lands of that type)); counters of
+  any kind on the Aura or Equipment itself (CR 122.1); other counts are the
+  parser's, as before. "can't be blocked by more than one creature" (CR
+  509.1b), "must be blocked if able", "all creatures able to block it do
+  so" (CR 509.1c), "can block an additional creature each combat" (CR
+  509.1a), "can only attack alone" / "can't attack alone" (CR 506.5, 508.1c)
+  are the placeholders the engine already runs for "This creature ...",
+  read for the attached creature while the Aura or Equipment is attached
+  (`hasPlaceholder`, `isLured`, `blockCapacity`, `aloneRestrictions`).
+  "can't become untapped": a restriction on untapping (CR 701.26b), in the
+  untap step or by an effect. "can't block creatures you control": "you" is
+  the Aura's controller (CR 509.1b). Tests: fifteen more cases in
+  `attached_object_static_real.test.ts` (two blockers cut to one; Predatory
+  Impetus attacks and must be blocked; Strong Back counting Auras and
+  Equipment of either player on it; domain with an opponent's Island not
+  counted; Blazing Sunsteel after a player loses; party; Frozen in Ice in
+  the untap step and by an untap effect; Spectral Grasp in three players;
+  Indrik Umbra blocked by both).
+- **Built: `attached-object-static`, types with base power and toughness
+  and "loses all other abilities": 163 of 295 texts now (133 wordings, 163
+  cards)** (23 Dec; Darksteel Mutation, Imprisoned in the Moon, Lignify,
+  Eye of Nidhogg, Unable to Scream, Puppet Crafting, Ensoul Artifact,
+  Tezzeret's Touch, Mightstone's Animation, Zoetic Glyph, Minimus
+  Containment, In Too Deep, Sugar Coat, Stasis Field, Stasis Cocoon). "is a
+  [colour] [subtypes] [card types] [with base power and toughness N/M]
+  [with "ability"] [in addition to its other types]": layer 4 type, layer 5
+  colour (CR 105.2c "colorless"), layer 7b base power and toughness (CR
+  613.4b), a quoted ability in layer 6, all with the Aura's one timestamp
+  (CR 613.6, 613.7). A card type set replaces the old ones and a subtype
+  set replaces those of its kind, subtypes of a card type it loses going
+  too (CR 205.1a: Imprisoned in the Moon on a creature leaves no creature
+  types, on a Forest keeps the Forest type and supertypes); "in addition to
+  its other types" keeps them all (CR 205.1b). "[creature type] artifact
+  creature" alone keeps the old card types and replaces only creature
+  types (CR 205.1b), which the engine can't express: read only where the
+  text adds that it loses all other card types and creature types
+  (Darksteel Mutation), which is 205.1a's setting. A subtype must go with a
+  card type it's given (CR 205.3d). "Loses all other abilities" removes
+  every ability but the ones the same sentence gives, so that loss is
+  applied first among the sentence's layer-6 effects; a later effect's
+  grants stay (Darksteel Mutation then Angelic Destiny: flying and first
+  strike; the other order: indestructible only). "Enchanted artifact /
+  land" subjects read like "enchanted creature" (the noun is what it can
+  enchant, CR 303.4a). Quoted mana abilities and "Sacrifice this artifact"
+  costs on an object the sentence makes an artifact are parsed as before
+  (four added to `attached_clauses.py`). Not read: Song of the Dryads ("is
+  a colorless Forest land": whether CR 305.7 also takes a nonland
+  permanent's abilities when the effect makes it a land and sets a basic
+  land type is left to the auditor) and "in addition to its other colors"
+  (no colour-adding effect in the engine). Tests: eleven more cases
+  (Darksteel Mutation on Birds of Paradise, and against Angelic Destiny in
+  both orders; Imprisoned in the Moon on Llanowar Elves and on a Forest,
+  by mana it can make; Lignify; Eye of Nidhogg goaded; Unable to Scream;
+  Puppet Crafting and Ensoul Artifact on Sol Ring; Minimus Containment;
+  Stasis Field; Song of the Dryads inactive).

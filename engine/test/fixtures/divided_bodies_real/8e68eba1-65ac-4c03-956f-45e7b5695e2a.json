@@ -1,0 +1,242 @@
+{
+ "ir_version": 2,
+ "oracle_id": "8e68eba1-65ac-4c03-956f-45e7b5695e2a",
+ "name": "Lukka, Bound to Ruin",
+ "card_hash": "a214f97d8f8a3929cb662ec592b2daee",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "8e68eba1-65ac-4c03-956f-45e7b5695e2a",
+  "name": "Lukka, Bound to Ruin",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Lukka, Bound to Ruin",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 7,
+       "colors": 24,
+       "text": "{R/G/P}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 32,
+     "subtypes": [
+      "Lukka"
+     ]
+    },
+    "oracle_text": "Compleated ({R/G/P} can be paid with {R}, {G}, or 2 life. If life was paid, this planeswalker enters with two fewer loyalty counters.)\n+1: Add {R}{G}. Spend this mana only to cast creature spells or activate abilities of creatures.\n−1: Create a 3/3 green Phyrexian Beast creature token with toxic 1.\n−4: Lukka deals X damage divided as you choose among any number of target creatures and/or planeswalkers, where X is the greatest power among creatures you control as you activate this ability.",
+    "loyalty": "5",
+    "colors": 24,
+    "keywords": [
+     "Compleated"
+    ],
+    "produced_mana": [
+     "G",
+     "R"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 24,
+  "commander_legal": true,
+  "edhrec_rank": 14297,
+  "scryfall_uri": "https://scryfall.com/card/one/207/lukka-bound-to-ruin?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "8e68eba1-65ac-4c03-956f-45e7b5695e2a",
+   "name": "Lukka, Bound to Ruin",
+   "face": 0,
+   "face_name": "Lukka, Bound to Ruin",
+   "card_hash": "a214f97d8f8a3929cb662ec592b2daee",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "keyword-compleated",
+       "text": "Compleated"
+      }
+     ],
+     "text": "Compleated",
+     "keyword": "Compleated"
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-activated-activate-abilities-of",
+       "text": "activate abilities of creatures ."
+      }
+     ],
+     "text": "+1: Add {R}{G}. Spend this mana only to cast creature spells or activate abilities of creatures.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "text": "+1"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Phyrexian",
+        "subtypes": [
+         "Phyrexian",
+         "Beast"
+        ],
+        "colors": 16,
+        "power": {
+         "$": "Value",
+         "constant": 3
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 3
+        },
+        "abilities": [
+         {
+          "$": "Ability",
+          "kind": 3,
+          "text": "toxic",
+          "keyword": "Toxic",
+          "quality": {
+           "$": "Value",
+           "constant": 1
+          }
+         }
+        ]
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "-1: Create a 3/3 green Phyrexian Beast creature token with toxic 1.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "text": "-1"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "divided-damage",
+       "text": "this deals X damage divided as you choose among any number of target creatures and or planeswalkers, where X is the greatest power among creatures you control as you activate this ability."
+      }
+     ],
+     "text": "-4: this deals X damage divided as you choose among any number of target creatures and/or planeswalkers, where X is the greatest power among creatures you control as you activate this ability.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -4
+        },
+        "text": "-4"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "+1: Add {R}{G}. Spend this mana only to cast creature spells or activate abilities of creatures.",
+     "reason": "not fully consumed",
+     "consumed": 13,
+     "remaining": [
+      "activate",
+      "abilities",
+      "of",
+      "creatures",
+      "."
+     ],
+     "rule": "activated"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

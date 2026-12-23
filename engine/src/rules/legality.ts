@@ -318,7 +318,7 @@ function targetsAvailable(game: Game, obj: GameObject, playerId: PlayerId): bool
   }
   for (const node of nodes) {
     if (targetsAPlayer(node) || targetOptional(node) || includesPlayers(node.targets)) continue; // CR 115.4
-    const [fewest] = targetBounds(game, node, playerId);
+    const [fewest] = targetBounds(game, node, playerId, 0, obj.id);
     const found = matchHooks().find(game, node.targets!, { source: obj.id, controller: playerId });
     if (found.length < Math.max(1, fewest)) return false;
   }

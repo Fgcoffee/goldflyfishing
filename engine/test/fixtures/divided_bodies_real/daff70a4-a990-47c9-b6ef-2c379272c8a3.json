@@ -1,0 +1,117 @@
+{
+ "ir_version": 2,
+ "oracle_id": "daff70a4-a990-47c9-b6ef-2c379272c8a3",
+ "name": "Dragonlord Atarka",
+ "card_hash": "cb3eb54d020d987ad8da8bc8221083f5",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "daff70a4-a990-47c9-b6ef-2c379272c8a3",
+  "name": "Dragonlord Atarka",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Dragonlord Atarka",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 5,
+       "text": "{5}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Elder",
+      "Dragon"
+     ]
+    },
+    "oracle_text": "Flying, trample\nWhen Dragonlord Atarka enters, it deals 5 damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control.",
+    "power": "8",
+    "toughness": "8",
+    "colors": 24,
+    "keywords": [
+     "Flying",
+     "Trample"
+    ]
+   }
+  ],
+  "mana_value": 7,
+  "color_identity": 24,
+  "commander_legal": true,
+  "edhrec_rank": 4492,
+  "scryfall_uri": "https://scryfall.com/card/tdc/285/dragonlord-atarka?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "daff70a4-a990-47c9-b6ef-2c379272c8a3",
+   "name": "Dragonlord Atarka",
+   "face": 0,
+   "face_name": "Dragonlord Atarka",
+   "card_hash": "cb3eb54d020d987ad8da8bc8221083f5",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "trample",
+     "keyword": "trample"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "divided-damage",
+       "text": "it deals 5 damage divided as you choose among any number of target creatures and or planeswalkers your opponents control."
+      }
+     ],
+     "text": "When this enters, it deals 5 damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
