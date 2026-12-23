@@ -1417,6 +1417,42 @@
      ],
      "default": null
     },
+    "cast_from": {
+     "type": "object",
+     "properties": {
+      "$set": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/enum.Zone"
+       }
+      }
+     },
+     "required": [
+      "$set"
+     ],
+     "additionalProperties": false,
+     "default": {
+      "$set": []
+     }
+    },
+    "not_cast_from": {
+     "type": "object",
+     "properties": {
+      "$set": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/enum.Zone"
+       }
+      }
+     },
+     "required": [
+      "$set"
+     ],
+     "additionalProperties": false,
+     "default": {
+      "$set": []
+     }
+    },
     "has_keyword": {
      "type": "array",
      "items": {

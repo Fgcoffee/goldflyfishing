@@ -285,6 +285,12 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
     if (!any) return false;
   }
 
+  // CR 601.2a: where the spell was cast from; a hand, graveyard or library its caster's own.
+  const castFrom = numSet(spec.cast_from);
+  if (castFrom.size > 0 && !castFromAny(obj, castFrom)) return false;
+  const notCastFrom = numSet(spec.not_cast_from);
+  if (notCastFrom.size > 0 && (obj.castFrom === null || castFromAny(obj, notCastFrom))) return false;
+
   if (spec.targets_matching) {
     // "A spell that targets a creature you control" (CR 115.1): one of the spell's or
     // ability's object targets, as chosen (CR 601.2c), is such a thing. Players are
@@ -300,6 +306,18 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   }
 
   return true;
+}
+
+/**
+ * Whether the spell was cast from one of these zones. A card in a hand,
+ * graveyard or library is in its owner's (CR 400.3), so "your (their) hand"
+ * is the spell's owner being its controller, the player who cast it.
+ */
+function castFromAny(obj: GameObject, zones: ReadonlySet<number>): boolean {
+  const zone = obj.castFrom;
+  if (zone === null || !zones.has(zone)) return false;
+  const own = zone === Zone.HAND || zone === Zone.GRAVEYARD || zone === Zone.LIBRARY;
+  return !own || obj.owner === obj.controller;
 }
 
 /**

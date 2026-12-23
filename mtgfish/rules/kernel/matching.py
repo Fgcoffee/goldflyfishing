@@ -357,6 +357,11 @@ def matches(
         ):
             return False
 
+    if spec.cast_from and not _cast_from(obj, spec.cast_from):
+        return False
+    if spec.not_cast_from and (obj.cast_from is None or _cast_from(obj, spec.not_cast_from)):
+        return False
+
     if spec.targets_matching is not None:
         # CR 115.1: one of the spell's or ability's object targets is such a thing.
         if not any(
@@ -784,3 +789,15 @@ def has_inset(game, obj, subtype: str) -> bool:
         return False
     faces = getattr(obj.card, "faces", ())
     return any(subtype in face.type_line.subtypes for face in faces[1:])
+
+
+_OWN_ZONES = frozenset({Zone.HAND, Zone.GRAVEYARD, Zone.LIBRARY})
+
+
+def _cast_from(obj, zones) -> bool:
+    """Whether the spell was cast from one of these zones; a hand, graveyard
+    or library its caster's own (CR 400.3: the owner's)."""
+    zone = obj.cast_from
+    if zone is None or zone not in zones:
+        return False
+    return zone not in _OWN_ZONES or obj.owner == obj.controller
