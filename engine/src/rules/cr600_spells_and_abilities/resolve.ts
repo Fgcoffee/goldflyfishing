@@ -138,8 +138,10 @@ export interface Resolution {
   thatPlayer: PlayerId;
   /** What this resolution has done so far, by event kind ("this way"). */
   thisWay: Map<number, number>;
-  /** Whether the last "you may" was carried out (CR 603.9, 608.2d). */
+  /** Whether the last "you may" was carried out (CR 608.2c-d). */
   didIt: boolean | null;
+  /** What "it" was before a "you may" that wasn't: what an "if you don't" goes back to. */
+  beforeTheMay: ObjectId[] | null;
   pile: ObjectId[];
   /** The triggering event, with no stack object to carry it (CR 605.4a). */
   triggerEvent: GameEvent | null;
@@ -172,6 +174,7 @@ export function newResolution(
     thatPlayer: NO_PLAYER,
     thisWay: new Map(),
     didIt: null,
+    beforeTheMay: null,
     pile: [],
     triggerEvent: null,
     chosenPlayers: [],
@@ -908,36 +911,45 @@ registerExecutor(ir("EffectKind.OPTIONAL"), (resolution, effect) => {
     anotherPlayerMay(resolution, effect);
     return;
   }
-  if (!canBeDone(resolution, list(effect.children)[0])) {
-    resolution.didIt = false;
-    skipTargets(resolution, list(effect.children));
-    return;
-  }
+  resolution.beforeTheMay = null;
+  const possible = list(effect.children).every((child) => canBeDone(resolution, child));
   const agent = agentOf(resolution.game, resolution.controller);
-  if (agent?.chooseOptional === undefined || agent.chooseOptional(resolution.game, resolution.controller, effect)) {
+  if (possible && (agent?.chooseOptional === undefined || agent.chooseOptional(resolution.game, resolution.controller, effect))) {
     resolution.didIt = true;
     execute(resolution, list(effect.children));
-  } else {
-    resolution.didIt = false;
-    skipTargets(resolution, list(effect.children));
+    return;
+  }
+  resolution.didIt = false;
+  skipTargets(resolution, list(effect.children));
+  if (list(effect.children).some(actsOnSomethingNew)) {
+    // "You may exile the top card of your library. Until end of turn, you may
+    // play that card.": not exiled, "that card" is nothing (CR 608.2c), and
+    // not what triggered the ability. "If you don't, ..." goes back to that.
+    resolution.beforeTheMay = resolution.remembered;
+    resolution.remembered = [];
   }
 });
+
+/** Whether an instruction acts on objects of its own choosing, which a later "it" would name. */
+const actsOnSomethingNew = (effect: Effect): boolean =>
+  REMEMBERING.has(num(effect.kind)) && effect.targets != null && !flag(effect.targets.remembered) && !flag(effect.targets.source_only);
 
 const DONE_TO_WHAT_IS_THERE: ReadonlySet<number> = new Set(
   ["REVEAL", "SACRIFICE", "EXILE", "RETURN_TO_HAND"].map((name) => ir(`EffectKind.${name}`)),
 );
 
 /**
- * CR 608.2d: nobody may choose to do what can't be done - pay life they
- * don't have (CR 119.4), reveal, sacrifice, exile or return something that
- * isn't there, discard from an empty hand. Only plain instructions to the
- * controller are judged; anything else is taken as possible.
+ * CR 608.2d: nobody may choose to do what can't be done - pay what they
+ * don't have (CR 118.3, 119.4), reveal, sacrifice, exile or return something
+ * that isn't there, discard from an empty hand. Only plain instructions to
+ * the controller are judged; anything else is taken as possible.
  */
-function canBeDone(resolution: Resolution, effect: Effect | undefined): boolean {
-  if (effect === undefined) return true;
+function canBeDone(resolution: Resolution, effect: Effect): boolean {
   const { game, controller } = resolution;
   if (effect.players != null && num(effect.players.scope) !== PS.YOU) return true;
   const kind = num(effect.kind);
+  if (kind === EK.SEQUENCE) return list(effect.children).every((child) => canBeDone(resolution, child));
+  if (kind === ir("EffectKind.PAY_COST")) return effect.pay_cost == null || canPayCost(game, controller, costToPay(resolution, effect)!);
   if (kind === EK.LOSE_LIFE && str(effect.text).startsWith("pay ")) return player(game, controller).life >= amountOf(resolution, effect);
   const spec = effect.targets;
   if (kind === ir("EffectKind.DISCARD") && spec == null) return player(game, controller).hand.length >= Math.max(1, amountOf(resolution, effect));
@@ -2150,6 +2162,7 @@ registerExecutor(ir("EffectKind.IF_YOU_DONT"), (resolution, effect) => {
     return;
   }
   const done = resolution.didIt;
+  if (resolution.beforeTheMay !== null) resolution.remembered = resolution.beforeTheMay;
   execute(resolution, list(effect.children));
   resolution.didIt = done;
 });
@@ -2157,22 +2170,28 @@ registerExecutor(ir("EffectKind.IF_YOU_DONT"), (resolution, effect) => {
 const isDefaultZeroValue = (v: Value | undefined): boolean =>
   v === undefined || (num(v.kind) === 0 && num(v.constant) === 0 && list(v.operands).length === 0);
 
-/** "You may pay {2}": success is remembered, for "if you do" (CR 603.9, 608.2d). */
+/**
+ * "You may pay {2}": whether it was paid is what an "if you do" asks (CR
+ * 608.2c-d). A payment acts on no object, so "it" stays what it was; with
+ * nothing named before, it is this permanent.
+ */
 registerExecutor(ir("EffectKind.PAY_COST"), (resolution, effect) => {
   const game = resolution.game;
-  let cost = effect.pay_cost;
-  if (cost == null) return;
-  // CR 702.24a: "pay its upkeep cost for each age counter", as one payment.
-  if (!isDefaultZeroValue(effect.amount)) cost = costTimes(cost, amountOf(resolution, effect));
+  const cost = costToPay(resolution, effect);
+  if (cost === null) return;
   let paid = false;
   for (const pid of playersOf(resolution, effect)) {
-    if (canPayCost(game, pid, cost) && payCost(game, pid, cost)) {
-      resolution.remembered.push(resolution.source);
-      paid = true;
-    }
+    if (canPayCost(game, pid, cost) && payCost(game, pid, cost)) paid = true;
   }
+  if (paid && resolution.remembered.length === 0) resolution.remembered.push(resolution.source);
   resolution.didIt = paid;
 });
+
+/** What a payment instruction charges; CR 702.24a: "its upkeep cost for each age counter" is one payment. */
+function costToPay(resolution: Resolution, effect: Effect): Cost | null {
+  if (effect.pay_cost == null) return null;
+  return isDefaultZeroValue(effect.amount) ? effect.pay_cost : costTimes(effect.pay_cost, amountOf(resolution, effect));
+}
 
 /** A cost charged `times` times over: mana summed, other amounts multiplied, paid whole or not at all. */
 function costTimes(cost: Cost, times: number): Cost {

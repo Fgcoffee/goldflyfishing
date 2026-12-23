@@ -97,7 +97,6 @@ _ALWAYS_RUNS = frozenset({EffectKind.SEQUENCE})
 _CLOBBERS_REMEMBERED = frozenset(
     {
         EffectKind.DISCARD,
-        EffectKind.PAY_COST,
         EffectKind.SEEK,
         EffectKind.CONJURE,
         EffectKind.PERPETUALLY,

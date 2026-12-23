@@ -2676,10 +2676,9 @@ def _do_if_you_dont(resolution: Resolution, effect: Effect) -> None:
 def _do_pay_cost(resolution: Resolution, effect: Effect) -> None:
     """Charge a cost during a resolution ("you may pay {2}").
 
-    Success is recorded in ``remembered`` because that is how the reflexive
-    "if you do" half knows whether it happened (CR 603.9). A payment that
-    could not be made must leave nothing remembered, or the rest of the card
-    fires for free.
+    Whether it was paid is what an "if you do" asks (CR 608.2c-d). A payment
+    acts on no object, so "it" stays what it was; with nothing named before,
+    it is this permanent.
     """
     from .cr601_casting import can_pay_cost, pay_cost
 
@@ -2694,8 +2693,9 @@ def _do_pay_cost(resolution: Resolution, effect: Effect) -> None:
     paid = False
     for player_id in _players(resolution, effect):
         if can_pay_cost(game, player_id, cost) and pay_cost(game, player_id, cost):
-            resolution.remembered.append(resolution.source)
             paid = True
+    if paid and not resolution.remembered:
+        resolution.remembered.append(resolution.source)
     # CR 608.2d: a cost that could not be paid is an option not taken.
     resolution.did_it = paid
 

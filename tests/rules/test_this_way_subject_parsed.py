@@ -57,7 +57,7 @@ def _condition_filters(card_db, name):
     for ability in parse_card(card_db.lookup(name)).faces[0].abilities:
         for effect in ability.effects:
             for node in effect.walk():
-                if node.kind.name == "REFLEXIVE_TRIGGER":
+                if node.kind.name == "IF_YOU_DO":
                     out += [
                         child.condition.filter
                         for child in node.children
