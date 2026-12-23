@@ -79,7 +79,7 @@ COUNTS = [
     ),
     (
         "there are five or more mana values among cards in your graveyard",
-        ValueKind.MANA_VALUES_AMONG,
+        ValueKind.DISTINCT_AMONG,
         Comparison.GE,
         5,
     ),

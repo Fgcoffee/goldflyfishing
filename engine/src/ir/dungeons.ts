@@ -1533,7 +1533,7 @@ export const DUNGEONS: readonly DungeonDef[] = [
      },
      {
       "$": "Effect",
-      "kind": 219,
+      "kind": 204,
       "children": [
        {
         "$": "Effect",

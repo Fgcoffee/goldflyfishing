@@ -100,10 +100,11 @@ def test_unlock_counts_cards_waiting_on_one_kind_only():
 
 
 def test_a_trigger_read_only_partly_is_approximate(card_db):
-    """ROADMAP safeguard 4: Harnesser of Storms' trigger stops at "cast" (its
-    "noncreature or Otter spell" unread), so the outline's placeholder is
-    approximate-trigger, never the wider trigger with an unread body."""
-    _, ability = _ability(card_db, "Harnesser of Storms", "Whenever")
+    """ROADMAP safeguard 4: Market Gnome's trigger stops at "exiled from the
+    battlefield" (its "while you're activating a craft ability" unread), so
+    the outline's placeholder is approximate-trigger, never the wider trigger
+    with an unread body."""
+    _, ability = _ability(card_db, "Market Gnome", "When this creature is exiled")
     (dummy,) = ability.effects
     assert dummy.rule == "approximate-trigger"
     assert has_unread_placeholder(ability) and not understood(ability) and not working(ability)

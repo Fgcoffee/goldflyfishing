@@ -124,7 +124,6 @@ function castable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Action
       if (!castRestrictionsAllow(game, obj, playerId)) continue; // CR 601.3: "cast this spell only ..."
       if (castForbiddenByChosenName(game, obj, playerId, chars.name)) continue; // Meddling Mage (CR 601.3, 601.3e: this face's name)
       if (castForbiddenByExiledName(game, playerId, chars.name)) continue;
-    if (spellLimitReached(game, playerId)) continue; // Ixalan's Binding (CR 601.3)
       if (spellLimitReached(game, playerId)) continue; // Arcane Laboratory (CR 101.2, 601.3)
       if (spellTiming(chars) === Timing.SORCERY && !sorcerySpeed) {
         if (permitted(game, Act.CAST_AS_THOUGH_FLASH, { obj, player: playerId }) === null) continue; // CR 113.6

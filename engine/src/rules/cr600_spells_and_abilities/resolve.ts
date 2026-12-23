@@ -1783,7 +1783,7 @@ registerExecutor(ir("EffectKind.REMOVE_COUNTERS"), (resolution, effect) => {
   }
 });
 
-/** CR 701.28: one more of each kind; by default all of your own and none of theirs. */
+/** CR 701.34: one more of each kind; by default all of your own and none of theirs. */
 registerExecutor(ir("EffectKind.PROLIFERATE"), (resolution) => {
   const game = resolution.game;
   for (const obj of [...permanents(game, resolution.controller)]) {

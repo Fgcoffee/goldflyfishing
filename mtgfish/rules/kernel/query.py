@@ -174,9 +174,10 @@ class ValueKind(IntEnum):
     #: the Dead): how many different names appear among the objects matching
     #: ``filter``. An object with no name (face down, CR 708.2a) adds none.
     DISTINCT_NAMES_AMONG = 7101
-    #: "three or more creatures *with different powers*": how many different
-    #: values ``operands[0]`` takes, read once per object matching ``filter``
-    #: with that object as the source (as GREATEST_AMONG reads it).
+    #: "three or more creatures *with different powers*", "five or more mana
+    #: values among cards in your graveyard": how many different values
+    #: ``operands[0]`` takes, read once per object matching ``filter`` with
+    #: that object as the source (as GREATEST_AMONG reads it).
     DISTINCT_AMONG = 7102
     #: "three or more creatures *that share a creature type*": the most
     #: objects matching ``filter`` that all have one creature type. A
@@ -191,9 +192,6 @@ class ValueKind(IntEnum):
     #: (delirium): the number of different card types among the objects the
     #: filter matches.
     CARD_TYPES_AMONG = 22001
-    #: "five or more mana values among cards in your graveyard": the number of
-    #: different mana values (CR 202.3) among the objects the filter matches.
-    MANA_VALUES_AMONG = 22002
     #: CR 103.4: the life total each player began the game with.
     STARTING_LIFE = 22003
     #: "Two or more nonland permanents entered the battlefield under your
@@ -275,8 +273,6 @@ class Value:
             return f"the most {self.filter} sharing a creature type"
         if self.kind is ValueKind.CARD_TYPES_AMONG:
             return f"the number of card types among {self.filter}"
-        if self.kind is ValueKind.MANA_VALUES_AMONG:
-            return f"the number of different mana values among {self.filter}"
         if self.kind is ValueKind.STARTING_LIFE:
             return "the starting life total"
         if self.kind is ValueKind.OBJECT_EVENTS_THIS_TURN:

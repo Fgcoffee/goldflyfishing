@@ -176,7 +176,7 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
         _on_the_stack(_bind_cast(_bind_named_in_if(_bind_it(_bind_gate(ability, result), result)), result))
         for ability in abilities
     ]
-    abilities = [_inert_to_placeholders(ability) for ability in abilities]
+    abilities = [_static_that_acts(_inert_to_placeholders(ability)) for ability in abilities]
     result.abilities = tuple(_refuse_borrowed_kicker(abilities, result))
     return result
 
@@ -2974,6 +2974,73 @@ def _inert_to_placeholders(ability: Ability) -> Ability:
         flags = body_flags(named.name, ability.text)
         swapped = (Effect(EffectKind.DUMMY, rule=named.name, text=ability.text, keywords=flags),)
     return replace(ability, effects=swapped)
+
+
+#: What a static ability may hold: the kinds the engine reads off a permanent
+#: or a card while the ability is there, never carried out as an instruction.
+_STANDING_KINDS = frozenset(
+    {
+        EffectKind.SEQUENCE,
+        EffectKind.CONDITIONAL,
+        EffectKind.OPTIONAL,
+        EffectKind.DUMMY,
+        EffectKind.NOTHING,
+        EffectKind.GRANT_ABILITY,
+        EffectKind.REMOVE_ABILITIES,
+        EffectKind.MODIFY_PT,
+        EffectKind.SET_PT,
+        EffectKind.SWITCH_PT,
+        EffectKind.ADD_TYPE,
+        EffectKind.REMOVE_TYPE,
+        EffectKind.SET_COLOR,
+        EffectKind.TEXT_CHANGE,
+        EffectKind.GAIN_CONTROL,
+        EffectKind.RESTRICTION,
+        EffectKind.PERMISSION,
+        EffectKind.MODIFY_COST,
+        EffectKind.UNLESS_PAYS,
+        EffectKind.REPLACEMENT,
+        EffectKind.PREVENT_DAMAGE,
+        EffectKind.EXTRA_TRIGGER,
+        EffectKind.EXTRA_LAND_DROP,
+        EffectKind.SKIP_STEP,
+        EffectKind.PLAY_FROM_ZONE,
+        EffectKind.CAST_WITHOUT_PAYING,
+        # "Enters tapped", "enters with counters", "enters as a copy".
+        EffectKind.TAP,
+        EffectKind.ADD_COUNTERS,
+        EffectKind.COPY_PERMANENT,
+    }
+)
+
+_AS_IT_ENTERS = re.compile(r"\bas (?:this|it|he|she|they)\b[^.,]*\benters?\b", re.IGNORECASE)
+
+
+def _static_that_acts(ability: Ability) -> Ability:
+    """"Destroy target token" read as a static ability of its own: a bullet
+    of "When this enters, choose any number ..." whose heading didn't read
+    (The Ruinous Wrecking Crew). A static ability has no targets (CR 115.1)
+    and carries nothing out (CR 113.3d, 604.1), except as its permanent
+    enters (CR 614.1c), so nothing in the engine would ever do it. It
+    becomes an ``unread-static-action`` placeholder: named, and not working.
+    """
+    from dataclasses import replace
+
+    from .dummies import UNREAD_PREFIX, placeholder_flags
+
+    if ability.kind is not AbilityKind.STATIC or ability.unparsed or ability.keyword or ability.additional_cost is not None:
+        return ability
+    nodes = [node for effect in ability.effects for node in effect.walk()]
+    if any(node.kind is EffectKind.DUMMY for node in nodes) or _AS_IT_ENTERS.search(ability.text):
+        return ability
+    if not ability.text.startswith("•") and not any(
+        node.is_targeted or node.kind not in _STANDING_KINDS for node in nodes
+    ):
+        return ability
+    placeholder = Effect(
+        EffectKind.DUMMY, rule=UNREAD_PREFIX + "static-action", text=ability.text, keywords=placeholder_flags(ability.text)
+    )
+    return replace(ability, effects=(placeholder,))
 
 
 def _unread_cost(ability: Ability) -> bool:

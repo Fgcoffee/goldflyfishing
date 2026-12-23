@@ -137,15 +137,6 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
     }
     return popcount(types);
   }
-  // CR 202.3: a card with no mana cost has mana value 0, one value like any other.
-  if (kind === ValueKind.MANA_VALUES_AMONG) {
-    if (!value.filter) return 0;
-    const seen = new Set<number>();
-    for (const obj of among(game, value.filter, source, controller, remembered)) {
-      seen.add(charsManaValue(characteristicsOf(game, obj)));
-    }
-    return seen.size;
-  }
   // CR 103.4c: every game here is Commander.
   if (kind === ValueKind.STARTING_LIFE) return COMMANDER_STARTING_LIFE;
   if (kind === ValueKind.OBJECT_EVENTS_THIS_TURN) {

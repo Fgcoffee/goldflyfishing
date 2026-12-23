@@ -1571,7 +1571,7 @@ def _becomes_attached_to(stream: Stream, subject: ObjectFilter) -> TriggerCondit
 def _transforms_into(stream: Stream, subject: ObjectFilter) -> TriggerCondition | None:
     """"Whenever a permanent you control transforms into a Phyrexian"
     (Norn's Inquisitor): the TRANSFORMED event, about a permanent that is
-    what the words say once it has transformed (CR 701.28), which is when
+    what the words say once it has transformed (CR 701.27), which is when
     the event is announced. Only a bare "permanent [you control]" subject,
     whose constraints the new face's filter can carry whole."""
     from dataclasses import replace

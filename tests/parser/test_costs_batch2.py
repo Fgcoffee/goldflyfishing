@@ -40,8 +40,13 @@ def test_mill_and_put_counter_on_this():
     assert put.kind is CostKind.PUT_COUNTERS and put.counter_type == "-1/-1" and put.filter.source_only
 
 
-def test_put_counter_on_another_permanent_stays_unread():
-    assert parse_cost("{B}, Put a -1/-1 counter on a creature you control")[0] is None
+def test_put_counter_on_a_creature_you_control_says_which():
+    """Not on the source: the payer chooses a creature (Wandering Mage), and
+    the cost carries what it may be."""
+    counters = next(c for c in _kinds("{B}, Put a -1/-1 counter on a creature you control") if c.kind is CostKind.PUT_COUNTERS)
+    assert counters.counter_type == "-1/-1"
+    assert counters.filter is not None and not counters.filter.source_only
+    assert parse_cost("{B}, Put a -1/-1 counter on target creature")[0] is None
 
 
 def test_a_sacrifice_list_is_one_sacrifice_per_object():

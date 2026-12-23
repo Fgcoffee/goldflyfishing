@@ -1,5 +1,6 @@
 """How far "you may" and "if you do" reach (F130), what "it" is in a condition
-on a spell's own target or on the source (F131), and additional costs (F126)."""
+on a spell's own target or on the source (F131), additional costs (F126), and
+instructions that aren't static abilities (F133)."""
 
 from __future__ import annotations
 
@@ -175,3 +176,35 @@ def test_the_revealed_card_is_the_one_the_cost_showed():
         types="Instant",
     )
     assert abilities[1].effects[0].amount.kind.name == "COST_PAID"
+
+
+# -- static abilities carry nothing out ------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Destroy target token.",
+        "Discard a card, then draw a card.",
+        "• Put three +1/+1 counters on this creature.",
+        "For every seven Foods you control, Squirrels you control get +3/+3.",
+    ],
+)
+def test_an_instruction_is_not_a_static_ability(text):
+    (ability,) = _abilities(text)
+    assert not working(ability)
+    assert [e.rule for e in ability.effects] == ["unread-static-action"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "This creature enters tapped.",
+        "This creature enters with two +1/+1 counters on it.",
+        "As this creature enters, sacrifice any number of untapped Forests.",
+        "Creatures you control get +1/+1.",
+    ],
+)
+def test_statements_and_entering_are(text):
+    (ability,) = _abilities(text)
+    assert working(ability)

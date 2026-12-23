@@ -2141,7 +2141,7 @@ def _do_remove_counters(resolution: Resolution, effect: Effect) -> None:
 
 
 def _do_proliferate(resolution: Resolution, effect: Effect) -> None:
-    """CR 701.28: add one more of each kind of counter already there.
+    """CR 701.34: add one more of each kind of counter already there.
 
     The choice of which permanents and players to proliferate is the
     controller's; taking all of your own and none of theirs is the sane default
@@ -2192,7 +2192,7 @@ def _do_gain_control(resolution: Resolution, effect: Effect) -> None:
 
 
 def _do_transform(resolution: Resolution, effect: Effect) -> None:
-    """CR 701.28 / 712.18: turn it over, keeping the very same object."""
+    """CR 701.27 / 712.18: turn it over, keeping the very same object."""
     from ..cr700_additional_rules.cr707_faces import transform
 
     for obj in _objects(resolution, effect):
