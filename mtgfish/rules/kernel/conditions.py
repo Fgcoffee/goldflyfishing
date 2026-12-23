@@ -134,19 +134,36 @@ def _trigger_object_matches(game, condition, event, source, controller) -> bool:
     """
     from .matching import matches
 
-    if event is None or condition.filter is None:
+    if condition.filter is None:
         return False
-    obj = None
-    if event.looks_back_in_time and event.data:
-        obj = game.objects.get(event.data[0])
-    if obj is None:
-        obj = game.objects.get(event.object_id)
+    obj = _object_of_event(game, event)
     if obj is None:
         return False
     return matches(
         game, obj, condition.filter, source=source, controller=controller,
         allow_stale=True,
     )
+
+
+def _object_of_event(game, event):
+    """The object an event is about, as it last existed for one that looks
+    back in time (CR 603.10a)."""
+    if event is None:
+        return None
+    obj = None
+    if event.looks_back_in_time and event.data:
+        obj = game.objects.get(event.data[0])
+    return obj if obj is not None else game.objects.get(event.object_id)
+
+
+def _cast_object(game, condition, source, event):
+    """Whose casting a condition asks about (CR 400.7d): the ability's source
+    ("if this spell was kicked"), or the object the trigger was about when
+    the filter says so ("whenever a player casts a spell, if no mana was
+    spent to cast it")."""
+    if condition.filter is not None and condition.filter.remembered:
+        return _object_of_event(game, event)
+    return game.objects.get(source)
 
 
 def _compare_counts(game, condition, controller) -> bool:
@@ -235,8 +252,12 @@ def holds(
     if kind is ConditionKind.ALWAYS:
         return True
     if kind is ConditionKind.WAS_CAST:
-        obj = game.objects.get(source)
+        obj = _cast_object(game, condition, source, event)
         return bool(obj is not None and getattr(obj, "was_cast", False))
+    if kind is ConditionKind.CAST_FROM:
+        obj = _cast_object(game, condition, source, event)
+        zone = None if obj is None else obj.cast_from
+        return zone is not None and zone.name.lower() == condition.keyword
 
     if kind is ConditionKind.COMPARE_COUNTS:
         return _compare_counts(game, condition, controller)
@@ -361,7 +382,7 @@ def holds(
         # Asked of the spell that triggered this, which the engine records as
         # it is cast. A spell cast for free spent nothing; so did one whose
         # cost worked out to zero.
-        spell = game.objects.get(source)
+        spell = _cast_object(game, condition, source, event)
         if spell is None:
             return False
         return not spell.mana_spent
@@ -412,6 +433,10 @@ def holds(
         obj = game.objects.get(source)
         return bool(obj is not None and obj.renowned and obj.zone is Zone.BATTLEFIELD)
 
+    if kind is ConditionKind.HAS_CITYS_BLESSING:
+        return controller != NO_PLAYER and game.player(controller).has_city_blessing
+    if kind is ConditionKind.IS_MONARCH:
+        return controller != NO_PLAYER and game.player(controller).is_monarch
     if kind is ConditionKind.HAS_ENDURING_STORY:
         return controller != NO_PLAYER and game.player(controller).has_enduring_story
 
@@ -448,7 +473,7 @@ def holds(
     if kind is ConditionKind.ALTERNATIVE_COST_PAID:
         # Asked of the spell, or of the permanent it became, which carries the
         # record over (CR 608.3).
-        obj = game.objects.get(source)
+        obj = _cast_object(game, condition, source, event)
         if obj is None or not obj.alternative_cost_paid:
             return False
         return not condition.keyword or (
@@ -458,7 +483,7 @@ def holds(
     if kind is ConditionKind.WAS_KICKED:
         # CR 702.33b: kicked means the optional additional cost was chosen at
         # announcement (CR 601.2b), which the spell records as it is cast.
-        spell = game.objects.get(source)
+        spell = _cast_object(game, condition, source, event)
         if spell is None or not spell.additional_costs_paid:
             return False
         if not condition.keyword:

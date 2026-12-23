@@ -509,13 +509,13 @@ def _colors_match(colors: Color, spec: ObjectFilter) -> bool:
 #: Value kinds that read a characteristic of one particular object, and so have
 #: to say which: the object being tested, or the ability's source.
 _CHARACTERISTIC_VALUES = frozenset(
-    {ValueKind.POWER, ValueKind.TOUGHNESS, ValueKind.MANA_VALUE, ValueKind.COUNTERS}
+    {ValueKind.POWER, ValueKind.TOUGHNESS, ValueKind.MANA_VALUE, ValueKind.COUNTERS, ValueKind.BASE_POWER}
 )
 #: Kinds whose operands are evaluated once per object they range over, with
 #: that object as the subject, so the operands' flags say nothing about whose
 #: characteristic the whole value reads.
 _PER_OBJECT_VALUES = frozenset(
-    {ValueKind.GREATEST_AMONG, ValueKind.LEAST_AMONG, ValueKind.TOTAL_AMONG}
+    {ValueKind.GREATEST_AMONG, ValueKind.LEAST_AMONG, ValueKind.TOTAL_AMONG, ValueKind.DISTINCT_AMONG}
 )
 #: Kinds that read something belonging to the ability's source rather than to
 #: any object a filter ranges over: the X chosen as the spell was cast, the

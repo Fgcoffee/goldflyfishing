@@ -64,7 +64,7 @@ _READ_OFF_THE_COST = frozenset({ValueKind.POWER, ValueKind.TOUGHNESS, ValueKind.
 #: Values whose operands are read once per object they range over: "its" in
 #: there is each of those objects, not a reference to settle.
 _PER_OBJECT = frozenset(
-    {ValueKind.GREATEST_AMONG, ValueKind.LEAST_AMONG, ValueKind.TOTAL_AMONG}
+    {ValueKind.GREATEST_AMONG, ValueKind.LEAST_AMONG, ValueKind.TOTAL_AMONG, ValueKind.DISTINCT_AMONG}
 )
 
 #: Instructions after which the resolution remembers what they acted on, and

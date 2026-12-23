@@ -9,7 +9,7 @@
 
 import type { Ability, Effect } from "../../ir";
 import { event, EventKind, type GameEvent } from "../../kernel/events";
-import { apnapOrder, logRecord, player, type Game } from "../../kernel/game";
+import { apnapOrder, invalidateAllCharacteristics, logRecord, player, type Game } from "../../kernel/game";
 import { NO_OBJECT, NO_PLAYER, type PlayerId } from "../../kernel/ids";
 import { emit } from "../emit";
 import { ir } from "../ir_read";
@@ -17,6 +17,18 @@ import { draw, loseLife, mill } from "../cr100_game_concepts/actions";
 import { isLand } from "../cr200_parts_of_a_card/characteristics";
 import { printedCharacteristics } from "../cr600_spells_and_abilities/layers";
 import { pendingTrigger, type PendingTrigger } from "../cr600_spells_and_abilities/triggers";
+
+/**
+ * CR 702.131: a player gets the city's blessing for the rest of the game;
+ * what asks about it asks again before triggers are checked (702.131d).
+ */
+export function getCityBlessing(game: Game, playerId: PlayerId): void {
+  const p = player(game, playerId);
+  if (p.hasCityBlessing) return;
+  p.hasCityBlessing = true;
+  invalidateAllCharacteristics(game);
+  logRecord(game, `${p.name} gets the city's blessing`, { kind: "designation", player: playerId });
+}
 
 // ---------------------------------------------------------------------------
 // The monarch (CR 725)
@@ -33,6 +45,7 @@ export function becomeMonarch(game: Game, playerId: PlayerId): boolean {
   const p = player(game, playerId);
   if (p.hasLost || p.isMonarch) return false;
   for (const other of game.players) other.isMonarch = other.id === playerId;
+  invalidateAllCharacteristics(game); // "as long as you're the monarch"
   logRecord(game, `${p.name} becomes the monarch`, { kind: "monarch", player: playerId });
   emit(game, event(EventKind.BECAME_MONARCH, { player: playerId }));
   return true;
@@ -173,6 +186,7 @@ export function isDay(game: Game): boolean | null {
 export function becomeDay(game: Game): void {
   if (game.dayNight !== true) {
     game.dayNight = true;
+    invalidateAllCharacteristics(game); // "as long as it's day"
     logRecord(game, "It becomes day", { kind: "daynight" });
     emit(game, event(EventKind.DAY_NIGHT_CHANGED, { amount: 1 }));
   }
@@ -181,6 +195,7 @@ export function becomeDay(game: Game): void {
 export function becomeNight(game: Game): void {
   if (game.dayNight !== false) {
     game.dayNight = false;
+    invalidateAllCharacteristics(game);
     logRecord(game, "It becomes night", { kind: "daynight" });
     emit(game, event(EventKind.DAY_NIGHT_CHANGED, { amount: 0 }));
   }

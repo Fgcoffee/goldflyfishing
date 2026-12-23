@@ -9,13 +9,13 @@
 import type { Condition, ObjectFilter, PlayerFilter } from "../../ir";
 import { CardType, Phase, Zone } from "../../kernel/enums";
 import { looksBackInTime, type GameEvent } from "../../kernel/events";
-import { player as playerOf, turnHistoryCountKey, turnHistoryKey, type Game } from "../../kernel/game";
-import { counterCount } from "../../kernel/gameobject";
+import { BoardRead, noteBoardRead, player as playerOf, turnHistoryCountKey, turnHistoryKey, type Game } from "../../kernel/game";
+import { counterCount, type GameObject } from "../../kernel/gameobject";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { hasType } from "../cr200_parts_of_a_card/characteristics";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { atMaxSpeed } from "../cr100_game_concepts/player";
-import { list, num, str } from "../ir_read";
+import { flag, list, num, str } from "../ir_read";
 import { combatDamageBySharedType, combatDamageDealtBy } from "../cr700_additional_rules/combat_damage_record";
 import { paidAdditionalKeywords } from "../cr700_additional_rules/paid_costs";
 import { ConditionKind, ControllerRelation, PlayerScope } from "./enums";
@@ -33,6 +33,14 @@ export interface HoldsOptions {
 
 const YOU: PlayerFilter = { $: "PlayerFilter", scope: PlayerScope.YOU } as unknown as PlayerFilter;
 const OPPONENT: PlayerFilter = { $: "PlayerFilter", scope: PlayerScope.OPPONENT } as unknown as PlayerFilter;
+
+const CAST_ZONES: Readonly<Record<string, Zone>> = {
+  hand: Zone.HAND,
+  graveyard: Zone.GRAVEYARD,
+  exile: Zone.EXILE,
+  library: Zone.LIBRARY,
+  command: Zone.COMMAND,
+};
 
 /** CR 702.105a: attacking a player, and nobody still in the game has more life. */
 function attackingTheMostLife(game: Game, source: ObjectId): boolean {
@@ -65,8 +73,8 @@ function isEach(players: PlayerFilter | null | undefined): boolean {
   return scope === PlayerScope.EACH_OPPONENT || scope === PlayerScope.EACH_PLAYER;
 }
 
-/** How much of something happened this turn, against a constraint; "count" asks how many times. */
-function happenedThisTurn(game: Game, condition: Condition, controller: PlayerId): boolean {
+/** How much of something happened in the turn `history` tells of, against a constraint; "count" asks how many times. */
+function happened(game: Game, condition: Condition, controller: PlayerId, history: ReadonlyMap<string, number>): boolean {
   const players = resolvePlayers(game, condition.players ?? YOU, { controller });
   if (players.length === 0) return false;
   const counting = (condition.counter_type ?? "") === "count";
@@ -76,7 +84,7 @@ function happenedThisTurn(game: Game, condition: Condition, controller: PlayerId
   const tally = (p: PlayerId) =>
     list(condition.event_kinds).reduce<number>((total, e) => {
       const key = counting ? turnHistoryCountKey(num(e), p) : turnHistoryKey(num(e), p);
-      return total + (game.turnHistory.get(key) ?? 0);
+      return total + (history.get(key) ?? 0);
     }, 0);
   // "An opponent lost 2 or more life" is about one opponent, not the sum.
   if (existential(condition.players)) return players.some((p) => satisfied(tally(p)));
@@ -92,12 +100,27 @@ function triggerObjectMatches(
   source: ObjectId,
   controller: PlayerId,
 ): boolean {
-  if (!event || !condition.filter) return false;
-  let obj = undefined;
-  if (looksBackInTime(event) && event.data.length > 0) obj = game.objects.get(event.data[0] as ObjectId);
-  if (obj === undefined) obj = game.objects.get(event.objectId);
+  if (!condition.filter) return false;
+  const obj = objectOfEvent(game, event);
   if (obj === undefined) return false;
   return matches(game, obj, condition.filter, { source, controller, allowStale: true });
+}
+
+/** The object an event is about, as it last existed for one that looks back (CR 603.10a). */
+function objectOfEvent(game: Game, event: GameEvent | null | undefined): GameObject | undefined {
+  if (!event) return undefined;
+  const before = looksBackInTime(event) && event.data.length > 0 ? game.objects.get(event.data[0] as ObjectId) : undefined;
+  return before ?? game.objects.get(event.objectId);
+}
+
+/**
+ * Whose casting a condition asks about (CR 400.7d): the ability's source
+ * ("if this spell was kicked"), or the object the trigger was about when the
+ * filter says so ("whenever a player casts a spell, if no mana was spent to
+ * cast it").
+ */
+function castObject(game: Game, condition: Condition, source: ObjectId, event: GameEvent | null | undefined): GameObject | undefined {
+  return flag(condition.filter?.remembered) ? objectOfEvent(game, event) : game.objects.get(source);
 }
 
 /** One player's count against a value, player by player: "an opponent controls more lands than you". */
@@ -123,6 +146,24 @@ function subjectOf(condition: Condition, source: ObjectId): ObjectId {
 }
 
 /** Whether a condition is true now. */
+const STEADY: ReadonlySet<number> = new Set([
+  ConditionKind.ALWAYS,
+  ConditionKind.NEVER,
+  ConditionKind.UNPARSED,
+  ConditionKind.AND,
+  ConditionKind.OR,
+  ConditionKind.NOT,
+  ConditionKind.VALUE_COMPARE,
+  ConditionKind.OBJECT_COUNT,
+  ConditionKind.CONTROLS_MATCHING,
+  ConditionKind.COMPARE_COUNTS,
+  ConditionKind.CARDS_IN_HAND,
+  ConditionKind.COUNTER_COUNT,
+  ConditionKind.IS_YOUR_TURN,
+  ConditionKind.REMEMBERED_MATCHES,
+  ConditionKind.AFFECTED_MATCHES,
+]);
+
 export function holds(game: Game, condition: Condition, options: HoldsOptions = {}): boolean {
   const source = options.source ?? NO_OBJECT;
   const controller = options.controller ?? NO_PLAYER;
@@ -131,6 +172,8 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
   const kind = num(condition.kind);
   const constraint = condition.constraint;
   const expectedValue = () => (constraint ? evaluate(game, constraint.value, { source, controller }) : 0);
+
+  if (!STEADY.has(kind)) noteBoardRead(game, kind === ConditionKind.LIFE ? BoardRead.LIFE : BoardRead.ANYTHING);
 
   switch (kind) {
     case ConditionKind.REMEMBERED_MATCHES:
@@ -145,11 +188,21 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
     case ConditionKind.ALWAYS:
       return true;
     case ConditionKind.WAS_CAST:
-      return game.objects.get(source)?.wasCast ?? false;
+      return castObject(game, condition, source, event)?.wasCast ?? false;
     case ConditionKind.COMPARE_COUNTS:
       return compareCounts(game, condition, controller);
     case ConditionKind.EVENT_THIS_TURN:
-      return happenedThisTurn(game, condition, controller);
+      return happened(game, condition, controller, game.turnHistory);
+    case ConditionKind.EVENT_LAST_TURN:
+      return happened(game, condition, controller, game.lastTurnHistory);
+    case ConditionKind.CAST_FROM: {
+      const from = castObject(game, condition, source, event)?.castFrom ?? null;
+      return from !== null && from === CAST_ZONES[str(condition.keyword)];
+    }
+    case ConditionKind.DAY_OR_NIGHT: {
+      const asked = str(condition.keyword);
+      return game.dayNight === (asked === "day" ? true : asked === "night" ? false : null);
+    }
     case ConditionKind.PLAYER_COUNT: {
       const living = resolvePlayers(game, condition.players ?? YOU, { controller }).filter(
         (p) => !playerOf(game, p).hasLost,
@@ -207,7 +260,7 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
       return subject !== NO_OBJECT && game.solvedPermanents.has(subject);
     }
     case ConditionKind.NO_MANA_SPENT: {
-      const spell = game.objects.get(source);
+      const spell = castObject(game, condition, source, event);
       return spell !== undefined && !spell.manaSpent;
     }
     case ConditionKind.IS_PAIRED: {
@@ -245,6 +298,10 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
     }
     case ConditionKind.HAS_ENDURING_STORY:
       return controller !== NO_PLAYER && playerOf(game, controller).hasEnduringStory;
+    case ConditionKind.HAS_CITYS_BLESSING:
+      return controller !== NO_PLAYER && playerOf(game, controller).hasCityBlessing;
+    case ConditionKind.IS_MONARCH:
+      return controller !== NO_PLAYER && playerOf(game, controller).isMonarch;
     case ConditionKind.COMPLETED_DUNGEON: {
       // CR 309.7: read the record.
       if (controller === NO_PLAYER) return false;
@@ -266,14 +323,14 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
       return !(game.spellResolutions.get(`${controller}|${name}`) ?? 0);
     }
     case ConditionKind.ALTERNATIVE_COST_PAID: {
-      const obj = game.objects.get(source);
+      const obj = castObject(game, condition, source, event);
       if (obj === undefined || !obj.alternativeCostPaid) return false;
       const wanted = str(condition.keyword);
       return !wanted || obj.alternativeCostPaid.toLowerCase() === wanted.toLowerCase();
     }
     case ConditionKind.WAS_KICKED: {
       // CR 702.33b: the optional additional cost was chosen at announcement.
-      const spell = game.objects.get(source);
+      const spell = castObject(game, condition, source, event);
       if (spell === undefined || spell.additionalCostsPaid.length === 0) return false;
       if (!str(condition.keyword)) return true;
       // CR 702.33e, 702.175b: a rider is linked to its own keyword's cost

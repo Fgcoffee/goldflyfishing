@@ -1995,3 +1995,40 @@ every step costs more.
   counted; Blazing Sunsteel after a player loses; party; Frozen in Ice in
   the untap step and by an untap effect; Spectral Grasp in three players;
   Indrik Umbra blocked by both).
+- **Built: `attached-object-static`, types with base power and toughness
+  and "loses all other abilities": 163 of 295 texts now (133 wordings, 163
+  cards)** (23 Dec; Darksteel Mutation, Imprisoned in the Moon, Lignify,
+  Eye of Nidhogg, Unable to Scream, Puppet Crafting, Ensoul Artifact,
+  Tezzeret's Touch, Mightstone's Animation, Zoetic Glyph, Minimus
+  Containment, In Too Deep, Sugar Coat, Stasis Field, Stasis Cocoon). "is a
+  [colour] [subtypes] [card types] [with base power and toughness N/M]
+  [with "ability"] [in addition to its other types]": layer 4 type, layer 5
+  colour (CR 105.2c "colorless"), layer 7b base power and toughness (CR
+  613.4b), a quoted ability in layer 6, all with the Aura's one timestamp
+  (CR 613.6, 613.7). A card type set replaces the old ones and a subtype
+  set replaces those of its kind, subtypes of a card type it loses going
+  too (CR 205.1a: Imprisoned in the Moon on a creature leaves no creature
+  types, on a Forest keeps the Forest type and supertypes); "in addition to
+  its other types" keeps them all (CR 205.1b). "[creature type] artifact
+  creature" alone keeps the old card types and replaces only creature
+  types (CR 205.1b), which the engine can't express: read only where the
+  text adds that it loses all other card types and creature types
+  (Darksteel Mutation), which is 205.1a's setting. A subtype must go with a
+  card type it's given (CR 205.3d). "Loses all other abilities" removes
+  every ability but the ones the same sentence gives, so that loss is
+  applied first among the sentence's layer-6 effects; a later effect's
+  grants stay (Darksteel Mutation then Angelic Destiny: flying and first
+  strike; the other order: indestructible only). "Enchanted artifact /
+  land" subjects read like "enchanted creature" (the noun is what it can
+  enchant, CR 303.4a). Quoted mana abilities and "Sacrifice this artifact"
+  costs on an object the sentence makes an artifact are parsed as before
+  (four added to `attached_clauses.py`). Not read: Song of the Dryads ("is
+  a colorless Forest land": whether CR 305.7 also takes a nonland
+  permanent's abilities when the effect makes it a land and sets a basic
+  land type is left to the auditor) and "in addition to its other colors"
+  (no colour-adding effect in the engine). Tests: eleven more cases
+  (Darksteel Mutation on Birds of Paradise, and against Angelic Destiny in
+  both orders; Imprisoned in the Moon on Llanowar Elves and on a Forest,
+  by mana it can make; Lignify; Eye of Nidhogg goaded; Unable to Scream;
+  Puppet Crafting and Ensoul Artifact on Sol Ring; Minimus Containment;
+  Stasis Field; Song of the Dryads inactive).

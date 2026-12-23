@@ -4341,5 +4341,1093 @@
    }
   ],
   "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "05a4f8ff-49da-42af-add5-6248c4b0644b",
+  "name": "Darksteel Mutation",
+  "card_hash": "82fbafa404fb6d0d18b76c641611033f",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "05a4f8ff-49da-42af-add5-6248c4b0644b",
+   "name": "Darksteel Mutation",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Darksteel Mutation",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 1,
+        "text": "{W}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature is an Insect artifact creature with base power and toughness 0/1 and has indestructible, and it loses all other abilities, card types, and creature types.",
+     "colors": 1,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 587,
+   "scryfall_uri": "https://scryfall.com/card/soc/142/darksteel-mutation?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "05a4f8ff-49da-42af-add5-6248c4b0644b",
+    "name": "Darksteel Mutation",
+    "face": 0,
+    "face_name": "Darksteel Mutation",
+    "card_hash": "82fbafa404fb6d0d18b76c641611033f",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature is an Insect artifact creature with base power and toughness 0/1 and has indestructible, and it loses all other abilities, card types, and creature types."
+       }
+      ],
+      "text": "Enchanted creature is an Insect artifact creature with base power and toughness 0/1 and has indestructible, and it loses all other abilities, card types, and creature types."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "339a7418-9a29-4eae-a3c2-ea590d175936",
+  "name": "Imprisoned in the Moon",
+  "card_hash": "bb90493b7126172d1443335e65ab251e",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "339a7418-9a29-4eae-a3c2-ea590d175936",
+   "name": "Imprisoned in the Moon",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Imprisoned in the Moon",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature, land, or planeswalker\nEnchanted permanent is a colorless land with \"{T}: Add {C}\" and loses all other card types and abilities.",
+     "colors": 2,
+     "keywords": [
+      "Enchant"
+     ],
+     "produced_mana": [
+      "C"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 764,
+   "scryfall_uri": "https://scryfall.com/card/inr/69/imprisoned-in-the-moon?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "339a7418-9a29-4eae-a3c2-ea590d175936",
+    "name": "Imprisoned in the Moon",
+    "face": 0,
+    "face_name": "Imprisoned in the Moon",
+    "card_hash": "bb90493b7126172d1443335e65ab251e",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "enchant-described-object",
+        "text": "Enchant creature, land, or planeswalker"
+       }
+      ],
+      "text": "Enchant creature, land, or planeswalker"
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted permanent is a colorless land with \"{T}: Add {C}\" and loses all other card types and abilities."
+       }
+      ],
+      "text": "Enchanted permanent is a colorless land with \"{T}: Add {C}\" and loses all other card types and abilities."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "63625b26-3a19-4c3c-b18a-91247bb2a40c",
+  "name": "Lignify",
+  "card_hash": "1a71726601f1f72d4f398478fb76dd91",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "63625b26-3a19-4c3c-b18a-91247bb2a40c",
+   "name": "Lignify",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Lignify",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 264,
+      "subtypes": [
+       "Treefolk",
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature is a Treefolk with base power and toughness 0/4 and loses all abilities.",
+     "colors": 16,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 2398,
+   "scryfall_uri": "https://scryfall.com/card/gvl/16/lignify?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "63625b26-3a19-4c3c-b18a-91247bb2a40c",
+    "name": "Lignify",
+    "face": 0,
+    "face_name": "Lignify",
+    "card_hash": "1a71726601f1f72d4f398478fb76dd91",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature is a Treefolk with base power and toughness 0/4 and loses all abilities."
+       }
+      ],
+      "text": "Enchanted creature is a Treefolk with base power and toughness 0/4 and loses all abilities."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "c288f184-0beb-4cc9-9b0a-5f3c4b9e70d7",
+  "name": "Eye of Nidhogg",
+  "card_hash": "177a1a1f85b7d2c32d607ad2b7a75705",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "c288f184-0beb-4cc9-9b0a-5f3c4b9e70d7",
+   "name": "Eye of Nidhogg",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Eye of Nidhogg",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "supertypes": 2,
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature is a black Dragon with base power and toughness 4/2, has flying and deathtouch, and is goaded. (It attacks each combat if able and attacks a player other than you if able.)\nWhen Eye of Nidhogg is put into a graveyard from the battlefield, return it to its owner's hand.",
+     "colors": 4,
+     "keywords": [
+      "Goad",
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 3444,
+   "scryfall_uri": "https://scryfall.com/card/fic/44/eye-of-nidhogg?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "c288f184-0beb-4cc9-9b0a-5f3c4b9e70d7",
+    "name": "Eye of Nidhogg",
+    "face": 0,
+    "face_name": "Eye of Nidhogg",
+    "card_hash": "177a1a1f85b7d2c32d607ad2b7a75705",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature is a black Dragon with base power and toughness 4/2, has flying and deathtouch, and is goaded."
+       }
+      ],
+      "text": "Enchanted creature is a black Dragon with base power and toughness 4/2, has flying and deathtouch, and is goaded."
+     },
+     {
+      "$": "Ability",
+      "kind": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 32,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "return to hand"
+       }
+      ],
+      "text": "When this is put into a graveyard from the battlefield, return it to its owner's hand.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "uses_last_known_information": true,
+       "text": "whenever something is put into a graveyard"
+      }
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "3d240726-5214-4493-8537-29bf65db1e4b",
+  "name": "Unable to Scream",
+  "card_hash": "9ee08f6cee0cee95f32a58f8c04df417",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "3d240726-5214-4493-8537-29bf65db1e4b",
+   "name": "Unable to Scream",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Unable to Scream",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature loses all abilities and is a Toy artifact creature with base power and toughness 0/2 in addition to its other types.\nAs long as enchanted creature is face down, it can't be turned face up.",
+     "colors": 2,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 4099,
+   "scryfall_uri": "https://scryfall.com/card/dsk/78/unable-to-scream?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "3d240726-5214-4493-8537-29bf65db1e4b",
+    "name": "Unable to Scream",
+    "face": 0,
+    "face_name": "Unable to Scream",
+    "card_hash": "9ee08f6cee0cee95f32a58f8c04df417",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature loses all abilities and is a Toy artifact creature with base power and toughness 0/2 in addition to its other types."
+       }
+      ],
+      "text": "Enchanted creature loses all abilities and is a Toy artifact creature with base power and toughness 0/2 in addition to its other types."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "cant-have-done-to-it",
+        "text": "As long as enchanted creature is face down, it can't be turned face up."
+       }
+      ],
+      "text": "As long as enchanted creature is face down, it can't be turned face up."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "d13c111a-ebfc-48ac-b734-f203c7c29d21",
+  "name": "Puppet Crafting",
+  "card_hash": "d1aa716c2e92dd18616497572ede49f7",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "d13c111a-ebfc-48ac-b734-f203c7c29d21",
+   "name": "Puppet Crafting",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Puppet Crafting",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant artifact or non-Aura enchantment\nEnchanted permanent is a Construct creature with base power and toughness 5/5 in addition to its other types.\n{4}{G}: Return this card from your graveyard to your hand.",
+     "colors": 16,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 25725,
+   "scryfall_uri": "https://scryfall.com/card/fra/111/puppet-crafting?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "d13c111a-ebfc-48ac-b734-f203c7c29d21",
+    "name": "Puppet Crafting",
+    "face": 0,
+    "face_name": "Puppet Crafting",
+    "card_hash": "d1aa716c2e92dd18616497572ede49f7",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant artifact or non-Aura enchantment",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "any_of": [
+        {
+         "$": "ObjectFilter",
+         "types_all": 1,
+         "zones": {
+          "$set": []
+         }
+        },
+        {
+         "$": "ObjectFilter",
+         "types_all": 8,
+         "subtypes_none": [
+          "Aura"
+         ],
+         "zones": {
+          "$set": []
+         }
+        }
+       ]
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted permanent is a Construct creature with base power and toughness 5/5 in addition to its other types."
+       }
+      ],
+      "text": "Enchanted permanent is a Construct creature with base power and toughness 5/5 in addition to its other types."
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 28,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "zone": 1,
+        "from_zone": 3,
+        "text": "return from a zone"
+       }
+      ],
+      "text": "{4}{G}: Return this card from your graveyard to your hand.",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 4,
+            "text": "{4}"
+           },
+           {
+            "$": "ManaSymbol",
+            "kind": 2,
+            "colors": 16,
+            "text": "{G}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      }
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "02628058-c9d8-4265-afd1-3fb697ec89f7",
+  "name": "Ensoul Artifact",
+  "card_hash": "98ac6c047e67111b1cdee3c8b93e944d",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "02628058-c9d8-4265-afd1-3fb697ec89f7",
+   "name": "Ensoul Artifact",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Ensoul Artifact",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant artifact\nEnchanted artifact is a creature with base power and toughness 5/5 in addition to its other types.",
+     "colors": 2,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 18724,
+   "scryfall_uri": "https://scryfall.com/card/m15/54/ensoul-artifact?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "02628058-c9d8-4265-afd1-3fb697ec89f7",
+    "name": "Ensoul Artifact",
+    "face": 0,
+    "face_name": "Ensoul Artifact",
+    "card_hash": "98ac6c047e67111b1cdee3c8b93e944d",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant artifact",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 1
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted artifact is a creature with base power and toughness 5/5 in addition to its other types."
+       }
+      ],
+      "text": "Enchanted artifact is a creature with base power and toughness 5/5 in addition to its other types."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "0a5e6223-ca31-4605-9c33-9ce492aaf556",
+  "name": "Minimus Containment",
+  "card_hash": "f2a4ea9a8d48ad2c21ecb49ba022fffa",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "0a5e6223-ca31-4605-9c33-9ce492aaf556",
+   "name": "Minimus Containment",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Minimus Containment",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 1,
+        "text": "{W}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant nonland permanent\nEnchanted permanent is a Treasure artifact with \"{T}, Sacrifice this artifact: Add one mana of any color,\" and it loses all other abilities. (If it was a creature, it's no longer a creature.)",
+     "colors": 1,
+     "keywords": [
+      "Enchant"
+     ],
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 8083,
+   "scryfall_uri": "https://scryfall.com/card/clb/34/minimus-containment?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "0a5e6223-ca31-4605-9c33-9ce492aaf556",
+    "name": "Minimus Containment",
+    "face": 0,
+    "face_name": "Minimus Containment",
+    "card_hash": "f2a4ea9a8d48ad2c21ecb49ba022fffa",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant nonland permanent",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_none": 16
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted permanent is a Treasure artifact with \"{T}, Sacrifice this artifact: Add one mana of any color,\" and it loses all other abilities."
+       }
+      ],
+      "text": "Enchanted permanent is a Treasure artifact with \"{T}, Sacrifice this artifact: Add one mana of any color,\" and it loses all other abilities."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "83633ea1-a8d5-4351-9047-625d6905386d",
+  "name": "Stasis Field",
+  "card_hash": "201d00d601235922840c4156909bab04",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "83633ea1-a8d5-4351-9047-625d6905386d",
+   "name": "Stasis Field",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Stasis Field",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature has base power and toughness 0/2, has defender, and loses all other abilities.",
+     "colors": 2,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 13932,
+   "scryfall_uri": "https://scryfall.com/card/mom/79/stasis-field?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "83633ea1-a8d5-4351-9047-625d6905386d",
+    "name": "Stasis Field",
+    "face": 0,
+    "face_name": "Stasis Field",
+    "card_hash": "201d00d601235922840c4156909bab04",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature has base power and toughness 0/2, has defender, and loses all other abilities."
+       }
+      ],
+      "text": "Enchanted creature has base power and toughness 0/2, has defender, and loses all other abilities."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "7c3944fa-7c86-4979-85a9-86196aa94594",
+  "name": "Song of the Dryads",
+  "card_hash": "93140a291f10c79e30a36b66962d84b8",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "7c3944fa-7c86-4979-85a9-86196aa94594",
+   "name": "Song of the Dryads",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Song of the Dryads",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant permanent\nEnchanted permanent is a colorless Forest land.",
+     "colors": 16,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 1851,
+   "scryfall_uri": "https://scryfall.com/card/cmm/324/song-of-the-dryads?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "7c3944fa-7c86-4979-85a9-86196aa94594",
+    "name": "Song of the Dryads",
+    "face": 0,
+    "face_name": "Song of the Dryads",
+    "card_hash": "93140a291f10c79e30a36b66962d84b8",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant permanent",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter"
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted permanent is a colorless Forest land."
+       }
+      ],
+      "text": "Enchanted permanent is a colorless Forest land."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
  }
 ]

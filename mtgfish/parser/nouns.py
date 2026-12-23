@@ -713,6 +713,31 @@ def _colour_run(stream: Stream) -> Color:
     return found
 
 
+def _or_colours(stream: Stream) -> Color:
+    """The rest of "red *or white* permanent", "white*, blue, or black*
+    creature": the other colours that will do, or none, with the stream left
+    where it was."""
+    mark = stream.mark()
+    found = Color.NONE
+    while True:
+        look = stream.mark()
+        comma = stream.peek().text == ","
+        if comma:
+            stream.next()
+        last = bool(stream.accept("or"))
+        word = stream.peek().lower
+        if not (comma or last) or word not in COLOUR_WORDS:
+            stream.reset(look)
+            break
+        stream.next()
+        found |= COLOUR_WORDS[word]
+        if last:
+            return found
+    # A list with no "or" is not this one.
+    stream.reset(mark)
+    return Color.NONE
+
+
 def _qualifiers(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
     """Supertypes, colours and token-ness, in any order and any number."""
     while True:
@@ -762,7 +787,7 @@ def _qualifiers(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
             spec = (
                 replace(spec, colors_none=spec.colors_none | value)
                 if negated
-                else replace(spec, colors_any=spec.colors_any | value)
+                else replace(spec, colors_any=spec.colors_any | value | _or_colours(stream))
             )
             continue
 

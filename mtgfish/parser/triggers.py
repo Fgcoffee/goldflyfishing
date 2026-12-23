@@ -18,6 +18,7 @@ from ..rules.kernel.enums import CardType, Phase, Zone
 from ..rules.kernel.events import EventKind
 from ..rules.kernel.query import (
     ALWAYS,
+    Comparison,
     Condition,
     ConditionKind,
     ControllerRelation,
@@ -2291,6 +2292,9 @@ def _count_condition(stream: Stream) -> Condition | None:
         if spec is None:
             stream.reset(mark)
             return None
+        among = _among_tail(stream, spec)
+        if among is not None:
+            return among
         constraint = spec.count
         return Condition(
             kind=ConditionKind.CONTROLS_MATCHING,
@@ -2325,6 +2329,64 @@ def _count_condition(stream: Stream) -> Condition | None:
 
     stream.reset(mark)
     return None
+
+
+def _among_tail(stream: Stream, spec: ObjectFilter) -> Condition | None:
+    """What "N or more <permanents>" are asked after "you control", when
+    it isn't their number (CR 603.4 conditions on list C):
+
+    - "seven or more lands *with different names*" (Field of the Dead):
+      the different names among them;
+    - "three or more creatures *with different powers*": the different
+      powers among them;
+    - "three or more creatures *that share a creature type*": the most of
+      them with one creature type (a changeling has every one, CR 702.73a);
+    - "a creature *with power greater than its base power*" (Baird): one
+      whose power is above its base power (CR 613.4b).
+
+    Only before the comma that ends the condition; otherwise None with the
+    stream where it was."""
+    from dataclasses import replace
+
+    mark = stream.mark()
+    count = spec.count
+    number = count.constant if count is not None and count.kind is ValueKind.CONSTANT else None
+    plain = replace(spec, count=None, up_to=False, controller=ControllerRelation.YOU)
+    value = None
+    if number is not None and number >= 2 and stream.accept_phrase("with different names"):
+        value = Value(kind=ValueKind.DISTINCT_NAMES_AMONG, filter=plain)
+        text = f"{number} or more with different names"
+    elif number is not None and number >= 2 and stream.accept_phrase("with different powers"):
+        value = Value(kind=ValueKind.DISTINCT_AMONG, filter=plain, operands=(Value(kind=ValueKind.POWER),))
+        text = f"{number} or more with different powers"
+    elif number is not None and number >= 2 and stream.accept_phrase("that share a creature type"):
+        value = Value(kind=ValueKind.MOST_SHARING_A_CREATURE_TYPE, filter=plain)
+        text = f"{number} or more that share a creature type"
+    elif number == 1 and stream.accept_phrase("with power greater than its base power"):
+        if spec.power is not None:
+            stream.reset(mark)
+            return None
+        above = NumericConstraint(
+            Comparison.GT, Value(kind=ValueKind.BASE_POWER, of_affected=True)
+        )
+        if not stream.at(","):
+            stream.reset(mark)
+            return None
+        return Condition(
+            kind=ConditionKind.CONTROLS_MATCHING,
+            filter=replace(plain, power=above),
+            constraint=NumericConstraint.at_least(1),
+            text="if you control one with power greater than its base power",
+        )
+    if value is None or not stream.at(","):
+        stream.reset(mark)
+        return None
+    return Condition(
+        kind=ConditionKind.VALUE_COMPARE,
+        value=value,
+        constraint=NumericConstraint.at_least(number),
+        text=f"if you control {text}",
+    )
 
 
 def designation_condition(stream: Stream) -> Condition | None:

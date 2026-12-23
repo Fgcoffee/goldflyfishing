@@ -330,7 +330,6 @@ KEYWORD_ABILITIES: dict[str, KeywordSpec] = _build(
             "Phasing",
             "Daybound",
             "Nightbound",
-            "Ascend",
         ],
         (Category.STATIC, Status.IMPLEMENTED, "an Aura's attachment restriction"): [
             "Enchant"
@@ -471,6 +470,7 @@ CR_ONLY_ACTIONS: dict[str, str] = {
 #: The same for keyword abilities.
 CR_ONLY_ABILITIES: dict[str, str] = {
     "Storied": "702.195",
+    "Ascend": "702.131",
     "∞": "702.186",
     "Visit": "702.159",
 }
@@ -550,6 +550,8 @@ ENGINE_READS = frozenset(
         "Start your engines!",
         # -- enduring story, read beside the state-based actions ----------
         "Storied",
+        # -- the city's blessing, read in the same place -------------------
+        "Ascend",
     }
 )
 
