@@ -285,6 +285,25 @@ describe("attached-object-static", () => {
     expect(t.game.players.map((p) => p.life)).toEqual([40, 39, 39]);
   });
 
+  it("Astrologian's Planisphere: a Wizard; Brainstorm is a noncreature spell and draws a third card: two counters", () => {
+    const t = new Table();
+    const bears = t.play("Grizzly Bears");
+    t.attach("Astrologian's Planisphere", bears);
+    expect(t.chars(bears).typeLine.subtypes).toContain("Wizard");
+    const brainstorm = createObject(t.game, cardOf("Brainstorm"), 0, Zone.HAND);
+    for (let i = 0; i < 5; i += 1) createObject(t.game, cardOf("Grizzly Bears"), 0, Zone.LIBRARY);
+    t.game.epoch += 1;
+    addMana(player(t.game, 0).manaPool, manaKind(Color.BLUE), 1);
+    const act = legalActions(t.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === brainstorm.id)!;
+    expect(perform(t.game, 0, act)).toBe(true);
+    settle(t.game);
+    while (t.game.stack.length > 0) {
+      resolveTop(t.game);
+      settle(t.game);
+    }
+    expect(pt(t, bears)).toEqual([4, 4]);
+  });
+
   it("Dancer's Chakrams: +2/+2, lifelink, the quoted static, a Performer", () => {
     const t = new Table();
     const bears = t.play("Grizzly Bears");
@@ -571,6 +590,24 @@ describe("attached-object-static", () => {
     expect(t.chars(forest).typeLine.subtypes).toEqual(["Forest"]);
     expect(t.chars(forest).typeLine.supertypes & Supertype.BASIC).toBe(Supertype.BASIC);
     expect(options(t, forest)).toEqual([Color.NONE]);
+  });
+
+  it("Lush Growth on Shivan Reef: a Mountain Forest Plains, its own mana abilities gone (CR 305.7)", () => {
+    const t = new Table();
+    const reef = t.play("Shivan Reef");
+    expect(options(t, reef)).toContain(Color.NONE);
+    t.attach("Lush Growth", reef);
+    expect(new Set(t.chars(reef).typeLine.subtypes)).toEqual(new Set(["Mountain", "Forest", "Plains"]));
+    expect(new Set(options(t, reef))).toEqual(new Set([Color.RED, Color.GREEN, Color.WHITE]));
+  });
+
+  it("Lush Growth on Dryad Arbor: loses Forest's place to the three types, still a Dryad creature (CR 305.7 keeps other types)", () => {
+    const t = new Table();
+    const arbor = t.play("Dryad Arbor");
+    t.attach("Lush Growth", arbor);
+    const c = t.chars(arbor);
+    expect(c.typeLine.types).toBe(CardType.LAND | CardType.CREATURE);
+    expect(new Set(c.typeLine.subtypes)).toEqual(new Set(["Dryad", "Mountain", "Forest", "Plains"]));
   });
 
   it("Lignify on Sublime Archangel: a 0/4 Treefolk creature with no abilities (CR 205.1a)", () => {

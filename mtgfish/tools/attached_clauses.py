@@ -61,6 +61,7 @@ QUOTED = (
     "Whenever you cast a noncreature spell, this creature gets +2/+0 until end of turn",
     "Other commanders you control get +2/+2 and have lifelink",
     "Whenever this creature attacks, you gain 1 life",
+    "Whenever you cast a noncreature spell and whenever you draw your third card each turn, put a +1/+1 counter on this creature.",
     "Whenever this creature attacks, untap target attacking creature",
     "Whenever this creature deals combat damage to a player, draw a card",
     "Whenever this creature deals combat damage to a player, draw a card, then discard a card. That player loses life equal to the discarded card's mana value.",

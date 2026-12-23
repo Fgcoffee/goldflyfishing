@@ -2288,3 +2288,24 @@ every step costs more.
   merged parser reads them itself (GRANT_ABILITY with static_condition).
 - `attachedReads` (goad and the creature's own placeholders) now uses
   static_effects.ts `functionsHere` and `standingConditionHolds`.
+- **Built: `attached-object-static`, Astrologian's Planisphere and Lush
+  Growth: 191 of 303 texts now (161 wordings, 191 cards)** (23 Dec). The
+  Planisphere's quoted "Whenever you cast a noncreature spell and whenever
+  you draw your third card each turn, put a +1/+1 counter on this
+  creature." is now read in full by the parser (one trigger with two
+  alternatives, CR 603.2; the third draw by ordinal), so it's in
+  attached_clauses.ts; "you" is the creature's controller, the granted
+  ability's controller. Test: Brainstorm on its own puts two counters (the
+  noncreature spell, the third card drawn). Lush Growth: "Enchanted land is
+  a Mountain, Forest, and Plains." is CR 305.7: the land loses its other
+  land types and its rules-text abilities, keeps its other types, and has
+  the three mana abilities (SET_TYPE's basic land type form, layer 4, as
+  Blood Moon is built). Tests: Shivan Reef taps for {R}, {G} or {W} only;
+  Dryad Arbor stays a Dryad creature land. Refused: Instill Furor (its
+  quote now reads in full, but "unless it attacked this turn" is read as
+  the remembered object, and an end step trigger remembers none, so it
+  would sacrifice the creature even after it attacked); "Put a blood/aim
+  counter on this" (a bare "this" on an Equipment is the Equipment, CR
+  201.5); Blossombind's "can't have counters put on it" (counters are put
+  on outside the one function that could check it: costs, the stack,
+  replacement effects).
