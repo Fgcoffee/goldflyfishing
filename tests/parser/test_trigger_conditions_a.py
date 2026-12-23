@@ -78,7 +78,6 @@ def test_one_or_more_permanents_without_those():
         # Players among the targets.
         "Whenever an opponent casts a spell that targets you or a creature you control, you may draw a card.",
         # The effect speaks of the targets, not the spell.
-        "Whenever you cast a spell that targets one or more creatures, those creatures gain flying until end of turn.",
         "Whenever you cast a spell that targets one or more creatures or Vehicles you control, put that many +1/+1 counters on this.",
     ],
 )
@@ -472,6 +471,7 @@ def test_first_outlaw_spell_each_turn():
         "Whenever you cast a spell that targets this creature, put a +1/+1 counter on it.",
         "Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature and prevent all damage that would be dealt to it this turn.",
         "Whenever you cast a spell that targets only a single creature, gain control of that creature until end of turn.",
+        "Whenever you cast a spell that targets one or more creatures, those creatures gain flying until end of turn.",
     ],
 )
 def test_effect_names_the_one_target(text):
@@ -484,6 +484,7 @@ def test_effect_names_the_one_target(text):
     [
         # More than one object could be "that creature".
         "Whenever you cast a spell that targets a creature you control, put a +1/+1 counter on that creature.",
+        "Whenever you cast a spell that targets one or more creatures, put a +1/+1 counter on it.",
         # "It" could be the spell.
         "Whenever you cast a spell that targets only a single creature, copy it.",
         "Whenever you cast a spell that targets this creature, that spell's controller may put a counter on it.",

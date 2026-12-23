@@ -476,6 +476,15 @@ def _effect_names_target(stream: Stream) -> bool:
     return found is not None and re.search(r"\b(target|cards?)\b", effect[: found.start()]) is None
 
 
+def _names_targets_plurally(stream: Stream) -> bool:
+    """Whether the effect names the targets only as "those <noun>", never
+    "it" or "that <noun>" (which of them?)."""
+    effect = " ".join(t.lower for t in stream.tokens[stream.mark() :])
+    effect = re.sub(r"\([^)]*(\)|$)", " ", effect)
+    found = [m.group(0) for m in _NAMES_TARGET.finditer(effect)]
+    return bool(found) and all(word.startswith("those") for word in found)
+
+
 def _target_named_safely(stream: Stream) -> bool:
     """Whether an effect that names the spell's one target ("it", "that
     creature") can be read as naming it (``remembers_target``): only when the
@@ -537,13 +546,16 @@ def _spell_that_targets(stream: Stream, spec):
             return spec
         targeted = replace(targeted, has_counter="", modified=True)
     effect = " ".join(t.lower for t in stream.tokens[stream.mark() :])
-    refers_to_targets = " those " in f" {effect} " or "that many" in effect
+    # "one or more creatures, those creatures gain flying" (Storm, Windrider):
+    # the spell's targets that are such things; "that many" is a count of
+    # them, which no amount here says.
+    plural = multiple and _names_targets_plurally(stream)
     if (
         targeted is None
         or not stream.at(",")
         or targeted.includes_players
-        or (multiple and refers_to_targets)
-        or (_effect_names_target(stream) and not (targeted.source_only and _target_named_safely(stream)))
+        or (multiple and "that many" in effect)
+        or (_effect_names_target(stream) and not ((targeted.source_only or plural) and _target_named_safely(stream)))
     ):
         stream.reset(look)
         return spec

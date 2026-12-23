@@ -1287,6 +1287,15 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "a spell that targets one or more
+  creatures, *those creatures* gain flying".** `remembers_target` for
+  "those <noun>" after "one or more": each of the spell's targets that is
+  such a thing (CR 115.1), players and other objects left out (Storm,
+  Windrider; Dack Fayden's emblem's ability reads too, its emblem still
+  doesn't). Refused: "it"/"that creature" after "one or more" (which?),
+  and "that many" (a count no amount here says). Tests:
+  `triggers_a_real.test.ts` (Storm: Hunt the Weak on two Bears gives both
+  flying, a third Bears doesn't), `tests/rules/test_remembers_target.py`.
 - **Triggers, list A (23 Dec): the effect's "it" is the spell's one
   target; "during your main phase".** "Whenever you cast a spell that
   targets this creature, put a +1/+1 counter on *it*" (Fabled Hero, Sage

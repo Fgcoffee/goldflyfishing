@@ -1,0 +1,103 @@
+{
+ "ir_version": 2,
+ "oracle_id": "37864d13-2aaa-477b-8453-a42f77ab4437",
+ "name": "Hunt the Weak",
+ "card_hash": "ef544b1a180b65dcbb3a518f64da5735",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "37864d13-2aaa-477b-8453-a42f77ab4437",
+  "name": "Hunt the Weak",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Hunt the Weak",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Put a +1/+1 counter on target creature you control. Then that creature fights target creature you don't control. (Each deals damage equal to its power to the other.)",
+    "colors": 16,
+    "keywords": [
+     "Fight"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 17720,
+  "scryfall_uri": "https://scryfall.com/card/rix/133/hunt-the-weak?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "37864d13-2aaa-477b-8453-a42f77ab4437",
+   "name": "Hunt the Weak",
+   "face": 0,
+   "face_name": "Hunt the Weak",
+   "card_hash": "ef544b1a180b65dcbb3a518f64da5735",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "is_targeted": true,
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      },
+      {
+       "$": "Effect",
+       "kind": 58,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 2
+       },
+       "is_targeted": true,
+       "damage_source": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "text": "fight"
+      }
+     ],
+     "text": "Put a +1/+1 counter on target creature you control. Then that creature fights target creature you don't control."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

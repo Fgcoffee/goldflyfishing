@@ -645,3 +645,21 @@ describe("the effect's \"it\" is the spell's target (remembers_target): Fabled H
     expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
   });
 });
+
+describe("one or more creatures, those creatures: Storm, Windrider", () => {
+  it("Hunt the Weak on two Bears gives both flying; the player-targeted Shock doesn't trigger", () => {
+    const b = board();
+    b.play("Storm, Windrider", 0);
+    const mine = b.play("Grizzly Bears", 0);
+    const theirs = b.play("Grizzly Bears", 1);
+    const other = b.play("Grizzly Bears", 0);
+    expect(castPlain(b, 0, "Hunt the Weak", [Color.GREEN], 3, [[mine.id], [theirs.id]])).toBe(1);
+    resolveTop(b.game);
+    settle(b.game);
+    expect(hasKeyword(characteristicsOf(b.game, current(b, mine)), "Flying")).toBe(true);
+    expect(hasKeyword(characteristicsOf(b.game, current(b, theirs)), "Flying")).toBe(true);
+    expect(hasKeyword(characteristicsOf(b.game, current(b, other)), "Flying")).toBe(false);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+  });
+});
