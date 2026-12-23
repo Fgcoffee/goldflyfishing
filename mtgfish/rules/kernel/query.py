@@ -726,6 +726,10 @@ class ObjectFilter:
     #: 601.2c): a spell or ability on the stack one of whose chosen object
     #: targets matches this filter, read with the same source and controller.
     targets_matching: ObjectFilter | None = None
+    #: "a spell *they don't own*" (Gonti, Night Minister): whether its owner
+    #: is its controller (CR 108.3, 110.2; a spell's controller is who cast
+    #: it, CR 601.2a). None is no constraint.
+    owned_by_controller: bool | None = None
     #: CR 115.9c: "a spell that targets *only* [something]" - one different
     #: object or player was chosen as its targets, and it is
     #: ``targets_matching``. False is no constraint.
@@ -945,6 +949,8 @@ class ObjectFilter:
             parts.append(f"with {self.has_attached.describe()} attached")
         if self.targets_matching is not None:
             parts.append(f"that targets {'only ' if self.targets_only else ''}{self.targets_matching.describe()}")
+        if self.owned_by_controller is not None:
+            parts.append("its controller owns" if self.owned_by_controller else "its controller doesn't own")
         if self.cast_from:
             parts.append("cast from " + " or ".join(sorted(z.name.lower() for z in self.cast_from)))
         if self.mana_cost_has_x is not None:

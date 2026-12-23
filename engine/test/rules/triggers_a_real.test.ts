@@ -520,3 +520,34 @@ describe("play a land or cast a spell: The Endstone, Pia Nalaar", () => {
     expect(b.game.stack.length).toBe(1);
   });
 });
+
+describe("an Aura spell that targets a modified permanent you control: Pearl-Ear", () => {
+  it("Pacifism on your Bears triggers only once they have a counter (CR 700.9)", () => {
+    const b = board();
+    b.play("Pearl-Ear, Imperial Advisor", 0);
+    const bears = b.play("Grizzly Bears", 0);
+    expect(cast(b, 0, "Pacifism", Color.WHITE, 1, [bears.id])).toBe(0);
+    resolveAll(b);
+    const other = b.play("Grizzly Bears", 0);
+    addCounters(other, "+1/+1", 1);
+    expect(cast(b, 0, "Pacifism", Color.WHITE, 1, [other.id])).toBe(1);
+  });
+});
+
+describe("a player casts a spell they don't own: Gonti, Night Minister", () => {
+  it("a Shock its caster owns doesn't; one owned by another player does", () => {
+    const b = board();
+    b.play("Gonti, Night Minister", 0);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    const borrowed = b.hand("Shock", 0);
+    borrowed.owner = 1;
+    addMana(player(b.game, 0).manaPool, manaKind(Color.RED), 1);
+    const act = legalActions(b.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === borrowed.id);
+    expect(act).toBeDefined();
+    expect(perform(b.game, 0, { ...act!, targets: [[playerTarget(1)]] })).toBe(true);
+    const before = b.game.stack.length;
+    settle(b.game);
+    expect(b.game.stack.length - before).toBe(1);
+  });
+});

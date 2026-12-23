@@ -365,6 +365,9 @@ def matches(
     if spec.not_cast_from and (obj.cast_from is None or _cast_from(obj, spec.not_cast_from)):
         return False
 
+    if spec.owned_by_controller is not None and (obj.owner == obj.controller) != spec.owned_by_controller:
+        return False
+
     if spec.targets_matching is not None and spec.targets_only:
         # CR 115.9c: one different object or player was chosen; CR 115.9b: an
         # object no longer where it was is ignored.

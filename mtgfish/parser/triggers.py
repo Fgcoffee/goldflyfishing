@@ -504,8 +504,16 @@ def _spell_that_targets(stream: Stream, spec):
     multiple = noun[:3] == ["one", "or", "more"]
     players = noun[:1] == ["you"] or noun[:2] == ["an", "opponent"]
     targeted = None
-    if not (players or "only" in noun or "modified" in noun or (only and multiple)):
+    if not (players or "only" in noun or (only and multiple)):
         targeted = parse_object_filter(stream)
+    if targeted is not None and "modified" in noun:
+        # CR 700.9: modified is a counter on it, an Equipment attached, or an
+        # Aura its controller controls attached; the noun reader writes the
+        # first alone ("with a counter"), so it is put back as ``modified``.
+        if targeted.has_counter != "*" or noun.count("modified") != 1:
+            stream.reset(look)
+            return spec
+        targeted = replace(targeted, has_counter="", modified=True)
     effect = " ".join(t.lower for t in stream.tokens[stream.mark() :])
     refers_to_targets = " those " in f" {effect} " or "that many" in effect
     if (
@@ -640,6 +648,15 @@ def _spell_relative(stream: Stream, spec):
     elif stream.accept_phrase("that's one or more colors"):
         if stream.at(","):
             return replace(spec, must_be_coloured=True)
+    elif (
+        stream.accept_phrase("they don't own")
+        or stream.accept_phrase("they do not own")
+        # The noun reader stops after "they" (looking for "they control").
+        or (look > 0 and stream.tokens[look - 1].lower == "they" and stream.accept_phrase("don't own"))
+    ):
+        # CR 108.3, 601.2a: who cast it controls it; owned by someone else.
+        if stream.at(","):
+            return replace(spec, owned_by_controller=False)
     elif stream.accept_phrase("that has"):
         names, any_one = _keyword_run(stream)
         if len(names) == 1 and stream.at(","):
