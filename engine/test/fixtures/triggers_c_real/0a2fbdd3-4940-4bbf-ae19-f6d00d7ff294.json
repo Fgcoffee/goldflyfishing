@@ -1,0 +1,121 @@
+{
+ "ir_version": 2,
+ "oracle_id": "0a2fbdd3-4940-4bbf-ae19-f6d00d7ff294",
+ "name": "Junkblade Bruiser",
+ "card_hash": "e08a11a1adf4eacf5c58c2563f479ef9",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "0a2fbdd3-4940-4bbf-ae19-f6d00d7ff294",
+  "name": "Junkblade Bruiser",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Junkblade Bruiser",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 5,
+       "colors": 24,
+       "text": "{R/G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 5,
+       "colors": 24,
+       "text": "{R/G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Raccoon",
+      "Berserker"
+     ]
+    },
+    "oracle_text": "Trample\nWhenever you expend 4, this creature gets +2/+1 until end of turn. (You expend 4 as you spend your fourth total mana to cast spells during a turn.)",
+    "power": "4",
+    "toughness": "5",
+    "colors": 24,
+    "keywords": [
+     "Trample"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 24,
+  "commander_legal": true,
+  "edhrec_rank": 15096,
+  "scryfall_uri": "https://scryfall.com/card/blb/220/junkblade-bruiser?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "0a2fbdd3-4940-4bbf-ae19-f6d00d7ff294",
+   "name": "Junkblade Bruiser",
+   "face": 0,
+   "face_name": "Junkblade Bruiser",
+   "card_hash": "e08a11a1adf4eacf5c58c2563f479ef9",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Trample",
+     "keyword": "Trample"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "amount2": {
+        "$": "Value",
+        "constant": 1
+       },
+       "duration": 1,
+       "text": "gets +2/+1"
+      }
+     ],
+     "text": "Whenever you expend 4, this creature gets +2/+1 until end of turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        332
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "expend": 4,
+      "text": "whenever a player expends 4"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

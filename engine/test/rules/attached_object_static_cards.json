@@ -1441,5 +1441,970 @@
    }
   ],
   "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "881c3dd4-49df-48c3-b514-509990332e25",
+  "name": "Mace of the Valiant",
+  "card_hash": "86a46b8341911b33012246735471115c",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "881c3dd4-49df-48c3-b514-509990332e25",
+   "name": "Mace of the Valiant",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Mace of the Valiant",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 1,
+        "text": "{W}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1,
+      "subtypes": [
+       "Equipment"
+      ]
+     },
+     "oracle_text": "Equipped creature gets +1/+1 for each charge counter on this Equipment and has vigilance. (Attacking doesn't cause it to tap.)\nWhenever a creature you control enters, put a charge counter on this Equipment.\nEquip {3}",
+     "colors": 1,
+     "keywords": [
+      "Equip"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 9098,
+   "scryfall_uri": "https://scryfall.com/card/j25/221/mace-of-the-valiant?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "881c3dd4-49df-48c3-b514-509990332e25",
+    "name": "Mace of the Valiant",
+    "face": 0,
+    "face_name": "Mace of the Valiant",
+    "card_hash": "86a46b8341911b33012246735471115c",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creature gets +1/+1 for each charge counter on this Equipment and has vigilance."
+       }
+      ],
+      "text": "Equipped creature gets +1/+1 for each charge counter on this Equipment and has vigilance."
+     },
+     {
+      "$": "Ability",
+      "kind": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "charge",
+        "text": "add counters"
+       }
+      ],
+      "text": "Whenever a creature you control enters, put a charge counter on this Equipment.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "text": "whenever something enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip {3}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 3,
+            "text": "{3}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "909b3d90-5762-461b-b49a-004a9e72733d",
+  "name": "Black Mage's Rod",
+  "card_hash": "551bdb8a631a226eb73f3492a59c2eea",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "909b3d90-5762-461b-b49a-004a9e72733d",
+   "name": "Black Mage's Rod",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Black Mage's Rod",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1,
+      "subtypes": [
+       "Equipment"
+      ]
+     },
+     "oracle_text": "Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)\nEquipped creature gets +1/+0, has \"Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent,\" and is a Wizard in addition to its other types.\nEquip {3}",
+     "colors": 4,
+     "keywords": [
+      "Job select",
+      "Equip"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 2511,
+   "scryfall_uri": "https://scryfall.com/card/fin/90/black-mages-rod?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "909b3d90-5762-461b-b49a-004a9e72733d",
+    "name": "Black Mage's Rod",
+    "face": 0,
+    "face_name": "Black Mage's Rod",
+    "card_hash": "551bdb8a631a226eb73f3492a59c2eea",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "keyword-job-select",
+        "text": "Job select"
+       }
+      ],
+      "text": "Job select",
+      "keyword": "Job select"
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creature gets +1/+0, has \"Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent,\" and is a Wizard in addition to its other types."
+       }
+      ],
+      "text": "Equipped creature gets +1/+0, has \"Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent,\" and is a Wizard in addition to its other types."
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip {3}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 3,
+            "text": "{3}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "7465d02f-3eee-483c-8de3-404381aa21eb",
+  "name": "Dancer's Chakrams",
+  "card_hash": "1f7fac39718864dba1ff96070b359ebc",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "7465d02f-3eee-483c-8de3-404381aa21eb",
+   "name": "Dancer's Chakrams",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Dancer's Chakrams",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 3,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 1,
+        "text": "{W}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1,
+      "subtypes": [
+       "Equipment"
+      ]
+     },
+     "oracle_text": "Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)\nEquipped creature gets +2/+2, has lifelink and \"Other commanders you control get +2/+2 and have lifelink,\" and is a Performer in addition to its other types.\nKrishna — Equip {3}",
+     "colors": 1,
+     "keywords": [
+      "Job select",
+      "Equip",
+      "Krishna"
+     ]
+    }
+   ],
+   "mana_value": 4,
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 4118,
+   "scryfall_uri": "https://scryfall.com/card/fic/17/dancers-chakrams?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "7465d02f-3eee-483c-8de3-404381aa21eb",
+    "name": "Dancer's Chakrams",
+    "face": 0,
+    "face_name": "Dancer's Chakrams",
+    "card_hash": "1f7fac39718864dba1ff96070b359ebc",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "keyword-job-select",
+        "text": "Job select"
+       }
+      ],
+      "text": "Job select",
+      "keyword": "Job select"
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creature gets +2/+2, has lifelink and \"Other commanders you control get +2/+2 and have lifelink,\" and is a Performer in addition to its other types."
+       }
+      ],
+      "text": "Equipped creature gets +2/+2, has lifelink and \"Other commanders you control get +2/+2 and have lifelink,\" and is a Performer in addition to its other types."
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip {3}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 3,
+            "text": "{3}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "06548af1-4fda-435c-ac32-bbf7afafb34e",
+  "name": "Sky Tether",
+  "card_hash": "505fc8501b383d119ee9e2e88c5496a8",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "06548af1-4fda-435c-ac32-bbf7afafb34e",
+   "name": "Sky Tether",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Sky Tether",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 1,
+        "text": "{W}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature has defender and loses flying.",
+     "colors": 1,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 22699,
+   "scryfall_uri": "https://scryfall.com/card/jmp/133/sky-tether?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "06548af1-4fda-435c-ac32-bbf7afafb34e",
+    "name": "Sky Tether",
+    "face": 0,
+    "face_name": "Sky Tether",
+    "card_hash": "505fc8501b383d119ee9e2e88c5496a8",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature has defender and loses flying."
+       }
+      ],
+      "text": "Enchanted creature has defender and loses flying."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "9f48cb32-46be-4c47-b558-2ea359efdd9b",
+  "name": "Wrecking Ball Arm",
+  "card_hash": "0a689441f55b28f7dd6102f67aeceb7b",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "9f48cb32-46be-4c47-b558-2ea359efdd9b",
+   "name": "Wrecking Ball Arm",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Wrecking Ball Arm",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "supertypes": 2,
+      "types": 1,
+      "subtypes": [
+       "Equipment"
+      ]
+     },
+     "oracle_text": "Equipped creature has base power and toughness 7/7 and can't be blocked by creatures with power 2 or less.\nEquip legendary creature {3}\nEquip {7}",
+     "keywords": [
+      "Equip"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 2740,
+   "scryfall_uri": "https://scryfall.com/card/fic/100/wrecking-ball-arm?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "9f48cb32-46be-4c47-b558-2ea359efdd9b",
+    "name": "Wrecking Ball Arm",
+    "face": 0,
+    "face_name": "Wrecking Ball Arm",
+    "card_hash": "0a689441f55b28f7dd6102f67aeceb7b",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creature has base power and toughness 7/7 and can't be blocked by creatures with power 2 or less."
+       }
+      ],
+      "text": "Equipped creature has base power and toughness 7/7 and can't be blocked by creatures with power 2 or less."
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1,
+         "any_of": [
+          {
+           "$": "ObjectFilter",
+           "supertypes_all": 2,
+           "zones": {
+            "$set": []
+           }
+          }
+         ]
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip legendary creature {3}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 3,
+            "text": "{3}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip {7}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 7,
+            "text": "{7}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "3fea3d1a-067b-4eae-8433-f7e1e7b724a3",
+  "name": "Skyblinder Staff",
+  "card_hash": "8fcbac663055445717bbd181348c092d",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "3fea3d1a-067b-4eae-8433-f7e1e7b724a3",
+   "name": "Skyblinder Staff",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Skyblinder Staff",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1,
+      "subtypes": [
+       "Equipment"
+      ]
+     },
+     "oracle_text": "Equipped creature gets +1/+0 and can't be blocked by creatures with flying.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+     "keywords": [
+      "Equip"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 19015,
+   "scryfall_uri": "https://scryfall.com/card/gtc/238/skyblinder-staff?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "3fea3d1a-067b-4eae-8433-f7e1e7b724a3",
+    "name": "Skyblinder Staff",
+    "face": 0,
+    "face_name": "Skyblinder Staff",
+    "card_hash": "8fcbac663055445717bbd181348c092d",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creature gets +1/+0 and can't be blocked by creatures with flying."
+       }
+      ],
+      "text": "Equipped creature gets +1/+0 and can't be blocked by creatures with flying."
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip {3}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 3,
+            "text": "{3}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "cae166de-e681-40a0-83a8-3c17cf40e2fc",
+  "name": "Commander's Plate",
+  "card_hash": "188b159978b9b7bde0068270fafdf506",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "cae166de-e681-40a0-83a8-3c17cf40e2fc",
+   "name": "Commander's Plate",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Commander's Plate",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1,
+      "subtypes": [
+       "Equipment"
+      ]
+     },
+     "oracle_text": "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity.\nEquip commander {3}\nEquip {5}",
+     "keywords": [
+      "Equip"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 471,
+   "scryfall_uri": "https://scryfall.com/card/cmr/305/commanders-plate?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "cae166de-e681-40a0-83a8-3c17cf40e2fc",
+    "name": "Commander's Plate",
+    "face": 0,
+    "face_name": "Commander's Plate",
+    "card_hash": "188b159978b9b7bde0068270fafdf506",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "protection-from-chosen-or-each",
+        "text": "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity."
+       }
+      ],
+      "text": "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity."
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1,
+         "any_of": [
+          {
+           "$": "ObjectFilter",
+           "zones": {
+            "$set": []
+           },
+           "is_commander": true
+          }
+         ]
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip commander {3}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 3,
+            "text": "{3}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     },
+     {
+      "$": "Ability",
+      "kind": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "is_targeted": true,
+        "text": "attach to target creature you control"
+       }
+      ],
+      "text": "Equip {5}",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 0,
+            "generic": 5,
+            "text": "{5}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "timing": 0,
+      "keyword": "Equip"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
  }
 ]

@@ -200,6 +200,49 @@ def _becomes_blocked_by_a_creature(stream: Stream, subject) -> TriggerCondition 
     )
 
 
+def _blocks_a_creature(stream: Stream, subject) -> TriggerCondition | None:
+    """"blocks a creature" (CR 509.3b): once for each attacking creature it
+    blocks, the BLOCKS_CREATURE event both engines emit with the attacker as
+    its source; "blocks or becomes blocked by a creature" (509.3b, 509.3d):
+    either event, so once for each creature on the other side of the block,
+    which is the event's source. The body's "that creature" is that other
+    creature (``compile``). The other creature's kind is read as for
+    "becomes blocked by" (one creature, of that kind, any controller), and
+    is checked as the event happens (CR 509.3f)."""
+    from ..rules.kernel.enums import CardType
+
+    if not READ_BLOCKED_BY:
+        return None
+    mark = stream.mark()
+    if stream.accept_phrase("blocks or becomes blocked by"):
+        kinds = frozenset({EventKind.BLOCKS_CREATURE, EventKind.BECOMES_BLOCKED_BY})
+        text = "whenever something blocks or becomes blocked by a creature"
+    elif stream.accept("blocks"):
+        kinds = frozenset({EventKind.BLOCKS_CREATURE})
+        text = "whenever something blocks a creature"
+    else:
+        return None
+    if not stream.at("a", "an"):
+        stream.reset(mark)
+        return None
+    from dataclasses import replace as _r
+
+    other = parse_object_filter(stream)
+    if (
+        other is None
+        or stream.peek().kind is not TokenKind.PUNCT
+        or stream.peek().text != ","
+        or not (other.types_all & CardType.CREATURE)
+        or other.up_to
+        or (other.count is not None and other.count != Value.of(1))
+        or other.controller is not ControllerRelation.ANY
+        or other.any_of
+    ):
+        stream.reset(mark)
+        return None
+    return TriggerCondition(event_kinds=kinds, subject=subject, source=_r(other, count=None), text=text)
+
+
 def _deals_damage(stream: Stream, source, text: str) -> TriggerCondition:
     """"[source] deals damage", optionally "to a player", "to an opponent",
     "to a creature". The recipient narrows the trigger; it was read and
@@ -366,22 +409,37 @@ def _and_whenever(stream: Stream, first: TriggerCondition) -> TriggerCondition |
         stream.reset(mark)
         return first
     stream.next()
-    second = _step_trigger(stream) or _event_trigger(stream)
+    second = None
+    if first.subject is not None and first.subject.source_only and stream.accept("it"):
+        # "When this creature enters and whenever it attacks while saddled"
+        # (Autarch Mammoth): "it" is this, the first half's subject.
+        second = _self_event(stream)
+    if second is None:
+        stream.reset(mark)
+        stream.next()
+        stream.next()
+        second = _step_trigger(stream) or _event_trigger(stream)
     if second is None:
         stream.reset(mark)
         return first
     during = _during_tail(stream)
     if during is not None:
+        if second.intervening_if.kind is not ConditionKind.ALWAYS:
+            # Two conditions on one half; only one has a place.
+            stream.reset(mark)
+            return first
         second = replace(second, intervening_if=during)
     if not stream.at(","):
         stream.reset(mark)
         return first
     off_battlefield = {EventKind.CAST_SPELL, EventKind.DIES, EventKind.LEAVES_BATTLEFIELD, EventKind.PUT_INTO_GRAVEYARD}
     for half in (first, second):
+        # An ordinal half ("whenever you draw your third card each turn") is
+        # checked within its own alternative, which both matchers do; a
+        # batch is folded on the whole ability, so a batched half isn't.
         if (
             half.alternatives
             or half.batched
-            or half.ordinal
             or (half.subject is not None and half.subject.source_only and half.event_kinds & off_battlefield)
         ):
             # Left as it was: the first half alone, read only partly.
@@ -812,6 +870,9 @@ def _reset(stream: Stream, mark: int) -> None:
 
 
 def _self_event(stream: Stream) -> TriggerCondition | None:
+    against = _blocks_a_creature(stream, SELF)
+    if against is not None:
+        return against
     compound = _compound_event(stream)
     if compound is not None:
         return TriggerCondition(
@@ -1066,6 +1127,9 @@ def _compound_event(stream: Stream) -> frozenset[EventKind] | None:
 
 def _subject_event(stream: Stream, subject: ObjectFilter) -> TriggerCondition | None:
     """"Whenever a creature you control dies" and its family."""
+    against = _blocks_a_creature(stream, subject)
+    if against is not None:
+        return against
     compound = _compound_event(stream)
     if compound is not None:
         return TriggerCondition(
@@ -1705,6 +1769,20 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             players=players,
             text="whenever a player completes a dungeon",
         )
+    # CR 700.14: "whenever you expend N" - the total mana spent on spells
+    # this turn was below N before a cost was paid and at least N after it
+    # (the EXPENDED event, whose amount is the total reached).
+    look = stream.mark()
+    if stream.accept("expend", "expends"):
+        number = stream.accept_number()
+        if number is not None and number > 0:
+            return TriggerCondition(
+                event_kinds=frozenset({EventKind.EXPENDED}),
+                players=players,
+                expend=number,
+                text=f"whenever a player expends {number}",
+            )
+        stream.reset(look)
     # CR 701.51c: opening an Attraction is the Attraction arriving from the
     # Attraction deck, which is one event per Attraction opened.
     if stream.accept_phrase("open an Attraction") or stream.accept_phrase(

@@ -1,0 +1,152 @@
+"""The parser's IR for clauses of an Aura's or Equipment's attached-object static.
+
+"Enchanted creature gets +1/+1 for each enchantment you control and has first
+strike." (Ethereal Armor): the parser reads the whole sentence as the
+attached-object-static placeholder and keeps only its words. The engine splits
+it into its clauses (engine/src/rules/dummies.ts, `attachedStaticOf`) and
+reads the simple ones itself; for the rest it needs each clause as the parser
+reads it alone, "Enchanted creature gets +1/+1 for each enchantment you
+control." on an Aura. A quoted ability the creature is given ("Equipped
+creature has "Whenever this creature attacks, you gain 1 life,"") is parsed
+as the text of a creature, as mtgfish.tools.quoted_abilities does: a quoted
+"this creature" is the object that has the ability.
+
+Only clauses and quoted abilities the parser reads in full, with no
+placeholder, are written, to engine/src/rules/attached_clauses.ts. The lists
+below are the kind's wordings the engine does not read itself, each checked
+by hand against the Comprehensive Rules (a "for each" count, a blocking
+restriction, a keyword lost; quoted abilities that name no "this" other than
+"this creature", since a bare "this" on an Equipment means the Equipment).
+
+    python -m mtgfish.tools.attached_clauses --write
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "engine" / "src" / "rules" / "attached_clauses.ts"
+
+#: Clauses of the kind's texts (all_kind_texts, 22 Dec), as "Enchanted creature <clause>.".
+CLAUSES = (
+    "gets +1/+1 for each enchantment you control",
+    "gets +2/+2 for each artifact you control",
+    "gets +1/+1 for each land you control",
+    "gets +1/+1 for each creature card in your graveyard",
+    "gets +1/+1 for each +1/+1 counter on this Aura",
+    "gets +1/+1 for each soul counter on this Equipment",
+    "gets +1/+1 for each charge counter on this Equipment",
+    "can't be blocked by creatures with power 2 or less",
+    "can't be blocked by creatures with power 3 or less",
+    "can't be blocked by creatures with flying",
+    "loses flying",
+)
+
+#: Quoted abilities of the kind's texts, as the text of the creature given them.
+QUOTED = (
+    "Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent",
+    "Whenever you cast a noncreature spell, this creature gets +2/+0 until end of turn",
+    "Other commanders you control get +2/+2 and have lifelink",
+    "Whenever this creature attacks, you gain 1 life",
+    "Whenever this creature attacks, untap target attacking creature",
+    "Whenever this creature deals combat damage to a player, draw a card",
+    "Whenever this creature deals combat damage to a player, draw a card, then discard a card. That player loses life equal to the discarded card's mana value.",
+)
+
+
+def _aura(text: str):
+    """An Aura card: "Enchant creature" and `text`."""
+    from ..data.cards import CardDef, FaceDef
+    from ..rules.cr100_game_concepts.cr106_mana import ManaCost
+    from ..rules.cr200_parts_of_a_card.cr205_typeline import TypeLine
+    from ..rules.kernel.enums import CardType, Color, Layout
+
+    face = FaceDef(
+        name="Clause Host",
+        mana_cost=ManaCost.parse("{1}"),
+        has_mana_cost=True,
+        type_line=TypeLine(types=CardType.ENCHANTMENT, subtypes=("Aura",)),
+        oracle_text="Enchant creature\n" + text,
+    )
+    return CardDef(
+        oracle_id="00000000-0000-0000-0000-000000000001",
+        name="Clause Host",
+        layout=Layout(0),
+        faces=(face,),
+        mana_value=1,
+        color_identity=Color.NONE,
+        commander_legal=True,
+    )
+
+
+def _fully_read(abilities: list) -> bool:
+    encoded = json.dumps(abilities)
+    return not re.search(r'"kind": 99[89]\b', encoded) and '"unparsed": true' not in encoded
+
+
+def read_clauses(clauses=CLAUSES) -> dict[str, list]:
+    """Each clause the parser reads in full on an Aura: the effects of its one static ability."""
+    os.environ["MTGFISH_PARSE_STORE"] = "off"
+    from ..ir import encode_face
+    from ..parser.compile import parse_face
+
+    out: dict[str, list] = {}
+    for clause in clauses:
+        card = _aura(f"Enchanted creature {clause}.")
+        parsed = parse_face(card, 0)
+        if parsed.failures or len(parsed.abilities) != 2:
+            continue
+        abilities = encode_face(card, 0, tuple(parsed.abilities), [], "clause").get("abilities") or []
+        if len(abilities) != 2 or not _fully_read(abilities):
+            continue
+        ability = abilities[1]
+        # One plain static ability: no condition, nothing but its effects.
+        if ability.get("kind") != 3 or set(ability) - {"$", "kind", "effects", "text"}:
+            continue
+        out[clause] = ability["effects"]
+    return out
+
+
+def read_quoted(texts=QUOTED) -> dict[str, list]:
+    from .quoted_abilities import read
+
+    return read(texts)
+
+
+def render(clauses: dict[str, list], quoted: dict[str, list]) -> str:
+    body_c = json.dumps(clauses, indent=1, ensure_ascii=False, sort_keys=True)
+    body_q = json.dumps(quoted, indent=1, ensure_ascii=False, sort_keys=True)
+    return (
+        "// Generated by `python -m mtgfish.tools.attached_clauses --write`: the parser's IR for\n"
+        "// clauses of an Aura's or Equipment's attached-object static (attached-object-static),\n"
+        "// each read alone, and for the quoted abilities those give. Only what the parser reads\n"
+        "// in full, with no placeholder, is listed. Do not edit.\n"
+        'import type { Ability, Effect } from "../ir";\n\n'
+        f"export const ATTACHED_CLAUSES: Readonly<Record<string, readonly Effect[]>> = {body_c} as unknown as Record<string, readonly Effect[]>;\n\n"
+        f"export const ATTACHED_QUOTED: Readonly<Record<string, readonly Ability[]>> = {body_q} as unknown as Record<string, readonly Ability[]>;\n"
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--write", action="store_true", help=f"write {OUT.relative_to(ROOT)}")
+    args = parser.parse_args(argv)
+    clauses = read_clauses()
+    quoted = read_quoted()
+    for text in CLAUSES:
+        print(("read    " if text in clauses else "unread  ") + text)
+    for text in QUOTED:
+        print(("read    " if text in quoted else "unread  ") + '"' + text + '"')
+    if args.write:
+        OUT.write_text(render(clauses, quoted), encoding="utf-8", newline="\n")
+        print(f"wrote {OUT.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
