@@ -1263,7 +1263,10 @@ export function unbuiltPlaceholders(ability: Ability, wantFlag = ""): string[] {
       const rule = String(obj.rule ?? "");
       const flags = placeholderFlags(obj);
       const built = IMPLEMENTED_DUMMIES.has(rule) && (UNDERSTOOD[rule]?.(obj as unknown as Effect) ?? true);
-      if (!built && !flags.has("bonus") && (wantFlag === "" || flags.has(wantFlag))) out.push(rule);
+      // Named in a trigger's, cost's or chapter's body where its builder hasn't checked it
+      // (dummies.py UNCHECKED, engine/status/body_kinds.json): off, built or bonus alike.
+      const unchecked = (list(obj.keywords as never) as unknown[]).includes("unchecked-context");
+      if ((unchecked || (!built && !flags.has("bonus"))) && (wantFlag === "" || flags.has(wantFlag))) out.push(rule);
     }
     // A placeholder cost component (a `rule` on it), when the parser writes one.
     if (obj.$ === "CostComponent" && typeof obj.rule === "string" && obj.rule !== "" && !IMPLEMENTED_DUMMIES.has(obj.rule)) out.push(obj.rule);
@@ -2303,8 +2306,11 @@ function attachedPiece(piece: string, read: { goaded: boolean }): Record<string,
     }
     return [{ $: "Effect", kind: ir("EffectKind.GRANT_ABILITY"), targets: target(), duration: 0, granted_abilities: granted, text: p }];
   }
-  // "is goaded" (CR 701.15b) isn't read yet.
-  if (lower === "is goaded") return null;
+  // CR 701.15b: goaded by the Aura's or Equipment's controller while attached (`staticGoaders`, read in combat.ts).
+  if (lower === "is goaded") {
+    read.goaded = true;
+    return [];
+  }
   // CR 508.1d, as the parser reads "Enchanted creature attacks each combat if able." (Skin Invasion).
   if (lower === "attacks each combat if able") return [{ $: "Effect", kind: ir("EffectKind.GRANT_ABILITY"), targets: target(), duration: 0, keywords: ["Attacks each combat if able"], text: p }];
   // CR 508.1c, 509.1b, 509.1c (101.2: "can't" wins).
@@ -4472,7 +4478,7 @@ function defenderConditionOf(clause: string): DefenderCondition | null {
 
 /**
  * The attack-as-though-no-defender wordings read (CR 702.3b: a creature
- * with defender can't attack; these let it, CR 609.4b): "Creatures you
+ * with defender can't attack; these let it, CR 609.4): "Creatures you
  * control / Modified creatures you control / Wall creatures can attack as
  * though they didn't have defender."; "Enchanted Wall can ..."; "As long as
  * equipped creature has defender, it can ..." (only one with defender needs
@@ -4559,7 +4565,7 @@ function defenderConditionHolds(game: Game, source: GameObject, creature: GameOb
 }
 
 /**
- * CR 702.3b with a permission (CR 609.4b): whether something lets this
+ * CR 702.3b with a permission (CR 609.4): whether something lets this
  * creature attack as though it didn't have defender, checked as attackers
  * are declared (CR 508.1a).
  */

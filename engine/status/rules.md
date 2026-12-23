@@ -1183,7 +1183,7 @@ things, which I haven't started (for the auditor to decide):
   Tyrannodon, Ogre Jailbreaker, Slithering Shade, Novice Knight, Pillar of
   War, Platypus-Bear, Backstreet Bruiser, Geist of the Lonely Vigil). CR
   702.3b: a creature with defender can't attack; canAttack now asks
-  `attacksDespiteDefender` (an "as though" permission, CR 609.4b), its
+  `attacksDespiteDefender` (an "as though" permission, CR 609.4), its
   conditions read as attackers are declared (CR 508.1a): counters on it,
   its power, a creature with power N you control, an empty hand, a Gate, an
   Aura or Equipment on it, a Lesson in your graveyard, counters among your
@@ -1894,3 +1894,16 @@ every step costs more.
   protection, "is a ... creature with base power and toughness", names.
   Test: `attached_object_static_real.test.ts` (IR exported to
   attached_object_static_cards.json; Ward against Lightning Bolt included).
+- **Built: `attached-object-static`, the goad clause: 99 of 295 texts now
+  (71 wordings, 99 cards)** (22 Dec; Shiny Impetus, Bloodthirsty Blade,
+  Ghoulish, Parasitic, Martial, Coercive Impetus, Redemption Arc, ...).
+  "Enchanted/Equipped creature ... is goaded" (CR 701.15b): goaded by the
+  controller of the Aura or Equipment, for as long as it is attached and
+  has the ability - no "until your next turn" (that is CR 701.15a's goad
+  action). The clause is no continuous effect (goaded is a designation, not
+  an ability or a copiable value), so the expanded ability keeps the
+  placeholder and combat.ts's `goadersOf` adds `staticGoaders` (dummies.ts)
+  to `goadedBy`: it attacks each combat if able, and a player other than
+  the goader if able (with two players, the goader). Test: the two goad
+  cases in `attached_object_static_real.test.ts` (three players: it attacks
+  the third; two: the goader; unattached: not goaded).

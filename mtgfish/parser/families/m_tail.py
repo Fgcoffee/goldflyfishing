@@ -169,6 +169,7 @@ DUMMIES = (
         "723.1",
         whole=(
             r"you (?:gain )?control (?:of )?target (?:player|opponent) during (?:that player's|their) next (?:turn|combat phase)\.",
+            r"the first player controls the second player during [^.\"]+\.",
         ),
     ),
     Dummy(
@@ -199,7 +200,8 @@ DUMMIES = (
         " (related: becomes-chosen-colour)",
         "613.1e",
         whole=(
-            r"(?:until end of turn, )?this (?:is|becomes) (?:all colors|colorless|the chosen color)(?: until end of turn)?\.",
+            r"(?:until end of turn, )?(?:this|target [^.,\"]+?) (?:is|becomes) (?:all colors|colorless|the chosen color)"
+            r"(?: until end of turn)?\.",
             r"each nonland permanent you control is all colors\.",
         ),
     ),
@@ -219,6 +221,8 @@ DUMMIES = (
         "613.1f",
         whole=(
             r"(?:as long as [^,]+, )?(?:this|it) has (?:all|each) (?:activated |loyalty )?abilit(?:y|ies) of [^.]+\.",
+            r"[^.,\"]+? (?:has|have) (?:all|each|the) (?:activated |loyalty |activated and triggered )?abilities of [^.\"]+\.",
+            r"[^.,\"]+? (?:has|have) each of the chosen abilities\.",
             r"this gains all activated abilities of target creature(?: until end of turn)?\.",
         ),
     ),
@@ -228,7 +232,10 @@ DUMMIES = (
         " resolves) until end of turn",
         "608.2d",
         whole=(
-            r"(?:until end of turn, )?this gains your choice of [a-z ]+(?:, [a-z ]+)*,? or [a-z ]+(?: until end of turn)?\.",
+            r"(?:until end of turn, )?(?:this|it|(?:another )?target [^.,\"]+?) gains your choice of"
+            r" [a-z ]+(?:, [a-z ]+)*,? or [a-z ]+(?: until end of turn)?\.",
+            r"[^.,\"]+? gains? that ability until [^.\"]+\.",
+            r"(?:this creature and )?up to one other target [^.,\"]+? (?:both )?gains? your choice of [^.\"]+\.",
         ),
     ),
     Dummy(
@@ -237,15 +244,19 @@ DUMMIES = (
         " of turn",
         "608.2d",
         whole=(
-            r"(?:until end of turn, )?this gets \+(\d+)/-(\d+) or -\1/\+\2(?: until end of turn)?\.",
+            r"(?:until end of turn, )?(?:this|(?:another )?target [^.,\"]+?) gets \+(\d+)/-(\d+) or -\1/\+\2"
+            r"(?: until end of turn)?\.",
         ),
     ),
     Dummy(
         "cant-be-targeted-by-quality",
-        "this can't be the target of spells (or abilities) with the stated quality or controller:"
-        " it isn't a legal target for them",
+        "this (or the objects named) can't be the target of spells (or abilities) with the stated"
+        " quality or controller: it isn't a legal target for them",
         "601.2c",
-        whole=(r"this can't be the target of [^.]+\.",),
+        whole=(
+            r"this can't be the target of [^.]+\.",
+            r"(?!(?:if|when|whenever|at|until|as|cards)\b)[^.,\"]+? can't be the targets? of [^.\"]+\.",
+        ),
     ),
     Dummy(
         "protection-keeps-attached",
@@ -284,13 +295,15 @@ DUMMIES = (
     ),
     Dummy(
         "protection-from-chosen-or-each",
-        "the named permanent or player has protection from the chosen quality (colour, player, card"
-        " type, card name) or from each quality of the stated set"
+        "the named permanent or player has (or gains, for the stated time) protection from the chosen"
+        " quality (colour, player, card type, card name, creature type), from each quality of the stated"
+        " set, or from each of its own colours"
         " (related: protection-chosen-colour (built), protection-from-chosen-quality)",
         "702.16k",
         whole=(
-            r"(?:this|you|you and creatures you control|you, planeswalkers you control, and other creatures you control)"
-            r" (?:has|have) protection from (?:the chosen (?:color|player|card type|card name)|each [^.]+)\.",
+            r"(?:(?!(?:if|when|whenever|at|until|as)\b)[^.\":]+?)"
+            r" (?:has|have|gains?) protection from (?:the chosen (?:color|player|card type|card name)|each [^.\"]+"
+            r"|ring-bearers|creatures of the chosen type)(?: until end of turn)?\.",
         ),
     ),
     # -- Delayed triggers and replacements ---------------------------------------
@@ -426,9 +439,11 @@ DUMMIES = (
         " have the stated keyword ability (flashback, jump-start, unearth, encore, madness, replicate)",
         "613.1f",
         whole=(
-            r"each (?:other )?[a-z ,/-]*?(?:card|cards) (?:in your graveyard|you own that isn't on the battlefield)"
+            r"(?:each (?:other )?)?[a-z ,/-]*?(?:card|cards) (?:in your graveyard|you own that (?:isn't|aren't) on the battlefield)"
             r"(?: that[^.]*?)? (?:has|have) [a-z-]+(?: \{[^}]+\}(?:\{[^}]+\})*| x)?(?:, where x is its mana value)?\.",
             r"each [a-z ,-]*?spell you cast(?: that's [^.]+?)? has [a-z-]+(?: \{[^}]+\}(?:\{[^}]+\})*)?\.",
+            r"(?:target|each) [^.\"]*?cards? in your graveyard[^.,\"]*? (?:gains?|has) (?!the\b)[a-z -]+(?: until end of turn)?\.",
+            r"the [a-z -]+ cost is equal to [^.\"]+\.",
         ),
     ),
     Dummy(
@@ -446,6 +461,8 @@ DUMMIES = (
         "614.10",
         whole=(
             r"(?:each opponent|each player|you|target player) skips? (?:their|your) (?:next )?(?:untap step|draw step|turn)\.",
+            r"players skip their (?:untap|upkeep|draw) steps\.",
+            r"(?:you|each player|each opponent|target player|target opponent|that player|the player|that opponent|its owner|its controller|enchanted opponent|enchanted player|that attacking player|the attacking player|the exiled card's owner|defending player) skips? (?:their|your|the|all|each|two) [^.\"]*?(?:phases?|steps?|turns?)\b[^.\"]*\.",
         ),
     ),
     # -- Entering, choosing, statics with a condition ---------------------------
@@ -472,7 +489,10 @@ DUMMIES = (
         "secretly-choose-opponent",
         "as this enters, its controller secretly chooses an opponent, revealed when an ability says so",
         "614.1c",
-        whole=(r"as this enters, secretly choose an opponent\.",),
+        whole=(
+            r"as this enters, secretly choose an opponent\.",
+            r"secretly choose an opponent\.",
+        ),
     ),
     Dummy(
         "enters-under-opponents-control",
@@ -526,7 +546,9 @@ DUMMIES = (
         ' prepare spell in exile and may cast it while this stays prepared ("it" naming this; related:'
         ' prepared, built for the "this" wordings)',
         "722.3a",
-        whole=(r"(?:it|target creature(?: you control)?) becomes prepared\.",),
+        whole=(
+            r"(?:it|target creature(?: you control)?|each creature you control) becomes prepared\.",
+        ),
     ),
     # -- Prohibitions by chosen name, ETB triggers, targets (CR 601-603) ---------
     Dummy(
@@ -592,6 +614,7 @@ DUMMIES = (
         whole=(
             r"(?:players|you|each player|your opponents) plays? with (?:their|your) hands? revealed\.",
             r"(?:players|you|each player) plays? with the top card of (?:their|your) librar(?:y|ies) revealed\.",
+            r"play with your hand revealed\.",
         ),
     ),
     Dummy(
@@ -857,6 +880,7 @@ DUMMIES = (
         "701.55a",
         whole=(
             r"(?:each opponent|target opponent|that player|an opponent) faces? a villainous choice - [^.]+(?:\.[^.]+)*\.",
+            r"defending player faces a villainous choice - [^\"]+\.",
         ),
     ),
     Dummy(
@@ -880,6 +904,7 @@ DUMMIES = (
         whole=(
             r"this(?: creature)? saddles mounts(?: and crews vehicles)? as though its power were \w+ greater\.",
             r"this(?: creature)? saddles mounts\.",
+            r"this(?: creature)? crews vehicles as though its power were \w+ greater\.",
         ),
     ),
     Dummy(
@@ -948,6 +973,13 @@ DUMMIES = (
             r" (?:an?|two|three) |\bfor each\b|\bfor every\b|\bnamed\b|\ball colors\b|\"|\bblocking\b))"
             r"(?:(?!\binstead\b)[^.\"])*?"
             r"\btokens?\b(?:(?!\binstead\b)[^.\"]|\"[^\"]*\")*\.",
+            r"(?:(?:you|each player|each opponent|target player|target opponent|that player|the player|that opponent|its owner|its controller|enchanted opponent|enchanted player|that attacking player|the attacking player|the exiled card's owner|defending player) (?:may )?)?creates? [a-z][^.,\"]*?(?:, [^.,\"]+?)?, an? (?:tapped )?legendary (?:[^.\"]|\"[^\"]*\")*?tokens?\b(?:[^.\"]|\"[^\"]*\")*\.",
+            r"creates? (?:an?|one|two|three|x) (?:tapped )?\d+/\d+ [^.\"]*?tokens?\b[^.,\"]*, (?:and )?an? \d+/\d+ (?:[^.\"]|\"[^\"]*\")+\.",
+            r"creates? (?:an?|two|three|x|\d+) (?:tapped )?\d+/\d+ (?:[a-z]+, )+and [a-z]+ [^.\"]*?tokens?\b(?:[^.\"]|\"[^\"]*\")*\.",
+            r"creates? (?:[^.\"]|\"[^\"]*\")*?tokens? that(?:'s|'re| are) (?!a cop|cop)(?:[^.\"]|\"[^\"]*\")+\.",
+            r"(?!you )(?:you|each player|each opponent|target player|target opponent|that player|the player|that opponent|its owner|its controller|enchanted opponent|enchanted player|that attacking player|the attacking player|the exiled card's owner|defending player) (?:may )?creates? (?!that many tokens|an? copy)(?:[^.\"]|\"[^\"]*\")*?tokens?\b(?! that's a copy| that are copies)(?:[^.\"]|\"[^\"]*\")*\.",
+            r"creates? (?:that many|a number of|x minus one) (?:tapped )?(?:\d+/\d+ )?(?:[^.\"]|\"[^\"]*\")*?tokens?\b(?! that's a copy| that are copies)(?:[^.\"]|\"[^\"]*\")*\.",
+            r"create a [^.\"]*?token with those characteristics\.",
         ),
     ),
     Dummy(
@@ -1191,7 +1223,10 @@ DUMMIES = (
         ' planeswalker" attaches to a planeswalker you control as though it were a creature'
         " (CR 702.6e)",
         "702.6c",
-        whole=(r"equip [a-z][a-z' ]*? (?:\{[^}]+\})+\.",),
+        whole=(
+            r"equip [a-z][a-z', ]*? (?:\{[^}]+\})+\.",
+            r"equipment you control have equip [a-z]+ (?:\{[^}]+\})+\.",
+        ),
     ),
     Dummy(
         "protection-from-described",
@@ -1203,9 +1238,13 @@ DUMMIES = (
     ),
     Dummy(
         "hexproof-from-described",
-        "your opponents can't target this with spells or abilities of the stated kind",
+        "your opponents can't target this (or the objects named) with spells or abilities of the stated"
+        " kind, or of any of the colours the object is",
         "702.11d",
-        whole=(r"hexproof from [^.\"]+\.",),
+        whole=(
+            r"hexproof from [^.\"]+\.",
+            r"[^.,\"]+? (?:has|have) hexproof from each of (?:its|their) colors\.",
+        ),
     ),
     Dummy(
         "affinity-for-described",
@@ -1284,6 +1323,7 @@ DUMMIES = (
         whole=(
             r"[^.,\"]*?\bbase power(?: and toughness)?\b[^.,\"]*? equal to [^.,\"]+\.",
             r"[^.,\"]*? base power and toughness become equal to [^.,\"]+\.",
+            r"[^.,\"]+?'s (?:base )?(?:power|toughness) becomes [^\"]+\.",
         ),
     ),
     Dummy(
@@ -1314,6 +1354,7 @@ DUMMIES = (
         whole=(
             r"(?:for each (?:attacking creature|of them), )?you may reselect which player or permanent"
             r" (?:that creature|this|this creature|target [^.,]+?|it) is attacking\.",
+            r"those creatures are now attacking [^.\"]+\.",
         ),
     ),
     Dummy(

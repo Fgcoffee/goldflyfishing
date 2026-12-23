@@ -3,8 +3,17 @@ placeholder costs, inert nodes as placeholders, flags, and the two numbers."""
 
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 from mtgfish.parser import dummies
-from mtgfish.parser.compile import has_unread_placeholder, parse_card, parsed, understood, working
+from mtgfish.parser.compile import (
+    has_unread_placeholder,
+    parse_card,
+    parse_face,
+    parsed,
+    understood,
+    working,
+)
 from mtgfish.rules.cr100_game_concepts.cr118_costs import CostKind
 from mtgfish.rules.cr600_spells_and_abilities.abilities import AbilityKind
 from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
@@ -25,10 +34,17 @@ def test_an_unread_body_keeps_its_outline(card_db):
     assert not card.fully_parsed and card.failures
 
 
-def test_a_static_outline(card_db):
-    _, ability = _ability(card_db, "Twenty-Toed Toad", "Your maximum hand size")
+def test_a_static_outline():
+    # a made-up sentence: a real card's could be read, or named, one day
+    face = SimpleNamespace(
+        name="Test Card",
+        oracle_text="Your left hand is a sandwich.",
+        type_line=None,
+        keywords=(),
+    )
+    (ability,) = parse_face(SimpleNamespace(faces=[face]), 0).abilities
     assert ability.kind is AbilityKind.STATIC and has_unread_placeholder(ability)
-    assert ability.effects[0].rule == "unread-plain-your-maximum-hand"
+    assert ability.effects[0].rule == "unread-plain-your-left-hand"
 
 
 def test_an_unreadable_cost_is_a_placeholder_that_can_never_be_paid(card_db):
@@ -104,11 +120,12 @@ def test_an_unread_trigger_keeps_an_outline_that_never_fires(card_db):
     assert parsed(ability) and not understood(ability) and not working(ability)
 
 
-def test_a_delayed_trigger_on_a_spell_stays_unread(card_db):
-    """Pact of Negation's upkeep line is a delayed trigger the spell makes,
-    not a triggered ability of the card: no outline."""
+def test_a_delayed_trigger_on_a_spell_is_no_ability_of_the_card(card_db):
+    """Pact of Negation's upkeep line is a delayed trigger the spell makes
+    (CR 603.7), not a triggered ability of the card: a named kind, no outline."""
     _, ability = _ability(card_db, "Pact of Negation", "At the beginning")
-    assert ability.unparsed
+    assert ability.kind is not AbilityKind.TRIGGERED and ability.trigger is None
+    assert [e.rule for e in ability.effects] == ["upkeep-pay-or-lose"]
 
 
 def test_an_unreadable_mode_is_a_placeholder_mode(card_db):

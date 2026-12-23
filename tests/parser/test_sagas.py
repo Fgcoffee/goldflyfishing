@@ -7,6 +7,8 @@ and failed.
 
 from __future__ import annotations
 
+import pytest
+
 from mtgfish.parser import parse_face
 from mtgfish.parser.explain import explain_ability
 from mtgfish.rules.cr600_spells_and_abilities.abilities import AbilityKind
@@ -51,12 +53,35 @@ def test_the_chapter_text_is_not_read_as_a_trigger(card_db):
         assert ability.trigger.chapter == ability.chapter
 
 
-def test_a_chapter_referring_back_to_another_stays_unread(card_db):
+def test_a_chapter_referring_back_to_another_is_a_named_kind(card_db):
     """"III - Return the exiled card": the card chapter I exiled (CR 607).
-    Read as "whatever this ability just acted on", it would return nothing."""
+    Read as "whatever this ability just acted on", it would return nothing;
+    it is a kind of its own, and still chapter III."""
     parsed = parse_face(card_db.lookup("The Princess Takes Flight"), 0)
-    assert not parsed.fully_parsed
-    assert any("another chapter" in str(f) for f in parsed.failures)
+    chapters = _chapters(parsed)
+    assert [a.chapter for a in chapters] == [1, 2, 3]
+    assert [e.kind for e in chapters[2].effects] == [EffectKind.DUMMY]
+    assert chapters[2].effects[0].rule == "return-exiled-with-this-to-battlefield"
+
+
+def test_a_modal_chapter_keeps_its_numbers(card_db):
+    """"I, II - Choose one - ..." (Life of Toshiro Umezawa) was read as an
+    ability called "I, II"."""
+    parsed = parse_face(card_db.lookup("Life of Toshiro Umezawa"), 0)
+    chapters = _chapters(parsed)
+    assert [a.chapter for a in chapters] == [1, 2, 3]
+    assert [a.effects[0].kind for a in chapters[:2]] == [EffectKind.CHOOSE_MODE] * 2
+
+
+@pytest.mark.parametrize(
+    "name", ["World War Hulk", "Vault 12: The Necropolis", "Summon: Magus Sisters", "Phyrexian Scriptures"]
+)
+def test_an_unread_or_named_chapter_is_still_a_chapter(card_db, name):
+    """A Saga is sacrificed at its greatest chapter number (CR 714.2d, 714.4):
+    a chapter that dropped out would end it early."""
+    face = card_db.lookup(name).faces[0]
+    chapters = _chapters(parse_face(card_db.lookup(name), 0))
+    assert {a.chapter for a in chapters} == {1, 2, 3}, face.oracle_text
 
 
 def test_a_chapter_explains_as_a_chapter(card_db):
