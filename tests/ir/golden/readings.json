@@ -70,7 +70,7 @@
   },
   {
    "oracle": "As long as this creature is equipped, it gets +2/+0 and has menace.",
-   "understood": "Continuously: if you control at least 1 object (this permanent itself) with all Equipment attached, object (this permanent itself) gets +2/+0, then object (this permanent itself) gains menace."
+   "understood": "Continuously (while you control at least 1 object (this permanent itself) with all Equipment attached): object (this permanent itself) gets +2/+0, then object (this permanent itself) gains menace."
   }
  ],
  "Armory Veteran": [
@@ -104,7 +104,7 @@
  "Auriok Glaivemaster": [
   {
    "oracle": "As long as this creature is equipped, it gets +1/+1 and has first strike.",
-   "understood": "Continuously: if you control at least 1 object (this permanent itself) with all Equipment attached, object (this permanent itself) gets +1/+1, then object (this permanent itself) gains first strike."
+   "understood": "Continuously (while you control at least 1 object (this permanent itself) with all Equipment attached): object (this permanent itself) gets +1/+1, then object (this permanent itself) gains first strike."
   }
  ],
  "Austere Command": [
@@ -1050,7 +1050,7 @@
  "Kitesail Apprentice": [
   {
    "oracle": "As long as this creature is equipped, it gets +1/+1 and has flying.",
-   "understood": "Continuously: if you control at least 1 object (this permanent itself) with all Equipment attached, object (this permanent itself) gets +1/+1, then object (this permanent itself) gains flying."
+   "understood": "Continuously (while you control at least 1 object (this permanent itself) with all Equipment attached): object (this permanent itself) gets +1/+1, then object (this permanent itself) gains flying."
   }
  ],
  "Kodama's Reach": [
@@ -1068,7 +1068,7 @@
  "Leonin Den-Guard": [
   {
    "oracle": "As long as this creature is equipped, it gets +1/+1 and has vigilance.",
-   "understood": "Continuously: if you control at least 1 object (this permanent itself) with all Equipment attached, object (this permanent itself) gets +1/+1, then object (this permanent itself) gains vigilance."
+   "understood": "Continuously (while you control at least 1 object (this permanent itself) with all Equipment attached): object (this permanent itself) gets +1/+1, then object (this permanent itself) gains vigilance."
   }
  ],
  "Leonin Lightbringer": [
@@ -1724,7 +1724,7 @@
  "Skyhunter Cub": [
   {
    "oracle": "As long as this creature is equipped, it gets +1/+1 and has flying.",
-   "understood": "Continuously: if you control at least 1 object (this permanent itself) with all Equipment attached, object (this permanent itself) gets +1/+1, then object (this permanent itself) gains flying."
+   "understood": "Continuously (while you control at least 1 object (this permanent itself) with all Equipment attached): object (this permanent itself) gets +1/+1, then object (this permanent itself) gains flying."
   }
  ],
  "Skyshroud Claim": [
@@ -2112,7 +2112,7 @@
  "Thran Golem": [
   {
    "oracle": "As long as this creature is enchanted, it gets +2/+2 and has flying, first strike, and trample.",
-   "understood": "Continuously: if you control at least 1 object (this permanent itself) with all Aura attached, object (this permanent itself) gets +2/+2, then object (this permanent itself) gains flying, first strike, trample."
+   "understood": "Continuously (while you control at least 1 object (this permanent itself) with all Aura attached): object (this permanent itself) gets +2/+2, then object (this permanent itself) gains flying, first strike, trample."
   }
  ],
  "Three Tree City": [

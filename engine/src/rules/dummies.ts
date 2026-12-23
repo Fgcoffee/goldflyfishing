@@ -2340,6 +2340,75 @@ function attachedCount(words: string): Record<string, unknown> | null {
   return null;
 }
 
+const ATTACHED_CARD_TYPES: Readonly<Record<string, CardType>> = { artifact: CardType.ARTIFACT, creature: CardType.CREATURE, land: CardType.LAND };
+
+/**
+ * "is a [colour] [subtypes] [card types] [with base power and toughness N/M] [with "ability"] [in addition to its
+ * other types]" with at least one card type or a base power and toughness (the plainer "is a Zombie" and "is a Ninja
+ * in addition to its other types" are read below). undefined: not such a phrase; null: one not read.
+ *
+ * CR 205.1a: a card type set replaces the old ones, a subtype set replaces those of its kind (and the subtypes of a
+ * card type it no longer has go). CR 205.1b: "in addition to its other types" keeps them all; "[creature type]
+ * artifact creature" keeps the old card types and replaces only the creature types, which the engine can't express:
+ * read only where the text adds that it loses all other card types (Darksteel Mutation), where it is 205.1a's.
+ * CR 205.3d: a subtype must go with one of the card types it is given. Colour: 105.2c, 613.1e; base power and
+ * toughness: 613.4b; a quoted ability: 613.1f.
+ */
+function attachedTypePhrase(p: string, read: AttachedRead, quotes: readonly string[]): Record<string, unknown>[] | null | undefined {
+  const words = /^is an? (.+)$/.exec(p);
+  if (words === null) return undefined;
+  let rest = words[1]!;
+  const addition = / in addition to its other (?:creature )?types$/.exec(rest);
+  const adding = addition !== null;
+  if (addition !== null) rest = rest.slice(0, addition.index);
+  let quote: string | undefined;
+  const q = / with QUOTE(\d+)$/.exec(rest);
+  if (q !== null) {
+    quote = quotes[Number(q[1])];
+    rest = rest.slice(0, q.index);
+  }
+  let base: [number, number] | undefined;
+  const b = / with base power and toughness (\d+)\/(\d+)$/.exec(rest);
+  if (b !== null) {
+    base = [Number(b[1]), Number(b[2])];
+    rest = rest.slice(0, b.index);
+  }
+  const tokens = rest.split(" ");
+  let colour: number | undefined;
+  if (tokens[0] === "colorless") colour = Color.NONE;
+  else if (tokens[0] !== undefined && ATTACHED_COLOURS[tokens[0]] !== undefined) colour = ATTACHED_COLOURS[tokens[0]];
+  if (colour !== undefined) tokens.shift();
+  let types: CardType = CardType.NONE;
+  const subtypes: string[] = [];
+  for (const w of tokens) {
+    const cardType = ATTACHED_CARD_TYPES[w];
+    if (cardType !== undefined) types |= cardType;
+    // Subtypes come first ("Insect artifact creature").
+    else if (/^[A-Z][a-z]+$/.test(w) && types === CardType.NONE && subtypeKind(w) !== CardType.NONE) subtypes.push(w);
+    else return undefined;
+  }
+  if (types === CardType.NONE && base === undefined && quote === undefined) return undefined;
+  // CR 305.7 when an effect makes something a land and sets a basic land type (Song of the Dryads): whether a
+  // nonland permanent then also loses its abilities isn't settled here; not read.
+  if ((types & CardType.LAND) !== 0 && subtypes.some((s) => (BASIC_LAND_TYPES as readonly string[]).includes(s))) return null;
+  if (subtypes.some((s) => (subtypeKind(s) & (types === CardType.NONE ? CardType.CREATURE : types)) === 0)) return null;
+  const artifactCreature = (types & (CardType.ARTIFACT | CardType.CREATURE)) === (CardType.ARTIFACT | CardType.CREATURE);
+  if (!adding && artifactCreature && !read.losesOtherTypes) return null;
+  if (adding && colour !== undefined) return null;
+  const target = ATTACHED_OBJECT;
+  const out: Record<string, unknown>[] = [];
+  if (types !== CardType.NONE || subtypes.length > 0)
+    out.push({ $: "Effect", kind: ir("EffectKind.ADD_TYPE"), ...(adding ? {} : { rule: "replaces-types" }), targets: target(), duration: 0, ...(types !== CardType.NONE ? { types } : {}), keywords: subtypes, text: p });
+  if (colour !== undefined) out.push({ $: "Effect", kind: ir("EffectKind.SET_COLOR"), targets: target(), duration: 0, colors: colour, text: p });
+  if (base !== undefined) out.push({ $: "Effect", kind: ir("EffectKind.SET_PT"), targets: target(), amount: { $: "Value", constant: base[0] }, amount2: { $: "Value", constant: base[1] }, duration: 0, text: p });
+  if (quote !== undefined) {
+    const ability = ATTACHED_QUOTED[quote];
+    if (ability === undefined || ability.length !== 1) return null;
+    out.push({ $: "Effect", kind: ir("EffectKind.GRANT_ABILITY"), targets: target(), duration: 0, granted_abilities: [{ ...(structuredClone(ability[0]) as unknown as Record<string, unknown>), is_characteristic_defining: false, functions_in: undefined }], text: p });
+  }
+  return out;
+}
+
 function attachedPiece(piece: string, read: AttachedRead, quotes: readonly string[]): Record<string, unknown>[] | null {
   const p = piece.trim();
   const lower = p.toLowerCase();
@@ -2410,6 +2479,12 @@ function attachedPiece(piece: string, read: AttachedRead, quotes: readonly strin
   // CR 613.1f, layer 6: all its abilities, including ones granted earlier (CR 613.7).
   if (lower === "loses all abilities") return [{ $: "Effect", kind: ir("EffectKind.REMOVE_ABILITIES"), targets: target(), duration: 0, text: p }];
   // CR 205.4, 613.1d: a supertype added.
+  // CR 613.1f: "loses all other abilities", with or without the card types and creature types (taken by the type
+  // phrase, `losesOtherTypes`).
+  if (/^loses all other (?:abilities|abilities, card types, and creature types|card types and abilities)$/.test(lower))
+    return [{ $: "Effect", kind: ir("EffectKind.REMOVE_ABILITIES"), rule: "all-other-abilities", targets: target(), duration: 0, text: p }];
+  const typed = attachedTypePhrase(p, read, quotes);
+  if (typed !== undefined) return typed;
   if (lower === "is legendary") return [{ $: "Effect", kind: ir("EffectKind.ADD_TYPE"), targets: target(), duration: 0, supertypes: ir("Supertype.LEGENDARY"), text: p }];
   // CR 105.3, 613.1e: its colour is set ("is black").
   m = /^is (white|blue|black|red|green)$/.exec(p);
@@ -2442,6 +2517,8 @@ const ATTACHED_PIECE_START = /^(?:gets|has|is|can't|can|doesn't|loses|attacks|mu
 
 interface AttachedRead {
   goaded: boolean;
+  /** "it loses all other card types (and creature types)": a type set by "is a ... artifact creature" replaces the old ones. */
+  readonly losesOtherTypes: boolean;
   /** Rules kept as placeholders that hold for the attached creature, worded as its own ("This creature can only attack alone"). */
   placeholders: AttachedPlaceholder[];
 }
@@ -2460,17 +2537,28 @@ interface AttachedPlaceholder {
  * timestamp (CR 613.7e). Null unless every piece is read.
  */
 export function attachedStaticOf(text: string): { effects: Record<string, unknown>[]; goaded: boolean; placeholders: AttachedPlaceholder[] } | null {
-  const m = /^(?:enchanted|equipped) (?:creature|permanent) (.+?)\.?$/i.exec(text.trim());
+  // The noun only says what the Aura can enchant (CR 303.4a); the effect is on the object it's attached to.
+  const m = /^(?:enchanted (?:creature|permanent|artifact|land)|equipped creature) (.+?)\.?$/i.exec(text.trim());
   if (m === null) return null;
   // "power and toughness" is one phrase; protect it from the "and" split.
-  const body = m[1]!.replace(/power and toughness/g, "power&toughness").replace(/Aura and Equipment/g, "Aura&Equipment");
+  const body = m[1]!
+    .replace(/power and toughness/g, "power&toughness")
+    .replace(/Aura and Equipment/g, "Aura&Equipment")
+    .replace(/loses all other abilities, card types, and creature types/g, "loses all other abilities&card types&creature types")
+    .replace(/loses all other card types and abilities/g, "loses all other card types&abilities");
   // Quoted abilities are kept whole: "has "Whenever this creature attacks, you gain 1 life," and ...".
   const quotes: string[] = [];
   const unquoted = body.replace(/"([^"]*)"/g, (_, q: string) => `QUOTE${quotes.push(q.replace(/,$/, "")) - 1}`);
   if (unquoted.includes('"')) return null;
   const pieces: string[] = [];
   for (const raw of unquoted.split(/,\s*(?:and\s+)?|\s+and\s+/)) {
-    const part = raw.trim().replace("power&toughness", "power and toughness").replace("Aura&Equipment", "Aura and Equipment");
+    const part = raw
+      .trim()
+      .replace(/^it (?=loses )/, "")
+      .replace("power&toughness", "power and toughness")
+      .replace("Aura&Equipment", "Aura and Equipment")
+      .replace("abilities&card types&creature types", "abilities, card types, and creature types")
+      .replace("card types&abilities", "card types and abilities");
     if (part === "") return null;
     if (ATTACHED_PIECE_START.test(part)) pieces.push(part);
     // A keyword list goes on ("has flying, vigilance, and lifelink").
@@ -2478,7 +2566,7 @@ export function attachedStaticOf(text: string): { effects: Record<string, unknow
     else return null;
   }
   if (pieces.length < 1) return null;
-  const read: AttachedRead = { goaded: false, placeholders: [] };
+  const read: AttachedRead = { goaded: false, placeholders: [], losesOtherTypes: /loses all other (?:abilities, )?card types/.test(m[1]!) };
   const effects: Record<string, unknown>[] = [];
   for (const piece of pieces) {
     const out = attachedPiece(piece, read, quotes);
@@ -2486,8 +2574,16 @@ export function attachedStaticOf(text: string): { effects: Record<string, unknow
     effects.push(...out);
   }
   // Layer 6 in one ability: a loss beside a grant of the same ability (or of all abilities) would depend on their
-  // order (CR 613.7); not read. "has defender and loses flying" is the same in either order.
-  const removes = effects.filter((e) => num(e.kind as never) === ir("EffectKind.REMOVE_ABILITIES"));
+  // order (CR 613.7); not read. "has defender and loses flying" is the same in either order. "Loses all other
+  // abilities" says the order: everything but what this ability gives is lost, so that loss goes first.
+  // "loses all other card types" only beside a type phrase that sets them (CR 205.1a).
+  if (read.losesOtherTypes && !effects.some((e) => e.rule === "replaces-types" && num(e.types as never) !== CardType.NONE)) return null;
+  const others = effects.filter((e) => e.rule === "all-other-abilities");
+  if (others.length > 0) {
+    for (const e of others) delete e.rule;
+    effects.splice(0, effects.length, ...others, ...effects.filter((e) => !others.includes(e)));
+  }
+  const removes = effects.filter((e) => num(e.kind as never) === ir("EffectKind.REMOVE_ABILITIES") && !others.includes(e));
   const grants = effects.filter((e) => num(e.kind as never) === ir("EffectKind.GRANT_ABILITY"));
   if (removes.length > 0 && grants.length > 0) {
     const lost = removes.flatMap((e) => strs(e.keywords as never).map((k) => k.toLowerCase()));

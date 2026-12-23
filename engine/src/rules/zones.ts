@@ -96,6 +96,10 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
     // CR 122.1: a finality counter exiles it instead.
     prospective = replaced(prospective, { toZone: Zone.EXILE });
   }
+  if (fromZone === Zone.STACK && prospective.toZone === Zone.GRAVEYARD && obj.exiledInsteadOfGraveyard) {
+    // CR 614.1a: "If a spell cast this way would be put into your graveyard, exile it instead" (Kess).
+    prospective = replaced(prospective, { toZone: Zone.EXILE });
+  }
   if (fromZone === Zone.STACK && prospective.toZone !== Zone.EXILE && exiledAsItLeavesTheStack(game, obj)) {
     // CR 702.34a, 702.133a, 702.180a, 702.127a.
     prospective = replaced(prospective, { toZone: Zone.EXILE });

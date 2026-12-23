@@ -1,0 +1,215 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7e7d7f4d-2c22-4803-ba5e-5eb653c25b5e",
+ "name": "Aerial Extortionist",
+ "card_hash": "92c8ec87c06510d20c548643af8977bf",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7e7d7f4d-2c22-4803-ba5e-5eb653c25b5e",
+  "name": "Aerial Extortionist",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Aerial Extortionist",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Bird",
+      "Soldier"
+     ]
+    },
+    "oracle_text": "Flying\nWhenever this creature enters or deals combat damage to a player, exile up to one target nonland permanent. For as long as that card remains exiled, its owner may cast it.\nWhenever another player casts a spell from anywhere other than their hand, draw a card.",
+    "power": "4",
+    "toughness": "3",
+    "colors": 1,
+    "keywords": [
+     "Flying"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 2798,
+  "scryfall_uri": "https://scryfall.com/card/mkc/54/aerial-extortionist?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7e7d7f4d-2c22-4803-ba5e-5eb653c25b5e",
+   "name": "Aerial Extortionist",
+   "face": 0,
+   "face_name": "Aerial Extortionist",
+   "card_hash": "92c8ec87c06510d20c548643af8977bf",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-for-as-long",
+       "text": "For as long as that card remains exiled , its owner may cast it ."
+      }
+     ],
+     "text": "Whenever this creature enters or deals combat damage to a player, exile up to one target nonland permanent. For as long as that card remains exiled, its owner may cast it.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "alternatives": [
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          1
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "when this enters"
+       },
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          61
+         ]
+        },
+        "source": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "to_player": true,
+        "text": "when this deals combat damage to a player"
+       }
+      ],
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "Whenever another player casts a spell from anywhere other than their hand, draw a card.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "not_cast_from": {
+        "$set": [
+         1
+        ]
+       },
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 3
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever this creature enters or deals combat damage to a player, exile up to one target nonland permanent. For as long as that card remains exiled, its owner may cast it.",
+     "reason": "not fully consumed",
+     "consumed": 20,
+     "remaining": [
+      "For",
+      "as",
+      "long",
+      "as",
+      "that",
+      "card",
+      "remains",
+      "exiled",
+      ",",
+      "its",
+      "owner",
+      "may",
+      "cast",
+      "it",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

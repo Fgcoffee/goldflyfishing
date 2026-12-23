@@ -421,6 +421,50 @@ def _spell_that_targets(stream: Stream, spec):
     return replace(spec, targets_matching=replace(targeted, count=None, up_to=False))
 
 
+_CAST_FROM_OWN = frozenset({Zone.HAND, Zone.GRAVEYARD, Zone.LIBRARY})
+
+
+def _spell_cast_from(stream: Stream, spec, players):
+    """"a spell *from your graveyard*", "*from exile*", "this spell *from your
+    hand*", "*from anywhere other than your (their) hand*", "*other than
+    exile*" (CR 601.2a: where it was cast from): ``cast_from`` /
+    ``not_cast_from`` on the spell, which is on the stack. A hand, graveyard
+    or library must be the caster's own ("your" when you cast it, "their"
+    when another player does). Left as before (refused): "from a graveyard"
+    and any other owner."""
+    from dataclasses import replace
+
+    you_cast = players is not None and players.scope is PlayerScope.YOU
+    own = "your" if you_cast else "their"
+    zones = spec.zones
+    if len(zones) == 1 and zones <= _CAST_FROM_OWN | {Zone.EXILE}:
+        # The noun reader took "from your graveyard" as where the spell is.
+        (zone,) = zones
+        if zone is Zone.EXILE and spec.owner is ControllerRelation.ANY:
+            return replace(spec, zones=frozenset({Zone.STACK}), cast_from=zones)
+        if zone in _CAST_FROM_OWN and you_cast and spec.owner is ControllerRelation.YOU:
+            return replace(spec, zones=frozenset({Zone.STACK}), owner=ControllerRelation.ANY, cast_from=zones)
+        return spec
+    # "this spell" is the source, wherever the noun reader put it.
+    if spec.zones != frozenset({Zone.STACK}) and not spec.source_only:
+        return spec
+    look = stream.mark()
+    if stream.accept("from"):
+        other = stream.accept_phrase("anywhere other than")
+        if stream.accept_phrase(f"{own} hand"):
+            zone = Zone.HAND
+        elif other and stream.accept("exile"):
+            zone = Zone.EXILE
+        else:
+            stream.reset(look)
+            return spec
+        if stream.at(","):
+            field = "not_cast_from" if other else "cast_from"
+            return replace(spec, **{field: frozenset({zone})})
+    stream.reset(look)
+    return spec
+
+
 def _cast_spell_on_stack(spec) -> bool:
     """Whether a cast trigger's spell filter asks for the stack. A cast
     spell is on the stack as the trigger is checked (CR 601.2a); "a spell
@@ -2066,7 +2110,11 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             from dataclasses import replace
 
             spec = replace(spec, zones=frozenset({Zone.STACK}))
-        spec = _spell_that_targets(stream, spec)
+        if not ordinal:
+            # "your first spell from your graveyard each turn" counts only such
+            # spells, which the ordinal (every spell cast) doesn't: unread.
+            spec = _spell_that_targets(stream, spec)
+            spec = _spell_cast_from(stream, spec, players)
         if not _cast_spell_on_stack(spec):
             return None
         if ordinal:

@@ -15,6 +15,7 @@
 import { withLevelBands } from "../dummies";
 import type { Ability, Effect, ObjectFilter, Value } from "../../ir";
 import { DEFAULTS as IR_DEFAULTS } from "../../ir/defaults";
+import type { CardDef } from "../../kernel/card";
 import { CardType, Color, Layer, Layout, Supertype, Zone } from "../../kernel/enums";
 import type { CardTypeLine, FaceDef } from "../../kernel/card";
 import { printedNumber } from "../../kernel/card";
@@ -1489,4 +1490,17 @@ function definedByCda(game: Game, obj: GameObject, current: Characteristics): Ch
     chars = replaceCharacteristics(chars, { power: chars.power ?? 0, toughness: chars.toughness ?? 0 });
   }
   return chars;
+}
+
+/**
+ * Printed characteristics of one face (split halves, MDFC faces).
+ * KNOWN: the CR 718.3a prototype face is not built yet (see layers.ts), so a
+ * prototyped cast is judged on the printed characteristics.
+ */
+export function faceCharacteristics(game: Game, obj: GameObject, faceIndex: number): Characteristics {
+  const card = obj.card as CardDef | null;
+  const face = card?.faces[faceIndex];
+  if (card == null || face === undefined) return printedCharacteristics(game, obj);
+  const abilities = game.abilityProvider.abilitiesFor(card, faceIndex);
+  return fromFace(face, [...abilities, ...intrinsicAbilities(face.type_line)]);
 }

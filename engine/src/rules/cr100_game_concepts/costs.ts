@@ -13,7 +13,7 @@ import { CostKindValues } from "../../ir";
 import type { Cost, CostComponent, Value } from "../../ir";
 import { Zone } from "../../kernel/enums";
 import { flag, list, num } from "../ir_read";
-import { fromIR, increasedBy, plus, reducedBy, reducedByMana, isEmpty, substituteX, variableCount, ZERO_COST, type ManaCost } from "../mana/cost";
+import { fromIR, increasedBy, ofAnyType, plus, reducedBy, reducedByMana, isEmpty, substituteX, variableCount, ZERO_COST, type ManaCost } from "../mana/cost";
 import { CastError } from "../cr600_spells_and_abilities/cast_error";
 import { effectResult } from "./numbers";
 
@@ -102,6 +102,8 @@ export interface TotalCost {
   isAlternative: boolean;
   manaReduction: ManaCost;
   unpayable: boolean;
+  /** CR 609.4b: mana of any type can be spent on it. */
+  anyType: boolean;
 }
 
 export function newTotalCost(fields: Partial<TotalCost> = {}): TotalCost {
@@ -114,6 +116,7 @@ export function newTotalCost(fields: Partial<TotalCost> = {}): TotalCost {
     isAlternative: false,
     manaReduction: ZERO_COST,
     unpayable: false,
+    anyType: false,
     ...fields,
   };
 }
@@ -132,7 +135,8 @@ export function finalMana(total: TotalCost): ManaCost {
   let cost = substituteX(total.base, total.xValue);
   cost = increasedBy(cost, total.increase);
   if (!isEmpty(total.manaReduction)) cost = reducedByMana(cost, total.manaReduction);
-  return reducedBy(cost, total.reduction);
+  cost = reducedBy(cost, total.reduction);
+  return total.anyType ? ofAnyType(cost) : cost;
 }
 
 /** The whole thing as one payable cost: final mana plus the other components. */

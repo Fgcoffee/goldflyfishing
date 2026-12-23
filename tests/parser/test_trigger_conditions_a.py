@@ -7,7 +7,7 @@ import pytest
 from mtgfish.data.db import CardDatabase
 from mtgfish.parser.tokens import Stream
 from mtgfish.parser.triggers import parse_trigger
-from mtgfish.rules.kernel.enums import CardType
+from mtgfish.rules.kernel.enums import CardType, Zone
 from mtgfish.rules.kernel.events import EventKind
 from mtgfish.rules.kernel.query import ControllerRelation, PlayerScope
 
@@ -91,3 +91,54 @@ def test_refused_wordings_stay_partly_read(text):
     whole = t is not None and stream.tokens[stream.mark() - 1].text == ","
     assert not whole
     assert t is None or t.subject is None or t.subject.targets_matching is None
+
+
+# -- where the spell was cast from (CR 601.2a) -------------------------------
+
+
+def _zones(zones):
+    return {z.name for z in zones}
+
+
+@pytest.mark.parametrize(
+    ("text", "cast_from", "not_cast_from"),
+    [
+        ("Whenever you cast a spell from anywhere other than your hand, draw a card.", set(), {"HAND"}),
+        ("Whenever an opponent casts a spell from anywhere other than their hand, draw a card.", set(), {"HAND"}),
+        ("Whenever another player casts a spell from anywhere other than their hand, draw a card.", set(), {"HAND"}),
+        ("Whenever you cast a spell from your graveyard, draw a card.", {"GRAVEYARD"}, set()),
+        ("Whenever a player casts a spell from exile, draw a card.", {"EXILE"}, set()),
+        ("When you cast this spell from your hand, draw a card.", {"HAND"}, set()),
+        ("When you cast this spell from anywhere other than exile, draw a card.", set(), {"EXILE"}),
+    ],
+)
+def test_cast_from(text, cast_from, not_cast_from):
+    t, whole = _read(text)
+    assert whole
+    assert t.event_kinds == frozenset({EventKind.CAST_SPELL})
+    assert _zones(t.subject.cast_from) == cast_from
+    assert _zones(t.subject.not_cast_from) == not_cast_from
+    assert t.subject.source_only or t.subject.zones == frozenset({Zone.STACK})
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # Any graveyard, or someone else's: not the caster's own zone.
+        "Whenever a player casts a spell from a graveyard, draw a card.",
+        "Whenever an opponent casts a spell from your graveyard, draw a card.",
+        "Whenever you cast a spell from anywhere other than their hand, draw a card.",
+    ],
+)
+def test_cast_from_refused(text):
+    stream = Stream.of(text)
+    t = parse_trigger(stream)
+    assert t is None or stream.tokens[stream.mark() - 1].text != ","
+
+
+def test_ordinal_with_cast_from_is_refused():
+    # Sevinne: the first spell *from your graveyard* each turn, not the first spell.
+    stream = Stream.of("Whenever you cast your first instant or sorcery spell from your graveyard each turn, copy that spell.")
+    t = parse_trigger(stream)
+    assert t is None or not t.subject.cast_from
+
