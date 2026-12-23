@@ -177,6 +177,12 @@ class TriggerCondition:
     #: resolution - "when this spell is put into a graveyard during its
     #: resolution", which a countered spell is not.
     during_own_resolution: bool = False
+    #: "Whenever you cast a spell that targets this creature, put a +1/+1
+    #: counter on *it*", "a spell that targets only a single creature, gain
+    #: control of *that creature*": the effect's "it" is what the spell
+    #: targets (the subject's ``targets_matching``, CR 115.1, 601.2c), not the
+    #: spell the event is about. False: the event's object, as for any trigger.
+    remembers_target: bool = False
 
     text: str = ""
 

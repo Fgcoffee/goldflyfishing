@@ -1287,6 +1287,29 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): the effect's "it" is the spell's one
+  target; "during your main phase".** "Whenever you cast a spell that
+  targets this creature, put a +1/+1 counter on *it*" (Fabled Hero, Sage
+  of Hours, Bloodcrazed Hoplite, Lagonna-Band Trailblazer, Favored
+  Hoplite's "prevent all damage ... to it") and "a spell that targets only
+  a single creature, gain control of *that creature*" (Loki, God of Lies):
+  the body reads "it" as what the trigger is about, which for a cast
+  trigger is the spell; these were refused. New TriggerCondition field
+  `remembers_target` (default false): "it" is the object the spell targets
+  that the trigger asked about, as chosen while it was cast (CR 601.2c,
+  115.1) - this creature, or the one target of "targets only a single"
+  (CR 115.9c) - and one that has since changed zones is a new object and
+  isn't it (CR 400.7). Both engines (`spellsTarget` / `_spell_target`);
+  schema regenerated. Refused still: "a spell that targets a creature you
+  control, ... that creature" (which one, if it targets two?), and any such
+  effect that speaks of spells or copies ("copy it" could be the spell).
+  "During your main phase" (Dovin's Acuity): your turn and a main phase,
+  either of the two (CR 505.1), as an intervening "if" like the other
+  "during" tails. Tests: `triggers_a_real.test.ts` (Fabled Hero's counter
+  on the Hero; none once it has left and come back; Loki takes the Bears,
+  untapped and hasty; Shock at a player doesn't trigger Loki; Dovin's
+  Acuity in your main phase, not in combat or on the opponent's turn),
+  `tests/rules/test_remembers_target.py`.
 - **Triggers, list A (23 Dec): "your first spell with {X} in its mana
   cost each turn", "your first outlaw spell each turn".** Ordinals that
   count only what they name (F132, CR 603.2): the mana cost is a

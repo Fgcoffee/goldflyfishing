@@ -3,6 +3,7 @@
 // the trigger event is the casting (CR 603.2, 601.2i); the targets it looks
 // at are the ones chosen while the spell was cast (CR 601.2c, 115.1).
 import { attach } from "../../src/rules/cr100_game_concepts/actions";
+import { hasKeyword } from "../../src/rules/cr200_parts_of_a_card/characteristics";
 import "../../src/rules/match";
 import "../../src/rules/cr600_spells_and_abilities/replacement";
 import { describe, expect, it } from "vitest";
@@ -587,5 +588,60 @@ describe("your first outlaw spell each turn: Discreet Retreat (F132)", () => {
     expect(castPlain(b, 0, "Spectral Sailor", [Color.BLUE], 0)).toBe(1);
     resolveAll(b);
     expect(castPlain(b, 0, "Spectral Sailor", [Color.BLUE], 0)).toBe(0);
+  });
+});
+
+describe("an instant spell during your main phase: Dovin's Acuity", () => {
+  it("Shock in your main phase triggers; in combat, or in the opponent's main phase, it doesn't (CR 505.1)", () => {
+    const b = board();
+    b.play("Dovin's Acuity", 0);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(1);
+    resolveAll(b);
+    b.game.phase = Phase.COMBAT;
+    b.game.step = Step.DECLARE_ATTACKERS;
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    const theirs = board(1);
+    theirs.play("Dovin's Acuity", 0);
+    theirs.game.priorityPlayer = 0;
+    expect(castPlain(theirs, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+  });
+});
+
+describe("the effect's \"it\" is the spell's target (remembers_target): Fabled Hero, Loki, God of Lies", () => {
+  it("Giant Growth on Fabled Hero puts the counter on the Hero, not on the spell", () => {
+    const b = board();
+    const hero = b.play("Fabled Hero", 0);
+    expect(cast(b, 0, "Giant Growth", Color.GREEN, 0, [hero.id])).toBe(1);
+    resolveAll(b);
+    expect(counterCount(current(b, hero), "+1/+1")).toBe(1);
+  });
+
+  it("a Hero that left and came back is a new object: no counter (CR 400.7)", () => {
+    const b = board();
+    const hero = b.play("Fabled Hero", 0);
+    expect(cast(b, 0, "Giant Growth", Color.GREEN, 0, [hero.id])).toBe(1);
+    const back = moveObject(b.game, moveObject(b.game, hero, Zone.EXILE)!, Zone.BATTLEFIELD)!;
+    resolveAll(b);
+    expect(counterCount(current(b, back), "+1/+1")).toBe(0);
+  });
+
+  it("Loki: Giant Growth on the opponent's Bears gains control of the Bears, untapped and hasty, on your turn", () => {
+    const b = board();
+    b.play("Loki, God of Lies", 0);
+    const bears = b.play("Grizzly Bears", 1);
+    bears.tapped = true;
+    expect(cast(b, 0, "Giant Growth", Color.GREEN, 0, [bears.id])).toBe(1);
+    resolveAll(b);
+    const now = current(b, bears);
+    expect(now.controller).toBe(0);
+    expect(now.tapped).toBe(false);
+    expect(hasKeyword(characteristicsOf(b.game, now), "Haste")).toBe(true);
+  });
+
+  it("Loki: Shock at a player has no creature target: no trigger", () => {
+    const b = board();
+    b.play("Loki, God of Lies", 0);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
   });
 });

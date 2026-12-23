@@ -461,3 +461,51 @@ def test_first_spell_with_x_and_x_in_the_effect_refused():
 def test_first_outlaw_spell_each_turn():
     t, whole = _read("Whenever you cast your first outlaw spell each turn, you draw a card and you lose 1 life.")
     assert whole and t.ordinal == 1 and len(t.subject.subtypes_any) == 5 and t.subject.count is None
+
+
+# -- the effect's "it" is the spell's one target (remembers_target) ----------
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Whenever you cast a spell that targets this creature, put a +1/+1 counter on it.",
+        "Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature and prevent all damage that would be dealt to it this turn.",
+        "Whenever you cast a spell that targets only a single creature, gain control of that creature until end of turn.",
+    ],
+)
+def test_effect_names_the_one_target(text):
+    t, whole = _read(text)
+    assert whole and t.remembers_target
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # More than one object could be "that creature".
+        "Whenever you cast a spell that targets a creature you control, put a +1/+1 counter on that creature.",
+        # "It" could be the spell.
+        "Whenever you cast a spell that targets only a single creature, copy it.",
+        "Whenever you cast a spell that targets this creature, that spell's controller may put a counter on it.",
+    ],
+)
+def test_effect_names_a_target_refused(text):
+    stream = Stream.of(text)
+    t = parse_trigger(stream)
+    assert t is None or stream.tokens[stream.mark() - 1].text != ","
+
+
+def test_effect_without_it_doesnt_remember_the_target():
+    t, whole = _read("Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature.")
+    assert whole and not t.remembers_target
+
+
+# -- "during your main phase" (CR 505.1) -------------------------------------
+
+
+def test_during_your_main_phase():
+    t, whole = _read("Whenever you cast an instant spell during your main phase, you may return this enchantment to its owner's hand.")
+    assert whole
+    cond = t.intervening_if
+    assert cond.kind is ConditionKind.AND
+    assert {c.kind for c in cond.operands} == {ConditionKind.IS_YOUR_TURN, ConditionKind.IS_MAIN_PHASE}
