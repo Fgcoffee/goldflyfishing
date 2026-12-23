@@ -95,6 +95,7 @@ export function playLand(game: Game, playerId: PlayerId, act: Action, options: P
   if (!mayPlayAnotherLand(game, p.id)) throw new CastError("land drop already used this turn");
   // CR 101.2: "players can't play lands" stops this as well as the land drop offered.
   if (prohibited(game, Act.PLAY_LAND, { obj, player: playerId }) !== null) throw new CastError("an effect prohibits playing that land");
+  const playedFrom = obj.zone; // "play a land from exile" (CR 305.1) asks where it was played from
   const permission = options.atPriority && obj.zone !== Zone.HAND ? permissionsToPlay(game, Act.PLAY_LAND, obj, playerId, faceCharacteristics(game, obj, act.faceIndex))[0] ?? null : null;
   const permanent = moveObject(game, obj, Zone.BATTLEFIELD, { toPlayer: playerId });
   recordUse(game, permission);
@@ -103,7 +104,7 @@ export function playLand(game: Game, playerId: PlayerId, act: Action, options: P
   invalidateAllCharacteristics(game);
   p.landsPlayed += 1;
   logRecord(game, `${p.name} plays ${nameOf(game, permanent)}`, { kind: "land", player: playerId });
-  emit(game, event(EventKind.LAND_PLAYED, { objectId: permanent.id, player: playerId }));
+  emit(game, event(EventKind.LAND_PLAYED, { objectId: permanent.id, player: playerId, fromZone: playedFrom }));
   return true;
 }
 

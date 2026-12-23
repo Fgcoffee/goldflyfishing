@@ -402,3 +402,31 @@ def test_cast_while_refers_back_refused():
     stream = Stream.of("Whenever you cast a spell while its power is 4 or greater, draw a card.")
     t = parse_trigger(stream)
     assert t is None or stream.tokens[stream.mark() - 1].text != ","
+
+
+# -- "play a land or cast a spell" ------------------------------------------
+
+
+def test_play_or_cast():
+    t, whole = _read("Whenever you play a land or cast a spell, draw a card.")
+    assert whole
+    land, cast = t.alternatives
+    assert land.event_kinds == frozenset({EventKind.LAND_PLAYED}) and not land.from_zones
+    assert cast.event_kinds == frozenset({EventKind.CAST_SPELL}) and not cast.subject.cast_from
+
+
+def test_play_or_cast_from_exile():
+    t, whole = _read("Whenever a player plays a land from exile or casts a spell from exile, draw a card.")
+    assert whole
+    land, cast = t.alternatives
+    assert land.from_zones == frozenset({Zone.EXILE}) and land.subject.zones == frozenset({Zone.BATTLEFIELD})
+    assert cast.subject.cast_from == frozenset({Zone.EXILE})
+    assert cast.players.scope is PlayerScope.EACH_PLAYER
+
+
+def test_play_or_cast_one_sided_origin_refused():
+    stream = Stream.of(
+        "Whenever you play a land or cast a spell from anywhere other than your hand, this enchantment deals 1 damage to each opponent."
+    )
+    t = parse_trigger(stream)
+    assert t is None or not t.alternatives
