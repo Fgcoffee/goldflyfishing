@@ -405,6 +405,11 @@ def holds(
     if kind is ConditionKind.ATTACKING_PLAYER_WITH_MOST_LIFE:
         return _attacking_the_most_life(game, source)
 
+    if kind is ConditionKind.YOU_HAVE_MOST_LIFE:
+        # No player still in the game has more life than you (a tie counts).
+        living = [p.life for p in game.players if not p.has_lost]
+        return bool(living) and game.player(controller).life >= max(living)
+
     if kind is ConditionKind.IS_HARNESSED:
         obj = game.objects.get(source)
         return bool(obj is not None and obj.harnessed and obj.zone is Zone.BATTLEFIELD)

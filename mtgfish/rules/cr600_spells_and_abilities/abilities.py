@@ -69,6 +69,12 @@ class TriggerCondition:
     players: PlayerFilter | None = None
 
     intervening_if: Condition = ALWAYS
+    #: Part of the trigger event itself, checked only as the event happens
+    #: and never again on resolution (CR 603.2): "whenever this creature
+    #: attacks *while you control a creature with power 4 or greater*". Only
+    #: an "if" right after the trigger condition is an intervening "if"
+    #: (CR 603.4); "while" is not. ALWAYS means no constraint.
+    trigger_if: Condition = ALWAYS
 
     #: "Whenever a player casts their *second* spell each turn": the trigger
     #: fires on the nth such event of the turn and on no other. Zero means

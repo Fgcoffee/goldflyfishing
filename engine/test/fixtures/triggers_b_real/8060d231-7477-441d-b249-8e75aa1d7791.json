@@ -1,0 +1,135 @@
+{
+ "ir_version": 2,
+ "oracle_id": "8060d231-7477-441d-b249-8e75aa1d7791",
+ "name": "Ravening Warg",
+ "card_hash": "5fbe1c814e7e5516fa84636bf3f8cc25",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "8060d231-7477-441d-b249-8e75aa1d7791",
+  "name": "Ravening Warg",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Ravening Warg",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Wolf"
+     ]
+    },
+    "oracle_text": "Deathtouch\nFerocious — Whenever this creature attacks while you control a creature with power 4 or greater, you gain 2 life.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 4,
+    "keywords": [
+     "Ferocious",
+     "Deathtouch"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 16788,
+  "scryfall_uri": "https://scryfall.com/card/hob/80/ravening-warg?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "8060d231-7477-441d-b249-8e75aa1d7791",
+   "name": "Ravening Warg",
+   "face": 0,
+   "face_name": "Ravening Warg",
+   "card_hash": "5fbe1c814e7e5516fa84636bf3f8cc25",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Deathtouch",
+     "keyword": "Deathtouch"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 51,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "text": "gain life"
+      }
+     ],
+     "text": "Whenever this creature attacks while you control a creature with power 4 or greater, you gain 2 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "trigger_if": {
+       "$": "Condition",
+       "kind": 5,
+       "filter": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1,
+        "power": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 4
+         }
+        }
+       },
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "text": "if you control ..."
+      },
+      "text": "when this attacks while ..."
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

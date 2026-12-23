@@ -7,13 +7,14 @@ import "../../src/rules/match";
 import "../../src/rules/cr600_spells_and_abilities/replacement";
 import { describe, expect, it } from "vitest";
 import { Phase, Step, Zone } from "../../src/kernel/enums";
-import { player } from "../../src/kernel/game";
-import type { GameObject } from "../../src/kernel/gameobject";
+import { createObject, player } from "../../src/kernel/game";
+import { counterCount, type GameObject } from "../../src/kernel/gameobject";
 import type { ObjectId, PlayerId } from "../../src/kernel/ids";
+import { destroy } from "../../src/rules/cr100_game_concepts/actions";
 import { PassingAgent, settle } from "../../src/rules/cr100_game_concepts/priority";
 import { declareAttackers, declareBlockers, type Defender } from "../../src/rules/cr500_turn_structure/combat";
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
-import { EXTRA_ABILITIES, ExtraBoard, extraDocument } from "./extra_cards";
+import { EXTRA_ABILITIES, ExtraBoard, extraCard, extraDocument } from "./extra_cards";
 
 /** Player 0 declares `attackers` (each at player 1 unless told); the attack triggers resolve; returns how many. */
 function attack(b: ExtraBoard, attackers: (GameObject | [GameObject, Defender])[]): number {
@@ -22,6 +23,8 @@ function attack(b: ExtraBoard, attackers: (GameObject | [GameObject, Defender])[
   g.phase = Phase.COMBAT;
   g.step = Step.DECLARE_ATTACKERS;
   const pairs = attackers.map((a): [ObjectId, Defender] => (Array.isArray(a) ? [a[0].id, a[1]] : [a.id, 1 as PlayerId]));
+  // A fresh combat each time: last attack's creatures are untapped again.
+  for (const [id] of pairs) g.objects.get(id)!.tapped = false;
   g.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map(pairs) }));
   declareAttackers(g);
   settle(g);
@@ -231,5 +234,85 @@ describe("group 2: attacks you / a planeswalker you control / one of your oppone
 
   it("'one or more creatures attack one of your opponents' (Frenzied Gorespawn) isn't read: its trigger stays off", () => {
     expect(unread("Frenzied Gorespawn")).toBe(true);
+  });
+});
+
+describe("group 3: attacks while ..., attacks the player with the most life (CR 603.2, not an intervening if, CR 603.4)", () => {
+  it("Ravening Warg: triggers only while you control a creature with power 4 or greater", () => {
+    const b = new ExtraBoard();
+    const warg = b.play("Ravening Warg", 0);
+    const life = player(b.game, 0).life;
+    expect(attack(b, [warg])).toBe(0);
+    expect(player(b.game, 0).life).toBe(life);
+    b.play("Colossal Dreadmaw", 0);
+    expect(attack(b, [warg])).toBe(1);
+    expect(player(b.game, 0).life).toBe(life + 2);
+  });
+
+  it("Ravening Warg: the state isn't checked again on resolution", () => {
+    const b = new ExtraBoard();
+    const warg = b.play("Ravening Warg", 0);
+    const maw = b.play("Colossal Dreadmaw", 0);
+    const life = player(b.game, 0).life;
+    const g = b.game;
+    g.activePlayer = 0;
+    g.phase = Phase.COMBAT;
+    g.step = Step.DECLARE_ATTACKERS;
+    g.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map([[warg.id, 1 as PlayerId]]) }));
+    declareAttackers(g);
+    settle(g);
+    expect(g.stack.length).toBe(1);
+    destroy(g, maw);
+    settle(g);
+    while (g.stack.length > 0) {
+      resolveTop(g);
+      settle(g);
+    }
+    expect(player(g, 0).life).toBe(life + 2);
+  });
+
+  it("Pugnacious Hammerskull: a stun counter only while you control no other Dinosaur", () => {
+    const b = new ExtraBoard();
+    const skull = b.play("Pugnacious Hammerskull", 0);
+    attack(b, [skull]);
+    expect(counterCount(skull, "stun")).toBe(1);
+    const b2 = new ExtraBoard();
+    const skull2 = b2.play("Pugnacious Hammerskull", 0);
+    b2.play("Colossal Dreadmaw", 0);
+    expect(attack(b2, [skull2])).toBe(0);
+    expect(counterCount(skull2, "stun")).toBe(0);
+  });
+
+  it("Moon-Boy: +1/+1 while you control a Dinosaur", () => {
+    const b = new ExtraBoard();
+    const moon = b.play("Moon-Boy, Dino Rider", 0);
+    const base = b.chars(moon).power ?? 0;
+    expect(attack(b, [moon])).toBe(0);
+    b.play("Colossal Dreadmaw", 0);
+    expect(attack(b, [moon])).toBe(1);
+    b.game.epoch += 1;
+    expect(b.chars(moon).power).toBe(base + 1);
+  });
+
+  it("Preacher of the Schism: a Vampire attacking the player with the most life; a card while you have the most life", () => {
+    const b = new ExtraBoard(3);
+    const preacher = b.play("Preacher of the Schism", 0);
+    player(b.game, 0).life = 40;
+    player(b.game, 1).life = 30;
+    player(b.game, 2).life = 35;
+    for (let i = 0; i < 3; i += 1) createObject(b.game, extraCard("Grizzly Bears"), 0, Zone.LIBRARY);
+    const hand = () => [...b.game.objects.values()].filter((o) => o.zone === Zone.HAND && o.owner === 0).length;
+    const before = hand();
+    // Player 1 has less life than player 2: no Vampire; player 0 has the most: a card, 1 life lost.
+    expect(attack(b, [[preacher, 1 as PlayerId]])).toBe(1);
+    expect([...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && b.chars(o).name === "Vampire").length).toBe(0);
+    expect(player(b.game, 0).life).toBe(39);
+    expect(hand()).toBe(before + 1);
+    // Now attack player 2, who doesn't have more life than everyone (player 0 has 39): no Vampire either.
+    player(b.game, 2).life = 50;
+    expect(attack(b, [[preacher, 2 as PlayerId]])).toBe(1);
+    expect(player(b.game, 0).life).toBe(39);
+    expect(hand()).toBe(before + 1);
+    expect([...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && b.chars(o).name === "Vampire").length).toBe(1);
   });
 });
