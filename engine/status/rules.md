@@ -1287,6 +1287,17 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): where the spell was cast from.** Cast
+  triggers read "a spell from anywhere other than your (their) hand", "from
+  your graveyard", "from exile", "this spell from your hand", "this spell
+  from anywhere other than exile" (CR 601.2a): ObjectFilter `cast_from` /
+  `not_cast_from` against the spell's `castFrom`. A hand, graveyard or
+  library is the caster's own: a card there is its owner's (CR 400.3), so
+  the spell's owner is its controller; a commander cast from the command
+  zone is "other than your hand". Refused (as before): "from a graveyard",
+  "an opponent casts a spell from your graveyard". Tests:
+  `triggers_a_real.test.ts` (Vega, the Watcher; Ghostly Pilferer; Ominous
+  Roost; Think Twice's flashback).
 - **Triggers, list A (23 Dec): "a spell that targets ...".** Cast triggers
   read "a spell that targets this creature / a creature you control / a
   creature an opponent controls / an artifact or land" (heroic, CR

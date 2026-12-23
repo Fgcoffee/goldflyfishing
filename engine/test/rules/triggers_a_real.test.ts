@@ -140,3 +140,64 @@ describe("cast an Aura spell that targets a creature an opponent controls: Grakk
     expect(handSize(b, 0)).toBe(hand + 1);
   });
 });
+
+// Where the spell was cast from (CR 601.2a). A card in a hand or graveyard
+// is in its owner's (CR 400.3), so "your hand" is the caster's own.
+/** Cast Think Twice from this zone for this player; how many triggers went on the stack above it. */
+function castThinkTwice(b: ExtraBoard, who: PlayerId, zone: Zone): number {
+  const card = createObject(b.game, extraCard("Think Twice"), who, zone);
+  b.game.epoch += 1;
+  addMana(player(b.game, who).manaPool, manaKind(Color.BLUE), 1);
+  addMana(player(b.game, who).manaPool, manaKind(Color.NONE), 2);
+  const act = legalActions(b.game, who).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === card.id);
+  expect(act, `Think Twice offered from zone ${zone}`).toBeDefined();
+  expect(perform(b.game, who, { ...act! })).toBe(true);
+  const before = b.game.stack.length;
+  settle(b.game);
+  return b.game.stack.length - before;
+}
+
+describe("cast a spell from anywhere other than your hand: Vega, the Watcher", () => {
+  it("from your hand: nothing; flashed back from your graveyard: draws", () => {
+    const b = board();
+    b.play("Vega, the Watcher", 0);
+    expect(castThinkTwice(b, 0, Zone.HAND)).toBe(0);
+    resolveAll(b);
+    const hand = handSize(b, 0);
+    expect(castThinkTwice(b, 0, Zone.GRAVEYARD)).toBe(1);
+    resolveAll(b);
+    expect(handSize(b, 0)).toBe(hand + 2); // Vega's card and Think Twice's
+  });
+});
+
+describe("an opponent casts a spell from anywhere other than their hand: Ghostly Pilferer", () => {
+  it("their flashback draws you a card; their spell from hand, or yours from a graveyard, doesn't", () => {
+    const b = board(1);
+    b.play("Ghostly Pilferer", 0);
+    expect(castThinkTwice(b, 1, Zone.HAND)).toBe(0);
+    resolveAll(b);
+    const hand = handSize(b, 0);
+    expect(castThinkTwice(b, 1, Zone.GRAVEYARD)).toBe(1);
+    resolveAll(b);
+    expect(handSize(b, 0)).toBe(hand + 1);
+  });
+
+  it("your own flashback doesn't (an opponent casts)", () => {
+    const b = board();
+    b.play("Ghostly Pilferer", 0);
+    expect(castThinkTwice(b, 0, Zone.GRAVEYARD)).toBe(0);
+  });
+});
+
+describe("cast a spell from your graveyard: Ominous Roost", () => {
+  it("flashback makes a Bird; a spell from hand doesn't", () => {
+    const b = board();
+    b.play("Ominous Roost", 0);
+    expect(castThinkTwice(b, 0, Zone.HAND)).toBe(0);
+    resolveAll(b);
+    const before = yours(b, 0);
+    expect(castThinkTwice(b, 0, Zone.GRAVEYARD)).toBe(1);
+    resolveAll(b);
+    expect(yours(b, 0)).toBe(before + 1);
+  });
+});
