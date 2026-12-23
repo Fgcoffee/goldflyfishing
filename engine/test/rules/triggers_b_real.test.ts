@@ -7,13 +7,16 @@ import "../../src/rules/match";
 import "../../src/rules/cr600_spells_and_abilities/replacement";
 import { describe, expect, it } from "vitest";
 import { Phase, Step, Zone } from "../../src/kernel/enums";
+import { event, EventKind } from "../../src/kernel/events";
 import { createObject, player } from "../../src/kernel/game";
 import { counterCount, type GameObject } from "../../src/kernel/gameobject";
 import type { ObjectId, PlayerId } from "../../src/kernel/ids";
 import { destroy } from "../../src/rules/cr100_game_concepts/actions";
+import { emit } from "../../src/rules/emit";
 import { PassingAgent, settle } from "../../src/rules/cr100_game_concepts/priority";
 import { declareAttackers, declareBlockers, type Defender } from "../../src/rules/cr500_turn_structure/combat";
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
+import { announceTargets } from "../../src/rules/cr600_spells_and_abilities/targeting";
 import { EXTRA_ABILITIES, ExtraBoard, extraCard, extraDocument } from "./extra_cards";
 
 /** Player 0 declares `attackers` (each at player 1 unless told); the attack triggers resolve; returns how many. */
@@ -130,11 +133,8 @@ describe("group 1: blocks a creature / blocks or becomes blocked by a creature (
     expect(b.chars(drake).power).toBe(2);
   });
 
-  it("Wall of Tears (the attacker returned at end of combat) isn't read yet: its trigger stays off", () => {
-    expect(unread("Wall of Tears")).toBe(true);
-    const tears = extraDocument("Wall of Tears");
-    const ability = EXTRA_ABILITIES.abilitiesFor({ name: tears.name }, 0);
-    expect(ability.some((a) => String(a.text ?? "").startsWith("Whenever this creature blocks a creature"))).toBe(false);
+  it("Wall of Tears: the attacker it blocked returns to its owner's hand at end of combat (read since group 5)", () => {
+    expect(unread("Wall of Tears")).toBe(false);
   });
 });
 
@@ -314,5 +314,116 @@ describe("group 3: attacks while ..., attacks the player with the most life (CR 
     expect(player(b.game, 0).life).toBe(39);
     expect(hand()).toBe(before + 1);
     expect([...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && b.chars(o).name === "Vampire").length).toBe(1);
+  });
+});
+
+describe("group 4: becomes the target of a spell or ability [you control] for the first time each turn (CR 603.2)", () => {
+  /** `caster` puts Giant Growth on the stack targeting `target`: the targeting is announced (CR 115.1, 601.2c). */
+  function target(b: ExtraBoard, caster: PlayerId, obj: GameObject): void {
+    const spell = createObject(b.game, extraCard("Giant Growth"), caster, Zone.STACK);
+    spell.targets = [[obj.id]];
+    announceTargets(b.game, spell, caster);
+    settle(b.game);
+  }
+  const triggersOn = (b: ExtraBoard, obj: GameObject): number => b.game.stack.filter((id) => b.game.objects.get(id)?.source === obj.id).length;
+
+  it("Heartfire Hero: only the first targeting by your own spells each turn", () => {
+    const b = new ExtraBoard();
+    const hero = b.play("Heartfire Hero", 0);
+    target(b, 1, hero); // an opponent's spell: doesn't trigger, doesn't count
+    expect(triggersOn(b, hero)).toBe(0);
+    target(b, 0, hero); // the first by you this turn
+    expect(triggersOn(b, hero)).toBe(1);
+    resolveTop(b.game); // the trigger, above the spell: a +1/+1 counter on the Hero itself
+    expect(counterCount(hero, "+1/+1")).toBe(1);
+    target(b, 0, hero); // the second: no
+    expect(triggersOn(b, hero)).toBe(0);
+  });
+
+  it("Heartfire Hero: a new turn counts afresh", () => {
+    const b = new ExtraBoard();
+    const hero = b.play("Heartfire Hero", 0);
+    target(b, 0, hero);
+    expect(triggersOn(b, hero)).toBe(1);
+    b.game.turnHistory.clear(); // as at the start of a turn (turn.ts)
+    target(b, 0, hero);
+    expect(triggersOn(b, hero)).toBe(2);
+  });
+
+  it("Angelic Cub: the first targeting by anyone's spell each turn, an opponent's included", () => {
+    const b = new ExtraBoard();
+    const cub = b.play("Angelic Cub", 0);
+    target(b, 1, cub);
+    expect(triggersOn(b, cub)).toBe(1);
+    target(b, 0, cub);
+    expect(triggersOn(b, cub)).toBe(1);
+  });
+});
+
+describe("group 5: the other creature named in a delayed trigger (CR 509.3b, 509.3d, 603.7c)", () => {
+  /** The end of combat step begins: delayed "at end of combat" abilities trigger and resolve (CR 511.2). */
+  function endOfCombat(b: ExtraBoard): void {
+    b.game.step = Step.END_OF_COMBAT;
+    emit(b.game, event(EventKind.STEP_BEGAN, { player: 0, amount: Step.END_OF_COMBAT }));
+    settle(b.game);
+    while (b.game.stack.length > 0) {
+      resolveTop(b.game);
+      settle(b.game);
+    }
+  }
+
+  it("Kaijin of the Vanishing Touch: the attacker it blocked returns to its owner's hand at end of combat, not before", () => {
+    const b = new ExtraBoard();
+    const bears = b.play("Grizzly Bears", 0);
+    const kaijin = b.play("Kaijin of the Vanishing Touch", 1);
+    combat(b, [bears], [[kaijin, [bears]]]);
+    expect(onBattlefield(b, bears)).toBe(true);
+    endOfCombat(b);
+    expect(onBattlefield(b, bears)).toBe(false);
+    expect([...b.game.objects.values()].some((o) => o.zone === Zone.HAND && o.owner === 0 && b.chars(o).name === "Grizzly Bears")).toBe(true);
+    expect(onBattlefield(b, kaijin)).toBe(true);
+  });
+
+  it("Tolarian Entrancer: gains control of the creature that blocked it, at end of combat", () => {
+    const b = new ExtraBoard();
+    const entrancer = b.play("Tolarian Entrancer", 0);
+    const giant = b.play("Hill Giant", 1);
+    combat(b, [entrancer], [[giant, [entrancer]]]);
+    expect(giant.controller).toBe(1);
+    endOfCombat(b);
+    expect(giant.controller).toBe(0);
+    expect(entrancer.controller).toBe(0);
+  });
+
+  it("Sawtooth Ogre blocked by two creatures: 1 damage to each at end of combat", () => {
+    const b = new ExtraBoard();
+    const ogre = b.play("Sawtooth Ogre", 0);
+    const x = b.play("Hill Giant", 1);
+    const y = b.play("Serra Angel", 1);
+    combat(b, [ogre], [[x, [ogre]], [y, [ogre]]]);
+    const [dx, dy] = [x.damage, y.damage];
+    endOfCombat(b);
+    expect(x.damage).toBe(dx + 1);
+    expect(y.damage).toBe(dy + 1);
+  });
+
+  it("Thicket Basilisk: a Wall blocking it isn't named (non-Wall), so nothing happens to it", () => {
+    const b = new ExtraBoard();
+    const basilisk = b.play("Thicket Basilisk", 0);
+    const wall = b.play("Wall of Frost", 1);
+    expect(combat(b, [basilisk], [[wall, [basilisk]]])).toBe(1); // Wall of Frost's own trigger only
+    endOfCombat(b);
+    expect(onBattlefield(b, wall)).toBe(true);
+  });
+
+  it("Thicket Basilisk: the creature that blocked it is destroyed at end of combat", () => {
+    const b = new ExtraBoard();
+    const basilisk = b.play("Thicket Basilisk", 0);
+    const bears = b.play("Grizzly Bears", 1);
+    combat(b, [basilisk], [[bears, [basilisk]]]);
+    expect(onBattlefield(b, bears)).toBe(true);
+    endOfCombat(b);
+    expect(onBattlefield(b, bears)).toBe(false);
+    expect(onBattlefield(b, basilisk)).toBe(true);
   });
 });

@@ -1,0 +1,146 @@
+{
+ "ir_version": 2,
+ "oracle_id": "c8c110db-4d98-4087-a3b0-c7fe88b5e38a",
+ "name": "Angelic Cub",
+ "card_hash": "efea1bb9d6e82f7391c318db0e4c9abd",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "c8c110db-4d98-4087-a3b0-c7fe88b5e38a",
+  "name": "Angelic Cub",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Angelic Cub",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Cat",
+      "Angel"
+     ]
+    },
+    "oracle_text": "Whenever this creature becomes the target of a spell or ability for the first time each turn, put a +1/+1 counter on it.\nAs long as this creature has three or more +1/+1 counters on it, it has flying.",
+    "power": "1",
+    "toughness": "1",
+    "colors": 1
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 15989,
+  "scryfall_uri": "https://scryfall.com/card/j25/163/angelic-cub?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "c8c110db-4d98-4087-a3b0-c7fe88b5e38a",
+   "name": "Angelic Cub",
+   "face": 0,
+   "face_name": "Angelic Cub",
+   "card_hash": "efea1bb9d6e82f7391c318db0e4c9abd",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever this creature becomes the target of a spell or ability for the first time each turn, put a +1/+1 counter on it.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        27
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "ordinal": 1,
+      "text": "when this has something happen to it"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "duration": 0,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "flying",
+         "keyword": "flying"
+        }
+       ],
+       "text": "gains flying"
+      }
+     ],
+     "text": "As long as this creature has three or more +1/+1 counters on it, it has flying.",
+     "static_condition": {
+      "$": "Condition",
+      "kind": 11,
+      "filter": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "constraint": {
+       "$": "NumericConstraint",
+       "comparison": 5,
+       "value": {
+        "$": "Value",
+        "constant": 3
+       }
+      },
+      "counter_type": "+1/+1",
+      "text": "a counter condition"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

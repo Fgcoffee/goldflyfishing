@@ -1007,6 +1007,10 @@ def _event_trigger(stream: Stream) -> TriggerCondition | None:
             or _reset(stream, mark)
         )
 
+    haunted = _haunted_creature_dies(stream)
+    if haunted is not None:
+        return haunted
+
     # "one or more +1/+1 counters are put on ..." - the grammatical subject is
     # a pile of counters, which is not a noun phrase the object grammar can
     # read, so it needs its own path before the general one.
@@ -1040,6 +1044,27 @@ def _event_trigger(stream: Stream) -> TriggerCondition | None:
 
     stream.reset(mark)
     return None
+
+
+def _haunted_creature_dies(stream: Stream) -> TriggerCondition | None:
+    """"When the creature it haunts dies" (CR 702.55c): the haunt card is in
+    exile then, haunting that creature (CR 702.55b), so the ability works
+    from exile; the creature dying looks back in time (CR 603.10a)."""
+    mark = stream.mark()
+    if not (
+        stream.accept_phrase("the creature it haunts") or stream.accept_phrase("the creature this haunts")
+    ) or not stream.accept("dies"):
+        stream.reset(mark)
+        return None
+    from ..rules.kernel.enums import CardType as _CT
+
+    return TriggerCondition(
+        event_kinds=frozenset({EventKind.DIES}),
+        subject=ObjectFilter(types_all=_CT.CREATURE, haunted_by_source=True),
+        uses_last_known_information=True,
+        functions_in=frozenset({Zone.EXILE}),
+        text="when the creature it haunts dies",
+    )
 
 
 def _first_time_each_turn(stream: Stream) -> int:
@@ -1128,7 +1153,15 @@ def _with_alternatives(reader, stream: Stream, subject):
         )
     if not others:
         return first
-    return _replace(first, alternatives=(first, *others))
+    zones = first.functions_in
+    if any(other.subject is not None and other.subject.haunted_by_source for other in others):
+        # "When this creature enters or the creature it haunts dies" (CR
+        # 702.55c): one half works on the battlefield, the other from exile.
+        # Neither can match in the other's zone - this permanent entering,
+        # a creature this card haunts from exile.
+        for other in others:
+            zones = zones | other.functions_in
+    return _replace(first, alternatives=(first, *others), functions_in=zones)
 
 
 def _same_but_events(one: TriggerCondition, other: TriggerCondition) -> bool:
@@ -1177,6 +1210,9 @@ def _self_event(stream: Stream) -> TriggerCondition | None:
     against = _blocks_a_creature(stream, SELF)
     if against is not None:
         return against
+    gone = _leaves_to(stream, SELF)
+    if gone is not None:
+        return gone
     compound = _compound_event(stream)
     if compound is not None:
         return TriggerCondition(
@@ -1400,13 +1436,29 @@ def _self_event(stream: Stream) -> TriggerCondition | None:
     # The same table the general-subject path uses. Kept shared rather than
     # duplicated: "is dealt damage" means the same thing whether the subject
     # is this permanent or any other, and two copies drift.
+    attached = _becomes_attached_to(stream, SELF)
+    if attached is not None:
+        return attached
+
     simple = _simple_event(stream)
     if simple is not None:
         kinds, last_known, acting = simple
+        ordinal = 0
+        if (
+            kinds == frozenset({EventKind.TARGETED})
+            and (acting is None or acting == ObjectFilter(zones=frozenset({Zone.STACK}), controller=ControllerRelation.YOU))
+            and stream.accept_phrase("for the first time each turn")
+        ):
+            # "becomes the target of a spell or ability [you control] for the
+            # first time each turn" (CR 603.2): the first such targeting of
+            # this object this turn, the engines counting per object - by
+            # your spells and abilities with "you control", else anyone's.
+            ordinal = 1
         return TriggerCondition(
             event_kinds=kinds,
             subject=SELF,
             source=acting,
+            ordinal=ordinal,
             uses_last_known_information=last_known,
             text="when this has something happen to it",
         )
@@ -1426,6 +1478,109 @@ _COMPOUND_EVENTS: tuple[tuple[str, tuple[EventKind, ...]], ...] = (
 )
 
 
+#: Leaving the battlefield for some zones only (CR 603.6c: a leaves-the-
+#: battlefield ability, so it looks back in time, CR 603.10a). Read as the
+#: LEAVES_BATTLEFIELD event with the zones it went to: "dies" is going to
+#: a graveyard from the battlefield (CR 700.4); "without dying" is going
+#: anywhere else - a hand, a library, exile, the command zone.
+_ELSEWHERE = frozenset({Zone.LIBRARY, Zone.HAND, Zone.STACK, Zone.EXILE, Zone.COMMAND})
+_LEAVES_TO: tuple[tuple[str, frozenset], ...] = (
+    (
+        "is put into a graveyard from the battlefield or is put into exile from the battlefield",
+        frozenset({Zone.GRAVEYARD, Zone.EXILE}),
+    ),
+    ("dies or is put into exile from the battlefield", frozenset({Zone.GRAVEYARD, Zone.EXILE})),
+    ("is put into exile from the battlefield", frozenset({Zone.EXILE})),
+    ("is exiled from the battlefield", frozenset({Zone.EXILE})),
+    ("leaves the battlefield without dying", _ELSEWHERE),
+    ("leave the battlefield without dying", _ELSEWHERE),
+)
+
+
+def _leaves_to(stream: Stream, subject: ObjectFilter) -> TriggerCondition | None:
+    """"When this dies or is put into exile from the battlefield" (the
+    God-Eternals), "whenever a creature is exiled from the battlefield"
+    (Soulherder), "whenever one or more other creatures you control leave
+    the battlefield without dying" (Dour Port-Mage)."""
+    for phrase, zones in _LEAVES_TO:
+        if stream.accept_phrase(phrase):
+            return TriggerCondition(
+                event_kinds=frozenset({EventKind.LEAVES_BATTLEFIELD}),
+                subject=subject,
+                to_zones=zones,
+                uses_last_known_information=True,
+                text="whenever something leaves the battlefield for " + "/".join(sorted(z.name.lower() for z in zones)),
+            )
+    return None
+
+
+def _becomes_attached_to(stream: Stream, subject: ObjectFilter) -> TriggerCondition | None:
+    """"Whenever an Aura becomes attached to this creature" (Brood Keeper),
+    "whenever this Equipment becomes attached to a creature" (CR 701.3): the
+    ATTACHED event is about the Aura or Equipment and carries what it was
+    attached to as its source, which "that creature" in the effect names."""
+    mark = stream.mark()
+    if not stream.accept_phrase("becomes attached to"):
+        return None
+    if stream.accept("this"):
+        stream.accept(*_SELF_NOUNS)
+        host = SELF
+    else:
+        host = parse_object_filter(stream)
+        # "with mana value less than or equal to *that Aura's* mana value"
+        # (Eriette): a bound on the event's other object, which matching
+        # the host can't see.
+        if host is None or host.source_only or "remembered=True" in repr(host):
+            stream.reset(mark)
+            return None
+        count = host.count
+        if count is not None and (count.kind is not ValueKind.CONSTANT or count.constant != 1 or host.up_to):
+            stream.reset(mark)
+            return None
+        from dataclasses import replace
+
+        host = replace(host, count=None)
+    if not stream.at(","):
+        stream.reset(mark)
+        return None
+    return TriggerCondition(
+        event_kinds=frozenset({EventKind.ATTACHED}),
+        subject=subject,
+        source=host,
+        text="whenever something becomes attached to something",
+    )
+
+
+def _transforms_into(stream: Stream, subject: ObjectFilter) -> TriggerCondition | None:
+    """"Whenever a permanent you control transforms into a Phyrexian"
+    (Norn's Inquisitor): the TRANSFORMED event, about a permanent that is
+    what the words say once it has transformed (CR 701.28), which is when
+    the event is announced. Only a bare "permanent [you control]" subject,
+    whose constraints the new face's filter can carry whole."""
+    from dataclasses import replace
+
+    mark = stream.mark()
+    if not stream.accept_phrase("transforms into"):
+        return None
+    if replace(subject, count=None) != ObjectFilter(zones=subject.zones, controller=subject.controller):
+        stream.reset(mark)
+        return None
+    into = parse_object_filter(stream)
+    if (
+        into is None
+        or into.source_only
+        or into.controller is not ControllerRelation.ANY
+        or not stream.at(",")
+    ):
+        stream.reset(mark)
+        return None
+    return TriggerCondition(
+        event_kinds=frozenset({EventKind.TRANSFORMED}),
+        subject=replace(into, count=None, controller=subject.controller),
+        text="whenever something transforms into something",
+    )
+
+
 def _compound_event(stream: Stream) -> frozenset[EventKind] | None:
     for phrase, kinds in _COMPOUND_EVENTS:
         if stream.accept_phrase(phrase):
@@ -1438,6 +1593,9 @@ def _subject_event(stream: Stream, subject: ObjectFilter) -> TriggerCondition | 
     against = _blocks_a_creature(stream, subject)
     if against is not None:
         return against
+    gone = _leaves_to(stream, subject)
+    if gone is not None:
+        return gone
     compound = _compound_event(stream)
     if compound is not None:
         return TriggerCondition(
@@ -1550,6 +1708,13 @@ def _subject_event(stream: Stream, subject: ObjectFilter) -> TriggerCondition | 
     counters = _counters_placed(stream, subject)
     if counters is not None:
         return counters
+
+    attached = _becomes_attached_to(stream, subject)
+    if attached is not None:
+        return attached
+    into = _transforms_into(stream, subject)
+    if into is not None:
+        return into
 
     simple = _simple_event(stream)
     if simple is not None:

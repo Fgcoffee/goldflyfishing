@@ -172,3 +172,70 @@ def test_attacks_while_a_count_of_card_types():
 
     t, whole = _read("Whenever this creature attacks while there are four or more card types among cards in your graveyard, it gets +2/+0 and gains menace until end of turn.")
     assert whole and t.trigger_if.kind is ConditionKind.VALUE_COMPARE
+
+
+# -- group 4: becomes the target of a spell or ability [you control] for the first time each turn (CR 603.2)
+
+
+def test_valiant_first_time_each_turn_by_your_spells():
+    from mtgfish.rules.kernel.query import ControllerRelation
+
+    t, whole = _read("Whenever this creature becomes the target of a spell or ability you control for the first time each turn, put a +1/+1 counter on it.")
+    assert whole and t.event_kinds == frozenset({EventKind.TARGETED}) and t.ordinal == 1
+    assert t.source is not None and t.source.controller is ControllerRelation.YOU
+    assert t.subject.source_only
+
+
+def test_first_time_each_turn_by_anyone():
+    t, whole = _read("Whenever this creature becomes the target of a spell or ability for the first time each turn, put a +1/+1 counter on it.")
+    assert whole and t.ordinal == 1 and t.source is None
+
+
+def test_first_time_each_turn_near_misses():
+    for text in (
+        # An opponent's spells: not counted per object by controller here.
+        "Whenever this creature becomes the target of a spell or ability an opponent controls for the first time each turn, draw a card.",
+        "Whenever this creature becomes the target of a spell for the first time each turn, draw a card.",
+    ):
+        t, whole = _read(text)
+        assert t.ordinal == 0 and not whole, text
+
+
+# -- group 5: the other creature named in a delayed trigger (CR 509.3b, 509.3d, 603.7c)
+
+
+def _ability(name, needle):
+    from mtgfish.data.db import CardDatabase
+    from mtgfish.parser.compile import parse_card
+
+    db = CardDatabase()
+    db.registry()
+    return next(a for f in parse_card(db.lookup(name)).faces for a in f.abilities if needle in a.text)
+
+
+def test_the_delayed_trigger_remembers_the_other_creature():
+    from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
+
+    ability = _ability("Tolarian Entrancer", "blocked by")
+    assert ability.trigger.event_kinds == frozenset({EventKind.BECOMES_BLOCKED_BY})
+    (later,) = ability.effects
+    assert later.kind is EffectKind.DELAYED_TRIGGER and later.targets.trigger_source
+    (gain,) = later.children
+    assert gain.targets.remembered and not gain.targets.trigger_source
+
+
+def test_a_delayed_body_that_already_remembers_something_else_is_refused():
+    from dataclasses import replace
+
+    from mtgfish.parser.compile import _carry_other_creature
+    from mtgfish.rules.cr600_spells_and_abilities.effects import Effect, EffectKind
+    from mtgfish.rules.kernel.query import ObjectFilter
+
+    ability = _ability("Kaijin of the Vanishing Touch", "blocks")
+    (later,) = ability.effects
+    # As the parser read it before carrying: "that creature" is the trigger source.
+    raw = replace(later, targets=None, children=(
+        replace(later.children[0], targets=ObjectFilter(trigger_source=True)),
+        Effect(kind=EffectKind.DESTROY, targets=ObjectFilter(remembered=True)),
+    ))
+    assert _carry_other_creature(replace(ability, effects=(raw,))) is None

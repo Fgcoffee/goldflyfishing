@@ -1,0 +1,396 @@
+"""Permission to play cards from somewhere other than the hand.
+
+A player may play a land or cast a spell only from a zone a rule or an effect
+allows (CR 305.1, 601.3). These sentences are such effects:
+
+* standing ones, for as long as the permanent has the ability - "You may play
+  lands from your graveyard" (Crucible of Worlds), "You may cast creature
+  spells from the top of your library", "Once during each of your turns, you
+  may cast a creature spell from your graveyard" (Karador);
+* a card's own, which works from the zone it names (CR 113.6) - "You may cast
+  this card from your graveyard as long as you control a Zombie";
+* ones a spell or ability leaves behind, for a stated time - "Until the end of
+  your next turn, you may play those cards", "You may play that card for as
+  long as it remains exiled".
+
+All become one PERMISSION effect with an entry per act it allows (playing a
+land, casting a spell). A sentence with no stated time in a resolving spell or
+ability is an instruction carried out then and there (CR 608.2g) and is not
+read here.
+"""
+
+from __future__ import annotations
+
+from contextlib import contextmanager
+from contextvars import ContextVar
+from dataclasses import replace
+
+from ..rules.cr500_turn_structure.restrictions import Act, Restriction
+from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
+from ..rules.kernel.enums import CardType, Duration, Zone
+from ..rules.kernel.query import (
+    YOU,
+    Condition,
+    ConditionKind,
+    ControllerRelation,
+    ObjectFilter,
+)
+from .nouns import parse_object_filter
+from .tokens import Stream
+
+#: Whether the line being read is a permanent's static ability, where a
+#: permission needs no stated time: it lasts as long as the ability does.
+_STATIC: ContextVar[bool] = ContextVar("_STATIC", default=False)
+
+REMEMBERED = ObjectFilter(remembered=True)
+
+#: CR 205.3i. "Forests" in "you may play Forests from your graveyard" are lands
+#: without the word being there.
+_LAND_TYPES = frozenset(
+    {
+        "Plains", "Island", "Swamp", "Mountain", "Forest", "Desert", "Gate", "Lair", "Locus",
+        "Cave", "Sphere", "Town", "Mine", "Power-Plant", "Tower", "Urza's", "Planet",
+    }
+)
+
+_THOSE = (
+    "that card", "those cards", "it", "them", "the exiled card", "the exiled cards",
+    "cards exiled this way", "the card exiled this way", "those exiled cards",
+)  # fmt: skip
+
+_DURATIONS = (
+    ("until end of turn", Duration.END_OF_TURN),
+    ("this turn", Duration.END_OF_TURN),
+    ("until the end of your next turn", Duration.END_OF_YOUR_NEXT_TURN),
+    ("until end of your next turn", Duration.END_OF_YOUR_NEXT_TURN),
+    ("until your next end step", Duration.YOUR_NEXT_END_STEP),
+    ("until your next turn", Duration.YOUR_NEXT_TURN),
+    ("for as long as it remains exiled", Duration.WHILE_IN_ZONE),
+    ("for as long as they remain exiled", Duration.WHILE_IN_ZONE),
+    ("for as long as that card remains exiled", Duration.WHILE_IN_ZONE),
+    ("for as long as those cards remain exiled", Duration.WHILE_IN_ZONE),
+)
+
+_ANY_MANA = (
+    "you may spend mana as though it were mana of any color to cast",
+    "you may spend mana as though it were mana of any type to cast",
+    "mana of any type can be spent to cast",
+)
+
+
+@contextmanager
+def standing(is_static: bool):
+    """Read what follows as a static ability's text."""
+    token = _STATIC.set(is_static)
+    try:
+        yield
+    finally:
+        _STATIC.reset(token)
+
+
+def play_permission(stream: Stream) -> Effect | None:
+    """One sentence of the kinds above, or None with the cursor untouched."""
+    mark = stream.mark()
+    found = _read(stream)
+    if found is None:
+        stream.reset(mark)
+    return found
+
+
+def _read(stream: Stream) -> Effect | None:
+    duration = _duration(stream)
+    if duration is not None and not stream.accept(","):
+        return None
+    window, uses = _window(stream) if duration is None else (None, 0)
+    if not stream.accept_phrase("you may") or not stream.at("play", "cast"):
+        return None
+
+    allowed = _allowed(stream)
+    if allowed is None:
+        return None
+    named, entries = allowed
+
+    free = _free(stream)
+    if duration is None:
+        duration = _duration(stream)
+    free = free or _free(stream)
+    any_mana = _any_mana(stream)
+    if not _ends(stream):
+        return None
+    said_mana, exiled = _riders(stream)
+    any_mana = any_mana or said_mana
+
+    if duration is None:
+        if not _STATIC.get() or named:
+            return None
+        duration = Duration.PERMANENT
+    elif _STATIC.get() and not window:
+        # "This turn" in a static ability's text says nothing a permanent can
+        # hold; the sentence isn't one of these.
+        return None
+
+    if any(spec is not None and Zone.HAND in spec.zones for _, spec in entries) and not free:
+        # Playing from the hand needs no permission: the sentence says
+        # something else that isn't read here.
+        return None
+
+    text = "may play from elsewhere"
+    restrictions = tuple(
+        Restriction(
+            act=act,
+            subject=spec,
+            players=YOU,
+            per_turn=uses,
+            without_paying=free and act is Act.CAST_SPELL,
+            any_mana=any_mana and act is Act.CAST_SPELL,
+            exile_after=exiled and act is Act.CAST_SPELL,
+            text=text,
+        )
+        for act, spec in entries
+    )
+    effect = Effect(
+        EffectKind.PERMISSION,
+        targets=REMEMBERED if named else None,
+        players=YOU,
+        duration=duration,
+        restrictions=restrictions,
+        text=text,
+    )
+    if window is None:
+        return effect
+    return Effect(
+        EffectKind.CONDITIONAL, condition=window, children=(effect,), text=window.text
+    )
+
+
+# ---------------------------------------------------------------------------
+# When, and for how long
+# ---------------------------------------------------------------------------
+
+
+def _duration(stream: Stream) -> Duration | None:
+    for words, duration in _DURATIONS:
+        if stream.accept_phrase(words):
+            return duration
+    return None
+
+
+def _window(stream: Stream) -> tuple[Condition | None, int]:
+    """"Once during each of your turns," - your turn, and one use of it."""
+    mark = stream.mark()
+    uses = 1 if stream.accept("once") else 0
+    if stream.accept_phrase("during each of your turns") or stream.accept_phrase(
+        "on each of your turns"
+    ):
+        window = Condition(kind=ConditionKind.IS_YOUR_TURN, text="it's your turn")
+    elif uses and stream.accept_phrase("each turn"):
+        window = None
+    else:
+        stream.reset(mark)
+        return None, 0
+    if not stream.accept(","):
+        stream.reset(mark)
+        return None, 0
+    return window, uses
+
+
+def _free(stream: Stream) -> bool:
+    return stream.accept_phrase("without paying its mana cost") or stream.accept_phrase(
+        "without paying their mana costs"
+    )
+
+
+def _any_mana(stream: Stream) -> bool:
+    """", and mana of any type can be spent to cast that spell"."""
+    mark = stream.mark()
+    stream.skip_punct(",")
+    if stream.accept("and") and any(stream.accept_phrase(words) for words in _ANY_MANA):
+        if any(
+            stream.accept_phrase(words)
+            for words in ("that spell", "those spells", "it", "them", "spells this way")
+        ):
+            return True
+    stream.reset(mark)
+    return False
+
+
+_MANA_RIDERS = (
+    "mana of any type can be spent to cast spells this way",
+    "mana of any type can be spent to cast a spell this way",
+    "if you cast a spell this way , you may spend mana as though it were mana of any color to cast it",
+    "if you cast a spell this way , you may spend mana as though it were mana of any type to cast it",
+)
+_EXILE_RIDERS = (
+    "if a spell cast this way would be put into your graveyard , exile it instead",
+    "if a spell cast this way would be put into a graveyard , exile it instead",
+    "if that spell would be put into your graveyard , exile it instead",
+    "if that spell would be put into a graveyard , exile it instead",
+    "if that spell would be put into a graveyard this turn , exile it instead",
+)
+
+
+def _riders(stream: Stream) -> tuple[bool, bool]:
+    """The sentences after it that say more about "a spell cast this way"."""
+    any_mana = exiled = False
+    while True:
+        mark = stream.mark()
+        if not stream.accept("."):
+            break
+        if any(stream.accept_phrase(words) for words in _MANA_RIDERS):
+            any_mana = True
+        elif any(stream.accept_phrase(words) for words in _EXILE_RIDERS):
+            exiled = True
+        else:
+            stream.reset(mark)
+            break
+    return any_mana, exiled
+
+
+def _ends(stream: Stream) -> bool:
+    """The sentence is over, or goes on with a condition read elsewhere."""
+    return (
+        stream.done
+        or stream.at(".")
+        or stream.at_phrase("as long as")
+        or stream.at("if", "unless")
+    )
+
+
+# ---------------------------------------------------------------------------
+# What may be played, and from where
+# ---------------------------------------------------------------------------
+
+
+def _allowed(stream: Stream):
+    """(whether the cards are ones already spoken of, an entry per act)."""
+    verb = stream.next().lower
+    acts = (Act.PLAY_LAND, Act.CAST_SPELL) if verb == "play" else (Act.CAST_SPELL,)
+
+    for words in _THOSE:
+        if stream.accept_phrase(words):
+            return True, [(act, None) for act in acts]
+
+    if stream.accept_phrase("this card"):
+        zones = _own_zones(stream)
+        if zones is None:
+            return None
+        subject = ObjectFilter(source_only=True, zones=zones)
+        return False, [(act, subject) for act in acts]
+
+    if verb == "play" and stream.accept_phrase("the top card of your library"):
+        return False, [(act, _TOP) for act in acts]
+
+    wanted = _wanted(stream, verb)
+    if wanted is None:
+        return None
+    mark = stream.mark()
+    if verb == "play" and stream.accept("and") and stream.accept("cast"):
+        more = _wanted(stream, "cast")
+        if more is None:
+            return None
+        wanted += more
+    else:
+        stream.reset(mark)
+
+    said = _said_with_the_noun(wanted[-1][1])
+    if said is not None:
+        places = [said, *_or_place(stream)]
+        return False, [(act, _from(spec, place)) for act, spec in wanted for place in places]
+    if not stream.accept("from"):
+        return None
+    if stream.accept("among"):
+        if any(
+            stream.accept_phrase(words)
+            for words in ("those cards", "them", "those exiled cards", "the exiled cards")
+        ):
+            return True, [(act, replace(spec, zones=frozenset())) for act, spec in wanted]
+        return None
+    place = _place(stream)
+    if place is None:
+        return None
+    places = [place, *_or_place(stream)]
+    return False, [(act, _from(spec, one)) for act, spec in wanted for one in places]
+
+
+def _from(spec: ObjectFilter, place: ObjectFilter) -> ObjectFilter:
+    return replace(spec, zones=place.zones, from_top=place.from_top, owner=place.owner)
+
+
+def _or_place(stream: Stream) -> list[ObjectFilter]:
+    """"From your hand or the top of your library": the second place."""
+    mark = stream.mark()
+    if stream.accept("or"):
+        stream.accept("from")
+        place = _place(stream)
+        if place is not None:
+            return [place]
+    stream.reset(mark)
+    return []
+
+
+def _said_with_the_noun(spec: ObjectFilter) -> ObjectFilter | None:
+    """"Lands from your graveyard", which the noun phrase reads whole."""
+    for place in (_GRAVEYARD, _HAND):
+        if spec.zones == place.zones and spec.owner is ControllerRelation.YOU:
+            return place
+    return None
+
+
+_TOP = ObjectFilter(
+    zones=frozenset({Zone.LIBRARY}), from_top=1, owner=ControllerRelation.YOU
+)
+_GRAVEYARD = ObjectFilter(zones=frozenset({Zone.GRAVEYARD}), owner=ControllerRelation.YOU)
+_HAND = ObjectFilter(zones=frozenset({Zone.HAND}), owner=ControllerRelation.YOU)
+
+
+def _place(stream: Stream) -> ObjectFilter | None:
+    if stream.accept_phrase("your graveyard"):
+        return _GRAVEYARD
+    if stream.accept_phrase("the top of your library"):
+        return _TOP
+    if stream.accept_phrase("your hand"):
+        return _HAND
+    return None
+
+
+def _own_zones(stream: Stream) -> frozenset[Zone] | None:
+    """"From your graveyard or from exile"."""
+    zones = set()
+    while stream.accept("from"):
+        if stream.accept_phrase("your graveyard"):
+            zones.add(Zone.GRAVEYARD)
+        elif stream.accept("exile"):
+            zones.add(Zone.EXILE)
+        else:
+            return None
+        if not stream.accept("or"):
+            break
+    return frozenset(zones) or None
+
+
+def _wanted(stream: Stream, verb: str):
+    """"Lands", "cards", "Desert lands"; "spells", "a permanent spell with mana
+    value 2 or less". The count in "a creature spell" is the use the window
+    already counts, so it isn't kept."""
+    if verb == "play" and stream.accept_phrase("cards"):
+        return [(Act.PLAY_LAND, ObjectFilter()), (Act.CAST_SPELL, ObjectFilter())]
+    spec = parse_object_filter(stream)
+    if spec is None or spec.controller is not ControllerRelation.ANY:
+        return None
+    if spec.source_only or spec.remembered or spec.up_to or spec.other_than_source:
+        return None
+    spec = replace(spec, count=None, is_ability=None)
+    if verb == "play":
+        if not _lands(spec):
+            return None
+        return [(Act.PLAY_LAND, spec)]
+    if spec.types_all & CardType.LAND:
+        return None
+    return [(Act.CAST_SPELL, spec)]
+
+
+def _lands(spec: ObjectFilter) -> bool:
+    if spec.types_all & CardType.LAND:
+        return True
+    named = {*spec.subtypes_all, *spec.subtypes_any}
+    return bool(named) and named <= _LAND_TYPES

@@ -16,10 +16,11 @@ from ..rules.cr600_spells_and_abilities.abilities import BATTLEFIELD_ONLY, Abili
 from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
 from ..rules.cr700_additional_rules.keywords import lookup as keyword_lookup
 from ..rules.kernel.enums import Timing, Zone
-from ..rules.kernel.query import ALWAYS, ConditionKind, NumericConstraint, ObjectFilter
+from ..rules.kernel.query import ALWAYS, Condition, ConditionKind, NumericConstraint, ObjectFilter
 from .clauses import parse_effects, pile_references_ok
 from .errors import ParseFailure
 from .normalize import normalize
+from .permissions import standing
 from .split import Line, LineKind, split_abilities
 from .tokens import Stream
 from .triggers import parse_trigger
@@ -1353,9 +1354,11 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
         a.trigger is not None and a.trigger.event_kinds & {_EK.BECOMES_BLOCKED_BY, _EK.BLOCKS_CREATURE}
         for a in abilities
     ) or "becomes blocked by a" in line.text.lower()
+    if blocked_by and len(result.failures) == before:
+        abilities = [_carry_other_creature(a) if _blocker_in_delayed(a) else a for a in abilities]
     if blocked_by and (
         len(result.failures) > before
-        or any(_unread_ability(a) or a.unparsed or _blocker_in_delayed(a) for a in abilities)
+        or any(a is None or _unread_ability(a) or a.unparsed or _blocker_in_delayed(a) for a in abilities)
     ):
         del result.failures[before:]
         _triggers.READ_BLOCKED_BY = False
@@ -1366,16 +1369,98 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
     return abilities
 
 
-def _blocker_in_delayed(ability: Ability) -> bool:
+def _names_in(value, test) -> bool:
+    """Whether ``test`` holds for any dataclass anywhere inside ``value``."""
+    from dataclasses import fields, is_dataclass
+
+    if isinstance(value, (tuple, list, frozenset, set)):
+        return any(_names_in(item, test) for item in value)
+    if not is_dataclass(value) or isinstance(value, type):
+        return False
+    if test(value):
+        return True
+    return any(_names_in(getattr(value, f.name), test) for f in fields(value))
+
+
+def _carry_other_creature(ability: Ability) -> Ability | None:
+    """"Whenever this creature blocks or becomes blocked by a creature,
+    destroy that creature at end of combat": the delayed trigger is about
+    the other creature, fixed as the block trigger resolves (CR 603.7c) -
+    its DELAYED_TRIGGER effect names it (``targets`` = the trigger source),
+    and inside it "that creature" is what the delayed ability remembers and
+    "that creature's controller" that object's controller. None, so the
+    ability stays unread, when the delayed body already remembers something
+    else ("it", "its controller") or names the other creature some other
+    way than as what an instruction acts on."""
+    from dataclasses import replace
+
+    from ..rules.kernel.query import PlayerFilter, PlayerScope
+
+    def other(node) -> bool:
+        return isinstance(node, ObjectFilter) and node.trigger_source
+
+    def remembered(node) -> bool:
+        return (isinstance(node, ObjectFilter) and (node.remembered or getattr(node, "of_affected", False))) or (
+            isinstance(node, PlayerFilter)
+            and node.scope in (PlayerScope.REMEMBERED_CONTROLLER, PlayerScope.REMEMBERED_OWNER)
+        )
+
+    def rebind(effect: Effect) -> Effect:
+        changes = {}
+        if effect.targets is not None and effect.targets.trigger_source:
+            changes["targets"] = replace(effect.targets, trigger_source=False, remembered=True)
+        if effect.players is not None and effect.players.scope is PlayerScope.TRIGGER_SOURCE_CONTROLLER:
+            changes["players"] = PlayerFilter(PlayerScope.REMEMBERED_CONTROLLER)
+        kids = tuple(rebind(c) for c in effect.children)
+        if kids != effect.children:
+            changes["children"] = kids
+        if effect.otherwise:
+            changes["otherwise"] = tuple(rebind(c) for c in effect.otherwise)
+        return replace(effect, **changes) if changes else effect
+
+    def carry(effect: Effect):
+        if effect.kind is EffectKind.DELAYED_TRIGGER and any(
+            _names_in(c, other) for c in effect.children
+        ):
+            if effect.targets is not None or any(_names_in(c, remembered) for c in effect.children):
+                return None
+            kids = tuple(rebind(c) for c in effect.children)
+            if any(_names_in(c, other) for c in kids) or any(
+                _names_in(c, lambda n: isinstance(n, PlayerFilter) and n.scope is PlayerScope.TRIGGER_SOURCE_CONTROLLER)
+                for c in kids
+            ):
+                return None
+            return replace(effect, targets=ObjectFilter(trigger_source=True), children=kids)
+        kids = []
+        for c in effect.children:
+            done = carry(c)
+            if done is None:
+                return None
+            kids.append(done)
+        return replace(effect, children=tuple(kids)) if tuple(kids) != effect.children else effect
+
+    effects = []
+    for effect in ability.effects:
+        done = carry(effect)
+        if done is None:
+            return None
+        effects.append(done)
+    return replace(ability, effects=tuple(effects))
+
+
+def _blocker_in_delayed(ability: Ability | None) -> bool:
     """Whether the blocker (``trigger_source``) is named inside a delayed
     trigger ("gain control of that creature at end of combat"): there the
     trigger source would be the delayed trigger's own event, not the
-    blocker, and nothing carries the blocker across (CR 603.7c)."""
+    blocker, unless ``_carry_other_creature`` carried it across (CR
+    603.7c). A delayed trigger whose own ``targets`` names it is carried."""
+    if ability is None:
+        return False
     for effect in ability.effects:
         for node in effect.walk():
             if node.kind is EffectKind.DELAYED_TRIGGER and any(
-                inner.targets is not None and inner.targets.trigger_source
-                for inner in node.walk()
+                _names_in(child, lambda n: isinstance(n, ObjectFilter) and n.trigger_source)
+                for child in node.children
             ):
                 return True
     return False
@@ -1425,7 +1510,11 @@ def _triggered_once(line: Line, result: ParsedFace, *, is_permanent: bool = True
 
     # "that creature": the other creature in the block, the event's source
     # (BECOMES_BLOCKED_BY: the blocker; BLOCKS_CREATURE: the attacker).
-    stream.blocker_is_trigger_source = bool(trigger.event_kinds & {_EK.BECOMES_BLOCKED_BY, _EK.BLOCKS_CREATURE})
+    stream.blocker_is_trigger_source = bool(trigger.event_kinds & {_EK.BECOMES_BLOCKED_BY, _EK.BLOCKS_CREATURE}) or (
+        # "Whenever this Equipment becomes attached to a creature, tap that
+        # creature": what it was attached to, the ATTACHED event's source.
+        trigger.event_kinds == frozenset({_EK.ATTACHED}) and trigger.source is not None and not trigger.alternatives
+    )
     effects = _modal_effects(line, stream, result) if line.modes else parse_effects(stream)
     stream.blocker_is_trigger_source = False
     if effects is not None and trigger.subject is not None and trigger.subject.source_only:
@@ -2249,13 +2338,14 @@ def _plain(line: Line, result: ParsedFace, *, is_permanent: bool) -> list[Abilit
         ]
 
     stream = Stream.of(line.text)
-    effects = parse_effects(stream)
+    with standing(is_permanent):
+        effects = parse_effects(stream)
     kind = AbilityKind.STATIC if is_permanent else AbilityKind.SPELL
 
     def build_plain(body) -> Ability:
         gate = ALWAYS
         if kind is AbilityKind.STATIC:
-            gate, body = _lift_static_condition(body)
+            gate, body = _lift_static_condition([_no_choice(effect) for effect in body])
         return Ability(
             kind,
             effects=tuple(body),
@@ -2268,7 +2358,7 @@ def _plain(line: Line, result: ParsedFace, *, is_permanent: bool) -> list[Abilit
                 if _is_cda(body)
                 else GRAVEYARD_ONLY
                 if _from_the_graveyard(gate)
-                else BATTLEFIELD_ONLY
+                else _playable_from(body) or BATTLEFIELD_ONLY
             ),
             text=line.text,
         )
@@ -2326,9 +2416,58 @@ def _lift_static_condition(body):
     parts = _opened(node.children)
     if not parts:
         return ALWAYS, body
-    if not all(part.kind in CONTINUOUS_KINDS for part in parts):
+    if len(parts) == 1 and parts[0].kind is EffectKind.CONDITIONAL:
+        # "During your turn, as long as this is equipped, it has ...".
+        inner, parts = _lift_static_condition(parts)
+        if inner.is_always:
+            return ALWAYS, body
+        both = Condition(
+            kind=ConditionKind.AND,
+            operands=(node.condition, inner),
+            text=f"{node.condition.text} and {inner.text}",
+        )
+        return both, parts
+    if not all(part.kind in CONTINUOUS_KINDS | _STANDING_KINDS for part in parts):
         return ALWAYS, body
     return node.condition, parts
+
+
+#: More of what a static ability may say, which the engine reads off the
+#: ability with its condition.
+_STANDING_KINDS = frozenset(
+    {EffectKind.EXTRA_LAND_DROP, EffectKind.SKIP_STEP, EffectKind.EXTRA_TRIGGER}
+)
+
+
+def _no_choice(effect: Effect) -> Effect:
+    """"You may play an additional land on each of your turns" as a static
+    ability: the "may" is the permission itself, not a choice made as
+    something resolves, and a static ability never resolves (CR 604.1)."""
+    from dataclasses import replace as _replace
+
+    if (
+        effect.kind is EffectKind.OPTIONAL
+        and len(effect.children) == 1
+        and effect.children[0].kind in (EffectKind.EXTRA_LAND_DROP, EffectKind.PERMISSION)
+    ):
+        return effect.children[0]
+    if effect.kind in (EffectKind.CONDITIONAL, EffectKind.SEQUENCE):
+        return _replace(effect, children=tuple(map(_no_choice, effect.children)))
+    return effect
+
+
+def _playable_from(body) -> frozenset[Zone]:
+    """The zones this card says it may be played from: the ability functions
+    there (CR 113.6), and says nothing on the battlefield."""
+    zones: set[Zone] = set()
+    for effect in body:
+        if effect.kind is not EffectKind.PERMISSION:
+            return frozenset()
+        for allowed in effect.restrictions:
+            if allowed.subject is None or not allowed.subject.source_only:
+                return frozenset()
+            zones |= allowed.subject.zones
+    return frozenset(zones)
 
 
 def _opened(effects) -> list[Effect]:

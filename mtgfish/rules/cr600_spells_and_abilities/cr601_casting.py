@@ -149,6 +149,8 @@ def cast_spell(game: Game, player_id: PlayerId, action: Action) -> GameObject:
     # 601.2a: move the card to the stack. It becomes a spell there.
     spell = game.move_object(card_object, Zone.STACK, to_player=player_id)
     spell.controller = player_id
+    # CR 112.2, 110.2b: also of the permanent it becomes, whoever owns the card.
+    spell.base_controller = player_id
     spell.cast_from = origin_zone
     # CR 601.2: this spell was cast - which a copy put on the stack was not
     # (CR 707.10), and a copy cast as CR 707.12 allows was.

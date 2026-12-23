@@ -1,0 +1,163 @@
+{
+ "ir_version": 2,
+ "oracle_id": "cf58e309-00e8-438e-813e-2e1c1002db23",
+ "name": "Dour Port-Mage",
+ "card_hash": "3903edfa75eaaa56addb033d3afc8b78",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "cf58e309-00e8-438e-813e-2e1c1002db23",
+  "name": "Dour Port-Mage",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Dour Port-Mage",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Frog",
+      "Wizard"
+     ]
+    },
+    "oracle_text": "Whenever one or more other creatures you control leave the battlefield without dying, draw a card.\n{1}{U}, {T}: Return another target creature you control to its owner's hand.",
+    "power": "1",
+    "toughness": "3",
+    "colors": 2
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 1553,
+  "scryfall_uri": "https://scryfall.com/card/blb/47/dour-port-mage?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "cf58e309-00e8-438e-813e-2e1c1002db23",
+   "name": "Dour Port-Mage",
+   "face": 0,
+   "face_name": "Dour Port-Mage",
+   "card_hash": "3903edfa75eaaa56addb033d3afc8b78",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "Whenever one or more other creatures you control leave the battlefield without dying, draw a card.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        2
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "other_than_source": true,
+       "controller": 1
+      },
+      "batched": true,
+      "to_zones": {
+       "$set": [
+        0,
+        1,
+        4,
+        5,
+        6
+       ]
+      },
+      "uses_last_known_information": true,
+      "text": "whenever something leaves the battlefield for command/exile/hand/library/stack"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 32,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "other_than_source": true,
+        "controller": 1
+       },
+       "is_targeted": true,
+       "text": "return to hand"
+      }
+     ],
+     "text": "{1}{U}, {T}: Return another target creature you control to its owner's hand.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 1,
+           "text": "{1}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 2,
+           "text": "{U}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

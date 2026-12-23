@@ -71,12 +71,10 @@ describe("fixed: the reading matches the card", () => {
     expect((ofKind(sly, EK.GOAD!)[0]!.targets as { remembered?: boolean }).remembered).toBe(true);
   });
 
-  it("F46 Harnesser of Storms stays unread rather than read 'noncreature or Otter' as AND", () => {
-    // Parsed vs working: the trigger is read only partly, so the ability is an
-    // outline whose placeholder is approximate-trigger (inactive), never a
-    // reading of the filter.
+  it("F46 Harnesser of Storms: 'noncreature or Otter' is either of the two, not both", () => {
     const harnesser = ability("Harnesser of Storms", "noncreature or Otter");
-    expect(effects(harnesser).map((e) => [e.kind, e.rule])).toEqual([[EK.DUMMY, "approximate-trigger"]]);
+    const either = (harnesser.trigger?.subject as { any_of?: { types_none?: number; subtypes_all?: string[] }[] }).any_of!;
+    expect(either.map((f) => [f.types_none ?? 0, f.subtypes_all ?? []])).toEqual([[4, []], [0, ["Otter"]]]);
   });
 
   it("F51 Ulamog, the Ceaseless Hunger's cast trigger takes two targets", () => {

@@ -1356,6 +1356,108 @@ things, which I haven't started (for the auditor to decide):
   "one or more creatures" with "those"/"that many" in the effect. Tests:
   `triggers_a_real.test.ts` (Hero of Iroas, Season of Growth, Informed
   Inkwright, Grakk the Pacifist), `tests/parser/test_trigger_conditions_a.py`.
+- **Triggers, list C (23 Dec): compound triggers.** "When this enters and
+  whenever ..." (CR 603.2): each half its own condition under
+  `alternatives`. New: "whenever you expend N" (CR 700.14, the EXPENDED
+  event both engines emit per total crossed), alone (Junkblade Bruiser and
+  11 more) and as a half (Hoarder's Overflow); an ordinal half (Mindless
+  Conscription's third draw); "whenever it ..." in the second half is this
+  (Autarch Mammoth, Ivora); "it" in a one-instruction body whose halves
+  name this or nothing is bound to the source. Refused, still
+  approximate-trigger: "whenever you fully unlock a Room" (CR 709.5:
+  unlocking isn't built, so nothing would emit it; ~18 cards), "an
+  opponent loses the game" (no loss event emitted), "you solve a Case",
+  "you play a card with two or more card types", power-up abilities,
+  batched halves (Layla Hassan, Inspired Skypainter), a self dies/discard
+  half (Bartered Cow).
+- **Triggers, list C (23 Dec): intervening "if you control ..." counts.**
+  CR 603.4 (checked on trigger and on resolution, as both engines do):
+  "N or more <X> with different names" (Field of the Dead, Liliana's
+  Contract; ValueKind DISTINCT_NAMES_AMONG, a nameless face-down object
+  adds none, CR 708.2a), "N or more creatures with different powers"
+  (Contortionist Troupe, Redemption Choir, Wall of Mourning, Sigarda;
+  DISTINCT_AMONG over POWER), "N or more creatures that share a creature
+  type" (Littjara Kinseekers; MOST_SHARING_A_CREATURE_TYPE, a changeling
+  has every type, CR 702.73a), "a creature with power greater than its
+  base power" (Baird; power > BASE_POWER of the object, CR 613.4b).
+  Refused: words after the tail ("... and toughnesses", "... with it").
+- **Triggers, list C (23 Dec): zone changes, haunt, attach, transform.**
+  "dies or is put into exile from the battlefield" (God-Eternals), "is put
+  into a graveyard from the battlefield or is put into exile from the
+  battlefield" (Shard of the Void Dragon, Psychomancer, Slagstone
+  Refinery), "is exiled from the battlefield" (Soulherder, Urza's Sylex),
+  "leave(s) the battlefield without dying" (Dour Port-Mage, Aang, Three
+  Tree Scribe, Imperial Cosmographer): LEAVES_BATTLEFIELD with the new
+  TriggerCondition `to_zones` (CR 603.6c leaves-the-battlefield, looking
+  back, CR 603.10a; "dies" is to a graveyard, CR 700.4). "When this enters
+  or the creature it haunts dies" (CR 702.55c): the haunt half works from
+  exile. "<Aura/Equipment> becomes attached to <X>" (CR 701.3): ATTACHED,
+  the host as the event's source, "that creature" in the body is the host
+  (Enormous Energy Blade); refused when the host is bounded by the Aura
+  (Eriette). "A permanent you control transforms into <X>" (Norn's
+  Inquisitor, Cult of the Waxing Moon; CR 701.28). Tests:
+  `triggers_c_real.test.ts`, `tests/parser/test_trigger_conditions_c.py`.
+- **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
+  blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
+  both engines once for each (blocker, attacker) pair with the attacker as
+  its source (CR 509.3b); "blocks or becomes blocked by a creature" is
+  BLOCKS_CREATURE | BECOMES_BLOCKED_BY (509.3b, 509.3d), once for each
+  creature on the other side, and the body's "that creature" is that other
+  creature (the event's source, `trigger_source`). The other creature's kind
+  is checked as the block happens (509.3f). 12 cards (Ashmouth Hound,
+  Engulfing Slagwurm, Meglonoth, Wall of Frost, Flailing Drake, ...).
+  Refused (off, as before): bodies that name the other creature inside a
+  delayed trigger ("... at end of combat"), "both creatures", "this creature
+  and that creature", counts of creatures (509.3e). Tests:
+  `triggers_b_real.test.ts`, `tests/parser/test_trigger_conditions_b.py`.
+- **Triggers, list B (23 Dec): what an attacker attacks.** "Whenever [a
+  creature] attacks you / you or a planeswalker you control / one of your
+  opponents [or a planeswalker they control] / an opponent / a battle"
+  (CR 508.3a): TriggerCondition `attacked` (0 none; 1 you; 2 you or your
+  planeswalker; 3 an opponent; 4 an opponent or their planeswalker; 5 a
+  battle). The ATTACKS event carries the attacked planeswalker or battle in
+  `data[0]`; "attacks you" is the player only (506.2, 508.1b). New
+  PlayerScope ATTACKED_PLAYER (13020): "that player" after "attacks one of
+  your opponents" is the player attacked. 30 cards (Revenge of Ravens,
+  Calculating Lich, Gahiji, Circle of Flame, Raking Canopy, War-Trained
+  Slasher, ...; Garruk, Apex Predator's emblem too). Refused: "one or more
+  creatures attack ..." (one trigger for the declaration, CR 603.2c, whose
+  batch "those creatures" neither engine keeps), "attack you and aren't
+  blocked".
+- **Triggers, list B (23 Dec): "attacks while ...", "attacks the player with
+  the most life".** "While" is part of the trigger event (CR 603.2), checked
+  as the creature attacks and not again on resolution: only an "if" right
+  after the trigger condition is an intervening "if" (CR 603.4). New
+  TriggerCondition field `trigger_if` (the TS engine already checked it,
+  F98; now in the IR and the Python engine). "Attacks the player with the
+  most life or tied for most life" (dethrone's wording, CR 702.105a) is
+  `trigger_if` ATTACKING_PLAYER_WITH_MOST_LIFE for the creature itself; new
+  ConditionKind YOU_HAVE_MOST_LIFE (2201) for Preacher of the Schism. 15
+  cards. Refused: Kirk, Enterprising Captain ("total power" reads as a
+  reference back), "the player with the most life" for another creature.
+- **Triggers, list B (23 Dec): "becomes the target of a spell or ability [you
+  control] for the first time each turn".** TARGETED with `ordinal` 1,
+  counted per object this turn (a new object is a new id, CR 400.7): by
+  your spells and abilities with "you control", else anyone's (CR 603.2);
+  an opponent's spell doesn't count toward "you control". 14 cards (Heartfire
+  Hero, Emberheart Challenger, Angelic Cub, Mouse Trapper, ...; bodies still
+  decide: Glyph Keeper's "counter that spell or ability" stays off).
+  Refused: "a spell or ability an opponent controls for the first time",
+  "a spell for the first time".
+- **Triggers, list B (23 Dec): the other creature in a delayed trigger.**
+  "Whenever this creature blocks [or becomes blocked by] a creature, destroy
+  (return, gain control of, deal 1 damage to) that creature at end of
+  combat": the delayed ability is about the other creature, fixed as the
+  block trigger resolves (CR 603.7c). Its DELAYED_TRIGGER effect now names
+  it (`targets` = the trigger source) and both engines make it what the
+  delayed ability remembers; inside, "that creature" is the remembered
+  object, and if it has left the battlefield by end of combat nothing
+  happens (603.7c, 400.7). 15 cards (Cockatrice, Thicket and Rock Basilisk,
+  Gorgon Recluse, Tangle Asp, Kaijin, Wall of Tears, Tolarian Entrancer,
+  Sawtooth Ogre, ...). Refused: a delayed body that already remembers
+  something else ("it", "its controller") or names the other creature other
+  than as what an instruction acts on; Venom's "the other creature", Basalt
+  Golem, Infinite Authority, Battering Ram (bodies not read).
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying
@@ -2128,3 +2230,30 @@ every step costs more.
   cases (Luxior with counters on the creature and on itself; Aspect of Wolf
   at one and three Forests; One with the Stars can't attack; Living Terrain
   on a Forest still taps for {G}).
+- **Built: `attached-object-static`, "in addition to its other colors and
+  types": 178 of 295 texts now (148 wordings, 178 cards)** (23 Dec; Blade
+  of the Oni, Angelic Armaments, Deep Freeze, Ghoulflesh). CR 105.3: a new
+  colour replaces the old ones unless the effect says "in addition to its
+  other colors"; the engine's SET_COLOR now has that form (`rule:
+  "adds-colours"`, layers.ts, layer 5), and the type half keeps the old
+  types (CR 205.1b). Tests: three more cases (Angelic Armaments on Grizzly
+  Bears: green and white, Bear Angel; Deep Freeze on Sublime Archangel:
+  white and blue, Angel Wall, defender only; Ghoulflesh).
+- **Built: `attached-object-static`, "... as long as it's X. Otherwise, it
+  ...": 186 of 303 texts now (156 wordings, 186 cards)** (23 Dec; Gift of
+  Fangs, Clutch of Undeath, Sea Legs, Serra's Boon, Phyrexian Boon, Nyx
+  Infusion, Bonds of Faith, Burden of Proof). The parser names the whole
+  text as the kind (one anchored alternative in m_tail.py, only these
+  wordings; a pool scan finds these 8 and no others, all previously unread).
+  CR 611.3a: the condition is asked at every moment; the two halves'
+  subjects are the enchanted creature narrowed by the quality and by its
+  exact negation ("a Detective you control": not a Detective, or controlled
+  by an opponent; CR 109.5, "you" is the Aura's controller). Each half is
+  matched against the creature as it is when its layer applies (CR 613.1,
+  613.6): type after layer 4, colour after layer 5. Tests: Ghoulflesh making
+  a Craw Wurm a black Zombie moves it to Clutch of Undeath's and Phyrexian
+  Boon's first half, and back when it's unattached; Angelic Armaments making
+  it white does the same for Serra's Boon. Refused: Tahngarth's Rage ("as
+  long as it's attacking", not a quality of the creature's characteristics,
+  waits on conditions) and Armament of Nyx ("Otherwise, prevent all damage
+  ...": prevention, not this kind). Both stay unread in the parser.

@@ -70,18 +70,12 @@
    "face": 0,
    "face_name": "Baron Helmut Zemo",
    "card_hash": "069ef16dc6ea4e3478e9414d07147734",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
      "kind": 2,
      "effects": [
-      {
-       "$": "Effect",
-       "kind": 998,
-       "rule": "unread-trigger-you-cast-a",
-       "text": "Whenever you cast a black spell from your hand"
-      },
       {
        "$": "Effect",
        "kind": 0,
@@ -129,7 +123,34 @@
      "text": "Whenever you cast a black spell from your hand, this connives.",
      "trigger": {
       "$": "TriggerCondition",
-      "text": "Whenever you cast a black spell from your hand"
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "colors_any": 4,
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "cast_from": {
+        "$set": [
+         1
+        ]
+       },
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
      }
     },
     {
@@ -150,32 +171,8 @@
      "keyword": "Boast"
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Whenever you cast a black spell from your hand, this connives.",
-     "reason": "unreadable trigger condition",
-     "remaining": [
-      "Whenever",
-      "you",
-      "cast",
-      "a",
-      "black",
-      "spell",
-      "from",
-      "your",
-      "hand",
-      ",",
-      "this",
-      "connives",
-      "."
-     ],
-     "rule": "trigger"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

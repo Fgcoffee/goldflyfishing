@@ -95,6 +95,7 @@ import { Act, registerStandingRequirement, requirement } from "../cr500_turn_str
 import { commanderColorIdentity } from "../cr903_commander/color_identity";
 import { emit } from "../emit";
 import { flag, ir, irEqual, list, num, str } from "../ir_read";
+import { givePermission, mayPlayAnotherLand } from "../play_permissions";
 import { parseManaSymbol } from "../mana/cost";
 import { addMana, manaKind, manaKindKey, poolSnapshot, type ManaKind, type ManaRestriction } from "../mana/pool";
 import { constantOf, dividesDamage, isTargeted, targetsAPlayer, targetsItsPlayer, walk } from "./effect_props";
@@ -1050,12 +1051,12 @@ export function createDelayedTrigger(
   resolution: Resolution,
   trigger: TriggerCondition,
   effects: readonly Effect[],
-  options: { repeating?: boolean } = {},
+  options: { repeating?: boolean; remembered?: readonly ObjectId[] } = {},
 ): void {
   resolution.game.delayedTriggers.push(
     delayedTrigger(trigger, effects, resolution.controller, resolution.source, {
       repeating: options.repeating ?? false,
-      remembered: currentIncarnations(resolution),
+      remembered: options.remembered ?? currentIncarnations(resolution),
     }),
   );
 }
@@ -1063,7 +1064,11 @@ export function createDelayedTrigger(
 /** CR 603.7: "at the beginning of the next end step, sacrifice it". */
 registerExecutor(ir("EffectKind.DELAYED_TRIGGER"), (resolution, effect) => {
   if (effect.trigger == null) return;
-  createDelayedTrigger(resolution, effect.trigger, list(effect.children), { repeating: flag(effect.repeats) });
+  // CR 603.7c: "destroy that creature at end of combat" from a block trigger
+  // is about the other creature in the block (the trigger event's source),
+  // fixed now: what the delayed ability remembers. Python `_do_delayed_trigger`.
+  const about = effect.targets != null && flag(effect.targets.trigger_source) ? objectsOf(resolution, effect).map((o) => o.id) : undefined;
+  createDelayedTrigger(resolution, effect.trigger, list(effect.children), { repeating: flag(effect.repeats), remembered: about });
 });
 
 /**
@@ -2944,6 +2949,12 @@ function ripple(resolution: Resolution, effect: Effect): void {
   }
 }
 
+/** CR 611.2a: "until end of turn, you may ...", about cards already spoken of, chosen targets, or a kind of card. */
+registerExecutor(ir("EffectKind.PERMISSION"), (resolution, effect) => {
+  const named = effect.targets != null && (flag(effect.targets.remembered) || flag(effect.is_targeted));
+  givePermission(resolution.game, effect, named ? objectsOf(resolution, effect).map((o) => o.id) : null, resolution.source, resolution.controller);
+});
+
 /** CR 601.3: play from elsewhere; a land uses the land drop (CR 305.2), a spell pays its cost. */
 registerExecutor(ir("EffectKind.PLAY_FROM_ZONE"), (resolution, effect) => {
   const game = resolution.game;
@@ -2952,7 +2963,7 @@ registerExecutor(ir("EffectKind.PLAY_FROM_ZONE"), (resolution, effect) => {
     const p = player(game, resolution.controller);
     try {
       if (isLand(characteristicsOf(game, obj))) {
-        if (p.landsPlayed >= p.maxLands) continue;
+        if (!mayPlayAnotherLand(game, p.id)) continue;
         playLand(game, resolution.controller, action(ActionKind.PLAY_LAND, { source: obj.id }));
       } else {
         castSpell(game, resolution.controller, action(ActionKind.CAST_SPELL, { source: obj.id, faceIndex: num(effect.face_index) }));

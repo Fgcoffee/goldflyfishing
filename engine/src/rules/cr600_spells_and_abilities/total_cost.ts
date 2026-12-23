@@ -33,6 +33,7 @@ import { commanderIdentity } from "../zones";
 import { CastError } from "./cast_error";
 import { checkPayable, choosePermanents } from "./cost_checks";
 import { characteristicsOf, printedCharacteristics } from "./layers";
+import { FREE_CAST, WITHOUT_PAYING } from "../play_permissions";
 import { modalEffect } from "./modes";
 import { spellEffects } from "./targeting";
 
@@ -43,6 +44,7 @@ const GRANT_ABILITY: number = ir("EffectKind.GRANT_ABILITY");
 /** CR 601.2b: the alternative cost chosen as the spell was proposed; at most one (CR 118.9a). */
 export function chosenAlternativeCost(game: Game, spell: GameObject, act: Action): AlternativeCost | null {
   if (spell.alternativeCostOffered != null) return spell.alternativeCostOffered as AlternativeCost;
+  if (act.alternativeCost === FREE_CAST) return WITHOUT_PAYING; // CR 118.9a: a permission gave it (play_permissions.ts)
   // CR 702.37c: a face-down spell has no abilities; its morph cost is read from the card.
   const chars = spell.faceDown ? printedCharacteristics(game, spell) : characteristicsOf(game, spell);
   const available = alternativeCosts(chars) as AlternativeCost[];
@@ -102,6 +104,7 @@ export function computeTotalCost(game: Game, spell: GameObject, playerId: Player
   }
   for (const amount of costIncreases(game, spell, playerId)) total.increase += amount;
   for (const amount of costReductions(game, spell, playerId)) total.reduction += amount;
+  total.anyType = spell.manaOfAnyType;
   return total;
 }
 
@@ -257,12 +260,15 @@ export function asItWouldBeCast(game: Game, card: GameObject, chars: Characteris
  * evaluated ("{1} less for each artifact you control"). The spell's own
  * static abilities count (affinity, improvise).
  */
-function costDeltas(game: Game, spell: GameObject, _playerId: PlayerId): number[] {
+function costDeltas(game: Game, card: GameObject, playerId: PlayerId): number[] {
   const out: number[] = [];
+  // CR 601.2a: "spells you cast" is about whoever is casting it, also when the card is someone else's.
+  const spell = card.controller === playerId ? card : { ...card, controller: playerId };
   for (const obj of [...permanents(game), spell]) {
-    for (const [, effect] of castingStatics(game, obj).costs) {
+    for (const [ability, effect] of castingStatics(game, obj).costs) {
       {
         if (!matchesBeingCast(game, spell, effect, obj)) continue;
+        if (!staticConditionHolds(game, ability, obj)) continue; // CR 611.3a
         const amount = effect.amount == null ? 0 : matchHooks().evaluate(game, effect.amount, { source: obj.id, controller: obj.controller });
         if (amount) out.push(amount);
       }

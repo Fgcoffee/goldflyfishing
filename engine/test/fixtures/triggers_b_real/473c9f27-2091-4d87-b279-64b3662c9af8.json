@@ -1,0 +1,136 @@
+{
+ "ir_version": 2,
+ "oracle_id": "473c9f27-2091-4d87-b279-64b3662c9af8",
+ "name": "Sawtooth Ogre",
+ "card_hash": "4fb52ed5fa278fe408fd91d1107818e1",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "473c9f27-2091-4d87-b279-64b3662c9af8",
+  "name": "Sawtooth Ogre",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Sawtooth Ogre",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Ogre"
+     ]
+    },
+    "oracle_text": "Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature at end of combat.",
+    "power": "3",
+    "toughness": "3",
+    "colors": 8
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 32453,
+  "scryfall_uri": "https://scryfall.com/card/wth/114/sawtooth-ogre?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "473c9f27-2091-4d87-b279-64b3662c9af8",
+   "name": "Sawtooth Ogre",
+   "face": 0,
+   "face_name": "Sawtooth Ogre",
+   "card_hash": "4fb52ed5fa278fe408fd91d1107818e1",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 213,
+       "targets": {
+        "$": "ObjectFilter",
+        "trigger_source": true
+       },
+       "trigger": {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          122
+         ]
+        },
+        "steps": {
+         "$set": [
+          9
+         ]
+        },
+        "text": "at end of combat"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 50,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "text": "deal damage"
+        }
+       ],
+       "text": "later"
+      }
+     ],
+     "text": "Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature at end of combat.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        18001,
+        18021
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "whenever something blocks or becomes blocked by a creature"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

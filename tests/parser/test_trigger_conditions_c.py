@@ -195,3 +195,101 @@ def test_among_near_misses():
     assert _whole("When this enters, if you control two or more creatures that share a creature type with it, draw a card.") is None
     # "base toughness" isn't read as power.
     assert _whole("When this enters, if you control a creature with toughness greater than its base toughness, draw a card.") is None
+
+
+# -- group 3: zone changes, haunt, attach, transform ------------------------
+
+
+def _trigger_of(card_db, name, words):
+    card = parse_card(card_db.lookup(name))
+    return next(a for f in card.faces for a in f.abilities if words in a.text)
+
+
+def test_dies_or_exiled_from_the_battlefield(card_db):
+    from mtgfish.rules.kernel.enums import Zone
+
+    for name in ("God-Eternal Oketra", "God-Eternal Kefnet", "Ilharg, the Raze-Boar"):
+        t = _trigger_of(card_db, name, "When this dies or").trigger
+        assert t.event_kinds == frozenset({EventKind.LEAVES_BATTLEFIELD}), name
+        assert t.to_zones == frozenset({Zone.GRAVEYARD, Zone.EXILE})
+        assert t.subject.source_only and t.uses_last_known_information
+
+
+def test_exiled_from_the_battlefield(card_db):
+    from mtgfish.rules.kernel.enums import Zone
+
+    t = _trigger_of(card_db, "Soulherder", "exiled from the battlefield").trigger
+    assert t.event_kinds == frozenset({EventKind.LEAVES_BATTLEFIELD})
+    assert t.to_zones == frozenset({Zone.EXILE})
+    t = _trigger_of(card_db, "Urza's Sylex", "put into exile from the battlefield").trigger
+    assert t.to_zones == frozenset({Zone.EXILE}) and t.subject.source_only
+
+
+def test_graveyard_or_exile_from_the_battlefield(card_db):
+    from mtgfish.rules.kernel.enums import Zone
+
+    ability = _trigger_of(card_db, "Shard of the Void Dragon", "Whenever an artifact")
+    assert ability.trigger.to_zones == frozenset({Zone.GRAVEYARD, Zone.EXILE})
+    assert _dummies(ability) == []
+    # "this creature or another nontoken artifact you control": both halves.
+    t = _trigger_of(card_db, "Psychomancer", "Whenever this creature or another").trigger
+    assert all(half.to_zones == frozenset({Zone.GRAVEYARD, Zone.EXILE}) for half in (t.alternatives or (t,)))
+
+
+def test_leaves_without_dying(card_db):
+    from mtgfish.rules.kernel.enums import Zone
+
+    t = _trigger_of(card_db, "Dour Port-Mage", "without dying").trigger
+    assert t.event_kinds == frozenset({EventKind.LEAVES_BATTLEFIELD})
+    assert Zone.GRAVEYARD not in t.to_zones and Zone.HAND in t.to_zones and Zone.COMMAND in t.to_zones
+    assert t.batched
+    for name in ("Aang, Airbending Master", "Imperial Cosmographer", "Three Tree Scribe"):
+        ability = _trigger_of(card_db, name, "without dying")
+        assert "approximate-trigger" not in _dummies(ability), name
+
+
+def test_enters_or_the_creature_it_haunts_dies(card_db):
+    from mtgfish.rules.kernel.enums import Zone
+
+    for name in ("Absolver Thrull", "Blind Hunter", "Orzhov Pontiff", "Belfry Spirit"):
+        ability = _trigger_of(card_db, name, "the creature it haunts dies")
+        t = ability.trigger
+        entering, haunted = t.alternatives
+        assert entering.event_kinds == frozenset({EventKind.ENTERS_BATTLEFIELD}) and entering.subject.source_only
+        assert haunted.event_kinds == frozenset({EventKind.DIES}) and haunted.subject.haunted_by_source
+        assert t.functions_in == frozenset({Zone.BATTLEFIELD, Zone.EXILE}), name
+        assert "approximate-trigger" not in _dummies(ability)
+
+
+def test_becomes_attached_to(card_db):
+    t = _trigger_of(card_db, "Brood Keeper", "becomes attached").trigger
+    assert t.event_kinds == frozenset({EventKind.ATTACHED})
+    assert t.subject.subtypes_all == ("Aura",) and t.source.source_only
+    ability = _trigger_of(card_db, "Enormous Energy Blade", "becomes attached")
+    assert ability.trigger.subject.source_only and not ability.trigger.source.source_only
+    (tap,) = ability.effects
+    assert tap.targets.trigger_source  # "that creature": what it was attached to
+    t = _trigger_of(card_db, "Siona, Captain of the Pyleas", "becomes attached").trigger
+    assert t.subject.subtypes_all == ("Aura",) and t.source.controller.name == "YOU"
+
+
+def test_attached_to_a_host_bounded_by_the_aura_is_refused(card_db):
+    """Eriette: "with mana value less than or equal to that Aura's mana
+    value" is about the event's other object."""
+    ability = _trigger_of(card_db, "Eriette, the Beguiler", "becomes attached")
+    assert "approximate-trigger" in _dummies(ability)
+
+
+def test_transforms_into(card_db):
+    t = _trigger_of(card_db, "Norn's Inquisitor", "transforms into").trigger
+    assert t.event_kinds == frozenset({EventKind.TRANSFORMED})
+    assert t.subject.subtypes_all == ("Phyrexian",) and t.subject.controller.name == "YOU"
+    t = _trigger_of(card_db, "Cult of the Waxing Moon", "transforms into").trigger
+    assert t.subject.subtypes_none == ("Human",) and t.subject.controller.name == "YOU"
+
+
+def test_zone_change_near_misses():
+    assert _whole("Whenever a creature is put into exile from a graveyard, draw a card.") is None
+    assert _whole("Whenever a creature you control transforms into a Phyrexian, draw a card.") is None
+    assert _whole("Whenever an Aura becomes attached to this creature or another creature, draw a card.") is None
+    assert _whole("Whenever a creature leaves the battlefield without dying or being sacrificed, draw a card.") is None

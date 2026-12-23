@@ -16,6 +16,7 @@ import pytest
 
 from mtgfish.parser.clauses import parse_condition_text
 from mtgfish.parser.tokens import Stream
+from mtgfish.rules.kernel.enums import CardType
 from mtgfish.rules.kernel.events import EventKind
 from mtgfish.rules.kernel.query import (
     Comparison,
@@ -130,16 +131,16 @@ def test_raid_is_having_attacked():
     assert condition.constraint is None
 
 
-@pytest.mark.parametrize(
-    "text",
-    [
-        "you cast a noncreature spell this turn",
-        "you sacrificed three or more Clues this turn",
-        "an opponent was dealt 3 or more damage this turn",
-    ],
-)
-def test_a_qualified_noun_the_tally_cannot_see_is_declined(text):
-    assert unread(text)
+def test_a_qualified_noun_is_counted_among_the_objects_the_events_were_about():
+    condition = read("you cast a noncreature spell this turn")
+    assert condition.kind is ConditionKind.VALUE_COMPARE
+    assert condition.value.event_kinds == (int(EventKind.CAST_SPELL),)
+    assert condition.value.filter.types_none == CardType.CREATURE
+    assert condition.constraint.value.constant == 1
+
+
+def test_damage_dealt_this_turn_the_tally_cannot_see_is_declined():
+    assert unread("an opponent was dealt 3 or more damage this turn")
 
 
 # -- one object -------------------------------------------------------------------

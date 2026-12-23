@@ -1,0 +1,135 @@
+{
+ "ir_version": 2,
+ "oracle_id": "c4822813-cd81-465d-9fe8-3a4c2dcd31ef",
+ "name": "Thicket Basilisk",
+ "card_hash": "3e0e338532299fa11fc6e56974571b86",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "c4822813-cd81-465d-9fe8-3a4c2dcd31ef",
+  "name": "Thicket Basilisk",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Thicket Basilisk",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Basilisk"
+     ]
+    },
+    "oracle_text": "Whenever this creature blocks or becomes blocked by a non-Wall creature, destroy that creature at end of combat.",
+    "power": "2",
+    "toughness": "4",
+    "colors": 16
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 29108,
+  "scryfall_uri": "https://scryfall.com/card/me1/134/thicket-basilisk?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "c4822813-cd81-465d-9fe8-3a4c2dcd31ef",
+   "name": "Thicket Basilisk",
+   "face": 0,
+   "face_name": "Thicket Basilisk",
+   "card_hash": "3e0e338532299fa11fc6e56974571b86",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 213,
+       "targets": {
+        "$": "ObjectFilter",
+        "trigger_source": true
+       },
+       "trigger": {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          122
+         ]
+        },
+        "steps": {
+         "$set": [
+          9
+         ]
+        },
+        "text": "at end of combat"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 29,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "text": "destroy"
+        }
+       ],
+       "text": "later"
+      }
+     ],
+     "text": "Whenever this creature blocks or becomes blocked by a non-Wall creature, destroy that creature at end of combat.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        18001,
+        18021
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "subtypes_none": [
+        "Wall"
+       ]
+      },
+      "text": "whenever something blocks or becomes blocked by a creature"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

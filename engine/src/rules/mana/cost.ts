@@ -325,3 +325,17 @@ export function substituteX(cost: ManaCost, x: number): ManaCost {
   }
   return { symbols: out };
 }
+
+/**
+ * CR 609.4b: a cost for which mana of any type can be spent. {C} and {S} are
+ * types and sources of their own: "any type" covers {C}, and nothing here
+ * covers {S}. A Phyrexian symbol keeps the choice of paying life.
+ */
+export function ofAnyType(cost: ManaCost): ManaCost {
+  const generic = symbol(ManaSymbolKind.GENERIC, { generic: 1, text: "1" });
+  return {
+    symbols: cost.symbols.map((s) =>
+      s.kind === ManaSymbolKind.COLORED || s.kind === ManaSymbolKind.HYBRID || s.kind === ManaSymbolKind.COLORLESS || s.kind === ManaSymbolKind.MONOCOLOR_HYBRID ? generic : s,
+    ),
+  };
+}

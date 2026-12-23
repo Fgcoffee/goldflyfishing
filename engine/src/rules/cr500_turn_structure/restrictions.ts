@@ -15,13 +15,15 @@ import { hasPlaceholder, isLured } from "../dummies";
 import { ActValues, PlayerScopeValues } from "../../ir";
 import type { Ability, Condition, Effect, ObjectFilter, Restriction } from "../../ir";
 import { CardType, Zone } from "../../kernel/enums";
+import type { CardDef } from "../../kernel/card";
 import type { Game } from "../../kernel/game";
 import type { GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
 import * as combatModule from "./combat";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
-import { flag, ir, list, num, numSet } from "../ir_read";
+import { ir, list, num, numSet } from "../ir_read";
+import { functionsHere, openedEffects } from "../static_effects";
 
 const STATIC: number = ir("AbilityKind.STATIC");
 const RESTRICTION: number = ir("EffectKind.RESTRICTION");
@@ -141,20 +143,24 @@ function restrictedPlayers(game: Game, restriction: Restriction): PlayerId[] {
 /**
  * Restrictions or permissions in force from live static abilities on the
  * battlefield and the stack (CR 604.3: split second works on the stack),
- * plus the standing ones. Rebuilt, not persisted (CR 611.3).
+ * plus the standing ones; `elsewhere` names cards in other zones to ask too
+ * ("You may cast this card from your graveyard", CR 113.6). Rebuilt, not
+ * persisted (CR 611.3).
  */
-function collect(game: Game, kind: number, standing: readonly unknown[]): Restriction[] {
-  const out = [...(standing as Restriction[])];
-  for (const id of [...game.battlefield, ...game.stack]) {
+function collect(game: Game, kind: number, standing: readonly unknown[], elsewhere: readonly ObjectId[] = []): StandingPermission[] {
+  const out = [...(standing as StandingPermission[])];
+  for (const id of [...game.battlefield, ...game.stack, ...elsewhere]) {
     const obj = game.objects.get(id);
     if (obj === undefined || obj.phasedOut) continue;
-    for (const ability of characteristicsOf(game, obj).abilities as readonly Ability[]) {
-      if (num(ability.kind) !== STATIC || flag(ability.unparsed)) continue;
-      if (!numSet(ability.functions_in, [Zone.BATTLEFIELD]).has(obj.zone)) continue;
-      for (const effect of list(ability.effects) as readonly Effect[]) {
+    for (const [index, ability] of (characteristicsOf(game, obj).abilities as readonly Ability[]).entries()) {
+      if (!functionsHere(obj, ability)) continue;
+      let nth = 0;
+      for (const effect of openedEffects(list(ability.effects) as readonly Effect[])) {
+        nth += 1;
         if (num(effect.kind) !== kind) continue;
         for (const r of list(effect.restrictions)) {
           out.push({
+            ...r,
             $: "Restriction",
             act: r.act,
             subject: r.subject ?? effect.targets ?? null,
@@ -164,7 +170,8 @@ function collect(game: Game, kind: number, standing: readonly unknown[]): Restri
             condition: ability.static_condition ?? { $: "Condition" },
             counterpart: r.counterpart ?? null,
             text: r.text || effect.text || "",
-          } as Restriction);
+            key: `${obj.id}|${index}|${nth}`,
+          } as StandingPermission);
         }
       }
     }
@@ -182,21 +189,50 @@ function active(game: Game): Restriction[] {
   return out;
 }
 
-function activePermissions(game: Game): Restriction[] {
+/** A restriction or permission in force, with the ability it is, for counting uses of it. */
+export interface StandingPermission extends Restriction {
+  readonly key?: string;
+}
+
+/** Every permission in force, its own condition not yet asked. */
+export function standingPermissionsInForce(game: Game): readonly StandingPermission[] {
   if (game.permissionsCache !== null && game.permissionsEpoch === game.epoch) {
-    return game.permissionsCache as Restriction[];
+    return game.permissionsCache as StandingPermission[];
   }
-  const out = collect(game, PERMISSION, game.standingPermissions);
+  const elsewhere = [...game.players.flatMap((p) => p.graveyard), ...game.exile].filter((id) => speaksFromElsewhere(game, id));
+  const out = collect(game, PERMISSION, game.standingPermissions, elsewhere);
   game.permissionsCache = out;
   game.permissionsEpoch = game.epoch;
   return out;
+}
+
+const SPEAKS_FROM_ELSEWHERE = new WeakMap<object, boolean>();
+
+/** Whether a card outside the battlefield prints a permission that works there: asked once per printed card. */
+function speaksFromElsewhere(game: Game, id: ObjectId): boolean {
+  const obj = game.objects.get(id);
+  const card = obj?.card as CardDef | null | undefined;
+  if (obj === undefined || card == null) return false;
+  let known = SPEAKS_FROM_ELSEWHERE.get(card);
+  if (known === undefined) {
+    known = card.faces.some((_, face) =>
+      (game.abilityProvider.abilitiesFor(card, face) as readonly Ability[]).some(
+        (ability) =>
+          num(ability.kind) === STATIC &&
+          [Zone.GRAVEYARD, Zone.EXILE].some((zone) => numSet(ability.functions_in, [Zone.BATTLEFIELD]).has(zone)) &&
+          [...openedEffects(list(ability.effects) as readonly Effect[])].some((effect) => num(effect.kind) === PERMISSION),
+      ),
+    );
+    SPEAKS_FROM_ELSEWHERE.set(card, known);
+  }
+  return known;
 }
 
 /** Whether an effect permits `act` the rules would otherwise deny (CR 113.6), and which. */
 export function permitted(game: Game, act: Act, context: ActContext = {}): Restriction | null {
   const { obj = null, player = NO_PLAYER } = context;
   const hooks = matchHooks();
-  for (const permission of activePermissions(game)) {
+  for (const permission of standingPermissionsInForce(game)) {
     if (num(permission.act) !== act) continue;
     const scope = { source: num(permission.source, NO_OBJECT), controller: num(permission.controller, NO_PLAYER) };
     if (permission.subject != null) {
