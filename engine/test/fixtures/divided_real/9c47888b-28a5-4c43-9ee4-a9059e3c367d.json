@@ -1,0 +1,80 @@
+{
+ "ir_version": 2,
+ "oracle_id": "9c47888b-28a5-4c43-9ee4-a9059e3c367d",
+ "name": "Rolling Thunder",
+ "card_hash": "d04408b953f2373210cbcddcf0e5f145",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "9c47888b-28a5-4c43-9ee4-a9059e3c367d",
+  "name": "Rolling Thunder",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Rolling Thunder",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 1,
+       "text": "{X}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Rolling Thunder deals X damage divided as you choose among any number of targets.",
+    "colors": 8
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 13450,
+  "scryfall_uri": "https://scryfall.com/card/gnt/40/rolling-thunder?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "9c47888b-28a5-4c43-9ee4-a9059e3c367d",
+   "name": "Rolling Thunder",
+   "face": 0,
+   "face_name": "Rolling Thunder",
+   "card_hash": "d04408b953f2373210cbcddcf0e5f145",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "divided-damage",
+       "text": "this deals X damage divided as you choose among any number of targets."
+      }
+     ],
+     "text": "this deals X damage divided as you choose among any number of targets."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

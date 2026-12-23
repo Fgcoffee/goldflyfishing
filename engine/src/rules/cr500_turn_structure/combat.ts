@@ -11,7 +11,7 @@
  * (CR 510.4), checked at that moment. Blocked stays blocked (CR 509.1h).
  */
 
-import { attackConditionHolds, attacksDespiteDefender, attacksOnlyAlone, blockCapacity, cantAttackAlone, cantBlockAlone, combatLimits, hasPlaceholder, minimumBlockers } from "../dummies";
+import { attackConditionHolds, attacksDespiteDefender, attacksOnlyAlone, blockCapacity, cantAttackAlone, cantBlockAlone, combatLimits, hasPlaceholder, minimumBlockers, staticGoaders } from "../dummies";
 import type { Ability, Effect } from "../../ir";
 import { CardType, Color, Duration, Phase, Step } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -511,9 +511,19 @@ function costsToAttack(game: Game, obj: GameObject, defender: Defender): boolean
   return !isEmpty(attackCost(game, obj, player, permanent));
 }
 
+/**
+ * CR 701.15b: the players goading it: goad effects (`goadedBy`), and the
+ * controller of an Aura or Equipment attached to it whose static ability
+ * says it "is goaded" (Shiny Impetus, Bloodthirsty Blade).
+ */
+function goadersOf(game: Game, obj: GameObject): ReadonlySet<PlayerId> {
+  const statics = staticGoaders(game, obj);
+  return statics.length === 0 ? obj.goadedBy : new Set([...obj.goadedBy, ...statics]);
+}
+
 /** CR 508.1e: goad (CR 701.38) and "attacks each combat if able". */
 function mustAttack(game: Game, obj: GameObject): boolean {
-  if (obj.goadedBy.size > 0) return true;
+  if (goadersOf(game, obj).size > 0) return true;
   return hasKeyword(charsOf(game, obj), "Attacks each combat if able");
 }
 
@@ -521,8 +531,9 @@ function mustAttack(game: Game, obj: GameObject): boolean {
 function forcedDefender(game: Game, obj: GameObject, active: PlayerId): PlayerId | null {
   const others = opponents(game, active);
   if (others.length === 0) return null;
-  if (obj.goadedBy.size > 0) {
-    const preferred = others.filter((p) => !obj.goadedBy.has(p));
+  const goaders = goadersOf(game, obj);
+  if (goaders.size > 0) {
+    const preferred = others.filter((p) => !goaders.has(p));
     if (preferred.length > 0) return preferred[0]!;
   }
   return others[0]!;
@@ -542,8 +553,9 @@ function attackIsPermitted(game: Game, obj: GameObject, defender: Defender): boo
   }
   if (hasKeyword(charsOf(game, obj), "Can't attack")) return false;
   // A goaded creature can't attack a goader if another choice exists.
-  if (obj.goadedBy.size > 0 && typeof defender === "number" && obj.goadedBy.has(defender)) {
-    if (opponents(game, obj.controller).some((p) => !obj.goadedBy.has(p))) return false;
+  const goaders = goadersOf(game, obj);
+  if (goaders.size > 0 && typeof defender === "number" && goaders.has(defender)) {
+    if (opponents(game, obj.controller).some((p) => !goaders.has(p))) return false;
   }
   return true;
 }

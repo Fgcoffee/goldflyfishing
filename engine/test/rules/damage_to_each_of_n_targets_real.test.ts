@@ -118,6 +118,15 @@ describe("damage-to-each-of-n-targets: X targets", () => {
     expect(life(b, 1)).toBe(before - 10);
   });
 
+  it("Meteor Blast, X = 0: cast with no targets (CR 601.2c), and it resolves", () => {
+    const b = board();
+    expect(cast(b, "Meteor Blast", 3, 0, [], 0)).toBe(true);
+    const spell = b.game.objects.get(b.game.stack[0]!)!;
+    expect(spell.targets).toEqual([[]]);
+    resolveAll(b);
+    expect(b.game.objects.get(spell.supersededBy)?.zone).toBe(Zone.GRAVEYARD);
+  });
+
   it("Meteor Blast, X = 2: 4 damage to each of exactly two targets", () => {
     const b = board();
     const giant = b.play("Hill Giant", 1);

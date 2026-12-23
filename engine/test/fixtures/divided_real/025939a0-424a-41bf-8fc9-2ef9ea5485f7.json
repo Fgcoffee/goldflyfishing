@@ -1,0 +1,110 @@
+{
+ "ir_version": 2,
+ "oracle_id": "025939a0-424a-41bf-8fc9-2ef9ea5485f7",
+ "name": "Fire Covenant",
+ "card_hash": "42f59c5a63c704e54ef412e855074a92",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "025939a0-424a-41bf-8fc9-2ef9ea5485f7",
+  "name": "Fire Covenant",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Fire Covenant",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "As an additional cost to cast this spell, pay X life.\nFire Covenant deals X damage divided as you choose among any number of target creatures.",
+    "colors": 12
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 12,
+  "commander_legal": true,
+  "edhrec_rank": 2722,
+  "scryfall_uri": "https://scryfall.com/card/ecc/54/fire-covenant?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "025939a0-424a-41bf-8fc9-2ef9ea5485f7",
+   "name": "Fire Covenant",
+   "face": 0,
+   "face_name": "Fire Covenant",
+   "card_hash": "42f59c5a63c704e54ef412e855074a92",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "As an additional cost to cast this spell, pay X life.",
+     "functions_in": {
+      "$set": [
+       1,
+       4
+      ]
+     },
+     "additional_cost": {
+      "$": "AdditionalCost",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 30,
+         "amount": {
+          "$": "Value",
+          "kind": 1
+         },
+         "text": "pay life"
+        }
+       ]
+      },
+      "text": "as an additional cost"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "divided-damage",
+       "text": "this deals X damage divided as you choose among any number of target creatures."
+      }
+     ],
+     "text": "this deals X damage divided as you choose among any number of target creatures."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

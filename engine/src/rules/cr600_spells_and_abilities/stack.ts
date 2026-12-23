@@ -284,7 +284,8 @@ function applyEntersWithCounters(game: Game, permanent: GameObject): void {
 
 /** Countered only when every target is illegal; no targets never fizzles. */
 export function allTargetsIllegal(game: Game, obj: GameObject): boolean {
-  if (obj.targets.length === 0) return false;
+  // CR 115.6: with no target chosen (zero allowed), it isn't targeted, so it resolves.
+  if (obj.targets.every((group) => group.length === 0)) return false;
   const effects: readonly Effect[] = obj.ability !== null
     ? list(obj.ability.effects)
     : spellEffects(game, obj);
