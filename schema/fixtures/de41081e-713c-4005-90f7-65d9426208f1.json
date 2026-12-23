@@ -52,7 +52,7 @@
    "face": 0,
    "face_name": "Everlasting Torment",
    "card_hash": "b9d9a03557ae93533277aa2586282d48",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -102,37 +102,15 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-plain-all-damage-is",
-       "text": "All damage is dealt as though its source had wither ."
+       "rule": "damage-dealt-as-though-wither",
+       "text": "All damage is dealt as though its source had wither."
       }
      ],
      "text": "All damage is dealt as though its source had wither."
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "All damage is dealt as though its source had wither.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "All",
-      "damage",
-      "is",
-      "dealt",
-      "as",
-      "though",
-      "its",
-      "source",
-      "had",
-      "wither",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

@@ -5,6 +5,8 @@ already "this"."""
 
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from mtgfish.parser import dummies
@@ -12,83 +14,83 @@ from mtgfish.parser.families import n4_choices
 
 MATCHES = [
     (
-        "create-named-legendary-token",
+        "create-described-tokens",
         'Create Smaug, a legendary 6/6 red Dragon creature token with flying, haste, and "When Smaug dies, create fourteen Treasure tokens."',
     ),
     (
-        "create-named-legendary-token",
+        "create-described-tokens",
         "create Scion of the deep, a legendary 8/8 blue Octopus creature token",
     ),
     ("create-token-of-named-card", "create a tapped Mutavault token."),
     ("create-token-of-named-card", "create a Tarmogoyf token."),
     (
-        "create-several-different-tokens",
+        "create-described-tokens",
         "create a 3/3 colorless Golem artifact creature token with flying, a 3/3 colorless Golem artifact creature token with vigilance, and a 3/3 colorless Golem artifact creature token with trample",
     ),
     (
-        "create-several-different-tokens",
+        "create-described-tokens",
         "Create a 2/1 white and black Inkling creature token with flying, a 3/2 red and white Spirit creature token, and a 4/4 blue and red Elemental creature token.",
     ),
     (
-        "create-token-of-your-choice",
+        "create-predefined-token",
         "Create your choice of a Blood token, a Clue token, or a Food token.",
     ),
     (
-        "create-token-of-your-choice",
+        "create-predefined-token",
         "create your choice of a Clue token, a Food token, or a Treasure token.",
     ),
     (
-        "player-creates-tokens",
+        "create-described-tokens",
         "its owner creates a tapped 1/1 white Soldier creature token for each quest counter on it.",
     ),
     (
-        "player-creates-tokens",
+        "create-predefined-token",
         "enchanted opponent creates a Clue token, a Food token, and a Junk token.",
     ),
     (
-        "create-multicolored-tokens",
+        "create-described-tokens",
         "create two 1/1 red, green, and white Sand Warrior creature tokens.",
     ),
     (
-        "create-multicolored-tokens",
+        "create-described-tokens",
         "create an 8/8 Beast creature token that's red, green, and white",
     ),
-    ("equip-quality", "Equip Shaman, Warlock, or Wizard {1}"),
+    ("equip-described", "Equip Shaman, Warlock, or Wizard {1}"),
     (
-        "equip-with-cost-reduction",
+        "keyword-cost-reduced-as-described",
         "Equip {4}. This ability costs {1} less to activate for each color of the creature it targets.",
     ),
     (
-        "equip-with-cost-reduction",
+        "keyword-cost-reduced-as-described",
         "Equip {10}. This ability costs {X} less to activate, where X is the power of the creature it targets.",
     ),
-    ("typecycling-other-type", "Halflingcycling {4}"),
-    ("typecycling-other-type", "Artifact landcycling {2}"),
+    ("landcycling-described", "Halflingcycling {4}"),
+    ("landcycling-described", "Artifact landcycling {2}"),
     ("offering", "Artifact offering"),
     ("offering", "Moonfolk offering"),
-    ("snow-landwalk", "Snow landwalk"),
-    ("snow-landwalk", "Snow swampwalk"),
-    ("ward-action-cost", "Ward—Blight 2."),
-    ("ward-action-cost", "Ward—Collect evidence 4."),
-    ("keyword-with-counted-x", "Firebending X, where X is this creature's power."),
+    ("described-landwalk", "Snow landwalk"),
+    ("described-landwalk", "Snow swampwalk"),
+    ("ward-other-cost", "Ward—Blight 2."),
+    ("ward-other-cost", "Ward—Collect evidence 4."),
+    ("keyword-number-counted", "Firebending X, where X is this creature's power."),
     (
-        "keyword-with-counted-x",
+        "keyword-number-counted",
         "Mobilize X, where X is the number of creature cards in your graveyard.",
     ),
     (
-        "keyword-action-with-counted-x",
+        "keyword-action-as-described",
         "Target creature you control connives X, where X is the number of creatures that died this turn.",
     ),
-    ("keyword-action-with-counted-x", "incubate 3 X times"),
+    ("keyword-action-as-described", "incubate 3 X times"),
     ("investigate-several-times", "investigate an additional time"),
     ("investigate-several-times", "Investigate three times."),
-    ("other-player-does-keyword-action", "you recruit."),
-    ("other-player-does-keyword-action", "each opponent blights 1."),
+    ("keyword-action-as-described", "you recruit."),
+    ("keyword-action-as-described", "each opponent blights 1."),
     ("goad-described", "goad up to X target creatures your opponents control"),
     ("goad-described", "goad all creatures with a name chosen for this"),
-    ("is-goaded-for-duration", "Enchanted creature is goaded."),
+    ("group-is-goaded", "Enchanted creature is goaded."),
     (
-        "is-goaded-for-duration",
+        "group-is-goaded",
         "the tokens are goaded for as long as this saga remains on the battlefield",
     ),
     ("no-longer-suspected-or-goaded", "this is no longer suspected"),
@@ -110,14 +112,14 @@ MATCHES = [
         "several-extra-turns",
         "for each five counters removed this way, take an extra turn after this one",
     ),
-    ("skips-steps-or-turns", "Players skip their untap steps."),
-    ("skips-steps-or-turns", "you skip your next two turns."),
+    ("skip-step", "Players skip their untap steps."),
+    ("skip-step", "you skip your next two turns."),
     (
-        "untap-described-during-others-untap-step",
+        "untap-group-during-others-untap-step",
         "Untap each creature you control during each other player's untap step.",
     ),
     (
-        "untap-described-during-others-untap-step",
+        "untap-group-during-others-untap-step",
         "Untap all green and/or blue creatures you control during each other player's untap step.",
     ),
     ("described-permanents-phase-out", "Up to X target creatures phase out."),
@@ -125,14 +127,14 @@ MATCHES = [
         "described-permanents-phase-out",
         "all permanents other than this that weren't chosen this way phase out",
     ),
-    ("cant-phase-in-or-out", "Permanents can't phase in."),
-    ("cant-phase-in-or-out", "Until your next upkeep, target permanent can't phase out."),
+    ("cant-have-done-to-it", "Permanents can't phase in."),
+    ("cant-have-done-to-it", "Until your next upkeep, target permanent can't phase out."),
     (
-        "permanent-cant-be-acted-on",
+        "cant-have-done-to-it",
         "Stun counters can't be removed from permanents your opponents control.",
     ),
     (
-        "permanent-cant-be-acted-on",
+        "cant-have-done-to-it",
         "As long as enchanted creature is face down, it can't be turned face up.",
     ),
     (
@@ -140,52 +142,52 @@ MATCHES = [
         "Each opponent can't venture into the dungeon more than once each turn.",
     ),
     ("player-cant-do-action", "You can't untap more than one land during your untap step."),
-    ("lands-become-land-type", "This land is the chosen type."),
+    ("is-stated-type", "This land is the chosen type."),
     (
-        "lands-become-land-type",
+        "is-stated-type",
         "that land is an Island for as long as it has a flood counter on it",
     ),
-    ("group-has-types-in-addition", "are Oozes in addition to their other types"),
+    ("is-stated-type", "are Oozes in addition to their other types"),
     (
-        "group-has-types-in-addition",
+        "is-stated-type",
         "Creatures you control but don't own are Mercenaries in addition to their other types.",
     ),
-    ("group-has-types-in-addition", "This land is every nonbasic land type."),
-    ("group-are-creatures", "All lands are 2/2 creatures that are still lands."),
+    ("is-stated-type", "This land is every nonbasic land type."),
+    ("is-creature-with-stated-pt", "All lands are 2/2 creatures that are still lands."),
     (
-        "group-are-creatures",
+        "is-creature-with-stated-pt",
         "All Forests and all Saprolings are 1/1 green Saproling creatures and Forest lands in addition to their other types.",
     ),
     (
-        "group-are-creatures",
+        "is-creature-with-stated-pt",
         'During your turn, each non-Equipment artifact and non-Aura enchantment you control with mana value 4 or greater is a 4/4 Elemental creature in addition to its other types and has indestructible, haste, and "Whenever this creature deals combat damage to a player, draw a card."',
     ),
     (
-        "group-are-creatures",
+        "is-creature-with-stated-pt",
         "Each planeswalker with one or more loyalty counters on it loses all abilities and is a creature with power and toughness each equal to the number of loyalty counters on it.",
     ),
     (
-        "this-is-creature-while",
+        "is-stated-type",
         "During your turn, this is a 4/4 Human Soldier creature with indestructible that's still a planeswalker.",
     ),
     (
-        "this-is-creature-while",
+        "is-stated-type",
         "This artifact is a 5/5 Golem artifact creature as long as you control three or more artifacts.",
     ),
-    ("supertype-gained-or-lost", "Enchanted land is snow."),
-    ("supertype-gained-or-lost", "this isn't legendary if it's a token."),
-    ("supertype-gained-or-lost", "the copy isn't legendary and has starting loyalty X"),
-    ("group-set-to-colour", "All creatures are black."),
-    ("group-set-to-colour", "All nonland permanents are the chosen color."),
+    ("is-stated-type", "Enchanted land is snow."),
+    ("is-stated-type", "this isn't legendary if it's a token."),
+    ("is-stated-type", "the copy isn't legendary and has starting loyalty X"),
+    ("is-stated-colour", "All creatures are black."),
+    ("is-stated-colour", "All nonland permanents are the chosen color."),
     ("creature-types-replaced", "choose a creature type other than Wall"),
     ("creature-types-replaced", "target creature becomes that type until end of turn"),
     ("creature-types-replaced", "Target creature loses all creature types until end of turn."),
     (
-        "target-loses-named-ability",
+        "loses-stated-ability",
         "Target creature loses first strike or swampwalk until end of turn.",
     ),
     (
-        "target-loses-named-ability",
+        "loses-stated-ability",
         "Target creature loses all landwalk abilities until end of turn.",
     ),
     (
@@ -229,11 +231,11 @@ MATCHES = [
         "Target creature and all other creatures with the same name as that creature get -3/-3 until end of turn.",
     ),
     (
-        "group-enters-with-counters",
+        "others-enter-with-stated-counters",
         "Colorless creatures you control enter with two additional +1/+1 counters on them.",
     ),
     (
-        "group-enters-with-counters",
+        "others-enter-with-stated-counters",
         "For each kind of counter on this, each other Dinosaur you control enters with a counter of that kind on it.",
     ),
     (
@@ -259,11 +261,11 @@ MATCHES = [
         "this enters with flying and with X +1/+1 counters on it, where X is the discarded card's mana value",
     ),
     (
-        "put-counter-of-your-choice",
+        "put-stated-counters",
         "put your choice of a +1/+1 counter or two charge counters on up to one other target artifact.",
     ),
     (
-        "put-counter-of-your-choice",
+        "put-stated-counters",
         "put your choice of a counter from among first strike, vigilance, deathtouch, and lifelink on this",
     ),
     (
@@ -279,30 +281,30 @@ MATCHES = [
         "put one of each of those kinds of counters on up to one other target creature",
     ),
     (
-        "put-or-remove-counter",
+        "put-stated-counters",
         "put a lore counter on target saga you control or remove one from it",
     ),
     (
-        "put-or-remove-counter",
+        "put-stated-counters",
         "remove that counter from that permanent or card or put another of those counters on it",
     ),
     ("remove-counters-from-described", "remove all of them"),
     ("remove-counters-from-described", "remove all counters from up to one target permanent."),
     (
-        "move-counters-to-another",
+        "move-counters",
         "Move any number of +1/+1 counters from target creature onto another target creature with the same controller.",
     ),
-    ("move-counters-to-another", "put its +1/+1 counters on target creature you control."),
-    ("put-named-counters-on-described", "put an intel counter on each of them"),
+    ("move-counters", "put its +1/+1 counters on target creature you control."),
+    ("put-stated-counters", "put an intel counter on each of them"),
     (
-        "put-named-counters-on-described",
+        "put-stated-counters",
         "choose four nonenchantment permanents you don't control and put an aim counter on each of them.",
     ),
     (
-        "player-puts-counters",
+        "put-stated-counters",
         "that player puts a flood counter on target non- Island land they control of their choice",
     ),
-    ("player-puts-counters", "each friend puts a +1/+1 counter on each creature they control"),
+    ("put-stated-counters", "each friend puts a +1/+1 counter on each creature they control"),
     (
         "ability-while-counter-remains",
         'for as long as that land has a blaze counter on it, it has "At the beginning of your upkeep, this land deals 1 damage to you."',
@@ -312,10 +314,10 @@ MATCHES = [
         'each of those creatures has "At the beginning of your upkeep, you lose 2 life" for as long as it has an odor counter on it',
     ),
     (
-        "exile-with-named-counters",
+        "exile-with-counter",
         "exile the top card of each player's library with a collection counter on it",
     ),
-    ("exile-with-named-counters", "Exile this with two scream counters on it."),
+    ("exile-with-counter", "Exile this with two scream counters on it."),
     ("choose-targets-for-later", "choose target opponent"),
     (
         "choose-targets-for-later",
@@ -352,8 +354,8 @@ MATCHES = [
         "starting with the next opponent in turn order, each player chooses a creature you don't control",
     ),
     ("players-choose-in-turn-order", "destroy the chosen creatures"),
-    ("each-player-pays-any-amount", "starting with you, each player may pay any amount of mana"),
-    ("each-player-pays-any-amount", "repeat this process until no one pays life"),
+    ("players-pay-into-shared-x", "starting with you, each player may pay any amount of mana"),
+    ("players-pay-into-shared-x", "repeat this process until no one pays life"),
     ("players-choose-words", "each opponent chooses money, friends, or secrets"),
     (
         "players-choose-words",
@@ -373,12 +375,12 @@ MATCHES = [
     ("as-enters-another-choice", "as this enters, you may choose a nonland permanent"),
     ("as-transforms-choice", "as this transforms into this, choose an opponent"),
     ("as-transforms-choice", "as this transforms into this, attach it to a player"),
-    ("choose-card-name", "choose a land card name."),
-    ("choose-card-name", "choose a creature card name"),
-    ("grant-keyword-of-choice", "choose first strike, vigilance, or lifelink"),
-    ("grant-keyword-of-choice", "creatures you control gain that ability until end of turn"),
+    ("choose-stated-quality", "choose a land card name."),
+    ("choose-stated-quality", "choose a creature card name"),
+    ("gains-keyword-of-choice", "choose first strike, vigilance, or lifelink"),
+    ("gains-keyword-of-choice", "creatures you control gain that ability until end of turn"),
     (
-        "grant-keyword-of-choice",
+        "gains-keyword-of-choice",
         "Up to one other target creature you control gains your choice of vigilance, lifelink, or indestructible until end of turn.",
     ),
     (
@@ -390,7 +392,7 @@ MATCHES = [
         "that player taps an untapped artifact, creature, or land they control for each fade counter on this artifact.",
     ),
     (
-        "tap-or-untap-two-targets",
+        "tap-or-untap-described",
         "You may tap or untap target permanent, then you may tap or untap another target permanent.",
     ),
     (
@@ -405,8 +407,11 @@ MATCHES = [
         "turn any number of target tapped nontoken creatures face down",
     ),
     ("turn-described-face-down-or-up", "turn that creature face up or put a +1/+1 counter on it."),
-    ("look-at-face-down", "You may look at face-down creatures your opponents control any time."),
-    ("look-at-face-down", "Look at target face-down creature."),
+    (
+        "may-look-at-hidden-cards",
+        "You may look at face-down creatures your opponents control any time.",
+    ),
+    ("may-look-at-hidden-cards", "Look at target face-down creature."),
     ("described-players-lose-the-game", "each player this attacked this turn loses the game"),
     (
         "described-players-lose-the-game",
@@ -434,15 +439,15 @@ MATCHES = [
     ),
     ("x-value-limited", "X can't be greater than the number of players in the game."),
     ("x-value-limited", "Kicker {X}. X can't be 0."),
-    ("add-counted-mana", "add twice that much {G}."),
-    ("add-counted-mana", "add {U} for each counter on this"),
+    ("adds-mana-described", "add twice that much {G}."),
+    ("adds-mana-described", "add {U} for each counter on this"),
     (
-        "add-counted-mana",
+        "adds-mana-described",
         "Add X {G} or X {W}, where X is the number of other creatures you control.",
     ),
-    ("add-counted-mana", "add an amount of {C} equal to X plus one"),
+    ("adds-mana-described", "add an amount of {C} equal to X plus one"),
     (
-        "create-tokens-at-next-upkeep",
+        "create-described-tokens",
         "create X 1/1 Sand Warrior creature tokens that are red, green, and white at the beginning of your next upkeep, where X is the number of lands you control at that time",
     ),
     (
@@ -475,17 +480,17 @@ MATCHES = [
         "If another creature you control with a +1/+1 counter on it would be destroyed, instead remove all +1/+1 counters from it and all damage already dealt to it is healed.",
     ),
     (
-        "change-target-of-described",
+        "targets-changed-as-described",
         "Change the target of target activated ability with a single target.",
     ),
-    ("change-target-of-described", "change the target to enchanted creature if able"),
-    ("change-target-of-described", "reselect its target at random"),
+    ("targets-changed-as-described", "change the target to enchanted creature if able"),
+    ("targets-changed-as-described", "reselect its target at random"),
     (
-        "counter-ability-from-described-source",
+        "counter-described-target",
         "Counter target activated or triggered ability from a noncreature source.",
     ),
     (
-        "counter-ability-from-described-source",
+        "counter-described-target",
         "counter target activated ability from an artifact source unless that ability's controller pays {W}",
     ),
     ("regenerate-described", "also regenerate each other creature you control"),
@@ -507,12 +512,12 @@ MATCHES = [
         "attraction-visit",
         "Prize - Create two Treasure tokens, then sacrifice this and open an Attraction.",
     ),
-    ("deck-building-choice", "As you create your deck, circle two of the colors below."),
+    ("deck-or-command-zone-rule", "As you create your deck, circle two of the colors below."),
     (
-        "deck-building-choice",
+        "deck-or-command-zone-rule",
         "the color identity of instant and sorcery cards in your deck can include one color of your choice not in your commander's color identity, and your deck can have any basic land cards",
     ),
-    ("deck-building-choice", "Add one mana of either of the circled colors."),
+    ("deck-or-command-zone-rule", "Add one mana of either of the circled colors."),
     (
         "ability-while-attached-or-enchanted",
         'As long as this is attached to a creature, this can\'t be attacked and has "Whenever equipped creature deals combat damage during your turn, put that many loyalty counters on this."',
@@ -521,17 +526,20 @@ MATCHES = [
         "ability-while-attached-or-enchanted",
         'As long as this is enchanted, equipped, and has a counter on it, this has "Whenever this deals combat damage to an opponent, you draw that many cards and this deals that much damage to each other opponent."',
     ),
-    ("player-controls-enchanted", "The monarch controls enchanted creature."),
-    ("player-controls-enchanted", "You control enchanted artifact creature."),
-    ("group-enters-tapped", "Permanents enter tapped this turn."),
-    ("group-enters-tapped", "Creatures played by your opponents enter tapped."),
+    ("controls-enchanted-described", "The monarch controls enchanted creature."),
+    ("controls-enchanted-described", "You control enchanted artifact creature."),
+    ("others-enter-tapped", "Permanents enter tapped this turn."),
+    ("others-enter-tapped", "Creatures played by your opponents enter tapped."),
     (
-        "disguise-with-cost-reduction",
+        "keyword-cost-reduced-as-described",
         "Disguise {5}{R}. This cost is reduced by {1} for each instant and sorcery card in your graveyard.",
     ),
     ("space-sculptor", "Space sculptor"),
-    ("airbend-targets", "airbend any number of other target nonland permanents you control."),
-    ("airbend-targets", "airbend up to one other target creature or spell"),
+    (
+        "keyword-action-as-described",
+        "airbend any number of other target nonland permanents you control.",
+    ),
+    ("keyword-action-as-described", "airbend up to one other target creature or spell"),
     ("clash-with-named-player", "clash with defending player"),
     (
         "manifest-counted",
@@ -549,7 +557,7 @@ MATCHES = [
         "Your devotion to each color and each combination of colors is increased by one.",
     ),
     (
-        "triple-power-and-toughness",
+        "double-power-toughness",
         "triple target creature's power and toughness until end of turn",
     ),
     (
@@ -558,29 +566,29 @@ MATCHES = [
     ),
     ("target-that-crewed-this-turn", "target creature that crewed it this turn explores."),
     (
-        "described-abilities-trigger-again",
+        "abilities-trigger-additional-time-described",
         "Room abilities of dungeons you own trigger an additional time.",
     ),
     (
-        "described-abilities-trigger-again",
+        "abilities-trigger-additional-time-described",
         "for as long as this remains tapped, if a triggered ability of that creature triggers, that ability triggers an additional time",
     ),
     (
         "coin-flips-come-up-heads",
         "The first time you flip one or more coins each turn, those coins come up heads and you win those flips.",
     ),
-    ("has-chosen-cards-abilities", "Choose a creature card exiled with this."),
+    ("has-abilities-of-others", "Choose a creature card exiled with this."),
     (
-        "has-chosen-cards-abilities",
+        "has-abilities-of-others",
         "this has all activated and triggered abilities of the last chosen card.",
     ),
-    ("secretly-choose-player", "secretly choose an opponent."),
+    ("secretly-choose-opponent", "secretly choose an opponent."),
     (
         "compare-with-chosen-number",
         "destroy all creatures with power greater than or equal to the chosen number",
     ),
     (
-        "compare-with-chosen-number",
+        "exile-all-described",
         "exile each other nonland permanent with mana value less than or equal to the number of counters removed this way",
     ),
     ("can-attach-only-to", "this can be attached only to a legendary creature."),
@@ -601,12 +609,12 @@ MATCHES = [
         "Return all exiled cards with aegis counters on them to the battlefield under their owners' control.",
     ),
     ("destroy-all-but-chosen", "Choose up to one creature. Destroy the rest."),
-    ("destroy-all-but-chosen", "destroy the rest"),
+    ("destroy-all-described", "destroy the rest"),
     ("chosen-player-adds-mana", "A player of your choice adds {C}."),
     ("add-noted-mana", "add this's last noted type and amount of mana"),
     ("each-player-plays-from-exile-with-this", "when they do, exile the top card of their library"),
     (
-        "alternative-cost-while",
+        "cost-paid-another-way",
         "As long as you've discarded a card this turn, you may pay {B/R} to cast this spell.",
     ),
     (
@@ -621,8 +629,8 @@ MATCHES = [
         "untap-only-chosen-kind",
         "that player can untap only permanents of the chosen type this step",
     ),
-    ("exchange-control-of-chosen-groups", "choose any number of creatures target player controls"),
-    ("exchange-control-of-chosen-groups", "those players exchange control of those creatures"),
+    ("exchange-control", "choose any number of creatures target player controls"),
+    ("exchange-control", "those players exchange control of those creatures"),
     (
         "sacrifice-at-random-and-repeat",
         "target opponent chooses a permanent they control at random and sacrifices it. If a nonland permanent is sacrificed this way, repeat this process.",
@@ -653,16 +661,16 @@ MATCHES = [
         "sacrificed-by-original-expansion",
         "Each nontoken permanent with a name originally printed in the Antiquities expansion is sacrificed by its controller.",
     ),
-    ("result-row-grants-keyword", "• 2 - menace"),
-    ("result-row-grants-keyword", "• 3 - vigilance"),
+    ("die-result-row", "• 2 - menace"),
+    ("die-result-row", "• 3 - vigilance"),
     ("ring-tempts-if-no-ring-bearer", "if you don't control a ring-bearer, the ring tempts you"),
     ("controls-how-players-vote", "You choose how each player votes this turn."),
-    ("create-tokens-equal-to-count", "create that many tapped 2/2 black Zombie creature tokens."),
+    ("create-described-tokens", "create that many tapped 2/2 black Zombie creature tokens."),
     (
-        "create-tokens-equal-to-count",
+        "create-described-tokens",
         "create a number of 1/1 green Saproling creature tokens equal to the number of counters among creatures target player controls.",
     ),
-    ("target-damages-itself", "Target creature deals 6 damage to itself."),
+    ("described-creature-deals-damage", "Target creature deals 6 damage to itself."),
 ]
 
 
@@ -788,13 +796,13 @@ NON_MATCHES = [
 
 @pytest.mark.parametrize("words", NON_MATCHES)
 def test_leaves_alone(words):
+    """This family's own patterns, unless a kind declared before them has the words."""
+    norm = dummies._norm(words)
+    own = [d.name for d in n4_choices.DUMMIES for p in d.whole if re.fullmatch(p, norm)]
     found = dummies.whole(words)
-    assert found is None or found.name not in {d.name for d in n4_choices.DUMMIES}, (
-        words,
-        found and found.name,
-    )
+    assert not own or found.name not in own, (words, own)
 
 
 def test_each_kind_cites_a_rule():
-    for d in n4_choices.DUMMIES:
+    for d in (dummies.by_name(d.name) for d in n4_choices.DUMMIES):
         assert d.rule and d.needs and d.whole, d.name

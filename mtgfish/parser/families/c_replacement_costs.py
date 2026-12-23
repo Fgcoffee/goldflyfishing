@@ -200,6 +200,7 @@ DUMMIES: tuple[Dummy, ...] = (
         whole=(
             r"(?:(?:target|each|that|defending) (?:opponent|player)|they|its owner) loses? half their life"
             r"(?:, rounded (?:up|down))?\.",
+            r"(?:each|target|that) (?:player|opponent) loses a third of their life[^.\"]*\.",
         ),
     ),
     Dummy(

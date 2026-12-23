@@ -328,7 +328,7 @@ export function canAttack(game: Game, obj: GameObject): boolean {
   if (obj.tapped) return false;
   // CR 302.6, unless haste or the rule is off (CR 101.1).
   if (obj.summoningSick && !hasKeyword(chars, "Haste") && ruleIsSuspended(game, Rule.SUMMONING_SICKNESS, { obj }) === null) return false;
-  // CR 702.3b, unless an effect lets it attack as though it didn't have defender (CR 609.4b).
+  // CR 702.3b, unless an effect lets it attack as though it didn't have defender (CR 609.4).
   if (hasKeyword(chars, "Defender") && !attacksDespiteDefender(game, obj)) return false;
   if (!attackConditionHolds(game, obj)) return false; // Dandân (rules/dummies.ts)
   // CR 101.2: any "can't attack" beats every permission.

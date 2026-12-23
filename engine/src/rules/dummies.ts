@@ -1263,7 +1263,10 @@ export function unbuiltPlaceholders(ability: Ability, wantFlag = ""): string[] {
       const rule = String(obj.rule ?? "");
       const flags = placeholderFlags(obj);
       const built = IMPLEMENTED_DUMMIES.has(rule) && (UNDERSTOOD[rule]?.(obj as unknown as Effect) ?? true);
-      if (!built && !flags.has("bonus") && (wantFlag === "" || flags.has(wantFlag))) out.push(rule);
+      // Named in a trigger's, cost's or chapter's body where its builder hasn't checked it
+      // (dummies.py UNCHECKED, engine/status/body_kinds.json): off, built or bonus alike.
+      const unchecked = (list(obj.keywords as never) as unknown[]).includes("unchecked-context");
+      if ((unchecked || (!built && !flags.has("bonus"))) && (wantFlag === "" || flags.has(wantFlag))) out.push(rule);
     }
     // A placeholder cost component (a `rule` on it), when the parser writes one.
     if (obj.$ === "CostComponent" && typeof obj.rule === "string" && obj.rule !== "" && !IMPLEMENTED_DUMMIES.has(obj.rule)) out.push(obj.rule);
@@ -4448,7 +4451,7 @@ function defenderConditionOf(clause: string): DefenderCondition | null {
 
 /**
  * The attack-as-though-no-defender wordings read (CR 702.3b: a creature
- * with defender can't attack; these let it, CR 609.4b): "Creatures you
+ * with defender can't attack; these let it, CR 609.4): "Creatures you
  * control / Modified creatures you control / Wall creatures can attack as
  * though they didn't have defender."; "Enchanted Wall can ..."; "As long as
  * equipped creature has defender, it can ..." (only one with defender needs
@@ -4535,7 +4538,7 @@ function defenderConditionHolds(game: Game, source: GameObject, creature: GameOb
 }
 
 /**
- * CR 702.3b with a permission (CR 609.4b): whether something lets this
+ * CR 702.3b with a permission (CR 609.4): whether something lets this
  * creature attack as though it didn't have defender, checked as attackers
  * are declared (CR 508.1a).
  */

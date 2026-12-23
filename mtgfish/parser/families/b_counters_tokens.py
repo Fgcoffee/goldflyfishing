@@ -125,6 +125,7 @@ DUMMIES: tuple[Dummy, ...] = (
             r"exile (?:it|that card)(?: from their graveyard)? with " + _N + r" [a-z]+"
             r" counters? on it\.",
             r"(?:target spell's controller|its owner) exiles it with " + _N + r" [a-z]+ counters? on it\.",
+            r"exile (?:this|it) with \w+ [a-z]+ counters on it(?: and it gains suspend)?\.",
         ),
     ),
     Dummy(
@@ -163,6 +164,7 @@ DUMMIES: tuple[Dummy, ...] = (
             r"(?:" + _PLAYER + r" )?gets? (?:\{e\}|(?:a|one|two|three|four|five|six|x|that many) \{e\}"
             r"|an amount of \{e\})(?: equal to [^.]+|, where x is [^.]+)?\.",
             r"give (?:each|target) player (?:a|an|one|two) (?:rad|poison) counters?(?: for each [^.]+)?\.",
+            r"that player gets (?:an additional|twice that many) (?:poison|rad) counters?\.",
         ),
     ),
     Dummy(
@@ -196,6 +198,7 @@ DUMMIES: tuple[Dummy, ...] = (
             COST + r"move (?:a|all|any number of|x) counters?(?: of each kind not on this)? from [^.]+"
             r" onto [^.]+\.",
             COST + r"move a counter of each kind not on this from [^.]+ onto [^.]+\.",
+            r"move (?:a|an|one|any number of) [^.\"]*?counters? from [^.\"]+? onto [^.\"]+\.",
         ),
     ),
     Dummy(
@@ -267,6 +270,7 @@ DUMMIES: tuple[Dummy, ...] = (
         whole=(
             COST + r"(?:" + _PLAYER + r" )?creates? (?:a|an|one|two|three|four|x|\d+) (?:tapped )?" + _PREDEF
             + r" tokens?(?: for each [^.]+|, where x is [^.]+)?\.",
+            r"(?:(?:you|each player|each opponent|target player|target opponent|that player|the player|that opponent|its owner|its controller|enchanted opponent|enchanted player|that attacking player|the attacking player|the exiled card's owner|defending player) )?creates? (?:your choice of )?(?:an? (?:clue|food|treasure|blood|map|junk|powerstone) token, )+(?:or|and) an? (?:clue|food|treasure|blood|map|junk|powerstone) token\.",
         ),
     ),
     Dummy(
@@ -347,6 +351,7 @@ DUMMIES: tuple[Dummy, ...] = (
             r"(?: (?:x|two|three) times)?(?: until end of turn)?\.",
             COST + r"double the (?:power|toughness|power and toughness) of (?:each creature you control"
             r"|target creature)(?: until end of turn)?\.",
+            r"triple [^.\"]+? power(?: and toughness)?[^.\"]*\.",
         ),
     ),
     Dummy(

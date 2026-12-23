@@ -325,6 +325,19 @@ def _modal_block(
     the first paragraph that is not a bullet.
     """
     paragraph = paragraphs[index]
+    chapter = _CHAPTER.match(paragraph)
+    if chapter:
+        # "I, II - Choose one - ...": the chapter symbols are the trigger, and
+        # what follows them the modal header (CR 714.2b)
+        rest = [paragraph[chapter.end() :].strip(), *paragraphs[index + 1 :]]
+        block = _modal_block(rest, 0, is_permanent=is_permanent)
+        if block is None:
+            return None
+        line, used = block
+        return (
+            Line(line.text, LineKind.TRIGGERED, modes=line.modes, chapters=_roman_list(chapter.group(1))),
+            index + used,
+        )
     lower = paragraph.lower()
 
     # The marker does not have to start the paragraph. "When this creature
