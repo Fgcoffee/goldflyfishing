@@ -1,0 +1,123 @@
+{
+ "ir_version": 2,
+ "oracle_id": "0340cfcb-fc96-40d2-8175-31a0093615bb",
+ "name": "Engulfing Slagwurm",
+ "card_hash": "f9880c82520da8ebb0a780d77ef1043c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "0340cfcb-fc96-40d2-8175-31a0093615bb",
+  "name": "Engulfing Slagwurm",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Engulfing Slagwurm",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 5,
+       "text": "{5}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Wurm"
+     ]
+    },
+    "oracle_text": "Whenever this creature blocks or becomes blocked by a creature, destroy that creature. You gain life equal to that creature's toughness.",
+    "power": "7",
+    "toughness": "7",
+    "colors": 16
+   }
+  ],
+  "mana_value": 7,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 10521,
+  "scryfall_uri": "https://scryfall.com/card/som/118/engulfing-slagwurm?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "0340cfcb-fc96-40d2-8175-31a0093615bb",
+   "name": "Engulfing Slagwurm",
+   "face": 0,
+   "face_name": "Engulfing Slagwurm",
+   "card_hash": "f9880c82520da8ebb0a780d77ef1043c",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 29,
+       "targets": {
+        "$": "ObjectFilter",
+        "trigger_source": true
+       },
+       "text": "destroy"
+      },
+      {
+       "$": "Effect",
+       "kind": 51,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 4,
+        "filter": {
+         "$": "ObjectFilter",
+         "remembered": true
+        }
+       },
+       "text": "gain life"
+      }
+     ],
+     "text": "Whenever this creature blocks or becomes blocked by a creature, destroy that creature. You gain life equal to that creature's toughness.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        18001,
+        18021
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "whenever something blocks or becomes blocked by a creature"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
