@@ -231,11 +231,33 @@ def _on_the_stack(ability: Ability) -> Ability:
 
     from ..rules.cr600_spells_and_abilities.abilities import STACK_ONLY
 
-    if ability.unparsed or ability.text.strip().lower().rstrip(".") != "this spell can't be countered":
+    words = ability.text.strip().lower().rstrip(".")
+    if ability.unparsed or not words.endswith("this spell can't be countered"):
         return ability
     if ability.kind not in (AbilityKind.SPELL, AbilityKind.STATIC):
         return ability
-    return _replace(ability, kind=AbilityKind.STATIC, functions_in=STACK_ONLY)
+    if words == "this spell can't be countered":
+        return _replace(ability, kind=AbilityKind.STATIC, functions_in=STACK_ONLY)
+    # "If there are two or more instant and/or sorcery cards in your
+    # graveyard, this spell can't be countered" (Exquisite Firecraft): the
+    # same, for as long as that is so.
+    (only, *more) = ability.effects or (None,)
+    if (
+        only is None
+        or more
+        or only.kind is not EffectKind.CONDITIONAL
+        or only.otherwise
+        or [child.kind for child in only.children] != [EffectKind.RESTRICTION]
+        or ability.static_condition.kind is not ConditionKind.ALWAYS
+    ):
+        return ability
+    return _replace(
+        ability,
+        kind=AbilityKind.STATIC,
+        effects=only.children,
+        static_condition=only.condition,
+        functions_in=STACK_ONLY,
+    )
 
 
 def _bind_it(ability: Ability, result: ParsedFace) -> Ability:
@@ -2978,7 +3000,7 @@ def _inert_to_placeholders(ability: Ability) -> Ability:
 
 #: What a static ability may hold: the kinds the engine reads off a permanent
 #: or a card while the ability is there, never carried out as an instruction.
-_STANDING_KINDS = frozenset(
+_KINDS_A_STATIC_HOLDS = frozenset(
     {
         EffectKind.SEQUENCE,
         EffectKind.CONDITIONAL,
@@ -3034,7 +3056,7 @@ def _static_that_acts(ability: Ability) -> Ability:
     if any(node.kind is EffectKind.DUMMY for node in nodes) or _AS_IT_ENTERS.search(ability.text):
         return ability
     if not ability.text.startswith("•") and not any(
-        node.is_targeted or node.kind not in _STANDING_KINDS for node in nodes
+        node.is_targeted or node.kind not in _KINDS_A_STATIC_HOLDS for node in nodes
     ):
         return ability
     placeholder = Effect(

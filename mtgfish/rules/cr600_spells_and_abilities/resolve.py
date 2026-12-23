@@ -1342,12 +1342,17 @@ def _do_restriction(resolution: Resolution, effect: Effect) -> None:
         found = tuple(obj.id for obj in _objects(resolution, effect))
         if not found:
             return
-        pinned_objects = ObjectFilter(
-            specific=found, zones=frozenset({Zone.BATTLEFIELD})
-        )
+        pinned_objects = ObjectFilter(specific=found, zones=frozenset())
     for restriction in effect.restrictions:
         if pinned_objects is not None and restriction.subject in (None, effect.targets):
             restriction = replace(restriction, subject=pinned_objects)
+        # "That creature can't block": which one is known only now, and
+        # nothing could answer it later.
+        subject = _named_now(resolution, effect, restriction.subject or effect.targets)
+        counterpart = _named_now(resolution, effect, restriction.counterpart)
+        if subject is _NOTHING or counterpart is _NOTHING:
+            continue
+        restriction = replace(restriction, subject=subject, counterpart=counterpart)
         players = restriction.players or effect.players
         if chosen is not None:
             pinned = chosen
@@ -1373,6 +1378,20 @@ def _do_restriction(resolution: Resolution, effect: Effect) -> None:
                 )
             continue
         _register_restriction(resolution, effect, restriction)
+
+
+_NOTHING = object()
+
+
+def _named_now(resolution: Resolution, effect: Effect, spec):
+    """A filter that refers to what this resolution acted on, or was
+    triggered by, as the objects it means; any other as it is."""
+    from ..kernel.query import ObjectFilter
+
+    if spec is None or not (spec.remembered or spec.trigger_source or spec.from_pile):
+        return spec
+    found = tuple(o.id for o in _objects(resolution, replace(effect, targets=spec, is_targeted=False, same_target=False)))
+    return ObjectFilter(specific=found, zones=frozenset()) if found else _NOTHING
 
 
 def _register_restriction(resolution: Resolution, effect: Effect, restriction) -> None:
@@ -2270,13 +2289,17 @@ def _do_goad(resolution: Resolution, effect: Effect) -> None:
 
 
 def _do_counter_spell(resolution: Resolution, effect: Effect) -> None:
-    """CR 701.5: remove a spell from the stack and put it in its graveyard."""
+    """CR 701.6a: remove a spell from the stack and put it in its graveyard."""
+    from ..cr500_turn_structure.restrictions import Act, prohibited
+
     game = resolution.game
     for obj in _objects(resolution, effect):
         if obj.zone is not Zone.STACK:
             continue
         chars = game.characteristics(obj)
-        if chars.has_keyword("Can't be countered"):
+        if chars.has_keyword("Can't be countered") or prohibited(
+            game, Act.BE_COUNTERED, obj=obj, counterpart=game.objects.get(resolution.source)
+        ):
             game.log.record(game, f"{obj} can't be countered", kind="effect")
             continue
         game.emit(Event(EventKind.COUNTERED, object_id=obj.id, source=resolution.source))

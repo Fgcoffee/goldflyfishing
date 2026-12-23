@@ -39,7 +39,7 @@ import { catalogCard, conjure, conjureDuplicate, conjuredName, PERPETUAL_KINDS, 
 import { enterAttacking } from "../cr500_turn_structure/combat";
 import { copyTokenCard, createEmblem, createTokens } from "../cr100_game_concepts/tokens";
 import { registerOverride, Rule } from "../cr100_game_concepts/rule_overrides";
-import { registerStanding } from "../cr500_turn_structure/restrictions";
+import { prohibited, registerStanding } from "../cr500_turn_structure/restrictions";
 import { event, EventKind, type GameEvent } from "../../kernel/events";
 import {
   agentFor,
@@ -91,7 +91,7 @@ import { moveObject, removeFromZone } from "../zones";
 import { linkedObjects } from "../cr100_game_concepts/actions";
 import { chooseNewTargets, copyPermanent, copySpell, MAY_CHOOSE_NEW_TARGETS, transform } from "../cr700_additional_rules/faces";
 import { canPayCost, payCost } from "./paying";
-import { animationOf, quotedAnimationOf, COPY_THE_SPELL_CAST, makeTokenCopies, manaProductionFactor, nextTimeShieldOf, protectionColour, searchingForbidden, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
+import { animationOf, quotedAnimationOf, COPY_THE_SPELL_CAST, ITS_SPELL_IS_SAFE, makeTokenCopies, manaProductionFactor, nextTimeShieldOf, protectionColour, searchingForbidden, protectionGrant, resolveDummy, tagMana, withColourLimit } from "../dummies";
 import { Act, registerStandingRequirement, requirement } from "../cr500_turn_structure/restrictions";
 import { commanderColorIdentity } from "../cr903_commander/color_identity";
 import { emit, eventsEmitted } from "../emit";
@@ -1490,12 +1490,18 @@ registerExecutor(ir("EffectKind.RESTRICTION"), (resolution, effect) => {
   if (isTargeted(effect) && !targetsAPlayer(effect)) {
     const found = objectsOf(resolution, effect).map((o) => o.id);
     if (found.length === 0) return;
-    pinnedObjects = { $: "ObjectFilter", specific: found, zones: { $set: [Zone.BATTLEFIELD] } };
+    pinnedObjects = { $: "ObjectFilter", specific: found, zones: { $set: [] } };
   }
   for (let restriction of list(effect.restrictions)) {
+    if (num(restriction.act) === Act.BE_COUNTERED && keepsItsSpellSafe(resolution, restriction.subject ?? effect.targets ?? null)) continue;
     if (pinnedObjects !== null && (restriction.subject == null || irEqual(restriction.subject, effect.targets))) {
       restriction = { ...restriction, subject: pinnedObjects };
     }
+    // "That creature can't block": which one is known only now, and nothing could answer it later.
+    const subject = namedNow(resolution, effect, restriction.subject ?? effect.targets ?? null);
+    const counterpart = namedNow(resolution, effect, restriction.counterpart ?? null);
+    if (subject === "nothing" || counterpart === "nothing") continue;
+    restriction = { ...restriction, subject, counterpart };
     const players = restriction.players ?? effect.players ?? null;
     const pinned = chosen ?? (players !== null ? referredPlayers(resolution, { ...effect, players }) : null);
     if (pinned !== null) {
@@ -1508,6 +1514,24 @@ registerExecutor(ir("EffectKind.RESTRICTION"), (resolution, effect) => {
     registerRestrictionFrom(resolution, effect, restriction);
   }
 });
+
+/** A filter that refers to what this resolution acted on or was triggered by, as the objects it means; others as they are. */
+function namedNow(resolution: Resolution, effect: Effect, spec: ObjectFilter | null): ObjectFilter | null | "nothing" {
+  if (spec === null || !(flag(spec.remembered) || flag(spec.trigger_source) || flag(spec.from_pile))) return spec;
+  const found = objectsOf(resolution, { ...effect, targets: spec, is_targeted: false, same_target: false } as Effect).map((o) => o.id);
+  return found.length === 0 ? "nothing" : { $: "ObjectFilter", specific: found, zones: { $set: [] } };
+}
+
+/**
+ * "Spend this mana only to cast a creature spell of the chosen type, and that
+ * spell can't be countered" (Cavern of Souls): said by the mana ability, about
+ * the spell this mana will be spent on (CR 106.6), so the mana carries it.
+ */
+function keepsItsSpellSafe(resolution: Resolution, subject: ObjectFilter | null): boolean {
+  if (subject === null || !flag(subject.remembered) || resolution.manaAdded.length === 0) return false;
+  tagMana(resolution.game, resolution.manaAdded, { source: resolution.source, text: ITS_SPELL_IS_SAFE });
+  return true;
+}
 
 function registerRestrictionFrom(resolution: Resolution, effect: Effect, restriction: Restriction): void {
   registerStanding(resolution.game, {
@@ -2070,12 +2094,13 @@ function chooseDiscardFromHand(resolution: Resolution, effect: Effect): void {
   resolution.remembered = [obj.id];
 }
 
-/** CR 701.5: off the stack and into its owner's graveyard; an ability simply ceases. */
+/** CR 701.6a: off the stack and into its owner's graveyard; an ability simply ceases. */
 registerExecutor(ir("EffectKind.COUNTER_SPELL"), (resolution, effect) => {
   const game = resolution.game;
   for (const obj of objectsOf(resolution, effect)) {
     if (obj.zone !== Zone.STACK) continue;
-    if (hasKeyword(characteristicsOf(game, obj), "Can't be countered")) {
+    const by = game.objects.get(resolution.source) ?? null;
+    if (hasKeyword(characteristicsOf(game, obj), "Can't be countered") || prohibited(game, Act.BE_COUNTERED, { obj, counterpart: by }) !== null) {
       logRecord(game, `#${obj.id} can't be countered`, { kind: "effect" });
       continue;
     }

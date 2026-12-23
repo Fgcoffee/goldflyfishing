@@ -1,0 +1,2221 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 16,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Counterspell",
+     "oracle_text": "Counter target spell.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Counterspell",
+   "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+   "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+  },
+  "card_hash": "519917f01246d0617d107eedfd99d49d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 100,
+        "targets": {
+         "$": "ObjectFilter",
+         "is_ability": false,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "counter"
+       }
+      ],
+      "kind": 0,
+      "text": "Counter target spell."
+     }
+    ],
+    "card_hash": "519917f01246d0617d107eedfd99d49d",
+    "face": 0,
+    "face_name": "Counterspell",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Counterspell",
+    "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Counterspell",
+  "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 3,
+   "commander_legal": true,
+   "edhrec_rank": 469,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 3,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Supreme Verdict",
+     "oracle_text": "This spell can't be countered.\nDestroy all creatures.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Supreme Verdict",
+   "oracle_id": "0230de18-8d15-4cfa-9d42-7ccddd9f9570",
+   "scryfall_uri": "https://scryfall.com/card/trc/480/supreme-verdict?utm_source=api"
+  },
+  "card_hash": "47406169c7b52dd40d2a91a9072fae2e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 40,
+          "subject": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "can't be_countered"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "can't"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "This spell can't be countered."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "destroy"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy all creatures."
+     }
+    ],
+    "card_hash": "47406169c7b52dd40d2a91a9072fae2e",
+    "face": 0,
+    "face_name": "Supreme Verdict",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Supreme Verdict",
+    "oracle_id": "0230de18-8d15-4cfa-9d42-7ccddd9f9570"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Supreme Verdict",
+  "oracle_id": "0230de18-8d15-4cfa-9d42-7ccddd9f9570"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 3723,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Prowling Serpopard",
+     "oracle_text": "This spell can't be countered.\nCreature spells you control can't be countered.",
+     "power": "4",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Cat",
+       "Snake"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Prowling Serpopard",
+   "oracle_id": "4bdfd718-f474-4223-88d8-7fa9fb0c86b4",
+   "scryfall_uri": "https://scryfall.com/card/akh/180/prowling-serpopard?utm_source=api"
+  },
+  "card_hash": "d80e78288038b217aa52f3b9eab600b8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 40,
+          "subject": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "can't be_countered"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "can't"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "This spell can't be countered."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 40,
+          "subject": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "is_ability": false,
+           "types_all": 4,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          "text": "can't be_countered"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "is_ability": false,
+         "types_all": 4,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "can't"
+       }
+      ],
+      "kind": 3,
+      "text": "Creature spells you control can't be countered."
+     }
+    ],
+    "card_hash": "d80e78288038b217aa52f3b9eab600b8",
+    "face": 0,
+    "face_name": "Prowling Serpopard",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Prowling Serpopard",
+    "oracle_id": "4bdfd718-f474-4223-88d8-7fa9fb0c86b4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Prowling Serpopard",
+  "oracle_id": "4bdfd718-f474-4223-88d8-7fa9fb0c86b4"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 24,
+   "commander_legal": true,
+   "edhrec_rank": 5852,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 24,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 24,
+        "kind": 5,
+        "text": "{R/G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 24,
+        "kind": 5,
+        "text": "{R/G}"
+       }
+      ]
+     },
+     "name": "Vexing Shusher",
+     "oracle_text": "This spell can't be countered.\n{R/G}: Target spell can't be countered.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Goblin",
+       "Shaman"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Vexing Shusher",
+   "oracle_id": "a20a7cf8-2075-47ad-9229-36264b112e61",
+   "scryfall_uri": "https://scryfall.com/card/2xm/225/vexing-shusher?utm_source=api"
+  },
+  "card_hash": "9108513d728d0383c0ae18d69120f0c3",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 40,
+          "subject": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "can't be_countered"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "can't"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "This spell can't be countered."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "colors": 24,
+            "kind": 5,
+            "text": "{R/G}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "is_targeted": true,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 40,
+          "subject": {
+           "$": "ObjectFilter",
+           "is_ability": false,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          "text": "can't be_countered"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "is_ability": false,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "can't"
+       }
+      ],
+      "kind": 1,
+      "text": "{R/G}: Target spell can't be countered."
+     }
+    ],
+    "card_hash": "9108513d728d0383c0ae18d69120f0c3",
+    "face": 0,
+    "face_name": "Vexing Shusher",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Vexing Shusher",
+    "oracle_id": "a20a7cf8-2075-47ad-9229-36264b112e61"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Vexing Shusher",
+  "oracle_id": "a20a7cf8-2075-47ad-9229-36264b112e61"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 22,
+   "commander_legal": true,
+   "edhrec_rank": 25002,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 22,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Bound",
+     "oracle_text": "Sacrifice a creature. Return up to X cards from your graveyard to your hand, where X is the number of colors that creature was. Exile this card.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    },
+    {
+     "$": "FaceDef",
+     "colors": 22,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Determined",
+     "oracle_text": "Other spells you control can't be countered this turn.\nDraw a card.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 1,
+   "mana_value": 7,
+   "name": "Bound // Determined",
+   "oracle_id": "df39fbee-6ddc-4733-a32e-cdaf369ecccf",
+   "scryfall_uri": "https://scryfall.com/card/dis/149/bound-determined?utm_source=api"
+  },
+  "card_hash": "ee5d7cfeaf45a9940b2f946a73e669b1",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-plain-return-up-to",
+        "text": "Return up to X cards from your graveyard to your hand , where X is the number of colors that creature was . Exile this card ."
+       }
+      ],
+      "kind": 0,
+      "text": "Sacrifice a creature. Return up to X cards from your graveyard to your hand, where X is the number of colors that creature was. Exile this card."
+     }
+    ],
+    "card_hash": "ee5d7cfeaf45a9940b2f946a73e669b1",
+    "face": 0,
+    "face_name": "Bound",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "consumed": 4,
+      "reason": "not fully consumed",
+      "remaining": [
+       "Return",
+       "up",
+       "to",
+       "X",
+       "cards",
+       "from",
+       "your",
+       "graveyard",
+       "to",
+       "your",
+       "hand",
+       ",",
+       "where",
+       "X",
+       "is",
+       "the",
+       "number",
+       "of",
+       "colors",
+       "that",
+       "creature",
+       "was",
+       ".",
+       "Exile",
+       "this",
+       "card",
+       "."
+      ],
+      "rule": "plain",
+      "text": "Sacrifice a creature. Return up to X cards from your graveyard to your hand, where X is the number of colors that creature was. Exile this card."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Bound // Determined",
+    "oracle_id": "df39fbee-6ddc-4733-a32e-cdaf369ecccf"
+   },
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 40,
+          "subject": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "is_ability": false,
+           "other_than_source": true,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          "text": "can't be_countered"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "is_ability": false,
+         "other_than_source": true,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "can't"
+       }
+      ],
+      "kind": 0,
+      "text": "Other spells you control can't be countered this turn."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw a card."
+     }
+    ],
+    "card_hash": "ee5d7cfeaf45a9940b2f946a73e669b1",
+    "face": 1,
+    "face_name": "Determined",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Bound // Determined",
+    "oracle_id": "df39fbee-6ddc-4733-a32e-cdaf369ecccf"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Bound // Determined",
+  "oracle_id": "df39fbee-6ddc-4733-a32e-cdaf369ecccf"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 112,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Cavern of Souls",
+     "oracle_text": "As this land enters, choose a creature type.\n{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type, and that spell can't be countered.",
+     "produced_mana": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Cavern of Souls",
+   "oracle_id": "89ca686a-7c72-4d8f-9290-e89635624a83",
+   "scryfall_uri": "https://scryfall.com/card/lci/269/cavern-of-souls?utm_source=api"
+  },
+  "card_hash": "80a5ca1c8cd17d2c5e764bebb466853b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "keywords": [
+           "creature type"
+          ],
+          "kind": 214,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "choose a creature type"
+         }
+        ],
+        "kind": 0,
+        "text": "as this enters"
+       }
+      ],
+      "kind": 3,
+      "text": "As this land enters, choose a creature type."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 31,
+        "kind": 120,
+        "mana_restriction": {
+         "$": "SpendOnlyOn",
+         "filter": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "is_ability": false,
+          "of_chosen_type": true,
+          "types_all": 4,
+          "zones": {
+           "$set": [
+            4
+           ]
+          }
+         },
+         "key": "1 creature of the chosen type that is a spell in stack"
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add mana of any color"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 40,
+          "subject": {
+           "$": "ObjectFilter",
+           "remembered": true,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          "text": "can't be_countered"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "can't"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type, and that spell can't be countered."
+     }
+    ],
+    "card_hash": "80a5ca1c8cd17d2c5e764bebb466853b",
+    "face": 0,
+    "face_name": "Cavern of Souls",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Cavern of Souls",
+    "oracle_id": "89ca686a-7c72-4d8f-9290-e89635624a83"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Cavern of Souls",
+  "oracle_id": "89ca686a-7c72-4d8f-9290-e89635624a83"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 146,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Delighted Halfling",
+     "oracle_text": "{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a legendary spell, and that spell can't be countered.",
+     "power": "1",
+     "produced_mana": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Halfling",
+       "Citizen"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Delighted Halfling",
+   "oracle_id": "f9d3b046-0b95-4103-a630-4b3fb88bb60b",
+   "scryfall_uri": "https://scryfall.com/card/ltr/158/delighted-halfling?utm_source=api"
+  },
+  "card_hash": "70e3715954dc89c68cdfe7fc63696c1a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 31,
+        "kind": 120,
+        "mana_restriction": {
+         "$": "SpendOnlyOn",
+         "filter": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "is_ability": false,
+          "supertypes_all": 2,
+          "zones": {
+           "$set": [
+            4
+           ]
+          }
+         },
+         "key": "1 legendary that is a spell in stack"
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add mana of any color"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 40,
+          "subject": {
+           "$": "ObjectFilter",
+           "remembered": true,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          "text": "can't be_countered"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "can't"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add one mana of any color. Spend this mana only to cast a legendary spell, and that spell can't be countered."
+     }
+    ],
+    "card_hash": "70e3715954dc89c68cdfe7fc63696c1a",
+    "face": 0,
+    "face_name": "Delighted Halfling",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Delighted Halfling",
+    "oracle_id": "f9d3b046-0b95-4103-a630-4b3fb88bb60b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Delighted Halfling",
+  "oracle_id": "f9d3b046-0b95-4103-a630-4b3fb88bb60b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 19992,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Spell mastery"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Exquisite Firecraft",
+     "oracle_text": "Exquisite Firecraft deals 4 damage to any target.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, this spell can't be countered.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Exquisite Firecraft",
+   "oracle_id": "e83c617f-1e07-40db-9b12-ae01122a3e24",
+   "scryfall_uri": "https://scryfall.com/card/ori/143/exquisite-firecraft?utm_source=api"
+  },
+  "card_hash": "640e99b49c531e539f4c1501adebb009",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 4
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 4 damage to any target."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 40,
+          "subject": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "can't be_countered"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "can't"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        4
+       ]
+      },
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 2
+        }
+       },
+       "filter": {
+        "$": "ObjectFilter",
+        "owner": 1,
+        "types_any": 192,
+        "zones": {
+         "$set": [
+          3
+         ]
+        }
+       },
+       "kind": 2,
+       "text": "there are ..."
+      },
+      "text": "If there are two or more instant and/or sorcery cards in your graveyard, this spell can't be countered."
+     }
+    ],
+    "card_hash": "640e99b49c531e539f4c1501adebb009",
+    "face": 0,
+    "face_name": "Exquisite Firecraft",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Exquisite Firecraft",
+    "oracle_id": "e83c617f-1e07-40db-9b12-ae01122a3e24"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Exquisite Firecraft",
+  "oracle_id": "e83c617f-1e07-40db-9b12-ae01122a3e24"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 3219,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Overmaster",
+     "oracle_text": "The next instant or sorcery spell you cast this turn can't be countered.\nDraw a card.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Overmaster",
+   "oracle_id": "acc842a4-26e8-435a-b717-c1043b581ff8",
+   "scryfall_uri": "https://scryfall.com/card/dmr/132/overmaster?utm_source=api"
+  },
+  "card_hash": "487164b235eadfb6b3b0e1870763da00",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "next-spell-rider",
+        "text": "The next instant or sorcery spell you cast this turn can't be countered."
+       }
+      ],
+      "kind": 3,
+      "text": "The next instant or sorcery spell you cast this turn can't be countered."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw a card."
+     }
+    ],
+    "card_hash": "487164b235eadfb6b3b0e1870763da00",
+    "face": 0,
+    "face_name": "Overmaster",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Overmaster",
+    "oracle_id": "acc842a4-26e8-435a-b717-c1043b581ff8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Overmaster",
+  "oracle_id": "acc842a4-26e8-435a-b717-c1043b581ff8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 21365,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Mugging",
+     "oracle_text": "Mugging deals 2 damage to target creature. That creature can't block this turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Mugging",
+   "oracle_id": "2e4f08c2-1bad-4a85-8aad-9bb34a5579b1",
+   "scryfall_uri": "https://scryfall.com/card/rvr/119/mugging?utm_source=api"
+  },
+  "card_hash": "6712e7584b418ab820a01e1affe647d0",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "deal damage"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 23,
+          "subject": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "can't block"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "can't"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to target creature. That creature can't block this turn."
+     }
+    ],
+    "card_hash": "6712e7584b418ab820a01e1affe647d0",
+    "face": 0,
+    "face_name": "Mugging",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mugging",
+    "oracle_id": "2e4f08c2-1bad-4a85-8aad-9bb34a5579b1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mugging",
+  "oracle_id": "2e4f08c2-1bad-4a85-8aad-9bb34a5579b1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 2229,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Shock",
+     "oracle_text": "Shock deals 2 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Shock",
+   "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+   "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+  },
+  "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to any target."
+     }
+    ],
+    "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+    "face": 0,
+    "face_name": "Shock",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shock",
+    "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shock",
+  "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 159,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Lightning Bolt",
+     "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Lightning Bolt",
+   "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+   "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+  },
+  "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 3 damage to any target."
+     }
+    ],
+    "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+    "face": 0,
+    "face_name": "Lightning Bolt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lightning Bolt",
+    "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lightning Bolt",
+  "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 7410,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Isamaru, Hound of Konda",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dog"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Isamaru, Hound of Konda",
+   "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86",
+   "scryfall_uri": "https://scryfall.com/card/jmp/113/isamaru-hound-of-konda?utm_source=api"
+  },
+  "card_hash": "845ab6c0f80175a6554d744ca4c7a2e6",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "845ab6c0f80175a6554d744ca4c7a2e6",
+    "face": 0,
+    "face_name": "Isamaru, Hound of Konda",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Isamaru, Hound of Konda",
+    "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Isamaru, Hound of Konda",
+  "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 26367,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Buyback"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Invulnerability",
+     "oracle_text": "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nThe next time a source of your choice would deal damage to you this turn, prevent that damage.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Invulnerability",
+   "oracle_id": "2c964157-d414-4d4e-822b-12ce61e882ff",
+   "scryfall_uri": "https://scryfall.com/card/tmp/25/invulnerability?utm_source=api"
+  },
+  "card_hash": "c22e86dcafa894e64c991af611341ea0",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 3,
+             "kind": 0,
+             "text": "{3}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "keyword": "Buyback",
+       "optional": true,
+       "text": "Buyback {3}"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "keyword": "Buyback",
+      "kind": 3,
+      "text": "Buyback {3}"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "next-time-this-turn",
+        "text": "The next time a source of your choice would deal damage to you this turn, prevent that damage."
+       }
+      ],
+      "kind": 3,
+      "text": "The next time a source of your choice would deal damage to you this turn, prevent that damage."
+     }
+    ],
+    "card_hash": "c22e86dcafa894e64c991af611341ea0",
+    "face": 0,
+    "face_name": "Invulnerability",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Invulnerability",
+    "oracle_id": "2c964157-d414-4d4e-822b-12ce61e882ff"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Invulnerability",
+  "oracle_id": "2c964157-d414-4d4e-822b-12ce61e882ff"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 11667,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Doublecast",
+     "oracle_text": "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Doublecast",
+   "oracle_id": "946675f5-8998-4f1b-934b-85ffe6e2f002",
+   "scryfall_uri": "https://scryfall.com/card/jmp/307/doublecast?utm_source=api"
+  },
+  "card_hash": "f52b27f990cd8188b415578e6719be38",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "copy-spell",
+        "text": "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy."
+       }
+      ],
+      "kind": 3,
+      "text": "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy."
+     }
+    ],
+    "card_hash": "f52b27f990cd8188b415578e6719be38",
+    "face": 0,
+    "face_name": "Doublecast",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Doublecast",
+    "oracle_id": "946675f5-8998-4f1b-934b-85ffe6e2f002"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Doublecast",
+  "oracle_id": "946675f5-8998-4f1b-934b-85ffe6e2f002"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 18711,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Heal",
+      "Regenerate"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Drudge Skeletons",
+     "oracle_text": "{B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Skeleton"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Drudge Skeletons",
+   "oracle_id": "c180ed02-07f4-4538-9bea-8c249234a8e2",
+   "scryfall_uri": "https://scryfall.com/card/gvl/36/drudge-skeletons?utm_source=api"
+  },
+  "card_hash": "1be30625dc6e55fc72ef02dfc59bdc0b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "colors": 4,
+            "kind": 2,
+            "text": "{B}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 83,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "regenerate"
+       }
+      ],
+      "kind": 1,
+      "text": "{B}: Regenerate this creature."
+     }
+    ],
+    "card_hash": "1be30625dc6e55fc72ef02dfc59bdc0b",
+    "face": 0,
+    "face_name": "Drudge Skeletons",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Drudge Skeletons",
+    "oracle_id": "c180ed02-07f4-4538-9bea-8c249234a8e2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Drudge Skeletons",
+  "oracle_id": "c180ed02-07f4-4538-9bea-8c249234a8e2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 154,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Pongify",
+     "oracle_text": "Destroy target creature. It can't be regenerated. Its controller creates a 3/3 green Ape creature token.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Pongify",
+   "oracle_id": "05849bd6-8f38-4031-be2b-e2aa03beb8cc",
+   "scryfall_uri": "https://scryfall.com/card/trc/441/pongify?utm_source=api"
+  },
+  "card_hash": "56cdb38a4600a881943d5963a57536bc",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "destroy"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 64,
+          "subject": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "can't be_regenerated"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "can't"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13003
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 16,
+         "name": "Ape",
+         "power": {
+          "$": "Value",
+          "constant": 3
+         },
+         "subtypes": [
+          "Ape"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 3
+         }
+        }
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy target creature. It can't be regenerated. Its controller creates a 3/3 green Ape creature token."
+     }
+    ],
+    "card_hash": "56cdb38a4600a881943d5963a57536bc",
+    "face": 0,
+    "face_name": "Pongify",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Pongify",
+    "oracle_id": "05849bd6-8f38-4031-be2b-e2aa03beb8cc"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Pongify",
+  "oracle_id": "05849bd6-8f38-4031-be2b-e2aa03beb8cc"
+ }
+]

@@ -1,6 +1,6 @@
 """How far "you may" and "if you do" reach (F130), what "it" is in a condition
 on a spell's own target or on the source (F131), additional costs (F126), and
-instructions that aren't static abilities (F133)."""
+instructions that aren't static abilities (F133), and the reverse (F134)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,10 @@ from types import SimpleNamespace
 import pytest
 
 from mtgfish.parser.compile import parse_face, working
-from mtgfish.rules.kernel.enums import CardType, Supertype
+from mtgfish.rules.cr600_spells_and_abilities.abilities import AbilityKind
+from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
+from mtgfish.rules.kernel.enums import CardType, Supertype, Zone
+from mtgfish.rules.kernel.query import ConditionKind
 
 
 @pytest.fixture(autouse=True)
@@ -208,3 +211,18 @@ def test_an_instruction_is_not_a_static_ability(text):
 def test_statements_and_entering_are(text):
     (ability,) = _abilities(text)
     assert working(ability)
+
+
+# -- a condition on the spell's own restriction ------------------------------------
+
+
+def test_this_spell_cant_be_countered_while_its_condition_holds():
+    """Exquisite Firecraft (F134): asked while the spell is on the stack, not
+    as it resolves, when it is too late (CR 113.6, 611.3a)."""
+    (ability,) = _abilities(
+        "If there are two or more instant and/or sorcery cards in your graveyard, this spell can't be countered.",
+        types="Sorcery",
+    )
+    assert ability.kind is AbilityKind.STATIC and ability.functions_in == frozenset({Zone.STACK})
+    assert ability.static_condition.kind is ConditionKind.OBJECT_COUNT
+    assert [e.kind for e in ability.effects] == [EffectKind.RESTRICTION]
