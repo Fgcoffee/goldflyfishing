@@ -293,6 +293,7 @@ export interface ObjectFilter {
   targets_matching?: ObjectFilter | null;  // default null
   cast_from?: { $set: Array<EnumZone> };  // default {"$set": []}
   not_cast_from?: { $set: Array<EnumZone> };  // default {"$set": []}
+  mana_cost_has_x?: boolean | null;  // default null
   has_keyword?: Array<string>;  // default []
   lacks_keyword?: Array<string>;  // default []
   count?: Value | number | null;  // default null

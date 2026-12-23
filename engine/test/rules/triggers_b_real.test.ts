@@ -14,6 +14,7 @@ import { destroy } from "../../src/rules/cr100_game_concepts/actions";
 import { PassingAgent, settle } from "../../src/rules/cr100_game_concepts/priority";
 import { declareAttackers, declareBlockers, type Defender } from "../../src/rules/cr500_turn_structure/combat";
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
+import { announceTargets } from "../../src/rules/cr600_spells_and_abilities/targeting";
 import { EXTRA_ABILITIES, ExtraBoard, extraCard, extraDocument } from "./extra_cards";
 
 /** Player 0 declares `attackers` (each at player 1 unless told); the attack triggers resolve; returns how many. */
@@ -314,5 +315,48 @@ describe("group 3: attacks while ..., attacks the player with the most life (CR 
     expect(player(b.game, 0).life).toBe(39);
     expect(hand()).toBe(before + 1);
     expect([...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && b.chars(o).name === "Vampire").length).toBe(1);
+  });
+});
+
+describe("group 4: becomes the target of a spell or ability [you control] for the first time each turn (CR 603.2)", () => {
+  /** `caster` puts Giant Growth on the stack targeting `target`: the targeting is announced (CR 115.1, 601.2c). */
+  function target(b: ExtraBoard, caster: PlayerId, obj: GameObject): void {
+    const spell = createObject(b.game, extraCard("Giant Growth"), caster, Zone.STACK);
+    spell.targets = [[obj.id]];
+    announceTargets(b.game, spell, caster);
+    settle(b.game);
+  }
+  const triggersOn = (b: ExtraBoard, obj: GameObject): number => b.game.stack.filter((id) => b.game.objects.get(id)?.source === obj.id).length;
+
+  it("Heartfire Hero: only the first targeting by your own spells each turn", () => {
+    const b = new ExtraBoard();
+    const hero = b.play("Heartfire Hero", 0);
+    target(b, 1, hero); // an opponent's spell: doesn't trigger, doesn't count
+    expect(triggersOn(b, hero)).toBe(0);
+    target(b, 0, hero); // the first by you this turn
+    expect(triggersOn(b, hero)).toBe(1);
+    resolveTop(b.game); // the trigger, above the spell: a +1/+1 counter on the Hero itself
+    expect(counterCount(hero, "+1/+1")).toBe(1);
+    target(b, 0, hero); // the second: no
+    expect(triggersOn(b, hero)).toBe(0);
+  });
+
+  it("Heartfire Hero: a new turn counts afresh", () => {
+    const b = new ExtraBoard();
+    const hero = b.play("Heartfire Hero", 0);
+    target(b, 0, hero);
+    expect(triggersOn(b, hero)).toBe(1);
+    b.game.turnHistory.clear(); // as at the start of a turn (turn.ts)
+    target(b, 0, hero);
+    expect(triggersOn(b, hero)).toBe(2);
+  });
+
+  it("Angelic Cub: the first targeting by anyone's spell each turn, an opponent's included", () => {
+    const b = new ExtraBoard();
+    const cub = b.play("Angelic Cub", 0);
+    target(b, 1, cub);
+    expect(triggersOn(b, cub)).toBe(1);
+    target(b, 0, cub);
+    expect(triggersOn(b, cub)).toBe(1);
   });
 });

@@ -84,6 +84,13 @@ _GENERAL_TERM_EVENTS = frozenset(
     {EventKind.ZONE_CHANGE, EventKind.CAST_SPELL, EventKind.PUT_ON_STACK}
 )
 
+
+def targeted_count_key(object_id: int, who) -> tuple:
+    """The turn-history key counting how many times this turn an object
+    became the target of a spell or ability controlled by ``who`` (a player
+    id, or "any" for anyone's)."""
+    return (int(EventKind.TARGETED), "object", int(object_id), who)
+
 @dataclass(slots=True)
 class ContinuousEffect:
     """One active continuous effect, awaiting application by the layer system.
@@ -1222,6 +1229,14 @@ class Game:
         history[key] = history.get(key, 0) + max(1, int(event.amount or 0))
         counted = (int(event.kind), int(event.player), "count")
         history[counted] = history.get(counted, 0) + 1
+        if event.kind is EventKind.TARGETED:
+            # Per object, by the targeting spell or ability's controller and
+            # by anyone: "becomes the target of a spell or ability [you
+            # control] for the first time each turn" (CR 603.2). A new
+            # object is a new id (CR 400.7).
+            for who in (int(event.source_controller), "any"):
+                key = targeted_count_key(event.object_id, who)
+                history[key] = history.get(key, 0) + 1
 
     def _end_ring_bearer_on_control_change(self, event: Event) -> None:
         """CR 701.54a: a creature stops being a player's Ring-bearer when

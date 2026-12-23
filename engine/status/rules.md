@@ -1287,6 +1287,17 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "a spell with {X} in its mana cost", "a
+  kicked spell".** ObjectFilter `mana_cost_has_x` (CR 107.3): an {X} among
+  the spell's mana cost symbols. Refused when the effect speaks of X (the
+  spell's X, which the effect would read as the source's: Zaxara,
+  Geometer's Arthropod) and with an ordinal ("your first spell with {X}
+  ... each turn" counts only those; the ordinal counts every spell). "A
+  kicked spell": an intervening-if on the spell the trigger is about, any
+  of its kicker costs paid (CR 702.33d; multikicker is kicker, 702.33c), a
+  fact of its casting, so the same on resolution. Tests:
+  `triggers_a_real.test.ts` (Elementalist's Palette with Blaze and Shock;
+  Vine Gecko with Burst Lightning kicked and not).
 - **Triggers, list A (23 Dec): "a noncreature or Dragon spell", "an outlaw
   spell".** The cast trigger reads a spell noun whose alternatives the noun
   reader doesn't join ("a noncreature or Dragon spell", "a noncreature or
@@ -1358,6 +1369,53 @@ things, which I haven't started (for the auditor to decide):
   (Eriette). "A permanent you control transforms into <X>" (Norn's
   Inquisitor, Cult of the Waxing Moon; CR 701.28). Tests:
   `triggers_c_real.test.ts`, `tests/parser/test_trigger_conditions_c.py`.
+- **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
+  blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
+  both engines once for each (blocker, attacker) pair with the attacker as
+  its source (CR 509.3b); "blocks or becomes blocked by a creature" is
+  BLOCKS_CREATURE | BECOMES_BLOCKED_BY (509.3b, 509.3d), once for each
+  creature on the other side, and the body's "that creature" is that other
+  creature (the event's source, `trigger_source`). The other creature's kind
+  is checked as the block happens (509.3f). 12 cards (Ashmouth Hound,
+  Engulfing Slagwurm, Meglonoth, Wall of Frost, Flailing Drake, ...).
+  Refused (off, as before): bodies that name the other creature inside a
+  delayed trigger ("... at end of combat"), "both creatures", "this creature
+  and that creature", counts of creatures (509.3e). Tests:
+  `triggers_b_real.test.ts`, `tests/parser/test_trigger_conditions_b.py`.
+- **Triggers, list B (23 Dec): what an attacker attacks.** "Whenever [a
+  creature] attacks you / you or a planeswalker you control / one of your
+  opponents [or a planeswalker they control] / an opponent / a battle"
+  (CR 508.3a): TriggerCondition `attacked` (0 none; 1 you; 2 you or your
+  planeswalker; 3 an opponent; 4 an opponent or their planeswalker; 5 a
+  battle). The ATTACKS event carries the attacked planeswalker or battle in
+  `data[0]`; "attacks you" is the player only (506.2, 508.1b). New
+  PlayerScope ATTACKED_PLAYER (13020): "that player" after "attacks one of
+  your opponents" is the player attacked. 30 cards (Revenge of Ravens,
+  Calculating Lich, Gahiji, Circle of Flame, Raking Canopy, War-Trained
+  Slasher, ...; Garruk, Apex Predator's emblem too). Refused: "one or more
+  creatures attack ..." (one trigger for the declaration, CR 603.2c, whose
+  batch "those creatures" neither engine keeps), "attack you and aren't
+  blocked".
+- **Triggers, list B (23 Dec): "attacks while ...", "attacks the player with
+  the most life".** "While" is part of the trigger event (CR 603.2), checked
+  as the creature attacks and not again on resolution: only an "if" right
+  after the trigger condition is an intervening "if" (CR 603.4). New
+  TriggerCondition field `trigger_if` (the TS engine already checked it,
+  F98; now in the IR and the Python engine). "Attacks the player with the
+  most life or tied for most life" (dethrone's wording, CR 702.105a) is
+  `trigger_if` ATTACKING_PLAYER_WITH_MOST_LIFE for the creature itself; new
+  ConditionKind YOU_HAVE_MOST_LIFE (2201) for Preacher of the Schism. 15
+  cards. Refused: Kirk, Enterprising Captain ("total power" reads as a
+  reference back), "the player with the most life" for another creature.
+- **Triggers, list B (23 Dec): "becomes the target of a spell or ability [you
+  control] for the first time each turn".** TARGETED with `ordinal` 1,
+  counted per object this turn (a new object is a new id, CR 400.7): by
+  your spells and abilities with "you control", else anyone's (CR 603.2);
+  an opponent's spell doesn't count toward "you control". 14 cards (Heartfire
+  Hero, Emberheart Challenger, Angelic Cub, Mouse Trapper, ...; bodies still
+  decide: Glyph Keeper's "counter that spell or ability" stays off).
+  Refused: "a spell or ability an opponent controls for the first time",
+  "a spell for the first time".
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying

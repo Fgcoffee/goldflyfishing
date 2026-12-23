@@ -1492,6 +1492,17 @@
       "$set": []
      }
     },
+    "mana_cost_has_x": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
     "has_keyword": {
      "type": "array",
      "items": {
