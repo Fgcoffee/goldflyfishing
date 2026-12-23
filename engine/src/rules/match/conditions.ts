@@ -241,6 +241,11 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
       return existential(condition.players) ? results.some(Boolean) : results.every(Boolean);
     }
     case ConditionKind.IS_YOUR_TURN:
+      // "Whenever a player casts their second spell during their turn": the turn of
+      // the player the trigger event is about (PlayerScope.TRIGGER_PLAYER).
+      if (condition.players != null && num(condition.players.scope) === PlayerScope.TRIGGER_PLAYER) {
+        return event !== null && event.player !== NO_PLAYER && game.activePlayer === event.player;
+      }
       return game.activePlayer === controller;
     case ConditionKind.COUNTER_COUNT: {
       if (!constraint) return false;

@@ -1456,6 +1456,10 @@
      ],
      "default": null
     },
+    "targets_only": {
+     "type": "boolean",
+     "default": false
+    },
     "cast_from": {
      "type": "object",
      "properties": {

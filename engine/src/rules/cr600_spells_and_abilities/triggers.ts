@@ -143,7 +143,7 @@ export function collectTriggers(game: Game, e: GameEvent): void {
     const obj = game.objects.get(objectId);
     if (obj === undefined || obj.phasedOut) continue;
     const trigger = ability.trigger!;
-    if (!functionsIn(trigger).has(obj.zone) && !castTriggerOnTheStack(obj, trigger)) continue;
+    if (!functionsIn(trigger).has(obj.zone) && !castTriggerOnTheStack(obj, trigger) && !castAlternativeOnTheStack(obj, trigger)) continue;
     if (!hasTheAbilityNow(game, obj, ability)) continue;
     if (!conditionMet(game, obj, trigger, e)) continue;
     found.push([obj, ability]);
@@ -232,6 +232,22 @@ function sourceFor(game: Game, obj: GameObject, ability: Ability, e: GameEvent):
 /** CR 113.6k: "when you cast this spell" functions on the stack. */
 function castTriggerOnTheStack(obj: GameObject, trigger: TriggerCondition): boolean {
   return obj.zone === Zone.STACK && eventKinds(trigger).has(EventKind.CAST_SPELL) && trigger.subject != null && flag(trigger.subject.source_only);
+}
+
+/** "When you cast this spell and whenever this creature attacks": the cast half of a disjunction, on the stack. */
+function castAlternativeOnTheStack(obj: GameObject, trigger: TriggerCondition): boolean {
+  return list(trigger.alternatives).some((alt) => castTriggerOnTheStack(obj, alt));
+}
+
+/**
+ * CR 113.6k: each trigger condition of one ability functions where it can
+ * trigger from: "when you cast this spell" on the stack only, the other
+ * half where the ability says (the battlefield unless it names zones).
+ */
+function alternativeFunctionsHere(source: GameObject, trigger: TriggerCondition, alt: TriggerCondition): boolean {
+  const castThis = eventKinds(alt).has(EventKind.CAST_SPELL) && alt.subject != null && flag(alt.subject.source_only);
+  if (castThis) return source.zone === Zone.STACK;
+  return source.zone !== Zone.STACK || functionsIn(trigger).has(Zone.STACK);
 }
 
 /**
@@ -563,7 +579,10 @@ export function conditionMet(game: Game, source: GameObject, trigger: TriggerCon
   const alternatives = list(trigger.alternatives);
   if (alternatives.length > 0) {
     // A disjunction; an intervening-if written after it belongs to the whole (CR 603.4).
-    return alternatives.some((alt) => conditionMet(game, source, alt, e)) && checkInterveningIf(game, source, trigger, e);
+    return (
+      alternatives.some((alt) => alternativeFunctionsHere(source, trigger, alt) && conditionMet(game, source, alt, e)) &&
+      checkInterveningIf(game, source, trigger, e)
+    );
   }
   if (!eventKinds(trigger).has(e.kind)) return false;
   if (!rightPhase(trigger, e)) return false;

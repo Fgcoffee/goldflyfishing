@@ -343,6 +343,13 @@ def holds(
         return any(results) if _existential(condition.players) else all(results)
 
     if kind is ConditionKind.IS_YOUR_TURN:
+        from .query import PlayerScope
+
+        if condition.players is not None and condition.players.scope is PlayerScope.TRIGGER_PLAYER:
+            # "a player casts their second spell during their turn": the
+            # turn of the player the trigger event is about.
+            player = getattr(event, "player", NO_PLAYER) if event is not None else NO_PLAYER
+            return player != NO_PLAYER and game.active_player == player
         return game.active_player == controller
 
     if kind is ConditionKind.COUNTER_COUNT:

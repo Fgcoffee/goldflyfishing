@@ -1,0 +1,175 @@
+{
+ "ir_version": 2,
+ "oracle_id": "3da6d24b-ecbd-4a41-a37e-84a19b243414",
+ "name": "Titans' Vanguard",
+ "card_hash": "3e50d740fe589b31de68bba48602cc45",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "3da6d24b-ecbd-4a41-a37e-84a19b243414",
+  "name": "Titans' Vanguard",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Titans' Vanguard",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Eldrazi"
+     ]
+    },
+    "oracle_text": "Devoid (This card has no color.)\nWhen you cast this spell and whenever this creature attacks, put a +1/+1 counter on each colorless creature you control.\nTrample",
+    "power": "5",
+    "toughness": "5",
+    "keywords": [
+     "Devoid",
+     "Trample"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 24,
+  "commander_legal": true,
+  "edhrec_rank": 8733,
+  "scryfall_uri": "https://scryfall.com/card/mh3/206/titans-vanguard?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "3da6d24b-ecbd-4a41-a37e-84a19b243414",
+   "name": "Titans' Vanguard",
+   "face": 0,
+   "face_name": "Titans' Vanguard",
+   "card_hash": "3e50d740fe589b31de68bba48602cc45",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 145,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "is colorless"
+      }
+     ],
+     "text": "Devoid",
+     "functions_in": {
+      "$set": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     "keyword": "Devoid",
+     "is_characteristic_defining": true
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "must_be_colorless": true,
+        "controller": 1
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "When you cast this spell and whenever this creature attacks, put a +1/+1 counter on each colorless creature you control.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101,
+        20
+       ]
+      },
+      "alternatives": [
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          20
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "whenever a player casts a spell"
+       },
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          101
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "when this attacks"
+       }
+      ],
+      "text": "whenever a player casts a spell and when this attacks"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Trample",
+     "keyword": "Trample"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
