@@ -2,6 +2,7 @@
 // this creature / a creature you control / a creature" (heroic, CR 207.2c):
 // the trigger event is the casting (CR 603.2, 601.2i); the targets it looks
 // at are the ones chosen while the spell was cast (CR 601.2c, 115.1).
+import { attach } from "../../src/rules/cr100_game_concepts/actions";
 import "../../src/rules/match";
 import "../../src/rules/cr600_spells_and_abilities/replacement";
 import { describe, expect, it } from "vitest";
@@ -549,5 +550,42 @@ describe("a player casts a spell they don't own: Gonti, Night Minister", () => {
     const before = b.game.stack.length;
     settle(b.game);
     expect(b.game.stack.length - before).toBe(1);
+  });
+});
+
+describe("your first spell with {X} in its mana cost each turn: Zimone, Infinite Analyst (F132)", () => {
+  const castBlaze = (b: ExtraBoard): number => {
+    const blaze = b.hand("Blaze", 0);
+    addMana(player(b.game, 0).manaPool, manaKind(Color.RED), 1);
+    addMana(player(b.game, 0).manaPool, manaKind(Color.NONE), 1);
+    const act = legalActions(b.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === blaze.id);
+    expect(act).toBeDefined();
+    expect(perform(b.game, 0, { ...act!, xValue: 1, targets: [[playerTarget(1)]] })).toBe(true);
+    const before = b.game.stack.length;
+    settle(b.game);
+    return b.game.stack.length - before;
+  };
+  it("a Shock cast first doesn't use up the first; the first Blaze triggers, the second doesn't", () => {
+    const b = board();
+    const zimone = b.play("Zimone, Infinite Analyst", 0);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    expect(castBlaze(b)).toBe(1);
+    resolveAll(b);
+    expect(counterCount(current(b, zimone), "+1/+1")).toBe(2);
+    expect(castBlaze(b)).toBe(0);
+  });
+});
+
+describe("your first outlaw spell each turn: Discreet Retreat (F132)", () => {
+  it("Shock doesn't count; the first Spectral Sailor (a Pirate) triggers, the second doesn't", () => {
+    const b = board();
+    const retreat = b.play("Discreet Retreat", 0);
+    expect(attach(b.game, retreat, b.play("Island", 0))).toBe(true);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Spectral Sailor", [Color.BLUE], 0)).toBe(1);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Spectral Sailor", [Color.BLUE], 0)).toBe(0);
   });
 });

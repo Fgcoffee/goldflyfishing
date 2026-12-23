@@ -1,0 +1,132 @@
+{
+ "ir_version": 2,
+ "oracle_id": "977f9390-e01d-4e9d-8e9c-e543b1266972",
+ "name": "Zimone, Infinite Analyst",
+ "card_hash": "fc6764174b65ce1245fc914c8ad9576d",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "977f9390-e01d-4e9d-8e9c-e543b1266972",
+  "name": "Zimone, Infinite Analyst",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Zimone, Infinite Analyst",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Wizard"
+     ]
+    },
+    "oracle_text": "The first spell you cast with {X} in its mana cost each turn costs {1} less to cast for each +1/+1 counter on Zimone.\nWhenever you cast your first spell with {X} in its mana cost each turn, put two +1/+1 counters on Zimone.",
+    "power": "0",
+    "toughness": "4",
+    "colors": 18
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 18,
+  "commander_legal": true,
+  "edhrec_rank": 7195,
+  "scryfall_uri": "https://scryfall.com/card/soc/10/zimone-infinite-analyst?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "977f9390-e01d-4e9d-8e9c-e543b1266972",
+   "name": "Zimone, Infinite Analyst",
+   "face": 0,
+   "face_name": "Zimone, Infinite Analyst",
+   "card_hash": "fc6764174b65ce1245fc914c8ad9576d",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "spell-cost-reduction",
+       "text": "The first spell you cast with {X} in its mana cost each turn costs {1} less to cast for each +1/+1 counter on this."
+      }
+     ],
+     "text": "The first spell you cast with {X} in its mana cost each turn costs {1} less to cast for each +1/+1 counter on this."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever you cast your first spell with {X} in its mana cost each turn, put two +1/+1 counters on this.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "mana_cost_has_x": true
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "ordinal": 1,
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

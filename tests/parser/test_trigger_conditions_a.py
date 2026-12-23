@@ -203,8 +203,8 @@ def test_spell_with_x():
     [
         # The effect's X is the spell's, not the source's.
         "Whenever you cast a spell with {X} in its mana cost, create a 0/0 green Hydra creature token, then put X +1/+1 counters on it.",
-        # The ordinal would count every spell, not only those with {X}.
-        "Whenever you cast your first spell with {X} in its mana cost each turn, put two +1/+1 counters on this.",
+        # The ordinal's X is the spell's too (Nev, the Practical Dean).
+        "Whenever you cast your first spell with {X} in its mana cost each turn, put X +1/+1 counters on this.",
     ],
 )
 def test_spell_with_x_refused(text):
@@ -442,3 +442,22 @@ def test_targets_a_modified_permanent():
 def test_spell_they_dont_own():
     t, whole = _read("Whenever a player casts a spell they don't own, that player creates a Treasure token.")
     assert whole and t.subject.owned_by_controller is False
+
+
+# -- ordinals: "your first spell with {X} in its mana cost", "your first outlaw spell" (F132) --
+
+
+def test_first_spell_with_x_each_turn():
+    t, whole = _read("Whenever you cast your first spell with {X} in its mana cost each turn, put two +1/+1 counters on this.")
+    assert whole and t.ordinal == 1 and t.subject.mana_cost_has_x is True
+
+
+def test_first_spell_with_x_and_x_in_the_effect_refused():
+    # The effect's X is the spell's: not something the body can read.
+    _, whole = _read("Whenever you cast your first spell with {X} in its mana cost each turn, put X +1/+1 counters on this.")
+    assert not whole
+
+
+def test_first_outlaw_spell_each_turn():
+    t, whole = _read("Whenever you cast your first outlaw spell each turn, you draw a card and you lose 1 life.")
+    assert whole and t.ordinal == 1 and len(t.subject.subtypes_any) == 5 and t.subject.count is None

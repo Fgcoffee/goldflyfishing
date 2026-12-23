@@ -550,11 +550,13 @@ def _spell_disjunction(stream: Stream):
     from dataclasses import replace
 
     look = stream.mark()
-    if stream.accept_phrase("an outlaw spell"):
+    # "your first outlaw spell each turn" (Discreet Retreat): no article after the ordinal.
+    article = stream.accept_phrase("an outlaw spell")
+    if article or stream.accept_phrase("outlaw spell"):
         # CR 700.12: an outlaw has the Assassin, Mercenary, Pirate, Rogue, and/or Warlock type.
         outlaw = parse_object_filter(Stream.of("an Assassin, Mercenary, Pirate, Rogue, or Warlock spell ,"))
         if outlaw is not None and len(outlaw.subtypes_any) == 5:
-            return outlaw
+            return outlaw if article else replace(outlaw, count=None)
         stream.reset(look)
         return None
     if not stream.accept("a", "an"):
@@ -765,7 +767,7 @@ def _not_first_spell(stream: Stream, players) -> Condition | None:
     return Condition(kind=ConditionKind.AND, operands=(yours, second), text="during your turn, other than your first spell")
 
 
-def _spell_with_x(stream: Stream, spec):
+def _spell_with_x(stream: Stream, spec, ordinal: bool = False):
     """"a spell *with {X} in its mana cost*" (CR 107.3): ``mana_cost_has_x``.
     Refused when the effect speaks of X: that is the spell's X, which the
     effect would read as the trigger source's."""
@@ -775,7 +777,8 @@ def _spell_with_x(stream: Stream, spec):
     if not stream.accept_phrase("with {X} in its mana cost"):
         return spec
     effect = [t.text for t in stream.tokens[stream.mark() :]]
-    if not stream.at(",") or "X" in effect:
+    ends = stream.at(",") or (ordinal and stream.at_phrase("each turn"))
+    if not ends or "X" in effect:
         stream.reset(look)
         return spec
     return replace(spec, mana_cost_has_x=True)
@@ -2626,6 +2629,9 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
                 kicked, extra_if = False, later
             meanwhile = _cast_while(stream)
         else:
+            # "your first spell *with {X} in its mana cost* each turn": what the
+            # spell is, judged as it was cast (F132), before the "each turn".
+            spec = _spell_with_x(stream, spec, ordinal=True)
             meanwhile = None
         if not _cast_spell_on_stack(spec):
             return None
