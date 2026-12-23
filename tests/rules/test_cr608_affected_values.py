@@ -279,11 +279,16 @@ def _reads(card_db, name):
     return parse_card(card_db.lookup(name))
 
 
-def test_a_consumed_value_with_nothing_to_read_stays_unread(card_db):
+def test_a_consumed_value_with_nothing_to_read_does_not_work(card_db):
     """Drach'Nyen's static bonus asks about a card exiled by a different
     ability, which no cost of its own recorded. (Fling's sacrifice is paid as
     it is cast and read off that record: test_cr601_additional_cost_record.)"""
-    assert not _reads(card_db, "Drach'Nyen").fully_parsed
+    from mtgfish.parser.compile import working
+
+    (bonus,) = [
+        a for a in _reads(card_db, "Drach'Nyen").faces[0].abilities if "menace" in a.text
+    ]
+    assert not working(bonus)  # a placeholder: named, and off
 
 
 # ---------------------------------------------------------------------------
