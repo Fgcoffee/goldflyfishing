@@ -31,7 +31,7 @@ import type { GameObject } from "../../src/kernel/gameobject";
 import { addMana, manaKind } from "../../src/rules/cr100_game_concepts/mana_pool";
 import { newPlayer } from "../../src/rules/cr100_game_concepts/player";
 import { ActionKind, PASS, perform, settle, type Action } from "../../src/rules/cr100_game_concepts/priority";
-import { declareAttackers } from "../../src/rules/cr500_turn_structure/combat";
+import { declareAttackers, declareBlockers } from "../../src/rules/cr500_turn_structure/combat";
 import { takeTurn } from "../../src/rules/cr500_turn_structure/turn";
 import { characteristicsOf } from "../../src/rules/cr600_spells_and_abilities/layers";
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
@@ -98,7 +98,7 @@ const SPELL: Variant[] = [
   { name: "stack/last", pick: "last", scene: "stack" },
 ];
 const VARIANTS = SPELLS ? SPELL : TURNS;
-const PERMANENTS = ["Grizzly Bears", "Air Elemental", "Isamaru, Hound of Konda", "Ornithopter", "Sol Ring", "Intangible Virtue", "Jace Beleren", "Forest", "Island", ...(SPELLS ? ["Plains", "Mountain", "Swamp", "Wastes"] : [])];
+const PERMANENTS = ["Grizzly Bears", "Air Elemental", "Isamaru, Hound of Konda", "Bronze Sable", "Mistform Ultimus", "Sol Ring", "Bonesplitter", "Intangible Virtue", "Jace Beleren", "Forest", "Island", ...(SPELLS ? ["Plains", "Mountain", "Swamp", "Wastes"] : [])];
 const HAND = ["Shock", "Hill Giant", "Forest", "Sol Ring"];
 const GRAVEYARD = ["Grizzly Bears", "Shock", "Divination", "Forest", "Sol Ring", "Air Elemental", "Intangible Virtue"];
 const LIBRARY = ["Hill Giant", "Forest", "Shock", "Air Elemental", "Island", "Sol Ring", "Divination", "Plains", "Isamaru, Hound of Konda", "Intangible Virtue", "Mountain", "Jace Beleren", "Swamp", "Grizzly Bears", "Wastes"];
@@ -131,9 +131,11 @@ function build(doc: CardDocument, variant: Variant): Board {
   for (const who of [0, 1, 2]) {
     setAgent(game, who, {
       chooseTargets: (_g: Game, _p: number, _s: number, candidates: readonly (readonly number[])[]) =>
-        candidates.map((group) => (group.length === 0 ? [] : [variant.pick === "first" ? group[0]! : group[group.length - 1]!])),
+        candidates.map((group) => (variant.pick === "first" ? group.slice(0, 3) : group.slice(-1))),
       chooseModes: (_g: Game, _p: number, _s: number, offered: [number, unknown, number][]) =>
         [offered.find(([i]) => i === tested.mode)?.[0] ?? offered[0]![0]],
+      declareBlockers: (_g: Game, _p: number, combat: { attacking: Map<number, unknown> }, able: GameObject[]) =>
+        new Map(able.length > 0 && combat.attacking.size > 0 ? [[able[able.length - 1]!.id, [[...combat.attacking.keys()][0]!]]] : []),
       declareAttackers: (_g: Game, _p: number, able: GameObject[]) => new Map([...able].sort((a, b) => Number(isTested(b)) - Number(isTested(a))).slice(0, 3).map((o) => [o.id, o.controller === 0 ? 1 : 0])),
     });
   }
@@ -143,6 +145,8 @@ function build(doc: CardDocument, variant: Variant): Board {
     game.phase = Phase.COMBAT;
     game.step = Step.DECLARE_ATTACKERS;
     declareAttackers(game);
+    game.step = Step.DECLARE_BLOCKERS;
+    declareBlockers(game);
     settle(game);
   }
   if (variant.scene === "stack") {
@@ -203,15 +207,30 @@ function play(doc: CardDocument, variant: Variant): Record<string, string> | nul
   if (variant.scene === "turns") return playTurns(game, card);
   const acts = legalActions(game, 0).filter((a: Action) => a.source === card.id && a.kind === ActionKind.CAST_SPELL && a.faceIndex === tested.face);
   if (acts.length === 0) return null;
-  const act = [...acts].sort((a, b) => Math.min(b.xValue, 3) - Math.min(a.xValue, 3))[0]!;
-  if (!perform(game, 0, act)) return null;
+  // Kicked and with X = 2 where that can be paid.
+  const act = [...acts].sort((a, b) => b.additionalCosts.length - a.additionalCosts.length)[variant.pick === "first" ? 0 : acts.length - 1]!;
+  if (!perform(game, 0, { ...act, xValue: 2 }) && !perform(game, 0, act)) return null;
   settle(game);
   for (let i = 0; i < 30 && game.stack.length > 0 && !game.gameOver; i += 1) {
     resolveTop(game);
     settle(game);
   }
-  if (process.env["SWEEP_SHOW"]) console.log(variant.name, JSON.stringify(act), JSON.stringify(signature(game)["battlefield"]).slice(-600), signature(game)["graveyard1"]);
+  if (process.env["SWEEP_SHOW"]) show(game, variant);
   return texts(signature(game));
+}
+
+/** SWEEP_SHOW=1: how it ended up, for a person to read. */
+function show(game: Game, variant: Variant): void {
+  const name = (id: number): string => (game.objects.get(id)?.card as CardDef | null)?.name ?? characteristicsOf(game, game.objects.get(id)!).name;
+  console.log(`${tested.name} [${variant.name}] mode ${tested.mode}`);
+  for (const p of game.players.slice(0, 2)) {
+    const own = game.battlefield.map((id) => game.objects.get(id)!).filter((o) => o.controller === p.id);
+    const words = own.map((o) => {
+      const c = characteristicsOf(game, o);
+      return `${name(o.id)}${c.power === null ? "" : ` ${c.power}/${c.toughness}`}${o.damage ? ` dmg${o.damage}` : ""}${o.tapped ? " T" : ""}`;
+    });
+    console.log(`  p${p.id} life ${p.life} hand ${p.hand.length} library ${p.library.length} graveyard ${p.graveyard.map(name).slice(7).join(", ")} | ${words.join("; ")}`);
+  }
 }
 
 /** The card is cast, everything it offers is done once, and two turns go by. */
@@ -248,8 +267,6 @@ function playTurns(game: Game, card: GameObject): Record<string, string> | null 
         for (const c of [Color.WHITE, Color.BLUE, Color.BLACK, Color.RED, Color.GREEN]) addMana(player(g, p).manaPool, manaKind(c), 4);
         return next;
       },
-      declareBlockers: (_g: Game, _p: number, combat: { attacking: Map<number, unknown> }, able: GameObject[]) =>
-        new Map(able.length > 0 && combat.attacking.size > 0 ? [[able[able.length - 1]!.id, [[...combat.attacking.keys()][0]!]]] : []),
     });
   }
   for (const who of [0, 1]) {
