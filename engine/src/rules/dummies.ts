@@ -31,7 +31,7 @@ import type { PlayerId } from "../kernel/ids";
 import { Act, prohibited, registerStanding } from "./cr500_turn_structure/restrictions";
 import { characteristicsOf, layerFor } from "./cr600_spells_and_abilities/layers";
 import { allocateTimestamp, NO_OBJECT, type ObjectId } from "../kernel/ids";
-import { charsManaValue, hasKeyword, hasSubtype, hasType } from "./cr200_parts_of_a_card/characteristics";
+import { abilityKeyword, charsManaValue, hasKeyword, hasSubtype, hasType } from "./cr200_parts_of_a_card/characteristics";
 import { shuffle } from "../kernel/random";
 import { creatureTypesOf, subtypeKind } from "./cr200_parts_of_a_card/typeline";
 import { addMana, manaOfKind, removeMana, type ManaKind, type ManaRider } from "./mana/pool";
@@ -42,8 +42,9 @@ import { delayedTrigger, pendingTrigger } from "./cr600_spells_and_abilities/tri
 import { MAY_CHOOSE_NEW_TARGETS } from "./cr700_additional_rules/faces";
 import { event, EventKind, LEAVE_BATTLEFIELD_KINDS } from "../kernel/events";
 import { commanderIdentity } from "./zones";
-import { flag, ir, list, num } from "./ir_read";
+import { flag, ir, list, num, strs } from "./ir_read";
 import { QUOTED_ABILITIES } from "./quoted_abilities";
+import { ATTACHED_CLAUSES, ATTACHED_QUOTED } from "./attached_clauses";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
@@ -2256,7 +2257,7 @@ function creatureTypeWords(words: string): string[] | null {
 }
 
 /** The continuous effects one piece of the sentence makes, or null if the piece isn't read. */
-function attachedPiece(piece: string, read: { goaded: boolean }): Record<string, unknown>[] | null {
+function attachedPiece(piece: string, read: { goaded: boolean }, quotes: readonly string[]): Record<string, unknown>[] | null {
   const p = piece.trim();
   const lower = p.toLowerCase();
   const target = ATTACHED_OBJECT;
@@ -2273,7 +2274,14 @@ function attachedPiece(piece: string, read: { goaded: boolean }): Record<string,
     for (const word of m[1]!.split("|")) {
       const w = word.trim();
       const ward = /^ward \{(\d+)\}$/.exec(w);
-      if (ward !== null) granted.push(wardAbility(Number(ward[1])));
+      const quote = /^QUOTE(\d+)$/.exec(w);
+      // A quoted ability, as the parser reads it as the creature's own (CR 113.1a, 613.1f); granted, it is no
+      // characteristic-defining ability (CR 604.3a).
+      if (quote !== null) {
+        const ability = ATTACHED_QUOTED[quotes[Number(quote[1])]!];
+        if (ability === undefined || ability.length !== 1) return null;
+        granted.push({ ...(structuredClone(ability[0]) as unknown as Record<string, unknown>), is_characteristic_defining: false, functions_in: undefined });
+      } else if (ward !== null) granted.push(wardAbility(Number(ward[1])));
       else if (ATTACHED_KEYWORDS.has(w)) granted.push({ $: "Ability", kind: STATIC, text: w, keyword: w });
       else return null;
     }
@@ -2323,6 +2331,9 @@ function attachedPiece(piece: string, read: { goaded: boolean }): Record<string,
     if (m[1] !== undefined) out.push({ $: "Effect", kind: ir("EffectKind.SET_COLOR"), targets: target(), duration: 0, colors: ATTACHED_COLOURS[m[1]], text: p });
     return out;
   }
+  // The clause as the parser reads it alone on an Aura (attached_clauses.ts: "for each" counts, blocking restrictions).
+  const known = ATTACHED_CLAUSES[p];
+  if (known !== undefined) return structuredClone(known) as unknown as Record<string, unknown>[];
   return null;
 }
 
@@ -2341,9 +2352,12 @@ export function attachedStaticOf(text: string): { effects: Record<string, unknow
   if (m === null) return null;
   // "power and toughness" is one phrase; protect it from the "and" split.
   const body = m[1]!.replace(/power and toughness/g, "power&toughness");
-  if (body.includes('"')) return null;
+  // Quoted abilities are kept whole: "has "Whenever this creature attacks, you gain 1 life," and ...".
+  const quotes: string[] = [];
+  const unquoted = body.replace(/"([^"]*)"/g, (_, q: string) => `QUOTE${quotes.push(q.replace(/,$/, "")) - 1}`);
+  if (unquoted.includes('"')) return null;
   const pieces: string[] = [];
-  for (const raw of body.split(/,\s*(?:and\s+)?|\s+and\s+/)) {
+  for (const raw of unquoted.split(/,\s*(?:and\s+)?|\s+and\s+/)) {
     const part = raw.trim().replace("power&toughness", "power and toughness");
     if (part === "") return null;
     if (ATTACHED_PIECE_START.test(part)) pieces.push(part);
@@ -2355,13 +2369,20 @@ export function attachedStaticOf(text: string): { effects: Record<string, unknow
   const read = { goaded: false };
   const effects: Record<string, unknown>[] = [];
   for (const piece of pieces) {
-    const out = attachedPiece(piece, read);
+    const out = attachedPiece(piece, read, quotes);
     if (out === null) return null;
     effects.push(...out);
   }
-  // Layer 6 in one ability: losing all abilities beside a grant would depend on their order (CR 613.7); not read.
-  const kinds = new Set(effects.map((e) => num(e.kind as never)));
-  if (kinds.has(ir("EffectKind.REMOVE_ABILITIES")) && kinds.has(ir("EffectKind.GRANT_ABILITY"))) return null;
+  // Layer 6 in one ability: a loss beside a grant of the same ability (or of all abilities) would depend on their
+  // order (CR 613.7); not read. "has defender and loses flying" is the same in either order.
+  const removes = effects.filter((e) => num(e.kind as never) === ir("EffectKind.REMOVE_ABILITIES"));
+  const grants = effects.filter((e) => num(e.kind as never) === ir("EffectKind.GRANT_ABILITY"));
+  if (removes.length > 0 && grants.length > 0) {
+    const lost = removes.flatMap((e) => strs(e.keywords as never).map((k) => k.toLowerCase()));
+    if (removes.some((e) => strs(e.keywords as never).length === 0)) return null;
+    const given = grants.flatMap((e) => [...strs(e.keywords as never), ...(list(e.granted_abilities as never) as Ability[]).map((a) => abilityKeyword(a))].map((k) => k.toLowerCase()));
+    if (given.some((k) => k === "" || lost.includes(k))) return null;
+  }
   return { effects, goaded: read.goaded };
 }
 

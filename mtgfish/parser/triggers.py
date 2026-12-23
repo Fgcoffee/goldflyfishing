@@ -411,22 +411,37 @@ def _and_whenever(stream: Stream, first: TriggerCondition) -> TriggerCondition |
         stream.reset(mark)
         return first
     stream.next()
-    second = _step_trigger(stream) or _event_trigger(stream)
+    second = None
+    if first.subject is not None and first.subject.source_only and stream.accept("it"):
+        # "When this creature enters and whenever it attacks while saddled"
+        # (Autarch Mammoth): "it" is this, the first half's subject.
+        second = _self_event(stream)
+    if second is None:
+        stream.reset(mark)
+        stream.next()
+        stream.next()
+        second = _step_trigger(stream) or _event_trigger(stream)
     if second is None:
         stream.reset(mark)
         return first
     during = _during_tail(stream)
     if during is not None:
+        if second.intervening_if.kind is not ConditionKind.ALWAYS:
+            # Two conditions on one half; only one has a place.
+            stream.reset(mark)
+            return first
         second = replace(second, intervening_if=during)
     if not stream.at(","):
         stream.reset(mark)
         return first
     off_battlefield = {EventKind.CAST_SPELL, EventKind.DIES, EventKind.LEAVES_BATTLEFIELD, EventKind.PUT_INTO_GRAVEYARD}
     for half in (first, second):
+        # An ordinal half ("whenever you draw your third card each turn") is
+        # checked within its own alternative, which both matchers do; a
+        # batch is folded on the whole ability, so a batched half isn't.
         if (
             half.alternatives
             or half.batched
-            or half.ordinal
             or (half.subject is not None and half.subject.source_only and half.event_kinds & off_battlefield)
         ):
             # Left as it was: the first half alone, read only partly.
@@ -1758,6 +1773,20 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             players=players,
             text="whenever a player completes a dungeon",
         )
+    # CR 700.14: "whenever you expend N" - the total mana spent on spells
+    # this turn was below N before a cost was paid and at least N after it
+    # (the EXPENDED event, whose amount is the total reached).
+    look = stream.mark()
+    if stream.accept("expend", "expends"):
+        number = stream.accept_number()
+        if number is not None and number > 0:
+            return TriggerCondition(
+                event_kinds=frozenset({EventKind.EXPENDED}),
+                players=players,
+                expend=number,
+                text=f"whenever a player expends {number}",
+            )
+        stream.reset(look)
     # CR 701.51c: opening an Attraction is the Attraction arriving from the
     # Attraction deck, which is one event per Attraction opened.
     if stream.accept_phrase("open an Attraction") or stream.accept_phrase(
