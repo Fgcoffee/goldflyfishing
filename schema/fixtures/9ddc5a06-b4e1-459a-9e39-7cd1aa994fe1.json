@@ -49,7 +49,7 @@
    "face": 0,
    "face_name": "Helix Pinnacle",
    "card_hash": "61d9ab7ce9ce018515f1b2e9a8beebfa",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -103,9 +103,11 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-triggered-if-there-are",
-       "text": "if there are 100 or more tower counters on this enchantment , you win the game ."
+       "kind": 190,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "wins the game"
       }
      ],
      "text": "At the beginning of your upkeep, if there are 100 or more tower counters on this enchantment, you win the game.",
@@ -119,41 +121,30 @@
       "players": {
        "$": "PlayerFilter"
       },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 11,
+       "filter": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 100
+        }
+       },
+       "counter_type": "tower",
+       "text": "counters on this"
+      },
       "text": "at the beginning of upkeep"
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "At the beginning of your upkeep, if there are 100 or more tower counters on this enchantment, you win the game.",
-     "reason": "not fully consumed",
-     "consumed": 7,
-     "remaining": [
-      "if",
-      "there",
-      "are",
-      "100",
-      "or",
-      "more",
-      "tower",
-      "counters",
-      "on",
-      "this",
-      "enchantment",
-      ",",
-      "you",
-      "win",
-      "the",
-      "game",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }
