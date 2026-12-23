@@ -9,7 +9,6 @@
  * been rewound (CR 601.2h); the priority loop treats it as not having happened.
  */
 
-import { additionalLandPlays } from "../dummies";
 import type { Ability } from "../../ir";
 import { Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -58,6 +57,10 @@ import { chosenAlternativeCost, computeTotalCost, recordAlternativeCost, recorde
 import { targetOptional } from "./effect_props";
 import { pendingTrigger, resolveManaTriggers } from "./triggers";
 import { putStormTriggers, spliceOnto, takeSpellRiders } from "../dummies";
+import { FREE_CAST, mayPlayAnotherLand, permissionsFollow, permissionsToPlay, recordUse } from "../play_permissions";
+import type { StandingPermission } from "../cr500_turn_structure/restrictions";
+import { faceCharacteristics } from "./layers";
+import { asItWouldBeCast } from "./total_cost";
 import { fromIR } from "../mana/cost";
 import { payCost } from "./paying";
 
@@ -68,15 +71,33 @@ export { chooseModes, legalModes, modalEffect } from "./modes";
 const ACTIVATED: number = ir("AbilityKind.ACTIVATED");
 const nameOf = (game: Game, obj: GameObject): string => objectText(obj, characteristicsOf(game, obj).name);
 
+export interface PlayOptions {
+  /** Played with priority, by the rules' or an effect's permission; not as an instruction of something resolving. */
+  readonly atPriority?: boolean;
+}
+
+/** The permission this cast uses, if it needs one: from the hand and the command zone only a free cast does. */
+function permissionUsed(game: Game, playerId: PlayerId, card: GameObject, act: Action): StandingPermission | null {
+  const free = act.alternativeCost === FREE_CAST;
+  if (!free && (card.zone === Zone.HAND || card.zone === Zone.COMMAND)) return null;
+  if (!free && card.playableFromHereBy === playerId) return null;
+  const alternative = free ? null : chosenAlternativeCost(game, card, act);
+  if (alternative !== null && alternative.from_zone != null) return null; // flashback and its kin allow it themselves
+  const chars = asItWouldBeCast(game, card, faceCharacteristics(game, card, act.faceIndex));
+  return permissionsToPlay(game, Act.CAST_SPELL, card, playerId, chars).find((p) => flag(p.without_paying) === free) ?? null;
+}
+
 /** Play a land (CR 305.1): a special action, no stack, within the land allowance. */
-export function playLand(game: Game, playerId: PlayerId, act: Action): boolean {
+export function playLand(game: Game, playerId: PlayerId, act: Action, options: PlayOptions = {}): boolean {
   const p = player(game, playerId);
   const obj = game.objects.get(act.source);
   if (obj === undefined) throw new CastError("no such card");
-  if (p.landsPlayed >= p.maxLands + additionalLandPlays(game, p.id)) throw new CastError("land drop already used this turn");
+  if (!mayPlayAnotherLand(game, p.id)) throw new CastError("land drop already used this turn");
   // CR 101.2: "players can't play lands" stops this as well as the land drop offered.
   if (prohibited(game, Act.PLAY_LAND, { obj, player: playerId }) !== null) throw new CastError("an effect prohibits playing that land");
+  const permission = options.atPriority && obj.zone !== Zone.HAND ? permissionsToPlay(game, Act.PLAY_LAND, obj, playerId, faceCharacteristics(game, obj, act.faceIndex))[0] ?? null : null;
   const permanent = moveObject(game, obj, Zone.BATTLEFIELD, { toPlayer: playerId });
+  recordUse(game, permission);
   permanent.controller = playerId;
   permanent.faceIndex = act.faceIndex; // CR 712.12: an MDFC played as a land, face chosen
   invalidateAllCharacteristics(game);
@@ -96,7 +117,7 @@ function isFaceDownCast(game: Game, spell: GameObject, act: Action): boolean {
 }
 
 /** Cast a spell, following CR 601.2. Returns the spell on the stack. */
-export function castSpell(game: Game, playerId: PlayerId, act: Action): GameObject {
+export function castSpell(game: Game, playerId: PlayerId, act: Action, options: PlayOptions = {}): GameObject {
   const cardObject = game.objects.get(act.source);
   if (cardObject === undefined) throw new CastError("no such card");
   const originZone = cardObject.zone;
@@ -107,9 +128,11 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action): GameObje
   }
   // CR 601.2b: an alternative cost from a granted ability is read before CR 400.7 separates them.
   const offered = chosenAlternativeCost(game, cardObject, act);
+  const permission = options.atPriority ? permissionUsed(game, playerId, cardObject, act) : null;
   // CR 601.2a: to the stack, where it becomes a spell.
   const spell = moveObject(game, cardObject, Zone.STACK, { toPlayer: playerId });
   spell.controller = playerId;
+  spell.baseController = playerId; // CR 112.2, 110.2b: and of the permanent it becomes, whoever owns the card
   spell.castFrom = originZone;
   spell.wasCast = true; // CR 601.2, 707.10
   spell.alternativeCostOffered = offered;
@@ -119,6 +142,8 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action): GameObje
     invalidateAllCharacteristics(game);
   }
   spell.castWithoutPaying = cardObject.castWithoutPaying; // CR 118.5
+  spell.manaOfAnyType = flag(permission?.any_mana);
+  spell.exiledInsteadOfGraveyard = flag(permission?.exile_after);
   const preparedBy = cardObject.prepareCopyOf; // CR 722.3c
   spell.faceIndex = castFaceIndex(spell, offered, act.faceIndex); // CR 702.162a, 712.8c
   spell.castMode = castModeForFace(spell, act.faceIndex); // CR 715.3, 718.3, 720.3
@@ -146,7 +171,9 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action): GameObje
     spell.chosenModes = entwined.length > 0
       ? entwined
       : chooseModes(game, spell, spellEffects(game, spell), playerId, { announced: act.modeChoices });
-    spell.xValue = act.xValue;
+    // CR 107.3b: without paying the mana cost, the only choice for its X is 0.
+    const announced = act.alternativeCost === FREE_CAST ? { ...act, xValue: 0 } : act;
+    spell.xValue = announced.xValue;
     // CR 601.2c-d: targets, chosen now if the action didn't bring them.
     const chosen = act.targets.length > 0 ? act.targets : chooseTargets(game, spell, targetingEffects(game, spell), playerId);
     validateTargets(game, spell, chosen);
@@ -155,7 +182,7 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action): GameObje
     spell.dividedAmounts = announceDivision(game, spell, targetingEffects(game, spell), spell.targets, playerId);
     announceTargets(game, spell, playerId);
     // CR 601.2f: the total cost, only now.
-    const total = computeTotalCost(game, spell, playerId, act, fromCommandZone);
+    const total = computeTotalCost(game, spell, playerId, announced, fromCommandZone);
     if (!isPayable(total)) throw new CastError("this spell has no mana cost, so its cost is unpayable"); // CR 118.6
     // CR 601.2g-h: "without paying its mana cost" skips only the mana.
     if (spell.castWithoutPaying) {
@@ -174,9 +201,11 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action): GameObje
     riders.undo();
     spliced.undo();
     logRecord(game, "Cast rewound; the game state is unchanged", { kind: "rewind" });
-    moveObject(game, spell, originZone, { toPlayer: cardObject.owner });
+    const restored = moveObject(game, spell, originZone, { toPlayer: cardObject.owner, toTop: originZone === Zone.LIBRARY });
+    permissionsFollow(game, cardObject.id, restored.id);
     throw e;
   }
+  recordUse(game, permission);
 
   if (spell.isCommander && fromCommandZone) {
     // CR 903.8: only casts from the command zone increase the tax.

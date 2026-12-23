@@ -2011,6 +2011,22 @@
     "created_turn": {
      "type": "integer",
      "default": 0
+    },
+    "per_turn": {
+     "type": "integer",
+     "default": 0
+    },
+    "without_paying": {
+     "type": "boolean",
+     "default": false
+    },
+    "any_mana": {
+     "type": "boolean",
+     "default": false
+    },
+    "exile_after": {
+     "type": "boolean",
+     "default": false
     }
    },
    "required": [
@@ -2431,9 +2447,11 @@
     3,
     4,
     5,
-    6
+    6,
+    7,
+    8
    ],
-   "description": "enum Duration: PERMANENT=0, END_OF_TURN=1, END_OF_COMBAT=2, YOUR_NEXT_TURN=3, END_OF_YOUR_NEXT_TURN=4, WHILE_SOURCE_PERSISTS=5, CUSTOM=6"
+   "description": "enum Duration: PERMANENT=0, END_OF_TURN=1, END_OF_COMBAT=2, YOUR_NEXT_TURN=3, END_OF_YOUR_NEXT_TURN=4, WHILE_SOURCE_PERSISTS=5, CUSTOM=6, YOUR_NEXT_END_STEP=7, WHILE_IN_ZONE=8"
   },
   "enum.EffectKind": {
    "type": "integer",

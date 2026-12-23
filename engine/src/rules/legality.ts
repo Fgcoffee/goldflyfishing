@@ -4,9 +4,8 @@
  * the same list in the same order for the same state.
  */
 
-import { activationForbiddenByChosenName, additionalLandPlays, castForbiddenByChosenName, castForbiddenByExiledName, spellLimitReached, castRestrictionsAllow, hasPlaceholder, miracleOpenFor } from "./dummies";
+import { activationForbiddenByChosenName, castForbiddenByChosenName, castForbiddenByExiledName, spellLimitReached, castRestrictionsAllow, hasPlaceholder, miracleOpenFor } from "./dummies";
 import type { Ability, AlternativeCost } from "../ir";
-import type { CardDef } from "../kernel/card";
 import { CardType, Phase, Step, Timing, Zone } from "../kernel/enums";
 import { permanents, player, type Game } from "../kernel/game";
 import type { GameObject } from "../kernel/gameobject";
@@ -15,14 +14,13 @@ import { NO_PLAYER, type ObjectId, type PlayerId } from "../kernel/ids";
 import { costIsUnparsed, manaComponent, nonManaComponents } from "./cr100_game_concepts/costs";
 import { commanderTax } from "./cr100_game_concepts/player";
 import { action, ActionKind, PASS, type Action } from "./cr100_game_concepts/priority";
-import { Rule, ruleIsSuspended } from "./cr100_game_concepts/rule_overrides";
 import { asAction, available as specialAvailable } from "./cr100_game_concepts/special_actions";
 import { additionalCosts, alternativeCosts, hasKeyword, hasType, isLand, type Characteristics } from "./cr200_parts_of_a_card/characteristics";
 import { Act, permitted, prohibited } from "./cr500_turn_structure/restrictions";
 import { CastError } from "./cr600_spells_and_abilities/cast_error";
 import { checkPayable } from "./cr600_spells_and_abilities/cost_checks";
 import { includesPlayers, targetOptional, targetsAPlayer } from "./cr600_spells_and_abilities/effect_props";
-import { characteristicsOf, faceDownCharacteristics, fromFace, intrinsicAbilities, printedCharacteristics } from "./cr600_spells_and_abilities/layers";
+import { characteristicsOf, faceCharacteristics, faceDownCharacteristics } from "./cr600_spells_and_abilities/layers";
 import { canProduceFor } from "./cr600_spells_and_abilities/mana_host";
 import { abilityTargetsAvailable, legalModes, modalEffect } from "./cr600_spells_and_abilities/modes";
 import { activationLimitReached, activationRefusal, canPayActivation, costLeftForSources, helperCapacity } from "./cr600_spells_and_abilities/paying";
@@ -40,7 +38,8 @@ import { asItWouldBeCast, cheapestModeCost, chosenCost, costIncreases, costReduc
 import { castableFaceIndices, playableLandFaceIndices } from "./cr700_additional_rules/faces";
 import { emergeDiscount } from "./cr700_additional_rules/paid_costs";
 import { flag, ir, num, str } from "./ir_read";
-import { fromIR, increasedBy, manaValue, plus, reducedBy, type ManaCost } from "./mana/cost";
+import { cardsNamedByPermissions, FREE_CAST, mayPlayAnotherLand, permissionsToPlay } from "./play_permissions";
+import { fromIR, increasedBy, manaValue, ofAnyType, plus, reducedBy, type ManaCost } from "./mana/cost";
 import { findPayment } from "./mana/payment";
 import { paymentContextOf } from "./cr600_spells_and_abilities/mana_host";
 import { commanderIdentity } from "./zones";
@@ -74,33 +73,24 @@ export function legalActions(game: Game, playerId: PlayerId): Action[] {
 function landPlays(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Action[] {
   const p = player(game, playerId);
   if (!sorcerySpeed) return [];
-  // CR 305.2, 505.6b: one land per turn unless a card switched the limit off (CR 101.1).
-  if (p.landsPlayed >= p.maxLands + additionalLandPlays(game, p.id) && ruleIsSuspended(game, Rule.ONE_LAND_PER_TURN, { player: playerId }) === null) return [];
+  // CR 305.2, 505.6b: one land per turn unless an effect allows more.
+  if (!mayPlayAnotherLand(game, playerId)) return [];
   if (prohibited(game, Act.PLAY_LAND, { player: playerId }) !== null) return [];
   const out: Action[] = [];
-  for (const id of p.hand) {
+  for (const id of [...p.hand, ...cardsNamedByPermissions(game, Act.PLAY_LAND, playerId)]) {
     const obj = game.objects.get(id)!;
     if (prohibited(game, Act.PLAY_LAND, { obj, player: playerId }) !== null) continue;
     // CR 712.12: an MDFC with a land face is a land drop for that face.
-    for (const faceIndex of playableLandFaceIndices(game, obj)) out.push(action(ActionKind.PLAY_LAND, { source: id, faceIndex }));
+    for (const faceIndex of playableLandFaceIndices(game, obj)) {
+      // CR 305.1: from the hand, or from where an effect says it may be played.
+      const allowed = obj.zone === Zone.HAND || permissionsToPlay(game, Act.PLAY_LAND, obj, playerId, faceCharacteristics(game, obj, faceIndex)).length > 0;
+      if (allowed) out.push(action(ActionKind.PLAY_LAND, { source: id, faceIndex }));
+    }
   }
   return out;
 }
 
 // -- casting (CR 601.3) ------------------------------------------------------------
-
-/**
- * Printed characteristics of one face (split halves, MDFC faces).
- * KNOWN: the CR 718.3a prototype face is not built yet (see layers.ts), so a
- * prototyped cast is judged on the printed characteristics.
- */
-function faceCharacteristics(game: Game, obj: GameObject, faceIndex: number): Characteristics {
-  const card = obj.card as CardDef | null;
-  const face = card?.faces[faceIndex];
-  if (card == null || face === undefined) return printedCharacteristics(game, obj);
-  const abilities = game.abilityProvider.abilitiesFor(card, faceIndex);
-  return fromFace(face, [...abilities, ...intrinsicAbilities(face.type_line)]);
-}
 
 function castable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Action[] {
   const out: Action[] = [];
@@ -114,9 +104,15 @@ function castable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Action
     ...p.graveyard.map((id): [ObjectId, Zone] => [id, Zone.GRAVEYARD]),
     ...game.exile.filter((id) => game.objects.get(id)!.owner === playerId).map((id): [ObjectId, Zone] => [id, Zone.EXILE]),
   ];
+  // CR 601.3: and whatever an effect says may be cast from where it is.
+  const listed = new Set(sources.map(([id]) => id));
+  for (const id of cardsNamedByPermissions(game, Act.CAST_SPELL, playerId)) {
+    if (!listed.has(id)) sources.push([id, game.objects.get(id)!.zone]);
+  }
   for (const [id, zone] of sources) {
     const obj = game.objects.get(id);
     if (obj === undefined) continue;
+    let castableAnyway = zone === Zone.HAND || zone === Zone.COMMAND;
     // CR 601.3, 601.4.
     if (prohibited(game, Act.CAST_SPELL, { obj, player: playerId }) !== null) continue;
     for (const faceIndex of castableFaceIndices(game, obj)) {
@@ -137,13 +133,22 @@ function castable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Action
       if (!targetsAvailable(game, obj, playerId)) continue;
       let mayCastFromHere =
         zone === Zone.HAND || zone === Zone.COMMAND || (obj.playableFromHereBy === playerId && game.turn >= obj.playableFromTurn);
+      // CR 601.3: an effect's permission, for its price or for none (CR 118.9a).
+      const permissions = permissionsToPlay(game, Act.CAST_SPELL, obj, playerId, chars);
+      const paying = permissions.filter((p) => !flag(p.without_paying));
+      if (paying.length > 0) mayCastFromHere = castableAnyway = true;
+      const anyMana = zone !== Zone.HAND && zone !== Zone.COMMAND && flag(paying[0]?.any_mana);
       if (hasKeyword(chars, "Aftermath")) mayCastFromHere = zone === Zone.GRAVEYARD; // CR 702.127a
-      if (mayCastFromHere && chars.hasManaCost && affordable(game, playerId, obj, zone, chars)) {
-        out.push(action(ActionKind.CAST_SPELL, { source: id, faceIndex }));
+      const offers: { alternativeCost: number; manaIs: ManaIs }[] = [];
+      if (mayCastFromHere && chars.hasManaCost) offers.push({ alternativeCost: -1, manaIs: anyMana ? "any type" : "as printed" });
+      if (permissions.length > paying.length) offers.push({ alternativeCost: FREE_CAST, manaIs: "not paid" });
+      for (const { alternativeCost, manaIs } of offers) {
+        if (!affordable(game, playerId, obj, zone, chars, [], manaIs)) continue;
+        out.push(action(ActionKind.CAST_SPELL, { source: id, faceIndex, alternativeCost }));
         // CR 601.2b, 118.8a: announcing an optional additional cost is another way to cast it.
         for (let announced of optionalCostChoices(chars)) {
-          while (affordable(game, playerId, obj, zone, chars, announced)) {
-            out.push(action(ActionKind.CAST_SPELL, { source: id, faceIndex, additionalCosts: announced }));
+          while (affordable(game, playerId, obj, zone, chars, announced, manaIs)) {
+            out.push(action(ActionKind.CAST_SPELL, { source: id, faceIndex, alternativeCost, additionalCosts: announced }));
             if (!repeatableAlone(chars, announced)) break;
             announced = [...announced, announced[0]!];
           }
@@ -158,7 +163,7 @@ function castable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Action
     (alternativeCosts(chars) as AlternativeCost[]).forEach((alternative, index) => {
       const from = alternative.from_zone == null ? null : num(alternative.from_zone);
       if (from !== null && from !== zone) return;
-      if (from === null && zone !== Zone.HAND && zone !== Zone.COMMAND) return;
+      if (from === null && !castableAnyway) return; // CR 118.9: evoke, overload, wherever it may be cast from
       if (!alternativeAvailableNow(game, playerId, alternative, obj, chars, sorcerySpeed)) return;
       if (!affordableAlternative(game, playerId, alternative, obj, zone)) return;
       if (!targetsAvailableCastAs(game, obj, playerId, alternative)) return;
@@ -260,6 +265,9 @@ function repeatableAlone(chars: Characteristics, announced: readonly number[]): 
   return PAID_ANY_NUMBER_OF_TIMES.has(str(additional?.keyword).toLowerCase());
 }
 
+/** How the mana cost is paid: with the mana it asks for, with any (CR 609.4b), or not at all (CR 118.9). */
+type ManaIs = "as printed" | "any type" | "not paid";
+
 /** Whether the player could pay for this spell: mana solved exactly by the planner, the rest estimated. */
 function affordable(
   game: Game,
@@ -268,11 +276,12 @@ function affordable(
   zone: Zone,
   charsIn: Characteristics | null = null,
   optional: readonly number[] = [],
+  manaIs: ManaIs = "as printed",
 ): boolean {
   const p = player(game, playerId);
   const chars = charsIn ?? characteristicsOf(game, obj);
   // CR 118.5: "without paying its mana cost" (a plotted card) skips only the mana cost.
-  let cost = obj.castWithoutPaying ? fromIR(null) : fromIR(chars.manaCost);
+  let cost = obj.castWithoutPaying || manaIs === "not paid" ? fromIR(null) : fromIR(chars.manaCost);
   // CR 601.2h: a mandatory additional cost is paid with the rest.
   const additional = additionalCosts(chars) as { optional?: boolean; cost: never }[];
   for (let index = 0; index < additional.length; index += 1) {
@@ -296,6 +305,7 @@ function affordable(
   if (zone === Zone.COMMAND && obj.isCommander) increase += commanderTax(p, commanderIdentity(game, obj.id));
   const reduction = costReductions(game, obj, playerId).reduce((a, b) => a + b, 0);
   cost = reducedBy(increasedBy(cost, increase), reduction);
+  if (manaIs === "any type") cost = ofAnyType(cost); // CR 609.4b
   // The spell is the context "spend this mana only on creature spells" asks about.
   if (findPayment(p.manaPool, cost, { lifeAvailable: p.life, context: paymentContextOf(obj) }) !== null) return true;
   // CR 702.51a and friends: what helpers can stand in for comes off what sources must make.

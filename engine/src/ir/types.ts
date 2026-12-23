@@ -41,7 +41,7 @@ export const CostKindValues: Record<string, number> = { MANA: 0, TAP_SELF: 1, UN
 
 /** Enum Duration: one of the numbers in DurationValues. */
 export type EnumDuration = number;
-export const DurationValues: Record<string, number> = { PERMANENT: 0, END_OF_TURN: 1, END_OF_COMBAT: 2, YOUR_NEXT_TURN: 3, END_OF_YOUR_NEXT_TURN: 4, WHILE_SOURCE_PERSISTS: 5, CUSTOM: 6 };
+export const DurationValues: Record<string, number> = { PERMANENT: 0, END_OF_TURN: 1, END_OF_COMBAT: 2, YOUR_NEXT_TURN: 3, END_OF_YOUR_NEXT_TURN: 4, WHILE_SOURCE_PERSISTS: 5, CUSTOM: 6, YOUR_NEXT_END_STEP: 7, WHILE_IN_ZONE: 8 };
 
 /** Enum EffectKind: one of the numbers in EffectKindValues. */
 export type EnumEffectKind = number;
@@ -405,6 +405,10 @@ export interface Restriction {
   text?: string;  // default ""
   duration?: number;  // default 0
   created_turn?: number;  // default 0
+  per_turn?: number;  // default 0
+  without_paying?: boolean;  // default false
+  any_mana?: boolean;  // default false
+  exile_after?: boolean;  // default false
 }
 
 export interface ParseFailure {

@@ -195,6 +195,8 @@ export const Duration = {
   END_OF_YOUR_NEXT_TURN: 4,
   WHILE_SOURCE_PERSISTS: 5,
   CUSTOM: 6,
+  YOUR_NEXT_END_STEP: 7,
+  WHILE_IN_ZONE: 8,
 } as const;
 export type Duration = number;
 

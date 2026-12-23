@@ -244,14 +244,14 @@ export function perform(game: Game, playerId: PlayerId, chosen: Action): boolean
   try {
     switch (chosen.kind) {
       case ActionKind.CAST_SPELL:
-        castSpell(game, playerId, chosen);
+        castSpell(game, playerId, chosen, { atPriority: true });
         break;
       case ActionKind.ACTIVATE_ABILITY:
       case ActionKind.ACTIVATE_MANA_ABILITY:
         activateAbility(game, playerId, chosen);
         break;
       case ActionKind.PLAY_LAND:
-        playLand(game, playerId, chosen);
+        playLand(game, playerId, chosen, { atPriority: true });
         break;
       case ActionKind.SPECIAL:
         return performSpecial(game, playerId, chosen);

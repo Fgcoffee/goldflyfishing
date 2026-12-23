@@ -24,6 +24,7 @@ import { hasKeyword } from "../cr200_parts_of_a_card/characteristics";
 import type { Agent } from "../cr100_game_concepts/priority";
 import { emit } from "../emit";
 import { flag, ir, irEqual, list, num, numSet } from "../ir_read";
+import { standingConditionHolds } from "../static_effects";
 import { characteristicsOf, printedCharacteristics } from "./layers";
 import { chooseModes, modalEffect } from "./modes";
 import { execute, newResolution } from "./resolve";
@@ -316,7 +317,7 @@ function extraTriggers(game: Game, obj: GameObject, e: GameEvent): number {
     for (const ability of characteristicsOf(game, source).abilities) {
       if (num(ability.kind) !== STATIC || flag(ability.unparsed)) continue;
       for (const effect of list(ability.effects)) {
-        if (num(effect.kind) !== EXTRA_TRIGGER) continue;
+        if (num(effect.kind) !== EXTRA_TRIGGER || !standingConditionHolds(game, source, ability)) continue;
         // "If a creature *dying* causes ...": the event that did the causing
         // (Teysa doubles dies triggers, not a creature entering).
         const event = (effect.trigger ?? null) as TriggerCondition | null;

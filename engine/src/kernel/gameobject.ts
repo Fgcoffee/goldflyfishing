@@ -92,6 +92,10 @@ export interface GameObject {
   dividedAmounts: number[][];
   xValue: number;
   castWithoutPaying: boolean;
+  /** Cast with "mana of any type can be spent" (CR 609.4b). */
+  manaOfAnyType: boolean;
+  /** "If a spell cast this way would be put into a graveyard, exile it instead" (CR 614.1a). */
+  exiledInsteadOfGraveyard: boolean;
   additionalCostsPaid: number[];
   alternativeCostPaid: string;
   bestowed: boolean;
@@ -177,6 +181,8 @@ export function newGameObject(id: ObjectId, fields: Partial<GameObject> = {}): G
     dividedAmounts: [],
     xValue: 0,
     castWithoutPaying: false,
+    manaOfAnyType: false,
+    exiledInsteadOfGraveyard: false,
     additionalCostsPaid: [],
     alternativeCostPaid: "",
     bestowed: false,

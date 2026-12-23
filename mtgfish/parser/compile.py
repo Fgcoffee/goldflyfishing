@@ -16,10 +16,11 @@ from ..rules.cr600_spells_and_abilities.abilities import BATTLEFIELD_ONLY, Abili
 from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
 from ..rules.cr700_additional_rules.keywords import lookup as keyword_lookup
 from ..rules.kernel.enums import Timing, Zone
-from ..rules.kernel.query import ALWAYS, ConditionKind, NumericConstraint, ObjectFilter
+from ..rules.kernel.query import ALWAYS, Condition, ConditionKind, NumericConstraint, ObjectFilter
 from .clauses import parse_effects, pile_references_ok
 from .errors import ParseFailure
 from .normalize import normalize
+from .permissions import standing
 from .split import Line, LineKind, split_abilities
 from .tokens import Stream
 from .triggers import parse_trigger
@@ -2249,13 +2250,14 @@ def _plain(line: Line, result: ParsedFace, *, is_permanent: bool) -> list[Abilit
         ]
 
     stream = Stream.of(line.text)
-    effects = parse_effects(stream)
+    with standing(is_permanent):
+        effects = parse_effects(stream)
     kind = AbilityKind.STATIC if is_permanent else AbilityKind.SPELL
 
     def build_plain(body) -> Ability:
         gate = ALWAYS
         if kind is AbilityKind.STATIC:
-            gate, body = _lift_static_condition(body)
+            gate, body = _lift_static_condition([_no_choice(effect) for effect in body])
         return Ability(
             kind,
             effects=tuple(body),
@@ -2268,7 +2270,7 @@ def _plain(line: Line, result: ParsedFace, *, is_permanent: bool) -> list[Abilit
                 if _is_cda(body)
                 else GRAVEYARD_ONLY
                 if _from_the_graveyard(gate)
-                else BATTLEFIELD_ONLY
+                else _playable_from(body) or BATTLEFIELD_ONLY
             ),
             text=line.text,
         )
@@ -2326,9 +2328,58 @@ def _lift_static_condition(body):
     parts = _opened(node.children)
     if not parts:
         return ALWAYS, body
-    if not all(part.kind in CONTINUOUS_KINDS for part in parts):
+    if len(parts) == 1 and parts[0].kind is EffectKind.CONDITIONAL:
+        # "During your turn, as long as this is equipped, it has ...".
+        inner, parts = _lift_static_condition(parts)
+        if inner.is_always:
+            return ALWAYS, body
+        both = Condition(
+            kind=ConditionKind.AND,
+            operands=(node.condition, inner),
+            text=f"{node.condition.text} and {inner.text}",
+        )
+        return both, parts
+    if not all(part.kind in CONTINUOUS_KINDS | _STANDING_KINDS for part in parts):
         return ALWAYS, body
     return node.condition, parts
+
+
+#: More of what a static ability may say, which the engine reads off the
+#: ability with its condition.
+_STANDING_KINDS = frozenset(
+    {EffectKind.EXTRA_LAND_DROP, EffectKind.SKIP_STEP, EffectKind.EXTRA_TRIGGER}
+)
+
+
+def _no_choice(effect: Effect) -> Effect:
+    """"You may play an additional land on each of your turns" as a static
+    ability: the "may" is the permission itself, not a choice made as
+    something resolves, and a static ability never resolves (CR 604.1)."""
+    from dataclasses import replace as _replace
+
+    if (
+        effect.kind is EffectKind.OPTIONAL
+        and len(effect.children) == 1
+        and effect.children[0].kind in (EffectKind.EXTRA_LAND_DROP, EffectKind.PERMISSION)
+    ):
+        return effect.children[0]
+    if effect.kind in (EffectKind.CONDITIONAL, EffectKind.SEQUENCE):
+        return _replace(effect, children=tuple(map(_no_choice, effect.children)))
+    return effect
+
+
+def _playable_from(body) -> frozenset[Zone]:
+    """The zones this card says it may be played from: the ability functions
+    there (CR 113.6), and says nothing on the battlefield."""
+    zones: set[Zone] = set()
+    for effect in body:
+        if effect.kind is not EffectKind.PERMISSION:
+            return frozenset()
+        for allowed in effect.restrictions:
+            if allowed.subject is None or not allowed.subject.source_only:
+                return frozenset()
+            zones |= allowed.subject.zones
+    return frozenset(zones)
 
 
 def _opened(effects) -> list[Effect]:
