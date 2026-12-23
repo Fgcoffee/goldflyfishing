@@ -1,0 +1,194 @@
+{
+ "ir_version": 2,
+ "oracle_id": "1b788680-28e3-4378-9607-bd42acb4fbad",
+ "name": "Sabotage Strategist",
+ "card_hash": "9c86f8be77effd568f0d9688179f6ad0",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "1b788680-28e3-4378-9607-bd42acb4fbad",
+  "name": "Sabotage Strategist",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Sabotage Strategist",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Vedalken",
+      "Ranger"
+     ]
+    },
+    "oracle_text": "Flying, vigilance\nWhenever one or more creatures attack you, those creatures get -1/-0 until end of turn.\nExhaust — {5}{U}{U}: Put three +1/+1 counters on this creature. (Activate each exhaust ability only once.)",
+    "power": "2",
+    "toughness": "2",
+    "colors": 2,
+    "keywords": [
+     "Flying",
+     "Vigilance",
+     "Exhaust"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 25332,
+  "scryfall_uri": "https://scryfall.com/card/dft/59/sabotage-strategist?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "1b788680-28e3-4378-9607-bd42acb4fbad",
+   "name": "Sabotage Strategist",
+   "face": 0,
+   "face_name": "Sabotage Strategist",
+   "card_hash": "9c86f8be77effd568f0d9688179f6ad0",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "vigilance",
+     "keyword": "vigilance"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "approximate-trigger",
+       "text": "you , those creatures get -1/-0 until end of turn ."
+      }
+     ],
+     "text": "Whenever one or more creatures attack you, those creatures get -1/-0 until end of turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "batched": true,
+      "text": "whenever something attacks"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Exhaust - {5}{U}{U}: Put three +1/+1 counters on this creature.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 5,
+           "text": "{5}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 2,
+           "text": "{U}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 2,
+           "text": "{U}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever one or more creatures attack you, those creatures get -1/-0 until end of turn.",
+     "reason": "not fully consumed",
+     "consumed": 6,
+     "remaining": [
+      "you",
+      ",",
+      "those",
+      "creatures",
+      "get",
+      "-1/-0",
+      "until",
+      "end",
+      "of",
+      "turn",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

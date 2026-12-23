@@ -7,12 +7,13 @@ import "../../src/rules/cr600_spells_and_abilities/replacement";
 import { describe, expect, it } from "vitest";
 import { Color, Phase, Step, Zone } from "../../src/kernel/enums";
 import { createObject, player, zoneList, type Game } from "../../src/kernel/game";
-import { counterCount, type GameObject } from "../../src/kernel/gameobject";
+import { addCounters, counterCount, type GameObject } from "../../src/kernel/gameobject";
 import { playerTarget, type PlayerId } from "../../src/kernel/ids";
 import { addMana, manaKind } from "../../src/rules/cr100_game_concepts/mana_pool";
 import { ActionKind, PassingAgent, perform, settle } from "../../src/rules/cr100_game_concepts/priority";
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
 import { legalActions } from "../../src/rules/legality";
+import { moveObject } from "../../src/rules/zones";
 import { ExtraBoard, extraCard } from "./extra_cards";
 
 function board(active: PlayerId = 0): ExtraBoard {
@@ -291,5 +292,64 @@ describe("a kicked spell: Vine Gecko", () => {
     expect(cast(true)).toBe(1);
     resolveAll(b);
     expect(counterCount(current(b, gecko), "+1/+1")).toBe(1);
+  });
+});
+
+describe("a spell other than your first spell each turn: Arcbound Tracker", () => {
+  it("the first Shock doesn't trigger; the second does", () => {
+    const b = board();
+    const tracker = b.play("Arcbound Tracker", 0);
+    addCounters(tracker, "+1/+1", 2); // modular, as it would have entered
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(1);
+    resolveAll(b);
+    expect(counterCount(current(b, tracker), "+1/+1")).toBe(3);
+  });
+});
+
+describe("cast a black spell or a Swamp you control enters: Staff of the Death Magus", () => {
+  it("Duress gains 1 life, a Swamp entering gains 1; Shock and a Mountain don't", () => {
+    const b = board();
+    b.play("Staff of the Death Magus", 0);
+    const before = life(b, 0);
+    expect(castPlain(b, 0, "Duress", [Color.BLACK], 0, [[playerTarget(1)]])).toBe(1);
+    resolveAll(b);
+    expect(life(b, 0)).toBe(before + 1);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    moveObject(b.game, createObject(b.game, extraCard("Swamp"), 0, Zone.HAND), Zone.BATTLEFIELD);
+    moveObject(b.game, createObject(b.game, extraCard("Mountain"), 0, Zone.HAND), Zone.BATTLEFIELD);
+    resolveAll(b);
+    expect(life(b, 0)).toBe(before + 2);
+  });
+});
+
+describe("another spell that has flash: Slitherwisp", () => {
+  it("Ambush Viper draws a card and drains 1; Shock doesn't trigger", () => {
+    const b = board();
+    b.play("Slitherwisp", 0);
+    for (let i = 0; i < 3; i++) createObject(b.game, extraCard("Swamp"), 0, Zone.LIBRARY);
+    const hand = () => player(b.game, 0).hand.length;
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(0)]])).toBe(0);
+    resolveAll(b);
+    const cards = hand();
+    const theirs = life(b, 1);
+    expect(castPlain(b, 0, "Ambush Viper", [Color.GREEN], 1)).toBe(1);
+    resolveTop(b.game);
+    settle(b.game);
+    expect(hand()).toBe(cards + 1);
+    expect(life(b, 1)).toBe(theirs - 1);
+  });
+});
+
+describe("a player casts a spell or a creature attacks: Norin the Wary", () => {
+  it("casting Shock exiles Norin", () => {
+    const b = board();
+    const norin = b.play("Norin the Wary", 0);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(1);
+    resolveTop(b.game);
+    settle(b.game);
+    expect(current(b, norin).zone).toBe(Zone.EXILE);
   });
 });

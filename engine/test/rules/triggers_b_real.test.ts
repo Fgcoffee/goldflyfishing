@@ -427,3 +427,28 @@ describe("group 5: the other creature named in a delayed trigger (CR 509.3b, 509
     expect(onBattlefield(b, basilisk)).toBe(true);
   });
 });
+
+describe("group 6: one or more creatures attack you (CR 603.2c, 508.3b)", () => {
+  it("Orim's Prayer: one trigger for the declaration, however many attack you; 1 life for each attacking creature", () => {
+    const b = new ExtraBoard();
+    b.play("Orim's Prayer", 1);
+    const bears = b.play("Grizzly Bears", 0);
+    const giant = b.play("Hill Giant", 0);
+    const life = player(b.game, 1).life;
+    expect(attack(b, [bears, giant])).toBe(1);
+    expect(player(b.game, 1).life).toBe(life + 2);
+  });
+
+  it("Orim's Prayer: nothing when the creatures attack someone else", () => {
+    const b = new ExtraBoard(3);
+    b.play("Orim's Prayer", 1);
+    const bears = b.play("Grizzly Bears", 0);
+    const life = player(b.game, 1).life;
+    expect(attack(b, [[bears, 2 as PlayerId]])).toBe(0);
+    expect(player(b.game, 1).life).toBe(life);
+  });
+
+  it("Sabotage Strategist ('those creatures') isn't read: the batch isn't kept", () => {
+    expect(unread("Sabotage Strategist")).toBe(true);
+  });
+});
