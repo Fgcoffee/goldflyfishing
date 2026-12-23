@@ -616,7 +616,7 @@
  "Dryad of the Ilysian Grove": [
   {
    "oracle": "You may play an additional land on each of your turns.",
-   "understood": "Continuously: you may you may play 1 additional land(s)."
+   "understood": "Continuously: you may play 1 additional land(s)."
   },
   {
    "oracle": "Lands you control are every basic land type in addition to their other types.",
@@ -656,7 +656,7 @@
  "Exploration": [
   {
    "oracle": "You may play an additional land on each of your turns.",
-   "understood": "Continuously: you may you may play 1 additional land(s)."
+   "understood": "Continuously: you may play 1 additional land(s)."
   }
  ],
  "Explore": [
@@ -1008,7 +1008,7 @@
  "Jeska's Will": [
   {
    "oracle": "Choose one. If you control a commander as you cast this spell, you may choose both instead.",
-   "understood": "Choose one (if you control at least 1 object commander as the modes are chosen: choose at least 1 and up to 2 instead) - you adds {R} the number of all object an opponent controls in hand time(s); or exile 3 object you own from the top 3 of your library, then [play_from_zone] object (whatever was just referred to)."
+   "understood": "Choose one (if you control at least 1 object commander as the modes are chosen: choose at least 1 and up to 2 instead) - you adds {R} the number of all object an opponent controls in hand time(s); or exile 3 object you own from the top 3 of your library, then object (whatever was just referred to) may may play from elsewhere, may play from elsewhere until end of turn."
   }
  ],
  "Jet Medallion": [
@@ -1454,7 +1454,7 @@
   },
   {
    "oracle": "Sacrifice a Treasure: Exile the top card of your library. You may play that card this turn.",
-   "understood": "Pay sacrifice 1 Treasure: exile 1 object you own from the top 1 of your library, then [play_from_zone] object (whatever was just referred to)."
+   "understood": "Pay sacrifice 1 Treasure: exile 1 object you own from the top 1 of your library, then object (whatever was just referred to) may may play from elsewhere, may play from elsewhere until end of turn."
   }
  ],
  "Propaganda": [
