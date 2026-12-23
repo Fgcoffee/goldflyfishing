@@ -1287,6 +1287,19 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "a spell that has the same name as a card
+  in your graveyard", "with the same name as a card in their graveyard".**
+  New ObjectFilter field `same_name_in_graveyard` (default false): a card
+  in the object's controller's graveyard - for a spell its caster's (CR
+  601.2a) - has a name in common with it (CR 201.2a; a split card has both
+  names, an object with no name has none in common). Read only when the
+  graveyard is the caster's: "your" after "you cast", "their" after
+  another player's. Both matchers; schema regenerated. Pyromancer
+  Ascension and Dragonlord Kolaghan lose approximate-trigger. Tests:
+  `triggers_a_real.test.ts` (the Ascension's first Shock doesn't, its
+  second does; Kolaghan: a Bears with Bears only in your graveyard
+  doesn't, with one in theirs costs them 10 life),
+  `tests/rules/test_remembers_target.py`.
 - **Triggers, list A (23 Dec): "when you cast this spell and when this
   creature dies", "whenever an opponent casts a spell during your turn and
   when this creature dies".** A leaves-the-battlefield ability looks back

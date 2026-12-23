@@ -309,6 +309,8 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
 
   // "a spell they don't own" (CR 108.3; a spell's controller is who cast it, CR 601.2a).
   if (spec.owned_by_controller != null && (obj.owner === obj.controller) !== spec.owned_by_controller) return false;
+  // "with the same name as a card in their graveyard" (CR 201.2a): its controller's.
+  if (spec.same_name_in_graveyard && !nameInGraveyard(game, obj, chars.name)) return false;
 
   if (spec.targets_matching && spec.targets_only) {
     // CR 115.9c: "targets only [something]" - one different object or player was
@@ -448,6 +450,27 @@ function colorsMatch(colors: Color, spec: ObjectFilter): boolean {
 export { partnerOf };
 
 /** CR 700.9: a counter on it, equipped, or enchanted by an Aura its controller controls. */
+/** CR 201.2a: an object's names; a split card has both halves' (CR 709.4). */
+function namesOf(name: string): Set<string> {
+  return new Set((name ?? "").split("//").map((part) => part.trim()).filter((part) => part.length > 0));
+}
+
+/**
+ * Whether a card in `obj`'s controller's graveyard has a name in common with it
+ * (CR 201.2a); an object with no name has none in common. Python `_name_in_graveyard`.
+ */
+function nameInGraveyard(game: Game, obj: GameObject, name: string): boolean {
+  const mine = namesOf(name);
+  if (mine.size === 0) return false;
+  noteBoardRead(game, BoardRead.ANYTHING);
+  for (const id of zoneList(game, Zone.GRAVEYARD, obj.controller)) {
+    const card = game.objects.get(id);
+    if (card === undefined || card.id === obj.id) continue;
+    for (const other of namesOf(characteristicsOf(game, card).name)) if (mine.has(other)) return true;
+  }
+  return false;
+}
+
 export function isModified(game: Game, obj: GameObject): boolean {
   for (const amount of obj.counters.values()) if (amount > 0) return true;
   for (const id of game.battlefield) {

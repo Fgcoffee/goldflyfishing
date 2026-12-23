@@ -487,6 +487,34 @@ def _names_targets_plurally(stream: Stream) -> bool:
     return bool(found) and all(word.startswith("those") for word in found)
 
 
+def _same_name_in_graveyard(stream: Stream, spec, players):
+    """"an instant or sorcery spell *that has the same name as a card in your
+    graveyard*" (Pyromancer Ascension), "a creature or planeswalker spell
+    *with the same name as a card in their graveyard*" (Dragonlord
+    Kolaghan): the graveyard is the caster's - "your" after "you cast",
+    "their" after another player's - and a name in common is CR 201.2a.
+    Unread otherwise, the comma not next."""
+    from dataclasses import replace
+
+    look = stream.mark()
+    if not (
+        stream.accept_phrase("that has the same name as a card in")
+        or stream.accept_phrase("with the same name as a card in")
+    ):
+        return spec
+    yours = players is not None and players.scope is PlayerScope.YOU
+    if stream.accept_phrase("your graveyard"):
+        caster = yours
+    elif stream.accept_phrase("their graveyard"):
+        caster = players is not None and not yours
+    else:
+        caster = False
+    if not caster or not stream.at(","):
+        stream.reset(look)
+        return spec
+    return replace(spec, same_name_in_graveyard=True)
+
+
 def _target_named_safely(stream: Stream) -> bool:
     """Whether an effect that names the spell's one target ("it", "that
     creature") can be read as naming it (``remembers_target``): only when the
@@ -2717,6 +2745,7 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         if not ordinal:
             # "your first spell from your graveyard each turn" counts only such
             # spells, which the ordinal (every spell cast) doesn't: unread.
+            spec = _same_name_in_graveyard(stream, spec, players)
             spec = _spell_relative(stream, spec)
             spec = _spell_that_targets(stream, spec)
             spec = _spell_cast_from(stream, spec, players)

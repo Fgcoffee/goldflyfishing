@@ -682,3 +682,28 @@ describe("when you cast this spell and when this creature dies: Eldrazi Repurpos
     expect(spawns(b)).toBe(2);
   });
 });
+
+describe("a spell with the same name as a card in your / their graveyard: Pyromancer Ascension, Dragonlord Kolaghan (CR 201.2a)", () => {
+  it("Pyromancer Ascension: a Shock triggers only once another Shock is in your graveyard", () => {
+    const b = board();
+    const ascension = b.play("Pyromancer Ascension", 0);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(1);
+    resolveAll(b);
+    expect(counterCount(current(b, ascension), "quest")).toBe(1);
+  });
+
+  it("Dragonlord Kolaghan: the opponent's Bears cast with Bears in their graveyard costs them 10 life; one in yours doesn't", () => {
+    const b = board(1);
+    b.play("Dragonlord Kolaghan", 0);
+    createObject(b.game, extraCard("Grizzly Bears"), 0, Zone.GRAVEYARD);
+    expect(castPlain(b, 1, "Grizzly Bears", [Color.GREEN], 1)).toBe(0);
+    resolveAll(b);
+    createObject(b.game, extraCard("Grizzly Bears"), 1, Zone.GRAVEYARD);
+    const before = life(b, 1);
+    expect(castPlain(b, 1, "Grizzly Bears", [Color.GREEN], 1)).toBe(1);
+    resolveAll(b);
+    expect(life(b, 1)).toBe(before - 10);
+  });
+});

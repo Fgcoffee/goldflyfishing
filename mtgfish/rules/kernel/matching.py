@@ -368,6 +368,9 @@ def matches(
     if spec.owned_by_controller is not None and (obj.owner == obj.controller) != spec.owned_by_controller:
         return False
 
+    if spec.same_name_in_graveyard and not _name_in_graveyard(game, obj, chars):
+        return False
+
     if spec.targets_matching is not None and spec.targets_only:
         # CR 115.9c: one different object or player was chosen; CR 115.9b: an
         # object no longer where it was is ignored.
@@ -823,3 +826,22 @@ def _cast_from(obj, zones) -> bool:
 def _has_x(chars) -> bool:
     """Whether an {X} is among the mana cost's symbols (CR 107.3)."""
     return any(sym.text.upper() == "{X}" for sym in chars.mana_cost.symbols)
+
+
+def _names(name: str) -> set[str]:
+    """CR 201.2a: an object's names; a split card has both halves' (CR 709.4)."""
+    return {part.strip() for part in name.split("//") if part.strip()} if name else set()
+
+
+def _name_in_graveyard(game, obj, chars) -> bool:
+    """Whether a card in ``obj``'s controller's graveyard has a name in
+    common with it (CR 201.2a); an object with no name has none in common.
+    TS `nameInGraveyard`."""
+    mine = _names(chars.name)
+    if not mine:
+        return False
+    for card_id in game.player(obj.controller).graveyard:
+        card = game.objects.get(card_id)
+        if card is not None and card.id != obj.id and mine & _names(game.characteristics(card).name):
+            return True
+    return False

@@ -1471,6 +1471,10 @@
      ],
      "default": null
     },
+    "same_name_in_graveyard": {
+     "type": "boolean",
+     "default": false
+    },
     "targets_only": {
      "type": "boolean",
      "default": false

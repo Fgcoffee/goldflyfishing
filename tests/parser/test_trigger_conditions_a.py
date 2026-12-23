@@ -530,3 +530,24 @@ def test_and_when_you_discard_this_refused():
     stream = Stream.of("When this creature dies and when you discard this card, create a Food token.")
     t = parse_trigger(stream)
     assert t is None or not t.alternatives
+
+
+# -- "the same name as a card in your / their graveyard" (CR 201.2a) ---------
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Whenever you cast an instant or sorcery spell that has the same name as a card in your graveyard, you may put a quest counter on this enchantment.",
+        "Whenever an opponent casts a creature or planeswalker spell with the same name as a card in their graveyard, that player loses 10 life.",
+    ],
+)
+def test_same_name_as_a_card_in_the_casters_graveyard(text):
+    t, whole = _read(text)
+    assert whole and t.subject.same_name_in_graveyard
+
+
+def test_same_name_in_someone_elses_graveyard_refused():
+    # "your" graveyard after an opponent's cast: not the caster's.
+    _, whole = _read("Whenever an opponent casts a spell with the same name as a card in your graveyard, draw a card.")
+    assert not whole
