@@ -1416,6 +1416,20 @@ things, which I haven't started (for the auditor to decide):
   decide: Glyph Keeper's "counter that spell or ability" stays off).
   Refused: "a spell or ability an opponent controls for the first time",
   "a spell for the first time".
+- **Triggers, list B (23 Dec): the other creature in a delayed trigger.**
+  "Whenever this creature blocks [or becomes blocked by] a creature, destroy
+  (return, gain control of, deal 1 damage to) that creature at end of
+  combat": the delayed ability is about the other creature, fixed as the
+  block trigger resolves (CR 603.7c). Its DELAYED_TRIGGER effect now names
+  it (`targets` = the trigger source) and both engines make it what the
+  delayed ability remembers; inside, "that creature" is the remembered
+  object, and if it has left the battlefield by end of combat nothing
+  happens (603.7c, 400.7). 15 cards (Cockatrice, Thicket and Rock Basilisk,
+  Gorgon Recluse, Tangle Asp, Kaijin, Wall of Tears, Tolarian Entrancer,
+  Sawtooth Ogre, ...). Refused: a delayed body that already remembers
+  something else ("it", "its controller") or names the other creature other
+  than as what an instruction acts on; Venom's "the other creature", Basalt
+  Golem, Infinite Authority, Battering Ram (bodies not read).
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying

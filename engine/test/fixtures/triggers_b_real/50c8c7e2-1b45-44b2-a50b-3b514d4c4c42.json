@@ -1,0 +1,127 @@
+{
+ "ir_version": 2,
+ "oracle_id": "50c8c7e2-1b45-44b2-a50b-3b514d4c4c42",
+ "name": "Tolarian Entrancer",
+ "card_hash": "4dd967f0079dd37b145d83377cdc0046",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "50c8c7e2-1b45-44b2-a50b-3b514d4c4c42",
+  "name": "Tolarian Entrancer",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Tolarian Entrancer",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Wizard"
+     ]
+    },
+    "oracle_text": "Whenever this creature becomes blocked by a creature, gain control of that creature at end of combat.",
+    "power": "1",
+    "toughness": "1",
+    "colors": 2
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 24931,
+  "scryfall_uri": "https://scryfall.com/card/wth/56/tolarian-entrancer?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "50c8c7e2-1b45-44b2-a50b-3b514d4c4c42",
+   "name": "Tolarian Entrancer",
+   "face": 0,
+   "face_name": "Tolarian Entrancer",
+   "card_hash": "4dd967f0079dd37b145d83377cdc0046",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 213,
+       "targets": {
+        "$": "ObjectFilter",
+        "trigger_source": true
+       },
+       "trigger": {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          122
+         ]
+        },
+        "steps": {
+         "$set": [
+          9
+         ]
+        },
+        "text": "at end of combat"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 77,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "duration": 0,
+         "text": "gain control"
+        }
+       ],
+       "text": "later"
+      }
+     ],
+     "text": "Whenever this creature becomes blocked by a creature, gain control of that creature at end of combat.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        18001
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "whenever something becomes blocked by a creature"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
