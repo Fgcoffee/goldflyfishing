@@ -16,7 +16,8 @@ placeholder, are written, to engine/src/rules/attached_clauses.ts. The lists
 below are the kind's wordings the engine does not read itself, each checked
 by hand against the Comprehensive Rules (a "for each" count, a blocking
 restriction, a keyword lost; quoted abilities that name no "this" other than
-"this creature", since a bare "this" on an Equipment means the Equipment).
+"this creature", or "this artifact" where the same sentence makes the object
+an artifact, since a bare "this" on an Equipment means the Equipment).
 
     python -m mtgfish.tools.attached_clauses --write
 """
@@ -56,6 +57,12 @@ QUOTED = (
     "Whenever this creature attacks, untap target attacking creature",
     "Whenever this creature deals combat damage to a player, draw a card",
     "Whenever this creature deals combat damage to a player, draw a card, then discard a card. That player loses life equal to the discarded card's mana value.",
+    # Given with a type that makes "this artifact" the object itself (Imprisoned in the Moon, Minimus Containment,
+    # In Too Deep, Sugar Coat).
+    "{T}: Add {C}",
+    "{T}, Sacrifice this artifact: Add one mana of any color",
+    "{2}, Sacrifice this artifact: Draw a card",
+    "{2}, {T}, Sacrifice this artifact: You gain 3 life",
 )
 
 

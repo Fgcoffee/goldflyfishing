@@ -699,5 +699,199 @@ export const ATTACHED_QUOTED: Readonly<Record<string, readonly Ability[]>> = {
     "text": "whenever a player casts a spell"
    }
   }
+ ],
+ "{2}, Sacrifice this artifact: Draw a card": [
+  {
+   "$": "Ability",
+   "cost": {
+    "$": "Cost",
+    "components": [
+     {
+      "$": "CostComponent",
+      "kind": 0,
+      "mana": {
+       "$": "ManaCost",
+       "symbols": [
+        {
+         "$": "ManaSymbol",
+         "generic": 2,
+         "kind": 0,
+         "text": "{2}"
+        }
+       ]
+      }
+     },
+     {
+      "$": "CostComponent",
+      "amount": {
+       "$": "Value",
+       "constant": 1
+      },
+      "filter": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "kind": 10,
+      "text": "sacrifice this"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "$": "Effect",
+     "amount": {
+      "$": "Value",
+      "constant": 1
+     },
+     "kind": 20,
+     "players": {
+      "$": "PlayerFilter"
+     },
+     "text": "draw"
+    }
+   ],
+   "kind": 1,
+   "text": "{2}, Sacrifice this artifact: Draw a card"
+  }
+ ],
+ "{2}, {T}, Sacrifice this artifact: You gain 3 life": [
+  {
+   "$": "Ability",
+   "cost": {
+    "$": "Cost",
+    "components": [
+     {
+      "$": "CostComponent",
+      "kind": 0,
+      "mana": {
+       "$": "ManaCost",
+       "symbols": [
+        {
+         "$": "ManaSymbol",
+         "generic": 2,
+         "kind": 0,
+         "text": "{2}"
+        }
+       ]
+      }
+     },
+     {
+      "$": "CostComponent",
+      "kind": 1,
+      "text": "{T}"
+     },
+     {
+      "$": "CostComponent",
+      "amount": {
+       "$": "Value",
+       "constant": 1
+      },
+      "filter": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "kind": 10,
+      "text": "sacrifice this"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "$": "Effect",
+     "amount": {
+      "$": "Value",
+      "constant": 3
+     },
+     "kind": 51,
+     "players": {
+      "$": "PlayerFilter"
+     },
+     "text": "gain life"
+    }
+   ],
+   "kind": 1,
+   "text": "{2}, {T}, Sacrifice this artifact: You gain 3 life"
+  }
+ ],
+ "{T}, Sacrifice this artifact: Add one mana of any color": [
+  {
+   "$": "Ability",
+   "cost": {
+    "$": "Cost",
+    "components": [
+     {
+      "$": "CostComponent",
+      "kind": 1,
+      "text": "{T}"
+     },
+     {
+      "$": "CostComponent",
+      "amount": {
+       "$": "Value",
+       "constant": 1
+      },
+      "filter": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "kind": 10,
+      "text": "sacrifice this"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "$": "Effect",
+     "amount": {
+      "$": "Value",
+      "constant": 1
+     },
+     "colors": 31,
+     "kind": 120,
+     "players": {
+      "$": "PlayerFilter"
+     },
+     "text": "add mana of any color"
+    }
+   ],
+   "is_mana_ability": true,
+   "kind": 1,
+   "text": "{T}, Sacrifice this artifact: Add one mana of any color"
+  }
+ ],
+ "{T}: Add {C}": [
+  {
+   "$": "Ability",
+   "cost": {
+    "$": "Cost",
+    "components": [
+     {
+      "$": "CostComponent",
+      "kind": 1,
+      "text": "{T}"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "$": "Effect",
+     "amount": {
+      "$": "Value",
+      "constant": 1
+     },
+     "kind": 120,
+     "mana_produced": [
+      "{C}"
+     ],
+     "players": {
+      "$": "PlayerFilter"
+     },
+     "text": "add {C}"
+    }
+   ],
+   "is_mana_ability": true,
+   "kind": 1,
+   "text": "{T}: Add {C}"
+  }
  ]
 } as unknown as Record<string, readonly Ability[]>;
