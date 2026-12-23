@@ -1050,12 +1050,12 @@ export function createDelayedTrigger(
   resolution: Resolution,
   trigger: TriggerCondition,
   effects: readonly Effect[],
-  options: { repeating?: boolean } = {},
+  options: { repeating?: boolean; remembered?: readonly ObjectId[] } = {},
 ): void {
   resolution.game.delayedTriggers.push(
     delayedTrigger(trigger, effects, resolution.controller, resolution.source, {
       repeating: options.repeating ?? false,
-      remembered: currentIncarnations(resolution),
+      remembered: options.remembered ?? currentIncarnations(resolution),
     }),
   );
 }
@@ -1063,7 +1063,11 @@ export function createDelayedTrigger(
 /** CR 603.7: "at the beginning of the next end step, sacrifice it". */
 registerExecutor(ir("EffectKind.DELAYED_TRIGGER"), (resolution, effect) => {
   if (effect.trigger == null) return;
-  createDelayedTrigger(resolution, effect.trigger, list(effect.children), { repeating: flag(effect.repeats) });
+  // CR 603.7c: "destroy that creature at end of combat" from a block trigger
+  // is about the other creature in the block (the trigger event's source),
+  // fixed now: what the delayed ability remembers. Python `_do_delayed_trigger`.
+  const about = effect.targets != null && flag(effect.targets.trigger_source) ? objectsOf(resolution, effect).map((o) => o.id) : undefined;
+  createDelayedTrigger(resolution, effect.trigger, list(effect.children), { repeating: flag(effect.repeats), remembered: about });
 });
 
 /**

@@ -1353,9 +1353,11 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
         a.trigger is not None and a.trigger.event_kinds & {_EK.BECOMES_BLOCKED_BY, _EK.BLOCKS_CREATURE}
         for a in abilities
     ) or "becomes blocked by a" in line.text.lower()
+    if blocked_by and len(result.failures) == before:
+        abilities = [_carry_other_creature(a) if _blocker_in_delayed(a) else a for a in abilities]
     if blocked_by and (
         len(result.failures) > before
-        or any(_unread_ability(a) or a.unparsed or _blocker_in_delayed(a) for a in abilities)
+        or any(a is None or _unread_ability(a) or a.unparsed or _blocker_in_delayed(a) for a in abilities)
     ):
         del result.failures[before:]
         _triggers.READ_BLOCKED_BY = False
@@ -1366,16 +1368,98 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
     return abilities
 
 
-def _blocker_in_delayed(ability: Ability) -> bool:
+def _names_in(value, test) -> bool:
+    """Whether ``test`` holds for any dataclass anywhere inside ``value``."""
+    from dataclasses import fields, is_dataclass
+
+    if isinstance(value, (tuple, list, frozenset, set)):
+        return any(_names_in(item, test) for item in value)
+    if not is_dataclass(value) or isinstance(value, type):
+        return False
+    if test(value):
+        return True
+    return any(_names_in(getattr(value, f.name), test) for f in fields(value))
+
+
+def _carry_other_creature(ability: Ability) -> Ability | None:
+    """"Whenever this creature blocks or becomes blocked by a creature,
+    destroy that creature at end of combat": the delayed trigger is about
+    the other creature, fixed as the block trigger resolves (CR 603.7c) -
+    its DELAYED_TRIGGER effect names it (``targets`` = the trigger source),
+    and inside it "that creature" is what the delayed ability remembers and
+    "that creature's controller" that object's controller. None, so the
+    ability stays unread, when the delayed body already remembers something
+    else ("it", "its controller") or names the other creature some other
+    way than as what an instruction acts on."""
+    from dataclasses import replace
+
+    from ..rules.kernel.query import PlayerFilter, PlayerScope
+
+    def other(node) -> bool:
+        return isinstance(node, ObjectFilter) and node.trigger_source
+
+    def remembered(node) -> bool:
+        return (isinstance(node, ObjectFilter) and (node.remembered or getattr(node, "of_affected", False))) or (
+            isinstance(node, PlayerFilter)
+            and node.scope in (PlayerScope.REMEMBERED_CONTROLLER, PlayerScope.REMEMBERED_OWNER)
+        )
+
+    def rebind(effect: Effect) -> Effect:
+        changes = {}
+        if effect.targets is not None and effect.targets.trigger_source:
+            changes["targets"] = replace(effect.targets, trigger_source=False, remembered=True)
+        if effect.players is not None and effect.players.scope is PlayerScope.TRIGGER_SOURCE_CONTROLLER:
+            changes["players"] = PlayerFilter(PlayerScope.REMEMBERED_CONTROLLER)
+        kids = tuple(rebind(c) for c in effect.children)
+        if kids != effect.children:
+            changes["children"] = kids
+        if effect.otherwise:
+            changes["otherwise"] = tuple(rebind(c) for c in effect.otherwise)
+        return replace(effect, **changes) if changes else effect
+
+    def carry(effect: Effect):
+        if effect.kind is EffectKind.DELAYED_TRIGGER and any(
+            _names_in(c, other) for c in effect.children
+        ):
+            if effect.targets is not None or any(_names_in(c, remembered) for c in effect.children):
+                return None
+            kids = tuple(rebind(c) for c in effect.children)
+            if any(_names_in(c, other) for c in kids) or any(
+                _names_in(c, lambda n: isinstance(n, PlayerFilter) and n.scope is PlayerScope.TRIGGER_SOURCE_CONTROLLER)
+                for c in kids
+            ):
+                return None
+            return replace(effect, targets=ObjectFilter(trigger_source=True), children=kids)
+        kids = []
+        for c in effect.children:
+            done = carry(c)
+            if done is None:
+                return None
+            kids.append(done)
+        return replace(effect, children=tuple(kids)) if tuple(kids) != effect.children else effect
+
+    effects = []
+    for effect in ability.effects:
+        done = carry(effect)
+        if done is None:
+            return None
+        effects.append(done)
+    return replace(ability, effects=tuple(effects))
+
+
+def _blocker_in_delayed(ability: Ability | None) -> bool:
     """Whether the blocker (``trigger_source``) is named inside a delayed
     trigger ("gain control of that creature at end of combat"): there the
     trigger source would be the delayed trigger's own event, not the
-    blocker, and nothing carries the blocker across (CR 603.7c)."""
+    blocker, unless ``_carry_other_creature`` carried it across (CR
+    603.7c). A delayed trigger whose own ``targets`` names it is carried."""
+    if ability is None:
+        return False
     for effect in ability.effects:
         for node in effect.walk():
             if node.kind is EffectKind.DELAYED_TRIGGER and any(
-                inner.targets is not None and inner.targets.trigger_source
-                for inner in node.walk()
+                _names_in(child, lambda n: isinstance(n, ObjectFilter) and n.trigger_source)
+                for child in node.children
             ):
                 return True
     return False
