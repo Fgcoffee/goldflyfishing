@@ -63,6 +63,8 @@ QUOTED = (
     "{T}, Sacrifice this artifact: Add one mana of any color",
     "{2}, Sacrifice this artifact: Draw a card",
     "{2}, {T}, Sacrifice this artifact: You gain 3 life",
+    "{1}: This creature gets +1/+0 until end of turn.",
+    "At the beginning of your upkeep, you lose 1 life unless you sacrifice this creature.",
 )
 
 

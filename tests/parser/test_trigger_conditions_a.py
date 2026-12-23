@@ -142,3 +142,52 @@ def test_ordinal_with_cast_from_is_refused():
     t = parse_trigger(stream)
     assert t is None or not t.subject.cast_from
 
+
+# -- "a blue or black spell", "a noncreature or Dragon spell" ----------------
+
+
+@pytest.mark.parametrize(
+    ("text", "n"),
+    [
+        ("Whenever you cast a noncreature or Dragon spell, this creature deals 1 damage to each opponent.", 2),
+        ("Whenever an opponent casts a blue or black spell, you may create a 1/1 green Snake creature token.", 2),
+        ("Whenever you cast a blue, black, or red spell, you gain 1 life.", 3),
+        ("Whenever a player casts a green or white spell, that player discards a card.", 2),
+    ],
+)
+def test_spell_disjunction(text, n):
+    t, whole = _read(text)
+    assert whole
+    assert t.subject.zones == frozenset({Zone.STACK})
+    # Colours alone the noun reader takes as colors_any; anything else is any_of.
+    alternatives = len(t.subject.any_of) or bin(int(t.subject.colors_any)).count("1")
+    assert alternatives == n
+    assert all(alt.zones == frozenset({Zone.STACK}) and alt.count is None for alt in t.subject.any_of)
+
+
+def test_spell_disjunction_alternatives():
+    t, _ = _read("Whenever you cast a noncreature or Dragon spell, draw a card.")
+    noncreature, dragon = t.subject.any_of
+    assert noncreature.types_none & CardType.CREATURE
+    assert "Dragon" in dragon.subtypes_any + dragon.subtypes_all
+
+
+def test_instant_or_sorcery_unchanged():
+    # The noun reader's own disjunction stays as it was.
+    t, whole = _read("Whenever you cast an instant or sorcery spell, draw a card.")
+    assert whole and not t.subject.any_of
+    assert t.subject.types_any & CardType.INSTANT
+
+
+def test_disjunction_with_unread_word_refused():
+    stream = Stream.of("Whenever you cast a Phyrexian creature or artifact creature spell, draw a card.")
+    t = parse_trigger(stream)
+    assert t is None or stream.tokens[stream.mark() - 1].text != ","
+
+
+def test_outlaw_spell():
+    # CR 700.12: Assassin, Mercenary, Pirate, Rogue, and/or Warlock.
+    t, whole = _read("Whenever you cast an outlaw spell, copy that spell.")
+    assert whole
+    assert set(t.subject.subtypes_any) == {"Assassin", "Mercenary", "Pirate", "Rogue", "Warlock"}
+    assert t.subject.zones == frozenset({Zone.STACK})

@@ -814,6 +814,14 @@ def condition_met(
     ):
         return False
 
+    # CR 603.2: a state that is part of the trigger event ("attacks while
+    # you control ...") is checked now and never again.
+    if not trigger.trigger_if.is_always:
+        from ..kernel.conditions import holds
+
+        if not holds(game, trigger.trigger_if, source=source.id, controller=source.controller, event=event):
+            return False
+
     # CR 603.4: the intervening-if clause is checked here, and again on
     # resolution. Failing either time means the ability does nothing.
     return check_intervening_if(game, source, trigger, event)
