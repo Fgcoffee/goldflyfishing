@@ -224,6 +224,7 @@ _ATTACKED = tuple(
             ("an opponent", 3),
             ("a battle", 5),
             ("a player", 6),
+            ("enchanted player", 7),
             ("you", 1),
         ),
         key=lambda entry: -len(entry[0].split()),
@@ -383,6 +384,7 @@ def parse_trigger(stream: Stream) -> TriggerCondition | None:
     condition = _step_trigger(stream) or _event_trigger(stream)
     if condition is None:
         return None
+    condition = _while_it_has_counters(stream, condition)
 
     during = _during_tail(stream, condition)
     if during is not None:
@@ -904,6 +906,49 @@ def _effect_says_they(stream: Stream) -> bool:
 #: casts a spell during their turn, they can't attack you" (Sandswirl
 #: Wanderglyph) has a body whose "they" is read as the spell.
 _THEIR_TURN_EVENTS = frozenset({EventKind.DREW_CARD, EventKind.LIFE_GAINED, EventKind.LIFE_LOST})
+
+
+def _while_it_has_counters(stream: Stream, condition: TriggerCondition) -> TriggerCondition:
+    """"Whenever another creature you control enters while this creature has
+    a -1/-1 counter on it" (Bristlebane Battler, Reluctant Dounguard,
+    Moonshadow), "whenever this creature becomes tapped while it has a -1/-1
+    counter on it" (Encumbered Reejerey): the source's counters as the event
+    happens, part of the trigger event (CR 603.2) and not asked again -
+    ``trigger_if``, as ``_attacks_while``. Not after the source's own
+    leaving ("when this dies while ..."), whose counters are gone by then.
+    (Moonshadow put into the graveyard with the cards it watches is asked
+    of the card it became, with no counters: it doesn't trigger then.)
+    Unchanged when the words aren't there or aren't read whole."""
+    from dataclasses import replace
+
+    from .clauses import _condition
+
+    if not stream.at("while") or not condition.trigger_if.is_always or condition.alternatives:
+        return condition
+    if condition.subject is None or (
+        condition.subject.source_only and (condition.uses_last_known_information or condition.event_kinds & {EventKind.LEAVES_BATTLEFIELD, EventKind.DIES})
+    ):
+        return condition
+    mark = stream.mark()
+    stream.next()
+    it = stream.at("it")
+    if not (it or stream.at_phrase("this creature has") or stream.at_phrase("this has")):
+        stream.reset(mark)
+        return condition
+    state = _condition(stream)
+    if state is None or state.kind is not ConditionKind.COUNTER_COUNT or state.filter is None or not stream.at(","):
+        stream.reset(mark)
+        return condition
+    if it:
+        # "it" is this creature only where the event is its own.
+        if not (condition.subject is not None and condition.subject.source_only and state.filter.remembered):
+            stream.reset(mark)
+            return condition
+        state = replace(state, filter=ObjectFilter(source_only=True))
+    if _refers_back(state) or not state.filter.source_only:
+        stream.reset(mark)
+        return condition
+    return replace(condition, trigger_if=state)
 
 
 def _during_tail(stream: Stream, condition: TriggerCondition | None = None) -> Condition | None:
@@ -2256,8 +2301,13 @@ def _attacks_alone(stream: Stream, subject) -> TriggerCondition | None:
     """"attacks alone" (CR 506.5): the only creature declared as an attacker.
     All attackers are declared at once (CR 508.1a), so as the attack trigger
     triggers the attacking creatures you control are all of them: exactly
-    one, checked as an intervening "if" (CR 603.4)."""
-    if not stream.accept_phrase("attacks alone"):
+    one, checked as an intervening "if" (CR 603.4). "Attacks a player
+    alone" (Yuriko, Blade of the Mighty; Jiang Yanggu) is that, attacking a
+    player (``attacked`` 6) rather than a planeswalker or battle."""
+    attacked = 0
+    if stream.accept_phrase("attacks a player alone"):
+        attacked = 6
+    elif not stream.accept_phrase("attacks alone"):
         return None
     from ..rules.kernel.query import Condition, ConditionKind, NumericConstraint, ObjectFilter
     from ..rules.kernel.enums import CardType
@@ -2272,6 +2322,7 @@ def _attacks_alone(stream: Stream, subject) -> TriggerCondition | None:
             constraint=NumericConstraint.exactly(1),
             text="it attacks alone",
         ),
+        attacked=attacked,
         text="whenever something attacks alone",
     )
 
@@ -2883,7 +2934,15 @@ def _intervening_if(stream: Stream) -> Condition | None:
         stream.reset(mark)
         return None
 
+    look = stream.mark()
     condition = _count_condition(stream)
+    if condition is not None and not stream.at(","):
+        # "if you control an artifact and an enchantment" (Naomi), "if you
+        # control a Desert or there is a Desert card in your graveyard"
+        # (Desert's Hold): the count is only the first part; the whole is
+        # left to the condition reader below.
+        stream.reset(look)
+        condition = None
     if condition is None:
         # Any other condition the effect grammar reads: "When you cast this
         # spell, if it was kicked, exile target land." CR 603.4 makes every

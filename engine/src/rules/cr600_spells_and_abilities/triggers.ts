@@ -573,6 +573,8 @@ function attacksWhatItNames(game: Game, source: GameObject, attacked: number, e:
   const defender = e.amount as PlayerId;
   // "attacks a player": a player, not a planeswalker or battle (CR 506.2).
   if (attacked === 6) return permanentId === NO_OBJECT && defender >= 0;
+  // "attacks enchanted player" (CR 303.4b): the player the source Aura is attached to.
+  if (attacked === 7) return permanentId === NO_OBJECT && source.attachedPlayer !== NO_PLAYER && defender === source.attachedPlayer;
   if (attacked === 1 || attacked === 2) {
     if (defender !== source.controller) return false;
   } else if (attacked === 3 || attacked === 4) {

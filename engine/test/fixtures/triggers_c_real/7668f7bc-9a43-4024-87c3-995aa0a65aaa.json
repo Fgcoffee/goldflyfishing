@@ -1,0 +1,137 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7668f7bc-9a43-4024-87c3-995aa0a65aaa",
+ "name": "Encumbered Reejerey",
+ "card_hash": "999cbf91b2e4c7559e1dd981212821b1",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7668f7bc-9a43-4024-87c3-995aa0a65aaa",
+  "name": "Encumbered Reejerey",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Encumbered Reejerey",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Merfolk",
+      "Soldier"
+     ]
+    },
+    "oracle_text": "This creature enters with three -1/-1 counters on it.\nWhenever this creature becomes tapped while it has a -1/-1 counter on it, remove a -1/-1 counter from it.",
+    "power": "5",
+    "toughness": "4",
+    "colors": 1
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 22524,
+  "scryfall_uri": "https://scryfall.com/card/ecl/14/encumbered-reejerey?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7668f7bc-9a43-4024-87c3-995aa0a65aaa",
+   "name": "Encumbered Reejerey",
+   "face": 0,
+   "face_name": "Encumbered Reejerey",
+   "card_hash": "999cbf91b2e4c7559e1dd981212821b1",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "counter_type": "-1/-1",
+       "text": "enters with counters"
+      }
+     ],
+     "text": "This creature enters with three -1/-1 counters on it."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 73,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "-1/-1",
+       "text": "remove counters"
+      }
+     ],
+     "text": "Whenever this creature becomes tapped while it has a -1/-1 counter on it, remove a -1/-1 counter from it.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        40
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "trigger_if": {
+       "$": "Condition",
+       "kind": 11,
+       "filter": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "counter_type": "-1/-1",
+       "text": "a counter condition"
+      },
+      "text": "when this becomes tapped"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
