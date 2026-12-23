@@ -1270,6 +1270,33 @@ things, which I haven't started (for the auditor to decide):
   being removed for illegal targets (CR 115.6, 608.2b; `allTargetsIllegal`).
   Tests: Pyrokinesis with no creature, Rolling Thunder X = 0 and 2, Meteor
   Blast X = 0 (cards in `engine/test/fixtures/divided_real/`).
+- **Bodies (23 Dec): divided damage and damage to each of N targets in
+  triggers and activated abilities.** The readers take the source as dealer
+  ("this", "it", "he", "this creature" ...), "among up to N targets",
+  creatures and/or planeswalkers (your opponents control), and X as "the
+  number of lands you control" or "the greatest power among creatures you
+  control as you activate this ability". CR 603.3d, 601.2d: a triggered
+  ability's division is announced by its controller (the agent's
+  `chooseDivision`) as it goes on the stack, with its targets
+  (`triggerDivision`, triggers.ts), so its amount is counted then (Ureni);
+  an activated ability's as it is activated (CR 602.2b). Signed off in
+  `body_kinds.json`: 12 divided wordings (Inferno Titan, Gang of Devils,
+  Bogardan Hellkite, Dragonlord Atarka, Ureni, Fury, Skirk Volcanist,
+  Gandalf, Mogg Mob, Ral, Samut, Chandra Flameshaper, Lukka) and 3 of "each
+  of up to N targets" (Chandra, the Firebrand; Jeska; Chandra, Hope's
+  Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
+  (its last known power, CR 608.2h, not checked). Tests:
+  `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "a spell that targets ...".** Cast triggers
+  read "a spell that targets this creature / a creature you control / a
+  creature an opponent controls / an artifact or land" (heroic, CR
+  207.2c): ObjectFilter `targets_matching`, one of the spell's object
+  targets as chosen while it was cast (CR 601.2c, 115.1), checked when it
+  becomes cast (CR 601.2i, 603.2). Refused (partly read, off): "targets
+  only ...", players among the targets, "a modified permanent" (CR 700.9),
+  "one or more creatures" with "those"/"that many" in the effect. Tests:
+  `triggers_a_real.test.ts` (Hero of Iroas, Season of Growth, Informed
+  Inkwright, Grakk the Pacifist), `tests/parser/test_trigger_conditions_a.py`.
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying

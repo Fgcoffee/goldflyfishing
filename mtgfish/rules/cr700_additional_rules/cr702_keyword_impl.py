@@ -4136,36 +4136,14 @@ def _demonstrate(instance: KeywordInstance) -> tuple[Ability, ...]:
 
 @register("Ascend")
 def _ascend(instance: KeywordInstance) -> tuple[Ability, ...]:
-    """CR 702.131a: "If you control ten or more permanents, you get the city's
-    blessing for the rest of the game."
-
-    A state trigger on a permanent (702.131b) - it checks continuously, so
-    reaching ten permanents at any moment gives the blessing immediately, and
-    losing them afterwards does not take it away.
-    """
+    """CR 702.131: on a permanent a static ability, on an instant or sorcery a
+    spell ability, both giving the city's blessing for the rest of the game to
+    a player who controls ten or more permanents. The engine reads it by name:
+    ``cr704_sba._grant_city_blessings`` (sba.ts) for permanents, and the spell's
+    resolution (stack.ts). Nothing triggers and nothing uses the stack."""
     return (
         Ability(
-            AbilityKind.TRIGGERED,
-            effects=(
-                Effect(
-                    EffectKind.ADD_COUNTERS,
-                    players=YOU,
-                    counter_type="city's blessing",
-                    amount=Value.of(1),
-                    text="you get the city's blessing",
-                ),
-            ),
-            trigger=TriggerCondition(
-                event_kinds=frozenset(),
-                is_state_trigger=True,
-                intervening_if=Condition(
-                    kind=ConditionKind.CONTROLS_MATCHING,
-                    filter=ObjectFilter(controller=ControllerRelation.YOU),
-                    constraint=NumericConstraint.at_least(10),
-                    text="you control ten or more permanents",
-                ),
-                text="if you control ten or more permanents",
-            ),
+            AbilityKind.STATIC,
             keyword=instance.name,
             text=instance.text or instance.name,
         ),

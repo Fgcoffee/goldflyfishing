@@ -9,26 +9,36 @@ import { describe, expect, it } from "vitest";
 import { Phase, Step, Zone } from "../../src/kernel/enums";
 import { player } from "../../src/kernel/game";
 import type { GameObject } from "../../src/kernel/gameobject";
-import type { PlayerId } from "../../src/kernel/ids";
+import type { ObjectId, PlayerId } from "../../src/kernel/ids";
 import { PassingAgent, settle } from "../../src/rules/cr100_game_concepts/priority";
-import { declareAttackers, declareBlockers } from "../../src/rules/cr500_turn_structure/combat";
+import { declareAttackers, declareBlockers, type Defender } from "../../src/rules/cr500_turn_structure/combat";
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
 import { EXTRA_ABILITIES, ExtraBoard, extraDocument } from "./extra_cards";
 
-/** Player 0 attacks player 1 with `attackers`; player 1 blocks as told; the triggers resolve. */
-function combat(b: ExtraBoard, attackers: GameObject[], blocks: [GameObject, GameObject[]][]): number {
+/** Player 0 declares `attackers` (each at player 1 unless told); the attack triggers resolve; returns how many. */
+function attack(b: ExtraBoard, attackers: (GameObject | [GameObject, Defender])[]): number {
   const g = b.game;
   g.activePlayer = 0;
   g.phase = Phase.COMBAT;
   g.step = Step.DECLARE_ATTACKERS;
-  g.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map(attackers.map((a) => [a.id, 1 as PlayerId])) }));
-  g.agents.set(1, Object.assign(new PassingAgent(), { declareBlockers: () => new Map(blocks.map(([x, ys]) => [x.id, ys.map((y) => y.id)])) }));
+  const pairs = attackers.map((a): [ObjectId, Defender] => (Array.isArray(a) ? [a[0].id, a[1]] : [a.id, 1 as PlayerId]));
+  g.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map(pairs) }));
   declareAttackers(g);
   settle(g);
+  let resolved = 0;
   while (g.stack.length > 0) {
     resolveTop(g);
     settle(g);
+    resolved += 1;
   }
+  return resolved;
+}
+
+/** Player 0 attacks player 1 with `attackers`; player 1 blocks as told; the block triggers resolve. */
+function combat(b: ExtraBoard, attackers: GameObject[], blocks: [GameObject, GameObject[]][]): number {
+  const g = b.game;
+  g.agents.set(1, Object.assign(new PassingAgent(), { declareBlockers: () => new Map(blocks.map(([x, ys]) => [x.id, ys.map((y) => y.id)])) }));
+  attack(b, attackers);
   g.step = Step.DECLARE_BLOCKERS;
   declareBlockers(g);
   settle(g);
@@ -125,3 +135,101 @@ describe("group 1: blocks a creature / blocks or becomes blocked by a creature (
   });
 });
 
+
+describe("group 2: attacks you / a planeswalker you control / one of your opponents / a battle (CR 508.3a)", () => {
+  it("Hissing Miasma: a creature attacking you costs its controller 1 life; attacking your planeswalker doesn't", () => {
+    const b = new ExtraBoard();
+    b.play("Hissing Miasma", 1);
+    const liliana = b.play("Liliana of the Veil", 1);
+    const bears = b.play("Grizzly Bears", 0);
+    const giant = b.play("Hill Giant", 0);
+    const life = player(b.game, 0).life;
+    expect(attack(b, [[giant, { permanent: liliana.id }]])).toBe(0);
+    expect(player(b.game, 0).life).toBe(life);
+    expect(attack(b, [bears])).toBe(1);
+    expect(player(b.game, 0).life).toBe(life - 1);
+  });
+
+  it("Revenge of Ravens: you or a planeswalker you control, once for each attacker", () => {
+    const b = new ExtraBoard();
+    b.play("Revenge of Ravens", 1);
+    const liliana = b.play("Liliana of the Veil", 1);
+    const bears = b.play("Grizzly Bears", 0);
+    const giant = b.play("Hill Giant", 0);
+    const [theirs, mine] = [player(b.game, 0).life, player(b.game, 1).life];
+    expect(attack(b, [bears, [giant, { permanent: liliana.id }]])).toBe(2);
+    expect(player(b.game, 0).life).toBe(theirs - 2);
+    expect(player(b.game, 1).life).toBe(mine + 2);
+  });
+
+  it("Calculating Lich: 'that player' is the opponent attacked, and attacking the Lich's controller does nothing", () => {
+    const b = new ExtraBoard(3);
+    b.play("Calculating Lich", 1);
+    const bears = b.play("Grizzly Bears", 0);
+    const [one, two] = [player(b.game, 1).life, player(b.game, 2).life];
+    expect(attack(b, [[bears, 2 as PlayerId]])).toBe(1);
+    expect(player(b.game, 2).life).toBe(two - 1);
+    expect(player(b.game, 1).life).toBe(one);
+    expect(attack(b, [[bears, 1 as PlayerId]])).toBe(0);
+    expect(player(b.game, 1).life).toBe(one);
+  });
+
+  it("Gahiji: +2/+0 to a creature attacking one of your opponents or their planeswalker, not you", () => {
+    const b = new ExtraBoard(3);
+    b.play("Gahiji, Honored One", 1);
+    const liliana = b.play("Liliana of the Veil", 2);
+    const bears = b.play("Grizzly Bears", 0);
+    const giant = b.play("Hill Giant", 0);
+    attack(b, [[bears, 2 as PlayerId], [giant, 1 as PlayerId]]);
+    b.game.epoch += 1;
+    expect(b.chars(bears).power).toBe(4);
+    expect(b.chars(giant).power).toBe(3);
+    const b2 = new ExtraBoard(3);
+    b2.play("Gahiji, Honored One", 1);
+    const walker = b2.play("Liliana of the Veil", 2);
+    const bears2 = b2.play("Grizzly Bears", 0);
+    attack(b2, [[bears2, { permanent: walker.id }]]);
+    b2.game.epoch += 1;
+    expect(b2.chars(bears2).power).toBe(4);
+    void liliana;
+  });
+
+  it("Circle of Flame: a creature without flying attacking your planeswalker is dealt 1; a flyer isn't", () => {
+    const b = new ExtraBoard();
+    b.play("Circle of Flame", 1);
+    const liliana = b.play("Liliana of the Veil", 1);
+    const bears = b.play("Grizzly Bears", 0);
+    const angel = b.play("Serra Angel", 0);
+    expect(attack(b, [[bears, { permanent: liliana.id }], angel])).toBe(1);
+    expect(bears.damage).toBe(1);
+    expect(angel.damage).toBe(0);
+  });
+
+  it("Raking Canopy: a creature with flying attacking you is dealt 4; one without isn't", () => {
+    const b = new ExtraBoard();
+    b.play("Raking Canopy", 1);
+    const bears = b.play("Grizzly Bears", 0);
+    const angel = b.play("Serra Angel", 0);
+    expect(attack(b, [bears, angel])).toBe(1);
+    expect(onBattlefield(b, angel)).toBe(false);
+    expect(bears.damage).toBe(0);
+  });
+
+  it("War-Trained Slasher: doubles its power attacking a battle, not attacking a player", () => {
+    const b = new ExtraBoard();
+    const battle = b.play("Invasion of Zendikar // Awakened Skyclave", 0);
+    battle.protector = 1 as PlayerId;
+    const slasher = b.play("War-Trained Slasher", 0);
+    const base = b.chars(slasher).power ?? 0;
+    expect(attack(b, [[slasher, { permanent: battle.id }]])).toBe(1);
+    b.game.epoch += 1;
+    expect(b.chars(slasher).power).toBe(base * 2);
+    const b2 = new ExtraBoard();
+    const slasher2 = b2.play("War-Trained Slasher", 0);
+    expect(attack(b2, [slasher2])).toBe(0);
+  });
+
+  it("'one or more creatures attack one of your opponents' (Frenzied Gorespawn) isn't read: its trigger stays off", () => {
+    expect(unread("Frenzied Gorespawn")).toBe(true);
+  });
+});

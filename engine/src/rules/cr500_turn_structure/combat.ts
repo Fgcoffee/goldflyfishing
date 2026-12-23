@@ -231,7 +231,8 @@ export function declareAttackers(game: Game): void {
 
   invalidateAllCharacteristics(game);
   for (const attackerId of sortedIds(combat.attacking.keys())) {
-    emit(game, event(EventKind.ATTACKS, { objectId: attackerId, player: active, amount: combat.attacking.get(attackerId)! }));
+    // CR 508.3a: data[0] is the planeswalker or battle it attacks, if any.
+    emit(game, event(EventKind.ATTACKS, { objectId: attackerId, player: active, amount: combat.attacking.get(attackerId)!, data: [combat.attackingPermanent.get(attackerId) ?? NO_OBJECT] }));
   }
   emit(game, event(EventKind.ATTACKERS_DECLARED, { player: active, amount: combat.attacking.size }));
 }

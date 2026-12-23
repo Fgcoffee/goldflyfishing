@@ -1,0 +1,103 @@
+{
+ "ir_version": 2,
+ "oracle_id": "c31801e6-2444-4158-8e19-2afe751d7cff",
+ "name": "Circle of Flame",
+ "card_hash": "82f3d95bb3fadd1704dd8b4db5ba5aa8",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "c31801e6-2444-4158-8e19-2afe751d7cff",
+  "name": "Circle of Flame",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Circle of Flame",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "Whenever a creature without flying attacks you or a planeswalker you control, this enchantment deals 1 damage to that creature.",
+    "colors": 8
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 9633,
+  "scryfall_uri": "https://scryfall.com/card/m15/135/circle-of-flame?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "c31801e6-2444-4158-8e19-2afe751d7cff",
+   "name": "Circle of Flame",
+   "face": 0,
+   "face_name": "Circle of Flame",
+   "card_hash": "82f3d95bb3fadd1704dd8b4db5ba5aa8",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 50,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "deal damage"
+      }
+     ],
+     "text": "Whenever a creature without flying attacks you or a planeswalker you control, this enchantment deals 1 damage to that creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "lacks_keyword": [
+        "flying"
+       ],
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "attacked": 2,
+      "text": "whenever something attacks"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

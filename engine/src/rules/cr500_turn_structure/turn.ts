@@ -159,7 +159,11 @@ export function clearTurnActivations(game: Game): void {
 export function takeTurn(game: Game, options: TurnOptions = DEFAULT_TURN_OPTIONS): void {
   game.turn += 1;
   const active = player(game, game.activePlayer);
+  game.lastTurnHistory = new Map(game.turnHistory);
   game.turnHistory.clear();
+  game.turnObjects = [];
+  // "This turn" starts over for whatever the board asks about it.
+  invalidateAllCharacteristics(game);
   game.triggeredOnceThisTurn.clear();
   game.exhaustedLoopSteps.clear();
   game.continuingLoopSteps.clear();

@@ -29,7 +29,7 @@ export const ComparisonValues: Record<string, number> = { EQ: 0, NE: 1, LT: 2, L
 
 /** Enum ConditionKind: one of the numbers in ConditionKindValues. */
 export type EnumConditionKind = number;
-export const ConditionKindValues: Record<string, number> = { ALWAYS: 0, NEVER: 1, OBJECT_COUNT: 2, LIFE: 3, CARDS_IN_HAND: 4, CONTROLS_MATCHING: 5, IS_YOUR_TURN: 6, IS_MAIN_PHASE: 7, EVENT_THIS_TURN: 8, CLASS_LEVEL: 9, IS_SOLVED: 10, AT_MAX_SPEED: 16, REMEMBERED_MATCHES: 18, PLAYER_COUNT: 17, IS_STEP: 13, WAS_CAST: 23, NO_MANA_SPENT: 15, WAS_KICKED: 14, RING_TEMPTED_TIMES: 26, HAS_ENDURING_STORY: 27, IS_HARNESSED: 28, ATTACKING_PLAYER_WITH_MOST_LIFE: 85, IS_SADDLED: 86, IS_PAIRED: 87, IS_RENOWNED: 18001, SPELL_MANA_EXCEEDS_POWER_OR_TOUGHNESS: 18002, COMPLETED_DUNGEON: 30, HAS_INITIATIVE: 31, ALTERNATIVE_COST_PAID: 24, COMBAT_DAMAGE_DEALT_BY: 75, COMBAT_DAMAGE_BY_SHARED_CREATURE_TYPE: 76, FIRST_RESOLUTION_OF_NAME: 25, COUNTER_COUNT: 11, COMPARE_COUNTS: 19, AND: 20, OR: 21, NOT: 22, TRIGGER_OBJECT_MATCHES: 2001, AFFECTED_MATCHES: 2002, VALUE_COMPARE: 2003, UNPARSED: 99 };
+export const ConditionKindValues: Record<string, number> = { ALWAYS: 0, NEVER: 1, OBJECT_COUNT: 2, LIFE: 3, CARDS_IN_HAND: 4, CONTROLS_MATCHING: 5, IS_YOUR_TURN: 6, IS_MAIN_PHASE: 7, EVENT_THIS_TURN: 8, CLASS_LEVEL: 9, IS_SOLVED: 10, AT_MAX_SPEED: 16, REMEMBERED_MATCHES: 18, PLAYER_COUNT: 17, IS_STEP: 13, WAS_CAST: 23, NO_MANA_SPENT: 15, WAS_KICKED: 14, RING_TEMPTED_TIMES: 26, HAS_ENDURING_STORY: 27, IS_HARNESSED: 28, ATTACKING_PLAYER_WITH_MOST_LIFE: 85, IS_SADDLED: 86, IS_PAIRED: 87, IS_RENOWNED: 18001, SPELL_MANA_EXCEEDS_POWER_OR_TOUGHNESS: 18002, COMPLETED_DUNGEON: 30, HAS_INITIATIVE: 31, HAS_CITYS_BLESSING: 22001, IS_MONARCH: 22002, EVENT_LAST_TURN: 22003, CAST_FROM: 22004, DAY_OR_NIGHT: 22005, ALTERNATIVE_COST_PAID: 24, COMBAT_DAMAGE_DEALT_BY: 75, COMBAT_DAMAGE_BY_SHARED_CREATURE_TYPE: 76, FIRST_RESOLUTION_OF_NAME: 25, COUNTER_COUNT: 11, COMPARE_COUNTS: 19, AND: 20, OR: 21, NOT: 22, TRIGGER_OBJECT_MATCHES: 2001, AFFECTED_MATCHES: 2002, VALUE_COMPARE: 2003, UNPARSED: 99 };
 
 /** Enum ControllerRelation: one of the numbers in ControllerRelationValues. */
 export type EnumControllerRelation = number;
@@ -65,7 +65,7 @@ export const PhaseValues: Record<string, number> = { BEGINNING: 0, PRECOMBAT_MAI
 
 /** Enum PlayerScope: one of the numbers in PlayerScopeValues. */
 export type EnumPlayerScope = number;
-export const PlayerScopeValues: Record<string, number> = { YOU: 0, OPPONENT: 1, EACH_PLAYER: 2, EACH_OPPONENT: 3, TARGET_PLAYER: 4, TARGET_OPPONENT: 5, ACTIVE_PLAYER: 6, CONTROLLER_OF: 7, OWNER_OF: 8, SPECIFIC: 9, MONARCH: 10, DEFENDING_PLAYER: 11, THAT_PLAYER: 12, TRIGGER_SOURCE_CONTROLLER: 4001, REFERRED_PLAYER: 13001, TRIGGER_PLAYER: 13002, REMEMBERED_CONTROLLER: 13003, REMEMBERED_OWNER: 13004, TRIGGER_OBJECT_CONTROLLER: 13005, TRIGGER_OBJECT_OWNER: 13006, AFFECTED_CONTROLLER: 13007, CHOSEN_PLAYER: 13008, ENCHANTED_PLAYER: 14001 };
+export const PlayerScopeValues: Record<string, number> = { YOU: 0, OPPONENT: 1, EACH_PLAYER: 2, EACH_OPPONENT: 3, TARGET_PLAYER: 4, TARGET_OPPONENT: 5, ACTIVE_PLAYER: 6, CONTROLLER_OF: 7, OWNER_OF: 8, SPECIFIC: 9, MONARCH: 10, DEFENDING_PLAYER: 11, THAT_PLAYER: 12, TRIGGER_SOURCE_CONTROLLER: 4001, REFERRED_PLAYER: 13001, TRIGGER_PLAYER: 13002, ATTACKED_PLAYER: 13020, REMEMBERED_CONTROLLER: 13003, REMEMBERED_OWNER: 13004, TRIGGER_OBJECT_CONTROLLER: 13005, TRIGGER_OBJECT_OWNER: 13006, AFFECTED_CONTROLLER: 13007, CHOSEN_PLAYER: 13008, ENCHANTED_PLAYER: 14001 };
 
 /** Enum Step: one of the numbers in StepValues. */
 export type EnumStep = number;
@@ -81,7 +81,7 @@ export const TimingValues: Record<string, number> = { SORCERY: 0, INSTANT: 1 };
 
 /** Enum ValueKind: one of the numbers in ValueKindValues. */
 export type EnumValueKind = number;
-export const ValueKindValues: Record<string, number> = { CONSTANT: 0, X: 1, COUNT: 2, POWER: 3, TOUGHNESS: 4, MANA_VALUE: 5, LIFE_TOTAL: 6, CARDS_IN_HAND: 7, POISON_COUNTERS: 8, ENERGY: 9, COUNTERS: 10, SUM: 11, PRODUCT: 12, DIFFERENCE: 13, HALF_ROUNDED_UP: 14, HALF_ROUNDED_DOWN: 15, MAXIMUM: 16, MINIMUM: 17, GREATEST_AMONG: 18, LEAST_AMONG: 19, UNCHANGED: 20, DEVOTION: 22, COLOURS_AMONG: 23, MANA_SPENT: 24, COST_PAID_POWER: 21, COST_PAID: 30, EVENT_AMOUNT: 25, EVENT_COUNT_THIS_TURN: 26, PARTY_SIZE: 60, COLORS_OF_MANA_SPENT: 61, TOTAL_AMONG: 27, COMMANDER_COLOUR_IDENTITY: 28, DIE_ROLL_RESULT: 29, AMOUNT_THIS_WAY: 7001, EVENT_AMOUNT_THIS_TURN: 7002, BLOCKERS_OF_SOURCE: 18001, PLAYER_COUNT: 18002 };
+export const ValueKindValues: Record<string, number> = { CONSTANT: 0, X: 1, COUNT: 2, POWER: 3, TOUGHNESS: 4, MANA_VALUE: 5, LIFE_TOTAL: 6, CARDS_IN_HAND: 7, POISON_COUNTERS: 8, ENERGY: 9, COUNTERS: 10, SUM: 11, PRODUCT: 12, DIFFERENCE: 13, HALF_ROUNDED_UP: 14, HALF_ROUNDED_DOWN: 15, MAXIMUM: 16, MINIMUM: 17, GREATEST_AMONG: 18, LEAST_AMONG: 19, UNCHANGED: 20, DEVOTION: 22, COLOURS_AMONG: 23, MANA_SPENT: 24, COST_PAID_POWER: 21, COST_PAID: 30, EVENT_AMOUNT: 25, EVENT_COUNT_THIS_TURN: 26, PARTY_SIZE: 60, COLORS_OF_MANA_SPENT: 61, TOTAL_AMONG: 27, COMMANDER_COLOUR_IDENTITY: 28, DIE_ROLL_RESULT: 29, AMOUNT_THIS_WAY: 7001, EVENT_AMOUNT_THIS_TURN: 7002, BLOCKERS_OF_SOURCE: 18001, PLAYER_COUNT: 18002, DISTINCT_NAMES_AMONG: 7101, DISTINCT_AMONG: 7102, MOST_SHARING_A_CREATURE_TYPE: 7103, BASE_POWER: 7104, CARD_TYPES_AMONG: 22001, MANA_VALUES_AMONG: 22002, STARTING_LIFE: 22003, OBJECT_EVENTS_THIS_TURN: 22004 };
 
 /** Enum Zone: one of the numbers in ZoneValues. */
 export type EnumZone = number;
@@ -135,6 +135,7 @@ export interface TriggerCondition {
   phases?: { $set: Array<EnumPhase | IRInt> };  // default {"$set": []}
   steps?: { $set: Array<EnumStep | IRInt> };  // default {"$set": []}
   to_player?: boolean;  // default false
+  attacked?: number;  // default 0
   from_zones?: { $set: Array<EnumZone> };  // default {"$set": []}
   expend?: number;  // default 0
   uses_last_known_information?: boolean;  // default false
@@ -274,6 +275,7 @@ export interface ObjectFilter {
   is_commander?: boolean | null;  // default null
   phased_out?: boolean | null;  // default null
   entered_this_turn?: boolean | null;  // default null
+  attacked_this_turn?: boolean | null;  // default null
   summoning_sick?: boolean | null;  // default null
   arrived_since_last_turn?: boolean | null;  // default null
   power?: NumericConstraint | null;  // default null
@@ -286,6 +288,7 @@ export interface ObjectFilter {
   counter_constraint?: NumericConstraint | null;  // default null
   attached_to?: ObjectFilter | null;  // default null
   has_attached?: ObjectFilter | null;  // default null
+  targets_matching?: ObjectFilter | null;  // default null
   has_keyword?: Array<string>;  // default []
   lacks_keyword?: Array<string>;  // default []
   count?: Value | number | null;  // default null

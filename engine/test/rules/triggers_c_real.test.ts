@@ -4,6 +4,7 @@
 import "../../src/rules/match";
 import "../../src/rules/cr600_spells_and_abilities/replacement";
 import { describe, expect, it } from "vitest";
+import type { TriggerCondition } from "../../src/ir";
 import { Phase, Step, Zone } from "../../src/kernel/enums";
 import { createObject, type Game } from "../../src/kernel/game";
 import type { GameObject } from "../../src/kernel/gameobject";
@@ -14,6 +15,8 @@ import { declareAttackers } from "../../src/rules/cr500_turn_structure/combat";
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
 import { conditionMet } from "../../src/rules/cr600_spells_and_abilities/triggers";
 import { legalActions } from "../../src/rules/legality";
+import { moveObject } from "../../src/rules/zones";
+import { addCounters } from "../../src/rules/cr100_game_concepts/actions";
 import { ExtraBoard, extraCard, extraDocument } from "./extra_cards";
 
 function board(): ExtraBoard {
@@ -168,5 +171,107 @@ describe("compound with an ordinal half: Mindless Conscription", () => {
     for (let i = 0; i < 6; i += 1) createObject(b.game, extraCard("Forest"), 1, Zone.LIBRARY);
     draw(b.game, 1, 3);
     expect(conditionMet(b.game, card, trigger, event(EventKind.DREW_CARD, { player: 1, amount: 1 }))).toBe(false);
+  });
+});
+
+describe("intervening \"if you control ...\" conditions (CR 603.4)", () => {
+  function enter(b: ExtraBoard, name: string, controller = 0): GameObject {
+    return moveObject(b.game, b.hand(name, controller), Zone.BATTLEFIELD);
+  }
+  function triggerOf(name: string): TriggerCondition {
+    return extraDocument(name).faces[0]!.abilities!.find((a) => (a.text ?? "").includes(", if you control"))!.trigger!;
+  }
+
+  it("Field of the Dead: seven lands with different names, a Zombie; checked again on resolution", () => {
+    const b = board();
+    const field = b.play("Field of the Dead", 0);
+    for (const land of ["Forest", "Island", "Mountain", "Plains", "Swamp"]) b.play(land, 0);
+    enter(b, "Forest", 0); // six names: no trigger
+    settle(b.game);
+    expect(triggersFrom(b, field)).toBe(0);
+    enter(b, "Path of Ancestry", 0); // seven
+    settle(b.game);
+    expect(triggersFrom(b, field)).toBe(1);
+    resolveAll(b);
+    const zombies = () => [...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && b.chars(o).typeLine.subtypes.includes("Zombie")).length;
+    expect(zombies()).toBe(1);
+  });
+
+  it("Field of the Dead: lands that share names don't count twice", () => {
+    const b = board();
+    const field = b.play("Field of the Dead", 0);
+    for (let i = 0; i < 8; i += 1) b.play("Forest", 0);
+    enter(b, "Island", 0);
+    settle(b.game);
+    expect(triggersFrom(b, field)).toBe(0);
+  });
+
+  it("Field of the Dead: an opponent's lands aren't yours", () => {
+    const b = board();
+    const field = b.play("Field of the Dead", 0);
+    for (const land of ["Forest", "Island", "Mountain", "Plains", "Swamp"]) b.play(land, 1);
+    enter(b, "Path of Ancestry", 0);
+    settle(b.game);
+    expect(triggersFrom(b, field)).toBe(0);
+  });
+
+  it("Contortionist Troupe: three creatures with different powers, not three of the same power", () => {
+    const b = board();
+    const troupe = b.play("Contortionist Troupe", 0); // 0/0 that enters with counters; here bare
+    const trigger = triggerOf("Contortionist Troupe");
+    const endStep = event(EventKind.END_STEP, { player: 0 });
+    b.play("Grizzly Bears", 0);
+    b.play("Grizzly Bears", 0);
+    b.play("Grizzly Bears", 0); // powers 2, 2, 2 and the Troupe's
+    const powers = () => new Set([...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && o.controller === 0).map((o) => b.chars(o).power)).size;
+    expect(conditionMet(b.game, troupe, trigger, endStep)).toBe(powers() >= 3);
+    const bears = b.play("Grizzly Bears", 0);
+    addCounters(b.game, bears, "+1/+1", 1); // a 3
+    const other = b.play("Grizzly Bears", 0);
+    addCounters(b.game, other, "+1/+1", 2); // a 4
+    expect(powers()).toBeGreaterThanOrEqual(3);
+    expect(conditionMet(b.game, troupe, trigger, endStep)).toBe(true);
+  });
+
+  it("Littjara Kinseekers: three creatures sharing a type; a changeling shares every type", () => {
+    const b = board();
+    const seekers = b.play("Littjara Kinseekers", 0); // Shapeshifter with changeling
+    const trigger = triggerOf("Littjara Kinseekers");
+    const entered = event(EventKind.ENTERS_BATTLEFIELD, { objectId: seekers.id, player: 0 });
+    b.play("Grizzly Bears", 0); // a Bear
+    expect(conditionMet(b.game, seekers, trigger, entered)).toBe(false);
+    b.play("Grizzly Bears", 0); // two Bears and a changeling: three share Bear
+    expect(conditionMet(b.game, seekers, trigger, entered)).toBe(true);
+  });
+
+  it("Littjara Kinseekers: creatures of different types don't share one", () => {
+    const b = board();
+    const seekers = b.play("Littjara Kinseekers", 0);
+    const trigger = triggerOf("Littjara Kinseekers");
+    const entered = event(EventKind.ENTERS_BATTLEFIELD, { objectId: seekers.id, player: 0 });
+    b.play("Grizzly Bears", 0);
+    b.play("Llanowar Elves", 0);
+    // Bear + changeling = 2, Elf Druid + changeling = 2: no type is shared by three.
+    expect(conditionMet(b.game, seekers, trigger, entered)).toBe(false);
+  });
+
+  it("Baird: a creature with power above its base power - a +1/+1 counter makes one", () => {
+    const b = board();
+    const baird = b.play("Baird, Argivian Recruiter", 0);
+    const trigger = triggerOf("Baird, Argivian Recruiter");
+    const endStep = event(EventKind.END_STEP, { player: 0 });
+    const bears = b.play("Grizzly Bears", 0);
+    expect(conditionMet(b.game, baird, trigger, endStep)).toBe(false);
+    addCounters(b.game, bears, "+1/+1", 1);
+    expect(conditionMet(b.game, baird, trigger, endStep)).toBe(true);
+  });
+
+  it("Baird: an opponent's pumped creature isn't yours", () => {
+    const b = board();
+    const baird = b.play("Baird, Argivian Recruiter", 0);
+    const trigger = triggerOf("Baird, Argivian Recruiter");
+    const bears = b.play("Grizzly Bears", 1);
+    addCounters(b.game, bears, "+1/+1", 1);
+    expect(conditionMet(b.game, baird, trigger, event(EventKind.END_STEP, { player: 0 }))).toBe(false);
   });
 });

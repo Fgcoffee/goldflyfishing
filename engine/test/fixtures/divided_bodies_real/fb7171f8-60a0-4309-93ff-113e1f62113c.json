@@ -1,0 +1,104 @@
+{
+ "ir_version": 2,
+ "oracle_id": "fb7171f8-60a0-4309-93ff-113e1f62113c",
+ "name": "Mogg Mob",
+ "card_hash": "ca6ce8a2c1cbf446706a2b5c8a7f5992",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "fb7171f8-60a0-4309-93ff-113e1f62113c",
+  "name": "Mogg Mob",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Mogg Mob",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Goblin"
+     ]
+    },
+    "oracle_text": "Sacrifice this creature: It deals 3 damage divided as you choose among one, two, or three targets.",
+    "power": "3",
+    "toughness": "3",
+    "colors": 8
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 15848,
+  "scryfall_uri": "https://scryfall.com/card/mh3/127/mogg-mob?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "fb7171f8-60a0-4309-93ff-113e1f62113c",
+   "name": "Mogg Mob",
+   "face": 0,
+   "face_name": "Mogg Mob",
+   "card_hash": "ca6ce8a2c1cbf446706a2b5c8a7f5992",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "divided-damage",
+       "text": "It deals 3 damage divided as you choose among one, two, or three targets."
+      }
+     ],
+     "text": "Sacrifice this creature: It deals 3 damage divided as you choose among one, two, or three targets.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 10,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "sacrifice this"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -18,6 +18,7 @@ from ..rules.kernel.enums import CardType, Phase, Zone
 from ..rules.kernel.events import EventKind
 from ..rules.kernel.query import (
     ALWAYS,
+    Comparison,
     Condition,
     ConditionKind,
     ControllerRelation,
@@ -200,6 +201,43 @@ def _becomes_blocked_by_a_creature(stream: Stream, subject) -> TriggerCondition 
     )
 
 
+#: What "attacks ..." names, longest first (``TriggerCondition.attacked``).
+_ATTACKED = tuple(
+    sorted(
+        (
+            ("you or a planeswalker you control", 2),
+            ("one of your opponents or a planeswalker they control", 4),
+            ("one of your opponents or a planeswalker an opponent controls", 4),
+            ("an opponent or a planeswalker they control", 4),
+            ("an opponent or a planeswalker an opponent controls", 4),
+            ("one of your opponents", 3),
+            ("an opponent", 3),
+            ("a battle", 5),
+            ("you", 1),
+        ),
+        key=lambda entry: -len(entry[0].split()),
+    )
+)
+
+
+def _attacked(stream: Stream, subject) -> int:
+    """CR 508.3a: "whenever [a creature] attacks [a player, planeswalker, or
+    battle]" - what it must be attacking, when the words are the whole rest
+    of the condition (a comma follows). Only for one creature at a time:
+    "one or more creatures attack you" is one trigger for the declaration
+    (CR 603.2c) whose batch neither engine keeps, so it is left unread.
+    Zero, with nothing consumed, when no such words are there."""
+    if not (subject.source_only or (subject.count is not None and subject.count == Value.of(1) and not subject.up_to)):
+        return 0
+    for phrase, value in _ATTACKED:
+        mark = stream.mark()
+        if stream.accept_phrase(phrase):
+            if stream.peek().kind is TokenKind.PUNCT and stream.peek().text == ",":
+                return value
+            stream.reset(mark)
+    return 0
+
+
 def _blocks_a_creature(stream: Stream, subject) -> TriggerCondition | None:
     """"blocks a creature" (CR 509.3b): once for each attacking creature it
     blocks, the BLOCKS_CREATURE event both engines emit with the attacker as
@@ -346,6 +384,41 @@ def _entry_origin(stream: Stream, subject):
                 subject = _r(subject, owner=ControllerRelation.YOU)
             return subject, frozenset({zone})
     return subject, frozenset()
+
+
+def _spell_that_targets(stream: Stream, spec):
+    """"a spell *that targets this creature*", "an instant or sorcery spell
+    *that targets a creature you control*" (heroic, CR 207.2c): one of the
+    spell's targets, as chosen while it was cast (CR 601.2c, 115.1), is such
+    an object; the trigger is checked once the spell is cast (CR 601.2i).
+    Read whole or not at all: only an object noun that ends the condition.
+    Left unread (the trigger stays partly read): "targets *only* ...",
+    "you or ..." (players), "a modified permanent" (CR 700.9 asks about
+    Equipment and Auras too), and "one or more creatures" when the effect
+    speaks of "those" or "that many", the targets rather than the spell."""
+    from dataclasses import replace
+
+    look = stream.mark()
+    if not stream.accept_phrase("that targets"):
+        return spec
+    words = [t.lower for t in stream.tokens[stream.mark() :]]
+    noun = words[: words.index(",")] if "," in words else words
+    multiple = noun[:3] == ["one", "or", "more"]
+    players = noun[:1] == ["you"] or noun[:2] == ["an", "opponent"]
+    targeted = None
+    if not (players or "only" in noun or "modified" in noun):
+        targeted = parse_object_filter(stream)
+    effect = " ".join(t.lower for t in stream.tokens[stream.mark() :])
+    refers_to_targets = " those " in f" {effect} " or "that many" in effect
+    if (
+        targeted is None
+        or not stream.at(",")
+        or targeted.includes_players
+        or (multiple and refers_to_targets)
+    ):
+        stream.reset(look)
+        return spec
+    return replace(spec, targets_matching=replace(targeted, count=None, up_to=False))
 
 
 def _cast_spell_on_stack(spec) -> bool:
@@ -936,6 +1009,7 @@ def _self_event(stream: Stream) -> TriggerCondition | None:
         return TriggerCondition(
             event_kinds=frozenset({EventKind.ATTACKS}),
             subject=SELF,
+            attacked=_attacked(stream, SELF),
             text="when this attacks",
         )
     if stream.accept("blocks", "block"):
@@ -1139,6 +1213,7 @@ def _subject_event(stream: Stream, subject: ObjectFilter) -> TriggerCondition | 
         return TriggerCondition(
             event_kinds=frozenset({EventKind.ATTACKS}),
             subject=subject,
+            attacked=_attacked(stream, subject),
             text="whenever something attacks",
         )
     for_mana = _tapped_for_mana(stream, subject)
@@ -1838,6 +1913,7 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             from dataclasses import replace
 
             spec = replace(spec, zones=frozenset({Zone.STACK}))
+        spec = _spell_that_targets(stream, spec)
         if not _cast_spell_on_stack(spec):
             return None
         if ordinal:
@@ -2166,6 +2242,9 @@ def _count_condition(stream: Stream) -> Condition | None:
         if spec is None:
             stream.reset(mark)
             return None
+        among = _among_tail(stream, spec)
+        if among is not None:
+            return among
         constraint = spec.count
         return Condition(
             kind=ConditionKind.CONTROLS_MATCHING,
@@ -2200,6 +2279,64 @@ def _count_condition(stream: Stream) -> Condition | None:
 
     stream.reset(mark)
     return None
+
+
+def _among_tail(stream: Stream, spec: ObjectFilter) -> Condition | None:
+    """What "N or more <permanents>" are asked after "you control", when
+    it isn't their number (CR 603.4 conditions on list C):
+
+    - "seven or more lands *with different names*" (Field of the Dead):
+      the different names among them;
+    - "three or more creatures *with different powers*": the different
+      powers among them;
+    - "three or more creatures *that share a creature type*": the most of
+      them with one creature type (a changeling has every one, CR 702.73a);
+    - "a creature *with power greater than its base power*" (Baird): one
+      whose power is above its base power (CR 613.4b).
+
+    Only before the comma that ends the condition; otherwise None with the
+    stream where it was."""
+    from dataclasses import replace
+
+    mark = stream.mark()
+    count = spec.count
+    number = count.constant if count is not None and count.kind is ValueKind.CONSTANT else None
+    plain = replace(spec, count=None, up_to=False, controller=ControllerRelation.YOU)
+    value = None
+    if number is not None and number >= 2 and stream.accept_phrase("with different names"):
+        value = Value(kind=ValueKind.DISTINCT_NAMES_AMONG, filter=plain)
+        text = f"{number} or more with different names"
+    elif number is not None and number >= 2 and stream.accept_phrase("with different powers"):
+        value = Value(kind=ValueKind.DISTINCT_AMONG, filter=plain, operands=(Value(kind=ValueKind.POWER),))
+        text = f"{number} or more with different powers"
+    elif number is not None and number >= 2 and stream.accept_phrase("that share a creature type"):
+        value = Value(kind=ValueKind.MOST_SHARING_A_CREATURE_TYPE, filter=plain)
+        text = f"{number} or more that share a creature type"
+    elif number == 1 and stream.accept_phrase("with power greater than its base power"):
+        if spec.power is not None:
+            stream.reset(mark)
+            return None
+        above = NumericConstraint(
+            Comparison.GT, Value(kind=ValueKind.BASE_POWER, of_affected=True)
+        )
+        if not stream.at(","):
+            stream.reset(mark)
+            return None
+        return Condition(
+            kind=ConditionKind.CONTROLS_MATCHING,
+            filter=replace(plain, power=above),
+            constraint=NumericConstraint.at_least(1),
+            text="if you control one with power greater than its base power",
+        )
+    if value is None or not stream.at(","):
+        stream.reset(mark)
+        return None
+    return Condition(
+        kind=ConditionKind.VALUE_COMPARE,
+        value=value,
+        constraint=NumericConstraint.at_least(number),
+        text=f"if you control {text}",
+    )
 
 
 def designation_condition(stream: Stream) -> Condition | None:

@@ -18,7 +18,7 @@ import { DEFAULTS as IR_DEFAULTS } from "../../ir/defaults";
 import { CardType, Color, Layer, Layout, Supertype, Zone } from "../../kernel/enums";
 import type { CardTypeLine, FaceDef } from "../../kernel/card";
 import { printedNumber } from "../../kernel/card";
-import type { ContinuousEffect, Game } from "../../kernel/game";
+import { BoardRead, noteBoardRead, type ContinuousEffect, type Game } from "../../kernel/game";
 import { counterCount, isLive, ObjectKind, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
@@ -115,13 +115,16 @@ type Board = Map<ObjectId, Characteristics>;
 /** The whole-board computation, memoised against `game.epoch`. */
 export function board(game: Game): Board {
   if (game.boardInProgress !== null) return game.boardInProgress;
-  if (game.boardCache !== null && game.boardEpoch === game.epoch) return game.boardCache;
+  if (game.boardCache !== null && game.boardEpoch === game.epoch) {
+    if (incrementalMode === "verify") verifyCached(game, game.boardCache);
+    return game.boardCache;
+  }
   let computed: Board | null = null;
   let meta: BoardMeta | null = null;
   if (incrementalMode !== "off" && game.boardCache !== null && game.boardDirty !== null && game.boardMeta !== null) {
     const partial = computePartial(game, game.boardCache, game.boardMeta as BoardMeta, game.boardDirty);
     if (partial !== null) {
-      if (incrementalMode === "check") {
+      if (incrementalMode === "check" || incrementalMode === "verify") {
         const full = computeFull(game);
         const difference = boardDifference(partial.board, full.board);
         if (difference !== null) throw new Error(`incremental board differs from a full recompute: ${difference}`);
@@ -135,6 +138,7 @@ export function board(game: Game): Board {
     }
   }
   if (computed === null) {
+    game.boardReads = 0;
     const full = computeFull(game);
     computed = full.board;
     meta = full.meta;
@@ -154,9 +158,10 @@ export function board(game: Game): Board {
  * Vitest suite): a partial recompute is used where it may be. "off": every
  * board is computed in full. "check": a partial recompute is tried and
  * compared with a full one, throwing on any difference (the full one is
- * used).
+ * used). "verify": as "check", and a cached board is recomputed every time
+ * it's read, throwing if something changed that nothing announced.
  */
-export type IncrementalMode = "off" | "check" | "on";
+export type IncrementalMode = "off" | "check" | "verify" | "on";
 let incrementalMode: IncrementalMode = "on";
 
 export function setIncrementalBoard(mode: IncrementalMode): void {
@@ -419,6 +424,7 @@ function metaOf(game: Game, run: LayerRun, reached: boolean): BoardMeta {
   const resolutionEffects = new Set(game.continuousEffects.filter((ce) => !ce.expired && EFFECT_LAYERS.has(kindOf(ce.effect as Effect))));
   const closed =
     !reached &&
+    (game.boardReads & BoardRead.CONDITION) === 0 &&
     perpetuallyChanged(game).length === 0 &&
     game.continuousEffects.every((ce) => ce.expired || closedEffect(ce)) &&
     run.effects.every(closedEffect);
@@ -494,7 +500,7 @@ function computePartial(game: Game, cache: Board, meta: BoardMeta, dirty: Readon
   }
   const recompute = scope.filter((obj) => dirty.has(obj.id) || meta.sources.has(obj.id) || !cache.has(obj.id));
   const run = computeOn(game, recompute);
-  if (!run.effects.every(closedEffect)) return null;
+  if (!run.effects.every(closedEffect) || (game.boardReads & BoardRead.CONDITION) !== 0) return null;
   if (run.statics.length !== meta.statics.length) return null;
   for (let i = 0; i < run.statics.length; i += 1) {
     const a = run.statics[i]!;
@@ -508,6 +514,16 @@ function computePartial(game: Game, cache: Board, meta: BoardMeta, dirty: Readon
     meta: { closed: true, resolutionEffects: liveSet, statics: run.statics, sources: meta.sources },
     computed: recompute.length,
   };
+}
+
+/** CR 611.3a: a cached board must still be what a fresh one would be. For the verify mode. */
+function verifyCached(game: Game, cached: Board): void {
+  const reads = game.boardReads;
+  const fresh = computeFull(game).board;
+  // Read in the middle of a move, one of them has the object and the other doesn't yet.
+  const difference = boardDifference(new Map([...cached].filter(([id]) => fresh.has(id))), new Map([...fresh].filter(([id]) => cached.has(id))));
+  game.boardReads = reads;
+  if (difference !== null) throw new Error(`the cached board is stale: ${difference}`);
 }
 
 /** Where two boards differ, or null: for the check mode. */
@@ -586,6 +602,13 @@ function reachedElsewhere(game: Game, scope: readonly GameObject[]): GameObject[
           for (const z of numSet(effect.targets.zones, [Zone.BATTLEFIELD])) if (ELSEWHERE.includes(z)) zones.add(z);
         }
       }
+    }
+  }
+  // Cards whose static abilities function from the graveyard, and what those reach.
+  for (const p of game.players) {
+    for (const id of p.graveyard) {
+      const obj = game.objects.get(id);
+      if (obj !== undefined && worksBuried(game, obj)) admit(obj);
     }
   }
   for (const zone of [...zones].sort((a, b) => a - b)) {
@@ -701,9 +724,13 @@ function liveEffects(game: Game, state: Board, byId: Map<ObjectId, GameObject>, 
   out.push(...perpetualContinuousEffects(game, byId));
   for (const [id, obj] of byId) {
     if (obj.phasedOut) continue;
-    if (obj.zone !== Zone.BATTLEFIELD && !(obj.zone === Zone.COMMAND && obj.kind === ObjectKind.EMBLEM)) continue;
+    const buried = obj.zone === Zone.GRAVEYARD;
+    if (!buried && obj.zone !== Zone.BATTLEFIELD && !(obj.zone === Zone.COMMAND && obj.kind === ObjectKind.EMBLEM)) continue;
     for (const ability of (state.get(id) as Characteristics).abilities) {
       if (num(ability.kind) !== AK.STATIC || flag(ability.unparsed)) continue;
+      // CR 113.6b: an ability that says where it functions does so only there.
+      if (buried !== onlyFromGraveyard(ability)) continue;
+      if (num(ability.static_condition?.kind) !== 0) noteBoardRead(game, BoardRead.CONDITION);
       if (!staticConditionHolds(game, obj, ability)) continue;
       const timestamp = Math.max(obj.timestamp, grantedTimestamp(grants, id, ability));
       for (const effect of continuousParts(list(ability.effects))) {
@@ -724,6 +751,24 @@ function liveEffects(game: Game, state: Board, byId: Map<ObjectId, GameObject>, 
     }
   }
   return out;
+}
+
+/** "As long as this card is in your graveyard, ..." (Anger): functions in the graveyard and nowhere else. */
+function onlyFromGraveyard(ability: Ability): boolean {
+  const zones = numSet(ability.functions_in, [Zone.BATTLEFIELD]);
+  return zones.size === 1 && zones.has(Zone.GRAVEYARD);
+}
+
+/** Whether a card has a static ability that works from the graveyard, by its printed abilities. */
+const BURIED_STATICS = new WeakMap<object, boolean>();
+function worksBuried(game: Game, obj: GameObject): boolean {
+  const abilities = printedCharacteristics(game, obj).abilities;
+  let found = BURIED_STATICS.get(abilities);
+  if (found === undefined) {
+    found = abilities.some((a) => num(a.kind) === AK.STATIC && !flag(a.unparsed) && onlyFromGraveyard(a));
+    BURIED_STATICS.set(abilities, found);
+  }
+  return found;
 }
 
 /** The continuous effects inside a static ability, sequences opened up. */

@@ -1,0 +1,179 @@
+{
+ "ir_version": 2,
+ "oracle_id": "197809b7-1ddb-4329-8d82-7651696538a8",
+ "name": "Frenzied Gorespawn",
+ "card_hash": "70292b791922a3e20c633cd17ff249b9",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "197809b7-1ddb-4329-8d82-7651696538a8",
+  "name": "Frenzied Gorespawn",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Frenzied Gorespawn",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Horror"
+     ]
+    },
+    "oracle_text": "When this creature enters, for each opponent, goad target creature that player controls. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)\nWhenever one or more creatures attack one of your opponents, those creatures gain menace until end of turn.",
+    "power": "4",
+    "toughness": "4",
+    "colors": 12,
+    "keywords": [
+     "Goad"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 12,
+  "commander_legal": true,
+  "edhrec_rank": 12920,
+  "scryfall_uri": "https://scryfall.com/card/clu/32/frenzied-gorespawn?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "197809b7-1ddb-4329-8d82-7651696538a8",
+   "name": "Frenzied Gorespawn",
+   "face": 0,
+   "face_name": "Frenzied Gorespawn",
+   "card_hash": "70292b791922a3e20c633cd17ff249b9",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 2,
+       "amount": {
+        "$": "Value",
+        "kind": 2,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 3
+        }
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 85,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "controller": 4
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "is_targeted": true,
+         "text": "goad"
+        }
+       ],
+       "text": "for each ..."
+      }
+     ],
+     "text": "When this creature enters, for each opponent, goad target creature that player controls.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "approximate-trigger",
+       "text": "one of your opponents , those creatures gain menace until end of turn ."
+      }
+     ],
+     "text": "Whenever one or more creatures attack one of your opponents, those creatures gain menace until end of turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "batched": true,
+      "text": "whenever something attacks"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever one or more creatures attack one of your opponents, those creatures gain menace until end of turn.",
+     "reason": "not fully consumed",
+     "consumed": 6,
+     "remaining": [
+      "one",
+      "of",
+      "your",
+      "opponents",
+      ",",
+      "those",
+      "creatures",
+      "gain",
+      "menace",
+      "until",
+      "end",
+      "of",
+      "turn",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

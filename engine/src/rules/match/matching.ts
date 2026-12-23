@@ -12,7 +12,7 @@
 
 import type { NumericConstraint, ObjectFilter, PlayerFilter, Value } from "../../ir";
 import { CardType, Color, Zone } from "../../kernel/enums";
-import { apnapOrder, player as playerOf, zoneList, type Game } from "../../kernel/game";
+import { apnapOrder, BoardRead, noteBoardRead, player as playerOf, zoneList, type Game } from "../../kernel/game";
 import { counterCount, enteredThisTurn, isLive, isToken, ObjectKind, type GameObject } from "../../kernel/gameobject";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
 import {
@@ -148,7 +148,10 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   const notNamed = strs(spec.not_named);
   if (notNamed.length > 0 && notNamed.includes(chars.name)) return false;
 
-  if (spec.tapped !== undefined && spec.tapped !== null && obj.tapped !== spec.tapped) return false;
+  if (spec.tapped !== undefined && spec.tapped !== null) {
+    noteBoardRead(game, BoardRead.TAPPED);
+    if (obj.tapped !== spec.tapped) return false;
+  }
   if (spec.face_down !== undefined && spec.face_down !== null && obj.faceDown !== spec.face_down) return false;
   const inset = str(spec.has_inset);
   if (inset && !hasInset(game, obj, inset)) return false;
@@ -172,6 +175,10 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   }
   if (spec.entered_this_turn !== undefined && spec.entered_this_turn !== null) {
     if (enteredThisTurn(obj, game.turn) !== spec.entered_this_turn) return false;
+  }
+
+  if (spec.attacked_this_turn !== undefined && spec.attacked_this_turn !== null) {
+    if (obj.attackedThisTurn !== spec.attacked_this_turn) return false;
   }
 
   if (spec.in_pair_with_source !== undefined && spec.in_pair_with_source !== null) {
@@ -282,6 +289,20 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
       const attached = game.objects.get(a);
       return attached !== undefined && matches(game, attached, hasAttached, { source, controller });
     });
+    if (!any) return false;
+  }
+
+  if (spec.targets_matching) {
+    // "A spell that targets a creature you control" (CR 115.1): one of the spell's or
+    // ability's object targets, as chosen (CR 601.2c), is such a thing. Players are
+    // encoded as negative ids and are not objects.
+    const wanted = spec.targets_matching;
+    const any = obj.targets.some((group) =>
+      group.some((t) => {
+        const target = t > 0 ? game.objects.get(t) : undefined;
+        return target !== undefined && matches(game, target, wanted, { source, controller });
+      }),
+    );
     if (!any) return false;
   }
 
@@ -407,8 +428,9 @@ const CHARACTERISTIC_VALUES = new Set<number>([
   ValueKind.TOUGHNESS,
   ValueKind.MANA_VALUE,
   ValueKind.COUNTERS,
+  ValueKind.BASE_POWER,
 ]);
-const PER_OBJECT_VALUES = new Set<number>([ValueKind.GREATEST_AMONG, ValueKind.LEAST_AMONG, ValueKind.TOTAL_AMONG]);
+const PER_OBJECT_VALUES = new Set<number>([ValueKind.GREATEST_AMONG, ValueKind.LEAST_AMONG, ValueKind.TOTAL_AMONG, ValueKind.DISTINCT_AMONG]);
 const SOURCE_VALUES = new Set<number>([
   ValueKind.X,
   ValueKind.MANA_SPENT,

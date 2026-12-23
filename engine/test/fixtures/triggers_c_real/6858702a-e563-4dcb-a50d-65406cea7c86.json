@@ -1,0 +1,163 @@
+{
+ "ir_version": 2,
+ "oracle_id": "6858702a-e563-4dcb-a50d-65406cea7c86",
+ "name": "Liliana's Contract",
+ "card_hash": "4644c2b8614c235555f5d8f5f573e785",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "6858702a-e563-4dcb-a50d-65406cea7c86",
+  "name": "Liliana's Contract",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Liliana's Contract",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "When this enchantment enters, you draw four cards and you lose 4 life.\nAt the beginning of your upkeep, if you control four or more Demons with different names, you win the game.",
+    "colors": 4
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 4189,
+  "scryfall_uri": "https://scryfall.com/card/m19/107/lilianas-contract?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "6858702a-e563-4dcb-a50d-65406cea7c86",
+   "name": "Liliana's Contract",
+   "face": 0,
+   "face_name": "Liliana's Contract",
+   "card_hash": "4644c2b8614c235555f5d8f5f573e785",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 4
+       },
+       "text": "draw"
+      },
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 4
+       },
+       "text": "lose life"
+      }
+     ],
+     "text": "When this enchantment enters, you draw four cards and you lose 4 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 190,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "wins the game"
+      }
+     ],
+     "text": "At the beginning of your upkeep, if you control four or more Demons with different names, you win the game.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        127
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 2003,
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 4
+        }
+       },
+       "text": "if you control 4 or more with different names",
+       "value": {
+        "$": "Value",
+        "kind": 7101,
+        "filter": {
+         "$": "ObjectFilter",
+         "subtypes_all": [
+          "Demon"
+         ],
+         "controller": 1
+        }
+       }
+      },
+      "text": "at the beginning of upkeep"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

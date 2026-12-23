@@ -15,7 +15,7 @@ import { activatesAsThoughHaste } from "../dummies";
 import type { Ability, Cost, CostComponent } from "../../ir";
 import { CardType, Color, Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
-import { agentFor, invalidateAllCharacteristics, permanents, player, type Game } from "../../kernel/game";
+import { agentFor, BoardRead, boardStateChanged, invalidateAllCharacteristics, permanents, player, type Game } from "../../kernel/game";
 import { addCounters as putObjectCounters, counterCount, enteredThisTurn, isLive, removeCounters as takeObjectCounters, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, type ObjectId, type PlayerId } from "../../kernel/ids";
@@ -127,7 +127,7 @@ export function pay(game: Game, playerId: PlayerId, total: TotalCost, context: G
       if (amount > 0 && onStack && kind.spentRider !== null) manaSpentOn(game, playerId, context!, kind.spentRider, amount);
     }
     if (payment.life) {
-      loseLife(p, payment.life);
+      payLife(game, playerId, payment.life, context?.id);
       if (onStack) context!.phyrexianPaidWithLife += Math.floor(payment.life / 2); // CR 702.150a
     }
     emit(game, event(EventKind.MANA_SPENT, { player: playerId, amount: paymentTotalMana(payment) }));
@@ -182,6 +182,7 @@ function payWithHelpers(game: Game, playerId: PlayerId, cost: ManaCost, context:
         addMana(p.manaPool, manaKind(Color.NONE), 1);
       } else {
         source.tapped = true;
+        boardStateChanged(game, BoardRead.TAPPED);
         let colour = colourOf.get(source.id);
         if (colour === undefined && coloured) {
           const own = chars(game, source).colors as number;
@@ -295,14 +296,16 @@ export function payComponent(game: Game, playerId: PlayerId, component: CostComp
   if (kind === CostKind.PAY_LIFE) {
     // CR 118.3b: down to 0 is legal; the loss comes with the next SBA check.
     if (p.life < amount) throw new CastError("not enough life");
-    loseLife(p, amount);
+    payLife(game, playerId, amount, context.id);
   } else if (kind === CostKind.PAY_ENERGY) {
     if (p.energy < amount) throw new CastError("not enough energy");
     p.energy -= amount;
+    boardStateChanged(game, BoardRead.ANYTHING);
   } else if (kind === CostKind.TAP_SELF) {
     const obj = subject();
     if (obj === undefined || obj.tapped) throw new CastError("cannot tap");
     obj.tapped = true;
+    boardStateChanged(game, BoardRead.TAPPED);
   } else if (kind === CostKind.TAP_OTHER || kind === CostKind.UNTAP_OTHER) {
     // No summoning-sickness check: CR 302.6 is only about a permanent's own {T}.
     const tapping = kind === CostKind.TAP_OTHER;
@@ -449,6 +452,12 @@ export function canPayCost(game: Game, playerId: PlayerId, cost: Cost, options: 
   return canProduceFor(game, playerId, manaCost);
 }
 
+/** CR 119.4: a player who pays life loses that much life. */
+function payLife(game: Game, playerId: PlayerId, amount: number, source: ObjectId = NO_OBJECT): void {
+  const lost = loseLife(player(game, playerId), amount);
+  if (lost > 0) emit(game, event(EventKind.LIFE_LOST, { player: playerId, amount: lost, source }));
+}
+
 /** Charge a player-scoped cost; false if it could not be paid in full. */
 export function payCost(game: Game, playerId: PlayerId, cost: Cost, options: { source?: ObjectId } = {}): boolean {
   const source = options.source ?? NO_OBJECT;
@@ -478,13 +487,13 @@ export function payCost(game: Game, playerId: PlayerId, cost: Cost, options: { s
       }
     }
     for (const [kind, amount] of payment.mana) removeMana(p.manaPool, kind, amount);
-    if (payment.life) loseLife(p, payment.life);
+    if (payment.life) payLife(game, playerId, payment.life, source);
   }
   for (const component of nonManaComponents(cost)) {
     const amount = playerAmount(game, playerId, component, source);
     const kind = componentKind(component);
     if (kind === CostKind.PAY_LIFE) {
-      loseLife(p, amount);
+      payLife(game, playerId, amount, source);
     } else if (kind === CostKind.DISCARD || kind === CostKind.DISCARD_AT_RANDOM) {
       const candidates = discardCandidates(game, playerId, component);
       for (let i = 0, n = Math.min(amount, candidates.length); i < n; i += 1) {
@@ -698,7 +707,7 @@ export function payActivation(game: Game, source: GameObject, ability: Ability, 
     }
     if (payment === null) throw new CastError("cannot pay the mana cost");
     for (const [kind, amount] of payment.mana) removeMana(p.manaPool, kind, amount);
-    if (payment.life) loseLife(p, payment.life);
+    if (payment.life) payLife(game, source.controller, payment.life, source.id);
   }
   for (const component of nonManaComponents(cost)) {
     const kind = componentKind(component);

@@ -5456,6 +5456,14 @@ def _single_condition(stream: Stream):
     if opponents is not None:
         return opponents
 
+    from .conditions import counts_among, more_conditions, where_it_was_cast
+
+    # "Four or more card types among cards ...", before "four or more card"
+    # reads as a count of cards.
+    among = counts_among(stream)
+    if among is not None:
+        return among
+
     there_are = _there_are(stream)
     if there_are is not None:
         return there_are
@@ -5481,6 +5489,9 @@ def _single_condition(stream: Stream):
     if counters is not None:
         return counters
 
+    cast = where_it_was_cast(stream)
+    if cast is not None:
+        return cast
     if stream.accept_phrase("you cast it") or stream.accept_phrase(
         "you cast this spell"
     ):
@@ -5527,6 +5538,11 @@ def _single_condition(stream: Stream):
     value = _value_condition(stream)
     if value is not None:
         return value
+
+    stream.reset(mark)
+    more = more_conditions(stream)
+    if more is not None:
+        return more
 
     stream.reset(mark)
     return None
@@ -6265,6 +6281,9 @@ _THIS_TURN_EVENTS: tuple[tuple[tuple[str, ...], str, bool, tuple[str, ...]], ...
     # into your graveyard from anywhere this turn. Both engines emit
     # DESCENDED for each such card, to its owner, and tally it per player.
     (("descended",), "DESCENDED", True, ()),
+    # "if you've committed a crime this turn" (CR 700.13): both engines
+    # announce each one as it happens.
+    (("committed a crime",), "CRIME_COMMITTED", True, ()),
 )
 
 

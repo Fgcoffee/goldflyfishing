@@ -74,6 +74,7 @@ _ANSWERS_PLAYERS = frozenset(
 _SINGLE_BOUND = frozenset(
     {
         PlayerScope.TRIGGER_PLAYER,
+        PlayerScope.ATTACKED_PLAYER,
         PlayerScope.REMEMBERED_CONTROLLER,
         PlayerScope.REMEMBERED_OWNER,
         PlayerScope.TRIGGER_OBJECT_CONTROLLER,
@@ -169,7 +170,17 @@ def _initial_state(ability: Ability) -> _State:
         # Halves about different things: "it" has no single antecedent.
         return _State(player=AMBIGUOUS, obj=AMBIGUOUS)
     players = trigger.players
-    if players is not None and players.scope is not PlayerScope.YOU:
+    if getattr(trigger, "attacked", 0) == 3:
+        # "Whenever a creature attacks one of your opponents, that player
+        # ...": the player it attacks (CR 508.3a). With an opponent's
+        # creature as the subject, two opponents are named.
+        state.player = (
+            PlayerFilter(PlayerScope.ATTACKED_PLAYER)
+            if players is None
+            and (trigger.subject is None or trigger.subject.controller is ControllerRelation.ANY)
+            else AMBIGUOUS
+        )
+    elif players is not None and players.scope is not PlayerScope.YOU:
         # CR 603.2: the event matched the trigger's player filter, so the
         # event's player is the player the trigger names.
         state.player = PlayerFilter(PlayerScope.TRIGGER_PLAYER)

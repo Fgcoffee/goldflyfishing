@@ -664,6 +664,36 @@ def _subject_of(game: Game, event: Event) -> GameObject | None:
     return game.objects.get(event.object_id)
 
 
+def _attacks_what_it_names(game: Game, source: GameObject, attacked: int, event: Event) -> bool:
+    """CR 508.3a: the attacker is attacking the player or permanent the
+    trigger names (``TriggerCondition.attacked``), as it is declared."""
+    from ..kernel.enums import CardType
+
+    if event.kind is not EventKind.ATTACKS:
+        return False
+    permanent_id = event.data[0] if event.data else NO_OBJECT
+    permanent = game.objects.get(permanent_id) if permanent_id != NO_OBJECT else None
+    if attacked == 5:
+        return permanent is not None and game.characteristics(permanent).has_type(CardType.BATTLE)
+    defender = event.amount
+    if attacked in (1, 2):
+        if defender != source.controller:
+            return False
+    elif attacked in (3, 4):
+        if defender not in game.opponents(source.controller):
+            return False
+    else:
+        return False
+    if permanent_id == NO_OBJECT:
+        return True
+    # A planeswalker's defending player is its controller (CR 506.2).
+    return (
+        attacked in (2, 4)
+        and permanent is not None
+        and game.characteristics(permanent).has_type(CardType.PLANESWALKER)
+    )
+
+
 def condition_met(
     game: Game, source: GameObject, trigger: TriggerCondition, event: Event
 ) -> bool:
@@ -698,6 +728,9 @@ def condition_met(
     # creatures that player controls are declared as attackers - not on a
     # declaration of none.
     if event.kind is EventKind.ATTACKERS_DECLARED and event.amount <= 0:
+        return False
+
+    if trigger.attacked and not _attacks_what_it_names(game, source, trigger.attacked, event):
         return False
 
     if trigger.from_zones and event.from_zone not in trigger.from_zones:
