@@ -19,6 +19,7 @@ from mtgfish.rules.kernel.events import Event, EventKind
 from mtgfish.rules.kernel.ids import PlayerId, player_target
 
 HEROIC = "Whenever you cast a spell that targets this creature, put a +1/+1 counter on it."
+STORM = "Whenever you cast a spell that targets one or more creatures, those creatures gain flying until end of turn."
 LOKI = "Whenever you cast a spell that targets only a single creature, gain control of that creature until end of turn."
 
 
@@ -63,3 +64,11 @@ def test_a_player_target_is_not_it(board):
     loki = board.play("Llanowar Elves", 0)
     _, event = cast_at(board, "Shock", [player_target(1)])
     assert _trigger_subject(board.game, ability(LOKI), event, loki.id) == []
+
+
+def test_those_creatures_are_its_creature_targets(board):
+    storm = board.play("Llanowar Elves", 0)
+    bears = board.play("Grizzly Bears", 0)
+    other = board.play("Grizzly Bears", 1)
+    _, event = cast_at(board, "Giant Growth", [bears.id, player_target(1), other.id])
+    assert _trigger_subject(board.game, ability(STORM), event, storm.id, 0) == [bears.id, other.id]

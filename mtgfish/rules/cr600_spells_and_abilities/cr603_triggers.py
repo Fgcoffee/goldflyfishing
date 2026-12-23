@@ -687,6 +687,10 @@ def _attacks_what_it_names(game: Game, source: GameObject, attacked: int, event:
     if attacked == 6:
         # "attacks a player": a player, not a planeswalker or battle (CR 506.2).
         return permanent_id == NO_OBJECT and int(defender) >= 0
+    if attacked == 7:
+        # "attacks enchanted player" (CR 303.4b): the player the source Aura
+        # is attached to, not a planeswalker they control.
+        return permanent_id == NO_OBJECT and source.attached_player != NO_PLAYER and int(defender) == int(source.attached_player)
     if attacked in (1, 2):
         if defender != source.controller:
             return False

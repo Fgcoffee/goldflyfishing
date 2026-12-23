@@ -1,0 +1,145 @@
+{
+ "ir_version": 2,
+ "oracle_id": "f89b0143-4b19-4ab1-a96b-356b21e435ef",
+ "name": "Yuriko, Blade of the Mighty",
+ "card_hash": "9e629421f8b0b879647e87b576c147bf",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "f89b0143-4b19-4ab1-a96b-356b21e435ef",
+  "name": "Yuriko, Blade of the Mighty",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Yuriko, Blade of the Mighty",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Samurai"
+     ]
+    },
+    "oracle_text": "During combat, players can't cast spells or activate abilities that aren't mana abilities.\nWhenever a creature you control attacks a player alone, it gains double strike until end of turn.",
+    "power": "2",
+    "toughness": "3",
+    "colors": 1
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 16338,
+  "scryfall_uri": "https://scryfall.com/card/fra/210/yuriko-blade-of-the-mighty?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "f89b0143-4b19-4ab1-a96b-356b21e435ef",
+   "name": "Yuriko, Blade of the Mighty",
+   "face": 0,
+   "face_name": "Yuriko, Blade of the Mighty",
+   "card_hash": "9e629421f8b0b879647e87b576c147bf",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "stated-restriction",
+       "text": "During combat, players can't cast spells or activate abilities that aren't mana abilities."
+      }
+     ],
+     "text": "During combat, players can't cast spells or activate abilities that aren't mana abilities."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "duration": 1,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "double strike",
+         "keyword": "double strike"
+        }
+       ],
+       "text": "gains double strike"
+      }
+     ],
+     "text": "Whenever a creature you control attacks a player alone, it gains double strike until end of turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "controller": 1,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 5,
+       "filter": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1,
+        "attacking": true
+       },
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 0,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "text": "it attacks alone"
+      },
+      "attacked": 6,
+      "text": "whenever something attacks alone"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

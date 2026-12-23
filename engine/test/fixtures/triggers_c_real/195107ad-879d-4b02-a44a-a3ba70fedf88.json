@@ -1,0 +1,135 @@
+{
+ "ir_version": 2,
+ "oracle_id": "195107ad-879d-4b02-a44a-a3ba70fedf88",
+ "name": "Desert",
+ "card_hash": "e5b2a0251faccbb736d2335b5c55b61d",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "195107ad-879d-4b02-a44a-a3ba70fedf88",
+  "name": "Desert",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Desert",
+    "mana_cost": {
+     "$": "ManaCost"
+    },
+    "has_mana_cost": false,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 16,
+     "subtypes": [
+      "Desert"
+     ]
+    },
+    "oracle_text": "{T}: Add {C}.\n{T}: This land deals 1 damage to target attacking creature. Activate only during the end of combat step.",
+    "produced_mana": [
+     "C"
+    ]
+   }
+  ],
+  "mana_value": 0,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 4585,
+  "scryfall_uri": "https://scryfall.com/card/afc/233/desert?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "195107ad-879d-4b02-a44a-a3ba70fedf88",
+   "name": "Desert",
+   "face": 0,
+   "face_name": "Desert",
+   "card_hash": "e5b2a0251faccbb736d2335b5c55b61d",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "mana_produced": [
+        "{C}"
+       ],
+       "text": "add {C}"
+      }
+     ],
+     "text": "{T}: Add {C}.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 50,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "attacking": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "is_targeted": true,
+       "text": "deal damage"
+      },
+      {
+       "$": "Effect",
+       "text": "activate only ..."
+      }
+     ],
+     "text": "{T}: This land deals 1 damage to target attacking creature. Activate only during the end of combat step.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "activation_condition": {
+      "$": "Condition",
+      "kind": 13,
+      "constraint": {
+       "$": "NumericConstraint",
+       "comparison": 0,
+       "value": {
+        "$": "Value",
+        "constant": 9
+       }
+      },
+      "text": "only during the end of combat step"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -1,0 +1,145 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+ "name": "Moonshadow",
+ "card_hash": "b313c4e6256923f61db1f6af1f50c0b2",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+  "name": "Moonshadow",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Moonshadow",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Elemental"
+     ]
+    },
+    "oracle_text": "Menace\nThis creature enters with six -1/-1 counters on it.\nWhenever one or more permanent cards are put into your graveyard from anywhere while this creature has a -1/-1 counter on it, remove a -1/-1 counter from this creature.",
+    "power": "7",
+    "toughness": "7",
+    "colors": 4,
+    "keywords": [
+     "Menace"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 8030,
+  "scryfall_uri": "https://scryfall.com/card/ecl/110/moonshadow?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+   "name": "Moonshadow",
+   "face": 0,
+   "face_name": "Moonshadow",
+   "card_hash": "b313c4e6256923f61db1f6af1f50c0b2",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Menace",
+     "keyword": "Menace"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "amount": {
+        "$": "Value",
+        "constant": 6
+       },
+       "counter_type": "-1/-1",
+       "text": "enters with counters"
+      }
+     ],
+     "text": "This creature enters with six -1/-1 counters on it."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 73,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "-1/-1",
+       "text": "remove counters"
+      }
+     ],
+     "text": "Whenever one or more permanent cards are put into your graveyard from anywhere while this creature has a -1/-1 counter on it, remove a -1/-1 counter from this creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        4
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_any": 63,
+       "zones": {
+        "$set": []
+       },
+       "owner": 1
+      },
+      "trigger_if": {
+       "$": "Condition",
+       "kind": 11,
+       "filter": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "counter_type": "-1/-1",
+       "text": "a counter condition"
+      },
+      "batched": true,
+      "uses_last_known_information": true,
+      "text": "whenever something is put into a graveyard"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -78,7 +78,6 @@ def test_one_or_more_permanents_without_those():
         # Players among the targets.
         "Whenever an opponent casts a spell that targets you or a creature you control, you may draw a card.",
         # The effect speaks of the targets, not the spell.
-        "Whenever you cast a spell that targets one or more creatures, those creatures gain flying until end of turn.",
         "Whenever you cast a spell that targets one or more creatures or Vehicles you control, put that many +1/+1 counters on this.",
     ],
 )
@@ -307,12 +306,6 @@ def test_cast_this_and_attacks():
     assert attacks.event_kinds == frozenset({EventKind.ATTACKS})
 
 
-def test_cast_this_and_dies_refused():
-    stream = Stream.of("When you cast this spell and when this creature dies, create a 0/1 colorless Eldrazi Spawn creature token.")
-    t = parse_trigger(stream)
-    assert t is None or not t.alternatives
-
-
 # -- "a spell that targets only ..." (CR 115.9c) -----------------------------
 
 
@@ -472,6 +465,7 @@ def test_first_outlaw_spell_each_turn():
         "Whenever you cast a spell that targets this creature, put a +1/+1 counter on it.",
         "Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature and prevent all damage that would be dealt to it this turn.",
         "Whenever you cast a spell that targets only a single creature, gain control of that creature until end of turn.",
+        "Whenever you cast a spell that targets one or more creatures, those creatures gain flying until end of turn.",
     ],
 )
 def test_effect_names_the_one_target(text):
@@ -484,6 +478,7 @@ def test_effect_names_the_one_target(text):
     [
         # More than one object could be "that creature".
         "Whenever you cast a spell that targets a creature you control, put a +1/+1 counter on that creature.",
+        "Whenever you cast a spell that targets one or more creatures, put a +1/+1 counter on it.",
         # "It" could be the spell.
         "Whenever you cast a spell that targets only a single creature, copy it.",
         "Whenever you cast a spell that targets this creature, that spell's controller may put a counter on it.",
@@ -509,3 +504,29 @@ def test_during_your_main_phase():
     cond = t.intervening_if
     assert cond.kind is ConditionKind.AND
     assert {c.kind for c in cond.operands} == {ConditionKind.IS_YOUR_TURN, ConditionKind.IS_MAIN_PHASE}
+
+
+# -- "... and when this creature dies" (CR 113.6k, 603.10a) ------------------
+
+
+def test_cast_this_and_when_this_dies():
+    t, whole = _read("When you cast this spell and when this creature dies, draw a card.")
+    assert whole
+    cast, dies = t.alternatives
+    assert cast.event_kinds == frozenset({EventKind.CAST_SPELL}) and cast.subject.source_only
+    assert dies.event_kinds == frozenset({EventKind.DIES}) and dies.subject.source_only
+
+
+def test_opponent_casts_during_your_turn_and_when_this_dies():
+    t, whole = _read("Whenever an opponent casts a spell during your turn and when this creature dies, draw a card.")
+    assert whole
+    cast, dies = t.alternatives
+    assert cast.intervening_if.kind is ConditionKind.IS_YOUR_TURN
+    assert dies.event_kinds == frozenset({EventKind.DIES})
+
+
+def test_and_when_you_discard_this_refused():
+    # Discarded, it triggers from the graveyard, not where the other half does.
+    stream = Stream.of("When this creature dies and when you discard this card, create a Food token.")
+    t = parse_trigger(stream)
+    assert t is None or not t.alternatives

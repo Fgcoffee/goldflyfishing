@@ -131,20 +131,20 @@
          },
          "is_targeted": true,
          "text": "exile"
+        },
+        {
+         "$": "Effect",
+         "kind": 33,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "zone": 2,
+         "under_owners_control": true,
+         "text": "return"
         }
        ],
        "text": "may"
-      },
-      {
-       "$": "Effect",
-       "kind": 33,
-       "targets": {
-        "$": "ObjectFilter",
-        "remembered": true
-       },
-       "zone": 2,
-       "under_owners_control": true,
-       "text": "return"
       }
      ],
      "text": "At the beginning of your end step, you may exile another target creature you control, then return that card to the battlefield under its owner's control.",

@@ -1,0 +1,142 @@
+{
+ "ir_version": 2,
+ "oracle_id": "db5380ed-ba28-4ea2-abc3-4998e2022903",
+ "name": "Ancestral Mask",
+ "card_hash": "8537d12f42c8e27cc9e3796b27d4e5c6",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "db5380ed-ba28-4ea2-abc3-4998e2022903",
+  "name": "Ancestral Mask",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Ancestral Mask",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura"
+     ]
+    },
+    "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 for each other enchantment on the battlefield.",
+    "colors": 16,
+    "keywords": [
+     "Enchant"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 2316,
+  "scryfall_uri": "https://scryfall.com/card/ema/157/ancestral-mask?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "db5380ed-ba28-4ea2-abc3-4998e2022903",
+   "name": "Ancestral Mask",
+   "face": 0,
+   "face_name": "Ancestral Mask",
+   "card_hash": "8537d12f42c8e27cc9e3796b27d4e5c6",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant creature",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 4
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 12,
+        "operands": [
+         {
+          "$": "Value",
+          "constant": 2
+         },
+         {
+          "$": "Value",
+          "kind": 2,
+          "filter": {
+           "$": "ObjectFilter",
+           "types_all": 8,
+           "other_than_source": true
+          }
+         }
+        ]
+       },
+       "amount2": {
+        "$": "Value",
+        "kind": 12,
+        "operands": [
+         {
+          "$": "Value",
+          "constant": 2
+         },
+         {
+          "$": "Value",
+          "kind": 2,
+          "filter": {
+           "$": "ObjectFilter",
+           "types_all": 8,
+           "other_than_source": true
+          }
+         }
+        ]
+       },
+       "duration": 0,
+       "text": "gets +2/+2"
+      }
+     ],
+     "text": "Enchanted creature gets +2/+2 for each other enchantment on the battlefield."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

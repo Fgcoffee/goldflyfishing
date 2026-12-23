@@ -1287,6 +1287,29 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "when you cast this spell and when this
+  creature dies", "whenever an opponent casts a spell during your turn and
+  when this creature dies".** A leaves-the-battlefield ability looks back
+  in time and triggers from the battlefield (CR 603.10a, 603.6c), so a
+  "dies" half of this object no longer stops two halves sharing one
+  ability; a "cast this spell" half works on the stack (CR 113.6k), which
+  the engine checks per half. A "during" tail can end the first half before
+  "and when". Eldrazi Repurposer reads and works; Voice of Resurgence and
+  Tombstone Stairwell's triggers read (their effects' own placeholders
+  remain). Refused now as well: a half of this object's that triggers from
+  where it went - discarded (Bartered Cow), exiled, returned to hand,
+  shuffled, revealed - which the ability's other half doesn't share. Tests:
+  `triggers_a_real.test.ts` (Repurposer: cast, then dies, one Spawn each;
+  a Shock cast meanwhile doesn't).
+- **Triggers, list A (23 Dec): "a spell that targets one or more
+  creatures, *those creatures* gain flying".** `remembers_target` for
+  "those <noun>" after "one or more": each of the spell's targets that is
+  such a thing (CR 115.1), players and other objects left out (Storm,
+  Windrider; Dack Fayden's emblem's ability reads too, its emblem still
+  doesn't). Refused: "it"/"that creature" after "one or more" (which?),
+  and "that many" (a count no amount here says). Tests:
+  `triggers_a_real.test.ts` (Storm: Hunt the Weak on two Bears gives both
+  flying, a third Bears doesn't), `tests/rules/test_remembers_target.py`.
 - **Triggers, list A (23 Dec): the effect's "it" is the spell's one
   target; "during your main phase".** "Whenever you cast a spell that
   targets this creature, put a +1/+1 counter on *it*" (Fabled Hero, Sage
@@ -1559,6 +1582,25 @@ things, which I haven't started (for the auditor to decide):
   "named this" isn't a noun the reader has), Reyhan's "dies or is put into
   the command zone, if it had counters ... that many" ("that many" reads as
   the event's amount, not the counters it had).
+- **Triggers, list C (23 Dec): enchanted player, "while it has a
+  counter", compound "if you control".** "Whenever a creature attacks
+  enchanted player" (Curse of Predation, Curse of the Forsaken): `attacked`
+  7, the player the source Aura is attached to (CR 303.4b), attacked
+  directly. "... while this creature has a -1/-1 counter on it"
+  (Bristlebane Battler, Reluctant Dounguard, Moonshadow; "while it has"
+  after the source's own event, Encumbered Reejerey): the source's counters
+  as `trigger_if`, part of the event (CR 603.2). Refused after the source's
+  own leaving (Syr Vondam's "dies ... while its power is 4"). An intervening
+  "if you control ..." that the count reader takes only part of now goes to
+  the condition reader whole: "an artifact and an enchantment" (Naomi, Kami
+  of Terrible Secrets: AND, one artifact enchantment satisfies both), "a
+  Desert or there is a Desert card in your graveyard" (Desert's Hold, Sand
+  Strangler, Gilded Cerodon, Wretched Camel, Unquenchable Thirst). Refused,
+  still off: "no permanents other than this enchantment and ..." (Barren
+  Glory), "named this" (Faerie Miscreant, Biovisionary), "that attacked this
+  turn" (Warrior's Resolve). "A creature you control attacks a player
+  alone" (Yuriko, Blade of the Mighty): attacks alone (CR 506.5) and
+  `attacked` 6; Jiang Yanggu stays off on its body.
 - **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
   blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
   both engines once for each (blocker, attacker) pair with the attacker as

@@ -1,0 +1,181 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a3639381-e401-409e-8f07-0a3bc736c50d",
+ "name": "Desert's Hold",
+ "card_hash": "06c9b80068da1d52cec4eba0e7d6a629",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a3639381-e401-409e-8f07-0a3bc736c50d",
+  "name": "Desert's Hold",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Desert's Hold",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura"
+     ]
+    },
+    "oracle_text": "Enchant creature\nWhen this Aura enters, if you control a Desert or there is a Desert card in your graveyard, you gain 3 life.\nEnchanted creature can't attack or block, and its activated abilities can't be activated.",
+    "colors": 1,
+    "keywords": [
+     "Enchant"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 21593,
+  "scryfall_uri": "https://scryfall.com/card/hou/8/deserts-hold?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a3639381-e401-409e-8f07-0a3bc736c50d",
+   "name": "Desert's Hold",
+   "face": 0,
+   "face_name": "Desert's Hold",
+   "card_hash": "06c9b80068da1d52cec4eba0e7d6a629",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant creature",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 4
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 51,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "text": "gain life"
+      }
+     ],
+     "text": "When this Aura enters, if you control a Desert or there is a Desert card in your graveyard, you gain 3 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 21,
+       "operands": [
+        {
+         "$": "Condition",
+         "kind": 5,
+         "filter": {
+          "$": "ObjectFilter",
+          "subtypes_all": [
+           "Desert"
+          ],
+          "controller": 1
+         },
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "text": "you control ..."
+        },
+        {
+         "$": "Condition",
+         "kind": 2,
+         "filter": {
+          "$": "ObjectFilter",
+          "subtypes_all": [
+           "Desert"
+          ],
+          "zones": {
+           "$set": [
+            3
+           ]
+          },
+          "owner": 1
+         },
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "text": "there are ..."
+        }
+       ],
+       "text": "you control at least 1 Desert and there are at least 1 Desert you own in graveyard"
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "attached-object-static",
+       "text": "Enchanted creature can't attack or block, and its activated abilities can't be activated."
+      }
+     ],
+     "text": "Enchanted creature can't attack or block, and its activated abilities can't be activated."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

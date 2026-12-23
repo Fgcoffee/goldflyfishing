@@ -17,7 +17,8 @@ import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
 import { conditionMet } from "../../src/rules/cr600_spells_and_abilities/triggers";
 import { legalActions } from "../../src/rules/legality";
 import { moveObject } from "../../src/rules/zones";
-import { addCounters, attach, destroy, exile, gainLife, loseLife } from "../../src/rules/cr100_game_concepts/actions";
+import { hasKeyword } from "../../src/rules/cr200_parts_of_a_card/characteristics";
+import { addCounters, attach, destroy, exile, gainLife, loseLife, tap } from "../../src/rules/cr100_game_concepts/actions";
 import { ExtraBoard, extraCard, extraDocument } from "./extra_cards";
 
 function board(): ExtraBoard {
@@ -638,5 +639,143 @@ describe('"if you control no Thopters other than this creature" (CR 603.4)', () 
     b.play("Thopter Assembly", 0);
     upkeep(b);
     expect(triggersFrom(b, assembly)).toBe(0);
+  });
+});
+
+describe('"attacks enchanted player" (CR 303.4b, 508.3a)', () => {
+  function cursed(name: string): [ExtraBoard, GameObject, GameObject] {
+    const b = new ExtraBoard(3);
+    b.game.turn = 1;
+    b.game.activePlayer = 0;
+    for (const p of b.game.players) b.game.agents.set(p.id, new PassingAgent());
+    const curse = b.play(name, 2);
+    curse.attachedPlayer = 1;
+    const bears = b.play("Grizzly Bears", 0);
+    return [b, curse, bears];
+  }
+  function attack(b: ExtraBoard, attacker: GameObject, defender: number): void {
+    b.game.phase = Phase.COMBAT;
+    b.game.step = Step.DECLARE_ATTACKERS;
+    b.game.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map([[attacker.id, defender]]) }));
+    declareAttackers(b.game);
+    settle(b.game);
+  }
+
+  it("Curse of Predation: a creature attacking the enchanted player gets a +1/+1 counter", () => {
+    const [b, curse, bears] = cursed("Curse of Predation");
+    attack(b, bears, 1);
+    expect(triggersFrom(b, curse)).toBe(1);
+    resolveAll(b);
+    expect(counters(now(b.game, bears), "+1/+1")).toBe(1);
+  });
+
+  it("Curse of Predation: attacking another player doesn't trigger it", () => {
+    const [b, curse, bears] = cursed("Curse of Predation");
+    attack(b, bears, 2);
+    expect(triggersFrom(b, curse)).toBe(0);
+  });
+
+  it("Curse of the Forsaken: the attacking creature's controller gains 1 life", () => {
+    const [b, curse, bears] = cursed("Curse of the Forsaken");
+    const life = b.game.players[0]!.life;
+    attack(b, bears, 1);
+    resolveAll(b);
+    expect(triggersFrom(b, curse)).toBe(0);
+    expect(b.game.players[0]!.life).toBe(life + 1);
+  });
+});
+
+describe('"while this creature has a -1/-1 counter on it" (CR 603.2)', () => {
+  it("Bristlebane Battler: another creature entering removes a counter while it has one, not after", () => {
+    const b = board();
+    const battler = b.play("Bristlebane Battler", 0);
+    addCounters(b.game, now(b.game, battler), "-1/-1", 1);
+    moveObject(b.game, b.hand("Grizzly Bears", 0), Zone.BATTLEFIELD);
+    settle(b.game);
+    expect(triggersFrom(b, battler)).toBe(1);
+    resolveAll(b);
+    expect(counters(now(b.game, battler), "-1/-1")).toBe(0);
+    moveObject(b.game, b.hand("Grizzly Bears", 0), Zone.BATTLEFIELD);
+    settle(b.game);
+    expect(triggersFrom(b, battler)).toBe(0);
+  });
+
+  it("Encumbered Reejerey: becoming tapped with a counter on it", () => {
+    const b = board();
+    const reejerey = b.play("Encumbered Reejerey", 0);
+    tap(b.game, now(b.game, reejerey));
+    settle(b.game);
+    const withNone = triggersFrom(b, reejerey);
+    now(b.game, reejerey).tapped = false;
+    addCounters(b.game, now(b.game, reejerey), "-1/-1", 1);
+    tap(b.game, now(b.game, reejerey));
+    settle(b.game);
+    expect([withNone, triggersFrom(b, reejerey)]).toEqual([0, 1]);
+  });
+});
+
+describe('"if you control an artifact and an enchantment", "... or there is a Desert card in your graveyard" (CR 603.4)', () => {
+  it("Kami of Terrible Secrets: needs both; an artifact alone isn't enough", () => {
+    const b = board();
+    b.play("Sol Ring", 0);
+    const kami = moveObject(b.game, b.hand("Kami of Terrible Secrets", 0), Zone.BATTLEFIELD);
+    settle(b.game);
+    expect(triggersFrom(b, kami)).toBe(0);
+
+    const c = board();
+    c.play("Sol Ring", 0);
+    c.play("Curse of Predation", 0);
+    const kami2 = moveObject(c.game, c.hand("Kami of Terrible Secrets", 0), Zone.BATTLEFIELD);
+    settle(c.game);
+    expect(triggersFrom(c, kami2)).toBe(1);
+  });
+
+  it("Desert's Hold: a Desert in the graveyard is enough", () => {
+    const b = board();
+    createObject(b.game, extraCard("Desert"), 0, Zone.GRAVEYARD);
+    const hold = moveObject(b.game, b.hand("Desert's Hold", 0), Zone.BATTLEFIELD);
+    settle(b.game);
+    expect(triggersFrom(b, hold)).toBe(1);
+
+    const c = board();
+    const hold2 = moveObject(c.game, c.hand("Desert's Hold", 0), Zone.BATTLEFIELD);
+    settle(c.game);
+    expect(triggersFrom(c, hold2)).toBe(0);
+  });
+});
+
+describe('"attacks a player alone" (CR 506.5, 508.3a)', () => {
+  function attackers(b: ExtraBoard, plan: [GameObject, number | { permanent: number }][]): void {
+    b.game.phase = Phase.COMBAT;
+    b.game.step = Step.DECLARE_ATTACKERS;
+    b.game.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map(plan.map(([o, d]) => [o.id, d])) }));
+    declareAttackers(b.game);
+    settle(b.game);
+  }
+
+  it("Yuriko: one creature attacking a player alone gains double strike", () => {
+    const b = board();
+    const yuriko = b.play("Yuriko, Blade of the Mighty", 0);
+    const bears = b.play("Grizzly Bears", 0);
+    attackers(b, [[bears, 1]]);
+    expect(triggersFrom(b, yuriko)).toBe(1);
+    resolveAll(b);
+    expect(hasKeyword(b.chars(now(b.game, bears)), "Double strike")).toBe(true);
+  });
+
+  it("Yuriko: two attackers, or one attacking a planeswalker, don't trigger it", () => {
+    const b = board();
+    const yuriko = b.play("Yuriko, Blade of the Mighty", 0);
+    const bears = b.play("Grizzly Bears", 0);
+    const other = b.play("Grizzly Bears", 0);
+    attackers(b, [[bears, 1], [other, 1]]);
+    expect(triggersFrom(b, yuriko)).toBe(0);
+
+    const c = board();
+    const y2 = c.play("Yuriko, Blade of the Mighty", 0);
+    const bears2 = c.play("Grizzly Bears", 0);
+    const jace = c.play("Jace Beleren", 1);
+    attackers(c, [[bears2, { permanent: jace.id }]]);
+    expect(triggersFrom(c, y2)).toBe(0);
   });
 });

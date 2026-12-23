@@ -31,6 +31,7 @@ import { characteristicsOf } from "./layers";
 import { execute, newResolution, type Resolution } from "./resolve";
 import { asOverloaded, auraTargetEffect, illegalTargets, isOverloaded, spellEffects, targetedNodes, targetingEffects, targetStillLegal } from "./targeting";
 import { checkInterveningIf, subjectOf } from "./triggers";
+import { matches } from "../match/matching";
 import type { Characteristics } from "../cr200_parts_of_a_card/characteristics";
 
 const TRIGGERED: number = ir("AbilityKind.TRIGGERED");
@@ -113,7 +114,7 @@ function resolveAbility(game: Game, obj: GameObject): void {
     remembered: stillWhereExpected(game, ability, triggerEvent), // CR 603.7c
   });
   if (resolution.remembered.length === 0 && list(ability.remembered).length === 0) {
-    resolution.remembered = triggerSubject(game, ability, triggerEvent, obj.source);
+    resolution.remembered = triggerSubject(game, ability, triggerEvent, obj.source, obj.controller);
   }
   // CR 107.3a: an X in an activation cost is the announced value.
   withAnnouncedX(game, obj.source, ability, obj.xValue, () => execute(resolution, list(ability.effects)));
@@ -122,12 +123,12 @@ function resolveAbility(game: Game, obj: GameObject): void {
 }
 
 /** What "it" means in a triggered ability: the object its event was about (CR 603.2, 608.2h). */
-function triggerSubject(game: Game, ability: Ability, e: GameEvent | null, source: ObjectId): ObjectId[] {
+function triggerSubject(game: Game, ability: Ability, e: GameEvent | null, source: ObjectId, controller: PlayerId): ObjectId[] {
   if (num(ability.kind) !== TRIGGERED || e === null) return [];
   // CR 603.12: a reflexive ability is about what its creator had just acted on.
   if (e.kind === ABILITY_TRIGGERED_EVENT && e.data.length > 0) return e.data.filter((d): d is number => typeof d === "number");
   const trigger = ability.trigger;
-  if (trigger != null && trigger.remembers_target) return spellsTarget(game, trigger, e, source);
+  if (trigger != null && trigger.remembers_target) return spellsTarget(game, trigger, e, source, controller);
   if (trigger != null && trigger.subject == null && trigger.source != null) {
     // "Whenever a creature you control deals combat damage ... that creature": the cause.
     const cause = e.source ? game.objects.get(e.source) : undefined;
@@ -140,19 +141,21 @@ function triggerSubject(game: Game, ability: Ability, e: GameEvent | null, sourc
 /**
  * "Whenever you cast a spell that targets this creature, put a +1/+1 counter
  * on it": the one object the spell targets that the trigger asked about, as
- * chosen while it was cast (CR 601.2c, 115.1) - this creature, or the single
- * target of "targets only a single creature". One that has since changed
- * zones is a new object (CR 400.7), and is not it. Python `_spell_target`.
+ * chosen while it was cast (CR 601.2c, 115.1) - this creature, the single
+ * target of "targets only a single creature", or for "one or more creatures,
+ * those creatures" each of its targets that is one. One that has since
+ * changed zones is a new object (CR 400.7), and is not it. Python `_spell_target`.
  */
-function spellsTarget(game: Game, trigger: NonNullable<Ability["trigger"]>, e: GameEvent, source: ObjectId): ObjectId[] {
+function spellsTarget(game: Game, trigger: NonNullable<Ability["trigger"]>, e: GameEvent, source: ObjectId, controller: PlayerId): ObjectId[] {
   const spell = game.objects.get(e.objectId);
   const named = trigger.subject?.targets_matching;
   if (spell === undefined || named == null) return [];
   const chosen = [...new Set(spell.targets.flat())].filter((t) => t > 0);
-  const wanted = named.source_only ? chosen.filter((t) => t === source) : trigger.subject?.targets_only ? chosen : [];
-  return wanted.filter((t) => {
+  return chosen.filter((t) => {
     const obj = game.objects.get(t);
-    return obj !== undefined && isLive(obj);
+    if (obj === undefined || !isLive(obj)) return false;
+    if (named.source_only) return t === source;
+    return trigger.subject?.targets_only === true || matches(game, obj, named, { source, controller });
   });
 }
 
