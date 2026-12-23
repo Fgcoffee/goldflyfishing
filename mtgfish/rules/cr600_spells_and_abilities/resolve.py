@@ -105,27 +105,78 @@ class Resolution:
         return ()
 
 
+#: Instructions that ask whether the one before them was carried out.
+_ASKS_WHETHER_DONE = frozenset(
+    {EffectKind.IF_YOU_DO, EffectKind.IF_YOU_DONT, EffectKind.REFLEXIVE_TRIGGER}
+)
+
+#: Instructions that are announced as events whenever they do anything, so
+#: nothing announced is nothing done.
+_ANNOUNCED_IF_DONE = frozenset(
+    {
+        EffectKind.SACRIFICE,
+        EffectKind.DISCARD,
+        EffectKind.EXILE,
+        EffectKind.RETURN_TO_HAND,
+        EffectKind.DESTROY,
+        EffectKind.PUT_ONTO_BATTLEFIELD,
+        EffectKind.TAP,
+        EffectKind.UNTAP,
+        EffectKind.MILL,
+        EffectKind.REMOVE_COUNTERS,
+    }
+)
+
+
+def _skip_targets(resolution: Resolution, effects: tuple[Effect, ...]) -> None:
+    """Pass over the targets of instructions that aren't followed: they were
+    chosen with the rest (CR 601.2c), and what comes after has its own."""
+    from .cr601_casting import targeted_nodes
+
+    modes = getattr(resolution.stack_object, "chosen_modes", None) or None
+    resolution.target_index += len(targeted_nodes(effects, modes))
+
+
 def execute(resolution: Resolution, effects: tuple[Effect, ...]) -> None:
     """Run a list of effects in order (CR 608.2a)."""
     for index, effect in enumerate(effects):
-        # CR 608.2c: instructions are followed one after another, so what one
-        # does does not happen at the same time as what the next does - a
-        # "whenever one or more" ability sees them as separate (CR 603.2c).
-        resolution.game.event_batch += 1
-        # CR 701.19c: "Destroy all creatures. They can't be regenerated." The
-        # second sentence is read as a prohibition on what the destroy acted
-        # on, which exists only once the destroy has run - too late for the
-        # shields it was meant to stop. The destroy reads it ahead instead.
-        if effect.kind is EffectKind.DESTROY and _forbids_regenerating_them(
-            effects[index + 1 : index + 2]
-        ):
-            resolution.unregenerable = True
-            try:
-                execute_one(resolution, effect)
-            finally:
-                resolution.unregenerable = False
-            continue
-        execute_one(resolution, effect)
+        following = effects[index + 1] if index + 1 < len(effects) else None
+        asked = (
+            following is not None
+            and following.kind in _ASKS_WHETHER_DONE
+            and effect.kind not in _ASKS_WHETHER_DONE
+        )
+        if asked:
+            # What an earlier "may" came to says nothing about this one; a
+            # "may" or a payment here records its own answer.
+            resolution.did_it = None
+        before = resolution.game.events_emitted
+        _execute_at(resolution, effects, index)
+        if asked and resolution.did_it is None and effect.kind in _ANNOUNCED_IF_DONE:
+            # "Sacrifice a creature. If you do, ..." (CR 608.2c).
+            resolution.did_it = resolution.game.events_emitted != before
+
+
+def _execute_at(resolution: Resolution, effects: tuple[Effect, ...], index: int) -> None:
+    effect = effects[index]
+    # CR 608.2c: instructions are followed one after another, so what one does
+    # does not happen at the same time as what the next does - a "whenever one
+    # or more" ability sees them as separate (CR 603.2c).
+    resolution.game.event_batch += 1
+    # CR 701.19c: "Destroy all creatures. They can't be regenerated." The
+    # second sentence is read as a prohibition on what the destroy acted on,
+    # which exists only once the destroy has run - too late for the shields it
+    # was meant to stop. The destroy reads it ahead instead.
+    if effect.kind is EffectKind.DESTROY and _forbids_regenerating_them(
+        effects[index + 1 : index + 2]
+    ):
+        resolution.unregenerable = True
+        try:
+            execute_one(resolution, effect)
+        finally:
+            resolution.unregenerable = False
+        return
+    execute_one(resolution, effect)
 
 
 def _forbids_regenerating_them(following: tuple[Effect, ...]) -> bool:
@@ -796,7 +847,9 @@ def _do_conditional(resolution: Resolution, effect: Effect) -> None:
         resolution.remembered = chosen
     if _condition_holds(resolution, effect):
         execute(resolution, effect.children)
+        _skip_targets(resolution, effect.otherwise)
     else:
+        _skip_targets(resolution, effect.children)
         execute(resolution, effect.otherwise)
 
 
@@ -820,6 +873,7 @@ def _do_optional(resolution: Resolution, effect: Effect) -> None:
         execute(resolution, effect.children)
     else:
         resolution.did_it = False
+        _skip_targets(resolution, effect.children)
 
 
 #: "May" scopes still decided by the ability's controller: "you may", and the
@@ -845,10 +899,12 @@ def _another_player_may(resolution: Resolution, effect: Effect) -> None:
     referent that no longer exists - means nothing happens.
     """
     game = resolution.game
+    resolution.did_it = False
     for player_id in _players(resolution, effect):
         agent = game.agent_for(player_id)
         if agent is not None and not agent.choose_optional(game, player_id, effect):
             continue
+        resolution.did_it = True
         saved = resolution.controller
         resolution.controller = player_id
         try:
@@ -1714,7 +1770,7 @@ def _do_become_prepared(resolution: Resolution, effect: Effect) -> None:
 
 
 def _do_reflexive_trigger(resolution: Resolution, effect: Effect) -> None:
-    """CR 603.9: a reflexive triggered ability - the "when you do" half.
+    """CR 603.12: a reflexive triggered ability - the "when you do" half.
 
     "You may sacrifice a creature. When you do, draw a card." The second
     sentence is not a delayed trigger waiting for an event: it triggers
@@ -2589,19 +2645,32 @@ def _do_become_monarch(resolution: Resolution, effect: Effect) -> None:
         game.emit(Event(EventKind.BECAME_MONARCH, player=player_id))
 
 
+def _do_if_you_do(resolution: Resolution, effect: Effect) -> None:
+    """"You may sacrifice a creature. If you do, ..." - the next instruction
+    of this same resolution, followed only if the last was done (CR 608.2c)."""
+    if resolution.did_it is False or (
+        not resolution.remembered and effect.condition.is_always is False
+    ):
+        _skip_targets(resolution, effect.children)
+        return
+    done = resolution.did_it
+    execute(resolution, effect.children)
+    resolution.did_it = done
+
+
 def _do_if_you_dont(resolution: Resolution, effect: Effect) -> None:
-    """"You may sacrifice a creature. If you don't, ..." (CR 603.9, inverted).
+    """"You may sacrifice a creature. If you don't, ..." (CR 608.2c).
 
     Fires precisely when the preceding optional action was *not* taken, which
     the resolution records the same way the positive form reads it: an action
     that happened leaves something remembered.
     """
-    if resolution.did_it is not None:
-        if resolution.did_it:
-            return
-    elif resolution.remembered:
+    if resolution.did_it or (resolution.did_it is None and resolution.remembered):
+        _skip_targets(resolution, effect.children)
         return
+    done = resolution.did_it
     execute(resolution, effect.children)
+    resolution.did_it = done
 
 
 def _do_pay_cost(resolution: Resolution, effect: Effect) -> None:
@@ -4137,6 +4206,7 @@ EXECUTORS: dict[EffectKind, Executor] = {
     EffectKind.BECOME_MONARCH: _do_become_monarch,
     EffectKind.START_ENGINES: _do_start_engines,
     EffectKind.PAY_COST: _do_pay_cost,
+    EffectKind.IF_YOU_DO: _do_if_you_do,
     EffectKind.IF_YOU_DONT: _do_if_you_dont,
     EffectKind.ADD_ENERGY: _do_add_energy,
     EffectKind.EXTRA_LAND_DROP: _do_extra_land_drop,

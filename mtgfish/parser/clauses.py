@@ -468,8 +468,8 @@ def pile_references_ok(effects, have_pile: bool = False, local: bool = False) ->
     something only after a look, a reveal or a mill *in the same
     resolution*. Two shapes are refused:
 
-    * a pile reference with no pile before it - including one inside an "if
-      you do", which the engine resolves as a separate triggered ability;
+    * a pile reference with no pile before it - including one inside a "when
+      you do", which is a separate triggered ability (CR 603.12);
     * "the rest" anywhere but alongside the instruction that made the pile.
       "You may put a land from among them onto the battlefield. If you
       don't, put a card from among them into your hand. Put the rest on the
@@ -482,7 +482,7 @@ def pile_references_ok(effects, have_pile: bool = False, local: bool = False) ->
     """
     previous = None
     for effect in effects:
-        if effect.kind in (EffectKind.IF_YOU_DONT, EffectKind.REFLEXIVE_TRIGGER) and (
+        if effect.kind in (EffectKind.IF_YOU_DO, EffectKind.IF_YOU_DONT, EffectKind.REFLEXIVE_TRIGGER) and (
             previous is not None
             and previous.kind is EffectKind.OPTIONAL
             and any(_uses_pile(node) for node in previous.walk())
@@ -4233,7 +4233,7 @@ def _you_may(stream: Stream) -> Effect | None:
 def _if_it_happened(stream: Stream) -> Effect | None:
     """"If a card is exiled this way, ...", "If a creature dies this way, ...".
 
-    CR 603.9's reflexive shape written about the *object* the preceding
+    "If you do" (CR 608.2c) written about the *object* the preceding
     effect acted on rather than about the player's choice. "This way" is the
     giveaway: it refers back to what just happened, which the resolution
     already remembers, so the condition is whether anything was acted on -
@@ -4271,8 +4271,8 @@ def _if_it_happened(stream: Stream) -> Effect | None:
         return None
     children = tuple(body)
     if spec is not _ANYTHING:
-        # The reflexive ability is about what the resolution acted on
-        # (CR 603.12), so "a creature card" is asked of those objects.
+        # This is about what the resolution acted on, so "a creature card"
+        # is asked of those objects.
         children = (
             Effect(
                 EffectKind.CONDITIONAL,
@@ -4287,7 +4287,7 @@ def _if_it_happened(stream: Stream) -> Effect | None:
             ),
         )
     return Effect(
-        EffectKind.REFLEXIVE_TRIGGER,
+        EffectKind.IF_YOU_DO,
         children=children,
         condition=Condition(
             kind=ConditionKind.NEVER, text="if it happened this way"
@@ -4392,7 +4392,7 @@ def _this_way_object(stream: Stream):
 def _if_you_dont(stream: Stream) -> Effect | None:
     """"If you don't, <effect>." - the other half of an optional action.
 
-    CR 603.9's reflexive trigger has a negative twin: "You may sacrifice a
+    "If you do" has a negative twin: "You may sacrifice a
     creature. If you don't, draw a card." Only the positive form was read, so
     every card that punishes declining an option failed - and these are
     common, because "may ... if you don't" is how a drawback is written.
@@ -4490,22 +4490,26 @@ def _additional_land(stream: Stream) -> Effect | None:
 
 @clause("if-you-do")
 def _if_you_do(stream: Stream) -> Effect | None:
-    """"If you do, draw a card." - CR 603.9's reflexive trigger.
+    """"If you do, draw a card." and "When you do, draw a card."
 
-    Not a delayed trigger and not a plain sequence: it happens *because* the
-    preceding optional action was taken, and not at all if it was not.
+    Both happen *because* the preceding action was taken, and not at all if
+    it was not. "If" goes on with the same resolution (CR 608.2c); "when" is
+    a reflexive triggered ability, put on the stack afterwards with targets
+    of its own (CR 603.12).
     """
     mark = stream.mark()
-    if not (stream.accept_phrase("if you do") or stream.accept_phrase("when you do")):
+    if stream.accept_phrase("if you do"):
+        kind, text = EffectKind.IF_YOU_DO, "if you do"
+    elif stream.accept_phrase("when you do"):
+        kind, text = EffectKind.REFLEXIVE_TRIGGER, "when you do"
+    else:
         return None
     stream.skip_punct(",")
     inner = parse_effects(stream)
     if inner is None:
         stream.reset(mark)
         return None
-    return Effect(
-        EffectKind.REFLEXIVE_TRIGGER, children=tuple(inner), text="if you do"
-    )
+    return Effect(kind, children=tuple(inner), text=text)
 
 
 # ---------------------------------------------------------------------------
@@ -7101,11 +7105,14 @@ def _choose_a_type(stream: Stream) -> Effect | None:
         kind = "land type"
     elif stream.accept("color", "colour"):
         kind = "color"
-        # "choose a color other than blue" - the exclusion narrows the menu
-        # and nothing later reads it, so it is consumed rather than modelled.
+        # "choose a color other than blue" (the Thriving lands): the colour
+        # barred rides along as a second keyword, "not blue".
         look = stream.mark()
         if stream.accept("other") and stream.accept("than"):
-            if not _colour_word(stream):
+            barred = stream.peek().lower
+            if _colour_word(stream):
+                restriction = (f"not {barred}",)
+            else:
                 stream.reset(look)
         else:
             stream.reset(look)

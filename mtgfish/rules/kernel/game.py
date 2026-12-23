@@ -343,6 +343,9 @@ class Game:
     #: Where the simulator watches from. ``None`` in ordinary play and in the
     #: rules tests, so nothing pays for statistics it does not want.
     observer: object = None
+    #: How many events have been announced: two readings of it say whether
+    #: anything happened in between ("if you do", CR 608.2c).
+    events_emitted: int = 0
 
     class_levels: dict[ObjectId, int] = field(default_factory=dict)
     solved_permanents: set[ObjectId] = field(default_factory=set)
@@ -1193,6 +1196,7 @@ class Game:
         consumer and the hot loop runs this millions of times a run - a list
         walk and a virtual call per event is real money at 10,000 games.
         """
+        self.events_emitted += 1
         self.log.record(self, str(event), kind="event", player=event.player)
         if self.observer is not None:
             self.observer(self, event)

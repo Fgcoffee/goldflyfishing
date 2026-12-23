@@ -831,12 +831,20 @@ def targeted_nodes(effects, chosen_modes: tuple[int, ...] | None = None) -> list
             return
         if node.is_targeted and not node.same_target:
             out.append(node)
+        if node.kind in _TRIGGERS_LATER:
+            # CR 603.3d, 603.7: a "when you do" ability or a delayed one has
+            # its targets chosen as it goes on the stack, not now.
+            return
         for child in node.children + node.otherwise:
             visit(child)
 
     for effect in effects:
         visit(effect)
     return out
+
+
+#: Instructions that set up a triggered ability of its own.
+_TRIGGERS_LATER = frozenset({EffectKind.REFLEXIVE_TRIGGER, EffectKind.DELAYED_TRIGGER})
 
 
 def spell_effects(game: Game, spell: GameObject) -> list:

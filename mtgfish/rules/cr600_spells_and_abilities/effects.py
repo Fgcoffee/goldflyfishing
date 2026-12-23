@@ -185,8 +185,8 @@ class EffectKind(IntEnum):
     #: spells cost: reading a payment as a cost modification produces a card
     #: that taxes the table instead of one that spends two mana.
     PAY_COST = 200
-    #: "If you don't, ..." - the negative twin of a reflexive trigger
-    #: (CR 603.9). Its own opcode rather than an inverted condition, because
+    #: "If you don't, ..." - the negative twin of ``IF_YOU_DO``
+    #: (CR 608.2c). Its own opcode rather than an inverted condition, because
     #: "did the player decline?" is a fact about this resolution and not a
     #: question about the game state, and encoding it as a condition would
     #: mean every condition evaluator had to learn about resolutions.
@@ -196,6 +196,12 @@ class EffectKind(IntEnum):
     #: "ignore the lowest" are all one ability (CR 706.3b), so splitting them
     #: would mean an ability that could half-happen.
     ROLL_DICE = 202
+
+    #: "You may sacrifice a creature. If you do, draw a card.": the next
+    #: instruction of the same resolution, followed only if the one before it
+    #: was carried out (CR 608.2c). Not "when you do", which is an ability of
+    #: its own (CR 603.12, ``REFLEXIVE_TRIGGER``).
+    IF_YOU_DO = 204
 
     # -- card-type designations (CR 716, 719) -------------------------------
     #: A Class's level (CR 716.2a). A designation on the permanent, not a
@@ -219,7 +225,7 @@ class EffectKind(IntEnum):
     #: CR 603.7: set up an ability that fires later. The condition lives in
     #: ``trigger``; what it does lives in ``children``.
     DELAYED_TRIGGER = 213
-    #: CR 603.9: "when you do, ..." - a reflexive trigger, created and
+    #: CR 603.12: "when you do, ..." - a reflexive trigger, created and
     #: triggered during a resolution rather than watching the event stream.
     REFLEXIVE_TRIGGER = 219
     #: CR 723.1: control another player's next turn (Mindslaver).

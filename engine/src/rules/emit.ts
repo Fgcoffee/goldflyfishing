@@ -29,8 +29,15 @@ export function installTriggerCollector(collector: TriggerCollector | null): voi
   collectTriggers = collector ?? DEFAULT_COLLECTOR;
 }
 
+/**
+ * How many events have been announced, in any game: two readings of it say
+ * whether anything happened in between ("if you do", CR 608.2c).
+ */
+export let eventsEmitted = 0;
+
 /** Announce that something happened. */
 export function emit(game: Game, e: GameEvent): void {
+  eventsEmitted += 1;
   logRecord(game, eventText(e), { kind: "event", player: e.player });
   if (game.observer !== null) game.observer(game, e);
   recordThisTurn(game, e);

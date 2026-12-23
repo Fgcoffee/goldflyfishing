@@ -113,6 +113,9 @@ class _State:
     player: object = None
     #: What "its" would mean: one of the referent names above, or None.
     obj: object = None
+    #: The state at the end of the last "you may ...", had it been done:
+    #: what an "if you do" after it goes on from.
+    done: "_State | None" = None
 
 
 class Unbound(Exception):
@@ -292,6 +295,14 @@ def _bind_children(effect: Effect, state: _State) -> dict:
     # same thing.
     out = {}
     after: list[_State] = []
+    if kind is EffectKind.IF_YOU_DO and state.done is not None:
+        # The "may" before it was carried out, so what that established is
+        # certain here (CR 608.2c).
+        local = _State(state.done.player, state.done.obj)
+        out["children"] = tuple(_bind_run(effect.children, local))
+        state.player = state.player if local.player == state.player else AMBIGUOUS
+        state.obj = state.obj if local.obj == state.obj else AMBIGUOUS
+        return out
     for name in ("children", "otherwise"):
         branch = getattr(effect, name)
         if not branch:
@@ -307,6 +318,8 @@ def _bind_children(effect: Effect, state: _State) -> dict:
         local = _State(state.player, state.obj)
         out[name] = tuple(_bind_run(branch, local))
         after.append(local)
+    if kind is EffectKind.OPTIONAL and after:
+        state.done = after[0]
     for local in after:
         if local.player != state.player:
             state.player = AMBIGUOUS

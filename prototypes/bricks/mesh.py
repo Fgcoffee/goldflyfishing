@@ -14,7 +14,7 @@ settle "that player", "its controller" and "it" (``referents``,
    longest it can), and its player reader reads each "X" in the glue.
 3. **Wrapped the old parser's way.** "may" -> OPTIONAL (whoever chooses carries
    it out as "you", CR 608.2d), "unless X pays" -> UNLESS_PAYS around it, "if
-   you do" -> REFLEXIVE_TRIGGER, "if they don't" -> IF_YOU_DONT.
+   you do" -> IF_YOU_DO, "if they don't" -> IF_YOU_DONT.
 
 Everything after (binding pronouns, lifting a static condition, the checks that
 refuse a reading) runs on the mesh's reading exactly as on the old one.
@@ -2561,7 +2561,7 @@ def read_sentences(
                 done = slots["neg"] in ("do", "does", "did")
                 reflexive = (
                     Effect(
-                        kind=EffectKind.REFLEXIVE_TRIGGER if done else EffectKind.IF_YOU_DONT,
+                        kind=EffectKind.IF_YOU_DO if done else EffectKind.IF_YOU_DONT,
                         children=tuple(body),
                     ),
                 )
@@ -2569,7 +2569,7 @@ def read_sentences(
                     # "If you do, A. Otherwise, B.": B is "if you don't, B" (and the reverse)
                     reflexive += (
                         Effect(
-                            kind=EffectKind.IF_YOU_DONT if done else EffectKind.REFLEXIVE_TRIGGER,
+                            kind=EffectKind.IF_YOU_DONT if done else EffectKind.IF_YOU_DO,
                             children=tuple(otherwise),
                         ),
                     )
@@ -2631,7 +2631,7 @@ def read_sentences(
             out
             and got
             and out[-1].kind is EffectKind.DELAYED_TRIGGER
-            and got[0].kind in (EffectKind.REFLEXIVE_TRIGGER, EffectKind.IF_YOU_DONT)
+            and got[0].kind in (EffectKind.IF_YOU_DO, EffectKind.REFLEXIVE_TRIGGER, EffectKind.IF_YOU_DONT)
         ):
             # "At the beginning of the next end step, put it on the bottom of your
             # library. When you do, draw a card.": done or not in the delayed trigger,

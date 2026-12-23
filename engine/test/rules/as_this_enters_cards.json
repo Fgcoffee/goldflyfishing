@@ -1,0 +1,1788 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 10,
+   "commander_legal": true,
+   "edhrec_rank": 62,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Steam Vents",
+     "oracle_text": "({T}: Add {U} or {R}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+     "produced_mana": [
+      "R",
+      "U"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Island",
+       "Mountain"
+      ],
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Steam Vents",
+   "oracle_id": "17039058-822d-409f-938c-b727a366ba63",
+   "scryfall_uri": "https://scryfall.com/card/trk/298/steam-vents?utm_source=api"
+  },
+  "card_hash": "fea69e7c99214dc8becd6a0c149228b9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 2
+            },
+            "kind": 52,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "pay life"
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "duration": 0,
+            "kind": 70,
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "enters tapped"
+           }
+          ],
+          "kind": 201,
+          "text": "if you don't"
+         }
+        ],
+        "kind": 0,
+        "text": "as this enters"
+       }
+      ],
+      "kind": 3,
+      "text": "As this land enters, you may pay 2 life. If you don't, it enters tapped."
+     }
+    ],
+    "card_hash": "fea69e7c99214dc8becd6a0c149228b9",
+    "face": 0,
+    "face_name": "Steam Vents",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Steam Vents",
+    "oracle_id": "17039058-822d-409f-938c-b727a366ba63"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Steam Vents",
+  "oracle_id": "17039058-822d-409f-938c-b727a366ba63"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 6,
+   "commander_legal": true,
+   "edhrec_rank": 5205,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Secluded Glen",
+     "oracle_text": "As this land enters, you may reveal a Faerie card from your hand. If you don't, this land enters tapped.\n{T}: Add {U} or {B}.",
+     "produced_mana": [
+      "B",
+      "U"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Secluded Glen",
+   "oracle_id": "09f52275-99e6-45e0-b2db-cafe26d5fb91",
+   "scryfall_uri": "https://scryfall.com/card/lrw/271/secluded-glen?utm_source=api"
+  },
+  "card_hash": "8aeab89a623f7c36f8ab05db3845b001",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 25,
+            "targets": {
+             "$": "ObjectFilter",
+             "owner": 1,
+             "subtypes_all": [
+              "Faerie"
+             ],
+             "zones": {
+              "$set": [
+               1
+              ]
+             }
+            },
+            "text": "reveal"
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "duration": 0,
+            "kind": 70,
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "enters tapped"
+           }
+          ],
+          "kind": 201,
+          "text": "if you don't"
+         }
+        ],
+        "kind": 0,
+        "text": "as this enters"
+       }
+      ],
+      "kind": 3,
+      "text": "As this land enters, you may reveal a Faerie card from your hand. If you don't, this land enters tapped."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "colors": 2,
+          "kind": 120,
+          "mana_produced": [
+           "{U}"
+          ],
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add {U}"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "colors": 4,
+          "kind": 120,
+          "mana_produced": [
+           "{B}"
+          ],
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add {B}"
+         }
+        ],
+        "kind": 3,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add one of several"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {U} or {B}."
+     }
+    ],
+    "card_hash": "8aeab89a623f7c36f8ab05db3845b001",
+    "face": 0,
+    "face_name": "Secluded Glen",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Secluded Glen",
+    "oracle_id": "09f52275-99e6-45e0-b2db-cafe26d5fb91"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Secluded Glen",
+  "oracle_id": "09f52275-99e6-45e0-b2db-cafe26d5fb91"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 20954,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Overlaid Terrain",
+     "oracle_text": "As this enchantment enters, sacrifice all lands you control.\nLands you control have \"{T}: Add two mana of any one color.\"",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Overlaid Terrain",
+   "oracle_id": "e5818ab3-8c37-4063-9e9d-cbe4ae0bba14",
+   "scryfall_uri": "https://scryfall.com/card/nem/108/overlaid-terrain?utm_source=api"
+  },
+  "card_hash": "8630ecddfb7e106cfdf64a11c8976666",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 16
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "kind": 0,
+        "text": "as this enters"
+       }
+      ],
+      "kind": 3,
+      "text": "As this enchantment enters, sacrifice all lands you control."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "kind": 1,
+             "text": "{T}"
+            }
+           ]
+          },
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 2
+            },
+            "colors": 31,
+            "kind": 120,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "add mana of any color"
+           }
+          ],
+          "is_mana_ability": true,
+          "kind": 1,
+          "text": "{T} : Add two mana of any one color ."
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 16
+        },
+        "text": "gains {T} : Add two mana of any one color ."
+       }
+      ],
+      "kind": 3,
+      "text": "Lands you control have \"{T}: Add two mana of any one color.\""
+     }
+    ],
+    "card_hash": "8630ecddfb7e106cfdf64a11c8976666",
+    "face": 0,
+    "face_name": "Overlaid Terrain",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Overlaid Terrain",
+    "oracle_id": "e5818ab3-8c37-4063-9e9d-cbe4ae0bba14"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Overlaid Terrain",
+  "oracle_id": "e5818ab3-8c37-4063-9e9d-cbe4ae0bba14"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 24143,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Living Lore",
+     "oracle_text": "As this creature enters, exile an instant or sorcery card from your graveyard.\nLiving Lore's power and toughness are each equal to the exiled card's mana value.\nWhenever this creature deals combat damage, you may sacrifice it. If you do, you may cast the exiled card without paying its mana cost.",
+     "power": "*",
+     "toughness": "*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Avatar"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Living Lore",
+   "oracle_id": "7c48c341-1d56-4210-9d86-181ebb206098",
+   "scryfall_uri": "https://scryfall.com/card/c21/121/living-lore?utm_source=api"
+  },
+  "card_hash": "cbbaa327f973fed13a631968b28e4c21",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 30,
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "owner": 1,
+           "types_any": 192,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "text": "exile"
+         }
+        ],
+        "kind": 0,
+        "text": "as this enters"
+       }
+      ],
+      "kind": 3,
+      "text": "As this creature enters, exile an instant or sorcery card from your graveyard."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power and toughness are each equal to the exiled card's mana value."
+       }
+      ],
+      "kind": 3,
+      "text": "its power and toughness are each equal to the exiled card's mana value."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "drawback"
+        ],
+        "kind": 998,
+        "rule": "unread-trigger-this-creature-deals",
+        "text": "Whenever this creature deals combat damage"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 103,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true,
+           "zones": {
+            "$set": [
+             5
+            ]
+           }
+          },
+          "text": "you may play it"
+         }
+        ],
+        "kind": 204,
+        "text": "if you do"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature deals combat damage, you may sacrifice it. If you do, you may cast the exiled card without paying its mana cost.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "text": "Whenever this creature deals combat damage"
+      }
+     }
+    ],
+    "card_hash": "cbbaa327f973fed13a631968b28e4c21",
+    "face": 0,
+    "face_name": "Living Lore",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "reason": "unreadable trigger condition",
+      "remaining": [
+       "Whenever",
+       "this",
+       "creature",
+       "deals",
+       "combat",
+       "damage",
+       ",",
+       "you",
+       "may",
+       "sacrifice",
+       "it",
+       ".",
+       "If",
+       "you",
+       "do",
+       ",",
+       "you",
+       "may",
+       "cast",
+       "the",
+       "exiled",
+       "card",
+       "without",
+       "paying",
+       "its",
+       "mana",
+       "cost",
+       "."
+      ],
+      "rule": "trigger",
+      "text": "Whenever this creature deals combat damage, you may sacrifice it. If you do, you may cast the exiled card without paying its mana cost."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Living Lore",
+    "oracle_id": "7c48c341-1d56-4210-9d86-181ebb206098"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Living Lore",
+  "oracle_id": "7c48c341-1d56-4210-9d86-181ebb206098"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 17676,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Indestructible"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Phylactery Lich",
+     "oracle_text": "Indestructible\nAs this creature enters, put a phylactery counter on an artifact you control.\nWhen you control no permanents with phylactery counters on them, sacrifice this creature.",
+     "power": "5",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Zombie"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Phylactery Lich",
+   "oracle_id": "520c4d88-34b6-4a26-81ca-65eb8b10461c",
+   "scryfall_uri": "https://scryfall.com/card/m19/113/phylactery-lich?utm_source=api"
+  },
+  "card_hash": "82bab953e3ab6b3eecc300d06e8c9626",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Indestructible",
+      "kind": 3,
+      "text": "Indestructible"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "phylactery",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 1
+          },
+          "text": "add counters"
+         }
+        ],
+        "kind": 0,
+        "text": "as this enters"
+       }
+      ],
+      "kind": 3,
+      "text": "As this creature enters, put a phylactery counter on an artifact you control."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "drawback"
+        ],
+        "kind": 998,
+        "rule": "unread-trigger-you-control-no",
+        "text": "When you control no permanents with phylactery counters on them"
+       },
+       {
+        "$": "Effect",
+        "kind": 31,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "sacrifice"
+       }
+      ],
+      "kind": 2,
+      "text": "When you control no permanents with phylactery counters on them, sacrifice this creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "text": "When you control no permanents with phylactery counters on them"
+      }
+     }
+    ],
+    "card_hash": "82bab953e3ab6b3eecc300d06e8c9626",
+    "face": 0,
+    "face_name": "Phylactery Lich",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "reason": "unreadable trigger condition",
+      "remaining": [
+       "When",
+       "you",
+       "control",
+       "no",
+       "permanents",
+       "with",
+       "phylactery",
+       "counters",
+       "on",
+       "them",
+       ",",
+       "sacrifice",
+       "this",
+       "creature",
+       "."
+      ],
+      "rule": "trigger",
+      "text": "When you control no permanents with phylactery counters on them, sacrifice this creature."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Phylactery Lich",
+    "oracle_id": "520c4d88-34b6-4a26-81ca-65eb8b10461c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Phylactery Lich",
+  "oracle_id": "520c4d88-34b6-4a26-81ca-65eb8b10461c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 27380,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Heightened Awareness",
+     "oracle_text": "As this enchantment enters, discard your hand.\nAt the beginning of your draw step, draw an additional card.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Heightened Awareness",
+   "oracle_id": "a69a0720-35fb-450d-8d48-8e51a14ffa49",
+   "scryfall_uri": "https://scryfall.com/card/pcy/37/heightened-awareness?utm_source=api"
+  },
+  "card_hash": "972e68951353b259bf007c56134d11cf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 7,
+           "players": {
+            "$": "PlayerFilter"
+           }
+          },
+          "kind": 21,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "discard your hand"
+         }
+        ],
+        "kind": 0,
+        "text": "as this enters"
+       }
+      ],
+      "kind": 3,
+      "text": "As this enchantment enters, discard your hand."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your draw step, draw an additional card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         128
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of draw step"
+      }
+     }
+    ],
+    "card_hash": "972e68951353b259bf007c56134d11cf",
+    "face": 0,
+    "face_name": "Heightened Awareness",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Heightened Awareness",
+    "oracle_id": "a69a0720-35fb-450d-8d48-8e51a14ffa49"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Heightened Awareness",
+  "oracle_id": "a69a0720-35fb-450d-8d48-8e51a14ffa49"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 23303,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Rescuer Sphinx",
+     "oracle_text": "Flying\nAs this creature enters, you may return a nonland permanent you control to its owner's hand. If you do, this creature enters with a +1/+1 counter on it.",
+     "power": "3",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Sphinx"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Rescuer Sphinx",
+   "oracle_id": "d4c4ad11-7e71-4ad0-aee7-58ac7b1b38f8",
+   "scryfall_uri": "https://scryfall.com/card/clu/95/rescuer-sphinx?utm_source=api"
+  },
+  "card_hash": "2a874228ae7887f4868b4f0c6c2063a9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 32,
+            "targets": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "count": {
+              "$": "Value",
+              "constant": 1
+             },
+             "types_none": 16
+            },
+            "text": "return to hand"
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "counter_type": "+1/+1",
+            "kind": 72,
+            "text": "enters with counters"
+           }
+          ],
+          "kind": 204,
+          "text": "if you do"
+         }
+        ],
+        "kind": 0,
+        "text": "as this enters"
+       }
+      ],
+      "kind": 3,
+      "text": "As this creature enters, you may return a nonland permanent you control to its owner's hand. If you do, this creature enters with a +1/+1 counter on it."
+     }
+    ],
+    "card_hash": "2a874228ae7887f4868b4f0c6c2063a9",
+    "face": 0,
+    "face_name": "Rescuer Sphinx",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Rescuer Sphinx",
+    "oracle_id": "d4c4ad11-7e71-4ad0-aee7-58ac7b1b38f8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Rescuer Sphinx",
+  "oracle_id": "d4c4ad11-7e71-4ad0-aee7-58ac7b1b38f8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 159,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Lightning Bolt",
+     "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Lightning Bolt",
+   "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+   "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+  },
+  "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 3 damage to any target."
+     }
+    ],
+    "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+    "face": 0,
+    "face_name": "Lightning Bolt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lightning Bolt",
+    "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lightning Bolt",
+  "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 3128,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Citadel Gate",
+     "oracle_text": "This land enters tapped.\nAs this land enters, choose a color other than white.\n{T}: Add {W} or one mana of the chosen color.",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Gate"
+      ],
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Citadel Gate",
+   "oracle_id": "15f1fe23-5af4-4fc4-8cde-2e0bf9f9be0c",
+   "scryfall_uri": "https://scryfall.com/card/clb/349/citadel-gate?utm_source=api"
+  },
+  "card_hash": "e826bd43fb312ba94648de77dfa37f56",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 70,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "enters tapped"
+       }
+      ],
+      "kind": 3,
+      "text": "This land enters tapped."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "keywords": [
+           "color",
+           "not white"
+          ],
+          "kind": 214,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "choose a color"
+         }
+        ],
+        "kind": 0,
+        "text": "as this enters"
+       }
+      ],
+      "kind": 3,
+      "text": "As this land enters, choose a color other than white."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "colors": 1,
+          "kind": 120,
+          "mana_produced": [
+           "{W}"
+          ],
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add {W}"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "colors_chosen": true,
+          "kind": 120,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add mana of the chosen colour"
+         }
+        ],
+        "kind": 3,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add one of several"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {W} or one mana of the chosen color."
+     }
+    ],
+    "card_hash": "e826bd43fb312ba94648de77dfa37f56",
+    "face": 0,
+    "face_name": "Citadel Gate",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Citadel Gate",
+    "oracle_id": "15f1fe23-5af4-4fc4-8cde-2e0bf9f9be0c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Citadel Gate",
+  "oracle_id": "15f1fe23-5af4-4fc4-8cde-2e0bf9f9be0c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 798,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "text": "{0}"
+       }
+      ]
+     },
+     "name": "Ornithopter",
+     "oracle_text": "Flying",
+     "power": "0",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Thopter"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Ornithopter",
+   "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+   "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+  },
+  "card_hash": "3fa7d66a82f26be4b47835075b6dca57",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     }
+    ],
+    "card_hash": "3fa7d66a82f26be4b47835075b6dca57",
+    "face": 0,
+    "face_name": "Ornithopter",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ornithopter",
+    "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ornithopter",
+  "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 2194,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Serra's Emissary",
+     "oracle_text": "Flying\nAs this creature enters, choose a card type.\nYou and creatures you control have protection from the chosen card type.",
+     "power": "7",
+     "toughness": "7",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Angel"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 7,
+   "name": "Serra's Emissary",
+   "oracle_id": "7a56c6e1-0509-4783-9b29-cf3163977166",
+   "scryfall_uri": "https://scryfall.com/card/frc/32/serras-emissary?utm_source=api"
+  },
+  "card_hash": "1a146bbc136fef5783d8b971987fccb1",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "keywords": [
+           "card type"
+          ],
+          "kind": 214,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "choose a card type"
+         }
+        ],
+        "kind": 0,
+        "text": "as this enters"
+       }
+      ],
+      "kind": 3,
+      "text": "As this creature enters, choose a card type."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "protection-from-chosen-or-each",
+        "text": "You and creatures you control have protection from the chosen card type."
+       }
+      ],
+      "kind": 3,
+      "text": "You and creatures you control have protection from the chosen card type."
+     }
+    ],
+    "card_hash": "1a146bbc136fef5783d8b971987fccb1",
+    "face": 0,
+    "face_name": "Serra's Emissary",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Serra's Emissary",
+    "oracle_id": "7a56c6e1-0509-4783-9b29-cf3163977166"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Serra's Emissary",
+  "oracle_id": "7a56c6e1-0509-4783-9b29-cf3163977166"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 203,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Patchwork Banner",
+     "oracle_text": "As this artifact enters, choose a creature type.\nCreatures you control of the chosen type get +1/+1.\n{T}: Add one mana of any color.",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Patchwork Banner",
+   "oracle_id": "4fb00dbe-1f82-4ba6-b18c-97e816d10d3a",
+   "scryfall_uri": "https://scryfall.com/card/msc/207/patchwork-banner?utm_source=api"
+  },
+  "card_hash": "d7eb8cb3de3a4f5ae2d701e7ef92f7ab",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "keywords": [
+           "creature type"
+          ],
+          "kind": 214,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "choose a creature type"
+         }
+        ],
+        "kind": 0,
+        "text": "as this enters"
+       }
+      ],
+      "kind": 3,
+      "text": "As this artifact enters, choose a creature type."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "of_chosen_type": true,
+         "types_all": 4
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures you control of the chosen type get +1/+1."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 31,
+        "kind": 120,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add mana of any color"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add one mana of any color."
+     }
+    ],
+    "card_hash": "d7eb8cb3de3a4f5ae2d701e7ef92f7ab",
+    "face": 0,
+    "face_name": "Patchwork Banner",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Patchwork Banner",
+    "oracle_id": "4fb00dbe-1f82-4ba6-b18c-97e816d10d3a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Patchwork Banner",
+  "oracle_id": "4fb00dbe-1f82-4ba6-b18c-97e816d10d3a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 20815,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Scryb Sprites",
+     "oracle_text": "Flying",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Faerie"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Scryb Sprites",
+   "oracle_id": "a1f20695-6f08-4d5c-9fba-b0018bee298e",
+   "scryfall_uri": "https://scryfall.com/card/me3/132/scryb-sprites?utm_source=api"
+  },
+  "card_hash": "8dc7cad544ba4f240acd6e6e3ee51d62",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     }
+    ],
+    "card_hash": "8dc7cad544ba4f240acd6e6e3ee51d62",
+    "face": 0,
+    "face_name": "Scryb Sprites",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Scryb Sprites",
+    "oracle_id": "a1f20695-6f08-4d5c-9fba-b0018bee298e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Scryb Sprites",
+  "oracle_id": "a1f20695-6f08-4d5c-9fba-b0018bee298e"
+ }
+]
