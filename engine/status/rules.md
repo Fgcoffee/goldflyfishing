@@ -1317,6 +1317,47 @@ things, which I haven't started (for the auditor to decide):
   "one or more creatures" with "those"/"that many" in the effect. Tests:
   `triggers_a_real.test.ts` (Hero of Iroas, Season of Growth, Informed
   Inkwright, Grakk the Pacifist), `tests/parser/test_trigger_conditions_a.py`.
+- **Triggers, list C (23 Dec): compound triggers.** "When this enters and
+  whenever ..." (CR 603.2): each half its own condition under
+  `alternatives`. New: "whenever you expend N" (CR 700.14, the EXPENDED
+  event both engines emit per total crossed), alone (Junkblade Bruiser and
+  11 more) and as a half (Hoarder's Overflow); an ordinal half (Mindless
+  Conscription's third draw); "whenever it ..." in the second half is this
+  (Autarch Mammoth, Ivora); "it" in a one-instruction body whose halves
+  name this or nothing is bound to the source. Refused, still
+  approximate-trigger: "whenever you fully unlock a Room" (CR 709.5:
+  unlocking isn't built, so nothing would emit it; ~18 cards), "an
+  opponent loses the game" (no loss event emitted), "you solve a Case",
+  "you play a card with two or more card types", power-up abilities,
+  batched halves (Layla Hassan, Inspired Skypainter), a self dies/discard
+  half (Bartered Cow).
+- **Triggers, list C (23 Dec): intervening "if you control ..." counts.**
+  CR 603.4 (checked on trigger and on resolution, as both engines do):
+  "N or more <X> with different names" (Field of the Dead, Liliana's
+  Contract; ValueKind DISTINCT_NAMES_AMONG, a nameless face-down object
+  adds none, CR 708.2a), "N or more creatures with different powers"
+  (Contortionist Troupe, Redemption Choir, Wall of Mourning, Sigarda;
+  DISTINCT_AMONG over POWER), "N or more creatures that share a creature
+  type" (Littjara Kinseekers; MOST_SHARING_A_CREATURE_TYPE, a changeling
+  has every type, CR 702.73a), "a creature with power greater than its
+  base power" (Baird; power > BASE_POWER of the object, CR 613.4b).
+  Refused: words after the tail ("... and toughnesses", "... with it").
+- **Triggers, list C (23 Dec): zone changes, haunt, attach, transform.**
+  "dies or is put into exile from the battlefield" (God-Eternals), "is put
+  into a graveyard from the battlefield or is put into exile from the
+  battlefield" (Shard of the Void Dragon, Psychomancer, Slagstone
+  Refinery), "is exiled from the battlefield" (Soulherder, Urza's Sylex),
+  "leave(s) the battlefield without dying" (Dour Port-Mage, Aang, Three
+  Tree Scribe, Imperial Cosmographer): LEAVES_BATTLEFIELD with the new
+  TriggerCondition `to_zones` (CR 603.6c leaves-the-battlefield, looking
+  back, CR 603.10a; "dies" is to a graveyard, CR 700.4). "When this enters
+  or the creature it haunts dies" (CR 702.55c): the haunt half works from
+  exile. "<Aura/Equipment> becomes attached to <X>" (CR 701.3): ATTACHED,
+  the host as the event's source, "that creature" in the body is the host
+  (Enormous Energy Blade); refused when the host is bounded by the Aura
+  (Eriette). "A permanent you control transforms into <X>" (Norn's
+  Inquisitor, Cult of the Waxing Moon; CR 701.28). Tests:
+  `triggers_c_real.test.ts`, `tests/parser/test_trigger_conditions_c.py`.
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying
