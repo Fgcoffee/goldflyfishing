@@ -734,6 +734,9 @@ class ObjectFilter:
     #: "A spell *from anywhere other than your hand*": it was cast, and not
     #: from one of these zones (read as ``cast_from`` is).
     not_cast_from: frozenset[Zone] = frozenset()
+    #: "a spell *with {X} in its mana cost*" (CR 107.3, 202.1): True, an
+    #: {X} among its mana cost's symbols; False, none; None, either.
+    mana_cost_has_x: bool | None = None
 
     # -- abilities ----------------------------------------------------------
     has_keyword: tuple[str, ...] = ()
@@ -940,6 +943,8 @@ class ObjectFilter:
             parts.append(f"that targets {self.targets_matching.describe()}")
         if self.cast_from:
             parts.append("cast from " + " or ".join(sorted(z.name.lower() for z in self.cast_from)))
+        if self.mana_cost_has_x is not None:
+            parts.append(("with" if self.mana_cost_has_x else "without") + " {X} in its mana cost")
         if self.not_cast_from:
             parts.append("cast from anywhere other than " + " or ".join(sorted(z.name.lower() for z in self.not_cast_from)))
         return parts

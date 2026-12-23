@@ -1,0 +1,186 @@
+{
+ "ir_version": 2,
+ "oracle_id": "6d588e25-7b4d-43c0-b45b-1b0ffb277a78",
+ "name": "Elementalist's Palette",
+ "card_hash": "c8cda68f7b859df5b5cef2babd6616c9",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "6d588e25-7b4d-43c0-b45b-1b0ffb277a78",
+  "name": "Elementalist's Palette",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Elementalist's Palette",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1
+    },
+    "oracle_text": "Whenever you cast a spell with {X} in its mana cost, put two charge counters on this artifact.\n{T}: Add one mana of any color.\n{T}: Add {C} for each charge counter on this artifact. Spend this mana only on costs that contain {X}.",
+    "produced_mana": [
+     "B",
+     "C",
+     "G",
+     "R",
+     "U",
+     "W"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 3982,
+  "scryfall_uri": "https://scryfall.com/card/soc/346/elementalists-palette?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "6d588e25-7b4d-43c0-b45b-1b0ffb277a78",
+   "name": "Elementalist's Palette",
+   "face": 0,
+   "face_name": "Elementalist's Palette",
+   "card_hash": "c8cda68f7b859df5b5cef2babd6616c9",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "counter_type": "charge",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever you cast a spell with {X} in its mana cost, put two charge counters on this artifact.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "mana_cost_has_x": true,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "colors": 31,
+       "text": "add mana of any color"
+      }
+     ],
+     "text": "{T}: Add one mana of any color.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-activated-spend-this-mana",
+       "text": "Spend this mana only on costs that contain {X} ."
+      }
+     ],
+     "text": "{T}: Add {C} for each charge counter on this artifact. Spend this mana only on costs that contain {X}.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "{T}: Add {C} for each charge counter on this artifact. Spend this mana only on costs that contain {X}.",
+     "reason": "not fully consumed",
+     "consumed": 10,
+     "remaining": [
+      "Spend",
+      "this",
+      "mana",
+      "only",
+      "on",
+      "costs",
+      "that",
+      "contain",
+      "{X}",
+      "."
+     ],
+     "rule": "activated"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}
