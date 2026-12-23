@@ -1006,6 +1006,13 @@ DUMMIES = (
             r" you control)(?:'s)? (?:has|have|gets?|gains?|is|are|can't|each get|deals|loses)"
             r" (?!(?:[+-]\d+/[+-]\d+|[a-z]+|[+-]\d+/[+-]\d+ and has [a-z]+)\.)"
             r"(?:(?!\binstead\b)[^.\"]|\"[^\"]*\")+\.?",
+            # Two halves with opposite conditions on the creature (Gift of Fangs, Serra's Boon, Bonds of Faith,
+            # Burden of Proof), only the wordings the engine builds: "gets +N/+M as long as it's <colour | card type
+            # | subtype [you control]>. Otherwise, it gets -N/-M / can't attack or block / has base power and
+            # toughness N/M and can't block <subtype>s."
+            r"enchanted creature gets [+-]\d+/[+-]\d+ as long as it's (?:white|blue|black|red|green"
+            r"|an? (?:artifact|enchantment|land)|an? [a-z]+(?: you control)?)\. otherwise, it (?:gets [+-]\d+/[+-]\d+"
+            r"|can't attack or block|has base power and toughness \d+/\d+ and can't block [a-z]+s)\.",
         ),
     ),
     Dummy(

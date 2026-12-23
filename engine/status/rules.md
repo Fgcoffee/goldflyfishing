@@ -1287,6 +1287,34 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "other than your first spell each turn",
+  "cast a black spell or a Swamp you control enters".** "A spell other than
+  your first spell each turn / that turn" (Arcbound Tracker; Geralf with
+  "during your turn" too) is an intervening if: you have cast two or more
+  spells this turn, this one counted (CR 601.2i; the count only grows, so
+  the same on resolution, CR 603.4); only when you cast it (refused:
+  "their first spell", Ichneumon Druid's "first instant spell that player
+  casts"). The Staffs of the Magi's "cast a <colour> spell or a <basic>
+  you control enters" are two trigger events (CR 603.2) as
+  `alternatives`: the words split at "or a(n)" and each half read alone,
+  since the noun reader would join the two nouns; Norin the Wary's "a
+  player casts a spell or a creature attacks" the same way (the second
+  half any event but a cast). Tests: `triggers_a_real.test.ts` (Arcbound
+  Tracker, two Shocks; Staff of the Death Magus with Duress, Shock, a
+  Swamp and a Mountain; Norin exiled by a Shock).
+- **Triggers, list A (23 Dec): "a spell that's both red and white", "a
+  spell that has flash", "a spell that's one or more colors", "a
+  noncreature spell or a Dragon spell".** What the noun reader leaves after
+  "a spell", read only when it ends the condition: both colours
+  (`colors_all`, CR 105.2), coloured (`must_be_coloured`, CR 105.2b), one
+  keyword the spell has (`has_keyword`; flash CR 702.8, convoke 702.51),
+  and a second spell noun (`any_of`). Refused: "that has an Adventure"
+  (not a keyword: Edgewall Innkeeper, Garenbrig Squire, Wandermare), "that
+  has the same name as a card in your graveyard" (Pyromancer Ascension),
+  "that's exactly two colors". 12 of 19 cards with these wordings changed;
+  the Mimics, Ancient Cornucopia and Joyful Stormsculptor now stop at
+  their effects. Tests: `triggers_a_real.test.ts` (Slitherwisp with
+  Ambush Viper and Shock).
 - **Triggers, list A (23 Dec): "a spell with {X} in its mana cost", "a
   kicked spell".** ObjectFilter `mana_cost_has_x` (CR 107.3): an {X} among
   the spell's mana cost symbols. Refused when the effect speaks of X (the
@@ -1435,6 +1463,30 @@ things, which I haven't started (for the auditor to decide):
   decide: Glyph Keeper's "counter that spell or ability" stays off).
   Refused: "a spell or ability an opponent controls for the first time",
   "a spell for the first time".
+- **Triggers, list B (23 Dec): the other creature in a delayed trigger.**
+  "Whenever this creature blocks [or becomes blocked by] a creature, destroy
+  (return, gain control of, deal 1 damage to) that creature at end of
+  combat": the delayed ability is about the other creature, fixed as the
+  block trigger resolves (CR 603.7c). Its DELAYED_TRIGGER effect now names
+  it (`targets` = the trigger source) and both engines make it what the
+  delayed ability remembers; inside, "that creature" is the remembered
+  object, and if it has left the battlefield by end of combat nothing
+  happens (603.7c, 400.7). 15 cards (Cockatrice, Thicket and Rock Basilisk,
+  Gorgon Recluse, Tangle Asp, Kaijin, Wall of Tears, Tolarian Entrancer,
+  Sawtooth Ogre, ...). Refused: a delayed body that already remembers
+  something else ("it", "its controller") or names the other creature other
+  than as what an instruction acts on; Venom's "the other creature", Basalt
+  Golem, Infinite Authority, Battering Ram (bodies not read).
+- **Triggers, list B (23 Dec): "one or more creatures attack you".** One
+  trigger for the declaration if at least one creature is declared
+  attacking you (CR 603.2c; as "whenever [a player] is attacked", 508.3b):
+  ATTACKS `batched` with `attacked` 1, folded into one trigger per event
+  batch. 2 cards (Orim's Prayer, Reveille Squad). Refused: a body naming
+  "those creatures" (Sabotage Strategist: the batch isn't kept by either
+  engine), "one or more creatures attack one of your opponents" (Frenzied
+  Gorespawn, Frontier Warmonger, Firkraag, Squall: whether that is one
+  trigger or one per opponent attacked isn't settled by the CR text, and
+  "those creatures" again), Coveted Jewel ("and aren't blocked").
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying
@@ -2216,3 +2268,42 @@ every step costs more.
   types (CR 205.1b). Tests: three more cases (Angelic Armaments on Grizzly
   Bears: green and white, Bear Angel; Deep Freeze on Sublime Archangel:
   white and blue, Angel Wall, defender only; Ghoulflesh).
+- **Built: `attached-object-static`, "... as long as it's X. Otherwise, it
+  ...": 186 of 303 texts now (156 wordings, 186 cards)** (23 Dec; Gift of
+  Fangs, Clutch of Undeath, Sea Legs, Serra's Boon, Phyrexian Boon, Nyx
+  Infusion, Bonds of Faith, Burden of Proof). The parser names the whole
+  text as the kind (one anchored alternative in m_tail.py, only these
+  wordings; a pool scan finds these 8 and no others, all previously unread).
+  CR 611.3a: the condition is asked at every moment; the two halves'
+  subjects are the enchanted creature narrowed by the quality and by its
+  exact negation ("a Detective you control": not a Detective, or controlled
+  by an opponent; CR 109.5, "you" is the Aura's controller). Each half is
+  matched against the creature as it is when its layer applies (CR 613.1,
+  613.6): type after layer 4, colour after layer 5. Tests: Ghoulflesh making
+  a Craw Wurm a black Zombie moves it to Clutch of Undeath's and Phyrexian
+  Boon's first half, and back when it's unattached; Angelic Armaments making
+  it white does the same for Serra's Boon. Refused: Tahngarth's Rage ("as
+  long as it's attacking", not a quality of the creature's characteristics,
+  waits on conditions) and Armament of Nyx ("Otherwise, prevent all damage
+  ...": prevention, not this kind). Both stay unread in the parser.
+- **Built: `attached-object-static`, "... gets an additional +N/+M as long
+  as <condition>.": 189 of 303 texts now (159 wordings, 189 cards)** (23
+  Dec; Taste for Mayhem, Patriarch's Desire, Strange Augmentation). CR
+  611.3a: the condition is the whole ability's, asked at every moment; it
+  is the parser's own reading of the phrase ("This creature has flying as
+  long as <condition>.", generated into attached_clauses.ts
+  ATTACHED_CONDITIONS by mtgfish.tools.attached_clauses), put on the
+  expanded ability's static_condition, so the layer system checks it as it
+  does any other. "You" and "your graveyard" are the Aura's controller's
+  (CR 109.5): the generator refuses a condition with any field that names
+  the object with the ability, which in the engine is the Aura and not the
+  creature. Tests: hand emptied and filled; a seventh card for threshold;
+  four card types for delirium, with the creature's controller's graveyard
+  not counting; an opponent's Taste for Mayhem on my creature reads the
+  opponent's hand. Refused: Favorable Destiny and Predator's Gambit ("its
+  controller controls another creature": the creature, read on the Aura,
+  would be the wrong object) and Brass Knuckles ("two or more Equipment are
+  attached to it", the same). The Runemarks are no longer this kind: the
+  merged parser reads them itself (GRANT_ABILITY with static_condition).
+- `attachedReads` (goad and the creature's own placeholders) now uses
+  static_effects.ts `functionsHere` and `standingConditionHolds`.

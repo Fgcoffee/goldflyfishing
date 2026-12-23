@@ -1,0 +1,132 @@
+{
+ "ir_version": 2,
+ "oracle_id": "c3fda16e-fd56-434e-91ac-561ae0482f43",
+ "name": "Staff of the Death Magus",
+ "card_hash": "ae5815cec0e44767762cbf19c0c96289",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "c3fda16e-fd56-434e-91ac-561ae0482f43",
+  "name": "Staff of the Death Magus",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Staff of the Death Magus",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1
+    },
+    "oracle_text": "Whenever you cast a black spell or a Swamp you control enters, you gain 1 life."
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 8459,
+  "scryfall_uri": "https://scryfall.com/card/m15/232/staff-of-the-death-magus?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "c3fda16e-fd56-434e-91ac-561ae0482f43",
+   "name": "Staff of the Death Magus",
+   "face": 0,
+   "face_name": "Staff of the Death Magus",
+   "card_hash": "ae5815cec0e44767762cbf19c0c96289",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 51,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "gain life"
+      }
+     ],
+     "text": "Whenever you cast a black spell or a Swamp you control enters, you gain 1 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1,
+        20
+       ]
+      },
+      "alternatives": [
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          20
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "colors_any": 4,
+         "zones": {
+          "$set": [
+           4
+          ]
+         },
+         "is_ability": false,
+         "count": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "whenever a player casts a spell"
+       },
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          1
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "subtypes_all": [
+          "Swamp"
+         ],
+         "controller": 1,
+         "count": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "text": "whenever something enters"
+       }
+      ],
+      "text": "whenever a player casts a spell or whenever something enters"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -6973,5 +6973,1779 @@
    }
   ],
   "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "2e66dc2f-44f3-44f1-8ed7-7f991b3718be",
+  "name": "Sea Legs",
+  "card_hash": "fe4c265959bd6fa5639f195fa1344fed",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "2e66dc2f-44f3-44f1-8ed7-7f991b3718be",
+   "name": "Sea Legs",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Sea Legs",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Flash\nEnchant creature\nEnchanted creature gets +0/+2 as long as it's a Pirate. Otherwise, it gets -2/-0.",
+     "colors": 2,
+     "keywords": [
+      "Enchant",
+      "Flash"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 26331,
+   "scryfall_uri": "https://scryfall.com/card/rix/50/sea-legs?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "2e66dc2f-44f3-44f1-8ed7-7f991b3718be",
+    "name": "Sea Legs",
+    "face": 0,
+    "face_name": "Sea Legs",
+    "card_hash": "fe4c265959bd6fa5639f195fa1344fed",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Flash",
+      "keyword": "Flash"
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +0/+2 as long as it's a Pirate. Otherwise, it gets -2/-0."
+       }
+      ],
+      "text": "Enchanted creature gets +0/+2 as long as it's a Pirate. Otherwise, it gets -2/-0."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "5a68c925-db79-44f2-a5c1-5a607298f6cf",
+  "name": "Clutch of Undeath",
+  "card_hash": "f738a336d5b3056b63fd628bdda9d20d",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "5a68c925-db79-44f2-a5c1-5a607298f6cf",
+   "name": "Clutch of Undeath",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Clutch of Undeath",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 3,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +3/+3 as long as it's a Zombie. Otherwise, it gets -3/-3.",
+     "colors": 4,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 5,
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 29960,
+   "scryfall_uri": "https://scryfall.com/card/scg/61/clutch-of-undeath?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "5a68c925-db79-44f2-a5c1-5a607298f6cf",
+    "name": "Clutch of Undeath",
+    "face": 0,
+    "face_name": "Clutch of Undeath",
+    "card_hash": "f738a336d5b3056b63fd628bdda9d20d",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +3/+3 as long as it's a Zombie. Otherwise, it gets -3/-3."
+       }
+      ],
+      "text": "Enchanted creature gets +3/+3 as long as it's a Zombie. Otherwise, it gets -3/-3."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "901f0a8f-7462-4970-8d21-265c8c0188e6",
+  "name": "Gift of Fangs",
+  "card_hash": "3c1b39e32466354ccad78e83e7c04f64",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "901f0a8f-7462-4970-8d21-265c8c0188e6",
+   "name": "Gift of Fangs",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Gift of Fangs",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 as long as it's a Vampire. Otherwise, it gets -2/-2.",
+     "colors": 4,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 14892,
+   "scryfall_uri": "https://scryfall.com/card/j25/444/gift-of-fangs?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "901f0a8f-7462-4970-8d21-265c8c0188e6",
+    "name": "Gift of Fangs",
+    "face": 0,
+    "face_name": "Gift of Fangs",
+    "card_hash": "3c1b39e32466354ccad78e83e7c04f64",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +2/+2 as long as it's a Vampire. Otherwise, it gets -2/-2."
+       }
+      ],
+      "text": "Enchanted creature gets +2/+2 as long as it's a Vampire. Otherwise, it gets -2/-2."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "a18e6468-b8a2-4681-b8fa-223ab5f3061a",
+  "name": "Phyrexian Boon",
+  "card_hash": "a90efe1afed0c875eaf452afd5ba0b87",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "a18e6468-b8a2-4681-b8fa-223ab5f3061a",
+   "name": "Phyrexian Boon",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Phyrexian Boon",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +2/+1 as long as it's black. Otherwise, it gets -1/-2.",
+     "colors": 4,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 30798,
+   "scryfall_uri": "https://scryfall.com/card/me1/81/phyrexian-boon?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "a18e6468-b8a2-4681-b8fa-223ab5f3061a",
+    "name": "Phyrexian Boon",
+    "face": 0,
+    "face_name": "Phyrexian Boon",
+    "card_hash": "a90efe1afed0c875eaf452afd5ba0b87",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +2/+1 as long as it's black. Otherwise, it gets -1/-2."
+       }
+      ],
+      "text": "Enchanted creature gets +2/+1 as long as it's black. Otherwise, it gets -1/-2."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "1521f26b-9972-4e95-9e14-3ccbb078a1c8",
+  "name": "Serra's Boon",
+  "card_hash": "af1188d78f8cec65968240c9cc204047",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "1521f26b-9972-4e95-9e14-3ccbb078a1c8",
+   "name": "Serra's Boon",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Serra's Boon",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 1,
+        "text": "{W}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +1/+2 as long as it's white. Otherwise, it gets -2/-1.",
+     "colors": 1,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 29981,
+   "scryfall_uri": "https://scryfall.com/card/dvd/18/serras-boon?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "1521f26b-9972-4e95-9e14-3ccbb078a1c8",
+    "name": "Serra's Boon",
+    "face": 0,
+    "face_name": "Serra's Boon",
+    "card_hash": "af1188d78f8cec65968240c9cc204047",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +1/+2 as long as it's white. Otherwise, it gets -2/-1."
+       }
+      ],
+      "text": "Enchanted creature gets +1/+2 as long as it's white. Otherwise, it gets -2/-1."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "79af045e-2c73-4003-8f62-b8611a225f08",
+  "name": "Bonds of Faith",
+  "card_hash": "a64ebb79830da05a81dd89b02f364552",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "79af045e-2c73-4003-8f62-b8611a225f08",
+   "name": "Bonds of Faith",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Bonds of Faith",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 1,
+        "text": "{W}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 as long as it's a Human. Otherwise, it can't attack or block.",
+     "colors": 1,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 18548,
+   "scryfall_uri": "https://scryfall.com/card/ddq/2/bonds-of-faith?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "79af045e-2c73-4003-8f62-b8611a225f08",
+    "name": "Bonds of Faith",
+    "face": 0,
+    "face_name": "Bonds of Faith",
+    "card_hash": "a64ebb79830da05a81dd89b02f364552",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +2/+2 as long as it's a Human. Otherwise, it can't attack or block."
+       }
+      ],
+      "text": "Enchanted creature gets +2/+2 as long as it's a Human. Otherwise, it can't attack or block."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "52e3bcc0-0c1f-4846-bf52-4af66b7abd6f",
+  "name": "Nyx Infusion",
+  "card_hash": "eda5c0f0632cdf68af61e1fcb755346d",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "52e3bcc0-0c1f-4846-bf52-4af66b7abd6f",
+   "name": "Nyx Infusion",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Nyx Infusion",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 2,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 as long as it's an enchantment. Otherwise, it gets -2/-2.",
+     "colors": 4,
+     "keywords": [
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 29984,
+   "scryfall_uri": "https://scryfall.com/card/jou/77/nyx-infusion?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "52e3bcc0-0c1f-4846-bf52-4af66b7abd6f",
+    "name": "Nyx Infusion",
+    "face": 0,
+    "face_name": "Nyx Infusion",
+    "card_hash": "eda5c0f0632cdf68af61e1fcb755346d",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +2/+2 as long as it's an enchantment. Otherwise, it gets -2/-2."
+       }
+      ],
+      "text": "Enchanted creature gets +2/+2 as long as it's an enchantment. Otherwise, it gets -2/-2."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "d1767573-713d-4f63-a09d-e94150655093",
+  "name": "Burden of Proof",
+  "card_hash": "bff4010dd2c561e2105328af32c542bd",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "d1767573-713d-4f63-a09d-e94150655093",
+   "name": "Burden of Proof",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Burden of Proof",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Flash\nEnchant creature\nEnchanted creature gets +2/+2 as long as it's a Detective you control. Otherwise, it has base power and toughness 1/1 and can't block Detectives.",
+     "colors": 2,
+     "keywords": [
+      "Enchant",
+      "Flash"
+     ]
+    }
+   ],
+   "mana_value": 2,
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 23629,
+   "scryfall_uri": "https://scryfall.com/card/mkm/42/burden-of-proof?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "d1767573-713d-4f63-a09d-e94150655093",
+    "name": "Burden of Proof",
+    "face": 0,
+    "face_name": "Burden of Proof",
+    "card_hash": "bff4010dd2c561e2105328af32c542bd",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Flash",
+      "keyword": "Flash"
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets +2/+2 as long as it's a Detective you control. Otherwise, it has base power and toughness 1/1 and can't block Detectives."
+       }
+      ],
+      "text": "Enchanted creature gets +2/+2 as long as it's a Detective you control. Otherwise, it has base power and toughness 1/1 and can't block Detectives."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+  "name": "Craw Wurm",
+  "card_hash": "cd6362c6d738c1ef2f02914bbdbc0c2f",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+   "name": "Craw Wurm",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Craw Wurm",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 4,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 4,
+      "subtypes": [
+       "Wurm"
+      ]
+     },
+     "oracle_text": "",
+     "power": "6",
+     "toughness": "4",
+     "colors": 16
+    }
+   ],
+   "mana_value": 6,
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 22702,
+   "scryfall_uri": "https://scryfall.com/card/m10/173/craw-wurm?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+    "name": "Craw Wurm",
+    "face": 0,
+    "face_name": "Craw Wurm",
+    "card_hash": "cd6362c6d738c1ef2f02914bbdbc0c2f",
+    "fully_read": true,
+    "abilities": [],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "b3b9a87d-cb95-435c-90b6-037406cab32e",
+  "name": "Elite Vanguard",
+  "card_hash": "2f19a9bfc4f7da35d6e49f9cda2534ef",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "b3b9a87d-cb95-435c-90b6-037406cab32e",
+   "name": "Elite Vanguard",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Elite Vanguard",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 1,
+        "text": "{W}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 4,
+      "subtypes": [
+       "Human",
+       "Soldier"
+      ]
+     },
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "1",
+     "colors": 1
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 17432,
+   "scryfall_uri": "https://scryfall.com/card/ema/8/elite-vanguard?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "b3b9a87d-cb95-435c-90b6-037406cab32e",
+    "name": "Elite Vanguard",
+    "face": 0,
+    "face_name": "Elite Vanguard",
+    "card_hash": "2f19a9bfc4f7da35d6e49f9cda2534ef",
+    "fully_read": true,
+    "abilities": [],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "46779609-4fa7-4fd2-b5b4-7d4d749339e6",
+  "name": "Courser of Kruphix",
+  "card_hash": "5371826fa5c0a68742adb332e1984922",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "46779609-4fa7-4fd2-b5b4-7d4d749339e6",
+   "name": "Courser of Kruphix",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Courser of Kruphix",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 16,
+        "text": "{G}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 12,
+      "subtypes": [
+       "Centaur"
+      ]
+     },
+     "oracle_text": "Play with the top card of your library revealed.\nYou may play lands from the top of your library.\nLandfall — Whenever a land you control enters, you gain 1 life.",
+     "power": "2",
+     "toughness": "4",
+     "colors": 16,
+     "keywords": [
+      "Landfall"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 1372,
+   "scryfall_uri": "https://scryfall.com/card/cmm/888/courser-of-kruphix?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "46779609-4fa7-4fd2-b5b4-7d4d749339e6",
+    "name": "Courser of Kruphix",
+    "face": 0,
+    "face_name": "Courser of Kruphix",
+    "card_hash": "5371826fa5c0a68742adb332e1984922",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 151,
+        "targets": {
+         "$": "ObjectFilter",
+         "zones": {
+          "$set": [
+           0
+          ]
+         },
+         "from_top": true,
+         "count": 1
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "duration": 0,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 102,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may look at the top card of their library"
+         }
+        ],
+        "text": "the top card of your library is visible"
+       }
+      ],
+      "text": "Play with the top card of your library revealed."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 151,
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 16,
+           "zones": {
+            "$set": [
+             0
+            ]
+           },
+           "from_top": 1
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "restrictions": [
+           {
+            "$": "Restriction",
+            "act": 1,
+            "subject": {
+             "$": "ObjectFilter",
+             "types_all": 16,
+             "zones": {
+              "$set": [
+               0
+              ]
+             },
+             "from_top": 1
+            },
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "play from the top of your library"
+           }
+          ],
+          "text": "may play from elsewhere"
+         }
+        ],
+        "text": "may"
+       }
+      ],
+      "text": "You may play lands from the top of your library."
+     },
+     {
+      "$": "Ability",
+      "kind": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 51,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "text": "gain life"
+       }
+      ],
+      "text": "Whenever a land you control enters, you gain 1 life.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "types_all": 16,
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "text": "whenever something enters"
+      }
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "feb244f8-bcb1-44cf-9940-2719221a7309",
+  "name": "Vampire Nighthawk",
+  "card_hash": "80ea20056e43b0f58537d7f5e91709d3",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "feb244f8-bcb1-44cf-9940-2719221a7309",
+   "name": "Vampire Nighthawk",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Vampire Nighthawk",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 1,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 4,
+      "subtypes": [
+       "Vampire",
+       "Shaman"
+      ]
+     },
+     "oracle_text": "Flying\nDeathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nLifelink (Damage dealt by this creature also causes you to gain that much life.)",
+     "power": "2",
+     "toughness": "3",
+     "colors": 4,
+     "keywords": [
+      "Deathtouch",
+      "Flying",
+      "Lifelink"
+     ]
+    }
+   ],
+   "mana_value": 3,
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 1759,
+   "scryfall_uri": "https://scryfall.com/card/fdn/757/vampire-nighthawk?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "feb244f8-bcb1-44cf-9940-2719221a7309",
+    "name": "Vampire Nighthawk",
+    "face": 0,
+    "face_name": "Vampire Nighthawk",
+    "card_hash": "80ea20056e43b0f58537d7f5e91709d3",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Flying",
+      "keyword": "Flying"
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Deathtouch",
+      "keyword": "Deathtouch"
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Lifelink",
+      "keyword": "Lifelink"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "c206bdcb-d2c4-4bda-a979-6c0627ef8f73",
+  "name": "Novice Inspector",
+  "card_hash": "0a7d716ed27f5b1b2a3723754e820a03",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "c206bdcb-d2c4-4bda-a979-6c0627ef8f73",
+   "name": "Novice Inspector",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Novice Inspector",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 1,
+        "text": "{W}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 4,
+      "subtypes": [
+       "Human",
+       "Detective"
+      ]
+     },
+     "oracle_text": "When this creature enters, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+     "power": "1",
+     "toughness": "2",
+     "colors": 1,
+     "keywords": [
+      "Investigate"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 9292,
+   "scryfall_uri": "https://scryfall.com/card/mkm/29/novice-inspector?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "c206bdcb-d2c4-4bda-a979-6c0627ef8f73",
+    "name": "Novice Inspector",
+    "face": 0,
+    "face_name": "Novice Inspector",
+    "card_hash": "0a7d716ed27f5b1b2a3723754e820a03",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "token": {
+         "$": "TokenSpec",
+         "name": "Clue",
+         "types": 1,
+         "subtypes": [
+          "Clue"
+         ]
+        },
+        "text": "investigate"
+       }
+      ],
+      "text": "When this creature enters, investigate.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+  "name": "Serra Angel",
+  "card_hash": "2db958bc2aacd123412190342a4f9774",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+   "name": "Serra Angel",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Serra Angel",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 3,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 1,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 1,
+        "text": "{W}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 4,
+      "subtypes": [
+       "Angel"
+      ]
+     },
+     "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+     "power": "4",
+     "toughness": "4",
+     "colors": 1,
+     "keywords": [
+      "Flying",
+      "Vigilance"
+     ]
+    }
+   ],
+   "mana_value": 5,
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 9465,
+   "scryfall_uri": "https://scryfall.com/card/fdn/740/serra-angel?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+    "name": "Serra Angel",
+    "face": 0,
+    "face_name": "Serra Angel",
+    "card_hash": "2db958bc2aacd123412190342a4f9774",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Flying",
+      "keyword": "Flying"
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Vigilance",
+      "keyword": "Vigilance"
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "60e7517f-7cc5-4073-9f2c-3e6acb891128",
+  "name": "Taste for Mayhem",
+  "card_hash": "0f50940a63a1c27989688a217376a167",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "60e7517f-7cc5-4073-9f2c-3e6acb891128",
+   "name": "Taste for Mayhem",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Taste for Mayhem",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 8,
+        "text": "{R}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +2/+0.\nHellbent — Enchanted creature gets an additional +2/+0 as long as you have no cards in hand.",
+     "colors": 8,
+     "keywords": [
+      "Enchant",
+      "Hellbent"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 21294,
+   "scryfall_uri": "https://scryfall.com/card/rvr/127/taste-for-mayhem?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "60e7517f-7cc5-4073-9f2c-3e6acb891128",
+    "name": "Taste for Mayhem",
+    "face": 0,
+    "face_name": "Taste for Mayhem",
+    "card_hash": "0f50940a63a1c27989688a217376a167",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 0,
+        "text": "gets +2/+0"
+       }
+      ],
+      "text": "Enchanted creature gets +2/+0."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets an additional +2/+0 as long as you have no cards in hand."
+       }
+      ],
+      "text": "Enchanted creature gets an additional +2/+0 as long as you have no cards in hand."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "23b518ab-561f-4551-8270-082cde99b993",
+  "name": "Patriarch's Desire",
+  "card_hash": "962bd70b9fe6e99b7c2c428743939a8d",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "23b518ab-561f-4551-8270-082cde99b993",
+   "name": "Patriarch's Desire",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Patriarch's Desire",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "generic": 3,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +2/-2.\nThreshold — Enchanted creature gets an additional +2/-2 as long as there are seven or more cards in your graveyard.",
+     "colors": 4,
+     "keywords": [
+      "Enchant",
+      "Threshold"
+     ]
+    }
+   ],
+   "mana_value": 4,
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 31474,
+   "scryfall_uri": "https://scryfall.com/card/ody/156/patriarchs-desire?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "23b518ab-561f-4551-8270-082cde99b993",
+    "name": "Patriarch's Desire",
+    "face": 0,
+    "face_name": "Patriarch's Desire",
+    "card_hash": "962bd70b9fe6e99b7c2c428743939a8d",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": -2
+        },
+        "duration": 0,
+        "text": "gets +2/-2"
+       }
+      ],
+      "text": "Enchanted creature gets +2/-2."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets an additional +2/-2 as long as there are seven or more cards in your graveyard."
+       }
+      ],
+      "text": "Enchanted creature gets an additional +2/-2 as long as there are seven or more cards in your graveyard."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
+ },
+ {
+  "ir_version": 2,
+  "oracle_id": "5a499546-eab4-40e7-8f7b-4d318aa25810",
+  "name": "Strange Augmentation",
+  "card_hash": "240a6d853145e425a9ed55b093a97401",
+  "card": {
+   "$": "CardDef",
+   "oracle_id": "5a499546-eab4-40e7-8f7b-4d318aa25810",
+   "name": "Strange Augmentation",
+   "layout": 0,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "name": "Strange Augmentation",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 2,
+        "colors": 4,
+        "text": "{B}"
+       }
+      ]
+     },
+     "has_mana_cost": true,
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8,
+      "subtypes": [
+       "Aura"
+      ]
+     },
+     "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1.\nDelirium — Enchanted creature gets an additional +2/+2 as long as there are four or more card types among cards in your graveyard.",
+     "colors": 4,
+     "keywords": [
+      "Delirium",
+      "Enchant"
+     ]
+    }
+   ],
+   "mana_value": 1,
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 26536,
+   "scryfall_uri": "https://scryfall.com/card/emn/105/strange-augmentation?utm_source=api"
+  },
+  "faces": [
+   {
+    "ir_version": 2,
+    "oracle_id": "5a499546-eab4-40e7-8f7b-4d318aa25810",
+    "name": "Strange Augmentation",
+    "face": 0,
+    "face_name": "Strange Augmentation",
+    "card_hash": "240a6d853145e425a9ed55b093a97401",
+    "fully_read": true,
+    "abilities": [
+     {
+      "$": "Ability",
+      "kind": 3,
+      "text": "Enchant creature",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      }
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "text": "gets +1/+1"
+       }
+      ],
+      "text": "Enchanted creature gets +1/+1."
+     },
+     {
+      "$": "Ability",
+      "kind": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted creature gets an additional +2/+2 as long as there are four or more card types among cards in your graveyard."
+       }
+      ],
+      "text": "Enchanted creature gets an additional +2/+2 as long as there are four or more card types among cards in your graveyard."
+     }
+    ],
+    "failures": []
+   }
+  ],
+  "bracket": []
  }
 ]

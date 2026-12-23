@@ -1,0 +1,161 @@
+{
+ "ir_version": 2,
+ "oracle_id": "b8b51a29-a2be-4b97-a73c-ea512d3d5622",
+ "name": "Norin the Wary",
+ "card_hash": "b4a8b09d42fbd131deda0b71e17f2681",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "b8b51a29-a2be-4b97-a73c-ea512d3d5622",
+  "name": "Norin the Wary",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Norin the Wary",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Warrior"
+     ]
+    },
+    "oracle_text": "When a player casts a spell or a creature attacks, exile Norin. Return it to the battlefield under its owner's control at the beginning of the next end step.",
+    "power": "2",
+    "toughness": "1",
+    "colors": 8
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 4978,
+  "scryfall_uri": "https://scryfall.com/card/tsp/171/norin-the-wary?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "b8b51a29-a2be-4b97-a73c-ea512d3d5622",
+   "name": "Norin the Wary",
+   "face": 0,
+   "face_name": "Norin the Wary",
+   "card_hash": "b4a8b09d42fbd131deda0b71e17f2681",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 30,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "exile"
+      },
+      {
+       "$": "Effect",
+       "kind": 213,
+       "trigger": {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          129
+         ]
+        },
+        "text": "at the next end step"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 33,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "zone": 2,
+         "under_owners_control": true,
+         "text": "return"
+        }
+       ],
+       "text": "later"
+      }
+     ],
+     "text": "When a player casts a spell or a creature attacks, exile this. Return it to the battlefield under its owner's control at the beginning of the next end step.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101,
+        20
+       ]
+      },
+      "alternatives": [
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          20
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "zones": {
+          "$set": [
+           4
+          ]
+         },
+         "is_ability": false,
+         "count": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "whenever a player casts a spell"
+       },
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          101
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "count": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "text": "whenever something attacks"
+       }
+      ],
+      "text": "whenever a player casts a spell or whenever something attacks"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -683,6 +683,27 @@ MATCHES = [
         "attached-object-static",
         'equipped creature has "{T}, Unattach CARDNAME: Tap target creature."',
     ),
+    (
+        "attached-object-static",
+        "Enchanted creature gets +2/+2 as long as it's a Vampire. Otherwise, it gets -2/-2.",
+    ),
+    (
+        "attached-object-static",
+        "Enchanted creature gets +1/+2 as long as it's white. Otherwise, it gets -2/-1.",
+    ),
+    (
+        "attached-object-static",
+        "Enchanted creature gets +2/+2 as long as it's an enchantment. Otherwise, it gets -2/-2.",
+    ),
+    (
+        "attached-object-static",
+        "Enchanted creature gets +2/+2 as long as it's a Human. Otherwise, it can't attack or block.",
+    ),
+    (
+        "attached-object-static",
+        "Enchanted creature gets +2/+2 as long as it's a Detective you control. Otherwise, it has base power and"
+        " toughness 1/1 and can't block Detectives.",
+    ),
     ("destroy-up-to-described", "destroy up to one target artifact, up to one target creature"),
     ("destroy-up-to-described", "destroy up to X target artifacts and/or enchantments"),
     ("move-described-target", "exile target black or red permanent"),
@@ -794,6 +815,9 @@ NON_MATCHES = [
     "target creature becomes a copy of another target creature",
     "it becomes a 4/4 creature until end of turn",
     "target creature becomes the target of an ability",
+    # The opposite-halves wording the engine doesn't build (a condition that isn't a quality of the creature).
+    "Enchanted creature gets +3/+0 as long as it's attacking. Otherwise, it gets -2/-1.",
+    "Enchanted creature has double strike as long as it's an enchantment. Otherwise, prevent all damage that would be dealt by enchanted creature.",
 ]
 
 

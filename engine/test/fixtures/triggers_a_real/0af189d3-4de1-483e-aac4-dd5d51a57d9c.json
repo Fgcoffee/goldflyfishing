@@ -1,0 +1,126 @@
+{
+ "ir_version": 2,
+ "oracle_id": "0af189d3-4de1-483e-aac4-dd5d51a57d9c",
+ "name": "Battlegate Mimic",
+ "card_hash": "4215ad7fd93a463e39d3578a960f2a0c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "0af189d3-4de1-483e-aac4-dd5d51a57d9c",
+  "name": "Battlegate Mimic",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Battlegate Mimic",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 5,
+       "colors": 9,
+       "text": "{R/W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Shapeshifter"
+     ]
+    },
+    "oracle_text": "Whenever you cast a spell that's both red and white, this creature has base power and toughness 4/2 until end of turn and gains first strike until end of turn.",
+    "power": "2",
+    "toughness": "1",
+    "colors": 9
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 9,
+  "commander_legal": true,
+  "edhrec_rank": 26726,
+  "scryfall_uri": "https://scryfall.com/card/hop/98/battlegate-mimic?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "0af189d3-4de1-483e-aac4-dd5d51a57d9c",
+   "name": "Battlegate Mimic",
+   "face": 0,
+   "face_name": "Battlegate Mimic",
+   "card_hash": "4215ad7fd93a463e39d3578a960f2a0c",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-gains-first-strike",
+       "text": "gains first strike until end of turn ."
+      }
+     ],
+     "text": "Whenever you cast a spell that's both red and white, this creature has base power and toughness 4/2 until end of turn and gains first strike until end of turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "colors_all": 9,
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever you cast a spell that's both red and white, this creature has base power and toughness 4/2 until end of turn and gains first strike until end of turn.",
+     "reason": "not fully consumed",
+     "consumed": 24,
+     "remaining": [
+      "gains",
+      "first",
+      "strike",
+      "until",
+      "end",
+      "of",
+      "turn",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

@@ -14,7 +14,7 @@ is a table rather than a grammar.
 from __future__ import annotations
 
 from ..rules.cr600_spells_and_abilities.abilities import TriggerCondition
-from ..rules.kernel.enums import CardType, Phase, Zone
+from ..rules.kernel.enums import CardType, Color, Phase, Zone
 from ..rules.kernel.events import EventKind
 from ..rules.kernel.query import (
     ALWAYS,
@@ -159,6 +159,10 @@ def _combat_damage_to_player_or(stream: Stream, source) -> TriggerCondition | No
 #: Turned off by ``compile._triggered`` to read a line the old way when its
 #: body doesn't read with "that creature" as the blocker.
 READ_BLOCKED_BY = True
+#: Whether "one or more creatures attack you" is read (``_attacked``); off
+#: for a re-read when the body names "those creatures", the batch neither
+#: engine keeps.
+READ_BATCHED_ATTACKED = True
 
 
 def _becomes_blocked_by_a_creature(stream: Stream, subject) -> TriggerCondition | None:
@@ -223,13 +227,21 @@ _ATTACKED = tuple(
 def _attacked(stream: Stream, subject) -> int:
     """CR 508.3a: "whenever [a creature] attacks [a player, planeswalker, or
     battle]" - what it must be attacking, when the words are the whole rest
-    of the condition (a comma follows). Only for one creature at a time:
-    "one or more creatures attack you" is one trigger for the declaration
-    (CR 603.2c) whose batch neither engine keeps, so it is left unread.
-    Zero, with nothing consumed, when no such words are there."""
-    if not (subject.source_only or (subject.count is not None and subject.count == Value.of(1) and not subject.up_to)):
+    of the condition (a comma follows). For one creature at a time, and for
+    "one or more creatures attack you": one trigger for the declaration
+    (CR 603.2c, 508.3b), which ``_event_trigger`` keeps only when "one or
+    more" was written; its "those creatures" isn't bound, the batch being
+    kept by neither engine. Zero, with nothing consumed, when no such words
+    are there."""
+    one = subject.source_only or (subject.count is not None and subject.count == Value.of(1) and not subject.up_to)
+    if not one and (subject.count is not None or subject.up_to):
         return 0
     for phrase, value in _ATTACKED:
+        if not one and (value != 1 or not READ_BATCHED_ATTACKED):
+            # "One or more creatures attack you" only (see _event_trigger):
+            # with "one of your opponents" it isn't settled whether that is
+            # one trigger or one for each opponent attacked.
+            continue
         mark = stream.mark()
         if stream.accept_phrase(phrase):
             if stream.peek().kind is TokenKind.PUNCT and stream.peek().text == ",":
@@ -519,6 +531,112 @@ _KICKED = Condition(
     ),
     text="that spell was kicked",
 )
+
+
+def _cast_or_enters(stream: Stream, players, kinds) -> TriggerCondition | None:
+    """"Whenever you cast a black spell *or a Swamp you control enters*"
+    (the Staffs of the Magi), "when a player casts a spell *or a creature
+    attacks*" (Norin the Wary): two trigger events, either of which triggers
+    it (CR 603.2), kept as ``alternatives``. The noun reader would join "a
+    black spell or a Swamp you control" into one noun, so the words are
+    split at "or a(n)" first and each half read alone: the first as a spell
+    noun, the second as an event ("a Swamp you control enters"). Null, with
+    nothing consumed, unless both halves read whole."""
+    words = [t.lower for t in stream.tokens[stream.mark() :]]
+    if "," not in words:
+        return None
+    comma = words.index(",")
+    if comma < 2 or words[comma - 1] not in ("enters", "attacks", "dies") or kinds != {EventKind.CAST_SPELL}:
+        return None
+    split = next((i for i in range(1, comma - 1) if words[i] == "or" and words[i + 1] in ("a", "an")), None)
+    if split is None:
+        return None
+    texts = [t.text for t in stream.tokens[stream.mark() : stream.mark() + comma]]
+    first = Stream.of(" ".join(texts[:split]) + " ,")
+    spell = parse_object_filter(first)
+    if spell is None or not first.at(",") or spell.zones != frozenset({Zone.STACK}):
+        return None
+    second = Stream.of(" ".join(texts[split + 1 :]) + " ,")
+    entering = _event_trigger(second)
+    if entering is None or not second.at(",") or EventKind.CAST_SPELL in entering.event_kinds or entering.alternatives:
+        return None
+    cast = TriggerCondition(
+        event_kinds=frozenset({EventKind.CAST_SPELL}), subject=spell, players=players, text="whenever a player casts a spell"
+    )
+    stream.reset(stream.mark() + comma)
+    return TriggerCondition(
+        event_kinds=cast.event_kinds | entering.event_kinds,
+        alternatives=(cast, entering),
+        text=f"{cast.text} or {entering.text}",
+    )
+
+
+_COLOR_WORDS = {"white": Color.WHITE, "blue": Color.BLUE, "black": Color.BLACK, "red": Color.RED, "green": Color.GREEN}
+
+
+def _spell_relative(stream: Stream, spec):
+    """What the noun reader leaves after "a spell": "that's both red and
+    white" (both colours, CR 105.2), "that's one or more colors" (coloured,
+    CR 105.2b), "that has flash / convoke" (CR 702.8, 702.51), and a second
+    spell noun, "a noncreature spell *or a Dragon spell*" (either). Each
+    only when it ends the condition; "that's exactly two colors" and the
+    rest are left unread."""
+    from dataclasses import replace
+
+    from .nouns import _keyword_run
+
+    if spec.zones != frozenset({Zone.STACK}):
+        return spec
+    look = stream.mark()
+    if stream.accept_phrase("that's both"):
+        first = stream.next().lower
+        second = stream.next().lower if stream.accept("and") else ""
+        if first in _COLOR_WORDS and second in _COLOR_WORDS and first != second and stream.at(","):
+            return replace(spec, colors_all=spec.colors_all | _COLOR_WORDS[first] | _COLOR_WORDS[second])
+    elif stream.accept_phrase("that's one or more colors"):
+        if stream.at(","):
+            return replace(spec, must_be_coloured=True)
+    elif stream.accept_phrase("that has"):
+        names, any_one = _keyword_run(stream)
+        if len(names) == 1 and stream.at(","):
+            return replace(spec, has_keyword=(*spec.has_keyword, *names))
+    elif stream.accept("or") and stream.at("a", "an"):
+        other = parse_object_filter(stream)
+        if other is not None and other.zones == frozenset({Zone.STACK}) and stream.at(",") and not spec.any_of and not other.any_of:
+            return ObjectFilter(zones=frozenset({Zone.STACK}), any_of=(replace(spec, count=None), replace(other, count=None)))
+    stream.reset(look)
+    return spec
+
+
+def _not_first_spell(stream: Stream, players) -> Condition | None:
+    """"a spell *other than your first spell each turn*" (Arcbound Tracker),
+    "a spell *during your turn other than your first spell that turn*"
+    (Geralf): you have cast two or more spells this turn, this one counted
+    (CR 601.2i: it was cast before the trigger is checked). Only when you
+    cast it ("your first spell"); an intervening if (CR 603.4) whose count
+    only grows, so the same on resolution."""
+    from ..rules.kernel.query import Comparison
+
+    if players is None or players.scope is not PlayerScope.YOU:
+        return None
+    look = stream.mark()
+    during = stream.accept_phrase("during your turn")
+    if not (
+        stream.accept_phrase("other than your first spell each turn")
+        or stream.accept_phrase("other than your first spell that turn")
+    ) or not stream.at(","):
+        stream.reset(look)
+        return None
+    second = Condition(
+        kind=ConditionKind.VALUE_COMPARE,
+        value=Value(kind=ValueKind.EVENT_COUNT_THIS_TURN, players=YOU, event_kinds=(int(EventKind.CAST_SPELL),)),
+        constraint=NumericConstraint(Comparison.GE, Value.of(2)),
+        text="other than your first spell this turn",
+    )
+    if not during:
+        return second
+    yours = Condition(kind=ConditionKind.IS_YOUR_TURN, text="during your turn")
+    return Condition(kind=ConditionKind.AND, operands=(yours, second), text="during your turn, other than your first spell")
 
 
 def _spell_with_x(stream: Stream, spec):
@@ -944,6 +1062,11 @@ def _event_trigger(stream: Stream) -> TriggerCondition | None:
             # "One or more creatures deal combat damage to a player or
             # battle" is one trigger for the batch (CR 603.2c); a batch
             # over two alternative halves isn't checked in either engine.
+            return _reset(stream, mark)
+        if condition.attacked and not batched and not (
+            subject.source_only or subject.count is not None
+        ):
+            # "Creatures attack you" without "one or more": not read.
             return _reset(stream, mark)
         return _batch(condition, batched)
 
@@ -2308,8 +2431,12 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         # the format, and the reason a whole family of tax and draw engines
         # could not be read.
         ordinal = _ordinal_prefix(stream)
+        either = None if ordinal else _cast_or_enters(stream, players, kinds)
+        if either is not None:
+            return either
         # "a kicked spell" (CR 702.33d): a spell, and the kicker is asked about below.
         kicked = not ordinal and stream.accept_phrase("a kicked spell")
+        extra_if = _KICKED if kicked else None
         spec = (kicked and parse_object_filter(Stream.of("a spell ,"))) or parse_object_filter(stream) or _spell_disjunction(stream) or ObjectFilter(
             zones=frozenset({Zone.STACK})
         )
@@ -2323,9 +2450,13 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         if not ordinal:
             # "your first spell from your graveyard each turn" counts only such
             # spells, which the ordinal (every spell cast) doesn't: unread.
+            spec = _spell_relative(stream, spec)
             spec = _spell_that_targets(stream, spec)
             spec = _spell_cast_from(stream, spec, players)
             spec = _spell_with_x(stream, spec)
+            later = _not_first_spell(stream, players)
+            if later is not None:
+                kicked, extra_if = False, later
         if not _cast_spell_on_stack(spec):
             return None
         if ordinal:
@@ -2336,7 +2467,7 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             players=players,
             ordinal=ordinal,
             text="whenever a player casts a spell",
-            **({"intervening_if": _KICKED} if kicked else {}),
+            **({"intervening_if": extra_if} if extra_if is not None else {}),
         )
     look = stream.mark()
     if stream.accept("tap", "taps"):
