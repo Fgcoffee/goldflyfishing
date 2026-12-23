@@ -1287,6 +1287,15 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "a noncreature or Dragon spell", "an outlaw
+  spell".** The cast trigger reads a spell noun whose alternatives the noun
+  reader doesn't join ("a noncreature or Dragon spell", "a noncreature or
+  Otter spell"; colours alone it reads itself): each read alone as "a
+  <word> spell", the spell matching any of them (`any_of`); refused unless
+  every word reads. "An outlaw spell" is an Assassin, Mercenary, Pirate,
+  Rogue, and/or Warlock spell (CR 700.12). Tests: `triggers_a_real.test.ts`
+  (Firespitter Whelp with Giant Growth, Grizzly Bears and Shivan Dragon;
+  God-Pharaoh's Faithful with Shock, Giant Growth and Think Twice).
 - **Triggers, list A (23 Dec): where the spell was cast from.** Cast
   triggers read "a spell from anywhere other than your (their) hand", "from
   your graveyard", "from exile", "this spell from your hand", "this spell

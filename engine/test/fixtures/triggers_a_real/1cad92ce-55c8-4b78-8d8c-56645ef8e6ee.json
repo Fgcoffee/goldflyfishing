@@ -1,0 +1,140 @@
+{
+ "ir_version": 2,
+ "oracle_id": "1cad92ce-55c8-4b78-8d8c-56645ef8e6ee",
+ "name": "Firespitter Whelp",
+ "card_hash": "301c8f82703fb3c50e201951c8f8e934",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "1cad92ce-55c8-4b78-8d8c-56645ef8e6ee",
+  "name": "Firespitter Whelp",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Firespitter Whelp",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Dragon"
+     ]
+    },
+    "oracle_text": "Flying\nWhenever you cast a noncreature or Dragon spell, this creature deals 1 damage to each opponent.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 8,
+    "keywords": [
+     "Flying"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 3860,
+  "scryfall_uri": "https://scryfall.com/card/fdn/761/firespitter-whelp?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "1cad92ce-55c8-4b78-8d8c-56645ef8e6ee",
+   "name": "Firespitter Whelp",
+   "face": 0,
+   "face_name": "Firespitter Whelp",
+   "card_hash": "301c8f82703fb3c50e201951c8f8e934",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 50,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 3
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "deal damage"
+      }
+     ],
+     "text": "Whenever you cast a noncreature or Dragon spell, this creature deals 1 damage to each opponent.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "any_of": [
+        {
+         "$": "ObjectFilter",
+         "types_none": 4,
+         "zones": {
+          "$set": [
+           4
+          ]
+         },
+         "is_ability": false
+        },
+        {
+         "$": "ObjectFilter",
+         "subtypes_all": [
+          "Dragon"
+         ],
+         "zones": {
+          "$set": [
+           4
+          ]
+         },
+         "is_ability": false
+        }
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
