@@ -1687,6 +1687,23 @@ things, which I haven't started (for the auditor to decide):
   instead"), "X plus 2 damage" (Crater's Claws: the amount isn't read), and
   conditions not read (Slaying Fire's mana spent, Summary Judgment's main
   phase, Plasma Bolt's "or a spell was warped", poison counters).
+- **"Instead", group 2 (23 Dec).** The same fold, three more shapes: "return
+  that card to the battlefield instead" after "return target ... card ...
+  to your hand" (one card, another destination: Stitch Together, Aerith,
+  Doctor Jane Foster, Shepherd of the Clouds, Zuko's Conviction); another
+  kind of instruction when the one before it is the only instruction there
+  is and nothing is referred back (Withering Curse's "destroy all creatures
+  instead", Overcooked; not after "you may", a choice, "unless", a
+  sequence or a delayed trigger, where how much it replaces is open);
+  "create five of those tokens instead" (the same token, another number:
+  Gather the Townsfolk, Safana, Saproling Migration, Increasing Devotion,
+  Conqueror's Pledge, Conquest Mission); and "it deals 3 damage to each
+  opponent instead" after the source's own untargeted damage, "it" being
+  the source (The Destined Black Mage, Cinderclasm; Rowan's "she deals").
+  15 cards newly read, none of the cards already read changed. Refused:
+  Epicenter ("all lands they control": each player's own), Court of
+  Ardenvale ("that permanent card" isn't read), Stubborn Denial (the
+  counter is inside "unless": left for the UNLESS_PAYS work).
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying

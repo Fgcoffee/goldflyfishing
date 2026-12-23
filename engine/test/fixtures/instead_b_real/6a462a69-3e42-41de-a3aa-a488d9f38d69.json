@@ -1,0 +1,72 @@
+{
+ "ir_version": 2,
+ "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+ "name": "Craw Wurm",
+ "card_hash": "cd6362c6d738c1ef2f02914bbdbc0c2f",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+  "name": "Craw Wurm",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Craw Wurm",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Wurm"
+     ]
+    },
+    "oracle_text": "",
+    "power": "6",
+    "toughness": "4",
+    "colors": 16
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 22702,
+  "scryfall_uri": "https://scryfall.com/card/m10/173/craw-wurm?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+   "name": "Craw Wurm",
+   "face": 0,
+   "face_name": "Craw Wurm",
+   "card_hash": "cd6362c6d738c1ef2f02914bbdbc0c2f",
+   "fully_read": true,
+   "abilities": [],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

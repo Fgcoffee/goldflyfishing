@@ -5306,14 +5306,9 @@ def _if_condition(stream: Stream) -> Effect | None:
         # "If this spell was kicked, draw three cards instead." The effect is
         # read up to "instead"; the run this sentence is in folds the
         # effect before it into the otherwise branch (``_fold_instead``).
-        body = Stream(stream.tokens[stream.mark() : instead])
-        inner = parse_effects(body)
-        if inner is None or not body.done:
-            body = Stream(stream.tokens[stream.mark() : instead])
-            same = _same_damage_instead(body)
-            if same is None:
-                return None
-            inner = [same]
+        inner = _instead_body(stream.tokens[stream.mark() : instead])
+        if inner is None:
+            return None
         stream.reset(instead + 1)
         return Effect(
             EffectKind.CONDITIONAL,
@@ -5336,6 +5331,49 @@ def _if_condition(stream: Stream) -> Effect | None:
 #: The text of the replacement "it deals 4 damage instead" stands for: the
 #: damage before it with only the amount changed (``_same_damage_instead``).
 _SAME_DAMAGE = "that damage, another amount"
+
+
+#: "Create five of those tokens instead": the tokens before it, another number.
+_SAME_TOKENS = "those tokens, another number"
+
+
+def _same_tokens_instead(stream: Stream) -> Effect | None:
+    """"create five of those tokens" before "instead" (Gather the Townsfolk,
+    Safana): the tokens the instruction before made, another number. The
+    whole stream or nothing."""
+    mark = stream.mark()
+    if not stream.accept("create"):
+        return None
+    number = stream.accept_number()
+    if number is None or not stream.accept_phrase("of those tokens") or not stream.done:
+        stream.reset(mark)
+        return None
+    return Effect(EffectKind.CREATE_TOKEN, amount=Value.of(number), text=_SAME_TOKENS)
+
+
+def _instead_body(tokens) -> list[Effect] | None:
+    """What an "instead" does, read whole from ``tokens``: ordinary
+    instructions, or one of the shapes that only mean something next to the
+    instruction they replace ("it deals 4 damage", "create five of those
+    tokens"). "It"/"she" dealing damage there is this object, as in the
+    instruction before it ("The Destined Black Mage deals 1 damage to each
+    opponent. If ..., it deals 3 damage to each opponent instead"); a fold
+    whose dealers differ is refused (``_fold_instead``)."""
+    body = Stream(tokens)
+    inner = parse_effects(body)
+    if inner is not None and body.done:
+        return inner
+    for shape in (_same_damage_instead, _same_tokens_instead):
+        body = Stream(tokens)
+        found = shape(body)
+        if found is not None:
+            return [found]
+    if len(tokens) > 2 and tokens[0].lower in ("it", "she", "he") and tokens[1].lower == "deals":
+        body = Stream(Stream.of("this").tokens[:1] + list(tokens[1:]))
+        inner = parse_effects(body)
+        if inner is not None and body.done:
+            return inner
+    return None
 
 
 def _same_damage_instead(stream: Stream) -> Effect | None:
@@ -5377,14 +5415,9 @@ def _effect_instead_if(stream: Stream) -> Effect | None:
         return None
     if at == start or tokens[at].text == ".":
         return None
-    body = Stream(tokens[start:at])
-    inner = parse_effects(body)
-    if inner is None or not body.done:
-        body = Stream(tokens[start:at])
-        same = _same_damage_instead(body)
-        if same is None:
-            return None
-        inner = [same]
+    inner = _instead_body(tokens[start:at])
+    if inner is None:
+        return None
     stream.reset(at + 2)
     condition = _condition(stream)
     if condition is None or not (stream.done or stream.at(".")):
@@ -5484,6 +5517,21 @@ def _instead_end(stream: Stream) -> int | None:
     return None
 
 
+#: "Return target creature card from your graveyard to your hand. ... return
+#: that card to the battlefield instead" (Stitch Together, Aerith): the same
+#: card, put somewhere else - two instruction kinds, one move.
+_INSTEAD_DESTINATIONS = frozenset({(EffectKind.RETURN_TO_HAND, EffectKind.PUT_ONTO_BATTLEFIELD)})
+
+
+#: Instructions that wrap others or ask a choice: another kind of
+#: instruction "instead" of one of these leaves open how much it replaces
+#: ("You may draw a card. If ..., draw two cards instead": still "may"?).
+_NOT_ALONE = frozenset({
+    EffectKind.OPTIONAL, EffectKind.CHOOSE_MODE, EffectKind.UNLESS_PAYS, EffectKind.SEQUENCE,
+    EffectKind.REPEAT, EffectKind.DELAYED_TRIGGER, EffectKind.CONDITIONAL,
+})
+
+
 def _fold_instead(effects: list[Effect]) -> bool:
     """"Draw two cards. If this spell was kicked, draw three cards instead."
     (CR 608.2c): the last effect is an "if ... instead"; it replaces the one
@@ -5494,15 +5542,48 @@ def _fold_instead(effects: list[Effect]) -> bool:
     if len(effects) < 2 or len(last.children) != 1:
         return False
     before = effects[-2]
-    if last.children[0].kind is EffectKind.DAMAGE and last.children[0].text == _SAME_DAMAGE:
+    replacement = last.children[0]
+    if replacement.kind is EffectKind.DAMAGE and replacement.text == _SAME_DAMAGE:
         folded = _same_damage_branch(before, last)
         if folded is None:
             return False
         effects[-2:] = [folded]
         return True
-    if before.kind is not last.children[0].kind or before.kind is EffectKind.CONDITIONAL:
+    if before.kind is EffectKind.CONDITIONAL or replacement.kind is EffectKind.CONDITIONAL:
         return False
-    if last.children[0].duration != before.duration:
+    if replacement.kind is EffectKind.CREATE_TOKEN and replacement.text == _SAME_TOKENS:
+        # "Create two 1/1 white Human creature tokens. ... create five of
+        # those tokens instead" (Gather the Townsfolk): the same tokens, more.
+        if before.kind is not EffectKind.CREATE_TOKEN or before.token is None or before.is_targeted:
+            return False
+        effects[-2:] = [
+            replace(last, keywords=(), children=(replace(before, amount=replacement.amount),), otherwise=(before,), text="if ... instead")
+        ]
+        return True
+    if (
+        before.kind is EffectKind.DAMAGE
+        and replacement.kind is EffectKind.DAMAGE
+        and before.damage_source is None
+        and not before.is_targeted
+        and replacement.damage_source is not None
+        and replacement.damage_source.remembered
+    ):
+        # "The Destined Black Mage deals 1 damage to each opponent. If you
+        # have a full party, it deals 3 damage to each opponent instead": "it"
+        # is the one dealing the damage before it, this object.
+        replacement = replace(replacement, damage_source=None)
+        last = replace(last, children=(replacement,))
+    if before.kind is not replacement.kind:
+        if (before.kind, replacement.kind) in _INSTEAD_DESTINATIONS:
+            if not _refers_back(last):
+                return False
+        elif len(effects) != 2 or _refers_back(last) or {before.kind, replacement.kind} & _NOT_ALONE:
+            # "All creatures get -2/-2 until end of turn. If you gained life
+            # this turn, destroy all creatures instead." (Withering Curse):
+            # another kind of instruction replaces the one before it only
+            # when that is the only one there is.
+            return False
+    elif replacement.duration != before.duration:
         # "Target creature gets -1/-1 until end of turn. That creature gets
         # -4/-4 instead if ..." (Festering Newt): the replacement doesn't say
         # how long, and read as written it would last forever.
