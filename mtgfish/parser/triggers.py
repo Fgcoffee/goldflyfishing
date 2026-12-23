@@ -13,6 +13,8 @@ is a table rather than a grammar.
 
 from __future__ import annotations
 
+import re
+
 from ..rules.cr600_spells_and_abilities.abilities import TriggerCondition
 from ..rules.kernel.enums import CardType, Color, Phase, Zone
 from ..rules.kernel.events import EventKind
@@ -445,6 +447,26 @@ def _entry_origin(stream: Stream, subject):
     return subject, frozenset()
 
 
+_NAMES_TARGET = re.compile(
+    r"\b(it|those)\b|\bits (?!owner|controller|power|toughness)|\bthat (creature|creatures|permanent|permanents|artifact|land|planeswalker|golem|enchantment)\b"
+)
+
+
+def _effect_names_target(stream: Stream) -> bool:
+    """Whether the effect after the condition may mean the spell's target
+    with "it", "its", "those" or "that creature": the body reads those as
+    what the trigger is about, the spell (Fabled Hero's "put a +1/+1 counter
+    on it" is the creature, Loki's "gain control of that creature" the
+    target). Not when the effect has named a thing of its own first ("tap
+    target creature ... that creature", "reveal a card ... put it"), nor
+    "its owner", "its controller", "its power" (the source's). Reminder text
+    in parentheses is left out."""
+    effect = " ".join(t.lower for t in stream.tokens[stream.mark() :])
+    effect = re.sub(r"\([^)]*(\)|$)", " ", effect)
+    found = _NAMES_TARGET.search(effect)
+    return found is not None and re.search(r"\b(target|cards?)\b", effect[: found.start()]) is None
+
+
 def _spell_that_targets(stream: Stream, spec):
     """"a spell *that targets this creature*", "an instant or sorcery spell
     *that targets a creature you control*" (heroic, CR 207.2c): one of the
@@ -460,12 +482,29 @@ def _spell_that_targets(stream: Stream, spec):
     look = stream.mark()
     if not stream.accept_phrase("that targets"):
         return spec
+    # CR 115.9c: "targets only this creature", "targets only a single
+    # creature you control" - one different object chosen as its targets,
+    # and it is such an object ("a single" says the same again).
+    only = stream.accept("only")
+    if only and stream.accept_phrase("a single"):
+        # Read as "a <noun>": the words after "single", the comma included.
+        only_noun = Stream.of("a " + " ".join(t.text for t in stream.tokens[stream.mark() :]))
+        targeted = parse_object_filter(only_noun)
+        if targeted is None or not only_noun.at(","):
+            stream.reset(look)
+            return spec
+        consumed = only_noun.mark() - 1
+        stream.reset(stream.mark() + consumed)
+        if targeted.includes_players or targeted.count is None or targeted.up_to or _effect_names_target(stream):
+            stream.reset(look)
+            return spec
+        return replace(spec, targets_matching=replace(targeted, count=None, up_to=False), targets_only=True)
     words = [t.lower for t in stream.tokens[stream.mark() :]]
     noun = words[: words.index(",")] if "," in words else words
     multiple = noun[:3] == ["one", "or", "more"]
     players = noun[:1] == ["you"] or noun[:2] == ["an", "opponent"]
     targeted = None
-    if not (players or "only" in noun or "modified" in noun):
+    if not (players or "only" in noun or "modified" in noun or (only and multiple)):
         targeted = parse_object_filter(stream)
     effect = " ".join(t.lower for t in stream.tokens[stream.mark() :])
     refers_to_targets = " those " in f" {effect} " or "that many" in effect
@@ -474,10 +513,15 @@ def _spell_that_targets(stream: Stream, spec):
         or not stream.at(",")
         or targeted.includes_players
         or (multiple and refers_to_targets)
+        or (targeted is not None and _effect_names_target(stream))
     ):
         stream.reset(look)
         return spec
-    return replace(spec, targets_matching=replace(targeted, count=None, up_to=False))
+    if only and not targeted.source_only:
+        # "targets only a creature" without "a single" isn't printed; only "this".
+        stream.reset(look)
+        return spec
+    return replace(spec, targets_matching=replace(targeted, count=None, up_to=False), targets_only=only)
 
 
 def _spell_disjunction(stream: Stream):
@@ -606,6 +650,27 @@ def _spell_relative(stream: Stream, spec):
             return ObjectFilter(zones=frozenset({Zone.STACK}), any_of=(replace(spec, count=None), replace(other, count=None)))
     stream.reset(look)
     return spec
+
+
+def _cast_while(stream: Stream) -> Condition | None:
+    """"Whenever you cast a spell *while this is attacking*" (Fire Lord
+    Azula), "*while this enchantment has two or more quest counters on it*"
+    (Pyromancer Ascension), "When you cast this spell *while you control a
+    creature*" (Social Snub): part of the trigger event (CR 603.2), checked
+    as the spell is cast and not again - only an "if" right after the
+    condition is an intervening "if" (CR 603.4). ``trigger_if``, as
+    ``_attacks_while``. Read whole, ending the condition, and naming nothing
+    referred to earlier."""
+    from .clauses import _condition
+
+    look = stream.mark()
+    if not stream.accept("while"):
+        return None
+    condition = _condition(stream)
+    if condition is None or not stream.at(",") or _refers_back(condition):
+        stream.reset(look)
+        return None
+    return condition
 
 
 def _not_first_spell(stream: Stream, players) -> Condition | None:
@@ -749,7 +814,19 @@ def _and_whenever(stream: Stream, first: TriggerCondition) -> TriggerCondition |
         stream.reset(mark)
         return first
     off_battlefield = {EventKind.CAST_SPELL, EventKind.DIES, EventKind.LEAVES_BATTLEFIELD, EventKind.PUT_INTO_GRAVEYARD}
-    for half in (first, second):
+    # "When you cast this spell and whenever this creature attacks"
+    # (Cityscape Leveler): CR 113.6k, a trigger condition that can't trigger
+    # from the battlefield functions where it can, the other condition of the
+    # same ability on the battlefield; the engine checks each half in its own
+    # zone. Only with a battlefield half ("and when this creature dies" stays
+    # refused: both halves off the battlefield).
+    cast_this = (
+        first.subject is not None
+        and first.subject.source_only
+        and first.event_kinds == frozenset({EventKind.CAST_SPELL})
+        and first.intervening_if.kind is ConditionKind.ALWAYS
+    )
+    for half in (second,) if cast_this else (first, second):
         # An ordinal half ("whenever you draw your third card each turn") is
         # checked within its own alternative, which both matchers do; a
         # batch is folded on the whole ability, so a batched half isn't.
@@ -768,11 +845,20 @@ def _and_whenever(stream: Stream, first: TriggerCondition) -> TriggerCondition |
     )
 
 
+def _effect_says_they(stream: Stream) -> bool:
+    """Whether the effect after the condition speaks of the player with
+    "they", "them" or "their": the body has read Sandswirl Wanderglyph's
+    "they can't attack you" as the spell, so such effects are left unread."""
+    words = {t.lower for t in stream.tokens[stream.mark() :]}
+    return bool(words & {"they", "them", "their", "they're"})
+
+
 #: The player events whose event carries the acting player (who drew, or
-#: gained or lost life), which "during their turn" asks about. Not yet a
-#: cast: "an opponent casts a spell during their turn, they can't attack
-#: you" (Sandswirl Wanderglyph) has a body whose "they" is read as the
-#: spell, and it stays off until that is read.
+#: gained or lost life), which "during their turn" asks about. A cast too,
+#: by another player ("a player casts their second spell during their
+#: turn", The Council of Four), unless the effect says "they": "an opponent
+#: casts a spell during their turn, they can't attack you" (Sandswirl
+#: Wanderglyph) has a body whose "they" is read as the spell.
 _THEIR_TURN_EVENTS = frozenset({EventKind.DREW_CARD, EventKind.LIFE_GAINED, EventKind.LIFE_LOST})
 
 
@@ -815,9 +901,15 @@ def _during_tail(stream: Stream, condition: TriggerCondition | None = None) -> C
         and trigger.players is not None
         and not trigger.alternatives
         and trigger.event_kinds
-        and trigger.event_kinds <= _THEIR_TURN_EVENTS
+        and (
+            trigger.event_kinds <= _THEIR_TURN_EVENTS
+            or (trigger.event_kinds == frozenset({EventKind.CAST_SPELL}) and trigger.players.scope is not PlayerScope.YOU)
+        )
         and (stream.accept_phrase("their turn") or stream.accept_phrase("each of their turns"))
     ):
+        if EventKind.CAST_SPELL in trigger.event_kinds and _effect_says_they(stream):
+            stream.reset(mark)
+            return None
         condition = Condition(kind=ConditionKind.EVENT_PLAYERS_TURN, text="during their turn")
     elif stream.accept("combat"):
         condition = Condition(
@@ -2471,6 +2563,9 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             later = _not_first_spell(stream, players)
             if later is not None:
                 kicked, extra_if = False, later
+            meanwhile = _cast_while(stream)
+        else:
+            meanwhile = None
         if not _cast_spell_on_stack(spec):
             return None
         if ordinal:
@@ -2490,6 +2585,7 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             ordinal=ordinal,
             text="whenever a player casts a spell",
             **({"intervening_if": extra_if} if extra_if is not None else {}),
+            **({"trigger_if": meanwhile} if meanwhile is not None else {}),
         )
     look = stream.mark()
     if stream.accept("tap", "taps"):

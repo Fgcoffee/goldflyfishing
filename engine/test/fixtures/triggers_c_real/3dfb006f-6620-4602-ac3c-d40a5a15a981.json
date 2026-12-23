@@ -65,7 +65,7 @@
    "face": 0,
    "face_name": "The Council of Four",
    "card_hash": "3757944f7c578f4c705d15c32649d74d",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -111,9 +111,31 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "approximate-trigger",
-       "text": "during their turn , you create a 2/2 white Knight creature token ."
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Knight",
+        "subtypes": [
+         "Knight"
+        ],
+        "colors": 1,
+        "power": {
+         "$": "Value",
+         "constant": 2
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 2
+        }
+       },
+       "text": "create token"
       }
      ],
      "text": "Whenever a player casts their second spell during their turn, you create a 2/2 white Knight creature token.",
@@ -137,38 +159,18 @@
        "$": "PlayerFilter",
        "scope": 2
       },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 7102,
+       "text": "during their turn"
+      },
       "ordinal": 2,
       "text": "whenever a player casts a spell"
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Whenever a player casts their second spell during their turn, you create a 2/2 white Knight creature token.",
-     "reason": "not fully consumed",
-     "consumed": 7,
-     "remaining": [
-      "during",
-      "their",
-      "turn",
-      ",",
-      "you",
-      "create",
-      "a",
-      "2/2",
-      "white",
-      "Knight",
-      "creature",
-      "token",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

@@ -1,0 +1,176 @@
+{
+ "ir_version": 2,
+ "oracle_id": "3dfb006f-6620-4602-ac3c-d40a5a15a981",
+ "name": "The Council of Four",
+ "card_hash": "3757944f7c578f4c705d15c32649d74d",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "3dfb006f-6620-4602-ac3c-d40a5a15a981",
+  "name": "The Council of Four",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "The Council of Four",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Noble"
+     ]
+    },
+    "oracle_text": "Whenever a player draws their second card during their turn, you draw a card.\nWhenever a player casts their second spell during their turn, you create a 2/2 white Knight creature token.",
+    "power": "0",
+    "toughness": "8",
+    "colors": 3
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 3,
+  "commander_legal": true,
+  "edhrec_rank": 2042,
+  "scryfall_uri": "https://scryfall.com/card/clb/271/the-council-of-four?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "3dfb006f-6620-4602-ac3c-d40a5a15a981",
+   "name": "The Council of Four",
+   "face": 0,
+   "face_name": "The Council of Four",
+   "card_hash": "3757944f7c578f4c705d15c32649d74d",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "Whenever a player draws their second card during their turn, you draw a card.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        80
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 2
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 7102,
+       "text": "during their turn"
+      },
+      "ordinal": 2,
+      "text": "whenever a player draws"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Knight",
+        "subtypes": [
+         "Knight"
+        ],
+        "colors": 1,
+        "power": {
+         "$": "Value",
+         "constant": 2
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 2
+        }
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "Whenever a player casts their second spell during their turn, you create a 2/2 white Knight creature token.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 2
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 7102,
+       "text": "during their turn"
+      },
+      "ordinal": 2,
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

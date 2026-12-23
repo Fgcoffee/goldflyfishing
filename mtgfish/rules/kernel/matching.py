@@ -365,7 +365,18 @@ def matches(
     if spec.not_cast_from and (obj.cast_from is None or _cast_from(obj, spec.not_cast_from)):
         return False
 
-    if spec.targets_matching is not None:
+    if spec.targets_matching is not None and spec.targets_only:
+        # CR 115.9c: one different object or player was chosen; CR 115.9b: an
+        # object no longer where it was is ignored.
+        chosen = {t for group in obj.targets for t in group}
+        if len(chosen) != 1:
+            return False
+        (only,) = chosen
+        if not (isinstance(only, int) and only in game.objects):
+            return False
+        if not matches(game, game.objects[only], spec.targets_matching, source=source, controller=controller):
+            return False
+    elif spec.targets_matching is not None:
         # CR 115.1: one of the spell's or ability's object targets is such a thing.
         if not any(
             matches(game, game.objects[t], spec.targets_matching, source=source, controller=controller)
