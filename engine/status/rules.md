@@ -1287,6 +1287,30 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "your first spell with {X} in its mana
+  cost each turn", "your first outlaw spell each turn".** Ordinals that
+  count only what they name (F132, CR 603.2): the mana cost is a
+  characteristic (CR 202.1, 107.3), judged from the spell as it was cast,
+  so `mana_cost_has_x` joins what an ordinal may ask; "outlaw" (CR 700.12)
+  after an ordinal has no article. Zimone, Owlin Spiralmancer, Discreet
+  Retreat and Lattice Library's trigger read whole. Refused: an X in the
+  effect (Nev, the Practical Dean's "put X counters": the spell's X).
+  Tests: `triggers_a_real.test.ts` (Zimone: a Shock first doesn't use up
+  the first, the first Blaze triggers, the second doesn't; Discreet
+  Retreat the same with Spectral Sailor).
+- **Triggers, list A (23 Dec): "an Aura spell that targets a modified
+  permanent you control", "a spell they don't own".** Modified is CR
+  700.9: a counter on it, an Equipment attached, or an Aura its controller
+  controls attached (the matchers' `modified`); the noun reader writes only
+  the first ("with a counter on it"), so the trigger reader puts
+  `modified` back for the spell's target (Pearl-Ear). "A spell they don't
+  own" (Gonti, Night Minister): new ObjectFilter field
+  `owned_by_controller` (default null), false here: the spell's owner
+  (CR 108.3) isn't its controller, who cast it (CR 601.2a); both
+  matchers, schema regenerated. Tests: `triggers_a_real.test.ts`
+  (Pearl-Ear: Pacifism on plain Bears doesn't, on Bears with a counter
+  does; Gonti: a Shock its caster owns doesn't, one owned by the other
+  player does).
 - **Triggers, list A (23 Dec): "play a land or cast a spell", "plays a land
   from exile or casts a spell from exile".** Two events (CR 305.1 playing
   a land, 601.2i casting), either of which triggers it (CR 603.2), as
@@ -1632,6 +1656,33 @@ things, which I haven't started (for the auditor to decide):
   isn't a noun the reader knows), "draws their second card" (no noun). Not
   scaled by a loop shortcut: Python's `turn_objects` keeps only the cycles
   actually played.
+- **"Instead", group 1 (23 Dec): read as a CONDITIONAL with otherwise, not
+  built as placeholders** (`effect-instead-if`, `damage-amount-instead-if`,
+  `alternative-effect-if`). The parser already folded "If X, Y instead"
+  into the instruction before it (CR 608.2c: asked once, as it is followed;
+  only that instruction replaced). New: (1) the condition written after
+  ("Y instead if X", Tragic Slip, Feed the Clan); (2) "it deals 4 damage
+  instead" with no recipient: the damage before it with another amount, to
+  the same one target, chosen once by the conditional (Galvanic Blast,
+  Court of Ire); (3) an instant's or sorcery's ability-word paragraph that
+  does something instead joins the paragraph before it, both being one
+  spell ability (CR 113.3a; Galvanic Blast's metalcraft, Fiery Impulse's
+  spell mastery). 34 cards newly read, no read card changed (text search
+  over every card with "instead"): Tragic Slip, Galvanic Blast, Court of
+  Ire, Burst Lightning, Unholy Heat, Demonic Counsel, Traverse the
+  Ulvenwald, Far Wanderings, Groundswell, Winds of Qal Sisma, Grizzly Fate,
+  Join the Dead, Feed the Clan, That's Rough Buddy, Chandra's Triumph,
+  Predator's Howl, Hunger of the Howlpack, Fiery Impulse, Brimstone Volley,
+  Voltage Surge, Invasive Maneuvers, Frost Bite, Roil Eruption, Tragic
+  Fall, Mysteries of the Deep, Firecannon Blast, Shivan Fire, Tomb Hex,
+  Might Beyond Reason, Mirran Mettle, Cackling Flames, Raka Sanctuary,
+  Thermal Blast, Planetary Bombardment. Refused: a condition about "that
+  ..." when the conditional holds a damage target (Akoum Hellkite's "if that
+  land is a Mountain" would ask about the target; Burning Hands too), a
+  replacement that drops the duration (Festering Newt's "gets -4/-4
+  instead"), "X plus 2 damage" (Crater's Claws: the amount isn't read), and
+  conditions not read (Slaying Fire's mana spent, Summary Judgment's main
+  phase, Plasma Bolt's "or a spell was warped", poison counters).
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying

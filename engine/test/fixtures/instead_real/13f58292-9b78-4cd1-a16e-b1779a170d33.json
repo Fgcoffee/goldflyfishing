@@ -1,0 +1,167 @@
+{
+ "ir_version": 2,
+ "oracle_id": "13f58292-9b78-4cd1-a16e-b1779a170d33",
+ "name": "Court of Ire",
+ "card_hash": "2f5b217229c0bc4cc4fdb9a64e2dcc30",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "13f58292-9b78-4cd1-a16e-b1779a170d33",
+  "name": "Court of Ire",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Court of Ire",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "When this enchantment enters, you become the monarch.\nAt the beginning of your upkeep, this enchantment deals 2 damage to any target. If you're the monarch, it deals 7 damage instead.",
+    "colors": 8
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 3349,
+  "scryfall_uri": "https://scryfall.com/card/cmr/170/court-of-ire?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "13f58292-9b78-4cd1-a16e-b1779a170d33",
+   "name": "Court of Ire",
+   "face": 0,
+   "face_name": "Court of Ire",
+   "card_hash": "2f5b217229c0bc4cc4fdb9a64e2dcc30",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 192,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "become the monarch"
+      }
+     ],
+     "text": "When this enchantment enters, you become the monarch.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 1,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_any": 38,
+        "includes_players": true
+       },
+       "is_targeted": true,
+       "condition": {
+        "$": "Condition",
+        "kind": 22002,
+        "text": "you're the monarch"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 50,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_any": 38,
+          "includes_players": true
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 7
+         },
+         "is_targeted": true,
+         "same_target": true,
+         "text": "deal damage to any target"
+        }
+       ],
+       "otherwise": [
+        {
+         "$": "Effect",
+         "kind": 50,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_any": 38,
+          "includes_players": true
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 2
+         },
+         "is_targeted": true,
+         "same_target": true,
+         "text": "deal damage to any target"
+        }
+       ],
+       "text": "target, then if ... instead"
+      }
+     ],
+     "text": "At the beginning of your upkeep, this enchantment deals 2 damage to any target. If you're the monarch, it deals 7 damage instead.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        127
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "at the beginning of upkeep"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
