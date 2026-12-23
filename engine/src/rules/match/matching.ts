@@ -46,6 +46,12 @@ export interface MatchOptions {
   readonly thatPlayer?: PlayerId;
 }
 
+/** "Of the chosen type": a subtype, or a card type where that's what was chosen (Serra's Emissary; CR 205.2a). */
+function isOfType(chars: Characteristics, wanted: string): boolean {
+  const cardType = CardType[wanted.toUpperCase() as keyof typeof CardType] as number | undefined;
+  return cardType === undefined ? hasSubtype(chars, wanted) : hasType(chars, cardType as CardType);
+}
+
 /**
  * The combat state matching reads (Python's Combat). Until the rules session
  * ports combat, `game.combat` is read through this shape; anything else is
@@ -251,8 +257,8 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
     const chooser = game.objects.get(source);
     if (chooser === undefined) return false;
     const wanted = chooser.chosenType;
-    if (spec.of_chosen_type && (!wanted || !hasSubtype(chars, wanted))) return false;
-    if (spec.not_of_chosen_type && wanted && hasSubtype(chars, wanted)) return false;
+    if (spec.of_chosen_type && (!wanted || !isOfType(chars, wanted))) return false;
+    if (spec.not_of_chosen_type && wanted && isOfType(chars, wanted)) return false;
     if (spec.of_chosen_color && !(chars.colors & chooser.chosenColor)) return false;
     // CR 201.4: a chosen name matching nothing in the game is not a failure of the choice.
     if (spec.of_chosen_name && (!chooser.chosenName || chars.name !== chooser.chosenName)) return false;

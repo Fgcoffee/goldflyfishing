@@ -63,6 +63,7 @@ import { addCounters as putObjectCounters, counterCount, isLive, isPermanent, la
 import { matchHooks } from "../../kernel/hooks";
 import { allocateTimestamp, isPlayerTarget, NO_OBJECT, NO_PLAYER, targetPlayer, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { charsManaValue, hasKeyword, hasSupertype, isCreature, isLand } from "../cr200_parts_of_a_card/characteristics";
+import { creatureTypesOf, type TypeLine } from "../cr200_parts_of_a_card/typeline";
 import {
   addCounters,
   addPoison,
@@ -93,7 +94,7 @@ import { canPayCost, payCost } from "./paying";
 import { animationOf, quotedAnimationOf, COPY_THE_SPELL_CAST, makeTokenCopies, manaProductionFactor, nextTimeShieldOf, protectionColour, searchingForbidden, protectionGrant, resolveDummy, withColourLimit } from "../dummies";
 import { Act, registerStandingRequirement, requirement } from "../cr500_turn_structure/restrictions";
 import { commanderColorIdentity } from "../cr903_commander/color_identity";
-import { emit } from "../emit";
+import { emit, eventsEmitted } from "../emit";
 import { flag, ir, irEqual, list, num, str } from "../ir_read";
 import { givePermission, mayPlayAnotherLand } from "../play_permissions";
 import { parseManaSymbol } from "../mana/cost";
@@ -104,6 +105,8 @@ import { attackers } from "../cr500_turn_structure/combat";
 
 const EK = {
   SEQUENCE: ir("EffectKind.SEQUENCE") as number,
+  MILL: ir("EffectKind.MILL") as number,
+  CONDITIONAL: ir("EffectKind.CONDITIONAL") as number,
   DESTROY: ir("EffectKind.DESTROY") as number,
   RESTRICTION: ir("EffectKind.RESTRICTION") as number,
   ADD_MANA: ir("EffectKind.ADD_MANA") as number,
@@ -137,8 +140,10 @@ export interface Resolution {
   thatPlayer: PlayerId;
   /** What this resolution has done so far, by event kind ("this way"). */
   thisWay: Map<number, number>;
-  /** Whether the last "you may" was carried out (CR 603.9, 608.2d). */
+  /** Whether the last "you may" was carried out (CR 608.2c-d). */
   didIt: boolean | null;
+  /** What "it" was before a "you may" that wasn't: what an "if you don't" goes back to. */
+  beforeTheMay: ObjectId[] | null;
   pile: ObjectId[];
   /** The triggering event, with no stack object to carry it (CR 605.4a). */
   triggerEvent: GameEvent | null;
@@ -171,6 +176,7 @@ export function newResolution(
     thatPlayer: NO_PLAYER,
     thisWay: new Map(),
     didIt: null,
+    beforeTheMay: null,
     pile: [],
     triggerEvent: null,
     chosenPlayers: [],
@@ -209,6 +215,17 @@ export function registerExecutor(kind: number, executor: Executor): void {
 export function execute(resolution: Resolution, effects: readonly Effect[]): void {
   effects.forEach((effect, index) => {
     resolution.game.eventBatch += 1;
+    const following = effects[index + 1];
+    const asked = following !== undefined && ASKS_WHETHER_DONE.has(num(following.kind)) && !ASKS_WHETHER_DONE.has(num(effect.kind));
+    // What an earlier "may" came to says nothing about this one; a "may" or a
+    // payment here records its own answer.
+    if (asked) resolution.didIt = null;
+    const before = eventsEmitted;
+    // "If you do, A. If you don't, B.": questions side by side are about the
+    // same step, whatever A did.
+    const again = following !== undefined && ASKS_WHETHER_DONE.has(num(following.kind)) && ASKS_WHETHER_DONE.has(num(effect.kind));
+    const step = again ? { remembered: resolution.remembered, didIt: resolution.didIt } : null;
+    if (step !== null) resolution.remembered = resolution.remembered.slice();
     // CR 701.19c: "Destroy all creatures. They can't be regenerated."
     if (num(effect.kind) === EK.DESTROY && forbidsRegeneratingThem(effects.slice(index + 1, index + 2))) {
       resolution.unregenerable = true;
@@ -217,10 +234,44 @@ export function execute(resolution: Resolution, effects: readonly Effect[]): voi
       } finally {
         resolution.unregenerable = false;
       }
-      return;
+    } else {
+      executeOne(resolution, effect);
     }
-    executeOne(resolution, effect);
+    if (step !== null) {
+      resolution.remembered = step.remembered;
+      resolution.didIt = step.didIt;
+    }
+    // "Sacrifice a creature. If you do, ..." (CR 608.2c).
+    // "If a land card is milled this way": the cards milled, which "it" doesn't name.
+    if (asked && num(effect.kind) === EK.MILL && !isAlways(following!.condition)) resolution.remembered = (resolution.pile ?? []).slice();
+    if (asked && resolution.didIt === null) {
+      if (ANNOUNCED_IF_DONE.has(num(effect.kind))) resolution.didIt = eventsEmitted !== before;
+      // "If it's a land card, you may put it onto the battlefield. If you don't put the card onto the
+      // battlefield, ...": no land card, no offer.
+      else if (num(effect.kind) === EK.CONDITIONAL && eventsEmitted === before) resolution.didIt = false;
+    }
   });
+}
+
+/** Instructions that ask whether the one before them was carried out. */
+const ASKS_WHETHER_DONE: ReadonlySet<number> = new Set(
+  ["IF_YOU_DO", "IF_YOU_DONT", "REFLEXIVE_TRIGGER"].map((name) => ir(`EffectKind.${name}`)),
+);
+
+/** Instructions announced as events whenever they do anything, so nothing announced is nothing done. */
+const ANNOUNCED_IF_DONE: ReadonlySet<number> = new Set(
+  ["SACRIFICE", "DISCARD", "EXILE", "RETURN_TO_HAND", "DESTROY", "PUT_ONTO_BATTLEFIELD", "TAP", "UNTAP", "MILL", "REMOVE_COUNTERS"].map(
+    (name) => ir(`EffectKind.${name}`),
+  ),
+);
+
+/**
+ * Pass over the targets of instructions that aren't followed: they were
+ * chosen with the rest (CR 601.2c), and what comes after has its own.
+ */
+function skipTargets(resolution: Resolution, effects: readonly Effect[]): void {
+  const modes = resolution.stackObject?.chosenModes ?? [];
+  resolution.targetIndex += targetedNodes(effects, modes.length > 0 ? modes : null).length;
 }
 
 function forbidsRegeneratingThem(following: readonly Effect[]): boolean {
@@ -852,7 +903,13 @@ registerExecutor(ir("EffectKind.CONDITIONAL"), (resolution, effect) => {
     });
     resolution.remembered = mine;
   }
-  execute(resolution, conditionHolds(resolution, effect) ? list(effect.children) : list(effect.otherwise));
+  if (conditionHolds(resolution, effect)) {
+    execute(resolution, list(effect.children));
+    skipTargets(resolution, list(effect.otherwise));
+  } else {
+    skipTargets(resolution, list(effect.children));
+    execute(resolution, list(effect.otherwise));
+  }
   // F68: the target was "it" for this conditional only; an earlier "it" is back for what follows,
   // unless the branch itself acted on something new.
   if (mine !== null && resolution.remembered === mine && earlier.length > 0) resolution.remembered = earlier;
@@ -872,21 +929,81 @@ registerExecutor(ir("EffectKind.OPTIONAL"), (resolution, effect) => {
     anotherPlayerMay(resolution, effect);
     return;
   }
+  resolution.beforeTheMay = null;
+  const possible = allCanBeDone(resolution, list(effect.children));
   const agent = agentOf(resolution.game, resolution.controller);
-  if (agent?.chooseOptional === undefined || agent.chooseOptional(resolution.game, resolution.controller, effect)) {
+  if (possible && (agent?.chooseOptional === undefined || agent.chooseOptional(resolution.game, resolution.controller, effect))) {
     resolution.didIt = true;
     execute(resolution, list(effect.children));
-  } else {
-    resolution.didIt = false;
+    return;
+  }
+  resolution.didIt = false;
+  skipTargets(resolution, list(effect.children));
+  if (list(effect.children).some(actsOnSomethingNew)) {
+    // "You may exile the top card of your library. Until end of turn, you may
+    // play that card.": not exiled, "that card" is nothing (CR 608.2c), and
+    // not what triggered the ability. "If you don't, ..." goes back to that.
+    resolution.beforeTheMay = resolution.remembered;
+    resolution.remembered = [];
   }
 });
+
+/** Whether an instruction acts on objects of its own choosing, which a later "it" would name. */
+const actsOnSomethingNew = (effect: Effect): boolean =>
+  REMEMBERING.has(num(effect.kind)) && effect.targets != null && !flag(effect.targets.remembered) && !flag(effect.targets.source_only);
+
+const DONE_TO_WHAT_IS_THERE: ReadonlySet<number> = new Set(
+  ["REVEAL", "SACRIFICE", "EXILE", "RETURN_TO_HAND"].map((name) => ir(`EffectKind.${name}`)),
+);
+
+/**
+ * CR 608.2d: nobody may choose to do what can't be done - pay what they
+ * don't have (CR 118.3, 119.4), reveal, sacrifice, exile or return something
+ * that isn't there, discard from an empty hand. Only plain instructions to
+ * the controller are judged; anything else is taken as possible.
+ */
+function canBeDone(resolution: Resolution, effect: Effect): boolean {
+  const { game, controller } = resolution;
+  if (effect.players != null && num(effect.players.scope) !== PS.YOU) return true;
+  const kind = num(effect.kind);
+  if (kind === EK.SEQUENCE) return allCanBeDone(resolution, list(effect.children));
+  if (kind === EK.CONDITIONAL && list(effect.otherwise).length === 0 && !flag(effect.is_targeted)) {
+    // "You may put it onto the battlefield if it's a creature card."
+    return conditionHolds(resolution, effect) && allCanBeDone(resolution, list(effect.children));
+  }
+  if (kind === ir("EffectKind.PAY_COST")) return effect.pay_cost == null || canPayCost(game, controller, costToPay(resolution, effect)!, { source: resolution.source });
+  if (kind === EK.LOSE_LIFE && str(effect.text).startsWith("pay ")) return player(game, controller).life >= amountOf(resolution, effect);
+  const spec = effect.targets;
+  if (kind === ir("EffectKind.DISCARD") && spec == null) return player(game, controller).hand.length >= Math.max(1, amountOf(resolution, effect));
+  if (!DONE_TO_WHAT_IS_THERE.has(kind) || spec == null || flag(effect.is_targeted)) return true;
+  if (flag(spec.remembered) || flag(spec.source_only) || flag(spec.up_to) || flag(spec.linked_to_source)) return true;
+  const wanted = spec.count == null ? 1 : typeof spec.count === "number" ? spec.count : Math.max(1, matchHooks().evaluate(game, spec.count, { source: resolution.source, controller }));
+  return matchHooks().find(game, spec, { source: resolution.source, controller }).length >= wanted;
+}
+
+/**
+ * "You may pay {1} and discard a card": each part, up to one that gives the
+ * player something the rest may use ("draw a card, then discard a card").
+ */
+function allCanBeDone(resolution: Resolution, effects: readonly Effect[]): boolean {
+  for (const effect of effects) {
+    if (!canBeDone(resolution, effect)) return false;
+    if (!GIVES_UP.has(num(effect.kind))) return true;
+  }
+  return true;
+}
+const GIVES_UP: ReadonlySet<number> = new Set(
+  ["PAY_COST", "SACRIFICE", "DISCARD", "EXILE", "REVEAL", "LOSE_LIFE"].map((name) => ir(`EffectKind.${name}`)),
+);
 
 /** "That player may ...": the player named chooses and carries it out as "you" (CR 608.2d). */
 function anotherPlayerMay(resolution: Resolution, effect: Effect): void {
   const game = resolution.game;
+  resolution.didIt = false;
   for (const pid of playersOf(resolution, effect)) {
     const agent = agentOf(game, pid);
     if (agent?.chooseOptional !== undefined && !agent.chooseOptional(game, pid, effect)) continue;
+    resolution.didIt = true;
     const saved = resolution.controller;
     resolution.controller = pid;
     try {
@@ -1071,16 +1188,34 @@ registerExecutor(ir("EffectKind.DELAYED_TRIGGER"), (resolution, effect) => {
   createDelayedTrigger(resolution, effect.trigger, list(effect.children), { repeating: flag(effect.repeats), remembered: about });
 });
 
+const isAlways = (c: Condition | null | undefined): boolean => c == null || num(c.kind) === ir("ConditionKind.ALWAYS");
+
+/** Whether what an "if you do" or "when you do" asks about was carried out. */
+function wasDone(resolution: Resolution, effect: Effect): boolean {
+  if (resolution.didIt === false) return false;
+  // "If a card is exiled this way": something has to have been acted on.
+  return isAlways(effect.condition) || resolution.remembered.length > 0;
+}
+
+/** "If you do, ...": the next instruction of this same resolution (CR 608.2c). */
+registerExecutor(ir("EffectKind.IF_YOU_DO"), (resolution, effect) => {
+  if (!wasDone(resolution, effect)) {
+    skipTargets(resolution, list(effect.children));
+    execute(resolution, list(effect.otherwise)); // "If you do or if you control a Dinosaur"
+    return;
+  }
+  const done = resolution.didIt;
+  execute(resolution, list(effect.children));
+  resolution.didIt = done; // for an "if you don't" after it
+});
+
 /**
- * CR 603.9: a reflexive triggered ability - "when you do". It triggers
+ * CR 603.12: a reflexive triggered ability - "when you do". It triggers
  * because the preceding action happened, inside this resolution, carrying
  * what was acted on (CR 603.12) on its event.
  */
 registerExecutor(ir("EffectKind.REFLEXIVE_TRIGGER"), (resolution, effect) => {
-  if (resolution.didIt === false) return;
-  const condition = effect.condition;
-  const always = condition == null || num(condition.kind) === ir("ConditionKind.ALWAYS");
-  if (resolution.remembered.length === 0 && !always) return;
+  if (!wasDone(resolution, effect)) return;
   const ability: Ability = {
     $: "Ability",
     kind: ir("AbilityKind.TRIGGERED"),
@@ -1600,7 +1735,11 @@ registerExecutor(EK.FIGHT, (resolution, effect) => {
 // -- permanents --------------------------------------------------------------------------
 
 registerExecutor(ir("EffectKind.TAP"), (resolution, effect) => {
-  for (const obj of objectsOf(resolution, effect)) tap(resolution.game, obj, { source: resolution.source });
+  for (const obj of objectsOf(resolution, effect)) {
+    // CR 603.2e: what enters tapped doesn't become tapped.
+    if (obj.id === resolution.source && str(effect.text).startsWith("enters ")) obj.tapped = true;
+    else tap(resolution.game, obj, { source: resolution.source });
+  }
 });
 
 registerExecutor(ir("EffectKind.UNTAP"), (resolution, effect) => {
@@ -1644,7 +1783,7 @@ registerExecutor(ir("EffectKind.REMOVE_COUNTERS"), (resolution, effect) => {
   }
 });
 
-/** CR 701.28: one more of each kind; by default all of your own and none of theirs. */
+/** CR 701.34: one more of each kind; by default all of your own and none of theirs. */
 registerExecutor(ir("EffectKind.PROLIFERATE"), (resolution) => {
   const game = resolution.game;
   for (const obj of [...permanents(game, resolution.controller)]) {
@@ -2060,33 +2199,41 @@ registerExecutor(ir("EffectKind.BECOME_MONARCH"), (resolution, effect) => {
 
 /** "You may X. If you don't, ..." (CR 603.9 inverted): when the preceding option wasn't taken. */
 registerExecutor(ir("EffectKind.IF_YOU_DONT"), (resolution, effect) => {
-  if (resolution.didIt !== null) {
-    if (resolution.didIt) return;
-  } else if (resolution.remembered.length > 0) {
+  if (resolution.didIt ?? resolution.remembered.length > 0) {
+    skipTargets(resolution, list(effect.children));
     return;
   }
+  const done = resolution.didIt;
+  if (resolution.beforeTheMay !== null) resolution.remembered = resolution.beforeTheMay;
   execute(resolution, list(effect.children));
+  resolution.didIt = done;
 });
 
 const isDefaultZeroValue = (v: Value | undefined): boolean =>
   v === undefined || (num(v.kind) === 0 && num(v.constant) === 0 && list(v.operands).length === 0);
 
-/** "You may pay {2}": success is remembered, for "if you do" (CR 603.9, 608.2d). */
+/**
+ * "You may pay {2}": whether it was paid is what an "if you do" asks (CR
+ * 608.2c-d). A payment acts on no object, so "it" stays what it was; with
+ * nothing named before, it is this permanent.
+ */
 registerExecutor(ir("EffectKind.PAY_COST"), (resolution, effect) => {
   const game = resolution.game;
-  let cost = effect.pay_cost;
-  if (cost == null) return;
-  // CR 702.24a: "pay its upkeep cost for each age counter", as one payment.
-  if (!isDefaultZeroValue(effect.amount)) cost = costTimes(cost, amountOf(resolution, effect));
+  const cost = costToPay(resolution, effect);
+  if (cost === null) return;
   let paid = false;
   for (const pid of playersOf(resolution, effect)) {
-    if (canPayCost(game, pid, cost) && payCost(game, pid, cost)) {
-      resolution.remembered.push(resolution.source);
-      paid = true;
-    }
+    if (canPayCost(game, pid, cost, { source: resolution.source }) && payCost(game, pid, cost, { source: resolution.source })) paid = true;
   }
+  if (paid && resolution.remembered.length === 0) resolution.remembered.push(resolution.source);
   resolution.didIt = paid;
 });
+
+/** What a payment instruction charges; CR 702.24a: "its upkeep cost for each age counter" is one payment. */
+function costToPay(resolution: Resolution, effect: Effect): Cost | null {
+  if (effect.pay_cost == null) return null;
+  return isDefaultZeroValue(effect.amount) ? effect.pay_cost : costTimes(effect.pay_cost, amountOf(resolution, effect));
+}
 
 /** A cost charged `times` times over: mana summed, other amounts multiplied, paid whole or not at all. */
 function costTimes(cost: Cost, times: number): Cost {
@@ -3090,7 +3237,7 @@ registerExecutor(ir("EffectKind.CHOOSE_QUALITY"), (resolution, effect) => {
   const game = resolution.game;
   const obj = game.objects.get(resolution.source);
   if (obj === undefined) return;
-  const kind = list(effect.keywords)[0] ?? "creature type";
+  const [kind = "creature type", ...barred] = list(effect.keywords);
   const wanted = resolution.manaColor;
   if (kind === "color" && wanted && singleColors(wanted).length === 1) {
     obj.chosenColor = wanted;
@@ -3104,12 +3251,13 @@ registerExecutor(ir("EffectKind.CHOOSE_QUALITY"), (resolution, effect) => {
       if (kind === "color") obj.chosenColor = Number(picked);
       else if (kind === "card name") obj.chosenName = String(picked);
       else obj.chosenType = String(picked);
+      invalidateAllCharacteristics(game);
       return;
     }
   }
-  if (kind === "color") obj.chosenColor = commonestColour(game, resolution.controller);
+  if (kind === "color") obj.chosenColor = commonestColour(game, resolution.controller, barred);
   else if (kind === "card name") obj.chosenName = commonestOpposingName(game, resolution.controller); // CR 201.4 stand-in
-  else obj.chosenType = commonestSubtype(game, resolution.controller);
+  else obj.chosenType = commonestSubtype(game, resolution.controller, kind);
   invalidateAllCharacteristics(game);
 });
 
@@ -3127,29 +3275,45 @@ function commonestOpposingName(game: Game, controller: PlayerId): string {
   return [...seen].sort(byCountThenName)[0]?.[0] ?? "";
 }
 
-/** The subtype this player has most of, on the battlefield and in hand; ties by name. */
-function commonestSubtype(game: Game, pid: PlayerId): string {
+const BASIC_LAND_TYPES = ["Forest", "Island", "Mountain", "Plains", "Swamp"];
+const CARD_TYPES_TO_CHOOSE = ["creature", "artifact", "enchantment", "instant", "land", "planeswalker", "sorcery"];
+
+/** The words of a type line a choice of this kind can be made from (CR 205.2a, 205.3i, 205.3m). */
+function qualitiesOf(typeLine: TypeLine, kind: string): readonly string[] {
+  if (kind === "card type") return CARD_TYPES_TO_CHOOSE.filter((name) => (typeLine.types & (CardType[name.toUpperCase() as keyof typeof CardType] as number)) !== 0);
+  if (kind === "land type") return typeLine.subtypes.filter((name) => BASIC_LAND_TYPES.includes(name));
+  return creatureTypesOf(typeLine);
+}
+
+/** The creature, land or card type this player has most of, on the battlefield and in hand; ties by name. */
+function commonestSubtype(game: Game, pid: PlayerId, kind: string): string {
   const tally = new Map<string, number>();
   for (const zone of [game.battlefield, player(game, pid).hand]) {
     for (const id of zone) {
       const obj = game.objects.get(id);
       if (obj === undefined || obj.controller !== pid) continue;
-      for (const subtype of characteristicsOf(game, obj).typeLine.subtypes) tally.set(subtype, (tally.get(subtype) ?? 0) + 1);
+      for (const quality of qualitiesOf(characteristicsOf(game, obj).typeLine, kind)) tally.set(quality, (tally.get(quality) ?? 0) + 1);
     }
   }
-  return [...tally].sort(byCountThenName)[0]?.[0] ?? "";
+  const found = [...tally].sort(byCountThenName)[0]?.[0];
+  if (found !== undefined) return found;
+  // A choice has to be made even with nothing to go by (CR 608.2d).
+  return kind === "land type" ? BASIC_LAND_TYPES[0]! : kind === "card type" ? CARD_TYPES_TO_CHOOSE[0]! : "Human";
 }
 
-/** The colour this player has most of among their permanents; ties to the lowest bit. */
-function commonestColour(game: Game, pid: PlayerId): number {
+const COLOUR_BITS: Readonly<Record<string, number>> = { white: Color.WHITE, blue: Color.BLUE, black: Color.BLACK, red: Color.RED, green: Color.GREEN };
+
+/** The colour this player has most of among their permanents, of those they may choose ("not blue" bars one); ties to the lowest bit. */
+function commonestColour(game: Game, pid: PlayerId, barred: readonly string[]): number {
+  const open = [1, 2, 4, 8, 16].filter((bit) => !barred.some((word) => COLOUR_BITS[word.replace("not ", "")] === bit));
   const tally = new Map<number, number>();
   for (const id of game.battlefield) {
     const obj = game.objects.get(id);
     if (obj === undefined || obj.controller !== pid) continue;
     const colors = characteristicsOf(game, obj).colors as number;
-    for (const bit of [1, 2, 4, 8, 16]) if (colors & bit) tally.set(bit, (tally.get(bit) ?? 0) + 1);
+    for (const bit of open) if (colors & bit) tally.set(bit, (tally.get(bit) ?? 0) + 1);
   }
-  if (tally.size === 0) return 0;
+  if (tally.size === 0) return open[0] ?? 0;
   const best = Math.max(...tally.values());
   return Math.min(...[...tally].filter(([, c]) => c === best).map(([b]) => b));
 }

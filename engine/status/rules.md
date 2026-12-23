@@ -1460,7 +1460,7 @@ things, which I haven't started (for the auditor to decide):
   the host as the event's source, "that creature" in the body is the host
   (Enormous Energy Blade); refused when the host is bounded by the Aura
   (Eriette). "A permanent you control transforms into <X>" (Norn's
-  Inquisitor, Cult of the Waxing Moon; CR 701.28). Tests:
+  Inquisitor, Cult of the Waxing Moon; CR 701.27). Tests:
   `triggers_c_real.test.ts`, `tests/parser/test_trigger_conditions_c.py`.
 - **Triggers, list C (23 Dec): draws and turns.** "Whenever an opponent
   draws a card except the first one they draw in each of their draw steps"

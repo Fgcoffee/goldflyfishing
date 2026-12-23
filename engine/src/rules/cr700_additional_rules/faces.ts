@@ -71,7 +71,7 @@ export function defaultBattlefieldFace(_obj: GameObject): number {
 }
 
 // ---------------------------------------------------------------------------
-// Transforming (CR 701.28, 712)
+// Transforming (CR 701.27, 712)
 // ---------------------------------------------------------------------------
 
 /** CR 712.9: only these transform. A meld card's back is reached by melding. */
@@ -108,7 +108,7 @@ export function canEnterTransformed(obj: GameObject): boolean {
 }
 
 /**
- * Turn a double-faced permanent over (CR 701.28). Mutates it in place:
+ * Turn a double-faced permanent over (CR 701.27). Mutates it in place:
  * CR 712.18 says it is not a new object, so attachments, counters and
  * effects carry straight over.
  */

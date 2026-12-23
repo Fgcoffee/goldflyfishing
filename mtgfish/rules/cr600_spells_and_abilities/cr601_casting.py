@@ -831,12 +831,20 @@ def targeted_nodes(effects, chosen_modes: tuple[int, ...] | None = None) -> list
             return
         if node.is_targeted and not node.same_target:
             out.append(node)
+        if node.kind in _TRIGGERS_LATER:
+            # CR 603.3d, 603.7: a "when you do" ability or a delayed one has
+            # its targets chosen as it goes on the stack, not now.
+            return
         for child in node.children + node.otherwise:
             visit(child)
 
     for effect in effects:
         visit(effect)
     return out
+
+
+#: Instructions that set up a triggered ability of its own.
+_TRIGGERS_LATER = frozenset({EffectKind.REFLEXIVE_TRIGGER, EffectKind.DELAYED_TRIGGER})
 
 
 def spell_effects(game: Game, spell: GameObject) -> list:
@@ -1895,6 +1903,13 @@ def _check_payable(
         raise CastError("cost could not be understood")
     if kind not in _PAYABLE_KINDS:
         raise CastError(f"cannot pay a {kind.name.lower()} cost")
+    if kind is CostKind.REVEAL and component.filter is not None:
+        shown = discard_candidates(game, player_id, component, context, spell)
+        if len([card for card in shown if card.id != context.id]) < amount:
+            raise CastError("nothing to reveal")
+    if kind is CostKind.PUT_COUNTERS and component.filter is not None and not component.filter.source_only:
+        # Blight and its kin: only the TypeScript engine lets the payer choose.
+        raise CastError("cannot put counters on a chosen permanent as a cost")
     if kind is CostKind.PAY_LIFE and player.life < amount:
         raise CastError("not enough life")
     if kind is CostKind.PAY_LIFE and amount > 0:

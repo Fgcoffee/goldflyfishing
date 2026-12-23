@@ -90,7 +90,7 @@ def other_face(obj: GameObject):
 
 
 def transform(game: Game, obj: GameObject) -> bool:
-    """Turn a double-faced permanent over (CR 701.28, 712.18).
+    """Turn a double-faced permanent over (CR 701.27, 712.18).
 
     Deliberately mutates the object in place. CR 712.18 says a transforming
     permanent does *not* become a new object, so everything attached to it,

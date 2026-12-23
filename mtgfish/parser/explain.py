@@ -344,6 +344,8 @@ def _effect_body(effect: Effect) -> str:
         )
     if kind is EffectKind.REFLEXIVE_TRIGGER:
         return f"when you do, {_effects(effect.children)}"
+    if kind is EffectKind.IF_YOU_DO:
+        return f"if that was done, {_effects(effect.children)}"
 
     # An opcode with an executor but no phrasing here. Named rather than
     # guessed at, so a missing case reads as missing instead of plausible.

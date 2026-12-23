@@ -24,6 +24,7 @@ control" turns a board wipe into a one-sided one.
 
 from __future__ import annotations
 
+from contextvars import ContextVar
 from dataclasses import replace
 
 from ..rules.cr200_parts_of_a_card.cr205_typeline import active_registry
@@ -1937,6 +1938,12 @@ _NOT_IN_A_POSSESSIVE = frozenset(
 )
 
 
+#: Whether this card's additional cost reveals a card (Induce Despair), which
+#: is then what "the revealed card" means; otherwise it is one an earlier
+#: instruction revealed.
+REVEALED_AS_A_COST: ContextVar[bool] = ContextVar("REVEALED_AS_A_COST", default=False)
+
+
 def _possessive_characteristic(stream: Stream) -> Value | None:
     """"the sacrificed creature's power", "that spell's mana value".
 
@@ -1986,6 +1993,8 @@ def _possessive_characteristic(stream: Stream) -> Value | None:
     # which nothing else in the resolution can name: by then the creature is
     # in the graveyard and the ability's own source is a different object.
     consumed = {"sacrificed", "tapped", "exiled", "discarded"}
+    if REVEALED_AS_A_COST.get():
+        consumed.add("revealed")
     if consumed.intersection(words):
         # What a cost consumed - or what an earlier instruction did, which
         # is settled with the rest of the ability (``object_referents``).

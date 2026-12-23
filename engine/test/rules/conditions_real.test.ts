@@ -264,6 +264,16 @@ describe("counts", () => {
     b.graveyard("Memnite"); // artifact creature: the fourth type
     expect(b.chars(dryad).power).toBe(3);
   });
+  it("different mana values, a card without a cost being 0 (CR 202.3a): Syndicate Infiltrator", () => {
+    const b = board();
+    const infiltrator = b.play("Syndicate Infiltrator");
+    const base = b.chars(infiltrator).power!;
+    for (const name of ["Forest", "Memnite", "Shock", "Lightning Bolt", "Grizzly Bears", "Hotheaded Giant"]) b.graveyard(name);
+    b.graveyard("Woodborn Behemoth", 1);
+    expect(b.chars(infiltrator).power).toBe(base); // 0, 1, 2 and 4
+    b.graveyard("Woodborn Behemoth");
+    expect(b.chars(infiltrator).power).toBe(base + 2);
+  });
   it("some one opponent's graveyard (CR 102.3): Soaring Thought-Thief", () => {
     const b = board(3);
     const thief = b.play("Soaring Thought-Thief");

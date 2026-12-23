@@ -30,7 +30,8 @@ export const PAYABLE_KINDS: ReadonlySet<number> = new Set([
   CostKind.PAY_LIFE, CostKind.PAY_ENERGY, CostKind.TAP_SELF, CostKind.UNTAP_SELF, CostKind.TAP_OTHER,
   CostKind.UNTAP_OTHER, CostKind.SACRIFICE, CostKind.RETURN_TO_HAND, CostKind.UNATTACH, CostKind.DISCARD,
   CostKind.DISCARD_AT_RANDOM, ...EXILE_ZONES.keys(), CostKind.EXILE_MATERIALS, CostKind.MILL,
-  CostKind.REMOVE_COUNTERS, CostKind.PUT_COUNTERS, CostKind.REVEAL, CostKind.CHOOSE,
+  CostKind.REMOVE_COUNTERS, CostKind.PUT_COUNTERS, CostKind.REVEAL, CostKind.CHOOSE, CostKind.BEHOLD,
+  CostKind.COLLECT_EVIDENCE, CostKind.FORAGE,
 ]);
 
 /** Agents may implement this to pick what pays a sacrifice-style cost. */
@@ -117,6 +118,17 @@ export function checkPayable(
     const type = component.counter_type ?? "";
     if (obj === undefined || counterCount(obj, type) < amount) throw new CastError(`not enough ${type} counters`);
   }
+  if ((kind === CostKind.REVEAL || kind === CostKind.BEHOLD) && shownFor(game, playerId, component, context.id, amount, spell) === null) {
+    throw new CastError("nothing to reveal or behold");
+  }
+  if (kind === CostKind.COLLECT_EVIDENCE && evidenceFor(game, playerId, amount, spell) === null) {
+    throw new CastError(`not enough mana value in the graveyard to collect evidence ${amount}`); // CR 701.59b
+  }
+  if (kind === CostKind.FORAGE && forageWith(game, playerId, context.id, spell) === null) throw new CastError("cannot forage");
+  if (kind === CostKind.PUT_COUNTERS && component.filter != null && !isThisCard(component)) {
+    // CR 701.68b: with no creature to put them on, blighting can't be chosen.
+    if (costPermanents(game, playerId, component, context.id).length < 1) throw new CastError("no permanent to put the counters on");
+  }
   if ((kind === CostKind.SACRIFICE || kind === CostKind.RETURN_TO_HAND) && component.filter != null) {
     if (costPermanents(game, playerId, component, context.id).length < amount) throw new CastError("not enough permanents to pay the cost");
   }
@@ -182,6 +194,87 @@ export function choosePermanents(game: Game, playerId: PlayerId, component: Cost
 export function costPermanents(game: Game, playerId: PlayerId, component: CostComponent, source: ObjectId): GameObject[] {
   const found = matchHooks().find(game, component.filter!, { source, controller: playerId });
   return componentKind(component) === CostKind.SACRIFICE ? found.filter((o) => o.controller === playerId) : found;
+}
+
+/**
+ * What a reveal or behold cost shows: cards in hand (never the spell
+ * itself, on the stack by then, CR 601.2a), and for behold permanents the
+ * player controls, which come first as they give nothing away (CR 701.4a).
+ * Null if there aren't enough.
+ */
+export function shownFor(
+  game: Game,
+  playerId: PlayerId,
+  component: CostComponent,
+  source: ObjectId,
+  amount: number,
+  spell: GameObject | null = null,
+): GameObject[] | null {
+  const scope = { source, controller: playerId };
+  const spec = component.filter ?? ({ $: "ObjectFilter" } as ObjectFilter);
+  const board = componentKind(component) === CostKind.BEHOLD
+    ? matchHooks().find(game, inZone(spec, Zone.BATTLEFIELD, { controller: ControllerRelationValues.YOU as never, count: null }), scope)
+    : [];
+  const wanted = inZone(spec, Zone.HAND, { count: null });
+  const hand = zoneList(game, Zone.HAND, playerId)
+    .map((id) => game.objects.get(id)!)
+    .filter((obj) => obj !== undefined && obj.id !== source && obj.id !== spell?.id && matchHooks().matches(game, obj, wanted, scope));
+  const all = [...board, ...hand];
+  return all.length < Math.max(1, amount) ? null : all.slice(0, Math.max(1, amount));
+}
+
+/**
+ * Cards from this graveyard with total mana value `needed` or greater (CR
+ * 701.59a), or null. Highest first, then whatever the rest make unneeded is
+ * left there.
+ */
+export function evidenceFor(game: Game, playerId: PlayerId, needed: number, spell: GameObject | null = null): GameObject[] | null {
+  const value = (o: GameObject): number => charsManaValue(characteristicsOf(game, o));
+  const cards = zoneList(game, Zone.GRAVEYARD, playerId)
+    .map((id) => game.objects.get(id)!)
+    .filter((o) => o !== undefined && o.id !== spell?.id)
+    .sort((a, b) => value(b) - value(a) || a.id - b.id);
+  const chosen: GameObject[] = [];
+  let total = 0;
+  for (const card of cards) {
+    if (total >= needed) break;
+    chosen.push(card);
+    total += value(card);
+  }
+  if (total < needed) return null;
+  for (const card of [...chosen].reverse()) {
+    if (total - value(card) < needed) continue;
+    total -= value(card);
+    chosen.splice(chosen.indexOf(card), 1);
+  }
+  return chosen;
+}
+
+/** What foraging uses (CR 701.61a): a Food to sacrifice, else three cards from the graveyard; null if neither. */
+export function forageWith(game: Game, playerId: PlayerId, source: ObjectId, spell: GameObject | null = null): GameObject[] | null {
+  const foods = matchHooks().find(game, FOOD, { source, controller: playerId }).filter((o) => o.controller === playerId);
+  if (foods.length > 0) return [[...foods].sort(byManaValueThenId(game))[0]!];
+  const cards = zoneList(game, Zone.GRAVEYARD, playerId)
+    .map((id) => game.objects.get(id)!)
+    .filter((o) => o !== undefined && o.id !== spell?.id && o.id !== source)
+    .sort(byManaValueThenId(game));
+  return cards.length < 3 ? null : cards.slice(0, 3);
+}
+const FOOD = { $: "ObjectFilter", subtypes_any: ["Food"], controller: ControllerRelationValues.YOU, zones: { $set: [Zone.BATTLEFIELD] } } as unknown as ObjectFilter;
+
+/**
+ * The permanent an "on a creature you control" counter cost is paid with
+ * (CR 701.68a). By default one that survives -1/-1 counters, then the
+ * cheapest.
+ */
+export function chooseCounterBearer(game: Game, playerId: PlayerId, component: CostComponent, amount: number, context: GameObject): GameObject {
+  const candidates = costPermanents(game, playerId, component, context.id);
+  if (candidates.length === 0) throw new CastError("no permanent to put the counters on");
+  const agent = agentFor(game, playerId) as CostPermanentChooser | null;
+  const picked = agent?.chooseCostPermanents?.(game, playerId, candidates, 1);
+  if (picked && picked.length === 1) return picked[0]!;
+  const dies = (o: GameObject): number => Number((component.counter_type ?? "") === "-1/-1" && (characteristicsOf(game, o).toughness ?? 0) - o.damage <= amount);
+  return [...candidates].sort((a, b) => dies(a) - dies(b) || byManaValueThenId(game)(a, b))[0]!;
 }
 
 const inZone = (spec: ObjectFilter, zone: Zone, extra: Partial<ObjectFilter> = {}): ObjectFilter =>

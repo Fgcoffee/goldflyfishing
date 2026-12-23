@@ -31,6 +31,9 @@ export type Targets = readonly (readonly number[])[];
 /** (fewest, most); most null is no limit. */
 export type Bounds = readonly [number, number | null];
 
+/** Instructions that set up a triggered ability of its own. */
+const TRIGGERS_LATER: ReadonlySet<number> = new Set([ir("EffectKind.REFLEXIVE_TRIGGER"), ir("EffectKind.DELAYED_TRIGGER")]);
+
 /**
  * Targeted effect nodes in the order the resolver reaches them. CR 700.2c:
  * with modes chosen, only theirs; `null` (nothing chosen yet) is every mode.
@@ -47,6 +50,9 @@ export function targetedNodes(effects: readonly Effect[], chosenModes: readonly 
       return;
     }
     if (isTargeted(node) && !flag(node.same_target)) out.push(node);
+    // CR 603.3d, 603.7: a "when you do" ability or a delayed one has its
+    // targets chosen as it goes on the stack, not now.
+    if (TRIGGERS_LATER.has(num(node.kind))) return;
     for (const child of [...children, ...list(node.otherwise)]) visit(child);
   };
   for (const effect of effects) visit(effect);

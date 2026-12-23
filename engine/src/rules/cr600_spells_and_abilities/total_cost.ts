@@ -7,11 +7,11 @@
  */
 
 import { perTargetIncreases, targetTaxes } from "../dummies";
-import { parseCost, plus } from "../mana/cost";
+import { isEmpty, parseCost, plus } from "../mana/cost";
 import type { Ability, AdditionalCost, AlternativeCost, Cost, Effect } from "../../ir";
 import { riderAbility, waitingRiders } from "../dummies";
 import { Zone } from "../../kernel/enums";
-import { permanents, player, type Game } from "../../kernel/game";
+import { agentFor, permanents, player, type Game } from "../../kernel/game";
 import type { GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import type { ObjectId, PlayerId } from "../../kernel/ids";
@@ -21,6 +21,7 @@ import {
   addCost,
   CostKind,
   componentKind,
+  finalMana,
   manaComponent,
   newTotalCost,
   nonManaComponents,
@@ -35,6 +36,7 @@ import { checkPayable, choosePermanents } from "./cost_checks";
 import { characteristicsOf, printedCharacteristics } from "./layers";
 import { FREE_CAST, WITHOUT_PAYING } from "../play_permissions";
 import { modalEffect } from "./modes";
+import { manaPayable } from "./paying";
 import { spellEffects } from "./targeting";
 
 const STATIC: number = ir("AbilityKind.STATIC");
@@ -83,9 +85,11 @@ export function computeTotalCost(game: Game, spell: GameObject, playerId: Player
 
   // CR 118.8a, 118.9d: additional costs, also on top of an alternative cost.
   const payments = recordedPayments(chars, act.additionalCosts);
+  const undecided: Cost[] = [];
   (additionalCosts(chars) as AdditionalCost[]).forEach((additional, index) => {
     for (let i = 0; i < timesCharged(spell, additional, index, payments); i += 1) {
-      addCost(total, chosenCost(game, playerId, additional.cost, spell));
+      if (list(additional.cost.choices).length > 0) undecided.push(additional.cost);
+      else addCost(total, additional.cost);
     }
   });
   // CR 702.172a: each chosen spree mode adds its cost.
@@ -105,6 +109,8 @@ export function computeTotalCost(game: Game, spell: GameObject, playerId: Player
   for (const amount of costIncreases(game, spell, playerId)) total.increase += amount;
   for (const amount of costReductions(game, spell, playerId)) total.reduction += amount;
   total.anyType = spell.manaOfAnyType;
+  // CR 601.2b: "sacrifice a creature or pay {3}", once the rest is known.
+  for (const cost of undecided) addCost(total, chosenAlternative(game, playerId, total, cost, spell));
   return total;
 }
 
@@ -130,23 +136,48 @@ function timesCharged(spell: GameObject, additional: AdditionalCost, index: numb
   return payments.filter((i) => i === index).length;
 }
 
-/**
- * The cost paid when a cost is written as a choice (CR 702.166a, bargain):
- * the first choice whose components can all be paid, else the first.
- */
-export function chosenCost(game: Game, playerId: PlayerId, cost: Cost, spell: GameObject): Cost {
+/** The alternatives of a cost, itself if it has none, whose non-mana parts this player could pay (CR 118.3). */
+export function payableAlternatives(game: Game, playerId: PlayerId, cost: Cost, spell: GameObject): Cost[] {
   const choices = list(cost.choices);
-  if (choices.length === 0) return cost;
-  for (const option of choices) {
+  return (choices.length > 0 ? choices : [cost]).filter((option) => {
     try {
       for (const component of nonManaComponents(option)) checkPayable(game, playerId, component, spell, { spell });
     } catch (e) {
-      if (e instanceof CastError) continue;
+      if (e instanceof CastError) return false;
       throw e;
     }
-    return option;
-  }
-  return choices[0]!;
+    return true;
+  });
+}
+
+/** Agents may implement this to pick among the payable alternatives of an additional cost: an index into them. */
+export interface CostAlternativeChooser {
+  chooseCostAlternative?(game: Game, player: PlayerId, spell: GameObject, options: readonly Cost[]): number;
+}
+
+/** What giving up each alternative means by default: showing a card is free, then mana, then life, then the rest as printed. */
+function sacrificeRank(option: Cost): number {
+  const kinds = nonManaComponents(option).map(componentKind);
+  if (kinds.every((k) => k === CostKind.REVEAL || k === CostKind.BEHOLD || k === CostKind.CHOOSE)) return kinds.length > 0 ? 0 : 1;
+  return kinds.every((k) => k === CostKind.PAY_LIFE) ? 2 : 3;
+}
+
+/**
+ * The alternative paid when a cost is written as a choice (CR 601.2b;
+ * bargain, CR 702.166a) on top of the rest of the total: the player's pick
+ * among those that can be paid. None can be: the first, which fails.
+ */
+function chosenAlternative(game: Game, playerId: PlayerId, total: TotalCost, cost: Cost, spell: GameObject): Cost {
+  const possible = payableAlternatives(game, playerId, cost, spell).filter((option) => {
+    if (isEmpty(manaComponent(option))) return true;
+    const withIt: TotalCost = { ...total, additional: [...total.additional] };
+    addCost(withIt, option);
+    return manaPayable(game, playerId, finalMana(withIt), spell);
+  });
+  if (possible.length === 0) return list(cost.choices)[0]!;
+  const agent = agentFor(game, playerId) as CostAlternativeChooser | null;
+  const picked = possible.length > 1 ? agent?.chooseCostAlternative?.(game, playerId, spell, possible) : undefined;
+  return possible[picked ?? -1] ?? [...possible].sort((a, b) => sacrificeRank(a) - sacrificeRank(b))[0]!;
 }
 
 /** CR 702.172a: the costs of the spree modes chosen for this spell. */
