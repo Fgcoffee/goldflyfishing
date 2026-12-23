@@ -149,6 +149,8 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
 
     anchors: set[str] = set()
     REVEALED_AS_A_COST.set(False)
+    #: The last spell paragraph read whole, and where its ability is.
+    spell_line: tuple[Line, int] | None = None
     for line in split_abilities(text, is_permanent=is_permanent):
         failed = len(result.failures)
         header = re.fullmatch(r"as this(?: [a-z]+)? enters, choose ([A-Za-z']+) or ([A-Za-z']+)\.", line.text, re.I)
@@ -165,11 +167,26 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
                 del result.failures[failed:]
                 ability = named
         elif len(ability) == 1 and (ability[0].unparsed or has_unread_placeholder(ability[0])):
+            joined = _spell_instead(spell_line, line, is_permanent=is_permanent)
+            if joined is not None:
+                # One spell ability, now read as one (CR 608.2c).
+                del result.failures[failed:]
+                abilities[spell_line[1]] = joined
+                spell_line = (Line(spell_line[0].text + " " + line.text, LineKind.SPELL), spell_line[1])
+                continue
             recognised = _dummy(line, is_permanent=is_permanent) or _named_body(ability[0], is_permanent=is_permanent)
             if recognised is not None:
                 # Recognised, not implemented: no longer a parse failure.
                 del result.failures[failed:]
                 ability = [recognised]
+        read_spell = (
+            line.kind is LineKind.SPELL
+            and len(ability) == 1
+            and ability[0].kind is AbilityKind.SPELL
+            and not ability[0].unparsed
+            and not has_unread_placeholder(ability[0])
+        )
+        spell_line = (line, len(abilities)) if read_spell else None
         abilities.extend(ability)
 
     abilities = [
@@ -179,6 +196,31 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
     abilities = [_static_that_acts(_inert_to_placeholders(ability)) for ability in abilities]
     result.abilities = tuple(_refuse_borrowed_kicker(abilities, result))
     return result
+
+
+def _spell_instead(spell_line: tuple[Line, int] | None, line: Line, *, is_permanent: bool) -> Ability | None:
+    """"Galvanic Blast deals 2 damage to any target. / Metalcraft - Galvanic
+    Blast deals 4 damage instead if you control three or more artifacts."
+
+    An instant's or sorcery's paragraphs are one spell ability, followed in
+    order as it resolves (CR 113.3a, 608.2c), so an ability-word paragraph
+    that does something "instead" changes the instruction in the paragraph
+    before it: the two are read as one, and the "instead" folds the earlier
+    instruction into its otherwise branch. Only for a paragraph unread on its
+    own, after a spell paragraph read whole, and only when the joined text
+    reads whole with that fold; ``None`` otherwise."""
+    if spell_line is None or is_permanent or line.kind is not LineKind.SPELL or "instead" not in line.text.lower():
+        return None
+    scratch = ParsedFace()
+    joined = _parse_line(Line(spell_line[0].text + " " + line.text, LineKind.SPELL), scratch, is_permanent=is_permanent)
+    if scratch.failures or len(joined) != 1:
+        return None
+    ability = joined[0]
+    if ability.kind is not AbilityKind.SPELL or ability.unparsed or has_unread_placeholder(ability):
+        return None
+    if not any(node.kind is EffectKind.CONDITIONAL and node.otherwise for effect in ability.effects for node in effect.walk()):
+        return None
+    return ability
 
 
 def _anchored_line(line: Line, anchors: set[str], result: ParsedFace, *, is_permanent: bool):
