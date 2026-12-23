@@ -689,6 +689,7 @@
    "this deals 2 damage to each of up to three targets.",
    "this deals 3 damage to each of two targets.",
    "this deals 4 damage to each of X targets.",
+   "this deals 6 damage to each of up to six targets.",
    "this deals X damage to each of X targets.",
    "this deals X damage to each of up to three targets.",
    "this deals X damage to each of up to two targets.",
@@ -714,6 +715,14 @@
  },
  "divided-damage": {
   "accepted": [
+   "It deals 3 damage divided as you choose among one, two, or three targets.",
+   "he deals 3 damage divided as you choose among one, two, or three targets.",
+   "it deals 3 damage divided as you choose among one, two, or three target creatures.",
+   "it deals 3 damage divided as you choose among one, two, or three targets.",
+   "it deals 4 damage divided as you choose among any number of target creatures and or planeswalkers.",
+   "it deals 5 damage divided as you choose among any number of target creatures and or planeswalkers your opponents control.",
+   "it deals 5 damage divided as you choose among any number of targets.",
+   "it deals X damage divided as you choose among any number of target creatures and or planeswalkers your opponents control, where X is the number of lands you control.",
    "this deals 2 damage divided as you choose among one or two targets.",
    "this deals 3 damage divided as you choose among one, two, or three target attacking or blocking creatures.",
    "this deals 3 damage divided as you choose among one, two, or three target creatures with flying.",
@@ -728,8 +737,10 @@
    "this deals 5 damage divided as you choose among any number of targets.",
    "this deals 6 damage divided as you choose among any number of target creatures.",
    "this deals 6 damage divided as you choose among any number of targets.",
+   "this deals 8 damage divided as you choose among any number of target creatures and or planeswalkers.",
    "this deals X damage divided as you choose among any number of target attacking creatures.",
    "this deals X damage divided as you choose among any number of target attacking or blocking creatures without flying.",
+   "this deals X damage divided as you choose among any number of target creatures and or planeswalkers, where X is the greatest power among creatures you control as you activate this ability.",
    "this deals X damage divided as you choose among any number of target creatures, where X is the greatest power among creatures you control as you cast this spell.",
    "this deals X damage divided as you choose among any number of target creatures, where X is the number of creatures on the battlefield as you cast this spell.",
    "this deals X damage divided as you choose among any number of target creatures.",
@@ -738,6 +749,7 @@
    "this deals X plus 1 damage divided as you choose among any number of targets."
   ],
   "rejected": [
+   "it deals damage equal to its power divided as you choose among any number of targets.",
    "this deals 8 damage divided as you choose among X target creatures and/or planeswalkers.",
    "this deals X damage divided as you choose among any number of target creatures, where X is the greatest amount of damage dealt by a source to a permanent or player this turn."
   ]

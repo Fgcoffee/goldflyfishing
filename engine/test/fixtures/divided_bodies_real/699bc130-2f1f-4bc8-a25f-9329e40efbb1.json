@@ -67,7 +67,7 @@
    "face": 0,
    "face_name": "Bogardan Hellkite",
    "card_hash": "bbb5ea9bbb58459d1ec9ad190d7077ff",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -88,8 +88,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-triggered-it-deals-damage",
-       "text": "it deals 5 damage divided as you choose among any number of targets ."
+       "rule": "divided-damage",
+       "text": "it deals 5 damage divided as you choose among any number of targets."
       }
      ],
      "text": "When this creature enters, it deals 5 damage divided as you choose among any number of targets.",
@@ -108,34 +108,8 @@
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "When this creature enters, it deals 5 damage divided as you choose among any number of targets.",
-     "reason": "not fully consumed",
-     "consumed": 5,
-     "remaining": [
-      "it",
-      "deals",
-      "5",
-      "damage",
-      "divided",
-      "as",
-      "you",
-      "choose",
-      "among",
-      "any",
-      "number",
-      "of",
-      "targets",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

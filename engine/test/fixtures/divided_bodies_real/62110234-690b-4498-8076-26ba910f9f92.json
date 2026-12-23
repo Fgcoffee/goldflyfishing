@@ -57,7 +57,7 @@
    "face": 0,
    "face_name": "Gang of Devils",
    "card_hash": "a3b30c958b4759ce57771a9fc62df8fe",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -66,8 +66,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-triggered-it-deals-damage",
-       "text": "it deals 3 damage divided as you choose among one , two , or three targets ."
+       "rule": "divided-damage",
+       "text": "it deals 3 damage divided as you choose among one, two, or three targets."
       }
      ],
      "text": "When this creature dies, it deals 3 damage divided as you choose among one, two, or three targets.",
@@ -87,37 +87,8 @@
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "When this creature dies, it deals 3 damage divided as you choose among one, two, or three targets.",
-     "reason": "not fully consumed",
-     "consumed": 5,
-     "remaining": [
-      "it",
-      "deals",
-      "3",
-      "damage",
-      "divided",
-      "as",
-      "you",
-      "choose",
-      "among",
-      "one",
-      ",",
-      "two",
-      ",",
-      "or",
-      "three",
-      "targets",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

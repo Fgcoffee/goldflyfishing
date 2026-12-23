@@ -1423,6 +1423,14 @@ const DEFINED_X: Record<string, Record<string, unknown>> = {
   "the number of mountains you control as you cast this spell": {
     $: "Value", kind: ir("ValueKind.COUNT"), filter: { $: "ObjectFilter", subtypes_all: ["Mountain"], controller: ir("ControllerRelation.YOU") },
   },
+  // Lukka, Bound to Ruin; Ureni (a trigger: counted as it goes on the stack, CR 603.3d).
+  "the greatest power among creatures you control as you activate this ability": {
+    $: "Value", kind: ir("ValueKind.GREATEST_AMONG"),
+    filter: { ...CREATURES, controller: ir("ControllerRelation.YOU") }, operands: [{ $: "Value", kind: ir("ValueKind.POWER") }],
+  },
+  "the number of lands you control": {
+    $: "Value", kind: ir("ValueKind.COUNT"), filter: { $: "ObjectFilter", types_all: CardType.LAND, controller: ir("ControllerRelation.YOU") },
+  },
   // The source's power (Ravenous Gigantotherium, Vampire Champion Fury): as it is announced.
   "its power": { $: "Value", kind: ir("ValueKind.POWER") },
 };
@@ -1435,7 +1443,8 @@ const DIVIDED_RE = new RegExp(
 );
 
 /** The words as the parser's tokens give them ("one , two , or three targets ."), joined back. */
-const joined = (text: string): string => text.trim().toLowerCase().replace(/\s+([,.])/g, "$1");
+const joined = (text: string): string =>
+  text.trim().toLowerCase().replace(/\s+([,.])/g, "$1").replace(/\band or\b/g, "and/or");
 
 /**
  * divided-damage wordings read: "this (it, he, this creature ...) deals N
@@ -1482,6 +1491,7 @@ export function dividedDamageOf(text: string): Record<string, unknown> | null {
 const EACH_COUNTS: Record<string, Record<string, unknown>> = {
   two: { $: "Value", constant: 2 },
   three: { $: "Value", constant: 3 },
+  six: { $: "Value", constant: 6 },
   x: X_VALUE,
 };
 
@@ -1494,7 +1504,7 @@ const EACH_COUNTS: Record<string, Record<string, unknown>> = {
  * different object or player for each, CR 115.3), any target each (CR
  * 115.4), and each dealt the whole amount. Null for other wordings.
  */
-const EACH_TARGET_RE = new RegExp(`^${SELF_DEALER} deals (\\d+|x|five times x) damage to each of (up to )?(two|three|x) targets\\.$`);
+const EACH_TARGET_RE = new RegExp(`^${SELF_DEALER} deals (\\d+|x|five times x) damage to each of (up to )?(two|three|six|x) targets\\.$`);
 
 export function eachTargetDamageOf(text: string): Record<string, unknown> | null {
   const m = EACH_TARGET_RE.exec(joined(text));

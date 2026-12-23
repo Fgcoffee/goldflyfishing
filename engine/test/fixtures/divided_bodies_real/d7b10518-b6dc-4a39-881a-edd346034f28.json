@@ -63,7 +63,7 @@
    "face": 0,
    "face_name": "Ral, Caller of Storms",
    "card_hash": "53470e6c49dea6fe14cd18f03261d444",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -108,8 +108,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-activated-this-deals-damage",
-       "text": "this deals 3 damage divided as you choose among one , two , or three targets ."
+       "rule": "divided-damage",
+       "text": "this deals 3 damage divided as you choose among one, two, or three targets."
       }
      ],
      "text": "-2: this deals 3 damage divided as you choose among one, two, or three targets.",
@@ -182,36 +182,8 @@
      "once_each_turn": true
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "-2: this deals 3 damage divided as you choose among one, two, or three targets.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "this",
-      "deals",
-      "3",
-      "damage",
-      "divided",
-      "as",
-      "you",
-      "choose",
-      "among",
-      "one",
-      ",",
-      "two",
-      ",",
-      "or",
-      "three",
-      "targets",
-      "."
-     ],
-     "rule": "activated"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

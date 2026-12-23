@@ -63,7 +63,7 @@
    "face": 0,
    "face_name": "Mogg Mob",
    "card_hash": "ca6ce8a2c1cbf446706a2b5c8a7f5992",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -72,11 +72,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "keywords": [
-        "drawback"
-       ],
-       "rule": "unread-activated-it-deals-damage",
-       "text": "It deals 3 damage divided as you choose among one , two , or three targets ."
+       "rule": "divided-damage",
+       "text": "It deals 3 damage divided as you choose among one, two, or three targets."
       }
      ],
      "text": "Sacrifice this creature: It deals 3 damage divided as you choose among one, two, or three targets.",
@@ -100,36 +97,8 @@
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Sacrifice this creature: It deals 3 damage divided as you choose among one, two, or three targets.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "It",
-      "deals",
-      "3",
-      "damage",
-      "divided",
-      "as",
-      "you",
-      "choose",
-      "among",
-      "one",
-      ",",
-      "two",
-      ",",
-      "or",
-      "three",
-      "targets",
-      "."
-     ],
-     "rule": "activated"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }
