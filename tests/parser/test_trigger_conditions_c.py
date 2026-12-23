@@ -95,7 +95,7 @@ def test_room_unlock_half_stays_approximate(card_db):
 
 
 def test_unreadable_halves_stay_approximate(card_db):
-    # A dies half about the source works from a different zone.
+    # A discard half about the source works from the graveyard it went to.
     assert "approximate-trigger" in _dummies(_ability(card_db, "Bartered Cow", "When this creature dies"))
     # A batched half ("one or more Assassins ... deal combat damage").
     assert "approximate-trigger" in _dummies(_ability(card_db, "Layla Hassan", "When this"))
@@ -104,7 +104,12 @@ def test_unreadable_halves_stay_approximate(card_db):
 
 
 def test_compound_near_misses():
-    assert _whole("When this creature enters and whenever it dies, draw a card.") is None
+    # Dying looks back in time, from the battlefield (CR 603.10a): both halves work there.
+    both = _whole("When this creature enters and whenever it dies, draw a card.")
+    assert both is not None and {k for half in both.alternatives for k in half.event_kinds} == {
+        EventKind.ENTERS_BATTLEFIELD,
+        EventKind.DIES,
+    }
     assert _whole("Whenever you expend, draw a card.") is None
     t = _whole("When this creature enters and whenever you expend 6, draw a card.")
     assert t is not None and t.alternatives[1].expend == 6

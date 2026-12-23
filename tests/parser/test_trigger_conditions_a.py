@@ -306,12 +306,6 @@ def test_cast_this_and_attacks():
     assert attacks.event_kinds == frozenset({EventKind.ATTACKS})
 
 
-def test_cast_this_and_dies_refused():
-    stream = Stream.of("When you cast this spell and when this creature dies, create a 0/1 colorless Eldrazi Spawn creature token.")
-    t = parse_trigger(stream)
-    assert t is None or not t.alternatives
-
-
 # -- "a spell that targets only ..." (CR 115.9c) -----------------------------
 
 
@@ -510,3 +504,29 @@ def test_during_your_main_phase():
     cond = t.intervening_if
     assert cond.kind is ConditionKind.AND
     assert {c.kind for c in cond.operands} == {ConditionKind.IS_YOUR_TURN, ConditionKind.IS_MAIN_PHASE}
+
+
+# -- "... and when this creature dies" (CR 113.6k, 603.10a) ------------------
+
+
+def test_cast_this_and_when_this_dies():
+    t, whole = _read("When you cast this spell and when this creature dies, draw a card.")
+    assert whole
+    cast, dies = t.alternatives
+    assert cast.event_kinds == frozenset({EventKind.CAST_SPELL}) and cast.subject.source_only
+    assert dies.event_kinds == frozenset({EventKind.DIES}) and dies.subject.source_only
+
+
+def test_opponent_casts_during_your_turn_and_when_this_dies():
+    t, whole = _read("Whenever an opponent casts a spell during your turn and when this creature dies, draw a card.")
+    assert whole
+    cast, dies = t.alternatives
+    assert cast.intervening_if.kind is ConditionKind.IS_YOUR_TURN
+    assert dies.event_kinds == frozenset({EventKind.DIES})
+
+
+def test_and_when_you_discard_this_refused():
+    # Discarded, it triggers from the graveyard, not where the other half does.
+    stream = Stream.of("When this creature dies and when you discard this card, create a Food token.")
+    t = parse_trigger(stream)
+    assert t is None or not t.alternatives

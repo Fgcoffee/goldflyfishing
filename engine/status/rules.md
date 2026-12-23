@@ -1287,6 +1287,20 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "when you cast this spell and when this
+  creature dies", "whenever an opponent casts a spell during your turn and
+  when this creature dies".** A leaves-the-battlefield ability looks back
+  in time and triggers from the battlefield (CR 603.10a, 603.6c), so a
+  "dies" half of this object no longer stops two halves sharing one
+  ability; a "cast this spell" half works on the stack (CR 113.6k), which
+  the engine checks per half. A "during" tail can end the first half before
+  "and when". Eldrazi Repurposer reads and works; Voice of Resurgence and
+  Tombstone Stairwell's triggers read (their effects' own placeholders
+  remain). Refused now as well: a half of this object's that triggers from
+  where it went - discarded (Bartered Cow), exiled, returned to hand,
+  shuffled, revealed - which the ability's other half doesn't share. Tests:
+  `triggers_a_real.test.ts` (Repurposer: cast, then dies, one Spawn each;
+  a Shock cast meanwhile doesn't).
 - **Triggers, list A (23 Dec): "a spell that targets one or more
   creatures, *those creatures* gain flying".** `remembers_target` for
   "those <noun>" after "one or more": each of the spell's targets that is

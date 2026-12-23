@@ -9,7 +9,7 @@ import "../../src/rules/cr600_spells_and_abilities/replacement";
 import { describe, expect, it } from "vitest";
 import { Color, Phase, Step, Zone } from "../../src/kernel/enums";
 import { createObject, player, zoneList, type Game } from "../../src/kernel/game";
-import { addCounters, counterCount, type GameObject } from "../../src/kernel/gameobject";
+import { addCounters, counterCount, ObjectKind, type GameObject } from "../../src/kernel/gameobject";
 import { playerTarget, type PlayerId } from "../../src/kernel/ids";
 import { addMana, manaKind } from "../../src/rules/cr100_game_concepts/mana_pool";
 import { ActionKind, PassingAgent, perform, settle } from "../../src/rules/cr100_game_concepts/priority";
@@ -661,5 +661,24 @@ describe("one or more creatures, those creatures: Storm, Windrider", () => {
     expect(hasKeyword(characteristicsOf(b.game, current(b, other)), "Flying")).toBe(false);
     resolveAll(b);
     expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+  });
+});
+
+describe("when you cast this spell and when this creature dies: Eldrazi Repurposer (CR 113.6k, 603.10a)", () => {
+  const spawns = (b: ExtraBoard): number =>
+    zoneList(b.game, Zone.BATTLEFIELD).filter((id) => characteristicsOf(b.game, b.game.objects.get(id)!).typeLine.subtypes.includes("Eldrazi") && b.game.objects.get(id)!.kind === ObjectKind.TOKEN).length;
+  it("casting it makes a Spawn, and so does its dying; another spell cast doesn't", () => {
+    const b = board();
+    expect(castPlain(b, 0, "Eldrazi Repurposer", [Color.GREEN], 2)).toBe(1);
+    resolveAll(b);
+    expect(spawns(b)).toBe(1);
+    const repurposer = zoneList(b.game, Zone.BATTLEFIELD).map((id) => b.game.objects.get(id)!).find((o) => characteristicsOf(b.game, o).name === "Eldrazi Repurposer");
+    expect(repurposer).toBeDefined();
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    moveObject(b.game, repurposer!, Zone.GRAVEYARD);
+    settle(b.game);
+    resolveAll(b);
+    expect(spawns(b)).toBe(2);
   });
 });
