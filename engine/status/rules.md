@@ -2188,3 +2188,12 @@ every step costs more.
   cases (Luxior with counters on the creature and on itself; Aspect of Wolf
   at one and three Forests; One with the Stars can't attack; Living Terrain
   on a Forest still taps for {G}).
+- **Built: `attached-object-static`, "in addition to its other colors and
+  types": 178 of 295 texts now (148 wordings, 178 cards)** (23 Dec; Blade
+  of the Oni, Angelic Armaments, Deep Freeze, Ghoulflesh). CR 105.3: a new
+  colour replaces the old ones unless the effect says "in addition to its
+  other colors"; the engine's SET_COLOR now has that form (`rule:
+  "adds-colours"`, layers.ts, layer 5), and the type half keeps the old
+  types (CR 205.1b). Tests: three more cases (Angelic Armaments on Grizzly
+  Bears: green and white, Bear Angel; Deep Freeze on Sublime Archangel:
+  white and blue, Angel Wall, defender only; Ghoulflesh).

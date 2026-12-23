@@ -2363,8 +2363,10 @@ function attachedTypePhrase(p: string, read: AttachedRead, quotes: readonly stri
   if (words === null) return undefined;
   let rest = words[1]!;
   // CR 205.1b: "in addition to its other types", or "that's still a [type]".
-  const addition = / in addition to its other (?:creature )?types$| that's still an? (?:land|artifact|enchantment|creature)$/.exec(rest);
+  // ... and CR 105.3: "in addition to its other colors and types" keeps its colours too.
+  const addition = / in addition to its other (?:creature |colors and )?types$| that's still an? (?:land|artifact|enchantment|creature)$/.exec(rest);
   const adding = addition !== null;
+  const addsColours = addition !== null && addition[0].includes("colors");
   if (addition !== null) rest = rest.slice(0, addition.index);
   let quote: string | undefined;
   const q = / with QUOTE(\d+)$/.exec(rest);
@@ -2399,7 +2401,7 @@ function attachedTypePhrase(p: string, read: AttachedRead, quotes: readonly stri
     else if (/^[A-Z][a-z]+$/.test(w) && types === CardType.NONE && subtypeKind(w) !== CardType.NONE) subtypes.push(w);
     else return undefined;
   }
-  if (types === CardType.NONE && base === undefined && quote === undefined) return undefined;
+  if (types === CardType.NONE && base === undefined && quote === undefined && !addsColours) return undefined;
   // CR 305.7 when an effect makes something a land and sets a basic land type (Song of the Dryads): whether a
   // nonland permanent then also loses its abilities isn't settled here; not read.
   if ((types & CardType.LAND) !== 0 && subtypes.some((s) => (BASIC_LAND_TYPES as readonly string[]).includes(s))) return null;
@@ -2410,7 +2412,7 @@ function attachedTypePhrase(p: string, read: AttachedRead, quotes: readonly stri
   const out: Record<string, unknown>[] = [];
   if (types !== CardType.NONE || subtypes.length > 0)
     out.push({ $: "Effect", kind: ir("EffectKind.ADD_TYPE"), ...(adding ? {} : { rule: "replaces-types" }), targets: target(), duration: 0, ...(types !== CardType.NONE ? { types } : {}), keywords: subtypes, text: p });
-  if (colour !== undefined) out.push({ $: "Effect", kind: ir("EffectKind.SET_COLOR"), targets: target(), duration: 0, colors: colour, text: p });
+  if (colour !== undefined) out.push({ $: "Effect", kind: ir("EffectKind.SET_COLOR"), ...(addsColours ? { rule: "adds-colours" } : {}), targets: target(), duration: 0, colors: colour, text: p });
   if (base !== undefined) out.push({ $: "Effect", kind: ir("EffectKind.SET_PT"), targets: target(), amount: { $: "Value", constant: base[0] }, amount2: { $: "Value", constant: base[1] }, duration: 0, text: p });
   if (quote !== undefined) {
     const ability = ATTACHED_QUOTED[quote];
@@ -2575,6 +2577,7 @@ export function attachedStaticOf(text: string): { effects: Record<string, unknow
   const body = m[1]!
     .replace(/power and toughness/g, "power&toughness")
     .replace(/Aura and Equipment/g, "Aura&Equipment")
+    .replace(/colors and types/g, "colors&types")
     .replace(/loses all other abilities, card types, and creature types/g, "loses all other abilities&card types&creature types")
     .replace(/loses all other card types and abilities/g, "loses all other card types&abilities");
   // Quoted abilities are kept whole: "has "Whenever this creature attacks, you gain 1 life," and ...".
@@ -2600,6 +2603,7 @@ export function attachedStaticOf(text: string): { effects: Record<string, unknow
       .replace(/^it (?=loses )/, "")
       .replace("power&toughness", "power and toughness")
       .replace("Aura&Equipment", "Aura and Equipment")
+      .replace("colors&types", "colors and types")
       .replace("abilities&card types&creature types", "abilities, card types, and creature types")
       .replace("card types&abilities", "card types and abilities");
     if (part === "") return null;
