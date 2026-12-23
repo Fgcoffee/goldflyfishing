@@ -596,6 +596,10 @@ def _draw_step(game: Game, options: TurnOptions) -> None:
     CR 504.2 is the rest of the step: the active player then gets priority,
     which ``_run_step`` does for every step that has one.
     """
+    from ..kernel.game import draw_step_start_key
+
+    drawn = game.turn_history.get((int(EventKind.DREW_CARD), int(game.active_player), "count"), 0)
+    game.turn_history[draw_step_start_key(game.active_player)] = drawn
     if options.first_player_skips_first_draw:
         if game.turn == 1 and game.active_player == game.turn_order[0]:
             game.log.record(game, "First player skips their first draw step")

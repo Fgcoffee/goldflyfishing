@@ -1,0 +1,164 @@
+{
+ "ir_version": 2,
+ "oracle_id": "52f1b5a4-62ff-44de-80da-503d4e52d312",
+ "name": "Cat Collector",
+ "card_hash": "4df020aa2fbd680784cbac20c2c719d3",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "52f1b5a4-62ff-44de-80da-503d4e52d312",
+  "name": "Cat Collector",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Cat Collector",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Citizen"
+     ]
+    },
+    "oracle_text": "When this creature enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nWhenever you gain life for the first time during each of your turns, create a 1/1 white Cat creature token.",
+    "power": "3",
+    "toughness": "2",
+    "colors": 1,
+    "keywords": [
+     "Food"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 7267,
+  "scryfall_uri": "https://scryfall.com/card/fdn/4/cat-collector?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "52f1b5a4-62ff-44de-80da-503d4e52d312",
+   "name": "Cat Collector",
+   "face": 0,
+   "face_name": "Cat Collector",
+   "card_hash": "4df020aa2fbd680784cbac20c2c719d3",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Food",
+        "types": 1,
+        "subtypes": [
+         "Food"
+        ]
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "When this creature enters, create a Food token.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Cat",
+        "subtypes": [
+         "Cat"
+        ],
+        "colors": 1,
+        "power": {
+         "$": "Value",
+         "constant": 1
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "Whenever you gain life for the first time during each of your turns, create a 1/1 white Cat creature token.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        62
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 6,
+       "text": "during your turn"
+      },
+      "ordinal": 1,
+      "text": "whenever a player gains life"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

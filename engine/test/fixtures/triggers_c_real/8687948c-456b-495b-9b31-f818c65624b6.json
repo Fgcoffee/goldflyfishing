@@ -1,0 +1,203 @@
+{
+ "ir_version": 2,
+ "oracle_id": "8687948c-456b-495b-9b31-f818c65624b6",
+ "name": "Xyris, the Writhing Storm",
+ "card_hash": "95538c018c3aa3e2db1a9766b9e4e401",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "8687948c-456b-495b-9b31-f818c65624b6",
+  "name": "Xyris, the Writhing Storm",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Xyris, the Writhing Storm",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Snake",
+      "Leviathan"
+     ]
+    },
+    "oracle_text": "Flying\nWhenever an opponent draws a card except the first one they draw in each of their draw steps, create a 1/1 green Snake creature token.\nWhenever Xyris deals combat damage to a player, you and that player each draw that many cards.",
+    "power": "3",
+    "toughness": "5",
+    "colors": 26,
+    "keywords": [
+     "Flying"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 26,
+  "commander_legal": true,
+  "edhrec_rank": 4663,
+  "scryfall_uri": "https://scryfall.com/card/dmc/175/xyris-the-writhing-storm?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "8687948c-456b-495b-9b31-f818c65624b6",
+   "name": "Xyris, the Writhing Storm",
+   "face": 0,
+   "face_name": "Xyris, the Writhing Storm",
+   "card_hash": "95538c018c3aa3e2db1a9766b9e4e401",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Snake",
+        "subtypes": [
+         "Snake"
+        ],
+        "colors": 16,
+        "power": {
+         "$": "Value",
+         "constant": 1
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "Whenever an opponent draws a card except the first one they draw in each of their draw steps, create a 1/1 green Snake creature token.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        80
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 1
+      },
+      "trigger_if": {
+       "$": "Condition",
+       "kind": 22,
+       "operands": [
+        {
+         "$": "Condition",
+         "kind": 7101,
+         "text": "the first card of their draw step"
+        }
+       ],
+       "text": "not the first card of their draw step"
+      },
+      "text": "whenever a player draws a card, except the first in their draw step"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 20,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "kind": 25
+         },
+         "text": "draw"
+        },
+        {
+         "$": "Effect",
+         "kind": 20,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 13002
+         },
+         "amount": {
+          "$": "Value",
+          "kind": 25
+         },
+         "text": "draw"
+        }
+       ],
+       "text": "each of two players"
+      }
+     ],
+     "text": "Whenever this deals combat damage to a player, you and that player each draw that many cards.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        61
+       ]
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "to_player": true,
+      "text": "when this deals combat damage to a player"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

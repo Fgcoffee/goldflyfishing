@@ -1397,6 +1397,25 @@ things, which I haven't started (for the auditor to decide):
   (Eriette). "A permanent you control transforms into <X>" (Norn's
   Inquisitor, Cult of the Waxing Moon; CR 701.28). Tests:
   `triggers_c_real.test.ts`, `tests/parser/test_trigger_conditions_c.py`.
+- **Triggers, list C (23 Dec): draws and turns.** "Whenever an opponent
+  draws a card except the first one they draw in each of their draw steps"
+  (Xyris, Leela; CR 504.1): DREW_CARD with `trigger_if` NOT
+  FIRST_DRAW_IN_OWN_DRAW_STEP, the draw step noting each active player's
+  draws so far as it begins (turn history), so the first card of the step
+  is the one past that count, in their own draw step only. Orcish
+  Bowmasters' trigger now reads but its body doesn't ("amass Orcs 1", the
+  subtype form of CR 701.47a, isn't built): still off. "During their turn",
+  "during each of their (your) turns" after a draw or a life gain or loss
+  (ConditionKind EVENT_PLAYERS_TURN, the event's player is the active
+  player): The Council of Four's draw half, Valgavoth, Cat Collector ("for
+  the first time during each of ..." is the first this turn, on their
+  turn). "Your fifth card" (Alandra) and "your first or second card" (Lady
+  Octopus, two halves). Refused: "during their turn" after a cast (Sandswirl
+  Wanderglyph's "they can't attack you" reads "they" as the spell; Council
+  of Four's cast half waits with it), "your fourth noncreature spell" (the
+  spell count isn't by noun, F132). Doubt: a first draw that a replacement
+  skips (Notion Thief) leaves the next draw in the step counted as the
+  first. Tests: `triggers_c_real.test.ts`, `tests/rules/test_triggers_c_board.py`.
 - **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
   blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
   both engines once for each (blocker, attacker) pair with the attacker as
