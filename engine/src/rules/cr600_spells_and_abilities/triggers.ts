@@ -14,13 +14,13 @@
 
 import { additionalTriggers, enteringTriggersNothing, putHideawayTriggers } from "../dummies";
 import type { Ability, Condition, Effect, ObjectFilter, TriggerCondition } from "../../ir";
-import { Zone } from "../../kernel/enums";
+import { CardType, Zone } from "../../kernel/enums";
 import { event, EventKind, looksBackInTime, withAmount, type GameEvent } from "../../kernel/events";
-import { agentFor, apnapOrder, livingPlayers, logRecord, turnHistoryCountKey, zoneList, type Game } from "../../kernel/game";
+import { agentFor, apnapOrder, livingPlayers, logRecord, opponents, turnHistoryCountKey, zoneList, type Game } from "../../kernel/game";
 import { counterCount, isLive, newGameObject, ObjectKind, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { allocateObjectId, allocateTimestamp, NO_OBJECT, NO_PLAYER, playerTarget, type ObjectId, type PlayerId } from "../../kernel/ids";
-import { hasKeyword } from "../cr200_parts_of_a_card/characteristics";
+import { hasKeyword, hasType } from "../cr200_parts_of_a_card/characteristics";
 import type { Agent } from "../cr100_game_concepts/priority";
 import { emit } from "../emit";
 import { flag, ir, irEqual, list, num, numSet } from "../ir_read";
@@ -534,6 +534,28 @@ export function subjectOf(game: Game, e: GameEvent): GameObject | null {
   return game.objects.get(e.objectId) ?? null;
 }
 
+/**
+ * CR 508.3a: the attacker is attacking the player or permanent the trigger
+ * names (TriggerCondition.attacked: 1 you, 2 you or a planeswalker you
+ * control, 3 an opponent, 4 an opponent or a planeswalker an opponent
+ * controls, 5 a battle), as it is declared. Python `_attacks_what_it_names`.
+ */
+function attacksWhatItNames(game: Game, source: GameObject, attacked: number, e: GameEvent): boolean {
+  if (e.kind !== EventKind.ATTACKS) return false;
+  const permanentId = (e.data[0] as ObjectId | undefined) ?? NO_OBJECT;
+  const permanent = permanentId === NO_OBJECT ? undefined : game.objects.get(permanentId);
+  if (attacked === 5) return permanent !== undefined && hasType(characteristicsOf(game, permanent), CardType.BATTLE);
+  const defender = e.amount as PlayerId;
+  if (attacked === 1 || attacked === 2) {
+    if (defender !== source.controller) return false;
+  } else if (attacked === 3 || attacked === 4) {
+    if (!opponents(game, source.controller).includes(defender)) return false;
+  } else return false;
+  if (permanentId === NO_OBJECT) return true;
+  // A planeswalker's defending player is its controller (CR 506.2).
+  return (attacked === 2 || attacked === 4) && permanent !== undefined && hasType(characteristicsOf(game, permanent), CardType.PLANESWALKER);
+}
+
 /** Whether this trigger fires for this event. */
 export function conditionMet(game: Game, source: GameObject, trigger: TriggerCondition, e: GameEvent): boolean {
   const alternatives = list(trigger.alternatives);
@@ -549,6 +571,8 @@ export function conditionMet(game: Game, source: GameObject, trigger: TriggerCon
   if (flag(trigger.to_player) && e.objectId !== NO_OBJECT) return false;
   // CR 508.3d: "whenever [a player] attacks" - not on a declaration of none.
   if (e.kind === EventKind.ATTACKERS_DECLARED && e.amount <= 0) return false;
+  const attacked = num(trigger.attacked);
+  if (attacked && !attacksWhatItNames(game, source, attacked, e)) return false;
   const fromZones = numSet(trigger.from_zones);
   if (fromZones.size > 0 && (e.fromZone === null || !fromZones.has(e.fromZone))) return false;
   // A counter trigger that names a kind fires for that kind alone.

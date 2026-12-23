@@ -413,6 +413,10 @@ class PlayerScope(IntEnum):
     #: a card, *that player* ...". ``Event.player`` is the player the
     #: trigger's player filter matched (CR 603.2), so it is read off the event.
     TRIGGER_PLAYER = 13002
+    #: CR 508.3a: the player the attacking creature attacks - "whenever a
+    #: creature attacks one of your opponents, *that player* ...". The ATTACKS
+    #: event carries the defending player as its ``amount``.
+    ATTACKED_PLAYER = 13020
     #: The controller / owner of the object(s) the resolution last acted on -
     #: "Destroy target creature. *Its controller* ...". CR 608.2h: an object
     #: that has left its zone is asked about as it last existed there.
@@ -471,6 +475,7 @@ class PlayerFilter:
             ),
             PlayerScope.REFERRED_PLAYER: "that player (unresolved)",
             PlayerScope.TRIGGER_PLAYER: "the player the trigger is about",
+            PlayerScope.ATTACKED_PLAYER: "the player it attacks",
             PlayerScope.REMEMBERED_CONTROLLER: "the controller of that object",
             PlayerScope.REMEMBERED_OWNER: "the owner of that object",
             PlayerScope.TRIGGER_OBJECT_CONTROLLER: (
