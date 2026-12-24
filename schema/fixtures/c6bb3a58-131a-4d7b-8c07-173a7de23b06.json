@@ -45,7 +45,7 @@
    "face": 0,
    "face_name": "Ghirapur Orrery",
    "card_hash": "7b168473caffa52b377b6bcad81dfcd3",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -66,9 +66,16 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-triggered-if-that-player",
-       "text": "if that player has no cards in hand , that player draws three cards ."
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13002
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "text": "draw"
       }
      ],
      "text": "At the beginning of each player's upkeep, if that player has no cards in hand, that player draws three cards.",
@@ -83,39 +90,28 @@
        "$": "PlayerFilter",
        "scope": 2
       },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13002
+       },
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 0,
+        "value": {
+         "$": "Value"
+        }
+       },
+       "text": "cards in hand"
+      },
       "text": "at the beginning of upkeep"
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "At the beginning of each player's upkeep, if that player has no cards in hand, that player draws three cards.",
-     "reason": "not fully consumed",
-     "consumed": 8,
-     "remaining": [
-      "if",
-      "that",
-      "player",
-      "has",
-      "no",
-      "cards",
-      "in",
-      "hand",
-      ",",
-      "that",
-      "player",
-      "draws",
-      "three",
-      "cards",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

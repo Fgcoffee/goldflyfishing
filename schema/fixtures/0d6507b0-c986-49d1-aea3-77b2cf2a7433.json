@@ -142,6 +142,7 @@
             "filter": {
              "$": "ObjectFilter",
              "remembered": true,
+             "this_way": "discarded",
              "zones": {
               "$set": []
              }

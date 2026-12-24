@@ -102,6 +102,7 @@
        "targets": {
         "$": "ObjectFilter",
         "remembered": true,
+        "this_way": "exiled",
         "zones": {
          "$set": []
         }

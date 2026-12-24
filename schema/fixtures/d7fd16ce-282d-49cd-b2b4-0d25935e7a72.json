@@ -103,7 +103,6 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Saproling",
         "subtypes": [
          "Saproling"
         ],

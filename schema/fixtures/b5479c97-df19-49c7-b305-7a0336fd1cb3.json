@@ -113,7 +113,7 @@
        "types_all": 4,
        "controller": 1
       },
-      "intervening_if": {
+      "trigger_if": {
        "$": "Condition",
        "kind": 2,
        "filter": {
@@ -188,7 +188,7 @@
            "types_all": 4,
            "controller": 1
           },
-          "intervening_if": {
+          "trigger_if": {
            "$": "Condition",
            "kind": 2,
            "filter": {
