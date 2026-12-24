@@ -497,10 +497,10 @@ def _readable(db, name, fragment):
         # Two objects, one of each - not "an artifact or a land".
         ("Structural Collapse", "an artifact and a land"),
         ("Perilous Predicament", "an artifact creature and"),
-        # The same in a condition: both permanents, not either. (Angel's
-        # Herald's cost, three creatures of three colours, is read now as
-        # three sacrifices: tests/parser/test_costs_batch2.py.)
-        ("Kami of Terrible Secrets", "an artifact and an enchantment"),
+        # (The same in a condition, Kami of Terrible Secrets' "if you control
+        # an artifact and an enchantment", is read now as both; Angel's
+        # Herald's cost, three creatures of three colours, as three
+        # sacrifices: tests/parser/test_costs_batch2.py.)
         # "A permanent of their choice for each soot counter": a sacrifice
         # has no amount to multiply, and one permanent was sacrificed.
         ("Smokestack", "for each soot counter"),

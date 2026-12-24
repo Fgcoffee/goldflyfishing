@@ -277,6 +277,15 @@ export function asItWouldBeCast(game: Game, card: GameObject, chars: Characteris
       }
     }
   }
+  // "This spell has flash as long as you control a Desert" (CR 113.6e, 702.8a): from wherever it is cast.
+  for (const ability of chars.abilities as readonly Ability[]) {
+    if (num(ability.kind) !== STATIC || flag(ability.unparsed) || !numSet(ability.functions_in, [Zone.BATTLEFIELD]).has(card.zone)) continue;
+    for (const effect of list(ability.effects)) {
+      if (num(effect.kind) !== GRANT_ABILITY || !flag(effect.targets?.source_only) || !staticConditionHolds(game, ability, card)) continue;
+      granted.push(...list(effect.granted_abilities));
+      for (const word of list(effect.keywords)) granted.push({ $: "Ability", kind: STATIC as never, keyword: word, text: word });
+    }
+  }
   // "The next spell you cast this turn has improvise" (rules/dummies.ts).
   for (const rider of waitingRiders(game, card.controller, card)) {
     const ability = riderAbility(rider);

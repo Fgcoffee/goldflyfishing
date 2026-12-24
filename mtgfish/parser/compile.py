@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass, field
 
 from ..rules.cr300_card_types.cr300_card_types import chapter_ability
-from ..rules.cr600_spells_and_abilities.abilities import BATTLEFIELD_ONLY, Ability, AbilityKind
+from ..rules.cr600_spells_and_abilities.abilities import BATTLEFIELD_ONLY, STACK_ONLY, Ability, AbilityKind
 from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
 from ..rules.cr700_additional_rules.keywords import lookup as keyword_lookup
 from ..rules.kernel.enums import Timing, Zone
@@ -270,8 +270,6 @@ def _on_the_stack(ability: Ability) -> Ability:
     113.6g). On an instant it was read as a spell effect, which runs on
     resolution, too late; on a permanent, as working on the battlefield."""
     from dataclasses import replace as _replace
-
-    from ..rules.cr600_spells_and_abilities.abilities import STACK_ONLY
 
     words = ability.text.strip().lower().rstrip(".")
     if ability.unparsed or not words.endswith("this spell can't be countered"):
@@ -2555,7 +2553,11 @@ def _plain(line: Line, result: ParsedFace, *, is_permanent: bool) -> list[Abilit
     stream = Stream.of(line.text)
     with standing(is_permanent):
         effects = parse_effects(stream)
-    kind = AbilityKind.STATIC if is_permanent or _says_what_it_costs(effects) else AbilityKind.SPELL
+    if effects and not is_permanent:
+        effects = _it_is_this_spell(effects)
+    if effects and any(map(_flash_permission, _leaves(effects))) and _x_decides(effects):
+        effects = None
+    kind = AbilityKind.STATIC if is_permanent or _about_this_spell(effects) else AbilityKind.SPELL
 
     def build_plain(body) -> Ability:
         gate = ALWAYS
@@ -2573,7 +2575,7 @@ def _plain(line: Line, result: ParsedFace, *, is_permanent: bool) -> list[Abilit
                 if _is_cda(body)
                 else GRAVEYARD_ONLY
                 if _from_the_graveyard(gate)
-                else _playable_from(body) or BATTLEFIELD_ONLY
+                else _playable_from(body) or _while_cast(line.text, body, is_permanent=is_permanent) or BATTLEFIELD_ONLY
             ),
             text=line.text,
         )
@@ -2583,18 +2585,104 @@ def _plain(line: Line, result: ParsedFace, *, is_permanent: bool) -> list[Abilit
     ]
 
 
-def _says_what_it_costs(effects) -> bool:
+def _about_this_spell(effects) -> bool:
     """"This spell costs {1} less to cast for each creature on the
-    battlefield" (Blasphemous Act): a static ability of an instant or
-    sorcery too (CR 113.6d, 604.5), used as its cost is worked out (CR
-    601.2f). Read as an instruction it was followed as the spell resolved,
-    which is too late to change anything."""
-    return bool(effects) and all(
-        _says_what_it_costs(effect.children) and not effect.otherwise
-        if effect.kind is EffectKind.CONDITIONAL
-        else effect.kind is EffectKind.MODIFY_COST and effect.targets is not None and effect.targets.source_only
-        for effect in effects
+    battlefield" (Blasphemous Act), "this spell has flash as long as you
+    control a Merfolk" (Crashing Tide), "you may cast this spell as though it
+    had flash if ..." (Swift Reckoning), "if this spell was kicked, it has
+    split second" (Molten Disaster): static abilities of an instant or
+    sorcery too (CR 113.6d, 113.6e, 604.5). Read as instructions they were
+    followed as the spell resolved, which is too late to change anything."""
+
+    def about_it(effect: Effect) -> bool:
+        if effect.kind in (EffectKind.CONDITIONAL, EffectKind.SEQUENCE):
+            return not effect.otherwise and _about_this_spell(effect.children)
+        if effect.duration or effect.is_targeted:
+            return False
+        if effect.kind is EffectKind.PERMISSION:
+            return _flash_permission(effect)
+        return (
+            effect.kind in (EffectKind.MODIFY_COST, EffectKind.GRANT_ABILITY)
+            and effect.targets is not None
+            and effect.targets.source_only
+        )
+
+    return bool(effects) and all(map(about_it, effects))
+
+
+def _it_is_this_spell(effects):
+    """"If this spell was kicked, it has split second" (Molten Disaster), "as
+    long as ... this card is in your graveyard, it has flashback {2}{G}"
+    (Viral Spawning): with no other instruction, "it" is what the condition
+    is about, this card. Only for what lasts: "it gains haste until end of
+    turn" is something else."""
+    from dataclasses import replace as _replace
+
+    if len(effects) != 1 or effects[0].kind is not EffectKind.CONDITIONAL or effects[0].otherwise:
+        return effects
+    (only,) = effects
+    if not all(
+        child.kind is EffectKind.GRANT_ABILITY and child.targets == ObjectFilter(remembered=True) and not child.duration
+        for child in only.children
+    ):
+        return effects
+    its_own = tuple(_replace(child, targets=ObjectFilter(source_only=True)) for child in only.children)
+    return [_replace(only, children=its_own)]
+
+
+def _flash_permission(effect: Effect) -> bool:
+    """"You may cast this spell as though it had flash"."""
+    from ..rules.cr500_turn_structure.restrictions import Act
+
+    return (
+        effect.kind is EffectKind.PERMISSION
+        and bool(effect.restrictions)
+        and all(
+            r.act == Act.CAST_AS_THOUGH_FLASH and r.subject is not None and r.subject.source_only
+            for r in effect.restrictions
+        )
     )
+
+
+#: Where a card may be cast from.
+_CAST_FROM = frozenset(Zone) - {Zone.BATTLEFIELD, Zone.STACK}
+
+
+def _while_cast(text: str, body, *, is_permanent: bool) -> frozenset[Zone]:
+    """Where "this spell has ..." works: flash wherever the card may be cast
+    from (CR 702.8a, 113.6e), anything else on the stack ("this spell has
+    cascade as long as ...", CR 702.85a). Empty for an ability that isn't
+    about this card as a spell."""
+    parts = _opened(body)
+    if parts and all(map(_flash_permission, parts)):
+        return _CAST_FROM
+    if not parts or not all(
+        part.kind is EffectKind.GRANT_ABILITY and part.targets is not None and part.targets.source_only for part in parts
+    ):
+        return frozenset()
+    granted = {word.lower() for part in parts for word in (*part.keywords, *(a.keyword or "" for a in part.granted_abilities))}
+    if granted == {"flash"}:
+        return _CAST_FROM
+    if is_permanent and "this spell has" not in text.lower():
+        return frozenset()
+    return STACK_ONLY
+
+
+def _leaves(effects):
+    """The instructions themselves, out of every IF and AND around them."""
+    for effect in effects:
+        if effect.kind in (EffectKind.CONDITIONAL, EffectKind.SEQUENCE):
+            yield from _leaves(effect.children)
+        else:
+            yield effect
+
+
+def _x_decides(gate) -> bool:
+    """"... if X is 3 or less" (Silver Scrutiny): X isn't chosen yet when a
+    player asks whether the spell may be cast (CR 601.2b, 601.3)."""
+    from ..rules.kernel.query import ValueKind
+
+    return _names_in(gate, lambda node: getattr(node, "kind", None) is ValueKind.X)
 
 
 def _from_the_graveyard(gate) -> bool:
