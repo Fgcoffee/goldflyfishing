@@ -349,6 +349,10 @@ def replacement_from_effect(
     if effect.kind is not EffectKind.REPLACEMENT or not effect.replacement_kind:
         return None
     kind = ReplacementKind(effect.replacement_kind)
+    if kind is ReplacementKind.MODIFY_DAMAGE and not effect.amount.is_constant:
+        # "That much damage plus X": a resolution works the X out first
+        # (resolve._register_replacement); unworked, none is made.
+        return None
     events = _events_for(kind)
     if kind in (ReplacementKind.MODIFY_DAMAGE, ReplacementKind.PREVENT_DAMAGE):
         events = _damage_events(effect.keywords)
@@ -569,8 +573,10 @@ def _recipient_matches(game: Game, effect: ReplacementEffect, event: Event) -> b
     if players is not None:
         from ..kernel.matching import resolve_players
 
+        # The source too: "damage to enchanted player" is the player the
+        # Aura is attached to (CR 303.4b; Curse of Bloodletting).
         return event.player in resolve_players(
-            game, players, controller=effect.controller
+            game, players, controller=effect.controller, source=effect.source
         )
     return bool(getattr(subject, "includes_players", False))
 

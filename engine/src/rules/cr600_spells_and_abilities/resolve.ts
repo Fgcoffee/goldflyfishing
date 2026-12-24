@@ -798,6 +798,7 @@ function amountFor(resolution: Resolution, effect: Effect, pid: PlayerId, once: 
   return matchHooks().evaluate(resolution.game, bound, evaluateContext(resolution));
 }
 
+const CONSTANT_VALUE = num(ir("ValueKind.CONSTANT"));
 const PLAYER_VALUE_KINDS = new Set([ir("ValueKind.LIFE_TOTAL"), ir("ValueKind.CARDS_IN_HAND"), ir("ValueKind.POISON_COUNTERS"), ir("ValueKind.ENERGY")].map(Number));
 
 /** The value with its per-player parts bound to one player, or null if it has none. */
@@ -3026,13 +3027,18 @@ registerExecutor(ir("EffectKind.REPLACEMENT"), (resolution, effect) => {
   }
 });
 
-/** CR 611.2, 614: lasts its duration whether or not its source survives; named objects settled now. */
+/**
+ * CR 611.2, 614: lasts its duration whether or not its source survives; named
+ * objects settled now, and so is an amount ("that much damage plus X", Taii
+ * Wakeen: the X paid, CR 107.3, 608.2h).
+ */
 function registerReplacement(resolution: Resolution, effect: Effect): void {
   const game = resolution.game;
   const damage_source = namedNow(resolution, effect, effect.damage_source ?? null);
   if (damage_source === "nothing") return;
+  const amount = effect.amount == null || num(effect.amount.kind) === CONSTANT_VALUE ? effect.amount : { $: "Value" as const, constant: amountOf(resolution, effect) };
   for (const [targets, players] of boundRecipients(resolution, effect)) {
-    const built = replacementFromEffect({ ...effect, targets, players, damage_source, is_targeted: false }, {
+    const built = replacementFromEffect({ ...effect, amount, targets, players, damage_source, is_targeted: false }, {
       source: resolution.source, controller: resolution.controller, duration: num(effect.duration), createdTurn: game.turn,
     });
     if (built !== null) registerReplacementEffect(game, built);

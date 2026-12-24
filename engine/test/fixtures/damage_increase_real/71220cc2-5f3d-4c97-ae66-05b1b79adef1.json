@@ -1,0 +1,174 @@
+{
+ "ir_version": 2,
+ "oracle_id": "71220cc2-5f3d-4c97-ae66-05b1b79adef1",
+ "name": "Quest for Pure Flame",
+ "card_hash": "ec5fee04973d8df8ff3181eeb7260d37",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "71220cc2-5f3d-4c97-ae66-05b1b79adef1",
+  "name": "Quest for Pure Flame",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Quest for Pure Flame",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "Whenever a source you control deals damage to an opponent, you may put a quest counter on this enchantment.\nRemove four quest counters from this enchantment and sacrifice it: If any source you control would deal damage to a permanent or player this turn, it deals double that damage to that permanent or player instead.",
+    "colors": 8,
+    "keywords": [
+     "Double"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 10306,
+  "scryfall_uri": "https://scryfall.com/card/zen/144/quest-for-pure-flame?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "71220cc2-5f3d-4c97-ae66-05b1b79adef1",
+   "name": "Quest for Pure Flame",
+   "face": 0,
+   "face_name": "Quest for Pure Flame",
+   "card_hash": "ec5fee04973d8df8ff3181eeb7260d37",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 72,
+         "targets": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "counter_type": "quest",
+         "text": "add counters"
+        }
+       ],
+       "text": "may"
+      }
+     ],
+     "text": "Whenever a source you control deals damage to an opponent, you may put a quest counter on this enchantment.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        60,
+        61
+       ]
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "controller": 1,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 1
+      },
+      "to_player": true,
+      "text": "whenever something deals damage"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 153,
+       "targets": {
+        "$": "ObjectFilter"
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "duration": 1,
+       "replacement_kind": 5,
+       "multiplier": 2,
+       "damage_source": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": []
+        },
+        "controller": 1
+       },
+       "text": "replacement: change the amount"
+      }
+     ],
+     "text": "Remove four quest counters from this enchantment and sacrifice it: If any source you control would deal damage to a permanent or player this turn, it deals double that damage to that permanent or player instead.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 32,
+        "amount": {
+         "$": "Value",
+         "constant": 4
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "counter_type": "quest",
+        "text": "remove counters"
+       },
+       {
+        "$": "CostComponent",
+        "kind": 10,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "sacrifice this"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

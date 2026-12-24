@@ -11249,7 +11249,34 @@ def _amount_replacement(stream: Stream) -> Effect | None:
         return None
 
     event = _replaced_event(stream)
-    if event is None or not stream.accept(","):
+    if event is None:
+        stream.reset(mark)
+        return None
+    # "If a source you control would deal damage to an opponent this turn"
+    # (Goblin Goliath, Quest for Pure Flame): made by a resolving ability, it
+    # lasts the turn (CR 611.2); with no duration it lasts as long as the
+    # static ability that says it.
+    duration = Duration.PERMANENT
+    if stream.accept_phrase("this turn"):
+        duration = Duration.END_OF_TURN
+    elif event.family == "damage" and stream.at("while"):
+        # "... to a permanent or player while there are four or more card
+        # types among cards in your graveyard" (The Rollercrusher Ride): the
+        # replacement applies only while that is true (CR 614.1a), asked as
+        # the damage would be dealt.
+        stream.accept("while")
+        comma = next((i for i in range(stream.mark(), len(stream.tokens)) if stream.tokens[i].text in (",", ".")), None)
+        if comma is None or event.condition is None or not event.condition.is_always:
+            stream.reset(mark)
+            return None
+        inner = Stream(stream.tokens[stream.mark() : comma])
+        condition = parse_condition_text(inner)
+        if condition is None or not inner.done:
+            stream.reset(mark)
+            return None
+        event.condition = condition
+        stream.reset(comma)
+    if not stream.accept(","):
         stream.reset(mark)
         return None
 
@@ -11258,19 +11285,60 @@ def _amount_replacement(stream: Stream) -> Effect | None:
         stream.reset(mark)
         return None
     kind, multiplier, extra = resized
+    if isinstance(extra, Value) and duration is Duration.PERMANENT:
+        # "plus X" is the X paid for the ability that makes the replacement,
+        # worked out as it resolves (CR 107.3, 608.2h); a static ability has
+        # no X.
+        stream.reset(mark)
+        return None
 
     return Effect(
         EffectKind.REPLACEMENT,
         targets=event.subject,
         players=event.players,
         counter_type=event.counter,
-        amount=Value.of(extra),
+        amount=extra if isinstance(extra, Value) else Value.of(extra),
         multiplier=multiplier,
         replacement_kind=int(kind),
         damage_source=event.damage_source,
         actor=event.actor,
         keywords=event.keywords,
         condition=event.condition,
+        duration=duration,
+        text="replacement: change the amount",
+    )
+
+
+@clause("double-all-damage")
+def _double_all_damage(stream: Stream) -> Effect | None:
+    """"Double all damage this would deal" (Wolverine, Best There Is),
+    "... equipped creature would deal" (Mjolnir), "... that creature sources
+    you control would deal" (Absorbing Man and Titania): CR 614.1a, the
+    damage that source would deal, to anything, is doubled - the same
+    replacement as "it deals double that damage instead", with no recipient
+    named."""
+    from ..rules.cr600_spells_and_abilities.cr614_replacement import ReplacementKind
+
+    mark = stream.mark()
+    if not stream.accept_phrase("double all damage"):
+        return None
+    stream.accept("that")
+    start = stream.mark()
+    source = parse_object_filter(stream)
+    if source is None or source.includes_players or not stream.accept_phrase("would deal") or not (stream.done or stream.at(".")):
+        stream.reset(mark)
+        return None
+    named = {w.lower() for w in _words_since(stream, start)}
+    source = replace(source, count=None, up_to=False)
+    if named & {"source", "sources"}:
+        # CR 609.7: a source is an object wherever it is (_damage_event).
+        source = replace(source, zones=frozenset())
+    return Effect(
+        EffectKind.REPLACEMENT,
+        amount=Value.of(0),
+        multiplier=2,
+        replacement_kind=int(ReplacementKind.MODIFY_DAMAGE),
+        damage_source=source,
         duration=Duration.PERMANENT,
         text="replacement: change the amount",
     )
@@ -11494,6 +11562,7 @@ def _damage_event(stream: Stream):
 #: them. "an opponent" is any one of them: the replacement asks whether the
 #: player being dealt damage is an opponent.
 _RECIPIENT_PLAYERS = (
+    ("enchanted player", PlayerScope.ENCHANTED_PLAYER),
     ("you", PlayerScope.YOU),
     ("an opponent", PlayerScope.OPPONENT),
     ("a player", PlayerScope.EACH_PLAYER),
@@ -11529,8 +11598,14 @@ def _damage_recipient(stream: Stream):
                 players = PlayerFilter(PlayerScope.EACH_PLAYER)
                 spec = replace(spec, includes_players=False)
             subject = replace(spec, count=None, up_to=False)
-        if not stream.accept("or"):
-            break
+        if stream.accept("or"):
+            continue
+        # "to a creature, battle, or opponent" (Disciples of the Inferno):
+        # the noun reader takes "a creature, battle"; ", or opponent" is the
+        # last of the list, "an" said once at its head.
+        if subject is not None and players is None and stream.accept_phrase(", or opponent"):
+            players = PlayerFilter(PlayerScope.OPPONENT)
+        break
     return subject, players, _words_since(stream, start)
 
 
@@ -11665,13 +11740,23 @@ def _resized_event(stream: Stream, event):
         return None
     if multiplier == 1 and extra == 0:
         return None  # "that many" and nothing else changes nothing.
+    if isinstance(extra, Value) and (family != "damage" or multiplier != 1):
+        return None
     return kind, multiplier, extra
 
 
-def _plus_minus(stream: Stream) -> int | None:
+def _plus_minus(stream: Stream) -> int | Value | None:
+    """"plus 2", "minus 1"; "plus X" is the X paid (Taii Wakeen), a Value.
+    "plus an amount of damage equal to ..." (Fated Firepower) is none of
+    these: "an" is not a number here."""
     mark = stream.mark()
     sign = 1 if stream.accept("plus") else -1 if stream.accept("minus") else 0
     if not sign:
+        return None
+    if sign == 1 and stream.accept("x"):
+        return Value(kind=ValueKind.X)
+    if stream.at("a", "an"):
+        stream.reset(mark)
         return None
     number = stream.accept_number()
     if number is None:
