@@ -9871,7 +9871,7 @@ def _attach(stream: Stream) -> Effect | None:
         return None
 
     # "attach it", "attach that Equipment", "attach this Aura".
-    what, _ = parse_target(stream)
+    what, what_is_targeted = parse_target(stream)
     if what is None:
         stream.reset(mark)
         return None
@@ -9889,6 +9889,17 @@ def _attach(stream: Stream) -> Effect | None:
         targets=recipient,
         attached_to=what,
         is_targeted=targeted,
+        # "Attach target Equipment you control to ...": a target of its own.
+        children=(
+            Effect(
+                EffectKind.DESIGNATE,
+                targets=what,
+                is_targeted=True,
+                text="the one attached",
+            ),
+        )
+        if what_is_targeted
+        else (),
         text="attach it to something",
     )
 

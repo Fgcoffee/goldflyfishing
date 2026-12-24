@@ -565,6 +565,14 @@ def _one_shot(effect: Effect, who: str, amount: str, objects: str) -> str | None
         many = "any number of" if effect.up_to else "all" if effect.amount.kind is ValueKind.COUNTERS else amount
         what = f"{_counter(effect)} counter(s)" if effect.counter_type else "counter(s)"
         return f"move {many} {what} from {_objects(take)} onto {_objects(put)}"
+    if kind is EffectKind.ATTACH:
+        if effect.children:
+            what = _objects(effect.children[0])
+        elif effect.attached_to is not None:
+            what = explain_filter(effect.attached_to)
+        else:
+            what = "this permanent"
+        return f"attach {what} to {objects}"
     if kind is EffectKind.PROLIFERATE:
         return "proliferate"
     if kind is EffectKind.DOUBLE_COUNTERS:

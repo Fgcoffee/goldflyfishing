@@ -1,0 +1,1743 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 2648,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Brass Squire",
+     "oracle_text": "{T}: Attach target Equipment you control to target creature you control.",
+     "power": "1",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Myr"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Brass Squire",
+   "oracle_id": "5a10c3a5-6724-4e5a-ae4f-b27dde12735a",
+   "scryfall_uri": "https://scryfall.com/card/cmr/460/brass-squire?utm_source=api"
+  },
+  "card_hash": "d5c8ee0e096c7726dfe4812ac9048cb3",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "attached_to": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "subtypes_all": [
+          "Equipment"
+         ]
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "kind": 59,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "subtypes_all": [
+            "Equipment"
+           ]
+          },
+          "text": "the one attached"
+         }
+        ],
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "attach it to something"
+       }
+      ],
+      "kind": 1,
+      "text": "{T}: Attach target Equipment you control to target creature you control."
+     }
+    ],
+    "card_hash": "d5c8ee0e096c7726dfe4812ac9048cb3",
+    "face": 0,
+    "face_name": "Brass Squire",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Brass Squire",
+    "oracle_id": "5a10c3a5-6724-4e5a-ae4f-b27dde12735a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Brass Squire",
+  "oracle_id": "5a10c3a5-6724-4e5a-ae4f-b27dde12735a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 6708,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "First strike"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Balan, Wandering Knight",
+     "oracle_text": "First strike\nBalan has double strike as long as two or more Equipment are attached to it.\n{1}{W}: Attach all Equipment you control to Balan.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Cat",
+       "Knight"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Balan, Wandering Knight",
+   "oracle_id": "d12cfd46-73c2-4206-9a10-0d2e7d6ac87e",
+   "scryfall_uri": "https://scryfall.com/card/cmm/16/balan-wandering-knight?utm_source=api"
+  },
+  "card_hash": "71f20dcf16d1c94f0bb4a1371c701288",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "First strike",
+      "kind": 3,
+      "text": "First strike"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "stated-conditional-static",
+        "text": "this has double strike as long as two or more Equipment are attached to it."
+       }
+      ],
+      "kind": 3,
+      "text": "this has double strike as long as two or more Equipment are attached to it."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 1,
+            "kind": 2,
+            "text": "{W}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "attached_to": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "subtypes_all": [
+          "Equipment"
+         ]
+        },
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "attach it to something"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}{W}: Attach all Equipment you control to this."
+     }
+    ],
+    "card_hash": "71f20dcf16d1c94f0bb4a1371c701288",
+    "face": 0,
+    "face_name": "Balan, Wandering Knight",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Balan, Wandering Knight",
+    "oracle_id": "d12cfd46-73c2-4206-9a10-0d2e7d6ac87e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Balan, Wandering Knight",
+  "oracle_id": "d12cfd46-73c2-4206-9a10-0d2e7d6ac87e"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 9344,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "loyalty": "3",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Nahiri, the Lithomancer",
+     "oracle_text": "+2: Create a 1/1 white Kor Soldier creature token. You may attach an Equipment you control to it.\n−2: You may put an Equipment card from your hand or graveyard onto the battlefield.\n−10: Create a colorless Equipment artifact token named Stoneforged Blade. It has indestructible, \"Equipped creature gets +5/+5 and has double strike,\" and equip {0}.\nNahiri, the Lithomancer can be your commander.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Nahiri"
+      ],
+      "supertypes": 2,
+      "types": 32
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Nahiri, the Lithomancer",
+   "oracle_id": "a554aa2c-d947-4fc6-929d-d5891f467615",
+   "scryfall_uri": "https://scryfall.com/card/cmm/45/nahiri-the-lithomancer?utm_source=api"
+  },
+  "card_hash": "015ec55d121b20e34b5bb85e310578f7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 2
+         },
+         "kind": 34,
+         "text": "+2"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 1,
+         "name": "Kor",
+         "power": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes": [
+          "Kor",
+          "Soldier"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "attached_to": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "subtypes_all": [
+            "Equipment"
+           ]
+          },
+          "kind": 75,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "attach it to something"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "is_loyalty_ability": true,
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "+2: Create a 1/1 white Kor Soldier creature token. You may attach an Equipment you control to it.",
+      "timing": 0
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": -2
+         },
+         "kind": 34,
+         "text": "-2"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-activated-you-may-put",
+        "text": "You may put an Equipment card from your hand or graveyard onto the battlefield ."
+       }
+      ],
+      "is_loyalty_ability": true,
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "-2: You may put an Equipment card from your hand or graveyard onto the battlefield.",
+      "timing": 0
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": -10
+         },
+         "kind": 34,
+         "text": "-10"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "name": "Equipment",
+         "subtypes": [
+          "Equipment"
+         ],
+         "types": 1
+        }
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "indestructible",
+          "kind": 3,
+          "text": "indestructible"
+         },
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "children": [
+             {
+              "$": "Effect",
+              "amount": {
+               "$": "Value",
+               "constant": 5
+              },
+              "amount2": {
+               "$": "Value",
+               "constant": 5
+              },
+              "duration": 0,
+              "kind": 140,
+              "targets": {
+               "$": "ObjectFilter",
+               "has_attached": {
+                "$": "ObjectFilter",
+                "source_only": true
+               }
+              },
+              "text": "gets +5/+5"
+             },
+             {
+              "$": "Effect",
+              "duration": 0,
+              "granted_abilities": [
+               {
+                "$": "Ability",
+                "keyword": "double strike",
+                "kind": 3,
+                "text": "double strike"
+               }
+              ],
+              "kind": 143,
+              "targets": {
+               "$": "ObjectFilter",
+               "has_attached": {
+                "$": "ObjectFilter",
+                "source_only": true
+               }
+              },
+              "text": "and has double strike"
+             }
+            ],
+            "kind": 0,
+            "text": "gets P/T and gains abilities"
+           }
+          ],
+          "kind": 3,
+          "text": "Equipped creature gets +5/+5 and has double strike ,"
+         },
+         {
+          "$": "Ability",
+          "cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "kind": 0,
+             "mana": {
+              "$": "ManaCost",
+              "symbols": [
+               {
+                "$": "ManaSymbol",
+                "kind": 0,
+                "text": "{0}"
+               }
+              ]
+             }
+            }
+           ]
+          },
+          "effects": [
+           {
+            "$": "Effect",
+            "is_targeted": true,
+            "kind": 75,
+            "targets": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 4
+            },
+            "text": "attach to target creature you control"
+           }
+          ],
+          "keyword": "Equip",
+          "kind": 1,
+          "text": "equip",
+          "timing": 0
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "gains indestructible, Equipped creature gets +5/+5 and has double strike ,, Equip"
+       }
+      ],
+      "is_loyalty_ability": true,
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "-10: Create a colorless Equipment artifact token named Stoneforged Blade. It has indestructible, \"Equipped creature gets +5/+5 and has double strike,\" and equip {0}.",
+      "timing": 0
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "can-be-your-commander",
+        "text": "this can be your commander."
+       }
+      ],
+      "kind": 3,
+      "text": "this can be your commander."
+     }
+    ],
+    "card_hash": "015ec55d121b20e34b5bb85e310578f7",
+    "face": 0,
+    "face_name": "Nahiri, the Lithomancer",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "reason": "not fully consumed",
+      "remaining": [
+       "You",
+       "may",
+       "put",
+       "an",
+       "Equipment",
+       "card",
+       "from",
+       "your",
+       "hand",
+       "or",
+       "graveyard",
+       "onto",
+       "the",
+       "battlefield",
+       "."
+      ],
+      "rule": "activated",
+      "text": "-2: You may put an Equipment card from your hand or graveyard onto the battlefield."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Nahiri, the Lithomancer",
+    "oracle_id": "a554aa2c-d947-4fc6-929d-d5891f467615"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Nahiri, the Lithomancer",
+  "oracle_id": "a554aa2c-d947-4fc6-929d-d5891f467615"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 18381,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Equip"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Meltstrider's Gear",
+     "oracle_text": "When this Equipment enters, attach it to target creature you control.\nEquipped creature gets +2/+1 and has reach.\nEquip {5} ({5}: Attach to target creature you control. Equip only as a sorcery.)",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Equipment"
+      ],
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Meltstrider's Gear",
+   "oracle_id": "1d6742a3-592b-4e67-8cc6-56e2962ad7c7",
+   "scryfall_uri": "https://scryfall.com/card/eoe/198/meltstriders-gear?utm_source=api"
+  },
+  "card_hash": "df6593e165d409409c534318cabae03a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "attached_to": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "attach it to something"
+       }
+      ],
+      "kind": 2,
+      "text": "When this Equipment enters, attach it to target creature you control.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 1
+          },
+          "duration": 0,
+          "kind": 140,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "gets +2/+1"
+         },
+         {
+          "$": "Effect",
+          "duration": 0,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "reach",
+            "kind": 3,
+            "text": "reach"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "and has reach"
+         }
+        ],
+        "kind": 0,
+        "text": "gets P/T and gains abilities"
+       }
+      ],
+      "kind": 3,
+      "text": "Equipped creature gets +2/+1 and has reach."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 5,
+            "kind": 0,
+            "text": "{5}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "attach to target creature you control"
+       }
+      ],
+      "keyword": "Equip",
+      "kind": 1,
+      "text": "Equip {5}",
+      "timing": 0
+     }
+    ],
+    "card_hash": "df6593e165d409409c534318cabae03a",
+    "face": 0,
+    "face_name": "Meltstrider's Gear",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Meltstrider's Gear",
+    "oracle_id": "1d6742a3-592b-4e67-8cc6-56e2962ad7c7"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Meltstrider's Gear",
+  "oracle_id": "1d6742a3-592b-4e67-8cc6-56e2962ad7c7"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 6879,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Magnetic Theft",
+     "oracle_text": "Attach target Equipment to target creature. (Control of the Equipment doesn't change.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Magnetic Theft",
+   "oracle_id": "9b22cc97-003f-4227-acdc-7a0857674b67",
+   "scryfall_uri": "https://scryfall.com/card/5dn/74/magnetic-theft?utm_source=api"
+  },
+  "card_hash": "00ddb39a7ec2f13ecac8255b88e36104",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "attached_to": {
+         "$": "ObjectFilter",
+         "subtypes_all": [
+          "Equipment"
+         ]
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "kind": 59,
+          "targets": {
+           "$": "ObjectFilter",
+           "subtypes_all": [
+            "Equipment"
+           ]
+          },
+          "text": "the one attached"
+         }
+        ],
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "attach it to something"
+       }
+      ],
+      "kind": 0,
+      "text": "Attach target Equipment to target creature."
+     }
+    ],
+    "card_hash": "00ddb39a7ec2f13ecac8255b88e36104",
+    "face": 0,
+    "face_name": "Magnetic Theft",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Magnetic Theft",
+    "oracle_id": "9b22cc97-003f-4227-acdc-7a0857674b67"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Magnetic Theft",
+  "oracle_id": "9b22cc97-003f-4227-acdc-7a0857674b67"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 18597,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Aura Finesse",
+     "oracle_text": "Attach target Aura you control to target creature.\nDraw a card.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Aura Finesse",
+   "oracle_id": "445c46d1-b571-4fe9-92cc-2873242d748f",
+   "scryfall_uri": "https://scryfall.com/card/roe/54/aura-finesse?utm_source=api"
+  },
+  "card_hash": "f09cce0b3d06f26298320ca1e1e7fc20",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "attached_to": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "subtypes_all": [
+          "Aura"
+         ]
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "kind": 59,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "subtypes_all": [
+            "Aura"
+           ]
+          },
+          "text": "the one attached"
+         }
+        ],
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "attach it to something"
+       }
+      ],
+      "kind": 0,
+      "text": "Attach target Aura you control to target creature."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw a card."
+     }
+    ],
+    "card_hash": "f09cce0b3d06f26298320ca1e1e7fc20",
+    "face": 0,
+    "face_name": "Aura Finesse",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Aura Finesse",
+    "oracle_id": "445c46d1-b571-4fe9-92cc-2873242d748f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Aura Finesse",
+  "oracle_id": "445c46d1-b571-4fe9-92cc-2873242d748f"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 11523,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Double strike"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Heavenly Blademaster",
+     "oracle_text": "Flying, double strike\nWhen this creature enters, you may attach any number of Auras and Equipment you control to it.\nOther creatures you control get +1/+1 for each Aura and Equipment attached to this creature.",
+     "power": "3",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Angel"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Heavenly Blademaster",
+   "oracle_id": "56940b6c-90ab-491b-a88a-4cd4a8adfbdb",
+   "scryfall_uri": "https://scryfall.com/card/cmm/28/heavenly-blademaster?utm_source=api"
+  },
+  "card_hash": "5b7c6d61b695ffe92fe8c2a6cdb2da83",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "double strike",
+      "kind": 3,
+      "text": "double strike"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "attached_to": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "subtypes_any": [
+            "Aura",
+            "Equipment"
+           ],
+           "up_to": true
+          },
+          "kind": 75,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "attach it to something"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, you may attach any number of Auras and Equipment you control to it.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "gets-counted-bonus",
+        "text": "Other creatures you control get +1/+1 for each Aura and Equipment attached to this creature."
+       }
+      ],
+      "kind": 3,
+      "text": "Other creatures you control get +1/+1 for each Aura and Equipment attached to this creature."
+     }
+    ],
+    "card_hash": "5b7c6d61b695ffe92fe8c2a6cdb2da83",
+    "face": 0,
+    "face_name": "Heavenly Blademaster",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Heavenly Blademaster",
+    "oracle_id": "56940b6c-90ab-491b-a88a-4cd4a8adfbdb"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Heavenly Blademaster",
+  "oracle_id": "56940b6c-90ab-491b-a88a-4cd4a8adfbdb"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 11041,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Equip"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Bonesplitter",
+     "oracle_text": "Equipped creature gets +2/+0.\nEquip {1}",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Equipment"
+      ],
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Bonesplitter",
+   "oracle_id": "452e3f5f-ce17-4682-966b-5cc100210aee",
+   "scryfall_uri": "https://scryfall.com/card/cmr/458/bonesplitter?utm_source=api"
+  },
+  "card_hash": "5658c07793a20821a7763f3a896ea33d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +2/+0"
+       }
+      ],
+      "kind": 3,
+      "text": "Equipped creature gets +2/+0."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "attach to target creature you control"
+       }
+      ],
+      "keyword": "Equip",
+      "kind": 1,
+      "text": "Equip {1}",
+      "timing": 0
+     }
+    ],
+    "card_hash": "5658c07793a20821a7763f3a896ea33d",
+    "face": 0,
+    "face_name": "Bonesplitter",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Bonesplitter",
+    "oracle_id": "452e3f5f-ce17-4682-966b-5cc100210aee"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Bonesplitter",
+  "oracle_id": "452e3f5f-ce17-4682-966b-5cc100210aee"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 20344,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Equip"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Leonin Scimitar",
+     "oracle_text": "Equipped creature gets +1/+1.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Equipment"
+      ],
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Leonin Scimitar",
+   "oracle_id": "cde26d69-f3e7-4dd0-a53b-cd0ec812d717",
+   "scryfall_uri": "https://scryfall.com/card/j25/152/leonin-scimitar?utm_source=api"
+  },
+  "card_hash": "3c85d08f202e43f529476115c920947b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 3,
+      "text": "Equipped creature gets +1/+1."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "attach to target creature you control"
+       }
+      ],
+      "keyword": "Equip",
+      "kind": 1,
+      "text": "Equip {1}",
+      "timing": 0
+     }
+    ],
+    "card_hash": "3c85d08f202e43f529476115c920947b",
+    "face": 0,
+    "face_name": "Leonin Scimitar",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Leonin Scimitar",
+    "oracle_id": "cde26d69-f3e7-4dd0-a53b-cd0ec812d717"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Leonin Scimitar",
+  "oracle_id": "cde26d69-f3e7-4dd0-a53b-cd0ec812d717"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 219,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Wild Growth",
+     "oracle_text": "Enchant land\nWhenever enchanted land is tapped for mana, its controller adds an additional {G}.",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Wild Growth",
+   "oracle_id": "706ae742-1807-44b7-a4fa-f2e26f61519a",
+   "scryfall_uri": "https://scryfall.com/card/mkc/195/wild-growth?utm_source=api"
+  },
+  "card_hash": "c63e86cf3e12c49dc03ecfbc64b406a1",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 16
+      },
+      "text": "Enchant land"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 16,
+        "kind": 120,
+        "mana_produced": [
+         "{G}"
+        ],
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13005
+        },
+        "text": "add {G}"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever enchanted land is tapped for mana, its controller adds an additional {G}.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         148
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "text": "whenever something is tapped for mana"
+      }
+     }
+    ],
+    "card_hash": "c63e86cf3e12c49dc03ecfbc64b406a1",
+    "face": 0,
+    "face_name": "Wild Growth",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Wild Growth",
+    "oracle_id": "706ae742-1807-44b7-a4fa-f2e26f61519a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Wild Growth",
+  "oracle_id": "706ae742-1807-44b7-a4fa-f2e26f61519a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ }
+]

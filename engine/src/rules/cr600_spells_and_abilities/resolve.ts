@@ -11,6 +11,7 @@
  */
 
 import { PlayerScopeValues } from "../../ir";
+import { DEFAULTS } from "../../ir/defaults";
 import type { Ability, Condition, Cost, CostComponent, Effect, ObjectFilter, PlayerFilter, Restriction, TokenSpec, TriggerCondition, Value } from "../../ir";
 import {
   becomeChosenCharacteristics,
@@ -20,7 +21,7 @@ import {
   replacementFromEffect,
 } from "./replacement";
 import { CONSUMING_COSTS, CostKind } from "../cr100_game_concepts/costs";
-import { startEngines } from "../cr100_game_concepts/player";
+import { addPlayerCounters, playerCounterKinds, startEngines, type Player } from "../cr100_game_concepts/player";
 import { CardType, Color, Duration, Layout, LossReason, Phase, Step, Supertype, Zone } from "../../kernel/enums";
 import { becomeSolved, classLevel, flip, setClassLevel } from "../cr300_card_types/card_types";
 import { venture } from "../cr300_card_types/dungeons";
@@ -59,6 +60,7 @@ import {
 } from "../../kernel/game";
 import { becomePrepared } from "../cr700_additional_rules/preparation";
 import { takeInitiative } from "../cr700_additional_rules/designations";
+import { mayBeAttachedTo } from "../cr700_additional_rules/sba";
 import { addCounters as putObjectCounters, counterCount, isLive, isPermanent, latestObject, ObjectKind, objectText, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { allocateTimestamp, isPlayerTarget, NO_OBJECT, NO_PLAYER, targetPlayer, type ObjectId, type PlayerId } from "../../kernel/ids";
@@ -2104,25 +2106,76 @@ function sharedEvenly(offered: readonly CounterMove[], limit: number | null): Co
   return [...amounts].map(([way, amount]) => ({ ...way, amount }));
 }
 
-/** CR 701.34: one more of each kind; by default all of your own and none of theirs. */
-registerExecutor(ir("EffectKind.PROLIFERATE"), (resolution) => {
-  const game = resolution.game;
-  for (const obj of [...permanents(game, resolution.controller)]) {
-    for (const kind of [...obj.counters.keys()]) addCounters(game, obj, kind, 1, { source: resolution.source });
+/** What agents may implement to say who and what gets a counter from proliferate (CR 701.34a). */
+interface Proliferator {
+  chooseProliferate?(
+    game: Game,
+    player: PlayerId,
+    source: ObjectId,
+    permanents: readonly ObjectId[],
+    players: readonly PlayerId[],
+  ): { permanents: readonly ObjectId[]; players: readonly PlayerId[] } | null;
+}
+
+/**
+ * CR 701.34a: any number of permanents and players that have a counter each
+ * get one more of each kind. By default your own permanents, opponents with
+ * poison or rad counters, and yourself if you have neither.
+ */
+registerExecutor(ir("EffectKind.PROLIFERATE"), (resolution, effect) => {
+  const { game, controller, source } = resolution;
+  const agent = agentOf(game, controller) as Proliferator | null;
+  for (let n = Math.max(1, amountOf(resolution, effect)); n > 0; n -= 1) {
+    const withCounters = [...permanents(game)].filter((o) => o.counters.size > 0);
+    const players = livingPlayers(game).filter((p) => playerCounterKinds(p).length > 0);
+    const isHarmed = (p: Player): boolean => p.poison > 0 || p.rad > 0;
+    const picked = agent?.chooseProliferate?.(game, controller, source, withCounters.map((o) => o.id), players.map((p) => p.id)) ?? {
+      permanents: withCounters.filter((o) => o.controller === controller).map((o) => o.id),
+      players: players.filter((p) => isHarmed(p) !== (p.id === controller)).map((p) => p.id),
+    };
+    for (const obj of withCounters.filter((o) => picked.permanents.includes(o.id))) {
+      for (const kind of [...obj.counters.keys()]) addCounters(game, obj, kind, 1, { source });
+    }
+    for (const p of players.filter((x) => picked.players.includes(x.id))) {
+      for (const kind of playerCounterKinds(p)) givePlayerCounters(game, p.id, kind, 1);
+    }
   }
 });
 
-/** CR 701.3: `targets` is what it attaches to; what moves is the source unless named. */
+/** Give a player counters, telling whatever watches for that kind (CR 122.1). */
+function givePlayerCounters(game: Game, pid: PlayerId, kind: string, amount: number): void {
+  if (kind === "poison") {
+    addPoison(game, pid, amount);
+    return;
+  }
+  addPlayerCounters(player(game, pid), kind, amount);
+  if (kind === "energy") emit(game, event(EventKind.ENERGY_GAINED, { player: pid, amount }));
+}
+
+/**
+ * CR 701.3: `targets` is what it attaches to. What moves is the source unless
+ * `attached_to` names something else; a targeted one is the child's target.
+ * What can't be on that permanent doesn't move (CR 701.3b).
+ */
 registerExecutor(ir("EffectKind.ATTACH"), (resolution, effect) => {
   const game = resolution.game;
-  let moving = game.objects.get(resolution.source);
-  if (effect.attached_to != null) {
-    const candidates = matchHooks().find(game, effect.attached_to, { source: resolution.source, controller: resolution.controller });
-    if (candidates.length > 0) moving = candidates[0];
+  const [host] = objectsOf(resolution, effect);
+  const [named] = list(effect.children);
+  const source = game.objects.get(resolution.source);
+  let moving = source === undefined ? [] : [source];
+  if (named !== undefined) moving = objectsOf(resolution, named);
+  else if (effect.attached_to != null) moving = objectsOf(resolution, { $: "Effect", kind: ir("EffectKind.DESIGNATE") as never, targets: effect.attached_to });
+  if (host === undefined) return;
+  for (const obj of moving) {
+    if (obj.zone === Zone.BATTLEFIELD && isAttachment(game, obj) && mayBeAttachedTo(game, obj, host)) attach(game, obj, host);
   }
-  if (moving === undefined) return;
-  for (const obj of objectsOf(resolution, effect)) attach(game, moving, obj);
 });
+
+/** CR 701.3b: only an Aura, Equipment or Fortification can be attached. */
+function isAttachment(game: Game, obj: GameObject): boolean {
+  const { subtypes } = characteristicsOf(game, obj).typeLine;
+  return ["Aura", "Equipment", "Fortification"].some((name) => subtypes.includes(name));
+}
 
 registerExecutor(ir("EffectKind.UNATTACH"), (resolution, effect) => {
   for (const obj of objectsOf(resolution, effect)) detach(resolution.game, obj);
@@ -2634,6 +2687,33 @@ registerExecutor(ir("EffectKind.EXTRA_TURN"), (resolution, effect) => {
 // -- the library (CR 701.23) ---------------------------------------------------------------
 
 /**
+ * Which cards the searching player finds, up to `wanted` of those that match
+ * (CR 701.23a), in the order they name them. Fewer, or none, only when the
+ * search asks for a quality (CR 701.23b); "search for a card" finds that many
+ * (CR 701.23d). With no agent, the first ones in the library.
+ */
+function foundInSearch(game: Game, playerId: PlayerId, effect: Effect, matching: GameObject[], wanted: number): GameObject[] {
+  const agent = agentFor(game, playerId) as ObjectChooser | null;
+  const most = Math.min(wanted, matching.length);
+  const picked = agent?.chooseObjects?.(game, playerId, effect, [...matching], most) ?? null;
+  if (picked === null) return matching.slice(0, most);
+  const kept = [...new Set(picked)].filter((o) => matching.includes(o)).slice(0, most);
+  if (asksForAQuality(effect)) return kept;
+  return [...kept, ...matching.filter((o) => !kept.includes(o))].slice(0, most);
+}
+
+/** Whether a search says what the cards must be ("a Demon card"), or only how many ("a card", "three cards"). */
+function asksForAQuality(effect: Effect): boolean {
+  if (flag(effect.targets?.up_to)) return true;
+  const plain = DEFAULTS["ObjectFilter"]!;
+  return Object.entries(effect.targets ?? {}).some(
+    ([field, value]) => !SAYS_ONLY_HOW_MANY.has(field) && JSON.stringify(value) !== JSON.stringify(plain[field]),
+  );
+}
+
+const SAYS_ONLY_HOW_MANY: ReadonlySet<string> = new Set(["$", "count", "up_to", "zones"]);
+
+/**
  * CR 701.23: search a library, put what's found where it says (the
  * library, zone 0, compared against null: "put that card on top" goes on
  * top after the shuffle), then shuffle.
@@ -2649,15 +2729,14 @@ registerExecutor(ir("EffectKind.SEARCH_LIBRARY"), (resolution, effect) => {
   const forbidden = searchingForbidden(game);
   for (const pid of playersOf(resolution, effect)) {
     const p = player(game, pid);
-    let found: GameObject[] = [];
+    const matching: GameObject[] = [];
     if (forbidden) logRecord(game, "Players can't search libraries: the search finds nothing", { kind: "restriction", player: pid });
     for (const id of forbidden ? [] : p.library.slice()) {
       const obj = game.objects.get(id);
       if (obj === undefined) continue;
-      if (spec === null || matchHooks().matches(game, obj, spec, { source: resolution.source, controller: pid })) found.push(obj);
-      if (!anyNumber && found.length >= wanted) break;
+      if (spec === null || matchHooks().matches(game, obj, spec, { source: resolution.source, controller: pid })) matching.push(obj);
     }
-    if (anyNumber && found.length > 0) found = anyNumberOf(game, pid, effect, found);
+    const found = matching.length === 0 ? [] : anyNumber ? anyNumberOf(game, pid, effect, matching) : foundInSearch(game, pid, effect, matching, wanted);
     const tapped = keywords.includes("tapped"); // CR 614.1c
     const onTop: GameObject[] = [];
     found.forEach((obj, index) => {
