@@ -144,3 +144,46 @@ describe("\"instead\" replaces the instruction before it when its condition hold
     expect(upkeep()).toBe(7);
   });
 });
+
+describe("\"instead\", group 2: another destination, another kind, more of those tokens (CR 608.2c)", () => {
+  const graveyard = (b: ExtraBoard, n: number): GameObject[] =>
+    Array.from({ length: n }, () => createObject(b.game, extraCard("Grizzly Bears"), 0, Zone.GRAVEYARD));
+
+  it("Stitch Together: the target card to your hand, or to the battlefield instead with threshold", () => {
+    const b = board();
+    const [card] = graveyard(b, 1);
+    cast(b, "Stitch Together", [[card!.id]]);
+    resolveAll(b);
+    expect(player(b.game, 0).hand.some((id) => b.game.objects.get(id)?.previousId === card!.id)).toBe(true);
+    const [again] = graveyard(b, 7);
+    cast(b, "Stitch Together", [[again!.id]]);
+    resolveAll(b);
+    const moved = [...b.game.objects.values()].find((o) => o.previousId === again!.id)!;
+    expect(moved.zone).toBe(Zone.BATTLEFIELD);
+  });
+
+  it("Withering Curse: -2/-2 to all creatures, or destroy them all instead if you gained life this turn", () => {
+    const b = board();
+    const wurm = b.play("Craw Wurm", 1);
+    cast(b, "Withering Curse");
+    resolveAll(b);
+    expect(b.chars(wurm).toughness).toBe(2);
+    expect(wurm.supersededBy).toBe(0);
+    emit(b.game, event(EventKind.LIFE_GAINED, { player: 0, amount: 1 }));
+    cast(b, "Withering Curse");
+    resolveAll(b);
+    expect(wurm.supersededBy).toBeGreaterThan(0);
+  });
+
+  it("Gather the Townsfolk: two Humans, or five of those tokens instead at 5 or less life", () => {
+    const b = board();
+    cast(b, "Gather the Townsfolk");
+    resolveAll(b);
+    expect(tokens(b, "Human")).toBe(2);
+    player(b.game, 0).life = 5;
+    cast(b, "Gather the Townsfolk");
+    resolveAll(b);
+    expect(tokens(b, "Human")).toBe(7);
+  });
+});
+

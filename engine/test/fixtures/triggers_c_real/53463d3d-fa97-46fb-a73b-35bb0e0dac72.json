@@ -1,0 +1,120 @@
+{
+ "ir_version": 2,
+ "oracle_id": "53463d3d-fa97-46fb-a73b-35bb0e0dac72",
+ "name": "Lingering Death",
+ "card_hash": "197956b9dca2509efb6558f8b81634af",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "53463d3d-fa97-46fb-a73b-35bb0e0dac72",
+  "name": "Lingering Death",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Lingering Death",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura"
+     ]
+    },
+    "oracle_text": "Enchant creature\nAt the beginning of the end step of enchanted creature's controller, that player sacrifices that creature.",
+    "colors": 4,
+    "keywords": [
+     "Enchant"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 25331,
+  "scryfall_uri": "https://scryfall.com/card/scg/69/lingering-death?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "53463d3d-fa97-46fb-a73b-35bb0e0dac72",
+   "name": "Lingering Death",
+   "face": 0,
+   "face_name": "Lingering Death",
+   "card_hash": "197956b9dca2509efb6558f8b81634af",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant creature",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 4
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 31,
+       "targets": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13002
+       },
+       "text": "sacrifice"
+      }
+     ],
+     "text": "At the beginning of the end step of enchanted creature's controller, that player sacrifices that creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        129
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 14002
+      },
+      "text": "at the beginning of the end step of enchanted permanent's controller"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

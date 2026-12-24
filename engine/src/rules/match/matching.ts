@@ -655,6 +655,12 @@ export function resolvePlayers(
   if (scope === PlayerScope.YOU) return controller !== NO_PLAYER ? [controller] : [];
   if (scope === PlayerScope.ACTIVE_PLAYER) return [game.activePlayer];
   if (scope === PlayerScope.MONARCH) return game.players.filter((p) => p.isMonarch && !p.hasLost).map((p) => p.id);
+  if (scope === PlayerScope.ENCHANTED_PERMANENT_CONTROLLER) {
+    // The controller of the permanent the source is attached to. Python `resolve_players`.
+    const attachment = game.objects.get(options.source ?? NO_OBJECT);
+    const host = attachment === undefined ? undefined : game.objects.get(attachment.attachedTo);
+    return host === undefined || host.zone !== Zone.BATTLEFIELD ? [] : [host.controller];
+  }
   if (scope === PlayerScope.ENCHANTED_PLAYER) {
     // CR 303.4b: the player the source Aura is attached to.
     const aura = game.objects.get(options.source ?? NO_OBJECT);

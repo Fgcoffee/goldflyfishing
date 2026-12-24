@@ -389,3 +389,12 @@ def test_attacks_enchanted_player(card_db):
 def test_attacks_a_player_alone(card_db):
     t = _ability(card_db, "Yuriko, Blade of the Mighty", "Whenever a creature you control attacks a player alone").trigger
     assert t.attacked == 6 and t.intervening_if.kind is ConditionKind.CONTROLS_MATCHING
+
+
+def test_upkeep_of_enchanted_creatures_controller(card_db):
+    ability = _ability(card_db, "Unstable Mutation", "At the beginning of the upkeep")
+    assert ability.trigger.players.scope is PlayerScope.ENCHANTED_PERMANENT_CONTROLLER
+    assert ability.effects[0].targets.has_attached.source_only
+    assert _dummies(ability) == []
+    # "that player may pay {3}. If they don't ...": off.
+    assert _dummies(_ability(card_db, "Mind Whip", "At the beginning of the upkeep"))

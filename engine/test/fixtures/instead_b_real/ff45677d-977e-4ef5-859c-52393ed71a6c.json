@@ -1,0 +1,153 @@
+{
+ "ir_version": 2,
+ "oracle_id": "ff45677d-977e-4ef5-859c-52393ed71a6c",
+ "name": "Gather the Townsfolk",
+ "card_hash": "034521a51c302a23a32181fb85d6ffd8",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "ff45677d-977e-4ef5-859c-52393ed71a6c",
+  "name": "Gather the Townsfolk",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Gather the Townsfolk",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Create two 1/1 white Human creature tokens.\nFateful hour — If you have 5 or less life, create five of those tokens instead.",
+    "colors": 1,
+    "keywords": [
+     "Fateful hour"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 11876,
+  "scryfall_uri": "https://scryfall.com/card/inr/23/gather-the-townsfolk?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "ff45677d-977e-4ef5-859c-52393ed71a6c",
+   "name": "Gather the Townsfolk",
+   "face": 0,
+   "face_name": "Gather the Townsfolk",
+   "card_hash": "034521a51c302a23a32181fb85d6ffd8",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 3,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 3,
+         "value": {
+          "$": "Value",
+          "constant": 5
+         }
+        },
+        "text": "a life-total condition"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 35,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 5
+         },
+         "token": {
+          "$": "TokenSpec",
+          "name": "Human",
+          "subtypes": [
+           "Human"
+          ],
+          "colors": 1,
+          "power": {
+           "$": "Value",
+           "constant": 1
+          },
+          "toughness": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "text": "create token"
+        }
+       ],
+       "otherwise": [
+        {
+         "$": "Effect",
+         "kind": 35,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 2
+         },
+         "token": {
+          "$": "TokenSpec",
+          "name": "Human",
+          "subtypes": [
+           "Human"
+          ],
+          "colors": 1,
+          "power": {
+           "$": "Value",
+           "constant": 1
+          },
+          "toughness": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "text": "create token"
+        }
+       ],
+       "text": "if ... instead"
+      }
+     ],
+     "text": "Create two 1/1 white Human creature tokens. If you have 5 or less life, create five of those tokens instead."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
