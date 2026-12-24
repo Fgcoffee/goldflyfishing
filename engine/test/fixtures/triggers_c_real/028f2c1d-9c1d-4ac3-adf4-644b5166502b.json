@@ -1,0 +1,125 @@
+{
+ "ir_version": 2,
+ "oracle_id": "028f2c1d-9c1d-4ac3-adf4-644b5166502b",
+ "name": "Glademuse",
+ "card_hash": "85ef76824bc8835d222453c877608bc8",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "028f2c1d-9c1d-4ac3-adf4-644b5166502b",
+  "name": "Glademuse",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Glademuse",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Beast"
+     ]
+    },
+    "oracle_text": "Whenever a player casts a spell, if it's not their turn, that player draws a card.",
+    "power": "2",
+    "toughness": "4",
+    "colors": 16
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 13730,
+  "scryfall_uri": "https://scryfall.com/card/c20/60/glademuse?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "028f2c1d-9c1d-4ac3-adf4-644b5166502b",
+   "name": "Glademuse",
+   "face": 0,
+   "face_name": "Glademuse",
+   "card_hash": "85ef76824bc8835d222453c877608bc8",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13002
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "Whenever a player casts a spell, if it's not their turn, that player draws a card.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 2
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 22,
+       "operands": [
+        {
+         "$": "Condition",
+         "kind": 7102,
+         "text": "their turn"
+        }
+       ],
+       "text": "it's not their turn"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

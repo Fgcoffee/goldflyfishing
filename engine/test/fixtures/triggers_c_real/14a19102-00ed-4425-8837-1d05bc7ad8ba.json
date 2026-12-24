@@ -1,0 +1,187 @@
+{
+ "ir_version": 2,
+ "oracle_id": "14a19102-00ed-4425-8837-1d05bc7ad8ba",
+ "name": "Seraphic Greatsword",
+ "card_hash": "884ed1f3772941270afa8229a54c1bb8",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "14a19102-00ed-4425-8837-1d05bc7ad8ba",
+  "name": "Seraphic Greatsword",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Seraphic Greatsword",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1,
+     "subtypes": [
+      "Equipment"
+     ]
+    },
+    "oracle_text": "Equipped creature gets +2/+2.\nWhenever equipped creature attacks the player with the most life or tied for most life, create a 4/4 white Angel creature token with flying that's tapped and attacking that player.\nEquip {4}",
+    "colors": 1,
+    "keywords": [
+     "Equip"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 14545,
+  "scryfall_uri": "https://scryfall.com/card/cmr/45/seraphic-greatsword?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "14a19102-00ed-4425-8837-1d05bc7ad8ba",
+   "name": "Seraphic Greatsword",
+   "face": 0,
+   "face_name": "Seraphic Greatsword",
+   "card_hash": "884ed1f3772941270afa8229a54c1bb8",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "amount2": {
+        "$": "Value",
+        "constant": 2
+       },
+       "duration": 0,
+       "text": "gets +2/+2"
+      }
+     ],
+     "text": "Equipped creature gets +2/+2."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-attacking-that-player",
+       "text": "attacking that player ."
+      }
+     ],
+     "text": "Whenever equipped creature attacks the player with the most life or tied for most life, create a 4/4 white Angel creature token with flying that's tapped and attacking that player.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "has_attached": {
+        "$": "ObjectFilter",
+        "source_only": true
+       }
+      },
+      "trigger_if": {
+       "$": "Condition",
+       "kind": 85,
+       "text": "it attacks the player with the most life"
+      },
+      "attacked": 6,
+      "text": "whenever something attacks the player with the most life"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 75,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "is_targeted": true,
+       "text": "attach to target creature you control"
+      }
+     ],
+     "text": "Equip {4}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 4,
+           "text": "{4}"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "timing": 0,
+     "keyword": "Equip"
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever equipped creature attacks the player with the most life or tied for most life, create a 4/4 white Angel creature token with flying that's tapped and attacking that player.",
+     "reason": "not fully consumed",
+     "consumed": 28,
+     "remaining": [
+      "attacking",
+      "that",
+      "player",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

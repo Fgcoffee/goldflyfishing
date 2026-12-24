@@ -404,7 +404,13 @@ def holds(
         )
 
     if kind is ConditionKind.ATTACKING_PLAYER_WITH_MOST_LIFE:
-        return _attacking_the_most_life(game, source)
+        # The attacking creature: the attack event's object ("whenever
+        # equipped creature attacks the player with the most life"), else
+        # the source (dethrone).
+        from .events import EventKind
+
+        attacker = event.object_id if event is not None and event.kind is EventKind.ATTACKS else source
+        return _attacking_the_most_life(game, attacker)
 
     if kind is ConditionKind.EVENT_PLAYERS_TURN:
         return event is not None and int(event.player) >= 0 and int(event.player) == int(game.active_player)
