@@ -1335,6 +1335,11 @@ Before each commit I compared the old parser's readings of every card that moved
   - `ATTACH` moved the first permanent that matched: "attach all Equipment" moved one, "attach target Equipment you control to ..." (15 cards) had no target for the Equipment, and "attach it" found by description could be another permanent. The Equipment is now a target of its own (a `DESIGNATE` child), the rest is chosen as described, and what can't be on that permanent stays where it is (CR 701.3b).
   - `PROLIFERATE` (75 working abilities) gave counters only to your own permanents. Any permanents and players with counters can be chosen now (CR 701.34a, `chooseProliferate`); with no answer it is your permanents, your energy and experience, and opponents' poison and rad.
   - What is tapped, or exiled from a graveyard, hand or the battlefield, to pay a cost was the first or cheapest; `chooseCostPermanents` is asked now, as it was for sacrifices (CR 601.2b, 602.2b).
+- F151 (fixed): cards going back into a library, and "up to N".
+  - "Put them back in any order" (Ponder, Omen, Brainstorm, every "the rest on the bottom of your library in any order") kept the order they had. `chooseLibraryOrder` is asked: you, for cards you looked at; the owner, for cards coming from elsewhere (CR 401.4).
+  - Scry and surveil put kept cards back in the order named (CR 701.22a, 701.25a), and a scried card stays the same object (no zone change, CR 400.7).
+  - Explore gives its counter with an empty library, and offers the revealed card's trip to the graveyard (CR 701.44a, b): neither happened.
+  - "Up to two" with an answer of one or none took two, and with only one card to find took it unasked (CR 107.1c, 608.2d).
 - TOOL: `engine/test/sweep/ablation.sweep.ts` plays every card whose abilities work with and without each of its instructions, and lists the instructions that change nothing.
 - NOTE: the automatic payer never pays life down to 0, though CR 119.4 allows it. That is a policy, now said so in paying.ts.
 

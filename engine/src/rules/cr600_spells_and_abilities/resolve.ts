@@ -587,21 +587,18 @@ export interface ObjectChooser {
 
 /** An untargeted effect that names a number affects that many, chosen by its controller. */
 function narrowedToCount(resolution: Resolution, effect: Effect, matching: GameObject[]): GameObject[] {
+  const { game, controller } = resolution;
   const spec = effect.targets;
-  if (spec != null && spec.count == null && flag(spec.up_to) && matching.length > 0) {
-    return anyNumberOf(resolution.game, resolution.controller, effect, matching);
-  }
-  if (spec == null || spec.count == null || matching.length <= 1) return matching;
+  const upTo = flag(spec?.up_to);
+  if (spec != null && spec.count == null && upTo && matching.length > 0) return anyNumberOf(game, controller, effect, matching);
+  if (spec == null || spec.count == null || matching.length === 0) return matching;
   const wanted = valueOf(resolution, spec.count);
-  if (wanted <= 0) return flag(spec.up_to) ? [] : matching; // CR 107.1b
-  if (wanted >= matching.length) return matching;
-  const agent = agentFor(resolution.game, resolution.controller) as ObjectChooser | null;
-  if (agent?.chooseObjects !== undefined) {
-    const picked = agent.chooseObjects(resolution.game, resolution.controller, effect, [...matching], wanted) ?? [];
-    const kept = matching.filter((o) => picked.includes(o)).slice(0, wanted);
-    if (kept.length === wanted) return kept;
-  }
-  return matching.slice(0, wanted);
+  if (wanted <= 0) return upTo ? [] : matching; // CR 107.1b
+  const most = Math.min(wanted, matching.length);
+  if (most === matching.length && !upTo) return matching;
+  const picked = (agentFor(game, controller) as ObjectChooser | null)?.chooseObjects?.(game, controller, effect, [...matching], most) ?? null;
+  const kept = picked === null ? [] : matching.filter((o) => picked.includes(o)).slice(0, most);
+  return kept.length === most || (upTo && picked !== null) ? kept : matching.slice(0, most);
 }
 
 /** "Any number of": the player picks from none to all (CR 107.1c, 608.2d); all with no agent. */
@@ -2856,13 +2853,48 @@ registerExecutor(ir("EffectKind.REVEAL"), (resolution, effect) => {
 
 /** What agents may implement to decide which looked-at cards stay on top. */
 interface TopOfLibraryChooser {
+  /** Which of these to keep on top, topmost first. */
   chooseTopOfLibrary?(game: Game, player: PlayerId, looked: GameObject[], toGraveyard: boolean): readonly GameObject[];
+}
+interface LibraryArranger {
+  /** The order cards go onto (topmost first) or under (bottommost last) a library in. */
+  chooseLibraryOrder?(game: Game, player: PlayerId, cards: GameObject[], onTop: boolean): readonly GameObject[] | null;
+}
+
+/** The cards in the order this player says; as they were if they don't say, or leave one out. */
+function arranged(game: Game, playerId: PlayerId, cards: GameObject[], onTop: boolean): GameObject[] {
+  if (cards.length < 2) return cards;
+  const said = (agentFor(game, playerId) as LibraryArranger | null)?.chooseLibraryOrder?.(game, playerId, [...cards], onTop) ?? null;
+  return said !== null && said.length === cards.length && cards.every((o) => said.includes(o)) ? [...said] : cards;
+}
+
+/** Put cards on the top or bottom of their owners' libraries, topmost first; within a library no zone changes. */
+function placeInLibrary(game: Game, cards: readonly GameObject[], onTop: boolean): void {
+  for (const obj of onTop ? [...cards].reverse() : cards) {
+    const lib = player(game, obj.owner).library;
+    if (isLive(obj) && obj.zone === Zone.LIBRARY && lib.includes(obj.id)) {
+      lib.splice(lib.indexOf(obj.id), 1);
+      if (onTop) lib.unshift(obj.id);
+      else lib.push(obj.id);
+    } else {
+      moveObject(game, obj, Zone.LIBRARY, { toPlayer: obj.owner, toTop: onTop });
+    }
+  }
+}
+
+/** Those of these cards the player keeps on top; with no agent, lands and cards of mana value 3 or less. */
+function keptOnTop(game: Game, pid: PlayerId, looked: GameObject[], toGraveyard: boolean): GameObject[] {
+  const said = (agentFor(game, pid) as TopOfLibraryChooser | null)?.chooseTopOfLibrary?.(game, pid, [...looked], toGraveyard) ?? null;
+  if (said !== null) return [...new Set(said)].filter((o) => looked.includes(o));
+  return looked.filter((obj) => {
+    const printed = printedCharacteristics(game, obj);
+    return isLand(printed) || charsManaValue(printed) <= 3;
+  });
 }
 
 /**
- * Scry (CR 701.18) and surveil (CR 701.44): look at the top N; the rejects
- * go to the bottom or the graveyard. With no agent, lands and cards of mana
- * value 3 or less stay.
+ * Scry (CR 701.22a) and surveil (CR 701.25a): look at the top N; the rejects
+ * go to the bottom or the graveyard, the rest back on top, in any order.
  */
 function lookAtTop(resolution: Resolution, effect: Effect, toGraveyard: boolean): void {
   const game = resolution.game;
@@ -2871,16 +2903,11 @@ function lookAtTop(resolution: Resolution, effect: Effect, toGraveyard: boolean)
   for (const pid of playersOf(resolution, effect)) {
     const looked = player(game, pid).library.slice(0, count).filter((id) => game.objects.has(id)).map((id) => game.objects.get(id)!);
     if (looked.length === 0) continue;
-    const agent = agentFor(game, pid) as TopOfLibraryChooser | null;
-    const keep = agent?.chooseTopOfLibrary !== undefined
-      ? agent.chooseTopOfLibrary(game, pid, looked, toGraveyard)
-      : looked.filter((obj) => {
-          const printed = printedCharacteristics(game, obj);
-          return isLand(printed) || charsManaValue(printed) <= 3;
-        });
-    for (const obj of looked.filter((o) => !keep.includes(o))) {
-      moveObject(game, obj, toGraveyard ? Zone.GRAVEYARD : Zone.LIBRARY, { toPlayer: pid });
-    }
+    const keep = keptOnTop(game, pid, looked, toGraveyard);
+    const rejected = looked.filter((o) => !keep.includes(o));
+    if (toGraveyard) for (const obj of rejected) moveObject(game, obj, Zone.GRAVEYARD, { toPlayer: pid });
+    else placeInLibrary(game, arranged(game, pid, rejected, false), false);
+    placeInLibrary(game, keep, true);
     emit(game, event(toGraveyard ? EventKind.SURVEILLED : EventKind.SCRIED, { player: pid, amount: count }));
   }
 }
@@ -2917,31 +2944,23 @@ registerExecutor(ir("EffectKind.PUT_ONTO_BATTLEFIELD"), (resolution, effect) => 
 });
 
 /**
- * Put objects on the top or bottom of their owners' libraries, in the order
- * chosen ("random": shuffled). One already in that library moves within it:
- * not a zone change (CR 400.7). What was placed leaves the pile.
+ * Put objects on the top or bottom of their owners' libraries ("random":
+ * shuffled). Cards looked at go back in the order you say; other cards in the
+ * one their owner says (CR 401.4). What was placed leaves the pile.
  */
 registerExecutor(ir("EffectKind.PUT_ON_LIBRARY"), (resolution, effect) => {
-  const game = resolution.game;
+  const { game, controller } = resolution;
   const keywords = list(effect.keywords);
   const onTop = num(effect.amount?.constant) >= 0 && !keywords.includes("bottom");
   const objects = objectsOf(resolution, effect).slice();
   revealIfSaid(resolution, effect, objects);
   if (keywords.includes("random")) shuffle(game.rng, objects);
-  if (onTop) objects.reverse();
-  const placed = new Set<ObjectId>();
-  for (const obj of objects) {
-    placed.add(obj.id);
-    const lib = player(game, obj.owner).library;
-    if (isLive(obj) && obj.zone === Zone.LIBRARY && lib.includes(obj.id)) {
-      lib.splice(lib.indexOf(obj.id), 1);
-      if (onTop) lib.unshift(obj.id);
-      else lib.push(obj.id);
-      continue;
-    }
-    moveObject(game, obj, Zone.LIBRARY, { toPlayer: obj.owner, toTop: onTop });
+  for (const owner of new Set(objects.map((o) => o.owner))) {
+    const theirs = objects.filter((o) => o.owner === owner);
+    const arranger = theirs.every((o) => o.zone === Zone.LIBRARY) ? controller : owner;
+    placeInLibrary(game, keywords.includes("random") ? theirs : arranged(game, arranger, theirs, onTop), onTop);
   }
-  if (placed.size > 0 && resolution.pile.length > 0) resolution.pile = resolution.pile.filter((id) => !placed.has(id));
+  if (resolution.pile.length > 0) resolution.pile = resolution.pile.filter((id) => !objects.some((o) => o.id === id));
 });
 
 /** "Look at / reveal the top N": no card moves; they become the pile and "them". */
@@ -2957,16 +2976,22 @@ registerExecutor(ir("EffectKind.LOOK_AT_TOP"), (resolution, effect) => {
   }
 });
 
-/** CR 701.40: reveal the top card; a land to hand, otherwise a +1/+1 counter. */
+/**
+ * CR 701.44a: reveal the top card. A land goes to hand; otherwise, even with no
+ * card to reveal, a +1/+1 counter, and the card may go to the graveyard.
+ */
 registerExecutor(ir("EffectKind.EXPLORE"), (resolution, effect) => {
   const game = resolution.game;
   for (const obj of objectsOf(resolution, effect)) {
     const p = player(game, obj.controller);
-    if (p.library.length === 0) continue;
-    const top = game.objects.get(p.library[0]!)!;
-    emit(game, event(EventKind.REVEALED, { objectId: top.id, player: p.id }));
-    if (isLand(printedCharacteristics(game, top))) moveObject(game, top, Zone.HAND, { toPlayer: p.id });
-    else addCounters(game, obj, "+1/+1", 1, { source: resolution.source });
+    const top = p.library.length > 0 ? game.objects.get(p.library[0]!) : undefined;
+    if (top !== undefined) emit(game, event(EventKind.REVEALED, { objectId: top.id, player: p.id }));
+    if (top !== undefined && isLand(printedCharacteristics(game, top))) {
+      moveObject(game, top, Zone.HAND, { toPlayer: p.id });
+    } else {
+      addCounters(game, obj, "+1/+1", 1, { source: resolution.source });
+      if (top !== undefined && keptOnTop(game, p.id, [top], true).length === 0) moveObject(game, top, Zone.GRAVEYARD, { toPlayer: p.id });
+    }
     emit(game, event(EventKind.EXPLORED, { objectId: obj.id, player: p.id }));
   }
 });
