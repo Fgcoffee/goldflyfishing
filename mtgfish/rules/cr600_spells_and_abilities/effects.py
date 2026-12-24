@@ -110,6 +110,10 @@ class EffectKind(IntEnum):
     #: kind of counter"). Not ADD_COUNTERS with an amount: the amount is a
     #: different number for every object.
     DOUBLE_COUNTERS = 88
+    #: CR 122.5: ``children`` are the taking (REMOVE_COUNTERS) and the putting
+    #: (ADD_COUNTERS), each naming its own object; one instruction, because
+    #: neither happens without the other.
+    MOVE_COUNTERS = 89
     TURN_FACE_UP = 80
     TURN_FACE_DOWN = 81
     PHASE_OUT = 82
@@ -513,6 +517,8 @@ class Effect:
     #: "Add two mana of any one of green or blue" have the same count and the
     #: same color set and are different abilities. Storing the symbols keeps
     #: a dual land making two mana instead of one per color.
+    #: For MODIFY_COST: the mana the cost changes by, ``amount`` times, when
+    #: that isn't all generic - "{U}{U} less" (CR 118.7b-d).
     mana_produced: tuple[str, ...] = ()
     token: TokenSpec | None = None
     keywords: tuple[str, ...] = ()
@@ -637,6 +643,10 @@ class Effect:
     #: dungeon entered this way must have, e.g. "Undercity". Empty for the
     #: plain "venture into the dungeon".
     dungeon_quality: str = ""
+
+    #: For MOVE_COUNTERS: "any number of", "one or more" - the player says how
+    #: many as it resolves (CR 608.2d). Otherwise ``amount`` of them, or all.
+    up_to: bool = False
 
     #: The oracle text this came from, kept for the replay log and for the
     #: coverage report.

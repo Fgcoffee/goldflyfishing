@@ -25,9 +25,10 @@ describe("targeted nodes (CR 700.2c, 115.3)", () => {
     const b = targeted({ text: "b" });
     const shared = targeted({ text: "shared", same_target: true });
     const effects = [charm(effect({ kind: ir("EffectKind.SEQUENCE"), children: [a, shared] }), b)];
-    expect(targetedNodes(effects).map((e) => e.text)).toEqual(["a", "b"]);
-    expect(targetedNodes(effects, [1]).map((e) => e.text)).toEqual(["b"]);
-    expect(targetedNodes(effects, []).map((e) => e.text)).toEqual([]);
+    const whose = { game: new Board().game, controller: 0 };
+    expect(targetedNodes(effects, null, whose).map((e) => e.text)).toEqual(["a", "b"]);
+    expect(targetedNodes(effects, [1], whose).map((e) => e.text)).toEqual(["b"]);
+    expect(targetedNodes(effects, [], whose).map((e) => e.text)).toEqual([]);
   });
 });
 

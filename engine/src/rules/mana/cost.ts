@@ -288,10 +288,10 @@ function findMatching(symbols: readonly ManaSymbol[], kind: number, colors: Colo
 
 /**
  * Reduce by specific mana (CR 118.7b-g): a colored reduction with nothing of
- * that color to take comes off the generic part instead; snow and X reduce
- * generic.
+ * that color to take comes off the generic part instead, unless the effect
+ * reduces only the colored mana (`coloredOnly`); snow and X reduce generic.
  */
-export function reducedByMana(cost: ManaCost, reduction: ManaCost): ManaCost {
+export function reducedByMana(cost: ManaCost, reduction: ManaCost, coloredOnly = false): ManaCost {
   const remaining = [...cost.symbols];
   let genericReduction = 0;
   for (const s of reduction.symbols) {
@@ -308,7 +308,7 @@ export function reducedByMana(cost: ManaCost, reduction: ManaCost): ManaCost {
     if (index === null) genericReduction += 1;
     else remaining.splice(index, 1);
   }
-  return reducedBy({ symbols: remaining }, genericReduction);
+  return coloredOnly ? { symbols: remaining } : reducedBy({ symbols: remaining }, genericReduction);
 }
 
 /** Replace every {X} with that much generic mana (CR 601.2b, 107.1b: never negative). */

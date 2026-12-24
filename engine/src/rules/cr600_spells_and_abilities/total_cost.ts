@@ -29,7 +29,7 @@ import {
 } from "../cr100_game_concepts/costs";
 import { additionalCosts, alternativeCosts, charsManaValue, replaceCharacteristics, type Characteristics } from "../cr200_parts_of_a_card/characteristics";
 import { flag, ir, list, num, numSet, str } from "../ir_read";
-import { fromIR, manaValue } from "../mana/cost";
+import { fromIR, manaValue, type ManaCost } from "../mana/cost";
 import { commanderIdentity } from "../zones";
 import { CastError } from "./cast_error";
 import { checkPayable, choosePermanents } from "./cost_checks";
@@ -106,8 +106,7 @@ export function computeTotalCost(game: Game, spell: GameObject, playerId: Player
   if (fromCommandZone && spell.isCommander) {
     total.increase += commanderTax(player(game, playerId), commanderIdentity(game, spell.id)); // CR 903.8
   }
-  for (const amount of costIncreases(game, spell, playerId)) total.increase += amount;
-  for (const amount of costReductions(game, spell, playerId)) total.reduction += amount;
+  applyCostChanges(game, spell, playerId, total);
   total.anyType = spell.manaOfAnyType;
   // CR 601.2b: "sacrifice a creature or pay {3}", once the rest is known.
   for (const cost of undecided) addCost(total, chosenAlternative(game, playerId, total, cost, spell));
@@ -278,6 +277,15 @@ export function asItWouldBeCast(game: Game, card: GameObject, chars: Characteris
       }
     }
   }
+  // "This spell has flash as long as you control a Desert" (CR 113.6e, 702.8a): from wherever it is cast.
+  for (const ability of chars.abilities as readonly Ability[]) {
+    if (num(ability.kind) !== STATIC || flag(ability.unparsed) || !numSet(ability.functions_in, [Zone.BATTLEFIELD]).has(card.zone)) continue;
+    for (const effect of list(ability.effects)) {
+      if (num(effect.kind) !== GRANT_ABILITY || !flag(effect.targets?.source_only) || !staticConditionHolds(game, ability, card)) continue;
+      granted.push(...list(effect.granted_abilities));
+      for (const word of list(effect.keywords)) granted.push({ $: "Ability", kind: STATIC as never, keyword: word, text: word });
+    }
+  }
   // "The next spell you cast this turn has improvise" (rules/dummies.ts).
   for (const rider of waitingRiders(game, card.controller, card)) {
     const ability = riderAbility(rider);
@@ -286,32 +294,55 @@ export function asItWouldBeCast(game: Game, card: GameObject, chars: Characteris
   return granted.length === 0 ? chars : replaceCharacteristics(chars, { abilities: [...chars.abilities, ...granted] });
 }
 
+/** One "costs {N} less/more to cast": `times` is signed (negative cheaper), of `mana` or of {1}. */
+interface CostChange {
+  readonly times: number;
+  readonly mana: ManaCost | null;
+  readonly coloredOnly: boolean;
+}
+
+/** effects.py/clauses.py COLORED_MANA_ONLY: "this effect reduces only the amount of colored mana you pay". */
+const COLORED_MANA_ONLY = "colored mana only";
+
 /**
- * Every cost change that applies to this spell, signed (negative cheaper),
- * evaluated ("{1} less for each artifact you control"). The spell's own
- * static abilities count (affinity, improvise).
+ * Every cost change that applies to this spell, evaluated ("{1} less for each
+ * artifact you control"). The spell's own static abilities count (affinity,
+ * improvise, "this spell costs {1} less to cast ...").
  */
-function costDeltas(game: Game, card: GameObject, playerId: PlayerId): number[] {
-  const out: number[] = [];
+function costChanges(game: Game, card: GameObject, playerId: PlayerId): CostChange[] {
+  const out: CostChange[] = [];
   // CR 601.2a: "spells you cast" is about whoever is casting it, also when the card is someone else's.
   const spell = card.controller === playerId ? card : { ...card, controller: playerId };
   for (const obj of [...permanents(game), spell]) {
     for (const [ability, effect] of castingStatics(game, obj).costs) {
-      {
-        if (!matchesBeingCast(game, spell, effect, obj)) continue;
-        if (!staticConditionHolds(game, ability, obj)) continue; // CR 611.3a
-        const amount = effect.amount == null ? 0 : matchHooks().evaluate(game, effect.amount, { source: obj.id, controller: obj.controller });
-        if (amount) out.push(amount);
-      }
+      if (!matchesBeingCast(game, spell, effect, obj)) continue;
+      if (!staticConditionHolds(game, ability, obj)) continue; // CR 611.3a
+      const times = effect.amount == null ? 0 : matchHooks().evaluate(game, effect.amount, { source: obj.id, controller: obj.controller });
+      if (!times) continue;
+      const symbols = list(effect.mana_produced) as readonly string[];
+      out.push({
+        times,
+        mana: symbols.length > 0 ? parseCost(symbols.join("")) : null,
+        coloredOnly: list(effect.keywords).includes(COLORED_MANA_ONLY),
+      });
     }
   }
   return out;
 }
 
-/** Generic mana added by "spells cost {N} more". */
-export const costIncreases = (game: Game, spell: GameObject, playerId: PlayerId): number[] =>
-  costDeltas(game, spell, playerId).filter((a) => a > 0);
-
-export const costReductions = (game: Game, spell: GameObject, playerId: PlayerId): number[] =>
-  costDeltas(game, spell, playerId).filter((a) => a < 0).map((a) => -a);
+/** CR 601.2f, 118.7: the cost changes that apply to this spell, on top of what `total` holds. */
+export function applyCostChanges(game: Game, spell: GameObject, playerId: PlayerId, total: TotalCost): void {
+  for (const { times, mana, coloredOnly } of costChanges(game, spell, playerId)) {
+    if (mana === null) {
+      if (times > 0) total.increase += times;
+      else total.reduction -= times;
+      continue;
+    }
+    for (let i = Math.abs(times); i > 0; i -= 1) {
+      if (times > 0) total.base = plus(total.base, mana);
+      else if (coloredOnly) total.coloredReduction = plus(total.coloredReduction, mana);
+      else total.manaReduction = plus(total.manaReduction, mana);
+    }
+  }
+}
 
