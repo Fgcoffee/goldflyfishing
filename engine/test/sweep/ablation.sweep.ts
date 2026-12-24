@@ -60,6 +60,8 @@ const [PART, PARTS] = (process.env["SWEEP_PART"] ?? "0/1").split("/").map(Number
 const DOCS = read(process.env["SWEEP_IN"]!).filter((_, i) => i % PARTS === PART);
 const ABILITIES = process.env["SWEEP_WHAT"] === "abilities";
 const SPELLS = !ABILITIES && (process.env["SWEEP_WHAT"] ?? "spells") === "spells";
+/** SWEEP_CHANGES=1: also write what each instruction changed, to look for changes its text doesn't speak of. */
+const CHANGES = (process.env["SWEEP_CHANGES"] ?? "") !== "";
 const CHOOSE_MODE = ir("EffectKind.CHOOSE_MODE") as number;
 const NOTHING = { $: "Effect", kind: ir("EffectKind.SEQUENCE"), children: [] } as unknown as Effect;
 
@@ -393,11 +395,51 @@ function without(ability: Ability, path: Path): Ability {
   return copy as unknown as Ability;
 }
 
+const COLUMNS = ["name", "controller", "tapped", "damage", "phased", "faceDown", "attachments", "attachedTo", "regeneration", "goaded", "skipsUntap", "sick", "counters", "type", "color", "chosenName", "face", "characteristics", "abilities"];
+
+/** What one instruction changed, in short: "p1 life -2", "Grizzly Bears/0 damage", "me tapped", "hand0 +1". */
+function facts(less: Record<string, string>, full: Record<string, string>, keys: readonly string[], own: string): string[] {
+  const out: string[] = [];
+  for (const key of keys) {
+    if (key.startsWith("~")) continue;
+    const [a, b] = [JSON.parse(less[key] ?? "null") as unknown, JSON.parse(full[key] ?? "null") as unknown];
+    if (key.startsWith("player")) {
+      const [x, y] = [a as Json, b as Json];
+      for (const field of Object.keys(y)) {
+        if (JSON.stringify(x[field]) === JSON.stringify(y[field])) continue;
+        const delta = typeof y[field] === "number" && typeof x[field] === "number" ? ` ${(y[field] as number) - (x[field] as number) > 0 ? "+" : ""}${(y[field] as number) - (x[field] as number)}` : "";
+        out.push(`p${key.slice(6)} ${field}${delta}`);
+      }
+    } else if (/^(library|hand|graveyard|exile|command)/.test(key)) {
+      const n = (b as unknown[]).length - (a as unknown[]).length;
+      out.push(`${key} ${n > 0 ? "+" : ""}${n}`);
+    } else if (key === "battlefield") {
+      const [x, y] = [a as unknown[][], b as unknown[][]];
+      const name = (row: unknown[]): string => (String(row[0]).startsWith(`${own}/`) ? "me" : String(row[0]));
+      const used = new Set<number>();
+      for (const row of y) {
+        const at = x.findIndex((r, i) => !used.has(i) && r[0] === row[0]);
+        if (at < 0) {
+          out.push(`+${name(row)}`);
+          continue;
+        }
+        used.add(at);
+        const was = x[at]!;
+        const columns = COLUMNS.filter((_, i) => JSON.stringify(was[i]) !== JSON.stringify(row[i]));
+        if (columns.length > 0) out.push(`${name(row)} ${columns.join(",")}`);
+      }
+      x.forEach((row, i) => { if (!used.has(i)) out.push(`-${name(row)}`); });
+    } else out.push(key);
+  }
+  return out;
+}
+
 it("plays every card with and without each instruction", () => {
   const out: Json[] = [];
   let runs = 0;
   let uncast = 0;
   const failed: Json[] = [];
+  const changed: Json[] = [];
   for (const doc of DOCS) {
     for (const face of doc.faces) {
       const types = Number(((cardOf(doc).faces[face.face] as unknown as Json)["type_line"] as Json)["types"] ?? 0);
@@ -436,6 +478,7 @@ it("plays every card with and without each instruction", () => {
             tried += 1;
             const keys = [...new Set([...Object.keys(full), ...Object.keys(less)].filter((key) => full[key] !== less[key]).map((key) => key.replace(/^\w+:/, "")))];
             if (keys.length === 0) continue;
+            if (CHANGES) changed.push({ name: doc.name, kind: effect.kind, targets: effect.targets ?? null, players: effect.players ?? null, line: ability.text, diff: facts(less, full, keys, doc.name) });
             const visible = keys.filter((key) => !key.startsWith("~"));
             differs = visible.length > 0 ? "yes" : keys.join(",");
             if (visible.length > 0) break;
@@ -447,6 +490,6 @@ it("plays every card with and without each instruction", () => {
       if (!anyCast) uncast += 1;
     }
   }
-  writeFileSync(process.env["SWEEP_OUT"]!, JSON.stringify({ runs, uncast, failed, out }, null, 1));
+  writeFileSync(process.env["SWEEP_OUT"]!, JSON.stringify({ runs, uncast, failed, out, ...(CHANGES ? { changed } : {}) }, null, CHANGES ? 0 : 1));
   console.log(`${DOCS.length} cards, ${runs} runs, ${uncast} never cast, ${failed.length} failed, ${out.length} instructions without a visible effect`);
 });
