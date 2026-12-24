@@ -17,17 +17,17 @@ function stack(board: Board, ...names: string[]) {
 }
 
 describe("the top of the library", () => {
-  it("scry keeps lands and cheap cards on top, the rest to the bottom (CR 701.18)", () => {
+  it("scry keeps lands and cheap cards on top, the rest to the bottom (CR 701.22a)", () => {
     const board = new Board();
     const [angel, forest] = stack(board, "Serra Angel", "Forest", "Grizzly Bears");
     const source = board.play("Glorious Anthem");
     execute(newResolution(board.game, source.id, 0), [E("SCRY", { amount: n(2) })]);
     const lib = player(board.game, 0).library;
     expect(lib[0]).toBe(forest!.id);
-    expect(board.game.objects.get(lib[lib.length - 1]!)!.previousId).toBe(angel!.id);
+    expect(lib[lib.length - 1]).toBe(angel!.id); // no zone change (CR 400.7)
   });
 
-  it("surveil puts the rejects in the graveyard (CR 701.44)", () => {
+  it("surveil puts the rejects in the graveyard (CR 701.25a)", () => {
     const board = new Board();
     stack(board, "Serra Angel", "Forest");
     const source = board.play("Glorious Anthem");
