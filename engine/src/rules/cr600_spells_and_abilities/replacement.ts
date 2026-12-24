@@ -277,6 +277,8 @@ function* replacementParts(effects: readonly Effect[], gate: Condition | null): 
   }
 }
 
+const CONSTANT_VALUE = num(ir("ValueKind.CONSTANT"));
+
 /** Event kinds that are damage being dealt (CR 120). */
 const DAMAGE_EVENTS: ReadonlySet<EventKindT> = new Set([EventKind.DAMAGE_DEALT, EventKind.COMBAT_DAMAGE_DEALT]);
 
@@ -317,6 +319,9 @@ export function replacementFromEffect(
   if (num(effect.kind) !== EK.REPLACEMENT || !raw) return null;
   if (!(Object.values(ReplacementKind) as number[]).includes(raw)) return null;
   const kind = raw as ReplacementKind;
+  // "That much damage plus X": a resolution works the X out first
+  // (registerReplacement); unworked, the amount isn't known, and none is made.
+  if (kind === ReplacementKind.MODIFY_DAMAGE && effect.amount != null && num(effect.amount.kind) !== CONSTANT_VALUE) return null;
   let events = eventsFor(kind);
   if (kind === ReplacementKind.MODIFY_DAMAGE || kind === ReplacementKind.PREVENT_DAMAGE || kind === ReplacementKind.REDIRECT_DAMAGE) events = damageEvents(strs(effect.keywords));
   const rule = (effect as unknown as { redirect_rule?: unknown }).redirect_rule;
@@ -487,7 +492,8 @@ function recipientMatches(game: Game, effect: ReplacementEffect, e: GameEvent): 
     return hooks.matches(game, obj, subject, { source: effect.source, controller: effect.controller });
   }
   if (e.player === NO_PLAYER) return false;
-  if (players !== null) return hooks.resolvePlayers(game, players, { controller: effect.controller }).includes(e.player);
+  // The source too: "damage to enchanted player" is the player the Aura is attached to (CR 303.4b; Curse of Bloodletting).
+  if (players !== null) return hooks.resolvePlayers(game, players, { controller: effect.controller, source: effect.source }).includes(e.player);
   return flag(subject?.includes_players);
 }
 

@@ -84,6 +84,18 @@ function notesItsOwnChanges(ability: Ability | null): boolean {
 // -- abilities ------------------------------------------------------------------------
 
 function resolveAbility(game: Game, obj: GameObject): void {
+  // CR 107.3f: an X a triggered ability names lasts as long as it does.
+  const source = game.objects.get(obj.source);
+  const was = source?.xValue ?? 0;
+  if (source !== undefined && num(obj.ability?.kind) === TRIGGERED && obj.xValue > 0) source.xValue = obj.xValue;
+  try {
+    resolveTheAbility(game, obj);
+  } finally {
+    if (source !== undefined) source.xValue = was;
+  }
+}
+
+function resolveTheAbility(game: Game, obj: GameObject): void {
   const ability = obj.ability;
   if (ability === null) {
     cease(game, obj);
@@ -320,7 +332,11 @@ function targetingNodes(game: Game, obj: GameObject): Effect[] {
   // illegal doesn't enter the battlefield (CR 608.2b, 608.3b).
   if (obj.ability === null) return targetingEffects(game, obj);
   // CR 700.2c: only the chosen modes' slots exist.
-  return targetedNodes(list(obj.ability.effects), obj.chosenModes.length > 0 ? obj.chosenModes : null);
+  return targetedNodes(list(obj.ability.effects), obj.chosenModes.length > 0 ? obj.chosenModes : null, {
+    game,
+    controller: obj.controller,
+    source: game.objects.get(obj.source) ?? obj,
+  });
 }
 
 /** Countered only when every target is illegal; no targets never fizzles. */

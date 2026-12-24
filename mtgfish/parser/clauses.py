@@ -1317,6 +1317,37 @@ def _discard(stream: Stream) -> Effect | None:
     )
 
 
+@clause("discard-described")
+def _discard_described(stream: Stream) -> Effect | None:
+    """"Discard a creature card", "discards all nonland cards", "discard up
+    to two cards", "discard any number of cards" (CR 701.9).
+
+    The cards are described, so they go on the filter: one of them ("a"),
+    all of them, or as many as the player likes. The keyword action read
+    these too, but with neither the player nor how many: Amnesia's caster
+    discarded one card of their own.
+    """
+    players, targeted = parse_player_filter(stream)
+    if not stream.accept("discard", "discards"):
+        return None
+    one = stream.at("a") or stream.at("an")
+    if not (one or stream.at("all") or stream.at("up", "to") or stream.at("any", "number")):
+        return None
+    spec, aimed = parse_target(stream)
+    if spec is None or aimed or spec.includes_players or spec.remembered or spec.source_only:
+        return None
+    if spec.zones - {Zone.HAND} or (spec.up_to and spec.count is not None and not spec.count.is_constant):
+        return None
+    return Effect(
+        EffectKind.DISCARD,
+        players=players or YOU,
+        targets=replace(spec, count=Value.of(1)) if one else spec,
+        amount=Value.of(1),
+        is_targeted=targeted,
+        text="discard",
+    )
+
+
 @clause("mill")
 def _mill(stream: Stream) -> Effect | None:
     players, targeted = parse_player_filter(stream)
@@ -7152,6 +7183,15 @@ def _with_duration(effect: Effect, duration: Duration) -> Effect:
     return replace(effect, duration=duration)
 
 
+def _more_than_generic(symbols) -> tuple[str, ...]:
+    """The mana of a cost change when it isn't all generic: "{U}{U}{U} less",
+    "{B} more" (Even the Score, the Leeches) are about mana of those colours,
+    not that much generic mana (CR 118.7a-d). Empty when it is."""
+    if all(symbol.strip("{}").isdigit() or symbol == "{X}" for symbol in symbols):
+        return ()
+    return tuple(symbols)
+
+
 @clause("costs-less")
 def _costs_less(stream: Stream) -> Effect | None:
     """"This spell costs {1} less to cast." (CR 601.2f).
@@ -7202,13 +7242,36 @@ def _costs_less(stream: Stream) -> Effect | None:
         changed = Value(ValueKind.PRODUCT, operands=(Value.of(sign), Value(kind=ValueKind.X)))
     else:
         changed = Value.of(sign * (reduction or (amount.constant if amount else 0)))
+    mana = _more_than_generic(symbols)
+    if mana:
+        changed = Value.of(sign)
+    look = stream.mark()
+    keywords: tuple[str, ...] = ()
+    if (
+        mana
+        and sign < 0
+        and stream.accept(".")
+        and stream.accept_phrase("this effect reduces only the amount of colored mana you pay")
+    ):
+        # Edgewalker: what the cost has no such mana for doesn't come off its
+        # generic mana, as it otherwise would (CR 118.7b, 118.7c).
+        keywords = (COLORED_MANA_ONLY,)
+    else:
+        stream.reset(look)
     return Effect(
         EffectKind.MODIFY_COST,
         targets=targets,
         amount=changed,
+        mana_produced=mana,
+        keywords=keywords,
         duration=Duration.PERMANENT,
         text="costs less to cast",
     )
+
+
+#: "This effect reduces only the amount of colored mana you pay", on the
+#: MODIFY_COST effect it is about; the engine reads it by this name.
+COLORED_MANA_ONLY = "colored mana only"
 
 
 #: The engine's own spelling of the attack requirement, checked by
@@ -7992,7 +8055,8 @@ def _ability_cost_change(stream: Stream) -> Effect | None:
         if per is None:
             stream.reset(look)
 
-    amount = Value.of(sign * cost.mana_value)
+    mana = () if own_ability else _more_than_generic(symbols)
+    amount = Value.of(sign if mana else sign * cost.mana_value)
     if per is not None:
         amount = Value(
             kind=ValueKind.PRODUCT,
@@ -8014,6 +8078,7 @@ def _ability_cost_change(stream: Stream) -> Effect | None:
         EffectKind.MODIFY_COST,
         targets=SELF,
         amount=amount,
+        mana_produced=mana,
         duration=Duration.PERMANENT,
         text="this ability costs less",
     )
@@ -8657,6 +8722,7 @@ def _for_each_do(stream: Stream) -> Effect | None:
     look = stream.mark()
     players, _ = parse_player_filter(stream)
     spec = None
+    targeted = None
     if players is None:
         stream.reset(look)
         if not stream.accept("each", "every"):
@@ -8666,12 +8732,37 @@ def _for_each_do(stream: Stream) -> Effect | None:
         if spec is None:
             stream.reset(mark)
             return None
+        words = [t.lower for t in stream.tokens[look : stream.mark()]]
+        if "target" in words:
+            # "For each creature target player controls" (Clone Legion): the
+            # player is this instruction's target (CR 115.1).
+            whom = words[words.index("target") + 1 : words.index("target") + 2]
+            targeted = {
+                "player": PlayerScope.TARGET_PLAYER,
+                "player's": PlayerScope.TARGET_PLAYER,
+                "opponent": PlayerScope.TARGET_OPPONENT,
+                "opponent's": PlayerScope.TARGET_OPPONENT,
+            }.get(whom[0] if whom else "")
+            if targeted is None or words.count("target") > 1:
+                stream.reset(mark)
+                return None
+            spec = _that_players(spec)
+            if spec is None:
+                stream.reset(mark)
+                return None
     stream.skip_punct(",")
 
-    body = parse_effects(stream)
+    # Only this sentence is done once for each: "Untap those creatures", "The
+    # Ring tempts you" after it happen once, about all of them.
+    start = stream.mark()
+    end = next((i for i in range(start, len(stream.tokens)) if stream.tokens[i].text == "."), len(stream.tokens))
+    sentence = replace(stream, tokens=stream.tokens[:end], pos=start)
+    body = parse_effects(sentence)
     if body is None:
+        stream.blocked = max(stream.blocked, sentence.blocked)
         stream.reset(mark)
         return None
+    stream.reset(end)
 
     count = (
         Value(kind=ValueKind.COUNT, filter=spec)
@@ -8682,8 +8773,20 @@ def _for_each_do(stream: Stream) -> Effect | None:
         EffectKind.REPEAT,
         amount=count,
         children=tuple(body),
+        players=PlayerFilter(targeted) if targeted is not None else None,
+        is_targeted=targeted is not None,
         text="for each ...",
     )
+
+
+def _that_players(spec: ObjectFilter) -> ObjectFilter | None:
+    """The description with the player it names made "that player": who
+    controls the objects, or owns the cards in a zone of theirs (CR 108.4)."""
+    if spec.zones & {Zone.GRAVEYARD, Zone.HAND, Zone.LIBRARY}:
+        return replace(spec, owner=ControllerRelation.SPECIFIC, controller=ControllerRelation.ANY)
+    if spec.controller in (ControllerRelation.SPECIFIC, ControllerRelation.OPPONENT):
+        return replace(spec, controller=ControllerRelation.SPECIFIC)
+    return None
 
 
 @clause("others-enter-tapped")
@@ -9768,7 +9871,7 @@ def _attach(stream: Stream) -> Effect | None:
         return None
 
     # "attach it", "attach that Equipment", "attach this Aura".
-    what, _ = parse_target(stream)
+    what, what_is_targeted = parse_target(stream)
     if what is None:
         stream.reset(mark)
         return None
@@ -9786,6 +9889,17 @@ def _attach(stream: Stream) -> Effect | None:
         targets=recipient,
         attached_to=what,
         is_targeted=targeted,
+        # "Attach target Equipment you control to ...": a target of its own.
+        children=(
+            Effect(
+                EffectKind.DESIGNATE,
+                targets=what,
+                is_targeted=True,
+                text="the one attached",
+            ),
+        )
+        if what_is_targeted
+        else (),
         text="attach it to something",
     )
 
@@ -9793,59 +9907,53 @@ def _attach(stream: Stream) -> Effect | None:
 @clause("move-counters")
 def _move_counters(stream: Stream) -> Effect | None:
     """"Move a counter from target permanent you control onto a second target
-    permanent." (CR 121.6.)
+    permanent." (CR 122.5.)
 
-    Two effects in one sentence - counters leave one object and arrive on
-    another - and the engine has an opcode for each half.
+    One instruction about two objects: nothing is removed unless it is put,
+    and nothing is put unless it is removed. Its two children say what it is
+    taken from and what it is put onto. No kind named ("a counter", "all
+    counters") is an empty ``counter_type``.
     """
     mark = stream.mark()
-    stream.accept("you")
-    stream.accept("may")
     if not stream.accept("move"):
-        stream.reset(mark)
         return None
 
-    # "all", "any number of", "a", "two" - the quantity is read here rather
-    # than by the general value reader, because that reader would take the
-    # counter noun with it and leave nothing to name the kind.
-    unlimited = bool(
-        stream.accept("all") or stream.accept_phrase("any number of")
+    everything = stream.accept("all")
+    any_number = not everything and bool(
+        stream.accept_phrase("any number of") or stream.accept_phrase("one or more")
     )
-    number = None if unlimited else stream.accept_number()
+    amount = Value(kind=ValueKind.COUNTERS)
+    if not everything and not any_number:
+        number = stream.accept_number()
+        if number is not None:
+            amount = Value.of(number)
+        elif stream.accept("x"):
+            amount = Value(kind=ValueKind.X)
+        else:
+            amount = Value.of(1)
 
-    counter = _counter_word(stream)
-    if counter is None:
-        if not stream.accept("counter", "counters"):
-            stream.reset(mark)
-            return None
-        counter = "*"
-
-    amount = (
-        Value(kind=ValueKind.COUNTERS, counter_type=counter)
-        if unlimited
-        else Value.of(number if number is not None else 1)
-    )
-
-    if not stream.accept("from"):
+    counter = "" if stream.accept("counter", "counters") else _counter_word(stream)
+    if counter is None or not stream.accept("from"):
         stream.reset(mark)
         return None
+    stream.accept("among")
     origin, origin_targeted = parse_target(stream)
-    if origin is None:
+    if origin is None or not stream.accept("onto", "to", "on"):
         stream.reset(mark)
         return None
-
-    if not stream.accept("onto", "to", "on"):
-        stream.reset(mark)
-        return None
-    stream.accept("a", "an")
-    stream.accept("second")
+    second = stream.accept("a", "an") and stream.accept("second")
     recipient, targeted = parse_target(stream)
-    if recipient is None:
+    if recipient is None or (second and not (targeted and origin_targeted)):
         stream.reset(mark)
         return None
+    if everything or any_number:
+        amount = replace(amount, counter_type=counter)
 
     return Effect(
-        EffectKind.SEQUENCE,
+        EffectKind.MOVE_COUNTERS,
+        counter_type=counter,
+        amount=amount,
+        up_to=any_number,
         children=(
             Effect(
                 EffectKind.REMOVE_COUNTERS,
@@ -9861,6 +9969,7 @@ def _move_counters(stream: Stream) -> Effect | None:
                 counter_type=counter,
                 amount=amount,
                 is_targeted=targeted,
+                distinct_from_earlier_targets=bool(second),
                 text="put those counters on it",
             ),
         ),
@@ -11140,7 +11249,34 @@ def _amount_replacement(stream: Stream) -> Effect | None:
         return None
 
     event = _replaced_event(stream)
-    if event is None or not stream.accept(","):
+    if event is None:
+        stream.reset(mark)
+        return None
+    # "If a source you control would deal damage to an opponent this turn"
+    # (Goblin Goliath, Quest for Pure Flame): made by a resolving ability, it
+    # lasts the turn (CR 611.2); with no duration it lasts as long as the
+    # static ability that says it.
+    duration = Duration.PERMANENT
+    if stream.accept_phrase("this turn"):
+        duration = Duration.END_OF_TURN
+    elif event.family == "damage" and stream.at("while"):
+        # "... to a permanent or player while there are four or more card
+        # types among cards in your graveyard" (The Rollercrusher Ride): the
+        # replacement applies only while that is true (CR 614.1a), asked as
+        # the damage would be dealt.
+        stream.accept("while")
+        comma = next((i for i in range(stream.mark(), len(stream.tokens)) if stream.tokens[i].text in (",", ".")), None)
+        if comma is None or event.condition is None or not event.condition.is_always:
+            stream.reset(mark)
+            return None
+        inner = Stream(stream.tokens[stream.mark() : comma])
+        condition = parse_condition_text(inner)
+        if condition is None or not inner.done:
+            stream.reset(mark)
+            return None
+        event.condition = condition
+        stream.reset(comma)
+    if not stream.accept(","):
         stream.reset(mark)
         return None
 
@@ -11149,19 +11285,60 @@ def _amount_replacement(stream: Stream) -> Effect | None:
         stream.reset(mark)
         return None
     kind, multiplier, extra = resized
+    if isinstance(extra, Value) and duration is Duration.PERMANENT:
+        # "plus X" is the X paid for the ability that makes the replacement,
+        # worked out as it resolves (CR 107.3, 608.2h); a static ability has
+        # no X.
+        stream.reset(mark)
+        return None
 
     return Effect(
         EffectKind.REPLACEMENT,
         targets=event.subject,
         players=event.players,
         counter_type=event.counter,
-        amount=Value.of(extra),
+        amount=extra if isinstance(extra, Value) else Value.of(extra),
         multiplier=multiplier,
         replacement_kind=int(kind),
         damage_source=event.damage_source,
         actor=event.actor,
         keywords=event.keywords,
         condition=event.condition,
+        duration=duration,
+        text="replacement: change the amount",
+    )
+
+
+@clause("double-all-damage")
+def _double_all_damage(stream: Stream) -> Effect | None:
+    """"Double all damage this would deal" (Wolverine, Best There Is),
+    "... equipped creature would deal" (Mjolnir), "... that creature sources
+    you control would deal" (Absorbing Man and Titania): CR 614.1a, the
+    damage that source would deal, to anything, is doubled - the same
+    replacement as "it deals double that damage instead", with no recipient
+    named."""
+    from ..rules.cr600_spells_and_abilities.cr614_replacement import ReplacementKind
+
+    mark = stream.mark()
+    if not stream.accept_phrase("double all damage"):
+        return None
+    stream.accept("that")
+    start = stream.mark()
+    source = parse_object_filter(stream)
+    if source is None or source.includes_players or not stream.accept_phrase("would deal") or not (stream.done or stream.at(".")):
+        stream.reset(mark)
+        return None
+    named = {w.lower() for w in _words_since(stream, start)}
+    source = replace(source, count=None, up_to=False)
+    if named & {"source", "sources"}:
+        # CR 609.7: a source is an object wherever it is (_damage_event).
+        source = replace(source, zones=frozenset())
+    return Effect(
+        EffectKind.REPLACEMENT,
+        amount=Value.of(0),
+        multiplier=2,
+        replacement_kind=int(ReplacementKind.MODIFY_DAMAGE),
+        damage_source=source,
         duration=Duration.PERMANENT,
         text="replacement: change the amount",
     )
@@ -11385,6 +11562,7 @@ def _damage_event(stream: Stream):
 #: them. "an opponent" is any one of them: the replacement asks whether the
 #: player being dealt damage is an opponent.
 _RECIPIENT_PLAYERS = (
+    ("enchanted player", PlayerScope.ENCHANTED_PLAYER),
     ("you", PlayerScope.YOU),
     ("an opponent", PlayerScope.OPPONENT),
     ("a player", PlayerScope.EACH_PLAYER),
@@ -11420,8 +11598,14 @@ def _damage_recipient(stream: Stream):
                 players = PlayerFilter(PlayerScope.EACH_PLAYER)
                 spec = replace(spec, includes_players=False)
             subject = replace(spec, count=None, up_to=False)
-        if not stream.accept("or"):
-            break
+        if stream.accept("or"):
+            continue
+        # "to a creature, battle, or opponent" (Disciples of the Inferno):
+        # the noun reader takes "a creature, battle"; ", or opponent" is the
+        # last of the list, "an" said once at its head.
+        if subject is not None and players is None and stream.accept_phrase(", or opponent"):
+            players = PlayerFilter(PlayerScope.OPPONENT)
+        break
     return subject, players, _words_since(stream, start)
 
 
@@ -11556,13 +11740,23 @@ def _resized_event(stream: Stream, event):
         return None
     if multiplier == 1 and extra == 0:
         return None  # "that many" and nothing else changes nothing.
+    if isinstance(extra, Value) and (family != "damage" or multiplier != 1):
+        return None
     return kind, multiplier, extra
 
 
-def _plus_minus(stream: Stream) -> int | None:
+def _plus_minus(stream: Stream) -> int | Value | None:
+    """"plus 2", "minus 1"; "plus X" is the X paid (Taii Wakeen), a Value.
+    "plus an amount of damage equal to ..." (Fated Firepower) is none of
+    these: "an" is not a number here."""
     mark = stream.mark()
     sign = 1 if stream.accept("plus") else -1 if stream.accept("minus") else 0
     if not sign:
+        return None
+    if sign == 1 and stream.accept("x"):
+        return Value(kind=ValueKind.X)
+    if stream.at("a", "an"):
+        stream.reset(mark)
         return None
     number = stream.accept_number()
     if number is None:

@@ -356,7 +356,7 @@ export class Sandbox {
     const chars = characteristicsOf(this.game, obj);
     const isActivation = action.kind === ActionKind.ACTIVATE_ABILITY || action.kind === ActionKind.ACTIVATE_MANA_ABILITY;
     const ability = isActivation ? chars.abilities[action.abilityIndex] : undefined;
-    const effects = isActivation ? (ability === undefined ? [] : abilityTargetingEffects(ability)) : targetingEffects(this.game, obj);
+    const effects = isActivation ? (ability === undefined ? [] : abilityTargetingEffects(ability, null, { game: this.game, controller: player, source: obj })) : targetingEffects(this.game, obj);
     return effects
       .filter((e) => e.targets != null || e.players != null)
       .map((effect) => ({

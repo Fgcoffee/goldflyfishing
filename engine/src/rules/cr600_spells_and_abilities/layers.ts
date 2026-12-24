@@ -726,11 +726,14 @@ function liveEffects(game: Game, state: Board, byId: Map<ObjectId, GameObject>, 
   for (const [id, obj] of byId) {
     if (obj.phasedOut) continue;
     const buried = obj.zone === Zone.GRAVEYARD;
-    if (!buried && obj.zone !== Zone.BATTLEFIELD && !(obj.zone === Zone.COMMAND && obj.kind === ObjectKind.EMBLEM)) continue;
+    const cast = obj.zone === Zone.STACK;
+    if (!buried && !cast && obj.zone !== Zone.BATTLEFIELD && !(obj.zone === Zone.COMMAND && obj.kind === ObjectKind.EMBLEM)) continue;
     for (const ability of (state.get(id) as Characteristics).abilities) {
       if (num(ability.kind) !== AK.STATIC || flag(ability.unparsed)) continue;
       // CR 113.6b: an ability that says where it functions does so only there.
       if (buried !== onlyFromGraveyard(ability)) continue;
+      // "This spell has cascade as long as ..." (Bloodbraid Marauder): works on the stack.
+      if (cast && (flag(ability.is_characteristic_defining) || !numSet(ability.functions_in, [Zone.BATTLEFIELD]).has(Zone.STACK))) continue;
       if (num(ability.static_condition?.kind) !== 0) noteBoardRead(game, BoardRead.CONDITION);
       if (!staticConditionHolds(game, obj, ability)) continue;
       const timestamp = Math.max(obj.timestamp, grantedTimestamp(grants, id, ability));

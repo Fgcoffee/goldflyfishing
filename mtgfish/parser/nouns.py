@@ -411,6 +411,12 @@ def _self_or_attached(stream: Stream) -> ObjectFilter | None:
         return ObjectFilter(remembered=True)
     if stream.accept_phrase("that card") or stream.accept_phrase("those cards"):
         return ObjectFilter(remembered=True)
+    if getattr(stream, "spell_is_trigger_source", False) and (
+        stream.accept_phrase("that spell or ability")
+        or stream.accept_phrase("that spell")
+        or stream.accept_phrase("that ability")
+    ):
+        return ObjectFilter(trigger_source=True, zones=frozenset({Zone.STACK}))
     if stream.accept_phrase("that spell") or stream.accept_phrase("those spells"):
         # A spell lives on the stack, and the pronoun refers to the one the
         # trigger fired on - so the zone matters as much as the reference.

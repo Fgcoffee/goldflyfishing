@@ -199,7 +199,9 @@ export function standingPermissionsInForce(game: Game): readonly StandingPermiss
   if (game.permissionsCache !== null && game.permissionsEpoch === game.epoch) {
     return game.permissionsCache as StandingPermission[];
   }
-  const elsewhere = [...game.players.flatMap((p) => p.graveyard), ...game.exile].filter((id) => speaksFromElsewhere(game, id));
+  const elsewhere = [...game.players.flatMap((p) => [...p.graveyard, ...p.hand]), ...game.exile, ...game.command].filter((id) =>
+    speaksFromElsewhere(game, id),
+  );
   const out = collect(game, PERMISSION, game.standingPermissions, elsewhere);
   game.permissionsCache = out;
   game.permissionsEpoch = game.epoch;
@@ -219,7 +221,7 @@ function speaksFromElsewhere(game: Game, id: ObjectId): boolean {
       (game.abilityProvider.abilitiesFor(card, face) as readonly Ability[]).some(
         (ability) =>
           num(ability.kind) === STATIC &&
-          [Zone.GRAVEYARD, Zone.EXILE].some((zone) => numSet(ability.functions_in, [Zone.BATTLEFIELD]).has(zone)) &&
+          [Zone.GRAVEYARD, Zone.EXILE, Zone.HAND, Zone.COMMAND].some((zone) => numSet(ability.functions_in, [Zone.BATTLEFIELD]).has(zone)) &&
           [...openedEffects(list(ability.effects) as readonly Effect[])].some((effect) => num(effect.kind) === PERMISSION),
       ),
     );
