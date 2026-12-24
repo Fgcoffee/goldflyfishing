@@ -24,6 +24,7 @@ import { counterCount, isLive, ObjectKind, type GameObject } from "../../kernel/
 import { matchHooks } from "../../kernel/hooks";
 import { NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { flag, ir, irEqual, irIncludes, isEnum, list, num, numSet, str, strs } from "../ir_read";
+import { valueOtherThan } from "../match/excluding";
 import { manaValue } from "../cr100_game_concepts/mana_value";
 import {
   abilityKeyword,
@@ -1334,7 +1335,9 @@ function valueOf(game: Game, value: Value | undefined, ce: ContinuousEffect, obj
   const [readsAffected, readsSource] = hooks.valueSubjects(value);
   const affected = flag(value.of_affected) || (readsAffected && !readsSource);
   const subject = affected && obj !== null ? obj.id : ce.source;
-  return hooks.evaluate(game, value, { source: subject, controller: ce.controller });
+  // "Enchanted creature gets +1/+1 for each other creature you control": other than that creature.
+  const asked = obj !== null && obj.id !== ce.source ? valueOtherThan(value, [obj.id]) : value;
+  return hooks.evaluate(game, asked, { source: subject, controller: ce.controller });
 }
 
 /**

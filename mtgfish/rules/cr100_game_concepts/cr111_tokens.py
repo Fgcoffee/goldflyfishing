@@ -139,6 +139,8 @@ def _token_face(
     power = evaluate(game, spec.power, source=source)
     toughness = evaluate(game, spec.toughness, source=source)
     name = token_name(spec)
+    # CR 208.3, 301.7a: a Vehicle has them while it isn't a creature too.
+    sized = bool(spec.types & CardType.CREATURE) or "Vehicle" in spec.subtypes
 
     abilities = tuple(spec.abilities) + tuple(
         Ability(AbilityKind.STATIC, keyword=word, text=word) for word in spec.keywords
@@ -148,10 +150,10 @@ def _token_face(
         name=name,
         mana_cost=ZERO_COST,
         has_mana_cost=False,
-        type_line=TypeLine(types=spec.types, subtypes=tuple(spec.subtypes)),
+        type_line=TypeLine(supertypes=spec.supertypes, types=spec.types, subtypes=tuple(spec.subtypes)),
         oracle_text="",
-        power=str(power) if spec.types & CardType.CREATURE else None,
-        toughness=str(toughness) if spec.types & CardType.CREATURE else None,
+        power=str(power) if sized else None,
+        toughness=str(toughness) if sized else None,
         colors=spec.colors,
         keywords=spec.keywords,
     )

@@ -27,6 +27,7 @@ import {
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { list, num, numSet, str, strs } from "../ir_read";
 import { ControllerRelation, PlayerScope, ValueKind } from "./enums";
+import type { ExcludingFilter } from "./excluding";
 import { evaluate } from "./values";
 
 /** Who is asking: the ability's source and its controller ("you"). */
@@ -92,7 +93,10 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   if (!isLive(obj) && !options.allowStale) return false;
 
   if (spec.source_only && !isSameObject(game, obj.id, source)) return false;
-  if (spec.other_than_source && isSameObject(game, obj.id, source)) return false;
+  if (spec.other_than_source) {
+    const others = (spec as ExcludingFilter).otherThan;
+    if (others === undefined ? isSameObject(game, obj.id, source) : others.some((id) => isSameObject(game, obj.id, id))) return false;
+  }
   const specific = list(spec.specific);
   if (specific.length > 0 && !specific.includes(obj.id)) return false;
   if (spec.linked_to_source && !linked(game, obj, spec, source)) return false;

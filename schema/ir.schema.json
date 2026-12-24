@@ -877,6 +877,10 @@
      "$ref": "#/$defs/enum.CardType",
      "default": 4
     },
+    "supertypes": {
+     "$ref": "#/$defs/enum.Supertype",
+     "default": 0
+    },
     "subtypes": {
      "type": "array",
      "items": {
@@ -1081,6 +1085,10 @@
     "from_pile": {
      "type": "boolean",
      "default": false
+    },
+    "this_way": {
+     "type": "string",
+     "default": ""
     },
     "zones": {
      "type": "object",

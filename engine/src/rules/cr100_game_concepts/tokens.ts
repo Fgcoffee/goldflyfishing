@@ -59,7 +59,8 @@ export function tokenName(spec: TokenSpec): string {
 /** One face of a token, and the abilities that face has. */
 function tokenFace(game: Game, spec: TokenSpec, source: ObjectId): [FaceDef, Ability[]] {
   const types = spec.types === undefined ? CardType.CREATURE : num(spec.types);
-  const creature = (types & CardType.CREATURE) !== 0;
+  // CR 208.3, 301.7a: a Vehicle has its power and toughness while it isn't a creature too.
+  const sized = (types & CardType.CREATURE) !== 0 || strs(spec.subtypes).includes("Vehicle");
   const value = (v: TokenSpec["power"]) => matchHooks().evaluate(game, v ?? { $: "Value" }, { source });
   const keywords = strs(spec.keywords);
   const abilities: Ability[] = [
@@ -70,10 +71,10 @@ function tokenFace(game: Game, spec: TokenSpec, source: ObjectId): [FaceDef, Abi
     name: tokenName(spec),
     mana_cost: ZERO_COST,
     has_mana_cost: false,
-    type_line: { supertypes: Supertype.NONE, types, subtypes: strs(spec.subtypes) },
+    type_line: { supertypes: num(spec.supertypes) as Supertype, types, subtypes: strs(spec.subtypes) },
     oracle_text: "",
-    power: creature ? String(value(spec.power)) : null,
-    toughness: creature ? String(value(spec.toughness)) : null,
+    power: sized ? String(value(spec.power)) : null,
+    toughness: sized ? String(value(spec.toughness)) : null,
     loyalty: null,
     defense: null,
     colors: num(spec.colors),

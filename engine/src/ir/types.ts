@@ -213,6 +213,7 @@ export interface TokenSpec {
   $: "TokenSpec";
   name?: string;  // default ""
   types?: EnumCardType;  // default 4
+  supertypes?: EnumSupertype;  // default 0
   subtypes?: Array<string>;  // default []
   colors?: EnumColor;  // default 0
   power?: Value;  // default {"$": "Value"}
@@ -254,6 +255,7 @@ export interface ObjectFilter {
   linked_to_source?: boolean;  // default false
   link_id?: number;  // default 0
   from_pile?: boolean;  // default false
+  this_way?: string;  // default ""
   zones?: { $set: Array<EnumZone> };  // default {"$set": [2]}
   from_top?: number | boolean;  // default 0
   controller?: EnumControllerRelation;  // default 0

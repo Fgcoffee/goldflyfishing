@@ -911,6 +911,11 @@ def _if_tail(stream: Stream, effect: Effect) -> Effect | None:
     """
     mark = stream.mark()
     stream.skip_punct(",")
+    if stream.peek().text == "If":
+        # '... with "This token can't block." *If* X is 5 or more, destroy
+        # ...': the sentence ended inside the quote, and this begins the next.
+        stream.reset(mark)
+        return None
     if not stream.accept("if"):
         stream.reset(mark)
         return None
@@ -2843,8 +2848,60 @@ def _create_token(stream: Stream) -> Effect | None:
     if not stream.accept("create", "creates"):
         stream.reset(mark)
         return None
+    named = _legendary_token_by_name(stream, maker)
+    if named is not None:
+        return named
     amount = parse_value(stream) or Value.of(1)
     return _token_effect(stream, maker, amount)
+
+
+def _legendary_token_by_name(stream: Stream, maker) -> Effect | None:
+    """"create *Boo, a legendary* 1/1 red Hamster creature token with trample
+    and haste": the name comes first (CR 111.4, 205.4d). In the token's own
+    quoted abilities the name is the token (CR 201.5): "Jumblebones can't
+    block" is "this token can't block"."""
+    from .tokens import Token
+
+    start = stream.mark()
+    ahead = stream.tokens[start:]
+    end = next((i for i, t in enumerate(ahead) if t.text in (".", '"') or t.kind is TokenKind.PT), len(ahead))
+    at = next(
+        (i for i in range(1, end - 2) if ahead[i].text == "," and ahead[i + 1].lower == "a"
+         and "legendary" in (ahead[i + 2].lower, ahead[i + 3].lower if ahead[i + 2].lower == "tapped" else "")),
+        None,
+    )
+    if at is None or not ahead[0].text[:1].isupper():
+        return None
+    words = [t.text for t in ahead[:at]]
+    if "this" in words:  # part of the name was taken for the card's own
+        return None
+    # The rest, with the name said as "this token", and where each word came from.
+    said: list = []
+    origin: list[int] = []
+    i = at + 2
+    while i < len(ahead):
+        run = [t.text for t in ahead[i : i + len(words)]]
+        possessive = run[:-1] == words[:-1] and run[-1:] == [words[-1] + "'s"]
+        if run == words or possessive:
+            for text in ("this", "token's" if possessive else "token"):
+                said.append(Token(TokenKind.WORD, text))
+                origin.append(i)
+            i += len(words)
+        else:
+            said.append(ahead[i])
+            origin.append(i)
+            i += 1
+    origin.append(len(ahead))
+    # "a legendary 1/1 red Hamster": the power and toughness first, as the
+    # token reader has them.
+    size = next((i for i, t in enumerate(said[:3]) if t.kind is TokenKind.PT), 0)
+    said[: size + 1] = [said[size], *said[:size]]
+    rest = Stream(said)
+    made = _token_effect(rest, maker, Value.of(1))
+    if made is None or made.token is None or made.token.name:
+        return None
+    stream.reset(start + origin[rest.mark()])
+    return replace(made, token=replace(made.token, name=" ".join(words).replace(" ,", ",")))
 
 
 def _token_effect(stream: Stream, maker, amount: Value) -> Effect | None:
@@ -2913,6 +2970,13 @@ def _token(spec, types, power, toughness, keywords, abilities, maker, amount) ->
         # wearing the costume of one that does.
         return None
 
+    # "a 1/1 *red and white Soldier* creature token": after two colours the
+    # noun reader keeps the first type as one of several that would do, which
+    # for a thing being made is simply its type.
+    if len(spec.subtypes_any) > 1 or len(spec.named) > 1:
+        return None
+    subtypes = spec.subtypes_any + spec.subtypes_all
+
     return Effect(
         EffectKind.CREATE_TOKEN,
         token=TokenSpec(
@@ -2920,9 +2984,12 @@ def _token(spec, types, power, toughness, keywords, abilities, maker, amount) ->
             # "tapped" as a constraint on the filter, and nothing carried it
             # to the token, so it entered untapped.
             enters_tapped=spec.tapped is True,
-            name=spec.subtypes_all[0] if spec.subtypes_all else "Token",
+            # CR 111.4: the name it's given ("named Cadet"), else none here:
+            # its subtypes and the word "Token".
+            name=spec.named[0] if spec.named else "",
             types=types,
-            subtypes=spec.subtypes_all,
+            supertypes=spec.supertypes_all,
+            subtypes=subtypes,
             colors=spec.colors_any,
             power=power or Value.of(0),
             toughness=toughness or Value.of(0),
