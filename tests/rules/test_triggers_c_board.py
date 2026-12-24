@@ -249,3 +249,36 @@ def test_kingpin_counts_its_own_sacrifice_and_another_creatures(card_db):
     actions.sacrifice(board.game, kingpin)
     board.settle()
     assert len(board.game.stack) == 1
+
+
+def _upkeep(board, player: int) -> None:
+    game = board.game
+    game.active_player = PlayerId(player)
+    game.phase, game.step = Phase.BEGINNING, Step.UPKEEP
+    _turn_based_actions(game, Step.UPKEEP, TurnOptions())
+    board.settle()
+
+
+def test_mind_whip_that_player_pays_or_takes_two(card_db):
+    board, whip = _scripted(card_db, "Mind Whip")
+    bears = board.play("Grizzly Bears", 1)
+    actions.attach(board.game, whip, bears)
+    life = board.game.player(PlayerId(1)).life
+    _upkeep(board, 1)  # no lands: can't pay {3}
+    board.resolve_stack()
+    assert board.game.player(PlayerId(1)).life == life - 2
+    assert board.game.objects[bears.id].tapped
+
+
+def test_mind_whip_paid_from_that_players_lands(card_db):
+    board, whip = _scripted(card_db, "Mind Whip")
+    bears = board.play("Grizzly Bears", 1)
+    lands = [board.play("Forest", 1) for _ in range(3)]
+    mine = board.play("Forest", 0)
+    actions.attach(board.game, whip, bears)
+    life = board.game.player(PlayerId(1)).life
+    _upkeep(board, 1)
+    board.resolve_stack()
+    assert board.game.player(PlayerId(1)).life == life
+    assert all(board.game.objects[land.id].tapped for land in lands)
+    assert not board.game.objects[mine.id].tapped

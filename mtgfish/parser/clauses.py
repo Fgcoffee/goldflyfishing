@@ -300,7 +300,11 @@ def _effect_run(stream: Stream, *, allow_or: bool, joins: list[str] | None = Non
             break
         stuck = stream.mark()
         stream.mana_limit = None
-        effect = parse_effect(stream)
+        stream.offer_to_another_player = _offered_to_another_player(effects)
+        try:
+            effect = parse_effect(stream)
+        finally:
+            stream.offer_to_another_player = False
         if effect is None:
             stream.reset(stuck)
             # Where no clause could match, which is the honest failure point.
@@ -4654,6 +4658,30 @@ def _additional_land(stream: Stream) -> Effect | None:
     )
 
 
+#: The text of an "if they do" / "if the player does" ``IF_YOU_DO``.
+_IF_THEY_DO = "if they do"
+
+
+def _offered_to_another_player(effects: list[Effect]) -> bool:
+    """Whether the instruction before is one other player's "may" ("that
+    player may pay {4}"), whose choice and payment the engines give that
+    player (``_another_player_may``) - what "if they do" asks about. Not
+    after "each opponent may": that choice isn't each player's yet. Only a
+    payment, which records whether it was made (CR 608.2d): a discard from
+    an empty hand still counts as done in both engines (Apathy stays off)."""
+    if not effects or effects[-1].kind is not EffectKind.OPTIONAL:
+        return False
+    if not effects[-1].children or any(c.kind is not EffectKind.PAY_COST for c in effects[-1].children):
+        return False
+    players = effects[-1].players
+    return players is not None and players.scope not in (
+        PlayerScope.YOU,
+        PlayerScope.EACH_PLAYER,
+        PlayerScope.EACH_OPPONENT,
+        PlayerScope.OPPONENT,
+    )
+
+
 @clause("if-you-do")
 def _if_you_do(stream: Stream) -> Effect | None:
     """"If you do, draw a card." and "When you do, draw a card."
@@ -4664,8 +4692,19 @@ def _if_you_do(stream: Stream) -> Effect | None:
     of its own (CR 603.12).
     """
     mark = stream.mark()
+    blocked = stream.blocked
     if stream.accept_phrase("if you do"):
         kind, text = EffectKind.IF_YOU_DO, "if you do"
+    elif stream.offer_to_another_player and (
+        stream.accept_phrase("if they do")
+        or stream.accept_phrase("if the player does")
+        or stream.accept_phrase("if that player does")
+    ):
+        # "That player may pay {1}{B}. If the player does, untap that
+        # creature" (Dance of the Dead): whether the player offered the
+        # choice took it (CR 608.2c-d). Only right after such an offer
+        # (``_effect_run`` sets the flag, ``_offered_to_another_player``).
+        kind, text = EffectKind.IF_YOU_DO, _IF_THEY_DO
     elif stream.accept_phrase("when you do"):
         kind, text = EffectKind.REFLEXIVE_TRIGGER, "when you do"
     else:
@@ -4682,6 +4721,9 @@ def _if_you_do(stream: Stream) -> Effect | None:
     inner = parse_effects(stream)
     if inner is None:
         stream.reset(mark)
+        if text == _IF_THEY_DO:
+            # Unread as before, stuck where it was ("if the player does").
+            stream.blocked = blocked
         return None
     if other is None:
         return Effect(kind, children=tuple(inner), text=text)

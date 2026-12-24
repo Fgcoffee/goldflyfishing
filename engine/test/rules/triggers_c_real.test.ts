@@ -823,8 +823,36 @@ describe('"at the beginning of the upkeep of enchanted creature\'s controller"',
     expect(now(b.game, bears).zone).toBe(Zone.GRAVEYARD);
   });
 
-  it("Mind Whip stays off: 'that player may pay {3}. If they don't' is read with you as the payer", () => {
-    const ability = extraDocument("Mind Whip").faces[0]!.abilities!.find((a) => (a.text ?? "").startsWith("At the beginning"))!;
+  it("Mind Whip: the enchanted creature's controller who can't pay {3} takes 2 damage and the creature is tapped", () => {
+    const b = board();
+    const bears = b.play("Grizzly Bears", 1);
+    const whip = b.play("Mind Whip", 0);
+    attach(b.game, whip, bears);
+    const life = b.game.players[1]!.life;
+    step(b, 1, Step.UPKEEP);
+    resolveAll(b);
+    expect(b.game.players[1]!.life).toBe(life - 2);
+    expect(now(b.game, bears).tapped).toBe(true);
+  });
+
+  it("Mind Whip: that player pays {3} from their own lands, and nothing else happens", () => {
+    const b = board();
+    const bears = b.play("Grizzly Bears", 1);
+    const lands = [b.play("Forest", 1), b.play("Forest", 1), b.play("Forest", 1)];
+    const mine = b.play("Forest", 0);
+    const whip = b.play("Mind Whip", 0);
+    attach(b.game, whip, bears);
+    const life = b.game.players[1]!.life;
+    step(b, 1, Step.UPKEEP);
+    resolveAll(b);
+    expect(b.game.players[1]!.life).toBe(life);
+    expect(lands.map((l) => now(b.game, l).tapped)).toEqual([true, true, true]);
+    expect(now(b.game, mine).tapped).toBe(false);
+    expect(now(b.game, bears).tapped).toBe(false);
+  });
+
+  it("Apathy stays off: a discard from an empty hand would count as done for 'If the player does'", () => {
+    const ability = extraDocument("Apathy").faces[0]!.abilities!.find((a) => (a.text ?? "").startsWith("At the beginning"))!;
     expect(JSON.stringify(ability.effects)).toContain("unread-trigger");
   });
 });
@@ -982,5 +1010,26 @@ describe('"deals damage to a player or planeswalker"', () => {
     expect(counters(now(b.game, rats), "+1/+1")).toBe(2);
     hit(bears);
     expect(triggersFrom(b, vraska)).toBe(0);
+  });
+});
+
+describe('"that player may pay ... If the player does"', () => {
+  it("Mtenda Lion: the defending player pays {U} from their own Island; one who declines doesn't", () => {
+    for (const pays of [true, false]) {
+      const b = board();
+      const lion = b.play("Mtenda Lion", 0);
+      const island = b.play("Island", 1);
+      const mine = b.play("Island", 0);
+      if (!pays) b.game.agents.set(1, Object.assign(new PassingAgent(), { chooseOptional: () => false }));
+      b.game.phase = Phase.COMBAT;
+      b.game.step = Step.DECLARE_ATTACKERS;
+      b.game.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map([[lion.id, 1]]) }));
+      declareAttackers(b.game);
+      settle(b.game);
+      expect(triggersFrom(b, lion)).toBe(1);
+      resolveAll(b);
+      expect(now(b.game, island).tapped).toBe(pays);
+      expect(now(b.game, mine).tapped).toBe(false);
+    }
   });
 });

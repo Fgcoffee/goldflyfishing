@@ -1770,6 +1770,20 @@ things, which I haven't started (for the auditor to decide):
   read); "a Spirit card or a card with disturb" (Shipwreck Sifters: no
   noun disjunction with a keyword); "whenever you fully unlock a Room"
   (unlocking isn't built).
+- **Bodies (24 Dec): "that player may pay ... If the player does / If
+  they don't".** "If they do", "if the player does", "if that player does"
+  are read as IF_YOU_DO, but only right after one other player's "may pay"
+  (a `Stream` flag set by `_effect_run`): the player the instruction names
+  chooses and pays from their own mana (CR 608.2d; both engines make them
+  the resolution's "you" for the offer), and a payment records whether it
+  was made, which is what "if they do" asks (CR 608.2c). Mind Whip (its
+  refusal in the enchanted-controller step trigger is lifted), Dance of the
+  Dead, Unifying Theory, Mtenda Lion. Refused: Apathy's "may discard a card
+  at random. If the player does" (a discard from an empty hand counts as
+  done in both engines: DISCARD sets no did-it), Paralyze ("untap the
+  creature" isn't read as the enchanted creature), "each opponent may ...
+  If they do" (that choice is still the controller's), and every other
+  "if they do" (after an instruction that isn't such an offer: unchanged).
 - **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
   blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
   both engines once for each (blocker, attacker) pair with the attacker as
