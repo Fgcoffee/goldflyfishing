@@ -445,6 +445,13 @@ def _entry_origin(stream: Stream, subject):
     Returns ``(subject, zones)``; no zones when nothing is named."""
     from dataclasses import replace as _r
 
+    if stream.accept_phrase("from anywhere other than your hand"):
+        # "a land you control enters from anywhere other than your hand"
+        # (The Lost and the Damned): any zone but a hand - its owner's, the
+        # only hand it could come from (CR 400.3). A token, put onto the
+        # battlefield from no zone (CR 111.1), isn't counted: the engines'
+        # origin check needs a zone, so this errs towards firing less.
+        return subject, frozenset(zone for zone in Zone if zone is not Zone.HAND)
     for phrase, zone, yours in (
         ("from a graveyard", Zone.GRAVEYARD, False),
         ("from your graveyard", Zone.GRAVEYARD, True),

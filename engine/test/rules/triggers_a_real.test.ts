@@ -751,3 +751,24 @@ describe("a spell that targets you or a creature you control: Reparations, Danit
     expect(castPlain(fresh, 0, "Giant Growth", [Color.GREEN], 0, [[bears.id]])).toBe(1);
   });
 });
+
+describe("a land enters from anywhere other than your hand or you cast a spell from there: The Lost and the Damned", () => {
+  it("a Swamp played from hand and Think Twice from hand don't; a Swamp returned from the graveyard and Think Twice flashed back do", () => {
+    const b = board();
+    b.play("The Lost and the Damned", 0);
+    const fromHand = createObject(b.game, extraCard("Swamp"), 0, Zone.HAND);
+    const before = b.game.stack.length;
+    expect(playLand(b.game, 0, { kind: ActionKind.PLAY_LAND, source: fromHand.id, faceIndex: 0 } as never)).toBe(true);
+    settle(b.game);
+    expect(b.game.stack.length - before).toBe(0);
+    expect(castThinkTwice(b, 0, Zone.HAND)).toBe(0);
+    resolveAll(b);
+    const buried = createObject(b.game, extraCard("Swamp"), 0, Zone.GRAVEYARD);
+    moveObject(b.game, buried, Zone.BATTLEFIELD);
+    const mark = b.game.stack.length;
+    settle(b.game);
+    expect(b.game.stack.length - mark).toBe(1);
+    resolveAll(b);
+    expect(castThinkTwice(b, 0, Zone.GRAVEYARD)).toBe(1);
+  });
+});

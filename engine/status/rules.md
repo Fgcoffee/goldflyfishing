@@ -1287,6 +1287,17 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (24 Dec): "a land you control enters from anywhere
+  other than your hand or you cast a spell from anywhere other than your
+  hand".** The land's origin is any zone but a hand - its owner's, the
+  only hand it could come from (CR 400.3) - on the ENTERS_BATTLEFIELD
+  event's origin (`from_zones`); the spell half was already read
+  (`not_cast_from`, CR 601.2a), and the two are alternatives (CR 603.2).
+  The Lost and the Damned loses approximate-trigger. Doubt: a land token
+  comes from no zone (CR 111.1) and isn't counted - errs towards firing
+  less. Tests: `triggers_a_real.test.ts` (a Swamp played and Think Twice
+  cast from the hand don't; a Swamp put onto the battlefield from the
+  graveyard and Think Twice flashed back do).
 - **Triggers, list A (23 Dec): "a spell that targets you or a creature
   you control", "an opponent or a creature an opponent controls", "an
   Equipment spell or a spell that targets a creature you control".** New
