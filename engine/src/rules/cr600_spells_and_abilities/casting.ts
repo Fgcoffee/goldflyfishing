@@ -282,7 +282,7 @@ function activate(game: Game, playerId: PlayerId, act: Action, source: GameObjec
   let targets: readonly (readonly number[])[] = act.targets;
   if (abilityIsTargeted(ability)) {
     if (targets.length === 0) {
-      const nodes = targetedNodes(effects, chosenModes.length > 0 ? chosenModes : null);
+      const nodes = targetedNodes(effects, chosenModes.length > 0 ? chosenModes : null, { game, controller: playerId, source });
       targets = chooseTargets(game, source, nodes, playerId);
       nodes.forEach((node, i) => {
         // CR 601.2c: unless the text's number of targets is 0 ("X targets", X = 0).
@@ -292,7 +292,7 @@ function activate(game: Game, playerId: PlayerId, act: Action, source: GameObjec
     validateAbilityTargets(game, source, ability, targets, chosenModes);
   }
   // CR 602.2b, 601.2d: the division of anything divided, announced with the targets.
-  const division = announceDivision(game, source, targetedNodes(effects, chosenModes.length > 0 ? chosenModes : null), targets, playerId);
+  const division = announceDivision(game, source, targetedNodes(effects, chosenModes.length > 0 ? chosenModes : null, { game, controller: playerId, source }), targets, playerId);
   // A fresh record per activation.
   source.costPaidObjects = [];
   payActivation(game, source, ability, xValue);

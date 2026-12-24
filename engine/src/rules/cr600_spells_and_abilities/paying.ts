@@ -57,6 +57,7 @@ import {
   checkPayable,
   chooseCounterBearer,
   chooseExiled,
+  choosePayment,
   choosePermanents,
   componentAmount,
   costPermanents,
@@ -336,7 +337,7 @@ export function payComponent(game: Game, playerId: PlayerId, component: CostComp
     } else if (candidates.length < wanted) {
       throw new CastError("not enough permanents to tap");
     } else {
-      chosen = candidates.slice(0, wanted);
+      chosen = choosePayment(game, playerId, candidates, wanted);
     }
     for (const obj of chosen) {
       obj.tapped = tapping;
@@ -388,7 +389,7 @@ export function payComponent(game: Game, playerId: PlayerId, component: CostComp
         charsManaValue(chars(game, a)) - charsManaValue(chars(game, b)) ||
         a.id - b.id,
     );
-    for (const obj of ordered.slice(0, amount)) {
+    for (const obj of choosePayment(game, playerId, ordered, amount)) {
       recordPaid(game, context, obj);
       exile(game, obj, { source: context.id });
     }
@@ -555,13 +556,8 @@ export function payCost(game: Game, playerId: PlayerId, cost: Cost, options: { s
       }
     } else if ((kind === CostKind.SACRIFICE || kind === CostKind.RETURN_TO_HAND) && component.filter != null) {
       const candidates = costPermanents(game, playerId, component, source);
-      const agent = agentFor(game, playerId) as CostPermanentChooser | null;
-      let picked = agent?.chooseCostPermanents?.(game, playerId, candidates, amount) ?? null;
-      if (!picked || picked.length !== amount) {
-        picked = [...candidates]
-          .sort((a, b) => charsManaValue(chars(game, a)) - charsManaValue(chars(game, b)) || a.id - b.id)
-          .slice(0, amount);
-      }
+      const cheapestFirst = [...candidates].sort((a, b) => charsManaValue(chars(game, a)) - charsManaValue(chars(game, b)) || a.id - b.id);
+      const picked = choosePayment(game, playerId, cheapestFirst, amount);
       for (const obj of picked) {
         if (kind === CostKind.SACRIFICE) sacrifice(game, obj, { source });
         else bounce(game, obj, { source });

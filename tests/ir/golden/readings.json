@@ -200,7 +200,7 @@
  "Blasphemous Act": [
   {
    "oracle": "This spell costs {1} less to cast for each creature on the battlefield.",
-   "understood": "Object (this permanent itself) costs -1 times the number of all creature to cast."
+   "understood": "Continuously: object (this permanent itself) costs -1 times the number of all creature to cast."
   },
   {
    "oracle": "this deals 13 damage to each creature.",

@@ -102,6 +102,8 @@ export interface TotalCost {
   xValue: number;
   isAlternative: boolean;
   manaReduction: ManaCost;
+  /** "This effect reduces only the amount of colored mana you pay": nothing of it comes off the generic mana. */
+  coloredReduction: ManaCost;
   unpayable: boolean;
   /** CR 609.4b: mana of any type can be spent on it. */
   anyType: boolean;
@@ -116,6 +118,7 @@ export function newTotalCost(fields: Partial<TotalCost> = {}): TotalCost {
     xValue: 0,
     isAlternative: false,
     manaReduction: ZERO_COST,
+    coloredReduction: ZERO_COST,
     unpayable: false,
     anyType: false,
     ...fields,
@@ -135,6 +138,7 @@ export const isPayable = (total: TotalCost): boolean => !total.unpayable || tota
 export function finalMana(total: TotalCost): ManaCost {
   let cost = substituteX(total.base, total.xValue);
   cost = increasedBy(cost, total.increase);
+  if (!isEmpty(total.coloredReduction)) cost = reducedByMana(cost, total.coloredReduction, true);
   if (!isEmpty(total.manaReduction)) cost = reducedByMana(cost, total.manaReduction);
   cost = reducedBy(cost, total.reduction);
   return total.anyType ? ofAnyType(cost) : cost;

@@ -152,7 +152,7 @@ export function abilityTargetsAvailable(game: Game, source: GameObject, ability:
   const effects = list(ability.effects);
   const modal = modalEffect(effects);
   if (modal !== null && legalModes(game, source, modal, player).length === 0) return false;
-  const nodes = targetedNodes(effects, []);
+  const nodes = targetedNodes(effects, [], { game, controller: player, source });
   for (const node of nodes) {
     if (targetOptional(node) || includesPlayers(node.targets)) continue;
     if (candidatesFor(game, source, node, player).length === 0) return false;

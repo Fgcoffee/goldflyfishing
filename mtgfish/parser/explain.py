@@ -22,7 +22,7 @@ from __future__ import annotations
 from ..rules.cr600_spells_and_abilities.abilities import Ability, AbilityKind
 from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
 from ..rules.kernel.enums import Duration, Timing, Zone
-from ..rules.kernel.query import ObjectFilter, PlayerFilter, Value
+from ..rules.kernel.query import ObjectFilter, PlayerFilter, Value, ValueKind
 
 
 def explain_ability(ability: Ability) -> str:
@@ -448,7 +448,17 @@ def _control_flow(effect: Effect) -> str | None:
             text += f"; otherwise {_effects(effect.otherwise)}"
         return text
     if kind is EffectKind.REPEAT:
-        return f"do this {_amount(effect.amount)} times: {_effects(effect.children)}"
+        amount = effect.amount
+        if amount.kind is ValueKind.COUNT and amount.operands == ():
+            # One player or object at a time: the body's "that player" and
+            # "it" are about that one.
+            if amount.filter is not None:
+                what = amount.filter.describe().removeprefix("all ")
+                return f"for each {what}: {_effects(effect.children)}"
+            if amount.players is not None:
+                who = str(amount.players).removeprefix("each ")
+                return f"for each {who}: {_effects(effect.children)}"
+        return f"do this {_amount(amount)} times: {_effects(effect.children)}"
     if kind is EffectKind.UNLESS_PAYS:
         who = _who(effect)
         return (
@@ -550,6 +560,19 @@ def _one_shot(effect: Effect, who: str, amount: str, objects: str) -> str | None
         return f"put {amount} {_counter(effect)} counter(s){split} {objects}"
     if kind is EffectKind.REMOVE_COUNTERS:
         return f"remove {amount} {_counter(effect)} counter(s) from {objects}"
+    if kind is EffectKind.MOVE_COUNTERS:
+        take, put = effect.children
+        many = "any number of" if effect.up_to else "all" if effect.amount.kind is ValueKind.COUNTERS else amount
+        what = f"{_counter(effect)} counter(s)" if effect.counter_type else "counter(s)"
+        return f"move {many} {what} from {_objects(take)} onto {_objects(put)}"
+    if kind is EffectKind.ATTACH:
+        if effect.children:
+            what = _objects(effect.children[0])
+        elif effect.attached_to is not None:
+            what = explain_filter(effect.attached_to)
+        else:
+            what = "this permanent"
+        return f"attach {what} to {objects}"
     if kind is EffectKind.PROLIFERATE:
         return "proliferate"
     if kind is EffectKind.DOUBLE_COUNTERS:
@@ -705,7 +728,11 @@ def _continuous(effect: Effect, objects: str) -> str | None:
         verb = "can't" if kind is EffectKind.RESTRICTION else "may"
         return f"{objects} {verb} {rules}{duration}"
     if kind is EffectKind.MODIFY_COST:
-        return f"{objects} costs {_signed(effect.amount)} to cast{duration}"
+        change = _signed(effect.amount)
+        if effect.mana_produced:
+            change = f"{change} times {''.join(effect.mana_produced)}"
+        only = f" ({', '.join(effect.keywords)})" if effect.keywords else ""
+        return f"{objects} costs {change} to cast{only}{duration}"
     if kind is EffectKind.REPLACEMENT:
         if effect.replacement_kind:
             return f"replacement - {_replacement(effect)}{_gated(effect)}{duration}"

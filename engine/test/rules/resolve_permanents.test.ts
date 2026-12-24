@@ -49,12 +49,14 @@ describe("the stack and permanents", () => {
     expect(player(board.game, 1).graveyard).toHaveLength(1);
   });
 
-  it("attach the source to a target", () => {
+  it("attach the source to a target, if it is an Aura, Equipment or Fortification (CR 701.3b)", () => {
     const board = new Board();
     const bears = board.play("Grizzly Bears");
-    const aura = board.play("Levitation");
-    execute(newResolution(board.game, aura.id, 0, { targets: [[bears.id]] }), [E("ATTACH", { targets: ALL_CREATURES, is_targeted: true })]);
-    expect(aura.attachedTo).toBe(bears.id);
+    const [equipment, enchantment] = [board.play("Bonesplitter"), board.play("Levitation")];
+    for (const source of [equipment, enchantment]) {
+      execute(newResolution(board.game, source.id, 0, { targets: [[bears.id]] }), [E("ATTACH", { targets: ALL_CREATURES, is_targeted: true })]);
+    }
+    expect([equipment.attachedTo, enchantment.attachedTo]).toEqual([bears.id, 0]);
   });
 });
 

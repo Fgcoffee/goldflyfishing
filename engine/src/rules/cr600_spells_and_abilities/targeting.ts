@@ -25,6 +25,8 @@ import { constantOf, dividesDamage, includesPlayers, isTargeted, playerFilter, t
 import { characteristicsOf } from "./layers";
 
 const CHOOSE_MODE: number = ir("EffectKind.CHOOSE_MODE");
+const REPEAT: number = ir("EffectKind.REPEAT");
+const COUNT: number = ir("ValueKind.COUNT");
 const SPELL: number = ir("AbilityKind.SPELL");
 const OPPONENT_SCOPES = new Set([PlayerScopeValues.OPPONENT, PlayerScopeValues.EACH_OPPONENT, PlayerScopeValues.TARGET_OPPONENT]);
 
@@ -39,8 +41,10 @@ const TRIGGERS_LATER: ReadonlySet<number> = new Set([ir("EffectKind.REFLEXIVE_TR
  * Targeted effect nodes in the order the resolver reaches them. CR 700.2c:
  * with modes chosen, only theirs; `null` (nothing chosen yet) is every mode.
  * A `same_target` node holds no slot of its own (CR 115.3).
+ * "For each opponent, destroy up to one target artifact that player controls"
+ * is a slot for each opponent (`eachSeat`), so it asks whose instruction it is.
  */
-export function targetedNodes(effects: readonly Effect[], chosenModes: readonly number[] | null = null): Effect[] {
+export function targetedNodes(effects: readonly Effect[], chosenModes: readonly number[] | null, whose: Announcer): Effect[] {
   const out: Effect[] = [];
   const visit = (node: Effect): void => {
     const children = list(node.children);
@@ -54,10 +58,69 @@ export function targetedNodes(effects: readonly Effect[], chosenModes: readonly 
     // CR 603.3d, 603.7: a "when you do" ability or a delayed one has its
     // targets chosen as it goes on the stack, not now.
     if (TRIGGERS_LATER.has(num(node.kind))) return;
+    const seats = eachSeat(whose, node);
+    if (seats !== null) {
+      if (!children.some(containsTargeted)) return;
+      out.push(...slotsOfEachSeat(whose, seats, children, chosenModes));
+      return;
+    }
     for (const child of [...children, ...list(node.otherwise)]) visit(child);
   };
   for (const effect of effects) visit(effect);
   return out;
+}
+
+/** Whose instruction is being announced or carried out, and what it is an instruction of. */
+export interface Announcer {
+  readonly game: Game;
+  readonly controller: PlayerId;
+  readonly source?: GameObject | undefined;
+}
+
+/**
+ * The players a "for each opponent, ..." / "for each player, ..." goes
+ * through, or null for anything else. In seat order from the controller, with
+ * those who have left: the number of targets is settled as they are announced
+ * and doesn't change (CR 601.2c), so a slot stays its player's.
+ */
+export function eachSeat(whose: Announcer, node: Effect): PlayerId[] | null {
+  if (num(node.kind) !== REPEAT || node.amount == null || num(node.amount.kind) !== COUNT || node.amount.players == null) return null;
+  const all = whose.game.players.map((p) => p.id);
+  const from = Math.max(0, all.indexOf(whose.controller));
+  const seats = [...all.slice(from), ...all.slice(0, from)];
+  return OPPONENT_SCOPES.has(num(node.amount.players.scope)) ? seats.filter((p) => p !== whose.controller) : seats;
+}
+
+const SPECIFIC_PLAYER: number = ir("ControllerRelation.SPECIFIC");
+
+/** The same instruction with "that player" in what it describes made this player. */
+export function aboutPlayer<T>(node: T, pid: PlayerId): T {
+  if (node === null || typeof node !== "object") return node;
+  if (Array.isArray(node)) return node.map((x) => aboutPlayer(x, pid)) as T;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(node)) out[k] = aboutPlayer(v, pid);
+  // The one field names the player for the controller and the owner alike.
+  if (out.$ === "ObjectFilter" && out.controller_specific == null && [out.controller, out.owner].some((r) => num(r as never) === SPECIFIC_PLAYER)) {
+    out.controller_specific = pid;
+  }
+  return out as T;
+}
+
+/**
+ * One group of slots for each player. A player with nothing that can be
+ * targeted has no target chosen for them; with nobody to choose for, the
+ * instruction can't be announced (CR 601.2c, 603.3d).
+ */
+function slotsOfEachSeat(whose: Announcer, seats: readonly PlayerId[], children: readonly Effect[], chosenModes: readonly number[] | null): Effect[] {
+  const slots = seats.flatMap((pid) => targetedNodes(children.map((c) => aboutPlayer(c, pid)), chosenModes, whose));
+  const { game, controller, source } = whose;
+  const available = slots.map((slot) => {
+    if (targetOptional(slot) || slot.targets == null) return true;
+    if (source !== undefined) return candidatesFor(game, source, slot, controller).length > 0;
+    return matchHooks().find(game, slot.targets, { controller }).length > 0;
+  });
+  if (!available.includes(true)) return slots;
+  return slots.map((slot, i) => (available[i] ? slot : { ...slot, targets: { ...slot.targets!, up_to: true } }));
 }
 
 /** The effects of a spell's spell abilities (CR 113.6a), "each" for "target" if overloaded (CR 702.96b). */
@@ -95,7 +158,7 @@ const chosenOrNull = (modes: readonly number[]): readonly number[] | null => (mo
 
 /** A spell's targeted nodes in announcement order; an Aura's enchant target first (CR 303.4a). */
 export function targetingEffects(game: Game, spell: GameObject): Effect[] {
-  const nodes = targetedNodes(spellEffects(game, spell), chosenOrNull(spell.chosenModes));
+  const nodes = targetedNodes(spellEffects(game, spell), chosenOrNull(spell.chosenModes), { game, controller: spell.controller, source: spell });
   const enchant = auraTargetEffect(characteristicsOf(game, spell));
   if (enchant !== null) nodes.unshift(enchant);
   return nodes;
@@ -157,8 +220,8 @@ export function targetablePlayers(game: Game, spec: PlayerFilter | null, playerI
 }
 
 /** The targeted nodes of one activated or triggered ability. */
-export function abilityTargetingEffects(ability: Ability, chosenModes: readonly number[] | null = null): Effect[] {
-  return targetedNodes(list(ability.effects), chosenModes);
+export function abilityTargetingEffects(ability: Ability, chosenModes: readonly number[] | null, whose: Announcer): Effect[] {
+  return targetedNodes(list(ability.effects), chosenModes, whose);
 }
 
 const required = (effect: Effect): boolean => !targetOptional(effect);
@@ -337,7 +400,7 @@ export function checkDistinctTargets(effects: readonly Effect[], targets: Target
 
 /** CR 601.2c: a spell can't be cast without legal targets for every target it requires. */
 export function validateTargets(game: Game, spell: GameObject, targets: Targets): void {
-  const effects = targetedNodes(spellEffects(game, spell), chosenOrNull(spell.chosenModes));
+  const effects = targetedNodes(spellEffects(game, spell), chosenOrNull(spell.chosenModes), { game, controller: spell.controller, source: spell });
   if (targets.length < effects.length) throw new CastError("not every required target was chosen");
   checkDistinctTargets(effects, targets);
   effects.forEach((effect, index) => {
@@ -449,7 +512,7 @@ export function validateAbilityTargets(
   targets: Targets,
   chosenModes: readonly number[] = [],
 ): void {
-  const effects = targetedNodes(list(ability.effects), chosenOrNull(chosenModes));
+  const effects = targetedNodes(list(ability.effects), chosenOrNull(chosenModes), { game, controller: source.controller, source });
   if (targets.length < effects.length) throw new CastError("not every required target was chosen");
   checkDistinctTargets(effects, targets);
   effects.forEach((effect, index) => {

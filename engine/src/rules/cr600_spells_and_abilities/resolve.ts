@@ -11,6 +11,7 @@
  */
 
 import { PlayerScopeValues } from "../../ir";
+import { DEFAULTS } from "../../ir/defaults";
 import type { Ability, Condition, Cost, CostComponent, Effect, ObjectFilter, PlayerFilter, Restriction, TokenSpec, TriggerCondition, Value } from "../../ir";
 import {
   becomeChosenCharacteristics,
@@ -20,7 +21,7 @@ import {
   replacementFromEffect,
 } from "./replacement";
 import { CONSUMING_COSTS, CostKind } from "../cr100_game_concepts/costs";
-import { startEngines } from "../cr100_game_concepts/player";
+import { addPlayerCounters, playerCounterKinds, startEngines, type Player } from "../cr100_game_concepts/player";
 import { CardType, Color, Duration, Layout, LossReason, Phase, Step, Supertype, Zone } from "../../kernel/enums";
 import { becomeSolved, classLevel, flip, setClassLevel } from "../cr300_card_types/card_types";
 import { venture } from "../cr300_card_types/dungeons";
@@ -31,7 +32,7 @@ import { timesPaid, WARPED } from "../cr700_additional_rules/paid_costs";
 import { delayedTrigger, pendingTrigger } from "./triggers";
 import { CastError } from "./cast_error";
 import { castSpell, playLand } from "./casting";
-import { candidatesFor, targetedNodes } from "./targeting";
+import { aboutPlayer, candidatesFor, eachSeat, targetedNodes, type Announcer } from "./targeting";
 import { manifest, manifestDread, turnFaceDown, turnFaceUp } from "../cr700_additional_rules/face_down";
 import { isStillPaired, pair } from "../cr700_additional_rules/soulbond";
 import { randint, randrange, shuffle } from "../../kernel/random";
@@ -59,6 +60,7 @@ import {
 } from "../../kernel/game";
 import { becomePrepared } from "../cr700_additional_rules/preparation";
 import { takeInitiative } from "../cr700_additional_rules/designations";
+import { mayBeAttachedTo } from "../cr700_additional_rules/sba";
 import { addCounters as putObjectCounters, counterCount, isLive, isPermanent, latestObject, ObjectKind, objectText, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { allocateTimestamp, isPlayerTarget, NO_OBJECT, NO_PLAYER, targetPlayer, type ObjectId, type PlayerId } from "../../kernel/ids";
@@ -99,6 +101,7 @@ import { flag, ir, irEqual, list, num, str } from "../ir_read";
 import { givePermission, mayPlayAnotherLand } from "../play_permissions";
 import { parseManaSymbol } from "../mana/cost";
 import { addMana, manaKind, manaKindKey, poolSnapshot, type ManaKind, type ManaRestriction } from "../mana/pool";
+import { greatestPayable, readsX, withX, type XChooser } from "../cr100_game_concepts/x_value";
 import { constantOf, dividesDamage, isTargeted, targetsAPlayer, targetsItsPlayer, walk } from "./effect_props";
 import { characteristicsOf, copiableCharacteristics, EFFECT_LAYERS, intrinsicAbilities, layerFor, printedCharacteristics } from "./layers";
 import { attackers } from "../cr500_turn_structure/combat";
@@ -115,6 +118,7 @@ const EK = {
   GAIN_LIFE: ir("EffectKind.GAIN_LIFE") as number,
   FIGHT: ir("EffectKind.FIGHT") as number,
   SACRIFICE: ir("EffectKind.SACRIFICE") as number,
+  REPEAT: ir("EffectKind.REPEAT") as number,
 };
 const PS = PlayerScopeValues as Record<string, number>;
 
@@ -243,6 +247,7 @@ export function execute(resolution: Resolution, effects: readonly Effect[]): voi
     // payment here records its own answer.
     if (asked) resolution.didIt = null;
     const before = eventsEmitted;
+    const both = countsWhatWasActedOn(effect) && countsWhatWasActedOn(following) ? resolution.remembered : null;
     // "If you do, A. If you don't, B.": questions side by side are about the
     // same step, whatever A did.
     const again = following !== undefined && ASKS_WHETHER_DONE.has(num(following.kind)) && ASKS_WHETHER_DONE.has(num(effect.kind));
@@ -259,6 +264,7 @@ export function execute(resolution: Resolution, effects: readonly Effect[]): voi
     } else {
       executeOne(resolution, effect);
     }
+    if (both !== null) resolution.remembered = both;
     if (step !== null) {
       resolution.remembered = step.remembered;
       resolution.didIt = step.didIt;
@@ -282,7 +288,7 @@ const ASKS_WHETHER_DONE: ReadonlySet<number> = new Set(
 
 /** Instructions announced as events whenever they do anything, so nothing announced is nothing done. */
 const ANNOUNCED_IF_DONE: ReadonlySet<number> = new Set(
-  ["SACRIFICE", "DISCARD", "EXILE", "RETURN_TO_HAND", "DESTROY", "PUT_ONTO_BATTLEFIELD", "TAP", "UNTAP", "MILL", "REMOVE_COUNTERS"].map(
+  ["SACRIFICE", "DISCARD", "EXILE", "RETURN_TO_HAND", "DESTROY", "PUT_ONTO_BATTLEFIELD", "TAP", "UNTAP", "MILL", "REMOVE_COUNTERS", "MOVE_COUNTERS"].map(
     (name) => ir(`EffectKind.${name}`),
   ),
 );
@@ -292,8 +298,32 @@ const ANNOUNCED_IF_DONE: ReadonlySet<number> = new Set(
  * chosen with the rest (CR 601.2c), and what comes after has its own.
  */
 function skipTargets(resolution: Resolution, effects: readonly Effect[]): void {
+  resolution.targetIndex += slotsHeld(resolution, effects);
+}
+
+function slotsHeld(resolution: Resolution, effects: readonly Effect[]): number {
   const modes = resolution.stackObject?.chosenModes ?? [];
-  resolution.targetIndex += targetedNodes(effects, modes.length > 0 ? modes : null).length;
+  return targetedNodes(effects, modes.length > 0 ? modes : null, announcerOf(resolution)).length;
+}
+
+const announcerOf = (resolution: Resolution): Announcer => ({
+  game: resolution.game,
+  controller: resolution.controller,
+  source: resolution.game.objects.get(resolution.source),
+});
+
+/**
+ * Instructions that may be carried out several times, or not at all ("unless
+ * that player pays"), but whose targets were chosen once: each time acts on
+ * the same ones, and what follows has its own.
+ */
+function onTheSameTargets(resolution: Resolution, effects: readonly Effect[], body: (again: () => void) => void): void {
+  const at = resolution.targetIndex;
+  body(() => {
+    resolution.targetIndex = at;
+    execute(resolution, effects);
+  });
+  resolution.targetIndex = at + slotsHeld(resolution, effects);
 }
 
 function forbidsRegeneratingThem(following: readonly Effect[]): boolean {
@@ -321,7 +351,71 @@ function tallyEvents(game: Game): Map<number, number> {
   return totals;
 }
 
+/** Instructions whose objects a later "that many" can count. */
+const ACTS_ON_OBJECTS: ReadonlySet<number> = new Set(
+  [
+    "SACRIFICE", "DISCARD", "EXILE", "DESTROY", "RETURN_TO_HAND", "PUT_ONTO_BATTLEFIELD", "TAP", "UNTAP",
+    "MOVE_ZONE", "PUT_ON_LIBRARY", "SEARCH_LIBRARY",
+  ].map((n) => ir(`EffectKind.${n}` as never) as number),
+);
+/** Instructions whose amount a later "that many" / "that much" can mean. */
+const DOES_AN_AMOUNT: ReadonlySet<number> = new Set(
+  ["DRAW", "MILL", "GAIN_LIFE", "LOSE_LIFE"].map((n) => ir(`EffectKind.${n}` as never) as number),
+);
+const EVENT_AMOUNT: number = ir("ValueKind.EVENT_AMOUNT");
+
+function readsEventAmount(node: unknown): boolean {
+  if (node === null || typeof node !== "object") return false;
+  if (Array.isArray(node)) return node.some(readsEventAmount);
+  const o = node as Record<string, unknown>;
+  return (o.$ === "Value" && num(o.kind as never) === EVENT_AMOUNT) || Object.values(o).some(readsEventAmount);
+}
+
+/**
+ * Whether how many an instruction acts on isn't settled by its words: "any
+ * number of creatures", "all creatures you control", "up to two cards" - not
+ * "it" or "a creature", which leave "that many" to the event (RMS Titanic).
+ */
+function actsOnHowMany(effect: Effect): boolean {
+  const kind = num(effect.kind);
+  const spec = effect.targets;
+  if (!ACTS_ON_OBJECTS.has(kind)) return false;
+  if (spec == null) return kind === ir("EffectKind.DISCARD") && constantOf(effect.amount ?? { $: "Value" }) === null && !readsEventAmount(effect.amount);
+  if (flag(spec.remembered) || flag(spec.source_only) || flag(spec.trigger_source)) return false;
+  if (flag(spec.up_to)) return true;
+  if (spec.count != null) return constantOf(spec.count) !== 1;
+  return kind !== ir("EffectKind.SEARCH_LIBRARY") && (!isTargeted(effect) || targetsItsPlayer(effect));
+}
+
+/**
+ * One instruction, noting how many it acted on or how much it did: what the
+ * next one's "that many" means (CR 608.2c). "Sacrifice any number of
+ * permanents you control, then draw that many cards" (Pitiless Carnage).
+ */
 export function executeOne(resolution: Resolution, effect: Effect): void {
+  if (actsOnHowMany(effect)) {
+    const before = resolution.remembered;
+    resolution.remembered = before.slice();
+    const unchanged = resolution.remembered;
+    executeAndTally(resolution, effect);
+    const did = resolution.remembered !== unchanged;
+    if (!did) resolution.remembered = before;
+    resolution.eventAmount = did ? resolution.remembered.length : 0;
+    return;
+  }
+  if (DOES_AN_AMOUNT.has(num(effect.kind)) && constantOf(effect.amount ?? { $: "Value" }) === null && !readsEventAmount(effect.amount)) {
+    const cursor = resolution.targetIndex;
+    const who = playersOf(resolution, effect)[0] ?? resolution.controller;
+    const amount = amountFor(resolution, effect, who, amountOf(resolution, effect));
+    resolution.targetIndex = cursor;
+    executeAndTally(resolution, effect);
+    resolution.eventAmount = Math.max(0, amount);
+    return;
+  }
+  executeAndTally(resolution, effect);
+}
+
+function executeAndTally(resolution: Resolution, effect: Effect): void {
   if (!TALLIED.has(num(effect.kind))) {
     executeOneInner(resolution, effect);
     return;
@@ -437,8 +531,9 @@ export function objectsOf(resolution: Resolution, effect: Effect, chosen: readon
       players = new Set(targetedPlayers(legalOnes(resolution, effect, chosen)));
       resolution.chosenPlayers = [...players];
     }
+    // "All creatures target opponent controls": "that player" is known only now.
     return matchHooks()
-      .find(game, spec!, scope)
+      .find(game, spec!, { ...scope, thatPlayer: boundPlayer(resolution) })
       .filter((obj) => players.has(obj.zone === Zone.BATTLEFIELD ? obj.controller : obj.owner));
   }
   if (isTargeted(effect)) {
@@ -492,21 +587,18 @@ export interface ObjectChooser {
 
 /** An untargeted effect that names a number affects that many, chosen by its controller. */
 function narrowedToCount(resolution: Resolution, effect: Effect, matching: GameObject[]): GameObject[] {
+  const { game, controller } = resolution;
   const spec = effect.targets;
-  if (spec != null && spec.count == null && flag(spec.up_to) && matching.length > 0) {
-    return anyNumberOf(resolution.game, resolution.controller, effect, matching);
-  }
-  if (spec == null || spec.count == null || matching.length <= 1) return matching;
+  const upTo = flag(spec?.up_to);
+  if (spec != null && spec.count == null && upTo && matching.length > 0) return anyNumberOf(game, controller, effect, matching);
+  if (spec == null || spec.count == null || matching.length === 0) return matching;
   const wanted = valueOf(resolution, spec.count);
-  if (wanted <= 0) return flag(spec.up_to) ? [] : matching; // CR 107.1b
-  if (wanted >= matching.length) return matching;
-  const agent = agentFor(resolution.game, resolution.controller) as ObjectChooser | null;
-  if (agent?.chooseObjects !== undefined) {
-    const picked = agent.chooseObjects(resolution.game, resolution.controller, effect, [...matching], wanted) ?? [];
-    const kept = matching.filter((o) => picked.includes(o)).slice(0, wanted);
-    if (kept.length === wanted) return kept;
-  }
-  return matching.slice(0, wanted);
+  if (wanted <= 0) return upTo ? [] : matching; // CR 107.1b
+  const most = Math.min(wanted, matching.length);
+  if (most === matching.length && !upTo) return matching;
+  const picked = (agentFor(game, controller) as ObjectChooser | null)?.chooseObjects?.(game, controller, effect, [...matching], most) ?? null;
+  const kept = picked === null ? [] : matching.filter((o) => picked.includes(o)).slice(0, most);
+  return kept.length === most || (upTo && picked !== null) ? kept : matching.slice(0, most);
 }
 
 /** "Any number of": the player picks from none to all (CR 107.1c, 608.2d); all with no agent. */
@@ -602,12 +694,15 @@ function referredPlayers(resolution: Resolution, effect: Effect): PlayerId[] | n
     return unique(resolution.remembered.map((id) => lastKnown(resolution, id, owner))).filter((p) => p !== NO_PLAYER);
   }
   if (scope === PS.AFFECTED_CONTROLLER) {
-    // PORT: the guarded instruction's objects need `_objects`; its player
-    // targets are read now, without spending the cursor.
+    // "Counter target spell unless its controller pays {3}": who controls what
+    // the guarded instruction acts on, or the player it targets; read now,
+    // without spending the target.
     const guarded = list(effect.children)[0];
     if (guarded === undefined) return [];
     const cursor = resolution.targetIndex;
-    const players = isTargeted(guarded) ? targetedPlayers(targetsFor(resolution, guarded)) : [];
+    const players = targetsAPlayer(guarded)
+      ? targetedPlayers(legalOnes(resolution, guarded, targetsFor(resolution, guarded)))
+      : objectsOf(resolution, guarded).map((o) => o.controller);
     resolution.targetIndex = cursor;
     return living(resolution.game, unique(players));
   }
@@ -926,10 +1021,59 @@ registerExecutor(ir("EffectKind.CONDITIONAL"), (resolution, effect) => {
   if (mine !== null && resolution.remembered === mine && earlier.length > 0) resolution.remembered = earlier;
 });
 
-registerExecutor(ir("EffectKind.REPEAT"), (resolution, effect) => {
-  const times = Math.max(0, amountOf(resolution, effect));
-  for (let i = 0; i < times; i += 1) execute(resolution, list(effect.children));
+/**
+ * "For each opponent, destroy up to one target artifact that player controls";
+ * "for each creature destroyed this way, its controller creates a 1/1 Spirit":
+ * one player or object at a time (CR 608.2c), which "that player" / "it" is.
+ * What follows ("untap those creatures") is about what was done for all of them.
+ */
+registerExecutor(EK.REPEAT, (resolution, effect) => {
+  const { game } = resolution;
+  const children = list(effect.children);
+  if (isTargeted(effect)) playersOf(resolution, effect); // "for each creature target player controls"
+  const seats = eachSeat(announcerOf(resolution), effect);
+  const before = resolution.remembered;
+  const acted: ObjectId[] = [];
+  const noting = (it: ObjectId[], act: () => void): void => {
+    resolution.remembered = it;
+    act();
+    if (resolution.remembered !== it) acted.push(...resolution.remembered);
+  };
+  if (seats !== null) {
+    for (const pid of seats) {
+      const theirs = children.map((child) => aboutPlayer(child, pid));
+      if (player(game, pid).hasLost) skipTargets(resolution, theirs);
+      else noting(before.slice(), () => asThatPlayer(resolution, pid, () => execute(resolution, theirs)));
+    }
+  } else {
+    const each = countedOneByOne(resolution, effect);
+    onTheSameTargets(resolution, children, (again) => {
+      if (each !== null) for (const obj of each) noting([obj.id], again);
+      else for (let i = Math.max(0, amountOf(resolution, effect)); i > 0; i -= 1) noting(before.slice(), again);
+    });
+  }
+  resolution.remembered = acted.length > 0 ? acted : before;
 });
+
+const COUNT = ir("ValueKind.COUNT") as number;
+
+/** What "for each creature you control" / "for each card exiled this way" goes through, or null for a number of times. */
+function countedOneByOne(resolution: Resolution, effect: Effect): GameObject[] | null {
+  const { game, source, controller } = resolution;
+  const spec = effect.amount != null && num(effect.amount.kind) === COUNT ? effect.amount.filter : null;
+  if (spec == null) return null;
+  const scope = { source, controller, thatPlayer: boundPlayer(resolution) };
+  if (!flag(spec.remembered)) return matchHooks().find(game, spec, scope);
+  // As it was when it was acted on (CR 608.2h), wherever it is now.
+  const described = { ...spec, remembered: false, zones: { $set: [] }, count: null, up_to: false };
+  return [...new Set(resolution.remembered)]
+    .map((id) => game.objects.get(id))
+    .filter((obj): obj is GameObject => obj !== undefined && matchHooks().matches(game, obj, described, { ...scope, allowStale: true }));
+}
+
+/** "For each land card exiled this way, A. For each blue card exiled this way, B.": both about the cards exiled. */
+const countsWhatWasActedOn = (effect: Effect | undefined): boolean =>
+  effect !== undefined && num(effect.kind) === EK.REPEAT && flag(effect.amount?.filter?.remembered);
 
 /** "May" scopes still decided by the ability's controller. */
 const CONTROLLER_CHOOSES: ReadonlySet<number> = new Set([PS.YOU!, PS.EACH_PLAYER!, PS.EACH_OPPONENT!, PS.OPPONENT!]);
@@ -982,10 +1126,24 @@ function canBeDone(resolution: Resolution, effect: Effect): boolean {
     // "You may put it onto the battlefield if it's a creature card."
     return conditionHolds(resolution, effect) && allCanBeDone(resolution, list(effect.children));
   }
-  if (kind === ir("EffectKind.PAY_COST")) return effect.pay_cost == null || canPayCost(game, controller, costToPay(resolution, effect)!, { source: resolution.source });
+  if (kind === ir("EffectKind.PAY_COST")) {
+    if (effect.pay_cost == null) return true;
+    const cost = costToPay(resolution, effect)!;
+    return canPayCost(game, controller, choosesX(resolution, cost) ? withX(cost, 0) : withX(cost, xOf(resolution)), { source: resolution.source });
+  }
   if (kind === EK.LOSE_LIFE && str(effect.text).startsWith("pay ")) return player(game, controller).life >= amountOf(resolution, effect);
   const spec = effect.targets;
-  if (kind === ir("EffectKind.DISCARD") && spec == null) return player(game, controller).hand.length >= Math.max(1, amountOf(resolution, effect));
+  if (kind === ir("EffectKind.DISCARD")) {
+    if (spec == null) return player(game, controller).hand.length >= Math.max(1, amountOf(resolution, effect));
+    // "You may discard a creature card": one has to be there.
+    return flag(spec.up_to) || describedInHand(resolution, effect, controller).length >= (spec.count == null ? 1 : valueOf(resolution, spec.count));
+  }
+  if (kind === ir("EffectKind.MOVE_COUNTERS")) {
+    const from = list(effect.children)[0]?.targets;
+    const source = game.objects.get(resolution.source);
+    // "You may move a counter from this creature": it has to have one.
+    return !flag(from?.source_only) || source === undefined || (effect.counter_type ? counterCount(source, effect.counter_type) > 0 : source.counters.size > 0);
+  }
   if (!DONE_TO_WHAT_IS_THERE.has(kind) || spec == null || flag(effect.is_targeted)) return true;
   if (flag(spec.remembered) || flag(spec.source_only) || flag(spec.up_to) || flag(spec.linked_to_source)) return true;
   const wanted = spec.count == null ? 1 : typeof spec.count === "number" ? spec.count : Math.max(1, matchHooks().evaluate(game, spec.count, { source: resolution.source, controller }));
@@ -1011,18 +1169,21 @@ const GIVES_UP: ReadonlySet<number> = new Set(
 function anotherPlayerMay(resolution: Resolution, effect: Effect): void {
   const game = resolution.game;
   resolution.didIt = false;
-  for (const pid of playersOf(resolution, effect)) {
-    const agent = agentOf(game, pid);
-    if (agent?.chooseOptional !== undefined && !agent.chooseOptional(game, pid, effect)) continue;
-    resolution.didIt = true;
-    const saved = resolution.controller;
-    resolution.controller = pid;
-    try {
-      execute(resolution, list(effect.children));
-    } finally {
-      resolution.controller = saved;
+  const asked = playersOf(resolution, effect);
+  onTheSameTargets(resolution, list(effect.children), (again) => {
+    for (const pid of asked) {
+      const agent = agentOf(game, pid);
+      if (agent?.chooseOptional !== undefined && !agent.chooseOptional(game, pid, effect)) continue;
+      resolution.didIt = true;
+      const saved = resolution.controller;
+      resolution.controller = pid;
+      try {
+        again();
+      } finally {
+        resolution.controller = saved;
+      }
     }
-  }
+  });
 }
 
 /**
@@ -1032,21 +1193,21 @@ function anotherPlayerMay(resolution: Resolution, effect: Effect): void {
 registerExecutor(ir("EffectKind.UNLESS_PAYS"), (resolution, effect) => {
   const game = resolution.game;
   const payers = playersOf(resolution, effect);
-  if (payers.length === 0) {
-    execute(resolution, list(effect.children));
-    return;
-  }
-  for (const pid of payers) {
-    const cost = effect.pay_cost;
-    if (cost == null || !canPayCost(game, pid, cost, { source: resolution.source })) {
-      execute(resolution, list(effect.children));
-      continue;
+  // "Counter target spell unless its controller pays {X}": this spell's X.
+  const cost = effect.pay_cost == null ? null : withX(effect.pay_cost, xOf(resolution));
+  onTheSameTargets(resolution, list(effect.children), (again) => {
+    if (payers.length === 0) again();
+    for (const pid of payers) {
+      if (cost == null || !canPayCost(game, pid, cost, { source: resolution.source })) {
+        again();
+        continue;
+      }
+      const agent = agentOf(game, pid);
+      const willing = agent?.choosePay === undefined ? true : agent.choosePay(game, pid, cost, effect);
+      // A failed payment must not waive the effect.
+      if (!(willing && payCost(game, pid, cost, { source: resolution.source }))) again();
     }
-    const agent = agentOf(game, pid);
-    const willing = agent?.choosePay === undefined ? true : agent.choosePay(game, pid, cost, effect);
-    // A failed payment must not waive the effect.
-    if (!(willing && payCost(game, pid, cost, { source: resolution.source }))) execute(resolution, list(effect.children));
-  }
+  });
 });
 
 const doNothing: Executor = () => {};
@@ -1058,14 +1219,16 @@ registerExecutor(ir("EffectKind.EXTRA_TRIGGER"), doNothing);
 
 registerExecutor(ir("EffectKind.DRAW"), (resolution, effect) => {
   const count = amountOf(resolution, effect);
-  for (const pid of playersOf(resolution, effect)) draw(resolution.game, pid, count);
+  // "Each player draws a card for each creature card in their graveyard."
+  for (const pid of playersOf(resolution, effect)) draw(resolution.game, pid, amountFor(resolution, effect, pid, count));
 });
 
 registerExecutor(ir("EffectKind.MILL"), (resolution, effect) => {
-  const count = amountOf(resolution, effect);
+  const once = amountOf(resolution, effect);
   const game = resolution.game;
   const milled: ObjectId[] = [];
   for (const pid of playersOf(resolution, effect)) {
+    const count = amountFor(resolution, effect, pid, once);
     const top = player(game, pid).library.slice(0, Math.max(0, count));
     mill(game, pid, count, { source: resolution.source });
     // The milled cards, as the objects they became, are the pile "from among them".
@@ -1182,7 +1345,7 @@ export function createDelayedTrigger(
   options: { repeating?: boolean; remembered?: readonly ObjectId[] } = {},
 ): void {
   resolution.game.delayedTriggers.push(
-    delayedTrigger(trigger, effects, resolution.controller, resolution.source, {
+    delayedTrigger(trigger, withX(effects, xOf(resolution)), resolution.controller, resolution.source, {
       repeating: options.repeating ?? false,
       remembered: options.remembered ?? currentIncarnations(resolution),
     }),
@@ -1230,14 +1393,21 @@ registerExecutor(ir("EffectKind.REFLEXIVE_TRIGGER"), (resolution, effect) => {
   const ability: Ability = {
     $: "Ability",
     kind: ir("AbilityKind.TRIGGERED"),
-    effects: list(effect.children).slice(),
+    effects: withX(list(effect.children).slice(), xOf(resolution)),
     text: effect.text || "when you do",
   };
   resolution.game.pendingTriggers.push(
     pendingTrigger(
       resolution.source,
       ability,
-      event(EventKind.ABILITY_TRIGGERED, { objectId: resolution.source, data: resolution.remembered.slice() }),
+      // "When you do, destroy target creature that player controls": the
+      // player this resolution is about goes with it.
+      event(EventKind.ABILITY_TRIGGERED, {
+        objectId: resolution.source,
+        player: boundPlayer(resolution),
+        amount: resolution.eventAmount,
+        data: resolution.remembered.slice(),
+      }),
       resolution.controller,
     ),
   );
@@ -1410,15 +1580,47 @@ function revealIfSaid(resolution: Resolution, effect: Effect, objects: readonly 
   for (const obj of objects) emit(resolution.game, event(EventKind.REVEALED, { objectId: obj.id, player: obj.owner }));
 }
 
+/** The cards in a player's hand that a discard's words describe ("a creature card", "all nonland cards"). */
+function describedInHand(resolution: Resolution, effect: Effect, pid: PlayerId): GameObject[] {
+  const { game, source } = resolution;
+  const loose = { ...effect.targets!, zones: { $set: [] }, count: null, up_to: false };
+  return player(game, pid)
+    .hand.map((id) => game.objects.get(id)!)
+    .filter((obj) => matchHooks().matches(game, obj, loose, { source, controller: pid, thatPlayer: pid }));
+}
+
+/** Which of them this player discards (CR 701.9b): all of them, the number said, or up to it; their choice. */
+function describedDiscard(resolution: Resolution, effect: Effect, pid: PlayerId): GameObject[] {
+  const game = resolution.game;
+  const spec = effect.targets!;
+  const theirs = describedInHand(resolution, effect, pid);
+  if (spec.count == null) return flag(spec.up_to) ? anyNumberOf(game, pid, effect, theirs) : theirs;
+  const wanted = Math.min(Math.max(0, valueOf(resolution, spec.count)), theirs.length);
+  if (wanted === 0 || (wanted === theirs.length && !flag(spec.up_to))) return theirs.slice(0, wanted);
+  const agent = agentFor(game, pid) as ObjectChooser | null;
+  const picked = agent?.chooseObjects?.(game, pid, effect, [...theirs], wanted) ?? null;
+  const kept = picked === null ? [] : theirs.filter((o) => picked.includes(o)).slice(0, wanted);
+  if (picked !== null && (kept.length === wanted || flag(spec.up_to))) return kept;
+  return theirs.slice(-wanted);
+}
+
 registerExecutor(ir("EffectKind.DISCARD"), (resolution, effect) => {
   const game = resolution.game;
-  const count = amountOf(resolution, effect);
+  const once = amountOf(resolution, effect);
   // "discards two cards at random" (Hymn to Tourach): the game picks, not the player.
   const atRandom = list(effect.keywords).includes("at random");
   const discarded: ObjectId[] = [];
   for (const pid of playersOf(resolution, effect)) {
     const p = player(game, pid);
+    if (effect.targets != null) {
+      for (const obj of describedDiscard(resolution, effect, pid)) {
+        discarded.push(obj.id);
+        discard(game, obj, { source: resolution.source });
+      }
+      continue;
+    }
     const agent = agentOf(game, pid);
+    const count = amountFor(resolution, effect, pid, once);
     for (let i = 0; i < count; i += 1) {
       if (p.hand.length === 0) break;
       const last = p.hand[p.hand.length - 1]!;
@@ -1447,8 +1649,10 @@ registerExecutor(ir("EffectKind.CREATE_TOKEN"), (resolution, effect) => {
   if (spec.copy_of != null) cards = copyOriginals(resolution, effect).map((original) => copyTokenCard(game, original, spec));
   const made: ObjectId[] = [];
   for (const pid of playersOf(resolution, effect)) {
+    // "Each player creates a 1/1 Cat for each untapped Forest they control."
+    const theirs = constantOf(effect.amount ?? { $: "Value" }) !== null ? count : Math.max(0, amountFor(resolution, effect, pid, count));
     for (const card of cards) {
-      const created = createTokens(game, spec, pid, count, { source: resolution.source, ...(card !== null ? { card } : {}) });
+      const created = createTokens(game, spec, pid, theirs, { source: resolution.source, ...(card !== null ? { card } : {}) });
       for (const token of created) recordLink(game, resolution.source, token.id, linkOf(resolution)); // CR 607.2c
       made.push(...created.map((t) => t.id));
     }
@@ -1819,25 +2023,156 @@ registerExecutor(ir("EffectKind.REMOVE_COUNTERS"), (resolution, effect) => {
   }
 });
 
-/** CR 701.34: one more of each kind; by default all of your own and none of theirs. */
-registerExecutor(ir("EffectKind.PROLIFERATE"), (resolution) => {
-  const game = resolution.game;
-  for (const obj of [...permanents(game, resolution.controller)]) {
-    for (const kind of [...obj.counters.keys()]) addCounters(game, obj, kind, 1, { source: resolution.source });
+/** One lot of counters to move: `amount` of `kind` from one object onto another. */
+export interface CounterMove {
+  readonly from: ObjectId;
+  readonly onto: ObjectId;
+  readonly kind: string;
+  readonly amount: number;
+}
+/** An agent that says which counters move and where to, when the words leave that open. */
+interface CounterMover {
+  chooseCounterMoves?(game: Game, player: PlayerId, source: ObjectId, offered: readonly CounterMove[], limit: number | null, exactly: boolean): readonly CounterMove[] | null;
+}
+
+/**
+ * CR 122.5: a counter is taken off one object and put on another, or neither.
+ * The first child names what they are taken from, the second what they go
+ * onto. Which kinds, how many of "any number", and how they are shared among
+ * several are the player's to say (CR 608.2d); left to itself, everything it
+ * may move, shared evenly.
+ */
+registerExecutor(ir("EffectKind.MOVE_COUNTERS"), (resolution, effect) => {
+  const { game, controller, source } = resolution;
+  const [take, put] = list(effect.children);
+  if (take === undefined || put === undefined) return;
+  const inPlay = (o: GameObject): boolean => o.zone === Zone.BATTLEFIELD;
+  const givers = objectsOf(resolution, take).filter(inPlay);
+  const takers = objectsOf(resolution, put).filter(inPlay);
+  const limit = num(effect.amount?.kind) === ir("ValueKind.COUNTERS") ? null : Math.max(0, amountOf(resolution, effect));
+  const kindsOn = (o: GameObject): string[] => (effect.counter_type ? [effect.counter_type] : [...o.counters.keys()]);
+  const offered: CounterMove[] = givers.flatMap((from) =>
+    kindsOn(from).flatMap((kind) =>
+      counterCount(from, kind) > 0 ? takers.filter((o) => o.id !== from.id).map((onto) => ({ from: from.id, onto: onto.id, kind, amount: counterCount(from, kind) })) : [],
+    ),
+  );
+  const agent = agentOf(game, controller) as CounterMover | null;
+  const answer = offered.length > 0 ? (agent?.chooseCounterMoves?.(game, controller, source, offered, limit, !flag(effect.up_to)) ?? null) : null;
+  const moves = answer !== null && areCounterMoves(answer, offered, limit, !flag(effect.up_to)) ? answer : sharedEvenly(offered, limit);
+  let moved = 0;
+  for (const move of moves) {
+    const from = game.objects.get(move.from)!;
+    if (move.amount > 0 && addCounters(game, game.objects.get(move.onto)!, move.kind, move.amount, { source }) > 0) {
+      moved += removeCounters(game, from, move.kind, move.amount, { source });
+    }
+  }
+  resolution.remembered = takers.map((o) => o.id);
+  resolution.eventAmount = moved; // "you gain that much life"
+});
+
+/** Nothing not offered, no more than is there or allowed, and no fewer than told to unless "any number". */
+function areCounterMoves(moves: readonly CounterMove[], offered: readonly CounterMove[], limit: number | null, exactly: boolean): boolean {
+  const taken = new Map<string, number>();
+  let total = 0;
+  for (const m of moves) {
+    const offer = offered.find((o) => o.from === m.from && o.onto === m.onto && o.kind === m.kind);
+    if (offer === undefined || !Number.isInteger(m.amount) || m.amount < 0) return false;
+    const key = `${m.from}|${m.kind}`;
+    taken.set(key, (taken.get(key) ?? 0) + m.amount);
+    if (taken.get(key)! > offer.amount) return false;
+    total += m.amount;
+  }
+  const there = [...new Map(offered.map((o) => [`${o.from}|${o.kind}`, o.amount])).values()].reduce((a, b) => a + b, 0);
+  const most = limit === null ? there : Math.min(limit, there);
+  return total <= most && (!exactly || total === most);
+}
+
+/** Everything that may move, one at a time round the recipients. */
+function sharedEvenly(offered: readonly CounterMove[], limit: number | null): CounterMove[] {
+  const lots = new Map<string, CounterMove[]>();
+  for (const o of offered) lots.set(`${o.from}|${o.kind}`, [...(lots.get(`${o.from}|${o.kind}`) ?? []), o]);
+  const amounts = new Map<CounterMove, number>();
+  let left = limit ?? Infinity;
+  let turn = 0;
+  for (const ways of lots.values()) {
+    for (let n = 0; n < ways[0]!.amount && left > 0; n += 1, left -= 1, turn += 1) {
+      const way = ways[turn % ways.length]!;
+      amounts.set(way, (amounts.get(way) ?? 0) + 1);
+    }
+  }
+  return [...amounts].map(([way, amount]) => ({ ...way, amount }));
+}
+
+/** What agents may implement to say who and what gets a counter from proliferate (CR 701.34a). */
+interface Proliferator {
+  chooseProliferate?(
+    game: Game,
+    player: PlayerId,
+    source: ObjectId,
+    permanents: readonly ObjectId[],
+    players: readonly PlayerId[],
+  ): { permanents: readonly ObjectId[]; players: readonly PlayerId[] } | null;
+}
+
+/**
+ * CR 701.34a: any number of permanents and players that have a counter each
+ * get one more of each kind. By default your own permanents, opponents with
+ * poison or rad counters, and yourself if you have neither.
+ */
+registerExecutor(ir("EffectKind.PROLIFERATE"), (resolution, effect) => {
+  const { game, controller, source } = resolution;
+  const agent = agentOf(game, controller) as Proliferator | null;
+  for (let n = Math.max(1, amountOf(resolution, effect)); n > 0; n -= 1) {
+    const withCounters = [...permanents(game)].filter((o) => o.counters.size > 0);
+    const players = livingPlayers(game).filter((p) => playerCounterKinds(p).length > 0);
+    const isHarmed = (p: Player): boolean => p.poison > 0 || p.rad > 0;
+    const picked = agent?.chooseProliferate?.(game, controller, source, withCounters.map((o) => o.id), players.map((p) => p.id)) ?? {
+      permanents: withCounters.filter((o) => o.controller === controller).map((o) => o.id),
+      players: players.filter((p) => isHarmed(p) !== (p.id === controller)).map((p) => p.id),
+    };
+    for (const obj of withCounters.filter((o) => picked.permanents.includes(o.id))) {
+      for (const kind of [...obj.counters.keys()]) addCounters(game, obj, kind, 1, { source });
+    }
+    for (const p of players.filter((x) => picked.players.includes(x.id))) {
+      for (const kind of playerCounterKinds(p)) givePlayerCounters(game, p.id, kind, 1);
+    }
   }
 });
 
-/** CR 701.3: `targets` is what it attaches to; what moves is the source unless named. */
+/** Give a player counters, telling whatever watches for that kind (CR 122.1). */
+function givePlayerCounters(game: Game, pid: PlayerId, kind: string, amount: number): void {
+  if (kind === "poison") {
+    addPoison(game, pid, amount);
+    return;
+  }
+  addPlayerCounters(player(game, pid), kind, amount);
+  if (kind === "energy") emit(game, event(EventKind.ENERGY_GAINED, { player: pid, amount }));
+}
+
+/**
+ * CR 701.3: `targets` is what it attaches to. What moves is the source unless
+ * `attached_to` names something else; a targeted one is the child's target.
+ * What can't be on that permanent doesn't move (CR 701.3b).
+ */
 registerExecutor(ir("EffectKind.ATTACH"), (resolution, effect) => {
   const game = resolution.game;
-  let moving = game.objects.get(resolution.source);
-  if (effect.attached_to != null) {
-    const candidates = matchHooks().find(game, effect.attached_to, { source: resolution.source, controller: resolution.controller });
-    if (candidates.length > 0) moving = candidates[0];
+  const [host] = objectsOf(resolution, effect);
+  const [named] = list(effect.children);
+  const source = game.objects.get(resolution.source);
+  let moving = source === undefined ? [] : [source];
+  if (named !== undefined) moving = objectsOf(resolution, named);
+  else if (effect.attached_to != null) moving = objectsOf(resolution, { $: "Effect", kind: ir("EffectKind.DESIGNATE") as never, targets: effect.attached_to });
+  if (host === undefined) return;
+  for (const obj of moving) {
+    if (obj.zone === Zone.BATTLEFIELD && isAttachment(game, obj) && mayBeAttachedTo(game, obj, host)) attach(game, obj, host);
   }
-  if (moving === undefined) return;
-  for (const obj of objectsOf(resolution, effect)) attach(game, moving, obj);
 });
+
+/** CR 701.3b: only an Aura, Equipment or Fortification can be attached. */
+function isAttachment(game: Game, obj: GameObject): boolean {
+  const { subtypes } = characteristicsOf(game, obj).typeLine;
+  return ["Aura", "Equipment", "Fortification"].some((name) => subtypes.includes(name));
+}
 
 registerExecutor(ir("EffectKind.UNATTACH"), (resolution, effect) => {
   for (const obj of objectsOf(resolution, effect)) detach(resolution.game, obj);
@@ -2256,8 +2591,10 @@ const isDefaultZeroValue = (v: Value | undefined): boolean =>
  */
 registerExecutor(ir("EffectKind.PAY_COST"), (resolution, effect) => {
   const game = resolution.game;
-  const cost = costToPay(resolution, effect);
-  if (cost === null) return;
+  const printed = costToPay(resolution, effect);
+  if (printed === null) return;
+  if (choosesX(resolution, printed)) nameX(resolution, printed);
+  const cost = withX(printed, xOf(resolution));
   let paid = false;
   for (const pid of playersOf(resolution, effect)) {
     if (canPayCost(game, pid, cost, { source: resolution.source }) && payCost(game, pid, cost, { source: resolution.source })) paid = true;
@@ -2265,6 +2602,35 @@ registerExecutor(ir("EffectKind.PAY_COST"), (resolution, effect) => {
   if (paid && resolution.remembered.length === 0) resolution.remembered.push(resolution.source);
   resolution.didIt = paid;
 });
+
+/** What X is here: the source's (CR 107.3a), as match/values.ts reads it. */
+const xOf = (resolution: Resolution): number => resolution.game.objects.get(resolution.source)?.xValue ?? resolution.xValue;
+
+/**
+ * Whether X is still to be chosen as this is paid (CR 107.3f): in a triggered
+ * ability, which has announced none - unless one of its targets depended on
+ * it, and X was chosen with the target (triggers.ts).
+ */
+function choosesX(resolution: Resolution, cost: Cost): boolean {
+  const ability = resolution.stackObject?.ability;
+  return ability != null && num(ability.kind) === ir("AbilityKind.TRIGGERED") && readsX(cost) && !targetsDependOnX(list(ability.effects));
+}
+
+/** "Return another target Zombie creature card with mana value X": X has to be known to choose it. */
+export function targetsDependOnX(effects: readonly Effect[]): boolean {
+  return effects.some((e) => num(e.kind) !== ir("EffectKind.REFLEXIVE_TRIGGER") && ((isTargeted(e) && readsX(e.targets)) || targetsDependOnX(list(e.children))));
+}
+
+/** The payer names X, up to what they can pay; for the rest of the resolution it is that (CR 107.3i). */
+function nameX(resolution: Resolution, cost: Cost): void {
+  const { game, controller, source } = resolution;
+  const most = Math.max(0, greatestPayable(cost, (each) => canPayCost(game, controller, each, { source })));
+  const said = (agentOf(game, controller) as XChooser | null)?.chooseX?.(game, controller, source, most) ?? most;
+  const x = Number.isInteger(said) && said >= 0 && said <= most ? said : most;
+  resolution.xValue = x;
+  const object = game.objects.get(source);
+  if (object !== undefined) object.xValue = x; // put back when the ability has resolved (stack.ts)
+}
 
 /** What a payment instruction charges; CR 702.24a: "its upkeep cost for each age counter" is one payment. */
 function costToPay(resolution: Resolution, effect: Effect): Cost | null {
@@ -2318,6 +2684,33 @@ registerExecutor(ir("EffectKind.EXTRA_TURN"), (resolution, effect) => {
 // -- the library (CR 701.23) ---------------------------------------------------------------
 
 /**
+ * Which cards the searching player finds, up to `wanted` of those that match
+ * (CR 701.23a), in the order they name them. Fewer, or none, only when the
+ * search asks for a quality (CR 701.23b); "search for a card" finds that many
+ * (CR 701.23d). With no agent, the first ones in the library.
+ */
+function foundInSearch(game: Game, playerId: PlayerId, effect: Effect, matching: GameObject[], wanted: number): GameObject[] {
+  const agent = agentFor(game, playerId) as ObjectChooser | null;
+  const most = Math.min(wanted, matching.length);
+  const picked = agent?.chooseObjects?.(game, playerId, effect, [...matching], most) ?? null;
+  if (picked === null) return matching.slice(0, most);
+  const kept = [...new Set(picked)].filter((o) => matching.includes(o)).slice(0, most);
+  if (asksForAQuality(effect)) return kept;
+  return [...kept, ...matching.filter((o) => !kept.includes(o))].slice(0, most);
+}
+
+/** Whether a search says what the cards must be ("a Demon card"), or only how many ("a card", "three cards"). */
+function asksForAQuality(effect: Effect): boolean {
+  if (flag(effect.targets?.up_to)) return true;
+  const plain = DEFAULTS["ObjectFilter"]!;
+  return Object.entries(effect.targets ?? {}).some(
+    ([field, value]) => !SAYS_ONLY_HOW_MANY.has(field) && JSON.stringify(value) !== JSON.stringify(plain[field]),
+  );
+}
+
+const SAYS_ONLY_HOW_MANY: ReadonlySet<string> = new Set(["$", "count", "up_to", "zones"]);
+
+/**
  * CR 701.23: search a library, put what's found where it says (the
  * library, zone 0, compared against null: "put that card on top" goes on
  * top after the shuffle), then shuffle.
@@ -2333,15 +2726,14 @@ registerExecutor(ir("EffectKind.SEARCH_LIBRARY"), (resolution, effect) => {
   const forbidden = searchingForbidden(game);
   for (const pid of playersOf(resolution, effect)) {
     const p = player(game, pid);
-    let found: GameObject[] = [];
+    const matching: GameObject[] = [];
     if (forbidden) logRecord(game, "Players can't search libraries: the search finds nothing", { kind: "restriction", player: pid });
     for (const id of forbidden ? [] : p.library.slice()) {
       const obj = game.objects.get(id);
       if (obj === undefined) continue;
-      if (spec === null || matchHooks().matches(game, obj, spec, { source: resolution.source, controller: pid })) found.push(obj);
-      if (!anyNumber && found.length >= wanted) break;
+      if (spec === null || matchHooks().matches(game, obj, spec, { source: resolution.source, controller: pid })) matching.push(obj);
     }
-    if (anyNumber && found.length > 0) found = anyNumberOf(game, pid, effect, found);
+    const found = matching.length === 0 ? [] : anyNumber ? anyNumberOf(game, pid, effect, matching) : foundInSearch(game, pid, effect, matching, wanted);
     const tapped = keywords.includes("tapped"); // CR 614.1c
     const onTop: GameObject[] = [];
     found.forEach((obj, index) => {
@@ -2449,18 +2841,60 @@ function perpetualObjects(resolution: Resolution, effect: Effect): GameObject[] 
 
 /** CR 701.20b: revealing moves nothing. */
 registerExecutor(ir("EffectKind.REVEAL"), (resolution, effect) => {
+  if (effect.targets == null && effect.from_zone != null && num(effect.from_zone) === Zone.HAND) {
+    // "Target player reveals their hand": every card in it (CR 701.20a), and the player is who "that player" means.
+    for (const pid of playersOf(resolution, effect)) {
+      for (const id of player(resolution.game, pid).hand) emit(resolution.game, event(EventKind.REVEALED, { objectId: id, player: pid }));
+    }
+    return;
+  }
   for (const obj of objectsOf(resolution, effect)) emit(resolution.game, event(EventKind.REVEALED, { objectId: obj.id, player: obj.owner }));
 });
 
 /** What agents may implement to decide which looked-at cards stay on top. */
 interface TopOfLibraryChooser {
+  /** Which of these to keep on top, topmost first. */
   chooseTopOfLibrary?(game: Game, player: PlayerId, looked: GameObject[], toGraveyard: boolean): readonly GameObject[];
+}
+interface LibraryArranger {
+  /** The order cards go onto (topmost first) or under (bottommost last) a library in. */
+  chooseLibraryOrder?(game: Game, player: PlayerId, cards: GameObject[], onTop: boolean): readonly GameObject[] | null;
+}
+
+/** The cards in the order this player says; as they were if they don't say, or leave one out. */
+function arranged(game: Game, playerId: PlayerId, cards: GameObject[], onTop: boolean): GameObject[] {
+  if (cards.length < 2) return cards;
+  const said = (agentFor(game, playerId) as LibraryArranger | null)?.chooseLibraryOrder?.(game, playerId, [...cards], onTop) ?? null;
+  return said !== null && said.length === cards.length && cards.every((o) => said.includes(o)) ? [...said] : cards;
+}
+
+/** Put cards on the top or bottom of their owners' libraries, topmost first; within a library no zone changes. */
+function placeInLibrary(game: Game, cards: readonly GameObject[], onTop: boolean): void {
+  for (const obj of onTop ? [...cards].reverse() : cards) {
+    const lib = player(game, obj.owner).library;
+    if (isLive(obj) && obj.zone === Zone.LIBRARY && lib.includes(obj.id)) {
+      lib.splice(lib.indexOf(obj.id), 1);
+      if (onTop) lib.unshift(obj.id);
+      else lib.push(obj.id);
+    } else {
+      moveObject(game, obj, Zone.LIBRARY, { toPlayer: obj.owner, toTop: onTop });
+    }
+  }
+}
+
+/** Those of these cards the player keeps on top; with no agent, lands and cards of mana value 3 or less. */
+function keptOnTop(game: Game, pid: PlayerId, looked: GameObject[], toGraveyard: boolean): GameObject[] {
+  const said = (agentFor(game, pid) as TopOfLibraryChooser | null)?.chooseTopOfLibrary?.(game, pid, [...looked], toGraveyard) ?? null;
+  if (said !== null) return [...new Set(said)].filter((o) => looked.includes(o));
+  return looked.filter((obj) => {
+    const printed = printedCharacteristics(game, obj);
+    return isLand(printed) || charsManaValue(printed) <= 3;
+  });
 }
 
 /**
- * Scry (CR 701.18) and surveil (CR 701.44): look at the top N; the rejects
- * go to the bottom or the graveyard. With no agent, lands and cards of mana
- * value 3 or less stay.
+ * Scry (CR 701.22a) and surveil (CR 701.25a): look at the top N; the rejects
+ * go to the bottom or the graveyard, the rest back on top, in any order.
  */
 function lookAtTop(resolution: Resolution, effect: Effect, toGraveyard: boolean): void {
   const game = resolution.game;
@@ -2469,16 +2903,11 @@ function lookAtTop(resolution: Resolution, effect: Effect, toGraveyard: boolean)
   for (const pid of playersOf(resolution, effect)) {
     const looked = player(game, pid).library.slice(0, count).filter((id) => game.objects.has(id)).map((id) => game.objects.get(id)!);
     if (looked.length === 0) continue;
-    const agent = agentFor(game, pid) as TopOfLibraryChooser | null;
-    const keep = agent?.chooseTopOfLibrary !== undefined
-      ? agent.chooseTopOfLibrary(game, pid, looked, toGraveyard)
-      : looked.filter((obj) => {
-          const printed = printedCharacteristics(game, obj);
-          return isLand(printed) || charsManaValue(printed) <= 3;
-        });
-    for (const obj of looked.filter((o) => !keep.includes(o))) {
-      moveObject(game, obj, toGraveyard ? Zone.GRAVEYARD : Zone.LIBRARY, { toPlayer: pid });
-    }
+    const keep = keptOnTop(game, pid, looked, toGraveyard);
+    const rejected = looked.filter((o) => !keep.includes(o));
+    if (toGraveyard) for (const obj of rejected) moveObject(game, obj, Zone.GRAVEYARD, { toPlayer: pid });
+    else placeInLibrary(game, arranged(game, pid, rejected, false), false);
+    placeInLibrary(game, keep, true);
     emit(game, event(toGraveyard ? EventKind.SURVEILLED : EventKind.SCRIED, { player: pid, amount: count }));
   }
 }
@@ -2515,31 +2944,23 @@ registerExecutor(ir("EffectKind.PUT_ONTO_BATTLEFIELD"), (resolution, effect) => 
 });
 
 /**
- * Put objects on the top or bottom of their owners' libraries, in the order
- * chosen ("random": shuffled). One already in that library moves within it:
- * not a zone change (CR 400.7). What was placed leaves the pile.
+ * Put objects on the top or bottom of their owners' libraries ("random":
+ * shuffled). Cards looked at go back in the order you say; other cards in the
+ * one their owner says (CR 401.4). What was placed leaves the pile.
  */
 registerExecutor(ir("EffectKind.PUT_ON_LIBRARY"), (resolution, effect) => {
-  const game = resolution.game;
+  const { game, controller } = resolution;
   const keywords = list(effect.keywords);
   const onTop = num(effect.amount?.constant) >= 0 && !keywords.includes("bottom");
   const objects = objectsOf(resolution, effect).slice();
   revealIfSaid(resolution, effect, objects);
   if (keywords.includes("random")) shuffle(game.rng, objects);
-  if (onTop) objects.reverse();
-  const placed = new Set<ObjectId>();
-  for (const obj of objects) {
-    placed.add(obj.id);
-    const lib = player(game, obj.owner).library;
-    if (isLive(obj) && obj.zone === Zone.LIBRARY && lib.includes(obj.id)) {
-      lib.splice(lib.indexOf(obj.id), 1);
-      if (onTop) lib.unshift(obj.id);
-      else lib.push(obj.id);
-      continue;
-    }
-    moveObject(game, obj, Zone.LIBRARY, { toPlayer: obj.owner, toTop: onTop });
+  for (const owner of new Set(objects.map((o) => o.owner))) {
+    const theirs = objects.filter((o) => o.owner === owner);
+    const arranger = theirs.every((o) => o.zone === Zone.LIBRARY) ? controller : owner;
+    placeInLibrary(game, keywords.includes("random") ? theirs : arranged(game, arranger, theirs, onTop), onTop);
   }
-  if (placed.size > 0 && resolution.pile.length > 0) resolution.pile = resolution.pile.filter((id) => !placed.has(id));
+  if (resolution.pile.length > 0) resolution.pile = resolution.pile.filter((id) => !objects.some((o) => o.id === id));
 });
 
 /** "Look at / reveal the top N": no card moves; they become the pile and "them". */
@@ -2555,16 +2976,22 @@ registerExecutor(ir("EffectKind.LOOK_AT_TOP"), (resolution, effect) => {
   }
 });
 
-/** CR 701.40: reveal the top card; a land to hand, otherwise a +1/+1 counter. */
+/**
+ * CR 701.44a: reveal the top card. A land goes to hand; otherwise, even with no
+ * card to reveal, a +1/+1 counter, and the card may go to the graveyard.
+ */
 registerExecutor(ir("EffectKind.EXPLORE"), (resolution, effect) => {
   const game = resolution.game;
   for (const obj of objectsOf(resolution, effect)) {
     const p = player(game, obj.controller);
-    if (p.library.length === 0) continue;
-    const top = game.objects.get(p.library[0]!)!;
-    emit(game, event(EventKind.REVEALED, { objectId: top.id, player: p.id }));
-    if (isLand(printedCharacteristics(game, top))) moveObject(game, top, Zone.HAND, { toPlayer: p.id });
-    else addCounters(game, obj, "+1/+1", 1, { source: resolution.source });
+    const top = p.library.length > 0 ? game.objects.get(p.library[0]!) : undefined;
+    if (top !== undefined) emit(game, event(EventKind.REVEALED, { objectId: top.id, player: p.id }));
+    if (top !== undefined && isLand(printedCharacteristics(game, top))) {
+      moveObject(game, top, Zone.HAND, { toPlayer: p.id });
+    } else {
+      addCounters(game, obj, "+1/+1", 1, { source: resolution.source });
+      if (top !== undefined && keptOnTop(game, p.id, [top], true).length === 0) moveObject(game, top, Zone.GRAVEYARD, { toPlayer: p.id });
+    }
     emit(game, event(EventKind.EXPLORED, { objectId: obj.id, player: p.id }));
   }
 });
@@ -2967,7 +3394,8 @@ registerExecutor(ir("EffectKind.CHANGE_TARGETS"), (resolution, effect) => {
       chooseNewTargets(game, obj, resolution.controller);
       continue;
     }
-    const nodes = targetedNodes(list(obj.ability.effects), obj.chosenModes.length > 0 ? obj.chosenModes : null).filter((n) => n.targets != null);
+    const whose = { game, controller: obj.controller, source: game.objects.get(obj.source) ?? obj };
+    const nodes = targetedNodes(list(obj.ability.effects), obj.chosenModes.length > 0 ? obj.chosenModes : null, whose).filter((n) => n.targets != null);
     const rebuilt: number[][] = [];
     let changed = false;
     nodes.forEach((node, index) => {
