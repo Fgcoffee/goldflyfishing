@@ -1,0 +1,203 @@
+{
+ "ir_version": 2,
+ "oracle_id": "6f9390ec-08b5-4761-8cb1-5d60190b9661",
+ "name": "Robobrain War Mind",
+ "card_hash": "cca56af205ed42a52a306c5599694c17",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "6f9390ec-08b5-4761-8cb1-5d60190b9661",
+  "name": "Robobrain War Mind",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Robobrain War Mind",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 5,
+     "subtypes": [
+      "Robot"
+     ]
+    },
+    "oracle_text": "Robobrain War Mind's power is equal to the number of cards in your hand.\nWhen this creature enters, you get an amount of {E} (energy counters) equal to the number of artifact creatures you control.\nWhenever this creature attacks, you may pay {E}{E}{E}. If you do, draw a card.",
+    "power": "*",
+    "toughness": "5",
+    "colors": 2
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 11337,
+  "scryfall_uri": "https://scryfall.com/card/pip/38/robobrain-war-mind?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "6f9390ec-08b5-4761-8cb1-5d60190b9661",
+   "name": "Robobrain War Mind",
+   "face": 0,
+   "face_name": "Robobrain War Mind",
+   "card_hash": "cca56af205ed42a52a306c5599694c17",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 141,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 2,
+        "filter": {
+         "$": "ObjectFilter",
+         "zones": {
+          "$set": [
+           1
+          ]
+         },
+         "owner": 1
+        }
+       },
+       "amount2": {
+        "$": "Value",
+        "kind": 20
+       },
+       "duration": 0,
+       "text": "cda: power and toughness equal to the number of all object you own in hand"
+      }
+     ],
+     "text": "its power is equal to the number of cards in your hand.",
+     "functions_in": {
+      "$set": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     "is_characteristic_defining": true
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 194,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 2,
+        "filter": {
+         "$": "ObjectFilter",
+         "types_all": 5,
+         "controller": 1
+        }
+       },
+       "text": "get energy"
+      }
+     ],
+     "text": "When this creature enters, you get an amount of {E} equal to the number of artifact creatures you control.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-you-may-pay",
+       "text": "you may pay {E} {E} {E} . If you do , draw a card ."
+      }
+     ],
+     "text": "Whenever this creature attacks, you may pay {E}{E}{E}. If you do, draw a card.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this attacks"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever this creature attacks, you may pay {E}{E}{E}. If you do, draw a card.",
+     "reason": "not fully consumed",
+     "consumed": 5,
+     "remaining": [
+      "you",
+      "may",
+      "pay",
+      "{E}",
+      "{E}",
+      "{E}",
+      ".",
+      "If",
+      "you",
+      "do",
+      ",",
+      "draw",
+      "a",
+      "card",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7656f93b-336f-49cb-b8fe-c2b5c014258f",
+ "name": "The Wise Mothman",
+ "card_hash": "723ac0f0450af02fa791979972cd8bba",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7656f93b-336f-49cb-b8fe-c2b5c014258f",
+  "name": "The Wise Mothman",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "The Wise Mothman",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Insect",
+      "Mutant"
+     ]
+    },
+    "oracle_text": "Flying\nWhenever The Wise Mothman enters or attacks, each player gets a rad counter.\nWhenever one or more nonland cards are milled, put a +1/+1 counter on each of up to X target creatures, where X is the number of nonland cards milled this way.",
+    "power": "3",
+    "toughness": "3",
+    "colors": 22,
+    "keywords": [
+     "Flying"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 22,
+  "commander_legal": true,
+  "edhrec_rank": 3727,
+  "scryfall_uri": "https://scryfall.com/card/sld/2455/the-wise-mothman?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7656f93b-336f-49cb-b8fe-c2b5c014258f",
+   "name": "The Wise Mothman",
+   "face": 0,
+   "face_name": "The Wise Mothman",
+   "card_hash": "723ac0f0450af02fa791979972cd8bba",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 258,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "rad",
+       "text": "get counters"
+      }
+     ],
+     "text": "Whenever this enters or attacks, each player gets a rad counter.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1,
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this does one of two things"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-trigger-one-or-more",
+       "text": "Whenever one or more nonland cards are milled"
+      }
+     ],
+     "text": "Whenever one or more nonland cards are milled, put a +1/+1 counter on each of up to X target creatures, where X is the number of nonland cards milled this way.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "text": "Whenever one or more nonland cards are milled"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever one or more nonland cards are milled, put a +1/+1 counter on each of up to X target creatures, where X is the number of nonland cards milled this way.",
+     "reason": "unreadable trigger condition",
+     "remaining": [
+      "Whenever",
+      "one",
+      "or",
+      "more",
+      "nonland",
+      "cards",
+      "are",
+      "milled",
+      ",",
+      "put",
+      "a",
+      "+1/+1",
+      "counter",
+      "on",
+      "each",
+      "of",
+      "up",
+      "to",
+      "X",
+      "target",
+      "creatures",
+      ",",
+      "where",
+      "X",
+      "is",
+      "the",
+      "number",
+      "of",
+      "nonland",
+      "cards",
+      "milled",
+      "this",
+      "way",
+      "."
+     ],
+     "rule": "trigger"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

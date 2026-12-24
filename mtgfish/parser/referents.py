@@ -48,6 +48,7 @@ _ANSWERS_PLAYERS = frozenset(
     {
         EffectKind.ADD_ENERGY,
         EffectKind.ADD_EXPERIENCE,
+        EffectKind.ADD_PLAYER_COUNTERS,
         EffectKind.ADD_MANA,
         EffectKind.ADD_POISON,
         EffectKind.CREATE_TOKEN,
