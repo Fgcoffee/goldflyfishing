@@ -901,8 +901,8 @@ def _parse_line(
 def _gate_on_station(ability: Ability, threshold: int) -> Ability:
     """CR 721.2a: "12+ | ..." on a Spacecraft or Planet - the ability
     functions only while this permanent has ``threshold`` or more charge
-    counters on it. Gated as max speed is: an intervening-if on a triggered
-    ability, a static condition on anything else (an activated ability can't
+    counters on it. Gated as max speed is: as a triggered ability would
+    trigger, a static condition on anything else (an activated ability can't
     be activated without it)."""
     from dataclasses import replace
 
@@ -923,7 +923,9 @@ def _gate_on_station(ability: Ability, threshold: int) -> Ability:
         return Condition(kind=ConditionKind.AND, operands=(gate, written), text=f"{gate.text} and {written.text}")
 
     if ability.kind is AbilityKind.TRIGGERED and ability.trigger is not None:
-        return replace(ability, trigger=replace(ability.trigger, intervening_if=both(ability.trigger.intervening_if)))
+        # It has the ability as the event happens (CR 603.2); once triggered,
+        # losing the ability, or the permanent, changes nothing (CR 113.7a).
+        return replace(ability, trigger=replace(ability.trigger, trigger_if=both(ability.trigger.trigger_if)))
     if ability.kind is AbilityKind.ACTIVATED:
         # Asked when it is activated (CR 602.5b), as "Activate only if".
         return replace(ability, activation_condition=both(ability.activation_condition))
@@ -948,10 +950,9 @@ def _gate_on_max_speed(ability: Ability) -> Ability:
     """CR 702.178a: the ability functions only while its controller is at
     maximum speed.
 
-    A triggered ability takes it as an intervening-if (CR 603.4), which is
-    checked both when it would trigger and again on resolution; anything else
-    takes it as a static condition. Both are the same question asked at the
-    time that kind of ability asks questions.
+    A triggered ability is asked as its event happens (CR 603.2), and not
+    again: once triggered it no longer needs its source to have it (CR
+    113.7a). Anything else takes it as a static condition.
     """
     from dataclasses import replace
 
@@ -962,16 +963,15 @@ def _gate_on_max_speed(ability: Ability) -> Ability:
     gate = Condition(kind=ConditionKind.AT_MAX_SPEED, text="at max speed")
 
     if ability.kind is AbilityKind.TRIGGERED and ability.trigger is not None:
-        written = ability.trigger.intervening_if
+        written = ability.trigger.trigger_if
         if not written.is_always:
-            # "Max speed - Whenever ..., if ...": both are checked (CR 603.4).
             gate = Condition(
                 kind=ConditionKind.AND,
                 operands=(gate, written),
                 text=f"at max speed and {written.text}",
             )
         return replace(
-            ability, trigger=replace(ability.trigger, intervening_if=gate)
+            ability, trigger=replace(ability.trigger, trigger_if=gate)
         )
     return replace(ability, static_condition=gate)
 

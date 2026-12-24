@@ -1341,6 +1341,7 @@ Before each commit I compared the old parser's readings of every card that moved
   - Explore gives its counter with an empty library, and offers the revealed card's trip to the graveyard (CR 701.44a, b): neither happened.
   - "Up to two" with an answer of one or none took two, and with only one card to find took it unasked (CR 107.1c, 608.2d).
 - F152 (fixed): the legend rule kept the newest one. Its controller chooses (CR 704.5j, `chooseLegendToKeep`); the newest is still kept if they don't say.
+- F153 (fixed): conditions that are part of a trigger's event were kept as an intervening "if" and asked again on resolution, so the ability did nothing if they had changed. About 170 abilities: "attacks alone" and exalted (CR 506.5, 702.83b; a token entering attacking switched them off), "attacks while saddled" (the Mount killed in response), "attack with three or more creatures" (one of them killed), "becomes level 2" (the Class destroyed), and Station and max speed abilities (CR 721.2a, 702.178a, 113.7a: once triggered, it needn't have the ability any more). They are `trigger_if` now, asked once (CR 603.2). Written "if"s are still asked twice (CR 603.4). "Attacks alone" also counted only your own creatures, so it never triggered for an opponent's.
 - TOOL: `engine/test/sweep/ablation.sweep.ts` plays every card whose abilities work with and without each of its instructions, and lists the instructions that change nothing.
 - NOTE: the automatic payer never pays life down to 0, though CR 119.4 allows it. That is a policy, now said so in paying.ts.
 

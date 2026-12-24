@@ -1,0 +1,1781 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 19,
+   "commander_legal": true,
+   "edhrec_rank": 771,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Exalted"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Noble Hierarch",
+     "oracle_text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\n{T}: Add {G}, {W}, or {U}.",
+     "power": "0",
+     "produced_mana": [
+      "G",
+      "U",
+      "W"
+     ],
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Druid"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Noble Hierarch",
+   "oracle_id": "98aa9424-5912-4bd6-9300-b3972a31d8af",
+   "scryfall_uri": "https://scryfall.com/card/2xm/177/noble-hierarch?utm_source=api"
+  },
+  "card_hash": "f8cdab97cb63c4ec506b61ef5e298c11",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": {
+         "$int": 1
+        },
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "attacking": true,
+         "types_all": 4
+        }
+       }
+      ],
+      "keyword": "Exalted",
+      "kind": 2,
+      "text": "Exalted",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "types_all": 4
+       },
+       "text": "whenever a creature you control attacks alone",
+       "trigger_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 0,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "attacking": true,
+         "types_all": 4
+        },
+        "kind": 2,
+        "text": "if it is attacking alone"
+       }
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "colors": 16,
+          "kind": 120,
+          "mana_produced": [
+           "{G}"
+          ],
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add {G}"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "colors": 1,
+          "kind": 120,
+          "mana_produced": [
+           "{W}"
+          ],
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add {W}"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "colors": 2,
+          "kind": 120,
+          "mana_produced": [
+           "{U}"
+          ],
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add {U}"
+         }
+        ],
+        "kind": 3,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add one of several"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {G}, {W}, or {U}."
+     }
+    ],
+    "card_hash": "f8cdab97cb63c4ec506b61ef5e298c11",
+    "face": 0,
+    "face_name": "Noble Hierarch",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Noble Hierarch",
+    "oracle_id": "98aa9424-5912-4bd6-9300-b3972a31d8af"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Noble Hierarch",
+  "oracle_id": "98aa9424-5912-4bd6-9300-b3972a31d8af"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 3,
+   "commander_legal": true,
+   "edhrec_rank": 12736,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 3,
+     "has_mana_cost": true,
+     "keywords": [
+      "Hexproof"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Geist of Saint Traft",
+     "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nWhenever Geist of Saint Traft attacks, create a 4/4 white Angel creature token with flying that's tapped and attacking. Exile that token at end of combat.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Spirit",
+       "Cleric"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Geist of Saint Traft",
+   "oracle_id": "4304035c-c3e4-4a19-aa1f-92a83d8aed1f",
+   "scryfall_uri": "https://scryfall.com/card/voc/155/geist-of-saint-traft?utm_source=api"
+  },
+  "card_hash": "8bf9047aefd77b93f4064987855a1141",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Hexproof",
+      "kind": 3,
+      "text": "Hexproof"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-triggered-attacking-exile-that",
+        "text": "attacking . Exile that token at end of combat ."
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this attacks, create a 4/4 white Angel creature token with flying that's tapped and attacking. Exile that token at end of combat.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     }
+    ],
+    "card_hash": "8bf9047aefd77b93f4064987855a1141",
+    "face": 0,
+    "face_name": "Geist of Saint Traft",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "consumed": 16,
+      "reason": "not fully consumed",
+      "remaining": [
+       "attacking",
+       ".",
+       "Exile",
+       "that",
+       "token",
+       "at",
+       "end",
+       "of",
+       "combat",
+       "."
+      ],
+      "rule": "triggered",
+      "text": "Whenever this attacks, create a 4/4 white Angel creature token with flying that's tapped and attacking. Exile that token at end of combat."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Geist of Saint Traft",
+    "oracle_id": "4304035c-c3e4-4a19-aa1f-92a83d8aed1f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Geist of Saint Traft",
+  "oracle_id": "4304035c-c3e4-4a19-aa1f-92a83d8aed1f"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 10537,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Saddle"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Drover Grizzly",
+     "oracle_text": "Whenever this creature attacks while saddled, creatures you control gain trample until end of turn.\nSaddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)",
+     "power": "4",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear",
+       "Mount"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Drover Grizzly",
+   "oracle_id": "290fe09e-04ab-48d1-a60e-db47ea8c4d00",
+   "scryfall_uri": "https://scryfall.com/card/otj/161/drover-grizzly?utm_source=api"
+  },
+  "card_hash": "54785c65d9bd01fe81c09d995803a061",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "trample",
+          "kind": 3,
+          "text": "trample"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "gains trample"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature attacks while saddled, creatures you control gain trample until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks while saddled",
+       "trigger_if": {
+        "$": "Condition",
+        "kind": 86,
+        "text": "it's saddled"
+       }
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "other_than_source": true,
+          "types_all": 4
+         },
+         "kind": 3,
+         "text": "tap other untapped creatures you control with total power 1 or greater (saddle)",
+         "total_power": true
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 285,
+        "text": "becomes saddled until end of turn"
+       }
+      ],
+      "keyword": "Saddle",
+      "kind": 1,
+      "text": "Saddle 1",
+      "timing": 0
+     }
+    ],
+    "card_hash": "54785c65d9bd01fe81c09d995803a061",
+    "face": 0,
+    "face_name": "Drover Grizzly",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Drover Grizzly",
+    "oracle_id": "290fe09e-04ab-48d1-a60e-db47ea8c4d00"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Drover Grizzly",
+  "oracle_id": "290fe09e-04ab-48d1-a60e-db47ea8c4d00"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 638,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Wizard Class",
+     "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nYou have no maximum hand size.\n{2}{U}: Level 2\nWhen this Class becomes level 2, draw two cards.\n{4}{U}: Level 3\nWhenever you draw a card, put a +1/+1 counter on target creature you control.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Class"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 7,
+   "mana_value": 1,
+   "name": "Wizard Class",
+   "oracle_id": "36f68aa3-9955-46f1-bc87-497f16ef5222",
+   "scryfall_uri": "https://scryfall.com/card/afr/81/wizard-class?utm_source=api"
+  },
+  "card_hash": "3211d7fdacdb74e7df3065d0b076abcd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 100,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "skip the cleanup discard"
+         }
+        ],
+        "text": "no maximum hand size"
+       }
+      ],
+      "kind": 3,
+      "text": "You have no maximum hand size."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 2,
+            "kind": 2,
+            "text": "{U}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 210,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "level 2"
+       }
+      ],
+      "kind": 1,
+      "text": "{2}{U}: Level 2"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "When this Class becomes level 2, draw two cards.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         87
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this becomes level 2",
+       "trigger_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 2
+         }
+        },
+        "kind": 9,
+        "text": "level 2 or greater"
+       }
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 4,
+            "kind": 0,
+            "text": "{4}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 2,
+            "kind": 2,
+            "text": "{U}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "kind": 210,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "level 3"
+       }
+      ],
+      "kind": 1,
+      "text": "{4}{U}: Level 3"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "is_targeted": true,
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you draw a card, put a +1/+1 counter on target creature you control.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         80
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "whenever a player draws"
+      }
+     }
+    ],
+    "card_hash": "3211d7fdacdb74e7df3065d0b076abcd",
+    "face": 0,
+    "face_name": "Wizard Class",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Wizard Class",
+    "oracle_id": "36f68aa3-9955-46f1-bc87-497f16ef5222"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Wizard Class",
+  "oracle_id": "36f68aa3-9955-46f1-bc87-497f16ef5222"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 13812,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Overwhelming Instinct",
+     "oracle_text": "Whenever you attack with three or more creatures, draw a card.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Overwhelming Instinct",
+   "oracle_id": "9ba89c25-5302-414f-a2ec-436b8981999d",
+   "scryfall_uri": "https://scryfall.com/card/ons/276/overwhelming-instinct?utm_source=api"
+  },
+  "card_hash": "c40ff1c54a663820fde51652dc74298c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you attack with three or more creatures, draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         100
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "whenever you attack with 3 or more",
+       "trigger_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 3
+         }
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "attacking": true,
+         "controller": 1,
+         "types_all": 4
+        },
+        "kind": 2,
+        "text": "3 or more of them attack"
+       }
+      }
+     }
+    ],
+    "card_hash": "c40ff1c54a663820fde51652dc74298c",
+    "face": 0,
+    "face_name": "Overwhelming Instinct",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Overwhelming Instinct",
+    "oracle_id": "9ba89c25-5302-414f-a2ec-436b8981999d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Overwhelming Instinct",
+  "oracle_id": "9ba89c25-5302-414f-a2ec-436b8981999d"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 14381,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Station",
+      "Mill"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Specimen Freighter",
+     "oracle_text": "When this Spacecraft enters, return up to two target non-Spacecraft creatures to their owners' hands.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 9+.)\n9+ | Flying\nWhenever this Spacecraft attacks, defending player mills four cards.",
+     "power": "4",
+     "toughness": "7",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Spacecraft"
+      ],
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Specimen Freighter",
+   "oracle_id": "fb84b94c-dc8c-4182-9b96-abd092b20981",
+   "scryfall_uri": "https://scryfall.com/card/eoe/76/specimen-freighter?utm_source=api"
+  },
+  "card_hash": "8d9e2cf55e5dc85f04356bd661a65066",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-trigger-this-spacecraft-enters",
+        "text": "When this Spacecraft enters"
+       },
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 32,
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 2
+         },
+         "subtypes_none": [
+          "Spacecraft"
+         ],
+         "types_all": 4,
+         "up_to": true
+        },
+        "text": "return to hand"
+       }
+      ],
+      "kind": 2,
+      "text": "When this Spacecraft enters, return up to two target non-Spacecraft creatures to their owners' hands.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "text": "When this Spacecraft enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "other_than_source": true,
+          "tapped": false,
+          "types_all": 4
+         },
+         "kind": 3,
+         "text": "tap another untapped creature you control"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 21
+        },
+        "counter_type": "charge",
+        "kind": 72
+       }
+      ],
+      "keyword": "Station",
+      "kind": 1,
+      "text": "Station",
+      "timing": 0
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "Flying",
+          "kind": 3,
+          "text": "Flying"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gains Flying"
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 9
+        }
+       },
+       "counter_type": "charge",
+       "filter": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "kind": 11,
+       "text": "this has 9 or more charge counters on it"
+      },
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-trigger-this-spacecraft-attacks",
+        "text": "Whenever this Spacecraft attacks"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 4
+        },
+        "kind": 22,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 11
+        },
+        "text": "mill"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this Spacecraft attacks, defending player mills four cards.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "text": "Whenever this Spacecraft attacks",
+       "trigger_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 9
+         }
+        },
+        "counter_type": "charge",
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "kind": 11,
+        "text": "this has 9 or more charge counters on it"
+       }
+      }
+     }
+    ],
+    "card_hash": "8d9e2cf55e5dc85f04356bd661a65066",
+    "face": 0,
+    "face_name": "Specimen Freighter",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "reason": "unreadable trigger condition",
+      "remaining": [
+       "When",
+       "this",
+       "Spacecraft",
+       "enters",
+       ",",
+       "return",
+       "up",
+       "to",
+       "two",
+       "target",
+       "non-Spacecraft",
+       "creatures",
+       "to",
+       "their",
+       "owners'",
+       "hands",
+       "."
+      ],
+      "rule": "trigger",
+      "text": "When this Spacecraft enters, return up to two target non-Spacecraft creatures to their owners' hands."
+     },
+     {
+      "$": "ParseFailure",
+      "reason": "unreadable trigger condition",
+      "remaining": [
+       "Whenever",
+       "this",
+       "Spacecraft",
+       "attacks",
+       ",",
+       "defending",
+       "player",
+       "mills",
+       "four",
+       "cards",
+       "."
+      ],
+      "rule": "trigger",
+      "text": "Whenever this Spacecraft attacks, defending player mills four cards."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Specimen Freighter",
+    "oracle_id": "fb84b94c-dc8c-4182-9b96-abd092b20981"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Specimen Freighter",
+  "oracle_id": "fb84b94c-dc8c-4182-9b96-abd092b20981"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 22529,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Kicker"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Roost of Drakes",
+     "oracle_text": "Kicker {2}{U} (You may pay an additional {2}{U} as you cast this spell.)\nWhen this enchantment enters, if it was kicked, create a 2/2 blue Drake creature token with flying.\nWhenever you cast a kicked spell, create a 2/2 blue Drake creature token with flying.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Roost of Drakes",
+   "oracle_id": "05e73886-8311-4a0d-9c8d-4a03c7f20ea2",
+   "scryfall_uri": "https://scryfall.com/card/znr/74/roost-of-drakes?utm_source=api"
+  },
+  "card_hash": "36af29705fb0e875135c330a68b8947a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 2,
+             "kind": 0,
+             "text": "{2}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 2,
+             "kind": 2,
+             "text": "{U}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "keyword": "Kicker",
+       "optional": true,
+       "text": "Kicker {2}{U}"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "keyword": "Kicker",
+      "kind": 3,
+      "text": "Kicker {2}{U}"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 2,
+         "keywords": [
+          "flying"
+         ],
+         "name": "Drake",
+         "power": {
+          "$": "Value",
+          "constant": 2
+         },
+         "subtypes": [
+          "Drake"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 2
+         }
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "When this enchantment enters, if it was kicked, create a 2/2 blue Drake creature token with flying.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "kind": 14,
+        "text": "it was kicked"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 2,
+         "keywords": [
+          "flying"
+         ],
+         "name": "Drake",
+         "power": {
+          "$": "Value",
+          "constant": 2
+         },
+         "subtypes": [
+          "Drake"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 2
+         }
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you cast a kicked spell, create a 2/2 blue Drake creature token with flying.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "kind": 21,
+        "operands": [
+         {
+          "$": "Condition",
+          "filter": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "keyword": "kicker",
+          "kind": 14,
+          "text": "it was kicked"
+         },
+         {
+          "$": "Condition",
+          "filter": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "keyword": "multikicker",
+          "kind": 14,
+          "text": "it was kicked"
+         }
+        ],
+        "text": "that spell was kicked"
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "36af29705fb0e875135c330a68b8947a",
+    "face": 0,
+    "face_name": "Roost of Drakes",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Roost of Drakes",
+    "oracle_id": "05e73886-8311-4a0d-9c8d-4a03c7f20ea2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Roost of Drakes",
+  "oracle_id": "05e73886-8311-4a0d-9c8d-4a03c7f20ea2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 5058,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Kicker"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Burst Lightning",
+     "oracle_text": "Kicker {4} (You may pay an additional {4} as you cast this spell.)\nBurst Lightning deals 2 damage to any target. If this spell was kicked, it deals 4 damage instead.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Burst Lightning",
+   "oracle_id": "ac2086fe-98ee-4280-9c7c-c5c2d6548a8b",
+   "scryfall_uri": "https://scryfall.com/card/fdn/192/burst-lightning?utm_source=api"
+  },
+  "card_hash": "6e2e58091a87cd647aaab77e50f2f625",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 4,
+             "kind": 0,
+             "text": "{4}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "keyword": "Kicker",
+       "optional": true,
+       "text": "Kicker {4}"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "keyword": "Kicker",
+      "kind": 3,
+      "text": "Kicker {4}"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 4
+          },
+          "is_targeted": true,
+          "kind": 50,
+          "same_target": true,
+          "targets": {
+           "$": "ObjectFilter",
+           "includes_players": true,
+           "types_any": 38
+          },
+          "text": "deal damage to any target"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 14,
+         "text": "it was kicked"
+        },
+        "is_targeted": true,
+        "kind": 1,
+        "otherwise": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "is_targeted": true,
+          "kind": 50,
+          "same_target": true,
+          "targets": {
+           "$": "ObjectFilter",
+           "includes_players": true,
+           "types_any": 38
+          },
+          "text": "deal damage to any target"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "target, then if ... instead"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to any target. If this spell was kicked, it deals 4 damage instead."
+     }
+    ],
+    "card_hash": "6e2e58091a87cd647aaab77e50f2f625",
+    "face": 0,
+    "face_name": "Burst Lightning",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Burst Lightning",
+    "oracle_id": "ac2086fe-98ee-4280-9c7c-c5c2d6548a8b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Burst Lightning",
+  "oracle_id": "ac2086fe-98ee-4280-9c7c-c5c2d6548a8b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Island",
+     "oracle_text": "({T}: Add {U}.)",
+     "produced_mana": [
+      "U"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Island"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Island",
+   "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+   "scryfall_uri": "https://scryfall.com/card/mdd/294/island?utm_source=api"
+  },
+  "card_hash": "b352a3c8d6e72f8aa5408d035e4e9211",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "b352a3c8d6e72f8aa5408d035e4e9211",
+    "face": 0,
+    "face_name": "Island",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Island",
+    "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Island",
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373"
+ }
+]

@@ -577,8 +577,9 @@ def _battle_cry(instance: KeywordInstance) -> tuple[Ability, ...]:
 def _exalted(instance: KeywordInstance) -> tuple[Ability, ...]:
     """CR 702.83a: whenever a creature you control attacks alone, it gets +1/+1.
 
-    The "alone" clause is an intervening-if on the count of attackers, so it is
-    checked both when it would trigger and again on resolution (CR 603.4).
+    "Alone" is the only creature declared as an attacker (CR 702.83b, 506.5):
+    part of the event, so a creature that enters attacking later, or the
+    attacker leaving, doesn't change it.
     """
     attacking = ObjectFilter(types_all=CardType.CREATURE, attacking=True)
     alone = Condition(
@@ -592,7 +593,7 @@ def _exalted(instance: KeywordInstance) -> tuple[Ability, ...]:
             TriggerCondition(
                 event_kinds=frozenset({EventKind.ATTACKS}),
                 subject=CREATURES_YOU_CONTROL,
-                intervening_if=alone,
+                trigger_if=alone,
                 functions_in=BATTLEFIELD,
                 text="whenever a creature you control attacks alone",
             ),
