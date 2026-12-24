@@ -83,6 +83,18 @@ function notesItsOwnChanges(ability: Ability | null): boolean {
 // -- abilities ------------------------------------------------------------------------
 
 function resolveAbility(game: Game, obj: GameObject): void {
+  // CR 107.3f: an X a triggered ability names lasts as long as it does.
+  const source = game.objects.get(obj.source);
+  const was = source?.xValue ?? 0;
+  if (source !== undefined && num(obj.ability?.kind) === TRIGGERED && obj.xValue > 0) source.xValue = obj.xValue;
+  try {
+    resolveTheAbility(game, obj);
+  } finally {
+    if (source !== undefined) source.xValue = was;
+  }
+}
+
+function resolveTheAbility(game: Game, obj: GameObject): void {
   const ability = obj.ability;
   if (ability === null) {
     cease(game, obj);

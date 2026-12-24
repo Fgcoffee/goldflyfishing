@@ -7102,6 +7102,15 @@ def _with_duration(effect: Effect, duration: Duration) -> Effect:
     return replace(effect, duration=duration)
 
 
+def _more_than_generic(symbols) -> tuple[str, ...]:
+    """The mana of a cost change when it isn't all generic: "{U}{U}{U} less",
+    "{B} more" (Even the Score, the Leeches) are about mana of those colours,
+    not that much generic mana (CR 118.7a-d). Empty when it is."""
+    if all(symbol.strip("{}").isdigit() or symbol == "{X}" for symbol in symbols):
+        return ()
+    return tuple(symbols)
+
+
 @clause("costs-less")
 def _costs_less(stream: Stream) -> Effect | None:
     """"This spell costs {1} less to cast." (CR 601.2f).
@@ -7152,13 +7161,36 @@ def _costs_less(stream: Stream) -> Effect | None:
         changed = Value(ValueKind.PRODUCT, operands=(Value.of(sign), Value(kind=ValueKind.X)))
     else:
         changed = Value.of(sign * (reduction or (amount.constant if amount else 0)))
+    mana = _more_than_generic(symbols)
+    if mana:
+        changed = Value.of(sign)
+    look = stream.mark()
+    keywords: tuple[str, ...] = ()
+    if (
+        mana
+        and sign < 0
+        and stream.accept(".")
+        and stream.accept_phrase("this effect reduces only the amount of colored mana you pay")
+    ):
+        # Edgewalker: what the cost has no such mana for doesn't come off its
+        # generic mana, as it otherwise would (CR 118.7b, 118.7c).
+        keywords = (COLORED_MANA_ONLY,)
+    else:
+        stream.reset(look)
     return Effect(
         EffectKind.MODIFY_COST,
         targets=targets,
         amount=changed,
+        mana_produced=mana,
+        keywords=keywords,
         duration=Duration.PERMANENT,
         text="costs less to cast",
     )
+
+
+#: "This effect reduces only the amount of colored mana you pay", on the
+#: MODIFY_COST effect it is about; the engine reads it by this name.
+COLORED_MANA_ONLY = "colored mana only"
 
 
 #: The engine's own spelling of the attack requirement, checked by
@@ -7942,7 +7974,8 @@ def _ability_cost_change(stream: Stream) -> Effect | None:
         if per is None:
             stream.reset(look)
 
-    amount = Value.of(sign * cost.mana_value)
+    mana = () if own_ability else _more_than_generic(symbols)
+    amount = Value.of(sign if mana else sign * cost.mana_value)
     if per is not None:
         amount = Value(
             kind=ValueKind.PRODUCT,
@@ -7964,6 +7997,7 @@ def _ability_cost_change(stream: Stream) -> Effect | None:
         EffectKind.MODIFY_COST,
         targets=SELF,
         amount=amount,
+        mana_produced=mana,
         duration=Duration.PERMANENT,
         text="this ability costs less",
     )
@@ -9781,59 +9815,53 @@ def _attach(stream: Stream) -> Effect | None:
 @clause("move-counters")
 def _move_counters(stream: Stream) -> Effect | None:
     """"Move a counter from target permanent you control onto a second target
-    permanent." (CR 121.6.)
+    permanent." (CR 122.5.)
 
-    Two effects in one sentence - counters leave one object and arrive on
-    another - and the engine has an opcode for each half.
+    One instruction about two objects: nothing is removed unless it is put,
+    and nothing is put unless it is removed. Its two children say what it is
+    taken from and what it is put onto. No kind named ("a counter", "all
+    counters") is an empty ``counter_type``.
     """
     mark = stream.mark()
-    stream.accept("you")
-    stream.accept("may")
     if not stream.accept("move"):
-        stream.reset(mark)
         return None
 
-    # "all", "any number of", "a", "two" - the quantity is read here rather
-    # than by the general value reader, because that reader would take the
-    # counter noun with it and leave nothing to name the kind.
-    unlimited = bool(
-        stream.accept("all") or stream.accept_phrase("any number of")
+    everything = stream.accept("all")
+    any_number = not everything and bool(
+        stream.accept_phrase("any number of") or stream.accept_phrase("one or more")
     )
-    number = None if unlimited else stream.accept_number()
+    amount = Value(kind=ValueKind.COUNTERS)
+    if not everything and not any_number:
+        number = stream.accept_number()
+        if number is not None:
+            amount = Value.of(number)
+        elif stream.accept("x"):
+            amount = Value(kind=ValueKind.X)
+        else:
+            amount = Value.of(1)
 
-    counter = _counter_word(stream)
-    if counter is None:
-        if not stream.accept("counter", "counters"):
-            stream.reset(mark)
-            return None
-        counter = "*"
-
-    amount = (
-        Value(kind=ValueKind.COUNTERS, counter_type=counter)
-        if unlimited
-        else Value.of(number if number is not None else 1)
-    )
-
-    if not stream.accept("from"):
+    counter = "" if stream.accept("counter", "counters") else _counter_word(stream)
+    if counter is None or not stream.accept("from"):
         stream.reset(mark)
         return None
+    stream.accept("among")
     origin, origin_targeted = parse_target(stream)
-    if origin is None:
+    if origin is None or not stream.accept("onto", "to", "on"):
         stream.reset(mark)
         return None
-
-    if not stream.accept("onto", "to", "on"):
-        stream.reset(mark)
-        return None
-    stream.accept("a", "an")
-    stream.accept("second")
+    second = stream.accept("a", "an") and stream.accept("second")
     recipient, targeted = parse_target(stream)
-    if recipient is None:
+    if recipient is None or (second and not (targeted and origin_targeted)):
         stream.reset(mark)
         return None
+    if everything or any_number:
+        amount = replace(amount, counter_type=counter)
 
     return Effect(
-        EffectKind.SEQUENCE,
+        EffectKind.MOVE_COUNTERS,
+        counter_type=counter,
+        amount=amount,
+        up_to=any_number,
         children=(
             Effect(
                 EffectKind.REMOVE_COUNTERS,
@@ -9849,6 +9877,7 @@ def _move_counters(stream: Stream) -> Effect | None:
                 counter_type=counter,
                 amount=amount,
                 is_targeted=targeted,
+                distinct_from_earlier_targets=bool(second),
                 text="put those counters on it",
             ),
         ),

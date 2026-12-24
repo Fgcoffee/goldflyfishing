@@ -2177,6 +2177,32 @@ def _do_remove_counters(resolution: Resolution, effect: Effect) -> None:
         )
 
 
+def _do_move_counters(resolution: Resolution, effect: Effect) -> None:
+    """CR 122.5: take counters off one object and put them on another, or do
+    neither. "Any number" takes them all here (the TypeScript engine asks),
+    and several recipients share as evenly as the numbers allow."""
+    game = resolution.game
+    take, put = effect.children
+    givers = [o for o in _objects(resolution, take) if o.zone is Zone.BATTLEFIELD]
+    takers = [o for o in _objects(resolution, put) if o.zone is Zone.BATTLEFIELD]
+    left = None if effect.amount.kind is ValueKind.COUNTERS else _amount(resolution, effect)
+    turn = 0
+    for giver in givers:
+        onto = [o for o in takers if o.id != giver.id]
+        for kind in [effect.counter_type] if effect.counter_type else list(giver.counters):
+            there = giver.counter_count(kind)
+            for _ in range(there if left is None else min(there, left)):
+                if not onto:
+                    break
+                to = onto[turn % len(onto)]
+                turn += 1
+                if actions.add_counters(game, to, kind, 1, source=resolution.source):
+                    actions.remove_counters(game, giver, kind, 1, source=resolution.source)
+                    if left is not None:
+                        left -= 1
+    resolution.remembered = [o.id for o in takers]
+
+
 def _do_proliferate(resolution: Resolution, effect: Effect) -> None:
     """CR 701.34: add one more of each kind of counter already there.
 
@@ -4280,6 +4306,7 @@ EXECUTORS: dict[EffectKind, Executor] = {
     EffectKind.REMOVE_COUNTERS: _do_remove_counters,
     EffectKind.PROLIFERATE: _do_proliferate,
     EffectKind.DOUBLE_COUNTERS: _do_double_counters,
+    EffectKind.MOVE_COUNTERS: _do_move_counters,
     EffectKind.ATTACH: _do_attach,
     EffectKind.UNATTACH: _do_unattach,
     EffectKind.GAIN_CONTROL: _do_gain_control,

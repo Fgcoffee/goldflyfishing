@@ -1,0 +1,1847 @@
+[
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 25014,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Afiya Grove",
+     "oracle_text": "This enchantment enters with three +1/+1 counters on it.\nAt the beginning of your upkeep, move a +1/+1 counter from this enchantment onto target creature.\nWhen this enchantment has no +1/+1 counters on it, sacrifice it.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Afiya Grove",
+   "oracle_id": "056a98aa-f3f7-4ac9-9755-3e8a60a59abb",
+   "scryfall_uri": "https://scryfall.com/card/mir/205/afiya-grove?utm_source=api"
+  },
+  "card_hash": "7f3273cdd405989ce00294b11ec0957f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "text": "enters with counters"
+       }
+      ],
+      "kind": 3,
+      "text": "This enchantment enters with three +1/+1 counters on it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "+1/+1",
+          "kind": 73,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "remove counters"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "+1/+1",
+          "is_targeted": true,
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "text": "put those counters on it"
+         }
+        ],
+        "counter_type": "+1/+1",
+        "kind": 89,
+        "text": "move counters"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your upkeep, move a +1/+1 counter from this enchantment onto target creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of upkeep"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "drawback"
+        ],
+        "kind": 998,
+        "rule": "unread-trigger-this-enchantment-has",
+        "text": "When this enchantment has no +1/+1 counters on it"
+       },
+       {
+        "$": "Effect",
+        "kind": 31,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "sacrifice"
+       }
+      ],
+      "kind": 2,
+      "text": "When this enchantment has no +1/+1 counters on it, sacrifice it.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "text": "When this enchantment has no +1/+1 counters on it"
+      }
+     }
+    ],
+    "card_hash": "7f3273cdd405989ce00294b11ec0957f",
+    "face": 0,
+    "face_name": "Afiya Grove",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "reason": "unreadable trigger condition",
+      "remaining": [
+       "When",
+       "this",
+       "enchantment",
+       "has",
+       "no",
+       "+1/+1",
+       "counters",
+       "on",
+       "it",
+       ",",
+       "sacrifice",
+       "it",
+       "."
+      ],
+      "rule": "trigger",
+      "text": "When this enchantment has no +1/+1 counters on it, sacrifice it."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Afiya Grove",
+    "oracle_id": "056a98aa-f3f7-4ac9-9755-3e8a60a59abb"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Afiya Grove",
+  "oracle_id": "056a98aa-f3f7-4ac9-9755-3e8a60a59abb"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 389,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Forgotten Ancient",
+     "oracle_text": "Whenever a player casts a spell, you may put a +1/+1 counter on this creature.\nAt the beginning of your upkeep, you may move any number of +1/+1 counters from this creature onto other creatures.",
+     "power": "0",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elemental"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Forgotten Ancient",
+   "oracle_id": "2ef75cf3-30dc-4852-a6d1-1d6391fad022",
+   "scryfall_uri": "https://scryfall.com/card/soc/267/forgotten-ancient?utm_source=api"
+  },
+  "card_hash": "f1a4dfc61357844c82d3d252a603bcad",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "add counters"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a player casts a spell, you may put a +1/+1 counter on this creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "counter_type": "+1/+1",
+           "kind": 10
+          },
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "counter_type": "+1/+1",
+             "kind": 10
+            },
+            "counter_type": "+1/+1",
+            "kind": 73,
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "remove counters"
+           },
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "counter_type": "+1/+1",
+             "kind": 10
+            },
+            "counter_type": "+1/+1",
+            "kind": 72,
+            "targets": {
+             "$": "ObjectFilter",
+             "other_than_source": true,
+             "types_all": 4
+            },
+            "text": "put those counters on it"
+           }
+          ],
+          "counter_type": "+1/+1",
+          "kind": 89,
+          "text": "move counters",
+          "up_to": true
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your upkeep, you may move any number of +1/+1 counters from this creature onto other creatures.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of upkeep"
+      }
+     }
+    ],
+    "card_hash": "f1a4dfc61357844c82d3d252a603bcad",
+    "face": 0,
+    "face_name": "Forgotten Ancient",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forgotten Ancient",
+    "oracle_id": "2ef75cf3-30dc-4852-a6d1-1d6391fad022"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forgotten Ancient",
+  "oracle_id": "2ef75cf3-30dc-4852-a6d1-1d6391fad022"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 21841,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Spike Cannibal",
+     "oracle_text": "This creature enters with a +1/+1 counter on it.\nWhen this creature enters, move all +1/+1 counters from all creatures onto it.",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Spike"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Spike Cannibal",
+   "oracle_id": "c175ab0e-7085-41ec-83e4-38fc85c338fa",
+   "scryfall_uri": "https://scryfall.com/card/exo/75/spike-cannibal?utm_source=api"
+  },
+  "card_hash": "3e8594cc043f7956edc770be04319aaa",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "text": "enters with counters"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature enters with a +1/+1 counter on it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "counter_type": "+1/+1",
+         "kind": 10
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "counter_type": "+1/+1",
+           "kind": 10
+          },
+          "counter_type": "+1/+1",
+          "kind": 73,
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "text": "remove counters"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "counter_type": "+1/+1",
+           "kind": 10
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "put those counters on it"
+         }
+        ],
+        "counter_type": "+1/+1",
+        "kind": 89,
+        "text": "move counters"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, move all +1/+1 counters from all creatures onto it.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "3e8594cc043f7956edc770be04319aaa",
+    "face": 0,
+    "face_name": "Spike Cannibal",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Spike Cannibal",
+    "oracle_id": "c175ab0e-7085-41ec-83e4-38fc85c338fa"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Spike Cannibal",
+  "oracle_id": "c175ab0e-7085-41ec-83e4-38fc85c338fa"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 16997,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Lifelink"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Aetherborn Marauder",
+     "oracle_text": "Flying, lifelink\nWhen this creature enters, move any number of +1/+1 counters from other permanents you control onto this creature.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aetherborn",
+       "Rogue"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Aetherborn Marauder",
+   "oracle_id": "ff6427f6-d2b1-4e33-984d-c06bd15d7c2c",
+   "scryfall_uri": "https://scryfall.com/card/otc/125/aetherborn-marauder?utm_source=api"
+  },
+  "card_hash": "c3b31b3e34ef6bd8a4eee11aa393634f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "lifelink",
+      "kind": 3,
+      "text": "lifelink"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "counter_type": "+1/+1",
+         "kind": 10
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "counter_type": "+1/+1",
+           "kind": 10
+          },
+          "counter_type": "+1/+1",
+          "kind": 73,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "other_than_source": true
+          },
+          "text": "remove counters"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "counter_type": "+1/+1",
+           "kind": 10
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "put those counters on it"
+         }
+        ],
+        "counter_type": "+1/+1",
+        "kind": 89,
+        "text": "move counters",
+        "up_to": true
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, move any number of +1/+1 counters from other permanents you control onto this creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "c3b31b3e34ef6bd8a4eee11aa393634f",
+    "face": 0,
+    "face_name": "Aetherborn Marauder",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Aetherborn Marauder",
+    "oracle_id": "ff6427f6-d2b1-4e33-984d-c06bd15d7c2c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Aetherborn Marauder",
+  "oracle_id": "ff6427f6-d2b1-4e33-984d-c06bd15d7c2c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 6,
+   "commander_legal": true,
+   "edhrec_rank": 19147,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 6,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 6,
+        "kind": 5,
+        "text": "{U/B}"
+       }
+      ]
+     },
+     "name": "Fate Transfer",
+     "oracle_text": "Move all counters from target creature onto another target creature.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Fate Transfer",
+   "oracle_id": "7a07451f-70b3-4bfd-af54-6b4182369652",
+   "scryfall_uri": "https://scryfall.com/card/shm/161/fate-transfer?utm_source=api"
+  },
+  "card_hash": "4c5b8b9714aa8bc955d2a9887b0439fc",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 10
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 10
+          },
+          "is_targeted": true,
+          "kind": 73,
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "text": "remove counters"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 10
+          },
+          "distinct_from_earlier_targets": true,
+          "is_targeted": true,
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "text": "put those counters on it"
+         }
+        ],
+        "kind": 89,
+        "text": "move counters"
+       }
+      ],
+      "kind": 0,
+      "text": "Move all counters from target creature onto another target creature."
+     }
+    ],
+    "card_hash": "4c5b8b9714aa8bc955d2a9887b0439fc",
+    "face": 0,
+    "face_name": "Fate Transfer",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Fate Transfer",
+    "oracle_id": "7a07451f-70b3-4bfd-af54-6b4182369652"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Fate Transfer",
+  "oracle_id": "7a07451f-70b3-4bfd-af54-6b4182369652"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 5018,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Goldberry, River-Daughter",
+     "oracle_text": "{T}: Move a counter of each kind not on Goldberry from another target permanent you control onto Goldberry.\n{U}, {T}: Move one or more counters from Goldberry onto another target permanent you control. If you do, draw a card.",
+     "power": "1",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Nymph"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Goldberry, River-Daughter",
+   "oracle_id": "fca3545a-2956-49f9-8465-1c8937deb294",
+   "scryfall_uri": "https://scryfall.com/card/ltr/52/goldberry-river-daughter?utm_source=api"
+  },
+  "card_hash": "6dbca3b5e3d1657913af12531d244e3c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "move-counters",
+        "text": "Move a counter of each kind not on this from another target permanent you control onto this."
+       }
+      ],
+      "kind": 1,
+      "text": "{T}: Move a counter of each kind not on this from another target permanent you control onto this."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "colors": 2,
+            "kind": 2,
+            "text": "{U}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 10
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 10
+          },
+          "kind": 73,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "remove counters"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 10
+          },
+          "is_targeted": true,
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "other_than_source": true
+          },
+          "text": "put those counters on it"
+         }
+        ],
+        "kind": 89,
+        "text": "move counters",
+        "up_to": true
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         }
+        ],
+        "kind": 204,
+        "text": "if you do"
+       }
+      ],
+      "kind": 1,
+      "text": "{U}, {T}: Move one or more counters from this onto another target permanent you control. If you do, draw a card."
+     }
+    ],
+    "card_hash": "6dbca3b5e3d1657913af12531d244e3c",
+    "face": 0,
+    "face_name": "Goldberry, River-Daughter",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Goldberry, River-Daughter",
+    "oracle_id": "fca3545a-2956-49f9-8465-1c8937deb294"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Goldberry, River-Daughter",
+  "oracle_id": "fca3545a-2956-49f9-8465-1c8937deb294"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 19802,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Increment"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Tester of the Tangential",
+     "oracle_text": "Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)\nAt the beginning of combat on your turn, you may pay {X}. When you do, move X +1/+1 counters from this creature onto another target creature.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Djinn",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Tester of the Tangential",
+   "oracle_id": "a30a2b96-4a8c-4d18-b276-5005b8aff7ed",
+   "scryfall_uri": "https://scryfall.com/card/sos/69/tester-of-the-tangential?utm_source=api"
+  },
+  "card_hash": "287279c340b09093facaf015afab93eb",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "text": "put a +1/+1 counter on this creature"
+       }
+      ],
+      "keyword": "Increment",
+      "kind": 2,
+      "text": "Increment",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "kind": 18002,
+        "text": "if this is a creature and the mana spent to cast that spell is greater than its power or toughness"
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever you cast a spell, if ..."
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 200,
+            "pay_cost": {
+             "$": "Cost",
+             "components": [
+              {
+               "$": "CostComponent",
+               "kind": 0,
+               "mana": {
+                "$": "ManaCost",
+                "symbols": [
+                 {
+                  "$": "ManaSymbol",
+                  "kind": 1,
+                  "text": "{X}"
+                 }
+                ]
+               }
+              }
+             ]
+            },
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "pay {X}"
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 1
+            },
+            "children": [
+             {
+              "$": "Effect",
+              "amount": {
+               "$": "Value",
+               "kind": 1
+              },
+              "counter_type": "+1/+1",
+              "kind": 73,
+              "targets": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "text": "remove counters"
+             },
+             {
+              "$": "Effect",
+              "amount": {
+               "$": "Value",
+               "kind": 1
+              },
+              "counter_type": "+1/+1",
+              "is_targeted": true,
+              "kind": 72,
+              "targets": {
+               "$": "ObjectFilter",
+               "other_than_source": true,
+               "types_all": 4
+              },
+              "text": "put those counters on it"
+             }
+            ],
+            "counter_type": "+1/+1",
+            "kind": 89,
+            "text": "move counters"
+           }
+          ],
+          "kind": 219,
+          "text": "when you do"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 6,
+         "text": "during your turn"
+        },
+        "kind": 1,
+        "text": "during your turn"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of combat on your turn, you may pay {X}. When you do, move X +1/+1 counters from this creature onto another target creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         121
+        ]
+       },
+       "phases": {
+        "$set": [
+         {
+          "$int": 2
+         }
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of combat"
+      }
+     }
+    ],
+    "card_hash": "287279c340b09093facaf015afab93eb",
+    "face": 0,
+    "face_name": "Tester of the Tangential",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Tester of the Tangential",
+    "oracle_id": "a30a2b96-4a8c-4d18-b276-5005b8aff7ed"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Tester of the Tangential",
+  "oracle_id": "a30a2b96-4a8c-4d18-b276-5005b8aff7ed"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 4073,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Hexproof",
+      "Flash"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Slippery Bogbonder",
+     "oracle_text": "Flash\nHexproof\nWhen this creature enters, put a hexproof counter on target creature. Then move any number of counters from among creatures you control onto that creature.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Druid"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Slippery Bogbonder",
+   "oracle_id": "2f946c13-cfab-415f-9df7-6d621761b2fc",
+   "scryfall_uri": "https://scryfall.com/card/ncc/312/slippery-bogbonder?utm_source=api"
+  },
+  "card_hash": "fb8b7457798a47c26f4a7a1a490b45a3",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flash",
+      "kind": 3,
+      "text": "Flash"
+     },
+     {
+      "$": "Ability",
+      "keyword": "Hexproof",
+      "kind": 3,
+      "text": "Hexproof"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "hexproof",
+        "is_targeted": true,
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "add counters"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 10
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 10
+          },
+          "kind": 73,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "text": "remove counters"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 10
+          },
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "put those counters on it"
+         }
+        ],
+        "kind": 89,
+        "text": "move counters",
+        "up_to": true
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, put a hexproof counter on target creature. Then move any number of counters from among creatures you control onto that creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "fb8b7457798a47c26f4a7a1a490b45a3",
+    "face": 0,
+    "face_name": "Slippery Bogbonder",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Slippery Bogbonder",
+    "oracle_id": "2f946c13-cfab-415f-9df7-6d621761b2fc"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Slippery Bogbonder",
+  "oracle_id": "2f946c13-cfab-415f-9df7-6d621761b2fc"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 186,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Doubling Season",
+     "oracle_text": "If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead.\nIf an effect would put one or more counters on a permanent you control, it puts twice that many of those counters on that permanent instead.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Doubling Season",
+   "oracle_id": "01546b7d-a233-4176-8843-d732074dc5b6",
+   "scryfall_uri": "https://scryfall.com/card/fdn/216/doubling-season?utm_source=api"
+  },
+  "card_hash": "3e9550fa6c503513715d970e02582470",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 153,
+        "multiplier": 2,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "replacement_kind": 13,
+        "text": "replacement: change the amount"
+       }
+      ],
+      "kind": 3,
+      "text": "If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "keywords": [
+         "an effect"
+        ],
+        "kind": 153,
+        "multiplier": 2,
+        "replacement_kind": 7,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1
+        },
+        "text": "replacement: change the amount"
+       }
+      ],
+      "kind": 3,
+      "text": "If an effect would put one or more counters on a permanent you control, it puts twice that many of those counters on that permanent instead."
+     }
+    ],
+    "card_hash": "3e9550fa6c503513715d970e02582470",
+    "face": 0,
+    "face_name": "Doubling Season",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Doubling Season",
+    "oracle_id": "01546b7d-a233-4176-8843-d732074dc5b6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Doubling Season",
+  "oracle_id": "01546b7d-a233-4176-8843-d732074dc5b6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 24124,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Steel Dromedary",
+     "oracle_text": "This creature enters tapped with two +1/+1 counters on it.\nThis creature doesn't untap during your untap step if it has a +1/+1 counter on it.\nAt the beginning of combat on your turn, you may move a +1/+1 counter from this creature onto target creature.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Camel"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Steel Dromedary",
+   "oracle_id": "40fa5656-354f-47f9-ba8d-40291ee5b40e",
+   "scryfall_uri": "https://scryfall.com/card/mh2/237/steel-dromedary?utm_source=api"
+  },
+  "card_hash": "afb011b7bac9189a52f857fdaf227c83",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 0,
+          "kind": 70,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "enters tapped"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "text": "enters with counters"
+         }
+        ],
+        "kind": 0,
+        "text": "enters tapped with counters"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature enters tapped with two +1/+1 counters on it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 99,
+          "subject": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "doesn't untap during its controller's untap step"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "doesn't untap"
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "counter_type": "+1/+1",
+       "filter": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "kind": 11,
+       "text": "a counter condition"
+      },
+      "text": "This creature doesn't untap during your untap step if it has a +1/+1 counter on it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "children": [
+             {
+              "$": "Effect",
+              "amount": {
+               "$": "Value",
+               "constant": 1
+              },
+              "counter_type": "+1/+1",
+              "kind": 73,
+              "targets": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "text": "remove counters"
+             },
+             {
+              "$": "Effect",
+              "amount": {
+               "$": "Value",
+               "constant": 1
+              },
+              "counter_type": "+1/+1",
+              "is_targeted": true,
+              "kind": 72,
+              "targets": {
+               "$": "ObjectFilter",
+               "types_all": 4
+              },
+              "text": "put those counters on it"
+             }
+            ],
+            "counter_type": "+1/+1",
+            "kind": 89,
+            "text": "move counters"
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 6,
+         "text": "during your turn"
+        },
+        "kind": 1,
+        "text": "during your turn"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of combat on your turn, you may move a +1/+1 counter from this creature onto target creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         121
+        ]
+       },
+       "phases": {
+        "$set": [
+         {
+          "$int": 2
+         }
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of combat"
+      }
+     }
+    ],
+    "card_hash": "afb011b7bac9189a52f857fdaf227c83",
+    "face": 0,
+    "face_name": "Steel Dromedary",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Steel Dromedary",
+    "oracle_id": "40fa5656-354f-47f9-ba8d-40291ee5b40e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Steel Dromedary",
+  "oracle_id": "40fa5656-354f-47f9-ba8d-40291ee5b40e"
+ }
+]

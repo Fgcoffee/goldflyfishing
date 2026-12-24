@@ -536,6 +536,8 @@ def _cost_deltas(game: Game, spell: GameObject, player_id: PlayerId) -> list[int
 
     Negative is cheaper, matching the rest of the engine.
     """
+    from ..cr100_game_concepts.cr106_mana import ManaCost
+    from ..kernel.conditions import holds
     from ..kernel.values import evaluate
     from .effects import EffectKind
 
@@ -553,9 +555,18 @@ def _cost_deltas(game: Game, spell: GameObject, player_id: PlayerId) -> list[int
                     continue
                 if not _matches_being_cast(game, spell, effect, obj):
                     continue
+                if not holds(  # CR 611.3a
+                    game, ability.static_condition, source=obj.id, controller=obj.controller
+                ):
+                    continue
                 amount = evaluate(
                     game, effect.amount, source=obj.id, controller=obj.controller
                 )
+                if effect.mana_produced:
+                    # "{U}{U} less": counted as that much generic mana here
+                    # (CR 118.7a says only the colours); the TypeScript engine
+                    # takes the colours themselves.
+                    amount *= ManaCost.parse("".join(effect.mana_produced)).mana_value
                 if amount:
                     out.append(amount)
     return out

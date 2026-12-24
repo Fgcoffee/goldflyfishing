@@ -99,6 +99,7 @@ import { flag, ir, irEqual, list, num, str } from "../ir_read";
 import { givePermission, mayPlayAnotherLand } from "../play_permissions";
 import { parseManaSymbol } from "../mana/cost";
 import { addMana, manaKind, manaKindKey, poolSnapshot, type ManaKind, type ManaRestriction } from "../mana/pool";
+import { greatestPayable, readsX, withX, type XChooser } from "../cr100_game_concepts/x_value";
 import { constantOf, dividesDamage, isTargeted, targetsAPlayer, targetsItsPlayer, walk } from "./effect_props";
 import { characteristicsOf, copiableCharacteristics, EFFECT_LAYERS, intrinsicAbilities, layerFor, printedCharacteristics } from "./layers";
 import { attackers } from "../cr500_turn_structure/combat";
@@ -285,7 +286,7 @@ const ASKS_WHETHER_DONE: ReadonlySet<number> = new Set(
 
 /** Instructions announced as events whenever they do anything, so nothing announced is nothing done. */
 const ANNOUNCED_IF_DONE: ReadonlySet<number> = new Set(
-  ["SACRIFICE", "DISCARD", "EXILE", "RETURN_TO_HAND", "DESTROY", "PUT_ONTO_BATTLEFIELD", "TAP", "UNTAP", "MILL", "REMOVE_COUNTERS"].map(
+  ["SACRIFICE", "DISCARD", "EXILE", "RETURN_TO_HAND", "DESTROY", "PUT_ONTO_BATTLEFIELD", "TAP", "UNTAP", "MILL", "REMOVE_COUNTERS", "MOVE_COUNTERS"].map(
     (name) => ir(`EffectKind.${name}`),
   ),
 );
@@ -694,12 +695,15 @@ function referredPlayers(resolution: Resolution, effect: Effect): PlayerId[] | n
     return unique(resolution.remembered.map((id) => lastKnown(resolution, id, owner))).filter((p) => p !== NO_PLAYER);
   }
   if (scope === PS.AFFECTED_CONTROLLER) {
-    // PORT: the guarded instruction's objects need `_objects`; its player
-    // targets are read now, without spending the cursor.
+    // "Counter target spell unless its controller pays {3}": who controls what
+    // the guarded instruction acts on, or the player it targets; read now,
+    // without spending the target.
     const guarded = list(effect.children)[0];
     if (guarded === undefined) return [];
     const cursor = resolution.targetIndex;
-    const players = isTargeted(guarded) ? targetedPlayers(targetsFor(resolution, guarded)) : [];
+    const players = targetsAPlayer(guarded)
+      ? targetedPlayers(legalOnes(resolution, guarded, targetsFor(resolution, guarded)))
+      : objectsOf(resolution, guarded).map((o) => o.controller);
     resolution.targetIndex = cursor;
     return living(resolution.game, unique(players));
   }
@@ -1123,13 +1127,23 @@ function canBeDone(resolution: Resolution, effect: Effect): boolean {
     // "You may put it onto the battlefield if it's a creature card."
     return conditionHolds(resolution, effect) && allCanBeDone(resolution, list(effect.children));
   }
-  if (kind === ir("EffectKind.PAY_COST")) return effect.pay_cost == null || canPayCost(game, controller, costToPay(resolution, effect)!, { source: resolution.source });
+  if (kind === ir("EffectKind.PAY_COST")) {
+    if (effect.pay_cost == null) return true;
+    const cost = costToPay(resolution, effect)!;
+    return canPayCost(game, controller, choosesX(resolution, cost) ? withX(cost, 0) : withX(cost, xOf(resolution)), { source: resolution.source });
+  }
   if (kind === EK.LOSE_LIFE && str(effect.text).startsWith("pay ")) return player(game, controller).life >= amountOf(resolution, effect);
   const spec = effect.targets;
   if (kind === ir("EffectKind.DISCARD")) {
     if (spec == null) return player(game, controller).hand.length >= Math.max(1, amountOf(resolution, effect));
     // "You may discard a creature card": one has to be there.
     return flag(spec.up_to) || describedInHand(resolution, effect, controller).length >= (spec.count == null ? 1 : valueOf(resolution, spec.count));
+  }
+  if (kind === ir("EffectKind.MOVE_COUNTERS")) {
+    const from = list(effect.children)[0]?.targets;
+    const source = game.objects.get(resolution.source);
+    // "You may move a counter from this creature": it has to have one.
+    return !flag(from?.source_only) || source === undefined || (effect.counter_type ? counterCount(source, effect.counter_type) > 0 : source.counters.size > 0);
   }
   if (!DONE_TO_WHAT_IS_THERE.has(kind) || spec == null || flag(effect.is_targeted)) return true;
   if (flag(spec.remembered) || flag(spec.source_only) || flag(spec.up_to) || flag(spec.linked_to_source)) return true;
@@ -1180,10 +1194,11 @@ function anotherPlayerMay(resolution: Resolution, effect: Effect): void {
 registerExecutor(ir("EffectKind.UNLESS_PAYS"), (resolution, effect) => {
   const game = resolution.game;
   const payers = playersOf(resolution, effect);
+  // "Counter target spell unless its controller pays {X}": this spell's X.
+  const cost = effect.pay_cost == null ? null : withX(effect.pay_cost, xOf(resolution));
   onTheSameTargets(resolution, list(effect.children), (again) => {
     if (payers.length === 0) again();
     for (const pid of payers) {
-      const cost = effect.pay_cost;
       if (cost == null || !canPayCost(game, pid, cost, { source: resolution.source })) {
         again();
         continue;
@@ -1331,7 +1346,7 @@ export function createDelayedTrigger(
   options: { repeating?: boolean; remembered?: readonly ObjectId[] } = {},
 ): void {
   resolution.game.delayedTriggers.push(
-    delayedTrigger(trigger, effects, resolution.controller, resolution.source, {
+    delayedTrigger(trigger, withX(effects, xOf(resolution)), resolution.controller, resolution.source, {
       repeating: options.repeating ?? false,
       remembered: options.remembered ?? currentIncarnations(resolution),
     }),
@@ -1379,14 +1394,21 @@ registerExecutor(ir("EffectKind.REFLEXIVE_TRIGGER"), (resolution, effect) => {
   const ability: Ability = {
     $: "Ability",
     kind: ir("AbilityKind.TRIGGERED"),
-    effects: list(effect.children).slice(),
+    effects: withX(list(effect.children).slice(), xOf(resolution)),
     text: effect.text || "when you do",
   };
   resolution.game.pendingTriggers.push(
     pendingTrigger(
       resolution.source,
       ability,
-      event(EventKind.ABILITY_TRIGGERED, { objectId: resolution.source, amount: resolution.eventAmount, data: resolution.remembered.slice() }),
+      // "When you do, destroy target creature that player controls": the
+      // player this resolution is about goes with it.
+      event(EventKind.ABILITY_TRIGGERED, {
+        objectId: resolution.source,
+        player: boundPlayer(resolution),
+        amount: resolution.eventAmount,
+        data: resolution.remembered.slice(),
+      }),
       resolution.controller,
     ),
   );
@@ -2002,6 +2024,86 @@ registerExecutor(ir("EffectKind.REMOVE_COUNTERS"), (resolution, effect) => {
   }
 });
 
+/** One lot of counters to move: `amount` of `kind` from one object onto another. */
+export interface CounterMove {
+  readonly from: ObjectId;
+  readonly onto: ObjectId;
+  readonly kind: string;
+  readonly amount: number;
+}
+/** An agent that says which counters move and where to, when the words leave that open. */
+interface CounterMover {
+  chooseCounterMoves?(game: Game, player: PlayerId, source: ObjectId, offered: readonly CounterMove[], limit: number | null, exactly: boolean): readonly CounterMove[] | null;
+}
+
+/**
+ * CR 122.5: a counter is taken off one object and put on another, or neither.
+ * The first child names what they are taken from, the second what they go
+ * onto. Which kinds, how many of "any number", and how they are shared among
+ * several are the player's to say (CR 608.2d); left to itself, everything it
+ * may move, shared evenly.
+ */
+registerExecutor(ir("EffectKind.MOVE_COUNTERS"), (resolution, effect) => {
+  const { game, controller, source } = resolution;
+  const [take, put] = list(effect.children);
+  if (take === undefined || put === undefined) return;
+  const inPlay = (o: GameObject): boolean => o.zone === Zone.BATTLEFIELD;
+  const givers = objectsOf(resolution, take).filter(inPlay);
+  const takers = objectsOf(resolution, put).filter(inPlay);
+  const limit = num(effect.amount?.kind) === ir("ValueKind.COUNTERS") ? null : Math.max(0, amountOf(resolution, effect));
+  const kindsOn = (o: GameObject): string[] => (effect.counter_type ? [effect.counter_type] : [...o.counters.keys()]);
+  const offered: CounterMove[] = givers.flatMap((from) =>
+    kindsOn(from).flatMap((kind) =>
+      counterCount(from, kind) > 0 ? takers.filter((o) => o.id !== from.id).map((onto) => ({ from: from.id, onto: onto.id, kind, amount: counterCount(from, kind) })) : [],
+    ),
+  );
+  const agent = agentOf(game, controller) as CounterMover | null;
+  const answer = offered.length > 0 ? (agent?.chooseCounterMoves?.(game, controller, source, offered, limit, !flag(effect.up_to)) ?? null) : null;
+  const moves = answer !== null && areCounterMoves(answer, offered, limit, !flag(effect.up_to)) ? answer : sharedEvenly(offered, limit);
+  let moved = 0;
+  for (const move of moves) {
+    const from = game.objects.get(move.from)!;
+    if (move.amount > 0 && addCounters(game, game.objects.get(move.onto)!, move.kind, move.amount, { source }) > 0) {
+      moved += removeCounters(game, from, move.kind, move.amount, { source });
+    }
+  }
+  resolution.remembered = takers.map((o) => o.id);
+  resolution.eventAmount = moved; // "you gain that much life"
+});
+
+/** Nothing not offered, no more than is there or allowed, and no fewer than told to unless "any number". */
+function areCounterMoves(moves: readonly CounterMove[], offered: readonly CounterMove[], limit: number | null, exactly: boolean): boolean {
+  const taken = new Map<string, number>();
+  let total = 0;
+  for (const m of moves) {
+    const offer = offered.find((o) => o.from === m.from && o.onto === m.onto && o.kind === m.kind);
+    if (offer === undefined || !Number.isInteger(m.amount) || m.amount < 0) return false;
+    const key = `${m.from}|${m.kind}`;
+    taken.set(key, (taken.get(key) ?? 0) + m.amount);
+    if (taken.get(key)! > offer.amount) return false;
+    total += m.amount;
+  }
+  const there = [...new Map(offered.map((o) => [`${o.from}|${o.kind}`, o.amount])).values()].reduce((a, b) => a + b, 0);
+  const most = limit === null ? there : Math.min(limit, there);
+  return total <= most && (!exactly || total === most);
+}
+
+/** Everything that may move, one at a time round the recipients. */
+function sharedEvenly(offered: readonly CounterMove[], limit: number | null): CounterMove[] {
+  const lots = new Map<string, CounterMove[]>();
+  for (const o of offered) lots.set(`${o.from}|${o.kind}`, [...(lots.get(`${o.from}|${o.kind}`) ?? []), o]);
+  const amounts = new Map<CounterMove, number>();
+  let left = limit ?? Infinity;
+  let turn = 0;
+  for (const ways of lots.values()) {
+    for (let n = 0; n < ways[0]!.amount && left > 0; n += 1, left -= 1, turn += 1) {
+      const way = ways[turn % ways.length]!;
+      amounts.set(way, (amounts.get(way) ?? 0) + 1);
+    }
+  }
+  return [...amounts].map(([way, amount]) => ({ ...way, amount }));
+}
+
 /** CR 701.34: one more of each kind; by default all of your own and none of theirs. */
 registerExecutor(ir("EffectKind.PROLIFERATE"), (resolution) => {
   const game = resolution.game;
@@ -2439,8 +2541,10 @@ const isDefaultZeroValue = (v: Value | undefined): boolean =>
  */
 registerExecutor(ir("EffectKind.PAY_COST"), (resolution, effect) => {
   const game = resolution.game;
-  const cost = costToPay(resolution, effect);
-  if (cost === null) return;
+  const printed = costToPay(resolution, effect);
+  if (printed === null) return;
+  if (choosesX(resolution, printed)) nameX(resolution, printed);
+  const cost = withX(printed, xOf(resolution));
   let paid = false;
   for (const pid of playersOf(resolution, effect)) {
     if (canPayCost(game, pid, cost, { source: resolution.source }) && payCost(game, pid, cost, { source: resolution.source })) paid = true;
@@ -2448,6 +2552,35 @@ registerExecutor(ir("EffectKind.PAY_COST"), (resolution, effect) => {
   if (paid && resolution.remembered.length === 0) resolution.remembered.push(resolution.source);
   resolution.didIt = paid;
 });
+
+/** What X is here: the source's (CR 107.3a), as match/values.ts reads it. */
+const xOf = (resolution: Resolution): number => resolution.game.objects.get(resolution.source)?.xValue ?? resolution.xValue;
+
+/**
+ * Whether X is still to be chosen as this is paid (CR 107.3f): in a triggered
+ * ability, which has announced none - unless one of its targets depended on
+ * it, and X was chosen with the target (triggers.ts).
+ */
+function choosesX(resolution: Resolution, cost: Cost): boolean {
+  const ability = resolution.stackObject?.ability;
+  return ability != null && num(ability.kind) === ir("AbilityKind.TRIGGERED") && readsX(cost) && !targetsDependOnX(list(ability.effects));
+}
+
+/** "Return another target Zombie creature card with mana value X": X has to be known to choose it. */
+export function targetsDependOnX(effects: readonly Effect[]): boolean {
+  return effects.some((e) => num(e.kind) !== ir("EffectKind.REFLEXIVE_TRIGGER") && ((isTargeted(e) && readsX(e.targets)) || targetsDependOnX(list(e.children))));
+}
+
+/** The payer names X, up to what they can pay; for the rest of the resolution it is that (CR 107.3i). */
+function nameX(resolution: Resolution, cost: Cost): void {
+  const { game, controller, source } = resolution;
+  const most = Math.max(0, greatestPayable(cost, (each) => canPayCost(game, controller, each, { source })));
+  const said = (agentOf(game, controller) as XChooser | null)?.chooseX?.(game, controller, source, most) ?? most;
+  const x = Number.isInteger(said) && said >= 0 && said <= most ? said : most;
+  resolution.xValue = x;
+  const object = game.objects.get(source);
+  if (object !== undefined) object.xValue = x; // put back when the ability has resolved (stack.ts)
+}
 
 /** What a payment instruction charges; CR 702.24a: "its upkeep cost for each age counter" is one payment. */
 function costToPay(resolution: Resolution, effect: Effect): Cost | null {

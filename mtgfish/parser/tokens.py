@@ -173,6 +173,10 @@ class Stream:
     #: by a creature" (CR 509.3d): there "that creature" / "the blocking
     #: creature" is the blocker, the event's source, not the event's object.
     blocker_is_trigger_source: bool = False
+    #: The same for "whenever this creature becomes the target of a spell or
+    #: ability": there "that spell or ability" is what targeted it, the
+    #: TARGETED event's source (CR 115.1); the event is about the target.
+    spell_is_trigger_source: bool = False
 
     @classmethod
     def of(cls, text: str) -> Stream:

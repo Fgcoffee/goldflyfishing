@@ -11,7 +11,7 @@ import { permanents, player, type Game } from "../kernel/game";
 import type { GameObject } from "../kernel/gameobject";
 import { matchHooks } from "../kernel/hooks";
 import { NO_PLAYER, type ObjectId, type PlayerId } from "../kernel/ids";
-import { costIsUnparsed, manaComponent, nonManaComponents } from "./cr100_game_concepts/costs";
+import { costIsUnparsed, finalMana, manaComponent, newTotalCost, nonManaComponents } from "./cr100_game_concepts/costs";
 import { commanderTax } from "./cr100_game_concepts/player";
 import { action, ActionKind, PASS, type Action } from "./cr100_game_concepts/priority";
 import { asAction, available as specialAvailable } from "./cr100_game_concepts/special_actions";
@@ -34,12 +34,12 @@ import {
   targetedNodes,
   targetingEffects,
 } from "./cr600_spells_and_abilities/targeting";
-import { asItWouldBeCast, cheapestModeCost, costIncreases, costReductions, payableAlternatives } from "./cr600_spells_and_abilities/total_cost";
+import { applyCostChanges, asItWouldBeCast, cheapestModeCost, payableAlternatives } from "./cr600_spells_and_abilities/total_cost";
 import { castableFaceIndices, playableLandFaceIndices } from "./cr700_additional_rules/faces";
 import { emergeDiscount } from "./cr700_additional_rules/paid_costs";
 import { flag, ir, num, str } from "./ir_read";
 import { cardsNamedByPermissions, FREE_CAST, mayPlayAnotherLand, permissionsToPlay } from "./play_permissions";
-import { costKey, fromIR, increasedBy, isEmpty, manaValue, ofAnyType, plus, reducedBy, type ManaCost } from "./mana/cost";
+import { costKey, fromIR, isEmpty, manaValue, ofAnyType, plus, type ManaCost } from "./mana/cost";
 import { findPayment } from "./mana/payment";
 import { commanderIdentity } from "./zones";
 
@@ -223,8 +223,15 @@ function affordableAlternative(game: Game, playerId: PlayerId, alternative: Alte
     cost = plus(fromIR(chars.manaCost), cost);
   }
   // CR 903.8 with 118.9d: the tax is an increase, charged on an alternative cost too.
-  if (zone === Zone.COMMAND && obj.isCommander) cost = increasedBy(cost, commanderTax(p, commanderIdentity(game, obj.id)));
-  cost = reducedBy(cost, emergeDiscount(game, playerId, alternative)); // CR 702.119a
+  const total = newTotalCost({
+    base: cost,
+    increase: zone === Zone.COMMAND && obj.isCommander ? commanderTax(p, commanderIdentity(game, obj.id)) : 0,
+    reduction: emergeDiscount(game, playerId, alternative), // CR 702.119a
+  });
+  // CR 118.9d: increases and reductions apply to an alternative cost too. A
+  // face-down spell isn't what the card is (CR 708.4): left out here.
+  if (!["Morph", "Megamorph", "Disguise"].includes(str(alternative.keyword))) applyCostChanges(game, obj, playerId, total);
+  cost = finalMana(total);
   if (findPayment(p.manaPool, cost, { lifeAvailable: p.life }) !== null) return true;
   return canProduceFor(game, playerId, cost, obj);
 }
@@ -296,11 +303,11 @@ function affordable(
     // The same total twice is one question.
     totals = [...new Map(totals.map((t) => [costKey(t), t])).values()];
   }
-  let increase = costIncreases(game, obj, playerId).reduce((a, b) => a + b, 0);
-  if (zone === Zone.COMMAND && obj.isCommander) increase += commanderTax(p, commanderIdentity(game, obj.id));
-  const reduction = costReductions(game, obj, playerId).reduce((a, b) => a + b, 0);
+  const tax = zone === Zone.COMMAND && obj.isCommander ? commanderTax(p, commanderIdentity(game, obj.id)) : 0;
   return totals.some((each) => {
-    const total = reducedBy(increasedBy(each, increase), reduction);
+    const changed = newTotalCost({ base: each, increase: tax });
+    applyCostChanges(game, obj, playerId, changed);
+    const total = finalMana(changed);
     return manaPayable(game, playerId, manaIs === "any type" ? ofAnyType(total) : total, obj); // CR 609.4b
   });
 }

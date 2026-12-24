@@ -1671,8 +1671,9 @@ def _triggered_once(line: Line, result: ParsedFace, *, is_permanent: bool = True
         # creature": what it was attached to, the ATTACHED event's source.
         trigger.event_kinds == frozenset({_EK.ATTACHED}) and trigger.source is not None and not trigger.alternatives
     )
+    stream.spell_is_trigger_source = trigger.event_kinds == frozenset({_EK.TARGETED})
     effects = _modal_effects(line, stream, result) if line.modes else parse_effects(stream)
-    stream.blocker_is_trigger_source = False
+    stream.blocker_is_trigger_source = stream.spell_is_trigger_source = False
     if effects is not None and trigger.subject is not None and trigger.subject.source_only:
         effects = _end_of_combat_it_is_source(effects)
     if effects is not None and trigger.alternatives:
@@ -2498,7 +2499,7 @@ def _plain(line: Line, result: ParsedFace, *, is_permanent: bool) -> list[Abilit
     stream = Stream.of(line.text)
     with standing(is_permanent):
         effects = parse_effects(stream)
-    kind = AbilityKind.STATIC if is_permanent else AbilityKind.SPELL
+    kind = AbilityKind.STATIC if is_permanent or _says_what_it_costs(effects) else AbilityKind.SPELL
 
     def build_plain(body) -> Ability:
         gate = ALWAYS
@@ -2524,6 +2525,20 @@ def _plain(line: Line, result: ParsedFace, *, is_permanent: bool) -> list[Abilit
     return [
         _finish(line.text, stream, effects, result, rule="plain", build=build_plain)
     ]
+
+
+def _says_what_it_costs(effects) -> bool:
+    """"This spell costs {1} less to cast for each creature on the
+    battlefield" (Blasphemous Act): a static ability of an instant or
+    sorcery too (CR 113.6d, 604.5), used as its cost is worked out (CR
+    601.2f). Read as an instruction it was followed as the spell resolved,
+    which is too late to change anything."""
+    return bool(effects) and all(
+        _says_what_it_costs(effect.children) and not effect.otherwise
+        if effect.kind is EffectKind.CONDITIONAL
+        else effect.kind is EffectKind.MODIFY_COST and effect.targets is not None and effect.targets.source_only
+        for effect in effects
+    )
 
 
 def _from_the_graveyard(gate) -> bool:
