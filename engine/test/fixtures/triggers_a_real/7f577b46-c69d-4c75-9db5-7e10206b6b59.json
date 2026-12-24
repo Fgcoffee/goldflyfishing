@@ -1,0 +1,148 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7f577b46-c69d-4c75-9db5-7e10206b6b59",
+ "name": "Geometer's Arthropod",
+ "card_hash": "62a36a59349c2411f938574df51b6f87",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7f577b46-c69d-4c75-9db5-7e10206b6b59",
+  "name": "Geometer's Arthropod",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Geometer's Arthropod",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Fractal",
+      "Crab"
+     ]
+    },
+    "oracle_text": "Whenever you cast a spell with {X} in its mana cost, look at the top X cards of your library. Put one of them into your hand and the rest on the bottom of your library in a random order.",
+    "power": "1",
+    "toughness": "4",
+    "colors": 18
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 18,
+  "commander_legal": true,
+  "edhrec_rank": 9636,
+  "scryfall_uri": "https://scryfall.com/card/sos/191/geometers-arthropod?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7f577b46-c69d-4c75-9db5-7e10206b6b59",
+   "name": "Geometer's Arthropod",
+   "face": 0,
+   "face_name": "Geometer's Arthropod",
+   "card_hash": "62a36a59349c2411f938574df51b6f87",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 10001,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 1
+       },
+       "text": "look at the top"
+      },
+      {
+       "$": "Effect",
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 28,
+         "targets": {
+          "$": "ObjectFilter",
+          "from_pile": true,
+          "count": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "zone": 1,
+         "text": "put into hand"
+        },
+        {
+         "$": "Effect",
+         "kind": 34,
+         "targets": {
+          "$": "ObjectFilter",
+          "from_pile": true
+         },
+         "keywords": [
+          "bottom",
+          "random"
+         ],
+         "text": "put on the bottom of library"
+        }
+       ],
+       "text": "put them"
+      }
+     ],
+     "text": "Whenever you cast a spell with {X} in its mana cost, look at the top X cards of your library. Put one of them into your hand and the rest on the bottom of your library in a random order.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "mana_cost_has_x": true,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "x_of_spell": true,
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
