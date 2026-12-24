@@ -2925,6 +2925,13 @@ def _token_effect(stream: Stream, maker, amount: Value) -> Effect | None:
         # filter says so and there is nothing left here to accept.
         return None
 
+    # "that are tapped *and attacking*": the noun reader stops at "and". Whom
+    # it attacks is its controller's choice (CR 508.4) unless the sentence
+    # says, which isn't read here.
+    if spec.tapped and stream.accept_phrase("and attacking"):
+        spec = replace(spec, attacking=True)
+    if spec.attacking and stream.at("that", "a", "the", "you", "target"):
+        return None
     keywords, abilities = _token_abilities(stream)
     # "... token with flying" is read by the *noun* reader, which takes
     # "with flying" as a constraint and puts it in ``has_keyword``. Nothing
@@ -2984,6 +2991,8 @@ def _token(spec, types, power, toughness, keywords, abilities, maker, amount) ->
             # "tapped" as a constraint on the filter, and nothing carried it
             # to the token, so it entered untapped.
             enters_tapped=spec.tapped is True,
+            # CR 508.4: "... that's tapped and attacking", "that's attacking".
+            enters_attacking=spec.attacking is True,
             # CR 111.4: the name it's given ("named Cadet"), else none here:
             # its subtypes and the word "Token".
             name=spec.named[0] if spec.named else "",
@@ -6166,6 +6175,12 @@ def _player_controls(stream: Stream):
         scope, negated = PlayerScope.OPPONENT, True
     elif stream.accept_phrase("each opponent controls"):
         scope = PlayerScope.EACH_OPPONENT
+    elif stream.accept_phrase("that player controls") or stream.accept_phrase("they control"):
+        # "At the beginning of each player's upkeep, if that player controls
+        # a Plains" (Spiritual Sanctuary): bound by ``referents``.
+        scope = PlayerScope.REFERRED_PLAYER
+    elif stream.accept_phrase("defending player controls"):
+        scope = PlayerScope.DEFENDING_PLAYER
     else:
         return None
 
@@ -6226,10 +6241,14 @@ def _condition_player(stream: Stream):
         PlayerScope.OPPONENT,
         PlayerScope.EACH_OPPONENT,
         PlayerScope.EACH_PLAYER,
+        # "that player", "they": ``referents`` binds it to the player the
+        # trigger names, or refuses the ability.
+        PlayerScope.REFERRED_PLAYER,
+        PlayerScope.DEFENDING_PLAYER,
     ):
-        # "that player", "target player", "defending player": the engine has
-        # no binding for who is meant when a condition is asked, so the
-        # question would always come out false. Declined rather than inert.
+        # "target player", "its controller": the engine has no binding for
+        # who is meant when a condition is asked, so the question would
+        # always come out false. Declined rather than inert.
         stream.reset(mark)
         return None
     if players.scope is PlayerScope.EACH_PLAYER and not stream.tokens[mark].lower == "each":
@@ -6255,7 +6274,14 @@ def _any_player(kind, players, constraint, text):
 def _hand_condition(stream: Stream):
     """"you have seven or more cards in hand", "an opponent has no cards in
     hand", "you have one or fewer cards in your hand"."""
-    from ..rules.kernel.query import ConditionKind
+    from ..rules.kernel.query import (
+        Comparison,
+        ConditionKind,
+        NumericConstraint,
+        PlayerFilter,
+        PlayerScope,
+        ValueKind,
+    )
 
     mark = stream.mark()
     players = _condition_player(stream)
@@ -6264,6 +6290,21 @@ def _hand_condition(stream: Stream):
     if not stream.accept("has", "have"):
         stream.reset(mark)
         return None
+    look = stream.mark()
+    if players[0].scope in (PlayerScope.REFERRED_PLAYER, PlayerScope.DEFENDING_PLAYER) and (
+        stream.accept_phrase("more cards in hand than you")
+    ):
+        # "if defending player has more cards in hand than you" (Robber of
+        # the Rich).
+        return _any_player(
+            ConditionKind.CARDS_IN_HAND,
+            players,
+            NumericConstraint(
+                Comparison.GT, Value(kind=ValueKind.CARDS_IN_HAND, players=PlayerFilter(PlayerScope.YOU))
+            ),
+            "more cards in hand than you",
+        )
+    stream.reset(look)
     constraint = _condition_quantity(stream)
     if constraint is None or not stream.accept("card", "cards"):
         stream.reset(mark)
@@ -6361,10 +6402,18 @@ def _total_power_among(stream: Stream):
 #: with. The comparison is asked of each of them separately.
 _COMPARISON_SUBJECTS = (
     ("an opponent controls", PlayerScopeName("OPPONENT")),
-    ("that player controls", PlayerScopeName("TARGET_PLAYER")),
+    ("that player controls", PlayerScopeName("REFERRED_PLAYER")),
+    ("they control", PlayerScopeName("REFERRED_PLAYER")),
+    ("defending player controls", PlayerScopeName("DEFENDING_PLAYER")),
     ("each opponent controls", PlayerScopeName("EACH_OPPONENT")),
     ("you control", PlayerScopeName("YOU")),
 )
+
+
+def _word_at(stream: Stream, offset: int) -> str:
+    """The word this far from where the stream stands."""
+    at = stream.mark() + offset
+    return stream.tokens[at].lower if 0 <= at < len(stream.tokens) else ""
 
 
 def _controls_more_than(stream: Stream):
@@ -6419,13 +6468,36 @@ def _controls_more_than(stream: Stream):
 
     from ..rules.kernel.query import ControllerRelation
 
+    if (
+        subject.scope is PlayerScope.YOU
+        and other.scope is PlayerScope.EACH_OPPONENT
+        and _word_at(stream, -2) in ("each", "any")
+    ):
+        # "You control more lands than each opponent": every opponent's own
+        # count is under yours. Counted together, three opponents with two
+        # lands apiece would have beaten your five.
+        return Condition(
+            kind=ConditionKind.COMPARE_COUNTS,
+            players=other,
+            filter=_replace(spec, controller=ControllerRelation.ANY),
+            constraint=NumericConstraint(
+                Comparison.LT if comparison is Comparison.GT else Comparison.GT,
+                Value(
+                    kind=ValueKind.COUNT,
+                    filter=_replace(spec, controller=ControllerRelation.YOU),
+                ),
+            ),
+            text=f"{subject} controls more {spec} than {other}",
+        )
+    if other.scope is not PlayerScope.YOU:
+        # "Than each other player" of somebody else, "than that spell's
+        # controller": one player's count, which no relation to you says.
+        stream.reset(mark)
+        return None
+
     # The other side is counted by *relation* rather than by player filter,
     # because that is how a filter says whose permanents it means.
-    relation = (
-        ControllerRelation.YOU
-        if other.scope is PlayerScope.YOU
-        else ControllerRelation.OPPONENT
-    )
+    relation = ControllerRelation.YOU
 
     return Condition(
         kind=ConditionKind.COMPARE_COUNTS,

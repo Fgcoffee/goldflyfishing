@@ -1223,11 +1223,13 @@ function anotherPlayerMay(resolution: Resolution, effect: Effect): void {
   onTheSameTargets(resolution, list(effect.children), (again) => {
     for (const pid of asked) {
       const agent = agentOf(game, pid);
-      if (agent?.chooseOptional !== undefined && !agent.chooseOptional(game, pid, effect)) continue;
-      resolution.didIt = true;
       const saved = resolution.controller;
       resolution.controller = pid;
       try {
+        // CR 608.2d: with an empty hand they can't choose to discard (Apathy).
+        if (!allCanBeDone(resolution, list(effect.children))) continue;
+        if (agent?.chooseOptional !== undefined && !agent.chooseOptional(game, pid, effect)) continue;
+        resolution.didIt = true;
         again();
       } finally {
         resolution.controller = saved;
@@ -3011,7 +3013,7 @@ registerExecutor(ir("EffectKind.PUT_ONTO_BATTLEFIELD"), (resolution, effect) => 
     invalidateAllCharacteristics(game);
     if (!isPermanent(permanent)) continue; // a replacement sent it elsewhere
     if (tapped) permanent.tapped = true;
-    if (attacking) enterAttacking(game, permanent, { like: paid });
+    if (attacking) enterAttacking(game, permanent, { like: paid, beside: resolution.source });
   }
 });
 

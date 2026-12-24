@@ -343,14 +343,15 @@ def _no_such(spec: ObjectFilter):
 # Token-making actions
 # ---------------------------------------------------------------------------
 
+#: Named by their subtype, as CR 111.4 has it ("Treasure Token").
 _ARTIFACT_TOKENS: dict[str, TokenSpec] = {
-    "investigate": TokenSpec(name="Clue", types=CardType.ARTIFACT, subtypes=("Clue",)),
-    "food": TokenSpec(name="Food", types=CardType.ARTIFACT, subtypes=("Food",)),
+    "investigate": TokenSpec(types=CardType.ARTIFACT, subtypes=("Clue",)),
+    "food": TokenSpec(types=CardType.ARTIFACT, subtypes=("Food",)),
     "treasure": TokenSpec(
-        name="Treasure", types=CardType.ARTIFACT, subtypes=("Treasure",)
+        types=CardType.ARTIFACT, subtypes=("Treasure",)
     ),
     "collect evidence": TokenSpec(
-        name="Clue", types=CardType.ARTIFACT, subtypes=("Clue",)
+        types=CardType.ARTIFACT, subtypes=("Clue",)
     ),
 }
 
@@ -640,7 +641,6 @@ def _endure(instance: ActionInstance) -> tuple[Effect, ...]:
     white Spirit creature token."
     """
     spirit = TokenSpec(
-        name="Spirit",
         types=CardType.CREATURE,
         subtypes=("Spirit",),
         colors=Color.WHITE,

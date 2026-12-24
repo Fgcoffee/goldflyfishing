@@ -3864,5 +3864,2190 @@
   "ir_version": 2,
   "name": "Silver Myr",
   "oracle_id": "66e8f7f8-3a6d-46ba-837c-b9713ddf7f40"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 3,
+   "commander_legal": true,
+   "edhrec_rank": 6079,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 3,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Lifelink"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Dream Trawler",
+     "oracle_text": "Flying, lifelink\nWhenever you draw a card, this creature gets +1/+0 until end of turn.\nWhenever this creature attacks, draw a card.\nDiscard a card: This creature gains hexproof until end of turn. Tap it.",
+     "power": "3",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Sphinx"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Dream Trawler",
+   "oracle_id": "661b2159-4040-4a44-b182-46085416ebd9",
+   "scryfall_uri": "https://scryfall.com/card/thb/214/dream-trawler?utm_source=api"
+  },
+  "card_hash": "3ea07bc408a940787ad50303112cd971",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "lifelink",
+      "kind": 3,
+      "text": "lifelink"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +1/+0"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you draw a card, this creature gets +1/+0 until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         80
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "whenever a player draws"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature attacks, draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 11,
+         "text": "discard"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "hexproof",
+          "kind": 3,
+          "text": "hexproof"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gains hexproof"
+       },
+       {
+        "$": "Effect",
+        "kind": 70,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "tap/untap"
+       }
+      ],
+      "kind": 1,
+      "text": "Discard a card: This creature gains hexproof until end of turn. Tap it."
+     }
+    ],
+    "card_hash": "3ea07bc408a940787ad50303112cd971",
+    "face": 0,
+    "face_name": "Dream Trawler",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Dream Trawler",
+    "oracle_id": "661b2159-4040-4a44-b182-46085416ebd9"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Dream Trawler",
+  "oracle_id": "661b2159-4040-4a44-b182-46085416ebd9"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 9,
+   "commander_legal": true,
+   "edhrec_rank": 8266,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 9,
+     "has_mana_cost": true,
+     "keywords": [
+      "Mill"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Ark of Hunger",
+     "oracle_text": "Whenever one or more cards leave your graveyard, this artifact deals 1 damage to each opponent and you gain 1 life.\n{T}: Mill a card. You may play that card this turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Ark of Hunger",
+   "oracle_id": "2c654772-c786-4966-a46e-9556bbf31d7c",
+   "scryfall_uri": "https://scryfall.com/card/sos/173/ark-of-hunger?utm_source=api"
+  },
+  "card_hash": "407dca5ba453e4c3a440cb3c515f531e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 3
+        },
+        "text": "deal damage"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 51,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "gain life"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever one or more cards leave your graveyard, this artifact deals 1 damage to each opponent and you gain 1 life.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "batched": true,
+       "event_kinds": {
+        "$set": [
+         0
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "owner": 1,
+        "zones": {
+         "$set": [
+          3
+         ]
+        }
+       },
+       "text": "whenever something leaves a zone",
+       "uses_last_known_information": true
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 22,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "mill"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 1,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may play from elsewhere"
+         },
+         {
+          "$": "Restriction",
+          "act": 0,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may play from elsewhere"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true,
+         "this_way": "milled"
+        },
+        "text": "may play from elsewhere"
+       }
+      ],
+      "kind": 1,
+      "text": "{T}: Mill a card. You may play that card this turn."
+     }
+    ],
+    "card_hash": "407dca5ba453e4c3a440cb3c515f531e",
+    "face": 0,
+    "face_name": "Ark of Hunger",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ark of Hunger",
+    "oracle_id": "2c654772-c786-4966-a46e-9556bbf31d7c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ark of Hunger",
+  "oracle_id": "2c654772-c786-4966-a46e-9556bbf31d7c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 3,
+   "commander_legal": true,
+   "edhrec_rank": 10782,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 3,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Righteous Authority",
+     "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each card in its controller's hand.\nAt the beginning of the draw step of enchanted creature's controller, that player draws an additional card.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Righteous Authority",
+   "oracle_id": "386faeef-f5cc-4ef9-b8cb-6ef06b33cbd0",
+   "scryfall_uri": "https://scryfall.com/card/c18/188/righteous-authority?utm_source=api"
+  },
+  "card_hash": "0669ee0fe25f114b692e4bb54cd4a7c3",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "Enchant creature"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": [
+            1
+           ]
+          }
+         },
+         "kind": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": [
+            1
+           ]
+          }
+         },
+         "kind": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted creature gets +1/+1 for each card in its controller's hand."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of the draw step of enchanted creature's controller, that player draws an additional card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         128
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 14002
+       },
+       "text": "at the beginning of the draw step of enchanted permanent's controller"
+      }
+     }
+    ],
+    "card_hash": "0669ee0fe25f114b692e4bb54cd4a7c3",
+    "face": 0,
+    "face_name": "Righteous Authority",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Righteous Authority",
+    "oracle_id": "386faeef-f5cc-4ef9-b8cb-6ef06b33cbd0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Righteous Authority",
+  "oracle_id": "386faeef-f5cc-4ef9-b8cb-6ef06b33cbd0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1997,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Battle Cry"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Hero of Bladehold",
+     "oracle_text": "Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)\nWhenever this creature attacks, create two 1/1 white Soldier creature tokens that are tapped and attacking.",
+     "power": "3",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Knight"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hero of Bladehold",
+   "oracle_id": "454a8902-8120-4373-96ee-bbf352b04e8d",
+   "scryfall_uri": "https://scryfall.com/card/tdc/119/hero-of-bladehold?utm_source=api"
+  },
+  "card_hash": "bc32d96931de77808c21fa2ed7c557d6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": {
+         "$int": 1
+        },
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "attacking": true,
+         "other_than_source": true,
+         "types_all": 4
+        }
+       }
+      ],
+      "keyword": "Battle cry",
+      "kind": 2,
+      "text": "Battle cry",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever this attacks (Battle cry)"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 1,
+         "enters_attacking": true,
+         "enters_tapped": true,
+         "power": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes": [
+          "Soldier"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature attacks, create two 1/1 white Soldier creature tokens that are tapped and attacking.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     }
+    ],
+    "card_hash": "bc32d96931de77808c21fa2ed7c557d6",
+    "face": 0,
+    "face_name": "Hero of Bladehold",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hero of Bladehold",
+    "oracle_id": "454a8902-8120-4373-96ee-bbf352b04e8d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hero of Bladehold",
+  "oracle_id": "454a8902-8120-4373-96ee-bbf352b04e8d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 30224,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Pillar Tombs of Aku",
+     "oracle_text": "At the beginning of each player's upkeep, that player may sacrifice a creature of their choice. If that player doesn't, they lose 5 life and you sacrifice this enchantment.",
+     "type_line": {
+      "$": "TypeLine",
+      "supertypes": 16,
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Pillar Tombs of Aku",
+   "oracle_id": "b8cdf79f-b247-4346-8122-9a2d7d23b3c3",
+   "scryfall_uri": "https://scryfall.com/card/vis/67/pillar-tombs-of-aku?utm_source=api"
+  },
+  "card_hash": "36c101f7b97c78d4a1ccc11eaf70b65c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 4
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 5
+          },
+          "kind": 52,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 13002
+          },
+          "text": "lose life"
+         },
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "kind": 201,
+        "text": "if you don't"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of each player's upkeep, that player may sacrifice a creature of their choice. If that player doesn't, they lose 5 life and you sacrifice this enchantment.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "text": "at the beginning of upkeep"
+      }
+     }
+    ],
+    "card_hash": "36c101f7b97c78d4a1ccc11eaf70b65c",
+    "face": 0,
+    "face_name": "Pillar Tombs of Aku",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Pillar Tombs of Aku",
+    "oracle_id": "b8cdf79f-b247-4346-8122-9a2d7d23b3c3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Pillar Tombs of Aku",
+  "oracle_id": "b8cdf79f-b247-4346-8122-9a2d7d23b3c3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 1021,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Razorkin Needlehead",
+     "oracle_text": "This creature has first strike during your turn.\nWhenever an opponent draws a card, this creature deals 1 damage to them.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Assassin"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Razorkin Needlehead",
+   "oracle_id": "a78f981a-bf8a-42a4-b171-d655cc2cc1a2",
+   "scryfall_uri": "https://scryfall.com/card/dsk/153/razorkin-needlehead?utm_source=api"
+  },
+  "card_hash": "28cc08827eaf659765fcca311692528b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "first strike",
+          "kind": 3,
+          "text": "first strike"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gains first strike"
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "kind": 6,
+       "text": "during your turn"
+      },
+      "text": "This creature has first strike during your turn."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever an opponent draws a card, this creature deals 1 damage to them.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         80
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 1
+       },
+       "text": "whenever a player draws"
+      }
+     }
+    ],
+    "card_hash": "28cc08827eaf659765fcca311692528b",
+    "face": 0,
+    "face_name": "Razorkin Needlehead",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Razorkin Needlehead",
+    "oracle_id": "a78f981a-bf8a-42a4-b171-d655cc2cc1a2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Razorkin Needlehead",
+  "oracle_id": "a78f981a-bf8a-42a4-b171-d655cc2cc1a2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 14110,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Vengeful Tracker",
+     "oracle_text": "Whenever an opponent sacrifices an artifact, this creature deals 2 damage to them.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Detective"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Vengeful Tracker",
+   "oracle_id": "fe540a23-0357-44fa-8e1c-0a5c2a04cb01",
+   "scryfall_uri": "https://scryfall.com/card/mkm/147/vengeful-tracker?utm_source=api"
+  },
+  "card_hash": "d81675377c775237eb3dbb0030636344",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever an opponent sacrifices an artifact, this creature deals 2 damage to them.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         52
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 1
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "types_all": 1
+       },
+       "text": "whenever a player sacrifices something",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "d81675377c775237eb3dbb0030636344",
+    "face": 0,
+    "face_name": "Vengeful Tracker",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Vengeful Tracker",
+    "oracle_id": "fe540a23-0357-44fa-8e1c-0a5c2a04cb01"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Vengeful Tracker",
+  "oracle_id": "fe540a23-0357-44fa-8e1c-0a5c2a04cb01"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 2632,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Roiling Vortex",
+     "oracle_text": "At the beginning of each player's upkeep, this enchantment deals 1 damage to them.\nWhenever a player casts a spell, if no mana was spent to cast that spell, this enchantment deals 5 damage to that player.\n{R}: Your opponents can't gain life this turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Roiling Vortex",
+   "oracle_id": "34f83b7a-45a7-40a8-abcb-31d7aae4cea1",
+   "scryfall_uri": "https://scryfall.com/card/znr/156/roiling-vortex?utm_source=api"
+  },
+  "card_hash": "adec1361f2f8e474d642ec65098396d9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of each player's upkeep, this enchantment deals 1 damage to them.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "text": "at the beginning of upkeep"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-triggered-if-no-mana",
+        "text": "if no mana was spent to cast that spell , this enchantment deals 5 damage to that player ."
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a player casts a spell, if no mana was spent to cast that spell, this enchantment deals 5 damage to that player.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "colors": 8,
+            "kind": 2,
+            "text": "{R}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "kind": 150,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 3
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 91,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 3
+          },
+          "text": "can't gain_life"
+         }
+        ],
+        "text": "a player can't ..."
+       }
+      ],
+      "kind": 1,
+      "text": "{R}: Your opponents can't gain life this turn."
+     }
+    ],
+    "card_hash": "adec1361f2f8e474d642ec65098396d9",
+    "face": 0,
+    "face_name": "Roiling Vortex",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "consumed": 7,
+      "reason": "not fully consumed",
+      "remaining": [
+       "if",
+       "no",
+       "mana",
+       "was",
+       "spent",
+       "to",
+       "cast",
+       "that",
+       "spell",
+       ",",
+       "this",
+       "enchantment",
+       "deals",
+       "5",
+       "damage",
+       "to",
+       "that",
+       "player",
+       "."
+      ],
+      "rule": "triggered",
+      "text": "Whenever a player casts a spell, if no mana was spent to cast that spell, this enchantment deals 5 damage to that player."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Roiling Vortex",
+    "oracle_id": "34f83b7a-45a7-40a8-abcb-31d7aae4cea1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Roiling Vortex",
+  "oracle_id": "34f83b7a-45a7-40a8-abcb-31d7aae4cea1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 23277,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Lavaborn Muse",
+     "oracle_text": "At the beginning of each opponent's upkeep, if that player has two or fewer cards in hand, this creature deals 3 damage to that player.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Spirit"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Lavaborn Muse",
+   "oracle_id": "2825ff5a-5340-4494-bfde-80f6f5bce5a2",
+   "scryfall_uri": "https://scryfall.com/card/ddk/50/lavaborn-muse?utm_source=api"
+  },
+  "card_hash": "cbd75818c631c2fa0aaacab0e6f60f1a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of each opponent's upkeep, if that player has two or fewer cards in hand, this creature deals 3 damage to that player.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 3,
+         "value": {
+          "$": "Value",
+          "constant": 2
+         }
+        },
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "cards in hand"
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 3
+       },
+       "text": "at the beginning of upkeep"
+      }
+     }
+    ],
+    "card_hash": "cbd75818c631c2fa0aaacab0e6f60f1a",
+    "face": 0,
+    "face_name": "Lavaborn Muse",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lavaborn Muse",
+    "oracle_id": "2825ff5a-5340-4494-bfde-80f6f5bce5a2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lavaborn Muse",
+  "oracle_id": "2825ff5a-5340-4494-bfde-80f6f5bce5a2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1321,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Keeper of the Accord",
+     "oracle_text": "At the beginning of each opponent's end step, if that player controls more creatures than you, create a 1/1 white Soldier creature token.\nAt the beginning of each opponent's end step, if that player controls more lands than you, you may search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.",
+     "power": "3",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Soldier"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Keeper of the Accord",
+   "oracle_id": "49b9a3ac-d245-431a-bf40-64d1b8dc2b91",
+   "scryfall_uri": "https://scryfall.com/card/mkc/70/keeper-of-the-accord?utm_source=api"
+  },
+  "card_hash": "84653ba330838c018cc355ea2524cd31",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 1,
+         "power": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes": [
+          "Soldier"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of each opponent's end step, if that player controls more creatures than you, create a 1/1 white Soldier creature token.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         129
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 4,
+         "value": {
+          "$": "Value",
+          "filter": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "kind": 2
+         }
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "kind": 19,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "that player (unresolved) controls more all creature than you"
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 3
+       },
+       "text": "at the beginning of end step"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "keywords": [
+           "tapped"
+          ],
+          "kind": 23,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "subtypes_all": [
+            "Plains"
+           ],
+           "supertypes_all": 1,
+           "zones": {
+            "$set": []
+           }
+          },
+          "text": "search library",
+          "zone": 2
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of each opponent's end step, if that player controls more lands than you, you may search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         129
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 4,
+         "value": {
+          "$": "Value",
+          "filter": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 16
+          },
+          "kind": 2
+         }
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "types_all": 16
+        },
+        "kind": 19,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "that player (unresolved) controls more all land than you"
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 3
+       },
+       "text": "at the beginning of end step"
+      }
+     }
+    ],
+    "card_hash": "84653ba330838c018cc355ea2524cd31",
+    "face": 0,
+    "face_name": "Keeper of the Accord",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Keeper of the Accord",
+    "oracle_id": "49b9a3ac-d245-431a-bf40-64d1b8dc2b91"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Keeper of the Accord",
+  "oracle_id": "49b9a3ac-d245-431a-bf40-64d1b8dc2b91"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 24692,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Reaper of Night",
+     "oracle_text": "Whenever this creature attacks, if defending player has two or fewer cards in hand, it gains flying until end of turn.",
+     "power": "4",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Specter"
+      ],
+      "types": 4
+     }
+    },
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Harvest Fear",
+     "oracle_text": "Target opponent discards two cards. (Then exile this card. You may cast the creature later from exile.)",
+     "power": "4",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Adventure"
+      ],
+      "types": 128
+     }
+    }
+   ],
+   "layout": 9,
+   "mana_value": 7,
+   "name": "Reaper of Night // Harvest Fear",
+   "oracle_id": "d40e5a76-6c9a-47eb-b412-d3056cf36b3f",
+   "scryfall_uri": "https://scryfall.com/card/eld/102/reaper-of-night-harvest-fear?utm_source=api"
+  },
+  "card_hash": "b69a22152077d8b0784b94862585a874",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "flying",
+          "kind": 3,
+          "text": "flying"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "gains flying"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature attacks, if defending player has two or fewer cards in hand, it gains flying until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 3,
+         "value": {
+          "$": "Value",
+          "constant": 2
+         }
+        },
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 11
+        },
+        "text": "cards in hand"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     }
+    ],
+    "card_hash": "b69a22152077d8b0784b94862585a874",
+    "face": 0,
+    "face_name": "Reaper of Night",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Reaper of Night // Harvest Fear",
+    "oracle_id": "d40e5a76-6c9a-47eb-b412-d3056cf36b3f"
+   },
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 21,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 5
+        },
+        "text": "discard"
+       }
+      ],
+      "kind": 0,
+      "text": "Target opponent discards two cards."
+     }
+    ],
+    "card_hash": "b69a22152077d8b0784b94862585a874",
+    "face": 1,
+    "face_name": "Harvest Fear",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Reaper of Night // Harvest Fear",
+    "oracle_id": "d40e5a76-6c9a-47eb-b412-d3056cf36b3f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Reaper of Night // Harvest Fear",
+  "oracle_id": "d40e5a76-6c9a-47eb-b412-d3056cf36b3f"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 21694,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Menace"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Furnace Punisher",
+     "oracle_text": "Menace\nAt the beginning of each player's upkeep, this creature deals 2 damage to that player unless they control two or more basic lands.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Phyrexian",
+       "Warrior"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Furnace Punisher",
+   "oracle_id": "606af824-e711-4957-99c0-d02b0f6c729d",
+   "scryfall_uri": "https://scryfall.com/card/one/132/furnace-punisher?utm_source=api"
+  },
+  "card_hash": "83371261a305a64c4a9c5a222e804328",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Menace",
+      "kind": 3,
+      "text": "Menace"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "kind": 50,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 13002
+          },
+          "text": "deal damage"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 22,
+         "operands": [
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 2
+            }
+           },
+           "filter": {
+            "$": "ObjectFilter",
+            "supertypes_all": 1,
+            "types_all": 16
+           },
+           "kind": 19,
+           "players": {
+            "$": "PlayerFilter",
+            "scope": 13002
+           },
+           "text": "a player controls ..."
+          }
+         ],
+         "text": "unless ..."
+        },
+        "kind": 1,
+        "text": "unless ..."
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of each player's upkeep, this creature deals 2 damage to that player unless they control two or more basic lands.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "text": "at the beginning of upkeep"
+      }
+     }
+    ],
+    "card_hash": "83371261a305a64c4a9c5a222e804328",
+    "face": 0,
+    "face_name": "Furnace Punisher",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Furnace Punisher",
+    "oracle_id": "606af824-e711-4957-99c0-d02b0f6c729d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Furnace Punisher",
+  "oracle_id": "606af824-e711-4957-99c0-d02b0f6c729d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 24,
+   "commander_legal": true,
+   "edhrec_rank": 2032,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 24,
+     "has_mana_cost": true,
+     "keywords": [
+      "Reach",
+      "First strike"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Halana and Alena, Partners",
+     "oracle_text": "Reach (This creature can block creatures with flying.)\nFirst strike (This creature deals combat damage before creatures without first strike.)\nAt the beginning of combat on your turn, put X +1/+1 counters on another target creature you control, where X is Halana and Alena's power. That creature gains haste until end of turn.",
+     "power": "2",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Ranger"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Halana and Alena, Partners",
+   "oracle_id": "b347be2d-9aa1-42a9-b652-8fb032832f09",
+   "scryfall_uri": "https://scryfall.com/card/fdn/659/halana-and-alena-partners?utm_source=api"
+  },
+  "card_hash": "060dfbd60da49f6ac4b16cd9a9e4ac72",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Reach",
+      "kind": 3,
+      "text": "Reach"
+     },
+     {
+      "$": "Ability",
+      "keyword": "First strike",
+      "kind": 3,
+      "text": "First strike"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 3
+          },
+          "counter_type": "+1/+1",
+          "is_targeted": true,
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "other_than_source": true,
+           "types_all": 4
+          },
+          "text": "add counters"
+         },
+         {
+          "$": "Effect",
+          "duration": 1,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "haste",
+            "kind": 3,
+            "text": "haste"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "gains haste"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 6,
+         "text": "during your turn"
+        },
+        "kind": 1,
+        "text": "during your turn"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of combat on your turn, put X +1/+1 counters on another target creature you control, where X is this creature's power. That creature gains haste until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         121
+        ]
+       },
+       "phases": {
+        "$set": [
+         {
+          "$int": 2
+         }
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of combat"
+      }
+     }
+    ],
+    "card_hash": "060dfbd60da49f6ac4b16cd9a9e4ac72",
+    "face": 0,
+    "face_name": "Halana and Alena, Partners",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Halana and Alena, Partners",
+    "oracle_id": "b347be2d-9aa1-42a9-b652-8fb032832f09"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Halana and Alena, Partners",
+  "oracle_id": "b347be2d-9aa1-42a9-b652-8fb032832f09"
  }
 ]

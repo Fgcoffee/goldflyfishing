@@ -986,7 +986,7 @@ export function extraTokensOf(text: string): ExtraTokensRule | null {
   m = /^if one or more tokens would be created under your control, those tokens plus that many (\d+)\/(\d+) (white|blue|black|red|green) ([A-Z][a-z]+) creature tokens are created instead\.?$/i.exec(t);
   if (m !== null) {
     const extra = {
-      $: "TokenSpec", name: m[4]!, types: CardType.CREATURE, subtypes: [m[4]!], colors: ANIMATION_COLOURS[m[3]!.toLowerCase()]!,
+      $: "TokenSpec", types: CardType.CREATURE, subtypes: [m[4]!], colors: ANIMATION_COLOURS[m[3]!.toLowerCase()]!,
       power: { $: "Value", constant: Number(m[1]) }, toughness: { $: "Value", constant: Number(m[2]) },
     } as unknown as TokenSpec;
     return { onlySubtype: "", extra, thatMany: true };
@@ -995,7 +995,7 @@ export function extraTokensOf(text: string): ExtraTokensRule | null {
 }
 
 function predefinedToken(name: string): TokenSpec {
-  return { $: "TokenSpec", name, types: CardType.ARTIFACT, subtypes: [name] } as unknown as TokenSpec;
+  return { $: "TokenSpec", types: CardType.ARTIFACT, subtypes: [name] } as unknown as TokenSpec;
 }
 
 /**
@@ -4294,7 +4294,7 @@ function forMirrodin(game: Game, source: ObjectId, controller: PlayerId): boolea
   const equipment = game.objects.get(source);
   const [rebel] = createTokens(
     game,
-    { $: "TokenSpec", name: "Rebel", types: CardType.CREATURE as never, subtypes: ["Rebel"], colors: Color.RED as never, power: { $: "Value", constant: 2 }, toughness: { $: "Value", constant: 2 } },
+    { $: "TokenSpec", types: CardType.CREATURE as never, subtypes: ["Rebel"], colors: Color.RED as never, power: { $: "Value", constant: 2 }, toughness: { $: "Value", constant: 2 } },
     controller,
     1,
     { source },

@@ -3002,7 +3002,6 @@ def _living_weapon(instance: KeywordInstance) -> tuple[Ability, ...]:
     the Equipment away and a state-based action kills it.
     """
     germ = TokenSpec(
-        name="Germ",
         types=CardType.CREATURE,
         subtypes=("Phyrexian", "Germ"),
         colors=Color.BLACK,
@@ -5009,18 +5008,18 @@ def _gift_effect(what: str) -> Effect | None:
     if what == "a card":
         return Effect(EffectKind.DRAW, players=chosen, amount=Value.of(1), text="the chosen player draws a card")
     if what == "a food":
-        return token(TokenSpec(name="Food", types=CardType.ARTIFACT, subtypes=("Food",)), "the chosen player creates a Food token")
+        return token(TokenSpec(types=CardType.ARTIFACT, subtypes=("Food",)), "the chosen player creates a Food token")
     if what == "a treasure":
-        return token(TokenSpec(name="Treasure", types=CardType.ARTIFACT, subtypes=("Treasure",)), "the chosen player creates a Treasure token")
+        return token(TokenSpec(types=CardType.ARTIFACT, subtypes=("Treasure",)), "the chosen player creates a Treasure token")
     if what == "a tapped fish":
         return token(
-            TokenSpec(name="Fish", types=CardType.CREATURE, subtypes=("Fish",), colors=_Color.BLUE,
+            TokenSpec(types=CardType.CREATURE, subtypes=("Fish",), colors=_Color.BLUE,
                       power=Value.of(1), toughness=Value.of(1), enters_tapped=True),
             "the chosen player creates a tapped 1/1 blue Fish creature token",
         )
     if what == "an octopus":
         return token(
-            TokenSpec(name="Octopus", types=CardType.CREATURE, subtypes=("Octopus",), colors=_Color.BLUE,
+            TokenSpec(types=CardType.CREATURE, subtypes=("Octopus",), colors=_Color.BLUE,
                       power=Value.of(8), toughness=Value.of(8)),
             "the chosen player creates an 8/8 blue Octopus creature token",
         )

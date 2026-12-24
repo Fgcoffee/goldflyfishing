@@ -867,7 +867,9 @@ class ObjectFilter:
         parts: list[str] = []
         if self.source_only:
             parts.append("(this permanent itself)")
-        if self.remembered:
+        if self.this_way and not self.from_pile:
+            parts.append(f"among those {self.this_way} this way")
+        elif self.remembered:
             parts.append("(whatever was just referred to)")
         if self.trigger_source:
             parts.append("(the spell or ability that triggered this)")

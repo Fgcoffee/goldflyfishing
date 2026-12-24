@@ -7,10 +7,13 @@
  *
  * An instant or sorcery is cast and resolved. A permanent is cast and its
  * abilities activated, and then two turns are played, its controller's and an
- * opponent's, with spells, lands, attacks and blocks.
+ * opponent's, with spells, lands, attacks and blocks. That is slow, and most
+ * triggers never trigger: with "abilities", each triggered or activated
+ * ability is put on the stack by itself, as if the thing it waits for had
+ * just happened or its cost been paid, and resolved.
  *
  *   SWEEP_BOARD=board.json SWEEP_IN=docs_0.json SWEEP_OUT=out_0.json \
- *     SWEEP_WHAT=spells|permanents SWEEP_PART=0/4 npx vitest run --config vitest.sweep.config.ts
+ *     SWEEP_WHAT=spells|permanents|abilities SWEEP_PART=0/4 npx vitest run --config vitest.sweep.config.ts
  *
  * Both inputs are JSON lists of card documents; board.json has the cards
  * named below. A hit is a question, not a verdict: the board may simply not
@@ -22,12 +25,15 @@ import "../../src/rules/match";
 import "../../src/rules/cr600_spells_and_abilities/replacement";
 import type { Ability, CardDocument, Effect } from "../../src/ir";
 import { complete, faceAbilities } from "../../src/ir";
-import { ir } from "../../src/rules/ir_read";
+import { ir, list, numSet } from "../../src/rules/ir_read";
+import { matches, resolvePlayers } from "../../src/rules/match/matching";
 import type { CardDef } from "../../src/kernel/card";
-import { Color, Phase, Step, Zone } from "../../src/kernel/enums";
-import { EventKind } from "../../src/kernel/events";
+import { CardType, Color, Phase, Step, Zone } from "../../src/kernel/enums";
+import { event, EventKind } from "../../src/kernel/events";
 import { createObject, newGame, player, type Game } from "../../src/kernel/game";
 import type { GameObject } from "../../src/kernel/gameobject";
+import { attach, attachToPlayer, draw, gainLife, loseLife } from "../../src/rules/cr100_game_concepts/actions";
+import { createTokens } from "../../src/rules/cr100_game_concepts/tokens";
 import { addMana, manaKind } from "../../src/rules/cr100_game_concepts/mana_pool";
 import { newPlayer } from "../../src/rules/cr100_game_concepts/player";
 import { ActionKind, PASS, perform, settle, type Action } from "../../src/rules/cr100_game_concepts/priority";
@@ -35,6 +41,7 @@ import { declareAttackers, declareBlockers } from "../../src/rules/cr500_turn_st
 import { takeTurn } from "../../src/rules/cr500_turn_structure/turn";
 import { characteristicsOf } from "../../src/rules/cr600_spells_and_abilities/layers";
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
+import { pendingTrigger, putTriggersOnStack } from "../../src/rules/cr600_spells_and_abilities/triggers";
 import { activeAbilities } from "../../src/rules/dummies";
 import { legalActions } from "../../src/rules/legality";
 import { moveObject } from "../../src/rules/zones";
@@ -43,13 +50,16 @@ import { setAgent } from "../rules/agent_util";
 const INSTANT = ir("CardType.INSTANT") as number;
 const SORCERY = ir("CardType.SORCERY") as number;
 const LAND = ir("CardType.LAND") as number;
+const ACTIVATED = ir("AbilityKind.ACTIVATED") as number;
+const TRIGGERED = ir("AbilityKind.TRIGGERED") as number;
 
 type Json = Record<string, unknown>;
 const read = (path: string): CardDocument[] => JSON.parse(readFileSync(path, "utf8")) as CardDocument[];
 const BOARD = new Map(read(process.env["SWEEP_BOARD"]!).map((d) => [d.name, d]));
 const [PART, PARTS] = (process.env["SWEEP_PART"] ?? "0/1").split("/").map(Number) as [number, number];
 const DOCS = read(process.env["SWEEP_IN"]!).filter((_, i) => i % PARTS === PART);
-const SPELLS = (process.env["SWEEP_WHAT"] ?? "spells") === "spells";
+const ABILITIES = process.env["SWEEP_WHAT"] === "abilities";
+const SPELLS = !ABILITIES && (process.env["SWEEP_WHAT"] ?? "spells") === "spells";
 const CHOOSE_MODE = ir("EffectKind.CHOOSE_MODE") as number;
 const NOTHING = { $: "Effect", kind: ir("EffectKind.SEQUENCE"), children: [] } as unknown as Effect;
 
@@ -62,7 +72,7 @@ function cardOf(doc: CardDocument): CardDef {
 }
 const isTested = (o: GameObject): boolean => (o.card as CardDef | null)?.name === tested.name;
 /** The face's abilities as play.ts gives them, with some taken out. */
-let tested = { name: "", face: 0, abilities: [] as readonly Ability[], mode: 0 };
+let tested = { name: "", face: 0, abilities: [] as readonly Ability[], mode: 0, index: 0 };
 const provider = {
   abilitiesFor(card: unknown, faceIndex: number): readonly Ability[] {
     const name = (card as CardDef | null)?.name ?? "";
@@ -97,10 +107,11 @@ const SPELL: Variant[] = [
   { name: "combat/first", pick: "first", scene: "combat" },
   { name: "stack/last", pick: "last", scene: "stack" },
 ];
-const VARIANTS = SPELLS ? SPELL : TURNS;
-const PERMANENTS = ["Grizzly Bears", "Air Elemental", "Isamaru, Hound of Konda", "Bronze Sable", "Mistform Ultimus", "Sol Ring", "Bonesplitter", "Intangible Virtue", "Jace Beleren", "Forest", "Island", ...(SPELLS ? ["Plains", "Mountain", "Swamp", "Wastes"] : [])];
+const ABILITY: Variant[] = SPELL.filter((v) => v.scene !== "stack");
+const VARIANTS = ABILITIES ? ABILITY : SPELLS ? SPELL : TURNS;
+const PERMANENTS = ["Grizzly Bears", "Air Elemental", "Isamaru, Hound of Konda", "Bronze Sable", "Universal Automaton", "Sol Ring", "Bonesplitter", "Intangible Virtue", "Jace Beleren", "Forest", "Island", ...(SPELLS || ABILITIES ? ["Plains", "Mountain", "Swamp", "Wastes"] : []), ...(ABILITIES ? ["Vampire Nighthawk", "Raging Goblin", "Wall of Wood", "Command Tower", "Snow-Covered Swamp"] : [])];
 const HAND = ["Shock", "Hill Giant", "Forest", "Sol Ring"];
-const GRAVEYARD = ["Grizzly Bears", "Shock", "Divination", "Forest", "Sol Ring", "Air Elemental", "Intangible Virtue"];
+const GRAVEYARD = ["Grizzly Bears", "Shock", "Divination", "Forest", "Sol Ring", "Air Elemental", "Intangible Virtue", ...(ABILITIES ? ["Isamaru, Hound of Konda", "Jace Beleren", "Bonesplitter", "Pacifism", "Vampire Nighthawk", "Universal Automaton"] : [])];
 const LIBRARY = ["Hill Giant", "Forest", "Shock", "Air Elemental", "Island", "Sol Ring", "Divination", "Plains", "Isamaru, Hound of Konda", "Intangible Virtue", "Mountain", "Jace Beleren", "Swamp", "Grizzly Bears", "Wastes"];
 
 function build(doc: CardDocument, variant: Variant): Board {
@@ -141,6 +152,34 @@ function build(doc: CardDocument, variant: Variant): Board {
   }
   for (const c of [Color.WHITE, Color.BLUE, Color.BLACK, Color.RED, Color.GREEN]) addMana(player(game, 0).manaPool, manaKind(c), 4);
   game.epoch += 1;
+  let shown = card;
+  if (ABILITIES) {
+    shown = moveObject(game, card, Zone.BATTLEFIELD);
+    if (tested.face > 0) shown.faceIndex = tested.face;
+    shown.summoningSick = false;
+    shown.xValue = 2;
+    // Whatever counters it speaks of, it has.
+    const said = tested.abilities.map((a) => a.text ?? "").join(" ");
+    for (const [, kind] of said.matchAll(/([+-]\d+\/[+-]\d+|[a-z]+) counters?\b/g)) if (!NOT_COUNTERS.has(kind!)) shown.counters.set(kind!, 3);
+    for (const kind of ["charge", "+1/+1", "loyalty"]) shown.counters.set(kind, 3);
+    if (/cumulative upkeep/i.test(said)) shown.counters.set("age", 3);
+    for (const who of [0, 1]) {
+      createTokens(game, { $: "TokenSpec", types: CardType.ARTIFACT, subtypes: ["Treasure"] } as never, who, 1);
+      createTokens(game, { $: "TokenSpec", types: CardType.CREATURE, subtypes: ["Soldier"], colors: Color.WHITE, power: { $: "Value", constant: 1 }, toughness: { $: "Value", constant: 1 } } as never, who, 1);
+    }
+    gainLife(game, 0, 2);
+    loseLife(game, 0, 1);
+    draw(game, 0, 1);
+    // An Aura or Equipment is on something of the kind it speaks of.
+    const on = /(?:enchanted|equipped) (creature|land|planeswalker|artifact|permanent|enchantment|player|opponent|Vehicle|Forest|Equipment)/.exec(said)?.[1];
+    if (on === "player" || on === "opponent") attachToPlayer(game, shown, 1);
+    else if (on !== undefined) {
+      const host = [...game.battlefield].map((id) => game.objects.get(id)!).find((o) => o.controller === 0 && o !== shown && nameIs(o, HOST[on] ?? "Grizzly Bears"));
+      if (host !== undefined) attach(game, shown, host);
+    }
+    game.pendingTriggers = [];
+    game.epoch += 1;
+  }
   if (variant.scene === "combat") {
     game.phase = Phase.COMBAT;
     game.step = Step.DECLARE_ATTACKERS;
@@ -154,8 +193,12 @@ function build(doc: CardDocument, variant: Variant): Board {
     spell.wasCast = true;
     if (!game.stack.includes(spell.id)) game.stack.push(spell.id);
   }
-  return { game, card };
+  return { game, card: shown };
 }
+
+const NOT_COUNTERS: ReadonlySet<string> = new Set(["a", "the", "those", "more", "that", "no", "of", "with", "each", "all", "other", "many", "two", "three"]);
+const HOST: Readonly<Record<string, string>> = { land: "Forest", Forest: "Forest", planeswalker: "Jace Beleren", artifact: "Sol Ring", enchantment: "Intangible Virtue", Equipment: "Bonesplitter" };
+const nameIs = (o: GameObject, name: string): boolean => (o.card as CardDef | null)?.name === name;
 
 /** Everything about the game that a player could see or a rule could ask, without the ids. */
 function signature(game: Game): Json {
@@ -205,6 +248,7 @@ const texts = (state: Json): Record<string, string> => Object.fromEntries(Object
 function play(doc: CardDocument, variant: Variant): Record<string, string> | null {
   const { game, card } = build(doc, variant);
   if (variant.scene === "turns") return playTurns(game, card);
+  if (ABILITIES) return playAbility(game, card);
   const acts = legalActions(game, 0).filter((a: Action) => a.source === card.id && a.kind === ActionKind.CAST_SPELL && a.faceIndex === tested.face);
   if (acts.length === 0) return null;
   // Kicked and with X = 2 where that can be paid.
@@ -216,6 +260,43 @@ function play(doc: CardDocument, variant: Variant): Record<string, string> | nul
     settle(game);
   }
   if (process.env["SWEEP_SHOW"]) show(game, variant);
+  return texts(signature(game));
+}
+
+/** What the ability waits for has just happened, or its cost was paid: it goes on the stack and resolves. */
+function playAbility(game: Game, card: GameObject): Record<string, string> | null {
+  const ability = tested.abilities[tested.index]!;
+  const waits = (list(ability.trigger?.alternatives)[0] ?? ability.trigger) as Ability["trigger"];
+  const kinds = [...numSet(waits?.event_kinds)];
+  // What it happened to: this, or something it describes.
+  const described = waits?.subject ?? null;
+  const scope = { source: card.id, controller: 0, allowStale: true };
+  const things = [...game.objects.values()].filter((o) => o.id !== card.id && o.zone === Zone.BATTLEFIELD);
+  const about = described === null ? null : [...things, card, ...game.objects.values()].find((o) => matches(game, o, { ...described, zones: { $set: [] } }, scope)) ?? null;
+  const cause = waits?.source == null ? (about?.id === card.id ? things.find((o) => o.controller === 1 && nameIs(o, "Air Elemental"))! : null) : [card, ...things].find((o) => matches(game, o, waits.source!, scope)) ?? null;
+  const could = waits?.players == null ? [] : resolvePlayers(game, waits.players, { controller: 0, source: card.id });
+  const who = waits?.players == null ? (about?.controller ?? 0) : could.includes(1) ? 1 : (could[0] ?? 0);
+  const happened = event(kinds[0] ?? EventKind.TAPPED, { objectId: about?.id ?? 0, player: who, source: cause?.id ?? about?.id ?? 0, amount: 3 });
+  if (kinds[0] === EventKind.DIES && about !== null) moveObject(game, about, Zone.GRAVEYARD);
+  game.pendingTriggers = [];
+  const paidWith = createObject(game, cardOf(BOARD.get("Hill Giant")!), 0, Zone.BATTLEFIELD);
+  // Whether it would trigger, and whether its "if" holds, is another question.
+  const { intervening_if: _asked, ...trigger } = (ability.trigger ?? { $: "TriggerCondition" }) as Json;
+  const now = { ...ability, kind: TRIGGERED, trigger } as unknown as Ability;
+  game.pendingTriggers.push(pendingTrigger(card.id, now, happened, 0) as never);
+  if (putTriggersOnStack(game) === 0) return null;
+  const onStack = game.objects.get(game.stack[game.stack.length - 1]!)!;
+  onStack.xValue = 2;
+  // It is both the ability's and the source's (casting.ts).
+  onStack.costPaidObjects = [paidWith.id];
+  card.costPaidObjects = [paidWith.id];
+  game.costPaidLastKnown.set(paidWith.id, characteristicsOf(game, paidWith));
+  moveObject(game, paidWith, Zone.GRAVEYARD);
+  for (let i = 0; i < 30 && game.stack.length > 0 && !game.gameOver; i += 1) {
+    resolveTop(game);
+    settle(game);
+  }
+  if (process.env["SWEEP_SHOW"]) show(game, { name: "ability", pick: "last", scene: "main" });
   return texts(signature(game));
 }
 
@@ -320,11 +401,11 @@ it("plays every card with and without each instruction", () => {
   for (const doc of DOCS) {
     for (const face of doc.faces) {
       const types = Number(((cardOf(doc).faces[face.face] as unknown as Json)["type_line"] as Json)["types"] ?? 0);
-      if (((types & (INSTANT | SORCERY)) !== 0) !== SPELLS || (types & LAND) !== 0) continue;
+      if (((types & (INSTANT | SORCERY)) !== 0) !== SPELLS || (!ABILITIES && (types & LAND) !== 0)) continue;
       const all = activeAbilities(faceAbilities(face));
       const base = new Map<string, Record<string, string> | null>();
-      const run = (abilities: readonly Ability[], v: Variant, mode: number): Record<string, string> | null => {
-        tested = { name: doc.name, face: face.face, abilities, mode };
+      const run = (abilities: readonly Ability[], v: Variant, mode: number, index: number): Record<string, string> | null => {
+        tested = { name: doc.name, face: face.face, abilities, mode, index };
         runs += 1;
         try {
           return play(doc, v);
@@ -337,16 +418,17 @@ it("plays every card with and without each instruction", () => {
       for (const [k, ability] of all.entries()) {
         const kind = Number(ability.kind ?? 0);
         if (SPELLS && kind !== 0) continue; // an instant's own static abilities are asked elsewhere
+        if (ABILITIES && kind !== TRIGGERED && kind !== ACTIVATED) continue;
         for (const [path, effect, mode] of instructions((ability.effects ?? []) as Effect[], ["effects"])) {
           let differs = "";
           let tried = 0;
           for (const v of VARIANTS) {
-            const at = `${v.name}#${mode}`;
-            if (!base.has(at)) base.set(at, run(all, v, mode));
+            const at = `${v.name}#${mode}#${ABILITIES ? k : 0}`;
+            if (!base.has(at)) base.set(at, run(all, v, mode, k));
             const full = base.get(at);
             if (full == null) continue;
             anyCast = true;
-            const less = run(all.map((a, i) => (i === k ? without(a, path) : a)), v, mode);
+            const less = run(all.map((a, i) => (i === k ? without(a, path) : a)), v, mode, k);
             if (less === null) {
               differs = "uncastable";
               continue;

@@ -236,7 +236,7 @@ export function createTokens(
     created.push(obj);
     // CR 508.4: put onto the battlefield attacking - what it attacks is
     // chosen as it enters. It never "attacked" (no ATTACKS event).
-    if (flag(spec.enters_attacking)) enterAttacking(game, obj);
+    if (flag(spec.enters_attacking)) enterAttacking(game, obj, { beside: source });
     emit(game, event(EventKind.TOKEN_CREATED, { objectId: obj.id, player: controller, source }));
     emit(game, event(EventKind.ENTERS_BATTLEFIELD, { objectId: obj.id, player: controller }));
   }

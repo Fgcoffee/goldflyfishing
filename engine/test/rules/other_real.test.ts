@@ -14,9 +14,14 @@ import type { GameObject } from "../../src/kernel/gameobject";
 import { playerTarget } from "../../src/kernel/ids";
 import { addMana, manaKind } from "../../src/rules/cr100_game_concepts/mana_pool";
 import { ActionKind, perform, settle } from "../../src/rules/cr100_game_concepts/priority";
+import { hasKeyword } from "../../src/rules/cr200_parts_of_a_card/characteristics";
 import { characteristicsOf } from "../../src/rules/cr600_spells_and_abilities/layers";
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
 import { legalActions } from "../../src/rules/legality";
+import { declareAttackers } from "../../src/rules/cr500_turn_structure/combat";
+import { combatOf } from "../../src/rules/match/matching";
+import { event, EventKind } from "../../src/kernel/events";
+import { emit } from "../../src/rules/emit";
 import { moveObject } from "../../src/rules/zones";
 import { setAgent } from "./agent_util";
 import OTHER_CARDS from "./other_cards.json";
@@ -234,5 +239,155 @@ describe("the tokens a card describes (CR 111.4)", () => {
     expect(words(b)[0]).toBe("The Blackjack");
     act(b, blackjack, {}, characteristicsOf(b.game, blackjack).abilities.findIndex((a) => (a as { text?: string }).text?.toLowerCase().includes("crew")));
     expect(size(b, blackjack)).toBe("3/3");
+  });
+});
+
+describe("it, and that card", () => {
+  it("is the permanent the sentence before was about", () => {
+    const b = board();
+    const trawler = b.play("Dream Trawler");
+    b.hand("Forest");
+    act(b, trawler, {}, characteristicsOf(b.game, trawler).abilities.findIndex((a) => (a as { text?: string }).text?.startsWith("Discard")));
+    expect(trawler.tapped).toBe(true);
+  });
+
+  it("is the card milled, which may be played", () => {
+    const b = board();
+    b.graveyard("Mountain");
+    library(b, "Shock", "Forest");
+    const ark = b.play("Ark of Hunger");
+    act(b, ark, {}, characteristicsOf(b.game, ark).abilities.findIndex((a) => (a as { text?: string }).text?.startsWith("{T}")));
+    const lands = legalActions(b.game, 0).filter((a) => a.kind === ActionKind.PLAY_LAND);
+    expect(lands.map((a) => nameOf(b, a.source))).toEqual(["Forest"]);
+  });
+
+  it("counts the cards in the hand of the enchanted creature's controller", () => {
+    const b = board();
+    const bears = b.play("Grizzly Bears", 1);
+    for (const name of ["Shock", "Forest", "Mountain"]) b.hand(name, 1);
+    act(b, b.hand("Righteous Authority"), { targets: [bears] });
+    expect(size(b, bears)).toBe("5/5");
+  });
+});
+
+describe("tokens that enter attacking, and what can't be done", () => {
+  it("attack the player their maker attacks (CR 508.4)", () => {
+    const b = board();
+    const hero = b.play("Hero of Bladehold");
+    hero.summoningSick = false;
+    setAgent(b.game, 0, { declareAttackers: () => new Map([[hero.id, 1]]) });
+    b.game.phase = Phase.COMBAT;
+    b.game.step = Step.DECLARE_ATTACKERS;
+    declareAttackers(b.game);
+    resolveAll(b);
+    const soldiers = b.game.battlefield.map((id) => b.game.objects.get(id)!).filter((o) => nameOf(b, o.id) === "Soldier Token");
+    expect(soldiers).toHaveLength(2);
+    expect(soldiers.every((o) => o.tapped)).toBe(true);
+    expect(soldiers.map((o) => combatOf(b.game)?.attacking.get(o.id))).toEqual([1, 1]);
+  });
+
+  it.each([0, 1])("a player with no creature hasn't sacrificed one (CR 608.2d): %i there", (creatures) => {
+    const b = board();
+    b.play("Pillar Tombs of Aku");
+    if (creatures > 0) b.play("Grizzly Bears", 1);
+    const before = player(b.game, 1).life;
+    b.game.activePlayer = 1;
+    b.game.phase = Phase.BEGINNING;
+    b.game.step = Step.UPKEEP;
+    emit(b.game, event(EventKind.UPKEEP, { player: 1 }));
+    resolveAll(b);
+    expect(inPlay(b, 1)).toEqual([]);
+    expect([before - player(b.game, 1).life, inPlay(b).length > 0]).toEqual(creatures > 0 ? [0, true] : [5, false]);
+  });
+});
+
+describe("the player a trigger names, in its condition and its effect", () => {
+  /** Player 1's turn begins the step `kind`, everything waiting for it resolving. */
+  function theirs(b: RealBoard, kind: EventKind): void {
+    b.game.activePlayer = 1;
+    b.game.phase = kind === EventKind.UPKEEP ? Phase.BEGINNING : Phase.ENDING;
+    b.game.step = kind === EventKind.UPKEEP ? Step.UPKEEP : Step.END;
+    emit(b.game, event(kind, { player: 1 }));
+    resolveAll(b);
+  }
+  const lost = (b: RealBoard, who = 1): number => 40 - player(b.game, who).life;
+  function even(b: RealBoard): RealBoard {
+    for (const p of b.game.players) p.life = 40;
+    return b;
+  }
+
+  it("deals damage to them, not to an object (CR 603.2)", () => {
+    const b = even(board());
+    b.play("Roiling Vortex");
+    b.play("Razorkin Needlehead");
+    theirs(b, EventKind.UPKEEP);
+    expect([lost(b, 0), lost(b, 1)]).toEqual([0, 1]);
+    emit(b.game, event(EventKind.DREW_CARD, { player: 1 }));
+    resolveAll(b);
+    expect([lost(b, 0), lost(b, 1)]).toEqual([0, 2]);
+  });
+
+  it.each([
+    [2, 3],
+    [3, 0],
+  ])("Lavaborn Muse asks after that player's hand (CR 603.4): %i cards, %i damage", (cards, damage) => {
+    const b = even(board());
+    b.play("Lavaborn Muse");
+    for (let i = 0; i < cards; i += 1) b.hand("Shock", 1);
+    for (let i = 0; i < 5; i += 1) b.hand("Shock", 0);
+    theirs(b, EventKind.UPKEEP);
+    expect(lost(b)).toBe(damage);
+  });
+
+  it.each([
+    [2, 0],
+    [1, 2],
+  ])("Furnace Punisher spares a player with two basic lands: %i lands, %i damage", (lands, damage) => {
+    const b = even(board());
+    b.play("Furnace Punisher");
+    for (let i = 0; i < lands; i += 1) b.play("Forest", 1);
+    theirs(b, EventKind.UPKEEP);
+    expect(lost(b)).toBe(damage);
+  });
+
+  it.each([
+    [3, 1],
+    [2, 0],
+  ])("Keeper of the Accord compares that player's creatures with yours: %i of theirs, %i Soldiers", (creatures, soldiers) => {
+    const b = board();
+    b.play("Keeper of the Accord");
+    b.play("Grizzly Bears");
+    for (let i = 0; i < creatures; i += 1) b.play("Grizzly Bears", 1);
+    theirs(b, EventKind.END_STEP);
+    expect(inPlay(b).filter((n) => n === "Soldier Token")).toHaveLength(soldiers);
+  });
+
+  it.each([
+    [2, true],
+    [3, false],
+  ])("Reaper of Night asks after the player it attacks (CR 508.5): %i cards, flying %s", (cards, flying) => {
+    const b = board();
+    const reaper = b.play("Reaper of Night // Harvest Fear");
+    reaper.summoningSick = false;
+    for (let i = 0; i < cards; i += 1) b.hand("Shock", 1);
+    for (let i = 0; i < 5; i += 1) b.hand("Shock", 0);
+    setAgent(b.game, 0, { declareAttackers: () => new Map([[reaper.id, 1]]) });
+    b.game.phase = Phase.COMBAT;
+    b.game.step = Step.DECLARE_ATTACKERS;
+    declareAttackers(b.game);
+    resolveAll(b);
+    expect(hasKeyword(characteristicsOf(b.game, reaper), "Flying")).toBe(flying);
+  });
+
+  it("reads a card's own power where it says its name (Halana and Alena)", () => {
+    const b = board();
+    b.play("Halana and Alena, Partners");
+    const bears = b.play("Grizzly Bears");
+    b.game.phase = Phase.COMBAT;
+    b.game.step = Step.BEGINNING_OF_COMBAT;
+    setAgent(b.game, 0, {});
+    emit(b.game, event(EventKind.PHASE_BEGAN, { player: 0, amount: Phase.COMBAT }));
+    resolveAll(b);
+    expect(size(b, bears)).toBe("4/4");
   });
 });
