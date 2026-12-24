@@ -756,6 +756,13 @@ def resolve_players(
         return [game.active_player]
     if scope is PlayerScope.MONARCH:
         return [p.id for p in game.players if p.is_monarch and not p.has_lost]
+    if scope is PlayerScope.ENCHANTED_PERMANENT_CONTROLLER:
+        # The controller of the permanent the source is attached to.
+        attachment = game.objects.get(source)
+        host = game.objects.get(attachment.attached_to) if attachment is not None else None
+        if host is None or host.zone is not Zone.BATTLEFIELD:
+            return []
+        return [host.controller]
     if scope is PlayerScope.ENCHANTED_PLAYER:
         # CR 303.4b: the player the source Aura is attached to.
         aura = game.objects.get(source)

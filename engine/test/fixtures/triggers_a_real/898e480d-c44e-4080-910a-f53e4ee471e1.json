@@ -1,0 +1,181 @@
+{
+ "ir_version": 2,
+ "oracle_id": "898e480d-c44e-4080-910a-f53e4ee471e1",
+ "name": "Dovin's Acuity",
+ "card_hash": "54e77ae2252b19857670cb496166ef12",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "898e480d-c44e-4080-910a-f53e4ee471e1",
+  "name": "Dovin's Acuity",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Dovin's Acuity",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "When this enchantment enters, you gain 2 life and draw a card.\nWhenever you cast an instant spell during your main phase, you may return this enchantment to its owner's hand.",
+    "colors": 3
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 3,
+  "commander_legal": true,
+  "edhrec_rank": 18836,
+  "scryfall_uri": "https://scryfall.com/card/rna/168/dovins-acuity?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "898e480d-c44e-4080-910a-f53e4ee471e1",
+   "name": "Dovin's Acuity",
+   "face": 0,
+   "face_name": "Dovin's Acuity",
+   "card_hash": "54e77ae2252b19857670cb496166ef12",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 51,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "text": "gain life"
+      },
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "When this enchantment enters, you gain 2 life and draw a card.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 32,
+         "targets": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "text": "return to hand"
+        }
+       ],
+       "text": "may"
+      }
+     ],
+     "text": "Whenever you cast an instant spell during your main phase, you may return this enchantment to its owner's hand.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 64,
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 20,
+       "operands": [
+        {
+         "$": "Condition",
+         "kind": 6,
+         "text": "during your turn"
+        },
+        {
+         "$": "Condition",
+         "kind": 7,
+         "text": "during a main phase"
+        }
+       ],
+       "text": "during your main phase"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

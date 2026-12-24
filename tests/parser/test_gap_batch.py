@@ -386,8 +386,10 @@ def test_if_instead_replaces_the_effect_before_it():
     # conditional holds the target, test_choose_the_target_then_the_branch.)
     # A different target in the replacement.
     "Exile target artifact or enchantment. If this spell was kicked, exile target nonland permanent instead.",
-    # Different kinds of effect: what "instead" replaces isn't plain.
-    "Draw a card. If you control a Forest, create a 1/1 white Spirit creature token instead.",
+    # Different kinds of effect after more than one instruction: what
+    # "instead" replaces isn't plain. (After a single instruction it is that
+    # one: Withering Curse, tests/parser/test_instead_conditionals.py.)
+    "Draw a card. Scry 1. If you control a Forest, create a 1/1 white Spirit creature token instead.",
 ])
 def test_if_instead_is_left_unread_when_it_refers_back(text):
     assert parse_effects(Stream.of(text)) is None

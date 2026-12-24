@@ -485,6 +485,10 @@ class PlayerScope(IntEnum):
     #: CR 303.4b: "enchanted player" - the player the source Aura is
     #: attached to. Nobody when the source enchants no player.
     ENCHANTED_PLAYER = 14001
+    #: "At the beginning of the upkeep of enchanted creature's controller":
+    #: the controller of the permanent the source is attached to (CR 303.4,
+    #: 301.5). Nobody when the source is attached to nothing.
+    ENCHANTED_PERMANENT_CONTROLLER = 14002
 
 
 @dataclass(frozen=True, slots=True)
@@ -532,6 +536,7 @@ class PlayerFilter:
             PlayerScope.AFFECTED_CONTROLLER: "the player it acts on (or its controller)",
             PlayerScope.CHOSEN_PLAYER: "the player targeted earlier",
             PlayerScope.ENCHANTED_PLAYER: "enchanted player",
+            PlayerScope.ENCHANTED_PERMANENT_CONTROLLER: "enchanted permanent's controller",
         }
         base = names.get(self.scope, self.scope.name.lower().replace("_", " "))
         if self.controls is not None:

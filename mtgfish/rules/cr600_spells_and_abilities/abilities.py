@@ -148,7 +148,8 @@ class TriggerCondition:
     #: ``data[0]`` the planeswalker or battle attacked, no object for a
     #: player). 0: no constraint; 1: you; 2: you or a planeswalker you
     #: control; 3: an opponent; 4: an opponent or a planeswalker an opponent
-    #: controls; 5: a battle; 6: a player, any player. "Attacks you" is
+    #: controls; 5: a battle; 6: a player, any player; 7: enchanted player
+    #: (the player the source Aura is attached to, CR 303.4b). "Attacks you" is
     #: attacking that player, not a planeswalker or battle (CR 506.2,
     #: 508.1b). "One or more creatures attack a player" with 6 triggers once
     #: for each player they attack (one batch per defending player).
@@ -177,6 +178,12 @@ class TriggerCondition:
     #: resolution - "when this spell is put into a graveyard during its
     #: resolution", which a countered spell is not.
     during_own_resolution: bool = False
+    #: "Whenever you cast a spell that targets this creature, put a +1/+1
+    #: counter on *it*", "a spell that targets only a single creature, gain
+    #: control of *that creature*": the effect's "it" is what the spell
+    #: targets (the subject's ``targets_matching``, CR 115.1, 601.2c), not the
+    #: spell the event is about. False: the event's object, as for any trigger.
+    remembers_target: bool = False
 
     text: str = ""
 

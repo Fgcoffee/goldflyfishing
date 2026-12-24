@@ -224,6 +224,7 @@ _ATTACKED = tuple(
             ("an opponent", 3),
             ("a battle", 5),
             ("a player", 6),
+            ("enchanted player", 7),
             ("you", 1),
         ),
         key=lambda entry: -len(entry[0].split()),
@@ -383,6 +384,7 @@ def parse_trigger(stream: Stream) -> TriggerCondition | None:
     condition = _step_trigger(stream) or _event_trigger(stream)
     if condition is None:
         return None
+    condition = _while_it_has_counters(stream, condition)
 
     during = _during_tail(stream, condition)
     if during is not None:
@@ -476,6 +478,28 @@ def _effect_names_target(stream: Stream) -> bool:
     return found is not None and re.search(r"\b(target|cards?)\b", effect[: found.start()]) is None
 
 
+def _names_targets_plurally(stream: Stream) -> bool:
+    """Whether the effect names the targets only as "those <noun>", never
+    "it" or "that <noun>" (which of them?)."""
+    effect = " ".join(t.lower for t in stream.tokens[stream.mark() :])
+    effect = re.sub(r"\([^)]*(\)|$)", " ", effect)
+    found = [m.group(0) for m in _NAMES_TARGET.finditer(effect)]
+    return bool(found) and all(word.startswith("those") for word in found)
+
+
+def _target_named_safely(stream: Stream) -> bool:
+    """Whether an effect that names the spell's one target ("it", "that
+    creature") can be read as naming it (``remembers_target``): only when the
+    spell has one such target - "this creature", "only a single creature" -
+    and the effect says nothing of spells or copies, where "it" could be the
+    spell itself."""
+    if not _effect_names_target(stream):
+        return True
+    effect = " ".join(t.lower for t in stream.tokens[stream.mark() :])
+    effect = re.sub(r"\([^)]*(\)|$)", " ", effect)
+    return re.search(r"\b(spells?|cop(y|ies))\b", effect) is None
+
+
 def _spell_that_targets(stream: Stream, spec):
     """"a spell *that targets this creature*", "an instant or sorcery spell
     *that targets a creature you control*" (heroic, CR 207.2c): one of the
@@ -504,7 +528,7 @@ def _spell_that_targets(stream: Stream, spec):
             return spec
         consumed = only_noun.mark() - 1
         stream.reset(stream.mark() + consumed)
-        if targeted.includes_players or targeted.count is None or targeted.up_to or _effect_names_target(stream):
+        if targeted.includes_players or targeted.count is None or targeted.up_to or not _target_named_safely(stream):
             stream.reset(look)
             return spec
         return replace(spec, targets_matching=replace(targeted, count=None, up_to=False), targets_only=True)
@@ -524,13 +548,16 @@ def _spell_that_targets(stream: Stream, spec):
             return spec
         targeted = replace(targeted, has_counter="", modified=True)
     effect = " ".join(t.lower for t in stream.tokens[stream.mark() :])
-    refers_to_targets = " those " in f" {effect} " or "that many" in effect
+    # "one or more creatures, those creatures gain flying" (Storm, Windrider):
+    # the spell's targets that are such things; "that many" is a count of
+    # them, which no amount here says.
+    plural = multiple and _names_targets_plurally(stream)
     if (
         targeted is None
         or not stream.at(",")
         or targeted.includes_players
-        or (multiple and refers_to_targets)
-        or (targeted is not None and _effect_names_target(stream))
+        or (multiple and "that many" in effect)
+        or (_effect_names_target(stream) and not ((targeted.source_only or plural) and _target_named_safely(stream)))
     ):
         stream.reset(look)
         return spec
@@ -844,9 +871,10 @@ def _and_whenever(stream: Stream, first: TriggerCondition) -> TriggerCondition |
     ``alternatives`` as an "or" between subjects is. Returns ``first``
     untouched (the trigger then reads only partly, as before) when no "and
     when/whenever/at" follows, when the second half doesn't read, or when
-    the halves can't share one ability: a cast trigger works on the stack and a dies trigger from the
-    graveyard, while the other half works on the battlefield, and one
-    ability has one set of zones it functions in."""
+    the halves can't share one ability: "when this is put into a graveyard"
+    works from the graveyard while the other half works on the battlefield.
+    A "when you cast this spell" half works on the stack (CR 113.6k), which
+    the engines check per half."""
     from dataclasses import replace
 
     mark = stream.mark()
@@ -877,7 +905,17 @@ def _and_whenever(stream: Stream, first: TriggerCondition) -> TriggerCondition |
     if not stream.at(","):
         stream.reset(mark)
         return first
-    off_battlefield = {EventKind.CAST_SPELL, EventKind.DIES, EventKind.LEAVES_BATTLEFIELD, EventKind.PUT_INTO_GRAVEYARD}
+    # What this object's own event triggers from somewhere other than the
+    # battlefield: cast on the stack, discarded or put into a graveyard from
+    # the graveyard it went to (CR 113.6k). Its dying or leaving the
+    # battlefield isn't among these: a leaves-the-battlefield ability looks
+    # back in time and triggers from the battlefield (CR 603.10a, 603.6c), as
+    # the other half does ("when you cast this spell and when this creature
+    # dies", Eldrazi Repurposer).
+    off_battlefield = {
+        EventKind.CAST_SPELL, EventKind.PUT_INTO_GRAVEYARD, EventKind.DISCARDED, EventKind.EXILED,
+        EventKind.RETURNED_TO_HAND, EventKind.SHUFFLED_INTO_LIBRARY, EventKind.REVEALED,
+    }  # fmt: skip
     # "When you cast this spell and whenever this creature attacks"
     # (Cityscape Leveler): CR 113.6k, a trigger condition that can't trigger
     # from the battlefield functions where it can, the other condition of the
@@ -924,6 +962,49 @@ def _effect_says_they(stream: Stream) -> bool:
 #: casts a spell during their turn, they can't attack you" (Sandswirl
 #: Wanderglyph) has a body whose "they" is read as the spell.
 _THEIR_TURN_EVENTS = frozenset({EventKind.DREW_CARD, EventKind.LIFE_GAINED, EventKind.LIFE_LOST})
+
+
+def _while_it_has_counters(stream: Stream, condition: TriggerCondition) -> TriggerCondition:
+    """"Whenever another creature you control enters while this creature has
+    a -1/-1 counter on it" (Bristlebane Battler, Reluctant Dounguard,
+    Moonshadow), "whenever this creature becomes tapped while it has a -1/-1
+    counter on it" (Encumbered Reejerey): the source's counters as the event
+    happens, part of the trigger event (CR 603.2) and not asked again -
+    ``trigger_if``, as ``_attacks_while``. Not after the source's own
+    leaving ("when this dies while ..."), whose counters are gone by then.
+    (Moonshadow put into the graveyard with the cards it watches is asked
+    of the card it became, with no counters: it doesn't trigger then.)
+    Unchanged when the words aren't there or aren't read whole."""
+    from dataclasses import replace
+
+    from .clauses import _condition
+
+    if not stream.at("while") or not condition.trigger_if.is_always or condition.alternatives:
+        return condition
+    if condition.subject is None or (
+        condition.subject.source_only and (condition.uses_last_known_information or condition.event_kinds & {EventKind.LEAVES_BATTLEFIELD, EventKind.DIES})
+    ):
+        return condition
+    mark = stream.mark()
+    stream.next()
+    it = stream.at("it")
+    if not (it or stream.at_phrase("this creature has") or stream.at_phrase("this has")):
+        stream.reset(mark)
+        return condition
+    state = _condition(stream)
+    if state is None or state.kind is not ConditionKind.COUNTER_COUNT or state.filter is None or not stream.at(","):
+        stream.reset(mark)
+        return condition
+    if it:
+        # "it" is this creature only where the event is its own.
+        if not (condition.subject is not None and condition.subject.source_only and state.filter.remembered):
+            stream.reset(mark)
+            return condition
+        state = replace(state, filter=ObjectFilter(source_only=True))
+    if _refers_back(state) or not state.filter.source_only:
+        stream.reset(mark)
+        return condition
+    return replace(condition, trigger_if=state)
 
 
 def _during_tail(stream: Stream, condition: TriggerCondition | None = None) -> Condition | None:
@@ -975,6 +1056,13 @@ def _during_tail(stream: Stream, condition: TriggerCondition | None = None) -> C
             stream.reset(mark)
             return None
         condition = Condition(kind=ConditionKind.EVENT_PLAYERS_TURN, text="during their turn")
+    elif stream.accept_phrase("your main phase") or stream.accept_phrase("one of your main phases"):
+        # CR 505.1: either main phase of your turn (Dovin's Acuity).
+        condition = Condition(
+            kind=ConditionKind.AND,
+            operands=(yours, Condition(kind=ConditionKind.IS_MAIN_PHASE, text="during a main phase")),
+            text="during your main phase",
+        )
     elif stream.accept("combat"):
         condition = Condition(
             kind=ConditionKind.AND,
@@ -991,7 +1079,10 @@ def _during_tail(stream: Stream, condition: TriggerCondition | None = None) -> C
     else:
         stream.reset(mark)
         return None
-    if not (stream.at(",") or stream.at("if")):
+    # "Whenever an opponent casts a spell during your turn and when this
+    # creature dies" (Voice of Resurgence): the tail ends the first half.
+    and_when = stream.at("and") and stream.tokens[stream.mark() + 1].lower in ("when", "whenever")
+    if not (stream.at(",") or stream.at("if") or and_when):
         stream.reset(mark)
         return None
     return condition
@@ -1063,6 +1154,24 @@ def _step_trigger(stream: Stream) -> TriggerCondition | None:
         stream.reset(mark)
         return None
 
+    # "At the beginning of the upkeep of enchanted creature's controller"
+    # (Unstable Mutation, Cursed Land, Lingering Death): that player's step.
+    # Read first: the player reader takes "the upkeep of enchanted
+    # creature's controller" for a player of its own.
+    look = stream.mark()
+    if READ_ENCHANTED_CONTROLLER_STEP and stream.accept("the"):
+        for phrase, kind in _STEP_TRIGGERS:
+            if kind is EventKind.PHASE_BEGAN or not stream.accept_phrase(phrase):
+                continue
+            if any(stream.accept_phrase(f"of enchanted {noun}'s controller") for noun in _ENCHANTED_NOUNS):
+                return TriggerCondition(
+                    event_kinds=frozenset({kind}),
+                    players=PlayerFilter(PlayerScope.ENCHANTED_PERMANENT_CONTROLLER),
+                    text=f"at the beginning of the {phrase} of enchanted permanent's controller",
+                )
+            break
+    stream.reset(look)
+
     # "your upkeep", "each opponent's upkeep", "each end step". The possessive
     # forms are the same player phrases with an apostrophe-s, which the
     # tokenizer keeps attached to the word.
@@ -1102,6 +1211,7 @@ def _step_trigger(stream: Stream) -> TriggerCondition | None:
                         players = PlayerFilter(PlayerScope.EACH_OPPONENT)
                     elif stream.accept_phrase("on each player's turn"):
                         players = PlayerFilter(PlayerScope.EACH_PLAYER)
+
             return TriggerCondition(
                 event_kinds=frozenset({kind}),
                 players=players,
@@ -1111,6 +1221,13 @@ def _step_trigger(stream: Stream) -> TriggerCondition | None:
 
     stream.reset(mark)
     return None
+
+
+#: "the upkeep of enchanted <noun>'s controller".
+_ENCHANTED_NOUNS = ("creature", "land", "artifact", "enchantment", "permanent")
+#: Off for a re-read when the body names an object ("that creature") that
+#: isn't bound to the enchanted permanent.
+READ_ENCHANTED_CONTROLLER_STEP = True
 
 
 #: Whose step it is, including the possessive forms oracle text uses in
@@ -2276,8 +2393,13 @@ def _attacks_alone(stream: Stream, subject) -> TriggerCondition | None:
     """"attacks alone" (CR 506.5): the only creature declared as an attacker.
     All attackers are declared at once (CR 508.1a), so as the attack trigger
     triggers the attacking creatures you control are all of them: exactly
-    one, checked as an intervening "if" (CR 603.4)."""
-    if not stream.accept_phrase("attacks alone"):
+    one, checked as an intervening "if" (CR 603.4). "Attacks a player
+    alone" (Yuriko, Blade of the Mighty; Jiang Yanggu) is that, attacking a
+    player (``attacked`` 6) rather than a planeswalker or battle."""
+    attacked = 0
+    if stream.accept_phrase("attacks a player alone"):
+        attacked = 6
+    elif not stream.accept_phrase("attacks alone"):
         return None
     from ..rules.kernel.query import Condition, ConditionKind, NumericConstraint, ObjectFilter
     from ..rules.kernel.enums import CardType
@@ -2292,6 +2414,7 @@ def _attacks_alone(stream: Stream, subject) -> TriggerCondition | None:
             constraint=NumericConstraint.exactly(1),
             text="it attacks alone",
         ),
+        attacked=attacked,
         text="whenever something attacks alone",
     )
 
@@ -2645,12 +2768,15 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             if not _judged_as_cast(spec):
                 return None
             _each_turn_tail(stream)
+        # "put a +1/+1 counter on it": the target the spell has (see above).
+        remembers = spec.targets_matching is not None and _effect_names_target(stream)
         return TriggerCondition(
             event_kinds=frozenset(kinds),
             subject=spec,
             players=players,
             ordinal=ordinal,
             text="whenever a player casts a spell",
+            **({"remembers_target": True} if remembers else {}),
             **({"intervening_if": extra_if} if extra_if is not None else {}),
             **({"trigger_if": meanwhile} if meanwhile is not None else {}),
         )
@@ -2906,7 +3032,15 @@ def _intervening_if(stream: Stream) -> Condition | None:
         stream.reset(mark)
         return None
 
+    look = stream.mark()
     condition = _count_condition(stream)
+    if condition is not None and not stream.at(","):
+        # "if you control an artifact and an enchantment" (Naomi), "if you
+        # control a Desert or there is a Desert card in your graveyard"
+        # (Desert's Hold): the count is only the first part; the whole is
+        # left to the condition reader below.
+        stream.reset(look)
+        condition = None
     if condition is None:
         # Any other condition the effect grammar reads: "When you cast this
         # spell, if it was kicked, exile target land." CR 603.4 makes every

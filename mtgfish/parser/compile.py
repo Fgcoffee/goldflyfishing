@@ -16,7 +16,7 @@ from ..rules.cr600_spells_and_abilities.abilities import BATTLEFIELD_ONLY, Abili
 from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
 from ..rules.cr700_additional_rules.keywords import lookup as keyword_lookup
 from ..rules.kernel.enums import Timing, Zone
-from ..rules.kernel.query import ALWAYS, Condition, ConditionKind, NumericConstraint, ObjectFilter
+from ..rules.kernel.query import ALWAYS, Condition, ConditionKind, NumericConstraint, ObjectFilter, PlayerFilter, PlayerScope, Value
 from .clauses import parse_effects, pile_references_ok
 from .errors import ParseFailure
 from .normalize import normalize
@@ -1492,6 +1492,24 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
             abilities = _triggered_once(line, result, is_permanent=is_permanent)
         finally:
             _triggers.READ_BATCHED_ATTACKED = True
+    abilities = [_bind_enchanted_controller_step(a) for a in abilities]
+    if any(
+        a is not None
+        and a.trigger is not None
+        and a.trigger.players is not None
+        and a.trigger.players.scope is PlayerScope.ENCHANTED_PERMANENT_CONTROLLER
+        and _names_in(a.effects, _unbound_in_enchanted_step)
+        for a in abilities
+    ):
+        # "that creature" somewhere the enchanted permanent couldn't be put,
+        # or "that player may pay ... If they don't" (Mind Whip), whose
+        # payer the body reads as you: the old (off) reading.
+        del result.failures[before:]
+        _triggers.READ_ENCHANTED_CONTROLLER_STEP = False
+        try:
+            abilities = _triggered_once(line, result, is_permanent=is_permanent)
+        finally:
+            _triggers.READ_ENCHANTED_CONTROLLER_STEP = True
     if any(
         a.trigger is not None
         and a.trigger.attacked == 6
@@ -1508,6 +1526,44 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
         finally:
             _triggers.READ_ATTACKS_A_PLAYER = True
     return abilities
+
+
+def _bind_enchanted_controller_step(ability):
+    """"At the beginning of the upkeep of enchanted creature's controller,
+    put a -1/-1 counter on that creature": "that creature" is the enchanted
+    permanent (``_bind_to`` "attached"), the only object the trigger names."""
+    if ability is None or ability.trigger is None or ability.trigger.players is None:
+        return ability
+    if ability.trigger.players.scope is not PlayerScope.ENCHANTED_PERMANENT_CONTROLLER:
+        return ability
+    from dataclasses import replace as _replace
+
+    return _replace(ability, effects=tuple(_bind_to(e, "attached") for e in ability.effects))
+
+
+def _unbound_in_enchanted_step(node) -> bool:
+    """What keeps "the upkeep of enchanted creature's controller" unread: a
+    remembered object or its player left unbound, a choice the body gives
+    "that player" (read with you as the payer), or a body that doesn't read
+    whole (off either way; the old reading keeps its named placeholder,
+    Soul Tithe's ``unless-pays-described-amount``)."""
+    if isinstance(node, Effect) and node.kind in (EffectKind.DUMMY, EffectKind.UNPARSED):
+        return True
+    if isinstance(node, (ObjectFilter, Value)) and getattr(node, "remembered", False):
+        return True
+    if isinstance(node, PlayerFilter) and node.scope in _REMEMBERED_PLAYERS:
+        return True
+    return isinstance(node, Effect) and node.kind in (EffectKind.OPTIONAL, EffectKind.IF_YOU_DO, EffectKind.IF_YOU_DONT)
+
+
+#: Players read off a remembered or triggering object ("that creature's
+#: controller"), which a step trigger hasn't got.
+_REMEMBERED_PLAYERS = (
+    PlayerScope.REMEMBERED_CONTROLLER,
+    PlayerScope.REMEMBERED_OWNER,
+    PlayerScope.TRIGGER_OBJECT_CONTROLLER,
+    PlayerScope.TRIGGER_OBJECT_OWNER,
+)
 
 
 def _specific_party(node) -> bool:

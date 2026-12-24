@@ -1,0 +1,154 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d7d8784f-8d2d-4f7b-a6fb-5c841936d9e5",
+ "name": "Kami of Terrible Secrets",
+ "card_hash": "842089415ea8f551e4ed044060ffe7e0",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d7d8784f-8d2d-4f7b-a6fb-5c841936d9e5",
+  "name": "Kami of Terrible Secrets",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Kami of Terrible Secrets",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Spirit"
+     ]
+    },
+    "oracle_text": "When this creature enters, if you control an artifact and an enchantment, you draw a card and you gain 1 life.",
+    "power": "3",
+    "toughness": "4",
+    "colors": 4
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 25797,
+  "scryfall_uri": "https://scryfall.com/card/neo/105/kami-of-terrible-secrets?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d7d8784f-8d2d-4f7b-a6fb-5c841936d9e5",
+   "name": "Kami of Terrible Secrets",
+   "face": 0,
+   "face_name": "Kami of Terrible Secrets",
+   "card_hash": "842089415ea8f551e4ed044060ffe7e0",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      },
+      {
+       "$": "Effect",
+       "kind": 51,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "gain life"
+      }
+     ],
+     "text": "When this creature enters, if you control an artifact and an enchantment, you draw a card and you gain 1 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 20,
+       "operands": [
+        {
+         "$": "Condition",
+         "kind": 5,
+         "filter": {
+          "$": "ObjectFilter",
+          "types_all": 1,
+          "controller": 1
+         },
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "text": "you control ..."
+        },
+        {
+         "$": "Condition",
+         "kind": 5,
+         "filter": {
+          "$": "ObjectFilter",
+          "types_all": 8,
+          "controller": 1
+         },
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "text": "you control ..."
+        }
+       ],
+       "text": "you control at least 1 artifact and you control at least 1 enchantment"
+      },
+      "text": "when this enters"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

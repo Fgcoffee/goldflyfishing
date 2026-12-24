@@ -1,0 +1,135 @@
+{
+ "ir_version": 2,
+ "oracle_id": "f9fd9b1c-4c00-4db7-bbfe-7fd5d8bb9258",
+ "name": "Fabled Hero",
+ "card_hash": "22b9715c1d70f56183a9124de83bd241",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "f9fd9b1c-4c00-4db7-bbfe-7fd5d8bb9258",
+  "name": "Fabled Hero",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Fabled Hero",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Soldier"
+     ]
+    },
+    "oracle_text": "Double strike\nHeroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on it.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 1,
+    "keywords": [
+     "Heroic",
+     "Double strike"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 19183,
+  "scryfall_uri": "https://scryfall.com/card/ths/12/fabled-hero?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "f9fd9b1c-4c00-4db7-bbfe-7fd5d8bb9258",
+   "name": "Fabled Hero",
+   "face": 0,
+   "face_name": "Fabled Hero",
+   "card_hash": "22b9715c1d70f56183a9124de83bd241",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Double strike",
+     "keyword": "Double strike"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever you cast a spell that targets this creature, put a +1/+1 counter on it.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "targets_matching": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "remembers_target": true,
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

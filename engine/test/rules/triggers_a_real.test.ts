@@ -3,12 +3,13 @@
 // the trigger event is the casting (CR 603.2, 601.2i); the targets it looks
 // at are the ones chosen while the spell was cast (CR 601.2c, 115.1).
 import { attach } from "../../src/rules/cr100_game_concepts/actions";
+import { hasKeyword } from "../../src/rules/cr200_parts_of_a_card/characteristics";
 import "../../src/rules/match";
 import "../../src/rules/cr600_spells_and_abilities/replacement";
 import { describe, expect, it } from "vitest";
 import { Color, Phase, Step, Zone } from "../../src/kernel/enums";
 import { createObject, player, zoneList, type Game } from "../../src/kernel/game";
-import { addCounters, counterCount, type GameObject } from "../../src/kernel/gameobject";
+import { addCounters, counterCount, ObjectKind, type GameObject } from "../../src/kernel/gameobject";
 import { playerTarget, type PlayerId } from "../../src/kernel/ids";
 import { addMana, manaKind } from "../../src/rules/cr100_game_concepts/mana_pool";
 import { ActionKind, PassingAgent, perform, settle } from "../../src/rules/cr100_game_concepts/priority";
@@ -587,5 +588,97 @@ describe("your first outlaw spell each turn: Discreet Retreat (F132)", () => {
     expect(castPlain(b, 0, "Spectral Sailor", [Color.BLUE], 0)).toBe(1);
     resolveAll(b);
     expect(castPlain(b, 0, "Spectral Sailor", [Color.BLUE], 0)).toBe(0);
+  });
+});
+
+describe("an instant spell during your main phase: Dovin's Acuity", () => {
+  it("Shock in your main phase triggers; in combat, or in the opponent's main phase, it doesn't (CR 505.1)", () => {
+    const b = board();
+    b.play("Dovin's Acuity", 0);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(1);
+    resolveAll(b);
+    b.game.phase = Phase.COMBAT;
+    b.game.step = Step.DECLARE_ATTACKERS;
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    const theirs = board(1);
+    theirs.play("Dovin's Acuity", 0);
+    theirs.game.priorityPlayer = 0;
+    expect(castPlain(theirs, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+  });
+});
+
+describe("the effect's \"it\" is the spell's target (remembers_target): Fabled Hero, Loki, God of Lies", () => {
+  it("Giant Growth on Fabled Hero puts the counter on the Hero, not on the spell", () => {
+    const b = board();
+    const hero = b.play("Fabled Hero", 0);
+    expect(cast(b, 0, "Giant Growth", Color.GREEN, 0, [hero.id])).toBe(1);
+    resolveAll(b);
+    expect(counterCount(current(b, hero), "+1/+1")).toBe(1);
+  });
+
+  it("a Hero that left and came back is a new object: no counter (CR 400.7)", () => {
+    const b = board();
+    const hero = b.play("Fabled Hero", 0);
+    expect(cast(b, 0, "Giant Growth", Color.GREEN, 0, [hero.id])).toBe(1);
+    const back = moveObject(b.game, moveObject(b.game, hero, Zone.EXILE)!, Zone.BATTLEFIELD)!;
+    resolveAll(b);
+    expect(counterCount(current(b, back), "+1/+1")).toBe(0);
+  });
+
+  it("Loki: Giant Growth on the opponent's Bears gains control of the Bears, untapped and hasty, on your turn", () => {
+    const b = board();
+    b.play("Loki, God of Lies", 0);
+    const bears = b.play("Grizzly Bears", 1);
+    bears.tapped = true;
+    expect(cast(b, 0, "Giant Growth", Color.GREEN, 0, [bears.id])).toBe(1);
+    resolveAll(b);
+    const now = current(b, bears);
+    expect(now.controller).toBe(0);
+    expect(now.tapped).toBe(false);
+    expect(hasKeyword(characteristicsOf(b.game, now), "Haste")).toBe(true);
+  });
+
+  it("Loki: Shock at a player has no creature target: no trigger", () => {
+    const b = board();
+    b.play("Loki, God of Lies", 0);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+  });
+});
+
+describe("one or more creatures, those creatures: Storm, Windrider", () => {
+  it("Hunt the Weak on two Bears gives both flying; the player-targeted Shock doesn't trigger", () => {
+    const b = board();
+    b.play("Storm, Windrider", 0);
+    const mine = b.play("Grizzly Bears", 0);
+    const theirs = b.play("Grizzly Bears", 1);
+    const other = b.play("Grizzly Bears", 0);
+    expect(castPlain(b, 0, "Hunt the Weak", [Color.GREEN], 3, [[mine.id], [theirs.id]])).toBe(1);
+    resolveTop(b.game);
+    settle(b.game);
+    expect(hasKeyword(characteristicsOf(b.game, current(b, mine)), "Flying")).toBe(true);
+    expect(hasKeyword(characteristicsOf(b.game, current(b, theirs)), "Flying")).toBe(true);
+    expect(hasKeyword(characteristicsOf(b.game, current(b, other)), "Flying")).toBe(false);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+  });
+});
+
+describe("when you cast this spell and when this creature dies: Eldrazi Repurposer (CR 113.6k, 603.10a)", () => {
+  const spawns = (b: ExtraBoard): number =>
+    zoneList(b.game, Zone.BATTLEFIELD).filter((id) => characteristicsOf(b.game, b.game.objects.get(id)!).typeLine.subtypes.includes("Eldrazi") && b.game.objects.get(id)!.kind === ObjectKind.TOKEN).length;
+  it("casting it makes a Spawn, and so does its dying; another spell cast doesn't", () => {
+    const b = board();
+    expect(castPlain(b, 0, "Eldrazi Repurposer", [Color.GREEN], 2)).toBe(1);
+    resolveAll(b);
+    expect(spawns(b)).toBe(1);
+    const repurposer = zoneList(b.game, Zone.BATTLEFIELD).map((id) => b.game.objects.get(id)!).find((o) => characteristicsOf(b.game, o).name === "Eldrazi Repurposer");
+    expect(repurposer).toBeDefined();
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    moveObject(b.game, repurposer!, Zone.GRAVEYARD);
+    settle(b.game);
+    resolveAll(b);
+    expect(spawns(b)).toBe(2);
   });
 });

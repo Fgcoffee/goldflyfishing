@@ -1,0 +1,74 @@
+"""A cast trigger whose effect names the spell's one target ("put a +1/+1
+counter on it", "gain control of that creature"): what the effect's "it"
+means is that target, as chosen while the spell was cast (CR 601.2c,
+115.1), not the spell; one that has changed zones since is a new object
+(CR 400.7). TS: ``spellsTarget`` in stack.ts."""
+
+from __future__ import annotations
+
+import pytest
+from harness import ScriptedAbilities, make_board
+
+from mtgfish.parser.tokens import Stream
+from mtgfish.parser.triggers import parse_trigger
+from mtgfish.rules.cr600_spells_and_abilities.abilities import Ability
+from mtgfish.rules.cr600_spells_and_abilities.cr608_stack import _trigger_subject
+from mtgfish.rules.cr600_spells_and_abilities.effects import Effect, EffectKind
+from mtgfish.rules.kernel.enums import Zone
+from mtgfish.rules.kernel.events import Event, EventKind
+from mtgfish.rules.kernel.ids import PlayerId, player_target
+
+HEROIC = "Whenever you cast a spell that targets this creature, put a +1/+1 counter on it."
+STORM = "Whenever you cast a spell that targets one or more creatures, those creatures gain flying until end of turn."
+LOKI = "Whenever you cast a spell that targets only a single creature, gain control of that creature until end of turn."
+
+
+@pytest.fixture
+def board(card_db):
+    return make_board(card_db, ScriptedAbilities())
+
+
+def ability(text: str) -> Ability:
+    trigger = parse_trigger(Stream.of(text))
+    assert trigger is not None and trigger.remembers_target, text
+    return Ability.triggered(trigger, Effect(EffectKind.NOTHING, text=text), text=text)
+
+
+def cast_at(board, name: str, targets):
+    spell = board._place(name, 0, Zone.STACK)
+    spell.targets = [list(targets)]
+    return spell, Event(EventKind.CAST_SPELL, object_id=spell.id, player=PlayerId(0))
+
+
+def test_heroic_it_is_the_creature(board):
+    hero = board.play("Grizzly Bears", 0)
+    _, event = cast_at(board, "Giant Growth", [hero.id])
+    assert _trigger_subject(board.game, ability(HEROIC), event, hero.id) == [hero.id]
+
+
+def test_heroic_creature_moved_is_not_it(board):
+    hero = board.play("Grizzly Bears", 0)
+    _, event = cast_at(board, "Giant Growth", [hero.id])
+    board.game.move_object(hero, Zone.GRAVEYARD)
+    assert _trigger_subject(board.game, ability(HEROIC), event, hero.id) == []
+
+
+def test_targets_only_a_single_creature_is_that_creature(board):
+    loki = board.play("Llanowar Elves", 0)
+    bears = board.play("Grizzly Bears", 1)
+    _, event = cast_at(board, "Giant Growth", [bears.id])
+    assert _trigger_subject(board.game, ability(LOKI), event, loki.id) == [bears.id]
+
+
+def test_a_player_target_is_not_it(board):
+    loki = board.play("Llanowar Elves", 0)
+    _, event = cast_at(board, "Shock", [player_target(1)])
+    assert _trigger_subject(board.game, ability(LOKI), event, loki.id) == []
+
+
+def test_those_creatures_are_its_creature_targets(board):
+    storm = board.play("Llanowar Elves", 0)
+    bears = board.play("Grizzly Bears", 0)
+    other = board.play("Grizzly Bears", 1)
+    _, event = cast_at(board, "Giant Growth", [bears.id, player_target(1), other.id])
+    assert _trigger_subject(board.game, ability(STORM), event, storm.id, 0) == [bears.id, other.id]

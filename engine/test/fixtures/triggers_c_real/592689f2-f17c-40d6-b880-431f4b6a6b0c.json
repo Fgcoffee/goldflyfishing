@@ -1,0 +1,228 @@
+{
+ "ir_version": 2,
+ "oracle_id": "592689f2-f17c-40d6-b880-431f4b6a6b0c",
+ "name": "Bristlebane Battler",
+ "card_hash": "ee031a1079f9341568d5bedf5a71844a",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "592689f2-f17c-40d6-b880-431f4b6a6b0c",
+  "name": "Bristlebane Battler",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Bristlebane Battler",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Kithkin",
+      "Soldier"
+     ]
+    },
+    "oracle_text": "Trample, ward {2}\nThis creature enters with five -1/-1 counters on it.\nWhenever another creature you control enters while this creature has a -1/-1 counter on it, remove a -1/-1 counter from this creature.",
+    "power": "6",
+    "toughness": "6",
+    "colors": 16,
+    "keywords": [
+     "Trample",
+     "Ward"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 10524,
+  "scryfall_uri": "https://scryfall.com/card/ecl/168/bristlebane-battler?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "592689f2-f17c-40d6-b880-431f4b6a6b0c",
+   "name": "Bristlebane Battler",
+   "face": 0,
+   "face_name": "Bristlebane Battler",
+   "card_hash": "ee031a1079f9341568d5bedf5a71844a",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Trample",
+     "keyword": "Trample"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 6,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 4001
+       },
+       "pay_cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "kind": 0,
+             "generic": 2,
+             "text": "{2}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 100,
+         "targets": {
+          "$": "ObjectFilter",
+          "trigger_source": true,
+          "zones": {
+           "$set": [
+            4
+           ]
+          }
+         },
+         "text": "counter that spell or ability"
+        }
+       ],
+       "text": "unless that player pays the ward cost"
+      }
+     ],
+     "text": "ward {2}",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        27
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "controller": 2
+      },
+      "text": "whenever this becomes the target of a spell or ability an opponent controls"
+     },
+     "keyword": "ward"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "amount": {
+        "$": "Value",
+        "constant": 5
+       },
+       "counter_type": "-1/-1",
+       "text": "enters with counters"
+      }
+     ],
+     "text": "This creature enters with five -1/-1 counters on it."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 73,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "-1/-1",
+       "text": "remove counters"
+      }
+     ],
+     "text": "Whenever another creature you control enters while this creature has a -1/-1 counter on it, remove a -1/-1 counter from this creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "other_than_source": true,
+       "controller": 1,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "trigger_if": {
+       "$": "Condition",
+       "kind": 11,
+       "filter": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "counter_type": "-1/-1",
+       "text": "a counter condition"
+      },
+      "text": "whenever something enters"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

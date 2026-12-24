@@ -95,7 +95,7 @@ def test_room_unlock_half_stays_approximate(card_db):
 
 
 def test_unreadable_halves_stay_approximate(card_db):
-    # A dies half about the source works from a different zone.
+    # A discard half about the source works from the graveyard it went to.
     assert "approximate-trigger" in _dummies(_ability(card_db, "Bartered Cow", "When this creature dies"))
     # A batched half ("one or more Assassins ... deal combat damage").
     assert "approximate-trigger" in _dummies(_ability(card_db, "Layla Hassan", "When this"))
@@ -104,7 +104,12 @@ def test_unreadable_halves_stay_approximate(card_db):
 
 
 def test_compound_near_misses():
-    assert _whole("When this creature enters and whenever it dies, draw a card.") is None
+    # Dying looks back in time, from the battlefield (CR 603.10a): both halves work there.
+    both = _whole("When this creature enters and whenever it dies, draw a card.")
+    assert both is not None and {k for half in both.alternatives for k in half.event_kinds} == {
+        EventKind.ENTERS_BATTLEFIELD,
+        EventKind.DIES,
+    }
     assert _whole("Whenever you expend, draw a card.") is None
     t = _whole("When this creature enters and whenever you expend 6, draw a card.")
     assert t is not None and t.alternatives[1].expend == 6
@@ -187,14 +192,24 @@ def test_power_greater_than_base_power(card_db):
     assert _dummies(ability) == []
 
 
+def _if_unread(text):
+    """The intervening "if" isn't read: the trigger stops short of it (and
+    the line, whose body then starts with "if", stays off), or before it."""
+    stream = Stream.of(text)
+    condition = parse_trigger(stream)
+    if condition is None or not (stream.mark() and stream.tokens[stream.mark() - 1].text == ","):
+        return True
+    return condition.intervening_if.is_always and stream.at("if")
+
+
 def test_among_near_misses():
     # Not "N or more": a single land with a different name means nothing.
-    assert _whole("When this enters, if you control a land with different names, draw a card.") is None
+    assert _if_unread("When this enters, if you control a land with different names, draw a card.")
     # Words after the tail before the comma aren't dropped.
-    assert _whole("When this enters, if you control three or more creatures with different powers and toughnesses, draw a card.") is None
-    assert _whole("When this enters, if you control two or more creatures that share a creature type with it, draw a card.") is None
+    assert _if_unread("When this enters, if you control three or more creatures with different powers and toughnesses, draw a card.")
+    assert _if_unread("When this enters, if you control two or more creatures that share a creature type with it, draw a card.")
     # "base toughness" isn't read as power.
-    assert _whole("When this enters, if you control a creature with toughness greater than its base toughness, draw a card.") is None
+    assert _if_unread("When this enters, if you control a creature with toughness greater than its base toughness, draw a card.")
 
 
 # -- group 3: zone changes, haunt, attach, transform ------------------------
@@ -348,3 +363,38 @@ def test_no_thopters_other_than_this_creature(card_db):
     assert t.intervening_if.kind is ConditionKind.CONTROLS_MATCHING
     assert t.intervening_if.filter.other_than_source
     assert t.intervening_if.filter.subtypes_all == ("Thopter",)
+
+
+def test_while_this_creature_has_a_counter(card_db):
+    t = _ability(card_db, "Bristlebane Battler", "Whenever another creature").trigger
+    assert t.trigger_if.kind is ConditionKind.COUNTER_COUNT and t.trigger_if.filter.source_only
+    t = _ability(card_db, "Encumbered Reejerey", "Whenever this creature becomes tapped").trigger
+    assert t.trigger_if.kind is ConditionKind.COUNTER_COUNT and t.trigger_if.filter.source_only
+    # The source's own leaving: its power then isn't asked.
+    assert "approximate-trigger" in _dummies(_ability(card_db, "Syr Vondam, Sunstar Exemplar", "When this dies"))
+
+
+def test_compound_if_you_control(card_db):
+    t = _ability(card_db, "Kami of Terrible Secrets", "When this creature enters").trigger
+    assert t.intervening_if.kind is ConditionKind.AND
+    t = _ability(card_db, "Desert's Hold", "When this Aura enters").trigger
+    assert t.intervening_if.kind is ConditionKind.OR
+
+
+def test_attacks_enchanted_player(card_db):
+    t = _ability(card_db, "Curse of Predation", "Whenever a creature attacks").trigger
+    assert t.attacked == 7
+
+
+def test_attacks_a_player_alone(card_db):
+    t = _ability(card_db, "Yuriko, Blade of the Mighty", "Whenever a creature you control attacks a player alone").trigger
+    assert t.attacked == 6 and t.intervening_if.kind is ConditionKind.CONTROLS_MATCHING
+
+
+def test_upkeep_of_enchanted_creatures_controller(card_db):
+    ability = _ability(card_db, "Unstable Mutation", "At the beginning of the upkeep")
+    assert ability.trigger.players.scope is PlayerScope.ENCHANTED_PERMANENT_CONTROLLER
+    assert ability.effects[0].targets.has_attached.source_only
+    assert _dummies(ability) == []
+    # "that player may pay {3}. If they don't ...": off.
+    assert _dummies(_ability(card_db, "Mind Whip", "At the beginning of the upkeep"))

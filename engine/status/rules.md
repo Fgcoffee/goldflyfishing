@@ -1287,6 +1287,52 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "when you cast this spell and when this
+  creature dies", "whenever an opponent casts a spell during your turn and
+  when this creature dies".** A leaves-the-battlefield ability looks back
+  in time and triggers from the battlefield (CR 603.10a, 603.6c), so a
+  "dies" half of this object no longer stops two halves sharing one
+  ability; a "cast this spell" half works on the stack (CR 113.6k), which
+  the engine checks per half. A "during" tail can end the first half before
+  "and when". Eldrazi Repurposer reads and works; Voice of Resurgence and
+  Tombstone Stairwell's triggers read (their effects' own placeholders
+  remain). Refused now as well: a half of this object's that triggers from
+  where it went - discarded (Bartered Cow), exiled, returned to hand,
+  shuffled, revealed - which the ability's other half doesn't share. Tests:
+  `triggers_a_real.test.ts` (Repurposer: cast, then dies, one Spawn each;
+  a Shock cast meanwhile doesn't).
+- **Triggers, list A (23 Dec): "a spell that targets one or more
+  creatures, *those creatures* gain flying".** `remembers_target` for
+  "those <noun>" after "one or more": each of the spell's targets that is
+  such a thing (CR 115.1), players and other objects left out (Storm,
+  Windrider; Dack Fayden's emblem's ability reads too, its emblem still
+  doesn't). Refused: "it"/"that creature" after "one or more" (which?),
+  and "that many" (a count no amount here says). Tests:
+  `triggers_a_real.test.ts` (Storm: Hunt the Weak on two Bears gives both
+  flying, a third Bears doesn't), `tests/rules/test_remembers_target.py`.
+- **Triggers, list A (23 Dec): the effect's "it" is the spell's one
+  target; "during your main phase".** "Whenever you cast a spell that
+  targets this creature, put a +1/+1 counter on *it*" (Fabled Hero, Sage
+  of Hours, Bloodcrazed Hoplite, Lagonna-Band Trailblazer, Favored
+  Hoplite's "prevent all damage ... to it") and "a spell that targets only
+  a single creature, gain control of *that creature*" (Loki, God of Lies):
+  the body reads "it" as what the trigger is about, which for a cast
+  trigger is the spell; these were refused. New TriggerCondition field
+  `remembers_target` (default false): "it" is the object the spell targets
+  that the trigger asked about, as chosen while it was cast (CR 601.2c,
+  115.1) - this creature, or the one target of "targets only a single"
+  (CR 115.9c) - and one that has since changed zones is a new object and
+  isn't it (CR 400.7). Both engines (`spellsTarget` / `_spell_target`);
+  schema regenerated. Refused still: "a spell that targets a creature you
+  control, ... that creature" (which one, if it targets two?), and any such
+  effect that speaks of spells or copies ("copy it" could be the spell).
+  "During your main phase" (Dovin's Acuity): your turn and a main phase,
+  either of the two (CR 505.1), as an intervening "if" like the other
+  "during" tails. Tests: `triggers_a_real.test.ts` (Fabled Hero's counter
+  on the Hero; none once it has left and come back; Loki takes the Bears,
+  untapped and hasty; Shock at a player doesn't trigger Loki; Dovin's
+  Acuity in your main phase, not in combat or on the opponent's turn),
+  `tests/rules/test_remembers_target.py`.
 - **Triggers, list A (23 Dec): "your first spell with {X} in its mana
   cost each turn", "your first outlaw spell each turn".** Ordinals that
   count only what they name (F132, CR 603.2): the mana cost is a
@@ -1536,6 +1582,39 @@ things, which I haven't started (for the auditor to decide):
   "named this" isn't a noun the reader has), Reyhan's "dies or is put into
   the command zone, if it had counters ... that many" ("that many" reads as
   the event's amount, not the counters it had).
+- **Triggers, list C (23 Dec): enchanted player, "while it has a
+  counter", compound "if you control".** "Whenever a creature attacks
+  enchanted player" (Curse of Predation, Curse of the Forsaken): `attacked`
+  7, the player the source Aura is attached to (CR 303.4b), attacked
+  directly. "... while this creature has a -1/-1 counter on it"
+  (Bristlebane Battler, Reluctant Dounguard, Moonshadow; "while it has"
+  after the source's own event, Encumbered Reejerey): the source's counters
+  as `trigger_if`, part of the event (CR 603.2). Refused after the source's
+  own leaving (Syr Vondam's "dies ... while its power is 4"). An intervening
+  "if you control ..." that the count reader takes only part of now goes to
+  the condition reader whole: "an artifact and an enchantment" (Naomi, Kami
+  of Terrible Secrets: AND, one artifact enchantment satisfies both), "a
+  Desert or there is a Desert card in your graveyard" (Desert's Hold, Sand
+  Strangler, Gilded Cerodon, Wretched Camel, Unquenchable Thirst). Refused,
+  still off: "no permanents other than this enchantment and ..." (Barren
+  Glory), "named this" (Faerie Miscreant, Biovisionary), "that attacked this
+  turn" (Warrior's Resolve). "A creature you control attacks a player
+  alone" (Yuriko, Blade of the Mighty): attacks alone (CR 506.5) and
+  `attacked` 6; Jiang Yanggu stays off on its body.
+- **Triggers, list C (23 Dec): "the upkeep of enchanted creature's
+  controller".** "At the beginning of the upkeep / draw step / end step of
+  enchanted creature's (land's, artifact's, enchantment's, permanent's)
+  controller": the step of that player only (CR 303.4, 301.5), new
+  PlayerScope ENCHANTED_PERMANENT_CONTROLLER (14002) - the controller of
+  the permanent the source is attached to, nobody when it's attached to
+  nothing. "That creature" in the body is the enchanted permanent. 21
+  cards read whole (Righteous Authority, Lingering Death, Unstable
+  Mutation, Cursed Land, Stab Wound, Super Intelligence, Takklemaggot,
+  Festering Wound, Slow Motion, Power Taint, ...). Refused, off as before:
+  a body that doesn't read whole (Apathy, Erosion, Paralyze, Aggression's
+  "if it didn't attack", Soul Tithe keeps its named placeholder), "that
+  player may pay ... If they don't" (Mind Whip: the body reads you as the
+  payer), and any remembered object other than the enchanted permanent.
 - **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
   blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
   both engines once for each (blocker, attacker) pair with the attacker as
@@ -1664,6 +1743,23 @@ things, which I haven't started (for the auditor to decide):
   instead"), "X plus 2 damage" (Crater's Claws: the amount isn't read), and
   conditions not read (Slaying Fire's mana spent, Summary Judgment's main
   phase, Plasma Bolt's "or a spell was warped", poison counters).
+- **"Instead", group 2 (23 Dec).** The same fold, three more shapes: "return
+  that card to the battlefield instead" after "return target ... card ...
+  to your hand" (one card, another destination: Stitch Together, Aerith,
+  Doctor Jane Foster, Shepherd of the Clouds, Zuko's Conviction); another
+  kind of instruction when the one before it is the only instruction there
+  is and nothing is referred back (Withering Curse's "destroy all creatures
+  instead", Overcooked; not after "you may", a choice, "unless", a
+  sequence or a delayed trigger, where how much it replaces is open);
+  "create five of those tokens instead" (the same token, another number:
+  Gather the Townsfolk, Safana, Saproling Migration, Increasing Devotion,
+  Conqueror's Pledge, Conquest Mission); and "it deals 3 damage to each
+  opponent instead" after the source's own untargeted damage, "it" being
+  the source (The Destined Black Mage, Cinderclasm; Rowan's "she deals").
+  15 cards newly read, none of the cards already read changed. Refused:
+  Epicenter ("all lands they control": each player's own), Court of
+  Ardenvale ("that permanent card" isn't read), Stubborn Denial (the
+  counter is inside "unless": left for the UNLESS_PAYS work).
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying

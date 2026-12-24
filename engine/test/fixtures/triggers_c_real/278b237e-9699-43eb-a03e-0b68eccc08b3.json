@@ -1,0 +1,143 @@
+{
+ "ir_version": 2,
+ "oracle_id": "278b237e-9699-43eb-a03e-0b68eccc08b3",
+ "name": "Unstable Mutation",
+ "card_hash": "1b11c8a64001fccafb92ad4fd1503b62",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "278b237e-9699-43eb-a03e-0b68eccc08b3",
+  "name": "Unstable Mutation",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Unstable Mutation",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura"
+     ]
+    },
+    "oracle_text": "Enchant creature\nEnchanted creature gets +3/+3.\nAt the beginning of the upkeep of enchanted creature's controller, put a -1/-1 counter on that creature.",
+    "colors": 2,
+    "keywords": [
+     "Enchant"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 25837,
+  "scryfall_uri": "https://scryfall.com/card/uma/80/unstable-mutation?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "278b237e-9699-43eb-a03e-0b68eccc08b3",
+   "name": "Unstable Mutation",
+   "face": 0,
+   "face_name": "Unstable Mutation",
+   "card_hash": "1b11c8a64001fccafb92ad4fd1503b62",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant creature",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 4
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "amount2": {
+        "$": "Value",
+        "constant": 3
+       },
+       "duration": 0,
+       "text": "gets +3/+3"
+      }
+     ],
+     "text": "Enchanted creature gets +3/+3."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "-1/-1",
+       "text": "add counters"
+      }
+     ],
+     "text": "At the beginning of the upkeep of enchanted creature's controller, put a -1/-1 counter on that creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        127
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 14002
+      },
+      "text": "at the beginning of the upkeep of enchanted permanent's controller"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

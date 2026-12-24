@@ -9,7 +9,7 @@ from harness import ScriptedAbilities, make_board
 from mtgfish.parser.compile import parse_card
 from mtgfish.rules.cr100_game_concepts import actions
 from mtgfish.rules.cr500_turn_structure.cr500_turn import TurnOptions, _turn_based_actions
-from mtgfish.rules.kernel.enums import Phase, Step
+from mtgfish.rules.kernel.enums import Phase, Step, Zone
 from mtgfish.rules.kernel.ids import PlayerId
 
 XYRIS = "Xyris, the Writhing Storm"
@@ -161,3 +161,36 @@ def test_meriadoc_a_planeswalker_attacked_is_not_a_player(card_db):
     jace = board.play("Jace Beleren", 1)
     _attack(board, [(samwise, AttackPermanent(jace.id))])
     assert _from(board, meriadoc) == 0
+
+
+def test_curse_of_predation_attacks_enchanted_player_only(card_db):
+    for defender, expected in ((1, 1), (2, 0)):
+        board = _attack_board(card_db, ["Curse of Predation"])
+        curse = board.play("Curse of Predation", 2)
+        curse.attached_player = PlayerId(1)
+        bears = board.play("Grizzly Bears", 0)
+        _attack(board, [(bears, PlayerId(defender))])
+        assert _from(board, curse) == expected
+
+
+def test_bristlebane_battler_while_it_has_a_counter(card_db):
+    board, battler = _scripted(card_db, "Bristlebane Battler")
+    board.game.move_object(board.hand("Grizzly Bears", 0), Zone.BATTLEFIELD)
+    board.settle()
+    assert _from(board, battler) == 0
+    actions.add_counters(board.game, battler, "-1/-1", 1)
+    board.game.move_object(board.hand("Grizzly Bears", 0), Zone.BATTLEFIELD)
+    board.settle()
+    assert _from(board, battler) == 1
+
+
+def test_unstable_mutation_on_the_upkeep_of_enchanted_creatures_controller(card_db):
+    board, mutation = _scripted(card_db, "Unstable Mutation")
+    bears = board.play("Grizzly Bears", 1)
+    actions.attach(board.game, mutation, bears)
+    for active, expected in ((0, 0), (1, 1)):
+        board.game.active_player = PlayerId(active)
+        board.game.phase, board.game.step = Phase.BEGINNING, Step.UPKEEP
+        _turn_based_actions(board.game, Step.UPKEEP, TurnOptions())
+        board.settle()
+        assert _from(board, mutation) == expected
