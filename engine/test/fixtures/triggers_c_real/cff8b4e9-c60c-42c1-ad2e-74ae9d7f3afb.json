@@ -1,0 +1,263 @@
+{
+ "ir_version": 2,
+ "oracle_id": "cff8b4e9-c60c-42c1-ad2e-74ae9d7f3afb",
+ "name": "Vraska, Swarm's Eminence",
+ "card_hash": "ee2d7af8f5969222c8947d87e1d546ff",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "cff8b4e9-c60c-42c1-ad2e-74ae9d7f3afb",
+  "name": "Vraska, Swarm's Eminence",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Vraska, Swarm's Eminence",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 5,
+       "colors": 20,
+       "text": "{B/G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 5,
+       "colors": 20,
+       "text": "{B/G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 32,
+     "subtypes": [
+      "Vraska"
+     ]
+    },
+    "oracle_text": "Whenever a creature you control with deathtouch deals damage to a player or planeswalker, put a +1/+1 counter on that creature.\n−2: Create a 1/1 black Assassin creature token with deathtouch and \"Whenever this token deals damage to a planeswalker, destroy that planeswalker.\"",
+    "loyalty": "5",
+    "colors": 20
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 20,
+  "commander_legal": true,
+  "edhrec_rank": 12691,
+  "scryfall_uri": "https://scryfall.com/card/war/236/vraska-swarms-eminence?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "cff8b4e9-c60c-42c1-ad2e-74ae9d7f3afb",
+   "name": "Vraska, Swarm's Eminence",
+   "face": 0,
+   "face_name": "Vraska, Swarm's Eminence",
+   "card_hash": "ee2d7af8f5969222c8947d87e1d546ff",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever a creature you control with deathtouch deals damage to a player or planeswalker, put a +1/+1 counter on that creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        60,
+        61
+       ]
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "controller": 1,
+       "has_keyword": [
+        "deathtouch"
+       ],
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "alternatives": [
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          60,
+          61
+         ]
+        },
+        "source": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1,
+         "has_keyword": [
+          "deathtouch"
+         ],
+         "count": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "to_player": true,
+        "text": "whenever something deals damage to a player"
+       },
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          60,
+          61
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "types_all": 32
+        },
+        "source": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1,
+         "has_keyword": [
+          "deathtouch"
+         ],
+         "count": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "text": "whenever something deals damage to a planeswalker"
+       }
+      ],
+      "text": "whenever something deals damage to a player or permanent"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Assassin",
+        "subtypes": [
+         "Assassin"
+        ],
+        "colors": 4,
+        "power": {
+         "$": "Value",
+         "constant": 1
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 1
+        },
+        "keywords": [
+         "deathtouch"
+        ],
+        "abilities": [
+         {
+          "$": "Ability",
+          "kind": 2,
+          "effects": [
+           {
+            "$": "Effect",
+            "kind": 29,
+            "targets": {
+             "$": "ObjectFilter",
+             "types_all": 32,
+             "remembered": true
+            },
+            "text": "destroy"
+           }
+          ],
+          "text": "Whenever this token deals damage to a planeswalker , destroy that planeswalker .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             60,
+             61
+            ]
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "types_all": 32,
+            "count": {
+             "$": "Value",
+             "constant": 1
+            }
+           },
+           "source": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "text": "when this deals damage"
+          }
+         }
+        ]
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "-2: Create a 1/1 black Assassin creature token with deathtouch and \"Whenever this token deals damage to a planeswalker, destroy that planeswalker.\"",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 34,
+        "amount": {
+         "$": "Value",
+         "constant": -2
+        },
+        "text": "-2"
+       }
+      ]
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

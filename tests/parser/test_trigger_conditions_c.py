@@ -422,3 +422,20 @@ def test_equipped_creature_attacks_the_player_with_the_most_life(card_db):
     assert trigger.attacked == 6
     assert trigger.trigger_if.kind is ConditionKind.ATTACKING_PLAYER_WITH_MOST_LIFE
     assert trigger.subject.has_attached.source_only
+
+
+def test_you_sacrifice_this_or_another(card_db):
+    trigger = _ability(card_db, "Kingpin, Wilson Fisk", "Whenever").trigger
+    assert not trigger.subject.source_only and not trigger.subject.other_than_source
+    assert trigger.once_each_turn
+    duplicator = _ability(card_db, "Esoteric Duplicator", "Whenever")
+    assert not duplicator.trigger.subject.source_only
+    assert _dummies(duplicator) == []
+
+
+def test_deals_damage_to_a_player_or_planeswalker(card_db):
+    ability = _ability(card_db, "Vraska, Swarm's Eminence", "Whenever")
+    to_player, to_walker = ability.trigger.alternatives
+    assert to_player.to_player and EventKind.DAMAGE_DEALT in to_player.event_kinds
+    assert EventKind.COMBAT_DAMAGE_DEALT in to_walker.event_kinds and to_walker.subject is not None
+    assert _dummies(ability) == []

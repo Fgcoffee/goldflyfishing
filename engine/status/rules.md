@@ -1751,6 +1751,25 @@ things, which I haven't started (for the auditor to decide):
   and attacking that player") is still unread: tokens entering attacking
   aren't built. "Equipped / enchanted creature attacks ..." counts as one
   creature for the attack-target reader.
+- **Triggers, list C (24 Dec): "you sacrifice this or another creature",
+  "deals damage to a player or planeswalker".** "Whenever you sacrifice
+  Kingpin or another creature" (Kingpin, Wilson Fisk; Esoteric Duplicator;
+  Effluence Devourer): every creature (artifact) you sacrifice, this one
+  too, its own sacrifice seen looking back (CR 603.10a, 701.21a); Kingpin's
+  "triggers only once each turn" kept. "Whenever a creature you control
+  with deathtouch deals damage to a player or planeswalker" (Vraska, Swarm's
+  Eminence): the combat-damage reader's two halves (to a player, to a
+  planeswalker) on any damage, combat or not (CR 120.1, 120.2), one event
+  per recipient; "that creature" is the damage's source. Refused, still off:
+  "while this card is in your graveyard" after a dies event (Furious
+  Forebear, Boneyard Scourge: CR 113.6b puts it in the graveyard, but a
+  card dying with the creature would hear the event the engines collect
+  after the move, where looking back (CR 603.10a) it doesn't); "and when
+  you discard this card" (Bartered Cow: the two halves work in different
+  zones); "mills one or more cards" (Lo and Li: no per-batch mill event
+  read); "a Spirit card or a card with disturb" (Shipwreck Sifters: no
+  noun disjunction with a keyword); "whenever you fully unlock a Room"
+  (unlocking isn't built).
 - **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
   blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
   both engines once for each (blocker, attacker) pair with the attacker as

@@ -1,0 +1,70 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d6ee6cc1-902d-4f56-afa5-6fa4813bfbbc",
+ "name": "Typhoid Rats",
+ "card_hash": "fc2eb0316b0499d47fdf2604d8d6cf97",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d6ee6cc1-902d-4f56-afa5-6fa4813bfbbc",
+  "name": "Typhoid Rats",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Typhoid Rats",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Rat"
+     ]
+    },
+    "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+    "power": "1",
+    "toughness": "1",
+    "colors": 4,
+    "keywords": [
+     "Deathtouch"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 5760,
+  "scryfall_uri": "https://scryfall.com/card/j25/497/typhoid-rats?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d6ee6cc1-902d-4f56-afa5-6fa4813bfbbc",
+   "name": "Typhoid Rats",
+   "face": 0,
+   "face_name": "Typhoid Rats",
+   "card_hash": "fc2eb0316b0499d47fdf2604d8d6cf97",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Deathtouch",
+     "keyword": "Deathtouch"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

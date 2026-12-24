@@ -18,7 +18,7 @@ import { checkInterveningIf, conditionMet } from "../../src/rules/cr600_spells_a
 import { legalActions } from "../../src/rules/legality";
 import { moveObject } from "../../src/rules/zones";
 import { hasKeyword } from "../../src/rules/cr200_parts_of_a_card/characteristics";
-import { addCounters, attach, destroy, exile, gainLife, loseLife, tap } from "../../src/rules/cr100_game_concepts/actions";
+import { addCounters, attach, dealDamage, destroy, exile, gainLife, loseLife, sacrifice, tap } from "../../src/rules/cr100_game_concepts/actions";
 import { ExtraBoard, extraCard, extraDocument } from "./extra_cards";
 
 function board(): ExtraBoard {
@@ -897,5 +897,90 @@ describe('"if it\'s not their turn", "while you\'re the monarch", "attacks the p
     expect(conditionMet(b.game, sword, trigger, attack)).toBe(true);
     b.game.players[0]!.life = 41;
     expect(conditionMet(b.game, sword, trigger, attack)).toBe(false);
+  });
+});
+
+describe('"whenever you sacrifice this or another creature"', () => {
+  function treasures(b: ExtraBoard): number {
+    return [...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && isToken(o) && b.chars(o).name === "Treasure").length;
+  }
+
+  it("Kingpin: sacrificing another creature makes two Treasures, once each turn", () => {
+    const b = board();
+    const kingpin = b.play("Kingpin, Wilson Fisk", 0);
+    sacrifice(b.game, b.play("Grizzly Bears", 0));
+    settle(b.game);
+    expect(triggersFrom(b, kingpin)).toBe(1);
+    resolveAll(b);
+    expect(treasures(b)).toBe(2);
+    sacrifice(b.game, b.play("Grizzly Bears", 0));
+    settle(b.game);
+    expect(triggersFrom(b, kingpin)).toBe(0); // "triggers only once each turn"
+  });
+
+  it("Kingpin: sacrificing Kingpin itself triggers it, looking back (CR 603.10a); an opponent's sacrifice doesn't", () => {
+    const b = board();
+    const kingpin = b.play("Kingpin, Wilson Fisk", 0);
+    sacrifice(b.game, b.play("Grizzly Bears", 1));
+    settle(b.game);
+    expect(triggersFrom(b, kingpin)).toBe(0);
+    sacrifice(b.game, kingpin);
+    settle(b.game);
+    expect(b.game.stack.length).toBe(1);
+    resolveAll(b);
+    expect(treasures(b)).toBe(2);
+  });
+
+  it("Esoteric Duplicator: sacrificing a creature that isn't an artifact doesn't trigger it", () => {
+    const b = board();
+    const duplicator = b.play("Esoteric Duplicator", 0);
+    sacrifice(b.game, b.play("Grizzly Bears", 0));
+    settle(b.game);
+    expect(triggersFrom(b, duplicator)).toBe(0);
+    sacrifice(b.game, b.play("Ornithopter", 0));
+    settle(b.game);
+    expect(triggersFrom(b, duplicator)).toBe(1);
+  });
+
+  it("Esoteric Duplicator: pay {2}, and at the next end step a token copy of the sacrificed artifact", () => {
+    const b = board();
+    b.play("Esoteric Duplicator", 0);
+    const forests = [b.play("Forest", 0), b.play("Forest", 0)];
+    sacrifice(b.game, b.play("Ornithopter", 0));
+    resolveAll(b);
+    expect(forests.map((f) => now(b.game, f).tapped)).toEqual([true, true]); // {2} paid
+    const copies = () =>
+      [...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && isToken(o) && b.chars(o).name === "Ornithopter").length;
+    expect(copies()).toBe(0);
+    b.game.phase = Phase.ENDING;
+    b.game.step = Step.END_STEP;
+    turnBasedActions(b.game, Step.END_STEP, DEFAULT_TURN_OPTIONS);
+    resolveAll(b);
+    expect(copies()).toBe(1);
+  });
+});
+
+describe('"deals damage to a player or planeswalker"', () => {
+  it("Vraska: a deathtouch creature dealing damage to a player, or to a planeswalker, gets a +1/+1 counter; to a creature, nothing", () => {
+    const b = board();
+    const vraska = b.play("Vraska, Swarm's Eminence", 0);
+    addCounters(b.game, vraska, "loyalty", 5);
+    const rats = b.play("Typhoid Rats", 0);
+    const jace = b.play("Jace Beleren", 1);
+    addCounters(b.game, jace, "loyalty", 3);
+    const bears = b.play("Grizzly Bears", 1);
+    const hit = (target: GameObject | number) => {
+      dealDamage(b.game, target, 1, { source: rats.id, sourceController: 0, deathtouch: true });
+      settle(b.game);
+    };
+    hit(1);
+    expect(triggersFrom(b, vraska)).toBe(1);
+    resolveAll(b);
+    hit(jace);
+    expect(triggersFrom(b, vraska)).toBe(1);
+    resolveAll(b);
+    expect(counters(now(b.game, rats), "+1/+1")).toBe(2);
+    hit(bears);
+    expect(triggersFrom(b, vraska)).toBe(0);
   });
 });
