@@ -1,0 +1,2096 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 15284,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Michelangelo, On the Scene",
+     "oracle_text": "Trample (This creature can deal excess combat damage to the player it's attacking.)\nMichelangelo enters with a +1/+1 counter on him for each land you control.\nWhen Michelangelo dies, return this card to your hand.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Mutant",
+       "Ninja",
+       "Turtle"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Michelangelo, On the Scene",
+   "oracle_id": "e0e3feb8-2add-41c9-839c-587af6ca8f93",
+   "scryfall_uri": "https://scryfall.com/card/tmc/124/michelangelo-on-the-scene?utm_source=api"
+  },
+  "card_hash": "972d1229513ecedd82980bc4d6edfcad",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "enters-with-counters",
+        "text": "this enters with a +1/+1 counter on him for each land you control."
+       }
+      ],
+      "kind": 3,
+      "text": "this enters with a +1/+1 counter on him for each land you control."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 32,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "return to hand"
+       }
+      ],
+      "kind": 2,
+      "text": "When this dies, return this card to your hand.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "972d1229513ecedd82980bc4d6edfcad",
+    "face": 0,
+    "face_name": "Michelangelo, On the Scene",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Michelangelo, On the Scene",
+    "oracle_id": "e0e3feb8-2add-41c9-839c-587af6ca8f93"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Michelangelo, On the Scene",
+  "oracle_id": "e0e3feb8-2add-41c9-839c-587af6ca8f93"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 30820,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Cyclopean Giant",
+     "oracle_text": "When this creature dies, target land becomes a Swamp. Exile this card.",
+     "power": "4",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Zombie",
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Cyclopean Giant",
+   "oracle_id": "d02427fa-3ef0-484f-acad-63a1d5218727",
+   "scryfall_uri": "https://scryfall.com/card/tsp/100/cyclopean-giant?utm_source=api"
+  },
+  "card_hash": "bb09dfe132ea63f0290c7d242fa8f474",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 0,
+          "is_targeted": true,
+          "keywords": [
+           "Swamp"
+          ],
+          "kind": 146,
+          "rule": "replaces-types",
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 16
+          },
+          "text": "becomes"
+         }
+        ],
+        "kind": 0,
+        "text": "becomes"
+       },
+       {
+        "$": "Effect",
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "exile"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature dies, target land becomes a Swamp. Exile this card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "bb09dfe132ea63f0290c7d242fa8f474",
+    "face": 0,
+    "face_name": "Cyclopean Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Cyclopean Giant",
+    "oracle_id": "d02427fa-3ef0-484f-acad-63a1d5218727"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Cyclopean Giant",
+  "oracle_id": "d02427fa-3ef0-484f-acad-63a1d5218727"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 20511,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Mill"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Flitting Guerrilla",
+     "oracle_text": "Flying\nWhen this creature dies, each player mills two cards. Then you may exile this card. When you do, put target creature or battle card from your graveyard on top of your library. (To mill two cards, a player puts the top two cards of their library into their graveyard.)",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Faerie",
+       "Rogue"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Flitting Guerrilla",
+   "oracle_id": "24dbddad-998b-4755-b356-4c8aca3592b1",
+   "scryfall_uri": "https://scryfall.com/card/mom/105/flitting-guerrilla?utm_source=api"
+  },
+  "card_hash": "aabf6f76f062b33c6abaf4881c314eeb",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 22,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "mill"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 30,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "exile"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "kind": 34,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "owner": 1,
+           "types_any": 6,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "text": "put on library"
+         }
+        ],
+        "kind": 219,
+        "text": "when you do"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature dies, each player mills two cards. Then you may exile this card. When you do, put target creature or battle card from your graveyard on top of your library.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "aabf6f76f062b33c6abaf4881c314eeb",
+    "face": 0,
+    "face_name": "Flitting Guerrilla",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Flitting Guerrilla",
+    "oracle_id": "24dbddad-998b-4755-b356-4c8aca3592b1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Flitting Guerrilla",
+  "oracle_id": "24dbddad-998b-4755-b356-4c8aca3592b1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 26286,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Weatherseed Totem",
+     "oracle_text": "{T}: Add {G}.\n{2}{G}{G}{G}: This artifact becomes a 5/3 green Treefolk artifact creature with trample until end of turn.\nWhen this artifact is put into a graveyard from the battlefield, if it was a creature, return this card to its owner's hand.",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Weatherseed Totem",
+   "oracle_id": "5d19c68d-6eb8-4b34-9f31-c26931e59670",
+   "scryfall_uri": "https://scryfall.com/card/tsp/268/weatherseed-totem?utm_source=api"
+  },
+  "card_hash": "cc5e867ee0b9699b47b290fdd754f3cf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 16,
+        "kind": 120,
+        "mana_produced": [
+         "{G}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {G}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {G}."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "becomes-creature-until-end-of-turn",
+        "text": "This artifact becomes a 5/3 green Treefolk artifact creature with trample until end of turn."
+       }
+      ],
+      "kind": 1,
+      "text": "{2}{G}{G}{G}: This artifact becomes a 5/3 green Treefolk artifact creature with trample until end of turn."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 32,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "return to hand"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "types_all": 4,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "it is ..."
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 2,
+      "text": "When this artifact is put into a graveyard from the battlefield, if it was a creature, return this card to its owner's hand.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever something is put into a graveyard",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "cc5e867ee0b9699b47b290fdd754f3cf",
+    "face": 0,
+    "face_name": "Weatherseed Totem",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Weatherseed Totem",
+    "oracle_id": "5d19c68d-6eb8-4b34-9f31-c26931e59670"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Weatherseed Totem",
+  "oracle_id": "5d19c68d-6eb8-4b34-9f31-c26931e59670"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 25069,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Horsemanship"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Guan Yu, Sainted Warrior",
+     "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nWhen Guan Yu is put into your graveyard from the battlefield, you may shuffle Guan Yu into your library.",
+     "power": "3",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Soldier",
+       "Warrior"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Guan Yu, Sainted Warrior",
+   "oracle_id": "f7ee3935-4510-485a-a863-ac38dffa1908",
+   "scryfall_uri": "https://scryfall.com/card/me3/12/guan-yu-sainted-warrior?utm_source=api"
+  },
+  "card_hash": "1d7e165cef4dd3ff06a0592f75a12291",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Horsemanship",
+      "kind": 3,
+      "text": "Horsemanship"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "keywords": [
+           "shuffle"
+          ],
+          "kind": 28,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "shuffle this into its owner's library",
+          "zone": 0
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "When this is put into your graveyard from the battlefield, you may shuffle this into your library.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "owner": 1,
+        "source_only": true
+       },
+       "text": "whenever something is put into a graveyard",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "1d7e165cef4dd3ff06a0592f75a12291",
+    "face": 0,
+    "face_name": "Guan Yu, Sainted Warrior",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Guan Yu, Sainted Warrior",
+    "oracle_id": "f7ee3935-4510-485a-a863-ac38dffa1908"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Guan Yu, Sainted Warrior",
+  "oracle_id": "f7ee3935-4510-485a-a863-ac38dffa1908"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 10,
+   "commander_legal": true,
+   "edhrec_rank": 30119,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 10,
+     "has_mana_cost": true,
+     "keywords": [
+      "Scry",
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Stormchaser Chimera",
+     "oracle_text": "Flying\n{2}{U}{R}: Scry 1, then reveal the top card of your library. This creature gets +X/+0 until end of turn, where X is that card's mana value. (To scry 1, look at the top card of your library, then you may put that card on the bottom.)",
+     "power": "2",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Chimera"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Stormchaser Chimera",
+   "oracle_id": "fccc57f6-2555-4ab3-b85a-83b524abe892",
+   "scryfall_uri": "https://scryfall.com/card/cn2/207/stormchaser-chimera?utm_source=api"
+  },
+  "card_hash": "7704d02a2e866986bb25118d5b48f435",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 2,
+            "kind": 2,
+            "text": "{U}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 8,
+            "kind": 2,
+            "text": "{R}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 26,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "scry/surveil"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "keywords": [
+         "reveal"
+        ],
+        "kind": 10001,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "reveal the top"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "kind": 5
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +X/+0"
+       }
+      ],
+      "kind": 1,
+      "text": "{2}{U}{R}: Scry 1, then reveal the top card of your library. This creature gets +X/+0 until end of turn, where X is that card's mana value."
+     }
+    ],
+    "card_hash": "7704d02a2e866986bb25118d5b48f435",
+    "face": 0,
+    "face_name": "Stormchaser Chimera",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Stormchaser Chimera",
+    "oracle_id": "fccc57f6-2555-4ab3-b85a-83b524abe892"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Stormchaser Chimera",
+  "oracle_id": "fccc57f6-2555-4ab3-b85a-83b524abe892"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 15246,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 6,
+        "kind": 0,
+        "text": "{6}"
+       }
+      ]
+     },
+     "name": "Phyrexian Devourer",
+     "oracle_text": "When this creature's power is 7 or greater, sacrifice it.\nExile the top card of your library: Put X +1/+1 counters on this creature, where X is the exiled card's mana value.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Phyrexian",
+       "Construct"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Phyrexian Devourer",
+   "oracle_id": "28b1ed69-784c-4642-86c7-104792d5afc2",
+   "scryfall_uri": "https://scryfall.com/card/me2/216/phyrexian-devourer?utm_source=api"
+  },
+  "card_hash": "41d59601bbd3399ec7692317e8a2fd3e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "drawback"
+        ],
+        "kind": 998,
+        "rule": "unread-trigger-this-creatures-power",
+        "text": "When this creature's power is 7 or greater"
+       },
+       {
+        "$": "Effect",
+        "kind": 31,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "sacrifice"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature's power is 7 or greater, sacrifice it.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "text": "When this creature's power is 7 or greater"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "from_top": 1,
+          "owner": 1,
+          "zones": {
+           "$set": [
+            0
+           ]
+          }
+         },
+         "kind": 14,
+         "text": "exile a card"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 30,
+         "operands": [
+          {
+           "$": "Value",
+           "kind": 5
+          }
+         ]
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 1,
+      "text": "Exile the top card of your library: Put X +1/+1 counters on this creature, where X is the exiled card's mana value."
+     }
+    ],
+    "card_hash": "41d59601bbd3399ec7692317e8a2fd3e",
+    "face": 0,
+    "face_name": "Phyrexian Devourer",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "reason": "unreadable trigger condition",
+      "remaining": [
+       "When",
+       "this",
+       "creature's",
+       "power",
+       "is",
+       "7",
+       "or",
+       "greater",
+       ",",
+       "sacrifice",
+       "it",
+       "."
+      ],
+      "rule": "trigger",
+      "text": "When this creature's power is 7 or greater, sacrifice it."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Phyrexian Devourer",
+    "oracle_id": "28b1ed69-784c-4642-86c7-104792d5afc2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Phyrexian Devourer",
+  "oracle_id": "28b1ed69-784c-4642-86c7-104792d5afc2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 22891,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Firedrinker Satyr",
+     "oracle_text": "Whenever this creature is dealt damage, it deals that much damage to you.\n{1}{R}: This creature gets +1/+0 until end of turn and deals 1 damage to you.",
+     "power": "2",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Satyr",
+       "Shaman"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Firedrinker Satyr",
+   "oracle_id": "bb107b33-ae2e-4d45-b537-1e6e25c66ec8",
+   "scryfall_uri": "https://scryfall.com/card/ths/122/firedrinker-satyr?utm_source=api"
+  },
+  "card_hash": "f53f50549d65bca1d77c13b1e6daa3aa",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 25
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature is dealt damage, it deals that much damage to you.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         60,
+         61
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this has something happen to it"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 8,
+            "kind": 2,
+            "text": "{R}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +1/+0"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}{R}: This creature gets +1/+0 until end of turn and deals 1 damage to you."
+     }
+    ],
+    "card_hash": "f53f50549d65bca1d77c13b1e6daa3aa",
+    "face": 0,
+    "face_name": "Firedrinker Satyr",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Firedrinker Satyr",
+    "oracle_id": "bb107b33-ae2e-4d45-b537-1e6e25c66ec8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Firedrinker Satyr",
+  "oracle_id": "bb107b33-ae2e-4d45-b537-1e6e25c66ec8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 4076,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Rug of Smothering",
+     "oracle_text": "Flying\nWhenever a player casts a spell, they lose 1 life for each spell they've cast this turn.",
+     "power": "1",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Construct"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Rug of Smothering",
+   "oracle_id": "da1035c4-bafe-434e-b1bd-5b08960d4c91",
+   "scryfall_uri": "https://scryfall.com/card/clb/336/rug-of-smothering?utm_source=api"
+  },
+  "card_hash": "c23243ef9cffd1968dbdf5e3e02bd7a9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "event_kinds": [
+          20
+         ],
+         "kind": 26,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 4
+         }
+        },
+        "kind": 52,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "lose life"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a player casts a spell, they lose 1 life for each spell they've cast this turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "c23243ef9cffd1968dbdf5e3e02bd7a9",
+    "face": 0,
+    "face_name": "Rug of Smothering",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Rug of Smothering",
+    "oracle_id": "da1035c4-bafe-434e-b1bd-5b08960d4c91"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Rug of Smothering",
+  "oracle_id": "da1035c4-bafe-434e-b1bd-5b08960d4c91"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 14991,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Forsaken Wastes",
+     "oracle_text": "Players can't gain life.\nAt the beginning of each player's upkeep, that player loses 1 life.\nWhenever this enchantment becomes the target of a spell, that spell's controller loses 5 life.",
+     "type_line": {
+      "$": "TypeLine",
+      "supertypes": 16,
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Forsaken Wastes",
+   "oracle_id": "b9e61e68-9dc8-4295-95dc-dd66a0907c8c",
+   "scryfall_uri": "https://scryfall.com/card/mir/125/forsaken-wastes?utm_source=api"
+  },
+  "card_hash": "b844ba9e85d30aec679a05d9495933c3",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 91,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 2
+          },
+          "text": "can't gain_life"
+         }
+        ],
+        "text": "a player can't ..."
+       }
+      ],
+      "kind": 3,
+      "text": "Players can't gain life."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 52,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "lose life"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of each player's upkeep, that player loses 1 life.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "text": "at the beginning of upkeep"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 5
+        },
+        "kind": 52,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 4001
+        },
+        "text": "lose life"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this enchantment becomes the target of a spell, that spell's controller loses 5 life.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         27
+        ]
+       },
+       "source": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this has something happen to it"
+      }
+     }
+    ],
+    "card_hash": "b844ba9e85d30aec679a05d9495933c3",
+    "face": 0,
+    "face_name": "Forsaken Wastes",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forsaken Wastes",
+    "oracle_id": "b9e61e68-9dc8-4295-95dc-dd66a0907c8c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forsaken Wastes",
+  "oracle_id": "b9e61e68-9dc8-4295-95dc-dd66a0907c8c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 1527,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Kessig Flamebreather",
+     "oracle_text": "Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent.",
+     "power": "1",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Shaman"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Kessig Flamebreather",
+   "oracle_id": "eadd9559-6dcb-4b96-8c95-58abddd0e120",
+   "scryfall_uri": "https://scryfall.com/card/vow/164/kessig-flamebreather?utm_source=api"
+  },
+  "card_hash": "b921919e5e1b1fa3f7ba1faa1c718501",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 3
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "types_none": 4,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "b921919e5e1b1fa3f7ba1faa1c718501",
+    "face": 0,
+    "face_name": "Kessig Flamebreather",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Kessig Flamebreather",
+    "oracle_id": "eadd9559-6dcb-4b96-8c95-58abddd0e120"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Kessig Flamebreather",
+  "oracle_id": "eadd9559-6dcb-4b96-8c95-58abddd0e120"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 10042,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Blisterspit Gremlin",
+     "oracle_text": "{1}, {T}: This creature deals 1 damage to each opponent.\nWhenever you cast a noncreature spell, untap this creature.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Gremlin"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Blisterspit Gremlin",
+   "oracle_id": "cd8a90a7-5502-405f-a49e-ad4252872595",
+   "scryfall_uri": "https://scryfall.com/card/iko/108/blisterspit-gremlin?utm_source=api"
+  },
+  "card_hash": "4df27b7c9d498d9e7964d165d3672c8e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 3
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}, {T}: This creature deals 1 damage to each opponent."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 71,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "tap/untap"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you cast a noncreature spell, untap this creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "types_none": 4,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "4df27b7c9d498d9e7964d165d3672c8e",
+    "face": 0,
+    "face_name": "Blisterspit Gremlin",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Blisterspit Gremlin",
+    "oracle_id": "cd8a90a7-5502-405f-a49e-ad4252872595"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Blisterspit Gremlin",
+  "oracle_id": "cd8a90a7-5502-405f-a49e-ad4252872595"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 2229,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Shock",
+     "oracle_text": "Shock deals 2 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Shock",
+   "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+   "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+  },
+  "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to any target."
+     }
+    ],
+    "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+    "face": 0,
+    "face_name": "Shock",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shock",
+    "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shock",
+  "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Mountain",
+     "oracle_text": "({T}: Add {R}.)",
+     "produced_mana": [
+      "R"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Mountain"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Mountain",
+   "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+   "scryfall_uri": "https://scryfall.com/card/mdd/298/mountain?utm_source=api"
+  },
+  "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+    "face": 0,
+    "face_name": "Mountain",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mountain",
+    "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mountain",
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+ }
+]

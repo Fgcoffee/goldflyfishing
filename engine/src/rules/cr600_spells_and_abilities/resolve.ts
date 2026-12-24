@@ -41,7 +41,7 @@ import { enterAttacking } from "../cr500_turn_structure/combat";
 import { copyTokenCard, createEmblem, createTokens } from "../cr100_game_concepts/tokens";
 import { registerOverride, Rule } from "../cr100_game_concepts/rule_overrides";
 import { prohibited, registerStanding } from "../cr500_turn_structure/restrictions";
-import { event, EventKind, type GameEvent } from "../../kernel/events";
+import { event, EventKind, looksBackInTime, type GameEvent } from "../../kernel/events";
 import {
   agentFor,
   apnapOrder,
@@ -576,12 +576,36 @@ export function objectsOf(resolution: Resolution, effect: Effect, chosen: readon
     return obj !== undefined ? [obj] : [];
   }
   let matching = matchHooks().find(game, spec, scope);
+  if (matching.length === 0 && flag(spec.source_only) && MOVES_THE_CARD.has(num(effect.kind))) {
+    const card = whatTheSourceBecame(resolution);
+    return card === undefined ? [] : [card];
+  }
   if (playersSayWhose(effect)) {
     // "Exile each opponent's graveyard" (CR 108.3, 110.2).
     const theirs = new Set(playersOf(resolution, effect));
     matching = matching.filter((obj) => theirs.has(obj.zone === Zone.BATTLEFIELD ? obj.controller : obj.owner));
   }
   return narrowedToCount(resolution, effect, matching);
+}
+
+/** Instructions that move a card, which "this card" can follow out of the battlefield. */
+const MOVES_THE_CARD: ReadonlySet<number> = new Set(
+  (["RETURN_TO_HAND", "EXILE", "MOVE_ZONE", "PUT_ONTO_BATTLEFIELD", "PUT_ON_LIBRARY", "TRANSFORM"] as const).map((k) => num(ir(`EffectKind.${k}`))),
+);
+
+/**
+ * "When this creature dies, return this card to your hand" (CR 400.7e): an
+ * ability that triggered on its source leaving can find the card in the
+ * public zone it went to - unless it has moved again since, other than by
+ * this same resolution (CR 400.7j).
+ */
+function whatTheSourceBecame(resolution: Resolution): GameObject | undefined {
+  const e = triggerEventOf(resolution);
+  if (e === null || !looksBackInTime(e) || e.data[0] !== resolution.source) return undefined;
+  const game = resolution.game;
+  const card = latestObject(game.objects, e.objectId as ObjectId);
+  if (card === undefined || !isLive(card) || card.zone === Zone.HAND || card.zone === Zone.LIBRARY) return undefined;
+  return card.id === e.objectId || resolution.remembered.includes(card.id) || resolution.remembered.includes(e.objectId) ? card : undefined;
 }
 
 const WHOSE_KINDS: ReadonlySet<number> = new Set(
@@ -850,6 +874,8 @@ function amountFor(resolution: Resolution, effect: Effect, pid: PlayerId, once: 
 const CONSTANT_VALUE = num(ir("ValueKind.CONSTANT"));
 const PLAYER_VALUE_KINDS = new Set([ir("ValueKind.LIFE_TOTAL"), ir("ValueKind.CARDS_IN_HAND"), ir("ValueKind.POISON_COUNTERS"), ir("ValueKind.ENERGY")].map(Number));
 
+const EVENT_VALUE_KINDS = new Set([ir("ValueKind.EVENT_COUNT_THIS_TURN"), ir("ValueKind.EVENT_AMOUNT_THIS_TURN")].map(Number));
+
 /** The value with its per-player parts bound to one player, or null if it has none. */
 function boundToPlayer(value: Value | undefined, players: PlayerFilter | null | undefined, pid: PlayerId): Value | null {
   if (value == null) return null;
@@ -867,6 +893,11 @@ function boundToPlayer(value: Value | undefined, players: PlayerFilter | null | 
         out.players = { $: "PlayerFilter", scope: PS.SPECIFIC, specific: pid };
         changed = true;
       }
+    }
+    if (obj.$ === "Value" && EVENT_VALUE_KINDS.has(num(obj.kind as never)) && obj.players != null && num((obj.players as { scope?: unknown }).scope as never) === PS.TARGET_PLAYER) {
+      // "They lose 1 life for each spell they've cast this turn" (Rug of Smothering).
+      out.players = { $: "PlayerFilter", scope: PS.SPECIFIC, specific: pid };
+      changed = true;
     }
     return out;
   };
@@ -1910,7 +1941,11 @@ registerExecutor(EK.DAMAGE, (resolution, effect) => {
     dealDivided(resolution, effect, chosen, divisionFor(resolution, slot, chosen.length, amount), options);
     return;
   }
-  for (const obj of objectsOf(resolution, effect, chosen)) dealDamage(game, obj, amount, options);
+  // "Deals 1 damage to each opponent" names no object: with neither targets
+  // nor players the instruction is about its own source, but not here.
+  if (effect.targets != null || effect.players == null) {
+    for (const obj of objectsOf(resolution, effect, chosen)) dealDamage(game, obj, amount, options);
+  }
   let recipients = targetedPlayers(legalOnes(resolution, effect, chosen));
   if (recipients.length > 0) resolution.chosenPlayers = recipients.slice(); // "that player"
   if (recipients.length === 0 && effect.players != null && !isTargeted(effect)) recipients = playersOf(resolution, effect);
