@@ -113,3 +113,42 @@ def test_mana_value_greater_than_your_experience(board):
     assert matches(board.game, shock, spec, source=shock.id, controller=0)
     board.game.player(0).experience = 1
     assert not matches(board.game, shock, spec, source=shock.id, controller=0)
+
+
+def test_shares_no_creature_type_with(board):
+    """Volo, Guide to Monsters (CR 205.3m, 702.73a): a creature spell that
+    shares no creature type with a creature you control or a creature card
+    in your graveyard; TS `sharesCreatureType`."""
+    from mtgfish.rules.kernel.matching import matches
+    from mtgfish.rules.kernel.query import ObjectFilter
+    from mtgfish.parser.nouns import parse_object_filter
+
+    yours = parse_object_filter(Stream.of("a creature you control ,"))
+    graveyard = parse_object_filter(Stream.of("a creature card in your graveyard ,"))
+    spec = ObjectFilter(zones=frozenset({Zone.STACK}), shares_no_creature_type_with=(yours, graveyard))
+    board.play("Grizzly Bears", 0)
+    bears = board._place("Grizzly Bears", 0, Zone.STACK)
+    elves = board._place("Llanowar Elves", 0, Zone.STACK)
+    shock = board._place("Shock", 0, Zone.STACK)
+    assert not matches(board.game, bears, spec, source=bears.id, controller=0)
+    assert matches(board.game, elves, spec, source=elves.id, controller=0)
+    # No creature type: shares none.
+    assert matches(board.game, shock, spec, source=shock.id, controller=0)
+    board._place("Llanowar Elves", 0, Zone.GRAVEYARD)
+    assert not matches(board.game, elves, spec, source=elves.id, controller=0)
+    # Another player's creature isn't yours.
+    assert matches(board.game, bears, ObjectFilter(zones=frozenset({Zone.STACK}), shares_no_creature_type_with=(yours,)), source=bears.id, controller=1)
+
+
+def test_shares_no_creature_type_with_a_card_in_your_library(board):
+    """Menagerie Curator: "... with a creature card in your library"."""
+    from mtgfish.rules.kernel.matching import matches
+    from mtgfish.rules.kernel.query import ObjectFilter
+    from mtgfish.parser.nouns import parse_object_filter
+
+    library = parse_object_filter(Stream.of("a creature card in your library ,"))
+    spec = ObjectFilter(zones=frozenset({Zone.STACK}), shares_no_creature_type_with=(library,))
+    elves = board._place("Llanowar Elves", 0, Zone.STACK)
+    assert matches(board.game, elves, spec, source=elves.id, controller=0)
+    board._place("Llanowar Elves", 0, Zone.LIBRARY)
+    assert not matches(board.game, elves, spec, source=elves.id, controller=0)

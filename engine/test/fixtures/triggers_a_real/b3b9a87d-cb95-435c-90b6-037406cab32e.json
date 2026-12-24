@@ -1,0 +1,61 @@
+{
+ "ir_version": 2,
+ "oracle_id": "b3b9a87d-cb95-435c-90b6-037406cab32e",
+ "name": "Elite Vanguard",
+ "card_hash": "2f19a9bfc4f7da35d6e49f9cda2534ef",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "b3b9a87d-cb95-435c-90b6-037406cab32e",
+  "name": "Elite Vanguard",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Elite Vanguard",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Soldier"
+     ]
+    },
+    "oracle_text": "",
+    "power": "2",
+    "toughness": "1",
+    "colors": 1
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 17432,
+  "scryfall_uri": "https://scryfall.com/card/ema/8/elite-vanguard?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "b3b9a87d-cb95-435c-90b6-037406cab32e",
+   "name": "Elite Vanguard",
+   "face": 0,
+   "face_name": "Elite Vanguard",
+   "card_hash": "2f19a9bfc4f7da35d6e49f9cda2534ef",
+   "fully_read": true,
+   "abilities": [],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

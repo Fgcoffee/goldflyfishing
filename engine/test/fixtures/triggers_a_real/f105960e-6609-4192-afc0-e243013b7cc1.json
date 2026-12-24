@@ -1,0 +1,142 @@
+{
+ "ir_version": 2,
+ "oracle_id": "f105960e-6609-4192-afc0-e243013b7cc1",
+ "name": "Volo, Guide to Monsters",
+ "card_hash": "8dbe024d72719ee1c1d4b60d723861d7",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "f105960e-6609-4192-afc0-e243013b7cc1",
+  "name": "Volo, Guide to Monsters",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Volo, Guide to Monsters",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Wizard"
+     ]
+    },
+    "oracle_text": "Whenever you cast a creature spell that doesn't share a creature type with a creature you control or a creature card in your graveyard, copy that spell. (A copy of a creature spell becomes a token.)",
+    "power": "3",
+    "toughness": "2",
+    "colors": 18
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 18,
+  "commander_legal": true,
+  "edhrec_rank": 8932,
+  "scryfall_uri": "https://scryfall.com/card/afr/238/volo-guide-to-monsters?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "f105960e-6609-4192-afc0-e243013b7cc1",
+   "name": "Volo, Guide to Monsters",
+   "face": 0,
+   "face_name": "Volo, Guide to Monsters",
+   "card_hash": "8dbe024d72719ee1c1d4b60d723861d7",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 101,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "copy"
+      }
+     ],
+     "text": "Whenever you cast a creature spell that doesn't share a creature type with a creature you control or a creature card in your graveyard, copy that spell.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "shares_no_creature_type_with": [
+        {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "zones": {
+          "$set": [
+           3
+          ]
+         },
+         "owner": 1
+        }
+       ],
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -295,6 +295,7 @@ export interface ObjectFilter {
   owned_by_controller?: boolean | null;  // default null
   targets_player?: PlayerFilter | null;  // default null
   same_name_in_graveyard?: boolean;  // default false
+  shares_no_creature_type_with?: Array<ObjectFilter>;  // default []
   targets_only?: boolean;  // default false
   cast_from?: { $set: Array<EnumZone> };  // default {"$set": []}
   not_cast_from?: { $set: Array<EnumZone> };  // default {"$set": []}

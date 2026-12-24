@@ -1287,6 +1287,21 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (24 Dec): "a creature spell that doesn't share a
+  creature type with a creature you control or a creature card in your
+  graveyard".** New ObjectFilter field `shares_no_creature_type_with`
+  (a tuple of filters; empty is no constraint): no object matching one of
+  them, other than the spell, has a creature type (CR 205.3m) in common
+  with it. Changeling is every type (CR 702.73a); an object with no
+  creature type shares none, so it passes. Both matchers enumerate each
+  filter with `find` (`_shares_creature_type` / `sharesCreatureType`).
+  The nouns are read one at a time, split at "or a" (the noun reader
+  folds "you control" into both). Volo, Guide to Monsters and Menagerie
+  Curator ("... with a creature card in your library") lose
+  approximate-trigger. Tests: `triggers_a_real.test.ts` (Bears copied
+  into a token; a second Bears, an Elf with an Elf in the graveyard, a
+  Human beside Volo don't trigger; a changeling spell shares, Shock
+  doesn't), `tests/rules/test_remembers_target.py`.
 - **Triggers, list A (24 Dec): "an opponent casts a spell with the chosen
   name".** The name chosen as the source entered (CR 201.4), on the
   source (`chosenName` / `chosen_name`), which the existing
