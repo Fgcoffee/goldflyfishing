@@ -1667,6 +1667,24 @@ things, which I haven't started (for the auditor to decide):
   "if it didn't attack", Soul Tithe keeps its named placeholder), "that
   player may pay ... If they don't" (Mind Whip: the body reads you as the
   payer), and any remembered object other than the enchanted permanent.
+- **Triggers, list C (24 Dec): "if it's not their turn", "while you're
+  the monarch", "equipped creature attacks the player with the most
+  life".** ", if it's not their turn," after a player's own event (a cast
+  by a player or an opponent, a draw, life gained or lost): an intervening
+  "if" (CR 603.4) on the event's player against the active player (CR
+  102.1), NOT EVENT_PLAYERS_TURN (Glademuse, March of the World Ooze,
+  Zurzoth's first ability). Refused before a cast trigger's body that says
+  "they"/"them" (Scytheclaw Raptor, Adrenaline Jockey: "them" is read as
+  the spell). "... while you're the monarch," after the event: IS_MONARCH
+  as `trigger_if`, part of the event (CR 603.2, 724) - Regal Behemoth's
+  mana trigger, a mana ability (CR 605.1b). "Whenever equipped creature
+  attacks the player with the most life or tied for most life" (Seraphic
+  Greatsword): dethrone's condition (CR 702.105a) now asks about the attack
+  event's creature, the source when there's no event; `attacked` 6, so
+  "that player" is the player attacked. Its body ("a token that's tapped
+  and attacking that player") is still unread: tokens entering attacking
+  aren't built. "Equipped / enchanted creature attacks ..." counts as one
+  creature for the attack-target reader.
 - **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
   blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
   both engines once for each (blocker, attacker) pair with the attacker as

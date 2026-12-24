@@ -14,7 +14,7 @@ import { ActionKind, PassingAgent, perform, settle } from "../../src/rules/cr100
 import { declareAttackers } from "../../src/rules/cr500_turn_structure/combat";
 import { DEFAULT_TURN_OPTIONS, turnBasedActions } from "../../src/rules/cr500_turn_structure/turn";
 import { resolveTop } from "../../src/rules/cr600_spells_and_abilities/stack";
-import { conditionMet } from "../../src/rules/cr600_spells_and_abilities/triggers";
+import { checkInterveningIf, conditionMet } from "../../src/rules/cr600_spells_and_abilities/triggers";
 import { legalActions } from "../../src/rules/legality";
 import { moveObject } from "../../src/rules/zones";
 import { hasKeyword } from "../../src/rules/cr200_parts_of_a_card/characteristics";
@@ -826,5 +826,76 @@ describe('"at the beginning of the upkeep of enchanted creature\'s controller"',
   it("Mind Whip stays off: 'that player may pay {3}. If they don't' is read with you as the payer", () => {
     const ability = extraDocument("Mind Whip").faces[0]!.abilities!.find((a) => (a.text ?? "").startsWith("At the beginning"))!;
     expect(JSON.stringify(ability.effects)).toContain("unread-trigger");
+  });
+});
+
+describe('"if it\'s not their turn", "while you\'re the monarch", "attacks the player with the most life"', () => {
+  function abilityOf(name: string, start: string) {
+    return extraDocument(name).faces[0]!.abilities!.find((a) => (a.text ?? "").startsWith(start))!;
+  }
+
+  it("Glademuse: the caster's turn, not the active player's controller, is what's asked (CR 603.4)", () => {
+    const b = board();
+    const muse = b.play("Glademuse", 0);
+    const trigger = abilityOf("Glademuse", "Whenever").trigger!;
+    const cast1 = event(EventKind.CAST_SPELL, { player: 1 });
+    b.game.activePlayer = 0;
+    expect(checkInterveningIf(b.game, muse, trigger, cast1)).toBe(true);
+    expect(checkInterveningIf(b.game, muse, trigger, event(EventKind.CAST_SPELL, { player: 0 }))).toBe(false);
+    b.game.activePlayer = 1;
+    expect(checkInterveningIf(b.game, muse, trigger, cast1)).toBe(false);
+  });
+
+  it("Zurzoth: an opponent's first draw on another player's turn makes a Devil; their own turn's doesn't", () => {
+    const b = board();
+    const zurzoth = b.play("Zurzoth, Chaos Rider", 0);
+    for (const p of [0, 1]) for (let i = 0; i < 6; i += 1) createObject(b.game, extraCard("Forest"), p, Zone.LIBRARY);
+    b.game.turnHistory.clear();
+    draw(b.game, 1, 1); // player 0's turn
+    settle(b.game);
+    expect(triggersFrom(b, zurzoth)).toBe(1);
+    resolveAll(b);
+    const devils = () => [...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && isToken(o) && o.controller === 0).length;
+    expect(devils()).toBe(1);
+    draw(b.game, 1, 1); // their second card this turn
+    settle(b.game);
+    expect(triggersFrom(b, zurzoth)).toBe(0);
+    b.game.turnHistory.clear();
+    b.game.activePlayer = 1; // their own turn
+    draw(b.game, 1, 1);
+    settle(b.game);
+    expect(triggersFrom(b, zurzoth)).toBe(0);
+  });
+
+  it("Regal Behemoth: tapping a land for mana triggers it only while you're the monarch", () => {
+    const b = board();
+    const behemoth = b.play("Regal Behemoth", 0);
+    const forest = b.play("Forest", 0);
+    const trigger = abilityOf("Regal Behemoth", "Whenever").trigger!;
+    const tapped = event(EventKind.TAPPED_FOR_MANA, { objectId: forest.id, player: 0, data: [] });
+    b.game.players[0]!.isMonarch = false;
+    expect(conditionMet(b.game, behemoth, trigger, tapped)).toBe(false);
+    b.game.players[0]!.isMonarch = true;
+    expect(conditionMet(b.game, behemoth, trigger, tapped)).toBe(true);
+  });
+
+  it("Seraphic Greatsword: the equipped creature's attack is asked about, the player attacked having the most life", () => {
+    const b = board();
+    const sword = b.play("Seraphic Greatsword", 0);
+    const bears = b.play("Grizzly Bears", 0);
+    attach(b.game, sword, bears);
+    const trigger = abilityOf("Seraphic Greatsword", "Whenever").trigger!;
+    expect(trigger.attacked).toBe(6);
+    b.game.phase = Phase.COMBAT;
+    b.game.step = Step.DECLARE_ATTACKERS;
+    b.game.players[1]!.life = 40;
+    b.game.players[0]!.life = 20;
+    b.game.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map([[bears.id, 1]]) }));
+    declareAttackers(b.game);
+    expect(triggersFrom(b, sword)).toBe(0); // its body ("tapped and attacking that player") is unread: off
+    const attack = event(EventKind.ATTACKS, { objectId: bears.id, player: 0, amount: 1, data: [0] });
+    expect(conditionMet(b.game, sword, trigger, attack)).toBe(true);
+    b.game.players[0]!.life = 41;
+    expect(conditionMet(b.game, sword, trigger, attack)).toBe(false);
   });
 });

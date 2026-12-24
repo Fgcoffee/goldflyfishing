@@ -1,0 +1,160 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a04696c4-4138-47e2-8da4-81d61748519f",
+ "name": "March of the World Ooze",
+ "card_hash": "0c27bc132b5773c8b02c33242b6b1fcd",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a04696c4-4138-47e2-8da4-81d61748519f",
+  "name": "March of the World Ooze",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "March of the World Ooze",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "Creatures you control have base power and toughness 6/6 and are Oozes in addition to their other types.\nWhenever an opponent casts a spell, if it's not their turn, you create a 3/3 green Elephant creature token.",
+    "colors": 16
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 4088,
+  "scryfall_uri": "https://scryfall.com/card/dft/169/march-of-the-world-ooze?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a04696c4-4138-47e2-8da4-81d61748519f",
+   "name": "March of the World Ooze",
+   "face": 0,
+   "face_name": "March of the World Ooze",
+   "card_hash": "0c27bc132b5773c8b02c33242b6b1fcd",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "is-stated-type",
+       "text": "Creatures you control have base power and toughness 6/6 and are Oozes in addition to their other types."
+      }
+     ],
+     "text": "Creatures you control have base power and toughness 6/6 and are Oozes in addition to their other types."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Elephant",
+        "subtypes": [
+         "Elephant"
+        ],
+        "colors": 16,
+        "power": {
+         "$": "Value",
+         "constant": 3
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 3
+        }
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "Whenever an opponent casts a spell, if it's not their turn, you create a 3/3 green Elephant creature token.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 1
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 22,
+       "operands": [
+        {
+         "$": "Condition",
+         "kind": 7102,
+         "text": "their turn"
+        }
+       ],
+       "text": "it's not their turn"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
