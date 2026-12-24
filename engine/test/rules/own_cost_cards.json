@@ -1,0 +1,1727 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 22,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 8,
+        "kind": 0,
+        "text": "{8}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Blasphemous Act",
+     "oracle_text": "This spell costs {1} less to cast for each creature on the battlefield.\nBlasphemous Act deals 13 damage to each creature.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 9,
+   "name": "Blasphemous Act",
+   "oracle_id": "7a2484a9-04fd-41a0-8224-610c1c07ed10",
+   "scryfall_uri": "https://scryfall.com/card/msc/163/blasphemous-act?utm_source=api"
+  },
+  "card_hash": "6ca07b967f1b6acb5198b9a49173d5a1",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": -1
+          },
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "types_all": 4
+           },
+           "kind": 2
+          }
+         ]
+        },
+        "duration": 0,
+        "kind": 152,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "this ability costs less"
+       }
+      ],
+      "kind": 3,
+      "text": "This spell costs {1} less to cast for each creature on the battlefield."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 13
+        },
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 13 damage to each creature."
+     }
+    ],
+    "card_hash": "6ca07b967f1b6acb5198b9a49173d5a1",
+    "face": 0,
+    "face_name": "Blasphemous Act",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Blasphemous Act",
+    "oracle_id": "7a2484a9-04fd-41a0-8224-610c1c07ed10"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Blasphemous Act",
+  "oracle_id": "7a2484a9-04fd-41a0-8224-610c1c07ed10"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 9747,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Even the Score",
+     "oracle_text": "This spell costs {U}{U}{U} less to cast if an opponent has drawn four or more cards this turn.\nDraw X cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Even the Score",
+   "oracle_id": "25f5cca6-a414-46d9-82e3-ce2fa21b14ca",
+   "scryfall_uri": "https://scryfall.com/card/snc/42/even-the-score?utm_source=api"
+  },
+  "card_hash": "85bc488e750f8f23a7b03ba1e2990777",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "duration": 0,
+        "kind": 152,
+        "mana_produced": [
+         "{U}",
+         "{U}",
+         "{U}"
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "costs less to cast"
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 4
+        }
+       },
+       "counter_type": "count",
+       "event_kinds": [
+        {
+         "$int": 80
+        }
+       ],
+       "kind": 8,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 1
+       },
+       "text": "drawn ... this turn"
+      },
+      "text": "This spell costs {U}{U}{U} less to cast if an opponent has drawn four or more cards this turn."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw X cards."
+     }
+    ],
+    "card_hash": "85bc488e750f8f23a7b03ba1e2990777",
+    "face": 0,
+    "face_name": "Even the Score",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Even the Score",
+    "oracle_id": "25f5cca6-a414-46d9-82e3-ce2fa21b14ca"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Even the Score",
+  "oracle_id": "25f5cca6-a414-46d9-82e3-ce2fa21b14ca"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 6330,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Divination",
+     "oracle_text": "Draw two cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Divination",
+   "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+   "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+  },
+  "card_hash": "447c59487dc6c2e341d38d58da914c11",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw two cards."
+     }
+    ],
+    "card_hash": "447c59487dc6c2e341d38d58da914c11",
+    "face": 0,
+    "face_name": "Divination",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Divination",
+    "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Divination",
+  "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 11269,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Mental Modulation",
+     "oracle_text": "This spell costs {1} less to cast during your turn.\nTap target artifact or creature.\nDraw a card.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Mental Modulation",
+   "oracle_id": "448d9391-9d15-4aa1-87b3-a1d755666c03",
+   "scryfall_uri": "https://scryfall.com/card/eoe/67/mental-modulation?utm_source=api"
+  },
+  "card_hash": "31b8a823627178d7f452f45a1cd5cac7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "duration": 0,
+        "kind": 152,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "costs less to cast"
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "kind": 6,
+       "text": "during your turn"
+      },
+      "text": "This spell costs {1} less to cast during your turn."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 70,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_any": 5
+        },
+        "text": "tap/untap"
+       }
+      ],
+      "kind": 0,
+      "text": "Tap target artifact or creature."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw a card."
+     }
+    ],
+    "card_hash": "31b8a823627178d7f452f45a1cd5cac7",
+    "face": 0,
+    "face_name": "Mental Modulation",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mental Modulation",
+    "oracle_id": "448d9391-9d15-4aa1-87b3-a1d755666c03"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mental Modulation",
+  "oracle_id": "448d9391-9d15-4aa1-87b3-a1d755666c03"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 5603,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Into the Story",
+     "oracle_text": "This spell costs {3} less to cast if an opponent has seven or more cards in their graveyard.\nDraw four cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 7,
+   "name": "Into the Story",
+   "oracle_id": "f290c2e4-ab52-44d4-bdeb-31aeb835b18d",
+   "scryfall_uri": "https://scryfall.com/card/eld/50/into-the-story?utm_source=api"
+  },
+  "card_hash": "b5a9c38e075d5d09cc06b24076a69777",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -3
+        },
+        "duration": 0,
+        "kind": 152,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "costs less to cast"
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 7
+        }
+       },
+       "filter": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": [
+          3
+         ]
+        }
+       },
+       "kind": 19,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 1
+       },
+       "text": "cards in a graveyard"
+      },
+      "text": "This spell costs {3} less to cast if an opponent has seven or more cards in their graveyard."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 4
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw four cards."
+     }
+    ],
+    "card_hash": "b5a9c38e075d5d09cc06b24076a69777",
+    "face": 0,
+    "face_name": "Into the Story",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Into the Story",
+    "oracle_id": "f290c2e4-ab52-44d4-bdeb-31aeb835b18d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Into the Story",
+  "oracle_id": "f290c2e4-ab52-44d4-bdeb-31aeb835b18d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 5,
+   "commander_legal": true,
+   "edhrec_rank": 11248,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 5,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Edgewalker",
+     "oracle_text": "Cleric spells you cast cost {W}{B} less to cast. This effect reduces only the amount of colored mana you pay. (For example, if you cast a Cleric spell with mana cost {1}{W}, it costs {1} to cast.)",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Cleric"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Edgewalker",
+   "oracle_id": "71a7f695-06b9-461d-9646-ffb975b375fc",
+   "scryfall_uri": "https://scryfall.com/card/scg/137/edgewalker?utm_source=api"
+  },
+  "card_hash": "745f6d68f9fc57e9b7c8acd78cc99ecb",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "duration": 0,
+        "keywords": [
+         "colored mana only"
+        ],
+        "kind": 152,
+        "mana_produced": [
+         "{W}",
+         "{B}"
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "is_ability": false,
+         "subtypes_all": [
+          "Cleric"
+         ],
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "costs less to cast"
+       }
+      ],
+      "kind": 3,
+      "text": "Cleric spells you cast cost {W}{B} less to cast. This effect reduces only the amount of colored mana you pay."
+     }
+    ],
+    "card_hash": "745f6d68f9fc57e9b7c8acd78cc99ecb",
+    "face": 0,
+    "face_name": "Edgewalker",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Edgewalker",
+    "oracle_id": "71a7f695-06b9-461d-9646-ffb975b375fc"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Edgewalker",
+  "oracle_id": "71a7f695-06b9-461d-9646-ffb975b375fc"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29058,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "First strike"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Ruby Leech",
+     "oracle_text": "First strike\nRed spells you cast cost {R} more to cast.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Leech"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Ruby Leech",
+   "oracle_id": "ec6195a0-2701-40a4-882f-eb563668791a",
+   "scryfall_uri": "https://scryfall.com/card/inv/161/ruby-leech?utm_source=api"
+  },
+  "card_hash": "0a0829ae08445a49eae191ea2893858f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "First strike",
+      "kind": 3,
+      "text": "First strike"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "kind": 152,
+        "mana_produced": [
+         "{R}"
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "colors_any": 8,
+         "controller": 1,
+         "is_ability": false,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "costs less to cast"
+       }
+      ],
+      "kind": 3,
+      "text": "Red spells you cast cost {R} more to cast."
+     }
+    ],
+    "card_hash": "0a0829ae08445a49eae191ea2893858f",
+    "face": 0,
+    "face_name": "Ruby Leech",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ruby Leech",
+    "oracle_id": "ec6195a0-2701-40a4-882f-eb563668791a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ruby Leech",
+  "oracle_id": "ec6195a0-2701-40a4-882f-eb563668791a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 14328,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Khalni Hydra",
+     "oracle_text": "This spell costs {G} less to cast for each green creature you control.\nTrample",
+     "power": "8",
+     "toughness": "8",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Hydra"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 8,
+   "name": "Khalni Hydra",
+   "oracle_id": "d4649dd8-9a30-4f7e-8b9d-8edee8b2dbd7",
+   "scryfall_uri": "https://scryfall.com/card/roe/192/khalni-hydra?utm_source=api"
+  },
+  "card_hash": "b07d9e26695475e884121f19f26bb4ff",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": -1
+          },
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "colors_any": 16,
+            "controller": 1,
+            "types_all": 4
+           },
+           "kind": 2
+          }
+         ]
+        },
+        "duration": 0,
+        "kind": 152,
+        "mana_produced": [
+         "{G}"
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "this ability costs less"
+       }
+      ],
+      "kind": 3,
+      "text": "This spell costs {G} less to cast for each green creature you control."
+     },
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     }
+    ],
+    "card_hash": "b07d9e26695475e884121f19f26bb4ff",
+    "face": 0,
+    "face_name": "Khalni Hydra",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Khalni Hydra",
+    "oracle_id": "d4649dd8-9a30-4f7e-8b9d-8edee8b2dbd7"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Khalni Hydra",
+  "oracle_id": "d4649dd8-9a30-4f7e-8b9d-8edee8b2dbd7"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 10,
+   "commander_legal": true,
+   "edhrec_rank": 684,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 10,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Goblin Electromancer",
+     "oracle_text": "Instant and sorcery spells you cast cost {1} less to cast.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Goblin",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Goblin Electromancer",
+   "oracle_id": "81f06f84-1580-43c0-89d5-08d34541a519",
+   "scryfall_uri": "https://scryfall.com/card/tdc/99/goblin-electromancer?utm_source=api"
+  },
+  "card_hash": "c42564dea14a6c7bd59d62db1c77cbca",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "duration": 0,
+        "kind": 152,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "is_ability": false,
+         "types_any": 192,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "costs less to cast"
+       }
+      ],
+      "kind": 3,
+      "text": "Instant and sorcery spells you cast cost {1} less to cast."
+     }
+    ],
+    "card_hash": "c42564dea14a6c7bd59d62db1c77cbca",
+    "face": 0,
+    "face_name": "Goblin Electromancer",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Goblin Electromancer",
+    "oracle_id": "81f06f84-1580-43c0-89d5-08d34541a519"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Goblin Electromancer",
+  "oracle_id": "81f06f84-1580-43c0-89d5-08d34541a519"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 2217,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flashback"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Think Twice",
+     "oracle_text": "Draw a card.\nFlashback {2}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Think Twice",
+   "oracle_id": "fa85c5a2-8e83-4624-a35a-a0bbf17ecbb4",
+   "scryfall_uri": "https://scryfall.com/card/msc/787/think-twice?utm_source=api"
+  },
+  "card_hash": "ee297bad85cdf1191ad88fc70fb898e5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw a card."
+     },
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 2,
+             "kind": 0,
+             "text": "{2}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 2,
+             "kind": 2,
+             "text": "{U}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "from_zone": 3,
+       "keyword": "Flashback",
+       "text": "Flashback {2}{U}"
+      },
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "keyword": "Flashback",
+      "kind": 3,
+      "text": "Flashback {2}{U}"
+     }
+    ],
+    "card_hash": "ee297bad85cdf1191ad88fc70fb898e5",
+    "face": 0,
+    "face_name": "Think Twice",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Think Twice",
+    "oracle_id": "fa85c5a2-8e83-4624-a35a-a0bbf17ecbb4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Think Twice",
+  "oracle_id": "fa85c5a2-8e83-4624-a35a-a0bbf17ecbb4"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 11097,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Discontinuity",
+     "oracle_text": "During your turn, this spell costs {2}{U}{U} less to cast.\nEnd the turn. (Exile all spells and abilities from the stack, including this card. The player whose turn it is discards down to their maximum hand size. Damage wears off, and \"this turn\" and \"until end of turn\" effects end.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Discontinuity",
+   "oracle_id": "5cfd73ab-8509-4e4b-9704-68d8dad3b301",
+   "scryfall_uri": "https://scryfall.com/card/m21/48/discontinuity?utm_source=api"
+  },
+  "card_hash": "9800deabf56c32ce6ab795cd3b257ef5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "duration": 0,
+        "kind": 152,
+        "mana_produced": [
+         "{2}",
+         "{U}",
+         "{U}"
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "costs less to cast"
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "kind": 6,
+       "text": "during your turn"
+      },
+      "text": "During your turn, this spell costs {2}{U}{U} less to cast."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "end-the-turn",
+        "text": "End the turn."
+       }
+      ],
+      "kind": 3,
+      "text": "End the turn."
+     }
+    ],
+    "card_hash": "9800deabf56c32ce6ab795cd3b257ef5",
+    "face": 0,
+    "face_name": "Discontinuity",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Discontinuity",
+    "oracle_id": "5cfd73ab-8509-4e4b-9704-68d8dad3b301"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Discontinuity",
+  "oracle_id": "5cfd73ab-8509-4e4b-9704-68d8dad3b301"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 26238,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Goblin Piker",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Goblin",
+       "Warrior"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Goblin Piker",
+   "oracle_id": "50608184-90d3-43d2-a221-deb186c78323",
+   "scryfall_uri": "https://scryfall.com/card/m12/141/goblin-piker?utm_source=api"
+  },
+  "card_hash": "53c06da8b1c056d6651bd548e09278d9",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "53c06da8b1c056d6651bd548e09278d9",
+    "face": 0,
+    "face_name": "Goblin Piker",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Goblin Piker",
+    "oracle_id": "50608184-90d3-43d2-a221-deb186c78323"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Goblin Piker",
+  "oracle_id": "50608184-90d3-43d2-a221-deb186c78323"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 29493,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Master Healer",
+     "oracle_text": "{T}: Prevent the next 4 damage that would be dealt to any target this turn.",
+     "power": "1",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Cleric"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Master Healer",
+   "oracle_id": "7695b61a-8d44-44b1-9783-ea3114111c3e",
+   "scryfall_uri": "https://scryfall.com/card/9ed/28/master-healer?utm_source=api"
+  },
+  "card_hash": "64e24c3048ce5af136a5440d11dad849",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 4
+        },
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 55,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 1,
+      "text": "{T}: Prevent the next 4 damage that would be dealt to any target this turn."
+     }
+    ],
+    "card_hash": "64e24c3048ce5af136a5440d11dad849",
+    "face": 0,
+    "face_name": "Master Healer",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Master Healer",
+    "oracle_id": "7695b61a-8d44-44b1-9783-ea3114111c3e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Master Healer",
+  "oracle_id": "7695b61a-8d44-44b1-9783-ea3114111c3e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 28653,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Benalish Missionary",
+     "oracle_text": "{1}{W}, {T}: Prevent all combat damage that would be dealt by target blocked creature this turn.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Cleric"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Benalish Missionary",
+   "oracle_id": "84fdcfd3-2b22-4570-af34-7e3f55f97466",
+   "scryfall_uri": "https://scryfall.com/card/wth/10/benalish-missionary?utm_source=api"
+  },
+  "card_hash": "25eeafcf9a60e8ae0511163ebd64f0b4",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 1,
+            "kind": 2,
+            "text": "{W}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "damage_source": {
+         "$": "ObjectFilter",
+         "blocked": true,
+         "types_all": 4
+        },
+        "duration": 1,
+        "keywords": [
+         "combat"
+        ],
+        "kind": 55,
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}{W}, {T}: Prevent all combat damage that would be dealt by target blocked creature this turn."
+     }
+    ],
+    "card_hash": "25eeafcf9a60e8ae0511163ebd64f0b4",
+    "face": 0,
+    "face_name": "Benalish Missionary",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Benalish Missionary",
+    "oracle_id": "84fdcfd3-2b22-4570-af34-7e3f55f97466"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Benalish Missionary",
+  "oracle_id": "84fdcfd3-2b22-4570-af34-7e3f55f97466"
+ }
+]

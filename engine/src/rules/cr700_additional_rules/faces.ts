@@ -219,7 +219,7 @@ export function chooseNewTargets(game: Game, copy: GameObject, controller: Playe
   const chooser = agent?.chooseNewTargets;
   if (typeof chooser !== "function") return;
   const chosen = copy.chosenModes.length ? copy.chosenModes : null;
-  const effects = copy.ability !== null ? abilityTargetingEffects(copy.ability as Ability, chosen) : targetingEffects(game, copy);
+  const effects = copy.ability !== null ? abilityTargetingEffects(copy.ability as Ability, chosen, { game, controller, source: game.objects.get(copy.source) ?? copy }) : targetingEffects(game, copy);
   if (effects.length !== copy.targets.length) return;
   const candidates = effects.map((effect) => candidatesFor(game, copy, effect, controller));
   const picked = chooser.call(agent, game, controller, copy.id, copy.targets, candidates);

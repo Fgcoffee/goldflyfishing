@@ -1,0 +1,2148 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 10522,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Colossal Rattlewurm",
+     "oracle_text": "Colossal Rattlewurm has flash as long as you control a Desert.\nTrample\n{1}{G}, Exile this card from your graveyard: Search your library for a Desert card, put it onto the battlefield tapped, then shuffle.",
+     "power": "6",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Wurm"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Colossal Rattlewurm",
+   "oracle_id": "510659d6-69b4-4b04-8836-08b76213954e",
+   "scryfall_uri": "https://scryfall.com/card/otj/159/colossal-rattlewurm?utm_source=api"
+  },
+  "card_hash": "324ec657535e0df2a951a5fe9591511e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "flash",
+          "kind": 3,
+          "text": "flash"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gains flash"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        0,
+        1,
+        3,
+        5,
+        6
+       ]
+      },
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "filter": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "subtypes_all": [
+         "Desert"
+        ]
+       },
+       "kind": 5,
+       "text": "you control ..."
+      },
+      "text": "this has flash as long as you control a Desert."
+     },
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 12,
+         "text": "exile this"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "keywords": [
+         "tapped"
+        ],
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes_all": [
+          "Desert"
+         ],
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 2
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "kind": 1,
+      "text": "{1}{G}, Exile this card from your graveyard: Search your library for a Desert card, put it onto the battlefield tapped, then shuffle."
+     }
+    ],
+    "card_hash": "324ec657535e0df2a951a5fe9591511e",
+    "face": 0,
+    "face_name": "Colossal Rattlewurm",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Colossal Rattlewurm",
+    "oracle_id": "510659d6-69b4-4b04-8836-08b76213954e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Colossal Rattlewurm",
+  "oracle_id": "510659d6-69b4-4b04-8836-08b76213954e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 20331,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Crashing Tide",
+     "oracle_text": "This spell has flash as long as you control a Merfolk.\nReturn target creature to its owner's hand.\nDraw a card.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Crashing Tide",
+   "oracle_id": "4c3f87d7-a632-4b8c-9052-b4055ea88771",
+   "scryfall_uri": "https://scryfall.com/card/rix/34/crashing-tide?utm_source=api"
+  },
+  "card_hash": "d82438bc7adf729df61cbd457b7954a2",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "flash",
+          "kind": 3,
+          "text": "flash"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gains flash"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        0,
+        1,
+        3,
+        5,
+        6
+       ]
+      },
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "filter": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "subtypes_all": [
+         "Merfolk"
+        ]
+       },
+       "kind": 5,
+       "text": "you control ..."
+      },
+      "text": "This spell has flash as long as you control a Merfolk."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 32,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "return to hand"
+       }
+      ],
+      "kind": 0,
+      "text": "Return target creature to its owner's hand."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw a card."
+     }
+    ],
+    "card_hash": "d82438bc7adf729df61cbd457b7954a2",
+    "face": 0,
+    "face_name": "Crashing Tide",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Crashing Tide",
+    "oracle_id": "4c3f87d7-a632-4b8c-9052-b4055ea88771"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Crashing Tide",
+  "oracle_id": "4c3f87d7-a632-4b8c-9052-b4055ea88771"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 3,
+   "commander_legal": true,
+   "edhrec_rank": 14022,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 3,
+     "has_mana_cost": true,
+     "keywords": [
+      "Recruit"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Bard's Company",
+     "oracle_text": "You may cast this spell as though it had flash if you control a Human.\nOther creatures you control get +1/+1.\nWhenever this creature enters or attacks, recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a 1/1 white Human Soldier creature token.)",
+     "power": "2",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Citizen"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Bard's Company",
+   "oracle_id": "5c5bfbb2-0e63-4e43-b441-c4878983288f",
+   "scryfall_uri": "https://scryfall.com/card/hob/146/bards-company?utm_source=api"
+  },
+  "card_hash": "e6724ed7a4b7868759f2aa6bfe87f17c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 5,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "source_only": true,
+           "zones": {
+            "$set": []
+           }
+          },
+          "text": "cast as though it had flash"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "may cast as though it had flash"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        0,
+        1,
+        3,
+        5,
+        6
+       ]
+      },
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "filter": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "subtypes_all": [
+         "Human"
+        ]
+       },
+       "kind": 5,
+       "text": "you control ..."
+      },
+      "text": "You may cast this spell as though it had flash if you control a Human."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "other_than_source": true,
+         "types_all": 4
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 3,
+      "text": "Other creatures you control get +1/+1."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw a card"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 21,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "discard a card"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 35,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "create a 1/1 white Human Soldier creature token",
+            "token": {
+             "$": "TokenSpec",
+             "colors": 1,
+             "power": {
+              "$": "Value",
+              "constant": 1
+             },
+             "subtypes": [
+              "Human",
+              "Soldier"
+             ],
+             "toughness": {
+              "$": "Value",
+              "constant": 1
+             }
+            }
+           }
+          ],
+          "condition": {
+           "$": "Condition",
+           "filter": {
+            "$": "ObjectFilter",
+            "types_none": 16,
+            "zones": {
+             "$set": []
+            }
+           },
+           "kind": 18,
+           "text": "if you discarded a nonland card this way"
+          },
+          "kind": 1
+         }
+        ],
+        "kind": 0,
+        "text": "recruit"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature enters or attacks, recruit.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1,
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this does one of two things"
+      }
+     }
+    ],
+    "card_hash": "e6724ed7a4b7868759f2aa6bfe87f17c",
+    "face": 0,
+    "face_name": "Bard's Company",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Bard's Company",
+    "oracle_id": "5c5bfbb2-0e63-4e43-b441-c4878983288f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Bard's Company",
+  "oracle_id": "5c5bfbb2-0e63-4e43-b441-c4878983288f"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 26761,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Spell mastery"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Swift Reckoning",
+     "oracle_text": "Spell mastery — If there are two or more instant and/or sorcery cards in your graveyard, you may cast this spell as though it had flash. (You may cast it any time you could cast an instant.)\nDestroy target tapped creature.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Swift Reckoning",
+   "oracle_id": "82b0c006-bf58-4f05-8801-e5d2857a6fd6",
+   "scryfall_uri": "https://scryfall.com/card/uma/39/swift-reckoning?utm_source=api"
+  },
+  "card_hash": "622beeeb7bb88e9f7207354da3dda4c4",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 5,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "source_only": true,
+           "zones": {
+            "$set": []
+           }
+          },
+          "text": "cast as though it had flash"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "may cast as though it had flash"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        0,
+        1,
+        3,
+        5,
+        6
+       ]
+      },
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 2
+        }
+       },
+       "filter": {
+        "$": "ObjectFilter",
+        "owner": 1,
+        "types_any": 192,
+        "zones": {
+         "$set": [
+          3
+         ]
+        }
+       },
+       "kind": 2,
+       "text": "there are ..."
+      },
+      "text": "If there are two or more instant and/or sorcery cards in your graveyard, you may cast this spell as though it had flash."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "tapped": true,
+         "types_all": 4
+        },
+        "text": "destroy"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy target tapped creature."
+     }
+    ],
+    "card_hash": "622beeeb7bb88e9f7207354da3dda4c4",
+    "face": 0,
+    "face_name": "Swift Reckoning",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Swift Reckoning",
+    "oracle_id": "82b0c006-bf58-4f05-8801-e5d2857a6fd6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Swift Reckoning",
+  "oracle_id": "82b0c006-bf58-4f05-8801-e5d2857a6fd6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 20315,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Delirium"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Bloodbraid Marauder",
+     "oracle_text": "This creature can't block.\nDelirium — This spell has cascade as long as there are four or more card types among cards in your graveyard. (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+     "power": "3",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Berserker"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Bloodbraid Marauder",
+   "oracle_id": "25ca4b6c-2c4a-40f1-aee8-3bd373572eb7",
+   "scryfall_uri": "https://scryfall.com/card/mh2/116/bloodbraid-marauder?utm_source=api"
+  },
+  "card_hash": "c5977c457799f194362262ef9092a70a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 23,
+          "subject": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "can't block"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "can't"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature can't block."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "kind": 221,
+            "text": "cascade"
+           }
+          ],
+          "functions_in": {
+           "$set": [
+            4
+           ]
+          },
+          "keyword": "cascade",
+          "kind": 2,
+          "text": "cascade",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             20
+            ]
+           },
+           "functions_in": {
+            "$set": [
+             4
+            ]
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "text": "when you cast this spell"
+          }
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gains cascade"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        4
+       ]
+      },
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 4
+        }
+       },
+       "kind": 2003,
+       "text": "a count among ...",
+       "value": {
+        "$": "Value",
+        "filter": {
+         "$": "ObjectFilter",
+         "owner": 1,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "kind": 22001
+       }
+      },
+      "text": "This spell has cascade as long as there are four or more card types among cards in your graveyard."
+     }
+    ],
+    "card_hash": "c5977c457799f194362262ef9092a70a",
+    "face": 0,
+    "face_name": "Bloodbraid Marauder",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Bloodbraid Marauder",
+    "oracle_id": "25ca4b6c-2c4a-40f1-aee8-3bd373572eb7"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Bloodbraid Marauder",
+  "oracle_id": "25ca4b6c-2c4a-40f1-aee8-3bd373572eb7"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 12302,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Kicker"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Molten Disaster",
+     "oracle_text": "Kicker {R} (You may pay an additional {R} as you cast this spell.)\nIf this spell was kicked, it has split second. (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nMolten Disaster deals X damage to each creature without flying and each player.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Molten Disaster",
+   "oracle_id": "21390513-1ed0-48f2-a7fa-020da8f803c0",
+   "scryfall_uri": "https://scryfall.com/card/c13/117/molten-disaster?utm_source=api"
+  },
+  "card_hash": "d87a6edf1f9d97fbe8867001aa5828c1",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "colors": 8,
+             "kind": 2,
+             "text": "{R}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "keyword": "Kicker",
+       "optional": true,
+       "text": "Kicker {R}"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "keyword": "Kicker",
+      "kind": 3,
+      "text": "Kicker {R}"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "kind": 150,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 2
+            },
+            "restrictions": [
+             {
+              "$": "Restriction",
+              "act": 0,
+              "players": {
+               "$": "PlayerFilter",
+               "scope": 2
+              },
+              "text": "split second: can't cast spells"
+             },
+             {
+              "$": "Restriction",
+              "act": 2,
+              "players": {
+               "$": "PlayerFilter",
+               "scope": 2
+              },
+              "text": "split second: can't activate non-mana abilities"
+             }
+            ],
+            "text": "split second"
+           }
+          ],
+          "functions_in": {
+           "$set": [
+            4
+           ]
+          },
+          "keyword": "split second",
+          "kind": 3,
+          "text": "split second"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gains split second"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        4
+       ]
+      },
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "kind": 14,
+       "text": "it was kicked"
+      },
+      "text": "If this spell was kicked, it has split second."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "damage-to-described-recipients",
+        "text": "this deals X damage to each creature without flying and each player."
+       }
+      ],
+      "kind": 3,
+      "text": "this deals X damage to each creature without flying and each player."
+     }
+    ],
+    "card_hash": "d87a6edf1f9d97fbe8867001aa5828c1",
+    "face": 0,
+    "face_name": "Molten Disaster",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Molten Disaster",
+    "oracle_id": "21390513-1ed0-48f2-a7fa-020da8f803c0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Molten Disaster",
+  "oracle_id": "21390513-1ed0-48f2-a7fa-020da8f803c0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 16887,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Corrupted"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Viral Spawning",
+     "oracle_text": "Create a 3/3 green Phyrexian Beast creature token with toxic 1. (Players dealt combat damage by it also get a poison counter.)\nCorrupted — As long as an opponent has three or more poison counters and this card is in your graveyard, it has flashback {2}{G}. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Viral Spawning",
+   "oracle_id": "9945c7eb-97a9-42df-a051-1ea514973280",
+   "scryfall_uri": "https://scryfall.com/card/one/194/viral-spawning?utm_source=api"
+  },
+  "card_hash": "6bb1233d5953d6b32823410377cf759c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "abilities": [
+          {
+           "$": "Ability",
+           "keyword": "Toxic",
+           "kind": 3,
+           "quality": {
+            "$": "Value",
+            "constant": 1
+           },
+           "text": "toxic"
+          }
+         ],
+         "colors": 16,
+         "name": "Phyrexian",
+         "power": {
+          "$": "Value",
+          "constant": 3
+         },
+         "subtypes": [
+          "Phyrexian",
+          "Beast"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 3
+         }
+        }
+       }
+      ],
+      "kind": 0,
+      "text": "Create a 3/3 green Phyrexian Beast creature token with toxic 1."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "alternative_cost": {
+           "$": "AlternativeCost",
+           "cost": {
+            "$": "Cost",
+            "components": [
+             {
+              "$": "CostComponent",
+              "kind": 0,
+              "mana": {
+               "$": "ManaCost",
+               "symbols": [
+                {
+                 "$": "ManaSymbol",
+                 "generic": 2,
+                 "kind": 0,
+                 "text": "{2}"
+                },
+                {
+                 "$": "ManaSymbol",
+                 "colors": 16,
+                 "kind": 2,
+                 "text": "{G}"
+                }
+               ]
+              }
+             }
+            ]
+           },
+           "from_zone": 3,
+           "keyword": "flashback",
+           "text": "flashback"
+          },
+          "functions_in": {
+           "$set": [
+            3
+           ]
+          },
+          "keyword": "flashback",
+          "kind": 3,
+          "text": "flashback"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gains flashback"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "kind": 20,
+       "operands": [
+        {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 3
+          }
+         },
+         "kind": 2003,
+         "text": "an opponent has poison counters",
+         "value": {
+          "$": "Value",
+          "kind": 8,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 3
+          }
+         }
+        },
+        {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true,
+          "zones": {
+           "$set": [
+            3
+           ]
+          }
+         },
+         "kind": 2,
+         "text": "this card is in your graveyard"
+        }
+       ],
+       "text": "each opponent poison counters is 3 or greater and there are at least 1 object (this permanent itself) in graveyard"
+      },
+      "text": "As long as an opponent has three or more poison counters and this card is in your graveyard, it has flashback {2}{G}."
+     }
+    ],
+    "card_hash": "6bb1233d5953d6b32823410377cf759c",
+    "face": 0,
+    "face_name": "Viral Spawning",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Viral Spawning",
+    "oracle_id": "9945c7eb-97a9-42df-a051-1ea514973280"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Viral Spawning",
+  "oracle_id": "9945c7eb-97a9-42df-a051-1ea514973280"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 4585,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Desert",
+     "oracle_text": "{T}: Add {C}.\n{T}: This land deals 1 damage to target attacking creature. Activate only during the end of combat step.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Desert"
+      ],
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Desert",
+   "oracle_id": "195107ad-879d-4b02-a44a-a3ba70fedf88",
+   "scryfall_uri": "https://scryfall.com/card/afc/233/desert?utm_source=api"
+  },
+  "card_hash": "e5b2a0251faccbb736d2335b5c55b61d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}."
+     },
+     {
+      "$": "Ability",
+      "activation_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 0,
+        "value": {
+         "$": "Value",
+         "constant": 9
+        }
+       },
+       "kind": 13,
+       "text": "only during the end of combat step"
+      },
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "attacking": true,
+         "types_all": 4
+        },
+        "text": "deal damage"
+       },
+       {
+        "$": "Effect",
+        "text": "activate only ..."
+       }
+      ],
+      "kind": 1,
+      "text": "{T}: This land deals 1 damage to target attacking creature. Activate only during the end of combat step."
+     }
+    ],
+    "card_hash": "e5b2a0251faccbb736d2335b5c55b61d",
+    "face": 0,
+    "face_name": "Desert",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Desert",
+    "oracle_id": "195107ad-879d-4b02-a44a-a3ba70fedf88"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Desert",
+  "oracle_id": "195107ad-879d-4b02-a44a-a3ba70fedf88"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 25995,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Merfolk of the Pearl Trident",
+     "oracle_text": "",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Merfolk"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Merfolk of the Pearl Trident",
+   "oracle_id": "218d9277-c179-4de3-9c7f-79b5a6d4fa38",
+   "scryfall_uri": "https://scryfall.com/card/m13/60/merfolk-of-the-pearl-trident?utm_source=api"
+  },
+  "card_hash": "64f4087d2ae4ffdd277cb9ddd28d0e2e",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "64f4087d2ae4ffdd277cb9ddd28d0e2e",
+    "face": 0,
+    "face_name": "Merfolk of the Pearl Trident",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Merfolk of the Pearl Trident",
+    "oracle_id": "218d9277-c179-4de3-9c7f-79b5a6d4fa38"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Merfolk of the Pearl Trident",
+  "oracle_id": "218d9277-c179-4de3-9c7f-79b5a6d4fa38"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 2229,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Shock",
+     "oracle_text": "Shock deals 2 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Shock",
+   "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+   "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+  },
+  "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to any target."
+     }
+    ],
+    "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+    "face": 0,
+    "face_name": "Shock",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shock",
+    "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shock",
+  "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 798,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "text": "{0}"
+       }
+      ]
+     },
+     "name": "Ornithopter",
+     "oracle_text": "Flying",
+     "power": "0",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Thopter"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Ornithopter",
+   "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+   "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+  },
+  "card_hash": "3fa7d66a82f26be4b47835075b6dca57",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     }
+    ],
+    "card_hash": "3fa7d66a82f26be4b47835075b6dca57",
+    "face": 0,
+    "face_name": "Ornithopter",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ornithopter",
+    "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ornithopter",
+  "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 6330,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Divination",
+     "oracle_text": "Draw two cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Divination",
+   "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+   "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+  },
+  "card_hash": "447c59487dc6c2e341d38d58da914c11",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw two cards."
+     }
+    ],
+    "card_hash": "447c59487dc6c2e341d38d58da914c11",
+    "face": 0,
+    "face_name": "Divination",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Divination",
+    "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Divination",
+  "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 5251,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Pacifism",
+     "oracle_text": "Enchant creature\nEnchanted creature can't attack or block.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Pacifism",
+   "oracle_id": "5f5e0b10-c8cf-450c-bfd3-bcb0528ec330",
+   "scryfall_uri": "https://scryfall.com/card/msc/575/pacifism?utm_source=api"
+  },
+  "card_hash": "879ff5b62b1a3ead3e754c36b9594f25",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "Enchant creature"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 20,
+          "subject": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "can't attack"
+         },
+         {
+          "$": "Restriction",
+          "act": 23,
+          "subject": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "can't block"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "can't"
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted creature can't attack or block."
+     }
+    ],
+    "card_hash": "879ff5b62b1a3ead3e754c36b9594f25",
+    "face": 0,
+    "face_name": "Pacifism",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Pacifism",
+    "oracle_id": "5f5e0b10-c8cf-450c-bfd3-bcb0528ec330"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Pacifism",
+  "oracle_id": "5f5e0b10-c8cf-450c-bfd3-bcb0528ec330"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 17432,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Elite Vanguard",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Soldier"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Elite Vanguard",
+   "oracle_id": "b3b9a87d-cb95-435c-90b6-037406cab32e",
+   "scryfall_uri": "https://scryfall.com/card/ema/8/elite-vanguard?utm_source=api"
+  },
+  "card_hash": "2f19a9bfc4f7da35d6e49f9cda2534ef",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "2f19a9bfc4f7da35d6e49f9cda2534ef",
+    "face": 0,
+    "face_name": "Elite Vanguard",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Elite Vanguard",
+    "oracle_id": "b3b9a87d-cb95-435c-90b6-037406cab32e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Elite Vanguard",
+  "oracle_id": "b3b9a87d-cb95-435c-90b6-037406cab32e"
+ }
+]

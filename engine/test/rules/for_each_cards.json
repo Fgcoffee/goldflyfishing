@@ -1,0 +1,4182 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1151,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Grasp of Fate",
+     "oracle_text": "When this enchantment enters, for each opponent, exile up to one target nonland permanent that player controls until this enchantment leaves the battlefield. (Those permanents return under their owners' control.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Grasp of Fate",
+   "oracle_id": "1b26a54f-6c27-4940-b77e-2a66175c5eff",
+   "scryfall_uri": "https://scryfall.com/card/cmm/823/grasp-of-fate?utm_source=api"
+  },
+  "card_hash": "9904aabbbf835d26b855693bbce81174",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 2,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 3
+         }
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 5,
+          "is_targeted": true,
+          "kind": 30,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 4,
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_none": 16,
+           "up_to": true
+          },
+          "text": "exile until this leaves"
+         }
+        ],
+        "kind": 2,
+        "text": "for each ..."
+       }
+      ],
+      "kind": 2,
+      "text": "When this enchantment enters, for each opponent, exile up to one target nonland permanent that player controls until this enchantment leaves the battlefield.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "9904aabbbf835d26b855693bbce81174",
+    "face": 0,
+    "face_name": "Grasp of Fate",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grasp of Fate",
+    "oracle_id": "1b26a54f-6c27-4940-b77e-2a66175c5eff"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grasp of Fate",
+  "oracle_id": "1b26a54f-6c27-4940-b77e-2a66175c5eff"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 4667,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Blatant Thievery",
+     "oracle_text": "For each opponent, gain control of target permanent that player controls.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 7,
+   "name": "Blatant Thievery",
+   "oracle_id": "8bb51dd2-cc62-48ea-ae8e-52351073a8c9",
+   "scryfall_uri": "https://scryfall.com/card/c15/87/blatant-thievery?utm_source=api"
+  },
+  "card_hash": "320031dcae390fa4a453eee4e144fc56",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 2,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 3
+         }
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 0,
+          "is_targeted": true,
+          "kind": 77,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 4
+          },
+          "text": "gain control"
+         }
+        ],
+        "kind": 2,
+        "text": "for each ..."
+       }
+      ],
+      "kind": 0,
+      "text": "For each opponent, gain control of target permanent that player controls."
+     }
+    ],
+    "card_hash": "320031dcae390fa4a453eee4e144fc56",
+    "face": 0,
+    "face_name": "Blatant Thievery",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Blatant Thievery",
+    "oracle_id": "8bb51dd2-cc62-48ea-ae8e-52351073a8c9"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Blatant Thievery",
+  "oracle_id": "8bb51dd2-cc62-48ea-ae8e-52351073a8c9"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 7161,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Mass Mutiny",
+     "oracle_text": "For each opponent, gain control of up to one target creature that player controls until end of turn. Untap those creatures. They gain haste until end of turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Mass Mutiny",
+   "oracle_id": "d96763a0-6a6e-4520-899a-468b4bb307c8",
+   "scryfall_uri": "https://scryfall.com/card/otc/174/mass-mutiny?utm_source=api"
+  },
+  "card_hash": "b45b4dd90de87bc508e7bcef65bec3d7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 2,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 3
+         }
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 1,
+          "is_targeted": true,
+          "kind": 77,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 4,
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 4,
+           "up_to": true
+          },
+          "text": "gain control"
+         }
+        ],
+        "kind": 2,
+        "text": "for each ..."
+       },
+       {
+        "$": "Effect",
+        "kind": 71,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true,
+         "types_all": 4
+        },
+        "text": "tap/untap"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "haste",
+          "kind": 3,
+          "text": "haste"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "gains haste"
+       }
+      ],
+      "kind": 0,
+      "text": "For each opponent, gain control of up to one target creature that player controls until end of turn. Untap those creatures. They gain haste until end of turn."
+     }
+    ],
+    "card_hash": "b45b4dd90de87bc508e7bcef65bec3d7",
+    "face": 0,
+    "face_name": "Mass Mutiny",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mass Mutiny",
+    "oracle_id": "d96763a0-6a6e-4520-899a-468b4bb307c8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mass Mutiny",
+  "oracle_id": "d96763a0-6a6e-4520-899a-468b4bb307c8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 18838,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "March of Souls",
+     "oracle_text": "Destroy all creatures. They can't be regenerated. For each creature destroyed this way, its controller creates a 1/1 white Spirit creature token with flying.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "March of Souls",
+   "oracle_id": "bca7101b-e74b-42af-ac63-1b3defb4137d",
+   "scryfall_uri": "https://scryfall.com/card/pls/10/march-of-souls?utm_source=api"
+  },
+  "card_hash": "4591bfb434cf0ba0edc4795b632b3fbf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "destroy"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 64,
+          "subject": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "can't be_regenerated"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "can't"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "types_all": 4
+         },
+         "kind": 2
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 13003
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "colors": 1,
+           "keywords": [
+            "flying"
+           ],
+           "name": "Spirit",
+           "power": {
+            "$": "Value",
+            "constant": 1
+           },
+           "subtypes": [
+            "Spirit"
+           ],
+           "toughness": {
+            "$": "Value",
+            "constant": 1
+           }
+          }
+         }
+        ],
+        "kind": 2,
+        "text": "for each ..."
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy all creatures. They can't be regenerated. For each creature destroyed this way, its controller creates a 1/1 white Spirit creature token with flying."
+     }
+    ],
+    "card_hash": "4591bfb434cf0ba0edc4795b632b3fbf",
+    "face": 0,
+    "face_name": "March of Souls",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "March of Souls",
+    "oracle_id": "bca7101b-e74b-42af-ac63-1b3defb4137d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "March of Souls",
+  "oracle_id": "bca7101b-e74b-42af-ac63-1b3defb4137d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 25957,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Strive"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Hour of Need",
+     "oracle_text": "Strive — This spell costs {1}{U} more to cast for each target beyond the first.\nExile any number of target creatures. For each creature exiled this way, its controller creates a 4/4 blue Sphinx creature token with flying.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Hour of Need",
+   "oracle_id": "2002dd67-2347-4869-98de-299074206684",
+   "scryfall_uri": "https://scryfall.com/card/jou/40/hour-of-need?utm_source=api"
+  },
+  "card_hash": "09ced0cf54b54ed8b500db57d3b09ba6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "spell-cost-increase",
+        "text": "This spell costs {1}{U} more to cast for each target beyond the first."
+       }
+      ],
+      "kind": 3,
+      "text": "This spell costs {1}{U} more to cast for each target beyond the first."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "up_to": true
+        },
+        "text": "exile"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "types_all": 4
+         },
+         "kind": 2
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 13003
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "colors": 2,
+           "keywords": [
+            "flying"
+           ],
+           "name": "Sphinx",
+           "power": {
+            "$": "Value",
+            "constant": 4
+           },
+           "subtypes": [
+            "Sphinx"
+           ],
+           "toughness": {
+            "$": "Value",
+            "constant": 4
+           }
+          }
+         }
+        ],
+        "kind": 2,
+        "text": "for each ..."
+       }
+      ],
+      "kind": 0,
+      "text": "Exile any number of target creatures. For each creature exiled this way, its controller creates a 4/4 blue Sphinx creature token with flying."
+     }
+    ],
+    "card_hash": "09ced0cf54b54ed8b500db57d3b09ba6",
+    "face": 0,
+    "face_name": "Hour of Need",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hour of Need",
+    "oracle_id": "2002dd67-2347-4869-98de-299074206684"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hour of Need",
+  "oracle_id": "2002dd67-2347-4869-98de-299074206684"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 556,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Second Harvest",
+     "oracle_text": "For each token you control, create a token that's a copy of that permanent.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Second Harvest",
+   "oracle_id": "61a6341e-0d36-44b6-8026-9c87c8ef61cb",
+   "scryfall_uri": "https://scryfall.com/card/inr/213/second-harvest?utm_source=api"
+  },
+  "card_hash": "fa027c8dfc006a0823104bbd5b7273a7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "is_token": true
+         },
+         "kind": 2
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "create a token copy",
+          "token": {
+           "$": "TokenSpec",
+           "copy_of": {
+            "$": "ObjectFilter",
+            "remembered": true
+           }
+          }
+         }
+        ],
+        "kind": 2,
+        "text": "for each ..."
+       }
+      ],
+      "kind": 0,
+      "text": "For each token you control, create a token that's a copy of that permanent."
+     }
+    ],
+    "card_hash": "fa027c8dfc006a0823104bbd5b7273a7",
+    "face": 0,
+    "face_name": "Second Harvest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Second Harvest",
+    "oracle_id": "61a6341e-0d36-44b6-8026-9c87c8ef61cb"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Second Harvest",
+  "oracle_id": "61a6341e-0d36-44b6-8026-9c87c8ef61cb"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 3669,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 7,
+        "kind": 0,
+        "text": "{7}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Clone Legion",
+     "oracle_text": "For each creature target player controls, create a token that's a copy of that creature.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 9,
+   "name": "Clone Legion",
+   "oracle_id": "690bd111-5b32-4156-b650-9afad3d6ef3d",
+   "scryfall_uri": "https://scryfall.com/card/ncc/215/clone-legion?utm_source=api"
+  },
+  "card_hash": "b6f6b43c852ea17519aa294180bce417",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 4,
+          "types_all": 4
+         },
+         "kind": 2
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "create a token copy",
+          "token": {
+           "$": "TokenSpec",
+           "copy_of": {
+            "$": "ObjectFilter",
+            "remembered": true
+           }
+          }
+         }
+        ],
+        "is_targeted": true,
+        "kind": 2,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 4
+        },
+        "text": "for each ..."
+       }
+      ],
+      "kind": 0,
+      "text": "For each creature target player controls, create a token that's a copy of that creature."
+     }
+    ],
+    "card_hash": "b6f6b43c852ea17519aa294180bce417",
+    "face": 0,
+    "face_name": "Clone Legion",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Clone Legion",
+    "oracle_id": "690bd111-5b32-4156-b650-9afad3d6ef3d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Clone Legion",
+  "oracle_id": "690bd111-5b32-4156-b650-9afad3d6ef3d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 10,
+   "commander_legal": true,
+   "edhrec_rank": 17908,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 10,
+     "has_mana_cost": true,
+     "keywords": [
+      "Treasure"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Culmination of Studies",
+     "oracle_text": "Exile the top X cards of your library. For each land card exiled this way, create a Treasure token. For each blue card exiled this way, draw a card. For each red card exiled this way, Culmination of Studies deals 1 damage to each opponent.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Culmination of Studies",
+   "oracle_id": "d4e124af-d335-4c42-b60a-fe578f69f7ed",
+   "scryfall_uri": "https://scryfall.com/card/stx/173/culmination-of-studies?utm_source=api"
+  },
+  "card_hash": "e7fd99191929fd0e15f940d5233c1c8f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 1
+        },
+        "from_zone": 0,
+        "kind": 30,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "exile from the top of a library"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "types_all": 16,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 2
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "name": "Treasure",
+           "subtypes": [
+            "Treasure"
+           ],
+           "types": 1
+          }
+         }
+        ],
+        "kind": 2,
+        "text": "for each ..."
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "colors_any": 2,
+          "remembered": true,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 2
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         }
+        ],
+        "kind": 2,
+        "text": "for each ..."
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "colors_any": 8,
+          "remembered": true,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 2
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 50,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 3
+          },
+          "text": "deal damage"
+         }
+        ],
+        "kind": 2,
+        "text": "for each ..."
+       }
+      ],
+      "kind": 0,
+      "text": "Exile the top X cards of your library. For each land card exiled this way, create a Treasure token. For each blue card exiled this way, draw a card. For each red card exiled this way, this deals 1 damage to each opponent."
+     }
+    ],
+    "card_hash": "e7fd99191929fd0e15f940d5233c1c8f",
+    "face": 0,
+    "face_name": "Culmination of Studies",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Culmination of Studies",
+    "oracle_id": "d4e124af-d335-4c42-b60a-fe578f69f7ed"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Culmination of Studies",
+  "oracle_id": "d4e124af-d335-4c42-b60a-fe578f69f7ed"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 22660,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Nature's Resurgence",
+     "oracle_text": "Each player draws a card for each creature card in their graveyard.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Nature's Resurgence",
+   "oracle_id": "276f49ee-7cf3-4a4d-9b14-74aedcbef69f",
+   "scryfall_uri": "https://scryfall.com/card/7ed/259/natures-resurgence?utm_source=api"
+  },
+  "card_hash": "0511f5038a78d4463a5de0c5210012c5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "owner": 4,
+          "types_all": 4,
+          "zones": {
+           "$set": [
+            3
+           ]
+          }
+         },
+         "kind": 2
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Each player draws a card for each creature card in their graveyard."
+     }
+    ],
+    "card_hash": "0511f5038a78d4463a5de0c5210012c5",
+    "face": 0,
+    "face_name": "Nature's Resurgence",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Nature's Resurgence",
+    "oracle_id": "276f49ee-7cf3-4a4d-9b14-74aedcbef69f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Nature's Resurgence",
+  "oracle_id": "276f49ee-7cf3-4a4d-9b14-74aedcbef69f"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 21883,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Waiting in the Weeds",
+     "oracle_text": "Each player creates a 1/1 green Cat creature token for each untapped Forest they control.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Waiting in the Weeds",
+   "oracle_id": "5a61d51e-1a3f-49f6-9a94-a708dd6f69df",
+   "scryfall_uri": "https://scryfall.com/card/6ed/266/waiting-in-the-weeds?utm_source=api"
+  },
+  "card_hash": "a4552014e9c8806acfbccd6c07e2237f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 4,
+          "subtypes_all": [
+           "Forest"
+          ],
+          "tapped": false
+         },
+         "kind": 2
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 16,
+         "name": "Cat",
+         "power": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes": [
+          "Cat"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       }
+      ],
+      "kind": 0,
+      "text": "Each player creates a 1/1 green Cat creature token for each untapped Forest they control."
+     }
+    ],
+    "card_hash": "a4552014e9c8806acfbccd6c07e2237f",
+    "face": 0,
+    "face_name": "Waiting in the Weeds",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Waiting in the Weeds",
+    "oracle_id": "5a61d51e-1a3f-49f6-9a94-a708dd6f69df"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Waiting in the Weeds",
+  "oracle_id": "5a61d51e-1a3f-49f6-9a94-a708dd6f69df"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 10176,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 6,
+        "kind": 0,
+        "text": "{6}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Overwhelming Forces",
+     "oracle_text": "Destroy all creatures target opponent controls. Draw a card for each creature destroyed this way.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 8,
+   "name": "Overwhelming Forces",
+   "oracle_id": "bdccceb6-ad3c-4a75-a8a6-ca796ede4185",
+   "scryfall_uri": "https://scryfall.com/card/me4/92/overwhelming-forces?utm_source=api"
+  },
+  "card_hash": "90c863438812032ed88117e9ace61fb7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 5
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 4,
+         "types_all": 4
+        },
+        "text": "destroy"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "types_all": 4
+         },
+         "kind": 2
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy all creatures target opponent controls. Draw a card for each creature destroyed this way."
+     }
+    ],
+    "card_hash": "90c863438812032ed88117e9ace61fb7",
+    "face": 0,
+    "face_name": "Overwhelming Forces",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Overwhelming Forces",
+    "oracle_id": "bdccceb6-ad3c-4a75-a8a6-ca796ede4185"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Overwhelming Forces",
+  "oracle_id": "bdccceb6-ad3c-4a75-a8a6-ca796ede4185"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 29728,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Crash Landing",
+     "oracle_text": "Target creature with flying loses flying until end of turn. Crash Landing deals damage to that creature equal to the number of Forests you control.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Crash Landing",
+   "oracle_id": "5d36e5ee-1e23-48fe-ad13-081cc153342b",
+   "scryfall_uri": "https://scryfall.com/card/gpt/82/crash-landing?utm_source=api"
+  },
+  "card_hash": "f3629c20b95c3b98a3081f2a8e55362f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "is_targeted": true,
+        "keywords": [
+         "flying"
+        ],
+        "kind": 144,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_keyword": [
+          "flying"
+         ],
+         "types_all": 4
+        },
+        "text": "loses flying"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "subtypes_all": [
+           "Forest"
+          ]
+         },
+         "kind": 2
+        },
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 0,
+      "text": "Target creature with flying loses flying until end of turn. this deals damage to that creature equal to the number of Forests you control."
+     }
+    ],
+    "card_hash": "f3629c20b95c3b98a3081f2a8e55362f",
+    "face": 0,
+    "face_name": "Crash Landing",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Crash Landing",
+    "oracle_id": "5d36e5ee-1e23-48fe-ad13-081cc153342b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Crash Landing",
+  "oracle_id": "5d36e5ee-1e23-48fe-ad13-081cc153342b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 22189,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hellion Eruption",
+     "oracle_text": "Sacrifice all creatures you control, then create that many 4/4 red Hellion creature tokens.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Hellion Eruption",
+   "oracle_id": "e1894a57-0faa-4e0d-8ab9-e4785f0457a4",
+   "scryfall_uri": "https://scryfall.com/card/pca/45/hellion-eruption?utm_source=api"
+  },
+  "card_hash": "f70a852a5d5da1e4204988812e7ba57c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 31,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "sacrifice"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 25
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 8,
+         "name": "Hellion",
+         "power": {
+          "$": "Value",
+          "constant": 4
+         },
+         "subtypes": [
+          "Hellion"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 4
+         }
+        }
+       }
+      ],
+      "kind": 0,
+      "text": "Sacrifice all creatures you control, then create that many 4/4 red Hellion creature tokens."
+     }
+    ],
+    "card_hash": "f70a852a5d5da1e4204988812e7ba57c",
+    "face": 0,
+    "face_name": "Hellion Eruption",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hellion Eruption",
+    "oracle_id": "e1894a57-0faa-4e0d-8ab9-e4785f0457a4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hellion Eruption",
+  "oracle_id": "e1894a57-0faa-4e0d-8ab9-e4785f0457a4"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 3254,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Menace"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "God-Eternal Bontu",
+     "oracle_text": "Menace\nWhen God-Eternal Bontu enters, sacrifice any number of other permanents, then draw that many cards.\nWhen God-Eternal Bontu dies or is put into exile from the battlefield, you may put her into her owner's library third from the top.",
+     "power": "5",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Zombie",
+       "God"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "God-Eternal Bontu",
+   "oracle_id": "183891b0-b5ec-47f4-8d09-b9d3cfc4e7f1",
+   "scryfall_uri": "https://scryfall.com/card/eoc/83/god-eternal-bontu?utm_source=api"
+  },
+  "card_hash": "6afc27d330e228a39b69104a793335b0",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Menace",
+      "kind": 3,
+      "text": "Menace"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 31,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "other_than_source": true,
+         "up_to": true
+        },
+        "text": "sacrifice"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 25
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "When this enters, sacrifice any number of other permanents, then draw that many cards.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-triggered-you-may-put",
+        "text": "you may put her into her owner's library third from the top ."
+       }
+      ],
+      "kind": 2,
+      "text": "When this dies or is put into exile from the battlefield, you may put her into her owner's library third from the top.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         2
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever something leaves the battlefield for exile/graveyard",
+       "to_zones": {
+        "$set": [
+         3,
+         5
+        ]
+       },
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "6afc27d330e228a39b69104a793335b0",
+    "face": 0,
+    "face_name": "God-Eternal Bontu",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "consumed": 12,
+      "reason": "not fully consumed",
+      "remaining": [
+       "you",
+       "may",
+       "put",
+       "her",
+       "into",
+       "her",
+       "owner's",
+       "library",
+       "third",
+       "from",
+       "the",
+       "top",
+       "."
+      ],
+      "rule": "triggered",
+      "text": "When this dies or is put into exile from the battlefield, you may put her into her owner's library third from the top."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "God-Eternal Bontu",
+    "oracle_id": "183891b0-b5ec-47f4-8d09-b9d3cfc4e7f1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "God-Eternal Bontu",
+  "oracle_id": "183891b0-b5ec-47f4-8d09-b9d3cfc4e7f1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 6,
+   "commander_legal": true,
+   "edhrec_rank": 12431,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 6,
+     "has_mana_cost": true,
+     "keywords": [
+      "Lifelink"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Horrid Shadowspinner",
+     "oracle_text": "Lifelink\nWhenever this creature attacks, you may draw cards equal to its power. If you do, discard that many cards.",
+     "power": "2",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Horror"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Horrid Shadowspinner",
+   "oracle_id": "5fcbb5d3-71d1-4946-b806-ba6376338eba",
+   "scryfall_uri": "https://scryfall.com/card/mh3/188/horrid-shadowspinner?utm_source=api"
+  },
+  "card_hash": "a733a677aa737aab9f79ffa1c29b8f2a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Lifelink",
+      "kind": 3,
+      "text": "Lifelink"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 3
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 25
+          },
+          "kind": 21,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "discard"
+         }
+        ],
+        "kind": 204,
+        "text": "if you do"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature attacks, you may draw cards equal to its power. If you do, discard that many cards.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     }
+    ],
+    "card_hash": "a733a677aa737aab9f79ffa1c29b8f2a",
+    "face": 0,
+    "face_name": "Horrid Shadowspinner",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Horrid Shadowspinner",
+    "oracle_id": "5fcbb5d3-71d1-4946-b806-ba6376338eba"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Horrid Shadowspinner",
+  "oracle_id": "5fcbb5d3-71d1-4946-b806-ba6376338eba"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 4607,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Treasure",
+      "Crew",
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "RMS Titanic",
+     "oracle_text": "Flying, trample\nWhen RMS Titanic deals combat damage to a player, sacrifice it and create that many Treasure tokens.\nCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)",
+     "power": "7",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Vehicle"
+      ],
+      "supertypes": 2,
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "RMS Titanic",
+   "oracle_id": "6754753d-790e-4a95-a150-76741c4a02d4",
+   "scryfall_uri": "https://scryfall.com/card/who/93/rms-titanic?utm_source=api"
+  },
+  "card_hash": "48d9121a52d815e2558cb0df239b8d15",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "trample",
+      "kind": 3,
+      "text": "trample"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 31,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "sacrifice"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 25
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "name": "Treasure",
+         "subtypes": [
+          "Treasure"
+         ],
+         "types": 1
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "When this deals combat damage to a player, sacrifice it and create that many Treasure tokens.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         61
+        ]
+       },
+       "source": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this deals combat damage to a player",
+       "to_player": true
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 3
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "other_than_source": true,
+          "types_all": 4
+         },
+         "kind": 3,
+         "text": "tap other untapped creatures you control with total power 3 or greater (crew)",
+         "total_power": true
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": {
+         "$int": 1
+        },
+        "kind": 146,
+        "text": "becomes an artifact creature until end of turn",
+        "types": 4
+       }
+      ],
+      "keyword": "Crew",
+      "kind": 1,
+      "text": "Crew 3"
+     }
+    ],
+    "card_hash": "48d9121a52d815e2558cb0df239b8d15",
+    "face": 0,
+    "face_name": "RMS Titanic",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "RMS Titanic",
+    "oracle_id": "6754753d-790e-4a95-a150-76741c4a02d4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "RMS Titanic",
+  "oracle_id": "6754753d-790e-4a95-a150-76741c4a02d4"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 1756,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Transform",
+      "Treasure"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Fable of the Mirror-Breaker",
+     "oracle_text": "(As this Saga enters and after your draw step, add a lore counter.)\nI — Create a 2/2 red Goblin Shaman creature token with \"Whenever this token attacks, create a Treasure token.\"\nII — You may discard up to two cards. If you do, draw that many cards.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Saga"
+      ],
+      "types": 8
+     }
+    },
+    {
+     "$": "FaceDef",
+     "color_indicator": 8,
+     "colors": 8,
+     "has_mana_cost": false,
+     "keywords": [
+      "Transform",
+      "Treasure"
+     ],
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Reflection of Kiki-Jiki",
+     "oracle_text": "{1}, {T}: Create a token that's a copy of another target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Goblin",
+       "Shaman"
+      ],
+      "types": 12
+     }
+    }
+   ],
+   "layout": 3,
+   "mana_value": 3,
+   "name": "Fable of the Mirror-Breaker // Reflection of Kiki-Jiki",
+   "oracle_id": "c0957e5e-c71b-439c-931c-9f55d2f76ace",
+   "scryfall_uri": "https://scryfall.com/card/neo/141/fable-of-the-mirror-breaker-reflection-of-kiki-jiki?utm_source=api"
+  },
+  "card_hash": "22e362e21d3c41b4342642499f4a2b14",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "chapter": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "abilities": [
+          {
+           "$": "Ability",
+           "effects": [
+            {
+             "$": "Effect",
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "kind": 35,
+             "players": {
+              "$": "PlayerFilter"
+             },
+             "text": "create token",
+             "token": {
+              "$": "TokenSpec",
+              "name": "Treasure",
+              "subtypes": [
+               "Treasure"
+              ],
+              "types": 1
+             }
+            }
+           ],
+           "kind": 2,
+           "text": "Whenever this token attacks , create a Treasure token .",
+           "trigger": {
+            "$": "TriggerCondition",
+            "event_kinds": {
+             "$set": [
+              101
+             ]
+            },
+            "subject": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "when this attacks"
+           }
+          }
+         ],
+         "colors": 8,
+         "name": "Goblin",
+         "power": {
+          "$": "Value",
+          "constant": 2
+         },
+         "subtypes": [
+          "Goblin",
+          "Shaman"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 2
+         }
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "Create a 2/2 red Goblin Shaman creature token with \"Whenever this token attacks, create a Treasure token.\"",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 1,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 1"
+      }
+     },
+     {
+      "$": "Ability",
+      "chapter": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 21,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 2
+           },
+           "up_to": true,
+           "zones": {
+            "$set": []
+           }
+          },
+          "text": "discard"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 25
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         }
+        ],
+        "kind": 204,
+        "text": "if you do"
+       }
+      ],
+      "kind": 2,
+      "text": "You may discard up to two cards. If you do, draw that many cards.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 2,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 2"
+      }
+     },
+     {
+      "$": "Ability",
+      "chapter": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "exile"
+       },
+       {
+        "$": "Effect",
+        "kind": 33,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "return",
+        "zone": 2
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 79,
+        "text": "transformed"
+       }
+      ],
+      "kind": 2,
+      "text": "Exile this Saga, then return it to the battlefield transformed under your control.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 3,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 3"
+      }
+     }
+    ],
+    "card_hash": "22e362e21d3c41b4342642499f4a2b14",
+    "face": 0,
+    "face_name": "Fable of the Mirror-Breaker",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Fable of the Mirror-Breaker // Reflection of Kiki-Jiki",
+    "oracle_id": "c0957e5e-c71b-439c-931c-9f55d2f76ace"
+   },
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "drawback"
+        ],
+        "kind": 998,
+        "rule": "unread-activated-except-it-has",
+        "text": "except it has haste . Sacrifice it at the beginning of the next end step ."
+       }
+      ],
+      "kind": 1,
+      "text": "{1}, {T}: Create a token that's a copy of another target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step."
+     }
+    ],
+    "card_hash": "22e362e21d3c41b4342642499f4a2b14",
+    "face": 1,
+    "face_name": "Reflection of Kiki-Jiki",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "consumed": 14,
+      "reason": "not fully consumed",
+      "remaining": [
+       "except",
+       "it",
+       "has",
+       "haste",
+       ".",
+       "Sacrifice",
+       "it",
+       "at",
+       "the",
+       "beginning",
+       "of",
+       "the",
+       "next",
+       "end",
+       "step",
+       "."
+      ],
+      "rule": "activated",
+      "text": "{1}, {T}: Create a token that's a copy of another target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Fable of the Mirror-Breaker // Reflection of Kiki-Jiki",
+    "oracle_id": "c0957e5e-c71b-439c-931c-9f55d2f76ace"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Fable of the Mirror-Breaker // Reflection of Kiki-Jiki",
+  "oracle_id": "c0957e5e-c71b-439c-931c-9f55d2f76ace"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 24211,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Amnesia",
+     "oracle_text": "Target player reveals their hand and discards all nonland cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Amnesia",
+   "oracle_id": "8345187a-a210-49d7-bdce-10fb2909e050",
+   "scryfall_uri": "https://scryfall.com/card/me1/29/amnesia?utm_source=api"
+  },
+  "card_hash": "db185fb2d669ccfc92ff06bd5bb3149b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "from_zone": 1,
+        "is_targeted": true,
+        "kind": 25,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 4
+        },
+        "text": "reveal hand"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 21,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13008
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "types_none": 16,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "discard"
+       }
+      ],
+      "kind": 0,
+      "text": "Target player reveals their hand and discards all nonland cards."
+     }
+    ],
+    "card_hash": "db185fb2d669ccfc92ff06bd5bb3149b",
+    "face": 0,
+    "face_name": "Amnesia",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Amnesia",
+    "oracle_id": "8345187a-a210-49d7-bdce-10fb2909e050"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Amnesia",
+  "oracle_id": "8345187a-a210-49d7-bdce-10fb2909e050"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 6821,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Ninjutsu"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Dokuchi Silencer",
+     "oracle_text": "Ninjutsu {1}{B} ({1}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, you may discard a creature card. When you do, destroy target creature or planeswalker that player controls.",
+     "power": "2",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Ninja"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Dokuchi Silencer",
+   "oracle_id": "d377b28f-c887-4937-9f14-74484b612551",
+   "scryfall_uri": "https://scryfall.com/card/neo/95/dokuchi-silencer?utm_source=api"
+  },
+  "card_hash": "7f880b4211534a688f02aa9ca9c5d323",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "activation_condition": {
+       "$": "Condition",
+       "kind": 20,
+       "operands": [
+        {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 6
+          }
+         },
+         "kind": 13
+        },
+        {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 3,
+          "value": {
+           "$": "Value",
+           "constant": 9
+          }
+         },
+         "kind": 13
+        }
+       ],
+       "text": "only once blockers have been declared"
+      },
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 4,
+            "kind": 2,
+            "text": "{B}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "attacking": true,
+          "blocked": false,
+          "controller": 1,
+          "types_all": 4
+         },
+         "kind": 15,
+         "text": "return an unblocked attacking creature you control to its owner's hand"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "tapped",
+         "attacking"
+        ],
+        "kind": 33,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true,
+         "zones": {
+          "$set": [
+           1
+          ]
+         }
+        },
+        "text": "put this onto the battlefield tapped and attacking"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Ninjutsu",
+      "kind": 1,
+      "text": "Ninjutsu {1}{B}"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 21,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 4,
+           "zones": {
+            "$set": []
+           }
+          },
+          "text": "discard"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "kind": 29,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 4,
+           "types_any": 36
+          },
+          "text": "destroy"
+         }
+        ],
+        "kind": 219,
+        "text": "when you do"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature deals combat damage to a player, you may discard a creature card. When you do, destroy target creature or planeswalker that player controls.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         61
+        ]
+       },
+       "source": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this deals combat damage to a player",
+       "to_player": true
+      }
+     }
+    ],
+    "card_hash": "7f880b4211534a688f02aa9ca9c5d323",
+    "face": 0,
+    "face_name": "Dokuchi Silencer",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Dokuchi Silencer",
+    "oracle_id": "d377b28f-c887-4937-9f14-74484b612551"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Dokuchi Silencer",
+  "oracle_id": "d377b28f-c887-4937-9f14-74484b612551"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 22075,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Laquatus's Creativity",
+     "oracle_text": "Target player draws cards equal to the number of cards in their hand, then discards that many cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Laquatus's Creativity",
+   "oracle_id": "d4a73cee-659b-4e1a-8821-a8d0a31c749f",
+   "scryfall_uri": "https://scryfall.com/card/ody/88/laquatuss-creativity?utm_source=api"
+  },
+  "card_hash": "81540ac0eae787899119c61410e41c89",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "owner": 4,
+          "zones": {
+           "$set": [
+            1
+           ]
+          }
+         },
+         "kind": 2
+        },
+        "is_targeted": true,
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 4
+        },
+        "text": "draw"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 25
+        },
+        "kind": 21,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13008
+        },
+        "text": "discard"
+       }
+      ],
+      "kind": 0,
+      "text": "Target player draws cards equal to the number of cards in their hand, then discards that many cards."
+     }
+    ],
+    "card_hash": "81540ac0eae787899119c61410e41c89",
+    "face": 0,
+    "face_name": "Laquatus's Creativity",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Laquatus's Creativity",
+    "oracle_id": "d4a73cee-659b-4e1a-8821-a8d0a31c749f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Laquatus's Creativity",
+  "oracle_id": "d4a73cee-659b-4e1a-8821-a8d0a31c749f"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 12,
+   "commander_legal": true,
+   "edhrec_rank": 28261,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 12,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 12,
+        "kind": 5,
+        "text": "{B/R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 12,
+        "kind": 5,
+        "text": "{B/R}"
+       }
+      ]
+     },
+     "name": "Tyrannize",
+     "oracle_text": "Target player discards their hand unless they pay 7 life.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Tyrannize",
+   "oracle_id": "27da0af7-85d3-42aa-9426-b86c5e464f81",
+   "scryfall_uri": "https://scryfall.com/card/shm/201/tyrannize?utm_source=api"
+  },
+  "card_hash": "63664e046d627e035620a01dbe9ec0c0",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 7,
+           "players": {
+            "$": "PlayerFilter",
+            "scope": 4
+           }
+          },
+          "is_targeted": true,
+          "kind": 21,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 4
+          },
+          "text": "discard your hand"
+         }
+        ],
+        "kind": 6,
+        "pay_cost": {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "amount": {
+            "$": "Value",
+            "constant": 7
+           },
+           "kind": 30,
+           "text": "pay life"
+          }
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13007
+        },
+        "text": "unless that player (unresolved) pays pay 7 life"
+       }
+      ],
+      "kind": 0,
+      "text": "Target player discards their hand unless they pay 7 life."
+     }
+    ],
+    "card_hash": "63664e046d627e035620a01dbe9ec0c0",
+    "face": 0,
+    "face_name": "Tyrannize",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Tyrannize",
+    "oracle_id": "27da0af7-85d3-42aa-9426-b86c5e464f81"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Tyrannize",
+  "oracle_id": "27da0af7-85d3-42aa-9426-b86c5e464f81"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 4500,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Raise the Alarm",
+     "oracle_text": "Create two 1/1 white Soldier creature tokens.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Raise the Alarm",
+   "oracle_id": "5b2364d7-a811-4595-a1b4-224c70555ffa",
+   "scryfall_uri": "https://scryfall.com/card/j25/101/raise-the-alarm?utm_source=api"
+  },
+  "card_hash": "feade26ffa3f1c371f4d5ee6aeaf7abc",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 1,
+         "name": "Soldier",
+         "power": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes": [
+          "Soldier"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       }
+      ],
+      "kind": 0,
+      "text": "Create two 1/1 white Soldier creature tokens."
+     }
+    ],
+    "card_hash": "feade26ffa3f1c371f4d5ee6aeaf7abc",
+    "face": 0,
+    "face_name": "Raise the Alarm",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Raise the Alarm",
+    "oracle_id": "5b2364d7-a811-4595-a1b4-224c70555ffa"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Raise the Alarm",
+  "oracle_id": "5b2364d7-a811-4595-a1b4-224c70555ffa"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 24481,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Air Elemental",
+     "oracle_text": "Flying",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elemental"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Air Elemental",
+   "oracle_id": "7744bae4-a8b7-44a5-9b4c-0048ad4cc448",
+   "scryfall_uri": "https://scryfall.com/card/j25/284/air-elemental?utm_source=api"
+  },
+  "card_hash": "601ada4b645c9fc8ca3080a876c362b0",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     }
+    ],
+    "card_hash": "601ada4b645c9fc8ca3080a876c362b0",
+    "face": 0,
+    "face_name": "Air Elemental",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Air Elemental",
+    "oracle_id": "7744bae4-a8b7-44a5-9b4c-0048ad4cc448"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Air Elemental",
+  "oracle_id": "7744bae4-a8b7-44a5-9b4c-0048ad4cc448"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 1,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Sol Ring",
+     "oracle_text": "{T}: Add {C}{C}.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Sol Ring",
+   "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+   "scryfall_uri": "https://scryfall.com/card/trc/499/sol-ring?utm_source=api"
+  },
+  "card_hash": "aa4762effaf477444dbc92fe0079debf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}",
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}{C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}{C}."
+     }
+    ],
+    "card_hash": "aa4762effaf477444dbc92fe0079debf",
+    "face": 0,
+    "face_name": "Sol Ring",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sol Ring",
+    "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sol Ring",
+  "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Island",
+     "oracle_text": "({T}: Add {U}.)",
+     "produced_mana": [
+      "U"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Island"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Island",
+   "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+   "scryfall_uri": "https://scryfall.com/card/mdd/294/island?utm_source=api"
+  },
+  "card_hash": "b352a3c8d6e72f8aa5408d035e4e9211",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "b352a3c8d6e72f8aa5408d035e4e9211",
+    "face": 0,
+    "face_name": "Island",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Island",
+    "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Island",
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Mountain",
+     "oracle_text": "({T}: Add {R}.)",
+     "produced_mana": [
+      "R"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Mountain"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Mountain",
+   "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+   "scryfall_uri": "https://scryfall.com/card/mdd/298/mountain?utm_source=api"
+  },
+  "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+    "face": 0,
+    "face_name": "Mountain",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mountain",
+    "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mountain",
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 2229,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Shock",
+     "oracle_text": "Shock deals 2 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Shock",
+   "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+   "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+  },
+  "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to any target."
+     }
+    ],
+    "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+    "face": 0,
+    "face_name": "Shock",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shock",
+    "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shock",
+  "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 6330,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Divination",
+     "oracle_text": "Draw two cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Divination",
+   "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+   "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+  },
+  "card_hash": "447c59487dc6c2e341d38d58da914c11",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw two cards."
+     }
+    ],
+    "card_hash": "447c59487dc6c2e341d38d58da914c11",
+    "face": 0,
+    "face_name": "Divination",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Divination",
+    "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Divination",
+  "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 7410,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Isamaru, Hound of Konda",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dog"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Isamaru, Hound of Konda",
+   "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86",
+   "scryfall_uri": "https://scryfall.com/card/jmp/113/isamaru-hound-of-konda?utm_source=api"
+  },
+  "card_hash": "845ab6c0f80175a6554d744ca4c7a2e6",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "845ab6c0f80175a6554d744ca4c7a2e6",
+    "face": 0,
+    "face_name": "Isamaru, Hound of Konda",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Isamaru, Hound of Konda",
+    "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Isamaru, Hound of Konda",
+  "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 4204,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Cathartic Pyre",
+     "oracle_text": "Choose one —\n• Cathartic Pyre deals 3 damage to target creature or planeswalker.\n• Discard up to two cards, then draw that many cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Cathartic Pyre",
+   "oracle_id": "f7e55117-69fb-412e-b16e-d92e0f95f629",
+   "scryfall_uri": "https://scryfall.com/card/ecc/90/cathartic-pyre?utm_source=api"
+  },
+  "card_hash": "03bb843f74eb056e3a775841d57e7c8a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 3
+            },
+            "is_targeted": true,
+            "kind": 50,
+            "targets": {
+             "$": "ObjectFilter",
+             "types_any": 36
+            },
+            "text": "deal damage"
+           }
+          ],
+          "kind": 0,
+          "text": "this deals 3 damage to target creature or planeswalker."
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 21,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "targets": {
+             "$": "ObjectFilter",
+             "count": {
+              "$": "Value",
+              "constant": 2
+             },
+             "up_to": true,
+             "zones": {
+              "$set": []
+             }
+            },
+            "text": "discard"
+           },
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 25
+            },
+            "kind": 20,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "draw"
+           }
+          ],
+          "kind": 0,
+          "text": "Discard up to two cards, then draw that many cards."
+         }
+        ],
+        "kind": 3,
+        "text": "Choose one -"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        4
+       ]
+      },
+      "kind": 0,
+      "text": "Choose one -"
+     }
+    ],
+    "card_hash": "03bb843f74eb056e3a775841d57e7c8a",
+    "face": 0,
+    "face_name": "Cathartic Pyre",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Cathartic Pyre",
+    "oracle_id": "f7e55117-69fb-412e-b16e-d92e0f95f629"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Cathartic Pyre",
+  "oracle_id": "f7e55117-69fb-412e-b16e-d92e0f95f629"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 798,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "text": "{0}"
+       }
+      ]
+     },
+     "name": "Ornithopter",
+     "oracle_text": "Flying",
+     "power": "0",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Thopter"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Ornithopter",
+   "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+   "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+  },
+  "card_hash": "3fa7d66a82f26be4b47835075b6dca57",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     }
+    ],
+    "card_hash": "3fa7d66a82f26be4b47835075b6dca57",
+    "face": 0,
+    "face_name": "Ornithopter",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ornithopter",
+    "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ornithopter",
+  "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 7411,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Glorious Anthem",
+     "oracle_text": "Creatures you control get +1/+1.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Glorious Anthem",
+   "oracle_id": "e3886fe8-9b76-4613-8891-4ec74657c087",
+   "scryfall_uri": "https://scryfall.com/card/m21/21/glorious-anthem?utm_source=api"
+  },
+  "card_hash": "0519e03389e0cec2290e9661c1b7b546",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures you control get +1/+1."
+     }
+    ],
+    "card_hash": "0519e03389e0cec2290e9661c1b7b546",
+    "face": 0,
+    "face_name": "Glorious Anthem",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Glorious Anthem",
+    "oracle_id": "e3886fe8-9b76-4613-8891-4ec74657c087"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Glorious Anthem",
+  "oracle_id": "e3886fe8-9b76-4613-8891-4ec74657c087"
+ }
+]

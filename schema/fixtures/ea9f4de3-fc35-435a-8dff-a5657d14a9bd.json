@@ -77,11 +77,14 @@
         },
         "up_to": true
        },
+       "players": {
+        "$": "PlayerFilter"
+       },
        "amount": {
         "$": "Value",
         "constant": 1
        },
-       "text": "Discard"
+       "text": "discard"
       },
       {
        "$": "Effect",

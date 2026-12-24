@@ -34,7 +34,7 @@ export const PAYABLE_KINDS: ReadonlySet<number> = new Set([
   CostKind.COLLECT_EVIDENCE, CostKind.FORAGE,
 ]);
 
-/** Agents may implement this to pick what pays a sacrifice-style cost. */
+/** Agents may implement this to pick what they sacrifice, return, exile or tap to pay a cost. */
 export interface CostPermanentChooser {
   chooseCostPermanents?(game: Game, player: PlayerId, candidates: GameObject[], amount: number): GameObject[] | null;
 }
@@ -182,12 +182,15 @@ export function choosePermanents(game: Game, playerId: PlayerId, component: Cost
   }
   const candidates = costPermanents(game, playerId, component, context.id);
   if (candidates.length < amount) throw new CastError("not enough permanents to pay the cost");
+  return choosePayment(game, playerId, [...candidates].sort(byManaValueThenId(game)), amount);
+}
+
+/** Which `amount` of these the player pays with (CR 601.2b, 602.2b); with no answer, the first ones. */
+export function choosePayment(game: Game, playerId: PlayerId, candidates: GameObject[], amount: number): GameObject[] {
   const agent = agentFor(game, playerId) as CostPermanentChooser | null;
-  if (agent?.chooseCostPermanents !== undefined) {
-    const picked = agent.chooseCostPermanents(game, playerId, candidates, amount);
-    if (picked && picked.length === amount) return [...picked];
-  }
-  return [...candidates].sort(byManaValueThenId(game)).slice(0, amount);
+  const picked = candidates.length > amount ? (agent?.chooseCostPermanents?.(game, playerId, [...candidates], amount) ?? null) : null;
+  const paying = picked === null ? [] : [...new Set(picked)].filter((obj) => candidates.includes(obj));
+  return paying.length === amount ? paying : candidates.slice(0, amount);
 }
 
 /** Permanents that could pay a sacrifice or return cost; you sacrifice only your own (CR 701.21a). */
@@ -347,12 +350,12 @@ export function materialCandidates(game: Game, playerId: PlayerId, component: Co
   return [...onBattlefield, ...inGraveyard].filter((obj) => obj.id !== crafter);
 }
 
-/** Pick what pays an exile cost: the top of a library in order (CR 401.2), else cheapest first. */
+/** Pick what pays an exile cost: the top of a library in order (CR 401.2), else the player's choice. */
 export function chooseExiled(game: Game, playerId: PlayerId, component: CostComponent, amount: number, context: GameObject): GameObject[] {
   const candidates = exileCandidates(game, playerId, component, context);
   if (candidates.length < amount) throw new CastError(exileShortfall(component));
   if (EXILE_ZONES.get(componentKind(component)) === Zone.LIBRARY) return candidates.slice(0, amount);
-  return [...candidates].sort(byManaValueThenId(game)).slice(0, amount);
+  return choosePayment(game, playerId, [...candidates].sort(byManaValueThenId(game)), amount);
 }
 
 const ZONE_NAMES: Record<number, string> = { [Zone.BATTLEFIELD]: "battlefield", [Zone.HAND]: "hand", [Zone.GRAVEYARD]: "graveyard", [Zone.LIBRARY]: "library" };

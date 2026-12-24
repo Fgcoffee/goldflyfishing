@@ -81,7 +81,7 @@ describe("'another target' (CR 115.3, 601.2c)", () => {
       }),
     );
     const ability = b.chars(spell).abilities.find((a) => a.trigger == null && list(a.effects).length > 0)!;
-    const nodes = targetedNodes(list(ability.effects));
+    const nodes = targetedNodes(list(ability.effects), null, { game: b.game, controller: 0 });
     expect(nodes).toHaveLength(2);
     expect(chooseTargets(b.game, spell, nodes, 0)).toEqual([[bears.id], [gryff.id]]);
   });

@@ -167,6 +167,11 @@ export function playerCounterCount(p: Player, kind: string): number {
   return isNamedCounter(kind) ? p[kind] : (p.counters.get(kind) ?? 0);
 }
 
+/** Every kind of counter the player has. */
+export function playerCounterKinds(p: Player): string[] {
+  return [...NAMED_PLAYER_COUNTERS.filter((kind) => p[kind] > 0), ...p.counters.keys()];
+}
+
 export function addPlayerCounters(p: Player, kind: string, amount: number): number {
   if (amount <= 0) return 0;
   if (isNamedCounter(kind)) p[kind] += amount;

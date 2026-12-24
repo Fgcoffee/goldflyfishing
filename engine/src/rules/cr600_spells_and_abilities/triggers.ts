@@ -27,8 +27,10 @@ import { flag, ir, irEqual, list, num, numSet } from "../ir_read";
 import { standingConditionHolds } from "../static_effects";
 import { characteristicsOf, printedCharacteristics } from "./layers";
 import { chooseModes, modalEffect } from "./modes";
-import { execute, newResolution } from "./resolve";
-import { includesPlayers, targetsAPlayer, walk } from "./effect_props";
+import { execute, newResolution, targetsDependOnX } from "./resolve";
+import { includesPlayers, targetOptional, targetsAPlayer, walk } from "./effect_props";
+import { greatestPayable, readsX, type XChooser } from "../cr100_game_concepts/x_value";
+import { canPayCost } from "./paying";
 import { CastError } from "./cast_error";
 import { TURN_OBJECT_EVENTS, turnObjectCount } from "../turn_objects";
 import { abilityIsTargeted, announceDivision, announceTargets, candidatesFor, settleTargetChoices, targetablePlayers, targetBounds, targetedNodes } from "./targeting";
@@ -795,7 +797,7 @@ export function putTriggersOnStack(game: Game): number {
       });
       continue;
     }
-    stackObject.targets = chooseTriggerTargets(game, stackObject, controller);
+    stackObject.targets = targetsDependOnX(list(ability.effects)) ? chooseXWithTargets(game, stackObject, controller) : chooseTriggerTargets(game, stackObject, controller);
     // CR 603.3d, 601.2d: the division of anything divided, announced with the targets.
     stackObject.dividedAmounts = triggerDivision(game, stackObject, controller);
 
@@ -820,13 +822,48 @@ export function putTriggersOnStack(game: Game): number {
 function triggerDivision(game: Game, stackObject: GameObject, controller: PlayerId): number[][] {
   const ability = stackObject.ability;
   if (ability === null || controller === NO_PLAYER || stackObject.targets.length === 0) return [];
-  const effects = targetedNodes(list(ability.effects), stackObject.chosenModes.length > 0 ? stackObject.chosenModes : null);
+  const effects = targetedNodes(list(ability.effects), stackObject.chosenModes.length > 0 ? stackObject.chosenModes : null, {
+    game,
+    controller,
+    source: game.objects.get(stackObject.source) ?? stackObject,
+  });
   const source = game.objects.get(stackObject.source) ?? stackObject;
   try {
     return announceDivision(game, source, effects, stackObject.targets, controller);
   } catch (e) {
     if (e instanceof CastError) return [];
     throw e;
+  }
+}
+
+/**
+ * "You may pay {X}. If you do, return target card with mana value X": X is
+ * chosen here, with the target that depends on it (CR 107.3f, 603.3d). Only
+ * an X the player could pay and that has something to target is offered.
+ */
+function chooseXWithTargets(game: Game, stackObject: GameObject, controller: PlayerId): number[][] {
+  const effects = list(stackObject.ability?.effects);
+  const cost = effects.flatMap((e) => [...walk(e)]).find((e) => e.pay_cost != null && readsX(e.pay_cost))?.pay_cost;
+  const source = game.objects.get(stackObject.source);
+  if (cost == null || source === undefined) return chooseTriggerTargets(game, stackObject, controller);
+  const was = source.xValue;
+  const nodes = targetedNodes(effects, stackObject.chosenModes.length > 0 ? stackObject.chosenModes : null, { game, controller, source });
+  const thatPlayer = (stackObject.triggerEvent as { player?: PlayerId } | null)?.player ?? NO_PLAYER;
+  try {
+    const most = greatestPayable(cost, (each) => canPayCost(game, controller, each, { source: source.id }));
+    const good: number[] = [];
+    for (let x = 0; x <= most; x += 1) {
+      source.xValue = x;
+      if (nodes.every((n) => targetOptional(n) || candidatesFor(game, source, n, controller, thatPlayer).length > 0)) good.push(x);
+    }
+    if (good.length === 0) return [];
+    const greatest = good[good.length - 1]!;
+    const said = (agentFor(game, controller) as XChooser | null)?.chooseX?.(game, controller, source.id, greatest) ?? greatest;
+    stackObject.xValue = good.includes(said) ? said : greatest;
+    source.xValue = stackObject.xValue;
+    return chooseTriggerTargets(game, stackObject, controller);
+  } finally {
+    source.xValue = was;
   }
 }
 
@@ -845,7 +882,11 @@ function chooseTriggerTargets(game: Game, stackObject: GameObject, controller: P
   const ability = stackObject.ability;
   if (ability === null || controller === NO_PLAYER) return [];
   // CR 700.2c: only a chosen mode's targets are chosen.
-  const effects = targetedNodes(list(ability.effects), stackObject.chosenModes.length > 0 ? stackObject.chosenModes : null);
+  const effects = targetedNodes(list(ability.effects), stackObject.chosenModes.length > 0 ? stackObject.chosenModes : null, {
+    game,
+    controller,
+    source: game.objects.get(stackObject.source) ?? stackObject,
+  });
   if (effects.length === 0) return [];
   const source = game.objects.get(stackObject.source);
   const hooks = matchHooks();

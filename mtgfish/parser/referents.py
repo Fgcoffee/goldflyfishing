@@ -29,7 +29,7 @@ from dataclasses import dataclass, replace
 from ..rules.cr600_spells_and_abilities.abilities import Ability, AbilityKind
 from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
 from ..rules.kernel.events import EventKind
-from ..rules.kernel.query import ControllerRelation, PlayerFilter, PlayerScope, Value
+from ..rules.kernel.query import ControllerRelation, PlayerFilter, PlayerScope, Value, ValueKind
 
 #: The state is unknowable from the text - two candidates, or one that an
 #: optional or conditional instruction may or may not have produced.
@@ -62,6 +62,7 @@ _ANSWERS_PLAYERS = frozenset(
         EffectKind.OPTIONAL,
         EffectKind.PAY_COST,
         EffectKind.RESTRICTION,
+        EffectKind.REVEAL,
         EffectKind.SACRIFICE,
         EffectKind.SEARCH_LIBRARY,
         EffectKind.SHUFFLE,
@@ -344,6 +345,13 @@ def _bind_children(effect: Effect, state: _State) -> dict:
             out[name] = tuple(modes)
             continue
         local = _State(state.player, state.obj)
+        if kind is EffectKind.REPEAT and effect.amount.kind is ValueKind.COUNT:
+            # "For each opponent, ... that player": the one being gone through.
+            # "For each creature ..., its controller": likewise that creature's.
+            if effect.amount.filter is not None:
+                local.obj = REMEMBERED
+            elif effect.amount.players is not None:
+                local.player = PlayerFilter(PlayerScope.THAT_PLAYER)
         out[name] = tuple(_bind_run(branch, local))
         after.append(local)
     if kind is EffectKind.OPTIONAL and after:
