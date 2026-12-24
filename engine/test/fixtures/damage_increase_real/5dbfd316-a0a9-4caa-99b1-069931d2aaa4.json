@@ -1,0 +1,110 @@
+{
+ "ir_version": 2,
+ "oracle_id": "5dbfd316-a0a9-4caa-99b1-069931d2aaa4",
+ "name": "Blind Fury",
+ "card_hash": "fb2990e521d7ae38d1922c488b43912e",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "5dbfd316-a0a9-4caa-99b1-069931d2aaa4",
+  "name": "Blind Fury",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Blind Fury",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "All creatures lose trample until end of turn. If a creature would deal combat damage to a creature this turn, it deals double that damage to that creature instead.",
+    "colors": 8,
+    "keywords": [
+     "Double"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 25509,
+  "scryfall_uri": "https://scryfall.com/card/mir/158/blind-fury?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "5dbfd316-a0a9-4caa-99b1-069931d2aaa4",
+   "name": "Blind Fury",
+   "face": 0,
+   "face_name": "Blind Fury",
+   "card_hash": "fb2990e521d7ae38d1922c488b43912e",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 144,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "duration": 1,
+       "keywords": [
+        "trample"
+       ],
+       "text": "loses trample"
+      },
+      {
+       "$": "Effect",
+       "kind": 153,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "duration": 1,
+       "replacement_kind": 5,
+       "multiplier": 2,
+       "damage_source": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "keywords": [
+        "combat"
+       ],
+       "text": "replacement: change the amount"
+      }
+     ],
+     "text": "All creatures lose trample until end of turn. If a creature would deal combat damage to a creature this turn, it deals double that damage to that creature instead."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
