@@ -156,7 +156,6 @@ export const DUNGEONS: readonly DungeonDef[] = [
       },
       "token": {
        "$": "TokenSpec",
-       "name": "Goblin",
        "subtypes": [
         "Goblin"
        ],
@@ -211,7 +210,6 @@ export const DUNGEONS: readonly DungeonDef[] = [
       },
       "token": {
        "$": "TokenSpec",
-       "name": "Treasure",
        "types": 1,
        "subtypes": [
         "Treasure"
@@ -602,7 +600,6 @@ export const DUNGEONS: readonly DungeonDef[] = [
       },
       "token": {
        "$": "TokenSpec",
-       "name": "Treasure",
        "types": 1,
        "subtypes": [
         "Treasure"
@@ -805,7 +802,6 @@ export const DUNGEONS: readonly DungeonDef[] = [
       },
       "token": {
        "$": "TokenSpec",
-       "name": "Skeleton",
        "subtypes": [
         "Skeleton"
        ],
@@ -1158,8 +1154,36 @@ export const DUNGEONS: readonly DungeonDef[] = [
     "effects": [
      {
       "$": "Effect",
-      "kind": 999,
-      "text": "Create The Atropal, a legendary 4/4 black God Horror creature token with deathtouch."
+      "kind": 35,
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "amount": {
+       "$": "Value",
+       "constant": 1
+      },
+      "token": {
+       "$": "TokenSpec",
+       "name": "The Atropal",
+       "supertypes": 2,
+       "subtypes": [
+        "God",
+        "Horror"
+       ],
+       "colors": 4,
+       "power": {
+        "$": "Value",
+        "constant": 4
+       },
+       "toughness": {
+        "$": "Value",
+        "constant": 4
+       },
+       "keywords": [
+        "deathtouch"
+       ]
+      },
+      "text": "create token"
      }
     ],
     "text": "Cradle of the Death God — Create The Atropal, a legendary 4/4 black God Horror creature token with deathtouch.",
@@ -1377,7 +1401,6 @@ export const DUNGEONS: readonly DungeonDef[] = [
       },
       "token": {
        "$": "TokenSpec",
-       "name": "Treasure",
        "types": 1,
        "subtypes": [
         "Treasure"
@@ -1424,7 +1447,6 @@ export const DUNGEONS: readonly DungeonDef[] = [
       },
       "token": {
        "$": "TokenSpec",
-       "name": "Knight",
        "subtypes": [
         "Knight"
        ],
@@ -1646,7 +1668,6 @@ export const DUNGEONS: readonly DungeonDef[] = [
       },
       "token": {
        "$": "TokenSpec",
-       "name": "Faerie",
        "subtypes": [
         "Faerie",
         "Dragon"
@@ -2039,7 +2060,6 @@ export const DUNGEONS: readonly DungeonDef[] = [
       },
       "token": {
        "$": "TokenSpec",
-       "name": "Skeleton",
        "subtypes": [
         "Skeleton"
        ],
@@ -2577,7 +2597,6 @@ export const DUNGEONS: readonly DungeonDef[] = [
       },
       "token": {
        "$": "TokenSpec",
-       "name": "Treasure",
        "types": 1,
        "subtypes": [
         "Treasure"
@@ -2663,7 +2682,6 @@ export const DUNGEONS: readonly DungeonDef[] = [
       },
       "token": {
        "$": "TokenSpec",
-       "name": "Skeleton",
        "subtypes": [
         "Skeleton"
        ],

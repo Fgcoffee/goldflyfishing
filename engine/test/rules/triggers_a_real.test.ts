@@ -811,3 +811,32 @@ describe("an opponent casts a spell with the chosen name: Silverquill Silencer (
     expect(player(b.game, 0).hand.length).toBe(hand0 + 1);
   });
 });
+
+describe("a creature spell that doesn't share a creature type with a creature you control or a creature card in your graveyard: Volo, Guide to Monsters (CR 205.3m)", () => {
+  it("Grizzly Bears is copied; a second Bears, an Elf with an Elf in the graveyard, and a Human (Volo is one) aren't", () => {
+    const b = board();
+    b.play("Volo, Guide to Monsters", 0);
+    expect(castPlain(b, 0, "Grizzly Bears", [Color.GREEN], 1)).toBe(1);
+    resolveAll(b);
+    const bears = () => b.game.battlefield.filter((id) => characteristicsOf(b.game, b.game.objects.get(id)!).name === "Grizzly Bears").length;
+    expect(bears()).toBe(2);
+    expect(castPlain(b, 0, "Grizzly Bears", [Color.GREEN], 1)).toBe(0);
+    resolveAll(b);
+    moveObject(b.game, b.play("Llanowar Elves", 0), Zone.GRAVEYARD);
+    expect(castPlain(b, 0, "Llanowar Elves", [Color.GREEN], 0)).toBe(0);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Elite Vanguard", [Color.WHITE], 0)).toBe(0);
+  });
+
+  it("a changeling spell shares Volo's types; Shock, with no creature type, shares none (CR 702.73a)", () => {
+    const b = board();
+    const volo = b.play("Volo, Guide to Monsters", 0);
+    const docs = import.meta.glob("../fixtures/triggers_a_real/*.json", { eager: true, import: "default" }) as Record<string, CardDocument>;
+    const doc = Object.values(docs).find((d) => d.name === "Volo, Guide to Monsters")!;
+    const trigger = faceAbilities(doc.faces[0]!).find((a) => a.trigger != null)!.trigger!;
+    const asks = (name: string): boolean => matches(b.game, createObject(b.game, extraCard(name), 0, Zone.STACK), { ...trigger.subject!, types_all: 0 } as ObjectFilter, { source: volo.id, controller: 0 });
+    expect(asks("Universal Automaton")).toBe(false);
+    expect(asks("Shock")).toBe(true);
+    expect(asks("Grizzly Bears")).toBe(true);
+  });
+});

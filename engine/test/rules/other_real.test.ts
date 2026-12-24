@@ -306,7 +306,7 @@ describe("the player a trigger names, in its condition and its effect", () => {
   function theirs(b: RealBoard, kind: EventKind): void {
     b.game.activePlayer = 1;
     b.game.phase = kind === EventKind.UPKEEP ? Phase.BEGINNING : Phase.ENDING;
-    b.game.step = kind === EventKind.UPKEEP ? Step.UPKEEP : Step.END;
+    b.game.step = kind === EventKind.UPKEEP ? Step.UPKEEP : Step.END_STEP;
     emit(b.game, event(kind, { player: 1 }));
     resolveAll(b);
   }

@@ -1500,8 +1500,7 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
         for a in abilities
     ):
         # "that creature" somewhere the enchanted permanent couldn't be put,
-        # or "that player may pay ... If they don't" (Mind Whip), whose
-        # payer the body reads as you: the old (off) reading.
+        # or a body that doesn't read whole: the old (off) reading.
         del result.failures[before:]
         _triggers.READ_ENCHANTED_CONTROLLER_STEP = False
         try:
@@ -1541,17 +1540,14 @@ def _bind_enchanted_controller_step(ability):
 
 def _unbound_in_enchanted_step(node) -> bool:
     """What keeps "the upkeep of enchanted creature's controller" unread: a
-    remembered object or its player left unbound, a choice the body gives
-    "that player" (read with you as the payer), or a body that doesn't read
+    remembered object or its player left unbound, or a body that doesn't read
     whole (off either way; the old reading keeps its named placeholder,
     Soul Tithe's ``unless-pays-described-amount``)."""
     if isinstance(node, Effect) and node.kind in (EffectKind.DUMMY, EffectKind.UNPARSED):
         return True
     if isinstance(node, (ObjectFilter, Value)) and getattr(node, "remembered", False):
         return True
-    if isinstance(node, PlayerFilter) and node.scope in _REMEMBERED_PLAYERS:
-        return True
-    return isinstance(node, Effect) and node.kind in (EffectKind.OPTIONAL, EffectKind.IF_YOU_DO, EffectKind.IF_YOU_DONT)
+    return isinstance(node, PlayerFilter) and node.scope in _REMEMBERED_PLAYERS
 
 
 #: Players read off a remembered or triggering object ("that creature's

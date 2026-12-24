@@ -1,0 +1,285 @@
+{
+ "ir_version": 2,
+ "oracle_id": "15d5b198-edbe-40f3-87e2-d72f7f0c58ab",
+ "name": "Dance of the Dead",
+ "card_hash": "86690a71c65d475c0bb73b99ac848204",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "15d5b198-edbe-40f3-87e2-d72f7f0c58ab",
+  "name": "Dance of the Dead",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Dance of the Dead",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura"
+     ]
+    },
+    "oracle_text": "Enchant creature card in a graveyard\nWhen this Aura enters, if it's on the battlefield, it loses \"enchant creature card in a graveyard\" and gains \"enchant creature put onto the battlefield with this Aura.\" Put enchanted creature card onto the battlefield tapped under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it.\nEnchanted creature gets +1/+1 and doesn't untap during its controller's untap step.\nAt the beginning of the upkeep of enchanted creature's controller, that player may pay {1}{B}. If the player does, untap that creature.",
+    "colors": 4,
+    "keywords": [
+     "Enchant"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 2299,
+  "scryfall_uri": "https://scryfall.com/card/me2/83/dance-of-the-dead?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "15d5b198-edbe-40f3-87e2-d72f7f0c58ab",
+   "name": "Dance of the Dead",
+   "face": 0,
+   "face_name": "Dance of the Dead",
+   "card_hash": "86690a71c65d475c0bb73b99ac848204",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant creature card in a graveyard",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 4,
+      "zones": {
+       "$set": [
+        3
+       ]
+      }
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-if-its-on",
+       "text": "if it's on the battlefield , it loses \" enchant creature card in a graveyard \" and gains \" enchant creature put onto the battlefield with this Aura . \" Put enchanted creature card onto the battlefield tapped under your control and attach this Aura to it . When this Aura leaves the battlefield , that creature's controller sacrifices it ."
+      }
+     ],
+     "text": "When this Aura enters, if it's on the battlefield, it loses \"enchant creature card in a graveyard\" and gains \"enchant creature put onto the battlefield with this Aura.\" Put enchanted creature card onto the battlefield tapped under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "attached-object-static",
+       "text": "Enchanted creature gets +1/+1 and doesn't untap during its controller's untap step."
+      }
+     ],
+     "text": "Enchanted creature gets +1/+1 and doesn't untap during its controller's untap step."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13002
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 200,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "pay_cost": {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "kind": 0,
+               "generic": 1,
+               "text": "{1}"
+              },
+              {
+               "$": "ManaSymbol",
+               "kind": 2,
+               "colors": 4,
+               "text": "{B}"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         "text": "pay {1}{B}"
+        }
+       ],
+       "text": "may"
+      },
+      {
+       "$": "Effect",
+       "kind": 204,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 71,
+         "targets": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "text": "tap/untap"
+        }
+       ],
+       "text": "if they do"
+      }
+     ],
+     "text": "At the beginning of the upkeep of enchanted creature's controller, that player may pay {1}{B}. If the player does, untap that creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        127
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 14002
+      },
+      "text": "at the beginning of the upkeep of enchanted permanent's controller"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "When this Aura enters, if it's on the battlefield, it loses \"enchant creature card in a graveyard\" and gains \"enchant creature put onto the battlefield with this Aura.\" Put enchanted creature card onto the battlefield tapped under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it.",
+     "reason": "not fully consumed",
+     "consumed": 5,
+     "remaining": [
+      "if",
+      "it's",
+      "on",
+      "the",
+      "battlefield",
+      ",",
+      "it",
+      "loses",
+      "\"",
+      "enchant",
+      "creature",
+      "card",
+      "in",
+      "a",
+      "graveyard",
+      "\"",
+      "and",
+      "gains",
+      "\"",
+      "enchant",
+      "creature",
+      "put",
+      "onto",
+      "the",
+      "battlefield",
+      "with",
+      "this",
+      "Aura",
+      ".",
+      "\"",
+      "Put",
+      "enchanted",
+      "creature",
+      "card",
+      "onto",
+      "the",
+      "battlefield",
+      "tapped",
+      "under",
+      "your",
+      "control",
+      "and",
+      "attach",
+      "this",
+      "Aura",
+      "to",
+      "it",
+      ".",
+      "When",
+      "this",
+      "Aura",
+      "leaves",
+      "the",
+      "battlefield",
+      ",",
+      "that",
+      "creature's",
+      "controller",
+      "sacrifices",
+      "it",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

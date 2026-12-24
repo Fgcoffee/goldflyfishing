@@ -1,0 +1,231 @@
+{
+ "ir_version": 2,
+ "oracle_id": "0752fe67-9b8a-42c0-90e3-087d426b2f3b",
+ "name": "Esoteric Duplicator",
+ "card_hash": "ba93816a6a29b25678e4f5d46ff2e441",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "0752fe67-9b8a-42c0-90e3-087d426b2f3b",
+  "name": "Esoteric Duplicator",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Esoteric Duplicator",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1,
+     "subtypes": [
+      "Clue"
+     ]
+    },
+    "oracle_text": "Whenever you sacrifice this artifact or another artifact, you may pay {2}. If you do, at the beginning of the next end step, create a token that's a copy of that artifact.\n{2}, Sacrifice this artifact: Draw a card.",
+    "colors": 2
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 6757,
+  "scryfall_uri": "https://scryfall.com/card/big/5/esoteric-duplicator?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "0752fe67-9b8a-42c0-90e3-087d426b2f3b",
+   "name": "Esoteric Duplicator",
+   "face": 0,
+   "face_name": "Esoteric Duplicator",
+   "card_hash": "ba93816a6a29b25678e4f5d46ff2e441",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 200,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "pay_cost": {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "kind": 0,
+               "generic": 2,
+               "text": "{2}"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         "text": "pay {2}"
+        }
+       ],
+       "text": "may"
+      },
+      {
+       "$": "Effect",
+       "kind": 204,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 213,
+         "trigger": {
+          "$": "TriggerCondition",
+          "event_kinds": {
+           "$set": [
+            129
+           ]
+          },
+          "text": "at the next end step"
+         },
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 35,
+           "targets": {
+            "$": "ObjectFilter",
+            "types_all": 1,
+            "remembered": true
+           },
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "amount": {
+            "$": "Value",
+            "constant": 1
+           },
+           "token": {
+            "$": "TokenSpec",
+            "copy_of": {
+             "$": "ObjectFilter",
+             "types_all": 1,
+             "remembered": true
+            }
+           },
+           "text": "create a token copy"
+          }
+         ],
+         "text": "later"
+        }
+       ],
+       "text": "if you do"
+      }
+     ],
+     "text": "Whenever you sacrifice this artifact or another artifact, you may pay {2}. If you do, at the beginning of the next end step, create a token that's a copy of that artifact.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        52
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 1,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "uses_last_known_information": true,
+      "text": "whenever a player sacrifices something"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "{2}, Sacrifice this artifact: Draw a card.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 2,
+           "text": "{2}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 10,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "sacrifice this"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

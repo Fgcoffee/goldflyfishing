@@ -750,6 +750,12 @@ class ObjectFilter:
     #: graveyard - for a spell, its caster's (CR 601.2a) - has a name in
     #: common with it (CR 201.2a). False is no constraint.
     same_name_in_graveyard: bool = False
+    #: "a creature spell *that doesn't share a creature type with a creature
+    #: you control or a creature card in your graveyard*" (Volo, Guide to
+    #: Monsters): no object matching any of these has a creature type (CR
+    #: 205.3m) in common with it; changeling is every one (CR 702.73a), and
+    #: an object with none shares none. Empty is no constraint.
+    shares_no_creature_type_with: tuple[ObjectFilter, ...] = ()
     #: CR 115.9c: "a spell that targets *only* [something]" - one different
     #: object or player was chosen as its targets, and it is
     #: ``targets_matching``. False is no constraint.
@@ -975,6 +981,11 @@ class ObjectFilter:
             parts.append(f"that targets {self.targets_player}")
         if self.same_name_in_graveyard:
             parts.append("with the same name as a card in its controller's graveyard")
+        if self.shares_no_creature_type_with:
+            parts.append(
+                "that shares no creature type with "
+                + " or ".join(f.describe() for f in self.shares_no_creature_type_with)
+            )
         if self.owned_by_controller is not None:
             parts.append("its controller owns" if self.owned_by_controller else "its controller doesn't own")
         if self.cast_from:

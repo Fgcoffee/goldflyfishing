@@ -1,0 +1,139 @@
+{
+ "ir_version": 2,
+ "oracle_id": "062ffa63-1985-4409-b3ad-d42407ee755a",
+ "name": "Kingpin, Wilson Fisk",
+ "card_hash": "367362c058624bd0e266ede459903947",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "062ffa63-1985-4409-b3ad-d42407ee755a",
+  "name": "Kingpin, Wilson Fisk",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Kingpin, Wilson Fisk",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Villain"
+     ]
+    },
+    "oracle_text": "Menace\nWhenever you sacrifice Kingpin or another creature, create two Treasure tokens. This ability triggers only once each turn. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+    "power": "3",
+    "toughness": "6",
+    "colors": 4,
+    "keywords": [
+     "Treasure",
+     "Menace"
+    ],
+    "produced_mana": [
+     "B",
+     "G",
+     "R",
+     "U",
+     "W"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 13952,
+  "scryfall_uri": "https://scryfall.com/card/msc/661/kingpin-wilson-fisk?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "062ffa63-1985-4409-b3ad-d42407ee755a",
+   "name": "Kingpin, Wilson Fisk",
+   "face": 0,
+   "face_name": "Kingpin, Wilson Fisk",
+   "card_hash": "367362c058624bd0e266ede459903947",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Menace",
+     "keyword": "Menace"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Treasure",
+        "types": 1,
+        "subtypes": [
+         "Treasure"
+        ]
+       },
+       "text": "create token"
+      },
+      {
+       "$": "Effect",
+       "text": "once each turn"
+      }
+     ],
+     "text": "Whenever you sacrifice this or another creature, create two Treasure tokens. This ability triggers only once each turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        52
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "once_each_turn": true,
+      "uses_last_known_information": true,
+      "text": "whenever a player sacrifices something"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
