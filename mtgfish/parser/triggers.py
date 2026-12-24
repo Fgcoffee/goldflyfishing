@@ -106,6 +106,7 @@ def _combat_damage_to_players(stream: Stream, source) -> TriggerCondition | None
 #: The text of ``_combat_damage_to_player_or``'s reading, so the batched
 #: path can refuse it.
 _PLAYER_OR_TEXT = "whenever something deals combat damage to a player or permanent"
+_DAMAGE_PLAYER_OR_TEXT = "whenever something deals damage to a player or permanent"
 
 
 def _combat_damage_to_player_or(stream: Stream, source) -> TriggerCondition | None:
@@ -125,7 +126,15 @@ def _combat_damage_to_player_or(stream: Stream, source) -> TriggerCondition | No
     from ..rules.kernel.enums import CardType
 
     mark = stream.mark()
-    if not (
+    events = frozenset({EventKind.COMBAT_DAMAGE_DEALT})
+    said = "combat damage"
+    if stream.accept_phrase("deals damage to a player or") or stream.accept_phrase("deal damage to a player or"):
+        # "Whenever a creature you control with deathtouch deals damage to a
+        # player or planeswalker" (Vraska, Swarm's Eminence): any damage,
+        # combat or not (CR 120.1), one event to one recipient.
+        events = frozenset({EventKind.DAMAGE_DEALT, EventKind.COMBAT_DAMAGE_DEALT})
+        said = "damage"
+    elif not (
         stream.accept_phrase("deals combat damage to a player or")
         or stream.accept_phrase("deal combat damage to a player or")
     ):
@@ -139,22 +148,22 @@ def _combat_damage_to_player_or(stream: Stream, source) -> TriggerCondition | No
         stream.reset(mark)
         return None
     to_player = TriggerCondition(
-        event_kinds=frozenset({EventKind.COMBAT_DAMAGE_DEALT}),
+        event_kinds=events,
         source=source,
         to_player=True,
-        text="whenever something deals combat damage to a player",
+        text=f"whenever something deals {said} to a player",
     )
     to_permanent = TriggerCondition(
-        event_kinds=frozenset({EventKind.COMBAT_DAMAGE_DEALT}),
+        event_kinds=events,
         source=source,
         subject=ObjectFilter(types_all=kinds[word]),
-        text=f"whenever something deals combat damage to a {word}",
+        text=f"whenever something deals {said} to a {word}",
     )
     return TriggerCondition(
-        event_kinds=frozenset({EventKind.COMBAT_DAMAGE_DEALT}),
+        event_kinds=events,
         source=source,
         alternatives=(to_player, to_permanent),
-        text=_PLAYER_OR_TEXT,
+        text=_PLAYER_OR_TEXT if said == "combat damage" else _DAMAGE_PLAYER_OR_TEXT,
     )
 
 
@@ -762,6 +771,34 @@ def _cast_or_enters(stream: Stream, players, kinds) -> TriggerCondition | None:
 _COLOR_WORDS = {"white": Color.WHITE, "blue": Color.BLUE, "black": Color.BLACK, "red": Color.RED, "green": Color.GREEN}
 
 
+def _noun_list_to_comma(stream: Stream):
+    """"a creature you control or a creature card in your graveyard": the
+    nouns up to the next comma, split at each "or a"/"or an", each read
+    whole on its own; empty, with nothing consumed, unless every one is."""
+    from dataclasses import replace
+
+    look = stream.mark()
+    pieces: list[list[str]] = [[]]
+    while not stream.at(",") and not stream.done and stream.peek().lower != ".":
+        token = stream.next()
+        if token.lower == "or" and stream.at("a", "an") and pieces[-1]:
+            pieces.append([])
+            continue
+        pieces[-1].append(token.text)
+    if not stream.at(","):
+        stream.reset(look)
+        return ()
+    nouns = []
+    for words in pieces:
+        alone = Stream.of(" ".join(words) + " ,")
+        noun = parse_object_filter(alone)
+        if noun is None or not alone.at(",") or noun.zones == frozenset({Zone.STACK}):
+            stream.reset(look)
+            return ()
+        nouns.append(replace(noun, count=None))
+    return tuple(nouns)
+
+
 def _spell_relative(stream: Stream, spec):
     """What the noun reader leaves after "a spell": "that's both red and
     white" (both colours, CR 105.2), "that's one or more colors" (coloured,
@@ -784,6 +821,13 @@ def _spell_relative(stream: Stream, spec):
     elif stream.accept_phrase("that's one or more colors"):
         if stream.at(","):
             return replace(spec, must_be_coloured=True)
+    elif stream.accept_phrase("that doesn't share a creature type with"):
+        # Volo, Guide to Monsters: "... with a creature you control or a
+        # creature card in your graveyard" - each noun read on its own
+        # (the noun reader would fold "you control" into both).
+        among = _noun_list_to_comma(stream)
+        if among and stream.at(",") and not spec.shares_no_creature_type_with:
+            return replace(spec, shares_no_creature_type_with=among)
     elif stream.accept_phrase("with the chosen name"):
         # "As this creature enters, choose a nonland card name" (CR 201.4):
         # the name recorded on the source, which ``of_chosen_name`` asks.
@@ -1509,7 +1553,7 @@ def _event_trigger(stream: Stream) -> TriggerCondition | None:
         condition = _with_alternatives(_subject_event, stream, subject)
         if condition is None:
             return _reset(stream, mark)
-        if batched and condition.text == _PLAYER_OR_TEXT:
+        if batched and condition.text in (_PLAYER_OR_TEXT, _DAMAGE_PLAYER_OR_TEXT):
             # "One or more creatures deal combat damage to a player or
             # battle" is one trigger for the batch (CR 603.2c); a batch
             # over two alternative halves isn't checked in either engine.
@@ -3120,6 +3164,14 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         spec, batched = _event_subject(stream)
         if spec is _UNREADABLE:
             return None
+        if spec is not None and spec.source_only and not batched:
+            # "Whenever you sacrifice Kingpin or another creature" (Kingpin,
+            # Wilson Fisk; Esoteric Duplicator): every creature you
+            # sacrifice, this one too - its own sacrifice is seen looking
+            # back (CR 603.10a).
+            widened = _or_another(stream)
+            if widened is not None:
+                spec = widened
         return TriggerCondition(
             event_kinds=frozenset({EventKind.SACRIFICED}),
             subject=spec,

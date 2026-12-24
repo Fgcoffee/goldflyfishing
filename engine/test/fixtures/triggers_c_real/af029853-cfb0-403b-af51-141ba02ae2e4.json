@@ -1,0 +1,144 @@
+{
+ "ir_version": 2,
+ "oracle_id": "af029853-cfb0-403b-af51-141ba02ae2e4",
+ "name": "Mtenda Lion",
+ "card_hash": "b360b4b8872077a2f112f43f38ac322c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "af029853-cfb0-403b-af51-141ba02ae2e4",
+  "name": "Mtenda Lion",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Mtenda Lion",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Cat"
+     ]
+    },
+    "oracle_text": "Whenever this creature attacks, defending player may pay {U}. If that player does, prevent all combat damage that would be dealt by this creature this turn.",
+    "power": "2",
+    "toughness": "1",
+    "colors": 16
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 18,
+  "commander_legal": true,
+  "edhrec_rank": 32577,
+  "scryfall_uri": "https://scryfall.com/card/mir/230/mtenda-lion?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "af029853-cfb0-403b-af51-141ba02ae2e4",
+   "name": "Mtenda Lion",
+   "face": 0,
+   "face_name": "Mtenda Lion",
+   "card_hash": "b360b4b8872077a2f112f43f38ac322c",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 11
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 200,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "pay_cost": {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "kind": 2,
+               "colors": 2,
+               "text": "{U}"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         "text": "pay {U}"
+        }
+       ],
+       "text": "may"
+      },
+      {
+       "$": "Effect",
+       "kind": 204,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 55,
+         "amount": {
+          "$": "Value",
+          "constant": -1
+         },
+         "duration": 1,
+         "damage_source": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "keywords": [
+          "combat"
+         ],
+         "text": "prevent damage"
+        }
+       ],
+       "text": "if they do"
+      }
+     ],
+     "text": "Whenever this creature attacks, defending player may pay {U}. If that player does, prevent all combat damage that would be dealt by this creature this turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this attacks"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

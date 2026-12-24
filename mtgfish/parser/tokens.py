@@ -177,6 +177,10 @@ class Stream:
     #: ability": there "that spell or ability" is what targeted it, the
     #: TARGETED event's source (CR 115.1); the event is about the target.
     spell_is_trigger_source: bool = False
+    #: Set by ``clauses._effect_run`` while the instruction before is one
+    #: other player's "may pay" ("that player may pay {4}"): only then is
+    #: "if they do" / "if the player does" read (``clauses._if_you_do``).
+    offer_to_another_player: bool = False
 
     @classmethod
     def of(cls, text: str) -> Stream:

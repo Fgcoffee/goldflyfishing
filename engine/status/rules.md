@@ -1287,6 +1287,21 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (24 Dec): "a creature spell that doesn't share a
+  creature type with a creature you control or a creature card in your
+  graveyard".** New ObjectFilter field `shares_no_creature_type_with`
+  (a tuple of filters; empty is no constraint): no object matching one of
+  them, other than the spell, has a creature type (CR 205.3m) in common
+  with it. Changeling is every type (CR 702.73a); an object with no
+  creature type shares none, so it passes. Both matchers enumerate each
+  filter with `find` (`_shares_creature_type` / `sharesCreatureType`).
+  The nouns are read one at a time, split at "or a" (the noun reader
+  folds "you control" into both). Volo, Guide to Monsters and Menagerie
+  Curator ("... with a creature card in your library") lose
+  approximate-trigger. Tests: `triggers_a_real.test.ts` (Bears copied
+  into a token; a second Bears, an Elf with an Elf in the graveyard, a
+  Human beside Volo don't trigger; a changeling spell shares, Shock
+  doesn't), `tests/rules/test_remembers_target.py`.
 - **Triggers, list A (24 Dec): "an opponent casts a spell with the chosen
   name".** The name chosen as the source entered (CR 201.4), on the
   source (`chosenName` / `chosen_name`), which the existing
@@ -1695,6 +1710,39 @@ things, which I haven't started (for the auditor to decide):
   and attacking that player") is still unread: tokens entering attacking
   aren't built. "Equipped / enchanted creature attacks ..." counts as one
   creature for the attack-target reader.
+- **Triggers, list C (24 Dec): "you sacrifice this or another creature",
+  "deals damage to a player or planeswalker".** "Whenever you sacrifice
+  Kingpin or another creature" (Kingpin, Wilson Fisk; Esoteric Duplicator;
+  Effluence Devourer): every creature (artifact) you sacrifice, this one
+  too, its own sacrifice seen looking back (CR 603.10a, 701.21a); Kingpin's
+  "triggers only once each turn" kept. "Whenever a creature you control
+  with deathtouch deals damage to a player or planeswalker" (Vraska, Swarm's
+  Eminence): the combat-damage reader's two halves (to a player, to a
+  planeswalker) on any damage, combat or not (CR 120.1, 120.2), one event
+  per recipient; "that creature" is the damage's source. Refused, still off:
+  "while this card is in your graveyard" after a dies event (Furious
+  Forebear, Boneyard Scourge: CR 113.6b puts it in the graveyard, but a
+  card dying with the creature would hear the event the engines collect
+  after the move, where looking back (CR 603.10a) it doesn't); "and when
+  you discard this card" (Bartered Cow: the two halves work in different
+  zones); "mills one or more cards" (Lo and Li: no per-batch mill event
+  read); "a Spirit card or a card with disturb" (Shipwreck Sifters: no
+  noun disjunction with a keyword); "whenever you fully unlock a Room"
+  (unlocking isn't built).
+- **Bodies (24 Dec): "that player may pay ... If the player does / If
+  they don't".** "If they do", "if the player does", "if that player does"
+  are read as IF_YOU_DO, but only right after one other player's "may pay"
+  (a `Stream` flag set by `_effect_run`): the player the instruction names
+  chooses and pays from their own mana (CR 608.2d; both engines make them
+  the resolution's "you" for the offer), and a payment records whether it
+  was made, which is what "if they do" asks (CR 608.2c). Mind Whip (its
+  refusal in the enchanted-controller step trigger is lifted), Dance of the
+  Dead, Unifying Theory, Mtenda Lion. Refused: Apathy's "may discard a card
+  at random. If the player does" (a discard from an empty hand counts as
+  done in both engines: DISCARD sets no did-it), Paralyze ("untap the
+  creature" isn't read as the enchanted creature), "each opponent may ...
+  If they do" (that choice is still the controller's), and every other
+  "if they do" (after an instruction that isn't such an offer: unchanged).
 - **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
   blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
   both engines once for each (blocker, attacker) pair with the attacker as
