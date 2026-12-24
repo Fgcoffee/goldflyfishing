@@ -1,0 +1,166 @@
+{
+ "ir_version": 2,
+ "oracle_id": "5ff89859-ddfd-48e5-8423-57b3956173ac",
+ "name": "Dragonlord Kolaghan",
+ "card_hash": "9a132f1f03ad3fcbf4b5043f270ba8dd",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "5ff89859-ddfd-48e5-8423-57b3956173ac",
+  "name": "Dragonlord Kolaghan",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Dragonlord Kolaghan",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Elder",
+      "Dragon"
+     ]
+    },
+    "oracle_text": "Flying, haste\nOther creatures you control have haste.\nWhenever an opponent casts a creature or planeswalker spell with the same name as a card in their graveyard, that player loses 10 life.",
+    "power": "6",
+    "toughness": "5",
+    "colors": 12,
+    "keywords": [
+     "Flying",
+     "Haste"
+    ]
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 12,
+  "commander_legal": true,
+  "edhrec_rank": 7916,
+  "scryfall_uri": "https://scryfall.com/card/dtk/218/dragonlord-kolaghan?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "5ff89859-ddfd-48e5-8423-57b3956173ac",
+   "name": "Dragonlord Kolaghan",
+   "face": 0,
+   "face_name": "Dragonlord Kolaghan",
+   "card_hash": "9a132f1f03ad3fcbf4b5043f270ba8dd",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "haste",
+     "keyword": "haste"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "other_than_source": true,
+        "controller": 1
+       },
+       "duration": 0,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "haste",
+         "keyword": "haste"
+        }
+       ],
+       "text": "gains haste"
+      }
+     ],
+     "text": "Other creatures you control have haste."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13002
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 10
+       },
+       "text": "lose life"
+      }
+     ],
+     "text": "Whenever an opponent casts a creature or planeswalker spell with the same name as a card in their graveyard, that player loses 10 life.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_any": 36,
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "same_name_in_graveyard": true,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 1
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

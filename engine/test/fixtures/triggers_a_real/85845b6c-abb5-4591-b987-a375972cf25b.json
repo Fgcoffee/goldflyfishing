@@ -1,0 +1,201 @@
+{
+ "ir_version": 2,
+ "oracle_id": "85845b6c-abb5-4591-b987-a375972cf25b",
+ "name": "Pyromancer Ascension",
+ "card_hash": "3045a46b74937da708978c375efc9723",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "85845b6c-abb5-4591-b987-a375972cf25b",
+  "name": "Pyromancer Ascension",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Pyromancer Ascension",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "Whenever you cast an instant or sorcery spell that has the same name as a card in your graveyard, you may put a quest counter on this enchantment.\nWhenever you cast an instant or sorcery spell while this enchantment has two or more quest counters on it, you may copy that spell. You may choose new targets for the copy.",
+    "colors": 8
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 12661,
+  "scryfall_uri": "https://scryfall.com/card/mm3/108/pyromancer-ascension?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "85845b6c-abb5-4591-b987-a375972cf25b",
+   "name": "Pyromancer Ascension",
+   "face": 0,
+   "face_name": "Pyromancer Ascension",
+   "card_hash": "3045a46b74937da708978c375efc9723",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 72,
+         "targets": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "counter_type": "quest",
+         "text": "add counters"
+        }
+       ],
+       "text": "may"
+      }
+     ],
+     "text": "Whenever you cast an instant or sorcery spell that has the same name as a card in your graveyard, you may put a quest counter on this enchantment.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_any": 192,
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "same_name_in_graveyard": true,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 101,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "zones": {
+           "$set": [
+            4
+           ]
+          }
+         },
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "keywords": [
+          "may choose new targets"
+         ],
+         "text": "copy"
+        }
+       ],
+       "text": "may"
+      }
+     ],
+     "text": "Whenever you cast an instant or sorcery spell while this enchantment has two or more quest counters on it, you may copy that spell. You may choose new targets for the copy.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_any": 192,
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "trigger_if": {
+       "$": "Condition",
+       "kind": 11,
+       "filter": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 2
+        }
+       },
+       "counter_type": "quest",
+       "text": "a counter condition"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

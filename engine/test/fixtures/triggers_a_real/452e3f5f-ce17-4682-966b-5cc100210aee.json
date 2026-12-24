@@ -1,0 +1,125 @@
+{
+ "ir_version": 2,
+ "oracle_id": "452e3f5f-ce17-4682-966b-5cc100210aee",
+ "name": "Bonesplitter",
+ "card_hash": "5658c07793a20821a7763f3a896ea33d",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "452e3f5f-ce17-4682-966b-5cc100210aee",
+  "name": "Bonesplitter",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Bonesplitter",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1,
+     "subtypes": [
+      "Equipment"
+     ]
+    },
+    "oracle_text": "Equipped creature gets +2/+0.\nEquip {1}",
+    "keywords": [
+     "Equip"
+    ]
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 11041,
+  "scryfall_uri": "https://scryfall.com/card/cmr/458/bonesplitter?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "452e3f5f-ce17-4682-966b-5cc100210aee",
+   "name": "Bonesplitter",
+   "face": 0,
+   "face_name": "Bonesplitter",
+   "card_hash": "5658c07793a20821a7763f3a896ea33d",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "duration": 0,
+       "text": "gets +2/+0"
+      }
+     ],
+     "text": "Equipped creature gets +2/+0."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 75,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "is_targeted": true,
+       "text": "attach to target creature you control"
+      }
+     ],
+     "text": "Equip {1}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 1,
+           "text": "{1}"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "timing": 0,
+     "keyword": "Equip"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

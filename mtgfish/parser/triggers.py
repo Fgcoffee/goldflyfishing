@@ -512,6 +512,68 @@ def _names_targets_plurally(stream: Stream) -> bool:
     return bool(found) and all(word.startswith("those") for word in found)
 
 
+def _player_or_object_target(stream: Stream, spec):
+    """"a spell that targets *you*", "... *you or a creature you control*"
+    (Reparations), "... *an opponent or a creature an opponent controls*"
+    (Danitha, Spear of Agony): one of its targets is that player (CR 115.1)
+    or such an object, as alternatives of the spell. Null, with nothing
+    consumed, unless it ends the condition and the effect doesn't speak of
+    the target ("it", "that creature")."""
+    from dataclasses import replace
+
+    from ..rules.kernel.query import PlayerFilter
+
+    look = stream.mark()
+    if stream.accept("you"):
+        targeted_player = PlayerFilter(scope=PlayerScope.YOU)
+    elif stream.accept_phrase("an opponent"):
+        targeted_player = PlayerFilter(scope=PlayerScope.OPPONENT)
+    else:
+        return None
+    other = None
+    if stream.accept("or"):
+        other = parse_object_filter(stream)
+        if other is None or other.includes_players or other.count is None or other.up_to:
+            stream.reset(look)
+            return None
+    if not stream.at(",") or spec.any_of or _effect_names_target(stream):
+        stream.reset(look)
+        return None
+    player_alt = ObjectFilter(targets_player=targeted_player)
+    if other is None:
+        return replace(spec, targets_player=targeted_player)
+    object_alt = ObjectFilter(targets_matching=replace(other, count=None, up_to=False))
+    return replace(spec, any_of=(player_alt, object_alt))
+
+
+def _same_name_in_graveyard(stream: Stream, spec, players):
+    """"an instant or sorcery spell *that has the same name as a card in your
+    graveyard*" (Pyromancer Ascension), "a creature or planeswalker spell
+    *with the same name as a card in their graveyard*" (Dragonlord
+    Kolaghan): the graveyard is the caster's - "your" after "you cast",
+    "their" after another player's - and a name in common is CR 201.2a.
+    Unread otherwise, the comma not next."""
+    from dataclasses import replace
+
+    look = stream.mark()
+    if not (
+        stream.accept_phrase("that has the same name as a card in")
+        or stream.accept_phrase("with the same name as a card in")
+    ):
+        return spec
+    yours = players is not None and players.scope is PlayerScope.YOU
+    if stream.accept_phrase("your graveyard"):
+        caster = yours
+    elif stream.accept_phrase("their graveyard"):
+        caster = players is not None and not yours
+    else:
+        caster = False
+    if not caster or not stream.at(","):
+        stream.reset(look)
+        return spec
+    return replace(spec, same_name_in_graveyard=True)
+
+
 def _target_named_safely(stream: Stream) -> bool:
     """Whether an effect that names the spell's one target ("it", "that
     creature") can be read as naming it (``remembers_target``): only when the
@@ -561,6 +623,10 @@ def _spell_that_targets(stream: Stream, spec):
     noun = words[: words.index(",")] if "," in words else words
     multiple = noun[:3] == ["one", "or", "more"]
     players = noun[:1] == ["you"] or noun[:2] == ["an", "opponent"]
+    if players and not only:
+        either = _player_or_object_target(stream, spec)
+        if either is not None:
+            return either
     targeted = None
     if not (players or "only" in noun or (only and multiple)):
         targeted = parse_object_filter(stream)
@@ -726,6 +792,10 @@ def _spell_relative(stream: Stream, spec):
             return replace(spec, has_keyword=(*spec.has_keyword, *names))
     elif stream.accept("or") and stream.at("a", "an"):
         other = parse_object_filter(stream)
+        if other is not None and other.zones == frozenset({Zone.STACK}) and not stream.at(","):
+            # "an Equipment spell or a spell that targets a creature you
+            # control" (Danitha, Sword of Hope).
+            other = _spell_that_targets(stream, other)
         if other is not None and other.zones == frozenset({Zone.STACK}) and stream.at(",") and not spec.any_of and not other.any_of:
             return ObjectFilter(zones=frozenset({Zone.STACK}), any_of=(replace(spec, count=None), replace(other, count=None)))
     stream.reset(look)
@@ -2823,6 +2893,7 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         if not ordinal:
             # "your first spell from your graveyard each turn" counts only such
             # spells, which the ordinal (every spell cast) doesn't: unread.
+            spec = _same_name_in_graveyard(stream, spec, players)
             spec = _spell_relative(stream, spec)
             spec = _spell_that_targets(stream, spec)
             spec = _spell_cast_from(stream, spec, players)

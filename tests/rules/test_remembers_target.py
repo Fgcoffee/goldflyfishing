@@ -72,3 +72,30 @@ def test_those_creatures_are_its_creature_targets(board):
     other = board.play("Grizzly Bears", 1)
     _, event = cast_at(board, "Giant Growth", [bears.id, player_target(1), other.id])
     assert _trigger_subject(board.game, ability(STORM), event, storm.id, 0) == [bears.id, other.id]
+
+
+def test_same_name_in_its_controllers_graveyard(board):
+    """CR 201.2a: Pyromancer Ascension's "the same name as a card in your
+    graveyard"; the caster's graveyard, not another player's."""
+    from mtgfish.rules.kernel.matching import matches
+    from mtgfish.rules.kernel.query import ObjectFilter
+
+    spec = ObjectFilter(zones=frozenset({Zone.STACK}), same_name_in_graveyard=True)
+    spell, _ = cast_at(board, "Shock", [player_target(1)])
+    assert not matches(board.game, spell, spec, source=spell.id, controller=0)
+    board._place("Shock", 1, Zone.GRAVEYARD)
+    assert not matches(board.game, spell, spec, source=spell.id, controller=0)
+    board._place("Shock", 0, Zone.GRAVEYARD)
+    assert matches(board.game, spell, spec, source=spell.id, controller=0)
+
+
+def test_targets_player_is_a_chosen_player_target(board):
+    """CR 115.1: "a spell that targets you" - one of its targets is you."""
+    from mtgfish.rules.kernel.matching import matches
+    from mtgfish.rules.kernel.query import ObjectFilter, PlayerFilter, PlayerScope
+
+    spec = ObjectFilter(zones=frozenset({Zone.STACK}), targets_player=PlayerFilter(scope=PlayerScope.YOU))
+    at_them, _ = cast_at(board, "Shock", [player_target(1)])
+    at_you, _ = cast_at(board, "Shock", [player_target(0)])
+    assert not matches(board.game, at_them, spec, source=at_them.id, controller=0)
+    assert matches(board.game, at_you, spec, source=at_you.id, controller=0)

@@ -1471,6 +1471,21 @@
      ],
      "default": null
     },
+    "targets_player": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/PlayerFilter"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "same_name_in_graveyard": {
+     "type": "boolean",
+     "default": false
+    },
     "targets_only": {
      "type": "boolean",
      "default": false

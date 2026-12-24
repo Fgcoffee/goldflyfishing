@@ -1,0 +1,141 @@
+{
+ "ir_version": 2,
+ "oracle_id": "4b5c7f11-75f2-4bad-86cd-f0232861f569",
+ "name": "Danitha, Spear of Agony",
+ "card_hash": "15fa547afc1888d7f3197edc5053b5a6",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "4b5c7f11-75f2-4bad-86cd-f0232861f569",
+  "name": "Danitha, Spear of Agony",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Danitha, Spear of Agony",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Knight"
+     ]
+    },
+    "oracle_text": "First strike\nWhenever you cast a spell that targets an opponent or a creature an opponent controls, put a +1/+1 counter on Danitha.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 4,
+    "keywords": [
+     "First strike"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 26244,
+  "scryfall_uri": "https://scryfall.com/card/fra/227/danitha-spear-of-agony?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "4b5c7f11-75f2-4bad-86cd-f0232861f569",
+   "name": "Danitha, Spear of Agony",
+   "face": 0,
+   "face_name": "Danitha, Spear of Agony",
+   "card_hash": "15fa547afc1888d7f3197edc5053b5a6",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "First strike",
+     "keyword": "First strike"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever you cast a spell that targets an opponent or a creature an opponent controls, put a +1/+1 counter on this.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       },
+       "any_of": [
+        {
+         "$": "ObjectFilter",
+         "targets_player": {
+          "$": "PlayerFilter",
+          "scope": 1
+         }
+        },
+        {
+         "$": "ObjectFilter",
+         "targets_matching": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "controller": 2
+         }
+        }
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
