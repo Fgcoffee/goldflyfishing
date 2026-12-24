@@ -95,10 +95,10 @@ def test_gift_on_a_permanent_is_an_enters_trigger(card_db):
     trigger = next(a for a in _abilities(card_db, "Octomancer") if a.kind is AbilityKind.TRIGGERED
                    and a.effects[0].kind is EffectKind.GIVE_GIFT)
     (token,) = trigger.effects[0].children
-    assert token.token.name == "Octopus" and token.token.power == Value.of(8)
+    assert token.token.subtypes == ("Octopus",) and token.token.power == Value.of(8)
 
 
 def test_a_tapped_fish_enters_tapped(card_db):
     gift = _abilities(card_db, "Into the Flood Maw")[1]
     (token,) = gift.effects[0].children[0].children
-    assert token.token.name == "Fish" and token.token.enters_tapped
+    assert token.token.subtypes == ("Fish",) and token.token.enters_tapped
