@@ -2,6 +2,7 @@
 // this creature / a creature you control / a creature" (heroic, CR 207.2c):
 // the trigger event is the casting (CR 603.2, 601.2i); the targets it looks
 // at are the ones chosen while the spell was cast (CR 601.2c, 115.1).
+import { faceAbilities, type CardDocument } from "../../src/ir";
 import { attach } from "../../src/rules/cr100_game_concepts/actions";
 import { hasKeyword } from "../../src/rules/cr200_parts_of_a_card/characteristics";
 import "../../src/rules/match";
@@ -770,5 +771,26 @@ describe("a land enters from anywhere other than your hand or you cast a spell f
     expect(b.game.stack.length - mark).toBe(1);
     resolveAll(b);
     expect(castThinkTwice(b, 0, Zone.GRAVEYARD)).toBe(1);
+  });
+});
+
+describe("a spell with mana value greater than your experience counters: Mizzix of the Izmagnus (CR 122.1, 202.3)", () => {
+  // The effect, "you get an experience counter", is player-gets-counters, not built: the
+  // ability stays off, so the trigger's spell filter is asked directly.
+  it("Shock (1) is greater than no counters, not than one; Think Twice (3) is", () => {
+    const b = board();
+    const mizzix = b.play("Mizzix of the Izmagnus", 0);
+    const docs = import.meta.glob("../fixtures/triggers_a_real/*.json", { eager: true, import: "default" }) as Record<string, CardDocument>;
+    const doc = Object.values(docs).find((d) => d.name === "Mizzix of the Izmagnus")!;
+    const trigger = faceAbilities(doc.faces[0]!).find((a) => a.trigger != null)!.trigger!;
+    const shock = createObject(b.game, extraCard("Shock"), 0, Zone.STACK);
+    const thinkTwice = createObject(b.game, extraCard("Think Twice"), 0, Zone.STACK);
+    const asks = (o: GameObject): boolean => matches(b.game, o, trigger.subject!, { source: mizzix.id, controller: 0 });
+    expect(asks(shock)).toBe(true);
+    player(b.game, 0).experience = 1;
+    expect(asks(shock)).toBe(false);
+    expect(asks(thinkTwice)).toBe(true);
+    player(b.game, 0).experience = 3;
+    expect(asks(thinkTwice)).toBe(false);
   });
 });

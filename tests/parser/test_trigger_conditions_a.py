@@ -594,3 +594,17 @@ def test_land_enters_from_anywhere_other_than_your_hand_or_cast():
     assert land.event_kinds == frozenset({EventKind.ENTERS_BATTLEFIELD})
     assert Zone.HAND not in land.from_zones and Zone.GRAVEYARD in land.from_zones and Zone.EXILE in land.from_zones
     assert cast.subject.not_cast_from == frozenset({Zone.HAND})
+
+
+# -- "with mana value greater than the number of experience counters you have" --
+
+
+def test_mana_value_greater_than_experience():
+    from mtgfish.rules.kernel.query import Comparison, ValueKind
+
+    t, whole = _read(
+        "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter."
+    )
+    assert whole
+    bound = t.subject.mana_value
+    assert bound.comparison is Comparison.GT and bound.value.kind is ValueKind.EXPERIENCE

@@ -99,3 +99,17 @@ def test_targets_player_is_a_chosen_player_target(board):
     at_you, _ = cast_at(board, "Shock", [player_target(0)])
     assert not matches(board.game, at_them, spec, source=at_them.id, controller=0)
     assert matches(board.game, at_you, spec, source=at_you.id, controller=0)
+
+
+def test_mana_value_greater_than_your_experience(board):
+    """Mizzix of the Izmagnus (CR 122.1, 202.3): the spell's mana value
+    against your experience counters, as the trigger is checked."""
+    from mtgfish.rules.kernel.matching import matches
+    from mtgfish.rules.kernel.query import YOU, Comparison, NumericConstraint, ObjectFilter, Value, ValueKind
+
+    bound = NumericConstraint(Comparison.GT, Value(kind=ValueKind.EXPERIENCE, players=YOU))
+    spec = ObjectFilter(zones=frozenset({Zone.STACK}), mana_value=bound)
+    shock, _ = cast_at(board, "Shock", [player_target(1)])
+    assert matches(board.game, shock, spec, source=shock.id, controller=0)
+    board.game.player(0).experience = 1
+    assert not matches(board.game, shock, spec, source=shock.id, controller=0)
