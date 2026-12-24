@@ -231,6 +231,7 @@ def evaluate(
         ValueKind.CARDS_IN_HAND,
         ValueKind.POISON_COUNTERS,
         ValueKind.ENERGY,
+        ValueKind.EXPERIENCE,
     ):
         return _player_value(game, value, kind, controller)
 
@@ -512,6 +513,8 @@ def _player_value(game: Game, value: Value, kind: ValueKind, controller: PlayerI
             amounts.append(player.hand_size)
         elif kind is ValueKind.POISON_COUNTERS:
             amounts.append(player.poison)
+        elif kind is ValueKind.EXPERIENCE:
+            amounts.append(player.experience)
         else:
             amounts.append(player.energy)
     return max(amounts)

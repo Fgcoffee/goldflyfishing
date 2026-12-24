@@ -479,6 +479,13 @@ def _entry_origin(stream: Stream, subject):
     Returns ``(subject, zones)``; no zones when nothing is named."""
     from dataclasses import replace as _r
 
+    if stream.accept_phrase("from anywhere other than your hand"):
+        # "a land you control enters from anywhere other than your hand"
+        # (The Lost and the Damned): any zone but a hand - its owner's, the
+        # only hand it could come from (CR 400.3). A token, put onto the
+        # battlefield from no zone (CR 111.1), isn't counted: the engines'
+        # origin check needs a zone, so this errs towards firing less.
+        return subject, frozenset(zone for zone in Zone if zone is not Zone.HAND)
     for phrase, zone, yours in (
         ("from a graveyard", Zone.GRAVEYARD, False),
         ("from your graveyard", Zone.GRAVEYARD, True),
@@ -898,6 +905,27 @@ def _not_first_spell(stream: Stream, players) -> Condition | None:
     return Condition(kind=ConditionKind.AND, operands=(yours, second), text="during your turn, other than your first spell")
 
 
+def _mana_value_than_experience(stream: Stream, spec):
+    """"an instant or sorcery spell *with mana value greater than the number
+    of experience counters you have*" (Mizzix of the Izmagnus): the spell's
+    mana value (CR 202.3) against your experience counters (CR 122.1), as
+    the trigger is checked. Unread unless it ends the condition."""
+    from dataclasses import replace
+
+    from ..rules.kernel.query import Comparison
+
+    look = stream.mark()
+    if spec.mana_value is not None or not stream.accept_phrase(
+        "with mana value greater than the number of experience counters you have"
+    ):
+        return spec
+    if not stream.at(","):
+        stream.reset(look)
+        return spec
+    experience = Value(kind=ValueKind.EXPERIENCE, players=YOU)
+    return replace(spec, mana_value=NumericConstraint(Comparison.GT, experience))
+
+
 def _spell_with_x(stream: Stream, spec, ordinal: bool = False):
     """"a spell *with {X} in its mana cost*" (CR 107.3): ``mana_cost_has_x``.
     Refused when the effect speaks of X: that is the spell's X, which the
@@ -1234,7 +1262,8 @@ def _during_tail(stream: Stream, condition: TriggerCondition | None = None) -> C
         return None
     # "Whenever an opponent casts a spell during your turn and when this
     # creature dies" (Voice of Resurgence): the tail ends the first half.
-    and_when = stream.at("and") and stream.tokens[stream.mark() + 1].lower in ("when", "whenever")
+    following = stream.mark() + 1
+    and_when = stream.at("and") and following < len(stream.tokens) and stream.tokens[following].lower in ("when", "whenever")
     if not (stream.at(",") or stream.at("if") or and_when):
         stream.reset(mark)
         return None
@@ -2907,6 +2936,7 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             spec = _spell_that_targets(stream, spec)
             spec = _spell_cast_from(stream, spec, players)
             spec = _spell_with_x(stream, spec)
+            spec = _mana_value_than_experience(stream, spec)
             later = _not_first_spell(stream, players)
             if later is not None:
                 kicked, extra_if = False, later

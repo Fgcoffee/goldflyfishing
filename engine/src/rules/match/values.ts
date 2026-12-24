@@ -205,7 +205,8 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
     kind === ValueKind.LIFE_TOTAL ||
     kind === ValueKind.CARDS_IN_HAND ||
     kind === ValueKind.POISON_COUNTERS ||
-    kind === ValueKind.ENERGY
+    kind === ValueKind.ENERGY ||
+    kind === ValueKind.EXPERIENCE
   ) {
     return playerValue(game, value, kind, controller);
   }
@@ -375,6 +376,7 @@ function playerValue(game: Game, value: Value, kind: number, controller: PlayerI
     if (kind === ValueKind.LIFE_TOTAL) return p.life;
     if (kind === ValueKind.CARDS_IN_HAND) return p.hand.length;
     if (kind === ValueKind.POISON_COUNTERS) return p.poison;
+    if (kind === ValueKind.EXPERIENCE) return p.experience;
     return p.energy;
   });
   return Math.max(...amounts);

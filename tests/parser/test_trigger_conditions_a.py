@@ -580,3 +580,31 @@ def test_equipment_spell_or_a_spell_that_targets():
 def test_targets_you_or_a_creature_naming_it_refused():
     _, whole = _read("Whenever an opponent casts a spell that targets you or a creature you control, put a +1/+1 counter on it.")
     assert not whole
+
+
+# -- "a land you control enters from anywhere other than your hand or you cast a spell from ..." --
+
+
+def test_land_enters_from_anywhere_other_than_your_hand_or_cast():
+    t, whole = _read(
+        "Whenever a land you control enters from anywhere other than your hand or you cast a spell from anywhere other than your hand, create a 2/2 red Spawn creature token."
+    )
+    assert whole
+    land, cast = t.alternatives
+    assert land.event_kinds == frozenset({EventKind.ENTERS_BATTLEFIELD})
+    assert Zone.HAND not in land.from_zones and Zone.GRAVEYARD in land.from_zones and Zone.EXILE in land.from_zones
+    assert cast.subject.not_cast_from == frozenset({Zone.HAND})
+
+
+# -- "with mana value greater than the number of experience counters you have" --
+
+
+def test_mana_value_greater_than_experience():
+    from mtgfish.rules.kernel.query import Comparison, ValueKind
+
+    t, whole = _read(
+        "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter."
+    )
+    assert whole
+    bound = t.subject.mana_value
+    assert bound.comparison is Comparison.GT and bound.value.kind is ValueKind.EXPERIENCE

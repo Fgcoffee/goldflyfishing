@@ -201,6 +201,9 @@ class ValueKind(IntEnum):
     #: happened, under the control of one of ``players``. The per-turn tallies
     #: behind EVENT_COUNT_THIS_TURN know who and how many, not what.
     OBJECT_EVENTS_THIS_TURN = 22004
+    #: CR 122.1: "the number of experience counters you have" (Mizzix of the
+    #: Izmagnus): a player's experience counters, like POISON_COUNTERS.
+    EXPERIENCE = 22071
 
 
 @dataclass(frozen=True, slots=True)
@@ -333,6 +336,7 @@ class Value:
             ValueKind.CARDS_IN_HAND: f"the cards in {player} hand",
             ValueKind.POISON_COUNTERS: f"{player} poison counters",
             ValueKind.ENERGY: f"{player} energy",
+            ValueKind.EXPERIENCE: f"{player} experience counters",
         }.get(self.kind)
         if player_value is not None:
             return player_value
