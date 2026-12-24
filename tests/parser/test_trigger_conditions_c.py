@@ -396,8 +396,8 @@ def test_upkeep_of_enchanted_creatures_controller(card_db):
     assert ability.trigger.players.scope is PlayerScope.ENCHANTED_PERMANENT_CONTROLLER
     assert ability.effects[0].targets.has_attached.source_only
     assert _dummies(ability) == []
-    # "that player may pay {3}. If they don't ...": off.
-    assert _dummies(_ability(card_db, "Mind Whip", "At the beginning of the upkeep"))
+    # "the creature" isn't read as the enchanted creature: off.
+    assert _dummies(_ability(card_db, "Paralyze", "At the beginning of the upkeep"))
 
 
 def test_if_its_not_their_turn(card_db):
@@ -439,3 +439,15 @@ def test_deals_damage_to_a_player_or_planeswalker(card_db):
     assert to_player.to_player and EventKind.DAMAGE_DEALT in to_player.event_kinds
     assert EventKind.COMBAT_DAMAGE_DEALT in to_walker.event_kinds and to_walker.subject is not None
     assert _dummies(ability) == []
+
+
+def test_that_player_may_pay_if_the_player_does(card_db):
+    for name in ("Mind Whip", "Dance of the Dead", "Unifying Theory", "Mtenda Lion"):
+        ability = _ability(card_db, name, "At the beginning" if name in ("Mind Whip", "Dance of the Dead") else "Whenever")
+        assert ability.effects[0].kind is EffectKind.OPTIONAL
+        assert ability.effects[1].kind in (EffectKind.IF_YOU_DO, EffectKind.IF_YOU_DONT)
+        assert _dummies(ability) == [], name
+    # A discard from an empty hand counts as done in the engines: off.
+    assert _dummies(_ability(card_db, "Apathy", "At the beginning"))
+    # "If they do" after an instruction that isn't another player's offer: as before.
+    assert _dummies(_ability(card_db, "Fraying Line", "At the beginning"))
