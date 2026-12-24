@@ -1,0 +1,153 @@
+{
+ "ir_version": 2,
+ "oracle_id": "df9ab83c-850a-4be7-89cd-5122353081f6",
+ "name": "Silverquill Silencer",
+ "card_hash": "d7640e70b19c68e7e908173711d7dd4d",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "df9ab83c-850a-4be7-89cd-5122353081f6",
+  "name": "Silverquill Silencer",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Silverquill Silencer",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Cleric"
+     ]
+    },
+    "oracle_text": "As this creature enters, choose a nonland card name.\nWhenever an opponent casts a spell with the chosen name, they lose 3 life and you draw a card.",
+    "power": "3",
+    "toughness": "2",
+    "colors": 5
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 5,
+  "commander_legal": true,
+  "edhrec_rank": 24824,
+  "scryfall_uri": "https://scryfall.com/card/stx/234/silverquill-silencer?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "df9ab83c-850a-4be7-89cd-5122353081f6",
+   "name": "Silverquill Silencer",
+   "face": 0,
+   "face_name": "Silverquill Silencer",
+   "card_hash": "d7640e70b19c68e7e908173711d7dd4d",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 214,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "keywords": [
+          "card name",
+          "nonland"
+         ],
+         "text": "choose a card name"
+        }
+       ],
+       "text": "as this enters"
+      }
+     ],
+     "text": "As this creature enters, choose a nonland card name."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 52,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13002
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "text": "lose life"
+      },
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "Whenever an opponent casts a spell with the chosen name, they lose 3 life and you draw a card.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "of_chosen_name": true,
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 1
+      },
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
