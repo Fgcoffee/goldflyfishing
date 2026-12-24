@@ -1743,6 +1743,14 @@ things, which I haven't started (for the auditor to decide):
   creature" isn't read as the enchanted creature), "each opponent may ...
   If they do" (that choice is still the controller's), and every other
   "if they do" (after an instruction that isn't such an offer: unchanged).
+- **Triggers, list C (24 Dec): Akim, Wiretapping.** "Whenever you create
+  one or more tokens for the first time each turn" (Akim, the Soaring
+  Wind): ordinal 1 on TOKEN_CREATED, counted per player for the turn (CR
+  603.2); a batch's first token triggers it, the rest of the batch and its
+  own Bird don't. Only for any token: "creature tokens" would need each
+  token judged as made (F132). "Whenever you draw your first card during
+  each of your draw steps" (Wiretapping): FIRST_DRAW_IN_OWN_DRAW_STEP as
+  `trigger_if` (CR 504.1, 603.2), not the turn's first card.
 - **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
   blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
   both engines once for each (blocker, attacker) pair with the attacker as

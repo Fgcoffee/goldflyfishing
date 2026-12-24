@@ -2906,6 +2906,22 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
                 )
             stream.reset(look)
             stream.accept("card", "cards")
+            if ordinal == 1 and (
+                stream.accept_phrase("during each of your draw steps")
+                or stream.accept_phrase("during each of their draw steps")
+            ):
+                # "Whenever you draw your first card during each of your draw
+                # steps" (Wiretapping): the first card of the drawer's own
+                # draw step (CR 504.1), part of the event (CR 603.2) - not
+                # the turn's first.
+                from ..rules.kernel.query import ConditionKind as _CK
+
+                return TriggerCondition(
+                    event_kinds=frozenset({EventKind.DREW_CARD}),
+                    players=players,
+                    trigger_if=Condition(kind=_CK.FIRST_DRAW_IN_OWN_DRAW_STEP, text="the first card of their draw step"),
+                    text="whenever a player draws the first card of their draw step",
+                )
             _each_turn_tail(stream)
         elif stream.accept_phrase("except the first one they draw in each of their draw steps") or stream.accept_phrase(
             "except the first one you draw in each of your draw steps"
@@ -3057,11 +3073,22 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         if spec is _UNREADABLE:
             return None
         if spec is not None:
+            # "Whenever you create one or more tokens for the first time each
+            # turn" (Akim, the Soaring Wind): the turn's first token made by
+            # that player, which the engines count per player (CR 603.2).
+            # Only for any token: "creature tokens" would need each token
+            # judged as it was made.
+            ordinal = (
+                _first_time_each_turn(stream)
+                if kinds == {EventKind.TOKEN_CREATED} and spec == ObjectFilter(is_token=True)
+                else 0
+            )
             return TriggerCondition(
                 event_kinds=frozenset(kinds),
                 subject=spec,
                 players=players,
                 batched=batched,
+                ordinal=ordinal,
                 text="whenever a player creates or sacrifices something",
             )
         stream.reset(look)

@@ -451,3 +451,16 @@ def test_that_player_may_pay_if_the_player_does(card_db):
     assert _dummies(_ability(card_db, "Apathy", "At the beginning"))
     # "If they do" after an instruction that isn't another player's offer: as before.
     assert _dummies(_ability(card_db, "Fraying Line", "At the beginning"))
+
+
+def test_create_one_or_more_tokens_for_the_first_time_each_turn(card_db):
+    trigger = _ability(card_db, "Akim, the Soaring Wind", "Whenever").trigger
+    assert trigger.ordinal == 1 and trigger.batched
+    assert trigger.event_kinds == frozenset({EventKind.TOKEN_CREATED})
+
+
+def test_draw_your_first_card_during_each_of_your_draw_steps(card_db):
+    trigger = _ability(card_db, "Wiretapping", "Whenever").trigger
+    assert trigger.ordinal == 0
+    assert trigger.trigger_if.kind is ConditionKind.FIRST_DRAW_IN_OWN_DRAW_STEP
+    assert trigger.players.scope is PlayerScope.YOU
