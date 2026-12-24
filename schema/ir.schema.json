@@ -459,6 +459,10 @@
      "type": "boolean",
      "default": false
     },
+    "x_of_spell": {
+     "type": "boolean",
+     "default": false
+    },
     "text": {
      "type": "string",
      "default": ""

@@ -1,0 +1,198 @@
+{
+ "ir_version": 2,
+ "oracle_id": "23af0a0a-1d12-47c7-b191-2bd3f84eea93",
+ "name": "The Tenth Doctor",
+ "card_hash": "0b768941d7dfb618505c0b786ccc5f25",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "23af0a0a-1d12-47c7-b191-2bd3f84eea93",
+  "name": "The Tenth Doctor",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "The Tenth Doctor",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Time Lord",
+      "Doctor"
+     ]
+    },
+    "oracle_text": "Allons-y! — Whenever you attack, exile cards from the top of your library until you exile a nonland card. Put three time counters on it. If it doesn't have suspend, it gains suspend.\nTimey-Wimey — {7}: Time travel three times. Activate only as a sorcery. (For each suspended card you own and each permanent you control with a time counter on it, you may add or remove a time counter. Then do it two more times.)",
+    "power": "3",
+    "toughness": "5",
+    "colors": 10,
+    "keywords": [
+     "Allons-y!",
+     "Time Travel",
+     "Timey-Wimey"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 10,
+  "commander_legal": true,
+  "edhrec_rank": 6825,
+  "scryfall_uri": "https://scryfall.com/card/who/3/the-tenth-doctor?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "23af0a0a-1d12-47c7-b191-2bd3f84eea93",
+   "name": "The Tenth Doctor",
+   "face": 0,
+   "face_name": "The Tenth Doctor",
+   "card_hash": "0b768941d7dfb618505c0b786ccc5f25",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-from-the-top",
+       "text": "from the top of your library until you exile a nonland card . Put three time counters on it . If it doesn't have suspend , it gains suspend ."
+      }
+     ],
+     "text": "Whenever you attack, exile cards from the top of your library until you exile a nonland card. Put three time counters on it. If it doesn't have suspend, it gains suspend.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        100
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player attacks"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-activated-times-activate-only",
+       "text": "times . Activate only as a sorcery ."
+      }
+     ],
+     "text": "{7}: Time travel three times. Activate only as a sorcery.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 7,
+           "text": "{7}"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "timing": 0
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever you attack, exile cards from the top of your library until you exile a nonland card. Put three time counters on it. If it doesn't have suspend, it gains suspend.",
+     "reason": "not fully consumed",
+     "consumed": 6,
+     "remaining": [
+      "from",
+      "the",
+      "top",
+      "of",
+      "your",
+      "library",
+      "until",
+      "you",
+      "exile",
+      "a",
+      "nonland",
+      "card",
+      ".",
+      "Put",
+      "three",
+      "time",
+      "counters",
+      "on",
+      "it",
+      ".",
+      "If",
+      "it",
+      "doesn't",
+      "have",
+      "suspend",
+      ",",
+      "it",
+      "gains",
+      "suspend",
+      "."
+     ],
+     "rule": "triggered"
+    },
+    {
+     "$": "ParseFailure",
+     "text": "{7}: Time travel three times. Activate only as a sorcery.",
+     "reason": "not fully consumed",
+     "consumed": 3,
+     "remaining": [
+      "times",
+      ".",
+      "Activate",
+      "only",
+      "as",
+      "a",
+      "sorcery",
+      "."
+     ],
+     "rule": "activated"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

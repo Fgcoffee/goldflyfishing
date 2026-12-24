@@ -143,6 +143,7 @@ export interface TriggerCondition {
   uses_last_known_information?: boolean;  // default false
   during_own_resolution?: boolean;  // default false
   remembers_target?: boolean;  // default false
+  x_of_spell?: boolean;  // default false
   text?: string;  // default ""
 }
 

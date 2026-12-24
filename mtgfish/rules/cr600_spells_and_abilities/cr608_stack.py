@@ -13,6 +13,7 @@ removal-heavy game plays out.
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 from typing import TYPE_CHECKING
 
 from ..kernel.enums import CardType, Zone
@@ -104,12 +105,29 @@ def _resolve_ability(game: Game, obj: GameObject) -> None:
 
     # CR 107.3a: while an activated ability is on the stack, an X in its
     # activation cost is the value announced for it.
-    with announced_x(game, obj.source, ability, obj.x_value):
+    with announced_x(game, obj.source, ability, obj.x_value), _triggered_x(game, obj, ability):
         execute(resolution, ability.effects)
     game.emit(
         Event(EventKind.ABILITY_RESOLVED, object_id=obj.id, player=obj.controller)
     )
     _cease(game, obj)
+
+
+@contextmanager
+def _triggered_x(game: Game, obj, ability):
+    """CR 107.3e, 107.3f: a triggered ability's X, fixed as it went on the
+    stack (the cast spell's, for ``x_of_spell``), is the X its effects read
+    off the source while it resolves. TS: stack.ts `resolveAbility`."""
+    source = game.objects.get(obj.source)
+    if source is None or ability.kind is not AbilityKind.TRIGGERED or obj.x_value <= 0:
+        yield
+        return
+    was = source.x_value
+    source.x_value = obj.x_value
+    try:
+        yield
+    finally:
+        source.x_value = was
 
 
 def _spell_target(game: Game, trigger, event, source, controller=None) -> list[ObjectId]:
