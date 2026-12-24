@@ -239,3 +239,13 @@ def test_regal_behemoth_needs_you_to_be_the_monarch(card_db):
     assert not condition_met(board.game, behemoth, trigger, tapped)
     board.game.player(PlayerId(0)).is_monarch = True
     assert condition_met(board.game, behemoth, trigger, tapped)
+
+
+def test_kingpin_counts_its_own_sacrifice_and_another_creatures(card_db):
+    board, kingpin = _scripted(card_db, "Kingpin, Wilson Fisk")
+    actions.sacrifice(board.game, board.play("Grizzly Bears", 1))  # an opponent's
+    board.settle()
+    assert _from(board, kingpin) == 0
+    actions.sacrifice(board.game, kingpin)
+    board.settle()
+    assert len(board.game.stack) == 1

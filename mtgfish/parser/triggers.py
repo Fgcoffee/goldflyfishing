@@ -106,6 +106,7 @@ def _combat_damage_to_players(stream: Stream, source) -> TriggerCondition | None
 #: The text of ``_combat_damage_to_player_or``'s reading, so the batched
 #: path can refuse it.
 _PLAYER_OR_TEXT = "whenever something deals combat damage to a player or permanent"
+_DAMAGE_PLAYER_OR_TEXT = "whenever something deals damage to a player or permanent"
 
 
 def _combat_damage_to_player_or(stream: Stream, source) -> TriggerCondition | None:
@@ -125,7 +126,15 @@ def _combat_damage_to_player_or(stream: Stream, source) -> TriggerCondition | No
     from ..rules.kernel.enums import CardType
 
     mark = stream.mark()
-    if not (
+    events = frozenset({EventKind.COMBAT_DAMAGE_DEALT})
+    said = "combat damage"
+    if stream.accept_phrase("deals damage to a player or") or stream.accept_phrase("deal damage to a player or"):
+        # "Whenever a creature you control with deathtouch deals damage to a
+        # player or planeswalker" (Vraska, Swarm's Eminence): any damage,
+        # combat or not (CR 120.1), one event to one recipient.
+        events = frozenset({EventKind.DAMAGE_DEALT, EventKind.COMBAT_DAMAGE_DEALT})
+        said = "damage"
+    elif not (
         stream.accept_phrase("deals combat damage to a player or")
         or stream.accept_phrase("deal combat damage to a player or")
     ):
@@ -139,22 +148,22 @@ def _combat_damage_to_player_or(stream: Stream, source) -> TriggerCondition | No
         stream.reset(mark)
         return None
     to_player = TriggerCondition(
-        event_kinds=frozenset({EventKind.COMBAT_DAMAGE_DEALT}),
+        event_kinds=events,
         source=source,
         to_player=True,
-        text="whenever something deals combat damage to a player",
+        text=f"whenever something deals {said} to a player",
     )
     to_permanent = TriggerCondition(
-        event_kinds=frozenset({EventKind.COMBAT_DAMAGE_DEALT}),
+        event_kinds=events,
         source=source,
         subject=ObjectFilter(types_all=kinds[word]),
-        text=f"whenever something deals combat damage to a {word}",
+        text=f"whenever something deals {said} to a {word}",
     )
     return TriggerCondition(
-        event_kinds=frozenset({EventKind.COMBAT_DAMAGE_DEALT}),
+        event_kinds=events,
         source=source,
         alternatives=(to_player, to_permanent),
-        text=_PLAYER_OR_TEXT,
+        text=_PLAYER_OR_TEXT if said == "combat damage" else _DAMAGE_PLAYER_OR_TEXT,
     )
 
 
@@ -1475,7 +1484,7 @@ def _event_trigger(stream: Stream) -> TriggerCondition | None:
         condition = _with_alternatives(_subject_event, stream, subject)
         if condition is None:
             return _reset(stream, mark)
-        if batched and condition.text == _PLAYER_OR_TEXT:
+        if batched and condition.text in (_PLAYER_OR_TEXT, _DAMAGE_PLAYER_OR_TEXT):
             # "One or more creatures deal combat damage to a player or
             # battle" is one trigger for the batch (CR 603.2c); a batch
             # over two alternative halves isn't checked in either engine.
@@ -3085,6 +3094,14 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         spec, batched = _event_subject(stream)
         if spec is _UNREADABLE:
             return None
+        if spec is not None and spec.source_only and not batched:
+            # "Whenever you sacrifice Kingpin or another creature" (Kingpin,
+            # Wilson Fisk; Esoteric Duplicator): every creature you
+            # sacrifice, this one too - its own sacrifice is seen looking
+            # back (CR 603.10a).
+            widened = _or_another(stream)
+            if widened is not None:
+                spec = widened
         return TriggerCondition(
             event_kinds=frozenset({EventKind.SACRIFICED}),
             subject=spec,
