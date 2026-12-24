@@ -3581,6 +3581,15 @@ def _do_add_experience(resolution: Resolution, effect: Effect) -> None:
         resolution.game.player(player_id).experience += amount
 
 
+def _do_add_player_counters(resolution: Resolution, effect: Effect) -> None:
+    """CR 122.1: "each player gets two rad counters" - on the player (CR 728.1)."""
+    amount = _amount(resolution, effect)
+    if not effect.counter_type:
+        return
+    for player_id in _players(resolution, effect):
+        resolution.game.player(player_id).add_counters(effect.counter_type, amount)
+
+
 def _do_ring_tempts(resolution: Resolution, effect: Effect) -> None:
     """CR 701.54: the Ring tempts each of these players."""
     from ..cr700_additional_rules.cr701_ring import tempt
@@ -4358,6 +4367,7 @@ EXECUTORS: dict[EffectKind, Executor] = {
     EffectKind.SKIP_STEP: _do_skip_step,
     EffectKind.TAKE_INITIATIVE: _do_take_initiative,
     EffectKind.ADD_EXPERIENCE: _do_add_experience,
+    EffectKind.ADD_PLAYER_COUNTERS: _do_add_player_counters,
     EffectKind.RING_TEMPTS: _do_ring_tempts,
     EffectKind.CASCADE: _do_cascade,
     EffectKind.DISCOVER: _do_discover,

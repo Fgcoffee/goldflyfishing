@@ -1287,6 +1287,47 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (24 Dec): "a Doctor spell or creature spell with
+  doctor's companion".** A second spell noun after "or" with its article
+  left out, read as "a <words>" on its own, whole, up to the comma, and
+  only if it names a spell; either matches (`any_of`, CR 603.2). The
+  "or a <noun>" branch now looks ahead before taking the "or", so the two
+  don't shadow each other. Doctor's companion is a keyword ability on the
+  card (CR 702.124m), matched by name. Rose Noble loses
+  approximate-trigger; 74 cards with "cast ... spell or", 1 changed.
+  Tests: `triggers_a_real.test.ts` (Donna Noble and The Tenth Doctor
+  each draw; Grizzly Bears doesn't), `test_trigger_conditions_a.py`.
+- **Triggers, list A (24 Dec): "a spell with {X} in its mana cost, ...
+  put X +1/+1 counters".** CR 107.3e: an ability that refers to the {X}
+  in another object's mana cost uses that object's X. New TriggerCondition
+  field `x_of_spell` (False is no change): as the ability goes on the
+  stack its X is set from the cast spell (`cr603_triggers.py`,
+  `triggers.ts`), and while it resolves its source answers with that X
+  (CR 107.3f; TS `resolveAbility` already did this, Python gains
+  `_triggered_x` in `cr608_stack.py`). Read only after "with {X} in its
+  mana cost" with an X in the effect; refused when the effect defines X
+  ("where X is", "the value of X") or has an {X} to pay. Zaxara, the
+  Exemplary, Nev, the Practical Dean and Geometer's Arthropod lose
+  approximate-trigger; Anina's trigger is read but its conjure effect
+  isn't. Tests: `triggers_a_real.test.ts` (Zaxara: Blaze X = 3 makes a
+  Hydra with three counters; Nev: two, first spell only),
+  `tests/rules/test_trigger_x_of_spell.py` (Nev in the Python engine),
+  `test_trigger_conditions_a.py` (read; no X, X defined, {X} to pay).
+- **Triggers, list A (24 Dec): "a kicked spell", "other than your first
+  spell" are part of the cast event.** Moved from `intervening_if` to
+  `trigger_if` (F153's rule): what the cast is, asked once as it happens
+  (CR 603.2); only a written ", if" is asked again on resolution (CR
+  603.4). ANDed with a "while ..." on the same cast. `_while_monarch` and
+  `_while_it_has_counters` now AND onto a `trigger_if` already there
+  (`_and_trigger_if`) instead of giving up. 10 cards' IR changed, each
+  only by the move (Vine Gecko, Verazol, Roost of Drakes, Arcbound
+  Tracker, ...). Not moved: "during your turn" and the rest of
+  `_during_tail` (parse_trigger and `_and_whenever` put it in
+  `intervening_if`; list C's tests assert that) - left for F153. Tests:
+  `test_trigger_conditions_a.py` (kicked, not first, kicked while you're
+  the monarch), `triggers_a_real.test.ts` (Vine Gecko: the kicked spell
+  gone before the trigger resolves still gives the counter - which the
+  old reading also did, the engines' WAS_KICKED reading the event).
 - **Triggers, list A (24 Dec): "a creature spell that doesn't share a
   creature type with a creature you control or a creature card in your
   graveyard".** New ObjectFilter field `shares_no_creature_type_with`
@@ -1918,6 +1959,22 @@ things, which I haven't started (for the auditor to decide):
   (a targeted source), Pyromancer's Gauntlet (two kinds of source),
   Lightning, Army of One ("that player" from the trigger, for a lasting
   effect: F135), Don't Try This at Home ("hot").
+- **player-gets-counters (24 Dec): read by the grammar** (CR 122.1). "You
+  get an experience counter" is ADD_EXPERIENCE (11 abilities: Meren, Mizzix,
+  Daxos, Ezuri, Kalemne, Toph, the Avatar masters ...); energy by number
+  ("you get six {E}"), "that many {E}" (the trigger's amount) and "an
+  amount of {E} equal to <value>" are ADD_ENERGY (CR 107.14: Aethertide
+  Whale, Sphinx of the Revelation, Robobrain War Mind, Peema, Scurry of
+  Gremlins, Aetherflux Conduit, Electrosiphon); rad counters are a new
+  instruction, ADD_PLAYER_COUNTERS with the kind in `counter_type` (CR
+  728.1: Mirelurk Queen, The Wise Mothman, Screeching Scorchbeast, Glowing
+  One, Infesting Radroach, Nightkin Ambusher, Acquired Mutation, The Master,
+  Vault 12), done by givePlayerCounters (TS) and Player.add_counters
+  (Python). 29 of the 33 abilities read; none of the cards already read
+  changed. Unread: Azula ("for each player who discarded a card this
+  turn"), Feral Ghoul ("equal to its power", the dying creature's), Norn's
+  Decree ("that opponent"), Necrogen Rotpriest ("an additional poison
+  counter").
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying

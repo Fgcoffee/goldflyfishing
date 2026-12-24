@@ -1,0 +1,119 @@
+{
+ "ir_version": 2,
+ "oracle_id": "8da8644c-75a1-4fe9-8e94-900d948d631c",
+ "name": "Healing Salve",
+ "card_hash": "f72b37d43c95bbc5a71008afb14c46fa",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "8da8644c-75a1-4fe9-8e94-900d948d631c",
+  "name": "Healing Salve",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Healing Salve",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Choose one —\n• Target player gains 3 life.\n• Prevent the next 3 damage that would be dealt to any target this turn.",
+    "colors": 1
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 20871,
+  "scryfall_uri": "https://scryfall.com/card/dvd/14/healing-salve?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "8da8644c-75a1-4fe9-8e94-900d948d631c",
+   "name": "Healing Salve",
+   "face": 0,
+   "face_name": "Healing Salve",
+   "card_hash": "f72b37d43c95bbc5a71008afb14c46fa",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 3,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 0,
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 51,
+           "players": {
+            "$": "PlayerFilter",
+            "scope": 4
+           },
+           "amount": {
+            "$": "Value",
+            "constant": 3
+           },
+           "is_targeted": true,
+           "text": "gain life"
+          }
+         ],
+         "text": "Target player gains 3 life."
+        },
+        {
+         "$": "Effect",
+         "kind": 0,
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 55,
+           "targets": {
+            "$": "ObjectFilter",
+            "types_any": 38,
+            "includes_players": true
+           },
+           "amount": {
+            "$": "Value",
+            "constant": 3
+           },
+           "is_targeted": true,
+           "duration": 1,
+           "text": "prevent damage"
+          }
+         ],
+         "text": "Prevent the next 3 damage that would be dealt to any target this turn."
+        }
+       ],
+       "text": "Choose one -"
+      }
+     ],
+     "text": "Choose one -",
+     "functions_in": {
+      "$set": [
+       4
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

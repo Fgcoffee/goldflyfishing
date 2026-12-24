@@ -1,0 +1,166 @@
+{
+ "ir_version": 2,
+ "oracle_id": "0d6e76aa-2966-48b7-be4e-2d3e2cc94fc1",
+ "name": "Donna Noble",
+ "card_hash": "db9c4dcc24ba0c40bc3f04f6213a55c8",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "0d6e76aa-2966-48b7-be4e-2d3e2cc94fc1",
+  "name": "Donna Noble",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Donna Noble",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human"
+     ]
+    },
+    "oracle_text": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\nWhenever Donna Noble or a creature it's paired with is dealt damage, Donna Noble deals that much damage to target opponent.\nDoctor's companion (You can have two commanders if the other is the Doctor.)",
+    "power": "2",
+    "toughness": "4",
+    "colors": 8,
+    "keywords": [
+     "Soulbond",
+     "Doctor's companion"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 11102,
+  "scryfall_uri": "https://scryfall.com/card/who/82/donna-noble?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "0d6e76aa-2966-48b7-be4e-2d3e2cc94fc1",
+   "name": "Donna Noble",
+   "face": 0,
+   "face_name": "Donna Noble",
+   "card_hash": "db9c4dcc24ba0c40bc3f04f6213a55c8",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "keyword-soulbond",
+       "text": "Soulbond"
+      }
+     ],
+     "text": "Soulbond",
+     "keyword": "Soulbond"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-trigger-this-or-a",
+       "text": "Whenever this or a creature it's paired with is dealt damage"
+      },
+      {
+       "$": "Effect",
+       "kind": 50,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 5
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 25
+       },
+       "is_targeted": true,
+       "text": "deal damage"
+      }
+     ],
+     "text": "Whenever this or a creature it's paired with is dealt damage, this deals that much damage to target opponent.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "text": "Whenever this or a creature it's paired with is dealt damage"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Doctor's companion",
+     "functions_in": {
+      "$set": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     "keyword": "Doctor's companion"
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever this or a creature it's paired with is dealt damage, this deals that much damage to target opponent.",
+     "reason": "unreadable trigger condition",
+     "remaining": [
+      "Whenever",
+      "this",
+      "or",
+      "a",
+      "creature",
+      "it's",
+      "paired",
+      "with",
+      "is",
+      "dealt",
+      "damage",
+      ",",
+      "this",
+      "deals",
+      "that",
+      "much",
+      "damage",
+      "to",
+      "target",
+      "opponent",
+      "."
+     ],
+     "rule": "trigger"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

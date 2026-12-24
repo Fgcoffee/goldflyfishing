@@ -245,6 +245,7 @@ _PLAYER_VERBS = {
     EffectKind.ADD_POISON: "gets {n} poison counter(s)",
     EffectKind.ADD_ENERGY: "gets {n} energy",
     EffectKind.ADD_EXPERIENCE: "gets {n} experience counter(s)",
+    EffectKind.ADD_PLAYER_COUNTERS: "gets {n} {counter} counter(s)",
     EffectKind.VENTURE: "ventures into the dungeon",
     EffectKind.RING_TEMPTS: "is tempted by the Ring",
     EffectKind.BECOME_MONARCH: "becomes the monarch",
@@ -318,7 +319,7 @@ def _effect_body(effect: Effect) -> str:
     objects = _objects(effect)
 
     if kind in _PLAYER_VERBS:
-        said = f"{who} {_PLAYER_VERBS[kind].replace('{n}', amount)}"
+        said = f"{who} {_PLAYER_VERBS[kind].replace('{n}', amount).replace('{counter}', effect.counter_type)}"
         # "discards two cards at random": not their choice, and the reading
         # has to say so or the difference is invisible.
         return said + (" at random" if "at random" in effect.keywords else "")

@@ -195,28 +195,15 @@ def test_spell_with_x():
     assert whole and t.subject.mana_cost_has_x is True
 
 
-@pytest.mark.parametrize(
-    "text",
-    [
-        # The effect's X is the spell's, not the source's.
-        "Whenever you cast a spell with {X} in its mana cost, create a 0/0 green Hydra creature token, then put X +1/+1 counters on it.",
-        # The ordinal's X is the spell's too (Nev, the Practical Dean).
-        "Whenever you cast your first spell with {X} in its mana cost each turn, put X +1/+1 counters on this.",
-    ],
-)
-def test_spell_with_x_refused(text):
-    stream = Stream.of(text)
-    t = parse_trigger(stream)
-    assert t is None or stream.tokens[stream.mark() - 1].text != ","
-
-
 def test_kicked_spell():
     from mtgfish.rules.kernel.query import ConditionKind
 
     t, whole = _read("Whenever you cast a kicked spell, put a +1/+1 counter on this creature.")
     assert whole
     assert t.subject.zones == frozenset({Zone.STACK})
-    cond = t.intervening_if
+    # Part of the event (CR 603.2), asked once: no written ", if" (CR 603.4).
+    assert t.intervening_if.is_always
+    cond = t.trigger_if
     assert cond.kind is ConditionKind.OR
     # CR 702.33c-d: a multikicker cost is a kicker cost.
     assert {c.keyword for c in cond.operands} == {"kicker", "multikicker"}
@@ -236,7 +223,7 @@ def test_kicked_spell():
 def test_not_first_spell(text):
     t, whole = _read(text)
     assert whole
-    assert "first spell" in t.intervening_if.text
+    assert "first spell" in t.trigger_if.text and t.intervening_if.is_always
 
 
 def test_not_first_spell_needs_you():
@@ -443,12 +430,6 @@ def test_first_spell_with_x_each_turn():
     assert whole and t.ordinal == 1 and t.subject.mana_cost_has_x is True
 
 
-def test_first_spell_with_x_and_x_in_the_effect_refused():
-    # The effect's X is the spell's: not something the body can read.
-    _, whole = _read("Whenever you cast your first spell with {X} in its mana cost each turn, put X +1/+1 counters on this.")
-    assert not whole
-
-
 def test_first_outlaw_spell_each_turn():
     t, whole = _read("Whenever you cast your first outlaw spell each turn, you draw a card and you lose 1 life.")
     assert whole and t.ordinal == 1 and len(t.subject.subtypes_any) == 5 and t.subject.count is None
@@ -645,3 +626,66 @@ def test_spell_that_doesnt_share_a_creature_type():
 def test_spell_that_doesnt_share_a_creature_type_unreadable_noun():
     t, whole = _read("Whenever you cast a creature spell that doesn't share a creature type with each blorp you control, draw a card.")
     assert not (whole and t.subject.shares_no_creature_type_with)
+
+
+# -- event state ANDed onto trigger_if (CR 603.2) ----------------------------
+
+
+def test_kicked_while_monarch_is_both():
+    from mtgfish.rules.kernel.query import ConditionKind
+
+    t, whole = _read("Whenever you cast a kicked spell while you're the monarch, draw a card.")
+    assert whole and t.intervening_if.is_always
+    assert t.trigger_if.kind is ConditionKind.AND
+    kinds = {c.kind for c in t.trigger_if.operands}
+    assert ConditionKind.IS_MONARCH in kinds and ConditionKind.OR in kinds
+
+
+# -- the effect's X is the spell's X (CR 107.3e) ------------------------------
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Whenever you cast a spell with {X} in its mana cost, create a 0/0 green Hydra creature token, then put X +1/+1 counters on it.",
+        "Whenever you cast your first spell with {X} in its mana cost each turn, put X +1/+1 counters on this.",
+        "Whenever you cast a spell with {X} in its mana cost, look at the top X cards of your library. Put one of them into your hand and the rest on the bottom of your library in a random order.",
+    ],
+)
+def test_x_of_spell(text):
+    t, whole = _read(text)
+    assert whole and t.x_of_spell and t.subject.mana_cost_has_x
+
+
+def test_x_without_x_in_the_effect_is_not_the_spells():
+    t, whole = _read("Whenever you cast a spell with {X} in its mana cost, put two charge counters on this artifact.")
+    assert whole and not t.x_of_spell
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Whenever you cast a spell with {X} in its mana cost, you may pay {X}. If you do, draw X cards.",
+        "Whenever you cast a spell with {X} in its mana cost, draw X cards, where X is the number of artifacts you control.",
+    ],
+)
+def test_x_defined_or_paid_by_the_effect_is_refused(text):
+    t, whole = _read(text)
+    assert not (whole and t.x_of_spell)
+
+
+# -- "a Doctor spell or creature spell with doctor's companion" ---------------
+
+
+def test_second_spell_noun_without_its_article():
+    t, whole = _read("Whenever you cast a Doctor spell or creature spell with doctor's companion, draw a card.")
+    assert whole
+    doctor, companion = t.subject.any_of
+    assert doctor.subtypes_any == ("Doctor",) or "Doctor" in (doctor.subtypes_any + doctor.subtypes_all)
+    assert companion.has_keyword == ("doctor's companion",)
+
+
+def test_second_noun_without_its_article_must_be_a_spell():
+    stream = Stream.of("Whenever you cast a Doctor spell or creature, draw a card.")
+    t = parse_trigger(stream)
+    assert t is None or stream.tokens[stream.mark() - 1].text != ","

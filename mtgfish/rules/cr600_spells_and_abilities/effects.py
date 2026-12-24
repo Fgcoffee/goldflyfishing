@@ -178,6 +178,10 @@ class EffectKind(IntEnum):
     TAKE_INITIATIVE = 193
     ADD_ENERGY = 194
     ADD_EXPERIENCE = 195
+    #: CR 122.1, 728.1: a player gets counters of a kind with no instruction
+    #: of its own ("target player gets two rad counters"): ``counter_type`` is
+    #: the kind, ``amount`` how many, ``players`` who.
+    ADD_PLAYER_COUNTERS = 258
     VOTE = 196
     VENTURE = 197
     RING_TEMPTS = 198

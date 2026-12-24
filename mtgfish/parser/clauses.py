@@ -10847,7 +10847,7 @@ def _copy_permanent(stream: Stream) -> Effect | None:
 
 @clause("energy")
 def _energy(stream: Stream) -> Effect | None:
-    """"You get {E}{E}." - energy counters (CR 122.1, 107.16)."""
+    """"You get {E}{E}." - energy counters (CR 122.1, 107.14)."""
     players, _ = parse_player_filter(stream)
     if not stream.accept("get", "gets"):
         return None
@@ -10863,6 +10863,64 @@ def _energy(stream: Stream) -> Effect | None:
         amount=Value.of(count),
         text=f"get {count} energy",
     )
+
+
+#: The kinds of counter a player gets (CR 122.1) read here; poison and energy
+#: have instructions of their own (``_poison``, ``_energy``). Rad counters
+#: (CR 728.1) are ADD_PLAYER_COUNTERS of that kind.
+_PLAYER_COUNTER_KINDS = {"experience": EffectKind.ADD_EXPERIENCE, "rad": EffectKind.ADD_PLAYER_COUNTERS}
+
+
+@clause("player-counters")
+def _player_counters(stream: Stream) -> Effect | None:
+    """"You get an experience counter" (Meren, Mizzix; CR 122.1), "target
+    player gets two rad counters" (Mirelurk Queen; CR 728.1); "you get
+    six {E}", "you get that many {E}" (the trigger's amount), "you get an
+    amount of {E} equal to the number of creatures you control" (CR 107.14).
+    The sentence ends there: "an experience counter for each player who ..."
+    is not read."""
+    mark = stream.mark()
+    players, targeted = parse_player_filter(stream)
+    if players is None or not stream.accept("get", "gets"):
+        stream.reset(mark)
+        return None
+
+    def ends() -> bool:
+        return stream.done or stream.at(".")
+
+    def energy_symbol() -> bool:
+        token = stream.peek()
+        if token is not None and token.kind is TokenKind.SYMBOL and token.text.upper() == "{E}":
+            stream.next()
+            return True
+        return False
+
+    if stream.accept_phrase("an amount of"):
+        amount = parse_value(stream) if energy_symbol() and stream.accept_phrase("equal to") else None
+        if amount is None or not ends():
+            stream.reset(mark)
+            return None
+        return Effect(EffectKind.ADD_ENERGY, players=players, amount=amount, is_targeted=targeted, text="get energy")
+    if stream.at("that"):
+        amount = parse_value(stream)
+    else:
+        number = stream.accept_number()
+        amount = None if number is None else Value.of(number)
+    if amount is None:
+        stream.reset(mark)
+        return None
+    if energy_symbol():
+        if not ends():
+            stream.reset(mark)
+            return None
+        return Effect(EffectKind.ADD_ENERGY, players=players, amount=amount, is_targeted=targeted, text="get energy")
+    word = next((w for w in _PLAYER_COUNTER_KINDS if stream.accept(w)), None)
+    if word is None or not stream.accept("counter", "counters") or not ends():
+        stream.reset(mark)
+        return None
+    kind = _PLAYER_COUNTER_KINDS[word]
+    counter = word if kind is EffectKind.ADD_PLAYER_COUNTERS else ""
+    return Effect(kind, players=players, amount=amount, counter_type=counter, is_targeted=targeted, text="get counters")
 
 
 @clause("kicked")

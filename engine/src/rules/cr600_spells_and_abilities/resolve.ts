@@ -3219,6 +3219,14 @@ registerExecutor(ir("EffectKind.ADD_EXPERIENCE"), (resolution, effect) => {
   for (const pid of playersOf(resolution, effect)) player(resolution.game, pid).experience += amount;
 });
 
+/** CR 122.1: "each player gets two rad counters" - on the player (CR 728.1). */
+registerExecutor(ir("EffectKind.ADD_PLAYER_COUNTERS"), (resolution, effect) => {
+  const amount = amountOf(resolution, effect);
+  const kind = str(effect.counter_type);
+  if (kind === "") return;
+  for (const pid of playersOf(resolution, effect)) givePlayerCounters(resolution.game, pid, kind, amount);
+});
+
 /** CR 701.64a-b: only a permanent, and it stays harnessed. */
 registerExecutor(ir("EffectKind.HARNESS"), (resolution, effect) => {
   for (const obj of objectsOf(resolution, effect)) {

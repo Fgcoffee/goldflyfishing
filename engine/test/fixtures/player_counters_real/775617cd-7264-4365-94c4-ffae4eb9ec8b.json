@@ -1,0 +1,160 @@
+{
+ "ir_version": 2,
+ "oracle_id": "775617cd-7264-4365-94c4-ffae4eb9ec8b",
+ "name": "Aetherflux Conduit",
+ "card_hash": "43fb37779e03babd6a4d62d81adebb9b",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "775617cd-7264-4365-94c4-ffae4eb9ec8b",
+  "name": "Aetherflux Conduit",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Aetherflux Conduit",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 6,
+       "text": "{6}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 1
+    },
+    "oracle_text": "Whenever you cast a spell, you get an amount of {E} (energy counters) equal to the amount of mana spent to cast that spell.\n{T}, Pay fifty {E}: Draw seven cards. You may cast any number of spells from your hand without paying their mana costs."
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 5444,
+  "scryfall_uri": "https://scryfall.com/card/drc/17/aetherflux-conduit?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "775617cd-7264-4365-94c4-ffae4eb9ec8b",
+   "name": "Aetherflux Conduit",
+   "face": 0,
+   "face_name": "Aetherflux Conduit",
+   "card_hash": "43fb37779e03babd6a4d62d81adebb9b",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 194,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 24,
+        "filter": {
+         "$": "ObjectFilter",
+         "remembered": true
+        }
+       },
+       "text": "get energy"
+      }
+     ],
+     "text": "Whenever you cast a spell, you get an amount of {E} equal to the amount of mana spent to cast that spell.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 7
+       },
+       "text": "draw"
+      },
+      {
+       "$": "Effect",
+       "kind": 103,
+       "targets": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": [
+          1
+         ]
+        },
+        "owner": 1,
+        "is_ability": false,
+        "up_to": true
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "you may play it"
+      }
+     ],
+     "text": "{T}, Pay fifty {E}: Draw seven cards. You may cast any number of spells from your hand without paying their mana costs.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 99,
+        "text": "{T}, Pay fifty {E}"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "{T}, Pay fifty {E}: Draw seven cards. You may cast any number of spells from your hand without paying their mana costs.",
+     "reason": "unreadable cost component at 'Pay'",
+     "rule": "cost"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

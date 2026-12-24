@@ -116,7 +116,7 @@
       "players": {
        "$": "PlayerFilter"
       },
-      "intervening_if": {
+      "trigger_if": {
        "$": "Condition",
        "kind": 21,
        "operands": [
