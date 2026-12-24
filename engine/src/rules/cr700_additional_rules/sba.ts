@@ -491,14 +491,17 @@ function checkLegendRule(game: Game, choices: [PlayerId, string, GameObject[]][]
   for (const entry of ordered) if (entry[2].length > 1) choices.push(entry);
 }
 
-/**
- * Keep one, put the rest in the graveyard. The keeper is the controller's
- * choice; until the AI makes it, the newest is kept, deterministically.
- */
-function resolveLegendRule(game: Game, _controller: PlayerId, name: string, group: GameObject[]): void {
-  const survivors = [...group].sort((a, b) => a.timestamp - b.timestamp);
-  const keep = survivors[survivors.length - 1];
-  for (const obj of survivors) {
+/** What agents may implement to say which legendary permanent they keep. */
+interface LegendKeeper {
+  chooseLegendToKeep?(game: Game, player: PlayerId, legends: GameObject[]): GameObject | null;
+}
+
+/** Keep the one its controller chooses (the newest if they don't say); the rest go to the graveyard (CR 704.5j). */
+function resolveLegendRule(game: Game, controller: PlayerId, name: string, group: GameObject[]): void {
+  const oldestFirst = [...group].sort((a, b) => a.timestamp - b.timestamp);
+  const said = (agentFor(game, controller) as LegendKeeper | null)?.chooseLegendToKeep?.(game, controller, [...oldestFirst]) ?? null;
+  const keep = said !== null && group.includes(said) ? said : oldestFirst.at(-1);
+  for (const obj of oldestFirst) {
     if (obj !== keep && obj.zone === Zone.BATTLEFIELD) {
       logRecord(game, `Legend rule: ${name} put into graveyard`, { kind: "sba" });
       putIntoGraveyard(game, obj);

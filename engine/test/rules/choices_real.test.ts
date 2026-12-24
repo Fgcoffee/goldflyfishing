@@ -93,3 +93,13 @@ describe("what a cost is paid with", () => {
     }
   });
 });
+
+it("the legend rule: its controller chooses which one stays (CR 704.5j)", () => {
+  for (const older of [true, false]) {
+    const b = board();
+    const hounds = [b.play("Isamaru, Hound of Konda", 0), b.play("Isamaru, Hound of Konda", 0)];
+    if (older) setAgent(b.game, 0, { chooseLegendToKeep: (_g: unknown, _p: unknown, legends: GameObject[]) => legends[0] });
+    settle(b.game);
+    expect(hounds.map((o) => b.game.battlefield.includes(o.id))).toEqual([older, !older]);
+  }
+});

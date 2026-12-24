@@ -1340,6 +1340,7 @@ Before each commit I compared the old parser's readings of every card that moved
   - Scry and surveil put kept cards back in the order named (CR 701.22a, 701.25a), and a scried card stays the same object (no zone change, CR 400.7).
   - Explore gives its counter with an empty library, and offers the revealed card's trip to the graveyard (CR 701.44a, b): neither happened.
   - "Up to two" with an answer of one or none took two, and with only one card to find took it unasked (CR 107.1c, 608.2d).
+- F152 (fixed): the legend rule kept the newest one. Its controller chooses (CR 704.5j, `chooseLegendToKeep`); the newest is still kept if they don't say.
 - TOOL: `engine/test/sweep/ablation.sweep.ts` plays every card whose abilities work with and without each of its instructions, and lists the instructions that change nothing.
 - NOTE: the automatic payer never pays life down to 0, though CR 119.4 allows it. That is a policy, now said so in paying.ts.
 
