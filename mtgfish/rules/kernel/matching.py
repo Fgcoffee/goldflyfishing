@@ -371,6 +371,18 @@ def matches(
     if spec.same_name_in_graveyard and not _name_in_graveyard(game, obj, chars):
         return False
 
+    if spec.targets_player is not None:
+        # CR 115.1: one of its targets is such a player.
+        from .ids import is_player_target, target_player
+
+        wanted = set(resolve_players(game, spec.targets_player, controller=controller, source=source))
+        if not any(
+            isinstance(t, int) and is_player_target(t) and target_player(t) in wanted
+            for group in obj.targets
+            for t in group
+        ):
+            return False
+
     if spec.targets_matching is not None and spec.targets_only:
         # CR 115.9c: one different object or player was chosen; CR 115.9b: an
         # object no longer where it was is ignored.

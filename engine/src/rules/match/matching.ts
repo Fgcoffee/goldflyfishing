@@ -14,7 +14,7 @@ import type { NumericConstraint, ObjectFilter, PlayerFilter, Value } from "../..
 import { CardType, Color, Zone } from "../../kernel/enums";
 import { apnapOrder, BoardRead, noteBoardRead, player as playerOf, zoneList, type Game } from "../../kernel/game";
 import { counterCount, enteredThisTurn, isLive, isToken, ObjectKind, type GameObject } from "../../kernel/gameobject";
-import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
+import { NO_OBJECT, NO_PLAYER, targetPlayer, type ObjectId, type PlayerId } from "../../kernel/ids";
 import {
   basePower,
   baseToughness,
@@ -311,6 +311,11 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   if (spec.owned_by_controller != null && (obj.owner === obj.controller) !== spec.owned_by_controller) return false;
   // "with the same name as a card in their graveyard" (CR 201.2a): its controller's.
   if (spec.same_name_in_graveyard && !nameInGraveyard(game, obj, chars.name)) return false;
+  // "a spell that targets you" (CR 115.1): one of its targets is such a player.
+  if (spec.targets_player) {
+    const wanted = new Set(resolvePlayers(game, spec.targets_player, { controller, source }));
+    if (!obj.targets.flat().some((t) => t < 0 && wanted.has(targetPlayer(t)))) return false;
+  }
 
   if (spec.targets_matching && spec.targets_only) {
     // CR 115.9c: "targets only [something]" - one different object or player was

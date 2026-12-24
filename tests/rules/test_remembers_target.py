@@ -87,3 +87,15 @@ def test_same_name_in_its_controllers_graveyard(board):
     assert not matches(board.game, spell, spec, source=spell.id, controller=0)
     board._place("Shock", 0, Zone.GRAVEYARD)
     assert matches(board.game, spell, spec, source=spell.id, controller=0)
+
+
+def test_targets_player_is_a_chosen_player_target(board):
+    """CR 115.1: "a spell that targets you" - one of its targets is you."""
+    from mtgfish.rules.kernel.matching import matches
+    from mtgfish.rules.kernel.query import ObjectFilter, PlayerFilter, PlayerScope
+
+    spec = ObjectFilter(zones=frozenset({Zone.STACK}), targets_player=PlayerFilter(scope=PlayerScope.YOU))
+    at_them, _ = cast_at(board, "Shock", [player_target(1)])
+    at_you, _ = cast_at(board, "Shock", [player_target(0)])
+    assert not matches(board.game, at_them, spec, source=at_them.id, controller=0)
+    assert matches(board.game, at_you, spec, source=at_you.id, controller=0)

@@ -293,6 +293,7 @@ export interface ObjectFilter {
   has_attached?: ObjectFilter | null;  // default null
   targets_matching?: ObjectFilter | null;  // default null
   owned_by_controller?: boolean | null;  // default null
+  targets_player?: PlayerFilter | null;  // default null
   same_name_in_graveyard?: boolean;  // default false
   targets_only?: boolean;  // default false
   cast_from?: { $set: Array<EnumZone> };  // default {"$set": []}

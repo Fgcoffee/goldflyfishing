@@ -75,8 +75,6 @@ def test_one_or_more_permanents_without_those():
     [
         # "only" is read (CR 115.9c, test_targets_only below), but not "only you".
         "Whenever you cast a spell that targets only you, copy that spell.",
-        # Players among the targets.
-        "Whenever an opponent casts a spell that targets you or a creature you control, you may draw a card.",
         # The effect speaks of the targets, not the spell.
         "Whenever you cast a spell that targets one or more creatures or Vehicles you control, put that many +1/+1 counters on this.",
     ],
@@ -550,4 +548,35 @@ def test_same_name_as_a_card_in_the_casters_graveyard(text):
 def test_same_name_in_someone_elses_graveyard_refused():
     # "your" graveyard after an opponent's cast: not the caster's.
     _, whole = _read("Whenever an opponent casts a spell with the same name as a card in your graveyard, draw a card.")
+    assert not whole
+
+
+# -- "targets you or a creature you control", "an Equipment spell or a spell that targets" --
+
+
+def test_targets_you_or_a_creature_you_control():
+    t, whole = _read("Whenever an opponent casts a spell that targets you or a creature you control, you may draw a card.")
+    assert whole
+    player_alt, object_alt = t.subject.any_of
+    assert player_alt.targets_player.scope is PlayerScope.YOU
+    assert object_alt.targets_matching.controller is ControllerRelation.YOU
+
+
+def test_targets_an_opponent_or_their_creature():
+    t, whole = _read("Whenever you cast a spell that targets an opponent or a creature an opponent controls, put a +1/+1 counter on this.")
+    assert whole
+    player_alt, object_alt = t.subject.any_of
+    assert player_alt.targets_player.scope is PlayerScope.OPPONENT
+    assert object_alt.targets_matching.controller is ControllerRelation.OPPONENT
+
+
+def test_equipment_spell_or_a_spell_that_targets():
+    t, whole = _read("Whenever you cast an Equipment spell or a spell that targets a creature you control, draw a card.")
+    assert whole
+    equipment, targeting = t.subject.any_of
+    assert "Equipment" in equipment.subtypes_all and targeting.targets_matching is not None
+
+
+def test_targets_you_or_a_creature_naming_it_refused():
+    _, whole = _read("Whenever an opponent casts a spell that targets you or a creature you control, put a +1/+1 counter on it.")
     assert not whole

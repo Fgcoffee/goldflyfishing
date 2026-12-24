@@ -1287,6 +1287,21 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (23 Dec): "a spell that targets you or a creature
+  you control", "an opponent or a creature an opponent controls", "an
+  Equipment spell or a spell that targets a creature you control".** New
+  ObjectFilter field `targets_player` (a PlayerFilter, default null): one
+  of the spell's targets is such a player (CR 115.1); "you or a creature
+  you control" is two alternatives of the spell (`any_of`), the player and
+  the object (Reparations, Danitha, Spear of Agony). A second spell noun
+  after "or" may carry its own "that targets" (Danitha, Sword of Hope,
+  whose "only once each turn" was already read). Both matchers; schema
+  regenerated. Refused: such a trigger whose effect says "it" or "that
+  creature" (which target?), and "targets only you". Tests:
+  `triggers_a_real.test.ts` (Reparations: the opponent's Shock at you and
+  Giant Growth on your Bears trigger, at themselves and on their Bears
+  don't; Danitha's counters; Sword of Hope's Bonesplitter draws, once a
+  turn), `tests/rules/test_remembers_target.py`.
 - **Triggers, list A (23 Dec): "a spell that has the same name as a card
   in your graveyard", "with the same name as a card in their graveyard".**
   New ObjectFilter field `same_name_in_graveyard` (default false): a card

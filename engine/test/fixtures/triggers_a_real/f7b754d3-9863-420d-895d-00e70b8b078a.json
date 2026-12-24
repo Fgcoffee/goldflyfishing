@@ -1,0 +1,150 @@
+{
+ "ir_version": 2,
+ "oracle_id": "f7b754d3-9863-420d-895d-00e70b8b078a",
+ "name": "Danitha, Sword of Hope",
+ "card_hash": "9d8a4ddb629c04342ede9c21f59d1f8c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "f7b754d3-9863-420d-895d-00e70b8b078a",
+  "name": "Danitha, Sword of Hope",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Danitha, Sword of Hope",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Knight"
+     ]
+    },
+    "oracle_text": "First strike\nWhenever you cast an Equipment spell or a spell that targets a creature you control, draw a card. This ability triggers only once each turn.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 1,
+    "keywords": [
+     "First strike"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 16451,
+  "scryfall_uri": "https://scryfall.com/card/fra/196/danitha-sword-of-hope?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "f7b754d3-9863-420d-895d-00e70b8b078a",
+   "name": "Danitha, Sword of Hope",
+   "face": 0,
+   "face_name": "Danitha, Sword of Hope",
+   "card_hash": "9d8a4ddb629c04342ede9c21f59d1f8c",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "First strike",
+     "keyword": "First strike"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      },
+      {
+       "$": "Effect",
+       "text": "once each turn"
+      }
+     ],
+     "text": "Whenever you cast an Equipment spell or a spell that targets a creature you control, draw a card. This ability triggers only once each turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "any_of": [
+        {
+         "$": "ObjectFilter",
+         "subtypes_all": [
+          "Equipment"
+         ],
+         "zones": {
+          "$set": [
+           4
+          ]
+         },
+         "is_ability": false
+        },
+        {
+         "$": "ObjectFilter",
+         "zones": {
+          "$set": [
+           4
+          ]
+         },
+         "is_ability": false,
+         "targets_matching": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "controller": 1
+         }
+        }
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "once_each_turn": true,
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

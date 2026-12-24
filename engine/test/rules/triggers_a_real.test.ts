@@ -707,3 +707,47 @@ describe("a spell with the same name as a card in your / their graveyard: Pyroma
     expect(life(b, 1)).toBe(before - 10);
   });
 });
+
+describe("a spell that targets you or a creature you control: Reparations, Danitha (CR 115.1)", () => {
+  it("Reparations: the opponent's Shock at you or Giant Growth on your Bears triggers; at themselves or on their Bears doesn't", () => {
+    const b = board(1);
+    b.play("Reparations", 0);
+    const mine = b.play("Grizzly Bears", 0);
+    const theirs = b.play("Grizzly Bears", 1);
+    expect(castPlain(b, 1, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    expect(castPlain(b, 1, "Giant Growth", [Color.GREEN], 0, [[theirs.id]])).toBe(0);
+    resolveAll(b);
+    expect(castPlain(b, 1, "Shock", [Color.RED], 0, [[playerTarget(0)]])).toBe(1);
+    resolveAll(b);
+    expect(castPlain(b, 1, "Giant Growth", [Color.GREEN], 0, [[mine.id]])).toBe(1);
+  });
+
+  it("Danitha, Spear of Agony: Shock at the opponent or Giant Growth on their Bears puts a counter on her; Shock at you doesn't", () => {
+    const b = board();
+    const danitha = b.play("Danitha, Spear of Agony", 0);
+    const theirs = b.play("Grizzly Bears", 1);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(0)]])).toBe(0);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(1);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Giant Growth", [Color.GREEN], 0, [[theirs.id]])).toBe(1);
+    resolveAll(b);
+    expect(counterCount(current(b, danitha), "+1/+1")).toBe(2);
+  });
+
+  it("Danitha, Sword of Hope: an Equipment spell or a spell on your creature draws, once each turn", () => {
+    const b = board();
+    b.play("Danitha, Sword of Hope", 0);
+    const mine = b.play("Grizzly Bears", 0);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Bonesplitter", [], 1)).toBe(1);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Giant Growth", [Color.GREEN], 0, [[mine.id]])).toBe(0);
+    const fresh = board();
+    fresh.play("Danitha, Sword of Hope", 0);
+    const bears = fresh.play("Grizzly Bears", 0);
+    expect(castPlain(fresh, 0, "Giant Growth", [Color.GREEN], 0, [[bears.id]])).toBe(1);
+  });
+});
