@@ -1065,6 +1065,10 @@ def put_triggers_on_stack(game: Game) -> int:
             source=entry.source,
             trigger_event=entry.event,
         )
+        if ability.trigger is not None and ability.trigger.x_of_spell:
+            # CR 107.3e: the X of the spell it refers to, as that was cast.
+            spell = game.objects.get(getattr(entry.event, "object_id", NO_OBJECT))
+            stack_object.x_value = spell.x_value if spell is not None else 0
         # CR 603.3d: modes and targets are chosen now, as the ability is put
         # on the stack - not when it triggered and not when it resolves. An
         # ability that finds no legal target is still put on the stack; it is

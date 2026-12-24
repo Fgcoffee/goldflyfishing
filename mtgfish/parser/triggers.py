@@ -846,13 +846,31 @@ def _spell_relative(stream: Stream, spec):
         names, any_one = _keyword_run(stream)
         if len(names) == 1 and stream.at(","):
             return replace(spec, has_keyword=(*spec.has_keyword, *names))
-    elif stream.accept("or") and stream.at("a", "an"):
+    elif stream.at("or") and stream.peek(1).lower in ("a", "an") and stream.accept("or"):
         other = parse_object_filter(stream)
         if other is not None and other.zones == frozenset({Zone.STACK}) and not stream.at(","):
             # "an Equipment spell or a spell that targets a creature you
             # control" (Danitha, Sword of Hope).
             other = _spell_that_targets(stream, other)
         if other is not None and other.zones == frozenset({Zone.STACK}) and stream.at(",") and not spec.any_of and not other.any_of:
+            return ObjectFilter(zones=frozenset({Zone.STACK}), any_of=(replace(spec, count=None), replace(other, count=None)))
+    elif stream.accept("or"):
+        # "a Doctor spell *or creature spell with doctor's companion*" (Rose
+        # Noble): a second spell noun with its article left out, read as "a
+        # <words>" on its own, whole, up to the comma.
+        words = []
+        while not stream.done and not stream.at(",") and stream.peek().lower != ".":
+            words.append(stream.next().text)
+        alone = Stream.of("a " + " ".join(words) + " ,")
+        other = parse_object_filter(alone) if "spell" in words else None
+        if (
+            other is not None
+            and alone.at(",")
+            and other.zones == frozenset({Zone.STACK})
+            and stream.at(",")
+            and not spec.any_of
+            and not other.any_of
+        ):
             return ObjectFilter(zones=frozenset({Zone.STACK}), any_of=(replace(spec, count=None), replace(other, count=None)))
     stream.reset(look)
     return spec
@@ -919,8 +937,8 @@ def _not_first_spell(stream: Stream, players) -> Condition | None:
     "a spell *during your turn other than your first spell that turn*"
     (Geralf): you have cast two or more spells this turn, this one counted
     (CR 601.2i: it was cast before the trigger is checked). Only when you
-    cast it ("your first spell"); an intervening if (CR 603.4) whose count
-    only grows, so the same on resolution."""
+    cast it ("your first spell"). Part of the cast event (CR 603.2):
+    ``trigger_if``, asked once."""
     from ..rules.kernel.query import Comparison
 
     if players is None or players.scope is not PlayerScope.YOU:
@@ -968,8 +986,9 @@ def _mana_value_than_experience(stream: Stream, spec):
 
 def _spell_with_x(stream: Stream, spec, ordinal: bool = False):
     """"a spell *with {X} in its mana cost*" (CR 107.3): ``mana_cost_has_x``.
-    Refused when the effect speaks of X: that is the spell's X, which the
-    effect would read as the trigger source's."""
+    An X the effect speaks of is the spell's (CR 107.3e; ``x_of_spell``,
+    see ``_effect_x_is_spells``); refused when the effect defines an X of
+    its own or has an {X} to pay."""
     from dataclasses import replace
 
     look = stream.mark()
@@ -977,10 +996,24 @@ def _spell_with_x(stream: Stream, spec, ordinal: bool = False):
         return spec
     effect = [t.text for t in stream.tokens[stream.mark() :]]
     ends = stream.at(",") or (ordinal and stream.at_phrase("each turn"))
-    if not ends or "X" in effect:
+    if not ends or ("X" in effect and not _effect_x_is_spells(stream)):
         stream.reset(look)
         return spec
     return replace(spec, mana_cost_has_x=True)
+
+
+def _effect_x_is_spells(stream: Stream) -> bool:
+    """Whether the effect after "a spell with {X} in its mana cost" speaks of
+    an X that can only be the spell's (CR 107.3e: an ability that refers to
+    the {X} in another object's mana cost uses that object's X): "put X
+    +1/+1 counters on it" (Zaxara), "look at the top X cards" (Geometer's
+    Arthropod). Not when the effect defines X ("where X is", "X is"), sets
+    it ("the value of X"), or has an {X} of its own to pay."""
+    words = [t.lower for t in stream.tokens[stream.mark() :]]
+    if "x" not in words or "{x}" in words:
+        return False
+    text = " ".join(words)
+    return not re.search(r"\bx (is|are|become|becomes)\b|value of x", text)
 
 
 _CAST_FROM_OWN = frozenset({Zone.HAND, Zone.GRAVEYARD, Zone.LIBRARY})
@@ -1175,6 +1208,18 @@ def _not_their_turn(stream: Stream, condition: TriggerCondition) -> Condition | 
     return Condition(kind=ConditionKind.NOT, operands=(theirs,), text="it's not their turn")
 
 
+def _and_trigger_if(condition: TriggerCondition, state: Condition) -> Condition:
+    """``state`` added to what the trigger event already requires
+    (``trigger_if``): both, asked once, as the event happens (CR 603.2)."""
+    if condition.trigger_if.is_always:
+        return state
+    return Condition(
+        kind=ConditionKind.AND,
+        operands=(condition.trigger_if, state),
+        text=f"{condition.trigger_if.text} and {state.text}",
+    )
+
+
 def _while_monarch(stream: Stream, condition: TriggerCondition) -> TriggerCondition:
     """"Whenever you tap a land for mana while you're the monarch" (Regal
     Behemoth), "... deal combat damage to you while you're the monarch"
@@ -1183,13 +1228,14 @@ def _while_monarch(stream: Stream, condition: TriggerCondition) -> TriggerCondit
     ``_while_it_has_counters``. Unchanged otherwise."""
     from dataclasses import replace
 
-    if not condition.trigger_if.is_always or condition.alternatives:
+    if condition.alternatives:
         return condition
     mark = stream.mark()
     if not (stream.accept_phrase("while you're the monarch") and stream.at(",")):
         stream.reset(mark)
         return condition
-    return replace(condition, trigger_if=Condition(kind=ConditionKind.IS_MONARCH, text="you're the monarch"))
+    monarch = Condition(kind=ConditionKind.IS_MONARCH, text="you're the monarch")
+    return replace(condition, trigger_if=_and_trigger_if(condition, monarch))
 
 
 def _while_it_has_counters(stream: Stream, condition: TriggerCondition) -> TriggerCondition:
@@ -1207,7 +1253,7 @@ def _while_it_has_counters(stream: Stream, condition: TriggerCondition) -> Trigg
 
     from .clauses import _condition
 
-    if not stream.at("while") or not condition.trigger_if.is_always or condition.alternatives:
+    if not stream.at("while") or condition.alternatives:
         return condition
     if condition.subject is None or (
         condition.subject.source_only and (condition.uses_last_known_information or condition.event_kinds & {EventKind.LEAVES_BATTLEFIELD, EventKind.DIES})
@@ -1232,7 +1278,7 @@ def _while_it_has_counters(stream: Stream, condition: TriggerCondition) -> Trigg
     if _refers_back(state) or not state.filter.source_only:
         stream.reset(mark)
         return condition
-    return replace(condition, trigger_if=state)
+    return replace(condition, trigger_if=_and_trigger_if(condition, state))
 
 
 def _during_tail(stream: Stream, condition: TriggerCondition | None = None) -> Condition | None:
@@ -2999,6 +3045,13 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             _each_turn_tail(stream)
         # "put a +1/+1 counter on it": the target the spell has (see above).
         remembers = spec.targets_matching is not None and _effect_names_target(stream)
+        # "put X +1/+1 counters on it": the spell's X (CR 107.3e).
+        x_of_spell = spec.mana_cost_has_x is True and "X" in [t.text for t in stream.tokens[stream.mark() :]]
+        event_state = extra_if
+        if meanwhile is not None:
+            event_state = meanwhile if event_state is None else Condition(
+                kind=ConditionKind.AND, operands=(event_state, meanwhile), text=f"{event_state.text} and {meanwhile.text}"
+            )
         return TriggerCondition(
             event_kinds=frozenset(kinds),
             subject=spec,
@@ -3006,8 +3059,11 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             ordinal=ordinal,
             text="whenever a player casts a spell",
             **({"remembers_target": True} if remembers else {}),
-            **({"intervening_if": extra_if} if extra_if is not None else {}),
-            **({"trigger_if": meanwhile} if meanwhile is not None else {}),
+            **({"x_of_spell": True} if x_of_spell else {}),
+            # "a kicked spell", "other than your first spell", "while you're
+            # ...": what the cast is, part of the event (CR 603.2) and asked
+            # once - no written ", if" (CR 603.4) to ask again on resolution.
+            **({"trigger_if": event_state} if event_state is not None else {}),
         )
     look = stream.mark()
     if stream.accept("tap", "taps"):

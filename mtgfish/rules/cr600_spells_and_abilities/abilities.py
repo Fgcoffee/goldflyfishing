@@ -184,6 +184,11 @@ class TriggerCondition:
     #: targets (the subject's ``targets_matching``, CR 115.1, 601.2c), not the
     #: spell the event is about. False: the event's object, as for any trigger.
     remembers_target: bool = False
+    #: "Whenever you cast a spell with {X} in its mana cost, ... put X +1/+1
+    #: counters on it" (Zaxara): the effect's X is the X of the spell the
+    #: event is about (CR 107.3e), fixed as the ability goes on the stack.
+    #: False: X is the source's own, as for any ability.
+    x_of_spell: bool = False
 
     text: str = ""
 

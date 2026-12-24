@@ -178,7 +178,7 @@
       "players": {
        "$": "PlayerFilter"
       },
-      "intervening_if": {
+      "trigger_if": {
        "$": "Condition",
        "kind": 2003,
        "constraint": {

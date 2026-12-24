@@ -1,0 +1,192 @@
+{
+ "ir_version": 2,
+ "oracle_id": "0310dfdb-0498-488d-9f1a-279f8239e024",
+ "name": "Meren of Clan Nel Toth",
+ "card_hash": "0ed6bf5bf2c57b490958127012f31cd4",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "0310dfdb-0498-488d-9f1a-279f8239e024",
+  "name": "Meren of Clan Nel Toth",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Meren of Clan Nel Toth",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Shaman"
+     ]
+    },
+    "oracle_text": "Whenever another creature you control dies, you get an experience counter.\nAt the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand.",
+    "power": "3",
+    "toughness": "4",
+    "colors": 20
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 20,
+  "commander_legal": true,
+  "edhrec_rank": 1517,
+  "scryfall_uri": "https://scryfall.com/card/tdc/297/meren-of-clan-nel-toth?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "0310dfdb-0498-488d-9f1a-279f8239e024",
+   "name": "Meren of Clan Nel Toth",
+   "face": 0,
+   "face_name": "Meren of Clan Nel Toth",
+   "card_hash": "0ed6bf5bf2c57b490958127012f31cd4",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 195,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "get counters"
+      }
+     ],
+     "text": "Whenever another creature you control dies, you get an experience counter.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        3
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "other_than_source": true,
+       "controller": 1,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "uses_last_known_information": true,
+      "text": "whenever something dies"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-choose-target-creature",
+       "text": "choose target creature card in your graveyard . If that card's mana value is less than or equal to the number of experience counters you have , return it to the battlefield . Otherwise , put it into your hand ."
+      }
+     ],
+     "text": "At the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        129
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "at the beginning of end step"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "At the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand.",
+     "reason": "not fully consumed",
+     "consumed": 8,
+     "remaining": [
+      "choose",
+      "target",
+      "creature",
+      "card",
+      "in",
+      "your",
+      "graveyard",
+      ".",
+      "If",
+      "that",
+      "card's",
+      "mana",
+      "value",
+      "is",
+      "less",
+      "than",
+      "or",
+      "equal",
+      "to",
+      "the",
+      "number",
+      "of",
+      "experience",
+      "counters",
+      "you",
+      "have",
+      ",",
+      "return",
+      "it",
+      "to",
+      "the",
+      "battlefield",
+      ".",
+      "Otherwise",
+      ",",
+      "put",
+      "it",
+      "into",
+      "your",
+      "hand",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

@@ -300,6 +300,13 @@ describe("a kicked spell: Vine Gecko", () => {
     expect(cast(true)).toBe(1);
     resolveAll(b);
     expect(counterCount(current(b, gecko), "+1/+1")).toBe(1);
+    // Kicked is part of the event (CR 603.2), not a written "if" (CR 603.4):
+    // the spell gone from the stack before the trigger resolves changes nothing.
+    expect(cast(true)).toBe(1);
+    const spell = b.game.stack.map((id) => b.game.objects.get(id)!).find((o) => characteristicsOf(b.game, o).name === "Burst Lightning")!;
+    moveObject(b.game, spell, Zone.GRAVEYARD);
+    resolveAll(b);
+    expect(counterCount(current(b, gecko), "+1/+1")).toBe(2);
   });
 });
 
@@ -838,5 +845,56 @@ describe("a creature spell that doesn't share a creature type with a creature yo
     expect(asks("Universal Automaton")).toBe(false);
     expect(asks("Shock")).toBe(true);
     expect(asks("Grizzly Bears")).toBe(true);
+  });
+});
+
+describe("the effect's X is the spell's X (CR 107.3e)", () => {
+  const castBlazeFor = (b: ExtraBoard, x: number): number => {
+    const blaze = b.hand("Blaze", 0);
+    addMana(player(b.game, 0).manaPool, manaKind(Color.RED), 1);
+    addMana(player(b.game, 0).manaPool, manaKind(Color.NONE), x);
+    const act = legalActions(b.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === blaze.id);
+    expect(act).toBeDefined();
+    expect(perform(b.game, 0, { ...act!, xValue: x, targets: [[playerTarget(1)]] })).toBe(true);
+    const before = b.game.stack.length;
+    settle(b.game);
+    return b.game.stack.length - before;
+  };
+  it("Zaxara: Blaze with X = 3 makes a 0/0 Hydra with three +1/+1 counters; Shock triggers nothing", () => {
+    const b = board();
+    const zaxara = b.play("Zaxara, the Exemplary", 0);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    expect(castBlazeFor(b, 3)).toBe(1);
+    resolveAll(b);
+    const hydras = b.game.battlefield.map((id) => b.game.objects.get(id)!).filter((o) => characteristicsOf(b.game, o).name === "Hydra");
+    expect(hydras.length).toBe(1);
+    expect(counterCount(hydras[0]!, "+1/+1")).toBe(3);
+    expect(current(b, zaxara).xValue).toBe(0);
+  });
+  it("Nev: the first Blaze each turn, X = 2, puts two counters on Nev", () => {
+    const b = board();
+    const nev = b.play("Nev, the Practical Dean", 0);
+    expect(castBlazeFor(b, 2)).toBe(1);
+    resolveAll(b);
+    expect(counterCount(current(b, nev), "+1/+1")).toBe(2);
+    expect(castBlazeFor(b, 2)).toBe(0);
+  });
+});
+
+describe("a Doctor spell or creature spell with doctor's companion: Rose Noble", () => {
+  it("Donna Noble (a companion) and The Tenth Doctor (a Doctor) each draw a card; Grizzly Bears doesn't", () => {
+    const b = board();
+    b.play("Rose Noble", 0);
+    const hand = () => player(b.game, 0).hand.length;
+    let before = hand();
+    expect(castPlain(b, 0, "Donna Noble", [Color.RED], 3)).toBe(1);
+    resolveAll(b);
+    expect(hand()).toBe(before + 1);
+    before = hand();
+    expect(castPlain(b, 0, "The Tenth Doctor", [Color.BLUE, Color.RED], 3)).toBe(1);
+    resolveAll(b);
+    expect(hand()).toBe(before + 1);
+    expect(castPlain(b, 0, "Grizzly Bears", [Color.GREEN], 1)).toBe(0);
   });
 });

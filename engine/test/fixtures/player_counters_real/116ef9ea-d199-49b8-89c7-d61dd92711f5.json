@@ -1,0 +1,200 @@
+{
+ "ir_version": 2,
+ "oracle_id": "116ef9ea-d199-49b8-89c7-d61dd92711f5",
+ "name": "Mirelurk Queen",
+ "card_hash": "5792d0f54e8062fece562e2661becc1f",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "116ef9ea-d199-49b8-89c7-d61dd92711f5",
+  "name": "Mirelurk Queen",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Mirelurk Queen",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Crab",
+      "Mutant"
+     ]
+    },
+    "oracle_text": "Vigilance\nWhen this creature enters, target player gets two rad counters.\nWhenever one or more nonland cards are milled, draw a card, then put a +1/+1 counter on this creature. This ability triggers only once each turn.",
+    "power": "4",
+    "toughness": "4",
+    "colors": 2,
+    "keywords": [
+     "Vigilance"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 4172,
+  "scryfall_uri": "https://scryfall.com/card/pip/33/mirelurk-queen?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "116ef9ea-d199-49b8-89c7-d61dd92711f5",
+   "name": "Mirelurk Queen",
+   "face": 0,
+   "face_name": "Mirelurk Queen",
+   "card_hash": "5792d0f54e8062fece562e2661becc1f",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Vigilance",
+     "keyword": "Vigilance"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 258,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 4
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "is_targeted": true,
+       "counter_type": "rad",
+       "text": "get counters"
+      }
+     ],
+     "text": "When this creature enters, target player gets two rad counters.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-trigger-one-or-more",
+       "text": "Whenever one or more nonland cards are milled"
+      },
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      },
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      },
+      {
+       "$": "Effect",
+       "text": "once each turn"
+      }
+     ],
+     "text": "Whenever one or more nonland cards are milled, draw a card, then put a +1/+1 counter on this creature. This ability triggers only once each turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "text": "Whenever one or more nonland cards are milled"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever one or more nonland cards are milled, draw a card, then put a +1/+1 counter on this creature. This ability triggers only once each turn.",
+     "reason": "unreadable trigger condition",
+     "remaining": [
+      "Whenever",
+      "one",
+      "or",
+      "more",
+      "nonland",
+      "cards",
+      "are",
+      "milled",
+      ",",
+      "draw",
+      "a",
+      "card",
+      ",",
+      "then",
+      "put",
+      "a",
+      "+1/+1",
+      "counter",
+      "on",
+      "this",
+      "creature",
+      ".",
+      "This",
+      "ability",
+      "triggers",
+      "only",
+      "once",
+      "each",
+      "turn",
+      "."
+     ],
+     "rule": "trigger"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "ir_version": 2,
+ "oracle_id": "8a9e8f60-eb13-4ae8-82df-d4c46da74451",
+ "name": "Daxos the Returned",
+ "card_hash": "379d8a4bc8e59a0f5611c5915daae17b",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "8a9e8f60-eb13-4ae8-82df-d4c46da74451",
+  "name": "Daxos the Returned",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Daxos the Returned",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Zombie",
+      "Soldier"
+     ]
+    },
+    "oracle_text": "Whenever you cast an enchantment spell, you get an experience counter.\n{1}{W}{B}: Create a white and black Spirit enchantment creature token. It has \"This creature's power and toughness are each equal to the number of experience counters you have.\"",
+    "power": "2",
+    "toughness": "2",
+    "colors": 5
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 5,
+  "commander_legal": true,
+  "edhrec_rank": 9870,
+  "scryfall_uri": "https://scryfall.com/card/c15/43/daxos-the-returned?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "8a9e8f60-eb13-4ae8-82df-d4c46da74451",
+   "name": "Daxos the Returned",
+   "face": 0,
+   "face_name": "Daxos the Returned",
+   "card_hash": "379d8a4bc8e59a0f5611c5915daae17b",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 195,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "get counters"
+      }
+     ],
+     "text": "Whenever you cast an enchantment spell, you get an experience counter.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 8,
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-activated-create-a-white",
+       "text": "Create a white and black Spirit enchantment creature token . It has \" This creature's power and toughness are each equal to the number of experience counters you have . \""
+      }
+     ],
+     "text": "{1}{W}{B}: Create a white and black Spirit enchantment creature token. It has \"This creature's power and toughness are each equal to the number of experience counters you have.\"",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 1,
+           "text": "{1}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 1,
+           "text": "{W}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 4,
+           "text": "{B}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "{1}{W}{B}: Create a white and black Spirit enchantment creature token. It has \"This creature's power and toughness are each equal to the number of experience counters you have.\"",
+     "reason": "not fully consumed",
+     "remaining": [
+      "Create",
+      "a",
+      "white",
+      "and",
+      "black",
+      "Spirit",
+      "enchantment",
+      "creature",
+      "token",
+      ".",
+      "It",
+      "has",
+      "\"",
+      "This",
+      "creature's",
+      "power",
+      "and",
+      "toughness",
+      "are",
+      "each",
+      "equal",
+      "to",
+      "the",
+      "number",
+      "of",
+      "experience",
+      "counters",
+      "you",
+      "have",
+      ".",
+      "\""
+     ],
+     "rule": "activated"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

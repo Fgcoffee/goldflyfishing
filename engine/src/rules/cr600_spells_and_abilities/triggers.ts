@@ -787,6 +787,8 @@ export function putTriggersOnStack(game: Game): number {
       source: entry.source,
       triggerEvent: entry.event,
     });
+    // CR 107.3e: "... put X +1/+1 counters on it" - the X of the spell it refers to, as that was cast.
+    if (flag(ability.trigger?.x_of_spell)) stackObject.xValue = game.objects.get(entry.event.objectId)?.xValue ?? 0;
     // CR 603.3d: modes and targets are chosen as it goes on the stack. CR
     // 603.3c: a modal ability with no choosable mode never goes on it.
     stackObject.chosenModes = chooseTriggerModes(game, stackObject, controller);
