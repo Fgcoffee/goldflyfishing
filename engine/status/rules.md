@@ -1287,6 +1287,31 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (24 Dec): "a creature spell that doesn't share a
+  creature type with a creature you control or a creature card in your
+  graveyard".** New ObjectFilter field `shares_no_creature_type_with`
+  (a tuple of filters; empty is no constraint): no object matching one of
+  them, other than the spell, has a creature type (CR 205.3m) in common
+  with it. Changeling is every type (CR 702.73a); an object with no
+  creature type shares none, so it passes. Both matchers enumerate each
+  filter with `find` (`_shares_creature_type` / `sharesCreatureType`).
+  The nouns are read one at a time, split at "or a" (the noun reader
+  folds "you control" into both). Volo, Guide to Monsters and Menagerie
+  Curator ("... with a creature card in your library") lose
+  approximate-trigger. Tests: `triggers_a_real.test.ts` (Bears copied
+  into a token; a second Bears, an Elf with an Elf in the graveyard, a
+  Human beside Volo don't trigger; a changeling spell shares, Shock
+  doesn't), `tests/rules/test_remembers_target.py`.
+- **Triggers, list A (24 Dec): "an opponent casts a spell with the chosen
+  name".** The name chosen as the source entered (CR 201.4), on the
+  source (`chosenName` / `chosen_name`), which the existing
+  `of_chosen_name` asks in both matchers; read only when it ends the
+  condition, so Kai Winn's "... or activates an ability of a source with
+  the chosen name" stays unread. Silverquill Silencer loses
+  approximate-trigger. Doubt: a split card's name against a chosen half
+  (CR 201.4b, 709) is the matcher's existing comparison, not checked here.
+  Tests: `triggers_a_real.test.ts` (Shock named: the opponent's Shock
+  costs them 3 life and draws you a card, their Giant Growth doesn't).
 - **Triggers, list A (24 Dec): "an instant or sorcery spell with mana
   value greater than the number of experience counters you have".** New
   ValueKind `EXPERIENCE` (22071): a player's experience counters (CR
@@ -1849,6 +1874,28 @@ things, which I haven't started (for the auditor to decide):
   Epicenter ("all lands they control": each player's own), Court of
   Ardenvale ("that permanent card" isn't read), Stubborn Denial (the
   counter is inside "unless": left for the UNLESS_PAYS work).
+- **damage-amount-increase (24 Dec): read by the amount-replacement grammar,
+  not built as a placeholder** (CR 614.1a, 701.10g; each applies once, CR
+  614.5; ordered against a prevention by the affected player, CR 616.1).
+  New wordings: "double all damage <source> would deal" (Wolverine,
+  Mjolnir, Raphael, Absorbing Man and Titania, Collective Inferno's chosen
+  type); "this turn" after the event, from an activated or chapter ability
+  or a spell, lasts the turn (CR 611.2a: Goblin Goliath, Quest for Pure
+  Flame, The Flame of Keld, Blind Fury, Rankle and Torbran's third mode);
+  "plus X" is the X paid, worked out as the ability resolves (CR 107.3,
+  608.2h; Taii Wakeen) - refused in a static, and an unworked amount makes
+  no replacement in either engine; "while <condition>" after the event
+  (The Rollercrusher Ride's delirium); "enchanted player" as the recipient
+  (Curse of Bloodletting: the replacement's recipient check now passes its
+  source, CR 303.4b); "a creature, battle, or opponent" (Disciples of the
+  Inferno). 20 abilities in the pool: 14 read, none of the cards already
+  read changed. Unread: Fated Firepower ("plus an amount equal to the
+  number of fire counters"; "plus an" was being taken as plus 1 and is now
+  refused), Hawkeye ("plus X, where X is its power", each source's own),
+  Obosh (odd mana value), Sawhorn Nemesis (the chosen player), Overblaze
+  (a targeted source), Pyromancer's Gauntlet (two kinds of source),
+  Lightning, Army of One ("that player" from the trigger, for a lasting
+  effect: F135), Don't Try This at Home ("hot").
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying

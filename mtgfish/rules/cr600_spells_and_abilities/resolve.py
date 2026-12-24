@@ -1716,12 +1716,16 @@ def _register_replacement(resolution: Resolution, effect: Effect) -> None:
     """
     from dataclasses import replace as _replace
 
+    from ..kernel.query import Value
     from .cr614_replacement import register, replacement_from_effect
 
     game = resolution.game
+    # "That much damage plus X" (Taii Wakeen): the X paid, worked out now
+    # (CR 107.3, 608.2h).
+    amount = effect.amount if effect.amount.is_constant else Value.of(_amount(resolution, effect))
     for targets, players in _bound_recipients(resolution, effect):
         built = replacement_from_effect(
-            _replace(effect, targets=targets, players=players, is_targeted=False),
+            _replace(effect, amount=amount, targets=targets, players=players, is_targeted=False),
             source=resolution.source,
             controller=resolution.controller,
             duration=int(effect.duration),

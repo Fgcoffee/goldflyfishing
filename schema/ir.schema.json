@@ -1490,6 +1490,13 @@
      "type": "boolean",
      "default": false
     },
+    "shares_no_creature_type_with": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ObjectFilter"
+     },
+     "default": []
+    },
     "targets_only": {
      "type": "boolean",
      "default": false

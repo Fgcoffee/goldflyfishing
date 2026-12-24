@@ -794,3 +794,49 @@ describe("a spell with mana value greater than your experience counters: Mizzix 
     expect(asks(thinkTwice)).toBe(false);
   });
 });
+
+describe("an opponent casts a spell with the chosen name: Silverquill Silencer (CR 201.4)", () => {
+  it("with Shock named, the opponent's Shock costs them 3 life and draws you a card; their Giant Growth doesn't", () => {
+    const b = board(1);
+    const silencer = b.play("Silverquill Silencer", 0);
+    silencer.chosenName = "Shock";
+    const theirs = b.play("Grizzly Bears", 1);
+    expect(castPlain(b, 1, "Giant Growth", [Color.GREEN], 0, [[theirs.id]])).toBe(0);
+    resolveAll(b);
+    const life1 = life(b, 1);
+    const hand0 = player(b.game, 0).hand.length;
+    expect(castPlain(b, 1, "Shock", [Color.RED], 0, [[playerTarget(0)]])).toBe(1);
+    resolveAll(b);
+    expect(life(b, 1)).toBe(life1 - 3);
+    expect(player(b.game, 0).hand.length).toBe(hand0 + 1);
+  });
+});
+
+describe("a creature spell that doesn't share a creature type with a creature you control or a creature card in your graveyard: Volo, Guide to Monsters (CR 205.3m)", () => {
+  it("Grizzly Bears is copied; a second Bears, an Elf with an Elf in the graveyard, and a Human (Volo is one) aren't", () => {
+    const b = board();
+    b.play("Volo, Guide to Monsters", 0);
+    expect(castPlain(b, 0, "Grizzly Bears", [Color.GREEN], 1)).toBe(1);
+    resolveAll(b);
+    const bears = () => b.game.battlefield.filter((id) => characteristicsOf(b.game, b.game.objects.get(id)!).name === "Grizzly Bears").length;
+    expect(bears()).toBe(2);
+    expect(castPlain(b, 0, "Grizzly Bears", [Color.GREEN], 1)).toBe(0);
+    resolveAll(b);
+    moveObject(b.game, b.play("Llanowar Elves", 0), Zone.GRAVEYARD);
+    expect(castPlain(b, 0, "Llanowar Elves", [Color.GREEN], 0)).toBe(0);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Elite Vanguard", [Color.WHITE], 0)).toBe(0);
+  });
+
+  it("a changeling spell shares Volo's types; Shock, with no creature type, shares none (CR 702.73a)", () => {
+    const b = board();
+    const volo = b.play("Volo, Guide to Monsters", 0);
+    const docs = import.meta.glob("../fixtures/triggers_a_real/*.json", { eager: true, import: "default" }) as Record<string, CardDocument>;
+    const doc = Object.values(docs).find((d) => d.name === "Volo, Guide to Monsters")!;
+    const trigger = faceAbilities(doc.faces[0]!).find((a) => a.trigger != null)!.trigger!;
+    const asks = (name: string): boolean => matches(b.game, createObject(b.game, extraCard(name), 0, Zone.STACK), { ...trigger.subject!, types_all: 0 } as ObjectFilter, { source: volo.id, controller: 0 });
+    expect(asks("Universal Automaton")).toBe(false);
+    expect(asks("Shock")).toBe(true);
+    expect(asks("Grizzly Bears")).toBe(true);
+  });
+});

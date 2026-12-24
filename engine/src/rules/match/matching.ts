@@ -24,6 +24,7 @@ import {
   hasType,
   type Characteristics,
 } from "../cr200_parts_of_a_card/characteristics";
+import { creatureTypesOf } from "../cr200_parts_of_a_card/typeline";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { list, num, numSet, str, strs } from "../ir_read";
 import { ControllerRelation, PlayerScope, ValueKind } from "./enums";
@@ -311,6 +312,9 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   if (spec.owned_by_controller != null && (obj.owner === obj.controller) !== spec.owned_by_controller) return false;
   // "with the same name as a card in their graveyard" (CR 201.2a): its controller's.
   if (spec.same_name_in_graveyard && !nameInGraveyard(game, obj, chars.name)) return false;
+  // "that doesn't share a creature type with a creature you control or ..." (CR 205.3m, 702.73a).
+  const notSharing = list(spec.shares_no_creature_type_with);
+  if (notSharing.length > 0 && sharesCreatureType(game, obj, chars, notSharing, source, controller)) return false;
   // "a spell that targets you" (CR 115.1): one of its targets is such a player.
   if (spec.targets_player) {
     const wanted = new Set(resolvePlayers(game, spec.targets_player, { controller, source }));
@@ -464,6 +468,36 @@ function namesOf(name: string): Set<string> {
  * Whether a card in `obj`'s controller's graveyard has a name in common with it
  * (CR 201.2a); an object with no name has none in common. Python `_name_in_graveyard`.
  */
+/** An object's creature types (CR 205.3m); null for every one - changeling (CR 702.73a). Python `_creature_types`. */
+function creatureTypesFor(chars: Characteristics): Set<string> | null {
+  if (hasKeyword(chars, "Changeling")) return null;
+  return new Set(creatureTypesOf(chars.typeLine));
+}
+
+/**
+ * Whether `obj` has a creature type in common with an object (not itself)
+ * matching one of `among`; an object with no creature type shares none, and
+ * every one only with an object that has one. Python `_shares_creature_type`.
+ */
+function sharesCreatureType(game: Game, obj: GameObject, chars: Characteristics, among: readonly ObjectFilter[], source: ObjectId | undefined, controller: PlayerId | undefined): boolean {
+  const mine = creatureTypesFor(chars);
+  if (mine !== null && mine.size === 0) return false;
+  noteBoardRead(game, BoardRead.ANYTHING);
+  for (const spec of among) {
+    for (const other of find(game, spec, { source, controller })) {
+      if (other.id === obj.id) continue;
+      const theirs = creatureTypesFor(characteristicsOf(game, other));
+      if (theirs === null || mine === null) {
+        if (theirs === null && mine === null) return true;
+        if ((mine === null ? theirs! : mine).size > 0) return true;
+      } else {
+        for (const t of mine) if (theirs.has(t)) return true;
+      }
+    }
+  }
+  return false;
+}
+
 function nameInGraveyard(game: Game, obj: GameObject, name: string): boolean {
   const mine = namesOf(name);
   if (mine.size === 0) return false;

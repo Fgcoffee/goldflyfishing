@@ -608,3 +608,40 @@ def test_mana_value_greater_than_experience():
     assert whole
     bound = t.subject.mana_value
     assert bound.comparison is Comparison.GT and bound.value.kind is ValueKind.EXPERIENCE
+
+
+# -- "an opponent casts a spell with the chosen name" --
+
+
+def test_spell_with_the_chosen_name():
+    t, whole = _read("Whenever an opponent casts a spell with the chosen name, they lose 3 life and you draw a card.")
+    assert whole
+    assert t.subject.of_chosen_name
+
+
+def test_spell_with_the_chosen_name_not_at_the_end_is_unread():
+    # Kai Winn's "with the chosen name or activates an ability of a source
+    # with the chosen name" is a second event this reading doesn't cover.
+    t, whole = _read(
+        "Whenever an opponent casts a spell with the chosen name or activates an ability of a source with the chosen name, you draw a card."
+    )
+    assert not (whole and t.subject is not None and t.subject.of_chosen_name and not t.alternatives)
+
+
+# -- "a creature spell that doesn't share a creature type with ... or ..." --
+
+
+def test_spell_that_doesnt_share_a_creature_type():
+    t, whole = _read(
+        "Whenever you cast a creature spell that doesn't share a creature type with a creature you control or a creature card in your graveyard, copy that spell."
+    )
+    assert whole
+    yours, graveyard = t.subject.shares_no_creature_type_with
+    assert yours.zones == frozenset({Zone.BATTLEFIELD}) or not yours.zones
+    assert graveyard.zones == frozenset({Zone.GRAVEYARD})
+    assert yours.count is None and graveyard.count is None
+
+
+def test_spell_that_doesnt_share_a_creature_type_unreadable_noun():
+    t, whole = _read("Whenever you cast a creature spell that doesn't share a creature type with each blorp you control, draw a card.")
+    assert not (whole and t.subject.shares_no_creature_type_with)

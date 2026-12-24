@@ -771,6 +771,34 @@ def _cast_or_enters(stream: Stream, players, kinds) -> TriggerCondition | None:
 _COLOR_WORDS = {"white": Color.WHITE, "blue": Color.BLUE, "black": Color.BLACK, "red": Color.RED, "green": Color.GREEN}
 
 
+def _noun_list_to_comma(stream: Stream):
+    """"a creature you control or a creature card in your graveyard": the
+    nouns up to the next comma, split at each "or a"/"or an", each read
+    whole on its own; empty, with nothing consumed, unless every one is."""
+    from dataclasses import replace
+
+    look = stream.mark()
+    pieces: list[list[str]] = [[]]
+    while not stream.at(",") and not stream.done and stream.peek().lower != ".":
+        token = stream.next()
+        if token.lower == "or" and stream.at("a", "an") and pieces[-1]:
+            pieces.append([])
+            continue
+        pieces[-1].append(token.text)
+    if not stream.at(","):
+        stream.reset(look)
+        return ()
+    nouns = []
+    for words in pieces:
+        alone = Stream.of(" ".join(words) + " ,")
+        noun = parse_object_filter(alone)
+        if noun is None or not alone.at(",") or noun.zones == frozenset({Zone.STACK}):
+            stream.reset(look)
+            return ()
+        nouns.append(replace(noun, count=None))
+    return tuple(nouns)
+
+
 def _spell_relative(stream: Stream, spec):
     """What the noun reader leaves after "a spell": "that's both red and
     white" (both colours, CR 105.2), "that's one or more colors" (coloured,
@@ -793,6 +821,18 @@ def _spell_relative(stream: Stream, spec):
     elif stream.accept_phrase("that's one or more colors"):
         if stream.at(","):
             return replace(spec, must_be_coloured=True)
+    elif stream.accept_phrase("that doesn't share a creature type with"):
+        # Volo, Guide to Monsters: "... with a creature you control or a
+        # creature card in your graveyard" - each noun read on its own
+        # (the noun reader would fold "you control" into both).
+        among = _noun_list_to_comma(stream)
+        if among and stream.at(",") and not spec.shares_no_creature_type_with:
+            return replace(spec, shares_no_creature_type_with=among)
+    elif stream.accept_phrase("with the chosen name"):
+        # "As this creature enters, choose a nonland card name" (CR 201.4):
+        # the name recorded on the source, which ``of_chosen_name`` asks.
+        if stream.at(",") and not spec.of_chosen_name:
+            return replace(spec, of_chosen_name=True)
     elif (
         stream.accept_phrase("they don't own")
         or stream.accept_phrase("they do not own")

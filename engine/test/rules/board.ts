@@ -72,6 +72,7 @@ export const CARDS: Record<string, CardDef> = Object.fromEntries(
     cardDef("Opalescence", { cost: mana(2, Color.WHITE, Color.WHITE), types: CardType.ENCHANTMENT, colors: Color.WHITE }),
     cardDef("Ghostly Prison", { cost: mana(2, Color.WHITE), types: CardType.ENCHANTMENT, colors: Color.WHITE }),
     cardDef("Levitation", { cost: mana(2, Color.BLUE, Color.BLUE), types: CardType.ENCHANTMENT, colors: Color.BLUE }),
+    cardDef("Bonesplitter", { cost: mana(1), types: CardType.ARTIFACT, subtypes: ["Equipment"] }),
     cardDef("Blood Moon", { cost: mana(2, Color.RED), types: CardType.ENCHANTMENT, colors: Color.RED }),
     cardDef("Painter's Servant", { cost: mana(2), types: CardType.ARTIFACT | CardType.CREATURE, subtypes: ["Scarecrow"], power: "1", toughness: "3" }),
     cardDef("Forest", { types: CardType.LAND, supertypes: Supertype.BASIC, subtypes: ["Forest"] }),

@@ -371,6 +371,11 @@ def matches(
     if spec.same_name_in_graveyard and not _name_in_graveyard(game, obj, chars):
         return False
 
+    if spec.shares_no_creature_type_with and _shares_creature_type(
+        game, obj, chars, spec.shares_no_creature_type_with, source, controller
+    ):
+        return False
+
     if spec.targets_player is not None:
         # CR 115.1: one of its targets is such a player.
         from .ids import is_player_target, target_player
@@ -850,6 +855,37 @@ def _has_x(chars) -> bool:
 def _names(name: str) -> set[str]:
     """CR 201.2a: an object's names; a split card has both halves' (CR 709.4)."""
     return {part.strip() for part in name.split("//") if part.strip()} if name else set()
+
+
+def _creature_types(chars) -> frozenset[str] | None:
+    """An object's creature types (CR 205.3m); None for every one -
+    changeling (CR 702.73a). TS `creatureTypesFor`."""
+    if chars.has_keyword("Changeling"):
+        return None
+    return frozenset(chars.type_line.creature_types())
+
+
+def _shares_creature_type(game, obj, chars, among, source, controller) -> bool:
+    """Whether ``obj`` has a creature type in common with an object (not
+    itself) matching one of ``among``; an object with no creature type
+    shares none, and every one only with an object that has one. TS
+    `sharesCreatureType`."""
+    mine = _creature_types(chars)
+    if mine is not None and not mine:
+        return False
+    for spec in among:
+        for other in find(game, spec, source=source, controller=controller):
+            if other.id == obj.id:
+                continue
+            theirs = _creature_types(game.characteristics(other))
+            if theirs is None or mine is None:
+                if theirs is None and mine is None:
+                    return True
+                if (theirs if mine is None else mine):
+                    return True
+            elif mine & theirs:
+                return True
+    return False
 
 
 def _name_in_graveyard(game, obj, chars) -> bool:
