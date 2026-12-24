@@ -75,8 +75,6 @@ def test_one_or_more_permanents_without_those():
     [
         # "only" is read (CR 115.9c, test_targets_only below), but not "only you".
         "Whenever you cast a spell that targets only you, copy that spell.",
-        # Players among the targets.
-        "Whenever an opponent casts a spell that targets you or a creature you control, you may draw a card.",
         # The effect speaks of the targets, not the spell.
         "Whenever you cast a spell that targets one or more creatures or Vehicles you control, put that many +1/+1 counters on this.",
     ],
@@ -530,3 +528,83 @@ def test_and_when_you_discard_this_refused():
     stream = Stream.of("When this creature dies and when you discard this card, create a Food token.")
     t = parse_trigger(stream)
     assert t is None or not t.alternatives
+
+
+# -- "the same name as a card in your / their graveyard" (CR 201.2a) ---------
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Whenever you cast an instant or sorcery spell that has the same name as a card in your graveyard, you may put a quest counter on this enchantment.",
+        "Whenever an opponent casts a creature or planeswalker spell with the same name as a card in their graveyard, that player loses 10 life.",
+    ],
+)
+def test_same_name_as_a_card_in_the_casters_graveyard(text):
+    t, whole = _read(text)
+    assert whole and t.subject.same_name_in_graveyard
+
+
+def test_same_name_in_someone_elses_graveyard_refused():
+    # "your" graveyard after an opponent's cast: not the caster's.
+    _, whole = _read("Whenever an opponent casts a spell with the same name as a card in your graveyard, draw a card.")
+    assert not whole
+
+
+# -- "targets you or a creature you control", "an Equipment spell or a spell that targets" --
+
+
+def test_targets_you_or_a_creature_you_control():
+    t, whole = _read("Whenever an opponent casts a spell that targets you or a creature you control, you may draw a card.")
+    assert whole
+    player_alt, object_alt = t.subject.any_of
+    assert player_alt.targets_player.scope is PlayerScope.YOU
+    assert object_alt.targets_matching.controller is ControllerRelation.YOU
+
+
+def test_targets_an_opponent_or_their_creature():
+    t, whole = _read("Whenever you cast a spell that targets an opponent or a creature an opponent controls, put a +1/+1 counter on this.")
+    assert whole
+    player_alt, object_alt = t.subject.any_of
+    assert player_alt.targets_player.scope is PlayerScope.OPPONENT
+    assert object_alt.targets_matching.controller is ControllerRelation.OPPONENT
+
+
+def test_equipment_spell_or_a_spell_that_targets():
+    t, whole = _read("Whenever you cast an Equipment spell or a spell that targets a creature you control, draw a card.")
+    assert whole
+    equipment, targeting = t.subject.any_of
+    assert "Equipment" in equipment.subtypes_all and targeting.targets_matching is not None
+
+
+def test_targets_you_or_a_creature_naming_it_refused():
+    _, whole = _read("Whenever an opponent casts a spell that targets you or a creature you control, put a +1/+1 counter on it.")
+    assert not whole
+
+
+# -- "a land you control enters from anywhere other than your hand or you cast a spell from ..." --
+
+
+def test_land_enters_from_anywhere_other_than_your_hand_or_cast():
+    t, whole = _read(
+        "Whenever a land you control enters from anywhere other than your hand or you cast a spell from anywhere other than your hand, create a 2/2 red Spawn creature token."
+    )
+    assert whole
+    land, cast = t.alternatives
+    assert land.event_kinds == frozenset({EventKind.ENTERS_BATTLEFIELD})
+    assert Zone.HAND not in land.from_zones and Zone.GRAVEYARD in land.from_zones and Zone.EXILE in land.from_zones
+    assert cast.subject.not_cast_from == frozenset({Zone.HAND})
+
+
+# -- "with mana value greater than the number of experience counters you have" --
+
+
+def test_mana_value_greater_than_experience():
+    from mtgfish.rules.kernel.query import Comparison, ValueKind
+
+    t, whole = _read(
+        "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter."
+    )
+    assert whole
+    bound = t.subject.mana_value
+    assert bound.comparison is Comparison.GT and bound.value.kind is ValueKind.EXPERIENCE

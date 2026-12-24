@@ -271,8 +271,12 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
       const obj = game.objects.get(source);
       return obj !== undefined && obj.zone === Zone.BATTLEFIELD && !!obj.saddledTurn && obj.saddledTurn === game.turn;
     }
-    case ConditionKind.ATTACKING_PLAYER_WITH_MOST_LIFE:
-      return attackingTheMostLife(game, source);
+    case ConditionKind.ATTACKING_PLAYER_WITH_MOST_LIFE: {
+      // The attacking creature: the attack event's object ("whenever equipped
+      // creature attacks the player with the most life"), else the source (dethrone).
+      const e = options.event ?? null;
+      return attackingTheMostLife(game, e !== null && e.kind === EventKind.ATTACKS ? e.objectId : source);
+    }
     case ConditionKind.EVENT_PLAYERS_TURN: {
       // "during their turn": the trigger event's player is the active player (CR 102.1).
       const e = options.event ?? null;

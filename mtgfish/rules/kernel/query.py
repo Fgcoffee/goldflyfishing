@@ -201,6 +201,9 @@ class ValueKind(IntEnum):
     #: happened, under the control of one of ``players``. The per-turn tallies
     #: behind EVENT_COUNT_THIS_TURN know who and how many, not what.
     OBJECT_EVENTS_THIS_TURN = 22004
+    #: CR 122.1: "the number of experience counters you have" (Mizzix of the
+    #: Izmagnus): a player's experience counters, like POISON_COUNTERS.
+    EXPERIENCE = 22071
 
 
 @dataclass(frozen=True, slots=True)
@@ -333,6 +336,7 @@ class Value:
             ValueKind.CARDS_IN_HAND: f"the cards in {player} hand",
             ValueKind.POISON_COUNTERS: f"{player} poison counters",
             ValueKind.ENERGY: f"{player} energy",
+            ValueKind.EXPERIENCE: f"{player} experience counters",
         }.get(self.kind)
         if player_value is not None:
             return player_value
@@ -485,6 +489,10 @@ class PlayerScope(IntEnum):
     #: CR 303.4b: "enchanted player" - the player the source Aura is
     #: attached to. Nobody when the source enchants no player.
     ENCHANTED_PLAYER = 14001
+    #: "At the beginning of the upkeep of enchanted creature's controller":
+    #: the controller of the permanent the source is attached to (CR 303.4,
+    #: 301.5). Nobody when the source is attached to nothing.
+    ENCHANTED_PERMANENT_CONTROLLER = 14002
 
 
 @dataclass(frozen=True, slots=True)
@@ -532,6 +540,7 @@ class PlayerFilter:
             PlayerScope.AFFECTED_CONTROLLER: "the player it acts on (or its controller)",
             PlayerScope.CHOSEN_PLAYER: "the player targeted earlier",
             PlayerScope.ENCHANTED_PLAYER: "enchanted player",
+            PlayerScope.ENCHANTED_PERMANENT_CONTROLLER: "enchanted permanent's controller",
         }
         base = names.get(self.scope, self.scope.name.lower().replace("_", " "))
         if self.controls is not None:
@@ -726,6 +735,16 @@ class ObjectFilter:
     #: is its controller (CR 108.3, 110.2; a spell's controller is who cast
     #: it, CR 601.2a). None is no constraint.
     owned_by_controller: bool | None = None
+    #: "a spell that targets *you*", "... *an opponent* or a creature an
+    #: opponent controls" (Reparations, Danitha): one of the spell's or
+    #: ability's targets is such a player (CR 115.1). None is no constraint.
+    targets_player: PlayerFilter | None = None
+    #: "a spell *that has the same name as a card in your graveyard*"
+    #: (Pyromancer Ascension), "*with the same name as a card in their
+    #: graveyard*" (Dragonlord Kolaghan): a card in its controller's
+    #: graveyard - for a spell, its caster's (CR 601.2a) - has a name in
+    #: common with it (CR 201.2a). False is no constraint.
+    same_name_in_graveyard: bool = False
     #: CR 115.9c: "a spell that targets *only* [something]" - one different
     #: object or player was chosen as its targets, and it is
     #: ``targets_matching``. False is no constraint.
@@ -945,6 +964,10 @@ class ObjectFilter:
             parts.append(f"with {self.has_attached.describe()} attached")
         if self.targets_matching is not None:
             parts.append(f"that targets {'only ' if self.targets_only else ''}{self.targets_matching.describe()}")
+        if self.targets_player is not None:
+            parts.append(f"that targets {self.targets_player}")
+        if self.same_name_in_graveyard:
+            parts.append("with the same name as a card in its controller's graveyard")
         if self.owned_by_controller is not None:
             parts.append("its controller owns" if self.owned_by_controller else "its controller doesn't own")
         if self.cast_from:

@@ -1,0 +1,233 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a7da9ec5-f82f-4a6d-9737-06a1556e2dd6",
+ "name": "Zurzoth, Chaos Rider",
+ "card_hash": "e555eef77f57ed03ca93bc74967d5b8c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a7da9ec5-f82f-4a6d-9737-06a1556e2dd6",
+  "name": "Zurzoth, Chaos Rider",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Zurzoth, Chaos Rider",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Devil"
+     ]
+    },
+    "oracle_text": "Whenever an opponent draws their first card each turn, if it's not their turn, you create a 1/1 red Devil creature token with \"When this token dies, it deals 1 damage to any target.\"\nWhenever one or more Devils you control attack one or more players, you and those players each draw a card, then discard a card at random.",
+    "power": "2",
+    "toughness": "3",
+    "colors": 8
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 5348,
+  "scryfall_uri": "https://scryfall.com/card/ncc/278/zurzoth-chaos-rider?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a7da9ec5-f82f-4a6d-9737-06a1556e2dd6",
+   "name": "Zurzoth, Chaos Rider",
+   "face": 0,
+   "face_name": "Zurzoth, Chaos Rider",
+   "card_hash": "e555eef77f57ed03ca93bc74967d5b8c",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "name": "Devil",
+        "subtypes": [
+         "Devil"
+        ],
+        "colors": 8,
+        "power": {
+         "$": "Value",
+         "constant": 1
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 1
+        },
+        "abilities": [
+         {
+          "$": "Ability",
+          "kind": 2,
+          "effects": [
+           {
+            "$": "Effect",
+            "kind": 50,
+            "targets": {
+             "$": "ObjectFilter",
+             "types_any": 38,
+             "includes_players": true
+            },
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "is_targeted": true,
+            "text": "deal damage to any target"
+           }
+          ],
+          "text": "When this token dies , it deals 1 damage to any target .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             3
+            ]
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "uses_last_known_information": true,
+           "text": "when this dies"
+          }
+         }
+        ]
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "Whenever an opponent draws their first card each turn, if it's not their turn, you create a 1/1 red Devil creature token with \"When this token dies, it deals 1 damage to any target.\"",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        80
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 1
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 22,
+       "operands": [
+        {
+         "$": "Condition",
+         "kind": 7102,
+         "text": "their turn"
+        }
+       ],
+       "text": "it's not their turn"
+      },
+      "ordinal": 1,
+      "text": "whenever a player draws"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "keywords": [
+        "drawback"
+       ],
+       "rule": "approximate-trigger",
+       "text": "one or more players , you and those players each draw a card , then discard a card at random ."
+      }
+     ],
+     "text": "Whenever one or more Devils you control attack one or more players, you and those players each draw a card, then discard a card at random.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        101
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "subtypes_all": [
+        "Devil"
+       ],
+       "controller": 1
+      },
+      "batched": true,
+      "text": "whenever something attacks"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever one or more Devils you control attack one or more players, you and those players each draw a card, then discard a card at random.",
+     "reason": "not fully consumed",
+     "consumed": 8,
+     "remaining": [
+      "one",
+      "or",
+      "more",
+      "players",
+      ",",
+      "you",
+      "and",
+      "those",
+      "players",
+      "each",
+      "draw",
+      "a",
+      "card",
+      ",",
+      "then",
+      "discard",
+      "a",
+      "card",
+      "at",
+      "random",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

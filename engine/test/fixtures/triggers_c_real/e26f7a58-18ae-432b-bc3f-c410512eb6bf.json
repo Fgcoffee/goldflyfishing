@@ -1,0 +1,221 @@
+{
+ "ir_version": 2,
+ "oracle_id": "e26f7a58-18ae-432b-bc3f-c410512eb6bf",
+ "name": "Mind Whip",
+ "card_hash": "cadd8eb5aa91933da66e9c6281e383cf",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "e26f7a58-18ae-432b-bc3f-c410512eb6bf",
+  "name": "Mind Whip",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Mind Whip",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura"
+     ]
+    },
+    "oracle_text": "Enchant creature\nAt the beginning of the upkeep of enchanted creature's controller, that player may pay {3}. If they don't, this Aura deals 2 damage to that player and you tap that creature.",
+    "colors": 4,
+    "keywords": [
+     "Enchant"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 29734,
+  "scryfall_uri": "https://scryfall.com/card/ice/149/mind-whip?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "e26f7a58-18ae-432b-bc3f-c410512eb6bf",
+   "name": "Mind Whip",
+   "face": 0,
+   "face_name": "Mind Whip",
+   "card_hash": "cadd8eb5aa91933da66e9c6281e383cf",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant creature",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 4
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-trigger-the-beginning-of",
+       "text": "At the beginning of the upkeep of enchanted creature's controller"
+      },
+      {
+       "$": "Effect",
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13001
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 200,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "pay_cost": {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "kind": 0,
+               "generic": 3,
+               "text": "{3}"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         "text": "pay {3}"
+        }
+       ],
+       "text": "may"
+      },
+      {
+       "$": "Effect",
+       "kind": 201,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 50,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 13001
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 2
+         },
+         "text": "deal damage"
+        },
+        {
+         "$": "Effect",
+         "kind": 70,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "text": "tap/untap"
+        }
+       ],
+       "text": "if you don't"
+      }
+     ],
+     "text": "At the beginning of the upkeep of enchanted creature's controller, that player may pay {3}. If they don't, this Aura deals 2 damage to that player and you tap that creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "text": "At the beginning of the upkeep of enchanted creature's controller"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "At the beginning of the upkeep of enchanted creature's controller, that player may pay {3}. If they don't, this Aura deals 2 damage to that player and you tap that creature.",
+     "reason": "unreadable trigger condition",
+     "remaining": [
+      "At",
+      "the",
+      "beginning",
+      "of",
+      "the",
+      "upkeep",
+      "of",
+      "enchanted",
+      "creature's",
+      "controller",
+      ",",
+      "that",
+      "player",
+      "may",
+      "pay",
+      "{3}",
+      ".",
+      "If",
+      "they",
+      "don't",
+      ",",
+      "this",
+      "Aura",
+      "deals",
+      "2",
+      "damage",
+      "to",
+      "that",
+      "player",
+      "and",
+      "you",
+      "tap",
+      "that",
+      "creature",
+      "."
+     ],
+     "rule": "trigger"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

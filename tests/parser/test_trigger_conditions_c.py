@@ -389,3 +389,36 @@ def test_attacks_enchanted_player(card_db):
 def test_attacks_a_player_alone(card_db):
     t = _ability(card_db, "Yuriko, Blade of the Mighty", "Whenever a creature you control attacks a player alone").trigger
     assert t.attacked == 6 and t.intervening_if.kind is ConditionKind.CONTROLS_MATCHING
+
+
+def test_upkeep_of_enchanted_creatures_controller(card_db):
+    ability = _ability(card_db, "Unstable Mutation", "At the beginning of the upkeep")
+    assert ability.trigger.players.scope is PlayerScope.ENCHANTED_PERMANENT_CONTROLLER
+    assert ability.effects[0].targets.has_attached.source_only
+    assert _dummies(ability) == []
+    # "that player may pay {3}. If they don't ...": off.
+    assert _dummies(_ability(card_db, "Mind Whip", "At the beginning of the upkeep"))
+
+
+def test_if_its_not_their_turn(card_db):
+    for name in ("Glademuse", "March of the World Ooze", "Zurzoth, Chaos Rider"):
+        ability = _ability(card_db, name, "Whenever")
+        not_theirs = ability.trigger.intervening_if
+        assert not_theirs.kind is ConditionKind.NOT
+        assert not_theirs.operands[0].kind is ConditionKind.EVENT_PLAYERS_TURN
+        assert _dummies(ability) == []
+    # "this creature deals 4 damage to them": "them" is read as the spell.
+    assert _dummies(_ability(card_db, "Scytheclaw Raptor", "Whenever"))
+
+
+def test_while_youre_the_monarch(card_db):
+    ability = _ability(card_db, "Regal Behemoth", "Whenever")
+    assert ability.trigger.trigger_if.kind is ConditionKind.IS_MONARCH
+    assert _dummies(ability) == []
+
+
+def test_equipped_creature_attacks_the_player_with_the_most_life(card_db):
+    trigger = _ability(card_db, "Seraphic Greatsword", "Whenever").trigger
+    assert trigger.attacked == 6
+    assert trigger.trigger_if.kind is ConditionKind.ATTACKING_PLAYER_WITH_MOST_LIFE
+    assert trigger.subject.has_attached.source_only

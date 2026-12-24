@@ -1,0 +1,123 @@
+{
+ "ir_version": 2,
+ "oracle_id": "0d61239f-28e4-4adb-8f6e-b56e9c8699af",
+ "name": "Cursed Land",
+ "card_hash": "99faafd23b7f790f7d082493a29a0f90",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "0d61239f-28e4-4adb-8f6e-b56e9c8699af",
+  "name": "Cursed Land",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Cursed Land",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura"
+     ]
+    },
+    "oracle_text": "Enchant land\nAt the beginning of the upkeep of enchanted land's controller, this Aura deals 1 damage to that player.",
+    "colors": 4,
+    "keywords": [
+     "Enchant"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 25704,
+  "scryfall_uri": "https://scryfall.com/card/5ed/152/cursed-land?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "0d61239f-28e4-4adb-8f6e-b56e9c8699af",
+   "name": "Cursed Land",
+   "face": 0,
+   "face_name": "Cursed Land",
+   "card_hash": "99faafd23b7f790f7d082493a29a0f90",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant land",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 16
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 50,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13002
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "deal damage"
+      }
+     ],
+     "text": "At the beginning of the upkeep of enchanted land's controller, this Aura deals 1 damage to that player.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        127
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 14002
+      },
+      "text": "at the beginning of the upkeep of enchanted permanent's controller"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

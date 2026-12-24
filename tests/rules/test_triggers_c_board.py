@@ -182,3 +182,60 @@ def test_bristlebane_battler_while_it_has_a_counter(card_db):
     board.game.move_object(board.hand("Grizzly Bears", 0), Zone.BATTLEFIELD)
     board.settle()
     assert _from(board, battler) == 1
+
+
+def test_unstable_mutation_on_the_upkeep_of_enchanted_creatures_controller(card_db):
+    board, mutation = _scripted(card_db, "Unstable Mutation")
+    bears = board.play("Grizzly Bears", 1)
+    actions.attach(board.game, mutation, bears)
+    for active, expected in ((0, 0), (1, 1)):
+        board.game.active_player = PlayerId(active)
+        board.game.phase, board.game.step = Phase.BEGINNING, Step.UPKEEP
+        _turn_based_actions(board.game, Step.UPKEEP, TurnOptions())
+        board.settle()
+        assert _from(board, mutation) == expected
+
+
+def test_zurzoth_counts_an_opponents_first_draw_only_off_their_turn(card_db):
+    board, zurzoth = _scripted(card_db, "Zurzoth, Chaos Rider")
+    board.game.draw(PlayerId(1), 1)  # your turn
+    board.settle()
+    assert _from(board, zurzoth) == 1
+    board.resolve_stack()
+    board.game.draw(PlayerId(1), 1)  # their second card this turn
+    board.settle()
+    assert _from(board, zurzoth) == 0
+    board.game.turn_history.clear()
+    board.game.active_player = PlayerId(1)  # their own turn
+    board.game.draw(PlayerId(1), 1)
+    board.settle()
+    assert _from(board, zurzoth) == 0
+
+
+def test_glademuse_asks_about_the_casters_turn(card_db):
+    from mtgfish.rules.cr600_spells_and_abilities.cr603_triggers import check_intervening_if
+    from mtgfish.rules.kernel.events import Event, EventKind
+
+    board, muse = _scripted(card_db, "Glademuse")
+    trigger = next(a for a in parse_card(card_db.lookup("Glademuse")).faces[0].abilities if a.trigger).trigger
+    theirs = Event(EventKind.CAST_SPELL, player=PlayerId(1))
+    assert check_intervening_if(board.game, muse, trigger, theirs)
+    assert not check_intervening_if(board.game, muse, trigger, Event(EventKind.CAST_SPELL, player=PlayerId(0)))
+    board.game.active_player = PlayerId(1)
+    assert not check_intervening_if(board.game, muse, trigger, theirs)
+
+
+def test_regal_behemoth_needs_you_to_be_the_monarch(card_db):
+    from mtgfish.rules.cr600_spells_and_abilities.cr603_triggers import condition_met
+    from mtgfish.rules.kernel.events import Event, EventKind
+
+    board, behemoth = _scripted(card_db, "Regal Behemoth")
+    forest = board.play("Forest", 0)
+    trigger = next(
+        a for a in parse_card(card_db.lookup("Regal Behemoth")).faces[0].abilities if a.text.startswith("Whenever")
+    ).trigger
+    tapped = Event(EventKind.TAPPED_FOR_MANA, object_id=forest.id, player=PlayerId(0))
+    board.game.player(PlayerId(0)).is_monarch = False
+    assert not condition_met(board.game, behemoth, trigger, tapped)
+    board.game.player(PlayerId(0)).is_monarch = True
+    assert condition_met(board.game, behemoth, trigger, tapped)

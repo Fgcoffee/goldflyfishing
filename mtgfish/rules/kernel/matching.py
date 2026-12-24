@@ -368,6 +368,21 @@ def matches(
     if spec.owned_by_controller is not None and (obj.owner == obj.controller) != spec.owned_by_controller:
         return False
 
+    if spec.same_name_in_graveyard and not _name_in_graveyard(game, obj, chars):
+        return False
+
+    if spec.targets_player is not None:
+        # CR 115.1: one of its targets is such a player.
+        from .ids import is_player_target, target_player
+
+        wanted = set(resolve_players(game, spec.targets_player, controller=controller, source=source))
+        if not any(
+            isinstance(t, int) and is_player_target(t) and target_player(t) in wanted
+            for group in obj.targets
+            for t in group
+        ):
+            return False
+
     if spec.targets_matching is not None and spec.targets_only:
         # CR 115.9c: one different object or player was chosen; CR 115.9b: an
         # object no longer where it was is ignored.
@@ -756,6 +771,13 @@ def resolve_players(
         return [game.active_player]
     if scope is PlayerScope.MONARCH:
         return [p.id for p in game.players if p.is_monarch and not p.has_lost]
+    if scope is PlayerScope.ENCHANTED_PERMANENT_CONTROLLER:
+        # The controller of the permanent the source is attached to.
+        attachment = game.objects.get(source)
+        host = game.objects.get(attachment.attached_to) if attachment is not None else None
+        if host is None or host.zone is not Zone.BATTLEFIELD:
+            return []
+        return [host.controller]
     if scope is PlayerScope.ENCHANTED_PLAYER:
         # CR 303.4b: the player the source Aura is attached to.
         aura = game.objects.get(source)
@@ -823,3 +845,22 @@ def _cast_from(obj, zones) -> bool:
 def _has_x(chars) -> bool:
     """Whether an {X} is among the mana cost's symbols (CR 107.3)."""
     return any(sym.text.upper() == "{X}" for sym in chars.mana_cost.symbols)
+
+
+def _names(name: str) -> set[str]:
+    """CR 201.2a: an object's names; a split card has both halves' (CR 709.4)."""
+    return {part.strip() for part in name.split("//") if part.strip()} if name else set()
+
+
+def _name_in_graveyard(game, obj, chars) -> bool:
+    """Whether a card in ``obj``'s controller's graveyard has a name in
+    common with it (CR 201.2a); an object with no name has none in common.
+    TS `nameInGraveyard`."""
+    mine = _names(chars.name)
+    if not mine:
+        return False
+    for card_id in game.player(obj.controller).graveyard:
+        card = game.objects.get(card_id)
+        if card is not None and card.id != obj.id and mine & _names(game.characteristics(card).name):
+            return True
+    return False

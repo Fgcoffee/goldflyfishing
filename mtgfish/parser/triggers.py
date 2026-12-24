@@ -262,6 +262,30 @@ def _attacked(stream: Stream, subject) -> int:
     return 0
 
 
+def _equipped_attacks_the_most_life(stream: Stream, subject) -> TriggerCondition | None:
+    """"Whenever equipped creature attacks the player with the most life or
+    tied for most life" (Seraphic Greatsword): dethrone's condition (CR
+    702.105a) asked of the attacking creature, the event's object - part of
+    the event (CR 603.2). A player, so ``attacked`` 6 and the body's "that
+    player" is the player attacked. Only for "equipped" / "enchanted
+    creature", one creature."""
+    from ..rules.kernel.query import ConditionKind as _CK
+
+    if subject is None or subject.has_attached is None or not subject.has_attached.source_only:
+        return None
+    mark = stream.mark()
+    if not (stream.accept_phrase("attacks the player with the most life or tied for most life") and stream.at(",")):
+        stream.reset(mark)
+        return None
+    return TriggerCondition(
+        event_kinds=frozenset({EventKind.ATTACKS}),
+        subject=subject,
+        attacked=6,
+        trigger_if=Condition(kind=_CK.ATTACKING_PLAYER_WITH_MOST_LIFE, text="it attacks the player with the most life"),
+        text="whenever something attacks the player with the most life",
+    )
+
+
 def _attacks_while(stream: Stream, subject) -> TriggerCondition | None:
     """"Whenever this creature attacks while you control a creature with
     power 4 or greater, ...": the state is part of the trigger event (CR
@@ -385,6 +409,7 @@ def parse_trigger(stream: Stream) -> TriggerCondition | None:
     if condition is None:
         return None
     condition = _while_it_has_counters(stream, condition)
+    condition = _while_monarch(stream, condition)
 
     during = _during_tail(stream, condition)
     if during is not None:
@@ -403,7 +428,7 @@ def parse_trigger(stream: Stream) -> TriggerCondition | None:
         stream.reset(start)
         return None
 
-    intervening = _intervening_if(stream)
+    intervening = _not_their_turn(stream, condition) or _intervening_if(stream)
     if (
         intervening is not None
         and _names_was_cast(intervening)
@@ -445,6 +470,13 @@ def _entry_origin(stream: Stream, subject):
     Returns ``(subject, zones)``; no zones when nothing is named."""
     from dataclasses import replace as _r
 
+    if stream.accept_phrase("from anywhere other than your hand"):
+        # "a land you control enters from anywhere other than your hand"
+        # (The Lost and the Damned): any zone but a hand - its owner's, the
+        # only hand it could come from (CR 400.3). A token, put onto the
+        # battlefield from no zone (CR 111.1), isn't counted: the engines'
+        # origin check needs a zone, so this errs towards firing less.
+        return subject, frozenset(zone for zone in Zone if zone is not Zone.HAND)
     for phrase, zone, yours in (
         ("from a graveyard", Zone.GRAVEYARD, False),
         ("from your graveyard", Zone.GRAVEYARD, True),
@@ -485,6 +517,68 @@ def _names_targets_plurally(stream: Stream) -> bool:
     effect = re.sub(r"\([^)]*(\)|$)", " ", effect)
     found = [m.group(0) for m in _NAMES_TARGET.finditer(effect)]
     return bool(found) and all(word.startswith("those") for word in found)
+
+
+def _player_or_object_target(stream: Stream, spec):
+    """"a spell that targets *you*", "... *you or a creature you control*"
+    (Reparations), "... *an opponent or a creature an opponent controls*"
+    (Danitha, Spear of Agony): one of its targets is that player (CR 115.1)
+    or such an object, as alternatives of the spell. Null, with nothing
+    consumed, unless it ends the condition and the effect doesn't speak of
+    the target ("it", "that creature")."""
+    from dataclasses import replace
+
+    from ..rules.kernel.query import PlayerFilter
+
+    look = stream.mark()
+    if stream.accept("you"):
+        targeted_player = PlayerFilter(scope=PlayerScope.YOU)
+    elif stream.accept_phrase("an opponent"):
+        targeted_player = PlayerFilter(scope=PlayerScope.OPPONENT)
+    else:
+        return None
+    other = None
+    if stream.accept("or"):
+        other = parse_object_filter(stream)
+        if other is None or other.includes_players or other.count is None or other.up_to:
+            stream.reset(look)
+            return None
+    if not stream.at(",") or spec.any_of or _effect_names_target(stream):
+        stream.reset(look)
+        return None
+    player_alt = ObjectFilter(targets_player=targeted_player)
+    if other is None:
+        return replace(spec, targets_player=targeted_player)
+    object_alt = ObjectFilter(targets_matching=replace(other, count=None, up_to=False))
+    return replace(spec, any_of=(player_alt, object_alt))
+
+
+def _same_name_in_graveyard(stream: Stream, spec, players):
+    """"an instant or sorcery spell *that has the same name as a card in your
+    graveyard*" (Pyromancer Ascension), "a creature or planeswalker spell
+    *with the same name as a card in their graveyard*" (Dragonlord
+    Kolaghan): the graveyard is the caster's - "your" after "you cast",
+    "their" after another player's - and a name in common is CR 201.2a.
+    Unread otherwise, the comma not next."""
+    from dataclasses import replace
+
+    look = stream.mark()
+    if not (
+        stream.accept_phrase("that has the same name as a card in")
+        or stream.accept_phrase("with the same name as a card in")
+    ):
+        return spec
+    yours = players is not None and players.scope is PlayerScope.YOU
+    if stream.accept_phrase("your graveyard"):
+        caster = yours
+    elif stream.accept_phrase("their graveyard"):
+        caster = players is not None and not yours
+    else:
+        caster = False
+    if not caster or not stream.at(","):
+        stream.reset(look)
+        return spec
+    return replace(spec, same_name_in_graveyard=True)
 
 
 def _target_named_safely(stream: Stream) -> bool:
@@ -536,6 +630,10 @@ def _spell_that_targets(stream: Stream, spec):
     noun = words[: words.index(",")] if "," in words else words
     multiple = noun[:3] == ["one", "or", "more"]
     players = noun[:1] == ["you"] or noun[:2] == ["an", "opponent"]
+    if players and not only:
+        either = _player_or_object_target(stream, spec)
+        if either is not None:
+            return either
     targeted = None
     if not (players or "only" in noun or (only and multiple)):
         targeted = parse_object_filter(stream)
@@ -701,6 +799,10 @@ def _spell_relative(stream: Stream, spec):
             return replace(spec, has_keyword=(*spec.has_keyword, *names))
     elif stream.accept("or") and stream.at("a", "an"):
         other = parse_object_filter(stream)
+        if other is not None and other.zones == frozenset({Zone.STACK}) and not stream.at(","):
+            # "an Equipment spell or a spell that targets a creature you
+            # control" (Danitha, Sword of Hope).
+            other = _spell_that_targets(stream, other)
         if other is not None and other.zones == frozenset({Zone.STACK}) and stream.at(",") and not spec.any_of and not other.any_of:
             return ObjectFilter(zones=frozenset({Zone.STACK}), any_of=(replace(spec, count=None), replace(other, count=None)))
     stream.reset(look)
@@ -792,6 +894,27 @@ def _not_first_spell(stream: Stream, players) -> Condition | None:
         return second
     yours = Condition(kind=ConditionKind.IS_YOUR_TURN, text="during your turn")
     return Condition(kind=ConditionKind.AND, operands=(yours, second), text="during your turn, other than your first spell")
+
+
+def _mana_value_than_experience(stream: Stream, spec):
+    """"an instant or sorcery spell *with mana value greater than the number
+    of experience counters you have*" (Mizzix of the Izmagnus): the spell's
+    mana value (CR 202.3) against your experience counters (CR 122.1), as
+    the trigger is checked. Unread unless it ends the condition."""
+    from dataclasses import replace
+
+    from ..rules.kernel.query import Comparison
+
+    look = stream.mark()
+    if spec.mana_value is not None or not stream.accept_phrase(
+        "with mana value greater than the number of experience counters you have"
+    ):
+        return spec
+    if not stream.at(","):
+        stream.reset(look)
+        return spec
+    experience = Value(kind=ValueKind.EXPERIENCE, players=YOU)
+    return replace(spec, mana_value=NumericConstraint(Comparison.GT, experience))
 
 
 def _spell_with_x(stream: Stream, spec, ordinal: bool = False):
@@ -964,6 +1087,62 @@ def _effect_says_they(stream: Stream) -> bool:
 _THEIR_TURN_EVENTS = frozenset({EventKind.DREW_CARD, EventKind.LIFE_GAINED, EventKind.LIFE_LOST})
 
 
+def _names_their_player(trigger: TriggerCondition | None) -> bool:
+    """Whether "their" after the event is the event's own player (who drew,
+    gained or lost life, or cast): ``_THEIR_TURN_EVENTS``, with the player
+    named."""
+    return (
+        trigger is not None
+        and trigger.players is not None
+        and not trigger.alternatives
+        and bool(trigger.event_kinds)
+        and (
+            trigger.event_kinds <= _THEIR_TURN_EVENTS
+            or (trigger.event_kinds == frozenset({EventKind.CAST_SPELL}) and trigger.players.scope is not PlayerScope.YOU)
+        )
+    )
+
+
+def _not_their_turn(stream: Stream, condition: TriggerCondition) -> Condition | None:
+    """"Whenever a player casts a spell, if it's not their turn, ..."
+    (Glademuse, March of the World Ooze), "whenever an opponent draws their
+    first card each turn, if it's not their turn" (Zurzoth): an
+    intervening "if" (CR 603.4) on the event's player, not the active
+    player (CR 102.1) - NOT EVENT_PLAYERS_TURN. Only after an event whose
+    player "their" is (``_names_their_player``), and not before a cast
+    trigger's body that says "they" or "them" (``_effect_says_they``)."""
+    mark = stream.mark()
+    stream.skip_punct(",")
+    if not (stream.accept("if") and stream.accept_phrase("it's not their turn") and stream.at(",")):
+        stream.reset(mark)
+        return None
+    stream.skip_punct(",")
+    if not _names_their_player(condition) or (
+        EventKind.CAST_SPELL in condition.event_kinds and _effect_says_they(stream)
+    ):
+        stream.reset(mark)
+        return None
+    theirs = Condition(kind=ConditionKind.EVENT_PLAYERS_TURN, text="their turn")
+    return Condition(kind=ConditionKind.NOT, operands=(theirs,), text="it's not their turn")
+
+
+def _while_monarch(stream: Stream, condition: TriggerCondition) -> TriggerCondition:
+    """"Whenever you tap a land for mana while you're the monarch" (Regal
+    Behemoth), "... deal combat damage to you while you're the monarch"
+    (Tamiyo, Upriser Crowned): whether you're the monarch (CR 724) as the
+    event happens, part of the event (CR 603.2) - ``trigger_if``, as
+    ``_while_it_has_counters``. Unchanged otherwise."""
+    from dataclasses import replace
+
+    if not condition.trigger_if.is_always or condition.alternatives:
+        return condition
+    mark = stream.mark()
+    if not (stream.accept_phrase("while you're the monarch") and stream.at(",")):
+        stream.reset(mark)
+        return condition
+    return replace(condition, trigger_if=Condition(kind=ConditionKind.IS_MONARCH, text="you're the monarch"))
+
+
 def _while_it_has_counters(stream: Stream, condition: TriggerCondition) -> TriggerCondition:
     """"Whenever another creature you control enters while this creature has
     a -1/-1 counter on it" (Bristlebane Battler, Reluctant Dounguard,
@@ -1042,14 +1221,7 @@ def _during_tail(stream: Stream, condition: TriggerCondition | None = None) -> C
     elif stream.accept_phrase("each opponent's turn") or stream.accept_phrase("an opponent's turn"):
         condition = Condition(kind=ConditionKind.NOT, operands=(yours,), text="during an opponent's turn")
     elif (
-        trigger is not None
-        and trigger.players is not None
-        and not trigger.alternatives
-        and trigger.event_kinds
-        and (
-            trigger.event_kinds <= _THEIR_TURN_EVENTS
-            or (trigger.event_kinds == frozenset({EventKind.CAST_SPELL}) and trigger.players.scope is not PlayerScope.YOU)
-        )
+        _names_their_player(trigger)
         and (stream.accept_phrase("their turn") or stream.accept_phrase("each of their turns"))
     ):
         if EventKind.CAST_SPELL in trigger.event_kinds and _effect_says_they(stream):
@@ -1081,7 +1253,8 @@ def _during_tail(stream: Stream, condition: TriggerCondition | None = None) -> C
         return None
     # "Whenever an opponent casts a spell during your turn and when this
     # creature dies" (Voice of Resurgence): the tail ends the first half.
-    and_when = stream.at("and") and stream.tokens[stream.mark() + 1].lower in ("when", "whenever")
+    following = stream.mark() + 1
+    and_when = stream.at("and") and following < len(stream.tokens) and stream.tokens[following].lower in ("when", "whenever")
     if not (stream.at(",") or stream.at("if") or and_when):
         stream.reset(mark)
         return None
@@ -1154,6 +1327,24 @@ def _step_trigger(stream: Stream) -> TriggerCondition | None:
         stream.reset(mark)
         return None
 
+    # "At the beginning of the upkeep of enchanted creature's controller"
+    # (Unstable Mutation, Cursed Land, Lingering Death): that player's step.
+    # Read first: the player reader takes "the upkeep of enchanted
+    # creature's controller" for a player of its own.
+    look = stream.mark()
+    if READ_ENCHANTED_CONTROLLER_STEP and stream.accept("the"):
+        for phrase, kind in _STEP_TRIGGERS:
+            if kind is EventKind.PHASE_BEGAN or not stream.accept_phrase(phrase):
+                continue
+            if any(stream.accept_phrase(f"of enchanted {noun}'s controller") for noun in _ENCHANTED_NOUNS):
+                return TriggerCondition(
+                    event_kinds=frozenset({kind}),
+                    players=PlayerFilter(PlayerScope.ENCHANTED_PERMANENT_CONTROLLER),
+                    text=f"at the beginning of the {phrase} of enchanted permanent's controller",
+                )
+            break
+    stream.reset(look)
+
     # "your upkeep", "each opponent's upkeep", "each end step". The possessive
     # forms are the same player phrases with an apostrophe-s, which the
     # tokenizer keeps attached to the word.
@@ -1193,6 +1384,7 @@ def _step_trigger(stream: Stream) -> TriggerCondition | None:
                         players = PlayerFilter(PlayerScope.EACH_OPPONENT)
                     elif stream.accept_phrase("on each player's turn"):
                         players = PlayerFilter(PlayerScope.EACH_PLAYER)
+
             return TriggerCondition(
                 event_kinds=frozenset({kind}),
                 players=players,
@@ -1202,6 +1394,13 @@ def _step_trigger(stream: Stream) -> TriggerCondition | None:
 
     stream.reset(mark)
     return None
+
+
+#: "the upkeep of enchanted <noun>'s controller".
+_ENCHANTED_NOUNS = ("creature", "land", "artifact", "enchantment", "permanent")
+#: Off for a re-read when the body names an object ("that creature") that
+#: isn't bound to the enchanted permanent.
+READ_ENCHANTED_CONTROLLER_STEP = True
 
 
 #: Whose step it is, including the possessive forms oracle text uses in
@@ -1311,7 +1510,10 @@ def _event_trigger(stream: Stream) -> TriggerCondition | None:
             # over two alternative halves isn't checked in either engine.
             return _reset(stream, mark)
         if condition.attacked and not batched and not (
-            subject.source_only or subject.count is not None
+            subject.source_only
+            or subject.count is not None
+            # "equipped creature", "enchanted creature": one creature.
+            or (subject.has_attached is not None and subject.has_attached.source_only)
         ):
             # "Creatures attack you" without "one or more": not read.
             return _reset(stream, mark)
@@ -1932,6 +2134,9 @@ def _subject_event(stream: Stream, subject: ObjectFilter) -> TriggerCondition | 
     unblocked = _attacks_unblocked(stream, subject) or _attacks_alone(stream, subject)
     if unblocked is not None:
         return unblocked
+    most_life = _equipped_attacks_the_most_life(stream, subject)
+    if most_life is not None:
+        return most_life
     if stream.accept("attacks", "attack"):
         return TriggerCondition(
             event_kinds=frozenset({EventKind.ATTACKS}),
@@ -2717,10 +2922,12 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         if not ordinal:
             # "your first spell from your graveyard each turn" counts only such
             # spells, which the ordinal (every spell cast) doesn't: unread.
+            spec = _same_name_in_graveyard(stream, spec, players)
             spec = _spell_relative(stream, spec)
             spec = _spell_that_targets(stream, spec)
             spec = _spell_cast_from(stream, spec, players)
             spec = _spell_with_x(stream, spec)
+            spec = _mana_value_than_experience(stream, spec)
             later = _not_first_spell(stream, players)
             if later is not None:
                 kicked, extra_if = False, later

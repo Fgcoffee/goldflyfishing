@@ -1287,6 +1287,58 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (24 Dec): "an instant or sorcery spell with mana
+  value greater than the number of experience counters you have".** New
+  ValueKind `EXPERIENCE` (22071): a player's experience counters (CR
+  122.1), evaluated like POISON_COUNTERS in both engines (`values.py`,
+  `values.ts`, `match/enums.ts`); the spell's mana value (CR 202.3) is
+  bounded by it as the trigger is checked. Mizzix of the Izmagnus loses
+  approximate-trigger, but its effect "you get an experience counter" is
+  `player-gets-counters`, not built, so the ability stays off until that
+  is. Not added: `resolve.ts`'s PLAYER_VALUE_KINDS (player binding of a
+  value in an effect), which no effect needs yet. Tests:
+  `triggers_a_real.test.ts` (the fixture's spell filter: Shock is greater
+  than no counters, not one; Think Twice greater than one, not three),
+  `tests/rules/test_remembers_target.py`.
+- **Triggers, list A (24 Dec): "a land you control enters from anywhere
+  other than your hand or you cast a spell from anywhere other than your
+  hand".** The land's origin is any zone but a hand - its owner's, the
+  only hand it could come from (CR 400.3) - on the ENTERS_BATTLEFIELD
+  event's origin (`from_zones`); the spell half was already read
+  (`not_cast_from`, CR 601.2a), and the two are alternatives (CR 603.2).
+  The Lost and the Damned loses approximate-trigger. Doubt: a land token
+  comes from no zone (CR 111.1) and isn't counted - errs towards firing
+  less. Tests: `triggers_a_real.test.ts` (a Swamp played and Think Twice
+  cast from the hand don't; a Swamp put onto the battlefield from the
+  graveyard and Think Twice flashed back do).
+- **Triggers, list A (23 Dec): "a spell that targets you or a creature
+  you control", "an opponent or a creature an opponent controls", "an
+  Equipment spell or a spell that targets a creature you control".** New
+  ObjectFilter field `targets_player` (a PlayerFilter, default null): one
+  of the spell's targets is such a player (CR 115.1); "you or a creature
+  you control" is two alternatives of the spell (`any_of`), the player and
+  the object (Reparations, Danitha, Spear of Agony). A second spell noun
+  after "or" may carry its own "that targets" (Danitha, Sword of Hope,
+  whose "only once each turn" was already read). Both matchers; schema
+  regenerated. Refused: such a trigger whose effect says "it" or "that
+  creature" (which target?), and "targets only you". Tests:
+  `triggers_a_real.test.ts` (Reparations: the opponent's Shock at you and
+  Giant Growth on your Bears trigger, at themselves and on their Bears
+  don't; Danitha's counters; Sword of Hope's Bonesplitter draws, once a
+  turn), `tests/rules/test_remembers_target.py`.
+- **Triggers, list A (23 Dec): "a spell that has the same name as a card
+  in your graveyard", "with the same name as a card in their graveyard".**
+  New ObjectFilter field `same_name_in_graveyard` (default false): a card
+  in the object's controller's graveyard - for a spell its caster's (CR
+  601.2a) - has a name in common with it (CR 201.2a; a split card has both
+  names, an object with no name has none in common). Read only when the
+  graveyard is the caster's: "your" after "you cast", "their" after
+  another player's. Both matchers; schema regenerated. Pyromancer
+  Ascension and Dragonlord Kolaghan lose approximate-trigger. Tests:
+  `triggers_a_real.test.ts` (the Ascension's first Shock doesn't, its
+  second does; Kolaghan: a Bears with Bears only in your graveyard
+  doesn't, with one in theirs costs them 10 life),
+  `tests/rules/test_remembers_target.py`.
 - **Triggers, list A (23 Dec): "when you cast this spell and when this
   creature dies", "whenever an opponent casts a spell during your turn and
   when this creature dies".** A leaves-the-battlefield ability looks back
@@ -1601,6 +1653,38 @@ things, which I haven't started (for the auditor to decide):
   turn" (Warrior's Resolve). "A creature you control attacks a player
   alone" (Yuriko, Blade of the Mighty): attacks alone (CR 506.5) and
   `attacked` 6; Jiang Yanggu stays off on its body.
+- **Triggers, list C (23 Dec): "the upkeep of enchanted creature's
+  controller".** "At the beginning of the upkeep / draw step / end step of
+  enchanted creature's (land's, artifact's, enchantment's, permanent's)
+  controller": the step of that player only (CR 303.4, 301.5), new
+  PlayerScope ENCHANTED_PERMANENT_CONTROLLER (14002) - the controller of
+  the permanent the source is attached to, nobody when it's attached to
+  nothing. "That creature" in the body is the enchanted permanent. 21
+  cards read whole (Righteous Authority, Lingering Death, Unstable
+  Mutation, Cursed Land, Stab Wound, Super Intelligence, Takklemaggot,
+  Festering Wound, Slow Motion, Power Taint, ...). Refused, off as before:
+  a body that doesn't read whole (Apathy, Erosion, Paralyze, Aggression's
+  "if it didn't attack", Soul Tithe keeps its named placeholder), "that
+  player may pay ... If they don't" (Mind Whip: the body reads you as the
+  payer), and any remembered object other than the enchanted permanent.
+- **Triggers, list C (24 Dec): "if it's not their turn", "while you're
+  the monarch", "equipped creature attacks the player with the most
+  life".** ", if it's not their turn," after a player's own event (a cast
+  by a player or an opponent, a draw, life gained or lost): an intervening
+  "if" (CR 603.4) on the event's player against the active player (CR
+  102.1), NOT EVENT_PLAYERS_TURN (Glademuse, March of the World Ooze,
+  Zurzoth's first ability). Refused before a cast trigger's body that says
+  "they"/"them" (Scytheclaw Raptor, Adrenaline Jockey: "them" is read as
+  the spell). "... while you're the monarch," after the event: IS_MONARCH
+  as `trigger_if`, part of the event (CR 603.2, 724) - Regal Behemoth's
+  mana trigger, a mana ability (CR 605.1b). "Whenever equipped creature
+  attacks the player with the most life or tied for most life" (Seraphic
+  Greatsword): dethrone's condition (CR 702.105a) now asks about the attack
+  event's creature, the source when there's no event; `attacked` 6, so
+  "that player" is the player attacked. Its body ("a token that's tapped
+  and attacking that player") is still unread: tokens entering attacking
+  aren't built. "Equipped / enchanted creature attacks ..." counts as one
+  creature for the attack-target reader.
 - **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
   blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
   both engines once for each (blocker, attacker) pair with the attacker as

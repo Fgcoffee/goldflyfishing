@@ -2,6 +2,7 @@
 // this creature / a creature you control / a creature" (heroic, CR 207.2c):
 // the trigger event is the casting (CR 603.2, 601.2i); the targets it looks
 // at are the ones chosen while the spell was cast (CR 601.2c, 115.1).
+import { faceAbilities, type CardDocument } from "../../src/ir";
 import { attach } from "../../src/rules/cr100_game_concepts/actions";
 import { hasKeyword } from "../../src/rules/cr200_parts_of_a_card/characteristics";
 import "../../src/rules/match";
@@ -680,5 +681,116 @@ describe("when you cast this spell and when this creature dies: Eldrazi Repurpos
     settle(b.game);
     resolveAll(b);
     expect(spawns(b)).toBe(2);
+  });
+});
+
+describe("a spell with the same name as a card in your / their graveyard: Pyromancer Ascension, Dragonlord Kolaghan (CR 201.2a)", () => {
+  it("Pyromancer Ascension: a Shock triggers only once another Shock is in your graveyard", () => {
+    const b = board();
+    const ascension = b.play("Pyromancer Ascension", 0);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(1);
+    resolveAll(b);
+    expect(counterCount(current(b, ascension), "quest")).toBe(1);
+  });
+
+  it("Dragonlord Kolaghan: the opponent's Bears cast with Bears in their graveyard costs them 10 life; one in yours doesn't", () => {
+    const b = board(1);
+    b.play("Dragonlord Kolaghan", 0);
+    createObject(b.game, extraCard("Grizzly Bears"), 0, Zone.GRAVEYARD);
+    expect(castPlain(b, 1, "Grizzly Bears", [Color.GREEN], 1)).toBe(0);
+    resolveAll(b);
+    createObject(b.game, extraCard("Grizzly Bears"), 1, Zone.GRAVEYARD);
+    const before = life(b, 1);
+    expect(castPlain(b, 1, "Grizzly Bears", [Color.GREEN], 1)).toBe(1);
+    resolveAll(b);
+    expect(life(b, 1)).toBe(before - 10);
+  });
+});
+
+describe("a spell that targets you or a creature you control: Reparations, Danitha (CR 115.1)", () => {
+  it("Reparations: the opponent's Shock at you or Giant Growth on your Bears triggers; at themselves or on their Bears doesn't", () => {
+    const b = board(1);
+    b.play("Reparations", 0);
+    const mine = b.play("Grizzly Bears", 0);
+    const theirs = b.play("Grizzly Bears", 1);
+    expect(castPlain(b, 1, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    expect(castPlain(b, 1, "Giant Growth", [Color.GREEN], 0, [[theirs.id]])).toBe(0);
+    resolveAll(b);
+    expect(castPlain(b, 1, "Shock", [Color.RED], 0, [[playerTarget(0)]])).toBe(1);
+    resolveAll(b);
+    expect(castPlain(b, 1, "Giant Growth", [Color.GREEN], 0, [[mine.id]])).toBe(1);
+  });
+
+  it("Danitha, Spear of Agony: Shock at the opponent or Giant Growth on their Bears puts a counter on her; Shock at you doesn't", () => {
+    const b = board();
+    const danitha = b.play("Danitha, Spear of Agony", 0);
+    const theirs = b.play("Grizzly Bears", 1);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(0)]])).toBe(0);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(1);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Giant Growth", [Color.GREEN], 0, [[theirs.id]])).toBe(1);
+    resolveAll(b);
+    expect(counterCount(current(b, danitha), "+1/+1")).toBe(2);
+  });
+
+  it("Danitha, Sword of Hope: an Equipment spell or a spell on your creature draws, once each turn", () => {
+    const b = board();
+    b.play("Danitha, Sword of Hope", 0);
+    const mine = b.play("Grizzly Bears", 0);
+    expect(castPlain(b, 0, "Shock", [Color.RED], 0, [[playerTarget(1)]])).toBe(0);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Bonesplitter", [], 1)).toBe(1);
+    resolveAll(b);
+    expect(castPlain(b, 0, "Giant Growth", [Color.GREEN], 0, [[mine.id]])).toBe(0);
+    const fresh = board();
+    fresh.play("Danitha, Sword of Hope", 0);
+    const bears = fresh.play("Grizzly Bears", 0);
+    expect(castPlain(fresh, 0, "Giant Growth", [Color.GREEN], 0, [[bears.id]])).toBe(1);
+  });
+});
+
+describe("a land enters from anywhere other than your hand or you cast a spell from there: The Lost and the Damned", () => {
+  it("a Swamp played from hand and Think Twice from hand don't; a Swamp returned from the graveyard and Think Twice flashed back do", () => {
+    const b = board();
+    b.play("The Lost and the Damned", 0);
+    const fromHand = createObject(b.game, extraCard("Swamp"), 0, Zone.HAND);
+    const before = b.game.stack.length;
+    expect(playLand(b.game, 0, { kind: ActionKind.PLAY_LAND, source: fromHand.id, faceIndex: 0 } as never)).toBe(true);
+    settle(b.game);
+    expect(b.game.stack.length - before).toBe(0);
+    expect(castThinkTwice(b, 0, Zone.HAND)).toBe(0);
+    resolveAll(b);
+    const buried = createObject(b.game, extraCard("Swamp"), 0, Zone.GRAVEYARD);
+    moveObject(b.game, buried, Zone.BATTLEFIELD);
+    const mark = b.game.stack.length;
+    settle(b.game);
+    expect(b.game.stack.length - mark).toBe(1);
+    resolveAll(b);
+    expect(castThinkTwice(b, 0, Zone.GRAVEYARD)).toBe(1);
+  });
+});
+
+describe("a spell with mana value greater than your experience counters: Mizzix of the Izmagnus (CR 122.1, 202.3)", () => {
+  // The effect, "you get an experience counter", is player-gets-counters, not built: the
+  // ability stays off, so the trigger's spell filter is asked directly.
+  it("Shock (1) is greater than no counters, not than one; Think Twice (3) is", () => {
+    const b = board();
+    const mizzix = b.play("Mizzix of the Izmagnus", 0);
+    const docs = import.meta.glob("../fixtures/triggers_a_real/*.json", { eager: true, import: "default" }) as Record<string, CardDocument>;
+    const doc = Object.values(docs).find((d) => d.name === "Mizzix of the Izmagnus")!;
+    const trigger = faceAbilities(doc.faces[0]!).find((a) => a.trigger != null)!.trigger!;
+    const shock = createObject(b.game, extraCard("Shock"), 0, Zone.STACK);
+    const thinkTwice = createObject(b.game, extraCard("Think Twice"), 0, Zone.STACK);
+    const asks = (o: GameObject): boolean => matches(b.game, o, trigger.subject!, { source: mizzix.id, controller: 0 });
+    expect(asks(shock)).toBe(true);
+    player(b.game, 0).experience = 1;
+    expect(asks(shock)).toBe(false);
+    expect(asks(thinkTwice)).toBe(true);
+    player(b.game, 0).experience = 3;
+    expect(asks(thinkTwice)).toBe(false);
   });
 });
