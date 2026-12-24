@@ -1746,6 +1746,28 @@ things, which I haven't started (for the auditor to decide):
   Epicenter ("all lands they control": each player's own), Court of
   Ardenvale ("that permanent card" isn't read), Stubborn Denial (the
   counter is inside "unless": left for the UNLESS_PAYS work).
+- **damage-amount-increase (24 Dec): read by the amount-replacement grammar,
+  not built as a placeholder** (CR 614.1a, 701.10g; each applies once, CR
+  614.5; ordered against a prevention by the affected player, CR 616.1).
+  New wordings: "double all damage <source> would deal" (Wolverine,
+  Mjolnir, Raphael, Absorbing Man and Titania, Collective Inferno's chosen
+  type); "this turn" after the event, from an activated or chapter ability
+  or a spell, lasts the turn (CR 611.2a: Goblin Goliath, Quest for Pure
+  Flame, The Flame of Keld, Blind Fury, Rankle and Torbran's third mode);
+  "plus X" is the X paid, worked out as the ability resolves (CR 107.3,
+  608.2h; Taii Wakeen) - refused in a static, and an unworked amount makes
+  no replacement in either engine; "while <condition>" after the event
+  (The Rollercrusher Ride's delirium); "enchanted player" as the recipient
+  (Curse of Bloodletting: the replacement's recipient check now passes its
+  source, CR 303.4b); "a creature, battle, or opponent" (Disciples of the
+  Inferno). 20 abilities in the pool: 14 read, none of the cards already
+  read changed. Unread: Fated Firepower ("plus an amount equal to the
+  number of fire counters"; "plus an" was being taken as plus 1 and is now
+  refused), Hawkeye ("plus X, where X is its power", each source's own),
+  Obosh (odd mana value), Sawhorn Nemesis (the chosen player), Overblaze
+  (a targeted source), Pyromancer's Gauntlet (two kinds of source),
+  Lightning, Army of One ("that player" from the trigger, for a lasting
+  effect: F135), Don't Try This at Home ("hot").
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying

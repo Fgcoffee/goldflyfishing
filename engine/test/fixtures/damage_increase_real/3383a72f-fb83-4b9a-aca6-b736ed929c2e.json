@@ -1,0 +1,111 @@
+{
+ "ir_version": 2,
+ "oracle_id": "3383a72f-fb83-4b9a-aca6-b736ed929c2e",
+ "name": "Curse of Bloodletting",
+ "card_hash": "bdb69320cae0e8f137e0f819447ec9a0",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "3383a72f-fb83-4b9a-aca6-b736ed929c2e",
+  "name": "Curse of Bloodletting",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Curse of Bloodletting",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura",
+      "Curse"
+     ]
+    },
+    "oracle_text": "Enchant player\nIf a source would deal damage to enchanted player, it deals double that damage to that player instead.",
+    "colors": 8,
+    "keywords": [
+     "Enchant",
+     "Double"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 7758,
+  "scryfall_uri": "https://scryfall.com/card/dka/85/curse-of-bloodletting?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "3383a72f-fb83-4b9a-aca6-b736ed929c2e",
+   "name": "Curse of Bloodletting",
+   "face": 0,
+   "face_name": "Curse of Bloodletting",
+   "card_hash": "bdb69320cae0e8f137e0f819447ec9a0",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant player",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "PlayerFilter",
+      "scope": 2
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 153,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 14001
+       },
+       "duration": 0,
+       "replacement_kind": 5,
+       "multiplier": 2,
+       "text": "replacement: change the amount"
+      }
+     ],
+     "text": "If a source would deal damage to enchanted player, it deals double that damage to that player instead."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

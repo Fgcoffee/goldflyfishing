@@ -1,0 +1,189 @@
+{
+ "ir_version": 2,
+ "oracle_id": "17327d50-be12-423d-9d37-d6bae519f50c",
+ "name": "Taii Wakeen, Perfect Shot",
+ "card_hash": "0a9836b89ffe20939efbeb1817252ce3",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "17327d50-be12-423d-9d37-d6bae519f50c",
+  "name": "Taii Wakeen, Perfect Shot",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Taii Wakeen, Perfect Shot",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Mercenary"
+     ]
+    },
+    "oracle_text": "Whenever a source you control deals noncombat damage to a creature equal to that creature's toughness, draw a card.\n{X}, {T}: If a source you control would deal noncombat damage to a permanent or player this turn, it deals that much damage plus X instead.",
+    "power": "2",
+    "toughness": "3",
+    "colors": 9
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 9,
+  "commander_legal": true,
+  "edhrec_rank": 8928,
+  "scryfall_uri": "https://scryfall.com/card/otj/234/taii-wakeen-perfect-shot?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "17327d50-be12-423d-9d37-d6bae519f50c",
+   "name": "Taii Wakeen, Perfect Shot",
+   "face": 0,
+   "face_name": "Taii Wakeen, Perfect Shot",
+   "card_hash": "0a9836b89ffe20939efbeb1817252ce3",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-trigger-a-source-you",
+       "text": "Whenever a source you control deals noncombat damage to a creature equal to that creature's toughness"
+      },
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      }
+     ],
+     "text": "Whenever a source you control deals noncombat damage to a creature equal to that creature's toughness, draw a card.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "text": "Whenever a source you control deals noncombat damage to a creature equal to that creature's toughness"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 153,
+       "targets": {
+        "$": "ObjectFilter"
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 1
+       },
+       "duration": 1,
+       "replacement_kind": 5,
+       "damage_source": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": []
+        },
+        "controller": 1
+       },
+       "keywords": [
+        "noncombat"
+       ],
+       "text": "replacement: change the amount"
+      }
+     ],
+     "text": "{X}, {T}: If a source you control would deal noncombat damage to a permanent or player this turn, it deals that much damage plus X instead.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 1,
+           "text": "{X}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever a source you control deals noncombat damage to a creature equal to that creature's toughness, draw a card.",
+     "reason": "unreadable trigger condition",
+     "remaining": [
+      "Whenever",
+      "a",
+      "source",
+      "you",
+      "control",
+      "deals",
+      "noncombat",
+      "damage",
+      "to",
+      "a",
+      "creature",
+      "equal",
+      "to",
+      "that",
+      "creature's",
+      "toughness",
+      ",",
+      "draw",
+      "a",
+      "card",
+      "."
+     ],
+     "rule": "trigger"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

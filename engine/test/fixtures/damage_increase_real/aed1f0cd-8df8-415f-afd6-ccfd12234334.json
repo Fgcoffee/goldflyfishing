@@ -1,0 +1,159 @@
+{
+ "ir_version": 2,
+ "oracle_id": "aed1f0cd-8df8-415f-afd6-ccfd12234334",
+ "name": "The Rollercrusher Ride",
+ "card_hash": "04339c99af6841de2694948230305782",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "aed1f0cd-8df8-415f-afd6-ccfd12234334",
+  "name": "The Rollercrusher Ride",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "The Rollercrusher Ride",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 1,
+       "text": "{X}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 8
+    },
+    "oracle_text": "Delirium — If a source you control would deal noncombat damage to a permanent or player while there are four or more card types among cards in your graveyard, it deals double that damage instead.\nWhen The Rollercrusher Ride enters, it deals X damage to each of up to X target creatures.",
+    "colors": 8,
+    "keywords": [
+     "Delirium",
+     "Double"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 5744,
+  "scryfall_uri": "https://scryfall.com/card/dsk/155/the-rollercrusher-ride?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "aed1f0cd-8df8-415f-afd6-ccfd12234334",
+   "name": "The Rollercrusher Ride",
+   "face": 0,
+   "face_name": "The Rollercrusher Ride",
+   "card_hash": "04339c99af6841de2694948230305782",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 153,
+       "targets": {
+        "$": "ObjectFilter"
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "duration": 0,
+       "replacement_kind": 5,
+       "multiplier": 2,
+       "damage_source": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": []
+        },
+        "controller": 1
+       },
+       "keywords": [
+        "noncombat"
+       ],
+       "condition": {
+        "$": "Condition",
+        "kind": 2003,
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 4
+         }
+        },
+        "text": "a count among ...",
+        "value": {
+         "$": "Value",
+         "kind": 22001,
+         "filter": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": [
+            3
+           ]
+          },
+          "owner": 1
+         }
+        }
+       },
+       "text": "replacement: change the amount"
+      }
+     ],
+     "text": "If a source you control would deal noncombat damage to a permanent or player while there are four or more card types among cards in your graveyard, it deals double that damage instead."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "keywords": [
+        "unchecked-context"
+       ],
+       "rule": "damage-to-described-recipients",
+       "text": "it deals X damage to each of up to X target creatures."
+      }
+     ],
+     "text": "When this enters, it deals X damage to each of up to X target creatures.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -1,0 +1,198 @@
+{
+ "ir_version": 2,
+ "oracle_id": "6e53a43e-5a23-4057-9bb5-281508da57af",
+ "name": "Wolverine, Best There Is",
+ "card_hash": "292769fdf4b0604d27179b629439533a",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "6e53a43e-5a23-4057-9bb5-281508da57af",
+  "name": "Wolverine, Best There Is",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Wolverine, Best There Is",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Mutant",
+      "Berserker",
+      "Hero"
+     ]
+    },
+    "oracle_text": "Unrivaled Lethality — Double all damage Wolverine would deal.\nAt the beginning of each end step, if Wolverine dealt damage to another creature this turn, put a +1/+1 counter on him.\n{1}{G}: Regenerate Wolverine. (The next time he would be destroyed this turn, instead tap him, remove him from combat, and heal all damage on him.)",
+    "power": "2",
+    "toughness": "2",
+    "colors": 24,
+    "keywords": [
+     "Heal",
+     "Regenerate",
+     "Unrivaled Lethality",
+     "Double"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 24,
+  "commander_legal": true,
+  "edhrec_rank": 6952,
+  "scryfall_uri": "https://scryfall.com/card/mar/97/wolverine-best-there-is?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "6e53a43e-5a23-4057-9bb5-281508da57af",
+   "name": "Wolverine, Best There Is",
+   "face": 0,
+   "face_name": "Wolverine, Best There Is",
+   "card_hash": "292769fdf4b0604d27179b629439533a",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 153,
+       "duration": 0,
+       "replacement_kind": 5,
+       "multiplier": 2,
+       "damage_source": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "replacement: change the amount"
+      }
+     ],
+     "text": "Double all damage this would deal."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-triggered-if-this-dealt",
+       "text": "if this dealt damage to another creature this turn , put a +1/+1 counter on him ."
+      }
+     ],
+     "text": "At the beginning of each end step, if this dealt damage to another creature this turn, put a +1/+1 counter on him.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        129
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 2
+      },
+      "text": "at the beginning of end step"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 83,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "regenerate"
+      }
+     ],
+     "text": "{1}{G}: Regenerate this.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 1,
+           "text": "{1}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 16,
+           "text": "{G}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "At the beginning of each end step, if this dealt damage to another creature this turn, put a +1/+1 counter on him.",
+     "reason": "not fully consumed",
+     "consumed": 8,
+     "remaining": [
+      "if",
+      "this",
+      "dealt",
+      "damage",
+      "to",
+      "another",
+      "creature",
+      "this",
+      "turn",
+      ",",
+      "put",
+      "a",
+      "+1/+1",
+      "counter",
+      "on",
+      "him",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}
