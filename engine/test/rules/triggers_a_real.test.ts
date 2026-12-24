@@ -794,3 +794,20 @@ describe("a spell with mana value greater than your experience counters: Mizzix 
     expect(asks(thinkTwice)).toBe(false);
   });
 });
+
+describe("an opponent casts a spell with the chosen name: Silverquill Silencer (CR 201.4)", () => {
+  it("with Shock named, the opponent's Shock costs them 3 life and draws you a card; their Giant Growth doesn't", () => {
+    const b = board(1);
+    const silencer = b.play("Silverquill Silencer", 0);
+    silencer.chosenName = "Shock";
+    const theirs = b.play("Grizzly Bears", 1);
+    expect(castPlain(b, 1, "Giant Growth", [Color.GREEN], 0, [[theirs.id]])).toBe(0);
+    resolveAll(b);
+    const life1 = life(b, 1);
+    const hand0 = player(b.game, 0).hand.length;
+    expect(castPlain(b, 1, "Shock", [Color.RED], 0, [[playerTarget(0)]])).toBe(1);
+    resolveAll(b);
+    expect(life(b, 1)).toBe(life1 - 3);
+    expect(player(b.game, 0).hand.length).toBe(hand0 + 1);
+  });
+});

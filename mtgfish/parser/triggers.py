@@ -784,6 +784,11 @@ def _spell_relative(stream: Stream, spec):
     elif stream.accept_phrase("that's one or more colors"):
         if stream.at(","):
             return replace(spec, must_be_coloured=True)
+    elif stream.accept_phrase("with the chosen name"):
+        # "As this creature enters, choose a nonland card name" (CR 201.4):
+        # the name recorded on the source, which ``of_chosen_name`` asks.
+        if stream.at(",") and not spec.of_chosen_name:
+            return replace(spec, of_chosen_name=True)
     elif (
         stream.accept_phrase("they don't own")
         or stream.accept_phrase("they do not own")

@@ -1287,6 +1287,16 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers, list A (24 Dec): "an opponent casts a spell with the chosen
+  name".** The name chosen as the source entered (CR 201.4), on the
+  source (`chosenName` / `chosen_name`), which the existing
+  `of_chosen_name` asks in both matchers; read only when it ends the
+  condition, so Kai Winn's "... or activates an ability of a source with
+  the chosen name" stays unread. Silverquill Silencer loses
+  approximate-trigger. Doubt: a split card's name against a chosen half
+  (CR 201.4b, 709) is the matcher's existing comparison, not checked here.
+  Tests: `triggers_a_real.test.ts` (Shock named: the opponent's Shock
+  costs them 3 life and draws you a card, their Giant Growth doesn't).
 - **Triggers, list A (24 Dec): "an instant or sorcery spell with mana
   value greater than the number of experience counters you have".** New
   ValueKind `EXPERIENCE` (22071): a player's experience counters (CR

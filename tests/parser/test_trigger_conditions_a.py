@@ -608,3 +608,21 @@ def test_mana_value_greater_than_experience():
     assert whole
     bound = t.subject.mana_value
     assert bound.comparison is Comparison.GT and bound.value.kind is ValueKind.EXPERIENCE
+
+
+# -- "an opponent casts a spell with the chosen name" --
+
+
+def test_spell_with_the_chosen_name():
+    t, whole = _read("Whenever an opponent casts a spell with the chosen name, they lose 3 life and you draw a card.")
+    assert whole
+    assert t.subject.of_chosen_name
+
+
+def test_spell_with_the_chosen_name_not_at_the_end_is_unread():
+    # Kai Winn's "with the chosen name or activates an ability of a source
+    # with the chosen name" is a second event this reading doesn't cover.
+    t, whole = _read(
+        "Whenever an opponent casts a spell with the chosen name or activates an ability of a source with the chosen name, you draw a card."
+    )
+    assert not (whole and t.subject is not None and t.subject.of_chosen_name and not t.alternatives)
