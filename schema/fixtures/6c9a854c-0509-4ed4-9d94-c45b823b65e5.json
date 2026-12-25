@@ -1,0 +1,133 @@
+{
+ "ir_version": 2,
+ "oracle_id": "6c9a854c-0509-4ed4-9d94-c45b823b65e5",
+ "name": "Heart of Yavimaya",
+ "card_hash": "fe120dcb8114305e4b185027d80cc4a7",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "6c9a854c-0509-4ed4-9d94-c45b823b65e5",
+  "name": "Heart of Yavimaya",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Heart of Yavimaya",
+    "mana_cost": {
+     "$": "ManaCost"
+    },
+    "has_mana_cost": false,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 16
+    },
+    "oracle_text": "If this land would enter, sacrifice a Forest instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.\n{T}: Add {G}.\n{T}: Target creature gets +1/+1 until end of turn.",
+    "produced_mana": [
+     "G"
+    ]
+   }
+  ],
+  "mana_value": 0,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 24740,
+  "scryfall_uri": "https://scryfall.com/card/me2/231/heart-of-yavimaya?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "6c9a854c-0509-4ed4-9d94-c45b823b65e5",
+   "name": "Heart of Yavimaya",
+   "face": 0,
+   "face_name": "Heart of Yavimaya",
+   "card_hash": "fe120dcb8114305e4b185027d80cc4a7",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "stated-replacement-effect",
+       "text": "If this land would enter, sacrifice a Forest instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard."
+      }
+     ],
+     "text": "If this land would enter, sacrifice a Forest instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "mana_produced": [
+        "{G}"
+       ],
+       "colors": 16,
+       "text": "add {G}"
+      }
+     ],
+     "text": "{T}: Add {G}.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "amount2": {
+        "$": "Value",
+        "constant": 1
+       },
+       "is_targeted": true,
+       "duration": 1,
+       "text": "gets +1/+1"
+      }
+     ],
+     "text": "{T}: Target creature gets +1/+1 until end of turn.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

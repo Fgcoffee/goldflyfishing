@@ -213,6 +213,7 @@ function resolveSpell(game: Game, obj: GameObject): void {
   if (isPermanentType(chars.typeLine)) {
     // CR 608.3: a permanent spell resolves by becoming a permanent.
     const permanent = moveObject(game, obj, Zone.BATTLEFIELD, { toPlayer: obj.controller });
+    if (permanent.zone !== Zone.BATTLEFIELD) return; // Mox Diamond unpaid: its owner's graveyard instead (CR 614.1a)
     permanent.controller = obj.controller;
     permanent.baseController = obj.baseController; // CR 110.2b
     if (obj.bestowed) {

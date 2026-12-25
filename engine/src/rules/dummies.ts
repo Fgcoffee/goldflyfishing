@@ -49,7 +49,7 @@ import { functionsHere, standingConditionHolds } from "./static_effects";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static", "draw-more-instead", "draw-replacement", "discards-counted-cards", "action-amount-replacement"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static", "draw-more-instead", "draw-replacement", "discards-counted-cards", "action-amount-replacement", "stated-replacement-effect"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -128,6 +128,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "lace-colour": (e) => laceColourOf(String(e.text ?? "")) !== null,
   "pt-defined-by-count": (e) => ptCountOf(String(e.text ?? "")) !== null,
   "gain-control": (e) => gainControlOf(String(e.text ?? "")) !== null,
+  "stated-replacement-effect": (e) => enterInsteadOf(String(e.text ?? "")) !== null,
   "discards-counted-cards": (e) => handSwapOf(String(e.text ?? "")) !== null,
   "draw-more-instead": (e) => drawRuleOf(String(e.text ?? "")) !== null,
   "draw-replacement": (e) => drawRuleOf(String(e.text ?? "")) !== null,
@@ -160,6 +161,58 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "attack-as-though-no-defender": (e) => attackDespiteDefenderOf(String(e.text ?? "")) !== null,
   "attack-block-alone-restriction": (e) => aloneRestrictionOf(String(e.text ?? "")) !== null,
 };
+
+// -- stated-replacement-effect: "If this would enter, [pay] instead" ----------------------
+
+type EnterInstead = { kind: "discardLand" } | { kind: "sacrifice"; count: number; untapped: boolean; subtype: string };
+const enterInsteadOf = (text: string): EnterInstead | null => {
+  const t = text.trim().replace(/\.$/, "");
+  const tail = /^If this (land|artifact) would enter, (.+?) instead\. If you do, put this \1 onto the battlefield\. If you don't, put it into its owner's graveyard$/.exec(t);
+  if (tail === null) return null;
+  const cost = tail[2]!;
+  if (cost === "you may discard a land card") return { kind: "discardLand" };
+  const m = /^sacrifice (an?|two) (untapped )?(lands|Plains|Island|Swamp|Mountain|Forest)$/.exec(cost);
+  if (m === null) return null;
+  const count = m[1] === "two" ? 2 : 1;
+  if ((count === 2) !== (m[3] === "lands")) return null;
+  return { kind: "sacrifice", count, untapped: m[2] !== undefined, subtype: m[3] === "lands" ? "" : m[3]! };
+};
+const ENTER_INSTEAD: ReadonlySet<string> = new Set(["stated-replacement-effect"]);
+
+/**
+ * Mox Diamond ("If this artifact would enter, you may discard a land card
+ * instead. If you do, put this artifact onto the battlefield. If you don't,
+ * put it into its owner's graveyard."), Lotus Vale, Scorched Ruins, Heart of
+ * Yavimaya and the other Ice Age lands ("sacrifice [two untapped lands /
+ * a Forest / an untapped Mountain] instead"). CR 614.1a, 614.12: the
+ * replacement is the card's own, applied as it would enter from any zone.
+ * Returns where it goes instead: the battlefield if the cost was paid, the
+ * graveyard if not; null when the card has no such text.
+ * A "may" is the controller's (the default discards a land card when one is
+ * in hand); a sacrifice without "may" is made if possible (CR 101.3).
+ */
+export function enterInstead(game: Game, obj: GameObject, controller: PlayerId): Zone | null {
+  if (obj.card === null) return null;
+  let rule: EnterInstead | null = null;
+  for (const d of dummiesOf(game, obj, ENTER_INSTEAD)) rule = rule ?? enterInsteadOf(String(d.text ?? ""));
+  if (rule === null) return null;
+  if (rule.kind === "discardLand") {
+    const lands = player(game, controller).hand.map((id) => game.objects.get(id)).filter((o): o is GameObject => o !== undefined && o.id !== obj.id && hasType(characteristicsOf(game, o), CardType.LAND));
+    if (lands.length === 0) return Zone.GRAVEYARD;
+    discardCard(game, lands[lands.length - 1]!, { source: obj.id });
+    return Zone.BATTLEFIELD;
+  }
+  const { count, untapped, subtype } = rule;
+  const fit = permanents(game, controller).filter((p) => {
+    const c = characteristicsOf(game, p);
+    return p.id !== obj.id && hasType(c, CardType.LAND) && (!untapped || !p.tapped) && (subtype === "" || hasSubtype(c, subtype));
+  });
+  if (fit.length < count) return Zone.GRAVEYARD;
+  // Tapped ones first: they can't make mana this turn anyway.
+  const chosen = [...fit].sort((a, b) => Number(b.tapped) - Number(a.tapped) || a.id - b.id).slice(0, count);
+  for (const p of chosen) sacrifice(game, p, { source: obj.id });
+  return Zone.BATTLEFIELD;
+}
 
 // -- attack-requirement: "... attack(s) this turn if able" ---------------------------------
 
@@ -3330,7 +3383,7 @@ export function resolveDummy(
   }
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "action-amount-replacement", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "draw-more-instead", "draw-replacement", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "attack-as-though-no-defender", "attack-block-alone-restriction"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "action-amount-replacement", "stated-replacement-effect", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "draw-more-instead", "draw-replacement", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "attack-as-though-no-defender", "attack-block-alone-restriction"].includes(String(effect.rule))) return true;
   if (effect.rule === "players-cant-search-libraries") {
     // Shadow of Doubt: "... this turn" as a resolving instruction (Mindlock Orb is read where searches happen).
     if (/this turn/i.test(String(effect.text ?? ""))) game.turnHistory.set(SEARCH_BAN_KEY, 1);

@@ -2116,6 +2116,21 @@ things, which I haven't started (for the auditor to decide):
   spells (Mirror Strike, Kor Chant, Harm's Way, Captain's Maneuver ...),
   the untapped Bodyguards, Treacherous Link (to a player): 7 of 21 texts (4
   of 17 wordings). Test: `damage_redirect_real.test.ts`.
+- **Built: `stated-replacement-effect`, the "would enter ... instead"
+  wordings** (25 Dec). Mox Diamond ("If this artifact would enter, you may
+  discard a land card instead. If you do, put this artifact onto the
+  battlefield. If you don't, put it into its owner's graveyard."), Lotus
+  Vale / Scorched Ruins ("sacrifice two untapped lands"), Heart of
+  Yavimaya, Kjeldoran Outpost, Lake of the Dead, Balduvian Trading Post,
+  Soldevi Excavations ("sacrifice [an untapped] <basic type>"). CR 614.1a,
+  614.12: the card's own replacement, applied as it would enter from any
+  zone (zones.ts moveObject). Unpaid: its owner's graveyard; a land
+  played that way still uses the land play (CR 305.2). Mox Diamond's "may"
+  defaults to discarding a land card when there is one; a sacrifice
+  without "may" is made when possible (CR 101.3), tapped lands first.
+  Doubt: token copies of these cards aren't covered (the hook reads only
+  cards). Refused: the other 65 stated-replacement texts. Test:
+  `enter_instead_real.test.ts`.
 - **attack-requirement, engine form (25 Dec), for the parser to read into.**
   DUMMY rule `attack-requirement` with `targets` (a target, or a group such
   as "creatures your opponents control", read as for any effect on

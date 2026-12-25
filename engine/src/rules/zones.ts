@@ -11,7 +11,7 @@
  */
 
 import { shuffle } from "../kernel/random";
-import { graveyardRedirect, hasPlaceholder } from "./dummies";
+import { enterInstead, graveyardRedirect, hasPlaceholder } from "./dummies";
 import { carryPerpetual } from "./cr700_additional_rules/digital_mechanics";
 import { CardType, Duration, Layout, Zone, zoneName } from "../kernel/enums";
 import type { CardDef } from "../kernel/card";
@@ -59,6 +59,11 @@ const PERSISTS_ON_BATTLEFIELD: ReadonlySet<number> = new Set([CAST_MODE_PROTOTYP
  * the object may not go there. Callers must not keep using the old one.
  */
 export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options: MoveOptions = {}): GameObject {
+  // Mox Diamond, Lotus Vale: "If this would enter, [pay] instead. If you don't, ... graveyard" (rules/dummies.ts).
+  if (toZoneIn === Zone.BATTLEFIELD && obj.zone !== Zone.BATTLEFIELD) {
+    const instead = enterInstead(game, obj, options.toPlayer ?? obj.controller);
+    if (instead !== null) toZoneIn = instead;
+  }
   // CR 614.1a: "If this would be put into a graveyard from anywhere, exile it instead" (Lunarch Veteran's back face).
   if (toZoneIn === Zone.GRAVEYARD && obj.zone !== Zone.GRAVEYARD && obj.card !== null && hasPlaceholder(game, obj, "self-exile-instead-of-graveyard")) {
     toZoneIn = Zone.EXILE;
