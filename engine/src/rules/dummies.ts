@@ -11,9 +11,9 @@ import { register as registerReplacementEffect, replacementFromEffect, Replaceme
 import { isStillPaired, pair } from "./cr700_additional_rules/soulbond";
 import type { Ability, Condition, Cost, Effect, ObjectFilter, TokenSpec } from "../ir";
 import { CardType, cardTypesOf, Color, Duration, Phase, SPELL_TYPES, Step, Zone } from "../kernel/enums";
-import { agentFor, drawStepStartKey, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, turnHistoryCountKey, type Game, type SpellRider } from "../kernel/game";
+import { agentFor, apnapOrder, drawStepStartKey, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, turnHistoryCountKey, type Game, type SpellRider } from "../kernel/game";
 import { addCounters, ANY_COUNTER, counterCount, isLive, ObjectKind, removeCounters } from "../kernel/gameobject";
-import { addCounters as addCountersReplaceable, attach, drawSingle, exile, linkedObjects, loseLife, playerWins, sacrifice } from "./cr100_game_concepts/actions";
+import { addCounters as addCountersReplaceable, attach, discard as discardCard, draw as drawCards, drawSingle, exile, linkedObjects, loseLife, playerWins, sacrifice } from "./cr100_game_concepts/actions";
 import { legalActions } from "./legality";
 import { ActionKind } from "./cr100_game_concepts/priority";
 import { castSpell } from "./cr600_spells_and_abilities/casting";
@@ -49,7 +49,7 @@ import { functionsHere, standingConditionHolds } from "./static_effects";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static", "draw-more-instead", "draw-replacement"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static", "draw-more-instead", "draw-replacement", "discards-counted-cards"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -127,6 +127,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "lace-colour": (e) => laceColourOf(String(e.text ?? "")) !== null,
   "pt-defined-by-count": (e) => ptCountOf(String(e.text ?? "")) !== null,
   "gain-control": (e) => gainControlOf(String(e.text ?? "")) !== null,
+  "discards-counted-cards": (e) => handSwapOf(String(e.text ?? "")) !== null,
   "draw-more-instead": (e) => drawRuleOf(String(e.text ?? "")) !== null,
   "draw-replacement": (e) => drawRuleOf(String(e.text ?? "")) !== null,
   "maximum-hand-size-change": (e) => handSizeOf(String(e.text ?? "")) !== null,
@@ -158,6 +159,42 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "attack-as-though-no-defender": (e) => attackDespiteDefenderOf(String(e.text ?? "")) !== null,
   "attack-block-alone-restriction": (e) => aloneRestrictionOf(String(e.text ?? "")) !== null,
 };
+
+// -- discards-counted-cards ----------------------------------------------------------------
+
+const handSwapOf = (text: string): "greatest" | "minusOne" | null => {
+  const t = text.trim().replace(/\.$/, "").toLowerCase();
+  if (t === "each player discards their hand, then draws cards equal to the greatest number of cards a player discarded this way") return "greatest";
+  if (t === "each player discards all the cards in their hand, then draws that many cards minus one") return "minusOne";
+  return null;
+};
+
+/**
+ * Windfall, Whispering Madness ("Each player discards their hand, then draws
+ * cards equal to the greatest number of cards a player discarded this way"),
+ * Dark Deal ("... then draws that many cards minus one"). CR 101.4: the
+ * players discard at the same time, then draw in APNAP order. CR 701.9a:
+ * "this way" counts the cards actually discarded.
+ */
+const HAND_SWAP: ReadonlySet<string> = new Set(["discards-counted-cards"]);
+
+function discardHandsThenDraw(game: Game, source: ObjectId, mode: "greatest" | "minusOne"): boolean {
+  const order = apnapOrder(game);
+  const counts = new Map<PlayerId, number>();
+  for (const pid of order) {
+    let n = 0;
+    for (const id of [...player(game, pid).hand]) {
+      const obj = game.objects.get(id);
+      if (obj === undefined) continue;
+      discardCard(game, obj, { source });
+      n += 1;
+    }
+    counts.set(pid, n);
+  }
+  const greatest = Math.max(0, ...counts.values());
+  for (const pid of order) drawCards(game, pid, mode === "greatest" ? greatest : Math.max(0, (counts.get(pid) ?? 0) - 1));
+  return true;
+}
 
 // -- draw-more-instead, draw-replacement (CR 121.6, 614.11) --------------------------------
 
@@ -602,6 +639,11 @@ export function searchingForbidden(game: Game): boolean {
 const SEARCH_BAN: ReadonlySet<string> = new Set(["players-cant-search-libraries"]);
 /** As an instant or sorcery resolves: Shadow of Doubt's "this turn" (a static on the spell) takes effect. */
 export function spellStaticsAsItResolves(game: Game, spell: GameObject): void {
+  // Windfall, Dark Deal: the parser gives their one instruction as a static line (rules.md).
+  for (const d of dummiesOf(game, spell, HAND_SWAP)) {
+    const mode = handSwapOf(String(d.text ?? ""));
+    if (mode !== null) discardHandsThenDraw(game, spell.id, mode);
+  }
   // Summer Bloom: "You may play up to three additional lands this turn." (CR 305.2)
   for (const d of dummiesOf(game, spell, LAND_PLAYS)) {
     const rule = landPlaysOf(String(d.text ?? ""));
@@ -3194,6 +3236,10 @@ export function resolveDummy(
 ): boolean {
   if (effect.rule === "mana-not-lost") return keepManaUntilEndOfTurn(game, manaAdded);
   if (effect.rule === "copy-spell" && !list(effect.keywords).includes(COPY_THE_SPELL_CAST)) return copySpellLater(game, controller, source, effect);
+  if (effect.rule === "discards-counted-cards") {
+    const mode = handSwapOf(String(effect.text ?? ""));
+    if (mode !== null) return discardHandsThenDraw(game, source, mode);
+  }
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
   if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "draw-more-instead", "draw-replacement", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "attack-as-though-no-defender", "attack-block-alone-restriction"].includes(String(effect.rule))) return true;

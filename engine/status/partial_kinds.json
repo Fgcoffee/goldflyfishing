@@ -775,6 +775,19 @@
    "until end of turn, whenever another creature dies, this creature deals 1 damage to each non-Wall creature."
   ]
  },
+ "discards-counted-cards": {
+  "accepted": [
+   "Each player discards all the cards in their hand, then draws that many cards minus one.",
+   "Each player discards their hand, then draws cards equal to the greatest number of cards a player discarded this way."
+  ],
+  "rejected": [
+   "Each player discards all the cards in their hand, then creates that many 2/2 black Zombie creature tokens.",
+   "Target player discards X cards, where X is one plus the number of cards named this in all graveyards.",
+   "Target player discards X cards, where X is the number of colors of mana spent to cast this spell.",
+   "Target player discards two cards at random unless that player has this deal 4 damage to them.",
+   "Target player discards two cards, then draws as many cards as they discarded this way."
+  ]
+ },
  "divided-damage": {
   "accepted": [
    "It deals 3 damage divided as you choose among one, two, or three targets.",

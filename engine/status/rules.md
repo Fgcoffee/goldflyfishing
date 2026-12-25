@@ -2116,6 +2116,18 @@ things, which I haven't started (for the auditor to decide):
   spells (Mirror Strike, Kor Chant, Harm's Way, Captain's Maneuver ...),
   the untapped Bodyguards, Treacherous Link (to a player): 7 of 21 texts (4
   of 17 wordings). Test: `damage_redirect_real.test.ts`.
+- **Built: `discards-counted-cards`** (25 Dec). Windfall, Whispering
+  Madness ("Each player discards their hand, then draws cards equal to the
+  greatest number of cards a player discarded this way") and Dark Deal
+  ("... discards all the cards in their hand, then draws that many cards
+  minus one"). CR 701.9a ("this way" counts the cards discarded), CR 101.4
+  (the discards happen at once; draws then go in APNAP order). Refused (5
+  texts): Arcane Omens, Awaken the Erstwhile, Forget, Mind Burst,
+  Skullscorch. **For the parser:** these one-line sorceries come through
+  as a STATIC ability (kind 3), not a SPELL ability, so the engine reads
+  them in `spellStaticsAsItResolves` (the Shadow of Doubt path). If the
+  parser gives them as SPELL abilities, `resolveDummy` handles them too.
+  Test: `discards_counted_real.test.ts`.
 - **Built: `draw-more-instead`, `draw-replacement`** (25 Dec). CR 121.6 /
   614.11: each single draw is checked for a replacement before it happens
   (`drawSingle` in actions.ts, `replaceDraw` in dummies.ts), also with an
