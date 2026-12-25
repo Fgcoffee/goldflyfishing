@@ -116,6 +116,8 @@ export const EventKind = {
   ATTRACTION_VISITED: 352,
   BECAME_MONSTROUS: 19001,
   BECAME_RENOWNED: 18002,
+  COIN_FLIP_WON: 705001,
+  COIN_FLIP_LOST: 705002,
 } as const;
 export type EventKind = number;
 

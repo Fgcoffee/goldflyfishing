@@ -399,6 +399,10 @@ function controllerMatches(
   if (relation === ControllerRelation.SPECIFIC) return obj.controller === (spec.controller_specific ?? (bound === NO_PLAYER ? null : bound));
   if (relation === ControllerRelation.SAME_AS_SOURCE) return obj.controller === controller;
   if (relation === ControllerRelation.DEFENDING_PLAYER) return defendingPlayers(game, source).includes(obj.controller);
+  if (relation === ControllerRelation.ENCHANTED_PLAYER) {
+    const enchanted = game.objects.get(source)?.attachedPlayer ?? NO_PLAYER; // CR 303.4b
+    return enchanted !== NO_PLAYER && obj.controller === enchanted;
+  }
   return true;
 }
 

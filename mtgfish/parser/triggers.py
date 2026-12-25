@@ -3311,6 +3311,14 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         )
     if stream.accept("cycle", "cycles"):
         return _cycle_event(stream, players)
+    for verbs, kind in ((("win", "wins"), EventKind.COIN_FLIP_WON), (("lose", "loses"), EventKind.COIN_FLIP_LOST)):
+        # CR 705.2: only the player who flips the coin wins or loses the flip.
+        look = stream.mark()
+        if stream.accept(*verbs) and stream.accept_phrase("a coin flip"):
+            return TriggerCondition(
+                event_kinds=frozenset({kind}), players=players, text=f"whenever a player {verbs[1]} a coin flip"
+            )
+        stream.reset(look)
     if stream.accept("discard", "discards"):
         # "Whenever an opponent discards *a creature card*" - the card is the
         # event's object, and dropping it made Waste Not's three abilities

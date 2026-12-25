@@ -151,6 +151,12 @@ class ValueKind(IntEnum):
     #: this is how the number gets there. With several dice it is their
     #: total, which is what "the result" means for a multi-die roll.
     DIE_ROLL_RESULT = 29
+    #: CR 705: how many of the coins the last flip instruction of this
+    #: resolution flipped were won, were lost, came up heads, came up tails.
+    COIN_FLIPS_WON = 705001
+    COIN_FLIPS_LOST = 705002
+    COINS_HEADS = 705003
+    COINS_TAILS = 705004
     #: CR 608.2c: "the life lost this way", "the damage dealt this way" - how
     #: much of something the resolving spell or ability has itself done so
     #: far. ``event_kinds`` names the events whose amounts are totalled. Not a
@@ -569,6 +575,8 @@ class ControllerRelation(IntEnum):
     #: Controlled by a specific player, once resolved.
     SPECIFIC = 4
     DEFENDING_PLAYER = 5
+    #: CR 303.4b: controlled by the player the source Aura is attached to.
+    ENCHANTED_PLAYER = 6
 
 
 @dataclass(frozen=True, slots=True)

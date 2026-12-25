@@ -56,6 +56,13 @@ def evaluate(
     if kind is ValueKind.DIE_ROLL_RESULT:
         return sum(die_results)
 
+    # CR 705.2: of the coins this resolution flipped, each worth 1 (won or
+    # heads) or 0; one instruction's coins are either called or not.
+    if kind in (ValueKind.COIN_FLIPS_WON, ValueKind.COINS_HEADS):
+        return sum(game.coins_flipped)
+    if kind in (ValueKind.COIN_FLIPS_LOST, ValueKind.COINS_TAILS):
+        return len(game.coins_flipped) - sum(game.coins_flipped)
+
     if kind is ValueKind.EVENT_COUNT_THIS_TURN:
         return _this_turn(game, value, controller)
 

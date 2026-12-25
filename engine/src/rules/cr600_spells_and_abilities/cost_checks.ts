@@ -113,10 +113,8 @@ export function checkPayable(
     }
   }
   if (kind === CostKind.MILL && p.library.length < amount) throw new CastError("not enough cards in the library");
-  if (kind === CostKind.REMOVE_COUNTERS) {
-    const obj = subject();
-    const type = component.counter_type ?? "";
-    if (obj === undefined || counterCount(obj, type) < amount) throw new CastError(`not enough ${type} counters`);
+  if (kind === CostKind.REMOVE_COUNTERS && !enoughCounters(game, playerId, component, amount, context)) {
+    throw new CastError(`not enough ${component.counter_type ?? ""} counters`);
   }
   if ((kind === CostKind.REVEAL || kind === CostKind.BEHOLD) && shownFor(game, playerId, component, context.id, amount, spell) === null) {
     throw new CastError("nothing to reveal or behold");
@@ -183,6 +181,49 @@ export function choosePermanents(game: Game, playerId: PlayerId, component: Cost
   const candidates = costPermanents(game, playerId, component, context.id);
   if (candidates.length < amount) throw new CastError("not enough permanents to pay the cost");
   return choosePayment(game, playerId, [...candidates].sort(byManaValueThenId(game)), amount);
+}
+
+/** Agents may implement this to pick which kind of counter a "remove a counter" cost takes. */
+export interface CostCounterChooser {
+  chooseCostCounter?(game: Game, player: PlayerId, from: GameObject, kinds: string[]): string | null;
+}
+
+/**
+ * What a "remove N counters from ..." cost may take them from, cheapest
+ * first: this permanent, or those the words describe ("a creature you
+ * control", "among artifacts you control") that have any (CR 118.3).
+ */
+export function counterBearers(game: Game, playerId: PlayerId, component: CostComponent, context: GameObject): GameObject[] {
+  const type = component.counter_type ?? "";
+  if (component.filter == null || isThisCard(component)) {
+    const obj = game.objects.get(costSubjectId(context));
+    return obj !== undefined ? [obj] : [];
+  }
+  return matchHooks()
+    .find(game, component.filter, { source: context.id, controller: playerId })
+    .filter((obj) => counterCount(obj, type) > 0)
+    .sort(byManaValueThenId(game));
+}
+
+/** CR 118.3: enough of them - on one permanent, or together for "from among". */
+export function enoughCounters(game: Game, playerId: PlayerId, component: CostComponent, amount: number, context: GameObject): boolean {
+  const type = component.counter_type ?? "";
+  const counts = counterBearers(game, playerId, component, context).map((obj) => counterCount(obj, type));
+  return (flag(component.among) ? counts.reduce((a, b) => a + b, 0) : Math.max(0, ...counts)) >= amount;
+}
+
+/** Counters a permanent is better off without come off first, loyalty last. */
+const COUNTER_ORDER = ["-1/-1", "stun", "finality"];
+const COUNTERS_LAST = ["+1/+1", "loyalty"];
+
+/** Which counter a cost that names no kind removes from this permanent. */
+export function counterToRemove(game: Game, playerId: PlayerId, obj: GameObject): string {
+  const rank = (kind: string): number =>
+    COUNTER_ORDER.includes(kind) ? COUNTER_ORDER.indexOf(kind) - 10 : COUNTERS_LAST.indexOf(kind) + 1;
+  const kinds = [...obj.counters.entries()].filter(([, n]) => n > 0).map(([kind]) => kind)
+    .sort((a, b) => rank(a) - rank(b) || (a < b ? -1 : 1));
+  const picked = kinds.length > 1 ? (agentFor(game, playerId) as CostCounterChooser | null)?.chooseCostCounter?.(game, playerId, obj, [...kinds]) : null;
+  return picked != null && kinds.includes(picked) ? picked : kinds[0] ?? "";
 }
 
 /** Which `amount` of these the player pays with (CR 601.2b, 602.2b); with no answer, the first ones. */

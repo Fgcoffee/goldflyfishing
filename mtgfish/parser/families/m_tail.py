@@ -122,7 +122,7 @@ DUMMIES = (
         whole=(
             r"you may activate (?:the )?loyalty abilities of (?:this|planeswalkers you control)(?: on any player's turn)?"
             r"(?: any time you could cast an instant| twice (?:each|this) turn rather than only once)\.",
-            r"you may activate (?:her|his|their) loyalty abilities any time you could cast an instant\.",
+            r"you may activate (?:her|his|its|their) loyalty abilities any time you could cast an instant\.",
             r"you may activate equip abilities any time you could cast an instant\.",
         ),
     ),

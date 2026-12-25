@@ -13,7 +13,7 @@
 import { shuffle } from "../kernel/random";
 import { graveyardRedirect, hasPlaceholder } from "./dummies";
 import { carryPerpetual } from "./cr700_additional_rules/digital_mechanics";
-import { CardType, Duration, Layout, Zone, zoneName } from "../kernel/enums";
+import { CardType, Layout, Zone, zoneName } from "../kernel/enums";
 import type { CardDef } from "../kernel/card";
 import { event, EventKind, replaced, type GameEvent } from "../kernel/events";
 import {
@@ -32,6 +32,7 @@ import { hasKeyword, hasSubtype, hasType, type Characteristics } from "./cr200_p
 import { isPermanentType } from "./cr200_parts_of_a_card/typeline";
 import { characteristicsOf, printedCharacteristics } from "./cr600_spells_and_abilities/layers";
 import { replacementHooks } from "./cr600_spells_and_abilities/replacement_hooks";
+import { endWhileSourcePersists } from "./cr600_spells_and_abilities/durations";
 import { emit } from "./emit";
 
 export interface MoveOptions {
@@ -43,6 +44,10 @@ export interface MoveOptions {
   faceDown?: string;
   /** Put a double-faced card onto the battlefield back face up (CR 712.14a). */
   transformed?: boolean;
+  /** "... onto the battlefield tapped". */
+  tapped?: boolean;
+  /** "... onto the battlefield with a finality counter on it": given as it enters (CR 122.6). */
+  counters?: readonly (readonly [string, number])[];
 }
 
 /** Alternative costs whose spells are exiled as they leave the stack. */
@@ -143,6 +148,8 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
     }
   }
 
+  if (toZone === Zone.BATTLEFIELD) entering.push(...(options.counters ?? []).map(([kind, amount]): [string, number] => [kind, amount]));
+
   const destinationPlayer = toPlayer ?? owner;
   forgetDesignations(game, obj.id);
 
@@ -201,6 +208,7 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
     created.enteredBattlefieldTurn = game.turn;
     created.enteredBatch = game.eventBatch;
     created.summoningSick = true;
+    created.tapped = options.tapped ?? false;
     // CR 310.9a: a battle's protector is chosen as it enters.
     chooseProtector(game, created);
   }
@@ -240,25 +248,6 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
     emit(game, event(EventKind.SHUFFLED, { player: owner }));
   }
   return created;
-}
-
-/**
- * CR 611.2b: an effect "for as long as [its source] remains on the
- * battlefield" (Duration.WHILE_SOURCE_PERSISTS) ends when the source leaves;
- * a source that comes back is a new object (CR 400.7), so it stays ended.
- */
-function endWhileSourcePersists(game: Game, sourceId: ObjectId): void {
-  let ended = false;
-  for (const ce of game.continuousEffects) {
-    if (!ce.expired && ce.duration === Duration.WHILE_SOURCE_PERSISTS && ce.source === sourceId) {
-      ce.expired = true;
-      ended = true;
-    }
-  }
-  if (ended) {
-    game.continuousEffects = game.continuousEffects.filter((ce) => !ce.expired);
-    invalidateAllCharacteristics(game);
-  }
 }
 
 /** "Dies" is battlefield to graveyard specifically (CR 700.4). */

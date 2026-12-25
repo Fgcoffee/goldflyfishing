@@ -169,6 +169,9 @@ class Stream:
     #: Set while reading the body of "if this creature was kicked, it enters
     #: with ..." (``clauses._if_condition``): there "it" is the source.
     it_is_source: bool = False
+    #: Set when the clause being tried read "for as long as you control this"
+    #: or one of its kind (``clauses._while_the_source``).
+    while_source: bool = False
     #: Set while reading the body of "whenever this creature becomes blocked
     #: by a creature" (CR 509.3d): there "that creature" / "the blocking
     #: creature" is the blocker, the event's source, not the event's object.

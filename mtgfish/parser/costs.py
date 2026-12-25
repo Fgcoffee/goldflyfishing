@@ -9,6 +9,8 @@ working at all.
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from ..rules.cr100_game_concepts.cr106_mana import ManaCost, UnknownManaSymbol
 from ..rules.cr100_game_concepts.cr118_costs import EXILE_ZONES, Cost, CostComponent, CostKind
 from ..rules.kernel.enums import Zone
@@ -17,6 +19,8 @@ from .nouns import SELF_NOUNS, chosen_count, parse_object_filter, parse_value
 from .tokens import Stream, TokenKind
 
 SELF = ObjectFilter(source_only=True)
+#: Counters of whatever kind (``GameObject.ANY_COUNTER``).
+ANY_COUNTER = "*"
 
 
 def parse_cost(text: str) -> tuple[Cost | None, str]:
@@ -411,6 +415,10 @@ def _remove_counters(stream: Stream) -> CostComponent | None:
     if token.kind is TokenKind.PT:
         stream.next()
         counter = token.text
+    elif token.lower in ("counter", "counters"):
+        # "Remove a counter from a permanent you control" (Power Conduit):
+        # of any kind, which the payer picks (CR 118.3).
+        counter = ANY_COUNTER
     elif token.kind is TokenKind.WORD:
         stream.next()
         counter = token.lower
@@ -420,7 +428,27 @@ def _remove_counters(stream: Stream) -> CostComponent | None:
     if not stream.accept("counter", "counters"):
         stream.reset(mark)
         return None
-    stream.accept("from")
+    if stream.accept("from") and not stream.at("this"):
+        among = stream.accept("among")
+        spec = parse_object_filter(stream)
+        if (
+            spec is None
+            or spec.source_only
+            or chosen_count(spec)
+            or spec.zones != frozenset({Zone.BATTLEFIELD})
+            or (among and spec.count is not None)
+            or (not among and (spec.count is None or spec.count != Value.of(1)))
+        ):
+            stream.reset(mark)
+            return None
+        return CostComponent(
+            CostKind.REMOVE_COUNTERS,
+            counter_type=counter,
+            amount=amount,
+            filter=replace(spec, count=None),
+            among=bool(among),
+            text="remove counters",
+        )
     stream.accept("this")
     # The module already knows every noun a card uses for itself; this one
     # place listed three of them, so "remove a wish counter from this

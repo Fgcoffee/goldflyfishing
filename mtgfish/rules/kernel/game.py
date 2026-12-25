@@ -265,6 +265,8 @@ class Game:
     #: ask about this want "how many" or "did it happen", and a 100-turn
     #: stall-out would otherwise accumulate a lot of nothing.
     turn_history: dict = field(default_factory=dict)
+    #: CR 705: the coins the last flip instruction flipped, true for heads.
+    coins_flipped: tuple[bool, ...] = ()
     #: F132: what this turn's spells and attacks were about, as (event kind,
     #: player, object id, characteristics then) - for an ordinal that names
     #: what it counts ("their first noncreature spell each turn", "this

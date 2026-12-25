@@ -22,6 +22,7 @@ import { attackers, enterAttacking } from "./cr500_turn_structure/combat";
 import { copyTokenCard, createTokens } from "./cr100_game_concepts/tokens";
 import { becomePrepared } from "./cr700_additional_rules/preparation";
 import { couldProduce } from "./cr600_spells_and_abilities/mana_host";
+import { endWhileSourceTapped } from "./cr600_spells_and_abilities/durations";
 import { moveObject } from "./zones";
 import type { Characteristics } from "./cr200_parts_of_a_card/characteristics";
 import { printedCharacteristics } from "./cr600_spells_and_abilities/layers";
@@ -49,7 +50,7 @@ import { functionsHere, standingConditionHolds } from "./static_effects";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "may-choose-not-to-untap", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static", "coin-flip-replacement", "coin-flips-come-up-heads"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -109,6 +110,9 @@ export function understoodWording(rule: string, text: string): boolean {
 }
 
 const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
+  // cr700_additional_rules/coins.ts: Krark's Thumb; Edgar, King of Figaro. Not "until both players' coins come up heads".
+  "coin-flip-replacement": (e) => /^if you would flip a coin, instead flip two coins and ignore one\.$/i.test(String(e.text ?? "")),
+  "coin-flips-come-up-heads": (e) => /^the first time you flip one or more coins each turn, those coins come up heads and you win those flips\.$/i.test(String(e.text ?? "")),
   "becomes-creature-until-end-of-turn": (e) => animationOf(String(e.text ?? "")) !== null,
   "becomes-creature-with-quoted-ability": (e) => quotedAnimationOf(String(e.text ?? "")) !== null,
   "cast-only-restriction": (e) => castRestrictionOf(String(e.text ?? "")) !== null,
@@ -2902,7 +2906,7 @@ const SEQUENCE = ir("EffectKind.SEQUENCE") as number;
 const CONDITIONAL = ir("EffectKind.CONDITIONAL") as number;
 
 /** Each static ability's dummy effects of one shape, with the object that has them. */
-function staticDummies(game: Game, rule: string, controller?: PlayerId): [GameObject, Effect][] {
+export function staticDummies(game: Game, rule: string, controller?: PlayerId): [GameObject, Effect][] {
   const out: [GameObject, Effect][] = [];
   for (const obj of permanents(game, controller)) {
     for (const ability of characteristicsOf(game, obj).abilities as readonly Ability[]) {
@@ -2957,6 +2961,7 @@ export function untapDuringOthersUntapStep(game: Game, active: PlayerId): void {
         const blocked = prohibited(game, Act.UNTAP, { obj });
         if (blocked !== null) continue;
         obj.tapped = false;
+        endWhileSourceTapped(game, obj.id);
         logRecord(game, `${characteristicsOf(game, obj).name} untaps (${characteristicsOf(game, source).name})`, { kind: "untap", player: p.id });
       }
     }

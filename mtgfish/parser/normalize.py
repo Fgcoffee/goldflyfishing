@@ -313,7 +313,42 @@ def _resolve_self_reference(
     # Elsewhere "Ajani's Pridemate's power" becomes "this's power", which is
     # not English and not a phrase the grammar knows. The rules say "its
     # power", which ``parse_value`` already reads.
-    return text.replace("this's", "its")
+    text = text.replace("this's", "its")
+    return _own_pronouns(text) if legendary else text
+
+
+#: "He", "she", "him" and "her" on a legendary character's card are the card
+#: itself (CR 201.5): every other object is "it" and every player "they".
+_OWN_PRONOUN = re.compile(r"\b(he's|she's|himself|herself|him|his|he|she|her)\b", re.IGNORECASE)
+#: What follows "her" when it is "his" rather than "him".
+_HER_OWN = re.compile(r" (?:owner|power|toughness|name|other|loyalty|text|combat|first|controller|abilities|mana|base)")
+#: Verbs whose "him" is the object the sentence just moved, which "it" says:
+#: "exile this, then return him to the battlefield transformed".
+_MOVED = re.compile(r"\b(?:return|returns|shuffles|cast|cast with|put) $", re.IGNORECASE)
+
+#: Where the sentence has named the card already: "a copy of target creature,
+#: except she has hexproof", "for each time he was kicked".
+_SAID_BEFORE = re.compile(r"\b(?:except|as though|times?) $", re.IGNORECASE)
+#: "This enters with a shield counter on him", "unless he has a +1/+1 counter
+#: on him".
+_ON_ITSELF = re.compile(r"\b(?:with|has|had) [^.]*\bcounters? on $", re.IGNORECASE)
+
+
+def _own_pronouns(text: str) -> str:
+    def said(match: re.Match[str]) -> str:
+        word = match.group(1).lower()
+        if word in ("he's", "she's"):
+            return "it's"
+        if word in ("himself", "herself"):
+            return "itself"
+        if word == "his" or (word == "her" and _HER_OWN.match(match.string, match.end())):
+            return "its"
+        before = match.string[: match.start()]
+        if word in ("he", "she"):
+            return "it" if _SAID_BEFORE.search(before) else "this"
+        return "it" if _MOVED.search(before) or _ON_ITSELF.search(before) else "this"
+
+    return _OWN_PRONOUN.sub(said, text)
 
 
 def _name_pattern(name: str) -> str:

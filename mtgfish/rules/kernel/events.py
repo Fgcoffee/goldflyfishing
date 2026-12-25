@@ -211,6 +211,13 @@ class EventKind(IntEnum):
     #: becomes renowned" is not the counters that came with it.
     BECAME_RENOWNED = 18002
 
+    # -- coin flips (CR 705) -------------------------------------------------
+    #: CR 705.2: ``player`` flipped a coin, called it, and won or lost the
+    #: flip. One event a coin. A flip that only asks for heads or tails is
+    #: neither won nor lost and sends no event.
+    COIN_FLIP_WON = 705001
+    COIN_FLIP_LOST = 705002
+
 
 #: Events that mean a permanent left the battlefield in some form. Abilities
 #: that trigger on these use last-known information (CR 603.6e, 608.2g).

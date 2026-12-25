@@ -32,6 +32,7 @@ import { combatRemove, type Combat } from "../cr500_turn_structure/combat";
 import { hasKeyword, hasType, keywordAbilities, type Characteristics } from "../cr200_parts_of_a_card/characteristics";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { initiativeLeftTheGame, monarchLeftTheGame } from "../cr700_additional_rules/designations";
+import { endWhileSourceTapped } from "../cr600_spells_and_abilities/durations";
 import { moveObject, removeFromZone } from "../zones";
 import { num } from "../ir_read";
 
@@ -215,6 +216,7 @@ export function untap(game: Game, obj: GameObject, options: { source?: ObjectId 
   if (obj.supersededBy !== NO_OBJECT || obj.zone !== Zone.BATTLEFIELD || !obj.tapped) return false;
   if (prohibited(game, Act.UNTAP, { obj }) !== null) return false;
   obj.tapped = false;
+  endWhileSourceTapped(game, obj.id);
   emit(game, event(EventKind.UNTAPPED, { objectId: obj.id, player: obj.controller, source: options.source ?? NO_OBJECT }));
   return true;
 }
@@ -419,6 +421,8 @@ export interface DamageOptions {
   lifelink?: boolean;
   combat?: boolean;
   isCommanderSource?: boolean;
+  /** Filled with the permanents actually dealt damage ("dealt damage this way"): none if it was prevented (CR 615.1a). */
+  dealtTo?: ObjectId[];
 }
 
 /**
@@ -472,6 +476,7 @@ export function dealDamage(game: Game, targetIn: GameObject | PlayerId, amountIn
   if (sourceChars !== null && hasType(chars, CardType.CREATURE) && (hasKeyword(sourceChars, "Wither") || hasKeyword(sourceChars, "Infect"))) {
     const excess = excessDamage(game, obj, amount);
     addCounters(game, obj, "-1/-1", amount, { source });
+    options.dealtTo?.push(obj.id);
     emit(game, event(kind, { objectId: obj.id, player: obj.controller, source, sourceController, amount, data: [excess] }));
     if (lifelink && sourceController !== NO_PLAYER) gainLife(game, sourceController, amount, { source });
     return amount;
@@ -487,6 +492,7 @@ export function dealDamage(game: Game, targetIn: GameObject | PlayerId, amountIn
   } else {
     return 0; // CR 120.3
   }
+  options.dealtTo?.push(obj.id);
   emit(game, event(kind, { objectId: obj.id, player: obj.controller, source, sourceController, amount, data: [excess] }));
   if (lifelink && sourceController !== NO_PLAYER) gainLife(game, sourceController, amount, { source });
   return amount;

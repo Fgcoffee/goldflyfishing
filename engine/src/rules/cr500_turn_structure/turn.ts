@@ -9,7 +9,7 @@
  */
 
 import { manaKeptAtStepEnd, maximumHandSize } from "../dummies";
-import { untapDuringOthersUntapStep } from "../dummies";
+import { staticDummies, untapDuringOthersUntapStep } from "../dummies";
 import { Phase, Step } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
 import {
@@ -34,7 +34,7 @@ import { hasKeyword } from "../cr200_parts_of_a_card/characteristics";
 import { sagaLoreCounters } from "../cr300_card_types/card_types";
 import { ir, num } from "../ir_read";
 import { isAbout, staticEffects } from "../static_effects";
-import { expireAsEndStepBegins, expireAtCleanup, expireAtEndOfCombat, expireAtStartOfTurn } from "../cr600_spells_and_abilities/durations";
+import { endWhileSourcePersists, endWhileSourceTapped, expireAsEndStepBegins, expireAtCleanup, expireAtEndOfCombat, expireAtStartOfTurn, somethingLastsWhileTapped } from "../cr600_spells_and_abilities/durations";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { controlsAnAttraction, rollToVisit } from "../cr700_additional_rules/attractions";
 import {
@@ -302,6 +302,22 @@ export function turnBasedActions(game: Game, step: Step, options: TurnOptions): 
 }
 
 /** CR 502: phasing, then untapping. */
+/** What agents may implement to keep a permanent tapped in their untap step. */
+interface UntapChooser {
+  chooseNotToUntap?(game: Game, player: PlayerId, permanent: GameObject): boolean;
+}
+
+/**
+ * "You may choose not to untap this artifact during your untap step."
+ * (Vedalken Shackles, Rubinia Soulsinger): the active player settles it as
+ * they work out what untaps (CR 502.3). With no agent it stays tapped while
+ * something lasts for as long as it does, and untaps otherwise.
+ */
+function staysTapped(game: Game, active: PlayerId, obj: GameObject): boolean {
+  const agent = agentFor(game, active) as UntapChooser | undefined;
+  return agent?.chooseNotToUntap?.(game, active, obj) ?? somethingLastsWhileTapped(game, obj.id);
+}
+
 function untapStep(game: Game): void {
   const active = game.activePlayer;
   for (const p of game.players) p.speedIncreasedThisTurn = false;
@@ -317,10 +333,12 @@ function untapStep(game: Game): void {
     } else if (hasKeyword(characteristicsOf(game, obj), "Phasing")) {
       obj.phasedOut = true;
       obj.phasingScheduled = true;
+      endWhileSourcePersists(game, obj.id); // CR 702.26f
       emit(game, event(EventKind.PHASED_OUT, { objectId: obj.id, player: active }));
     }
   }
   invalidateAllCharacteristics(game);
+  const mayStay = new Set(staticDummies(game, "may-choose-not-to-untap", active).map(([source]) => source.id));
   for (const obj of permanents(game, active)) {
     // CR 502.3: "effects can keep one or more of a player's permanents from
     // untapping"; a one-turn freeze is used up by this untap step, tapped or not.
@@ -337,7 +355,12 @@ function untapStep(game: Game): void {
       logRecord(game, `${characteristicsOf(game, obj).name} does not untap (${String(blocked)})`, { kind: "restriction" });
       continue;
     }
+    if (mayStay.has(obj.id) && staysTapped(game, active, obj)) {
+      logRecord(game, `${characteristicsOf(game, obj).name} stays tapped (its controller's choice)`, { kind: "restriction" });
+      continue;
+    }
     obj.tapped = false;
+    endWhileSourceTapped(game, obj.id);
   }
   untapDuringOthersUntapStep(game, active); // Seedborn Muse (rules/dummies.ts)
   emit(game, event(EventKind.UNTAP_STEP, { player: active }));

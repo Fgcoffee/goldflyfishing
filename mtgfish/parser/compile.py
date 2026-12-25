@@ -16,7 +16,7 @@ from ..rules.cr600_spells_and_abilities.abilities import BATTLEFIELD_ONLY, STACK
 from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
 from ..rules.cr700_additional_rules.keywords import lookup as keyword_lookup
 from ..rules.kernel.enums import Timing, Zone
-from ..rules.kernel.query import ALWAYS, Condition, ConditionKind, NumericConstraint, ObjectFilter, PlayerFilter, PlayerScope, Value
+from ..rules.kernel.query import ALWAYS, Condition, ConditionKind, NumericConstraint, ObjectFilter, PlayerFilter, PlayerScope, Value, ValueKind
 from .clauses import parse_effects, pile_references_ok
 from .errors import ParseFailure
 from .normalize import normalize
@@ -378,6 +378,8 @@ def _bind_it(ability: Ability, result: ParsedFace) -> Ability:
         and ability.trigger.subject is None
         and ability.trigger.source is None
     )
+    if ability.kind is AbilityKind.TRIGGERED and not stepwise and not ability.unparsed:
+        return _bind_named_in_trigger_if(ability)
     if ability.unparsed or not (ability.kind is AbilityKind.STATIC or stepwise):
         return ability
     # Only when "it" is the first thing acted on: after "reveal the top card",
@@ -425,6 +427,26 @@ def _bind_it(ability: Ability, result: ParsedFace) -> Ability:
     return _replace(ability, effects=(placeholder,))
 
 
+def _bind_named_in_trigger_if(ability: Ability) -> Ability:
+    """"When an opponent casts a creature spell, if this permanent is an
+    enchantment, *it* becomes a 3/3 Knight creature" (Opal Champion), "When
+    this Aura enters, if enchanted creature is red, tap *it*" (Ray of Frost):
+    the object the condition has just named, not the one the event was about,
+    unless the words after it say which ("exile that creature")."""
+    from dataclasses import replace as _replace
+
+    if ability.trigger is None or not _opens_with_a_back_reference(ability.effects):
+        return ability
+    subject = _one_object(ability.trigger.intervening_if)
+    said = re.split(r",\s*if\b", ability.text, maxsplit=1, flags=re.IGNORECASE)
+    if subject is None or len(said) != 2:
+        return ability
+    if subject == "source" and (_NAMES_ANOTHER.search(said[1]) or not re.search(r"\bit\b", said[1], re.IGNORECASE)):
+        return ability
+    first, *rest = ability.effects
+    return _replace(ability, effects=(_bind_to(first, subject), *rest))
+
+
 def _bind_named_in_if(ability: Ability) -> Ability:
     """"If there are no mining counters on this land, sacrifice it" (Gemstone
     Mine), "Then if this enchantment has no hope counters on it, sacrifice
@@ -437,6 +459,11 @@ def _bind_named_in_if(ability: Ability) -> Ability:
     def first_bound(effects, subject: str) -> tuple:
         out = list(effects)
         for index, effect in enumerate(out):
+            if effect.kind is EffectKind.SEQUENCE and effect.text == "becomes":
+                # "it becomes a Kithkin Spirit with base power and toughness
+                # 4/4": one instruction in several changes.
+                out[index] = _bind_to(effect, subject)
+                break
             if effect.children or effect.otherwise:
                 break
             out[index] = _bind_to(effect, subject)
@@ -3708,6 +3735,9 @@ def _bound(text: str, ability: Ability, result: ParsedFace, *, rule: str) -> Abi
             ParseFailure(text, "characteristic of an object it cannot name", rule=rule)
         )
         return Ability.unreadable(text)
+    if not _coins_are_flipped_first(settled.effects):
+        result.failures.append(ParseFailure(text, "a coin flip's result with no flip before it", rule=rule))
+        return Ability.unreadable(text)
     if _actor_behind_a_condition(settled.effects):
         result.failures.append(
             ParseFailure(text, "the one who acts was named under a condition", rule=rule)
@@ -3733,6 +3763,57 @@ def _bound(text: str, ability: Ability, result: ParsedFace, *, rule: str) -> Abi
         )
         return Ability.unreadable(text)
     return bound
+
+
+_COIN_VALUES = frozenset(
+    {ValueKind.COIN_FLIPS_WON, ValueKind.COIN_FLIPS_LOST, ValueKind.COINS_HEADS, ValueKind.COINS_TAILS}
+)
+#: What is done later, or once for each of several things: a flip made there
+#: isn't "the flip" the next instruction asks about.
+_OWN_FLIPS = frozenset({EffectKind.REPEAT, EffectKind.DELAYED_TRIGGER, EffectKind.REFLEXIVE_TRIGGER})
+
+
+def _coins_are_flipped_first(effects) -> bool:
+    """Whether every "if you win the flip" and "for each flip you win" comes
+    after the flip it asks about, in the same resolution (CR 608.2c, 705.2).
+    "Flip a coin at end of combat. If you lose the flip, ..." flips it in
+    another ability, and "for each blocking creature, flip a coin. If you win
+    the flip, ..." has no one flip to ask about."""
+    from dataclasses import fields, is_dataclass
+
+    from .clauses import ONE_FLIP
+
+    def asked(node) -> set[str]:
+        """The coin questions in an effect's own fields: their texts."""
+        if isinstance(node, (tuple, list, frozenset)):
+            return set().union(*(asked(n) for n in node)) if node else set()
+        if isinstance(node, (Effect, Ability)) or not is_dataclass(node):
+            return set()
+        if getattr(node, "kind", None) in _COIN_VALUES and isinstance(node, Value):
+            return {""}
+        found = set().union(*(asked(getattr(node, f.name)) for f in fields(node)))
+        return {getattr(node, "text", "")} if found and hasattr(node, "constraint") and hasattr(node, "operands") else found
+
+    ok = True
+
+    def follow(run, flip):
+        nonlocal ok
+        for effect in run:
+            questions = set().union(*(asked(getattr(effect, f.name)) for f in fields(effect)))
+            if questions and flip is None:
+                ok = False
+            if ONE_FLIP in questions and flip is not None and (flip.until_loss or flip.amount != Value.of(1)):
+                ok = False
+            if effect.kind is EffectKind.FLIP_COIN:
+                flip = effect
+            later = effect.kind in _OWN_FLIPS and effect.kind is not EffectKind.REPEAT
+            inside = follow(effect.otherwise, follow(effect.children, None if later else flip))
+            if effect.kind not in _OWN_FLIPS:
+                flip = inside
+        return flip
+
+    follow(effects, None)
+    return ok
 
 
 def _copy_retarget_not_carried(ability: Ability) -> bool:

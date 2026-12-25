@@ -451,6 +451,9 @@ def _controller_matches(
         return obj.controller == controller
     if relation is ControllerRelation.DEFENDING_PLAYER:
         return obj.controller in _defending_players(game, source)
+    if relation is ControllerRelation.ENCHANTED_PLAYER:
+        aura = game.objects.get(source)
+        return aura is not None and aura.attached_player != NO_PLAYER and obj.controller == aura.attached_player
     return True
 
 

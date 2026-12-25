@@ -482,6 +482,10 @@ def parse_description(stream: Stream) -> ObjectFilter | None:
     return spec
 
 
+#: Verbs after "two target creatures each ...".
+_PLURAL_VERBS = frozenset({"get", "gain", "have", "lose", "become", "can't", "deal"})
+
+
 def parse_target(stream: Stream) -> tuple[ObjectFilter | None, bool]:
     """A noun phrase, plus whether it said "target" (CR 115.1).
 
@@ -498,6 +502,9 @@ def parse_target(stream: Stream) -> tuple[ObjectFilter | None, bool]:
     targeted = _peek_targeted(stream)
     spec = parse_object_filter(stream)
     if spec is not None:
+        # "Up to two target creatures *each* get +1/+1": what all of them do.
+        if spec.count is not None and stream.at("each") and stream.peek(1).lower in _PLURAL_VERBS:
+            stream.next()
         return spec, targeted
 
     stream.reset(mark)
@@ -570,6 +577,8 @@ def _peek_targeted(stream: Stream) -> bool:
         # "any number of target creatures" (Phyrexian Purge, Scapegoat; F90):
         # "number" after "any" was not skipped, so they read untargeted.
         if token.lower in ("up", "to", "another", "other", "each", "of", "all", "any") or (
+            token.lower in ("a", "third") and stream.tokens[mark].lower == "a" and stream.tokens[mark + 1].lower == "third"
+        ) or (
             token.kind is TokenKind.NUMBER
         ) or (token.lower == "number" and stream.tokens[stream.mark() - 1].lower == "any"):
             stream.next()
@@ -1324,12 +1333,16 @@ def _ownership(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
         return replace(spec, controller=ControllerRelation.SPECIFIC)
     if stream.accept_phrase("target opponent controls"):
         return replace(spec, controller=ControllerRelation.OPPONENT)
-    if stream.accept_phrase("that player controls"):
+    if stream.accept_phrase("that player controls") or stream.accept_phrase(
+        "that player or that planeswalker's controller controls"
+    ):
         return replace(spec, controller=ControllerRelation.SPECIFIC)
     if stream.accept_phrase("they control"):
         return replace(spec, controller=ControllerRelation.SPECIFIC)
     if stream.accept_phrase("defending player controls"):
         return replace(spec, controller=ControllerRelation.DEFENDING_PLAYER)
+    if stream.accept_phrase("enchanted player controls"):
+        return replace(spec, controller=ControllerRelation.ENCHANTED_PLAYER)
 
     stream.reset(mark)
     return spec
@@ -1450,15 +1463,14 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
         # kind. The same question as "with a counter on it", written for a
         # set rather than for one permanent.
         look = stream.mark()
-        if stream.accept("with") and stream.accept("counter", "counters"):
-            stream.accept_phrase("on them")
-            stream.accept_phrase("on it")
-            spec = replace(
-                spec,
-                has_counter="*",
-                counter_constraint=NumericConstraint.at_least(1),
-            )
-            continue
+        if stream.accept("with"):
+            kind = "*" if stream.accept("counter", "counters") else _counter_type(stream)
+            if kind and (kind == "*" or stream.at_phrase("on them") or stream.at_phrase("on it")):
+                # "Creatures with bounty counters on them", "with counters on them"
+                stream.accept_phrase("on them")
+                stream.accept_phrase("on it")
+                spec = replace(spec, has_counter=kind, counter_constraint=NumericConstraint.at_least(1))
+                continue
         stream.reset(look)
 
         if stream.accept_phrase("with a") or stream.accept_phrase("with an"):
@@ -1584,6 +1596,10 @@ def _keyword_run(stream: Stream) -> tuple[tuple[str, ...], bool]:
             stream.next()
             names.append(token.text)
         else:
+            if names and not any_one:
+                # "to each creature with flying and each player": the "and"
+                # joins what comes after the phrase, not another keyword.
+                stream.reset(look)
             break
         nxt = stream.peek()
         if (nxt.kind is TokenKind.NUMBER and nxt.text.isdigit()) or nxt.kind is TokenKind.SYMBOL or (
@@ -1768,6 +1784,10 @@ _PLAYER_PHRASES: tuple[tuple[str, PlayerScope], ...] = (
     ("that creature's owner", PlayerScope.OWNER_OF),
     ("that permanent's owner", PlayerScope.OWNER_OF),
     ("an opponent", PlayerScope.OPPONENT),
+    # "Deals 3 damage to target player or planeswalker. That player or that
+    # planeswalker's controller discards two cards": one player either way.
+    ("that player or that planeswalker's controller", PlayerScope.REFERRED_PLAYER),
+    ("that player or that permanent's controller", PlayerScope.REFERRED_PLAYER),
     ("that player", PlayerScope.REFERRED_PLAYER),
     # The pronoun for a player the same sentence has already named. Read the
     # same way as "that player", which is what it stands in for. Which player
@@ -2662,6 +2682,25 @@ def _top_of_library(stream: Stream) -> ObjectFilter | None:
     )
 
 
+def coin_tally(stream: Stream) -> Value | None:
+    """"flip you won", "flips you lose", "coin that comes up heads", "coins
+    that came up tails" (CR 705.2): of the coins this resolution flipped."""
+    mark = stream.mark()
+    if stream.accept("flip", "flips") and stream.accept("you"):
+        if stream.accept("win", "won"):
+            return Value(kind=ValueKind.COIN_FLIPS_WON)
+        if stream.accept("lose", "lost"):
+            return Value(kind=ValueKind.COIN_FLIPS_LOST)
+    stream.reset(mark)
+    if stream.accept("coin", "coins") and stream.accept("that") and stream.accept("comes", "come", "came") and stream.accept("up"):
+        if stream.accept("heads"):
+            return Value(kind=ValueKind.COINS_HEADS)
+        if stream.accept("tails"):
+            return Value(kind=ValueKind.COINS_TAILS)
+    stream.reset(mark)
+    return None
+
+
 def parse_for_each(stream: Stream) -> Value | None:
     """A trailing "for each <filter>" or "for each <kind> counter on X".
 
@@ -2700,6 +2739,10 @@ def parse_for_each(stream: Stream) -> Value | None:
                 return None
             return counted
     stream.reset(look)
+
+    coins = coin_tally(stream)
+    if coins is not None:
+        return coins
 
     # "for each color among permanents you control" - how many distinct
     # colours, which is not a count of objects: two green permanents are one

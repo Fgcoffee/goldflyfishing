@@ -11,6 +11,7 @@ import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel
 import { basePower, charsManaValue, hasKeyword, hasSubtype, hasType, type Characteristics } from "../cr200_parts_of_a_card/characteristics";
 import { creatureTypesOf } from "../cr200_parts_of_a_card/typeline";
 import { COMMANDER_STARTING_LIFE } from "../cr100_game_concepts/player";
+import type { Coins } from "../cr700_additional_rules/coins";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { list, num, numSet } from "../ir_read";
 import { fromIR } from "../mana/cost";
@@ -24,6 +25,8 @@ export interface EvaluateOptions {
   readonly xValue?: number;
   readonly eventAmount?: number;
   readonly dieResults?: readonly number[];
+  /** What came of the resolution's last coin flips (CR 705). */
+  readonly coins?: Coins;
   /** What the resolution last acted on ("each creature destroyed this way"). */
   readonly remembered?: readonly ObjectId[];
   /** How much the resolution has done so far, by event kind ("the life lost this way"). */
@@ -78,6 +81,11 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
   if (kind === ValueKind.EVENT_AMOUNT) return options.eventAmount ?? 0;
   // CR 706.4: several dice total.
   if (kind === ValueKind.DIE_ROLL_RESULT) return (options.dieResults ?? []).reduce((a, b) => a + b, 0);
+  // CR 705.2: of the coins this resolution flipped.
+  if (kind === ValueKind.COIN_FLIPS_WON) return options.coins?.won ?? 0;
+  if (kind === ValueKind.COIN_FLIPS_LOST) return options.coins?.lost ?? 0;
+  if (kind === ValueKind.COINS_HEADS) return options.coins?.heads ?? 0;
+  if (kind === ValueKind.COINS_TAILS) return options.coins?.tails ?? 0;
   if (kind === ValueKind.EVENT_COUNT_THIS_TURN) return thisTurn(game, value, controller, false);
   if (kind === ValueKind.EVENT_AMOUNT_THIS_TURN) return thisTurn(game, value, controller, true);
   // CR 608.2c: what this resolution has done so far, by amount.

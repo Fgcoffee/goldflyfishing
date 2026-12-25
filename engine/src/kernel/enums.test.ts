@@ -104,7 +104,10 @@ const PYTHON = {
     "WHILE_SOURCE_PERSISTS": 5,
     "CUSTOM": 6,
     "YOUR_NEXT_END_STEP": 7,
-    "WHILE_IN_ZONE": 8
+    "WHILE_IN_ZONE": 8,
+    "WHILE_YOU_CONTROL_SOURCE": 10,
+    "WHILE_SOURCE_TAPPED": 11,
+    "WHILE_YOURS_AND_TAPPED": 12
   },
   "LossReason": {
     "LIFE": 1,

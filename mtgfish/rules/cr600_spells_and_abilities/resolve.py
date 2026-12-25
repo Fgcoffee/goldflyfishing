@@ -232,6 +232,12 @@ _REMEMBERING = frozenset(
         EffectKind.UNTAP,
         # "Choose target creature.": named, with nothing done to it.
         EffectKind.NOTHING,
+        # "Target land becomes a 3/3 creature. Untap it."
+        EffectKind.ADD_TYPE,
+        EffectKind.SET_TYPE,
+        EffectKind.SET_COLOR,
+        EffectKind.SET_PT,
+        EffectKind.REMOVE_ABILITIES,
         # Provoke's "if you do, untap that creature" (CR 702.39a).
         EffectKind.BLOCKS_SOURCE_IF_ABLE,
         EffectKind.RETURN_TO_HAND,
@@ -275,7 +281,10 @@ _REMEMBERING = frozenset(
 #: one about the source itself ("this creature gets +X/+X, where X is that
 #: spell's mana value") leaves "that spell" as it was.
 _NAMING_ONLY = frozenset(
-    {EffectKind.MODIFY_PT, EffectKind.GRANT_ABILITY, EffectKind.RESTRICTION}
+    {
+        EffectKind.MODIFY_PT, EffectKind.GRANT_ABILITY, EffectKind.RESTRICTION,
+        EffectKind.ADD_TYPE, EffectKind.SET_TYPE, EffectKind.SET_COLOR, EffectKind.SET_PT, EffectKind.REMOVE_ABILITIES,
+    }
 )
 
 
@@ -1519,6 +1528,31 @@ def _do_suspend_rule(resolution: Resolution, effect: Effect) -> None:
             created_turn=resolution.game.turn,
         ),
     )
+
+
+#: A flip that keeps being won stops here; no real game gets near it.
+_MOST_FLIPS = 1000
+
+
+def _do_flip_coin(resolution: Resolution, effect: Effect) -> None:
+    """Flip ``amount`` coins, or one until a flip is lost (CR 705). The
+    results are the game's last flips, which the rest of the resolution
+    reads."""
+    from ..cr100_game_concepts import actions as game_actions
+
+    game = resolution.game
+    flips: list[bool] = []
+    while len(flips) < (_MOST_FLIPS if effect.until_loss else _count(resolution, effect)):
+        good = game_actions.flip_coin(game, resolution.controller)
+        flips.append(good)
+        if not effect.uncalled:
+            # CR 705.2: the player who flips the coin wins or loses the flip.
+            game.emit(
+                Event(EventKind.COIN_FLIP_WON if good else EventKind.COIN_FLIP_LOST, player=resolution.controller, source=resolution.source)
+            )
+        if effect.until_loss and not good:
+            break
+    game.coins_flipped = tuple(flips)
 
 
 def _do_roll_dice(resolution: Resolution, effect: Effect) -> None:
@@ -4368,6 +4402,7 @@ EXECUTORS: dict[EffectKind, Executor] = {
     EffectKind.CREATE_TOKEN: _do_create_token,
     EffectKind.RESTRICTION: _do_restriction,
     EffectKind.ROLL_DICE: _do_roll_dice,
+    EffectKind.FLIP_COIN: _do_flip_coin,
     EffectKind.SUSPEND_RULE: _do_suspend_rule,
     EffectKind.DAMAGE: _do_damage,
     EffectKind.GAIN_LIFE: _do_gain_life,

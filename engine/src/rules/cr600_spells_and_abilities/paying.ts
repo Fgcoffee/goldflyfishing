@@ -16,7 +16,7 @@ import type { Ability, Cost, CostComponent } from "../../ir";
 import { CardType, Color, Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
 import { agentFor, BoardRead, boardStateChanged, invalidateAllCharacteristics, permanents, player, type Game } from "../../kernel/game";
-import { addCounters as putObjectCounters, counterCount, enteredThisTurn, isLive, removeCounters as takeObjectCounters, type GameObject } from "../../kernel/gameobject";
+import { addCounters as putObjectCounters, ANY_COUNTER, counterCount, enteredThisTurn, isLive, removeCounters as takeObjectCounters, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { addCounters, bounce, detach, discard, exile, mill, removeCounters, sacrifice } from "../cr100_game_concepts/actions";
@@ -51,6 +51,7 @@ import {
 } from "../mana/cost";
 import { findPayment, paymentTotalMana } from "../mana/payment";
 import { addMana, manaKind, poolSnapshot, poolTotal, removeMana } from "../mana/pool";
+import { endWhileSourceTapped } from "./durations";
 import { moveObject } from "../zones";
 import { CastError } from "./cast_error";
 import {
@@ -62,8 +63,11 @@ import {
   componentAmount,
   costPermanents,
   costSubjectId,
+  counterBearers,
+  counterToRemove,
   creaturesWithTotalPower,
   discardCandidates,
+  enoughCounters,
   evidenceFor,
   forageWith,
   isThisCard,
@@ -298,6 +302,38 @@ function recordPaid(game: Game, context: GameObject, obj: GameObject): void {
   game.costPaidLastKnown.set(obj.id, chars(game, obj));
 }
 
+/**
+ * "Remove N counters from ...": from this permanent, from one the player
+ * picks, or from among several (CR 601.2b, 602.2b). Where the kind isn't
+ * named, each counter is of a kind the player picks.
+ */
+function payWithCounters(game: Game, playerId: PlayerId, component: CostComponent, amount: number, context: GameObject): void {
+  const type = component.counter_type ?? "";
+  if (!enoughCounters(game, playerId, component, amount, context)) throw new CastError(`not enough ${type} counters`);
+  const takeFrom = (obj: GameObject, count: number): void => {
+    if (type !== ANY_COUNTER) {
+      removeCounters(game, obj, type, count);
+      return;
+    }
+    for (let i = 0; i < count; i += 1) removeCounters(game, obj, counterToRemove(game, playerId, obj), 1);
+  };
+  const others = component.filter != null && !isThisCard(component);
+  const from = new Set<GameObject>();
+  if (!flag(component.among)) {
+    const able = counterBearers(game, playerId, component, context).filter((obj) => counterCount(obj, type) >= amount);
+    const obj = choosePayment(game, playerId, able, 1)[0]!;
+    takeFrom(obj, amount);
+    from.add(obj);
+  } else {
+    for (let i = 0; i < amount; i += 1) {
+      const obj = choosePayment(game, playerId, counterBearers(game, playerId, component, context), 1)[0]!;
+      takeFrom(obj, 1);
+      from.add(obj);
+    }
+  }
+  if (others) for (const obj of from) recordPaid(game, context, obj);
+}
+
 /** Pay one non-mana component, checking first (CR 118.3); throws CastError rather than paying part. */
 export function payComponent(game: Game, playerId: PlayerId, component: CostComponent, context: GameObject): void {
   const p = player(game, playerId);
@@ -361,6 +397,7 @@ export function payComponent(game: Game, playerId: PlayerId, component: CostComp
     const obj = subject();
     if (obj === undefined || !obj.tapped || tapSick(game, obj)) throw new CastError("cannot untap");
     obj.tapped = false;
+    endWhileSourceTapped(game, obj.id);
     emit(game, event(EventKind.UNTAPPED, { objectId: obj.id, player: playerId }));
   } else if (kind === CostKind.DISCARD && isThisCard(component)) {
     if (context.zone !== Zone.HAND) throw new CastError("this card is not in its owner's hand");
@@ -397,10 +434,7 @@ export function payComponent(game: Game, playerId: PlayerId, component: CostComp
     if (p.library.length < amount) throw new CastError("not enough cards in the library");
     mill(game, playerId, amount, { source: context.id });
   } else if (kind === CostKind.REMOVE_COUNTERS) {
-    const obj = subject();
-    const type = component.counter_type ?? "";
-    if (obj === undefined || counterCount(obj, type) < amount) throw new CastError(`not enough ${type} counters`);
-    removeCounters(game, obj, type, amount);
+    payWithCounters(game, playerId, component, amount, context);
   } else if (kind === CostKind.REVEAL || kind === CostKind.BEHOLD) {
     const shown = shownFor(game, playerId, component, context.id, amount);
     if (shown === null) throw new CastError("nothing to reveal or behold");

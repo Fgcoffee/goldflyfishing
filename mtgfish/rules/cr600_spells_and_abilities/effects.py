@@ -204,6 +204,10 @@ class EffectKind(IntEnum):
     #: "ignore the lowest" are all one ability (CR 706.3b), so splitting them
     #: would mean an ability that could half-happen.
     ROLL_DICE = 202
+    #: CR 705: ``amount`` coins, or one coin again and again until a flip is
+    #: lost (``until_loss``). What was won, lost, heads and tails is read by
+    #: whatever follows in the same resolution (``ValueKind.COIN_FLIPS_WON``).
+    FLIP_COIN = 203
 
     #: "You may sacrifice a creature. If you do, draw a card.": the next
     #: instruction of the same resolution, followed only if the one before it
@@ -564,6 +568,11 @@ class Effect:
     types: CardType = CardType.NONE
     colors: Color = Color.NONE
 
+    #: For CAST_WITHOUT_PAYING and PLAY_FROM_ZONE: "If that spell would be put
+    #: into your graveyard, exile it instead" (CR 614.1a), about the spell cast
+    #: here. "spell" for any, "instant or sorcery" for those only.
+    exile_after: str = ""
+
     #: Guard for CONDITIONAL and for "if" clauses inside an effect.
     condition: Condition = ALWAYS
     #: CR 603.7: for DELAYED_TRIGGER, when the delayed ability fires. Typed
@@ -635,6 +644,11 @@ class Effect:
     #: CR 706.6: how many of the lowest rolls to ignore, as "ignore the lowest
     #: roll" asks. An ignored roll never happened, so nothing triggers on it.
     dice_ignore_lowest: int = 0
+    #: For FLIP_COIN: "flip a coin until you lose a flip".
+    until_loss: bool = False
+    #: For FLIP_COIN: the text asks only for heads or tails, so nobody calls
+    #: the coin and the flip is neither won nor lost (CR 705.2).
+    uncalled: bool = False
     #: CR 706.3a: the results table, if the ability has one. Each entry is a
     #: range and what happens for a result inside it. Empty means CR 706.4 -
     #: no table, and the result is read by whatever comes after.

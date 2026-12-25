@@ -27,6 +27,7 @@ import { becomeSolved, classLevel, flip, setClassLevel } from "../cr300_card_typ
 import { venture } from "../cr300_card_types/dungeons";
 import { sacrificeBlockersAtEndOfCombat, tempt } from "../cr700_additional_rules/ring";
 import { openAttraction, rollToVisit } from "../cr700_additional_rules/attractions";
+import { flipCoins, NO_COINS, type CoinChooser, type Coins } from "../cr700_additional_rules/coins";
 import { action, ActionKind } from "../cr100_game_concepts/priority";
 import { timesPaid, WARPED } from "../cr700_additional_rules/paid_costs";
 import { type DelayedTrigger, delayedTrigger, pendingTrigger } from "./triggers";
@@ -90,6 +91,7 @@ import {
   tap,
   untap,
 } from "../cr100_game_concepts/actions";
+import { endWhileSourcePersists } from "./durations";
 import { moveObject, removeFromZone } from "../zones";
 import { linkedObjects } from "../cr100_game_concepts/actions";
 import { chooseNewTargets, copyPermanent, copySpell, MAY_CHOOSE_NEW_TARGETS, transform } from "../cr700_additional_rules/faces";
@@ -148,6 +150,8 @@ export interface Resolution {
   /** A mana ability's modes, with no stack object to carry them (CR 605.3b). */
   chosenModes: readonly number[];
   dieResults: readonly number[];
+  /** What came of the last coins flipped (CR 705). */
+  coins: Coins;
   /** The colour chosen for "add one mana of any color" (CR 106.1); NONE for the first. */
   manaColor: Color;
   thatPlayer: PlayerId;
@@ -161,10 +165,14 @@ export interface Resolution {
   /** The triggering event, with no stack object to carry it (CR 605.4a). */
   triggerEvent: GameEvent | null;
   chosenPlayers: PlayerId[];
+  /** The group the last lasting effect settled on, and the words for it: a second part of it means the same ones (CR 611.2c, 613.6). */
+  settledGroup: { filter: ObjectFilter; ids: ObjectId[] } | null;
   /** CR 701.19c: set while a "can't be regenerated" destroy runs. */
   unregenerable: boolean;
   /** The mana this resolution has added, per player ("this mana", rules/dummies.ts). */
   manaAdded: [PlayerId, ManaKind, number][];
+  /** The permanents its damage was dealt to: "a creature dealt damage this way". */
+  damaged: ObjectId[];
 }
 
 export function newResolution(
@@ -187,6 +195,7 @@ export function newResolution(
     targetIndex: 0,
     chosenModes: [],
     dieResults: [],
+    coins: NO_COINS,
     manaColor: Color.NONE,
     thatPlayer: NO_PLAYER,
     thisWay: new Map(),
@@ -195,8 +204,10 @@ export function newResolution(
     pile: [],
     triggerEvent: null,
     chosenPlayers: [],
+    settledGroup: null,
     unregenerable: false,
     manaAdded: [],
+    damaged: [],
     ...fields,
   };
 }
@@ -459,8 +470,32 @@ function withOthers(resolution: Resolution, effect: Effect): Effect {
 }
 const INSTANT_OR_SORCERY = (ir("CardType.INSTANT") as number) | (ir("CardType.SORCERY") as number);
 
+/**
+ * "Creatures with power 2 or less get +2/+2 and gain trample": the second
+ * part is about the creatures the first was, whatever they are now (CR
+ * 611.2c, 613.6). Null when that group was empty.
+ */
+function aboutTheSameGroup(resolution: Resolution, effect: Effect): Effect | null {
+  const spec = effect.targets;
+  const lasting = CONTINUOUS_KINDS.has(num(effect.kind));
+  if (spec == null || isTargeted(effect) || !lasting || !settlesItsSet(effect) || flag(spec.source_only) || flag(spec.remembered) || list(spec.specific).length > 0) {
+    if (!lasting && num(effect.kind) !== ir("EffectKind.SEQUENCE")) resolution.settledGroup = null;
+    return effect;
+  }
+  if (resolution.settledGroup === null || !irEqual(resolution.settledGroup.filter, spec)) {
+    const cursor = resolution.targetIndex;
+    resolution.settledGroup = { filter: spec, ids: objectsOf(resolution, withOthers(resolution, effect)).map((o) => o.id) };
+    resolution.targetIndex = cursor;
+    return effect;
+  }
+  const { ids } = resolution.settledGroup;
+  return ids.length === 0 ? null : { ...effect, targets: { $: "ObjectFilter", specific: ids, zones: { $set: [] } } };
+}
+
 function executeOneInner(resolution: Resolution, asWritten: Effect): void {
-  const effect = withOthers(resolution, asWritten);
+  const aimed = aboutTheSameGroup(resolution, asWritten);
+  if (aimed === null) return;
+  const effect = withOthers(resolution, aimed);
   // effects.py: every continuous kind with no executor of its own registers a continuous effect.
   const executor = EXECUTORS.get(num(effect.kind)) ?? (CONTINUOUS_KINDS.has(num(effect.kind)) ? registerContinuous : undefined);
   if (executor === undefined) {
@@ -505,12 +540,13 @@ const REMEMBERING: ReadonlySet<number> = new Set(
     "PUT_ONTO_BATTLEFIELD", "CREATE_TOKEN", "ADD_COUNTERS", "GAIN_CONTROL", "COPY_PERMANENT",
     "SEARCH_LIBRARY", "DAMAGE", "MOVE_ZONE", "PUT_ON_LIBRARY", "COUNTER_SPELL", "REGENERATE",
     "DOUBLE_COUNTERS", "CHANGE_TARGETS", "MODIFY_PT", "GRANT_ABILITY", "DESIGNATE", "RESTRICTION", "GOAD",
+    "ADD_TYPE", "SET_TYPE", "SET_COLOR", "SET_PT", "REMOVE_ABILITIES", // "Target land becomes a 3/3 creature. Untap it."
     "NOTHING", // "Choose target creature.": named, with nothing done to it
   ].map((n) => ir(`EffectKind.${n}` as never) as number),
 );
 /** Remembering kinds that only describe; about the source itself they leave "that spell" alone. */
 const NAMING_ONLY: ReadonlySet<number> = new Set(
-  ["MODIFY_PT", "GRANT_ABILITY", "RESTRICTION"].map((n) => ir(`EffectKind.${n}` as never) as number),
+  ["MODIFY_PT", "GRANT_ABILITY", "RESTRICTION", "ADD_TYPE", "SET_TYPE", "SET_COLOR", "SET_PT", "REMOVE_ABILITIES"].map((n) => ir(`EffectKind.${n}` as never) as number),
 );
 
 /**
@@ -653,6 +689,7 @@ function fromPile(resolution: Resolution, effect: Effect): GameObject[] {
  */
 function amongThoseThisWay(resolution: Resolution, effect: Effect): GameObject[] {
   if (saysMilled(effect.targets)) return described(resolution, effect, resolution.pile);
+  if (str(effect.targets?.this_way) === "dealt damage") return described(resolution, effect, [...new Set(resolution.damaged)]);
   const now = resolution.remembered.map((id) => latestObject(resolution.game.objects, id)?.id ?? id);
   return described(resolution, effect, now);
 }
@@ -723,6 +760,7 @@ export function conditionHolds(resolution: Resolution, effect: Effect): boolean 
     controller: resolution.controller,
     remembered,
     event: (resolution.stackObject?.triggerEvent as GameEvent | null) ?? null,
+    numbers: { coins: resolution.coins },
   });
 }
 
@@ -833,6 +871,7 @@ function evaluateContext(resolution: Resolution, value: Value) {
     xValue: resolution.xValue,
     eventAmount: resolution.eventAmount,
     dieResults: resolution.dieResults,
+    coins: resolution.coins,
     remembered: (countsMilled(value) ? resolution.pile : resolution.remembered).slice(),
     thisWay: resolution.thisWay,
     thatPlayer: boundPlayer(resolution),
@@ -1825,6 +1864,7 @@ export function linkOf(resolution: Resolution): number {
 
 /** A standing prohibition with its duration; pinned to what was targeted or named now. */
 registerExecutor(ir("EffectKind.RESTRICTION"), (resolution, effect) => {
+  if (!whileItsSourceStarts(resolution, num(effect.duration))) return; // CR 611.2b
   // "Target player can't cast spells this turn": read once, the cursor moves on.
   const chosen = targetsAPlayer(effect) ? playersOf(resolution, effect) : null;
   let pinnedObjects: ObjectFilter | null = null;
@@ -1948,6 +1988,17 @@ registerExecutor(ir("EffectKind.ROLL_DICE"), (resolution, effect) => {
   }
 });
 
+/** CR 705: flip coins; what follows in this resolution reads what came of it. */
+registerExecutor(ir("EffectKind.FLIP_COIN"), (resolution, effect) => {
+  const who = resolution.controller;
+  resolution.coins = flipCoins(resolution.game, who, countOf(resolution, effect), {
+    untilLoss: flag(effect.until_loss),
+    uncalled: flag(effect.uncalled),
+    source: resolution.source,
+    chooser: agentFor(resolution.game, who) as CoinChooser | null,
+  });
+});
+
 // -- damage and life ---------------------------------------------------------------------
 
 /** Which object deals an effect's damage: the source, or "it" when the text names it (CR 120.1). */
@@ -1972,7 +2023,7 @@ registerExecutor(EK.DAMAGE, (resolution, effect) => {
   const chars = sourceObj !== undefined ? characteristicsOf(game, sourceObj) : null;
   const deathtouch = chars !== null && hasKeyword(chars, "Deathtouch");
   const lifelink = chars !== null && hasKeyword(chars, "Lifelink");
-  const options = { source: dealer, sourceController: dealerController, deathtouch, lifelink };
+  const options = { source: dealer, sourceController: dealerController, deathtouch, lifelink, dealtTo: resolution.damaged };
   if (dividesDamage(effect)) {
     dealDivided(resolution, effect, chosen, divisionFor(resolution, slot, chosen.length, amount), options);
     return;
@@ -1984,6 +2035,11 @@ registerExecutor(EK.DAMAGE, (resolution, effect) => {
   }
   let recipients = targetedPlayers(legalOnes(resolution, effect, chosen));
   if (recipients.length > 0) resolution.chosenPlayers = recipients.slice(); // "that player"
+  else if (isTargeted(effect) && flag(effect.targets?.includes_players)) {
+    // "That player or that planeswalker's controller": a permanent was the target.
+    const controllers = unique(legalOnes(resolution, effect, chosen).map((id) => game.objects.get(id)?.controller ?? NO_PLAYER)).filter((p) => p !== NO_PLAYER);
+    if (controllers.length > 0) resolution.chosenPlayers = controllers;
+  }
   if (recipients.length === 0 && effect.players != null && !isTargeted(effect)) recipients = playersOf(resolution, effect);
   for (const pid of recipients) {
     dealDamage(game, pid, amountFor(resolution, effect, pid, amount), { source: dealer, sourceController: dealerController, lifelink });
@@ -2016,7 +2072,7 @@ function dealDivided(
   effect: Effect,
   chosen: readonly number[],
   shares: readonly number[],
-  options: { source: ObjectId; sourceController: PlayerId; deathtouch: boolean; lifelink: boolean },
+  options: { source: ObjectId; sourceController: PlayerId; deathtouch: boolean; lifelink: boolean; dealtTo: ObjectId[] },
 ): void {
   const game = resolution.game;
   const players: PlayerId[] = [];
@@ -2627,12 +2683,23 @@ function lockedAmounts(resolution: Resolution, effect: Effect): Effect {
   return Object.keys(changes).length > 0 ? { ...effect, ...changes } : effect;
 }
 
+/** CR 611.2b: whether "for as long as this remains tapped", "... you control this" is so as the effect begins. */
+function whileItsSourceStarts(resolution: Resolution, duration: number): boolean {
+  const yours = duration === Duration.WHILE_YOU_CONTROL_SOURCE || duration === Duration.WHILE_YOURS_AND_TAPPED;
+  const tapped = duration === Duration.WHILE_SOURCE_TAPPED || duration === Duration.WHILE_YOURS_AND_TAPPED;
+  if (!yours && !tapped && duration !== Duration.WHILE_SOURCE_PERSISTS) return true;
+  if (!sourceIsOnTheBattlefield(resolution)) return false;
+  const source = resolution.game.objects.get(resolution.source);
+  if (source === undefined || source.phasedOut) return false;
+  return (!yours || source.controller === resolution.controller) && (!tapped || source.tapped);
+}
+
 /** Create a continuous effect from a resolving spell or ability (CR 611.2), timestamped now. */
 export function registerContinuous(resolution: Resolution, effect: Effect): void {
   const game = resolution.game;
   const duration = num(effect.duration) || Duration.PERMANENT;
   // CR 611.2b: "If the 'for as long as' duration never starts, the effect does nothing."
-  if (duration === Duration.WHILE_SOURCE_PERSISTS && !sourceIsOnTheBattlefield(resolution)) return;
+  if (!whileItsSourceStarts(resolution, duration)) return;
   // CR 611.2b: "for as long as you control [the source]" never starts if you don't control it now.
   if (list(effect.keywords).includes("while-you-control-source") && game.objects.get(resolution.source)?.controller !== resolution.controller) return;
   const push = (resolved: Effect): void => {
@@ -2877,6 +2944,8 @@ registerExecutor(ir("EffectKind.SEARCH_LIBRARY"), (resolution, effect) => {
     }
     const found = matching.length === 0 ? [] : anyNumber ? anyNumberOf(game, pid, effect, matching) : foundInSearch(game, pid, effect, matching, wanted);
     const tapped = keywords.includes("tapped"); // CR 614.1c
+    // "... onto the battlefield with an additional +1/+1 counter on it" (CR 122.6): how many is `amount2`.
+    const counters: [string, number][] = effect.counter_type ? [[effect.counter_type, Math.max(0, amount2Of(resolution, effect))]] : [];
     const onTop: GameObject[] = [];
     found.forEach((obj, index) => {
       const where = keywords.includes("other to hand") && index > 0 ? Zone.HAND : destination;
@@ -2884,8 +2953,7 @@ registerExecutor(ir("EffectKind.SEARCH_LIBRARY"), (resolution, effect) => {
         onTop.push(obj);
         return;
       }
-      const moved = moveObject(game, obj, where, { toPlayer: pid });
-      if (tapped && where === Zone.BATTLEFIELD && moved.zone === Zone.BATTLEFIELD) moved.tapped = true;
+      moveObject(game, obj, where, { toPlayer: pid, tapped, counters });
     });
     emit(game, event(EventKind.SEARCHED_LIBRARY, { player: pid, amount: found.length }));
     if (onTop.length > 0) {
@@ -3080,13 +3148,13 @@ registerExecutor(ir("EffectKind.PUT_ONTO_BATTLEFIELD"), (resolution, effect) => 
       toPlayer: to,
       ...(keywords.includes("face down") ? { faceDown: "" } : {}),
       transformed: keywords.includes("transformed"),
+      tapped,
+      ...(effect.counter_type ? { counters: [[effect.counter_type, Math.max(0, amountOf(resolution, effect))]] } : {}), // CR 122.6
     });
     permanent.controller = to;
     if (permanent !== obj) recordLink(game, resolution.source, permanent.id, linkOf(resolution)); // CR 607.2c
-    if (effect.counter_type) putObjectCounters(permanent, effect.counter_type, Math.max(1, amountOf(resolution, effect)));
     invalidateAllCharacteristics(game);
     if (!isPermanent(permanent)) continue; // a replacement sent it elsewhere
-    if (tapped) permanent.tapped = true;
     if (attacking) enterAttacking(game, permanent, { like: paid, beside: resolution.source });
   }
 });
@@ -3294,6 +3362,7 @@ registerExecutor(ir("EffectKind.PHASE_OUT"), (resolution, effect) => {
   for (const obj of objectsOf(resolution, effect)) {
     obj.phasedOut = true;
     obj.phasingScheduled = true;
+    endWhileSourcePersists(game, obj.id); // CR 702.26f
     invalidateAllCharacteristics(game);
     emit(game, event(EventKind.PHASED_OUT, { objectId: obj.id, player: obj.controller }));
   }
@@ -3593,6 +3662,18 @@ registerExecutor(ir("EffectKind.CHANGE_TARGETS"), (resolution, effect) => {
   }
 });
 
+/**
+ * CR 614.1a: "If that spell would be put into your graveyard, exile it
+ * instead" (Torrential Gearhulk), or "an instant or sorcery spell cast this
+ * way" (Bilbo), about the spell this instruction just cast (rules/zones.ts).
+ */
+function exiledAfter(game: Game, effect: Effect, spell: GameObject): void {
+  const which = str(effect.exile_after);
+  if (which === "") return;
+  if (which === "instant or sorcery" && (characteristicsOf(game, spell).typeLine.types & INSTANT_OR_SORCERY) === 0) return;
+  spell.exiledInsteadOfGraveyard = true;
+}
+
 /** CR 118.5: cast without paying the mana cost (cascade, suspend, rebound): still casting. */
 registerExecutor(ir("EffectKind.CAST_WITHOUT_PAYING"), (resolution, effect) => {
   const game = resolution.game;
@@ -3605,7 +3686,7 @@ registerExecutor(ir("EffectKind.CAST_WITHOUT_PAYING"), (resolution, effect) => {
     if (!wants(resolution, effect)) continue;
     obj.castWithoutPaying = true;
     try {
-      castSpell(game, resolution.controller, action(ActionKind.CAST_SPELL, { source: obj.id, faceIndex: num(effect.face_index) }));
+      exiledAfter(game, effect, castSpell(game, resolution.controller, action(ActionKind.CAST_SPELL, { source: obj.id, faceIndex: num(effect.face_index) })));
     } catch (e) {
       if (!(e instanceof CastError)) throw e;
       obj.castWithoutPaying = false;
@@ -3761,7 +3842,7 @@ registerExecutor(ir("EffectKind.PLAY_FROM_ZONE"), (resolution, effect) => {
         if (!mayPlayAnotherLand(game, p.id)) continue;
         playLand(game, resolution.controller, action(ActionKind.PLAY_LAND, { source: obj.id }));
       } else {
-        castSpell(game, resolution.controller, action(ActionKind.CAST_SPELL, { source: obj.id, faceIndex: num(effect.face_index) }));
+        exiledAfter(game, effect, castSpell(game, resolution.controller, action(ActionKind.CAST_SPELL, { source: obj.id, faceIndex: num(effect.face_index) })));
       }
     } catch (e) {
       if (!(e instanceof CastError)) throw e;

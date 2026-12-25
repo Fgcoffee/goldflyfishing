@@ -467,6 +467,13 @@ class Duration(IntEnum):
     #: "For as long as it remains exiled": over when the object leaves, which
     #: makes it a new object (CR 400.7).
     WHILE_IN_ZONE = 8
+    #: "For as long as you control this creature" (CR 611.2b): over once the
+    #: source leaves the battlefield, phases out, or has another controller.
+    WHILE_YOU_CONTROL_SOURCE = 10
+    #: "For as long as this artifact remains tapped".
+    WHILE_SOURCE_TAPPED = 11
+    #: "For as long as you control this and this remains tapped".
+    WHILE_YOURS_AND_TAPPED = 12
 
 
 # ---------------------------------------------------------------------------

@@ -97,6 +97,9 @@ class CostComponent:
     #: permanents - crew (CR 702.122a) and saddle (CR 702.171a) tap "any
     #: number of untapped creatures with total power N or greater".
     total_power: bool = False
+    #: For REMOVE_COUNTERS: "from among creatures you control" - the counters
+    #: may come off several of them. Without it they all come off one.
+    among: bool = False
     text: str = ""
 
     @property
@@ -157,7 +160,9 @@ class CostComponent:
                 " and/or cards in your graveyard"
             )
         if kind is CostKind.REMOVE_COUNTERS:
-            return f"remove {amount} {self.counter_type} counter(s) from {what or 'this'}"
+            kind_name = "" if self.counter_type == "*" else self.counter_type + " "
+            among = "among " if self.among else ""
+            return f"remove {amount} {kind_name}counter(s) from {among}{what or 'this'}"
         if kind is CostKind.PUT_COUNTERS:
             return f"put {amount} {self.counter_type} counter(s) on {what or 'this'}"
         if kind is CostKind.MILL:

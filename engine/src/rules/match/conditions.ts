@@ -20,7 +20,7 @@ import { combatDamageBySharedType, combatDamageDealtBy } from "../cr700_addition
 import { paidAdditionalKeywords } from "../cr700_additional_rules/paid_costs";
 import { ConditionKind, ControllerRelation, PlayerScope } from "./enums";
 import { combatOf, compare, find, matches, partnerOf, resolvePlayers } from "./matching";
-import { evaluate } from "./values";
+import { evaluate, type EvaluateOptions } from "./values";
 
 export interface HoldsOptions {
   readonly source?: ObjectId;
@@ -29,6 +29,8 @@ export interface HoldsOptions {
   readonly remembered?: readonly ObjectId[];
   /** The event a trigger is about. */
   readonly event?: GameEvent | null;
+  /** The resolution's own numbers, for a value it measures ("if you win the flip"). */
+  readonly numbers?: EvaluateOptions;
 }
 
 const YOU: PlayerFilter = { $: "PlayerFilter", scope: PlayerScope.YOU } as unknown as PlayerFilter;
@@ -212,7 +214,7 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
       return triggerObjectMatches(game, condition, event, source, controller);
     case ConditionKind.VALUE_COMPARE: {
       if (!condition.value || !constraint) return false;
-      return compare(constraint.comparison, evaluate(game, condition.value, { source, controller }), expectedValue());
+      return compare(constraint.comparison, evaluate(game, condition.value, { ...options.numbers, source, controller }), expectedValue());
     }
     case ConditionKind.ALWAYS:
       return true;

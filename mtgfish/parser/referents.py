@@ -28,6 +28,7 @@ from dataclasses import dataclass, replace
 
 from ..rules.cr600_spells_and_abilities.abilities import Ability, AbilityKind
 from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
+from ..rules.kernel.enums import CardType
 from ..rules.kernel.events import EventKind
 from ..rules.kernel.query import Condition, ControllerRelation, ObjectFilter, PlayerFilter, PlayerScope, Value, ValueKind
 
@@ -514,6 +515,20 @@ def _needs_binding(players: PlayerFilter) -> bool:
     )
 
 
+def _hits_a_player_or_planeswalker(effect: Effect) -> bool:
+    """Damage to one "target player or planeswalker": the DAMAGE executor
+    records the player, or the planeswalker's controller, as the one chosen."""
+    spec = effect.targets
+    return (
+        effect.kind is EffectKind.DAMAGE
+        and effect.is_targeted
+        and spec is not None
+        and spec.includes_players
+        and spec.types_any | spec.types_all == CardType.PLANESWALKER
+        and spec.count in (None, 1)
+    )
+
+
 def _bind(effect: Effect, players: PlayerFilter, state: _State) -> PlayerFilter:
     if effect.kind not in _ANSWERS_PLAYERS:
         raise Unbound(f"player reference on {effect.kind.name}")
@@ -555,6 +570,10 @@ def _advance(effect: Effect, state: _State) -> None:
         kind in _NAMING_ONLY and effect.targets is not None and effect.targets.source_only
     )
     players = effect.players
+    if players is None and _hits_a_player_or_planeswalker(effect):
+        # "Deals 3 damage to target player or planeswalker. That player or
+        # that planeswalker's controller discards two cards."
+        state.player = PlayerFilter(PlayerScope.CHOSEN_PLAYER)
     if players is not None:
         scope = players.scope
         if scope in _SINGLE_BOUND:

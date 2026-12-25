@@ -17,6 +17,7 @@ import type { Ability, CopyExceptions, Effect, ObjectFilter, Value } from "../..
 import { DEFAULTS as IR_DEFAULTS } from "../../ir/defaults";
 import type { CardDef } from "../../kernel/card";
 import { CardType, Color, Layer, Layout, Supertype, Zone } from "../../kernel/enums";
+import { endWhatIsNoLongerYours } from "./durations";
 import type { CardTypeLine, FaceDef } from "../../kernel/card";
 import { printedNumber } from "../../kernel/card";
 import { BoardRead, noteBoardRead, type ContinuousEffect, type Game } from "../../kernel/game";
@@ -1416,6 +1417,7 @@ function applyControl(game: Game, state: Board, byId: Map<ObjectId, GameObject>)
       ce.expired = true;
       ended = true;
     }
+    if (endWhatIsNoLongerYours(game)) ended = true;
     if (!ended) return;
   }
 }

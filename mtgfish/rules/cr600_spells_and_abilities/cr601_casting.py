@@ -1904,10 +1904,7 @@ def _pay_component(
         game_actions.mill(game, player_id, amount, source=context.id)
 
     elif kind is CostKind.REMOVE_COUNTERS:
-        obj = game.objects.get(context.source or context.id)
-        if obj is None or obj.counter_count(component.counter_type) < amount:
-            raise CastError(f"not enough {component.counter_type} counters")
-        game_actions.remove_counters(game, obj, component.counter_type, amount)
+        _pay_with_counters(game, player_id, component, amount, context)
 
     elif kind is CostKind.PUT_COUNTERS:
         obj = game.objects.get(context.source or context.id)
@@ -1916,6 +1913,52 @@ def _pay_component(
 
     elif kind in (CostKind.REVEAL, CostKind.CHOOSE):
         return  # Nothing is spent; making the choice is the whole cost.
+
+
+def _counter_bearers(game: Game, player_id: PlayerId, component: CostComponent, context: GameObject):
+    """What a "remove N counters from ..." cost may take them from: this
+    permanent, or the ones the words describe that have any (CR 118.3)."""
+    from ..kernel.matching import find
+
+    if component.filter is None or component.filter.source_only:
+        obj = game.objects.get(context.source or context.id)
+        return [obj] if obj is not None else []
+    found = find(game, component.filter, source=context.id, controller=player_id)
+    return sorted(
+        (obj for obj in found if obj.counter_count(component.counter_type) > 0),
+        key=lambda obj: (game.characteristics(obj).mana_value, obj.id),
+    )
+
+
+def _enough_counters(game: Game, player_id: PlayerId, component: CostComponent, amount: int, context: GameObject) -> bool:
+    """CR 118.3: enough on one permanent, or together for "from among"."""
+    counts = [
+        obj.counter_count(component.counter_type)
+        for obj in _counter_bearers(game, player_id, component, context)
+    ]
+    return (sum(counts) if component.among else max(counts, default=0)) >= amount
+
+
+def _pay_with_counters(game: Game, player_id: PlayerId, component: CostComponent, amount: int, context: GameObject) -> None:
+    if not _enough_counters(game, player_id, component, amount, context):
+        raise CastError(f"not enough {component.counter_type} counters")
+    left = amount
+    for obj in _counter_bearers(game, player_id, component, context):
+        have = obj.counter_count(component.counter_type)
+        if left <= 0:
+            return
+        if not component.among and have < amount:
+            continue
+        take = min(left, have)
+        left -= take
+        if component.counter_type != obj.ANY_COUNTER:
+            game_actions.remove_counters(game, obj, component.counter_type, take)
+            continue
+        for kind in sorted(obj.counters, key=lambda k: (k != "-1/-1", k in ("+1/+1", "loyalty"), k)):
+            some = min(take, obj.counters.get(kind, 0))
+            if some > 0:
+                game_actions.remove_counters(game, obj, kind, some)
+                take -= some
 
 
 def _check_payable(
@@ -1995,8 +2038,7 @@ def _check_payable(
     if kind is CostKind.MILL and len(player.library) < amount:
         raise CastError("not enough cards in the library")
     if kind is CostKind.REMOVE_COUNTERS:
-        obj = game.objects.get(context.source or context.id)
-        if obj is None or obj.counter_count(component.counter_type) < amount:
+        if not _enough_counters(game, player_id, component, amount, context):
             raise CastError(f"not enough {component.counter_type} counters")
     if kind in (CostKind.SACRIFICE, CostKind.RETURN_TO_HAND) and component.filter is not None:
         if len(cost_permanents(game, player_id, component, context.id)) < amount:
