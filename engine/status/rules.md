@@ -2173,9 +2173,10 @@ things, which I haven't started (for the auditor to decide):
   instead / skip that draw instead / instead you draw two cards and you
   lose 1 life", and Notion Thief's opponent wording. Refused (ability stays
   off): Quantum Riddler, Alms Collector, Asmodeus, Hullbreacher, Obstinate
-  Familiar, Ormos, Plagiarize and the other draw-replacement texts. Doubt:
-  with several replacements the first on the battlefield applies first;
-  CR 616.1 lets the affected player choose, and there is no agent hook yet.
+  Familiar, Ormos, Plagiarize and the other draw-replacement texts. CR
+  616.1: with several, the player who would draw chooses through the
+  agent's `orderDrawReplacements`; with no answer, the first on the
+  battlefield applies first (deterministic for replays).
   Test: `draw_replacement_real.test.ts` (Archive, Laboratory Maniac, Notion
   Thief, Phial of Galadriel, each with a case where it must not apply).
 - **Built: `maximum-hand-size-change`, `additional-land-plays`,

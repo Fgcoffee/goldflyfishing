@@ -1,0 +1,159 @@
+{
+ "ir_version": 2,
+ "oracle_id": "378ae023-04d3-44cc-9248-3d787796ed6c",
+ "name": "Living Conundrum",
+ "card_hash": "a6ed5bf66baaff39429cf5bc2c3af5a4",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "378ae023-04d3-44cc-9248-3d787796ed6c",
+  "name": "Living Conundrum",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Living Conundrum",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Elemental"
+     ]
+    },
+    "oracle_text": "Hexproof\nIf you would draw a card while your library has no cards in it, skip that draw instead.\nAs long as there are no cards in your library, this creature has base power and toughness 10/10 and has flying and vigilance.",
+    "power": "2",
+    "toughness": "5",
+    "colors": 2,
+    "keywords": [
+     "Hexproof"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 18355,
+  "scryfall_uri": "https://scryfall.com/card/mkm/63/living-conundrum?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "378ae023-04d3-44cc-9248-3d787796ed6c",
+   "name": "Living Conundrum",
+   "face": 0,
+   "face_name": "Living Conundrum",
+   "card_hash": "a6ed5bf66baaff39429cf5bc2c3af5a4",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Hexproof",
+     "keyword": "Hexproof"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "draw-replacement",
+       "text": "If you would draw a card while your library has no cards in it, skip that draw instead."
+      }
+     ],
+     "text": "If you would draw a card while your library has no cards in it, skip that draw instead."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 141,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 10
+       },
+       "amount2": {
+        "$": "Value",
+        "constant": 10
+       },
+       "duration": 0,
+       "text": "base power and toughness 10/10"
+      },
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "duration": 0,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "flying",
+         "keyword": "flying"
+        },
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "vigilance",
+         "keyword": "vigilance"
+        }
+       ],
+       "text": "and gains flying, vigilance"
+      }
+     ],
+     "text": "As long as there are no cards in your library, this creature has base power and toughness 10/10 and has flying and vigilance.",
+     "static_condition": {
+      "$": "Condition",
+      "kind": 2,
+      "filter": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         0
+        ]
+       },
+       "owner": 1
+      },
+      "constraint": {
+       "$": "NumericConstraint",
+       "comparison": 0,
+       "value": {
+        "$": "Value"
+       }
+      },
+      "text": "there are ..."
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

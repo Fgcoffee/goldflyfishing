@@ -234,6 +234,11 @@ const drawRuleOf = (text: string): DrawRule | null => {
 };
 const DRAW_KINDS: ReadonlySet<string> = new Set(["draw-more-instead", "draw-replacement"]);
 
+/** An agent may choose which draw replacement applies first (CR 616.1); else the first on the battlefield. */
+export interface DrawReplacementOrderer {
+  orderDrawReplacements?(game: Game, playerId: PlayerId, sources: ObjectId[]): ObjectId | null;
+}
+
 /** CR 504.1: would the next card this player draws be the first one in their own draw step? */
 function nextDrawIsFirstInDrawStep(game: Game, playerId: PlayerId): boolean {
   if (game.step !== Step.DRAW || game.activePlayer !== playerId) return false;
@@ -255,6 +260,7 @@ function nextDrawIsFirstInDrawStep(game: Game, playerId: PlayerId): boolean {
  */
 export function replaceDraw(game: Game, playerId: PlayerId, applied: ReadonlySet<string>): { cards: GameObject[]; stop: boolean } | null {
   const p0 = player(game, playerId);
+  const candidates: { p: GameObject; key: string; rule: DrawRule }[] = [];
   for (const p of permanents(game)) {
     let i = 0;
     for (const d of dummiesOf(game, p, DRAW_KINDS)) {
@@ -266,25 +272,36 @@ export function replaceDraw(game: Game, playerId: PlayerId, applied: ReadonlySet
       if (rule.when === "emptyHand" && p0.hand.length > 0) continue;
       if (rule.when === "emptyLibrary" && p0.library.length > 0) continue;
       if (rule.when === "notFirstInDrawStep" && nextDrawIsFirstInDrawStep(game, playerId)) continue;
-      const next = new Set(applied).add(key);
-      logRecord(game, `draw replaced by ${p.id}: ${rule.result}`, { player: playerId });
-      switch (rule.result) {
-        case "skip":
-          return { cards: [], stop: false };
-        case "win":
-          playerWins(game, playerId);
-          return { cards: [], stop: true };
-        case "skipAndYouDraw":
-          drawSingle(game, p.controller, next); // another player's draw: not this draw's cards
-          return { cards: [], stop: false };
-        case "drawTwo":
-        case "drawTwoLoseOne": {
-          const first = drawSingle(game, playerId, next);
-          const second = first.stop ? { cards: [], stop: true } : drawSingle(game, playerId, next);
-          if (rule.result === "drawTwoLoseOne") loseLife(game, playerId, 1, { source: p.id });
-          return { cards: [...first.cards, ...second.cards], stop: second.stop };
-        }
-      }
+      candidates.push({ p, key, rule });
+    }
+  }
+  if (candidates.length === 0) return null;
+  // CR 616.1: the player who would draw chooses which applies first.
+  let chosen = candidates[0]!;
+  const agent = agentFor(game, playerId) as DrawReplacementOrderer | null | undefined;
+  if (candidates.length > 1 && agent && typeof agent.orderDrawReplacements === "function") {
+    const picked = agent.orderDrawReplacements(game, playerId, candidates.map((c) => c.p.id));
+    const found = candidates.find((c) => c.p.id === picked);
+    if (found !== undefined) chosen = found;
+  }
+  const { p, key, rule } = chosen;
+  const next = new Set(applied).add(key);
+  logRecord(game, `draw replaced by ${p.id}: ${rule.result}`, { player: playerId });
+  switch (rule.result) {
+    case "skip":
+      return { cards: [], stop: false };
+    case "win":
+      playerWins(game, playerId);
+      return { cards: [], stop: true };
+    case "skipAndYouDraw":
+      drawSingle(game, p.controller, next); // another player's draw: not this draw's cards
+      return { cards: [], stop: false };
+    case "drawTwo":
+    case "drawTwoLoseOne": {
+      const first = drawSingle(game, playerId, next);
+      const second = first.stop ? { cards: [], stop: true } : drawSingle(game, playerId, next);
+      if (rule.result === "drawTwoLoseOne") loseLife(game, playerId, 1, { source: p.id });
+      return { cards: [...first.cards, ...second.cards], stop: second.stop };
     }
   }
   return null;
