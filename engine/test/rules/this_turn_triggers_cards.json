@@ -1,0 +1,1699 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 7585,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Glimpse of Nature",
+     "oracle_text": "Whenever you cast a creature spell this turn, draw a card.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Glimpse of Nature",
+   "oracle_id": "5fae52ed-1b84-406e-951d-b0d329dc48a7",
+   "scryfall_uri": "https://scryfall.com/card/chk/210/glimpse-of-nature?utm_source=api"
+  },
+  "card_hash": "56ff4351693015a5d091321178b9a0f3",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 20,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "draw"
+           }
+          ],
+          "duration": 1,
+          "kind": 0,
+          "text": "for a duration"
+         }
+        ],
+        "duration": 1,
+        "kind": 213,
+        "repeats": true,
+        "text": "until end of turn, whenever",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           20
+          ]
+         },
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "subject": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "is_ability": false,
+          "types_all": 4,
+          "zones": {
+           "$set": [
+            4
+           ]
+          }
+         },
+         "text": "whenever a player casts a spell"
+        }
+       }
+      ],
+      "kind": 0,
+      "text": "Whenever you cast a creature spell this turn, draw a card."
+     }
+    ],
+    "card_hash": "56ff4351693015a5d091321178b9a0f3",
+    "face": 0,
+    "face_name": "Glimpse of Nature",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Glimpse of Nature",
+    "oracle_id": "5fae52ed-1b84-406e-951d-b0d329dc48a7"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Glimpse of Nature",
+  "oracle_id": "5fae52ed-1b84-406e-951d-b0d329dc48a7"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 9830,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Learn"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "First Day of Class",
+     "oracle_text": "Whenever a creature you control enters this turn, put a +1/+1 counter on it and it gains haste until end of turn.\nLearn. (You may reveal a Lesson card you own from outside the game and put it into your hand, or discard a card to draw a card.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "First Day of Class",
+   "oracle_id": "e0b5c772-e029-4b8d-be67-b1584700e377",
+   "scryfall_uri": "https://scryfall.com/card/stx/102/first-day-of-class?utm_source=api"
+  },
+  "card_hash": "40aaaabfa5a9bc4054caf7debf94d6a7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "counter_type": "+1/+1",
+            "kind": 72,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "add counters"
+           },
+           {
+            "$": "Effect",
+            "duration": 1,
+            "granted_abilities": [
+             {
+              "$": "Ability",
+              "keyword": "haste",
+              "kind": 3,
+              "text": "haste"
+             }
+            ],
+            "kind": 143,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "gains haste"
+           }
+          ],
+          "duration": 1,
+          "kind": 0,
+          "text": "for a duration"
+         }
+        ],
+        "duration": 1,
+        "kind": 213,
+        "repeats": true,
+        "text": "until end of turn, whenever",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           1
+          ]
+         },
+         "subject": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "types_all": 4
+         },
+         "text": "whenever something enters"
+        }
+       }
+      ],
+      "kind": 0,
+      "text": "Whenever a creature you control enters this turn, put a +1/+1 counter on it and it gains haste until end of turn."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "zones": {
+          "$set": [
+           0
+          ]
+         }
+        },
+        "text": "Learn"
+       }
+      ],
+      "kind": 0,
+      "text": "Learn."
+     }
+    ],
+    "card_hash": "40aaaabfa5a9bc4054caf7debf94d6a7",
+    "face": 0,
+    "face_name": "First Day of Class",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "First Day of Class",
+    "oracle_id": "e0b5c772-e029-4b8d-be67-b1584700e377"
+   }
+  ],
+  "ir_version": 2,
+  "name": "First Day of Class",
+  "oracle_id": "e0b5c772-e029-4b8d-be67-b1584700e377"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 17,
+   "commander_legal": true,
+   "edhrec_rank": 4755,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 17,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flashback"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Rite of Harmony",
+     "oracle_text": "Whenever a creature or enchantment you control enters this turn, draw a card.\nFlashback {2}{G}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Rite of Harmony",
+   "oracle_id": "af94fd87-ea37-49eb-b5e6-0b1846f23859",
+   "scryfall_uri": "https://scryfall.com/card/mid/236/rite-of-harmony?utm_source=api"
+  },
+  "card_hash": "e5f1e8191734180816faadd23231b7e6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 20,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "draw"
+           }
+          ],
+          "duration": 1,
+          "kind": 0,
+          "text": "for a duration"
+         }
+        ],
+        "duration": 1,
+        "kind": 213,
+        "repeats": true,
+        "text": "until end of turn, whenever",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           1
+          ]
+         },
+         "subject": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "types_any": 12
+         },
+         "text": "whenever something enters"
+        }
+       }
+      ],
+      "kind": 0,
+      "text": "Whenever a creature or enchantment you control enters this turn, draw a card."
+     },
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 2,
+             "kind": 0,
+             "text": "{2}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 16,
+             "kind": 2,
+             "text": "{G}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 1,
+             "kind": 2,
+             "text": "{W}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "from_zone": 3,
+       "keyword": "Flashback",
+       "text": "Flashback {2}{G}{W}"
+      },
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "keyword": "Flashback",
+      "kind": 3,
+      "text": "Flashback {2}{G}{W}"
+     }
+    ],
+    "card_hash": "e5f1e8191734180816faadd23231b7e6",
+    "face": 0,
+    "face_name": "Rite of Harmony",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Rite of Harmony",
+    "oracle_id": "af94fd87-ea37-49eb-b5e6-0b1846f23859"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Rite of Harmony",
+  "oracle_id": "af94fd87-ea37-49eb-b5e6-0b1846f23859"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 19,
+   "commander_legal": true,
+   "edhrec_rank": 17545,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 19,
+     "has_mana_cost": true,
+     "keywords": [
+      "Fuse"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Beck",
+     "oracle_text": "Whenever a creature enters this turn, you may draw a card.\nFuse (You may cast one or both halves of this card from your hand.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    },
+    {
+     "$": "FaceDef",
+     "colors": 19,
+     "has_mana_cost": true,
+     "keywords": [
+      "Fuse"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Call",
+     "oracle_text": "Create four 1/1 white Bird creature tokens with flying.\nFuse (You may cast one or both halves of this card from your hand.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 1,
+   "mana_value": 8,
+   "name": "Beck // Call",
+   "oracle_id": "5b8472c8-a7e7-46f2-aecf-e954082a5ef5",
+   "scryfall_uri": "https://scryfall.com/card/dgm/123/beck-call?utm_source=api"
+  },
+  "card_hash": "c563e120aa8f36fa024c98b2e316f8aa",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "children": [
+             {
+              "$": "Effect",
+              "amount": {
+               "$": "Value",
+               "constant": 1
+              },
+              "kind": 20,
+              "players": {
+               "$": "PlayerFilter"
+              },
+              "text": "draw"
+             }
+            ],
+            "kind": 4,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "may"
+           }
+          ],
+          "duration": 1,
+          "kind": 0,
+          "text": "for a duration"
+         }
+        ],
+        "duration": 1,
+        "kind": 213,
+        "repeats": true,
+        "text": "until end of turn, whenever",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           1
+          ]
+         },
+         "subject": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "types_all": 4
+         },
+         "text": "whenever something enters"
+        }
+       }
+      ],
+      "kind": 0,
+      "text": "Whenever a creature enters this turn, you may draw a card."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "Fuse"
+        ],
+        "kind": 151,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "you may cast both halves from your hand"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Fuse",
+      "kind": 3,
+      "text": "Fuse"
+     }
+    ],
+    "card_hash": "c563e120aa8f36fa024c98b2e316f8aa",
+    "face": 0,
+    "face_name": "Beck",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Beck // Call",
+    "oracle_id": "5b8472c8-a7e7-46f2-aecf-e954082a5ef5"
+   },
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 4
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 1,
+         "keywords": [
+          "flying"
+         ],
+         "power": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes": [
+          "Bird"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       }
+      ],
+      "kind": 0,
+      "text": "Create four 1/1 white Bird creature tokens with flying."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "Fuse"
+        ],
+        "kind": 151,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "you may cast both halves from your hand"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Fuse",
+      "kind": 3,
+      "text": "Fuse"
+     }
+    ],
+    "card_hash": "c563e120aa8f36fa024c98b2e316f8aa",
+    "face": 1,
+    "face_name": "Call",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Beck // Call",
+    "oracle_id": "5b8472c8-a7e7-46f2-aecf-e954082a5ef5"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Beck // Call",
+  "oracle_id": "5b8472c8-a7e7-46f2-aecf-e954082a5ef5"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 6612,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Theoretical Duplication",
+     "oracle_text": "Whenever a nontoken creature an opponent controls enters this turn, create a token that's a copy of that creature.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Theoretical Duplication",
+   "oracle_id": "efe7e212-5c91-42f0-9dff-591131b4f6d8",
+   "scryfall_uri": "https://scryfall.com/card/c21/34/theoretical-duplication?utm_source=api"
+  },
+  "card_hash": "4d43e42bbbb0826676cdc353b55a99e0",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 35,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "create a token copy",
+            "token": {
+             "$": "TokenSpec",
+             "copy_of": {
+              "$": "ObjectFilter",
+              "remembered": true
+             }
+            }
+           }
+          ],
+          "duration": 1,
+          "kind": 0,
+          "text": "for a duration"
+         }
+        ],
+        "duration": 1,
+        "kind": 213,
+        "repeats": true,
+        "text": "until end of turn, whenever",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           1
+          ]
+         },
+         "subject": {
+          "$": "ObjectFilter",
+          "controller": 2,
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "is_token": false,
+          "types_all": 4
+         },
+         "text": "whenever something enters"
+        }
+       }
+      ],
+      "kind": 0,
+      "text": "Whenever a nontoken creature an opponent controls enters this turn, create a token that's a copy of that creature."
+     }
+    ],
+    "card_hash": "4d43e42bbbb0826676cdc353b55a99e0",
+    "face": 0,
+    "face_name": "Theoretical Duplication",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Theoretical Duplication",
+    "oracle_id": "efe7e212-5c91-42f0-9dff-591131b4f6d8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Theoretical Duplication",
+  "oracle_id": "efe7e212-5c91-42f0-9dff-591131b4f6d8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 24138,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Mage Hunters' Onslaught",
+     "oracle_text": "Destroy target creature or planeswalker.\nWhenever a creature blocks this turn, its controller loses 1 life.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Mage Hunters' Onslaught",
+   "oracle_id": "22195e0e-a426-48d6-b100-480c7e2bd5cc",
+   "scryfall_uri": "https://scryfall.com/card/stx/77/mage-hunters-onslaught?utm_source=api"
+  },
+  "card_hash": "126875162ccdba788ae57593b69bd7e6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_any": 36
+        },
+        "text": "destroy"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy target creature or planeswalker."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 52,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 13005
+            },
+            "text": "lose life"
+           }
+          ],
+          "duration": 1,
+          "kind": 0,
+          "text": "for a duration"
+         }
+        ],
+        "duration": 1,
+        "kind": 213,
+        "repeats": true,
+        "text": "until end of turn, whenever",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           103
+          ]
+         },
+         "subject": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "types_all": 4
+         },
+         "text": "whenever something blocks"
+        }
+       }
+      ],
+      "kind": 0,
+      "text": "Whenever a creature blocks this turn, its controller loses 1 life."
+     }
+    ],
+    "card_hash": "126875162ccdba788ae57593b69bd7e6",
+    "face": 0,
+    "face_name": "Mage Hunters' Onslaught",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mage Hunters' Onslaught",
+    "oracle_id": "22195e0e-a426-48d6-b100-480c7e2bd5cc"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mage Hunters' Onslaught",
+  "oracle_id": "22195e0e-a426-48d6-b100-480c7e2bd5cc"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 13073,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Felonious Rage",
+     "oracle_text": "Target creature you control gets +2/+0 and gains haste until end of turn. When that creature dies this turn, create a 2/2 white and blue Detective creature token.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Felonious Rage",
+   "oracle_id": "e1905321-180b-41d2-b7ef-0974ab90f188",
+   "scryfall_uri": "https://scryfall.com/card/mkm/125/felonious-rage?utm_source=api"
+  },
+  "card_hash": "06af3bba34db943a235eba08e86a832e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "duration": 1,
+          "is_targeted": true,
+          "kind": 140,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "text": "gets +2/+0"
+         },
+         {
+          "$": "Effect",
+          "duration": 1,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "haste",
+            "kind": 3,
+            "text": "haste"
+           }
+          ],
+          "is_targeted": true,
+          "kind": 143,
+          "same_target": true,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "text": "and has haste"
+         }
+        ],
+        "kind": 0,
+        "text": "gets P/T and gains abilities"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "colors": 3,
+           "power": {
+            "$": "Value",
+            "constant": 2
+           },
+           "subtypes": [
+            "Detective"
+           ],
+           "toughness": {
+            "$": "Value",
+            "constant": 2
+           }
+          }
+         }
+        ],
+        "duration": 1,
+        "kind": 213,
+        "text": "delayed trigger this turn",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           3
+          ]
+         },
+         "subject": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "text": "whenever something dies",
+         "uses_last_known_information": true
+        }
+       }
+      ],
+      "kind": 0,
+      "text": "Target creature you control gets +2/+0 and gains haste until end of turn. When that creature dies this turn, create a 2/2 white and blue Detective creature token."
+     }
+    ],
+    "card_hash": "06af3bba34db943a235eba08e86a832e",
+    "face": 0,
+    "face_name": "Felonious Rage",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Felonious Rage",
+    "oracle_id": "e1905321-180b-41d2-b7ef-0974ab90f188"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Felonious Rage",
+  "oracle_id": "e1905321-180b-41d2-b7ef-0974ab90f188"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 2375,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Support"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Together Forever",
+     "oracle_text": "When this enchantment enters, support 2. (Put a +1/+1 counter on each of up to two target creatures.)\n{1}: Choose target creature with a counter on it. When that creature dies this turn, return that card to its owner's hand.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Together Forever",
+   "oracle_id": "36b19ec0-d581-4213-bfae-1d7808a2f60d",
+   "scryfall_uri": "https://scryfall.com/card/tmc/44/together-forever?utm_source=api"
+  },
+  "card_hash": "e154cff55cab6b8483debb09e2f2fb87",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "is_targeted": true,
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 2
+         },
+         "other_than_source": true,
+         "types_all": 4,
+         "up_to": true
+        },
+        "text": "support"
+       }
+      ],
+      "kind": 2,
+      "text": "When this enchantment enters, support 2.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "targets": {
+         "$": "ObjectFilter",
+         "counter_constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "has_counter": "*",
+         "types_all": 4
+        },
+        "text": "choose target"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 32,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "return to hand"
+         }
+        ],
+        "duration": 1,
+        "kind": 213,
+        "text": "delayed trigger this turn",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           3
+          ]
+         },
+         "subject": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "text": "whenever something dies",
+         "uses_last_known_information": true
+        }
+       }
+      ],
+      "kind": 1,
+      "text": "{1}: Choose target creature with a counter on it. When that creature dies this turn, return that card to its owner's hand."
+     }
+    ],
+    "card_hash": "e154cff55cab6b8483debb09e2f2fb87",
+    "face": 0,
+    "face_name": "Together Forever",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Together Forever",
+    "oracle_id": "36b19ec0-d581-4213-bfae-1d7808a2f60d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Together Forever",
+  "oracle_id": "36b19ec0-d581-4213-bfae-1d7808a2f60d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 10,
+   "commander_legal": true,
+   "edhrec_rank": 5000,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 10,
+     "has_mana_cost": true,
+     "keywords": [
+      "Ward"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Captain Howler, Sea Scourge",
+     "oracle_text": "Ward—{2}, Pay 2 life.\nWhenever you discard one or more cards, target creature gets +2/+0 until end of turn for each card discarded this way. Whenever that creature deals combat damage to a player this turn, you draw a card.",
+     "power": "5",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Shark",
+       "Pirate"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Captain Howler, Sea Scourge",
+   "oracle_id": "46c99d67-8307-4af0-afd0-377714806614",
+   "scryfall_uri": "https://scryfall.com/card/dft/194/captain-howler-sea-scourge?utm_source=api"
+  },
+  "card_hash": "190b8cbda7bfb929938d2ba8028b723d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 100,
+          "targets": {
+           "$": "ObjectFilter",
+           "trigger_source": true,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          "text": "counter that spell or ability"
+         }
+        ],
+        "kind": 6,
+        "pay_cost": {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "kind": 0,
+           "mana": {
+            "$": "ManaCost",
+            "symbols": [
+             {
+              "$": "ManaSymbol",
+              "generic": 2,
+              "kind": 0,
+              "text": "{2}"
+             }
+            ]
+           }
+          },
+          {
+           "$": "CostComponent",
+           "amount": {
+            "$": "Value",
+            "constant": 2
+           },
+           "kind": 30,
+           "text": "pay life"
+          }
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 4001
+        },
+        "text": "unless that player pays the ward cost"
+       }
+      ],
+      "keyword": "Ward",
+      "kind": 2,
+      "text": "Ward - {2}, Pay 2 life",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         27
+        ]
+       },
+       "source": {
+        "$": "ObjectFilter",
+        "controller": 2,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever this becomes the target of a spell or ability an opponent controls"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": 2
+          },
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "remembered": true,
+            "this_way": "discarded",
+            "zones": {
+             "$set": []
+            }
+           },
+           "kind": 2
+          }
+         ]
+        },
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "gets +2/+0"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         }
+        ],
+        "duration": 1,
+        "kind": 213,
+        "repeats": true,
+        "text": "delayed trigger this turn",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           61
+          ]
+         },
+         "source": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "text": "whenever something deals combat damage to a player",
+         "to_player": true
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you discard one or more cards, target creature gets +2/+0 until end of turn for each card discarded this way. Whenever that creature deals combat damage to a player this turn, you draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "batched": true,
+       "event_kinds": {
+        "$set": [
+         81
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": []
+        }
+       },
+       "text": "whenever a player discards"
+      }
+     }
+    ],
+    "card_hash": "190b8cbda7bfb929938d2ba8028b723d",
+    "face": 0,
+    "face_name": "Captain Howler, Sea Scourge",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Captain Howler, Sea Scourge",
+    "oracle_id": "46c99d67-8307-4af0-afd0-377714806614"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Captain Howler, Sea Scourge",
+  "oracle_id": "46c99d67-8307-4af0-afd0-377714806614"
+ }
+]

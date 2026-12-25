@@ -29,7 +29,7 @@ import { sacrificeBlockersAtEndOfCombat, tempt } from "../cr700_additional_rules
 import { openAttraction, rollToVisit } from "../cr700_additional_rules/attractions";
 import { action, ActionKind } from "../cr100_game_concepts/priority";
 import { timesPaid, WARPED } from "../cr700_additional_rules/paid_costs";
-import { delayedTrigger, pendingTrigger } from "./triggers";
+import { type DelayedTrigger, delayedTrigger, pendingTrigger } from "./triggers";
 import { CastError } from "./cast_error";
 import { castSpell, playLand } from "./casting";
 import { aboutPlayer, candidatesFor, eachSeat, targetedNodes, type Announcer } from "./targeting";
@@ -1473,6 +1473,8 @@ registerExecutor(ir("EffectKind.DELAYED_TRIGGER"), (resolution, effect) => {
   // fixed now: what the delayed ability remembers. Python `_do_delayed_trigger`.
   const about = effect.targets != null && flag(effect.targets.trigger_source) ? objectsOf(resolution, effect).map((o) => o.id) : undefined;
   createDelayedTrigger(resolution, effect.trigger, list(effect.children), { repeating: flag(effect.repeats), remembered: about });
+  // "Whenever you cast a creature spell this turn" (CR 603.7b).
+  if (num(effect.duration) === ir("Duration.END_OF_TURN")) (resolution.game.delayedTriggers.at(-1) as DelayedTrigger).lastTurn = resolution.game.turn;
 });
 
 const isAlways = (c: Condition | null | undefined): boolean => c == null || num(c.kind) === ir("ConditionKind.ALWAYS");

@@ -11441,6 +11441,49 @@ def _delayed_trigger(stream: Stream) -> Effect | None:
     )
 
 
+@clause("delayed-this-turn")
+def _delayed_this_turn(stream: Stream) -> Effect | None:
+    """"When that creature dies this turn, draw a card" (Rushed Rebirth,
+    Together Forever), "Whenever that creature deals combat damage to a
+    player this turn, ..." (Hunter's Insight): a delayed triggered ability
+    about the creature named before it, until the turn ends (CR 603.7a-c).
+    Read only as the last thing said: whether a sentence after it belongs to
+    the delayed ability isn't written."""
+    from dataclasses import fields
+
+    from ..rules.cr600_spells_and_abilities.abilities import TriggerCondition
+    from .triggers import _subject_event
+
+    mark = stream.mark()
+    word = "whenever" if stream.accept("whenever") else "when" if stream.accept("when") else None
+    if word is None or not (stream.accept_phrase("that creature") or stream.accept("it")):
+        stream.reset(mark)
+        return None
+    trigger = _subject_event(stream, ObjectFilter(remembered=True))
+    if trigger is None or not stream.accept_phrase("this turn") or not stream.accept(","):
+        stream.reset(mark)
+        return None
+    plain = TriggerCondition(event_kinds=trigger.event_kinds)
+    asked = {"event_kinds", "subject", "source", "to_player", "players", "uses_last_known_information", "text"}
+    said = {f.name for f in fields(trigger) if getattr(trigger, f.name) != getattr(plain, f.name)}
+    rest = stream.tokens[stream.pos :]
+    if said - asked or any(t.text == "." for t in rest[:-1]):
+        stream.reset(mark)
+        return None
+    inner = parse_effects(stream)
+    if not inner:
+        stream.reset(mark)
+        return None
+    return Effect(
+        EffectKind.DELAYED_TRIGGER,
+        trigger=trigger,
+        children=tuple(inner),
+        repeats=word == "whenever",
+        duration=Duration.END_OF_TURN,
+        text="delayed trigger this turn",
+    )
+
+
 @clause("copy-permanent")
 def _copy_permanent(stream: Stream) -> Effect | None:
     """"Create a token that's a copy of target creature." (CR 707.2).

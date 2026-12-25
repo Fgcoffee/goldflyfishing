@@ -129,6 +129,20 @@ describe("Choose target ... (CR 601.2c)", () => {
   });
 });
 
+describe("when you cycle this card, you may pay {X} (CR 702.29c, 107.3)", () => {
+  it("Decree of Justice: as many Soldiers as was paid, not the cycling cost's X", () => {
+    const b = board();
+    library(b, "Forest"); // to draw
+    const decree = b.hand("Decree of Justice");
+    addMana(player(b.game, 0).manaPool, manaKind(1), 7);
+    setAgent(b.game, 0, { chooseX: () => 3 } as never);
+    const act = legalActions(b.game, 0).find((a) => a.kind === ActionKind.ACTIVATE_ABILITY && a.source === decree.id)!;
+    expect(perform(b.game, 0, act)).toBe(true);
+    resolveAll(b);
+    expect(inPlay(b, 0).filter((n) => n.includes("Soldier")).length).toBe(3);
+  });
+});
+
 describe("Otherwise, ... (CR 608.2c)", () => {
   it("Coiling Oracle: a land goes onto the battlefield, anything else into your hand", () => {
     const land = board();

@@ -412,6 +412,8 @@ def _collect_delayed(
     from ..kernel.gameobject import ObjectKind
 
     for delayed in list(game.delayed_triggers):
+        if delayed.last_turn and game.turn > delayed.last_turn:
+            delayed.expired = True
         if delayed.expired:
             continue
         if event.kind not in delayed.trigger.event_kinds:
@@ -456,6 +458,25 @@ def _collect_delayed(
                 # CR 603.7c: "when that land dies, return it" - "it" is the
                 # one remembered object the event was about, not all of them.
                 remembered = (subject.id,)
+
+        # "Whenever that creature deals combat damage to a player this turn":
+        # damage to a player carries no object (CR 120.3).
+        if delayed.trigger.to_player and event.object_id != NO_OBJECT:
+            continue
+        if delayed.trigger.source is not None:
+            from ..kernel.matching import matches
+
+            cause = game.objects.get(event.source)
+            if cause is None or not matches(
+                game,
+                cause,
+                _bind_remembered(delayed.trigger.source, delayed.remembered),
+                controller=delayed.controller,
+                allow_stale=True,
+            ):
+                continue
+            if delayed.trigger.source.remembered:
+                remembered = (cause.id,)
 
         if delayed.trigger.players is not None and event.player != NO_PLAYER:
             from ..kernel.matching import resolve_players

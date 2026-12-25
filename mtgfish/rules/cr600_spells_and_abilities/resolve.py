@@ -1700,6 +1700,8 @@ def _do_delayed_trigger(resolution: Resolution, effect: Effect) -> None:
         repeating=effect.repeats,
         remembered=about,
     )
+    if effect.duration is Duration.END_OF_TURN:
+        resolution.game.delayed_triggers[-1].last_turn = resolution.game.turn
 
 
 def _do_replacement(resolution: Resolution, effect: Effect) -> None:
