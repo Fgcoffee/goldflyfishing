@@ -1034,18 +1034,14 @@ def _blight(instance: ActionInstance) -> tuple[Effect, ...]:
     ``ADD_COUNTERS`` records what it acted on, which is exactly what "the
     blighted creature" resolves against.
 
-    DIVERGENCE. The creature is *chosen*, not targeted (CR 701.68a names no
-    target), and the engine's only way to settle on exactly one object is
-    target selection - an untargeted filter is matched in full, which would put
-    the counters on every creature its controller has. Choosing one by
-    targeting gets the set right; the difference shows only against something
-    that cares about being targeted, such as ward.
+    The creature is *chosen* as the instruction is followed, not targeted (CR
+    701.68a names no target, CR 608.2d): "draw a card and blight 1" still
+    draws the card with no creature to put the counter on.
     """
     return (
         Effect(
             EffectKind.ADD_COUNTERS,
             targets=instance.filter or replace(ONE_CREATURE_YOU_CONTROL),
-            is_targeted=True,
             counter_type="-1/-1",
             amount=_amount(instance),
             text=instance.text or f"blight {instance.amount}",

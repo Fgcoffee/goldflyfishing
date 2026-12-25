@@ -1,0 +1,734 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 25157,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Afflict"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Khenra Eternal",
+     "oracle_text": "Afflict 1 (Whenever this creature becomes blocked, defending player loses 1 life.)",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Zombie",
+       "Jackal",
+       "Warrior"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Khenra Eternal",
+   "oracle_id": "91b46b22-8062-434b-8432-5ed1062ccaf9",
+   "scryfall_uri": "https://scryfall.com/card/hou/66/khenra-eternal?utm_source=api"
+  },
+  "card_hash": "4fc836ded84cd7444e6ea465472130e5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 52,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 11
+        }
+       }
+      ],
+      "keyword": "Afflict",
+      "kind": 2,
+      "text": "Afflict 1",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         104
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever this becomes blocked"
+      }
+     }
+    ],
+    "card_hash": "4fc836ded84cd7444e6ea465472130e5",
+    "face": 0,
+    "face_name": "Khenra Eternal",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Khenra Eternal",
+    "oracle_id": "91b46b22-8062-434b-8432-5ed1062ccaf9"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Khenra Eternal",
+  "oracle_id": "91b46b22-8062-434b-8432-5ed1062ccaf9"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 14,
+   "commander_legal": true,
+   "edhrec_rank": 9383,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 14,
+     "has_mana_cost": true,
+     "keywords": [
+      "Haste"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Thraximundar",
+     "oracle_text": "Haste\nWhenever Thraximundar attacks, defending player sacrifices a creature of their choice.\nWhenever a player sacrifices a creature, you may put a +1/+1 counter on Thraximundar.",
+     "power": "6",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Zombie",
+       "Assassin"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 7,
+   "name": "Thraximundar",
+   "oracle_id": "9e0e4217-fefe-48dd-9153-032460192b19",
+   "scryfall_uri": "https://scryfall.com/card/2x2/287/thraximundar?utm_source=api"
+  },
+  "card_hash": "be826a43298a40f15be8178060a33fd5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Haste",
+      "kind": 3,
+      "text": "Haste"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 31,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 11
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "types_all": 4
+        },
+        "text": "sacrifice"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this attacks, defending player sacrifices a creature of their choice.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "add counters"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a player sacrifices a creature, you may put a +1/+1 counter on this.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         52
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "types_all": 4
+       },
+       "text": "whenever a player sacrifices something",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "be826a43298a40f15be8178060a33fd5",
+    "face": 0,
+    "face_name": "Thraximundar",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Thraximundar",
+    "oracle_id": "9e0e4217-fefe-48dd-9153-032460192b19"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Thraximundar",
+  "oracle_id": "9e0e4217-fefe-48dd-9153-032460192b19"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 29816,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Urborg Stalker",
+     "oracle_text": "At the beginning of each player's upkeep, if that player controls a nonblack, nonland permanent, this creature deals 1 damage to that player.",
+     "power": "2",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Horror"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Urborg Stalker",
+   "oracle_id": "e5ef45e4-8c19-40bf-8756-c1b408dcb2fb",
+   "scryfall_uri": "https://scryfall.com/card/wth/85/urborg-stalker?utm_source=api"
+  },
+  "card_hash": "f928cdcbd6b09e2679e456afa8c4322e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of each player's upkeep, if that player controls a nonblack, nonland permanent, this creature deals 1 damage to that player.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "colors_none": 4,
+         "types_none": 16
+        },
+        "kind": 19,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "a player controls ..."
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "text": "at the beginning of upkeep"
+      }
+     }
+    ],
+    "card_hash": "f928cdcbd6b09e2679e456afa8c4322e",
+    "face": 0,
+    "face_name": "Urborg Stalker",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Urborg Stalker",
+    "oracle_id": "e5ef45e4-8c19-40bf-8756-c1b408dcb2fb"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Urborg Stalker",
+  "oracle_id": "e5ef45e4-8c19-40bf-8756-c1b408dcb2fb"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 1610,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Evoke",
+      "Fear"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Shriekmaw",
+     "oracle_text": "Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\nWhen this creature enters, destroy target nonartifact, nonblack creature.\nEvoke {1}{B} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+     "power": "3",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elemental"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Shriekmaw",
+   "oracle_id": "717bbb9d-0a5b-4979-a24b-9d54aac7657a",
+   "scryfall_uri": "https://scryfall.com/card/ecc/85/shriekmaw?utm_source=api"
+  },
+  "card_hash": "aef4548681db87e218aa1a1cade2d908",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Fear",
+      "kind": 3,
+      "text": "Fear"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "colors_none": 4,
+         "types_all": 4,
+         "types_none": 1
+        },
+        "text": "destroy"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, destroy target nonartifact, nonblack creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 1,
+             "kind": 0,
+             "text": "{1}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 4,
+             "kind": 2,
+             "text": "{B}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "keyword": "Evoke",
+       "text": "Evoke {1}{B}"
+      },
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Evoke",
+      "kind": 3,
+      "text": "Evoke {1}{B}"
+     }
+    ],
+    "card_hash": "aef4548681db87e218aa1a1cade2d908",
+    "face": 0,
+    "face_name": "Shriekmaw",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shriekmaw",
+    "oracle_id": "717bbb9d-0a5b-4979-a24b-9d54aac7657a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shriekmaw",
+  "oracle_id": "717bbb9d-0a5b-4979-a24b-9d54aac7657a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 26317,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       }
+      ]
+     },
+     "name": "Bronze Sable",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Sable"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Bronze Sable",
+   "oracle_id": "f27e5e11-0ad0-448b-8760-75ed1b97e7d8",
+   "scryfall_uri": "https://scryfall.com/card/cn2/208/bronze-sable?utm_source=api"
+  },
+  "card_hash": "2c8b46c8b069394ee40e05f58ca19f0d",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "2c8b46c8b069394ee40e05f58ca19f0d",
+    "face": 0,
+    "face_name": "Bronze Sable",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Bronze Sable",
+    "oracle_id": "f27e5e11-0ad0-448b-8760-75ed1b97e7d8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Bronze Sable",
+  "oracle_id": "f27e5e11-0ad0-448b-8760-75ed1b97e7d8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 15533,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Infusion"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Foolish Fate",
+     "oracle_text": "Destroy target creature.\nInfusion — If you gained life this turn, that creature's controller loses 3 life.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Foolish Fate",
+   "oracle_id": "9c51893f-9118-4d95-b88a-e264f4cbd7a8",
+   "scryfall_uri": "https://scryfall.com/card/sos/83/foolish-fate?utm_source=api"
+  },
+  "card_hash": "23a3cce6d173707b50f6f067efb01caf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "destroy"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "kind": 52,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 13003
+          },
+          "text": "lose life"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "event_kinds": [
+          {
+           "$int": 62
+          }
+         ],
+         "kind": 8,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "text": "gained ... this turn"
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy target creature. If you gained life this turn, that creature's controller loses 3 life."
+     }
+    ],
+    "card_hash": "23a3cce6d173707b50f6f067efb01caf",
+    "face": 0,
+    "face_name": "Foolish Fate",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Foolish Fate",
+    "oracle_id": "9c51893f-9118-4d95-b88a-e264f4cbd7a8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Foolish Fate",
+  "oracle_id": "9c51893f-9118-4d95-b88a-e264f4cbd7a8"
+ }
+]

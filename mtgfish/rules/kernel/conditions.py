@@ -94,7 +94,8 @@ def _event_player(game, scope, source, event):
         if event is not None and event.kind is EventKind.ATTACKS:
             return event.amount
         if scope is PlayerScope.DEFENDING_PLAYER and game.combat is not None:
-            return game.combat.attacking.get(source, NO_PLAYER)
+            left = getattr(game.combat, "left_attacking", {})
+            return game.combat.attacking.get(source, left.get(source, (NO_PLAYER,))[0])
         return NO_PLAYER
     return None
 

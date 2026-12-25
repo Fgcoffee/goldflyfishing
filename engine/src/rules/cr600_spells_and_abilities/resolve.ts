@@ -105,7 +105,7 @@ import { addMana, manaKind, manaKindKey, poolSnapshot, type ManaKind, type ManaR
 import { greatestPayable, readsX, withX, type XChooser } from "../cr100_game_concepts/x_value";
 import { constantOf, dividesDamage, isTargeted, targetsAPlayer, targetsItsPlayer, walk } from "./effect_props";
 import { characteristicsOf, copiableCharacteristics, EFFECT_LAYERS, intrinsicAbilities, layerFor, printedCharacteristics } from "./layers";
-import { attackers } from "../cr500_turn_structure/combat";
+import { attackers, leftAttacking } from "../cr500_turn_structure/combat";
 
 const EK = {
   SEQUENCE: ir("EffectKind.SEQUENCE") as number,
@@ -470,7 +470,8 @@ function executeOneInner(resolution: Resolution, asWritten: Effect): void {
     REMEMBERING.has(kind) &&
     effect.targets != null &&
     !isPerPlayerSacrifice(effect) &&
-    !(NAMING_ONLY.has(kind) && flag(effect.targets.source_only))
+    !(NAMING_ONLY.has(kind) && flag(effect.targets.source_only)) &&
+    !(kind === EK.SACRIFICE && flag(effect.targets.source_only) && remembersTheEvents(resolution))
   ) {
     // Captured before it runs: what dies to it is what the next sentence means (CR 400.7).
     // Peeking must not spend the target cursor.
@@ -500,6 +501,16 @@ const REMEMBERING: ReadonlySet<number> = new Set(
 const NAMING_ONLY: ReadonlySet<number> = new Set(
   ["MODIFY_PT", "GRANT_ABILITY", "RESTRICTION"].map((n) => ir(`EffectKind.${n}` as never) as number),
 );
+
+/**
+ * "When a nonblack creature enters, sacrifice this enchantment. If you do,
+ * destroy that creature." (Grave Peril, Lunar Force, Angelic Renewal): the
+ * trigger is about another object, and its own sacrifice isn't "that creature".
+ */
+function remembersTheEvents(resolution: Resolution): boolean {
+  const about = triggerEventOf(resolution)?.objectId ?? NO_OBJECT;
+  return about !== NO_OBJECT && about !== resolution.source && resolution.remembered.length > 0 && !resolution.remembered.includes(resolution.source);
+}
 
 /** "Each opponent sacrifices a creature": named players choosing from their own. */
 export function isPerPlayerSacrifice(effect: Effect): boolean {
@@ -727,10 +738,10 @@ function lastKnown(resolution: Resolution, id: ObjectId, owner: boolean): Player
 /** "Defending player" (CR 506.2, 802.2a), from the source or the triggering attacker. */
 function defendingPlayersOf(resolution: Resolution): PlayerId[] {
   const attacks = attackers(resolution.game);
-  if (attacks.size === 0) return [];
   const e = triggerEventOf(resolution);
   for (const id of [resolution.source, e?.objectId ?? NO_OBJECT]) {
-    const defender = attacks.get(id);
+    // CR 508.5: or the player it was attacking before it left combat.
+    const defender = attacks.get(id) ?? leftAttacking(resolution.game).get(id)?.[0];
     if (defender !== undefined) return [defender];
   }
   const defenders = [...new Set(attacks.values())];

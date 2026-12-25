@@ -208,8 +208,13 @@ def _spell_instead(spell_line: tuple[Line, int] | None, line: Line, *, is_perman
     before it: the two are read as one, and the "instead" folds the earlier
     instruction into its otherwise branch. Only for a paragraph unread on its
     own, after a spell paragraph read whole, and only when the joined text
-    reads whole with that fold; ``None`` otherwise."""
-    if spell_line is None or is_permanent or line.kind is not LineKind.SPELL or "instead" not in line.text.lower():
+    reads whole with that fold; ``None`` otherwise. "Destroy target creature.
+    / Infusion - If you gained life this turn, that creature's controller
+    loses 3 life." (Foolish Fate) is joined the same way: "that creature" is
+    the one the paragraph before it targets."""
+    said = line.text.lower()
+    refers = re.search(r"\bthat (?:creature|permanent|planeswalker|artifact|player|opponent)(?:'s)?\b", said) is not None
+    if spell_line is None or is_permanent or line.kind is not LineKind.SPELL or not ("instead" in said or refers):
         return None
     scratch = ParsedFace()
     joined = _parse_line(Line(spell_line[0].text + " " + line.text, LineKind.SPELL), scratch, is_permanent=is_permanent)
@@ -218,7 +223,7 @@ def _spell_instead(spell_line: tuple[Line, int] | None, line: Line, *, is_perman
     ability = joined[0]
     if ability.kind is not AbilityKind.SPELL or ability.unparsed or has_unread_placeholder(ability):
         return None
-    if not any(node.kind is EffectKind.CONDITIONAL and node.otherwise for effect in ability.effects for node in effect.walk()):
+    if "instead" in said and not any(node.kind is EffectKind.CONDITIONAL and node.otherwise for effect in ability.effects for node in effect.walk()):
         return None
     return ability
 

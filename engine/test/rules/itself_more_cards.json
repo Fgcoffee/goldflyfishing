@@ -1,0 +1,876 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 26656,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Grave Peril",
+     "oracle_text": "When a nonblack creature enters, sacrifice this enchantment. If you do, destroy that creature.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grave Peril",
+   "oracle_id": "f5a74cee-6b17-4ed4-bc05-94fac53f87d7",
+   "scryfall_uri": "https://scryfall.com/card/c15/128/grave-peril?utm_source=api"
+  },
+  "card_hash": "f7465d0f36b962fb85075df7798bee82",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 31,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "sacrifice"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 29,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "destroy"
+         }
+        ],
+        "kind": 204,
+        "text": "if you do"
+       }
+      ],
+      "kind": 2,
+      "text": "When a nonblack creature enters, sacrifice this enchantment. If you do, destroy that creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "colors_none": 4,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "types_all": 4
+       },
+       "text": "whenever something enters"
+      }
+     }
+    ],
+    "card_hash": "f7465d0f36b962fb85075df7798bee82",
+    "face": 0,
+    "face_name": "Grave Peril",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grave Peril",
+    "oracle_id": "f5a74cee-6b17-4ed4-bc05-94fac53f87d7"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grave Peril",
+  "oracle_id": "f5a74cee-6b17-4ed4-bc05-94fac53f87d7"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 21644,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Lunar Force",
+     "oracle_text": "When an opponent casts a spell, sacrifice this enchantment and counter that spell.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Lunar Force",
+   "oracle_id": "31b18e10-c74d-4384-a0e2-def0b3ec4799",
+   "scryfall_uri": "https://scryfall.com/card/emn/68/lunar-force?utm_source=api"
+  },
+  "card_hash": "ef612440e3a346f1ba578567db65406b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 31,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "sacrifice"
+       },
+       {
+        "$": "Effect",
+        "kind": 100,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "counter"
+       }
+      ],
+      "kind": 2,
+      "text": "When an opponent casts a spell, sacrifice this enchantment and counter that spell.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 1
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "ef612440e3a346f1ba578567db65406b",
+    "face": 0,
+    "face_name": "Lunar Force",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lunar Force",
+    "oracle_id": "31b18e10-c74d-4384-a0e2-def0b3ec4799"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lunar Force",
+  "oracle_id": "31b18e10-c74d-4384-a0e2-def0b3ec4799"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 8410,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Angelic Renewal",
+     "oracle_text": "Whenever a creature is put into your graveyard from the battlefield, you may sacrifice this enchantment. If you do, return that card to the battlefield.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Angelic Renewal",
+   "oracle_id": "f86bcdde-8b1f-4efa-a01d-39e09dc826d0",
+   "scryfall_uri": "https://scryfall.com/card/uma/10/angelic-renewal?utm_source=api"
+  },
+  "card_hash": "bf9e91bc1e7cfc028d9c213bc4d3cf20",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 33,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "return",
+          "zone": 2
+         }
+        ],
+        "kind": 204,
+        "text": "if you do"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a creature is put into your graveyard from the battlefield, you may sacrifice this enchantment. If you do, return that card to the battlefield.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "owner": 1,
+        "types_all": 4
+       },
+       "text": "whenever something is put into a graveyard",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "bf9e91bc1e7cfc028d9c213bc4d3cf20",
+    "face": 0,
+    "face_name": "Angelic Renewal",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Angelic Renewal",
+    "oracle_id": "f86bcdde-8b1f-4efa-a01d-39e09dc826d0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Angelic Renewal",
+  "oracle_id": "f86bcdde-8b1f-4efa-a01d-39e09dc826d0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 32348,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Flame-Kin War Scout",
+     "oracle_text": "When another creature enters, sacrifice this creature. If you do, this creature deals 4 damage to that creature.",
+     "power": "2",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elemental",
+       "Scout"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Flame-Kin War Scout",
+   "oracle_id": "b00171b4-d1be-47e9-9293-ea57092f196b",
+   "scryfall_uri": "https://scryfall.com/card/dis/61/flame-kin-war-scout?utm_source=api"
+  },
+  "card_hash": "51b44a7d6c7f75175c7542c41766fd74",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 31,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "sacrifice"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 4
+          },
+          "kind": 50,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "deal damage"
+         }
+        ],
+        "kind": 204,
+        "text": "if you do"
+       }
+      ],
+      "kind": 2,
+      "text": "When another creature enters, sacrifice this creature. If you do, this creature deals 4 damage to that creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "other_than_source": true,
+        "types_all": 4
+       },
+       "text": "whenever something enters"
+      }
+     }
+    ],
+    "card_hash": "51b44a7d6c7f75175c7542c41766fd74",
+    "face": 0,
+    "face_name": "Flame-Kin War Scout",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Flame-Kin War Scout",
+    "oracle_id": "b00171b4-d1be-47e9-9293-ea57092f196b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Flame-Kin War Scout",
+  "oracle_id": "b00171b4-d1be-47e9-9293-ea57092f196b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 4829,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Blight"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Sinister Gnarlbark",
+     "oracle_text": "At the beginning of your end step, draw a card and blight 1. (Put a -1/-1 counter on a creature you control.)",
+     "power": "0",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Treefolk",
+       "Warlock"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Sinister Gnarlbark",
+   "oracle_id": "fcd2142e-ba84-4693-9b29-ecc43feba2b8",
+   "scryfall_uri": "https://scryfall.com/card/ecc/12/sinister-gnarlbark?utm_source=api"
+  },
+  "card_hash": "e07e27e28187776178ddd234ce40ddc1",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "-1/-1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "types_all": 4
+        },
+        "text": "blight"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your end step, draw a card and blight 1.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         129
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of end step"
+      }
+     }
+    ],
+    "card_hash": "e07e27e28187776178ddd234ce40ddc1",
+    "face": 0,
+    "face_name": "Sinister Gnarlbark",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sinister Gnarlbark",
+    "oracle_id": "fcd2142e-ba84-4693-9b29-ecc43feba2b8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sinister Gnarlbark",
+  "oracle_id": "fcd2142e-ba84-4693-9b29-ecc43feba2b8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 23518,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Hesitation",
+     "oracle_text": "When a player casts a spell, sacrifice this enchantment and counter that spell.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Hesitation",
+   "oracle_id": "11eb31d9-cbcb-4ec5-abab-dfa646addbba",
+   "scryfall_uri": "https://scryfall.com/card/sth/33/hesitation?utm_source=api"
+  },
+  "card_hash": "fa97d61133c8b1169aab338282c926cd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 31,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "sacrifice"
+       },
+       {
+        "$": "Effect",
+        "kind": 100,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "counter"
+       }
+      ],
+      "kind": 2,
+      "text": "When a player casts a spell, sacrifice this enchantment and counter that spell.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "fa97d61133c8b1169aab338282c926cd",
+    "face": 0,
+    "face_name": "Hesitation",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hesitation",
+    "oracle_id": "11eb31d9-cbcb-4ec5-abab-dfa646addbba"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hesitation",
+  "oracle_id": "11eb31d9-cbcb-4ec5-abab-dfa646addbba"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 2229,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Shock",
+     "oracle_text": "Shock deals 2 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Shock",
+   "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+   "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+  },
+  "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to any target."
+     }
+    ],
+    "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+    "face": 0,
+    "face_name": "Shock",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shock",
+    "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shock",
+  "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+ }
+]

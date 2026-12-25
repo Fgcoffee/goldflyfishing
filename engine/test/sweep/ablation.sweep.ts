@@ -286,14 +286,18 @@ function playAbility(game: Game, card: GameObject): Record<string, string> | nul
   const { intervening_if: _asked, ...trigger } = (ability.trigger ?? { $: "TriggerCondition" }) as Json;
   const now = { ...ability, kind: TRIGGERED, trigger } as unknown as Ability;
   game.pendingTriggers.push(pendingTrigger(card.id, now, happened, 0) as never);
+  // Gone before targets are chosen: as a target it would only make the ability do nothing.
+  const paidLooked = characteristicsOf(game, paidWith);
+  moveObject(game, paidWith, Zone.GRAVEYARD);
+  const mine = game.pendingTriggers.filter((t) => (t as { source?: number }).source === card.id);
+  game.pendingTriggers = mine.slice(0, 1);
   if (putTriggersOnStack(game) === 0) return null;
   const onStack = game.objects.get(game.stack[game.stack.length - 1]!)!;
   onStack.xValue = 2;
   // It is both the ability's and the source's (casting.ts).
   onStack.costPaidObjects = [paidWith.id];
   card.costPaidObjects = [paidWith.id];
-  game.costPaidLastKnown.set(paidWith.id, characteristicsOf(game, paidWith));
-  moveObject(game, paidWith, Zone.GRAVEYARD);
+  game.costPaidLastKnown.set(paidWith.id, paidLooked);
   for (let i = 0; i < 30 && game.stack.length > 0 && !game.gameOver; i += 1) {
     resolveTop(game);
     settle(game);
@@ -478,7 +482,7 @@ it("plays every card with and without each instruction", () => {
             tried += 1;
             const keys = [...new Set([...Object.keys(full), ...Object.keys(less)].filter((key) => full[key] !== less[key]).map((key) => key.replace(/^\w+:/, "")))];
             if (keys.length === 0) continue;
-            if (CHANGES) changed.push({ name: doc.name, kind: effect.kind, targets: effect.targets ?? null, players: effect.players ?? null, line: ability.text, diff: facts(less, full, keys, doc.name) });
+            if (CHANGES) changed.push({ name: doc.name, variant: v.name, kind: effect.kind, targets: effect.targets ?? null, players: effect.players ?? null, line: ability.text, diff: facts(less, full, keys, doc.name) });
             const visible = keys.filter((key) => !key.startsWith("~"));
             differs = visible.length > 0 ? "yes" : keys.join(",");
             if (visible.length > 0) break;

@@ -159,6 +159,11 @@ export function attackers(game: Game): ReadonlyMap<ObjectId, PlayerId> {
   return (game.combat as Combat | null)?.attacking ?? new Map();
 }
 
+/** What each attacker that has left combat was attacking (CR 508.5). */
+export function leftAttacking(game: Game): ReadonlyMap<ObjectId, readonly [PlayerId, ObjectId]> {
+  return (game.combat as Combat | null)?.leftAttacking ?? new Map();
+}
+
 // -- declaring attackers (CR 508)
 
 /** CR 508.1: the active player declares attackers, as a turn-based action. */

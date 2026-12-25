@@ -745,9 +745,36 @@ def _or_colours(stream: Stream) -> Color:
     return Color.NONE
 
 
+def _another_negation(stream: Stream) -> bool:
+    """Whether a comma and one more "non-" word come next: "nonartifact*,
+    nonblack* creature" (Shriekmaw), "nonland*, nontoken* permanent",
+    "non-Vampire*, non-Werewolf*, ...". Said with no conjunction, each word
+    narrows the same noun. "Nonwhite, nonblue, or ..." would be a list of
+    alternatives and is left alone."""
+    if stream.peek().text != ",":
+        return False
+    word = stream.peek(1)
+    lower = word.lower
+    if not lower.startswith("non") or stream.peek(2).lower == "or":
+        return False
+    if stream.peek(2).text == "," and stream.peek(3).lower == "or":
+        return False
+    base = lower[3:].lstrip("-")
+    return (
+        base in TYPE_WORDS
+        or base in SUPERTYPE_WORDS
+        or base in COLOUR_WORDS
+        or base in ("token", "tokens", "attacking", "blocking")
+        or singular(word.text[3:].lstrip("-")) is not None
+    )
+
+
 def _qualifiers(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
     """Supertypes, colours and token-ness, in any order and any number."""
+    start = stream.mark()
     while True:
+        if stream.mark() != start and _another_negation(stream):
+            stream.skip_punct(",")
         token = stream.peek()
         word = token.lower
 
@@ -768,14 +795,10 @@ def _qualifiers(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
         if negated and base in TYPE_WORDS:
             # "nonartifact, nonland card" - a *conjunction* of negations,
             # which is why it has no "or" anywhere and why the disjunction
-            # reader cannot have it. Each one narrows the same filter.
+            # reader cannot have it. Each one narrows the same filter
+            # (``_another_negation`` crosses the comma).
             stream.next()
             spec = replace(spec, types_none=spec.types_none | TYPE_WORDS[base])
-            look = stream.mark()
-            stream.skip_punct(",")
-            nxt = stream.peek().lower
-            if not (nxt.startswith("non") and nxt[3:].lstrip("-") in TYPE_WORDS):
-                stream.reset(look)
             continue
 
         if base in SUPERTYPE_WORDS:

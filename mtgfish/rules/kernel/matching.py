@@ -465,6 +465,10 @@ def _defending_players(game: Game, source: ObjectId) -> tuple[PlayerId, ...]:
     attacking = getattr(combat, "attacking", None) or {}
     if source in attacking:
         return (attacking[source],)
+    left = getattr(combat, "left_attacking", None) or {}
+    if source in left:
+        # CR 508.5: the player it was attacking before it left combat.
+        return (left[source][0],)
     defenders = tuple(dict.fromkeys(attacking.values()))
     return defenders if len(defenders) == 1 else ()
 

@@ -327,6 +327,15 @@ def execute_one(resolution: Resolution, effect: Effect) -> None:
     _execute_one(resolution, effect)
 
 
+def _remembers_the_events(resolution: Resolution) -> bool:
+    """"When a nonblack creature enters, sacrifice this enchantment. If you
+    do, destroy that creature." (Grave Peril): the trigger is about another
+    object, and its own sacrifice isn't "that creature"."""
+    about = getattr(_trigger_event(resolution), "object_id", NO_OBJECT)
+    remembered = resolution.remembered
+    return about != NO_OBJECT and about != resolution.source and bool(remembered) and resolution.source not in remembered
+
+
 def _execute_one(resolution: Resolution, effect: Effect) -> None:
     executor = EXECUTORS.get(effect.kind)
     if executor is None:
@@ -345,6 +354,11 @@ def _execute_one(resolution: Resolution, effect: Effect) -> None:
         and effect.targets is not None
         and not _is_per_player_sacrifice(effect)
         and not (effect.kind in _NAMING_ONLY and effect.targets.source_only)
+        and not (
+            effect.kind is EffectKind.SACRIFICE
+            and effect.targets.source_only
+            and _remembers_the_events(resolution)
+        )
     ):
         # Captured *before* the effect runs: an object that dies to it is
         # exactly the one the next sentence wants to talk about, and after
@@ -680,12 +694,14 @@ def _defending_players(resolution: Resolution) -> list[PlayerId]:
     game = resolution.game
     combat = getattr(game, "combat", None)
     attacking = getattr(combat, "attacking", None) or {}
-    if not attacking:
-        return []
+    left = getattr(combat, "left_attacking", None) or {}
     event = _trigger_event(resolution)
     for object_id in (resolution.source, getattr(event, "object_id", NO_OBJECT)):
         if object_id in attacking:
             return [attacking[object_id]]
+        if object_id in left:
+            # CR 508.5: the player it was attacking before it left combat.
+            return [left[object_id][0]]
     defenders = list(dict.fromkeys(attacking.values()))
     return defenders if len(defenders) == 1 else []
 

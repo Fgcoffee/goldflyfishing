@@ -710,7 +710,8 @@ def _afflict(instance: KeywordInstance) -> tuple[Ability, ...]:
             ),
             Effect(
                 EffectKind.LOSE_LIFE,
-                players=EACH_OPPONENT,
+                # The one player it is attacking, not each opponent (CR 508.5a).
+                players=PlayerFilter(PlayerScope.DEFENDING_PLAYER),
                 amount=Value.of(max(1, instance.amount)),
             ),
             text=instance.text or f"Afflict {instance.amount}",

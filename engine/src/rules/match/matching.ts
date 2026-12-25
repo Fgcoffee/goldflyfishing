@@ -61,6 +61,8 @@ function isOfType(chars: Characteristics, wanted: string): boolean {
  */
 export interface CombatView {
   readonly attacking: ReadonlyMap<ObjectId, PlayerId>;
+  /** What each attacker that left combat was attacking (CR 508.5): [player, permanent]. */
+  readonly leftAttacking?: ReadonlyMap<ObjectId, readonly [PlayerId, ObjectId]>;
   readonly attackingPermanent?: ReadonlyMap<ObjectId, ObjectId>;
   readonly blockers?: ReadonlyMap<ObjectId, readonly ObjectId[]>;
   readonly blocking: ReadonlyMap<ObjectId, readonly ObjectId[]>;
@@ -404,7 +406,8 @@ function controllerMatches(
 export function defendingPlayers(game: Game, source: ObjectId): PlayerId[] {
   const combat = combatOf(game);
   if (combat === null) return [];
-  const attacked = combat.attacking.get(source);
+  // CR 508.5: or the player it was attacking before it left combat.
+  const attacked = combat.attacking.get(source) ?? combat.leftAttacking?.get(source)?.[0];
   if (attacked !== undefined) return [attacked];
   const defenders = [...new Set(combat.attacking.values())];
   return defenders.length === 1 ? defenders : [];

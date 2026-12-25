@@ -1385,3 +1385,10 @@ Before each commit I compared the old parser's readings of every card that moved
 - Experience, energy and rad counters go on players (CR 122.1, 107.14, 728.1). The number is worked out as the ability resolves (CR 608.2h).
 - "A spell with {X}" reads the X chosen as it was cast (CR 107.3e, 107.3f). "While" and "during" beside a trigger are part of the event and are not asked again on resolution (CR 603.2).
 - TOOL: with `SWEEP_CHANGES=1` the sweep also writes what each instruction changed, so a change the ability's words don't speak of can be looked for. The first sweep only saw instructions that did nothing. F164 was one that did too much.
+
+**What the sweep found by asking what each ability changed (25 Dec):**
+- F167 (fixed): "defending player" was lost once the attacker had left combat. Thraximundar destroyed in response to its trigger made nobody sacrifice, or the wrong player when only one other creature was still attacking. It is still the player it was attacking (CR 508.5).
+- F168 (fixed): Afflict cost each opponent life. It is the one defending player (CR 702.130a, 508.5a).
+- F169 (fixed): after "sacrifice this enchantment. If you do", "that creature" was the enchantment, so Grave Peril destroyed nothing (also Flame-Kin War Scout, Angelic Renewal, Lunar Force, Hesitation). The object the trigger was about is still the one named.
+- F170 (fixed): blighting targeted its creature. CR 701.68a names no target, so "draw a card and blight 1" draws the card with no creature there, and the creature is chosen on resolution (CR 608.2d).
+- F171 (fixed): "nonartifact, nonblack creature" (Shriekmaw, Bone Shredder, Expunge), "nonland, nontoken permanent" and lists of "non-" subtypes weren't read. Each word narrows the same noun.

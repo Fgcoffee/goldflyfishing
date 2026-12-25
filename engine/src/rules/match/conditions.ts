@@ -94,7 +94,7 @@ function playersAsked(game: Game, spec: PlayerFilter, options: HoldsOptions): Pl
     case PlayerScope.DEFENDING_PLAYER:
       // CR 508.5: the player it attacked, though it may have left combat.
       if (event?.kind === EventKind.ATTACKS) return one(event.amount as PlayerId);
-      return one(combatOf(game)?.attacking.get(options.source ?? NO_OBJECT) as PlayerId | undefined);
+      return one((combatOf(game)?.attacking.get(options.source ?? NO_OBJECT) ?? combatOf(game)?.leftAttacking?.get(options.source ?? NO_OBJECT)?.[0]) as PlayerId | undefined);
     default:
       return resolvePlayers(game, spec, { controller: options.controller ?? NO_PLAYER });
   }
