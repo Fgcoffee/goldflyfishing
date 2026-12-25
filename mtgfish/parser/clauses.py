@@ -5803,6 +5803,10 @@ def _if_condition(stream: Stream) -> Effect | None:
     inner = parse_effects(stream)
     if inner is None:
         return None
+    if any(e.kind is EffectKind.CONDITIONAL and e.otherwise and e.text == "if" and e.condition.kind is condition.kind for e in inner[1:]):
+        # "If it was a creature card, A. If it was a land card, B. Otherwise,
+        # C." (Misfortune Teller): C is for neither, which isn't read.
+        return None
     return Effect(
         EffectKind.CONDITIONAL,
         condition=condition,

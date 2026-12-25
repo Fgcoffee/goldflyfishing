@@ -2730,5 +2730,379 @@
   "ir_version": 2,
   "name": "Decree of Justice",
   "oracle_id": "67a98359-6f02-4556-ad47-c01b643686d6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 10766,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Druidic Satchel",
+     "oracle_text": "{2}, {T}: Reveal the top card of your library. If it's a creature card, create a 1/1 green Saproling creature token. If it's a land card, put that card onto the battlefield under your control. If it's a noncreature, nonland card, you gain 2 life.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Druidic Satchel",
+   "oracle_id": "75a4ddf5-1b3c-4dde-a6e4-4346e46cebf1",
+   "scryfall_uri": "https://scryfall.com/card/c21/241/druidic-satchel?utm_source=api"
+  },
+  "card_hash": "b9e05a3955bb27e36042b84212ab1217",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "keywords": [
+         "reveal"
+        ],
+        "kind": 10001,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "reveal the top"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "colors": 16,
+           "power": {
+            "$": "Value",
+            "constant": 1
+           },
+           "subtypes": [
+            "Saproling"
+           ],
+           "toughness": {
+            "$": "Value",
+            "constant": 1
+           }
+          }
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "types_all": 4,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "it is ..."
+        },
+        "kind": 1,
+        "text": "if"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 33,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "put onto the battlefield",
+          "zone": 2
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "types_all": 16,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "it is ..."
+        },
+        "kind": 1,
+        "text": "if"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "kind": 51,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "gain life"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "types_none": 20,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "it is ..."
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 1,
+      "text": "{2}, {T}: Reveal the top card of your library. If it's a creature card, create a 1/1 green Saproling creature token. If it's a land card, put that card onto the battlefield under your control. If it's a noncreature, nonland card, you gain 2 life."
+     }
+    ],
+    "card_hash": "b9e05a3955bb27e36042b84212ab1217",
+    "face": 0,
+    "face_name": "Druidic Satchel",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Druidic Satchel",
+    "oracle_id": "75a4ddf5-1b3c-4dde-a6e4-4346e46cebf1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Druidic Satchel",
+  "oracle_id": "75a4ddf5-1b3c-4dde-a6e4-4346e46cebf1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 10,
+   "commander_legal": true,
+   "edhrec_rank": 23592,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Kicker"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Fires of Victory",
+     "oracle_text": "Kicker {2}{U} (You may pay an additional {2}{U} as you cast this spell.)\nIf this spell was kicked, draw a card. Fires of Victory deals damage to target creature or planeswalker equal to the number of cards in your hand.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Fires of Victory",
+   "oracle_id": "d6afb1a9-c9ed-4a56-ba7d-700ab71f2e0d",
+   "scryfall_uri": "https://scryfall.com/card/dmu/123/fires-of-victory?utm_source=api"
+  },
+  "card_hash": "d9f4d0fb80a1daeb11cfe599af4fa964",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 2,
+             "kind": 0,
+             "text": "{2}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 2,
+             "kind": 2,
+             "text": "{U}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "keyword": "Kicker",
+       "optional": true,
+       "text": "Kicker {2}{U}"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "keyword": "Kicker",
+      "kind": 3,
+      "text": "Kicker {2}{U}"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 14,
+         "text": "it was kicked"
+        },
+        "kind": 1,
+        "text": "if"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "owner": 1,
+          "zones": {
+           "$set": [
+            1
+           ]
+          }
+         },
+         "kind": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_any": 36
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 0,
+      "text": "If this spell was kicked, draw a card. this deals damage to target creature or planeswalker equal to the number of cards in your hand."
+     }
+    ],
+    "card_hash": "d9f4d0fb80a1daeb11cfe599af4fa964",
+    "face": 0,
+    "face_name": "Fires of Victory",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Fires of Victory",
+    "oracle_id": "d6afb1a9-c9ed-4a56-ba7d-700ab71f2e0d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Fires of Victory",
+  "oracle_id": "d6afb1a9-c9ed-4a56-ba7d-700ab71f2e0d"
  }
 ]

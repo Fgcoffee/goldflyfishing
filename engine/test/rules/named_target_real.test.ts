@@ -223,3 +223,31 @@ describe("one verb, several targets (CR 115.3)", () => {
     expect(b.game.battlefield.every((id) => !b.game.objects.get(id)!.tapped)).toBe(true);
   });
 });
+
+describe("two questions in a row (CR 608.2c, F182)", () => {
+  const satchel = (top: string): { life: number; play: string[] } => {
+    const b = board();
+    const bag = b.play("Druidic Satchel");
+    library(b, top);
+    addMana(player(b.game, 0).manaPool, manaKind(0), 2);
+    const before = player(b.game, 0).life;
+    const act = legalActions(b.game, 0).find((a) => a.kind === ActionKind.ACTIVATE_ABILITY && a.source === bag.id)!;
+    expect(perform(b.game, 0, act)).toBe(true);
+    resolveAll(b);
+    return { life: player(b.game, 0).life - before, play: inPlay(b, 0).filter((n) => n !== "Druidic Satchel") };
+  };
+  it("Druidic Satchel: a creature, a land, or neither", () => {
+    expect(satchel("Forest")).toEqual({ life: 0, play: ["Forest"] });
+    expect(satchel("Divination")).toEqual({ life: 2, play: [] });
+    expect(satchel("Grizzly Bears").life).toBe(0);
+    expect(satchel("Grizzly Bears").play).toHaveLength(1);
+  });
+
+  it("Fires of Victory: the damage, not kicked", () => {
+    const b = board();
+    const bear = b.play("Grizzly Bears", 1);
+    for (let i = 0; i < 2; i += 1) b.hand("Forest");
+    cast(b, "Fires of Victory", [[bear.id]]);
+    expect(inPlay(b, 1)).toEqual([]);
+  });
+});
