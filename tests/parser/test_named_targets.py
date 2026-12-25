@@ -111,12 +111,13 @@ def test_two_questions_in_a_row_are_two(card_db):
     assert [e.kind for e in ability.effects].count(EffectKind.CONDITIONAL) == 3
 
 
-@pytest.mark.parametrize(("name", "kind"), [("Fires of Victory", "DAMAGE"), ("Prophecy", "SHUFFLE")])
-def test_a_sentence_about_nothing_before_it_is_not_asked(card_db, name, kind):
-    """Fires of Victory deals its damage kicked or not (auditor's F182)."""
+@pytest.mark.parametrize("name", ["Scavenging Ooze", "Nissa's Revelation"])
+def test_both_halves_of_a_sentence_stay_in_its_question(card_db, name):
+    """"If it was a creature card, put a +1/+1 counter on this creature and you gain 1 life."""
     from mtgfish.parser.compile import parse_card
 
-    assert kind in [e.kind.name for a in parse_card(card_db.lookup(name)).faces[0].abilities for e in a.effects]
+    asked = [e for a in parse_card(card_db.lookup(name)).faces[0].abilities for e in a.effects if e.kind is EffectKind.CONDITIONAL]
+    assert [len(e.children) for e in asked] == [2]
 
 
 def test_a_triggers_own_if_covers_all_of_it(card_db):
