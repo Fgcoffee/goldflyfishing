@@ -103,10 +103,24 @@ def test_a_target_for_a_dice_roll_keeps_its_named_kind(card_db):
     assert "choose-targets-for-later" in rules
 
 
-@pytest.mark.xfail(strict=True, reason="F182: the second \"If\" is read as part of the first one's instructions")
 def test_two_questions_in_a_row_are_two(card_db):
     """Druidic Satchel: a land card isn't also a creature card (CR 608.2c)."""
     from mtgfish.parser.compile import parse_card
 
     [ability] = parse_card(card_db.lookup("Druidic Satchel")).faces[0].abilities
     assert [e.kind for e in ability.effects].count(EffectKind.CONDITIONAL) == 3
+
+
+@pytest.mark.parametrize(("name", "kind"), [("Fires of Victory", "DAMAGE"), ("Prophecy", "SHUFFLE")])
+def test_a_sentence_about_nothing_before_it_is_not_asked(card_db, name, kind):
+    """Fires of Victory deals its damage kicked or not (auditor's F182)."""
+    from mtgfish.parser.compile import parse_card
+
+    assert kind in [e.kind.name for a in parse_card(card_db.lookup(name)).faces[0].abilities for e in a.effects]
+
+
+def test_a_triggers_own_if_covers_all_of_it(card_db):
+    from mtgfish.parser.compile import parse_card
+
+    (ability,) = [a for a in parse_card(card_db.lookup("Loyal Unicorn")).faces[0].abilities if "combat" in a.text]
+    assert len(ability.effects) == 1  # CR 603.4
