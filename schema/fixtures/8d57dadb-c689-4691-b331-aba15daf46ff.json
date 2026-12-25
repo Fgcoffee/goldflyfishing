@@ -59,7 +59,7 @@
    "face": 0,
    "face_name": "Delina, Wild Mage",
    "card_hash": "cfbbf9e413c883d90598c5c777ca0509",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -68,8 +68,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-triggered-roll-a-d",
-       "text": "roll a d 20 ."
+       "rule": "choose-targets-for-later",
+       "text": "choose target creature you control, then roll a d 20."
       }
      ],
      "text": "Whenever this attacks, choose target creature you control, then roll a d20.",
@@ -114,25 +114,8 @@
      "text": "15 - 20 | Create one of those tokens. You may roll again."
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Whenever this attacks, choose target creature you control, then roll a d20.",
-     "reason": "not fully consumed",
-     "consumed": 11,
-     "remaining": [
-      "roll",
-      "a",
-      "d",
-      "20",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }
