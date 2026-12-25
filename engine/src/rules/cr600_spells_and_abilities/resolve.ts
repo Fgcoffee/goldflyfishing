@@ -2954,6 +2954,21 @@ registerExecutor(ir("EffectKind.PUT_ON_LIBRARY"), (resolution, effect) => {
   const keywords = list(effect.keywords);
   const onTop = num(effect.amount?.constant) >= 0 && !keywords.includes("bottom");
   const objects = objectsOf(resolution, effect).slice();
+  const nth = onTop ? num(effect.amount2?.constant) : 0;
+  if (nth > 1) {
+    // "into its owner's library third from the top": N - 1 cards above it, or
+    // the bottom of a library with fewer than N cards (CR 401.7). Python `_do_put_on_library`.
+    for (const obj of objects) {
+      const lib = player(game, obj.owner).library;
+      if (isLive(obj) && obj.zone === Zone.LIBRARY && lib.includes(obj.id)) {
+        lib.splice(lib.indexOf(obj.id), 1);
+        lib.splice(Math.min(nth - 1, lib.length), 0, obj.id);
+      } else {
+        moveObject(game, obj, Zone.LIBRARY, { toPlayer: obj.owner, position: Math.min(nth - 1, lib.length) });
+      }
+    }
+    return;
+  }
   revealIfSaid(resolution, effect, objects);
   if (keywords.includes("random")) shuffle(game.rng, objects);
   for (const owner of new Set(objects.map((o) => o.owner))) {
