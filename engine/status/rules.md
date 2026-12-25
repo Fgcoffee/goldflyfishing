@@ -1823,14 +1823,13 @@ things, which I haven't started (for the auditor to decide):
   opponent", so Stampede Surfer makes no tokens there; this is tested in TS
   only.
 - **Targets (25 Dec): move-described-target, first part (CR 115.1).** The
-  noun reader takes a list of negated subtypes, "non-Vampire, non-Werewolf,
-  non-Zombie creature", as one filter, the way it already took
-  "nonartifact, nonland" (Victim of Night, Power Word Kill). It also reads
-  "that's one or more colors" as coloured (CR 105.2; Reach of Shadows, and
-  outside this placeholder Ugin, the Spirit Dragon's -X, Ugin, the
-  Ineffable, Ugin, Eye of the Storms, Ugin's Construct, Devourer of Destiny,
-  Peter Parker's web-slinging grant). 11 changed: 10 from unread or a
-  placeholder to read, and Titans' Nest from one unread name to another.
+  noun reader reads "that's one or more colors" as coloured (CR 105.2;
+  Reach of Shadows, and outside this placeholder Ugin, the Spirit Dragon's
+  -X, Ugin, the Ineffable, Ugin, Eye of the Storms, Ugin's Construct,
+  Devourer of Destiny, Peter Parker's web-slinging grant): 8 from unread or
+  a placeholder to read, and Titans' Nest from one unread name to another.
+  Lists of negations ("non-Vampire, non-Werewolf, non-Zombie", Victim of
+  Night, Power Word Kill) are the coordinator's `_another_negation`.
   Still on the placeholder (76 cards where it's the only blocker):
   flicker "with a +1/+1 counter on it" (Daydream, Spaceshift, Planar
   Incision; returning with counters is its own placeholder), "spell or

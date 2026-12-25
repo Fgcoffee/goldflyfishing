@@ -809,13 +809,6 @@ def _qualifiers(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
             if subtype is not None:
                 stream.next()
                 spec = replace(spec, subtypes_none=spec.subtypes_none + (subtype,))
-                # "non-Vampire, non-Werewolf, non-Zombie creature" (Victim of
-                # Night): a conjunction of negations, as "nonartifact, nonland".
-                look = stream.mark()
-                stream.skip_punct(",")
-                nxt = stream.peek()
-                if not (nxt.lower.startswith("non-") and singular(nxt.text[4:]) is not None):
-                    stream.reset(look)
                 continue
 
         if base == "colorless":

@@ -1,7 +1,5 @@
-"""move-described-target on a Python board: targets the noun reader now
-scopes (CR 115.1) - "target non-Vampire, non-Werewolf, non-Zombie creature"
-(each negation narrows the same filter) and "target creature that's one or
-more colors" (CR 105.2)."""
+"""move-described-target on a Python board: a target the noun reader now
+scopes (CR 115.1), "target creature that's one or more colors" (CR 105.2)."""
 
 from __future__ import annotations
 
@@ -20,16 +18,6 @@ def _offered(card_db, spell_name, *creatures):
     spell = board._place(spell_name, 0, Zone.HAND)
     found = set(_candidates_for(board.game, spell, effect, PlayerId(0)))
     return [board.chars(o).name for o in placed if o.id in found]
-
-
-def test_victim_of_night_skips_each_named_subtype(card_db):
-    offered = _offered(card_db, "Victim of Night", "Grizzly Bears", "Gravecrawler", "Vampire Nighthawk")
-    assert offered == ["Grizzly Bears"]
-
-
-def test_power_word_kill_skips_angels_demons_devils_dragons(card_db):
-    offered = _offered(card_db, "Power Word Kill", "Grizzly Bears", "Serra Angel", "Shivan Dragon")
-    assert offered == ["Grizzly Bears"]
 
 
 def test_reach_of_shadows_needs_a_coloured_creature(card_db):
