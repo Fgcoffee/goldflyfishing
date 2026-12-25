@@ -56,3 +56,22 @@ def test_afflict_names_the_defending_player():
 
     (ability,) = _afflict(KeywordInstance("Afflict", amount=3))
     assert ability.effects[0].players.scope is PlayerScope.DEFENDING_PLAYER
+
+
+@pytest.mark.parametrize(
+    "text, acts",
+    [
+        ("Creatures your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof.", ["TARGET_DESPITE_HEXPROOF"]),
+        ("Your opponents and permanents your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof.", ["TARGET_DESPITE_HEXPROOF", "TARGET_PLAYER_DESPITE_HEXPROOF"]),
+        ("Creatures your opponents control can be the targets of spells and abilities as though they didn't have hexproof. Ward abilities of those creatures don't trigger.", ["TARGET_DESPITE_HEXPROOF", "WARD_TRIGGERS"]),
+    ],
+)
+def test_as_though_they_had_no_hexproof(text, acts):
+    """CR 609.4, 702.11e: Glaring Spotlight, Kaya, Nowhere to Run."""
+    from mtgfish.parser.compile import ParsedFace, _parse_line, split_abilities
+
+    (line,) = split_abilities(text, is_permanent=True)
+    (ability,) = _parse_line(line, ParsedFace(), is_permanent=True)
+    found = [r for top in ability.effects for e in top.walk() for r in e.restrictions]
+    assert [r.act.name for r in found] == acts
+    assert all("Hexproof" not in (r.subject.has_keyword if r.subject else ()) for r in found)

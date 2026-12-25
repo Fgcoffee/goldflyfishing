@@ -1,0 +1,1370 @@
+[
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 6599,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Glaring Spotlight",
+     "oracle_text": "Creatures your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof.\n{3}, Sacrifice this artifact: Creatures you control gain hexproof until end of turn and can't be blocked this turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Glaring Spotlight",
+   "oracle_id": "21570481-190e-4cfa-a5fd-a0642e2af569",
+   "scryfall_uri": "https://scryfall.com/card/gtc/229/glaring-spotlight?utm_source=api"
+  },
+  "card_hash": "3ba2527f12f5cd6f1ab1b3c93ae6d0e8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 43,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "controller": 2,
+           "types_all": 4
+          },
+          "text": "be targeted as though they didn't have hexproof"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 2,
+         "types_all": 4
+        },
+        "text": "be targeted as though they didn't have hexproof"
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 3,
+            "kind": 0,
+            "text": "{3}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 10,
+         "text": "sacrifice this"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "drawback"
+        ],
+        "kind": 998,
+        "rule": "unread-activated-cant-be-blocked",
+        "text": "can't be blocked this turn ."
+       }
+      ],
+      "kind": 1,
+      "text": "{3}, Sacrifice this artifact: Creatures you control gain hexproof until end of turn and can't be blocked this turn."
+     }
+    ],
+    "card_hash": "3ba2527f12f5cd6f1ab1b3c93ae6d0e8",
+    "face": 0,
+    "face_name": "Glaring Spotlight",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "consumed": 10,
+      "reason": "not fully consumed",
+      "remaining": [
+       "can't",
+       "be",
+       "blocked",
+       "this",
+       "turn",
+       "."
+      ],
+      "rule": "activated",
+      "text": "{3}, Sacrifice this artifact: Creatures you control gain hexproof until end of turn and can't be blocked this turn."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Glaring Spotlight",
+    "oracle_id": "21570481-190e-4cfa-a5fd-a0642e2af569"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Glaring Spotlight",
+  "oracle_id": "21570481-190e-4cfa-a5fd-a0642e2af569"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 5,
+   "commander_legal": true,
+   "edhrec_rank": 18338,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 5,
+     "has_mana_cost": true,
+     "loyalty": "7",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 5,
+        "kind": 5,
+        "text": "{W/B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 5,
+        "kind": 5,
+        "text": "{W/B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 5,
+        "kind": 5,
+        "text": "{W/B}"
+       }
+      ]
+     },
+     "name": "Kaya, Bane of the Dead",
+     "oracle_text": "Your opponents and permanents your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof.\n−3: Exile target creature.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Kaya"
+      ],
+      "supertypes": 2,
+      "types": 32
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Kaya, Bane of the Dead",
+   "oracle_id": "29d58aa4-9a7e-4052-9b0d-fc282f1be40e",
+   "scryfall_uri": "https://scryfall.com/card/war/231/kaya-bane-of-the-dead?utm_source=api"
+  },
+  "card_hash": "2bb7e6c653d0c390762d78ee94a87c2c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 43,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "controller": 2
+          },
+          "text": "be targeted as though they didn't have hexproof"
+         },
+         {
+          "$": "Restriction",
+          "act": 44,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 3
+          },
+          "text": "be targeted as though they didn't have hexproof"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 2
+        },
+        "text": "be targeted as though they didn't have hexproof"
+       }
+      ],
+      "kind": 3,
+      "text": "Your opponents and permanents your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": -3
+         },
+         "kind": 34,
+         "text": "-3"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "exile"
+       }
+      ],
+      "is_loyalty_ability": true,
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "-3: Exile target creature.",
+      "timing": 0
+     }
+    ],
+    "card_hash": "2bb7e6c653d0c390762d78ee94a87c2c",
+    "face": 0,
+    "face_name": "Kaya, Bane of the Dead",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Kaya, Bane of the Dead",
+    "oracle_id": "29d58aa4-9a7e-4052-9b0d-fc282f1be40e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Kaya, Bane of the Dead",
+  "oracle_id": "29d58aa4-9a7e-4052-9b0d-fc282f1be40e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 3634,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Detection Tower",
+     "oracle_text": "{T}: Add {C}.\n{1}, {T}: Until end of turn, your opponents and creatures your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Detection Tower",
+   "oracle_id": "93695c16-c441-492d-af12-b57df9739846",
+   "scryfall_uri": "https://scryfall.com/card/m19/249/detection-tower?utm_source=api"
+  },
+  "card_hash": "fe82abdc85f95f83edc0e9ea18315011",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 1,
+          "kind": 151,
+          "restrictions": [
+           {
+            "$": "Restriction",
+            "act": 43,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "subject": {
+             "$": "ObjectFilter",
+             "controller": 2,
+             "types_all": 4
+            },
+            "text": "be targeted as though they didn't have hexproof"
+           },
+           {
+            "$": "Restriction",
+            "act": 44,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 3
+            },
+            "text": "be targeted as though they didn't have hexproof"
+           }
+          ],
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 2,
+           "types_all": 4
+          },
+          "text": "be targeted as though they didn't have hexproof"
+         }
+        ],
+        "duration": 1,
+        "kind": 0,
+        "text": "for a duration"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}, {T}: Until end of turn, your opponents and creatures your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof."
+     }
+    ],
+    "card_hash": "fe82abdc85f95f83edc0e9ea18315011",
+    "face": 0,
+    "face_name": "Detection Tower",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Detection Tower",
+    "oracle_id": "93695c16-c441-492d-af12-b57df9739846"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Detection Tower",
+  "oracle_id": "93695c16-c441-492d-af12-b57df9739846"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 2912,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flash"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Nowhere to Run",
+     "oracle_text": "Flash\nWhen this enchantment enters, target creature an opponent controls gets -3/-3 until end of turn.\nCreatures your opponents control can be the targets of spells and abilities as though they didn't have hexproof. Ward abilities of those creatures don't trigger.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Nowhere to Run",
+   "oracle_id": "da82ca96-a613-4d00-9e6b-1fece4fc23d0",
+   "scryfall_uri": "https://scryfall.com/card/dsk/111/nowhere-to-run?utm_source=api"
+  },
+  "card_hash": "8e9b8b5d07ba4e855cbdf694af57556f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flash",
+      "kind": 3,
+      "text": "Flash"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -3
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": -3
+        },
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 2,
+         "types_all": 4
+        },
+        "text": "gets -3/-3"
+       }
+      ],
+      "kind": 2,
+      "text": "When this enchantment enters, target creature an opponent controls gets -3/-3 until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 151,
+          "restrictions": [
+           {
+            "$": "Restriction",
+            "act": 43,
+            "subject": {
+             "$": "ObjectFilter",
+             "controller": 2,
+             "types_all": 4
+            },
+            "text": "be targeted as though they didn't have hexproof"
+           }
+          ],
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 2,
+           "types_all": 4
+          },
+          "text": "be targeted as though they didn't have hexproof"
+         },
+         {
+          "$": "Effect",
+          "kind": 150,
+          "restrictions": [
+           {
+            "$": "Restriction",
+            "act": 45,
+            "subject": {
+             "$": "ObjectFilter",
+             "controller": 2,
+             "types_all": 4
+            },
+            "text": "can't trigger ward"
+           }
+          ],
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 2,
+           "types_all": 4
+          },
+          "text": "can't trigger ward"
+         }
+        ],
+        "kind": 0,
+        "text": "be targeted as though they didn't have hexproof"
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures your opponents control can be the targets of spells and abilities as though they didn't have hexproof. Ward abilities of those creatures don't trigger."
+     }
+    ],
+    "card_hash": "8e9b8b5d07ba4e855cbdf694af57556f",
+    "face": 0,
+    "face_name": "Nowhere to Run",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Nowhere to Run",
+    "oracle_id": "da82ca96-a613-4d00-9e6b-1fece4fc23d0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Nowhere to Run",
+  "oracle_id": "da82ca96-a613-4d00-9e6b-1fece4fc23d0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 18,
+   "commander_legal": true,
+   "edhrec_rank": 11623,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 18,
+     "has_mana_cost": true,
+     "keywords": [
+      "Hexproof"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 18,
+        "kind": 5,
+        "text": "{G/U}"
+       }
+      ]
+     },
+     "name": "Slippery Bogle",
+     "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Beast"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Slippery Bogle",
+   "oracle_id": "f64878c1-1fba-44f7-a24f-d24bef2e03ae",
+   "scryfall_uri": "https://scryfall.com/card/uma/223/slippery-bogle?utm_source=api"
+  },
+  "card_hash": "67c19bce71cbd2e98c6954da278acc9e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Hexproof",
+      "kind": 3,
+      "text": "Hexproof"
+     }
+    ],
+    "card_hash": "67c19bce71cbd2e98c6954da278acc9e",
+    "face": 0,
+    "face_name": "Slippery Bogle",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Slippery Bogle",
+    "oracle_id": "f64878c1-1fba-44f7-a24f-d24bef2e03ae"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Slippery Bogle",
+  "oracle_id": "f64878c1-1fba-44f7-a24f-d24bef2e03ae"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 17526,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Hexproof from",
+      "Hexproof",
+      "First strike"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Knight of Grace",
+     "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)\nHexproof from black (This creature can't be the target of black spells or abilities your opponents control.)\nThis creature gets +1/+0 as long as any player controls a black permanent.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Knight"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Knight of Grace",
+   "oracle_id": "7b51a979-47e0-4b98-8ec5-8064c83422e1",
+   "scryfall_uri": "https://scryfall.com/card/fdn/576/knight-of-grace?utm_source=api"
+  },
+  "card_hash": "a5bb3c5bfbde6be600d57f457172fdca",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "First strike",
+      "kind": 3,
+      "text": "First strike"
+     },
+     {
+      "$": "Ability",
+      "keyword": "Hexproof from",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "colors_any": 4,
+       "zones": {
+        "$set": []
+       }
+      },
+      "text": "Hexproof from black"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "stated-conditional-static",
+        "text": "This creature gets +1/+0 as long as any player controls a black permanent."
+       }
+      ],
+      "kind": 3,
+      "text": "This creature gets +1/+0 as long as any player controls a black permanent."
+     }
+    ],
+    "card_hash": "a5bb3c5bfbde6be600d57f457172fdca",
+    "face": 0,
+    "face_name": "Knight of Grace",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Knight of Grace",
+    "oracle_id": "7b51a979-47e0-4b98-8ec5-8064c83422e1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Knight of Grace",
+  "oracle_id": "7b51a979-47e0-4b98-8ec5-8064c83422e1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 2253,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Doom Blade",
+     "oracle_text": "Destroy target nonblack creature.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Doom Blade",
+   "oracle_id": "59e7f2ae-4535-4191-98be-3e65b6b2befa",
+   "scryfall_uri": "https://scryfall.com/card/msc/576/doom-blade?utm_source=api"
+  },
+  "card_hash": "622cd02d555933debc9c7cea314657d4",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "colors_none": 4,
+         "types_all": 4
+        },
+        "text": "destroy"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy target nonblack creature."
+     }
+    ],
+    "card_hash": "622cd02d555933debc9c7cea314657d4",
+    "face": 0,
+    "face_name": "Doom Blade",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Doom Blade",
+    "oracle_id": "59e7f2ae-4535-4191-98be-3e65b6b2befa"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Doom Blade",
+  "oracle_id": "59e7f2ae-4535-4191-98be-3e65b6b2befa"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 2229,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Shock",
+     "oracle_text": "Shock deals 2 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Shock",
+   "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+   "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+  },
+  "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to any target."
+     }
+    ],
+    "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+    "face": 0,
+    "face_name": "Shock",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shock",
+    "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shock",
+  "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 159,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Lightning Bolt",
+     "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Lightning Bolt",
+   "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+   "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+  },
+  "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 3 damage to any target."
+     }
+    ],
+    "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+    "face": 0,
+    "face_name": "Lightning Bolt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lightning Bolt",
+    "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lightning Bolt",
+  "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 7680,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Leyline of Sanctity",
+     "oracle_text": "If this card is in your opening hand, you may begin the game with it on the battlefield.\nYou have hexproof. (You can't be the target of spells or abilities your opponents control.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Leyline of Sanctity",
+   "oracle_id": "492e0e6c-8c27-4376-938b-f8a8b6205810",
+   "scryfall_uri": "https://scryfall.com/card/m20/26/leyline-of-sanctity?utm_source=api"
+  },
+  "card_hash": "a6e121f241d3e0161143f7eb56e68474",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "begin-game-on-battlefield",
+        "text": "If this card is in your opening hand, you may begin the game with it on the battlefield."
+       }
+      ],
+      "kind": 3,
+      "text": "If this card is in your opening hand, you may begin the game with it on the battlefield."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "hexproof",
+          "kind": 3,
+          "text": "hexproof"
+         }
+        ],
+        "kind": 143,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "a player gains hexproof"
+       }
+      ],
+      "kind": 3,
+      "text": "You have hexproof."
+     }
+    ],
+    "card_hash": "a6e121f241d3e0161143f7eb56e68474",
+    "face": 0,
+    "face_name": "Leyline of Sanctity",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Leyline of Sanctity",
+    "oracle_id": "492e0e6c-8c27-4376-938b-f8a8b6205810"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Leyline of Sanctity",
+  "oracle_id": "492e0e6c-8c27-4376-938b-f8a8b6205810"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 29895,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Ward"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Waterfall Aerialist",
+     "oracle_text": "Flying\nWard {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)",
+     "power": "3",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Djinn",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Waterfall Aerialist",
+   "oracle_id": "736026b2-84d4-4452-ae0d-5d1b0af0a400",
+   "scryfall_uri": "https://scryfall.com/card/stx/61/waterfall-aerialist?utm_source=api"
+  },
+  "card_hash": "2f32156456c6d55e63b1e08e9df5e568",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 100,
+          "targets": {
+           "$": "ObjectFilter",
+           "trigger_source": true,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          "text": "counter that spell or ability"
+         }
+        ],
+        "kind": 6,
+        "pay_cost": {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "kind": 0,
+           "mana": {
+            "$": "ManaCost",
+            "symbols": [
+             {
+              "$": "ManaSymbol",
+              "generic": 2,
+              "kind": 0,
+              "text": "{2}"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 4001
+        },
+        "text": "unless that player pays the ward cost"
+       }
+      ],
+      "keyword": "Ward",
+      "kind": 2,
+      "text": "Ward {2}",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         27
+        ]
+       },
+       "source": {
+        "$": "ObjectFilter",
+        "controller": 2,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever this becomes the target of a spell or ability an opponent controls"
+      }
+     }
+    ],
+    "card_hash": "2f32156456c6d55e63b1e08e9df5e568",
+    "face": 0,
+    "face_name": "Waterfall Aerialist",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Waterfall Aerialist",
+    "oracle_id": "736026b2-84d4-4452-ae0d-5d1b0af0a400"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Waterfall Aerialist",
+  "oracle_id": "736026b2-84d4-4452-ae0d-5d1b0af0a400"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ }
+]

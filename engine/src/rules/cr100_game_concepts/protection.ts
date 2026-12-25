@@ -12,6 +12,7 @@ import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, type PlayerId } from "../../kernel/ids";
 import { abilityKeyword, keywordAbilities } from "../cr200_parts_of_a_card/characteristics";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
+import { playerTargetableDespiteHexproof } from "../cr500_turn_structure/restrictions";
 import { flag, ir, list, num } from "../ir_read";
 
 const GRANT_ABILITY: number = ir("EffectKind.GRANT_ABILITY");
@@ -96,7 +97,7 @@ export function playerShieldedFrom(
   for (const ability of playerAbilities(game, playerId)) {
     const keyword = abilityKeyword(ability).toLowerCase();
     if (keyword === "shroud") return true;
-    if (keyword === "hexproof" && sourceController !== playerId) return true;
+    if (keyword === "hexproof" && sourceController !== playerId && !playerTargetableDespiteHexproof(game, playerId, sourceController)) return true;
     if (keyword === "protection" && source !== null && ability.quality != null && sourceMatches(game, source, ability.quality)) {
       return true;
     }

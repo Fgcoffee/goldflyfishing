@@ -895,13 +895,18 @@ def player_shielded_from(game: Game, player_id, source_obj, source_controller) -
     damage by, this source: protection from a quality it has (CR 702.16b,
     702.16e), hexproof against an opponent's source (702.11b), shroud
     (702.18a)."""
+    from ..cr500_turn_structure.restrictions import targetable_despite_hexproof
     from ..kernel.matching import matches
 
     for ability in player_abilities(game, player_id):
         keyword = ability.keyword.lower()
         if keyword == "shroud":
             return True
-        if keyword == "hexproof" and source_controller != player_id:
+        if (
+            keyword == "hexproof"
+            and source_controller != player_id
+            and not targetable_despite_hexproof(game, player_id, source_controller)
+        ):
             return True
         if (
             keyword == "protection"

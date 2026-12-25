@@ -4332,6 +4332,52 @@ def _doesnt_untap(stream: Stream) -> Effect | None:
 # ---------------------------------------------------------------------------
 
 
+@clause("targets-despite-hexproof")
+def _targets_despite_hexproof(stream: Stream) -> Effect | None:
+    """"Your opponents and permanents your opponents control with hexproof
+    can be the targets of spells and abilities you control as though they
+    didn't have hexproof." (Kaya, Detection Tower, Glaring Spotlight)
+
+    A permission (CR 609.4): hexproof is still there for everything else.
+    "With hexproof" is left out of the subject - without hexproof there is
+    nothing to ignore - so that "hexproof from" is covered too (CR 702.11e).
+    """
+    from ..rules.cr500_turn_structure.restrictions import Act, Restriction
+
+    mark = stream.mark()
+    whom, _ = parse_player_filter(stream)
+    if whom is not None and not stream.accept("and"):
+        stream.reset(mark)
+        return None
+    subject = parse_object_filter(stream)
+    if subject is None or not stream.accept_phrase("can be the targets of spells and abilities"):
+        stream.reset(mark)
+        return None
+    yours = stream.accept_phrase("you control")
+    if not stream.accept_phrase("as though they didn't have hexproof") or (whom is not None and not yours):
+        stream.reset(mark)
+        return None
+    subject = replace(subject, has_keyword=tuple(k for k in subject.has_keyword if k.lower() != "hexproof"))
+    by = PlayerFilter(PlayerScope.YOU) if yours else None
+    text = "be targeted as though they didn't have hexproof"
+    permissions = [Restriction(act=Act.TARGET_DESPITE_HEXPROOF, subject=subject, players=by, text=text)]
+    if whom is not None:
+        permissions.append(Restriction(act=Act.TARGET_PLAYER_DESPITE_HEXPROOF, players=whom, text=text))
+    allowed = Effect(EffectKind.PERMISSION, targets=subject, restrictions=tuple(permissions), text=text)
+    look = stream.mark()
+    if whom is None and stream.accept(".") and stream.accept_phrase("ward abilities of those creatures don't trigger"):
+        # Nowhere to Run's second sentence, about the same creatures.
+        quiet = "can't trigger ward"
+        ban = Restriction(act=Act.WARD_TRIGGERS, subject=subject, text=quiet)
+        return Effect(
+            EffectKind.SEQUENCE,
+            children=(allowed, Effect(EffectKind.RESTRICTION, targets=subject, restrictions=(ban,), text=quiet)),
+            text=text,
+        )
+    stream.reset(look)
+    return allowed
+
+
 @clause("as-though-flash")
 def _as_though_flash(stream: Stream) -> Effect | None:
     """"You may cast spells as though they had flash." (CR 113.6, CR 307.1).

@@ -1349,12 +1349,16 @@ def _has_protection_from(
         controller = source.controller
     if chars.has_keyword("Shroud"):
         return True
-    if chars.has_keyword("Hexproof") and target.controller != controller:
-        return True
+    from ..cr500_turn_structure.restrictions import targetable_despite_hexproof
 
-    # CR 702.11c: "hexproof from [quality]" only stops sources with it.
+    # CR 702.11e: "as though it didn't have hexproof" covers "hexproof from".
+    if chars.has_keyword("Hexproof") and target.controller != controller:
+        if not targetable_despite_hexproof(game, target, controller):
+            return True
+
+    # CR 702.11d: "hexproof from [quality]" only stops sources with it.
     for ability in chars.keyword_abilities("Hexproof from"):
-        if target.controller == controller:
+        if target.controller == controller or targetable_despite_hexproof(game, target, controller):
             continue
         if ability.quality is None or matches(game, source, ability.quality):
             return True

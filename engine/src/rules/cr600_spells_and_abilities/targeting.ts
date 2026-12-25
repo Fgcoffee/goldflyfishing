@@ -17,6 +17,7 @@ import { matchHooks } from "../../kernel/hooks";
 import { isPlayerTarget, NO_PLAYER, playerTarget, targetPlayer, type PlayerId } from "../../kernel/ids";
 import type { Agent } from "../cr100_game_concepts/priority";
 import { playerShieldedFrom, protectedFrom } from "../cr100_game_concepts/protection";
+import { targetableDespiteHexproof } from "../cr500_turn_structure/restrictions";
 import { abilityKeyword, hasKeyword, hasSubtype, keywordAbilities, type Characteristics } from "../cr200_parts_of_a_card/characteristics";
 import { emit } from "../emit";
 import { flag, ir, list, num } from "../ir_read";
@@ -455,9 +456,10 @@ export function announceTargets(game: Game, spell: GameObject, controller: Playe
 export function hasProtectionFrom(game: Game, target: GameObject, source: GameObject, controller: PlayerId = source.controller): boolean {
   const chars = characteristicsOf(game, target);
   if (hasKeyword(chars, "Shroud")) return true;
-  if (hasKeyword(chars, "Hexproof") && target.controller !== controller) return true;
+  // CR 702.11e: "as though it didn't have hexproof" covers "hexproof from".
+  if (hasKeyword(chars, "Hexproof") && target.controller !== controller && !targetableDespiteHexproof(game, target, controller)) return true;
   for (const ability of keywordAbilities(chars, "Hexproof from")) {
-    if (target.controller === controller) continue;
+    if (target.controller === controller || targetableDespiteHexproof(game, target, controller)) continue;
     const quality = ability.quality as { $?: string } | null | undefined;
     if (quality == null) return true;
     if (quality.$ === "ObjectFilter" && matchHooks().matches(game, source, ability.quality as never, {})) return true;

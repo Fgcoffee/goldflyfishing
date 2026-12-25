@@ -64,6 +64,18 @@ class Act(IntEnum):
     BE_COUNTERED = 40
     BE_TARGETED = 41
     COPY = 42
+    #: "Creatures your opponents control with hexproof can be the targets of
+    #: spells and abilities you control as though they didn't have hexproof"
+    #: (Glaring Spotlight; CR 609.4, 702.11e): a permission, whose ``subject``
+    #: is the permanents and whose ``players`` control the spells and
+    #: abilities (none named: anyone's).
+    TARGET_DESPITE_HEXPROOF = 43
+    #: The same of players with hexproof (Detection Tower, Kaya): ``players``
+    #: are the ones who can be targeted, by the permission's controller.
+    TARGET_PLAYER_DESPITE_HEXPROOF = 44
+    #: "Ward abilities of those creatures don't trigger" (Nowhere to Run): a
+    #: prohibition about the creature with ward (CR 702.21a, 603.2).
+    WARD_TRIGGERS = 45
 
     # -- permanents ---------------------------------------------------------
     UNTAP = 60
@@ -394,6 +406,25 @@ def _active(game: Game) -> list[Restriction]:
     game.restrictions_cache = out
     game.restrictions_epoch = game.epoch
     return out
+
+
+def targetable_despite_hexproof(game: Game, target, controller: PlayerId) -> bool:
+    """Whether ``controller``'s spells and abilities can target this permanent
+    (or player, by id) as though it didn't have hexproof (CR 609.4, 702.11e)."""
+    from ..kernel.conditions import holds
+    from ..kernel.gameobject import GameObject
+    from ..kernel.matching import resolve_players
+
+    if isinstance(target, GameObject):
+        return permitted(game, Act.TARGET_DESPITE_HEXPROOF, obj=target, player=controller) is not None
+    return any(
+        permission.act is Act.TARGET_PLAYER_DESPITE_HEXPROOF
+        and permission.controller == controller
+        and permission.players is not None
+        and target in resolve_players(game, permission.players, controller=permission.controller)
+        and holds(game, permission.condition, source=permission.source, controller=permission.controller)
+        for permission in _active_permissions(game)
+    )
 
 
 def permitted(

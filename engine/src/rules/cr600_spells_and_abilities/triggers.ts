@@ -20,7 +20,8 @@ import { agentFor, apnapOrder, livingPlayers, logRecord, opponents, targetedCoun
 import { counterCount, isLive, newGameObject, ObjectKind, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { allocateObjectId, allocateTimestamp, NO_OBJECT, NO_PLAYER, playerTarget, type ObjectId, type PlayerId } from "../../kernel/ids";
-import { hasKeyword, hasType } from "../cr200_parts_of_a_card/characteristics";
+import { abilityKeyword, hasKeyword, hasType } from "../cr200_parts_of_a_card/characteristics";
+import { Act, prohibited } from "../cr500_turn_structure/restrictions";
 import type { Agent } from "../cr100_game_concepts/priority";
 import { emit } from "../emit";
 import { flag, ir, irEqual, list, num, numSet } from "../ir_read";
@@ -149,6 +150,8 @@ export function collectTriggers(game: Game, e: GameEvent): void {
     if (!functionsIn(trigger).has(obj.zone) && !castTriggerOnTheStack(obj, trigger) && !castAlternativeOnTheStack(obj, trigger)) continue;
     if (!hasTheAbilityNow(game, obj, ability)) continue;
     if (!conditionMet(game, obj, trigger, e)) continue;
+    // Nowhere to Run: "Ward abilities of those creatures don't trigger."
+    if (e.kind === EventKind.TARGETED && abilityKeyword(ability) === "Ward" && prohibited(game, Act.WARD_TRIGGERS, { obj }) !== null) continue;
     found.push([obj, ability]);
   }
 

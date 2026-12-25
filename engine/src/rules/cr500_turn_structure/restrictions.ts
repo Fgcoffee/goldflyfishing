@@ -33,7 +33,7 @@ const PERMISSION: number = ir("EffectKind.PERMISSION");
 export const Act = ActValues as Readonly<Record<
   | "CAST_SPELL" | "PLAY_LAND" | "CAST_AS_THOUGH_FLASH" | "ACTIVATE_ABILITY" | "ACTIVATE_MANA_ABILITY"
   | "ACTIVATE_LOYALTY_ABILITY" | "ATTACK" | "ATTACK_PLAYER" | "ATTACK_PLANESWALKER" | "BLOCK" | "BE_BLOCKED"
-  | "BE_COUNTERED" | "BE_TARGETED" | "COPY" | "UNTAP" | "TAP" | "BE_DESTROYED" | "BE_SACRIFICED"
+  | "BE_COUNTERED" | "BE_TARGETED" | "COPY" | "TARGET_DESPITE_HEXPROOF" | "TARGET_PLAYER_DESPITE_HEXPROOF" | "WARD_TRIGGERS" | "UNTAP" | "TAP" | "BE_DESTROYED" | "BE_SACRIFICED"
   | "BE_REGENERATED" | "ENTER_BATTLEFIELD" | "LEAVE_BATTLEFIELD" | "HAVE_COUNTERS_PLACED" | "BE_EXILED"
   | "CHANGE_CONTROL" | "PHASE_OUT" | "DRAW_CARD" | "GAIN_LIFE" | "LOSE_LIFE" | "SEARCH_LIBRARY" | "WIN_GAME"
   | "LOSE_GAME" | "BE_DEALT_DAMAGE" | "SHUFFLE" | "CAST_MORE_THAN_ONE_SPELL" | "UNTAP_DURING_UNTAP_STEP"
@@ -249,6 +249,24 @@ export function permitted(game: Game, act: Act, context: ActContext = {}): Restr
     return permission;
   }
   return null;
+}
+
+/**
+ * "Creatures your opponents control with hexproof can be the targets of
+ * spells and abilities you control as though they didn't have hexproof"
+ * (Glaring Spotlight, Kaya, Detection Tower, Nowhere to Run; CR 609.4, 702.11e).
+ */
+export function targetableDespiteHexproof(game: Game, target: GameObject, controller: PlayerId): boolean {
+  return permitted(game, Act.TARGET_DESPITE_HEXPROOF, { obj: target, player: controller }) !== null;
+}
+
+/** The same of a player with hexproof (Kaya: "Your opponents and permanents your opponents control"). */
+export function playerTargetableDespiteHexproof(game: Game, target: PlayerId, controller: PlayerId): boolean {
+  return standingPermissionsInForce(game).some((p) => {
+    if (num(p.act) !== Act.TARGET_PLAYER_DESPITE_HEXPROOF || num(p.controller, NO_PLAYER) !== controller || p.players == null) return false;
+    if (!matchHooks().resolvePlayers(game, p.players, { controller }).includes(target)) return false;
+    return conditionIsAlways(p) || matchHooks().holds(game, p.condition!, { source: num(p.source, NO_OBJECT), controller });
+  });
 }
 
 /** Add a permission from a resolved spell with a duration ("this turn"). */
