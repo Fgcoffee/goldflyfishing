@@ -2116,6 +2116,40 @@ things, which I haven't started (for the auditor to decide):
   spells (Mirror Strike, Kor Chant, Harm's Way, Captain's Maneuver ...),
   the untapped Bodyguards, Treacherous Link (to a player): 7 of 21 texts (4
   of 17 wordings). Test: `damage_redirect_real.test.ts`.
+- **Built: `action-amount-replacement`, the token wordings** (25 Dec).
+  Academy Manufactor ("If you would create a Clue, Food, or Treasure
+  token, instead create one of each": each such token becomes one of each,
+  so two Manufactors make three of each, and two Foods make two of each)
+  and Bilbo ("... a Food token, instead create a Food token and a Treasure
+  token": one Treasure per Food). They join Peregrin Took / Xorn /
+  Chatterfang in `extraTokensInstead`'s rounds: CR 614.1a, 614.5 (each
+  once per event), 616.1f (the modified event is checked again). Refused
+  (10 texts): Ashiok, Eligeth, Flitwing, Ichor Elixir, Jinnie Fay,
+  Kenessos, Geordi La Forge, Melira, ... Test:
+  `action_amount_tokens_real.test.ts`.
+- **For the parser, no engine work needed (25 Dec):**
+  - `upkeep-pay-or-lose` (the five Pacts): read "At the beginning of your
+    next upkeep, pay {cost}. If you don't, you lose the game." as
+    DELAYED_TRIGGER(your next upkeep)[PAY_COST(cost), IF_YOU_DONT[
+    PLAYER_LOSES(you)]]. The engine half has run since 28 Nov
+    (`pact_upkeep.test.ts`, hand-built IR, real turns). CR 603.7, 117.3.
+  - `attack-requirement`, "Target creature attacks this turn if able"
+    (Basandra, 7 cards) and "Creatures your opponents control attack this
+    turn if able" (Bident of Thassa): the engine's attack requirement
+    (combat.ts `mustAttack`, CR 508.1d) reads the keyword "Attacks each
+    combat if able", so GRANT_ABILITY of that keyword until end of turn to
+    the target / the group works today. Doubt: a requirement from a
+    resolved effect is not an ability, so a creature that later loses all
+    abilities would wrongly lose it; rare, and the auditor may prefer an
+    engine flag instead. Iron Golem ("attacks or blocks"), Alluring Siren
+    / Dulcet Sirens ("attacks you / target opponent") are not covered.
+- **Not done yet from group 1:** `mana-at-next-main-phase` (Mana Drain
+  needs the countered spell's mana value kept for the delayed trigger),
+  `protection-from-chosen-or-each` (Commander's Plate's text overlaps
+  attached-object-static, which another builder holds), `adds-mana-described`,
+  `as-enters-do`, `unless-name-is-shared`, `enters-tapped-unless-early-turn`
+  (needs a count of each player's own turns; the kernel has only the game
+  turn number), `stated-replacement-effect`.
 - **Built: `discards-counted-cards`** (25 Dec). Windfall, Whispering
   Madness ("Each player discards their hand, then draws cards equal to the
   greatest number of cards a player discarded this way") and Dark Deal

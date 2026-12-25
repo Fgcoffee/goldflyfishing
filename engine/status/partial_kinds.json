@@ -1,4 +1,22 @@
 {
+ "action-amount-replacement": {
+  "accepted": [
+   "If you would create a Clue, Food, or Treasure token, instead create one of each.",
+   "If you would create a Food token, instead create a Food token and a Treasure token."
+  ],
+  "rejected": [
+   "If you would create one or more tokens, you may create that many Clue tokens instead.",
+   "If you would create one or more tokens, you may instead create that many 2/2 green Cat creature tokens with haste or that many 3/1 green Dog creature tokens with vigilance.",
+   "If you would get one or more poison counters, instead you get one poison counter and you can't get additional poison counters this turn.",
+   "If you would pay life while your library has at least that many cards in it, exile that many cards from the top of your library instead.",
+   "If you would proliferate, proliferate twice instead.",
+   "If you would put one or more charge counters on an artifact you control, put twice that many charge counters on that artifact instead.",
+   "If you would roll one or more planar dice, instead roll that many planar dice plus one and ignore one.",
+   "If you would roll one or more six-sided dice, instead roll them and you may exchange one result with this creature's base power or base toughness.",
+   "If you would scry a number of cards, draw that many cards instead.",
+   "If you would scry a number of cards, scry that many cards plus one instead."
+  ]
+ },
  "activate-as-though-haste": {
   "accepted": [
    "You may activate abilities of creatures you control as though those creatures had haste.",

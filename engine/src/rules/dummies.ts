@@ -49,7 +49,7 @@ import { functionsHere, standingConditionHolds } from "./static_effects";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static", "draw-more-instead", "draw-replacement", "discards-counted-cards"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static", "draw-more-instead", "draw-replacement", "discards-counted-cards", "action-amount-replacement"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -114,6 +114,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "cast-only-restriction": (e) => castRestrictionOf(String(e.text ?? "")) !== null,
   "next-time-this-turn": (e) => nextTimeShieldOf(String(e.text ?? "")) !== null,
   "extra-tokens-instead": (e) => extraTokensOf(String(e.text ?? "")) !== null,
+  "action-amount-replacement": (e) => actionAmountTokensOf(String(e.text ?? "")) !== null,
   "enters-with-counters": (e) => enteringCountersOf(String(e.text ?? "")) !== null,
   "escapes-with-counters": (e) => escapeCountersOf(String(e.text ?? "")) !== null,
   "others-enter-with-additional-counters": (e) => othersEnteringCountersOf(String(e.text ?? "")) !== null,
@@ -1104,7 +1105,30 @@ export interface ExtraTokensRule {
   readonly extra: TokenSpec;
   /** One more, or "that many" (as many as the event creates). */
   readonly thatMany: boolean;
+  /** Bilbo: one extra for each token of `onlySubtype` in the event. */
+  readonly perMatching?: boolean;
+  /** Academy Manufactor: these subtypes, each made up to the event's total of them. */
+  readonly oneOfEach?: readonly string[];
 }
+
+/**
+ * action-amount-replacement, the token wordings: Academy Manufactor ("If you
+ * would create a Clue, Food, or Treasure token, instead create one of
+ * each.": each of those tokens becomes one of each, so two Manufactors
+ * make three of each), Bilbo ("If you would create a Food token, instead
+ * create a Food token and a Treasure token."). Other texts: null.
+ */
+export function actionAmountTokensOf(text: string): ExtraTokensRule | null {
+  const t = text.trim().replace(/\.$/, "").toLowerCase();
+  if (t === "if you would create a clue, food, or treasure token, instead create one of each") {
+    return { onlySubtype: "", extra: predefinedToken("Treasure"), thatMany: false, oneOfEach: ["Clue", "Food", "Treasure"] };
+  }
+  if (t === "if you would create a food token, instead create a food token and a treasure token") {
+    return { onlySubtype: "Food", extra: predefinedToken("Treasure"), thatMany: false, perMatching: true };
+  }
+  return null;
+}
+const ACTION_AMOUNT: ReadonlySet<string> = new Set(["action-amount-replacement"]);
 
 /**
  * Read the wordings: Peregrin Took ("If one or more tokens would be created
@@ -1155,13 +1179,30 @@ export function extraTokensInstead(game: Game, controller: PlayerId, spec: Token
       const rule = extraTokensOf(String(effect.text ?? ""));
       if (rule !== null) candidates.push([obj, rule]);
     }
+    for (const effect of dummiesOf(game, obj, ACTION_AMOUNT)) {
+      const rule = actionAmountTokensOf(String(effect.text ?? ""));
+      if (rule !== null) candidates.push([obj, rule]);
+    }
   }
   for (;;) {
-    const next = candidates.find(([obj, rule]) => !done.has(obj.id) && event.some((g) => g.count > 0 && tokenMatches(g.spec, rule.onlySubtype)));
+    const matches = (g: { spec: TokenSpec; count: number }, rule: ExtraTokensRule): boolean =>
+      g.count > 0 && (rule.oneOfEach !== undefined ? rule.oneOfEach.some((k) => tokenMatches(g.spec, k)) : tokenMatches(g.spec, rule.onlySubtype));
+    const next = candidates.find(([obj, rule]) => !done.has(obj.id) && event.some((g) => matches(g, rule)));
     if (next === undefined) break;
     const [obj, rule] = next;
     done.add(obj.id);
-    const count = rule.thatMany ? event.reduce((n, g) => n + g.count, 0) : 1;
+    if (rule.oneOfEach !== undefined) {
+      // CR 614.1a: each Clue, Food or Treasure becomes one of each.
+      const total = event.filter((g) => matches(g, rule)).reduce((n, g) => n + g.count, 0);
+      for (const kind of rule.oneOfEach) {
+        const have = event.filter((g) => g.count > 0 && tokenMatches(g.spec, kind)).reduce((n, g) => n + g.count, 0);
+        if (total - have <= 0) continue;
+        event.push({ spec: predefinedToken(kind), count: total - have });
+        out.push({ source: obj.id, spec: predefinedToken(kind), count: total - have });
+      }
+      continue;
+    }
+    const count = rule.perMatching === true ? event.filter((g) => matches(g, rule)).reduce((n, g) => n + g.count, 0) : rule.thatMany ? event.reduce((n, g) => n + g.count, 0) : 1;
     event.push({ spec: rule.extra, count });
     out.push({ source: obj.id, spec: rule.extra, count });
   }
@@ -3242,7 +3283,7 @@ export function resolveDummy(
   }
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "draw-more-instead", "draw-replacement", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "attack-as-though-no-defender", "attack-block-alone-restriction"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "action-amount-replacement", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "exiled-name-cant-be-cast", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "draw-more-instead", "draw-replacement", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "attack-as-though-no-defender", "attack-block-alone-restriction"].includes(String(effect.rule))) return true;
   if (effect.rule === "players-cant-search-libraries") {
     // Shadow of Doubt: "... this turn" as a resolving instruction (Mindlock Orb is read where searches happen).
     if (/this turn/i.test(String(effect.text ?? ""))) game.turnHistory.set(SEARCH_BAN_KEY, 1);
