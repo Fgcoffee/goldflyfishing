@@ -153,13 +153,17 @@ Reading every placeholder for real is the long route to 100%. The one-stretch ph
 
 | | whole pool (32,220) | top 5,000 | top 1,000 |
 |---|---|---|---|
-| old parser, fully read | 20,332 (63.1%) | 3,270 (65.6%) | 862 (87.2%) |
-| mesh, fully read, no placeholders | 22,340 (69.3%) | 3,573 (71.7%) | 883 (89.3%) |
-| mesh, working | 20,065 (62.3%) | 3,237 (64.9%) | 861 (87.1%) |
-| **mesh, read with named placeholders** | **29,379 (91.2%)** | **4,552 (91.3%)** | **965 (97.6%)** |
-| mesh, the same, counting abilities whose instructions are all placeholders | 31,806 (98.7%) | 4,924 (98.8%) | 983 (99.4%) |
+| old parser, fully read | 24,543 (76.2%) | 3,867 (77.6%) | 906 (91.6%) |
+| mesh, fully read, no placeholders | 27,341 (84.9%) | 4,293 (86.1%) | 937 (94.7%) |
+| mesh, working | 21,736 (67.5%) | 3,461 (69.4%) | 878 (88.8%) |
+| **mesh, read with named placeholders** | **32,141 (99.8%)** | **4,973 (99.8%)** | **988 (99.9%)** |
+| mesh, the same, counting abilities whose instructions are all placeholders | 32,206 (100.0%) | 4,981 (99.9%) | 988 (99.9%) |
 
-(Cards are ranked by play rate. These are the runs of 19 Dec, at about 03:30 UTC, on commit f875cd7. On 18 Dec, at about 22:00 UTC on commit 3faecb2, the table read 20,212 / 22,181 / 19,927 / 29,211 (90.7%) / 31,804 for the whole pool, and 4,507 (90.4%) and 962 (97.3%) strict for the top 5,000 and top 1,000. At the start of that window (74a6ca9) the whole pool stood at 19,848 fully read, 21,407 mesh fully read, 19,828 working, 28,477 (88.4%) strict and 31,800 counting outlines. On 12 Dec the table read 19,841 / 21,399 / 19,820 / 28,470 (88.4%) / 31,799 for the whole pool, and 4,380 (87.9%) and 954 (96.5%) strict for the top 5,000 and top 1,000. Those were the last runs of 12 Dec, at about 23:05 UTC, on commit c2b1de0: this window's mesh wordings and the parser session's cf330b4 family kinds. The 11 Dec runs gave 26,666 (82.8%) strict and 19,610 (60.9%) fully read. The parser's fd7fcf6 (F85, F88–F90 fixes) and the rules session's later builds landed after this run. They change how cards are read and played rather than how many are read (census +7 fully read).)
+(Cards are ranked by play rate. These are the runs of 25 Dec, at about 03:45 UTC, on the parser of commit 6798de4. The strict row says that every ability is read or named, not that the card plays: 10,405 of those cards have at least one ability the engine leaves switched off, because its kind isn't built. "Working" is the row for what plays. Many of the named kinds are broad ("stated-restriction", "approximate-trigger", "stated-conditional-static", "move-described-target"): they say what sort of thing the text does, not what it does exactly.)
+
+(At the start of the 22 Dec window the table read 20,899 / 23,259 / 20,145 / 30,012 (93.1%) / 31,830 for the whole pool, and 4,645 (93.2%) and 973 (98.4%) strict for the top 5,000 and top 1,000.)
+
+(Earlier runs. On 19 Dec, at about 03:30 UTC on commit f875cd7, the table read 20,332 / 22,340 / 20,065 / 29,379 (91.2%) / 31,806 for the whole pool, and 4,552 (91.3%) and 965 (97.6%) strict for the top 5,000 and top 1,000. On 18 Dec, at about 22:00 UTC on commit 3faecb2, the table read 20,212 / 22,181 / 19,927 / 29,211 (90.7%) / 31,804 for the whole pool, and 4,507 (90.4%) and 962 (97.3%) strict for the top 5,000 and top 1,000. At the start of that window (74a6ca9) the whole pool stood at 19,848 fully read, 21,407 mesh fully read, 19,828 working, 28,477 (88.4%) strict and 31,800 counting outlines. On 12 Dec the table read 19,841 / 21,399 / 19,820 / 28,470 (88.4%) / 31,799 for the whole pool, and 4,380 (87.9%) and 954 (96.5%) strict for the top 5,000 and top 1,000. Those were the last runs of 12 Dec, at about 23:05 UTC, on commit c2b1de0: this window's mesh wordings and the parser session's cf330b4 family kinds. The 11 Dec runs gave 26,666 (82.8%) strict and 19,610 (60.9%) fully read. The parser's fd7fcf6 (F85, F88–F90 fixes) and the rules session's later builds landed after this run. They change how cards are read and played rather than how many are read (census +7 fully read).)
 
 **19 Dec (window 01:40–04:00 UTC).** Strict reads went from 29,211 (90.7%) to 29,379 (91.2%), +168. Fully read (old parser) rose by 120, mesh fully read by 159 and working by 138. Every change was measured before and after on the cards it touches; only one card was lost and not won back (Storrev, Devkarin Lich, whose "that wasn't put there this combat" now reaches the mesh as an unread hole).
 
@@ -232,7 +236,7 @@ On 12 Dec, strict reads had risen by 1,804 cards since 11 Dec. This window's mes
 
 Doubling or switching "its" power needs care. The normalizer turns the card's own name into "its" ("double Tifa Lockhart's power"), and in the engine a triggered ability's "it" is the trigger's object, which for landfall is the land. So "its" is the card itself unless an attack trigger has just named the creature ("whenever a Mutant you control attacks, double its power").
 
-The strict share went 79.9% (9 Dec) → 81.7% (interim, 18:54, mostly the condition glue) → 82.8% (11 Dec) → 88.4% (12 Dec) → 90.7% (18 Dec) → 91.2% (19 Dec). Fully read went 59.4% → 60.9%, and working 59.0% → 60.0%.
+The strict share went 79.9% (9 Dec) → 81.7% (interim, 18:54, mostly the condition glue) → 82.8% (11 Dec) → 88.4% (12 Dec) → 90.7% (18 Dec) → 91.2% (19 Dec) → 93.1% (22 Dec) → 99.8% (25 Dec). Fully read (old parser) went 59.4% → 60.9% → 76.2% (25 Dec), and working 59.0% → 60.0% → 67.5% (25 Dec).
 
 Earlier, on 9 Dec, the strict share went 78.2% → 78.4% (absorb retry) → 78.6% (rephrasings) → 79.1% (the parser's named kinds) → 79.9% (the evening's wordings).
 
