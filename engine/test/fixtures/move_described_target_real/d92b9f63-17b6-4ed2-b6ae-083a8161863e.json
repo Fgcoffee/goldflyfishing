@@ -1,0 +1,84 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d92b9f63-17b6-4ed2-b6ae-083a8161863e",
+ "name": "Victim of Night",
+ "card_hash": "8c4f742283eba349cf6051ee89e59d3b",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d92b9f63-17b6-4ed2-b6ae-083a8161863e",
+  "name": "Victim of Night",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Victim of Night",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 64
+    },
+    "oracle_text": "Destroy target non-Vampire, non-Werewolf, non-Zombie creature.",
+    "colors": 4
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 10144,
+  "scryfall_uri": "https://scryfall.com/card/ddq/67/victim-of-night?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d92b9f63-17b6-4ed2-b6ae-083a8161863e",
+   "name": "Victim of Night",
+   "face": 0,
+   "face_name": "Victim of Night",
+   "card_hash": "8c4f742283eba349cf6051ee89e59d3b",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 29,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "subtypes_none": [
+         "Vampire",
+         "Werewolf",
+         "Zombie"
+        ]
+       },
+       "is_targeted": true,
+       "text": "destroy"
+      }
+     ],
+     "text": "Destroy target non-Vampire, non-Werewolf, non-Zombie creature."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

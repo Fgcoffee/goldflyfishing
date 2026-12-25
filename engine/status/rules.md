@@ -1822,6 +1822,24 @@ things, which I haven't started (for the auditor to decide):
   Python's REPEAT doesn't go through players one at a time for "for each
   opponent", so Stampede Surfer makes no tokens there; this is tested in TS
   only.
+- **Targets (25 Dec): move-described-target, first part (CR 115.1).** The
+  noun reader takes a list of negated subtypes, "non-Vampire, non-Werewolf,
+  non-Zombie creature", as one filter, the way it already took
+  "nonartifact, nonland" (Victim of Night, Power Word Kill). It also reads
+  "that's one or more colors" as coloured (CR 105.2; Reach of Shadows, and
+  outside this placeholder Ugin, the Spirit Dragon's -X, Ugin, the
+  Ineffable, Ugin, Eye of the Storms, Ugin's Construct, Devourer of Destiny,
+  Peter Parker's web-slinging grant). 11 changed: 10 from unread or a
+  placeholder to read, and Titans' Nest from one unread name to another.
+  Still on the placeholder (76 cards where it's the only blocker):
+  flicker "with a +1/+1 counter on it" (Daydream, Spaceshift, Planar
+  Incision; returning with counters is its own placeholder), "spell or
+  permanent" (Venser, Shaper Savant, Divide by Zero), "card with flashback
+  you own from exile" (Rootcoil Creeper, Runic Repetition), "all other ...
+  with the same name" (Maelstrom Pulse, the Echoing cycle), "enchanted
+  permanent" as a target (Venomous Vines, Cut the Earthly Bond), "power or
+  toughness 4 or greater", "non-outlaw", and the "if it ..." checks at
+  resolution (Fatal Push, Prismatic Ending).
 - **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
   blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
   both engines once for each (blocker, attacker) pair with the attacker as
