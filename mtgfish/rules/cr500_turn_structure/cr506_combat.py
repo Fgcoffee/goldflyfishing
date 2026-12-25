@@ -494,6 +494,39 @@ def _forced_defender(game: Game, obj: GameObject, active: PlayerId) -> int | Non
     return opponents[0]
 
 
+def _defender_condition_holds(game: Game, obj: GameObject, player: PlayerId) -> bool:
+    """"This creature can't attack unless defending player controls a blue
+    permanent" (Whimwader), "... can't attack if defending player controls an
+    untapped land" (Veteran Brawlers): a restriction on attacking asked of
+    each player it could attack (CR 508.1c). The parser reads only a
+    described permanent into ``targets``; one it did not describe stays
+    unread, so a placeholder without ``targets`` is not asked here."""
+    from ..cr600_spells_and_abilities.abilities import AbilityKind
+    from ..cr600_spells_and_abilities.effects import EffectKind
+    from ..kernel.matching import matches
+
+    for ability in game.characteristics(obj).abilities:
+        if ability.kind is not AbilityKind.STATIC or ability.unparsed:
+            continue
+        for effect in ability.effects:
+            if (
+                effect.kind is not EffectKind.DUMMY
+                or effect.rule != "attack-only-if-defender-controls"
+                or effect.targets is None
+            ):
+                continue
+            controls = any(
+                (p := game.objects.get(pid)) is not None
+                and p.controller == player
+                and not p.phased_out
+                and matches(game, p, effect.targets, source=obj.id, controller=obj.controller)
+                for pid in game.battlefield
+            )
+            if controls == ("if" in effect.keywords):
+                return False
+    return True
+
+
 def _attack_is_permitted(game: Game, obj: GameObject, defender: int) -> bool:
     """Restrictions on attacking (CR 508.1d)."""
     if not can_attack(game, obj):
@@ -506,6 +539,8 @@ def _attack_is_permitted(game: Game, obj: GameObject, defender: int) -> bool:
     from .restrictions import Act, prohibited
 
     player, permanent = _resolve_defender(game, defender)
+    if not _defender_condition_holds(game, obj, player):
+        return False
     if permanent == NO_OBJECT:
         if prohibited(game, Act.ATTACK_PLAYER, obj=obj, player=player) is not None:
             return False

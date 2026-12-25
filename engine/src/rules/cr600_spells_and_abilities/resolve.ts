@@ -29,7 +29,7 @@ import { sacrificeBlockersAtEndOfCombat, tempt } from "../cr700_additional_rules
 import { openAttraction, rollToVisit } from "../cr700_additional_rules/attractions";
 import { action, ActionKind } from "../cr100_game_concepts/priority";
 import { timesPaid, WARPED } from "../cr700_additional_rules/paid_costs";
-import { delayedTrigger, pendingTrigger } from "./triggers";
+import { type DelayedTrigger, delayedTrigger, pendingTrigger } from "./triggers";
 import { CastError } from "./cast_error";
 import { castSpell, playLand } from "./casting";
 import { aboutPlayer, candidatesFor, eachSeat, targetedNodes, type Announcer } from "./targeting";
@@ -242,10 +242,15 @@ export function registerExecutor(kind: number, executor: Executor): void {
   EXECUTORS.set(kind, executor);
 }
 
+/** "Destroy target creature *and target land*": the same instruction, at the same time, on one more target (CR 115.3). */
+const destroys = (effect: Effect): boolean =>
+  num(effect.kind) === EK.DESTROY || (num(effect.kind) === EK.SEQUENCE && list(effect.children).length > 0 && list(effect.children).every(destroys));
+const isOneMoreTarget = (effect: Effect | undefined): boolean => effect !== undefined && list(effect.keywords).includes("and target");
+
 /** Run effects in order (CR 608.2a); each is its own event batch (CR 608.2c, 603.2c). */
 export function execute(resolution: Resolution, effects: readonly Effect[]): void {
   effects.forEach((effect, index) => {
-    resolution.game.eventBatch += 1;
+    if (!isOneMoreTarget(effect)) resolution.game.eventBatch += 1;
     const following = effects[index + 1];
     const asked = following !== undefined && ASKS_WHETHER_DONE.has(num(following.kind)) && !ASKS_WHETHER_DONE.has(num(effect.kind));
     // What an earlier "may" came to says nothing about this one; a "may" or a
@@ -259,7 +264,7 @@ export function execute(resolution: Resolution, effects: readonly Effect[]): voi
     const step = again ? { remembered: resolution.remembered, didIt: resolution.didIt } : null;
     if (step !== null) resolution.remembered = resolution.remembered.slice();
     // CR 701.19c: "Destroy all creatures. They can't be regenerated."
-    if (num(effect.kind) === EK.DESTROY && forbidsRegeneratingThem(effects.slice(index + 1, index + 2))) {
+    if (destroys(effect) && forbidsRegeneratingThem(effects.slice(index + 1).filter((e) => !isOneMoreTarget(e)).slice(0, 1))) {
       resolution.unregenerable = true;
       try {
         executeOne(resolution, effect);
@@ -486,7 +491,7 @@ function executeOneInner(resolution: Resolution, asWritten: Effect): void {
     executor(resolution, effect);
     // "Create a token that's a copy of target creature. Sacrifice it ...": the token, not what was copied.
     if (kind === CREATE_TOKEN && resolution.remembered !== earlier) return;
-    if (actedOn.length > 0 || chosenObjects) resolution.remembered = actedOn;
+    if (actedOn.length > 0 || chosenObjects) resolution.remembered = isOneMoreTarget(effect) ? [...earlier, ...actedOn] : actedOn;
     return;
   }
   executor(resolution, effect);
@@ -500,6 +505,7 @@ const REMEMBERING: ReadonlySet<number> = new Set(
     "PUT_ONTO_BATTLEFIELD", "CREATE_TOKEN", "ADD_COUNTERS", "GAIN_CONTROL", "COPY_PERMANENT",
     "SEARCH_LIBRARY", "DAMAGE", "MOVE_ZONE", "PUT_ON_LIBRARY", "COUNTER_SPELL", "REGENERATE",
     "DOUBLE_COUNTERS", "CHANGE_TARGETS", "MODIFY_PT", "GRANT_ABILITY", "DESIGNATE", "RESTRICTION", "GOAD",
+    "NOTHING", // "Choose target creature.": named, with nothing done to it
   ].map((n) => ir(`EffectKind.${n}` as never) as number),
 );
 /** Remembering kinds that only describe; about the source itself they leave "that spell" alone. */
@@ -877,7 +883,10 @@ function asThatPlayer<T>(resolution: Resolution, pid: PlayerId, fn: () => T): T 
 
 /** The amount for one player: "for each creature they control" counts that player's. */
 function amountFor(resolution: Resolution, effect: Effect, pid: PlayerId, once: number): number {
-  if (readsThatPlayer(effect.amount)) return asThatPlayer(resolution, pid, () => amountOf(resolution, effect));
+  // "You create X tokens, where X is the number of artifacts *that player* controls" (Curious
+  // Herd): the player named before. An instruction to you never calls you "that player".
+  const toYou = effect.players == null || num(effect.players.scope) === PS.YOU;
+  if (readsThatPlayer(effect.amount) && !toYou) return asThatPlayer(resolution, pid, () => amountOf(resolution, effect));
   // "Each opponent loses half their life, rounded up" (Quietus Spike; CR
   // 107.1a): a player's own number, for each player the effect acts on. A
   // player-scoped value (life, cards in hand, poison, energy) whose players
@@ -1310,7 +1319,12 @@ registerExecutor(ir("EffectKind.UNLESS_PAYS"), (resolution, effect) => {
 });
 
 const doNothing: Executor = () => {};
-registerExecutor(ir("EffectKind.NOTHING"), doNothing);
+/** Nothing; but "Choose target creature." / "Choose target opponent." spends its target and names it for what follows. */
+registerExecutor(ir("EffectKind.NOTHING"), (resolution, effect) => {
+  if (!isTargeted(effect)) return;
+  if (effect.targets != null) objectsOf(resolution, effect);
+  else playersOf(resolution, effect);
+});
 // A static ability read by the trigger collector rather than resolved.
 registerExecutor(ir("EffectKind.EXTRA_TRIGGER"), doNothing);
 
@@ -1459,6 +1473,8 @@ registerExecutor(ir("EffectKind.DELAYED_TRIGGER"), (resolution, effect) => {
   // fixed now: what the delayed ability remembers. Python `_do_delayed_trigger`.
   const about = effect.targets != null && flag(effect.targets.trigger_source) ? objectsOf(resolution, effect).map((o) => o.id) : undefined;
   createDelayedTrigger(resolution, effect.trigger, list(effect.children), { repeating: flag(effect.repeats), remembered: about });
+  // "Whenever you cast a creature spell this turn" (CR 603.7b).
+  if (num(effect.duration) === ir("Duration.END_OF_TURN")) (resolution.game.delayedTriggers.at(-1) as DelayedTrigger).lastTurn = resolution.game.turn;
 });
 
 const isAlways = (c: Condition | null | undefined): boolean => c == null || num(c.kind) === ir("ConditionKind.ALWAYS");

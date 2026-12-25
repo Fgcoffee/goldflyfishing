@@ -194,8 +194,59 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
         for ability in abilities
     ]
     abilities = [_static_that_acts(_inert_to_placeholders(ability)) for ability in abilities]
+    if not is_permanent:
+        abilities = [_sets_up_a_delayed_trigger(ability, result) for ability in abilities]
     result.abilities = tuple(_refuse_borrowed_kicker(abilities, result))
     return result
+
+
+#: "Whenever you cast a creature spell this turn, ...": when, then what.
+_WHEN_THIS_TURN = re.compile(r"^(when|whenever)\b[^,.]*\bthis turn,", re.IGNORECASE)
+
+#: What a delayed trigger is asked about as it watches (both engines'
+#: ``collectDelayed``); a condition that says more isn't read here.
+_DELAYED_ASKS = frozenset({"event_kinds", "subject", "source", "to_player", "players", "uses_last_known_information", "text"})
+
+
+def _sets_up_a_delayed_trigger(ability: Ability, result: ParsedFace) -> Ability:
+    """"Whenever you cast a creature spell this turn, draw a card" on an
+    instant or sorcery (Glimpse of Nature) is an instruction followed as the
+    spell resolves: it creates a delayed triggered ability (CR 603.7) that
+    lasts until the turn ends (CR 603.7b-c). Read as a triggered ability of
+    the card it could never trigger, the card being in no zone it works from
+    (CR 113.6). "When target creature dies this turn" (Graceful Reprieve)
+    names its target in the condition, which isn't read."""
+    from dataclasses import fields
+
+    from ..rules.cr600_spells_and_abilities.abilities import TriggerCondition
+    from ..rules.kernel.enums import Duration
+
+    if ability.kind is not AbilityKind.TRIGGERED or ability.unparsed or ability.trigger is None:
+        return ability
+    said = _WHEN_THIS_TURN.match(ability.text or "")
+    if said is None:
+        return ability
+    trigger = ability.trigger
+    plain = TriggerCondition(event_kinds=trigger.event_kinds)
+    if " target " in said.group(0) or any(
+        f.name not in _DELAYED_ASKS and getattr(trigger, f.name) != getattr(plain, f.name) for f in fields(trigger)
+    ):
+        result.failures.append(ParseFailure(ability.text, "a delayed trigger's condition", rule="delayed-this-turn"))
+        return Ability.unreadable(ability.text)
+    return Ability(
+        kind=AbilityKind.SPELL,
+        effects=(
+            Effect(
+                EffectKind.DELAYED_TRIGGER,
+                trigger=trigger,
+                children=ability.effects,
+                repeats=said.group(1).lower() == "whenever",
+                duration=Duration.END_OF_TURN,
+                text="until end of turn, whenever",
+            ),
+        ),
+        text=ability.text,
+    )
 
 
 def _spell_instead(spell_line: tuple[Line, int] | None, line: Line, *, is_permanent: bool) -> Ability | None:
@@ -3319,8 +3370,10 @@ def _inert_to_placeholders(ability: Ability) -> Ability:
         )
 
     swapped = tuple(swap(e) for e in ability.effects)
-    if ability.keyword and len(swapped) == 1 and (named := whole(ability.text)) is not None:
-        # "Ward - Collect evidence 4": the keyword reads, its cost is a named kind
+    whole_unread = ability.kind is AbilityKind.STATIC and swapped[0].kind is EffectKind.DUMMY and swapped[0].rule.startswith(UNREAD_PREFIX)
+    if (ability.keyword or whole_unread) and len(swapped) == 1 and (named := whole(ability.text)) is not None:
+        # "Ward - Collect evidence 4": the keyword reads, its cost is a named kind.
+        # "If you would lose the game, instead ...": the outline alone says less.
         flags = body_flags(named.name, ability.text)
         swapped = (Effect(EffectKind.DUMMY, rule=named.name, text=ability.text, keywords=flags),)
     return replace(ability, effects=swapped)

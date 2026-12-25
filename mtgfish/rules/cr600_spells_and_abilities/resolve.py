@@ -230,6 +230,8 @@ _REMEMBERING = frozenset(
         EffectKind.SACRIFICE,
         EffectKind.TAP,
         EffectKind.UNTAP,
+        # "Choose target creature.": named, with nothing done to it.
+        EffectKind.NOTHING,
         # Provoke's "if you do, untap that creature" (CR 702.39a).
         EffectKind.BLOCKS_SOURCE_IF_ABLE,
         EffectKind.RETURN_TO_HAND,
@@ -388,7 +390,8 @@ def _execute_one(resolution: Resolution, effect: Effect) -> None:
             # ...": the token, not what was copied.
             return
         if acted_on or chosen_objects:
-            resolution.remembered = acted_on
+            # "Destroy target creature and target land": "they" is both.
+            resolution.remembered = [*earlier, *acted_on] if "and target" in effect.keywords else acted_on
         return
 
     executor(resolution, effect)
@@ -1011,7 +1014,14 @@ def _do_unless_pays(resolution: Resolution, effect: Effect) -> None:
 
 
 def _do_nothing(resolution: Resolution, effect: Effect) -> None:
-    return
+    """Nothing; but "Choose target creature." / "Choose target opponent."
+    spends its target, and names it for what follows."""
+    if not effect.is_targeted:
+        return
+    if effect.targets is not None:
+        _objects(resolution, effect)
+    else:
+        _players(resolution, effect)
 
 
 # ---------------------------------------------------------------------------
@@ -1690,6 +1700,8 @@ def _do_delayed_trigger(resolution: Resolution, effect: Effect) -> None:
         repeating=effect.repeats,
         remembered=about,
     )
+    if effect.duration is Duration.END_OF_TURN:
+        resolution.game.delayed_triggers[-1].last_turn = resolution.game.turn
 
 
 def _do_replacement(resolution: Resolution, effect: Effect) -> None:

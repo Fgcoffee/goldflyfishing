@@ -409,6 +409,15 @@ function collectDelayed(game: Game, e: GameEvent, found: Found): void {
       if (flag(trigger.subject.remembered)) remembered = [subject.id];
     }
 
+    // "Whenever that creature deals combat damage to a player this turn":
+    // damage to a player carries no object (CR 120.3).
+    if (flag(trigger.to_player) && e.objectId !== NO_OBJECT) continue;
+    if (trigger.source != null) {
+      const cause = game.objects.get(e.source);
+      if (cause === undefined || !hooks.matches(game, cause, bindRemembered(trigger.source, delayed.remembered), { controller: delayed.controller, allowStale: true })) continue;
+      if (flag(trigger.source.remembered)) remembered = [cause.id];
+    }
+
     if (trigger.players != null && e.player !== NO_PLAYER) {
       if (!hooks.resolvePlayers(game, trigger.players, { controller: delayed.controller }).includes(e.player)) continue;
     }

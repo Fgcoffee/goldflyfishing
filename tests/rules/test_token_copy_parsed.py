@@ -53,8 +53,11 @@ def test_a_token_copy_is_made(card_db, name, color, mana):
 
 def test_an_except_tail_is_not_dropped(card_db):
     # "... a token that's a copy of target creature you control, except it
-    # has haste" - not representable yet, so not read.
-    assert not parse_card(card_db.lookup("Kiki-Jiki, Mirror Breaker")).fully_parsed
+    # has haste": the exception is part of the copied values (CR 707.9a).
+    kiki = parse_card(card_db.lookup("Kiki-Jiki, Mirror Breaker"))
+    assert kiki.fully_parsed
+    made = [e for a in kiki.faces[0].abilities for x in a.effects for e in x.walk() if e.token is not None]
+    assert made and all("haste" in str(e.copy_except).lower() for e in made)
 
 
 def test_soul_guide_lantern_exiles_only_opponents_graveyards(card_db):

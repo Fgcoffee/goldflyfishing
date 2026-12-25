@@ -1,0 +1,163 @@
+{
+ "ir_version": 2,
+ "oracle_id": "c549b0fd-1e08-4873-952e-a14dc45a0fd2",
+ "name": "Champion of Lambholt",
+ "card_hash": "4a5baa51f04b1f6deb6c0beb1de27438",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "c549b0fd-1e08-4873-952e-a14dc45a0fd2",
+  "name": "Champion of Lambholt",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Champion of Lambholt",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Warrior"
+     ]
+    },
+    "oracle_text": "Creatures with power less than this creature's power can't block creatures you control.\nWhenever another creature you control enters, put a +1/+1 counter on this creature.",
+    "power": "1",
+    "toughness": "1",
+    "colors": 16
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 590,
+  "scryfall_uri": "https://scryfall.com/card/moc/293/champion-of-lambholt?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "c549b0fd-1e08-4873-952e-a14dc45a0fd2",
+   "name": "Champion of Lambholt",
+   "face": 0,
+   "face_name": "Champion of Lambholt",
+   "card_hash": "4a5baa51f04b1f6deb6c0beb1de27438",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 150,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "power": {
+         "$": "NumericConstraint",
+         "comparison": 2,
+         "value": {
+          "$": "Value",
+          "kind": 3
+         }
+        }
+       },
+       "duration": 0,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 23,
+         "subject": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "power": {
+           "$": "NumericConstraint",
+           "comparison": 2,
+           "value": {
+            "$": "Value",
+            "kind": 3
+           }
+          }
+         },
+         "counterpart": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "controller": 1
+         },
+         "text": "can't block"
+        }
+       ],
+       "text": "can't"
+      }
+     ],
+     "text": "Creatures with power less than this creature's power can't block creatures you control."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
+      }
+     ],
+     "text": "Whenever another creature you control enters, put a +1/+1 counter on this creature.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "other_than_source": true,
+       "controller": 1,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "text": "whenever something enters"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -21,7 +21,7 @@ from mtgfish.ui.sandbox import PassiveOpponent, Sandbox
 
 YOU = PlayerId(0)
 CARDS = ("Decree of Pain", "Archfiend of Ifnir", "Fractured Sanity", "Shark Typhoon", "Drownyard Lurker",
-         "Grizzly Bears", "Ash Barrens", "Plains", "Benalish Partisan")
+         "Grizzly Bears", "Ash Barrens", "Plains", "Benalish Partisan", "Valiant Rescuer")
 
 
 @pytest.fixture
@@ -145,3 +145,12 @@ def test_benalish_partisan_cycling_itself_is_not_another_card(box):
     _resolve_all(box)
     _cycle(box, _place(box, "Fractured Sanity", "hand"))
     assert _triggers(box) == 2
+
+
+def test_valiant_rescuer_first_cycle_each_turn(box):
+    _place(box, "Valiant Rescuer")
+    _cycle(box, _place(box, "Fractured Sanity", "hand"))
+    assert _triggers(box) == 2
+    _resolve_all(box)
+    _cycle(box, _place(box, "Fractured Sanity", "hand"))
+    assert _triggers(box) == 1

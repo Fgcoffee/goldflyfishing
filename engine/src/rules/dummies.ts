@@ -4510,22 +4510,40 @@ export function minimumBlockers(game: Game, attacker: GameObject): number {
 
 /**
  * CR 508.1c: "This creature can't attack unless defending player controls
- * an Island" (Dandân). With `defending`, whether it may attack that player
- * (or a permanent that player controls or protects): that player controls a
- * permanent of the kind named (a subtype, or a card type). Without, whether
- * it may attack at all: some opponent does.
+ * an Island" (Dandân); with the description read by the parser (`targets`),
+ * "... unless defending player controls a creature with flying" (Lurking
+ * Green Dragon), and with the keyword "if", "can't attack if defending player
+ * controls an untapped land" (Veteran Brawlers). With `defending`, whether it
+ * may attack that player (or a permanent that player controls or protects),
+ * asked of each player it could attack (CR 802.2a). Without, whether it may
+ * attack at all: for some opponent it may.
  */
 export function attackConditionHolds(game: Game, obj: GameObject, defending?: PlayerId): boolean {
-  const effect = dummiesOf(game, obj, new Set(["attack-only-if-defender-controls"]))[0];
-  if (effect === undefined) return true;
+  const effects = dummiesOf(game, obj, new Set(["attack-only-if-defender-controls"]));
+  if (effects.length === 0) return true;
+  const mayAttack = (pid: PlayerId): boolean => effects.every((effect) => {
+    const controls = defenderControls(game, obj, effect, pid);
+    if (controls === null) return false;
+    return strs(effect.keywords).includes("if") ? !controls : controls;
+  });
+  if (defending !== undefined) return mayAttack(defending);
+  return game.players.some((p) => p.id !== obj.controller && !p.hasLost && mayAttack(p.id));
+}
+
+/** Whether `pid` controls a permanent of the kind the restriction names; null when it names none the engine reads. */
+function defenderControls(game: Game, obj: GameObject, effect: Effect, pid: PlayerId): boolean | null {
+  const spec = (effect.targets ?? null) as ObjectFilter | null;
+  if (spec !== null) {
+    const hooks = matchHooks();
+    return permanents(game).some((p) => p.controller === pid && !p.phasedOut && hooks.matches(game, p, spec, { source: obj.id, controller: obj.controller }));
+  }
   const kind = /controls an? ([A-Za-z]+)/.exec(String(effect.text ?? ""))?.[1];
-  if (kind === undefined) return false;
+  if (kind === undefined) return null;
   const types: Record<string, number> = { artifact: CardType.ARTIFACT, creature: CardType.CREATURE, enchantment: CardType.ENCHANTMENT, land: CardType.LAND, planeswalker: CardType.PLANESWALKER };
+  const t = types[kind.toLowerCase()];
   return permanents(game).some((p) => {
-    if (p.controller === obj.controller) return false;
-    if (defending !== undefined && p.controller !== defending) return false;
+    if (p.controller !== pid || p.phasedOut) return false;
     const c = characteristicsOf(game, p);
-    const t = types[kind.toLowerCase()];
     return t !== undefined ? hasType(c, t) : hasSubtype(c, kind);
   });
 }

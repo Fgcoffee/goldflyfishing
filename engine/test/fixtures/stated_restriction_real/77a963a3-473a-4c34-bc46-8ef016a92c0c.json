@@ -1,0 +1,136 @@
+{
+ "ir_version": 2,
+ "oracle_id": "77a963a3-473a-4c34-bc46-8ef016a92c0c",
+ "name": "Veteran Brawlers",
+ "card_hash": "e535dc9f0ac5f0249530d9506332419a",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "77a963a3-473a-4c34-bc46-8ef016a92c0c",
+  "name": "Veteran Brawlers",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Veteran Brawlers",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Soldier"
+     ]
+    },
+    "oracle_text": "This creature can't attack if defending player controls an untapped land.\nThis creature can't block if you control an untapped land.",
+    "power": "4",
+    "toughness": "4",
+    "colors": 8
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 28608,
+  "scryfall_uri": "https://scryfall.com/card/pcy/106/veteran-brawlers?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "77a963a3-473a-4c34-bc46-8ef016a92c0c",
+   "name": "Veteran Brawlers",
+   "face": 0,
+   "face_name": "Veteran Brawlers",
+   "card_hash": "e535dc9f0ac5f0249530d9506332419a",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 16,
+        "tapped": false
+       },
+       "keywords": [
+        "if"
+       ],
+       "rule": "attack-only-if-defender-controls",
+       "text": "this creature can't attack if defending player controls the described permanent"
+      }
+     ],
+     "text": "This creature can't attack if defending player controls an untapped land."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 150,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "duration": 0,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 23,
+         "subject": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "text": "can't block"
+        }
+       ],
+       "text": "can't"
+      }
+     ],
+     "text": "This creature can't block if you control an untapped land.",
+     "static_condition": {
+      "$": "Condition",
+      "kind": 5,
+      "filter": {
+       "$": "ObjectFilter",
+       "types_all": 16,
+       "controller": 1,
+       "tapped": false
+      },
+      "constraint": {
+       "$": "NumericConstraint",
+       "comparison": 5,
+       "value": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "text": "you control ..."
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

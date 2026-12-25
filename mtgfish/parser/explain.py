@@ -347,7 +347,8 @@ def _effect_body(effect: Effect) -> str:
     if kind is EffectKind.REFLEXIVE_TRIGGER:
         return f"when you do, {_effects(effect.children)}"
     if kind is EffectKind.IF_YOU_DO:
-        return f"if that was done, {_effects(effect.children)}"
+        text = f"if that was done, {_effects(effect.children)}"
+        return text + (f"; otherwise {_effects(effect.otherwise)}" if effect.otherwise else "")
 
     # An opcode with an executor but no phrasing here. Named rather than
     # guessed at, so a missing case reads as missing instead of plausible.
@@ -476,6 +477,8 @@ def _control_flow(effect: Effect) -> str | None:
         modes = "; or ".join(_effect(child) for child in effect.children)
         return f"{_mode_choice(effect)} - {modes}"
     if kind is EffectKind.NOTHING:
+        if effect.is_targeted and effect.text == "choose target":
+            return f"choose {_objects(effect) if effect.targets is not None else _players(effect.players)}"
         return ""
     if kind is EffectKind.REPEAT_PER_PAYMENT:
         # CR 702.33d, 702.157a: once for each time the cost was paid.

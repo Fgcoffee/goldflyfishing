@@ -360,6 +360,9 @@ class DelayedTrigger:
     #: Delayed triggers usually fire once and then vanish (CR 603.7b).
     repeating: bool = False
     expired: bool = False
+    #: "Whenever you cast a creature spell this turn": the turn it lasts for;
+    #: 0 for one that waits until it happens.
+    last_turn: int = 0
     #: Objects the effect referred to when it was created, remembered because
     #: the trigger fires later and the references must survive.
     remembered: tuple[int, ...] = field(default_factory=tuple)

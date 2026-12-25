@@ -1,0 +1,96 @@
+{
+ "ir_version": 2,
+ "oracle_id": "262e1cf6-61c8-444d-a71b-050eebcaf932",
+ "name": "Lurking Green Dragon",
+ "card_hash": "10ef856cecd1d737c1ab7c6ee9feb865",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "262e1cf6-61c8-444d-a71b-050eebcaf932",
+  "name": "Lurking Green Dragon",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Lurking Green Dragon",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Dragon"
+     ]
+    },
+    "oracle_text": "Flying\nThis creature can't attack unless defending player controls a creature with flying.",
+    "power": "4",
+    "toughness": "4",
+    "colors": 16,
+    "keywords": [
+     "Flying"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 16,
+  "commander_legal": true,
+  "edhrec_rank": 23394,
+  "scryfall_uri": "https://scryfall.com/card/clb/239/lurking-green-dragon?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "262e1cf6-61c8-444d-a71b-050eebcaf932",
+   "name": "Lurking Green Dragon",
+   "face": 0,
+   "face_name": "Lurking Green Dragon",
+   "card_hash": "10ef856cecd1d737c1ab7c6ee9feb865",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "has_keyword": [
+         "flying"
+        ]
+       },
+       "rule": "attack-only-if-defender-controls",
+       "text": "this creature can't attack unless defending player controls the described permanent"
+      }
+     ],
+     "text": "This creature can't attack unless defending player controls a creature with flying."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

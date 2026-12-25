@@ -60,6 +60,7 @@ _ANSWERS_PLAYERS = frozenset(
         EffectKind.LOOK_AT_TOP,
         EffectKind.LOSE_LIFE,
         EffectKind.MILL,
+        EffectKind.NOTHING,
         EffectKind.OPTIONAL,
         EffectKind.PAY_COST,
         EffectKind.PLAYER_LOSES,
@@ -577,6 +578,8 @@ def _advance(effect: Effect, state: _State) -> None:
 
     if naming_self:
         pass
+    elif "and target" in effect.keywords:
+        state.obj = AMBIGUOUS  # two objects named: "its controller" has no one answer
     elif kind in _REMEMBERING and effect.targets is not None:
         if _is_per_player_sacrifice(effect):
             state.obj = AMBIGUOUS

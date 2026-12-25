@@ -541,6 +541,18 @@ def _player_or_object(stream: Stream) -> ObjectFilter | None:
     return replace(spec, includes_players=True)
 
 
+def _another_target_ahead(stream: Stream) -> bool:
+    """Whether "[and] [up to one] [other] target ..." comes next."""
+    mark = stream.mark()
+    stream.accept("and")
+    if stream.accept("up") and stream.accept("to"):
+        stream.next()
+    stream.accept("another", "other")
+    found = stream.at("target")
+    stream.reset(mark)
+    return found
+
+
 def _peek_targeted(stream: Stream) -> bool:
     """Whether the coming noun phrase is a target, without consuming it."""
     mark = stream.mark()
@@ -1052,6 +1064,11 @@ def _alternatives(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
             # means, or fail.
             stream.reset(look)
             break
+        if (comma or stream.at("and")) and _another_target_ahead(stream):
+            # "Destroy target creature *and target* land" (Fumarole): two
+            # targets (CR 115.3), not one that may be either.
+            stream.reset(look)
+            break
         joined = stream.accept("or") or stream.accept("and")
         if joined:
             stream.accept("or")
@@ -1495,8 +1512,10 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
 
         # "permanents they control *that are one or more colors*" - coloured
         # rather than colourless, which the filter says the other way round.
-        if stream.accept_phrase("that are one or more colors") or stream.accept_phrase(
-            "that are one or more colours"
+        if (
+            stream.accept_phrase("that are one or more colors")
+            or stream.accept_phrase("that are one or more colours")
+            or stream.accept_phrase("that's one or more colors")
         ):
             spec = replace(spec, must_be_colorless=False, must_be_coloured=True)
             continue
@@ -2371,6 +2390,8 @@ def _whole_phrase_disjunction(stream: Stream, spec: ObjectFilter) -> ObjectFilte
         # Merged into one filter it read "an artifact or a land", and a player
         # with both sacrificed one.
         return spec
+    if stream.at("and") and _another_target_ahead(stream):
+        return spec  # "target creature and target land": two targets (CR 115.3)
     if not stream.accept("or", "and"):
         return spec
     if stream.at("or", "and"):

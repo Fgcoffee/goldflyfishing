@@ -403,7 +403,7 @@ export class SimpleAgent implements Agent, CombatAgent {
       const e = effects[index];
       if (e !== undefined && dividesDamage(e)) return this.dividedTargets(game, playerId, source, e, group);
       if (e !== undefined && num(e.kind) === DAMAGE && e.targets?.count != null) return this.damageTargets(game, playerId, source, e, group);
-      const harmful = e !== undefined && HARMFUL.has(num(e.kind));
+      const harmful = e !== undefined && (HARMFUL.has(num(e.kind)) || (num(e.kind) === NOTHING && harmsWhatWasNamed(game, source)));
       return [this.best(game, playerId, group, harmful)];
     });
   }
@@ -511,18 +511,22 @@ function* walk(effect: Effect): Generator<Effect> {
   for (const child of [...list(effect.children), ...list(effect.otherwise)]) yield* walk(child);
 }
 
-/** The targeted effects of whatever is being cast or activated, in slot order. */
-function targetedEffects(game: Game, source: ObjectId): Effect[] {
+/** Every instruction of whatever is being cast or activated. */
+function instructions(game: Game, source: ObjectId): Effect[] {
   const obj = game.objects.get(source);
   if (obj === undefined) return [];
   const abilities = obj.ability !== null ? [obj.ability] : [...charsOf(game, obj).abilities];
-  const out: Effect[] = [];
-  for (const ability of abilities) for (const top of list(ability.effects)) for (const node of walk(top)) {
-    // A verb sharing the previous one's "target" holds no slot.
-    if (flag(node.is_targeted) && !flag(node.same_target)) out.push(node);
-  }
-  return out;
+  return abilities.flatMap((ability) => list(ability.effects).flatMap((top) => [...walk(top)]));
 }
+
+/** The targeted effects of whatever is being cast or activated, in slot order; a verb sharing the previous one's "target" holds no slot. */
+const targetedEffects = (game: Game, source: ObjectId): Effect[] => instructions(game, source).filter((node) => flag(node.is_targeted) && !flag(node.same_target));
+
+const NOTHING = ir("EffectKind.NOTHING") as number;
+/** "Choose target creature. ... Exile it.": what is done to it is said later. */
+const harmsWhatWasNamed = (game: Game, source: ObjectId): boolean =>
+  instructions(game, source).some((e) => HARMFUL.has(num(e.kind)) && (flag(e.targets?.remembered) || num(e.players?.scope) === CHOSEN_PLAYER));
+const CHOSEN_PLAYER = ir("PlayerScope.CHOSEN_PLAYER") as number;
 
 /** Damage that destroys a creature (CR 704.5g) or removes a planeswalker's or battle's last counter (CR 120.3c, 120.3h). */
 function damageToFinish(game: Game, obj: GameObject): number {
