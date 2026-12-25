@@ -1345,7 +1345,7 @@
               }
              ],
              "kind": 2,
-             "text": "When this creature becomes the target of a spell or ability , sacrifice it .",
+             "text": "When this creature becomes the target of a spell or ability, sacrifice it.",
              "trigger": {
               "$": "TriggerCondition",
               "event_kinds": {

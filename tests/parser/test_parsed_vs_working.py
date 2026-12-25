@@ -55,9 +55,10 @@ def test_an_unreadable_cost_is_a_placeholder_that_can_never_be_paid(card_db):
 
 
 def test_an_inert_node_becomes_a_placeholder(card_db):
-    _, ability = _ability(card_db, "Esper Sentinel", "Whenever")
+    faces = parse_card(card_db.lookup("Walk-In Closet // Forgotten Cellar")).faces
+    (ability,) = [a for f in faces for a in f.abilities if a.text.startswith("When you unlock")]
     rules = [n.rule for e in ability.effects for n in e.walk() if n.kind is EffectKind.DUMMY]
-    assert rules and rules[0].startswith("unread-inert-")
+    assert any(rule.startswith("unread-inert-") for rule in rules)
     assert not any(n.kind is EffectKind.UNPARSED for e in ability.effects for n in e.walk())
 
 

@@ -483,7 +483,7 @@
              }
             ],
             "kind": 2,
-            "text": "When this creature dies , return it to the battlefield tapped under its owner's control with a +1/+1 counter on it .",
+            "text": "When this creature dies, return it to the battlefield tapped under its owner's control with a +1/+1 counter on it.",
             "trigger": {
              "$": "TriggerCondition",
              "event_kinds": {
@@ -506,7 +506,7 @@
            "$": "ObjectFilter",
            "types_all": 4
           },
-          "text": "gains When this creature dies , return it to the battlefield tapped under its owner's control with a +1/+1 counter on it ."
+          "text": "gains When this creature dies, return it to the battlefield tapped under its owner's control with a +1/+1 counter on it."
          }
         ],
         "duration": 1,

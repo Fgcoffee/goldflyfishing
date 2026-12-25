@@ -3264,7 +3264,7 @@
            }
           ],
           "kind": 2,
-          "text": "Whenever a creature you control deals combat damage to a player , that player loses the game .",
+          "text": "Whenever a creature you control deals combat damage to a player, that player loses the game.",
           "trigger": {
            "$": "TriggerCondition",
            "event_kinds": {

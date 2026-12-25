@@ -3036,11 +3036,22 @@ def _read_quotation(stream: Stream):
         stream.reset(mark)
         return None
 
-    inner = parse_inner_ability(" ".join(words))
+    said = " ".join(words)
+    inner = parse_inner_ability(said)
     if inner is None:
         stream.reset(mark)
         return None
+    if inner.text == said:
+        inner = replace(inner, text=_as_printed(said))
     return inner
+
+
+def _as_printed(words: str) -> str:
+    """Words joined by spaces as a card prints them; the comma that ends a
+    quotation in mid-sentence is the sentence's, not the ability's."""
+    import re
+
+    return re.sub(r" (?=[.,:;])", "", words).removesuffix(",")
 
 
 @clause("grant-ability")

@@ -2233,7 +2233,7 @@
             }
            ],
            "kind": 2,
-           "text": "Whenever this token attacks , create a Treasure token .",
+           "text": "Whenever this token attacks, create a Treasure token.",
            "trigger": {
             "$": "TriggerCondition",
             "event_kinds": {

@@ -131,7 +131,7 @@ describe('"for each creature destroyed this way, its controller ..." (CR 608.2c)
     b.play("Hill Giant", 1);
     cast(b, "March of Souls");
     resolveAll(b);
-    expect([0, 1, 2].map((p) => controls(b, p))).toEqual([["Spirit"], ["Spirit", "Spirit"], []]);
+    expect([0, 1, 2].map((p) => controls(b, p))).toEqual([["Spirit Token"], ["Spirit Token", "Spirit Token"], []]);
   });
 
   it("Hour of Need gives each controller theirs", () => {
@@ -139,7 +139,7 @@ describe('"for each creature destroyed this way, its controller ..." (CR 608.2c)
     const targets = [b.play("Grizzly Bears", 0), b.play("Hill Giant", 1), b.play("Grizzly Bears", 2)];
     cast(b, "Hour of Need", [targets]);
     resolveAll(b);
-    expect([0, 1, 2].map((p) => controls(b, p))).toEqual([["Sphinx"], ["Sphinx"], ["Sphinx"]]);
+    expect([0, 1, 2].map((p) => controls(b, p))).toEqual([["Sphinx Token"], ["Sphinx Token"], ["Sphinx Token"]]);
   });
 
   it("Culmination of Studies counts the exiled cards each time, not the Treasures it made", () => {
@@ -150,7 +150,7 @@ describe('"for each creature destroyed this way, its controller ..." (CR 608.2c)
     const act = legalActions(b.game, 0).find((a) => a.kind === ActionKind.CAST_SPELL && a.source === card.id)!;
     expect(perform(b.game, 0, { ...act, xValue: 5 })).toBe(true);
     resolveAll(b);
-    expect(controls(b, 0)).toEqual(["Treasure", "Treasure"]);
+    expect(controls(b, 0)).toEqual(["Treasure Token", "Treasure Token"]);
     expect(inHand(b, 0)).toEqual(["Grizzly Bears"]);
     expect(player(b.game, 1).life).toBe(38);
   });
@@ -163,7 +163,7 @@ describe('"for each token you control, create a token that\'s a copy of it"', ()
     resolveAll(b);
     cast(b, "Second Harvest");
     resolveAll(b);
-    expect(controls(b, 0)).toEqual(["Soldier", "Soldier", "Soldier", "Soldier"]);
+    expect(controls(b, 0)).toEqual(["Soldier Token", "Soldier Token", "Soldier Token", "Soldier Token"]);
   });
 
   it("Clone Legion targets a player and copies that player's creatures", () => {
@@ -199,7 +199,7 @@ describe("a number each player has of their own", () => {
     b.play("Forest", 1);
     cast(b, "Waiting in the Weeds");
     resolveAll(b);
-    expect([0, 1].map((p) => controls(b, p).filter((n) => n === "Cat").length)).toEqual([1, 2]);
+    expect([0, 1].map((p) => controls(b, p).filter((n) => n === "Cat Token").length)).toEqual([1, 2]);
   });
 
   it("Overwhelming Forces draws for the creatures the target opponent lost", () => {
@@ -223,7 +223,7 @@ describe('"that many" is what the instruction before it did (CR 608.2c)', () => 
     b.play("Hill Giant", 1);
     cast(b, "Hellion Eruption");
     resolveAll(b);
-    expect([0, 1].map((p) => controls(b, p))).toEqual([["Hellion", "Hellion"], ["Hill Giant"]]);
+    expect([0, 1].map((p) => controls(b, p))).toEqual([["Hellion Token", "Hellion Token"], ["Hill Giant"]]);
   });
 
   it("God-Eternal Bontu draws for the permanents given up, none if none", () => {
@@ -256,7 +256,7 @@ describe('"that many" is what the instruction before it did (CR 608.2c)', () => 
     const ship = b.play("RMS Titanic", 0);
     dealDamage(b.game, 1, 4, { source: ship.id, sourceController: 0, combat: true });
     resolveAll(b);
-    expect(controls(b, 0)).toEqual(["Treasure", "Treasure", "Treasure", "Treasure"]);
+    expect(controls(b, 0)).toEqual(["Treasure Token", "Treasure Token", "Treasure Token", "Treasure Token"]);
   });
 
   it("Laquatus's Creativity: draws what they held, and discards that many", () => {

@@ -403,7 +403,7 @@
           ],
           "is_mana_ability": true,
           "kind": 1,
-          "text": "{T} : Add two mana of any one color ."
+          "text": "{T}: Add two mana of any one color."
          }
         ],
         "kind": 143,
@@ -412,7 +412,7 @@
          "controller": 1,
          "types_all": 16
         },
-        "text": "gains {T} : Add two mana of any one color ."
+        "text": "gains {T}: Add two mana of any one color."
        }
       ],
       "kind": 3,

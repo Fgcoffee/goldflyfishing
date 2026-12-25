@@ -2136,7 +2136,7 @@
            }
           ],
           "kind": 2,
-          "text": "Whenever you cast a noncreature spell , this creature deals 1 damage to each opponent ,",
+          "text": "Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent",
           "trigger": {
            "$": "TriggerCondition",
            "event_kinds": {
@@ -2173,7 +2173,7 @@
           "source_only": true
          }
         },
-        "text": "gains Whenever you cast a noncreature spell , this creature deals 1 damage to each opponent ,"
+        "text": "gains Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent"
        },
        {
         "$": "Effect",
@@ -2405,7 +2405,7 @@
            }
           ],
           "kind": 3,
-          "text": "Other commanders you control get +2/+2 and have lifelink ,"
+          "text": "Other commanders you control get +2/+2 and have lifelink"
          }
         ],
         "kind": 143,
@@ -2416,7 +2416,7 @@
           "source_only": true
          }
         },
-        "text": "gains lifelink, Other commanders you control get +2/+2 and have lifelink ,"
+        "text": "gains lifelink, Other commanders you control get +2/+2 and have lifelink"
        },
        {
         "$": "Effect",
@@ -6898,7 +6898,7 @@
              }
             ],
             "kind": 1,
-            "text": "{1} : This creature gets +1/+0 until end of turn ."
+            "text": "{1}: This creature gets +1/+0 until end of turn."
            }
           ],
           "kind": 143,
@@ -6909,7 +6909,7 @@
             "source_only": true
            }
           },
-          "text": "and has flying, haste, {1} : This creature gets +1/+0 until end of turn ."
+          "text": "and has flying, haste, {1}: This creature gets +1/+0 until end of turn."
          }
         ],
         "kind": 0,
@@ -9845,7 +9845,7 @@
            }
           ],
           "kind": 2,
-          "text": "Whenever you cast a noncreature spell and whenever you draw your third card each turn , put a +1/+1 counter on this creature .",
+          "text": "Whenever you cast a noncreature spell and whenever you draw your third card each turn, put a +1/+1 counter on this creature.",
           "trigger": {
            "$": "TriggerCondition",
            "alternatives": [
@@ -9907,7 +9907,7 @@
           "source_only": true
          }
         },
-        "text": "gains Whenever you cast a noncreature spell and whenever you draw your third card each turn , put a +1/+1 counter on this creature ."
+        "text": "gains Whenever you cast a noncreature spell and whenever you draw your third card each turn, put a +1/+1 counter on this creature."
        }
       ],
       "kind": 3,

@@ -76,7 +76,7 @@ describe("if you do", () => {
     lands(b, "Forest", 4);
     const mob = b.play("Noosegraf Mob");
     mob.counters.set("+1/+1", 1);
-    const zombies = (): number => b.game.battlefield.filter((id) => b.chars(b.game.objects.get(id)!).name === "Zombie").length;
+    const zombies = (): number => b.game.battlefield.filter((id) => b.chars(b.game.objects.get(id)!).name === "Zombie Token").length;
     for (const expected of [1, 1]) {
       cast(b, "Grizzly Bears");
       while (b.game.stack.length > 0) {

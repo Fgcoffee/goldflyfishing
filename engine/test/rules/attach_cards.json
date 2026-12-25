@@ -528,7 +528,7 @@
            }
           ],
           "kind": 3,
-          "text": "Equipped creature gets +5/+5 and has double strike ,"
+          "text": "Equipped creature gets +5/+5 and has double strike"
          },
          {
           "$": "Ability",
@@ -575,7 +575,7 @@
          "$": "ObjectFilter",
          "remembered": true
         },
-        "text": "gains indestructible, Equipped creature gets +5/+5 and has double strike ,, Equip"
+        "text": "gains indestructible, Equipped creature gets +5/+5 and has double strike, Equip"
        }
       ],
       "is_loyalty_ability": true,
