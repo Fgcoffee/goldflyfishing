@@ -21,7 +21,6 @@
    "Enchanted artifact is a creature with base power and toughness 4/4 in addition to its other types.",
    "Enchanted artifact is a creature with base power and toughness 5/5 in addition to its other types.",
    "Enchanted creature can't attack or block, and its activated abilities can't be activated.",
-   "Enchanted creature can't block creatures you control.",
    "Enchanted creature can't block, and its activated abilities can't be activated.",
    "Enchanted creature gets +0/+2 and can't be blocked by more than one creature.",
    "Enchanted creature gets +0/+2 as long as it's a Pirate. Otherwise, it gets -2/-0.",
@@ -76,6 +75,7 @@
    "Enchanted creature gets +3/+1 and is black.",
    "Enchanted creature gets +3/+1, has flying, and is a Demon in addition to its other types.",
    "Enchanted creature gets +3/+2 and can't attack alone.",
+   "Enchanted creature gets +3/+2, has haste, and attacks each combat if able.",
    "Enchanted creature gets +3/+3 and attacks each combat if able.",
    "Enchanted creature gets +3/+3 and doesn't untap during its controller's untap step.",
    "Enchanted creature gets +3/+3 as long as it's a Zombie. Otherwise, it gets -3/-3.",
@@ -186,14 +186,11 @@
    "Enchanted creature can't attack, block, or transform.",
    "Enchanted creature can't be blocked as long as it's attacking alone.",
    "Enchanted creature can't be blocked unless defending player pays {3} for each creature they control that's blocking it.",
-   "Enchanted creature can't be the target of abilities from artifact sources.",
-   "Enchanted creature can't be the target of spells and can't be enchanted by other Auras.",
-   "Enchanted creature can't be the target of spells or abilities your opponents control.",
    "Enchanted creature can't become untapped and can't have counters put on it.",
    "Enchanted creature can't block creatures with power equal to or greater than the enchanted creature's toughness.",
+   "Enchanted creature deals 1 damage to target creature with flying.",
    "Enchanted creature gets +0/+2 and assigns combat damage equal to its toughness rather than its power.",
    "Enchanted creature gets +0/+2 and can block creatures with landwalk abilities as though they didn't have those abilities.",
-   "Enchanted creature gets +0/+2 and can't be the target of spells.",
    "Enchanted creature gets +1/+1 and has \"Whenever this creature deals combat damage to a player, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost.\"",
    "Enchanted creature gets +1/+1, has reach, and can block creatures with shadow as though they didn't have shadow.",
    "Enchanted creature gets +2/+1 and has \"{S}: This creature can't be blocked this turn except by snow creatures.\"",
@@ -204,30 +201,21 @@
    "Enchanted creature gets +2/+2, has reach, and is every creature type.",
    "Enchanted creature gets +3/+3 unless it shares a color with the most common color among all permanents or a color tied for most common.",
    "Enchanted creature gets +5/+5 and has \"Whenever this creature attacks, create a Monster Role token attached to up to one target attacking creature.\"",
-   "Enchanted creature has \"At the beginning of your end step, sacrifice this creature unless it attacked this turn.\"",
    "Enchanted creature has \"At the beginning of your upkeep, sacrifice this creature unless you pay its mana cost.\"",
    "Enchanted creature has \"At the beginning of your upkeep, target opponent gains control of this creature unless you sacrifice a land.\"",
    "Enchanted creature has \"Cumulative upkeep {1}.\"",
    "Enchanted creature has \"If this creature would untap during your untap step, remove a +1/+1 counter from it instead. If you do, untap it.\"",
    "Enchanted creature has \"Whenever this creature attacks, create a 1/1 green Squirrel creature token. Put a +1/+1 counter on that token for each Aura and Equipment attached to this creature other than this.\"",
-   "Enchanted creature has \"Whenever this creature attacks, create a 4/4 white Angel creature token with flying that's tapped and attacking. Exile that token at end of combat.\"",
-   "Enchanted creature has \"Whenever this creature attacks, create a 4/4 white Spirit creature token with flying that's tapped and attacking. Sacrifice that token at end of combat.\"",
    "Enchanted creature has \"Whenever this creature attacks, double the number of +1/+1 counters on it. Then if it has power 10 or greater, draw a card.\"",
    "Enchanted creature has \"Whenever this creature deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end.\"",
    "Enchanted creature has \"{2}{U}: Target creature becomes the color of your choice until end of turn.\"",
-   "Enchanted creature has \"{T}: Create a token that's a copy of this creature, except it has haste. Exile that token at the beginning of the next end step.\"",
    "Enchanted creature has \"{T}: The next time a source of your choice would deal damage to target creature this turn, prevent that damage.\"",
-   "Enchanted creature has deathtouch as long as you control a green or blue permanent.",
-   "Enchanted creature has first strike as long as you control a white or black permanent.",
-   "Enchanted creature has flying as long as you control a red or white permanent.",
    "Enchanted creature has flying, lifelink, and protection from Vampires, and it gets +X/+X, where X is the number of permanents you control that are Spirits and/or enchantments.",
    "Enchanted creature has haste and \"At the beginning of your upkeep, destroy this creature. Reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield and attach this to it, then put all other cards revealed this way on the bottom of your library in a random order.\"",
    "Enchanted creature has intimidate as long as its controller controls no other creatures.",
    "Enchanted creature has landwalk of the chosen type.",
    "Enchanted creature has phasing and can't be blocked except by Walls.",
    "Enchanted creature has shroud as long as its controller controls another creature.",
-   "Enchanted creature has trample as long as you control a blue or red permanent.",
-   "Enchanted creature has vigilance as long as you control a black or green permanent.",
    "Enchanted creature loses all abilities and is a Citizen with base power and toughness 1/1 and \"{T}: Add {C}\" named Humble Merchant.",
    "Enchanted creature loses all abilities and is a green and white Citizen creature with base power and toughness 1/1 named Legitimate Businessperson.",
    "Enchanted land has \"Untap this land during each other player's untap step.\"",
@@ -248,7 +236,6 @@
    "Equipped creature gets +1/+0 for each blood counter on this Equipment and has \"{T}, Sacrifice a creature: Put a blood counter on this.\"",
    "Equipped creature gets +1/+1 and has \"Whenever this creature deals combat damage, untap it and you gain 2 life.\"",
    "Equipped creature gets +1/+1 and has \"{15}, Exile this: You control target opponent during their next turn. This ability costs {X} less to activate, where X is this creature's power. Activate only as a sorcery.\"",
-   "Equipped creature gets +1/+1 and has all abilities of ability stickers on this Equipment.",
    "Equipped creature gets +1/+1 and has all names of nonlegendary creature cards in addition to its name.",
    "Equipped creature gets +1/+1 and is all creature types.",
    "Equipped creature gets +1/+1 and is every creature type.",
@@ -263,11 +250,12 @@
    "Equipped creature gets +3/+0 and has \"Whenever this creature attacks, you may sacrifice an artifact other than this. When you do, this creature deals damage equal to its power to target creature.\"",
    "Equipped creature gets +3/+0 and is every creature type.",
    "Equipped creature gets +3/+1 and must be blocked by an Eldrazi if able.",
-   "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity.",
    "Equipped creature gets +5/+5 and has first strike, trample, indestructible, haste, and \"Whenever this creature deals combat damage to a creature, exile that creature.\"",
+   "Equipped creature gets +X/+X, where X is this Equipment's intensity.",
    "Equipped creature has \"If a creature dying causes a triggered ability of this creature or an emblem you own to trigger, that ability triggers an additional time.\"",
    "Equipped creature has \"Unattach this: Prevent all combat damage that would be dealt to this creature this turn.\"",
    "Equipped creature has \"Whenever this creature attacks while you control another creature with a Communicator attached to it, this creature can't be blocked this turn.\"",
+   "Equipped creature has \"Whenever this creature attacks, conjure a card named Ball Lightning onto the battlefield tapped and attacking.\"",
    "Equipped creature has \"Whenever this creature attacks, draw X cards, then you may put up to X land cards from your hand onto the battlefield tapped, where X is the number of other creatures you control with a Communicator attached to them.\"",
    "Equipped creature has \"Whenever this creature attacks, tap target creature defending player controls. If that creature has greater power than this creature, put a number of +1/+1 counters on this creature equal to the difference.\"",
    "Equipped creature has \"Whenever you gain life, this creature gets +X/+X until end of turn, where X is the amount of life you gained.\"",
@@ -281,13 +269,14 @@
    "Equipped creature has double strike as long as two or more Equipment are attached to it.",
    "Equipped creature has first strike and \"{T}, Unattach this: This creature deals damage equal to its power to target player or planeswalker.\"",
    "Equipped creature has first strike as long as it's blocking or blocked by a Goblin or Orc.",
-   "Equipped creature has flying and \"You can't lose the game and your opponents can't win the game.\"",
    "Equipped creature has lifelink if you control a Cleric, deathtouch if you control a Rogue, haste if you control a Warrior, and flying if you control a Wizard.",
    "Equipped creature has menace and gets +X/+0, where X is the exiled card's power.",
    "Equipped creature has menace and mobilize X, where X is its power.",
    "Equipped creature has ward {1}, it can't be blocked, and its name and creature type are the last chosen name and creature type.",
    "Equipped creature is a Shaman in addition to its other types and has \"Whenever this creature attacks, you may put a creature card from your hand onto the battlefield. If that card is an enchantment card, it enters tapped and attacking.\"",
-   "Equipped creatures you control gain indestructible until end of turn."
+   "Equipped creatures you control gain indestructible until end of turn.",
+   "enchanted creature deals 1 damage to its owner.",
+   "enchanted creature deals damage equal to its power to any other target."
   ]
  },
  "attack-as-though-no-defender": {
@@ -316,7 +305,12 @@
    "As long as its power is 7 or greater, it can attack as though it didn't have defender.",
    "As long as you've cast a noncreature spell this turn, this creature can attack as though it didn't have defender.",
    "As long as you've cast an instant or sorcery spell this turn, this creature can attack as though it didn't have defender.",
-   "As long as you've scried or surveilled this turn, this creature can attack as though it didn't have defender."
+   "As long as you've scried or surveilled this turn, this creature can attack as though it didn't have defender.",
+   "Creatures you control with defender can attack this turn as though they didn't have defender.",
+   "It can attack this turn as though it didn't have defender.",
+   "Target creature with defender can attack this turn as though it didn't have defender.",
+   "This creature can attack this turn as though it didn't have defender.",
+   "this creature can attack this turn as though it didn't have defender."
   ]
  },
  "attack-block-alone-restriction": {
@@ -347,6 +341,7 @@
    "This artifact becomes a 3/2 red and green Beast artifact creature with trample until end of turn.",
    "This artifact becomes a 3/3 Construct artifact creature with flying until end of turn.",
    "This artifact becomes a 3/3 Dinosaur artifact creature until end of turn.",
+   "This artifact becomes a 3/3 Turtle artifact creature until end of turn.",
    "This artifact becomes a 3/3 green and white Wolf artifact creature until end of turn.",
    "This artifact becomes a 4/4 Juggernaut artifact creature until end of turn.",
    "This artifact becomes a 4/4 artifact creature until end of turn.",
@@ -391,7 +386,12 @@
    "Until end of turn, this land becomes a 3/4 green and white Elemental creature with reach. It's still a land.",
    "Until end of turn, this land becomes a 4/4 blue and black Shark creature with deathtouch. It's still a land.",
    "Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land.",
-   "Until end of turn, this land becomes a 5/5 green and blue Plant creature with trample. It's still a land."
+   "Until end of turn, this land becomes a 5/5 green and blue Plant creature with trample. It's still a land.",
+   "this artifact becomes a 4/4 Phyrexian Eye artifact creature until end of turn.",
+   "this artifact becomes a 4/4 Spirit artifact creature until end of turn.",
+   "this enchantment becomes a 3/3 Monk creature with haste in addition to its other types until end of turn.",
+   "this enchantment becomes a 4/4 Illusion creature with flying in addition to its other types until end of turn.",
+   "this enchantment becomes a 5/5 Demon creature with flying and haste in addition to its other types until end of turn."
   ],
   "rejected": [
    "Collect evidence 6: This Vehicle becomes an artifact creature until end of turn.",
@@ -402,7 +402,8 @@
    "Until end of turn, this becomes a 5/5 Werewolf creature with trample, indestructible, and haste.",
    "Until end of turn, this becomes a legendary 4/4 red Dragon creature with flying, indestructible, and haste.",
    "Until end of turn, this land becomes a 7/7 blue Giant creature with ward {3}. It's still a land.",
-   "Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest mana value among your commanders. It's still a land."
+   "Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest mana value among your commanders. It's still a land.",
+   "until end of turn, this enchantment becomes a legendary 6/6 Nightmare God creature with menace and deathtouch. It's still an enchantment."
   ]
  },
  "becomes-creature-with-quoted-ability": {
@@ -420,7 +421,9 @@
   "rejected": [
    "If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
    "Until end of turn, this land becomes a 3/2 red Goblin creature with \"Whenever this creature attacks, create a 1/1 red Goblin creature token that's tapped and attacking.\" It's still a land.",
-   "Until end of turn, this land becomes a 3/3 black Beholder creature with menace and \"Whenever this creature attacks, exile target card from defending player's graveyard.\" It's still a land."
+   "Until end of turn, this land becomes a 3/3 black Beholder creature with menace and \"Whenever this creature attacks, exile target card from defending player's graveyard.\" It's still a land.",
+   "if this permanent is an enchantment, it becomes a 3/3 Illusion creature with flying and \" At the beginning of your upkeep, sacrifice this creature unless you pay {1} {U}. \"",
+   "if this permanent is an enchantment, it becomes a 4/4 Serpent creature with \" This creature can't attack unless defending player controls an Island. \""
   ]
  },
  "block-additional-creatures": {
@@ -437,7 +440,8 @@
    "This creature can block any number of creatures."
   ],
   "rejected": [
-   "Target creature can block any number of creatures this turn."
+   "Target creature can block any number of creatures this turn.",
+   "This creature can block an additional creature this turn."
   ]
  },
  "blocker-filter-restriction": {
@@ -546,9 +550,10 @@
    "Copy target instant or sorcery spell, except that the copy is red. You may choose new targets for the copy.",
    "Copy target spell you control that wasn't cast. You may choose new targets for the copy.",
    "When you next cast a creature spell this turn, copy it, except the copy isn't legendary.",
+   "When you next cast a spell with {X} in its mana cost or activate an ability with {X} in its activation cost this turn, copy that spell or ability. You may choose new targets for the copy.",
    "When you next cast an instant or sorcery spell this turn, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies.",
    "When you next cast an instant or sorcery spell this turn, copy that spell X times. You may choose new targets for the copies.",
-   "When you next cast an instant or sorcery spell with mana value less than or equal to its power this turn, copy that spell. You may choose new targets for the copy."
+   "When you next cast an instant or sorcery spell with mana value less than or equal to this creature's power this turn, copy that spell. You may choose new targets for the copy."
   ]
  },
  "counter-placement-replacement": {
@@ -566,27 +571,24 @@
  },
  "create-token-copy": {
   "accepted": [
-   "Create a tapped token that's a copy of target token you control.",
-   "Create a token that's a copy of target creature you control, except it has haste and \"At the beginning of the end step, sacrifice this token.\"",
-   "Create a token that's a copy of target creature you control, except it isn't legendary.",
-   "Create a token that's a copy of target creature you control, except the token has flying and it isn't legendary.",
-   "Create a token that's a copy of target creature, except it has haste and \"At the beginning of the end step, exile this token.\""
+   "Create a tapped token that's a copy of target token you control."
   ],
   "rejected": [
-   "Create X tokens that are copies of target creature you control, except they have \"When this token enters, it fights up to one target creature you don't control.\"",
    "Create a tapped token that's a copy of target token that entered this turn.",
-   "Create a token that's a copy of target artifact you control, except it's a 1/1 Soldier creature in addition to its other types.",
+   "Create a token that's a copy of a card exiled with this Saga, except it isn't legendary and is a Mutant in addition to its other types.",
    "Create a token that's a copy of target creature, except it's a legendary Alien named Prisoner Zero.",
-   "Create a token that's a copy of target non-Frog creature, except it's a 1/1 green Frog.",
    "Create two tokens that are copies of the sacrificed creature.",
-   "Create two tokens that are copies of this, except they're not legendary.",
-   "For each creature card in your graveyard, create a token that's a copy of it, except it's a 1/1 black and green Insect.",
    "For each creature target player controls, create a token that's a copy of that creature, except it has haste and \"At the beginning of the end step, if you don't control a planeswalker, sacrifice this token.\"",
    "For each creature token on the battlefield, its controller creates a token that's a copy of that creature.",
-   "For each nontoken creature you control, create a token that's a copy of that creature, except it isn't legendary.",
    "For each of X target permanents, create X tokens that are copies of that permanent.",
    "For each opponent, you create a token that's a copy of up to one target creature that player controls.",
-   "Target player creates a token that's a copy of target creature you control."
+   "Its controller creates a token that's a copy of it, except it's not legendary and it's an artifact in addition to its other types.",
+   "Target player creates a token that's a copy of target creature you control.",
+   "create a tapped token that's a copy of this creature.",
+   "create two tapped tokens that are copies of this artifact.",
+   "its controller creates a token that's a copy of that creature.",
+   "target opponent creates a token that's a copy of it.",
+   "you create a token that's a copy of that creature, except it's a Tyranid in addition to its other types."
   ]
  },
  "damage-cant-be-prevented": {
@@ -607,23 +609,37 @@
    "All damage that would be dealt to you is dealt to this creature instead."
   ],
   "rejected": [
+   "All combat damage that would be dealt to you by unblocked creatures this turn is dealt to this creature instead.",
    "All combat damage that would be dealt to you this turn by target unblocked creature is dealt to its controller instead.",
    "All combat damage that would be dealt to you this turn is dealt to target attacking creature instead.",
    "All damage that would be dealt this turn by target sorcery spell is dealt to that spell's controller instead.",
    "All damage that would be dealt this turn to target creature you control by a source of your choice is dealt to another target creature instead.",
    "All damage that would be dealt to enchanted creature is dealt to its controller instead.",
+   "All damage that would be dealt to target creature this turn by a source of your choice is dealt to this creature instead.",
    "All damage that would be dealt to target creature this turn is dealt to you instead.",
+   "All damage that would be dealt to you this turn by target attacking creature is dealt to this creature instead.",
    "As long as this creature is untapped, all combat damage that would be dealt to you by unblocked creatures is dealt to this creature instead.",
    "As long as this creature is untapped, all damage that would be dealt to you by artifacts is dealt to this creature instead.",
    "As long as this creature is untapped, all damage that would be dealt to you by unblocked creatures is dealt to this creature instead.",
+   "The next 1 damage that would be dealt to enchanted creature this turn is dealt to any target instead.",
    "The next 1 damage that would be dealt to target creature this turn is dealt to another target creature instead.",
+   "The next 1 damage that would be dealt to target legendary creature you control this turn is dealt to you instead.",
+   "The next 1 damage that would be dealt to target white creature this turn is dealt to this instead.",
+   "The next 1 damage that would be dealt to this creature this turn is dealt to any target instead.",
+   "The next 1 damage that would be dealt to this creature this turn is dealt to target creature instead.",
+   "The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.",
    "The next 2 damage that a source of your choice would deal to you and/or permanents you control this turn is dealt to any target instead.",
+   "The next 3 damage that would be dealt to target creature you control this turn is dealt to another target creature instead.",
    "The next X damage that a source of your choice would deal to you and/or creatures you control this turn is dealt to any target instead.",
-   "The next X damage that would be dealt to target creature, planeswalker, or player this turn is dealt to another target creature, planeswalker, or player instead."
+   "The next X damage that would be dealt this turn to target white creature you control is dealt to this instead.",
+   "The next X damage that would be dealt to target creature, planeswalker, or player this turn is dealt to another target creature, planeswalker, or player instead.",
+   "all damage that would be dealt this turn to you and permanents you control is dealt to enchanted creature instead.",
+   "all damage that would be dealt to it this turn is dealt to target creature instead."
   ]
  },
  "damage-to-described-recipients": {
   "accepted": [
+   "this deals 1 damage to each creature with flying and each player.",
    "this deals 1 damage to each creature without flying and each player.",
    "this deals 1 damage to each opponent and each creature and planeswalker they control.",
    "this deals 1 damage to each opponent and each creature they control.",
@@ -647,15 +663,28 @@
    "this deals X damage to each opponent and each creature they control."
   ],
   "rejected": [
+   "It deals 7 damage to each of up to three targets.",
    "Target creature you control deals damage equal to its power to each other creature and each opponent.",
+   "This creature deals 1 damage to itself.",
+   "it deals 1 damage to the player or planeswalker it's attacking.",
+   "it deals X damage to each of up to X target creatures.",
+   "this creature deals 1 damage to the player or planeswalker it's attacking.",
    "this deals 1 damage to any target that was dealt damage this turn.",
    "this deals 1 damage to any target, 2 damage to another target, and 3 damage to a third target.",
+   "this deals 1 damage to each nonblack creature and an additional 1 damage to each green creature.",
+   "this deals 1 damage to each white and/or blue creature.",
    "this deals 1 damage to target player or planeswalker and 1 damage to target creature that player or that planeswalker's controller controls.",
+   "this deals 1 damage to up to one target player or planeswalker.",
+   "this deals 2 damage to any other target.",
    "this deals 2 damage to any target and 1 damage to each nonartifact creature target opponent controls.",
    "this deals 2 damage to each attacking creature and 1 damage to you and each creature you control.",
    "this deals 2 damage to each creature dealt damage this turn.",
    "this deals 2 damage to each creature except for creatures you control with flying.",
+   "this deals 2 damage to each creature for each Aura attached to that creature.",
+   "this deals 2 damage to each of one or two targets.",
+   "this deals 2 damage to each white creature and each player who controls a white creature.",
    "this deals 2 damage to target creature and each other creature that shares a color with it.",
+   "this deals 3 damage to any other target.",
    "this deals 3 damage to each creature without flying if {R} was spent to cast this spell and 3 damage to each creature with flying if {G} was spent to cast this spell.",
    "this deals 3 damage to target creature and each other creature that shares a creature type with it.",
    "this deals 3 damage to target player and 1 damage to each creature that player controls.",
@@ -665,7 +694,8 @@
    "this deals 4 damage to target creature you don't control and 2 damage to target creature you control.",
    "this deals 4 damage to target player or planeswalker and 1 damage to each creature that player or that planeswalker's controller controls.",
    "this deals 4 damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.",
-   "this deals 4 damage to target white or blue creature.",
+   "this deals 4 damage to target player who attacked this turn and 4 damage to you.",
+   "this deals 4 damage to the controller of the last red instant or sorcery spell that dealt damage to you this turn.",
    "this deals 5 damage to target creature and X damage to that creature's controller, where X is the number of Equipment you control.",
    "this deals 6 damage to target creature and 2 damage to up to one other target creature token.",
    "this deals 6 damage to target creature and 2 damage to up to one target creature token.",
@@ -673,22 +703,28 @@
    "this deals X damage divided evenly, rounded down, among all creatures target opponent controls.",
    "this deals X damage divided evenly, rounded down, among any number of targets.",
    "this deals X damage to any target and you gain X life, where X is the number of cards with a cycling ability in your graveyard.",
+   "this deals X damage to any target, where X is 2 plus the number of cards named this in all graveyards.",
    "this deals X damage to any target, where X is the number of basic land types among lands you control.",
    "this deals X damage to any target, where X is the number of colors of mana spent to cast this spell.",
    "this deals X damage to each creature and each planeswalker, where X is the number of Caves you control plus the number of Cave cards in your graveyard.",
    "this deals X damage to each creature and planeswalker your opponents control, where X is the number of spells you've cast this turn.",
-   "this deals X damage to each creature your opponents control, where X is the revealed card's mana value.",
+   "this deals X damage to each creature with flying and 1 additional damage to each blue creature.",
+   "this deals X damage to each creature without flying and each player, where X is the number of Beasts on the battlefield.",
    "this deals X damage to each creature, where X is the number of colors of mana spent to cast this spell.",
    "this deals X damage to each opponent and each creature they control, where X is 1 plus the number of spells you've cast from anywhere other than your hand this turn.",
+   "this deals X damage to target creature and 5 minus X damage to that creature's controller, where X is the chosen number.",
+   "this deals X damage to target creature and you gain X life, where X is 1 plus the number of cards named this in all graveyards.",
    "this deals X damage to target creature without flying you don't control.",
    "this deals X damage to target creature, where X is 2 plus the number of cards in your graveyard that are instant cards, sorcery cards, and/or have an Adventure.",
    "this deals X damage to target creature, where X is 2 plus the number of cards named this in your graveyard.",
    "this deals X damage to target creature, where X is 2 plus the number of other spells you've cast this turn.",
    "this deals X damage to target creature, where X is the number of creatures you control plus the number of Foods you control.",
    "this deals X damage to target opponent or planeswalker and half X damage, rounded up, to you, where X is the number of Mountains you control.",
+   "this deals X damage to target opponent, where X is twice the number of white creatures that player controls.",
    "this deals X damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.",
    "this deals X damage to target tapped creature, where X is 1 plus the number of basic land types among lands you control.",
-   "this deals X plus 2 damage to each creature that didn't enter this turn."
+   "this deals X plus 2 damage to each creature that didn't enter this turn.",
+   "this enchantment deals 1 damage to the player or planeswalker that creature is attacking."
   ]
  },
  "damage-to-each-of-n-targets": {
@@ -712,13 +748,31 @@
    "Until end of turn, whenever you tap a Mountain for mana, add an additional {R}."
   ],
   "rejected": [
+   "Until end of turn, whenever a Kraken, Leviathan, Merfolk, Octopus, or Serpent attacks, draw a card.",
    "Until end of turn, whenever a Salamander deals combat damage to a player, it deals that much damage to target creature that player controls.",
    "Until end of turn, whenever a creature deals combat damage to you, destroy that creature and create a 2/1 red Klingon Warrior creature token with haste.",
+   "Until end of turn, whenever a creature you control deals combat damage to a player, put a loyalty counter on this.",
+   "Until end of turn, whenever a creature you control with power 2 or less deals combat damage to a player, draw a card.",
    "Until end of turn, whenever a nontoken creature dies, it perpetually gains unearth {5}.",
    "Until end of turn, whenever a player casts an instant or sorcery spell, that player copies it and may choose new targets for the copy.",
    "Until end of turn, whenever a player gains life, that player loses 2 life for each 1 life they gained.",
+   "Until end of turn, whenever one or more Gorgons and or Snakes you control deal combat damage to a player, that player loses half their life, rounded up.",
    "Until end of turn, whenever target creature deals damage, you gain that much life.",
-   "Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -2/-0 until end of turn."
+   "Until end of turn, whenever this deals combat damage to a player, draw two cards.",
+   "Until end of turn, whenever you cast a black spell, put a +1/+1 counter on this creature.",
+   "Until your next turn, whenever a creature an opponent controls attacks, it gets -1/-0 until end of turn.",
+   "Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -1/-0 until end of turn.",
+   "Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -2/-0 until end of turn.",
+   "Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -5/-0 until end of turn.",
+   "Until your next turn, whenever a creature attacks you or this, put a -1/-1 counter on that creature.",
+   "Until your next turn, whenever a creature deals combat damage to this, destroy that creature.",
+   "Until your next turn, whenever either of those creatures deals combat damage, you draw a card.",
+   "Until your next turn, whenever one or more creatures attack one of your opponents, those creatures get +2/+2 and gain trample until end of turn.",
+   "Until your next turn, whenever you cast an instant or sorcery spell, target player mills cards equal to that spell's mana value.",
+   "until end of turn, whenever a creature an opponent controls is dealt damage, destroy it.",
+   "until end of turn, whenever a creature you control deals combat damage to a player, investigate.",
+   "until end of turn, whenever a nontoken creature you control dies, create a number of 1/1 green Saproling creature tokens equal to that creature's power.",
+   "until end of turn, whenever another creature dies, this creature deals 1 damage to each non-Wall creature."
   ]
  },
  "divided-damage": {
@@ -768,6 +822,37 @@
    "Each player can't draw more than one card each turn."
   ],
   "rejected": []
+ },
+ "draw-more-instead": {
+  "accepted": [
+   "If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead.",
+   "If you would draw a card while you have no cards in hand, draw two cards instead.",
+   "If you would draw a card, draw two cards instead."
+  ],
+  "rejected": [
+   "As long as you have one or fewer cards in hand, if you would draw one or more cards, you draw that many cards plus one instead."
+  ]
+ },
+ "draw-replacement": {
+  "accepted": [
+   "If an opponent would draw a card except the first one they draw in each of their draw steps, instead that player skips that draw and you draw a card.",
+   "If you would draw a card while you have no cards in hand, instead you draw two cards and you lose 1 life.",
+   "If you would draw a card while your library has no cards in it, skip that draw instead.",
+   "If you would draw a card while your library has no cards in it, you win the game instead."
+  ],
+  "rejected": [
+   "If a player would draw a card, that player exiles that card face up instead.",
+   "If a player would draw a card, that player exiles the top card of one of their opponents' libraries face down instead.",
+   "If a player would draw a card, that player skips that draw instead.",
+   "If an opponent would draw a card except the first one they draw in each of their draw steps, instead you create a Treasure token.",
+   "If an opponent would draw two or more cards, instead you and that player each draw a card.",
+   "If you would draw a card while your library has no cards in it, instead put five +1/+1 counters on this.",
+   "If you would draw a card, exile the top card of your library face down instead.",
+   "If you would draw a card, instead look at the top three cards of your library, then put one into your hand and the rest into your graveyard.",
+   "If you would draw a card, you may put a study counter on this enchantment instead.",
+   "If you would draw a card, you may skip that draw instead.",
+   "Until end of turn, if target player would draw a card, instead that player skips that draw and you draw a card."
+  ]
  },
  "enters-with-counters": {
   "accepted": [
@@ -861,10 +946,10 @@
    "Gain control of target Vampire for as long as you control this.",
    "Gain control of target artifact for as long as you control this creature.",
    "Gain control of target creature for as long as this creature remains on the battlefield.",
-   "Gain control of target creature with a +1/+1 counter on it for as long as this creature remains on the battlefield.",
-   "Gain control of target nonartifact, nonblack creature."
+   "Gain control of target creature with a +1/+1 counter on it for as long as this creature remains on the battlefield."
   ],
   "rejected": [
+   "For as long as this creature remains on the battlefield, gain control of that permanent, it loses all abilities, and it can't attack or block.",
    "For as long as this creature remains tapped, gain control of target creature of an opponent's choice they control.",
    "For each opponent, gain control of up to one target nonlegendary creature that player controls for as long as this Saga remains on the battlefield.",
    "Gain control of target Dragon for as long as you control this and this remains tapped.",
@@ -883,6 +968,10 @@
    "Gain control of target nonartifact, nonblack creature that attacked you this turn and put a -1/-0 counter on it.",
    "Gain control of up to two target creatures with total mana value 6 or less for as long as this Saga remains on the battlefield.",
    "Unless an opponent pays {2}, gain control of target artifact for as long as this creature remains on the battlefield.",
+   "You gain control of that creature for as long as it has a shield counter on it.",
+   "You gain control of that land until end of turn.",
+   "gain control of the other creature for as long as this Aura remains on the battlefield.",
+   "you gain control of all enchantments.",
    "{T}, Remove one or more +1/+1 counters from this creature: Gain control of target creature with power less than or equal to the number of +1/+1 counters removed this way."
   ]
  },
@@ -907,7 +996,6 @@
   "accepted": [
    "Target spell or permanent becomes black.",
    "Target spell or permanent becomes blue.",
-   "Target spell or permanent becomes colorless.",
    "Target spell or permanent becomes green.",
    "Target spell or permanent becomes red.",
    "Target spell or permanent becomes white."
@@ -956,7 +1044,9 @@
    "No more than two creatures can attack you each combat.",
    "No more than two creatures can block each combat."
   ],
-  "rejected": []
+  "rejected": [
+   "each opponent can't block with more than one creature this combat."
+  ]
  },
  "maximum-hand-size-change": {
   "accepted": [
@@ -1039,6 +1129,7 @@
    "The next time you would draw a card this turn, this enchantment deals 2 damage to any target instead.",
    "The next time you would draw a card this turn, you gain 5 life instead.",
    "The next time you would lose the game this turn, instead draw seven cards and your life total becomes 1.",
+   "the next time they would draw a card this turn, instead they exile the top card of their library. They may play it this turn.",
    "{TK}{TK} - {T}: The next time target player would roll one or more dice this turn, instead they roll that many dice plus one, then you choose one of those rolls to ignore."
   ]
  },
@@ -1074,7 +1165,8 @@
    "Each nontoken creature you control that wasn't cast from your hand enters with two additional +1/+1 counters on it.",
    "Each other Angel you control enters with an additional +1/+1 counter on it for each Angel you already control.",
    "Other creatures you control enter with an additional +1/+1 counter on them for each mana from a Treasure spent to cast them.",
-   "Other creatures you control enter with an additional +1/+1 counter on them for each opponent who lost life this turn."
+   "Other creatures you control enter with an additional +1/+1 counter on them for each opponent who lost life this turn.",
+   "This turn, each creature you control enters with an additional +1/+1 counter on it."
   ]
  },
  "players-cant-search-libraries": {
@@ -1100,7 +1192,6 @@
    "As long as this creature is attacking, prevent all damage Deserts would deal to this creature and to creatures banded with this creature.",
    "As long as you control a permanent of each color, prevent all damage that would be dealt to you.",
    "As long as you control another creature, prevent all damage that would be dealt to this creature by spells that target it.",
-   "As long as you have a full party, prevent all damage that would be dealt to equipped creature.",
    "Prevent all combat damage X target creatures would deal this turn.",
    "Prevent all combat damage a creature of your choice would deal this turn.",
    "Prevent all combat damage blue creatures and black creatures would deal this turn.",
@@ -1125,6 +1216,7 @@
    "Prevent all damage that would be dealt to a creature by another creature if they share a color.",
    "Prevent all damage that would be dealt to another target creature this turn by sources of the color of your choice.",
    "Prevent all damage that would be dealt to enchanted creature by sources of the last chosen color.",
+   "Prevent all damage that would be dealt to him this turn.",
    "Prevent all damage that would be dealt to target player or planeswalker this turn by sources of the color of your choice.",
    "Prevent all damage that would be dealt to this creature by creatures it's blocking.",
    "Prevent all damage that would be dealt to this creature by enchanted creatures.",
@@ -1133,7 +1225,9 @@
    "Prevent all damage that would be dealt to you this turn by a source of your choice that shares a color with the mana spent on this activation cost.",
    "Prevent all damage that would be dealt to you this turn by a source of your choice.",
    "Prevent all noncombat damage that would be dealt to equipped creature.",
-   "Until your next turn, prevent all damage target permanent would deal."
+   "Until your next turn, prevent all damage target permanent would deal.",
+   "prevent all combat damage non-Soldier creatures would deal this turn.",
+   "prevent all combat damage that other creatures would deal this turn."
   ]
  },
  "prevent-damage-if-would-be-dealt": {
@@ -1261,6 +1355,7 @@
    "Each artifact spell costs {1} more to cast for each artifact its controller controls.",
    "Each spell a player casts costs {1} more to cast for each other spell that player has cast this turn.",
    "Each spell costs {3} more to cast except during its controller's turn.",
+   "If they do, spells they cast this turn cost {2} more to cast.",
    "Noncreature spells your opponents cast cost {2} more to cast until your next turn.",
    "Spells cast from among cards your opponents drew this turn cost {1} more to cast.",
    "Spells with the chosen name cost {3} more to cast.",
@@ -1296,7 +1391,6 @@
   ],
   "rejected": [
    "As long as this is equipped, if a triggered ability of this or an Equipment attached to it triggers, that ability triggers an additional time.",
-   "As long as you have an enduring story, if a triggered ability of a Dwarf you control triggers, that ability triggers an additional time.",
    "If a creature you control being dealt damage causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
    "If a triggered ability of a permanent you control but don't own triggers, that ability triggers an additional time."
   ]

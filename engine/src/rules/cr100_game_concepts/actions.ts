@@ -4,7 +4,7 @@
  * rules that use them are ported.
  */
 
-import { damageUnpreventable, drawLimitedToOne } from "../dummies";
+import { damageUnpreventable, drawLimitedToOne, replaceDraw } from "../dummies";
 import { LossReason, lossReasonName, Zone } from "../../kernel/enums";
 import { event, EventKind, REDIRECTED } from "../../kernel/events";
 import {
@@ -77,23 +77,36 @@ export function shuffleLibrary(game: Game, playerId: PlayerId): void {
  * state-based action (CR 704.5b) - unless the bench switched that off.
  */
 export function draw(game: Game, playerId: PlayerId, count = 1): GameObject[] {
-  const p = player(game, playerId);
   const drawn: GameObject[] = [];
   if (count > 0 && prohibited(game, Act.DRAW_CARD, { player: playerId }) !== null) return drawn;
   for (let i = 0; i < count; i += 1) {
-    // Spirit of the Labyrinth, Leovold: "can't draw more than one card each turn" (CR 101.2).
-    if (p.cardsDrawnThisTurn >= 1 && drawLimitedToOne(game, playerId)) break;
-    const top = p.library[0];
-    if (top === undefined) {
-      if (!game.relaxations.drawsFromAnEmptyLibraryDoNothing) p.attemptedDrawFromEmptyLibrary = true;
-      break;
-    }
-    const card = moveObject(game, game.objects.get(top) as GameObject, Zone.HAND, { toPlayer: playerId });
-    p.cardsDrawnThisTurn += 1;
-    drawn.push(card);
-    emit(game, event(EventKind.DREW_CARD, { objectId: card.id, player: playerId, amount: 1 }));
+    const r = drawSingle(game, playerId, new Set());
+    drawn.push(...r.cards);
+    if (r.stop) break;
   }
   return drawn;
+}
+
+/**
+ * One card draw (CR 121.2), after any replacement (CR 121.6, rules/dummies.ts
+ * replaceDraw). `applied` holds the replacements already applied to the draw
+ * this one replaces (CR 614.5).
+ */
+export function drawSingle(game: Game, playerId: PlayerId, applied: ReadonlySet<string>): { cards: GameObject[]; stop: boolean } {
+  const p = player(game, playerId);
+  // Spirit of the Labyrinth, Leovold: "can't draw more than one card each turn" (CR 101.2).
+  if (p.cardsDrawnThisTurn >= 1 && drawLimitedToOne(game, playerId)) return { cards: [], stop: true };
+  const replaced = replaceDraw(game, playerId, applied);
+  if (replaced !== null) return replaced;
+  const top = p.library[0];
+  if (top === undefined) {
+    if (!game.relaxations.drawsFromAnEmptyLibraryDoNothing) p.attemptedDrawFromEmptyLibrary = true;
+    return { cards: [], stop: true };
+  }
+  const card = moveObject(game, game.objects.get(top) as GameObject, Zone.HAND, { toPlayer: playerId });
+  p.cardsDrawnThisTurn += 1;
+  emit(game, event(EventKind.DREW_CARD, { objectId: card.id, player: playerId, amount: 1 }));
+  return { cards: [card], stop: false };
 }
 
 /** CR 701.9: discard a card. */

@@ -1,0 +1,120 @@
+{
+ "ir_version": 2,
+ "oracle_id": "08f17ebc-c0fd-493f-84b3-e9250694543e",
+ "name": "Phial of Galadriel",
+ "card_hash": "69c395d84deb7e55354fc96249fdcaf1",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "08f17ebc-c0fd-493f-84b3-e9250694543e",
+  "name": "Phial of Galadriel",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Phial of Galadriel",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 3,
+       "text": "{3}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 1
+    },
+    "oracle_text": "If you would draw a card while you have no cards in hand, draw two cards instead.\nIf you would gain life while you have 5 or less life, you gain twice that much life instead.\n{T}: Add one mana of any color.",
+    "produced_mana": [
+     "B",
+     "G",
+     "R",
+     "U",
+     "W"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 4473,
+  "scryfall_uri": "https://scryfall.com/card/ltr/248/phial-of-galadriel?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "08f17ebc-c0fd-493f-84b3-e9250694543e",
+   "name": "Phial of Galadriel",
+   "face": 0,
+   "face_name": "Phial of Galadriel",
+   "card_hash": "69c395d84deb7e55354fc96249fdcaf1",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "draw-more-instead",
+       "text": "If you would draw a card while you have no cards in hand, draw two cards instead."
+      }
+     ],
+     "text": "If you would draw a card while you have no cards in hand, draw two cards instead."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "life-gain-replacement",
+       "text": "If you would gain life while you have 5 or less life, you gain twice that much life instead."
+      }
+     ],
+     "text": "If you would gain life while you have 5 or less life, you gain twice that much life instead."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "colors": 31,
+       "text": "add mana of any color"
+      }
+     ],
+     "text": "{T}: Add one mana of any color.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

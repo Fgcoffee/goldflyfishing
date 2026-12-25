@@ -2116,6 +2116,22 @@ things, which I haven't started (for the auditor to decide):
   spells (Mirror Strike, Kor Chant, Harm's Way, Captain's Maneuver ...),
   the untapped Bodyguards, Treacherous Link (to a player): 7 of 21 texts (4
   of 17 wordings). Test: `damage_redirect_real.test.ts`.
+- **Built: `draw-more-instead`, `draw-replacement`** (25 Dec). CR 121.6 /
+  614.11: each single draw is checked for a replacement before it happens
+  (`drawSingle` in actions.ts, `replaceDraw` in dummies.ts), also with an
+  empty library (CR 121.6a). CR 614.5: an effect replaces a given draw once;
+  the draws it makes can still be replaced by others (two Archives: four
+  cards). Read: "If you would draw a card[ while you have no cards in hand |
+  while your library has no cards in it | except the first one you draw in
+  each of your draw steps], draw two cards instead / you win the game
+  instead / skip that draw instead / instead you draw two cards and you
+  lose 1 life", and Notion Thief's opponent wording. Refused (ability stays
+  off): Quantum Riddler, Alms Collector, Asmodeus, Hullbreacher, Obstinate
+  Familiar, Ormos, Plagiarize and the other draw-replacement texts. Doubt:
+  with several replacements the first on the battlefield applies first;
+  CR 616.1 lets the affected player choose, and there is no agent hook yet.
+  Test: `draw_replacement_real.test.ts` (Archive, Laboratory Maniac, Notion
+  Thief, Phial of Galadriel, each with a case where it must not apply).
 - **Built: `maximum-hand-size-change`, `additional-land-plays`,
   `mana-doesnt-empty`** (22 Dec). CR 402.2 / 514.1: Minamo Scrollkeeper, the
   Misers, Thought Eaters, Null Profusion, Necrodominance change the maximum
