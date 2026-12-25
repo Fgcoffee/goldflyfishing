@@ -126,9 +126,86 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "becomes-creature-until-end-of-turn",
-       "text": "Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land."
+       "kind": 0,
+       "duration": 1,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 0,
+         "duration": 1,
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 146,
+           "targets": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "duration": 1,
+           "keywords": [
+            "Elemental"
+           ],
+           "types": 4,
+           "text": "becomes"
+          },
+          {
+           "$": "Effect",
+           "kind": 145,
+           "targets": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "duration": 1,
+           "colors": 3,
+           "text": "becomes that color"
+          },
+          {
+           "$": "Effect",
+           "kind": 143,
+           "targets": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "duration": 1,
+           "granted_abilities": [
+            {
+             "$": "Ability",
+             "kind": 3,
+             "text": "flying",
+             "keyword": "flying"
+            },
+            {
+             "$": "Ability",
+             "kind": 3,
+             "text": "vigilance",
+             "keyword": "vigilance"
+            }
+           ],
+           "text": "and has flying, vigilance"
+          },
+          {
+           "$": "Effect",
+           "kind": 141,
+           "targets": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "amount": {
+            "$": "Value",
+            "constant": 4
+           },
+           "amount2": {
+            "$": "Value",
+            "constant": 4
+           },
+           "duration": 1,
+           "text": "base power and toughness"
+          }
+         ],
+         "text": "becomes"
+        }
+       ],
+       "text": "for a duration"
       }
      ],
      "text": "{3}{W}{U}: Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land.",

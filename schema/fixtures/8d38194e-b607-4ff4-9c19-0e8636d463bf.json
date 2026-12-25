@@ -126,9 +126,108 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "becomes-creature-with-quoted-ability",
-       "text": "Until end of turn, this land becomes a 3/3 red and green Elemental creature with \"Whenever this creature attacks, put a +1/+1 counter on it.\" It's still a land."
+       "kind": 0,
+       "duration": 1,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 0,
+         "duration": 1,
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 146,
+           "targets": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "duration": 1,
+           "keywords": [
+            "Elemental"
+           ],
+           "types": 4,
+           "text": "becomes"
+          },
+          {
+           "$": "Effect",
+           "kind": 145,
+           "targets": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "duration": 1,
+           "colors": 24,
+           "text": "becomes that color"
+          },
+          {
+           "$": "Effect",
+           "kind": 143,
+           "targets": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "duration": 1,
+           "granted_abilities": [
+            {
+             "$": "Ability",
+             "kind": 2,
+             "effects": [
+              {
+               "$": "Effect",
+               "kind": 72,
+               "targets": {
+                "$": "ObjectFilter",
+                "remembered": true
+               },
+               "amount": {
+                "$": "Value",
+                "constant": 1
+               },
+               "counter_type": "+1/+1",
+               "text": "add counters"
+              }
+             ],
+             "text": "Whenever this creature attacks, put a +1/+1 counter on it.",
+             "trigger": {
+              "$": "TriggerCondition",
+              "event_kinds": {
+               "$set": [
+                101
+               ]
+              },
+              "subject": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "text": "when this attacks"
+             }
+            }
+           ],
+           "text": "and has Whenever this creature attacks, put a +1/+1 counter on it."
+          },
+          {
+           "$": "Effect",
+           "kind": 141,
+           "targets": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "amount": {
+            "$": "Value",
+            "constant": 3
+           },
+           "amount2": {
+            "$": "Value",
+            "constant": 3
+           },
+           "duration": 1,
+           "text": "base power and toughness"
+          }
+         ],
+         "text": "becomes"
+        }
+       ],
+       "text": "for a duration"
       }
      ],
      "text": "{2}{R}{G}: Until end of turn, this land becomes a 3/3 red and green Elemental creature with \"Whenever this creature attacks, put a +1/+1 counter on it.\" It's still a land.",

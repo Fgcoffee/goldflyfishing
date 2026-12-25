@@ -111,7 +111,7 @@
             "text": "sacrifice"
            }
           ],
-          "text": "At the beginning of the end step , sacrifice this token .",
+          "text": "At the beginning of the end step, sacrifice this token.",
           "trigger": {
            "$": "TriggerCondition",
            "event_kinds": {

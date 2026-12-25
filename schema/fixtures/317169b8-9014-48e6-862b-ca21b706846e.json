@@ -55,7 +55,7 @@
    "face": 0,
    "face_name": "Hopeful Initiate",
    "card_hash": "93c4049a6051109bfd1fdf163e88003f",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -92,24 +92,47 @@
       "components": [
        {
         "$": "CostComponent",
-        "kind": 99,
-        "text": "{2}{W}, Remove two +1/+1 counters from among creatures you control"
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 2,
+           "text": "{2}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 1,
+           "text": "{W}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 32,
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        },
+        "counter_type": "+1/+1",
+        "among": true,
+        "text": "remove counters"
        }
       ]
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "{2}{W}, Remove two +1/+1 counters from among creatures you control: Destroy target artifact or enchantment.",
-     "reason": "unreadable cost component at 'among'",
-     "rule": "cost"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

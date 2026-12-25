@@ -1866,8 +1866,32 @@ export const DUNGEONS: readonly DungeonDef[] = [
     "effects": [
      {
       "$": "Effect",
-      "kind": 999,
-      "text": "Roll 2d4 and create that many Treasure tokens."
+      "kind": 202,
+      "amount": {
+       "$": "Value",
+       "constant": 2
+      },
+      "dice_sides": 4,
+      "text": "roll dice"
+     },
+     {
+      "$": "Effect",
+      "kind": 35,
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "amount": {
+       "$": "Value",
+       "kind": 25
+      },
+      "token": {
+       "$": "TokenSpec",
+       "types": 1,
+       "subtypes": [
+        "Treasure"
+       ]
+      },
+      "text": "create token"
      }
     ],
     "text": "Reithwin Tollhouse — Roll 2d4 and create that many Treasure tokens.",
@@ -2162,7 +2186,7 @@ export const DUNGEONS: readonly DungeonDef[] = [
           "text": "gets P/T and gains abilities"
          }
         ],
-        "text": "Creatures you control get +2/+2 and have trample ."
+        "text": "Creatures you control get +2/+2 and have trample."
        }
       ],
       "rule": "create-emblem",
@@ -2729,8 +2753,67 @@ export const DUNGEONS: readonly DungeonDef[] = [
     "effects": [
      {
       "$": "Effect",
-      "kind": 999,
-      "text": "Reveal the top ten cards of your library. Put a creature card from among them onto the battlefield with three +1/+1 counters on it. It gains hexproof until your next turn. Then shuffle."
+      "kind": 10001,
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "amount": {
+       "$": "Value",
+       "constant": 10
+      },
+      "keywords": [
+       "reveal"
+      ],
+      "text": "reveal the top"
+     },
+     {
+      "$": "Effect",
+      "kind": 33,
+      "targets": {
+       "$": "ObjectFilter",
+       "types_all": 4,
+       "from_pile": true,
+       "zones": {
+        "$set": []
+       },
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "amount": {
+       "$": "Value",
+       "constant": 3
+      },
+      "zone": 2,
+      "counter_type": "+1/+1",
+      "text": "put onto the battlefield"
+     },
+     {
+      "$": "Effect",
+      "kind": 143,
+      "targets": {
+       "$": "ObjectFilter",
+       "remembered": true
+      },
+      "duration": 3,
+      "granted_abilities": [
+       {
+        "$": "Ability",
+        "kind": 3,
+        "text": "hexproof",
+        "keyword": "hexproof"
+       }
+      ],
+      "text": "gains hexproof"
+     },
+     {
+      "$": "Effect",
+      "kind": 24,
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "shuffle"
      }
     ],
     "text": "Throne of the Dead Three — Reveal the top ten cards of your library. Put a creature card from among them onto the battlefield with three +1/+1 counters on it. It gains hexproof until your next turn. Then shuffle.",

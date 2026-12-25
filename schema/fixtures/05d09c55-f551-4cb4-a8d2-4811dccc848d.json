@@ -153,8 +153,8 @@
        "keywords": [
         "drawback"
        ],
-       "rule": "unread-activated-with-sacrifice-this",
-       "text": "with \" {T} , Sacrifice this artifact : Add one mana of any color \" and loses all other card types and abilities ."
+       "rule": "unread-activated-loses-all-other",
+       "text": "loses all other card types and abilities ."
       }
      ],
      "text": "-2: Target creature becomes a Treasure artifact with \"{T}, Sacrifice this artifact: Add one mana of any color\" and loses all other card types and abilities.",
@@ -212,24 +212,8 @@
      "$": "ParseFailure",
      "text": "-2: Target creature becomes a Treasure artifact with \"{T}, Sacrifice this artifact: Add one mana of any color\" and loses all other card types and abilities.",
      "reason": "not fully consumed",
-     "consumed": 6,
+     "consumed": 22,
      "remaining": [
-      "with",
-      "\"",
-      "{T}",
-      ",",
-      "Sacrifice",
-      "this",
-      "artifact",
-      ":",
-      "Add",
-      "one",
-      "mana",
-      "of",
-      "any",
-      "color",
-      "\"",
-      "and",
       "loses",
       "all",
       "other",

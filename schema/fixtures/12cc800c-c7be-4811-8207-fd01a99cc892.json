@@ -264,7 +264,7 @@
            "text": "deal damage to any target"
           }
          ],
-         "text": "Whenever you cast a spell , this emblem deals 5 damage to any target .",
+         "text": "Whenever you cast a spell, this emblem deals 5 damage to any target.",
          "trigger": {
           "$": "TriggerCondition",
           "event_kinds": {

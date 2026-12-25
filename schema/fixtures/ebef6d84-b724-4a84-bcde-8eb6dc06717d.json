@@ -119,7 +119,7 @@
            "text": "return"
           }
          ],
-         "text": "{1} {U} : Exile this creature , then return it to the battlefield under your control .",
+         "text": "{1} {U}: Exile this creature, then return it to the battlefield under your control.",
          "cost": {
           "$": "Cost",
           "components": [
@@ -148,7 +148,7 @@
          }
         }
        ],
-       "text": "gains {1} {U} : Exile this creature , then return it to the battlefield under your control ."
+       "text": "gains {1} {U}: Exile this creature, then return it to the battlefield under your control."
       }
      ],
      "text": "As long as this is paired with another creature, each of those creatures has \"{1}{U}: Exile this creature, then return it to the battlefield under your control.\"",

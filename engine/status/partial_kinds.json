@@ -101,9 +101,7 @@
    "Enchanted permanent is an enchantment and loses all other card types.",
    "Equipped creature gets +0/+3 and can block an additional creature each combat.",
    "Equipped creature gets +1/+0 for each Equipment attached to it.",
-   "Equipped creature gets +1/+0 for each creature in your party and has menace.",
    "Equipped creature gets +1/+0 for each of its colors.",
-   "Equipped creature gets +1/+0 for each opponent you have.",
    "Equipped creature gets +1/+1 and can't be blocked by more than one creature.",
    "Equipped creature gets +1/+1 for each Aura and Equipment attached to it and has ward {2}.",
    "Equipped creature gets +1/+1 for each basic land type among lands you control.",
@@ -517,7 +515,6 @@
    "this deals 2 damage to target creature and each other creature that shares a color with it.",
    "this deals 3 damage to each creature without flying if {R} was spent to cast this spell and 3 damage to each creature with flying if {G} was spent to cast this spell.",
    "this deals 3 damage to target creature and each other creature that shares a creature type with it.",
-   "this deals 4 damage to target creature and X damage to that creature's controller, where X is the number of creatures in your party.",
    "this deals 4 damage to target creature and each other creature with the same name as that creature.",
    "this deals 4 damage to target creature that blocked this turn.",
    "this deals 4 damage to target player who attacked this turn and 4 damage to you.",
@@ -526,7 +523,6 @@
    "this deals X damage divided evenly, rounded down, among all creatures target opponent controls.",
    "this deals X damage divided evenly, rounded down, among any number of targets.",
    "this deals X damage to any target and you gain X life, where X is the number of cards with a cycling ability in your graveyard.",
-   "this deals X damage to any target, where X is 2 plus the number of cards named this in all graveyards.",
    "this deals X damage to any target, where X is the number of basic land types among lands you control.",
    "this deals X damage to any target, where X is the number of colors of mana spent to cast this spell.",
    "this deals X damage to each creature and each planeswalker, where X is the number of Caves you control plus the number of Cave cards in your graveyard.",
@@ -535,10 +531,8 @@
    "this deals X damage to each creature, where X is the number of colors of mana spent to cast this spell.",
    "this deals X damage to each opponent and each creature they control, where X is 1 plus the number of spells you've cast from anywhere other than your hand this turn.",
    "this deals X damage to target creature and 5 minus X damage to that creature's controller, where X is the chosen number.",
-   "this deals X damage to target creature and you gain X life, where X is 1 plus the number of cards named this in all graveyards.",
    "this deals X damage to target creature without flying you don't control.",
    "this deals X damage to target creature, where X is 2 plus the number of cards in your graveyard that are instant cards, sorcery cards, and/or have an Adventure.",
-   "this deals X damage to target creature, where X is 2 plus the number of cards named this in your graveyard.",
    "this deals X damage to target creature, where X is 2 plus the number of other spells you've cast this turn.",
    "this deals X damage to target creature, where X is the number of creatures you control plus the number of Foods you control.",
    "this deals X damage to target opponent or planeswalker and half X damage, rounded up, to you, where X is the number of Mountains you control.",
@@ -603,7 +597,6 @@
   ],
   "rejected": [
    "Each player discards all the cards in their hand, then creates that many 2/2 black Zombie creature tokens.",
-   "Target player discards X cards, where X is one plus the number of cards named this in all graveyards.",
    "Target player discards X cards, where X is the number of colors of mana spent to cast this spell.",
    "Target player discards two cards at random unless that player has this deal 4 damage to them.",
    "Target player discards two cards, then draws as many cards as they discarded this way."
@@ -699,8 +692,7 @@
    "This creature enters with your choice of a reach counter or a vigilance counter on it.",
    "This creature enters with your choice of a trample counter or a menace counter on it.",
    "This enchantment enters with a crystal counter on it for each color of mana spent to cast it.",
-   "this enters with a +1/+1 counter on it for each time it was kicked.",
-   "this enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it."
+   "this enters with a +1/+1 counter on it for each time it was kicked."
   ],
   "rejected": [
    "This artifact enters with a number of suspect counters on it equal to the greatest number of creatures a player controls.",
@@ -714,12 +706,8 @@
    "This creature enters with a +1/+1 counter on it for each different mana cost among nonland cards in your graveyard.",
    "This creature enters with a +1/+1 counter on it for each instant and sorcery card exiled with it.",
    "This creature enters with a +1/+1 counter on it for each other spell cast this turn.",
-   "This creature enters with a number of +1/+1 counters on it equal to one plus the number of other creatures you control.",
    "This creature enters with a number of +1/+1 counters on it equal to the greatest number of cards an opponent has drawn this turn.",
-   "This creature enters with a number of +1/+1 counters on it equal to the number of creature cards in all graveyards.",
-   "This creature enters with a number of +1/+1 counters on it equal to the number of creature cards in your graveyard.",
    "This creature enters with a number of +1/+1 counters on it equal to the number of creatures that died this turn.",
-   "This creature enters with a number of +1/+1 counters on it equal to the number of land cards in all graveyards.",
    "This creature enters with three +1/+1 counters on it for each {G}{G} spent to cast it.",
    "This creature enters with twice X +1/+1 counters on it.",
    "This creature enters with two +1/+1 counters on it for each creature that convoked it.",
@@ -727,8 +715,6 @@
    "this enters with a +1/+1 counter on it for each mana spent to cast it.",
    "this enters with a +1/+1 counter on it for each other red creature you control and a +1/+1 counter on it for each other green creature you control.",
    "this enters with a loyalty counter on it for each time you've cast a commander from the command zone this game.",
-   "this enters with a number of +1/+1 counters on it equal to the greatest mana value among cards in exile.",
-   "this enters with a number of loyalty counters on it equal to the number of lands you control.",
    "this enters with an additional loyalty counter on it for each instant and sorcery spell you've cast this turn.",
    "this enters with twice X +1/+1 counters on it.",
    "this enters with two +1/+1 counters on it for each time you've cast your commander from the command zone this game.",
@@ -798,6 +784,7 @@
   ],
   "rejected": [
    "If a black or red permanent, spell, or card not on the battlefield would be put into a graveyard, exile it instead.",
+   "If a card would be put into your graveyard from anywhere this turn, exile that card instead.",
    "If a card you didn't control would be put into an opponent's graveyard from anywhere, exile it instead.",
    "If a nontoken creature an opponent owns would die or a creature card not on the battlefield would be put into an opponent's graveyard, exile that card instead."
   ]
@@ -1093,10 +1080,8 @@
    "its power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.",
    "its power is equal to the number of card types among cards in your graveyard and its toughness is equal to that number plus 1.",
    "its power is equal to the number of cards you own in exile and its toughness is equal to that number plus 1.",
-   "its power is equal to the number of cards you've drawn this turn.",
    "its power is equal to the number of creature cards in all graveyards and its toughness is equal to that number plus 1.",
    "its power is equal to the number of creature cards in your graveyard and its toughness is equal to that number plus 1.",
-   "its power is equal to the number of creatures in your party.",
    "its power is equal to the number of permanent cards in your graveyard and its toughness is equal to that number plus 1.",
    "its power is equal to the total number of instant and sorcery cards you own in exile and in your graveyard.",
    "its toughness is equal to 1 plus the number of green creatures on the battlefield.",
@@ -1120,7 +1105,6 @@
    "its power and toughness are each equal to the number of cards in the chosen player's graveyard.",
    "its power and toughness are each equal to the number of cards in the chosen player's hand.",
    "its power and toughness are each equal to the number of colors among the exiled cards used to craft it.",
-   "its power and toughness are each equal to the number of creatures named this on the battlefield.",
    "its power and toughness are each equal to the number of differently named lands you control.",
    "its power and toughness are each equal to the number of nonbasic lands the chosen player controls.",
    "its power and toughness are each equal to the number of permanents of the chosen color your opponents control.",
@@ -1221,7 +1205,8 @@
    "If a creature dealt damage by this creature this turn would die, exile it instead.",
    "If a creature dealt damage by this this turn would die, exile it instead.",
    "If a creature dealt damage this turn by a source you controlled would die, exile it instead.",
-   "If a creature you control that's enchanted would die, return it to its owner's hand instead."
+   "If a creature you control that's enchanted would die, return it to its owner's hand instead.",
+   "If a permanent dealt damage by this would die this turn, exile it instead."
   ]
  }
 }

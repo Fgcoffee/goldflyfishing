@@ -107,7 +107,7 @@
            "text": "draw"
           }
          ],
-         "text": "Whenever this creature deals damage to an opponent , draw a card .",
+         "text": "Whenever this creature deals damage to an opponent, draw a card.",
          "trigger": {
           "$": "TriggerCondition",
           "event_kinds": {
@@ -129,7 +129,7 @@
          }
         }
        ],
-       "text": "gains Whenever this creature deals damage to an opponent , draw a card ."
+       "text": "gains Whenever this creature deals damage to an opponent, draw a card."
       }
      ],
      "text": "As long as this is paired with another creature, each of those creatures has \"Whenever this creature deals damage to an opponent, draw a card.\"",

@@ -505,9 +505,39 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "becomes-creature-until-end-of-turn",
-       "text": "This artifact becomes a 4/4 artifact creature until end of turn."
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 146,
+         "targets": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "duration": 1,
+         "types": 5,
+         "text": "becomes"
+        },
+        {
+         "$": "Effect",
+         "kind": 141,
+         "targets": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 4
+         },
+         "amount2": {
+          "$": "Value",
+          "constant": 4
+         },
+         "duration": 1,
+         "text": "base power and toughness"
+        }
+       ],
+       "text": "becomes"
       }
      ],
      "text": "{4}: This artifact becomes a 4/4 artifact creature until end of turn.",

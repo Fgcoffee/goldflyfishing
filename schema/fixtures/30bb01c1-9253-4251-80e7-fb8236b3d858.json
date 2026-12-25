@@ -369,7 +369,7 @@
            "text": "deal damage to any target"
           }
          ],
-         "text": "Whenever an artifact you control enters , this emblem deals 3 damage to any target .",
+         "text": "Whenever an artifact you control enters, this emblem deals 3 damage to any target.",
          "trigger": {
           "$": "TriggerCondition",
           "event_kinds": {

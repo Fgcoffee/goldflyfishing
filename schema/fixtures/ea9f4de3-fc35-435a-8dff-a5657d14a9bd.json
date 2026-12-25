@@ -224,7 +224,7 @@
            "text": "later"
           }
          ],
-         "text": "Whenever an artifact is put into your graveyard from the battlefield , return that card to the battlefield at the beginning of the next end step .",
+         "text": "Whenever an artifact is put into your graveyard from the battlefield, return that card to the battlefield at the beginning of the next end step.",
          "trigger": {
           "$": "TriggerCondition",
           "event_kinds": {

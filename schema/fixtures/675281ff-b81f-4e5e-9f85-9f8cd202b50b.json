@@ -81,9 +81,77 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "becomes-creature-until-end-of-turn",
-       "text": "This land becomes a 1/1 Phyrexian Blinkmoth artifact creature with flying and infect until end of turn. It's still a land."
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 146,
+         "targets": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "duration": 1,
+         "types": 5,
+         "text": "becomes"
+        },
+        {
+         "$": "Effect",
+         "kind": 146,
+         "targets": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "duration": 1,
+         "keywords": [
+          "Phyrexian",
+          "Blinkmoth"
+         ],
+         "text": "becomes"
+        },
+        {
+         "$": "Effect",
+         "kind": 143,
+         "targets": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "duration": 1,
+         "granted_abilities": [
+          {
+           "$": "Ability",
+           "kind": 3,
+           "text": "flying",
+           "keyword": "flying"
+          },
+          {
+           "$": "Ability",
+           "kind": 3,
+           "text": "infect",
+           "keyword": "infect"
+          }
+         ],
+         "text": "and has flying, infect"
+        },
+        {
+         "$": "Effect",
+         "kind": 141,
+         "targets": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "amount2": {
+          "$": "Value",
+          "constant": 1
+         },
+         "duration": 1,
+         "text": "base power and toughness"
+        }
+       ],
+       "text": "becomes"
       }
      ],
      "text": "{1}: This land becomes a 1/1 Phyrexian Blinkmoth artifact creature with flying and infect until end of turn. It's still a land.",
