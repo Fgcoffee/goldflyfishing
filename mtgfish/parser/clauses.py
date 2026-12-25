@@ -4067,6 +4067,22 @@ def _cant(stream: Stream) -> Effect | None:
     while True:
         if stream.accept("block"):
             acts.append(Act.BLOCK)
+            # "This creature can't block creatures with power 2 or greater"
+            # (Ironclaw Orcs), "... can't block Humans" (Hunted Ghoul),
+            # "Cowards can't block Warriors": the attackers it can't block,
+            # BLOCK's counterpart, asked of each attacker (CR 509.1a-b).
+            # Not "unless ..." (Hipparion pays to), nor "this turn", nor a
+            # pronoun: "... can't block it" names this creature, which the
+            # built blocker-filter-restriction kind reads (Den Protector).
+            look = stream.mark()
+            if not (stream.at("unless", "or", "and", ",", ".", "this", "it", "them", "that", "those") or stream.done):
+                attackers = parse_object_filter(stream)
+                if attackers is None or attackers.up_to or (attackers.count is not None and attackers.count != Value.of(1)):
+                    stream.reset(look)
+                elif stream.at("unless"):
+                    return None
+                else:
+                    protected_by_act[Act.BLOCK] = replace(attackers, count=None)
         elif stream.accept("attack"):
             # "can't attack *you*" / "can't attack you or planeswalkers you
             # control". Who the prohibition protects is the whole point of
@@ -4228,6 +4244,36 @@ _ACT_WORDS = ("block", "attack", "untap", "be")
 def _starts_an_act(stream: Stream) -> bool:
     """Whether the next token begins another prohibited act."""
     return stream.peek().lower in _ACT_WORDS
+
+
+@clause("attack-only-if-defender-controls")
+def _attack_if_defender_controls(stream: Stream) -> Effect | None:
+    """"This creature can't attack unless defending player controls a blue
+    permanent" (Whimwader), "... can't attack if defending player controls an
+    untapped land" (Veteran Brawlers). Asked of each player it could attack
+    (CR 508.1c, each defending player in turn), so it is the built kind
+    behind Dandan, here with the description read: ``targets`` is what the
+    defending player must (or, with the keyword "if", must not) control."""
+    mark = stream.mark()
+    if not (stream.accept_phrase("this creature") or stream.accept("this")):
+        return None
+    word = None
+    if stream.accept_phrase("can't attack"):
+        word = "unless" if stream.accept("unless") else "if" if stream.accept("if") else None
+    if word is None or not stream.accept_phrase("defending player controls"):
+        stream.reset(mark)
+        return None
+    spec = parse_object_filter(stream)
+    if spec is None or spec.up_to or (spec.count is not None and spec.count != Value.of(1)) or not (stream.done or stream.at(".")):
+        stream.reset(mark)
+        return None
+    return Effect(
+        EffectKind.DUMMY,
+        rule="attack-only-if-defender-controls",
+        targets=replace(spec, count=None),
+        keywords=("if",) if word == "if" else (),
+        text=f"this creature can't attack {word} defending player controls the described permanent",
+    )
 
 
 @clause("doesnt-untap")

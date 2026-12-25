@@ -2808,3 +2808,28 @@ every step costs more.
   201.5); Blossombind's "can't have counters put on it" (counters are put
   on outside the one function that could check it: costs, the stack,
   replacement effects).
+- **stated-restriction, block and defending-player wordings (25 Dec)**.
+  "<creatures> can't block <attackers>" is now a BLOCK restriction whose
+  counterpart is the attacker, asked of each attacker (CR 509.1a-b, 101.2):
+  Ironclaw Orcs, Brassclaw Orcs, Ironclaw Buzzardiers, Zurgo Bellstriker,
+  Sunweb, Cyclops Tyrant, Orcish Veteran, Hinterland Drake, Gibbering
+  Hyenas, Hunted Ghoul, Spitfire Handler (power greater than its own), the
+  block halves of Goblin Mutant and Orgg, Sidar Kondo, the "Cowards can't
+  block Warriors" three; and, from the unbuilt
+  attack-or-block-restriction-described kind, Heat Wave, Bower Passage,
+  Champion of Lambholt, Storm, Windrider. Spectral Grasp's block sentence
+  moves from attached-object-static to the same restriction (tested).
+  "This creature can't attack unless/if defending player controls <a
+  described permanent>" is the built Dandan kind with the permanent read
+  into `targets` and "if" as a keyword; `attackConditionHolds` (TS) and
+  `_defender_condition_holds` (Python, new) ask it of each player the
+  creature could attack (CR 508.1c, 802.2a): Whimwader, Lurking Green
+  Dragon, Ronom Serpent, Mogg Jailer, Goblin Mutant, Orgg, Veteran and
+  Branded Brawlers; the Island/Forest/Swamp cards now go through the same
+  filter. Refused, left on the placeholder: "can't block it" (stays with
+  blocker-filter-restriction), Hipparion's "unless you pay {1}", Godhunter
+  Octopus ("an enchantment or an enchanted permanent"), Vantress Gargoyle
+  (cards in graveyard), Chained Throatseeker (poisoned), Crown-Hunter
+  Hireling (monarch), the "unless you control more creatures than
+  defending player" pair, and "can't be blocked as long as defending
+  player ..." (not built in this batch).

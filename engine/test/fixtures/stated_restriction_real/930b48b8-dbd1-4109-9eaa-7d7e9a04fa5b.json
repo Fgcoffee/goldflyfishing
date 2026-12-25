@@ -1,0 +1,80 @@
+{
+ "ir_version": 2,
+ "oracle_id": "930b48b8-dbd1-4109-9eaa-7d7e9a04fa5b",
+ "name": "Godhunter Octopus",
+ "card_hash": "46d2e0f2e76f84ada7344d4567233563",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "930b48b8-dbd1-4109-9eaa-7d7e9a04fa5b",
+  "name": "Godhunter Octopus",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Godhunter Octopus",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 5,
+       "text": "{5}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Octopus"
+     ]
+    },
+    "oracle_text": "This creature can't attack unless defending player controls an enchantment or an enchanted permanent.",
+    "power": "5",
+    "toughness": "5",
+    "colors": 2
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 28912,
+  "scryfall_uri": "https://scryfall.com/card/jou/39/godhunter-octopus?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "930b48b8-dbd1-4109-9eaa-7d7e9a04fa5b",
+   "name": "Godhunter Octopus",
+   "face": 0,
+   "face_name": "Godhunter Octopus",
+   "card_hash": "46d2e0f2e76f84ada7344d4567233563",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "stated-restriction",
+       "text": "This creature can't attack unless defending player controls an enchantment or an enchanted permanent."
+      }
+     ],
+     "text": "This creature can't attack unless defending player controls an enchantment or an enchanted permanent."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -1,0 +1,200 @@
+{
+ "ir_version": 2,
+ "oracle_id": "06e9287b-56d4-443e-97ba-b5dcdc4fa989",
+ "name": "Storm, Windrider",
+ "card_hash": "f0b75806cc15f8781585621f5e66441a",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "06e9287b-56d4-443e-97ba-b5dcdc4fa989",
+  "name": "Storm, Windrider",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Storm, Windrider",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 16,
+       "text": "{G}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Mutant",
+      "Hero"
+     ]
+    },
+    "oracle_text": "Flying\nCreatures with flying can't attack you or block creatures you control.\nWhenever you cast a spell that targets one or more creatures, those creatures gain flying until end of turn.",
+    "power": "4",
+    "toughness": "4",
+    "colors": 17,
+    "keywords": [
+     "Flying"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 17,
+  "commander_legal": true,
+  "edhrec_rank": 13976,
+  "scryfall_uri": "https://scryfall.com/card/msh/230/storm-windrider?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "06e9287b-56d4-443e-97ba-b5dcdc4fa989",
+   "name": "Storm, Windrider",
+   "face": 0,
+   "face_name": "Storm, Windrider",
+   "card_hash": "f0b75806cc15f8781585621f5e66441a",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 150,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "has_keyword": [
+         "flying"
+        ]
+       },
+       "duration": 0,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 21,
+         "subject": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "has_keyword": [
+           "flying"
+          ]
+         },
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "text": "can't attack you"
+        },
+        {
+         "$": "Restriction",
+         "act": 23,
+         "subject": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "has_keyword": [
+           "flying"
+          ]
+         },
+         "counterpart": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "controller": 1
+         },
+         "text": "can't block"
+        }
+       ],
+       "text": "can't"
+      }
+     ],
+     "text": "Creatures with flying can't attack you or block creatures you control."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "remembered": true
+       },
+       "duration": 1,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "flying",
+         "keyword": "flying"
+        }
+       ],
+       "text": "gains flying"
+      }
+     ],
+     "text": "Whenever you cast a spell that targets one or more creatures, those creatures gain flying until end of turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "targets_matching": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "remembers_target": true,
+      "text": "whenever a player casts a spell"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -1,0 +1,76 @@
+{
+ "ir_version": 2,
+ "oracle_id": "d6ffdaf0-ac08-4de9-bbce-2eab2f86bcca",
+ "name": "Wind Drake",
+ "card_hash": "f490f9f56e73c1319f14976157b4ea04",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "d6ffdaf0-ac08-4de9-bbce-2eab2f86bcca",
+  "name": "Wind Drake",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Wind Drake",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Drake"
+     ]
+    },
+    "oracle_text": "Flying",
+    "power": "2",
+    "toughness": "2",
+    "colors": 2,
+    "keywords": [
+     "Flying"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 26927,
+  "scryfall_uri": "https://scryfall.com/card/kld/70/wind-drake?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "d6ffdaf0-ac08-4de9-bbce-2eab2f86bcca",
+   "name": "Wind Drake",
+   "face": 0,
+   "face_name": "Wind Drake",
+   "card_hash": "f490f9f56e73c1319f14976157b4ea04",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

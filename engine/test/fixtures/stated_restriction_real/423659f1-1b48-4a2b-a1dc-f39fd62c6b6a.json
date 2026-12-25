@@ -1,0 +1,96 @@
+{
+ "ir_version": 2,
+ "oracle_id": "423659f1-1b48-4a2b-a1dc-f39fd62c6b6a",
+ "name": "Mogg Jailer",
+ "card_hash": "4e4f0e8bb5a35cc5a7821b1d514d1646",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "423659f1-1b48-4a2b-a1dc-f39fd62c6b6a",
+  "name": "Mogg Jailer",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Mogg Jailer",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Goblin"
+     ]
+    },
+    "oracle_text": "This creature can't attack if defending player controls an untapped creature with power 2 or less.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 8
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 32279,
+  "scryfall_uri": "https://scryfall.com/card/pls/68/mogg-jailer?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "423659f1-1b48-4a2b-a1dc-f39fd62c6b6a",
+   "name": "Mogg Jailer",
+   "face": 0,
+   "face_name": "Mogg Jailer",
+   "card_hash": "4e4f0e8bb5a35cc5a7821b1d514d1646",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "tapped": false,
+        "power": {
+         "$": "NumericConstraint",
+         "comparison": 3,
+         "value": {
+          "$": "Value",
+          "constant": 2
+         }
+        }
+       },
+       "keywords": [
+        "if"
+       ],
+       "rule": "attack-only-if-defender-controls",
+       "text": "this creature can't attack if defending player controls the described permanent"
+      }
+     ],
+     "text": "This creature can't attack if defending player controls an untapped creature with power 2 or less."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
