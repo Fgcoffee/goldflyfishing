@@ -4175,7 +4175,7 @@
 1feeb881-ebe6-4afb-ba31-3d116d8ab7a1	read	2d2e99f5a1e67a71	Dismal Failure
 1fef13d8-5da2-46a6-91ed-7a31bd46e538	partial	ee3be318c906cb11	Bumi, Unleashed
 1ff00f5b-4bf9-4724-8bb5-6b9a9eb0ec7f	partial	24fe5e73ddb77fff	Replicating Ring
-1ff25f67-36a7-4cfa-a2b1-2135b5b6fb67	read	55effb34d7c6d12e	Scavenging Ooze
+1ff25f67-36a7-4cfa-a2b1-2135b5b6fb67	read	4d5ce1a23a8ca1d7	Scavenging Ooze
 1ff55bbd-cde2-4fe9-a129-16790831d665	read	25c1ce1fad035210	Hold the Line
 1ff62220-be95-4901-b8d8-812b9a1a1b0a	read	a9ea889c4fd01290	Greed
 1ff91cc1-2233-4ceb-91ba-6a49c7147f32	partial	759d055eff275781	The Wedding of River Song
@@ -18446,7 +18446,7 @@
 8dcb35e5-ae44-455f-86e3-4a77d496ff34	partial	dc2cbe4b619abf30	Spark Double
 8dcba63c-4701-4dc9-81f5-ca8e8933a3ba	read	682acac70be7ee39	Vector, Imperial Capital
 8dcd7e2b-75a9-476a-a0a0-798613e8dad6	partial	b9d37f28afbb7d0a	Sauron, the Necromancer
-8dcf15fd-f000-4424-b74c-22fc2642b8c3	read	a61ebb8c5ee68d2f	Prophecy
+8dcf15fd-f000-4424-b74c-22fc2642b8c3	read	b81695fc9339af1c	Prophecy
 8dcfa697-5350-43b9-896f-c5eefcc3893a	read	d5655b1689e84b58	Goldenglow Moth
 8dd0f86d-6f9e-47e3-97dd-3a3fc075ea93	read	68576fbf46bea671	Wurmcalling
 8dd23c50-cc84-4064-89cd-8d52fbfbd4ab	partial	14efcf463bd17e86	Break Under Pressure
@@ -24235,7 +24235,7 @@ ba968a1e-c946-4cbe-9727-160c73cde3f4	read	c688cc4616e40ab6	Silverwing Squadron
 ba995901-bb32-45ed-8af8-f98784b5a9b0	read	0f4788715a52d39d	One with Nothing
 ba997e44-fc80-4463-ad3f-6497be26df0f	read	cd308addf583f2c1	Cunning Breezedancer
 ba9ac0a9-735d-4bca-9d24-586aca963872	read	4a091a610ed22402	Elder Cathar
-ba9cd7bc-846f-4b5c-a1dc-9763a60dafc9	read	b54d532de8d91024	Nissa's Revelation
+ba9cd7bc-846f-4b5c-a1dc-9763a60dafc9	read	cf0b9e4bfbd74ea0	Nissa's Revelation
 ba9e129d-a3cf-431c-93af-f2e4902d40a0	read	65ae244091b8a867	Whirlwind Denial
 ba9f3c5d-556f-48d1-8d87-723f7893cfcd	read	46f15a375061c5f6	Flayer of the Hatebound
 baa337ce-edc6-4ee5-a898-68e9dbb4ab93	partial	7aa3c185be11fdb5	Ultima, Origin of Oblivion
@@ -24541,7 +24541,7 @@ bd104c7e-311e-4b03-98d3-5f20f3a99d26	read	93636b852104533c	Liliana's Mastery
 bd13392e-e72a-4dbb-ba9d-68f68e47e30e	read	85cc3e6e131a45ac	Law-Rune Enforcer
 bd16434d-55ea-4c5a-a9ef-752971a4af16	read	6fd9778294481e68	Despark
 bd1c9b5f-3b70-457c-8dd8-2420ce1c0d7c	notext	cf1cbb66a638b486	Ironclad Krovod
-bd1ccc6f-d281-413e-889e-1e022c3f2a99	read	946e957e1fd155d7	Misfortune Teller
+bd1ccc6f-d281-413e-889e-1e022c3f2a99	partial	91d32cb276763e94	Misfortune Teller
 bd1e93da-7524-4bdd-9738-accd76bda7f7	read	58e1bd6711790bc6	Sarcomancy
 bd213210-42d1-49af-9959-08188abe692a	partial	ab7d9694a8d187ab	Ulamog's Nullifier
 bd269d87-5f72-4559-bf2b-270e2ebe6154	read	d73eab0617a1601f	A.I.M. Bot
@@ -27064,7 +27064,7 @@ d0314da0-da24-4f6e-b1f6-0d50617bcaaa	read	31c36c538033b513	Tradewind Rider
 d031b482-b33d-4eb4-a5bc-ea96e66a1d99	read	77048dc534de61cb	Incandescent Aria
 d031d7d2-1e41-4201-9073-c4c1be182ba4	read	88371fa542d78e78	Primal Druid
 d0372cde-bf30-4a1b-93bb-9ff4ac1c116d	partial	6db4483f0e262d52	Overwrite the Multiverse
-d0375311-b0ea-4870-bc2c-4894da088dc3	read	786ee80a69b9aa7d	Ellywick Tumblestrum
+d0375311-b0ea-4870-bc2c-4894da088dc3	partial	d56008ab6589e5b4	Ellywick Tumblestrum
 d03860b4-c663-4230-9200-6b89fa849ae7	read	0c21d4e06d6edc92	Spiritual Guardian
 d03dbb60-e32b-4b74-ae8a-73d428d344cd	read	db25276c806814b8	Seasoned Hallowblade
 d03ef35b-0609-46b5-ab8a-64d8007eab26	read	ed07575dd206cd39	Spectral Hunt-Caller
@@ -27948,7 +27948,7 @@ d6a9746c-eba5-4735-aec1-e70edba2c686	read	05143dd3def869b0	Secure the Scene
 d6accaed-ff35-4324-b31b-35e6837bc079	read	9737e48cfb80ae7c	Encouraging Aviator // Jump
 d6ad0500-2dae-4467-8ecb-194ad41b12b6	read	cc5b9f6461f2b65e	Kami of Mourning
 d6ae77b3-59e7-475c-800c-930a5cb2e0ca	partial	b779fd6d5a64586e	Aboleth Spawn
-d6afb1a9-c9ed-4a56-ba7d-700ab71f2e0d	read	e0185a3bc9a42022	Fires of Victory
+d6afb1a9-c9ed-4a56-ba7d-700ab71f2e0d	read	4eb3cf8c137884bd	Fires of Victory
 d6b0198a-c1f2-4142-b5e2-8205adf14d0a	read	4010938d68f8a8ea	Zhao, Ruthless Admiral
 d6b2c998-a226-426c-a40d-6e6007041bfe	read	e596eeb3fcf26199	Mask of Memory
 d6b478d1-5015-49ba-b1aa-cbc2b08107a6	partial	f30c57a6a78ed593	Vindictive Triumph
@@ -28064,7 +28064,7 @@ d78cb7d8-9cfc-4d16-86ea-d49fc5d65db0	read	2ee4c5bbd1b57f65	Neurok Spy
 d78d7fd6-778b-4030-a776-29ddce83e33f	read	0ee77cca37e8b53a	Purphoros's Emissary
 d7947858-f11d-438c-8ad3-991afe950a11	read	8068666d1389651c	Diregraf Horde
 d7950018-d744-48a8-81aa-0d8384703f48	read	cad143edbd657bf9	Zur the Enchanter
-d79755c4-3c61-4fc8-8eb7-fbdc23951748	read	078daab00696bdae	Instrument of the Bards
+d79755c4-3c61-4fc8-8eb7-fbdc23951748	read	c1d545b254e0f54c	Instrument of the Bards
 d799a2c4-628a-45da-b9ca-0337c46e3e14	partial	0582180658393bf3	Lofty Denial
 d799e58a-0032-4df8-a77f-0d824ec15214	partial	2870048c56fd2034	Arni Metalbrow
 d79cbc61-6c15-48ea-bbba-3cffb819ccba	read	4b9f1f754692f525	Sword of the Animist
@@ -32059,7 +32059,7 @@ f5f4dd28-f4ae-4d39-b9b8-6ebfd63c93fe	read	007d7a48a8076854	Basilisk Collar
 f5fa9138-9640-4586-bc81-caa6b8eae8b6	read	a6a4ca6dc88c7568	Moorland Drifter
 f5fba11b-7669-40a0-97c7-6cb7c13acedd	read	9e2408b5ba8aef85	Blink
 f5fd3141-6fd9-4491-9f29-7fd81209bd57	read	317f787ad3aab24c	Memory Crystal
-f60234e4-9b53-47a5-a21a-82c80b5af072	partial	5182f9915337dbe3	Rowan's Grim Search
+f60234e4-9b53-47a5-a21a-82c80b5af072	read	11b3873c0ec61c04	Rowan's Grim Search
 f6036065-7196-44d4-8a27-2199f0e1a03c	read	cd900688dc8d3630	Harmonized Trio // Brainstorm
 f6059731-2e10-4f72-a214-b257f1677e9e	read	e624f2ff7f993750	Mutant Town
 f6069a4f-744e-43e8-9f8b-7c13b8b0187f	read	c64a23778bb51c98	Repercussion
