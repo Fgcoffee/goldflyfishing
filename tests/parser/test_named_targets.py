@@ -56,20 +56,25 @@ def test_otherwise_is_the_other_branch():
 
 
 def test_otherwise_after_if_you_do_and_what_follows_it():
-    offer, asked, after = read("You may sacrifice two Foods. If you do, draw a card. Otherwise, create three Food tokens. You gain 1 life.")
+    offer, asked, after = read("You may sacrifice two creatures. If you do, draw a card. Otherwise, you lose 1 life. You gain 1 life.")
     assert (offer.kind, asked.kind, after.kind) == (EffectKind.OPTIONAL, EffectKind.IF_YOU_DO, EffectKind.GAIN_LIFE)
-    assert [e.kind.name for e in asked.otherwise] == ["CREATE_TOKEN"]
+    assert [e.kind.name for e in asked.otherwise] == ["LOSE_LIFE"]
 
 
 def test_destroy_two_targets_is_two_targets():
-    first, second = read("Destroy target creature and target land.")
+    first, second = (e for whole in read("Destroy target creature and target land.") for e in whole.walk() if e.kind is EffectKind.DESTROY)
     assert first.is_targeted and second.is_targeted
     assert first.targets.types_all | first.targets.types_any == CardType.CREATURE
     assert second.targets.types_all | second.targets.types_any == CardType.LAND
 
 
 def test_destroy_four_targets():
-    assert kinds("Destroy target artifact, target creature, target enchantment, and target land.") == ["DESTROY"] * 4
+    (all_four,) = read("Destroy target artifact, target creature, target enchantment, and target land.")
+    assert [e.kind.name for e in all_four.children] == ["DESTROY"] * 4
+
+
+def test_tap_two_targets():
+    assert kinds("Tap target creature and target land.") == ["TAP", "TAP"]
 
 
 def test_creature_or_land_is_still_one_target():

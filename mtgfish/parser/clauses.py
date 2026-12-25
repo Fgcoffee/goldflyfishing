@@ -1956,6 +1956,7 @@ def _destroy(stream: Stream) -> Effect | None:
                     EffectKind.DESTROY,
                     targets=spec,
                     is_targeted=flag,
+                    keywords=(AND_TARGET,),
                     text="destroy",
                 )
                 for spec, flag in extra

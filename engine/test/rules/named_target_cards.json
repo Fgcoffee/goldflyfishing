@@ -694,6 +694,9 @@
          {
           "$": "Effect",
           "is_targeted": true,
+          "keywords": [
+           "and target"
+          ],
           "kind": 29,
           "targets": {
            "$": "ObjectFilter",
@@ -704,6 +707,9 @@
          {
           "$": "Effect",
           "is_targeted": true,
+          "keywords": [
+           "and target"
+          ],
           "kind": 29,
           "targets": {
            "$": "ObjectFilter",
@@ -714,6 +720,9 @@
          {
           "$": "Effect",
           "is_targeted": true,
+          "keywords": [
+           "and target"
+          ],
           "kind": 29,
           "targets": {
            "$": "ObjectFilter",
@@ -743,6 +752,133 @@
   "ir_version": 2,
   "name": "Decimate",
   "oracle_id": "a4e5693f-12a0-451e-818d-d6efc7b4ed25"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 12,
+   "commander_legal": true,
+   "edhrec_rank": 31417,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 12,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Plague Spores",
+     "oracle_text": "Destroy target nonblack creature and target land. They can't be regenerated.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Plague Spores",
+   "oracle_id": "f79f5cb7-d238-41ab-85f0-eb21cc6bf561",
+   "scryfall_uri": "https://scryfall.com/card/inv/260/plague-spores?utm_source=api"
+  },
+  "card_hash": "978aa014578216bc66267b7463c9f058",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "kind": 29,
+          "targets": {
+           "$": "ObjectFilter",
+           "colors_none": 4,
+           "types_all": 4
+          },
+          "text": "destroy"
+         },
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "keywords": [
+           "and target"
+          ],
+          "kind": 29,
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 16
+          },
+          "text": "destroy"
+         }
+        ],
+        "kind": 0,
+        "text": "destroy several separate targets"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 64,
+          "subject": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "can't be_regenerated"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "can't"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy target nonblack creature and target land. They can't be regenerated."
+     }
+    ],
+    "card_hash": "978aa014578216bc66267b7463c9f058",
+    "face": 0,
+    "face_name": "Plague Spores",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Plague Spores",
+    "oracle_id": "f79f5cb7-d238-41ab-85f0-eb21cc6bf561"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Plague Spores",
+  "oracle_id": "f79f5cb7-d238-41ab-85f0-eb21cc6bf561"
  },
  {
   "bracket": [],

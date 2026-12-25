@@ -243,6 +243,8 @@ export function registerExecutor(kind: number, executor: Executor): void {
 }
 
 /** "Destroy target creature *and target land*": the same instruction, at the same time, on one more target (CR 115.3). */
+const destroys = (effect: Effect): boolean =>
+  num(effect.kind) === EK.DESTROY || (num(effect.kind) === EK.SEQUENCE && list(effect.children).length > 0 && list(effect.children).every(destroys));
 const isOneMoreTarget = (effect: Effect | undefined): boolean => effect !== undefined && list(effect.keywords).includes("and target");
 
 /** Run effects in order (CR 608.2a); each is its own event batch (CR 608.2c, 603.2c). */
@@ -262,7 +264,7 @@ export function execute(resolution: Resolution, effects: readonly Effect[]): voi
     const step = again ? { remembered: resolution.remembered, didIt: resolution.didIt } : null;
     if (step !== null) resolution.remembered = resolution.remembered.slice();
     // CR 701.19c: "Destroy all creatures. They can't be regenerated."
-    if (num(effect.kind) === EK.DESTROY && forbidsRegeneratingThem(effects.slice(index + 1).filter((e) => !isOneMoreTarget(e)).slice(0, 1))) {
+    if (destroys(effect) && forbidsRegeneratingThem(effects.slice(index + 1).filter((e) => !isOneMoreTarget(e)).slice(0, 1))) {
       resolution.unregenerable = true;
       try {
         executeOne(resolution, effect);

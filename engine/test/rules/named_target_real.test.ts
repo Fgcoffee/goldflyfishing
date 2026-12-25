@@ -160,6 +160,15 @@ describe("one verb, several targets (CR 115.3)", () => {
     expect(inPlay(b)).toEqual(["Air Elemental"]);
   });
 
+  it("Plague Spores: \"they can't be regenerated\" is about both (CR 701.19c)", () => {
+    const b = board();
+    const bear = b.play("Grizzly Bears", 1);
+    const land = b.play("Forest", 1);
+    for (const o of [bear, land]) o.regenerationShields = 1;
+    cast(b, "Plague Spores", [[bear.id], [land.id]]);
+    expect(inPlay(b)).toEqual([]);
+  });
+
   it("Decimate: with no land to target, it can't be cast (CR 601.2c)", () => {
     const b = board();
     for (const n of ["Sol Ring", "Grizzly Bears", "Unholy Annex // Ritual Chamber"]) b.play(n, 1);
