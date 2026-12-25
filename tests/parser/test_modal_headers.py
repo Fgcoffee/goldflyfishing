@@ -63,8 +63,6 @@ def test_the_header_sets_the_choice(card_db, name, header):
 @pytest.mark.parametrize(
     "name",
     [
-        # a per-turn memory of chosen modes
-        "Monument to Endurance",
         # a reflexive trigger between the trigger and the header
         "Hylda of the Icy Crown",
         # a mode choice at random
@@ -117,3 +115,9 @@ def test_an_upgrade_on_an_unread_condition_is_not_read(card_db, name):
     card = card_db.lookup(name)
     assert card is not None, name
     assert not parse_card(card).fully_parsed
+
+
+def test_a_memory_of_chosen_modes_reads(card_db):
+    """"Choose one that hasn't been chosen this turn": each ability of each
+    object remembers its own choices (auditor's F172, CR 700.2)."""
+    assert parse_card(card_db.lookup("Monument to Endurance")).fully_parsed

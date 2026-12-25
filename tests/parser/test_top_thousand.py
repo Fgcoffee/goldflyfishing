@@ -121,13 +121,18 @@ def test_a_possessive_player_is_one_token(card_db):
 
 
 @pytest.mark.parametrize(
-    "name", ["Clone", "Phyrexian Metamorph", "Spark Double"]
+    "name", ["Clone", "Phyrexian Metamorph", "Phantasmal Image"]
 )
 def test_enter_as_a_copy_reads(card_db, name):
-    """The "except ..." riders change what the copy becomes and are not
-    modelled; they are read and dropped rather than failing the card, which
-    would lose the copy as well as the exception."""
+    """The "except ..." riders are part of the copied values (CR 707.9a-b)."""
     assert parse_card(_card(card_db, name)).fully_parsed
+
+
+def test_an_exception_not_modelled_leaves_the_copy_unread(card_db):
+    """"Except it enters with an additional +1/+1 counter on it if it's a
+    creature": not read, and not dropped either (auditor's F177), or the card
+    would run as a plain Clone."""
+    assert not parse_card(_card(card_db, "Spark Double")).fully_parsed
 
 
 @pytest.mark.parametrize("name", ["Deflecting Swat", "Patchwork Banner"])
