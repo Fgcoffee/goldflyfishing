@@ -287,7 +287,7 @@ function affordable(
   const chars = charsIn ?? characteristicsOf(game, obj);
   // CR 118.5: "without paying its mana cost" (a plotted card) skips only the mana cost.
   let cost: ManaCost = obj.castWithoutPaying || manaIs === "not paid" ? fromIR(null) : fromIR(chars.manaCost);
-  const cheapest = cheapestModeCost(game, obj); // CR 702.172a
+  const cheapest = cheapestModeCost(game, obj, playerId); // CR 702.172a
   if (cheapest !== null) cost = plus(cost, manaComponent(cheapest));
   // CR 601.2h: a mandatory additional cost is paid with the rest; one written
   // as a choice makes a total for each alternative (CR 601.2b).

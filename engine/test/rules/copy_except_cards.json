@@ -1,0 +1,2388 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 3670,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Clone",
+     "oracle_text": "You may have this creature enter as a copy of any creature on the battlefield.",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Shapeshifter"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Clone",
+   "oracle_id": "42226b87-0746-4ebf-9fd0-108d508462af",
+   "scryfall_uri": "https://scryfall.com/card/m14/47/clone?utm_source=api"
+  },
+  "card_hash": "27384618a998d2fdf1efcf40714bc972",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 84,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "text": "enters as a copy"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 3,
+      "text": "You may have this creature enter as a copy of any creature on the battlefield."
+     }
+    ],
+    "card_hash": "27384618a998d2fdf1efcf40714bc972",
+    "face": 0,
+    "face_name": "Clone",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Clone",
+    "oracle_id": "42226b87-0746-4ebf-9fd0-108d508462af"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Clone",
+  "oracle_id": "42226b87-0746-4ebf-9fd0-108d508462af"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 1328,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Mirage Mirror",
+     "oracle_text": "{2}: This artifact becomes a copy of target artifact, creature, enchantment, or land until end of turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Mirage Mirror",
+   "oracle_id": "6a84eda1-7e72-4b5a-849f-b6e177565aeb",
+   "scryfall_uri": "https://scryfall.com/card/msc/206/mirage-mirror?utm_source=api"
+  },
+  "card_hash": "9c9852af08567218ecc1068db27b7163",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 84,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "types_any": 29
+        },
+        "text": "becomes a copy"
+       }
+      ],
+      "kind": 1,
+      "text": "{2}: This artifact becomes a copy of target artifact, creature, enchantment, or land until end of turn."
+     }
+    ],
+    "card_hash": "9c9852af08567218ecc1068db27b7163",
+    "face": 0,
+    "face_name": "Mirage Mirror",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mirage Mirror",
+    "oracle_id": "6a84eda1-7e72-4b5a-849f-b6e177565aeb"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mirage Mirror",
+  "oracle_id": "6a84eda1-7e72-4b5a-849f-b6e177565aeb"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 584,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Thespian's Stage",
+     "oracle_text": "{T}: Add {C}.\n{2}, {T}: This land becomes a copy of target land, except it has this ability.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Thespian's Stage",
+   "oracle_id": "b01e698b-608a-4fc7-8073-b01d044743ec",
+   "scryfall_uri": "https://scryfall.com/card/2xm/327/thespians-stage?utm_source=api"
+  },
+  "card_hash": "61541415bc2033120f3d7a71c87c595b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "copy_except": {
+         "$": "CopyExceptions",
+         "this_ability": true
+        },
+        "duration": 0,
+        "is_targeted": true,
+        "kind": 84,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 16
+        },
+        "text": "becomes a copy"
+       }
+      ],
+      "kind": 1,
+      "text": "{2}, {T}: This land becomes a copy of target land, except it has this ability."
+     }
+    ],
+    "card_hash": "61541415bc2033120f3d7a71c87c595b",
+    "face": 0,
+    "face_name": "Thespian's Stage",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Thespian's Stage",
+    "oracle_id": "b01e698b-608a-4fc7-8073-b01d044743ec"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Thespian's Stage",
+  "oracle_id": "b01e698b-608a-4fc7-8073-b01d044743ec"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 1313,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Haste"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Kiki-Jiki, Mirror Breaker",
+     "oracle_text": "Haste\n{T}: Create a token that's a copy of target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Goblin",
+       "Shaman"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Kiki-Jiki, Mirror Breaker",
+   "oracle_id": "a34b7416-cfe3-4a1e-a8c1-a3056b747519",
+   "scryfall_uri": "https://scryfall.com/card/ima/136/kiki-jiki-mirror-breaker?utm_source=api"
+  },
+  "card_hash": "3189d18d5d83a42df8b517d1d5fe6711",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Haste",
+      "kind": 3,
+      "text": "Haste"
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "copy_except": {
+         "$": "CopyExceptions",
+         "abilities": [
+          {
+           "$": "Ability",
+           "keyword": "haste",
+           "kind": 3,
+           "text": "haste"
+          }
+         ]
+        },
+        "is_targeted": true,
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "supertypes_none": 2,
+         "types_all": 4
+        },
+        "text": "create a token copy",
+        "token": {
+         "$": "TokenSpec",
+         "copy_of": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "supertypes_none": 2,
+          "types_all": 4
+         }
+        }
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "kind": 213,
+        "text": "later",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           129
+          ]
+         },
+         "text": "at the next end step"
+        }
+       }
+      ],
+      "kind": 1,
+      "text": "{T}: Create a token that's a copy of target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step."
+     }
+    ],
+    "card_hash": "3189d18d5d83a42df8b517d1d5fe6711",
+    "face": 0,
+    "face_name": "Kiki-Jiki, Mirror Breaker",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Kiki-Jiki, Mirror Breaker",
+    "oracle_id": "a34b7416-cfe3-4a1e-a8c1-a3056b747519"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Kiki-Jiki, Mirror Breaker",
+  "oracle_id": "a34b7416-cfe3-4a1e-a8c1-a3056b747519"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 390,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Equip"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       }
+      ]
+     },
+     "name": "Helm of the Host",
+     "oracle_text": "At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary. That token gains haste.\nEquip {5}",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Equipment"
+      ],
+      "supertypes": 2,
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Helm of the Host",
+   "oracle_id": "83b43aba-bf9c-4da2-967d-9daa632e97d2",
+   "scryfall_uri": "https://scryfall.com/card/msc/200/helm-of-the-host?utm_source=api"
+  },
+  "card_hash": "03fb3a2551b8599452e716a87b1a1c49",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "copy_except": {
+           "$": "CopyExceptions",
+           "nonlegendary": true
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "create a token copy",
+          "token": {
+           "$": "TokenSpec",
+           "copy_of": {
+            "$": "ObjectFilter",
+            "has_attached": {
+             "$": "ObjectFilter",
+             "source_only": true
+            }
+           }
+          }
+         },
+         {
+          "$": "Effect",
+          "duration": 0,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "haste",
+            "kind": 3,
+            "text": "haste"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "gains haste"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 6,
+         "text": "during your turn"
+        },
+        "kind": 1,
+        "text": "during your turn"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary. That token gains haste.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         121
+        ]
+       },
+       "phases": {
+        "$set": [
+         {
+          "$int": 2
+         }
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of combat"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 5,
+            "kind": 0,
+            "text": "{5}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "attach to target creature you control"
+       }
+      ],
+      "keyword": "Equip",
+      "kind": 1,
+      "text": "Equip {5}",
+      "timing": 0
+     }
+    ],
+    "card_hash": "03fb3a2551b8599452e716a87b1a1c49",
+    "face": 0,
+    "face_name": "Helm of the Host",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Helm of the Host",
+    "oracle_id": "83b43aba-bf9c-4da2-967d-9daa632e97d2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Helm of the Host",
+  "oracle_id": "83b43aba-bf9c-4da2-967d-9daa632e97d2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 8950,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 7,
+        "kind": 0,
+        "text": "{7}"
+       }
+      ]
+     },
+     "name": "God-Pharaoh's Gift",
+     "oracle_text": "At the beginning of combat on your turn, you may exile a creature card from your graveyard. If you do, create a token that's a copy of that card, except it's a 4/4 black Zombie. It gains haste until end of turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 7,
+   "name": "God-Pharaoh's Gift",
+   "oracle_id": "9f2d2fda-f098-4375-8fe9-63f929e3928c",
+   "scryfall_uri": "https://scryfall.com/card/hou/161/god-pharaohs-gift?utm_source=api"
+  },
+  "card_hash": "43535efa9d1c9d73f60d4b249a1e2cb3",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 30,
+            "targets": {
+             "$": "ObjectFilter",
+             "count": {
+              "$": "Value",
+              "constant": 1
+             },
+             "owner": 1,
+             "types_all": 4,
+             "zones": {
+              "$set": [
+               3
+              ]
+             }
+            },
+            "text": "exile"
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "copy_except": {
+             "$": "CopyExceptions",
+             "colors": 4,
+             "power": 4,
+             "subtypes": [
+              "Zombie"
+             ],
+             "toughness": 4
+            },
+            "kind": 35,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "create a token copy",
+            "token": {
+             "$": "TokenSpec",
+             "copy_of": {
+              "$": "ObjectFilter",
+              "remembered": true
+             }
+            }
+           },
+           {
+            "$": "Effect",
+            "duration": 1,
+            "granted_abilities": [
+             {
+              "$": "Ability",
+              "keyword": "haste",
+              "kind": 3,
+              "text": "haste"
+             }
+            ],
+            "kind": 143,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "gains haste"
+           }
+          ],
+          "kind": 204,
+          "text": "if you do"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 6,
+         "text": "during your turn"
+        },
+        "kind": 1,
+        "text": "during your turn"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of combat on your turn, you may exile a creature card from your graveyard. If you do, create a token that's a copy of that card, except it's a 4/4 black Zombie. It gains haste until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         121
+        ]
+       },
+       "phases": {
+        "$set": [
+         {
+          "$int": 2
+         }
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of combat"
+      }
+     }
+    ],
+    "card_hash": "43535efa9d1c9d73f60d4b249a1e2cb3",
+    "face": 0,
+    "face_name": "God-Pharaoh's Gift",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "God-Pharaoh's Gift",
+    "oracle_id": "9f2d2fda-f098-4375-8fe9-63f929e3928c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "God-Pharaoh's Gift",
+  "oracle_id": "9f2d2fda-f098-4375-8fe9-63f929e3928c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 18639,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Quicksilver Gargantuan",
+     "oracle_text": "You may have this creature enter as a copy of any creature on the battlefield, except it's 7/7.",
+     "power": "7",
+     "toughness": "7",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Shapeshifter"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 7,
+   "name": "Quicksilver Gargantuan",
+   "oracle_id": "c30ffe3f-ec1b-4af5-b817-7ef9a1c5d2f3",
+   "scryfall_uri": "https://scryfall.com/card/som/39/quicksilver-gargantuan?utm_source=api"
+  },
+  "card_hash": "ba6794a603a72d5f35eec5c798ec0ccc",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "copy_except": {
+           "$": "CopyExceptions",
+           "power": 7,
+           "toughness": 7
+          },
+          "kind": 84,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "text": "enters as a copy"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 3,
+      "text": "You may have this creature enter as a copy of any creature on the battlefield, except it's 7/7."
+     }
+    ],
+    "card_hash": "ba6794a603a72d5f35eec5c798ec0ccc",
+    "face": 0,
+    "face_name": "Quicksilver Gargantuan",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Quicksilver Gargantuan",
+    "oracle_id": "c30ffe3f-ec1b-4af5-b817-7ef9a1c5d2f3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Quicksilver Gargantuan",
+  "oracle_id": "c30ffe3f-ec1b-4af5-b817-7ef9a1c5d2f3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 9450,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Tarmogoyf",
+     "oracle_text": "Tarmogoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.",
+     "power": "*",
+     "toughness": "1+*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Lhurgoyf"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Tarmogoyf",
+   "oracle_id": "45900b2f-f6a9-4c42-9642-008f3c1cf6dd",
+   "scryfall_uri": "https://scryfall.com/card/fra/116/tarmogoyf?utm_source=api"
+  },
+  "card_hash": "8a447fcffc1064febe6a71db7328c260",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "pt-defined-by-count",
+        "text": "its power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1."
+       }
+      ],
+      "kind": 3,
+      "text": "its power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1."
+     }
+    ],
+    "card_hash": "8a447fcffc1064febe6a71db7328c260",
+    "face": 0,
+    "face_name": "Tarmogoyf",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Tarmogoyf",
+    "oracle_id": "45900b2f-f6a9-4c42-9642-008f3c1cf6dd"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Tarmogoyf",
+  "oracle_id": "45900b2f-f6a9-4c42-9642-008f3c1cf6dd"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 4161,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Copy Artifact",
+     "oracle_text": "You may have this enchantment enter as a copy of any artifact on the battlefield, except it's an enchantment in addition to its other types.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Copy Artifact",
+   "oracle_id": "80bc56a9-40e0-48da-ae86-190e39c8a4a3",
+   "scryfall_uri": "https://scryfall.com/card/me4/44/copy-artifact?utm_source=api"
+  },
+  "card_hash": "c8e60a96c93cf8d26433261f9f9bb05d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "copy_except": {
+           "$": "CopyExceptions",
+           "in_addition": true,
+           "types": 8
+          },
+          "kind": 84,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 1
+          },
+          "text": "enters as a copy"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 3,
+      "text": "You may have this enchantment enter as a copy of any artifact on the battlefield, except it's an enchantment in addition to its other types."
+     }
+    ],
+    "card_hash": "c8e60a96c93cf8d26433261f9f9bb05d",
+    "face": 0,
+    "face_name": "Copy Artifact",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Copy Artifact",
+    "oracle_id": "80bc56a9-40e0-48da-ae86-190e39c8a4a3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Copy Artifact",
+  "oracle_id": "80bc56a9-40e0-48da-ae86-190e39c8a4a3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 18461,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       }
+      ]
+     },
+     "name": "Juggernaut",
+     "oracle_text": "This creature attacks each combat if able.\nThis creature can't be blocked by Walls.",
+     "power": "5",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Juggernaut"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Juggernaut",
+   "oracle_id": "4ac9116f-36bc-4d71-b696-d6ee064e1d58",
+   "scryfall_uri": "https://scryfall.com/card/fdn/255/juggernaut?utm_source=api"
+  },
+  "card_hash": "c592cea903bff0c0c403b7281e381dbe",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "keywords": [
+         "Attacks each combat if able"
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "attacks each combat if able"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature attacks each combat if able."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 24,
+          "counterpart": {
+           "$": "ObjectFilter",
+           "subtypes_all": [
+            "Wall"
+           ]
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "can't be blocked by"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "can't"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature can't be blocked by Walls."
+     }
+    ],
+    "card_hash": "c592cea903bff0c0c403b7281e381dbe",
+    "face": 0,
+    "face_name": "Juggernaut",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Juggernaut",
+    "oracle_id": "4ac9116f-36bc-4d71-b696-d6ee064e1d58"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Juggernaut",
+  "oracle_id": "4ac9116f-36bc-4d71-b696-d6ee064e1d58"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 1514,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Phantasmal Image",
+     "oracle_text": "You may have this creature enter as a copy of any creature on the battlefield, except it's an Illusion in addition to its other types and it has \"When this creature becomes the target of a spell or ability, sacrifice it.\"",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Illusion"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Phantasmal Image",
+   "oracle_id": "bde94af8-faea-41ff-8eed-ba642eac9968",
+   "scryfall_uri": "https://scryfall.com/card/afc/89/phantasmal-image?utm_source=api"
+  },
+  "card_hash": "72c25f88e9b19e36c9bae7b1f5dc7718",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "copy_except": {
+           "$": "CopyExceptions",
+           "abilities": [
+            {
+             "$": "Ability",
+             "effects": [
+              {
+               "$": "Effect",
+               "kind": 31,
+               "players": {
+                "$": "PlayerFilter"
+               },
+               "targets": {
+                "$": "ObjectFilter",
+                "remembered": true
+               },
+               "text": "sacrifice"
+              }
+             ],
+             "kind": 2,
+             "text": "When this creature becomes the target of a spell or ability , sacrifice it .",
+             "trigger": {
+              "$": "TriggerCondition",
+              "event_kinds": {
+               "$set": [
+                27
+               ]
+              },
+              "subject": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "text": "when this becomes the target of a spell or ability"
+             }
+            }
+           ],
+           "in_addition": true,
+           "subtypes": [
+            "Illusion"
+           ]
+          },
+          "kind": 84,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "text": "enters as a copy"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 3,
+      "text": "You may have this creature enter as a copy of any creature on the battlefield, except it's an Illusion in addition to its other types and it has \"When this creature becomes the target of a spell or ability, sacrifice it.\""
+     }
+    ],
+    "card_hash": "72c25f88e9b19e36c9bae7b1f5dc7718",
+    "face": 0,
+    "face_name": "Phantasmal Image",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Phantasmal Image",
+    "oracle_id": "bde94af8-faea-41ff-8eed-ba642eac9968"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Phantasmal Image",
+  "oracle_id": "bde94af8-faea-41ff-8eed-ba642eac9968"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Island",
+     "oracle_text": "({T}: Add {U}.)",
+     "produced_mana": [
+      "U"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Island"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Island",
+   "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+   "scryfall_uri": "https://scryfall.com/card/mdd/294/island?utm_source=api"
+  },
+  "card_hash": "b352a3c8d6e72f8aa5408d035e4e9211",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "b352a3c8d6e72f8aa5408d035e4e9211",
+    "face": 0,
+    "face_name": "Island",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Island",
+    "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Island",
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 7410,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Isamaru, Hound of Konda",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dog"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Isamaru, Hound of Konda",
+   "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86",
+   "scryfall_uri": "https://scryfall.com/card/jmp/113/isamaru-hound-of-konda?utm_source=api"
+  },
+  "card_hash": "845ab6c0f80175a6554d744ca4c7a2e6",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "845ab6c0f80175a6554d744ca4c7a2e6",
+    "face": 0,
+    "face_name": "Isamaru, Hound of Konda",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Isamaru, Hound of Konda",
+    "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Isamaru, Hound of Konda",
+  "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 2164,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Changeling"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Universal Automaton",
+     "oracle_text": "Changeling (This card is every creature type.)",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Shapeshifter"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Universal Automaton",
+   "oracle_id": "d50b1d2e-1825-432a-ab73-068fdc356f50",
+   "scryfall_uri": "https://scryfall.com/card/mh1/235/universal-automaton?utm_source=api"
+  },
+  "card_hash": "9d39a87a767dbe6191e73e11497fa031",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "Advisor",
+         "Aenar",
+         "Aetherborn",
+         "Alien",
+         "Ally",
+         "Andorian",
+         "Android",
+         "Angel",
+         "Antelope",
+         "Ape",
+         "Archer",
+         "Archon",
+         "Armadillo",
+         "Army",
+         "Artificer",
+         "Assassin",
+         "Assembly-Worker",
+         "Astartes",
+         "Atog",
+         "Aurochs",
+         "Automaton",
+         "Avatar",
+         "Azra",
+         "Badger",
+         "Bajoran",
+         "Balloon",
+         "Barbarian",
+         "Bard",
+         "Basilisk",
+         "Bat",
+         "Bear",
+         "Beast",
+         "Beaver",
+         "Beeble",
+         "Beholder",
+         "Berserker",
+         "Betazoid",
+         "Bird",
+         "Bison",
+         "Blinkmoth",
+         "Boar",
+         "Bolian",
+         "Borg",
+         "Brainiac",
+         "Brikar",
+         "Bringer",
+         "Brushwagg",
+         "C'tan",
+         "Caitian",
+         "Camarid",
+         "Camel",
+         "Capybara",
+         "Cardassian",
+         "Caribou",
+         "Carrier",
+         "Cat",
+         "Centaur",
+         "Chicken",
+         "Child",
+         "Chimera",
+         "Citizen",
+         "Cleric",
+         "Clown",
+         "Cockatrice",
+         "Construct",
+         "Coward",
+         "Coyote",
+         "Crab",
+         "Crocodile",
+         "Custodes",
+         "Cyberman",
+         "Cyclops",
+         "Dalek",
+         "Dauthi",
+         "Demigod",
+         "Demon",
+         "Denobulan",
+         "Deserter",
+         "Detective",
+         "Devil",
+         "Dinosaur",
+         "Djinn",
+         "Doctor",
+         "Dog",
+         "Dragon",
+         "Drake",
+         "Dreadnought",
+         "Drix",
+         "Drone",
+         "Druid",
+         "Dryad",
+         "Dwarf",
+         "Echidna",
+         "Edosian",
+         "Efreet",
+         "Egg",
+         "El-Aurian",
+         "Elder",
+         "Eldrazi",
+         "Elemental",
+         "Elephant",
+         "Elf",
+         "Elk",
+         "Employee",
+         "Eternal",
+         "Excalbian",
+         "Eye",
+         "Faerie",
+         "Ferengi",
+         "Ferret",
+         "Fish",
+         "Flagbearer",
+         "Fox",
+         "Fractal",
+         "Frog",
+         "Fungus",
+         "Gamer",
+         "Gamma",
+         "Gargoyle",
+         "Germ",
+         "Giant",
+         "Giraffe",
+         "Gith",
+         "Glimmer",
+         "Gnoll",
+         "Gnome",
+         "Goat",
+         "Goblin",
+         "God",
+         "Golem",
+         "Gorgon",
+         "Gorn",
+         "Graveborn",
+         "Gremlin",
+         "Griffin",
+         "Guest",
+         "Hag",
+         "Halfling",
+         "Hamster",
+         "Harpy",
+         "Head",
+         "Hedgehog",
+         "Hellion",
+         "Hero",
+         "Hippo",
+         "Hippogriff",
+         "Hirogen",
+         "Homarid",
+         "Homunculus",
+         "Horror",
+         "Horse",
+         "Human",
+         "Hydra",
+         "Hyena",
+         "Illusion",
+         "Illyrian",
+         "Imp",
+         "Incarnation",
+         "Inhuman",
+         "Inkling",
+         "Inquisitor",
+         "Insect",
+         "Jackal",
+         "Jellyfish",
+         "Jem'Hadar",
+         "Juggernaut",
+         "Kangaroo",
+         "Kavu",
+         "Kelpien",
+         "Kirin",
+         "Kithkin",
+         "Klingon",
+         "Knight",
+         "Kobold",
+         "Kor",
+         "Kraken",
+         "Kree",
+         "Kwejian",
+         "Lamia",
+         "Lammasu",
+         "Lanthanite",
+         "Leech",
+         "Lemur",
+         "Leviathan",
+         "Lhurgoyf",
+         "Licid",
+         "Lizard",
+         "Llama",
+         "Lobster",
+         "Manticore",
+         "Masticore",
+         "Medusan",
+         "Melkotian",
+         "Mercenary",
+         "Merfolk",
+         "Metathran",
+         "Mindless-One",
+         "Minion",
+         "Minotaur",
+         "Mite",
+         "Mole",
+         "Monger",
+         "Mongoose",
+         "Monk",
+         "Monkey",
+         "Moogle",
+         "Moonfolk",
+         "Mount",
+         "Mouse",
+         "Mutant",
+         "Myr",
+         "Mystic",
+         "Na'kuhl",
+         "Naga",
+         "Nautilus",
+         "Necron",
+         "Nephilim",
+         "Nightmare",
+         "Nightstalker",
+         "Ninja",
+         "Noble",
+         "Noggle",
+         "Nomad",
+         "Nymph",
+         "Ocampa",
+         "Octopus",
+         "Officer",
+         "Ogre",
+         "Ooze",
+         "Orb",
+         "Orc",
+         "Orgg",
+         "Orion",
+         "Otter",
+         "Ouphe",
+         "Ox",
+         "Oyster",
+         "Pangolin",
+         "Peasant",
+         "Pegasus",
+         "Pentavite",
+         "Performer",
+         "Pest",
+         "Phelddagrif",
+         "Phoenix",
+         "Phyrexian",
+         "Pilot",
+         "Pincher",
+         "Pirate",
+         "Plant",
+         "Platypus",
+         "Porcupine",
+         "Possum",
+         "Praetor",
+         "Primarch",
+         "Prism",
+         "Processor",
+         "Q",
+         "Qu",
+         "Rabbit",
+         "Raccoon",
+         "Ranger",
+         "Rat",
+         "Rebel",
+         "Reflection",
+         "Reveler",
+         "Rhino",
+         "Rigger",
+         "Robot",
+         "Rogue",
+         "Romulan",
+         "Rukh",
+         "Sable",
+         "Salamander",
+         "Samurai",
+         "Sand",
+         "Saproling",
+         "Satyr",
+         "Scarecrow",
+         "Scientist",
+         "Scion",
+         "Scorpion",
+         "Scout",
+         "Sculpture",
+         "Seal",
+         "Serf",
+         "Serpent",
+         "Servo",
+         "Shade",
+         "Shaman",
+         "Shapeshifter",
+         "Shark",
+         "Sheep",
+         "Shi'ar",
+         "Siren",
+         "Skeleton",
+         "Skrull",
+         "Skunk",
+         "Slith",
+         "Sliver",
+         "Sloth",
+         "Slug",
+         "Snail",
+         "Snake",
+         "Soldier",
+         "Soltari",
+         "Sorcerer",
+         "Spawn",
+         "Specter",
+         "Spellshaper",
+         "Sphinx",
+         "Spider",
+         "Spike",
+         "Spirit",
+         "Splinter",
+         "Sponge",
+         "Spy",
+         "Squid",
+         "Squirrel",
+         "Starfish",
+         "Surrakar",
+         "Survivor",
+         "Symbiote",
+         "Synth",
+         "Talaxian",
+         "Talosian",
+         "Tamarian",
+         "Teddy",
+         "Tellarite",
+         "Tentacle",
+         "Tetravite",
+         "Thalakos",
+         "Tholian",
+         "Thopter",
+         "Thrull",
+         "Tiefling",
+         "Time Lord",
+         "Tosk",
+         "Toy",
+         "Treefolk",
+         "Tribble",
+         "Trill",
+         "Trilobite",
+         "Triskelavite",
+         "Troll",
+         "Turtle",
+         "Tyranid",
+         "Unicorn",
+         "Urzan",
+         "Utrom",
+         "Vampire",
+         "Varmint",
+         "Vau-N'Akat",
+         "Vedalken",
+         "Villain",
+         "Volver",
+         "Vorta",
+         "Vulcan",
+         "Wall",
+         "Walrus",
+         "Warlock",
+         "Warrior",
+         "Weasel",
+         "Weird",
+         "Werewolf",
+         "Whale",
+         "Wizard",
+         "Wolf",
+         "Wolverine",
+         "Wombat",
+         "Worm",
+         "Wraith",
+         "Wurm",
+         "Xindi",
+         "Yeti",
+         "Zombie",
+         "Zubera"
+        ],
+        "kind": 146,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "is every creature type"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      "is_characteristic_defining": true,
+      "keyword": "Changeling",
+      "kind": 3,
+      "text": "Changeling"
+     }
+    ],
+    "card_hash": "9d39a87a767dbe6191e73e11497fa031",
+    "face": 0,
+    "face_name": "Universal Automaton",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Universal Automaton",
+    "oracle_id": "d50b1d2e-1825-432a-ab73-068fdc356f50"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Universal Automaton",
+  "oracle_id": "d50b1d2e-1825-432a-ab73-068fdc356f50"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 22,
+   "commander_legal": true,
+   "edhrec_rank": 13882,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 22,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Volrath, the Shapestealer",
+     "oracle_text": "At the beginning of combat on your turn, put a -1/-1 counter on up to one target creature.\n{1}: Until your next turn, Volrath becomes a copy of target creature with a counter on it, except it's 7/5 and it has this ability.",
+     "power": "7",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Phyrexian",
+       "Shapeshifter"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Volrath, the Shapestealer",
+   "oracle_id": "a70d8e3d-a62d-4c4c-890b-e502e48c4475",
+   "scryfall_uri": "https://scryfall.com/card/c19/51/volrath-the-shapestealer?utm_source=api"
+  },
+  "card_hash": "e05ffb812974435dff9a8aa3540d348a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "-1/-1",
+          "is_targeted": true,
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 4,
+           "up_to": true
+          },
+          "text": "add counters"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 6,
+         "text": "during your turn"
+        },
+        "kind": 1,
+        "text": "during your turn"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of combat on your turn, put a -1/-1 counter on up to one target creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         121
+        ]
+       },
+       "phases": {
+        "$set": [
+         {
+          "$int": 2
+         }
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of combat"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "copy_except": {
+           "$": "CopyExceptions",
+           "power": 7,
+           "this_ability": true,
+           "toughness": 5
+          },
+          "duration": 3,
+          "is_targeted": true,
+          "kind": 84,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "counter_constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 1
+            }
+           },
+           "has_counter": "*",
+           "types_all": 4
+          },
+          "text": "becomes a copy"
+         }
+        ],
+        "duration": 3,
+        "kind": 0,
+        "text": "for a duration"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}: Until your next turn, this becomes a copy of target creature with a counter on it, except it's 7/5 and it has this ability."
+     }
+    ],
+    "card_hash": "e05ffb812974435dff9a8aa3540d348a",
+    "face": 0,
+    "face_name": "Volrath, the Shapestealer",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Volrath, the Shapestealer",
+    "oracle_id": "a70d8e3d-a62d-4c4c-890b-e502e48c4475"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Volrath, the Shapestealer",
+  "oracle_id": "a70d8e3d-a62d-4c4c-890b-e502e48c4475"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 2229,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Shock",
+     "oracle_text": "Shock deals 2 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Shock",
+   "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+   "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+  },
+  "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to any target."
+     }
+    ],
+    "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+    "face": 0,
+    "face_name": "Shock",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shock",
+    "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shock",
+  "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+ }
+]

@@ -13,7 +13,7 @@
  */
 
 import { withLevelBands } from "../dummies";
-import type { Ability, Effect, ObjectFilter, Value } from "../../ir";
+import type { Ability, CopyExceptions, Effect, ObjectFilter, Value } from "../../ir";
 import { DEFAULTS as IR_DEFAULTS } from "../../ir/defaults";
 import type { CardDef } from "../../kernel/card";
 import { CardType, Color, Layer, Layout, Supertype, Zone } from "../../kernel/enums";
@@ -34,7 +34,7 @@ import {
   type Characteristics,
 } from "../cr200_parts_of_a_card/characteristics";
 import { perpetualContinuousEffects, perpetuallyChanged } from "../cr700_additional_rules/digital_mechanics";
-import { activeRegistry, addingTypes, removingTypes, settingTypes, type TypeLine } from "../cr200_parts_of_a_card/typeline";
+import { activeRegistry, addingTypes, creatureTypesOf, removingTypes, settingTypes, type TypeLine } from "../cr200_parts_of_a_card/typeline";
 
 // IR enum numbers this module dispatches on (EffectKind, AbilityKind, ValueKind).
 const EK = {
@@ -1166,9 +1166,10 @@ export function applyEffect(game: Game, obj: GameObject, current: Characteristic
       return replaceCharacteristics(current, { abilities: [] });
     }
     case EK.COPY_PERMANENT: {
-      const source = game.objects.get(num(effect.copy_source));
+      // The values as they were when it was copied (CR 707.2b).
+      const copied = (effect as CopyEffect).copied;
       // F102, CR 711.2 + 707.2: a copy of a leveler has its bands, read by its own level counters.
-      return source === undefined ? current : withLevelBands(game, obj, copiableCharacteristics(game, source));
+      return copied === undefined ? current : withLevelBands(game, obj, copied);
     }
     default:
       return current;
@@ -1187,15 +1188,71 @@ export function keywordAbility(word: string): Ability {
   return found;
 }
 
+/** A "becomes a copy" effect in force, with the values it gives (faces.ts copyPermanent). */
+export type CopyEffect = Effect & { copied?: Characteristics };
+
 /**
  * cr707_faces.py `copiable_characteristics`: printed characteristics of the
- * face up, as modified by copy effects only (CR 707.2, 613.2); a face-down
- * permanent's are the 2/2's (CR 708.2).
+ * face up, as modified by copy effects only (CR 707.2, 707.3, 613.2), the
+ * latest of which wins (CR 613.7); a face-down permanent's are the 2/2's
+ * (CR 708.2).
  */
 export function copiableCharacteristics(game: Game, obj: GameObject): Characteristics {
   if (obj.faceDown) return faceDownCharacteristics(obj);
+  let copy: { timestamp: number; copied: Characteristics } | null = null;
+  for (const ce of game.continuousEffects) {
+    const copied = (ce.effect as CopyEffect).copied;
+    if (copied === undefined || ce.source !== obj.id || ce.expired) continue;
+    if (copy === null || ce.timestamp >= copy.timestamp) copy = { timestamp: ce.timestamp, copied };
+  }
+  if (copy !== null) return copy.copied;
   const printed = printedCharacteristics(game, obj);
   return printed.manaValueFromFront === null ? printed : replaceCharacteristics(printed, { manaValueFromFront: null });
+}
+
+/** An ability that defines its object's own power and toughness (CR 604.3), built or as its placeholder. */
+const setsSize = (a: Ability): boolean =>
+  list(a.effects).some((e) => (flag(a.is_characteristic_defining) && num(e.kind) === EK.SET_PT) || str(e.rule) === "pt-defined-by-count");
+
+/**
+ * CR 707.9a-b: ", except it's a 1/1 Spirit in addition to its other types
+ * and it has flying" on copied values. A characteristic that is set takes no
+ * characteristic-defining ability with it (CR 707.9d): size, colour (devoid),
+ * creature types (changeling). `own` is the ability making the copy, for
+ * "except it has this ability".
+ */
+export function withCopyExceptions(chars: Characteristics, except: CopyExceptions | null | undefined, own: Ability | null = null): Characteristics {
+  if (except == null) return chars;
+  let { abilities, typeLine: line, power, toughness, colors, manaCost, hasManaCost } = chars;
+  const without = (word: string): void => {
+    abilities = abilities.filter((a) => abilityKeyword(a).toLowerCase() !== word);
+  };
+  if (flag(except.nonlegendary)) line = { ...line, supertypes: line.supertypes & ~ir("Supertype.LEGENDARY") };
+  const subtypes = strs(except.subtypes);
+  if (flag(except.in_addition)) {
+    line = {
+      supertypes: line.supertypes | num(except.supertypes),
+      types: line.types | num(except.types),
+      subtypes: [...line.subtypes, ...subtypes.filter((s) => !line.subtypes.includes(s))],
+    };
+  } else if (subtypes.length > 0) {
+    // CR 205.1a: the creature types named replace those it had.
+    const creature = new Set(creatureTypesOf(line));
+    line = { ...line, subtypes: [...line.subtypes.filter((s) => !creature.has(s)), ...subtypes] };
+    without("changeling");
+  }
+  if (except.power != null) {
+    power = num(except.power);
+    toughness = num(except.toughness);
+    abilities = abilities.filter((a) => !setsSize(a));
+  }
+  if (num(except.colors) !== 0) {
+    colors = num(except.colors);
+    without("devoid");
+  }
+  if (flag(except.no_mana_cost)) [manaCost, hasManaCost] = [makeCharacteristics().manaCost, false];
+  const added = [...list(except.abilities), ...(flag(except.this_ability) && own !== null ? [own] : [])];
+  return replaceCharacteristics(chars, { typeLine: line, power, toughness, colors, manaCost, hasManaCost, abilities: [...abilities, ...added] });
 }
 
 /** Layer 3 (CR 612): from/to subtype pairs in `keywords`; subtypes only (CR 612.2). */

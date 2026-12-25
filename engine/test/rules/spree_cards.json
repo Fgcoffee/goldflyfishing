@@ -1,0 +1,1132 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 1055,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Spree"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Three Steps Ahead",
+     "oracle_text": "Spree (Choose one or more additional costs.)\n+ {1}{U} — Counter target spell.\n+ {3} — Create a token that's a copy of target artifact or creature you control.\n+ {2} — Draw two cards, then discard a card.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Three Steps Ahead",
+   "oracle_id": "282dfeaa-6243-4f92-838a-5cb54fa85184",
+   "scryfall_uri": "https://scryfall.com/card/otj/75/three-steps-ahead?utm_source=api"
+  },
+  "card_hash": "c30bfb44efdc2b2ca22f51a174783663",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "is_targeted": true,
+            "kind": 100,
+            "targets": {
+             "$": "ObjectFilter",
+             "is_ability": false,
+             "zones": {
+              "$set": [
+               4
+              ]
+             }
+            },
+            "text": "counter"
+           }
+          ],
+          "kind": 0,
+          "text": "Counter target spell."
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "is_targeted": true,
+            "kind": 35,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "targets": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_any": 5
+            },
+            "text": "create a token copy",
+            "token": {
+             "$": "TokenSpec",
+             "copy_of": {
+              "$": "ObjectFilter",
+              "controller": 1,
+              "types_any": 5
+             }
+            }
+           }
+          ],
+          "kind": 0,
+          "text": "Create a token that's a copy of target artifact or creature you control."
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 2
+            },
+            "kind": 20,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "draw"
+           },
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 21,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "discard"
+           }
+          ],
+          "kind": 0,
+          "text": "Draw two cards, then discard a card."
+         }
+        ],
+        "kind": 3,
+        "mode_costs": [
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "generic": 1,
+               "kind": 0,
+               "text": "{1}"
+              },
+              {
+               "$": "ManaSymbol",
+               "colors": 2,
+               "kind": 2,
+               "text": "{U}"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "generic": 3,
+               "kind": 0,
+               "text": "{3}"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "generic": 2,
+               "kind": 0,
+               "text": "{2}"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ],
+        "modes_at_least": 1,
+        "modes_up_to": true,
+        "text": "Spree"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        4
+       ]
+      },
+      "kind": 0,
+      "text": "Spree"
+     }
+    ],
+    "card_hash": "c30bfb44efdc2b2ca22f51a174783663",
+    "face": 0,
+    "face_name": "Three Steps Ahead",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Three Steps Ahead",
+    "oracle_id": "282dfeaa-6243-4f92-838a-5cb54fa85184"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Three Steps Ahead",
+  "oracle_id": "282dfeaa-6243-4f92-838a-5cb54fa85184"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 3681,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Fire",
+      "Firaga",
+      "Fira",
+      "Tiered"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Fire Magic",
+     "oracle_text": "Tiered (Choose one additional cost.)\n• Fire — {0} — Fire Magic deals 1 damage to each creature.\n• Fira — {2} — Fire Magic deals 2 damage to each creature.\n• Firaga — {5} — Fire Magic deals 3 damage to each creature.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Fire Magic",
+   "oracle_id": "c87db803-3490-41bc-af7a-78f99bcd77c8",
+   "scryfall_uri": "https://scryfall.com/card/fin/136/fire-magic?utm_source=api"
+  },
+  "card_hash": "99c83c8c216a8a95b76bf7433e6f8cba",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 50,
+            "targets": {
+             "$": "ObjectFilter",
+             "types_all": 4
+            },
+            "text": "deal damage"
+           }
+          ],
+          "kind": 0,
+          "text": "this deals 1 damage to each creature."
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 2
+            },
+            "kind": 50,
+            "targets": {
+             "$": "ObjectFilter",
+             "types_all": 4
+            },
+            "text": "deal damage"
+           }
+          ],
+          "kind": 0,
+          "text": "this deals 2 damage to each creature."
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 3
+            },
+            "kind": 50,
+            "targets": {
+             "$": "ObjectFilter",
+             "types_all": 4
+            },
+            "text": "deal damage"
+           }
+          ],
+          "kind": 0,
+          "text": "this deals 3 damage to each creature."
+         }
+        ],
+        "kind": 3,
+        "mode_costs": [
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "kind": 0,
+               "text": "{0}"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "generic": 2,
+               "kind": 0,
+               "text": "{2}"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "generic": 5,
+               "kind": 0,
+               "text": "{5}"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ],
+        "text": "Tiered"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        4
+       ]
+      },
+      "kind": 0,
+      "text": "Tiered"
+     }
+    ],
+    "card_hash": "99c83c8c216a8a95b76bf7433e6f8cba",
+    "face": 0,
+    "face_name": "Fire Magic",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Fire Magic",
+    "oracle_id": "c87db803-3490-41bc-af7a-78f99bcd77c8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Fire Magic",
+  "oracle_id": "c87db803-3490-41bc-af7a-78f99bcd77c8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1191,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Spree"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Requisition Raid",
+     "oracle_text": "Spree (Choose one or more additional costs.)\n+ {1} — Destroy target artifact.\n+ {1} — Destroy target enchantment.\n+ {1} — Put a +1/+1 counter on each creature target player controls.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Requisition Raid",
+   "oracle_id": "09669283-eb14-46a2-b37a-51d7a52da891",
+   "scryfall_uri": "https://scryfall.com/card/otj/26/requisition-raid?utm_source=api"
+  },
+  "card_hash": "53fa564e0a9621619f7e6903d3825471",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "is_targeted": true,
+            "kind": 29,
+            "targets": {
+             "$": "ObjectFilter",
+             "types_all": 1
+            },
+            "text": "destroy"
+           }
+          ],
+          "kind": 0,
+          "text": "Destroy target artifact."
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "is_targeted": true,
+            "kind": 29,
+            "targets": {
+             "$": "ObjectFilter",
+             "types_all": 8
+            },
+            "text": "destroy"
+           }
+          ],
+          "kind": 0,
+          "text": "Destroy target enchantment."
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "counter_type": "+1/+1",
+            "is_targeted": true,
+            "kind": 72,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 4
+            },
+            "targets": {
+             "$": "ObjectFilter",
+             "controller": 4,
+             "types_all": 4
+            },
+            "text": "add counters"
+           }
+          ],
+          "kind": 0,
+          "text": "Put a +1/+1 counter on each creature target player controls."
+         }
+        ],
+        "kind": 3,
+        "mode_costs": [
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "generic": 1,
+               "kind": 0,
+               "text": "{1}"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "generic": 1,
+               "kind": 0,
+               "text": "{1}"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "generic": 1,
+               "kind": 0,
+               "text": "{1}"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ],
+        "modes_at_least": 1,
+        "modes_up_to": true,
+        "text": "Spree"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        4
+       ]
+      },
+      "kind": 0,
+      "text": "Spree"
+     }
+    ],
+    "card_hash": "53fa564e0a9621619f7e6903d3825471",
+    "face": 0,
+    "face_name": "Requisition Raid",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Requisition Raid",
+    "oracle_id": "09669283-eb14-46a2-b37a-51d7a52da891"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Requisition Raid",
+  "oracle_id": "09669283-eb14-46a2-b37a-51d7a52da891"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 5029,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Omnislash",
+      "Blade Beam",
+      "Tiered",
+      "Cross-Slash"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Cloud's Limit Break",
+     "oracle_text": "Tiered (Choose one additional cost.)\n• Cross-Slash — {0} — Destroy target tapped creature.\n• Blade Beam — {1} — Destroy any number of target tapped creatures with different controllers.\n• Omnislash — {3}{W} — Destroy all tapped creatures.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Cloud's Limit Break",
+   "oracle_id": "93df61b5-6abe-4603-9a6e-cba90a834173",
+   "scryfall_uri": "https://scryfall.com/card/fic/14/clouds-limit-break?utm_source=api"
+  },
+  "card_hash": "ab310870803d553e7829cc582aa4c393",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "is_targeted": true,
+            "kind": 29,
+            "targets": {
+             "$": "ObjectFilter",
+             "tapped": true,
+             "types_all": 4
+            },
+            "text": "destroy"
+           }
+          ],
+          "kind": 0,
+          "text": "Destroy target tapped creature."
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 998,
+            "rule": "unread-modal-with-different-controllers",
+            "text": "with different controllers ."
+           }
+          ],
+          "kind": 0,
+          "text": "Destroy any number of target tapped creatures with different controllers."
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 29,
+            "targets": {
+             "$": "ObjectFilter",
+             "tapped": true,
+             "types_all": 4
+            },
+            "text": "destroy"
+           }
+          ],
+          "kind": 0,
+          "text": "Destroy all tapped creatures."
+         }
+        ],
+        "kind": 3,
+        "mode_costs": [
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "kind": 0,
+               "text": "{0}"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "generic": 1,
+               "kind": 0,
+               "text": "{1}"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "generic": 3,
+               "kind": 0,
+               "text": "{3}"
+              },
+              {
+               "$": "ManaSymbol",
+               "colors": 1,
+               "kind": 2,
+               "text": "{W}"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ],
+        "text": "Tiered"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        4
+       ]
+      },
+      "kind": 0,
+      "text": "Tiered"
+     }
+    ],
+    "card_hash": "ab310870803d553e7829cc582aa4c393",
+    "face": 0,
+    "face_name": "Cloud's Limit Break",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "consumed": 7,
+      "reason": "unreadable mode",
+      "remaining": [
+       "with",
+       "different",
+       "controllers",
+       "."
+      ],
+      "rule": "modal",
+      "text": "Destroy any number of target tapped creatures with different controllers."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Cloud's Limit Break",
+    "oracle_id": "93df61b5-6abe-4603-9a6e-cba90a834173"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Cloud's Limit Break",
+  "oracle_id": "93df61b5-6abe-4603-9a6e-cba90a834173"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1016,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Curaga",
+      "Cura",
+      "Tiered",
+      "Cure"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Restoration Magic",
+     "oracle_text": "Tiered (Choose one additional cost.)\n• Cure — {0} — Target permanent gains hexproof and indestructible until end of turn.\n• Cura — {1} — Target permanent gains hexproof and indestructible until end of turn. You gain 3 life.\n• Curaga — {3}{W} — Permanents you control gain hexproof and indestructible until end of turn. You gain 6 life.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Restoration Magic",
+   "oracle_id": "ddbe0d17-5cac-417c-afc0-e4aebae83205",
+   "scryfall_uri": "https://scryfall.com/card/fin/30/restoration-magic?utm_source=api"
+  },
+  "card_hash": "17224676e5cbe282d6a3b9cab714f4d2",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "duration": 1,
+            "granted_abilities": [
+             {
+              "$": "Ability",
+              "keyword": "hexproof",
+              "kind": 3,
+              "text": "hexproof"
+             },
+             {
+              "$": "Ability",
+              "keyword": "indestructible",
+              "kind": 3,
+              "text": "indestructible"
+             }
+            ],
+            "is_targeted": true,
+            "kind": 143,
+            "targets": {
+             "$": "ObjectFilter"
+            },
+            "text": "gains hexproof, indestructible"
+           }
+          ],
+          "kind": 0,
+          "text": "Target permanent gains hexproof and indestructible until end of turn."
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "duration": 1,
+            "granted_abilities": [
+             {
+              "$": "Ability",
+              "keyword": "hexproof",
+              "kind": 3,
+              "text": "hexproof"
+             },
+             {
+              "$": "Ability",
+              "keyword": "indestructible",
+              "kind": 3,
+              "text": "indestructible"
+             }
+            ],
+            "is_targeted": true,
+            "kind": 143,
+            "targets": {
+             "$": "ObjectFilter"
+            },
+            "text": "gains hexproof, indestructible"
+           },
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 3
+            },
+            "kind": 51,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "gain life"
+           }
+          ],
+          "kind": 0,
+          "text": "Target permanent gains hexproof and indestructible until end of turn. You gain 3 life."
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "duration": 1,
+            "granted_abilities": [
+             {
+              "$": "Ability",
+              "keyword": "hexproof",
+              "kind": 3,
+              "text": "hexproof"
+             },
+             {
+              "$": "Ability",
+              "keyword": "indestructible",
+              "kind": 3,
+              "text": "indestructible"
+             }
+            ],
+            "kind": 143,
+            "targets": {
+             "$": "ObjectFilter",
+             "controller": 1
+            },
+            "text": "gains hexproof, indestructible"
+           },
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 6
+            },
+            "kind": 51,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "gain life"
+           }
+          ],
+          "kind": 0,
+          "text": "Permanents you control gain hexproof and indestructible until end of turn. You gain 6 life."
+         }
+        ],
+        "kind": 3,
+        "mode_costs": [
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "kind": 0,
+               "text": "{0}"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "generic": 1,
+               "kind": 0,
+               "text": "{1}"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "generic": 3,
+               "kind": 0,
+               "text": "{3}"
+              },
+              {
+               "$": "ManaSymbol",
+               "colors": 1,
+               "kind": 2,
+               "text": "{W}"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ],
+        "text": "Tiered"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        4
+       ]
+      },
+      "kind": 0,
+      "text": "Tiered"
+     }
+    ],
+    "card_hash": "17224676e5cbe282d6a3b9cab714f4d2",
+    "face": 0,
+    "face_name": "Restoration Magic",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Restoration Magic",
+    "oracle_id": "ddbe0d17-5cac-417c-afc0-e4aebae83205"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Restoration Magic",
+  "oracle_id": "ddbe0d17-5cac-417c-afc0-e4aebae83205"
+ }
+]

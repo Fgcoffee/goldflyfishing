@@ -829,7 +829,7 @@ function enterAsCopy(game: Game, obj: GameObject, effect: Effect): void {
       return a[0] > b[0] || (a[0] === b[0] && (a[1] > b[1] || (a[1] === b[1] && a[2] > b[2]))) ? o : best;
     });
   }
-  copyPermanent(game, obj, chosen);
+  copyPermanent(game, obj, chosen, { except: effect.copy_except ?? null });
   invalidateAllCharacteristics(game);
   logRecord(game, `${characteristicsOf(game, obj).name} enters as a copy`, { kind: "replace", player: obj.controller });
 }

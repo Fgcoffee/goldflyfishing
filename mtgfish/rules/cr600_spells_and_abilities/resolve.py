@@ -381,7 +381,12 @@ def _execute_one(resolution: Resolution, effect: Effect) -> None:
         )
         resolution.target_index = cursor
 
+        earlier = list(resolution.remembered)
         executor(resolution, effect)
+        if effect.kind is EffectKind.CREATE_TOKEN and resolution.remembered != earlier:
+            # "Create a token that's a copy of target creature. Sacrifice it
+            # ...": the token, not what was copied.
+            return
         if acted_on or chosen_objects:
             resolution.remembered = acted_on
         return

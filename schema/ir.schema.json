@@ -714,6 +714,17 @@
      },
      "default": []
     },
+    "copy_except": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/CopyExceptions"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
     "modes_may_repeat": {
      "type": "boolean",
      "default": false
@@ -966,6 +977,82 @@
       }
      ],
      "default": null
+    }
+   },
+   "required": [
+    "$"
+   ],
+   "additionalProperties": false
+  },
+  "CopyExceptions": {
+   "type": "object",
+   "properties": {
+    "$": {
+     "const": "CopyExceptions"
+    },
+    "nonlegendary": {
+     "type": "boolean",
+     "default": false
+    },
+    "power": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "toughness": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "colors": {
+     "$ref": "#/$defs/enum.Color",
+     "default": 0
+    },
+    "supertypes": {
+     "$ref": "#/$defs/enum.Supertype",
+     "default": 0
+    },
+    "types": {
+     "$ref": "#/$defs/enum.CardType",
+     "default": 0
+    },
+    "subtypes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "default": []
+    },
+    "in_addition": {
+     "type": "boolean",
+     "default": false
+    },
+    "no_mana_cost": {
+     "type": "boolean",
+     "default": false
+    },
+    "abilities": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Ability"
+     },
+     "default": []
+    },
+    "this_ability": {
+     "type": "boolean",
+     "default": false
     }
    },
    "required": [
@@ -3092,6 +3179,9 @@
     },
     {
      "$ref": "#/$defs/TokenSpec"
+    },
+    {
+     "$ref": "#/$defs/CopyExceptions"
     },
     {
      "$ref": "#/$defs/ObjectFilter"

@@ -35,7 +35,7 @@ import { CastError } from "./cast_error";
 import { checkPayable, choosePermanents } from "./cost_checks";
 import { characteristicsOf, printedCharacteristics } from "./layers";
 import { FREE_CAST, WITHOUT_PAYING } from "../play_permissions";
-import { modalEffect } from "./modes";
+import { legalModes, modalEffect } from "./modes";
 import { manaPayable } from "./paying";
 import { spellEffects } from "./targeting";
 
@@ -187,10 +187,13 @@ export function chosenModeCosts(game: Game, spell: GameObject): Cost[] {
   return spell.chosenModes.filter((i) => i >= 0 && i < costs.length).map((i) => costs[i]!);
 }
 
-/** The least a spree spell can add on top of its mana cost: its cheapest mode; null otherwise. */
-export function cheapestModeCost(game: Game, obj: GameObject): Cost | null {
-  const costs = list(modalEffect(spellEffects(game, obj))?.mode_costs) as Cost[];
-  if (costs.length === 0) return null;
+/** The least a spree or tiered spell can add on top of its mana cost: the cheapest mode this player may choose; null otherwise. */
+export function cheapestModeCost(game: Game, obj: GameObject, playerId: PlayerId): Cost | null {
+  const modal = modalEffect(spellEffects(game, obj));
+  const all = list(modal?.mode_costs) as Cost[];
+  if (all.length === 0) return null;
+  const open = legalModes(game, obj, modal!, playerId).map((i) => all[i]!);
+  const costs = open.length > 0 ? open : all;
   let best = costs[0]!;
   for (const c of costs) if (manaValue(manaComponent(c)) < manaValue(manaComponent(best))) best = c;
   return best;

@@ -13,7 +13,7 @@
  * from layers 2-7 (CR 613.2). A copy of a pumped creature isn't pumped.
  */
 
-import type { Ability, Effect } from "../../ir";
+import type { Ability, CopyExceptions, Effect } from "../../ir";
 import type { CardDef, FaceDef } from "../../kernel/card";
 import { CardType, Layout, Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -23,7 +23,7 @@ import { allocateObjectId, allocateTimestamp, NO_OBJECT, type PlayerId } from ".
 import { emit } from "../emit";
 import { ir } from "../ir_read";
 import { hasPrototypeLine } from "../cr300_card_types/card_types";
-import { characteristicsOf, layerFor } from "../cr600_spells_and_abilities/layers";
+import { characteristicsOf, copiableCharacteristics, layerFor, withCopyExceptions, type CopyEffect } from "../cr600_spells_and_abilities/layers";
 import {
   abilityTargetingEffects,
   candidatesFor,
@@ -128,13 +128,21 @@ export function transform(game: Game, obj: GameObject): boolean {
 /**
  * Make one permanent a copy of another (CR 707.1): a layer 1 continuous
  * effect, so it's reapplied on every computation and a later copy effect
- * overrides it by timestamp.
+ * overrides it by timestamp. The values are those the original has now, copy
+ * effects on it included (CR 707.2-707.3): what happens to it later changes
+ * nothing here (CR 707.2b).
  */
-export function copyPermanent(game: Game, copier: GameObject, original: GameObject): boolean {
-  const effect: Effect = {
+export function copyPermanent(
+  game: Game,
+  copier: GameObject,
+  original: GameObject,
+  options: { duration?: number; except?: CopyExceptions | null; ability?: Ability | null } = {},
+): boolean {
+  const effect: CopyEffect = {
     $: "Effect",
     kind: ir("EffectKind.COPY_PERMANENT"),
     copy_source: original.id,
+    copied: withCopyExceptions(copiableCharacteristics(game, original), options.except, options.ability ?? null),
     text: `copy of ${characteristicsOf(game, original).name}`,
   };
   game.continuousEffects.push({
@@ -143,7 +151,7 @@ export function copyPermanent(game: Game, copier: GameObject, original: GameObje
     controller: copier.controller,
     timestamp: allocateTimestamp(game.ids),
     layer: layerFor(effect),
-    duration: 0,
+    duration: options.duration ?? 0,
     createdTurn: game.turn,
     ability: null,
     fromStaticAbility: false,

@@ -18,8 +18,8 @@ import collections
 from dataclasses import replace
 from typing import Callable
 
-from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind, TokenSpec
-from ..rules.kernel.enums import CardType, Duration, Zone
+from ..rules.cr600_spells_and_abilities.effects import CopyExceptions, Effect, EffectKind, TokenSpec
+from ..rules.kernel.enums import CardType, Color, Duration, Supertype, Zone
 from ..rules.kernel.query import (
     ControllerRelation,
     ObjectFilter,
@@ -30,7 +30,10 @@ from ..rules.kernel.query import (
 )
 from .nouns import (
     BASIC_LAND_TYPES,
+    COLOUR_WORDS,
     SELF_NOUNS,
+    SUPERTYPE_WORDS,
+    TYPE_WORDS,
     chosen_count,
     parse_comparison,
     parse_description,
@@ -39,6 +42,7 @@ from .nouns import (
     parse_target,
     parse_value,
     parse_zone,
+    singular,
 )
 from .tokens import Stream, TokenKind
 
@@ -7830,7 +7834,6 @@ def _listed_card_types(stream: Stream) -> bool:
 
 def _colour_word(stream: Stream) -> bool:
     """One colour name, for the "other than blue" tail."""
-    from .nouns import COLOUR_WORDS
 
     if stream.peek().lower in COLOUR_WORDS:
         stream.next()
@@ -8396,20 +8399,12 @@ def _enter_as_copy(stream: Stream) -> Effect | None:
         stream.reset(mark)
         return None
     stream.accept_phrase("on the battlefield")
-    stream.skip_punct(",")
-    # "except it's an artifact in addition to its other types", "except it
-    # enters with an additional +1/+1 counter". These change what the copy
-    # becomes and the copy machinery does not model them, so they are read to
-    # the end of the sentence and dropped - the alternative is failing the
-    # whole card, which loses the copy as well as the exception.
-    if stream.accept("except"):
-        while not stream.done and stream.peek().text not in (".", ";"):
-            stream.next()
 
     return Effect(
         EffectKind.COPY_PERMANENT,
         targets=spec,
         players=YOU,
+        copy_except=_copy_exceptions(stream),
         text="enters as a copy",
     )
 
@@ -9712,8 +9707,9 @@ def _becomes_a_copy(stream: Stream) -> Effect | None:
         stream.reset(mark)
         return None
 
-    _copy_exceptions(stream)
+    exceptions = _copy_exceptions(stream)
     duration = _duration(stream)
+    exceptions = exceptions or _copy_exceptions(stream)
 
     # The copier is the ability's own source, which is what the executor
     # uses; ``targets`` names the object whose copiable values are taken.
@@ -9731,21 +9727,118 @@ def _becomes_a_copy(stream: Stream) -> Effect | None:
         players=YOU,
         duration=duration,
         is_targeted=targeted,
+        copy_except=exceptions,
         text="becomes a copy",
     )
 
 
-def _copy_exceptions(stream: Stream) -> None:
-    """The ", except ..." tail on a copy - deliberately *not* consumed.
+_COPY_SUBJECTS = {"it": False, "the": False, "they": True, "he": False, "she": False}
 
-    "Except it isn't legendary", "except it's a 1/1 Bird", "except it has
-    haste". This used to consume the tail and drop it, on the reasoning that
-    the copy is the larger half - but a dropped "it's a 1/1" or "isn't
-    legendary" plays a different card while the ability counts as read. The
-    copy carries no exceptions yet, so the tail is left in the stream and the
-    ability fails its full-consumption check: unread, not misread.
+
+def _copy_exceptions(stream: Stream) -> CopyExceptions | None:
+    """", except it isn't legendary", ", except it's a 1/1 Spirit in addition
+    to its other types and it has flying" (CR 707.9).
+
+    A tail this can't read to its last word is left in the stream, so that the
+    ability fails its full-consumption check: a dropped "it's a 1/1" plays a
+    different card.
     """
-    return
+    mark = stream.mark()
+    stream.skip_punct(",")
+    if not stream.accept("except"):
+        stream.reset(mark)
+        return None
+    found: dict = {}
+    while True:
+        if not _copy_exception(stream, found):
+            stream.reset(mark)
+            return None
+        look = stream.mark()
+        comma = stream.peek().text == ","
+        stream.skip_punct(",")
+        if stream.accept("and") or comma:
+            if stream.at("it", "it's", "the", "they", "they're", "he", "he's", "she", "she's", "has", "have", "is", "isn't"):
+                continue
+            stream.reset(look)
+        break
+    return CopyExceptions(**found)
+
+
+def _copy_exception(stream: Stream, found: dict) -> bool:
+    """One exception, added to ``found``; False for one not read."""
+    if stream.accept("it's", "they're", "he's", "she's"):
+        return _copy_is(stream, found)
+    if stream.accept("it", "they", "he", "she"):
+        pass
+    elif stream.accept("the"):
+        if not stream.accept("token", "tokens", "copy"):
+            return False
+    if stream.accept("isn't", "aren't"):
+        found["nonlegendary"] = True
+        return bool(stream.accept("legendary"))
+    if stream.accept("is", "are"):
+        return _copy_is(stream, found)
+    if not stream.accept("has", "have"):
+        return False
+    if stream.accept_phrase("this ability"):
+        found["this_ability"] = True
+        return True
+    granted = _quoted_run(stream)
+    found["abilities"] = found.get("abilities", ()) + granted
+    return bool(granted)
+
+
+def _copy_is(stream: Stream, found: dict) -> bool:
+    """After "it's": "not legendary", "7/7", "a 4/4 black Zombie", "an
+    artifact in addition to its other types"."""
+    if stream.accept_phrase("not legendary"):
+        found["nonlegendary"] = True
+        return True
+    article = stream.accept("a", "an")
+    token = stream.peek()
+    said = False
+    if token.kind is TokenKind.PT:
+        power, _, toughness = token.text.partition("/")
+        if not (power.isdigit() and toughness.isdigit()):
+            return False
+        stream.next()
+        found.update(power=int(power), toughness=int(toughness))
+        if not article and not stream.at("creatures"):
+            return True
+        said = True
+    colors, types, supertypes, subtypes = Color.NONE, CardType.NONE, Supertype.NONE, []
+    while True:
+        token = stream.peek()
+        word = token.lower
+        if word in COLOUR_WORDS:
+            colors |= COLOUR_WORDS[word]
+        elif word in TYPE_WORDS:
+            types |= TYPE_WORDS[word]
+        elif word in SUPERTYPE_WORDS:
+            supertypes |= SUPERTYPE_WORDS[word]
+        elif word == "and" and (colors or supertypes) and stream.peek(1).lower in {**COLOUR_WORDS, **SUPERTYPE_WORDS}:
+            pass
+        elif token.kind is TokenKind.WORD and token.text[:1].isupper() and singular(token.text):
+            subtypes.append(singular(token.text))
+        else:
+            break
+        stream.next()
+    added = any(stream.accept_phrase(f"in addition to {whose} other types") for whose in ("its", "their", "his", "her"))
+    if not (said or colors or types or supertypes or subtypes):
+        return False
+    if (types or supertypes) and not added:
+        # "It's an artifact and it loses all other card types", "it's
+        # legendary": which types stay is another question (CR 205.1a).
+        return False
+    if any(key in found for key in ("colors", "types", "subtypes")):
+        return False
+    if colors:
+        found["colors"] = colors
+    if types or supertypes or subtypes:
+        found.update(types=types, supertypes=supertypes, subtypes=tuple(subtypes), in_addition=added)
+    if stream.accept_phrase("with no mana cost"):
+        found["no_mana_cost"] = True
+    return not stream.at("with")
 
 
 @clause("extra-trigger")
@@ -11127,7 +11220,7 @@ def _copy_permanent(stream: Stream) -> Effect | None:
     # ", except the token has flying and it isn't legendary" - the same tail
     # the becomes-a-copy clause reads. Two clauses for one construct, and
     # only one of them knew about it.
-    _copy_exceptions(stream)
+    exceptions = _copy_exceptions(stream)
     # A new token, built from the target's copiable values (CR 707.2) - not
     # COPY_PERMANENT, which makes the *source* become a copy. Read that way,
     # "create a token that's a copy of target permanent you control" turned
@@ -11140,6 +11233,7 @@ def _copy_permanent(stream: Stream) -> Effect | None:
         players=YOU,
         amount=count if count is not None else Value.of(1),
         token=TokenSpec(copy_of=targets),
+        copy_except=exceptions,
         text="create a token copy",
     )
 

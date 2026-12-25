@@ -2470,7 +2470,17 @@ def _mode_upgrade(
 def _modal(line: Line, result: ParsedFace) -> list[Ability]:
     """CR 700.2: a modal spell, whose modes are chosen on announcement."""
     stream = Stream.of(line.text)
-    header = _mode_header(stream, len(line.modes), is_spell=True)
+    if line.mode_costs:
+        # CR 702.172a: spree is "choose one or more modes" and the costs of
+        # those; CR 702.183a: tiered is "choose one" and its cost.
+        from .costs import parse_cost
+
+        stream.next()
+        header = {"mode_costs": tuple(parse_cost(cost)[0] for cost in line.mode_costs)}
+        if line.text == "Spree":
+            header.update(amount=Value.of(len(line.modes)), modes_up_to=True, modes_at_least=1)
+    else:
+        header = _mode_header(stream, len(line.modes), is_spell=True)
     if header is None or not stream.done:
         result.failures.append(
             ParseFailure(

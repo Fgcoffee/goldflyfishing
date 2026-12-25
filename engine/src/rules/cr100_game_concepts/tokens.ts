@@ -12,7 +12,7 @@
  * not created and then removed.
  */
 
-import type { Ability, ManaCost, TokenSpec } from "../../ir";
+import type { Ability, CopyExceptions, ManaCost, TokenSpec } from "../../ir";
 import type { FaceDef } from "../../kernel/card";
 import { CardType, Color, Layout, Supertype, Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -24,7 +24,7 @@ import { emit } from "../emit";
 import { flag, ir, irEqual, list, num, str, strs } from "../ir_read";
 import { enterAttacking } from "../cr500_turn_structure/combat";
 import { constantOf } from "../cr600_spells_and_abilities/effect_props";
-import { copiableCharacteristics, intrinsicAbilities } from "../cr600_spells_and_abilities/layers";
+import { copiableCharacteristics, intrinsicAbilities, withCopyExceptions } from "../cr600_spells_and_abilities/layers";
 import { manaValue } from "../mana/ir_value";
 import { Act, prohibited } from "../cr500_turn_structure/restrictions";
 import { replacementHooks } from "../cr600_spells_and_abilities/replacement_hooks";
@@ -120,8 +120,8 @@ export function buildTokenCard(game: Game, spec: TokenSpec, source: ObjectId = N
  * values, fixed as the token is created. CR 707.9b: a power and toughness
  * on the spec ("except it's 1/1") are part of those values.
  */
-export function copyTokenCard(game: Game, original: GameObject, spec: TokenSpec): SyntheticCard {
-  const chars = copiableCharacteristics(game, original);
+export function copyTokenCard(game: Game, original: GameObject, spec: TokenSpec, except: CopyExceptions | null = null): SyntheticCard {
+  const chars = withCopyExceptions(copiableCharacteristics(game, original), except);
   let power = chars.power;
   let toughness = chars.toughness;
   const p = spec.power ?? { $: "Value" as const };

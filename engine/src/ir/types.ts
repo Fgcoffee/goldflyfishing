@@ -181,6 +181,7 @@ export interface Effect {
   children?: Array<Effect>;  // default []
   mode_weights?: Array<IRValue>;  // default []
   mode_costs?: Array<IRValue>;  // default []
+  copy_except?: CopyExceptions | null;  // default null
   modes_may_repeat?: boolean;  // default false
   modes_up_to?: boolean;  // default false
   modes_at_least?: number;  // default 0
@@ -227,6 +228,21 @@ export interface TokenSpec {
   attacking_player?: PlayerFilter | null;  // default null
   copy_of?: ObjectFilter | null;  // default null
   back?: TokenSpec | null;  // default null
+}
+
+export interface CopyExceptions {
+  $: "CopyExceptions";
+  nonlegendary?: boolean;  // default false
+  power?: number | null;  // default null
+  toughness?: number | null;  // default null
+  colors?: EnumColor;  // default 0
+  supertypes?: EnumSupertype;  // default 0
+  types?: EnumCardType;  // default 0
+  subtypes?: Array<string>;  // default []
+  in_addition?: boolean;  // default false
+  no_mana_cost?: boolean;  // default false
+  abilities?: Array<Ability>;  // default []
+  this_ability?: boolean;  // default false
 }
 
 export interface ObjectFilter {
@@ -477,7 +493,7 @@ export interface TypeLine {
   subtypes?: Array<string>;  // default []
 }
 
-export type IRValue = null | boolean | number | string | Array<IRValue> | Ability | TriggerCondition | Effect | TokenSpec | ObjectFilter | PlayerFilter | Value | Condition | NumericConstraint | Cost | CostComponent | AdditionalCost | AlternativeCost | ManaCost | ManaSymbol | SpendOnlyOn | Restriction | ParseFailure | CardDef | FaceDef | TypeLine;
+export type IRValue = null | boolean | number | string | Array<IRValue> | Ability | TriggerCondition | Effect | TokenSpec | CopyExceptions | ObjectFilter | PlayerFilter | Value | Condition | NumericConstraint | Cost | CostComponent | AdditionalCost | AlternativeCost | ManaCost | ManaSymbol | SpendOnlyOn | Restriction | ParseFailure | CardDef | FaceDef | TypeLine;
 
 export interface FaceDocument {
   ir_version: 2;

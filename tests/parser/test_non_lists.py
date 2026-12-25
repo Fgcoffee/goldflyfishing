@@ -115,3 +115,60 @@ def test_losing_winning_and_life_totals(text, kinds):
     nodes = [e for t in parse_effects(stream) for e in t.walk()]
     assert stream.done
     assert ([r.act.name for e in nodes for r in e.restrictions] or [e.kind.name for e in nodes]) == kinds
+
+
+def _copy_exception(name):
+    from mtgfish.data.db import CardDatabase
+    from mtgfish.parser.compile import parse_card
+
+    faces = parse_card(CardDatabase().lookup(name)).faces
+    return [e.copy_except for f in faces for a in f.abilities for t in a.effects for e in t.walk() if e.copy_except]
+
+
+@pytest.mark.parametrize(
+    "name, fields",
+    [
+        ("Thespian's Stage", dict(this_ability=True)),
+        ("Helm of the Host", dict(nonlegendary=True)),
+        ("Quicksilver Gargantuan", dict(power=7, toughness=7)),
+        ("Copy Artifact", dict(types=CardType.ENCHANTMENT, in_addition=True)),
+        ("The Scarab God", dict(power=4, toughness=4, colors=Color.BLACK, subtypes=("Zombie",), in_addition=False)),
+        ("The Cloning of Shredder", dict(nonlegendary=True, subtypes=("Mutant",), in_addition=True)),
+        ("Grist, Voracious Larva // Grist, the Plague Swarm", dict(colors=Color.BLACK | Color.GREEN, subtypes=("Insect",))),
+    ],
+)
+def test_copy_exceptions(card_db, name, fields):
+    """CR 707.9."""
+    (found,) = _copy_exception(name)
+    assert {key: getattr(found, key) for key in fields} == fields
+
+
+def test_copy_exceptions_with_abilities(card_db):
+    (image,) = _copy_exception("Phantasmal Image")
+    assert image.subtypes == ("Illusion",) and [a.kind.name for a in image.abilities] == ["TRIGGERED"]
+    (kiki,) = _copy_exception("Kiki-Jiki, Mirror Breaker")
+    assert [a.keyword.lower() for a in kiki.abilities] == ["haste"]
+
+
+def test_a_copy_exception_it_cannot_read_is_not_dropped(card_db):
+    """Spark Double "enters with an additional counter": unread, not a plain copy."""
+    assert not _copy_exception("Spark Double")
+    from mtgfish.data.db import CardDatabase
+    from mtgfish.parser.compile import parse_card
+    from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
+
+    kinds = [e.kind for a in parse_card(CardDatabase().lookup("Spark Double")).faces[0].abilities for t in a.effects for e in t.walk()]
+    assert EffectKind.COPY_PERMANENT not in kinds
+
+
+@pytest.mark.parametrize("name, costs, most", [("Three Steps Ahead", 3, 3), ("Fire Magic", 3, 1), ("Restoration Magic", 3, 1)])
+def test_spree_and_tiered(card_db, name, costs, most):
+    """CR 702.172a, 702.183a: each mode's cost; one or more of them, or one."""
+    from mtgfish.data.db import CardDatabase
+    from mtgfish.parser.compile import parse_card
+    from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
+
+    (ability,) = parse_card(CardDatabase().lookup(name)).faces[0].abilities
+    (modal,) = ability.effects
+    assert modal.kind is EffectKind.CHOOSE_MODE and len(modal.mode_costs) == len(modal.children) == costs
+    assert (modal.amount.constant or 1) == most and modal.modes_up_to == (most > 1)

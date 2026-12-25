@@ -75,6 +75,8 @@ class Line:
     station: int = 0
     #: For modal abilities, the individual modes.
     modes: tuple[str, ...] = ()
+    #: Spree and tiered (CR 702.172a, 702.183a): what choosing each mode costs.
+    mode_costs: tuple[str, ...] = ()
     #: For Saga chapters, which chapters this line covers.
     chapters: tuple[int, ...] = ()
 
@@ -110,6 +112,12 @@ def split_abilities(text: str, *, is_permanent: bool = True) -> list[Line]:
 
     while index < len(paragraphs):
         paragraph = paragraphs[index]
+
+        priced = _priced_modes(paragraphs, index)
+        if priced is not None:
+            line, index = priced
+            lines.append(line)
+            continue
 
         modal = _modal_block(paragraphs, index, is_permanent=is_permanent)
         if modal is not None:
@@ -313,6 +321,30 @@ def _is_keyword_phrase(part: str, is_known) -> bool:
 #: than a modal header: "choose two target creatures", "choose any number of
 #: artifact tokens", "choose three cards in each graveyard"
 _NOT_A_HEADER = re.compile(r"\s+(?!(?:or|that|at|instead|more|both)\b)[a-z]")
+
+
+#: "+ {1}{U} - Counter target spell." (spree), "Cura - {1} - Target permanent
+#: gains ..." (tiered): the mode's cost, then what it does.
+_PRICED_MODE = re.compile(r"^(?:\+ |[A-Z][A-Za-z'! -]*? - )((?:\{[^}]+\})+) - (.+)$")
+
+
+def _priced_modes(paragraphs: list[str], index: int) -> tuple[Line, int] | None:
+    """The "Spree" or "Tiered" line with the modes beneath it (CR 702.172a, 702.183a)."""
+    header = paragraphs[index]
+    if header not in ("Spree", "Tiered"):
+        return None
+    modes, costs = [], []
+    cursor = index + 1
+    while cursor < len(paragraphs):
+        match = _PRICED_MODE.match(_BULLET.sub("", paragraphs[cursor]).strip())
+        if match is None:
+            break
+        costs.append(match.group(1))
+        modes.append(match.group(2).strip())
+        cursor += 1
+    if not modes:
+        return None
+    return Line(header, LineKind.MODAL, modes=tuple(modes), mode_costs=tuple(costs)), cursor
 
 
 def _modal_block(

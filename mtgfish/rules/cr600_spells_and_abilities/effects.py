@@ -428,6 +428,33 @@ class TokenSpec:
 
 
 @dataclass(frozen=True, slots=True)
+class CopyExceptions:
+    """CR 707.9: ", except ..." - what a copy has that the object copied hasn't.
+
+    All of it is copiable (CR 707.9a-b), and a characteristic it sets takes no
+    characteristic-defining ability with it (CR 707.9d).
+    """
+
+    nonlegendary: bool = False
+    #: "it's 7/7", "it's a 4/4 ..."; ``None`` leaves the size alone.
+    power: int | None = None
+    toughness: int | None = None
+    #: "it's a white ...": the only colours; none said, none changed.
+    colors: Color = Color.NONE
+    supertypes: Supertype = Supertype.NONE
+    types: CardType = CardType.NONE
+    subtypes: tuple[str, ...] = ()
+    #: "in addition to its other types"; otherwise the creature types named
+    #: replace those it had (CR 205.1a).
+    in_addition: bool = False
+    no_mana_cost: bool = False
+    #: "it has flying", "it has "When this creature dies, ..."".
+    abilities: tuple = ()
+    #: "it has this ability": the one making the copy (CR 707.9a).
+    this_ability: bool = False
+
+
+@dataclass(frozen=True, slots=True)
 class DiceOutcome:
     """One striation of a results table (CR 706.3a).
 
@@ -563,6 +590,8 @@ class Effect:
     #: Empty for an ordinary modal spell. A spree spell chooses one or more
     #: modes, so at least one is always chosen.
     mode_costs: tuple = ()
+    #: CR 707.9: ", except it has haste" on a copy (COPY_PERMANENT, CREATE_TOKEN).
+    copy_except: CopyExceptions | None = None
     #: CR 700.2d: normally a mode may not be chosen twice, and some cards say
     #: otherwise in so many words ("You may choose the same mode more than
     #: once"). Every pawprint spell printed so far does.

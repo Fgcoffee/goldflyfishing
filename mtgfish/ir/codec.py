@@ -50,6 +50,7 @@ _CLASS_PATHS = {
     "TriggerCondition": "mtgfish.rules.cr600_spells_and_abilities.abilities",
     "Effect": "mtgfish.rules.cr600_spells_and_abilities.effects",
     "TokenSpec": "mtgfish.rules.cr600_spells_and_abilities.effects",
+    "CopyExceptions": "mtgfish.rules.cr600_spells_and_abilities.effects",
     "ObjectFilter": "mtgfish.rules.kernel.query",
     "PlayerFilter": "mtgfish.rules.kernel.query",
     "Value": "mtgfish.rules.kernel.query",
@@ -159,6 +160,7 @@ OVERRIDES: dict[tuple[str, str], Any] = {
     ("Effect", "modes_instead"): ("tuple", ("union", "Condition", "bool", "int")),
     ("ObjectFilter", "any_of"): ("tuple", "ObjectFilter"),
     ("TokenSpec", "abilities"): ("tuple", "Ability"),
+    ("CopyExceptions", "abilities"): ("tuple", "Ability"),
     # Hinted as ``object`` (a forward reference) in the source.
     ("Ability", "alternative_cost"): ("union", "AlternativeCost", "null"),
     ("Ability", "additional_cost"): ("union", "AdditionalCost", "null"),

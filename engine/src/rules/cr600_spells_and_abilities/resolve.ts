@@ -482,13 +482,17 @@ function executeOneInner(resolution: Resolution, asWritten: Effect): void {
     // CR 608.2b: an illegal chosen target is still what a following "it" names.
     const chosenObjects = isTargeted(effect) && targetsFor(resolution, effect).some((id) => id >= 0);
     resolution.targetIndex = cursor;
+    const earlier = resolution.remembered;
     executor(resolution, effect);
+    // "Create a token that's a copy of target creature. Sacrifice it ...": the token, not what was copied.
+    if (kind === CREATE_TOKEN && resolution.remembered !== earlier) return;
     if (actedOn.length > 0 || chosenObjects) resolution.remembered = actedOn;
     return;
   }
   executor(resolution, effect);
 }
 
+const CREATE_TOKEN: number = ir("EffectKind.CREATE_TOKEN");
 /** Kinds whose subject a following sentence can call "it". */
 const REMEMBERING: ReadonlySet<number> = new Set(
   [
@@ -1748,7 +1752,7 @@ registerExecutor(ir("EffectKind.CREATE_TOKEN"), (resolution, effect) => {
   const spec = tokenSizeNow(resolution, effect.token);
   // CR 707.2: a token copy is built from the copiable values of each object copied.
   let cards: (unknown | null)[] = [null];
-  if (spec.copy_of != null) cards = copyOriginals(resolution, effect).map((original) => copyTokenCard(game, original, spec));
+  if (spec.copy_of != null) cards = copyOriginals(resolution, effect).map((original) => copyTokenCard(game, original, spec, effect.copy_except ?? null));
   const made: ObjectId[] = [];
   const named = spec.attacking_player != null ? playersOf(resolution, { ...effect, players: spec.attacking_player }) : null;
   for (const pid of playersOf(resolution, effect)) {
@@ -2302,7 +2306,8 @@ registerExecutor(ir("EffectKind.TRANSFORM"), (resolution, effect) => {
 registerExecutor(ir("EffectKind.COPY_PERMANENT"), (resolution, effect) => {
   const copier = resolution.game.objects.get(resolution.source);
   if (copier === undefined) return;
-  for (const original of objectsOf(resolution, effect)) copyPermanent(resolution.game, copier, original);
+  const options = { duration: num(effect.duration), except: effect.copy_except ?? null, ability: resolution.stackObject?.ability ?? null };
+  for (const original of objectsOf(resolution, effect)) copyPermanent(resolution.game, copier, original, options);
 });
 
 /** CR 707.10: a copy on the stack, never cast; "the copy" is what's remembered. */
