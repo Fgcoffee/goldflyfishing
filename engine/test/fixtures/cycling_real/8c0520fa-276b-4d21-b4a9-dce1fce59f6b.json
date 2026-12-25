@@ -1,0 +1,266 @@
+{
+ "ir_version": 2,
+ "oracle_id": "8c0520fa-276b-4d21-b4a9-dce1fce59f6b",
+ "name": "Shark Typhoon",
+ "card_hash": "616962b78548d014560f5e5b2da01271",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "8c0520fa-276b-4d21-b4a9-dce1fce59f6b",
+  "name": "Shark Typhoon",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Shark Typhoon",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 5,
+       "text": "{5}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "Whenever you cast a noncreature spell, create an X/X blue Shark creature token with flying, where X is that spell's mana value.\nCycling {X}{1}{U} ({X}{1}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, create an X/X blue Shark creature token with flying.",
+    "colors": 2,
+    "keywords": [
+     "Cycling"
+    ]
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 1231,
+  "scryfall_uri": "https://scryfall.com/card/frc/44/shark-typhoon?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "8c0520fa-276b-4d21-b4a9-dce1fce59f6b",
+   "name": "Shark Typhoon",
+   "face": 0,
+   "face_name": "Shark Typhoon",
+   "card_hash": "616962b78548d014560f5e5b2da01271",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "subtypes": [
+         "Shark"
+        ],
+        "colors": 2,
+        "power": {
+         "$": "Value",
+         "kind": 5,
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true
+         }
+        },
+        "toughness": {
+         "$": "Value",
+         "kind": 5,
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true
+         }
+        },
+        "keywords": [
+         "flying"
+        ]
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "Whenever you cast a noncreature spell, create an X/X blue Shark creature token with flying, where X is that spell's mana value.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_none": 4,
+       "zones": {
+        "$set": [
+         4
+        ]
+       },
+       "is_ability": false,
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player casts a spell"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       }
+      }
+     ],
+     "text": "Cycling {X}{1}{U}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 1,
+           "text": "{X}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 1,
+           "text": "{1}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 2,
+           "text": "{U}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 11,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "discard this card"
+       }
+      ]
+     },
+     "functions_in": {
+      "$set": [
+       1
+      ]
+     },
+     "keyword": "Cycling"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "subtypes": [
+         "Shark"
+        ],
+        "colors": 2,
+        "power": {
+         "$": "Value",
+         "kind": 1
+        },
+        "toughness": {
+         "$": "Value",
+         "kind": 1
+        },
+        "keywords": [
+         "flying"
+        ]
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "When you cycle this card, create an X/X blue Shark creature token with flying.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        89
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "functions_in": {
+       "$set": [
+        0,
+        3,
+        5,
+        6
+       ]
+      },
+      "x_of_spell": true,
+      "text": "when you cycle this card"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

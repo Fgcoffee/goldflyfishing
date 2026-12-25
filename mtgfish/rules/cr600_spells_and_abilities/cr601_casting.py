@@ -2879,4 +2879,21 @@ def _pay_activation(
                 raise CastError("not enough loyalty counters")
             game.invalidate_characteristics()
             continue
-        _pay_component(game, source.controller, component, source)
+        cycler = source.controller
+        _pay_component(game, cycler, component, source)
+        if (
+            component.kind is CostKind.DISCARD
+            and component.filter is not None
+            and component.filter.source_only
+            and is_cycling_ability(ability)
+        ):
+            # CR 702.29c-f: cycled - the card as it is now (it triggers from
+            # wherever it went). TS: paying.ts `payActivation`.
+            now = game.objects.get(source.superseded_by) or source
+            game.emit(Event(EventKind.CYCLED, object_id=now.id, player=cycler, amount=x_value))
+
+
+def is_cycling_ability(ability: Ability) -> bool:
+    """CR 702.29a, 702.29e-f: cycling and every typecycling ability
+    ("Islandcycling", "Basic landcycling"). TS `isCyclingAbility`."""
+    return (ability.keyword or "").lower().endswith("cycling")
