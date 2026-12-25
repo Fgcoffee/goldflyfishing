@@ -1278,9 +1278,23 @@ def _do_create_token(resolution: Resolution, effect: Effect) -> None:
             for original in copy_originals(resolution, effect)
         ]
     made: list = []
+    named = (
+        _players(resolution, replace(effect, players=spec.attacking_player))
+        if spec.attacking_player is not None
+        else None
+    )
     for player_id, card in (
         (player_id, card) for player_id in _players(resolution, effect) for card in cards
     ):
+        # "... tapped and attacking that player" (CR 508.4): that one player,
+        # if it's an opponent the token can attack; else it isn't attacking.
+        defender = None
+        if named is not None:
+            defender = (
+                named[0]
+                if len(named) == 1 and named[0] in resolution.game.opponents(player_id)
+                else NO_PLAYER
+            )
         created = create_tokens(
             resolution.game,
             spec,
@@ -1288,6 +1302,7 @@ def _do_create_token(resolution: Resolution, effect: Effect) -> None:
             count,
             source=resolution.source,
             card=card,
+            defender=defender,
         )
         # CR 607.2c: "tokens created with this" are these and no others.
         for token in created:
@@ -3254,6 +3269,18 @@ def _do_put_on_library(resolution: Resolution, effect: Effect) -> None:
     game = resolution.game
     on_top = effect.amount.constant >= 0 and "bottom" not in effect.keywords
     objects = list(_objects(resolution, effect))
+    nth = effect.amount2.constant if on_top else 0
+    if nth > 1:
+        # "into its owner's library third from the top": N - 1 cards above
+        # it, or the bottom of a library with fewer than N cards (CR 401.7).
+        for obj in objects:
+            library = game.player(obj.owner).library
+            if obj.is_live and obj.zone is Zone.LIBRARY and obj.id in library:
+                library.remove(obj.id)
+                library.insert(min(nth - 1, len(library)), obj.id)
+                continue
+            game.move_object(obj, Zone.LIBRARY, to_player=obj.owner, position=min(nth - 1, len(library)))
+        return
     _reveal_if_said(resolution, effect, objects)
     if "random" in effect.keywords:
         game.rng.shuffle(objects)

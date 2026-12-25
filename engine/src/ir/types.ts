@@ -223,6 +223,7 @@ export interface TokenSpec {
   abilities?: Array<Ability>;  // default []
   enters_tapped?: boolean;  // default false
   enters_attacking?: boolean;  // default false
+  attacking_player?: PlayerFilter | null;  // default null
   copy_of?: ObjectFilter | null;  // default null
   back?: TokenSpec | null;  // default null
 }

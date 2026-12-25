@@ -596,7 +596,11 @@ class AttackPermanent:
 
 
 def enter_attacking(
-    game: Game, permanent: GameObject, *, like: tuple[ObjectId, ...] = ()
+    game: Game,
+    permanent: GameObject,
+    *,
+    like: tuple[ObjectId, ...] = (),
+    defender: PlayerId | None = None,
 ) -> bool:
     """Make a permanent that was just put onto the battlefield an attacker.
 
@@ -628,7 +632,7 @@ def enter_attacking(
         return False
 
     combat = _combat(game)
-    defender: PlayerId | None = None
+    named, defender = defender, None
     attacked = NO_OBJECT
     for object_id in like:
         if object_id in combat.attacking:
@@ -640,6 +644,9 @@ def enter_attacking(
         if object_id in combat.left_attacking:
             defender, attacked = combat.left_attacking[object_id]
             break
+    if defender is None and named is not None:
+        # "attacking that player" (CR 508.4): the effect says whom.
+        defender = named
     if defender is None:
         opponents = game.opponents(permanent.controller)
         if not opponents:

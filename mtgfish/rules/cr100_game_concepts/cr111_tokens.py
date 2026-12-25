@@ -25,7 +25,7 @@ from ..cr600_spells_and_abilities.abilities import Ability, AbilityKind
 from ..cr600_spells_and_abilities.effects import TokenSpec
 from ..kernel.enums import CardType, Color, Layout, Zone
 from ..kernel.events import Event, EventKind
-from ..kernel.ids import NO_OBJECT, ObjectId, PlayerId
+from ..kernel.ids import NO_OBJECT, NO_PLAYER, ObjectId, PlayerId
 from .cr106_mana import ZERO_COST, ManaCost
 
 if TYPE_CHECKING:
@@ -203,8 +203,13 @@ def create_tokens(
     *,
     source: ObjectId = NO_OBJECT,
     card=None,
+    defender: PlayerId | None = None,
 ) -> list[GameObject]:
     """Create tokens on the battlefield (CR 111.1).
+
+    ``defender`` is the player an attacking token attacks when the effect
+    names one ("attacking that player", CR 508.4); ``NO_PLAYER`` when the one
+    named can't be attacked, so it enters but isn't attacking.
 
     ``card`` is what a token copy is built from (CR 707.2), in place of the
     spec's own definition.
@@ -264,7 +269,8 @@ def create_tokens(
             # CR 506.3a-c decide whether it is attacking at all.
             from ..cr500_turn_structure.cr506_combat import enter_attacking
 
-            enter_attacking(game, obj)
+            if defender != NO_PLAYER:
+                enter_attacking(game, obj, defender=defender)
         game.emit(
             Event(EventKind.TOKEN_CREATED, object_id=obj.id, player=controller, source=source)
         )

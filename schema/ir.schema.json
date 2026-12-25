@@ -930,6 +930,17 @@
      "type": "boolean",
      "default": false
     },
+    "attacking_player": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/PlayerFilter"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
     "copy_of": {
      "anyOf": [
       {

@@ -1,0 +1,210 @@
+{
+ "ir_version": 2,
+ "oracle_id": "2a20530b-d1d6-4dac-8d08-f583bea55e6e",
+ "name": "Akim, the Soaring Wind",
+ "card_hash": "6c1cac1a2fcf5fb0ab1d772ca956dd8b",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "2a20530b-d1d6-4dac-8d08-f583bea55e6e",
+  "name": "Akim, the Soaring Wind",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Akim, the Soaring Wind",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "supertypes": 2,
+     "types": 4,
+     "subtypes": [
+      "Bird",
+      "Dinosaur"
+     ]
+    },
+    "oracle_text": "Flying\nWhenever you create one or more tokens for the first time each turn, create a 1/1 white Bird creature token with flying.\n{3}{U}{R}{W}: Creature tokens you control gain double strike until end of turn.",
+    "power": "3",
+    "toughness": "4",
+    "colors": 11,
+    "keywords": [
+     "Flying"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 11,
+  "commander_legal": true,
+  "edhrec_rank": 17468,
+  "scryfall_uri": "https://scryfall.com/card/c20/6/akim-the-soaring-wind?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "2a20530b-d1d6-4dac-8d08-f583bea55e6e",
+   "name": "Akim, the Soaring Wind",
+   "face": 0,
+   "face_name": "Akim, the Soaring Wind",
+   "card_hash": "6c1cac1a2fcf5fb0ab1d772ca956dd8b",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "subtypes": [
+         "Bird"
+        ],
+        "colors": 1,
+        "power": {
+         "$": "Value",
+         "constant": 1
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 1
+        },
+        "keywords": [
+         "flying"
+        ]
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "Whenever you create one or more tokens for the first time each turn, create a 1/1 white Bird creature token with flying.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        8
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "is_token": true
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "ordinal": 1,
+      "batched": true,
+      "text": "whenever a player creates or sacrifices something"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1,
+        "is_token": true
+       },
+       "duration": 1,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "double strike",
+         "keyword": "double strike"
+        }
+       ],
+       "text": "gains double strike"
+      }
+     ],
+     "text": "{3}{U}{R}{W}: Creature tokens you control gain double strike until end of turn.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 3,
+           "text": "{3}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 2,
+           "text": "{U}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 8,
+           "text": "{R}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 1,
+           "text": "{W}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

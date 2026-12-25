@@ -52,6 +52,7 @@ import {
   livingPlayers,
   logRecord,
   nextPlayer,
+  opponents,
   permanents,
   player,
   releasePlayer,
@@ -1738,11 +1739,15 @@ registerExecutor(ir("EffectKind.CREATE_TOKEN"), (resolution, effect) => {
   let cards: (unknown | null)[] = [null];
   if (spec.copy_of != null) cards = copyOriginals(resolution, effect).map((original) => copyTokenCard(game, original, spec));
   const made: ObjectId[] = [];
+  const named = spec.attacking_player != null ? playersOf(resolution, { ...effect, players: spec.attacking_player }) : null;
   for (const pid of playersOf(resolution, effect)) {
     // "Each player creates a 1/1 Cat for each untapped Forest they control."
     const theirs = constantOf(effect.amount ?? { $: "Value" }) !== null ? count : Math.max(0, amountFor(resolution, effect, pid, count));
+    // "... tapped and attacking that player" (CR 508.4): that one player, if
+    // it's an opponent the token can attack; else it isn't attacking. Python `_do_create_token`.
+    const defender = named === null ? undefined : named.length === 1 && opponents(game, pid).includes(named[0]!) ? named[0]! : NO_PLAYER;
     for (const card of cards) {
-      const created = createTokens(game, spec, pid, theirs, { source: resolution.source, ...(card !== null ? { card } : {}) });
+      const created = createTokens(game, spec, pid, theirs, { source: resolution.source, ...(card !== null ? { card } : {}), ...(defender !== undefined ? { defender } : {}) });
       for (const token of created) recordLink(game, resolution.source, token.id, linkOf(resolution)); // CR 607.2c
       made.push(...created.map((t) => t.id));
     }
@@ -3062,6 +3067,21 @@ registerExecutor(ir("EffectKind.PUT_ON_LIBRARY"), (resolution, effect) => {
   const keywords = list(effect.keywords);
   const onTop = num(effect.amount?.constant) >= 0 && !keywords.includes("bottom");
   const objects = objectsOf(resolution, effect).slice();
+  const nth = onTop ? num(effect.amount2?.constant) : 0;
+  if (nth > 1) {
+    // "into its owner's library third from the top": N - 1 cards above it, or
+    // the bottom of a library with fewer than N cards (CR 401.7). Python `_do_put_on_library`.
+    for (const obj of objects) {
+      const lib = player(game, obj.owner).library;
+      if (isLive(obj) && obj.zone === Zone.LIBRARY && lib.includes(obj.id)) {
+        lib.splice(lib.indexOf(obj.id), 1);
+        lib.splice(Math.min(nth - 1, lib.length), 0, obj.id);
+      } else {
+        moveObject(game, obj, Zone.LIBRARY, { toPlayer: obj.owner, position: Math.min(nth - 1, lib.length) });
+      }
+    }
+    return;
+  }
   revealIfSaid(resolution, effect, objects);
   if (keywords.includes("random")) shuffle(game.rng, objects);
   for (const owner of new Set(objects.map((o) => o.owner))) {

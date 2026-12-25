@@ -85,7 +85,6 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Elephant",
         "subtypes": [
          "Elephant"
         ],
@@ -136,7 +135,7 @@
          "$": "ObjectFilter",
          "source_only": true
         },
-        "intervening_if": {
+        "trigger_if": {
          "$": "Condition",
          "kind": 86,
          "text": "it's saddled"

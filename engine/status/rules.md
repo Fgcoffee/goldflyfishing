@@ -1828,6 +1828,44 @@ things, which I haven't started (for the auditor to decide):
   creature" isn't read as the enchanted creature), "each opponent may ...
   If they do" (that choice is still the controller's), and every other
   "if they do" (after an instruction that isn't such an offer: unchanged).
+- **Triggers, list C (24 Dec): Akim, Wiretapping.** "Whenever you create
+  one or more tokens for the first time each turn" (Akim, the Soaring
+  Wind): ordinal 1 on TOKEN_CREATED, counted per player for the turn (CR
+  603.2); a batch's first token triggers it, the rest of the batch and its
+  own Bird don't. Only for any token: "creature tokens" would need each
+  token judged as made (F132). "Whenever you draw your first card during
+  each of your draw steps" (Wiretapping): FIRST_DRAW_IN_OWN_DRAW_STEP as
+  `trigger_if` (CR 504.1, 603.2), not the turn's first card.
+- **Bodies (24 Dec): put-into-library-nth-from-top (CR 401.7).** "Put
+  <object> into its owner's / your / their library <second ... tenth> from
+  the top" is PUT_ON_LIBRARY with `amount2` = N, for one object (a target,
+  "it", "this"). Both executors put it with N - 1 cards above it, or on the
+  bottom of a library with fewer than N cards (CR 401.7); a card already in
+  that library is moved within it. Read now: the God-Eternals (Oketra,
+  Kefnet, Rhonas), Ilharg, Teferi, Hero of Dominaria's -3, Oust, Commit,
+  Isolation at Orthanc, Chronostutter, Bury in Books, Lost to Legend,
+  Synchronized Eviction, Shattered Ego, Enigma Sphinx, Richlau, Gandalf,
+  White Rider, Borborygmos and Fblthp, Braided Net (20 changed, all from a
+  placeholder or unread to read). Left on the placeholder: "just beneath
+  the top X cards" (Unexpectedly Absent), "for each opponent, put up to one
+  target ... third from the top" (Riptide Gearhulk), "put that card Nth
+  from the top", and "this card from your graveyard" (Bookwurm, Screaming
+  Swarm: activated from the graveyard).
+- **Bodies (25 Dec): tokens "tapped and attacking that player / that
+  opponent" (CR 508.4).** `TokenSpec.attacking_player` holds the player named,
+  bound like any "that player": the attacked player in an attack trigger
+  (Seraphic Greatsword) or the one being gone through in "for each opponent"
+  (Stampede Surfer, Endless Foot Assault). Both executors make it attack
+  that player if that player is an opponent of the token's controller (Python
+  `create_tokens(defender=)` / `enter_attacking(defender=)`, TS `createTokens`
+  `defender`); otherwise it enters tapped and isn't attacking. Left unread:
+  "that player or a planeswalker they control" (Adeline: the controller's
+  choice, which no agent is asked yet), "that attacking player creates"
+  (Combat Calligrapher, Ellie), "whenever you attack a player" (Soaring
+  Lightbringer: its trigger) and Ainok Strike Leader's "and/or" trigger.
+  Python's REPEAT doesn't go through players one at a time for "for each
+  opponent", so Stampede Surfer makes no tokens there; this is tested in TS
+  only.
 - **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
   blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
   both engines once for each (blocker, attacker) pair with the attacker as

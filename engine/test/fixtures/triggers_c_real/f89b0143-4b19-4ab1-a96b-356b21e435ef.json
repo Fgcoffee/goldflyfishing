@@ -114,13 +114,12 @@
         "constant": 1
        }
       },
-      "intervening_if": {
+      "trigger_if": {
        "$": "Condition",
-       "kind": 5,
+       "kind": 2,
        "filter": {
         "$": "ObjectFilter",
         "types_all": 4,
-        "controller": 1,
         "attacking": true
        },
        "constraint": {
