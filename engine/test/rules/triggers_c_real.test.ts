@@ -19,6 +19,7 @@ import { legalActions } from "../../src/rules/legality";
 import { moveObject } from "../../src/rules/zones";
 import { hasKeyword } from "../../src/rules/cr200_parts_of_a_card/characteristics";
 import { addCounters, attach, dealDamage, destroy, exile, gainLife, loseLife, sacrifice, tap } from "../../src/rules/cr100_game_concepts/actions";
+import { createTokens } from "../../src/rules/cr100_game_concepts/tokens";
 import { ExtraBoard, extraCard, extraDocument } from "./extra_cards";
 
 function board(): ExtraBoard {
@@ -1031,5 +1032,56 @@ describe('"that player may pay ... If the player does"', () => {
       expect(now(b.game, island).tapped).toBe(pays);
       expect(now(b.game, mine).tapped).toBe(false);
     }
+  });
+});
+
+describe('"whenever you create one or more tokens for the first time each turn"', () => {
+  const treasure = { $: "TokenSpec", name: "Treasure", types: 1, subtypes: ["Treasure"] } as never;
+
+  it("Akim: the turn's first batch of tokens triggers it once; a later batch, its own Bird or an opponent's tokens don't", () => {
+    const b = board();
+    const akim = b.play("Akim, the Soaring Wind", 0);
+    b.game.turnHistory.clear();
+    createTokens(b.game, treasure, 1, 2); // an opponent's
+    settle(b.game);
+    expect(triggersFrom(b, akim)).toBe(0);
+    createTokens(b.game, treasure, 0, 2);
+    settle(b.game);
+    expect(triggersFrom(b, akim)).toBe(1);
+    resolveAll(b); // its Bird is a token too: not the first
+    expect(b.game.stack.length).toBe(0);
+    createTokens(b.game, treasure, 0, 1);
+    settle(b.game);
+    expect(triggersFrom(b, akim)).toBe(0);
+    b.game.turnHistory.clear(); // a new turn
+    createTokens(b.game, treasure, 0, 1);
+    settle(b.game);
+    expect(triggersFrom(b, akim)).toBe(1);
+  });
+});
+
+describe('"whenever you draw your first card during each of your draw steps"', () => {
+  it("Wiretapping: your draw step's first card triggers it once; its own draw, a later draw or an opponent's draw step don't", () => {
+    const b = board();
+    const tapping = b.play("Wiretapping", 0);
+    for (const p of [0, 1]) for (let i = 0; i < 10; i += 1) createObject(b.game, extraCard("Forest"), p, Zone.LIBRARY);
+    b.game.turnHistory.clear();
+    draw(b.game, 0, 1); // main phase, before the draw step: not in it
+    settle(b.game);
+    expect(triggersFrom(b, tapping)).toBe(0);
+    b.game.phase = Phase.BEGINNING;
+    b.game.step = Step.DRAW;
+    turnBasedActions(b.game, Step.DRAW, DEFAULT_TURN_OPTIONS);
+    settle(b.game);
+    expect(triggersFrom(b, tapping)).toBe(1);
+    const hand = b.game.players[0]!.hand.length;
+    resolveAll(b);
+    expect(b.game.players[0]!.hand.length).toBe(hand + 1);
+    expect(b.game.stack.length).toBe(0); // the card it draws isn't the first
+    b.game.activePlayer = 1;
+    b.game.turnHistory.clear();
+    turnBasedActions(b.game, Step.DRAW, DEFAULT_TURN_OPTIONS);
+    settle(b.game);
+    expect(triggersFrom(b, tapping)).toBe(0);
   });
 });

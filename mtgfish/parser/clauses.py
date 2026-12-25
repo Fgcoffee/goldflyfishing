@@ -7985,8 +7985,22 @@ def _put_on_library(stream: Stream) -> Effect | None:
     if not stream.accept("put", "puts"):
         return None
     targets, targeted = parse_target(stream)
-    if targets is None and not stream.accept("it", "them"):
-        return None
+    if targets is None and not stream.accept("it"):
+        if not stream.accept("them"):
+            return None
+    elif (nth := _nth_from_the_top(stream)) and (targets is None or targets.count in (None, 1)):
+        # "Put target nonland permanent into its owner's library third from
+        # the top" (Teferi, Hero of Dominaria; the God-Eternals' "it"): one
+        # object, placed with N - 1 cards above it, or on the bottom of a
+        # library with fewer than N cards (CR 401.7).
+        return Effect(
+            EffectKind.PUT_ON_LIBRARY,
+            targets=targets,
+            players=YOU,
+            is_targeted=targeted,
+            amount2=Value.of(nth),
+            text="put into library nth from the top",
+        )
     if not stream.accept("on"):
         return None
     stream.accept("the")
@@ -8010,6 +8024,22 @@ def _put_on_library(stream: Stream) -> Effect | None:
         keywords=("bottom", *order) if bottom else order,
         text="put on library",
     )
+
+
+def _nth_from_the_top(stream: Stream) -> int:
+    """"into its owner's library third from the top": N (second to tenth),
+    else 0 with nothing read."""
+    from .tokens import ORDINALS
+
+    look = stream.mark()
+    if _library_words(stream, "into"):
+        n = ORDINALS.get(stream.peek().lower, 0)
+        if n >= 2:
+            stream.next()
+            if stream.accept_phrase("from the top"):
+                return n
+    stream.reset(look)
+    return 0
 
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,159 @@
+{
+ "ir_version": 2,
+ "oracle_id": "befc5986-f06c-40a4-98ee-ffcace4ceaa8",
+ "name": "Wiretapping",
+ "card_hash": "dc8e005e078a847d488d264a86840a8f",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "befc5986-f06c-40a4-98ee-ffcace4ceaa8",
+  "name": "Wiretapping",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Wiretapping",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8
+    },
+    "oracle_text": "Hideaway 5 (When this enchantment enters, look at the top five cards of your library, exile one face down, then put the rest on the bottom in a random order.)\nWhenever you draw your first card during each of your draw steps, draw a card. Then if you have nine or more cards in hand, you may play the exiled card without paying its mana cost.",
+    "colors": 2,
+    "keywords": [
+     "Hideaway"
+    ]
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 15958,
+  "scryfall_uri": "https://scryfall.com/card/snc/65/wiretapping?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "befc5986-f06c-40a4-98ee-ffcace4ceaa8",
+   "name": "Wiretapping",
+   "face": 0,
+   "face_name": "Wiretapping",
+   "card_hash": "dc8e005e078a847d488d264a86840a8f",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "amount": {
+        "$": "Value",
+        "constant": 5
+       },
+       "rule": "keyword-hideaway",
+       "text": "Hideaway 5"
+      }
+     ],
+     "text": "Hideaway 5",
+     "keyword": "Hideaway"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "draw"
+      },
+      {
+       "$": "Effect",
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 9
+         }
+        },
+        "text": "cards in hand"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 103,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "zones": {
+           "$set": [
+            5
+           ]
+          }
+         },
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "text": "you may play it"
+        }
+       ],
+       "text": "if"
+      }
+     ],
+     "text": "Whenever you draw your first card during each of your draw steps, draw a card. Then if you have nine or more cards in hand, you may play the exiled card without paying its mana cost.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        80
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "trigger_if": {
+       "$": "Condition",
+       "kind": 7101,
+       "text": "the first card of their draw step"
+      },
+      "text": "whenever a player draws the first card of their draw step"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

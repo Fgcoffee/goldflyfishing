@@ -3254,6 +3254,18 @@ def _do_put_on_library(resolution: Resolution, effect: Effect) -> None:
     game = resolution.game
     on_top = effect.amount.constant >= 0 and "bottom" not in effect.keywords
     objects = list(_objects(resolution, effect))
+    nth = effect.amount2.constant if on_top else 0
+    if nth > 1:
+        # "into its owner's library third from the top": N - 1 cards above
+        # it, or the bottom of a library with fewer than N cards (CR 401.7).
+        for obj in objects:
+            library = game.player(obj.owner).library
+            if obj.is_live and obj.zone is Zone.LIBRARY and obj.id in library:
+                library.remove(obj.id)
+                library.insert(min(nth - 1, len(library)), obj.id)
+                continue
+            game.move_object(obj, Zone.LIBRARY, to_player=obj.owner, position=min(nth - 1, len(library)))
+        return
     _reveal_if_said(resolution, effect, objects)
     if "random" in effect.keywords:
         game.rng.shuffle(objects)

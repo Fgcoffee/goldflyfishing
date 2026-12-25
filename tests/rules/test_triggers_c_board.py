@@ -282,3 +282,34 @@ def test_mind_whip_paid_from_that_players_lands(card_db):
     assert board.game.player(PlayerId(1)).life == life
     assert all(board.game.objects[land.id].tapped for land in lands)
     assert not board.game.objects[mine.id].tapped
+
+
+def test_akim_counts_the_turns_first_tokens_only(card_db):
+    from mtgfish.rules.cr100_game_concepts.cr111_tokens import create_tokens
+    from mtgfish.rules.cr600_spells_and_abilities.effects import TokenSpec
+    from mtgfish.rules.kernel.enums import CardType
+
+    board, akim = _scripted(card_db, "Akim, the Soaring Wind")
+    treasure = TokenSpec(name="Treasure", types=CardType.ARTIFACT, subtypes=("Treasure",))
+    create_tokens(board.game, treasure, PlayerId(1), 2)  # an opponent's
+    board.settle()
+    assert _from(board, akim) == 0
+    create_tokens(board.game, treasure, PlayerId(0), 2)
+    board.settle()
+    assert _from(board, akim) == 1
+    board.resolve_stack()  # its Bird is not the first
+    assert not board.game.stack
+    create_tokens(board.game, treasure, PlayerId(0), 1)
+    board.settle()
+    assert _from(board, akim) == 0
+
+
+def test_wiretapping_takes_your_draw_steps_first_card(card_db):
+    board, tapping = _scripted(card_db, "Wiretapping")
+    _draw_step(board, 1)  # an opponent's
+    assert _from(board, tapping) == 0
+    board.game.turn_history.clear()
+    _draw_step(board, 0)
+    assert _from(board, tapping) == 1
+    board.resolve_stack()  # the card it draws is the second
+    assert not board.game.stack
