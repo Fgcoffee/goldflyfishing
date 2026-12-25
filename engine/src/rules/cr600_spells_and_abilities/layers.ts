@@ -314,6 +314,9 @@ const WARD_TWO: Ability = {
 
 /** One object's characteristics, from the whole-board computation. */
 export function computeCharacteristics(game: Game, obj: GameObject): Characteristics {
+  // A permanent that left is asked about only as it last existed (CR 603.10a, 608.2h):
+  // its counters, and what was changing it then, count.
+  if (obj.lastKnownCharacteristics !== null) return obj.lastKnownCharacteristics;
   if (obj.zone !== Zone.BATTLEFIELD && obj.zone !== Zone.STACK) {
     if (obj.faceDown) return hiddenCharacteristics();
     const reached = board(game).get(obj.id);

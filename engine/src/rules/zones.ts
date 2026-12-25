@@ -48,6 +48,8 @@ export interface MoveOptions {
   tapped?: boolean;
   /** "... onto the battlefield with a finality counter on it": given as it enters (CR 122.6). */
   counters?: readonly (readonly [string, number])[];
+  /** Done to the new permanent as part of entering, before anything sees it enter (an Aura enters attached, CR 303.4). */
+  asItEnters?: (permanent: GameObject) => void;
 }
 
 /** Alternative costs whose spells are exiled as they leave the stack. */
@@ -233,6 +235,7 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
   else target.push(created.id);
 
   invalidateAllCharacteristics(game);
+  if (onBattlefield) options.asItEnters?.(created);
   if (auraEntersUnattached) hooks.auraAttachAsItEnters(game, created, hooks.auraLegalHosts(game, created, created.controller));
   // CR 122.6, 614.1c: entering with counters is having them put on it.
   for (const [counter, amount] of entering) addCounters(game, created, counter, amount, { source: created.id });

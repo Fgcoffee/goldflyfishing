@@ -59,6 +59,11 @@ export function targetedNodes(effects: readonly Effect[], chosenModes: readonly 
     // CR 603.3d, 603.7: a "when you do" ability or a delayed one has its
     // targets chosen as it goes on the stack, not now.
     if (TRIGGERS_LATER.has(num(node.kind))) return;
+    const asked = howItWasCast(whose, node);
+    if (asked !== null) {
+      for (const child of asked ? children : list(node.otherwise)) visit(child);
+      return;
+    }
     const seats = eachSeat(whose, node);
     if (seats !== null) {
       if (!children.some(containsTargeted)) return;
@@ -69,6 +74,21 @@ export function targetedNodes(effects: readonly Effect[], chosenModes: readonly 
   };
   for (const effect of effects) visit(effect);
   return out;
+}
+
+const CONDITIONAL: number = ir("EffectKind.CONDITIONAL");
+/** Conditions on the costs chosen as a spell was cast, settled before its targets are (CR 601.2b-c). */
+const SETTLED_AS_CAST: ReadonlySet<number> = new Set([ir("ConditionKind.WAS_KICKED"), ir("ConditionKind.ALTERNATIVE_COST_PAID")]);
+
+/**
+ * CR 601.2c, 702.33g, 702.113b: "if this spell was kicked, destroy target
+ * land" has that target only if it was kicked. The answer for an "if" about
+ * the costs chosen, or null for anything else.
+ */
+function howItWasCast(whose: Announcer, node: Effect): boolean | null {
+  if (num(node.kind) !== CONDITIONAL || whose.source === undefined || node.condition == null) return null;
+  if (!SETTLED_AS_CAST.has(num(node.condition.kind))) return null;
+  return matchHooks().holds(whose.game, node.condition, { source: whose.source.id, controller: whose.controller });
 }
 
 /** Whose instruction is being announced or carried out, and what it is an instruction of. */

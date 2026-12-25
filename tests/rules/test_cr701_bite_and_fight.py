@@ -192,17 +192,14 @@ def test_another_target_creature_must_differ_from_the_biter(box):
         # engine does not hold the choice to.
         "Betrayal at the Vault",
         "Spinning Wheel Kick",
-        # "each other creature and each opponent": an untargeted "other"
-        # after the biter means other than the biter.
-        "Chandra's Ignition",
         # "that player" is the first target's controller.
         "Mutiny",
     ],
 )
 def test_bites_the_engine_cannot_place_stay_unread(box, name):
     _need(box, name)
-    # Unread, or read as a named placeholder the engine hasn't built (Chandra's
-    # Ignition): either way the ability is switched off, never half carried out.
+    # Unread, or read as a named placeholder the engine hasn't built: either
+    # way the ability is switched off, never half carried out.
     face = parse_card(box.db.lookup(name)).faces[0]
     assert any(not working(a) for a in face.abilities)
 

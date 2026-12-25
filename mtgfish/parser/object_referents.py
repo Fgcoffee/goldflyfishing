@@ -230,6 +230,10 @@ def settle_referents(ability: Ability, *, spell_paid: bool = False) -> Ability |
     return ability if effects == ability.effects else replace(ability, effects=effects)
 
 
+#: ``text`` of the loop "each creature deals ..." is read as (``clauses._once_for``).
+ONCE_FOR_EACH = "for each ..."
+
+
 def _settle_all(
     effects: tuple[Effect, ...], state: int, it_is_source: bool = False
 ) -> tuple[tuple[Effect, ...], int]:
@@ -277,7 +281,14 @@ def _settle(effect: Effect, state: int, it_is_source: bool = False) -> tuple[Eff
         if children != effect.children:
             changes["children"] = children
     else:
-        if effect.children:
+        if effect.kind is EffectKind.REPEAT and effect.text == ONCE_FOR_EACH:
+            # "Each creature deals damage to itself equal to its power": done
+            # once for each, which is what "it" is in turn (CR 608.2c).
+            children, _ = _settle_all(effect.children, _ACTED_ON)
+            after = _MANY
+            if children != effect.children:
+                changes["children"] = children
+        elif effect.children:
             children, after = _settle_all(effect.children, state, it_is_source)
             if children != effect.children:
                 changes["children"] = children

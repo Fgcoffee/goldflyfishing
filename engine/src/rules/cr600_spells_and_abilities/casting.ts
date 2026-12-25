@@ -175,6 +175,8 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action, options: 
     // CR 107.3b: without paying the mana cost, the only choice for its X is 0.
     const announced = act.alternativeCost === FREE_CAST ? { ...act, xValue: 0 } : act;
     spell.xValue = announced.xValue;
+    // CR 601.2b-c: which cost was chosen comes first; some targets are there only for it (CR 702.113b).
+    spell.alternativeCostPaid = str(chosenAlternativeCost(game, spell, act)?.keyword);
     // CR 601.2c-d: targets, chosen now if the action didn't bring them.
     const chosen = act.targets.length > 0 ? act.targets : chooseTargets(game, spell, targetingEffects(game, spell), playerId);
     validateTargets(game, spell, chosen);
@@ -202,6 +204,7 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action, options: 
     riders.undo();
     spliced.undo();
     logRecord(game, "Cast rewound; the game state is unchanged", { kind: "rewind" });
+    spell.alternativeCostPaid = ""; // it was never cast: flashback doesn't exile it
     const restored = moveObject(game, spell, originZone, { toPlayer: cardObject.owner, toTop: originZone === Zone.LIBRARY });
     permissionsFollow(game, cardObject.id, restored.id);
     throw e;

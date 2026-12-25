@@ -4362,27 +4362,51 @@ def _suspend(instance: KeywordInstance) -> tuple[Ability, ...]:
 
 @register("Awaken")
 def _awaken(instance: KeywordInstance) -> tuple[Ability, ...]:
-    """CR 702.113a: "Awaken N - [cost]. If you cast this spell for its awaken
-    cost, also put N +1/+1 counters on target land you control and it becomes a
-    0/0 Elemental creature with haste. It's still a land."
+    """CR 702.113a: "If this spell's awaken cost was paid, put N +1/+1
+    counters on target land you control. That land becomes a 0/0 Elemental
+    creature with haste. It's still a land."
     """
     lands = ObjectFilter(types_all=CardType.LAND, controller=ControllerRelation.YOU)
+
+    def on_the_land(kind: EffectKind, text: str, **what) -> Effect:
+        """The rest is about the one land already chosen (CR 115.3)."""
+        return Effect(
+            kind, targets=lands, is_targeted=True, same_target=True, duration=Duration.PERMANENT, text=text, **what
+        )
+
     animate = Ability.spell(
         Effect(
-            EffectKind.ADD_COUNTERS,
-            targets=lands,
-            is_targeted=True,
-            counter_type="+1/+1",
-            amount=_amount(instance),
-            text=f"put {instance.amount} +1/+1 counters on target land you control",
-        ),
-        Effect(
-            EffectKind.ADD_TYPE,
-            targets=lands,
-            types=CardType.CREATURE,
-            keywords=("Elemental",),
-            duration=Duration.PERMANENT,
-            text="it becomes a 0/0 Elemental creature with haste; it's still a land",
+            EffectKind.CONDITIONAL,
+            # CR 702.113b: with the target it has only then.
+            condition=Condition(ConditionKind.ALTERNATIVE_COST_PAID, keyword=instance.name),
+            children=(
+                Effect(
+                    EffectKind.ADD_COUNTERS,
+                    targets=lands,
+                    is_targeted=True,
+                    counter_type="+1/+1",
+                    amount=_amount(instance),
+                    text=f"put {instance.amount} +1/+1 counters on target land you control",
+                ),
+                on_the_land(
+                    EffectKind.ADD_TYPE,
+                    "it becomes an Elemental creature; it's still a land",
+                    types=CardType.CREATURE,
+                    keywords=("Elemental",),
+                ),
+                on_the_land(
+                    EffectKind.SET_PT,
+                    "it is 0/0",
+                    amount=Value.of(0),
+                    amount2=Value.of(0),
+                ),
+                on_the_land(
+                    EffectKind.GRANT_ABILITY,
+                    "it has haste",
+                    granted_abilities=(Ability(AbilityKind.STATIC, keyword="Haste", text="haste"),),
+                ),
+            ),
+            text="if this spell's awaken cost was paid",
         ),
         text=instance.text or instance.name,
     )

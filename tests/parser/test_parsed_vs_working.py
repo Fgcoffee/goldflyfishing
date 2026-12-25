@@ -48,7 +48,7 @@ def test_a_static_outline():
 
 
 def test_an_unreadable_cost_is_a_placeholder_that_can_never_be_paid(card_db):
-    _, ability = _ability(card_db, "Tekuthal, Inquiry Dominus", "{1}{U/P}")
+    _, ability = _ability(card_db, "Sunforger", "{R}{W}, Unattach")
     assert ability.kind is AbilityKind.ACTIVATED
     assert CostKind.UNPARSED in {c.kind for c in ability.cost.components}
     assert parsed(ability) and not understood(ability) and not working(ability)
@@ -130,11 +130,11 @@ def test_a_delayed_trigger_on_a_spell_is_no_ability_of_the_card(card_db):
 
 
 def test_an_unreadable_mode_is_a_placeholder_mode(card_db):
-    """Rakdos Charm: the header and the readable modes are kept; the third
-    mode is an unread-modal-* placeholder (the spell is inactive until built)."""
-    _, ability = _ability(card_db, "Rakdos Charm", "Choose one")
+    """Heliod's Intervention: the header and the readable mode are kept; the
+    second is an unread-modal-* placeholder (the spell is inactive until built)."""
+    _, ability = _ability(card_db, "Heliod's Intervention", "Choose one")
     (modal,) = ability.effects
-    assert modal.kind is EffectKind.CHOOSE_MODE and len(modal.children) == 3
-    (dummy,) = modal.children[2].children
-    assert dummy.rule == "unread-modal-each-creature-deals"
+    assert modal.kind is EffectKind.CHOOSE_MODE and len(modal.children) == 2
+    (dummy,) = modal.children[1].children
+    assert dummy.rule == "unread-modal-target-player-gains"
     assert parsed(ability) and not understood(ability)

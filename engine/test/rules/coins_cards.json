@@ -1,0 +1,1251 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Mountain",
+     "oracle_text": "({T}: Add {R}.)",
+     "produced_mana": [
+      "R"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Mountain"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Mountain",
+   "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+   "scryfall_uri": "https://scryfall.com/card/mdd/298/mountain?utm_source=api"
+  },
+  "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+    "face": 0,
+    "face_name": "Mountain",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mountain",
+    "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mountain",
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": false,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "text": "{0}"
+       }
+      ]
+     },
+     "name": "Mana Crypt",
+     "oracle_text": "At the beginning of your upkeep, flip a coin. If you lose the flip, this artifact deals 3 damage to you.\n{T}: Add {C}{C}.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Mana Crypt",
+   "oracle_id": "2c63e4e1-89d2-4bc6-a232-94e75c4b1c8a",
+   "scryfall_uri": "https://scryfall.com/card/2xm/270/mana-crypt?utm_source=api"
+  },
+  "card_hash": "4be9b0a8701450ed5679b2949a799831",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 203,
+        "text": "flip a coin"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "kind": 50,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "deal damage"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "kind": 2003,
+         "text": "the flip",
+         "value": {
+          "$": "Value",
+          "kind": 705002
+         }
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your upkeep, flip a coin. If you lose the flip, this artifact deals 3 damage to you.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of upkeep"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}",
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}{C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}{C}."
+     }
+    ],
+    "card_hash": "4be9b0a8701450ed5679b2949a799831",
+    "face": 0,
+    "face_name": "Mana Crypt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mana Crypt",
+    "oracle_id": "2c63e4e1-89d2-4bc6-a232-94e75c4b1c8a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mana Crypt",
+  "oracle_id": "2c63e4e1-89d2-4bc6-a232-94e75c4b1c8a"
+ },
+ {
+  "bracket": [
+   "extra_turn"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 10,
+   "commander_legal": true,
+   "edhrec_rank": 5217,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 10,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Stitch in Time",
+     "oracle_text": "Flip a coin. If you win the flip, take an extra turn after this one.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Stitch in Time",
+   "oracle_id": "59b2a90e-542f-4fb0-b290-ac79dc2892a4",
+   "scryfall_uri": "https://scryfall.com/card/rvr/229/stitch-in-time?utm_source=api"
+  },
+  "card_hash": "7a0c4bafdba225bfeec1ef14ebd993bf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 203,
+        "text": "flip a coin"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 170,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "take an extra turn"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "kind": 2003,
+         "text": "the flip",
+         "value": {
+          "$": "Value",
+          "kind": 705001
+         }
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 0,
+      "text": "Flip a coin. If you win the flip, take an extra turn after this one."
+     }
+    ],
+    "card_hash": "7a0c4bafdba225bfeec1ef14ebd993bf",
+    "face": 0,
+    "face_name": "Stitch in Time",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Stitch in Time",
+    "oracle_id": "59b2a90e-542f-4fb0-b290-ac79dc2892a4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Stitch in Time",
+  "oracle_id": "59b2a90e-542f-4fb0-b290-ac79dc2892a4"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 10037,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Goblin Archaeologist",
+     "oracle_text": "{R}, {T}: Flip a coin. If you win the flip, destroy target artifact and untap this creature. If you lose the flip, sacrifice this creature.",
+     "power": "1",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Goblin",
+       "Artificer"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Goblin Archaeologist",
+   "oracle_id": "7d61dd63-7c39-4d43-ba8e-a4e1b98c2192",
+   "scryfall_uri": "https://scryfall.com/card/dst/63/goblin-archaeologist?utm_source=api"
+  },
+  "card_hash": "3fcccd658a9629a35803df6866134d40",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "colors": 8,
+            "kind": 2,
+            "text": "{R}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 203,
+        "text": "flip a coin"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "kind": 29,
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 1
+          },
+          "text": "destroy"
+         },
+         {
+          "$": "Effect",
+          "kind": 71,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "tap/untap"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "kind": 2003,
+         "text": "the flip",
+         "value": {
+          "$": "Value",
+          "kind": 705001
+         }
+        },
+        "kind": 1,
+        "text": "if"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "kind": 2003,
+         "text": "the flip",
+         "value": {
+          "$": "Value",
+          "kind": 705002
+         }
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 1,
+      "text": "{R}, {T}: Flip a coin. If you win the flip, destroy target artifact and untap this creature. If you lose the flip, sacrifice this creature."
+     }
+    ],
+    "card_hash": "3fcccd658a9629a35803df6866134d40",
+    "face": 0,
+    "face_name": "Goblin Archaeologist",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Goblin Archaeologist",
+    "oracle_id": "7d61dd63-7c39-4d43-ba8e-a4e1b98c2192"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Goblin Archaeologist",
+  "oracle_id": "7d61dd63-7c39-4d43-ba8e-a4e1b98c2192"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 4155,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Treasure"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Tavern Scoundrel",
+     "oracle_text": "Whenever you win a coin flip, create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")\n{1}, {T}, Sacrifice another permanent: Flip a coin.",
+     "power": "1",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Rogue"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Tavern Scoundrel",
+   "oracle_id": "68c4f86f-ff12-44a6-8f18-f2ee9753b2cd",
+   "scryfall_uri": "https://scryfall.com/card/mh2/144/tavern-scoundrel?utm_source=api"
+  },
+  "card_hash": "782f5833ca497c7f85b9a59db73bbb63",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "subtypes": [
+          "Treasure"
+         ],
+         "types": 1
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you win a coin flip, create two Treasure tokens.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         705001
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "whenever a player wins a coin flip"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "other_than_source": true
+         },
+         "kind": 10,
+         "text": "sacrifice"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 203,
+        "text": "flip a coin"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}, {T}, Sacrifice another permanent: Flip a coin."
+     }
+    ],
+    "card_hash": "782f5833ca497c7f85b9a59db73bbb63",
+    "face": 0,
+    "face_name": "Tavern Scoundrel",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Tavern Scoundrel",
+    "oracle_id": "68c4f86f-ff12-44a6-8f18-f2ee9753b2cd"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Tavern Scoundrel",
+  "oracle_id": "68c4f86f-ff12-44a6-8f18-f2ee9753b2cd"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 6803,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Chance Encounter",
+     "oracle_text": "Whenever you win a coin flip, put a luck counter on this enchantment.\nAt the beginning of your upkeep, if this enchantment has ten or more luck counters on it, you win the game.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Chance Encounter",
+   "oracle_id": "8bd33b5c-0777-41ef-9e17-fb30ce69ec25",
+   "scryfall_uri": "https://scryfall.com/card/mh2/277/chance-encounter?utm_source=api"
+  },
+  "card_hash": "cd14843ba0fa81fdb27940289950c142",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "luck",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you win a coin flip, put a luck counter on this enchantment.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         705001
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "whenever a player wins a coin flip"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 190,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "wins the game"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your upkeep, if this enchantment has ten or more luck counters on it, you win the game.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 10
+         }
+        },
+        "counter_type": "luck",
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "kind": 11,
+        "text": "a counter condition"
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of upkeep"
+      }
+     }
+    ],
+    "card_hash": "cd14843ba0fa81fdb27940289950c142",
+    "face": 0,
+    "face_name": "Chance Encounter",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Chance Encounter",
+    "oracle_id": "8bd33b5c-0777-41ef-9e17-fb30ce69ec25"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Chance Encounter",
+  "oracle_id": "8bd33b5c-0777-41ef-9e17-fb30ce69ec25"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 7080,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Partner with",
+      "Partner",
+      "Double"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Okaun, Eye of Chaos",
+     "oracle_text": "Partner with Zndrsplt, Eye of Wisdom (When this creature enters, target player may put Zndrsplt into their hand from their library, then shuffle.)\nAt the beginning of combat on your turn, flip a coin until you lose a flip.\nWhenever a player wins a coin flip, double Okaun's power and toughness until end of turn.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Cyclops",
+       "Berserker"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Okaun, Eye of Chaos",
+   "oracle_id": "7dec219b-96d1-4d4c-b3ac-15eda9d2ccc6",
+   "scryfall_uri": "https://scryfall.com/card/bbd/6/okaun-eye-of-chaos?utm_source=api"
+  },
+  "card_hash": "f96c36a1ca6f386b21175fc8d987df8e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "Zndrsplt, Eye of Wisdom"
+        ],
+        "kind": 998,
+        "rule": "keyword-partner-with",
+        "text": "Partner with Zndrsplt, Eye of Wisdom"
+       }
+      ],
+      "keyword": "Partner with",
+      "kind": 3,
+      "text": "Partner with Zndrsplt, Eye of Wisdom"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 203,
+          "text": "flip a coin",
+          "until_loss": true
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 6,
+         "text": "during your turn"
+        },
+        "kind": 1,
+        "text": "during your turn"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of combat on your turn, flip a coin until you lose a flip.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         121
+        ]
+       },
+       "phases": {
+        "$set": [
+         {
+          "$int": 2
+         }
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of combat"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 3,
+         "of_affected": true
+        },
+        "amount2": {
+         "$": "Value",
+         "kind": 4,
+         "of_affected": true
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "double power and toughness"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a player wins a coin flip, double this creature's power and toughness until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         705001
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "text": "whenever a player wins a coin flip"
+      }
+     }
+    ],
+    "card_hash": "f96c36a1ca6f386b21175fc8d987df8e",
+    "face": 0,
+    "face_name": "Okaun, Eye of Chaos",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Okaun, Eye of Chaos",
+    "oracle_id": "7dec219b-96d1-4d4c-b3ac-15eda9d2ccc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Okaun, Eye of Chaos",
+  "oracle_id": "7dec219b-96d1-4d4c-b3ac-15eda9d2ccc6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 11023,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Partner with",
+      "Partner"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Zndrsplt, Eye of Wisdom",
+     "oracle_text": "Partner with Okaun, Eye of Chaos (When this creature enters, target player may put Okaun into their hand from their library, then shuffle.)\nAt the beginning of combat on your turn, flip a coin until you lose a flip.\nWhenever a player wins a coin flip, draw a card.",
+     "power": "1",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Homunculus"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Zndrsplt, Eye of Wisdom",
+   "oracle_id": "502849a6-8e65-40f3-b348-a41c4f939768",
+   "scryfall_uri": "https://scryfall.com/card/bbd/5/zndrsplt-eye-of-wisdom?utm_source=api"
+  },
+  "card_hash": "3a93b33f1555f0d8215a3a7ba0d11585",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "Okaun, Eye of Chaos"
+        ],
+        "kind": 998,
+        "rule": "keyword-partner-with",
+        "text": "Partner with Okaun, Eye of Chaos"
+       }
+      ],
+      "keyword": "Partner with",
+      "kind": 3,
+      "text": "Partner with Okaun, Eye of Chaos"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 203,
+          "text": "flip a coin",
+          "until_loss": true
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 6,
+         "text": "during your turn"
+        },
+        "kind": 1,
+        "text": "during your turn"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of combat on your turn, flip a coin until you lose a flip.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         121
+        ]
+       },
+       "phases": {
+        "$set": [
+         {
+          "$int": 2
+         }
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of combat"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a player wins a coin flip, draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         705001
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "text": "whenever a player wins a coin flip"
+      }
+     }
+    ],
+    "card_hash": "3a93b33f1555f0d8215a3a7ba0d11585",
+    "face": 0,
+    "face_name": "Zndrsplt, Eye of Wisdom",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Zndrsplt, Eye of Wisdom",
+    "oracle_id": "502849a6-8e65-40f3-b348-a41c4f939768"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Zndrsplt, Eye of Wisdom",
+  "oracle_id": "502849a6-8e65-40f3-b348-a41c4f939768"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 5106,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       }
+      ]
+     },
+     "name": "Krark's Thumb",
+     "oracle_text": "If you would flip a coin, instead flip two coins and ignore one.",
+     "type_line": {
+      "$": "TypeLine",
+      "supertypes": 2,
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Krark's Thumb",
+   "oracle_id": "a97c8482-775c-4f11-9872-25b4f9bfcb1a",
+   "scryfall_uri": "https://scryfall.com/card/mrd/190/krarks-thumb?utm_source=api"
+  },
+  "card_hash": "853028e75d547f8ab1febf666ff9cabd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "coin-flip-replacement",
+        "text": "If you would flip a coin, instead flip two coins and ignore one."
+       }
+      ],
+      "kind": 3,
+      "text": "If you would flip a coin, instead flip two coins and ignore one."
+     }
+    ],
+    "card_hash": "853028e75d547f8ab1febf666ff9cabd",
+    "face": 0,
+    "face_name": "Krark's Thumb",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Krark's Thumb",
+    "oracle_id": "a97c8482-775c-4f11-9872-25b4f9bfcb1a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Krark's Thumb",
+  "oracle_id": "a97c8482-775c-4f11-9872-25b4f9bfcb1a"
+ }
+]

@@ -3514,6 +3514,28 @@ def working(ability: Ability) -> bool:
     )
 
 
+def _it_in_a_static(effects):
+    """"Enchanted creature gets +1/+1 ... *It's* a Dragon" (Draconic Destiny),
+    "Enchanted creature can't attack. *It* loses all abilities" (Heliod's
+    Punishment): a static ability resolves nothing, so nothing is remembered;
+    "it" is what the sentence before was about."""
+    from dataclasses import replace
+
+    it = ObjectFilter(remembered=True)
+    about = None
+
+    def visit(effect: Effect) -> Effect:
+        nonlocal about
+        if effect.targets == it and about is not None:
+            effect = replace(effect, targets=about)
+        elif effect.targets is not None and not effect.targets.remembered:
+            about = effect.targets
+        kids = tuple(visit(child) for child in effect.children)
+        return replace(effect, children=kids) if any(a is not b for a, b in zip(kids, effect.children)) else effect
+
+    return tuple(visit(effect) for effect in effects)
+
+
 def _share_targets(effects):
     """Mark the verbs that share one word "target" (CR 115.3, 601.2c).
 
@@ -3550,7 +3572,7 @@ def _share_targets(effects):
             return replace(node, children=tuple(modes))
         if node.is_targeted and not node.same_target:
             spec = node.targets
-            if spec is not None and not node.targets_its_player and slots and slots[-1] is spec:
+            if spec is not None and slots and slots[-1] is spec:
                 node = replace(node, same_target=True)
             else:
                 if spec is not None and any(earlier is spec for earlier in slots):
@@ -3715,6 +3737,8 @@ def _bound(text: str, ability: Ability, result: ParsedFace, *, rule: str) -> Abi
         return Ability.unreadable(text)
     from dataclasses import replace
 
+    if ability.kind is AbilityKind.STATIC:
+        shared = _it_in_a_static(shared)
     if any(a is not b for a, b in zip(shared, ability.effects)):
         ability = replace(ability, effects=shared)
     distinct = _other_than_earlier_targets(ability.effects)
@@ -3737,6 +3761,9 @@ def _bound(text: str, ability: Ability, result: ParsedFace, *, rule: str) -> Abi
         return Ability.unreadable(text)
     if not _coins_are_flipped_first(settled.effects):
         result.failures.append(ParseFailure(text, "a coin flip's result with no flip before it", rule=rule))
+        return Ability.unreadable(text)
+    if ability.kind is not AbilityKind.SPELL and _hits_all_but_its_dealer(settled.effects):
+        result.failures.append(ParseFailure(text, "'each other' than the creature dealing the damage", rule=rule))
         return Ability.unreadable(text)
     if _actor_behind_a_condition(settled.effects):
         result.failures.append(
@@ -3763,6 +3790,20 @@ def _bound(text: str, ability: Ability, result: ParsedFace, *, rule: str) -> Abi
         )
         return Ability.unreadable(text)
     return bound
+
+
+def _hits_all_but_its_dealer(effects) -> bool:
+    """"Target creature deals damage ... to each *other* creature": other than
+    that creature, which only a spell's "other" says (``withOthers`` in the engine)."""
+    return any(
+        node.kind is EffectKind.SEQUENCE and node.children and node.children[0].kind is EffectKind.DESIGNATE
+        and any(
+            n.kind is EffectKind.DAMAGE and not n.is_targeted and n.damage_source is not None and n.damage_source.remembered
+            and n.targets is not None and n.targets.other_than_source
+            for child in node.children[1:] for n in child.walk()
+        )
+        for effect in effects for node in effect.walk()
+    )
 
 
 _COIN_VALUES = frozenset(

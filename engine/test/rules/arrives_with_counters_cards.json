@@ -1,0 +1,1311 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Mountain",
+     "oracle_text": "({T}: Add {R}.)",
+     "produced_mana": [
+      "R"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Mountain"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Mountain",
+   "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+   "scryfall_uri": "https://scryfall.com/card/mdd/298/mountain?utm_source=api"
+  },
+  "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+    "face": 0,
+    "face_name": "Mountain",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mountain",
+    "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mountain",
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 1353,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Persist",
+     "oracle_text": "Return target nonlegendary creature card from your graveyard to the battlefield with a -1/-1 counter on it.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Persist",
+   "oracle_id": "367d4cf2-270f-4236-af10-7d5e8ea8c9fe",
+   "scryfall_uri": "https://scryfall.com/card/ecc/83/persist?utm_source=api"
+  },
+  "card_hash": "e0528440e89ab6af30a5812d3c805e75",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "-1/-1",
+        "is_targeted": true,
+        "kind": 33,
+        "targets": {
+         "$": "ObjectFilter",
+         "owner": 1,
+         "supertypes_none": 2,
+         "types_all": 4,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "return",
+        "zone": 2
+       }
+      ],
+      "kind": 0,
+      "text": "Return target nonlegendary creature card from your graveyard to the battlefield with a -1/-1 counter on it."
+     }
+    ],
+    "card_hash": "e0528440e89ab6af30a5812d3c805e75",
+    "face": 0,
+    "face_name": "Persist",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Persist",
+    "oracle_id": "367d4cf2-270f-4236-af10-7d5e8ea8c9fe"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Persist",
+  "oracle_id": "367d4cf2-270f-4236-af10-7d5e8ea8c9fe"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 35,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Birds of Paradise",
+     "oracle_text": "Flying\n{T}: Add one mana of any color.",
+     "power": "0",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bird"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Birds of Paradise",
+   "oracle_id": "d3a0b660-358c-41bd-9cd2-41fbf3491b1a",
+   "scryfall_uri": "https://scryfall.com/card/msc/170/birds-of-paradise?utm_source=api"
+  },
+  "card_hash": "d109eeb392999e35826c99ef902656ff",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 31,
+        "kind": 120,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add mana of any color"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add one mana of any color."
+     }
+    ],
+    "card_hash": "d109eeb392999e35826c99ef902656ff",
+    "face": 0,
+    "face_name": "Birds of Paradise",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Birds of Paradise",
+    "oracle_id": "d3a0b660-358c-41bd-9cd2-41fbf3491b1a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Birds of Paradise",
+  "oracle_id": "d3a0b660-358c-41bd-9cd2-41fbf3491b1a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 15305,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Unbreakable Bond",
+     "oracle_text": "Return target creature card from your graveyard to the battlefield with a lifelink counter on it.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Unbreakable Bond",
+   "oracle_id": "36cfdbd6-f971-4ee5-aa1b-fa3ddad5b4b1",
+   "scryfall_uri": "https://scryfall.com/card/iko/101/unbreakable-bond?utm_source=api"
+  },
+  "card_hash": "d23aa924ddd6fb737c0b1402793b72ea",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "lifelink",
+        "is_targeted": true,
+        "kind": 33,
+        "targets": {
+         "$": "ObjectFilter",
+         "owner": 1,
+         "types_all": 4,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "return",
+        "zone": 2
+       }
+      ],
+      "kind": 0,
+      "text": "Return target creature card from your graveyard to the battlefield with a lifelink counter on it."
+     }
+    ],
+    "card_hash": "d23aa924ddd6fb737c0b1402793b72ea",
+    "face": 0,
+    "face_name": "Unbreakable Bond",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Unbreakable Bond",
+    "oracle_id": "36cfdbd6-f971-4ee5-aa1b-fa3ddad5b4b1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Unbreakable Bond",
+  "oracle_id": "36cfdbd6-f971-4ee5-aa1b-fa3ddad5b4b1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 1304,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Undying Malice",
+     "oracle_text": "Until end of turn, target creature gains \"When this creature dies, return it to the battlefield tapped under its owner's control with a +1/+1 counter on it.\"",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Undying Malice",
+   "oracle_id": "8b061702-1bc3-45aa-a758-446b25034801",
+   "scryfall_uri": "https://scryfall.com/card/fdn/528/undying-malice?utm_source=api"
+  },
+  "card_hash": "010e5f22d11c90eaea85d05a08fc3819",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 1,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "effects": [
+             {
+              "$": "Effect",
+              "amount": {
+               "$": "Value",
+               "constant": 1
+              },
+              "counter_type": "+1/+1",
+              "keywords": [
+               "tapped"
+              ],
+              "kind": 33,
+              "targets": {
+               "$": "ObjectFilter",
+               "remembered": true
+              },
+              "text": "return",
+              "under_owners_control": true,
+              "zone": 2
+             }
+            ],
+            "kind": 2,
+            "text": "When this creature dies , return it to the battlefield tapped under its owner's control with a +1/+1 counter on it .",
+            "trigger": {
+             "$": "TriggerCondition",
+             "event_kinds": {
+              "$set": [
+               3
+              ]
+             },
+             "subject": {
+              "$": "ObjectFilter",
+              "source_only": true
+             },
+             "text": "when this dies",
+             "uses_last_known_information": true
+            }
+           }
+          ],
+          "is_targeted": true,
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "text": "gains When this creature dies , return it to the battlefield tapped under its owner's control with a +1/+1 counter on it ."
+         }
+        ],
+        "duration": 1,
+        "kind": 0,
+        "text": "for a duration"
+       }
+      ],
+      "kind": 0,
+      "text": "Until end of turn, target creature gains \"When this creature dies, return it to the battlefield tapped under its owner's control with a +1/+1 counter on it.\""
+     }
+    ],
+    "card_hash": "010e5f22d11c90eaea85d05a08fc3819",
+    "face": 0,
+    "face_name": "Undying Malice",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Undying Malice",
+    "oracle_id": "8b061702-1bc3-45aa-a758-446b25034801"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Undying Malice",
+  "oracle_id": "8b061702-1bc3-45aa-a758-446b25034801"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1155,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Luminous Broodmoth",
+     "oracle_text": "Flying\nWhenever a creature you control without flying dies, return it to the battlefield under its owner's control with a flying counter on it.",
+     "power": "3",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Insect"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Luminous Broodmoth",
+   "oracle_id": "28c7c816-07e7-42fb-923c-bf149ba28b38",
+   "scryfall_uri": "https://scryfall.com/card/iko/21/luminous-broodmoth?utm_source=api"
+  },
+  "card_hash": "e39ea305c6f882ecfbe85bdee9e164ce",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "flying",
+        "kind": 33,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "return",
+        "under_owners_control": true,
+        "zone": 2
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a creature you control without flying dies, return it to the battlefield under its owner's control with a flying counter on it.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "lacks_keyword": [
+         "flying"
+        ],
+        "types_all": 4
+       },
+       "text": "whenever something dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "e39ea305c6f882ecfbe85bdee9e164ce",
+    "face": 0,
+    "face_name": "Luminous Broodmoth",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Luminous Broodmoth",
+    "oracle_id": "28c7c816-07e7-42fb-923c-bf149ba28b38"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Luminous Broodmoth",
+  "oracle_id": "28c7c816-07e7-42fb-923c-bf149ba28b38"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 25618,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Trained Armodon",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elephant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Trained Armodon",
+   "oracle_id": "4c9f5359-249e-488b-9a7e-db1a43c2b1f4",
+   "scryfall_uri": "https://scryfall.com/card/tpr/200/trained-armodon?utm_source=api"
+  },
+  "card_hash": "a56bb40b4d7c117e12f795db4502bde1",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "a56bb40b4d7c117e12f795db4502bde1",
+    "face": 0,
+    "face_name": "Trained Armodon",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Trained Armodon",
+    "oracle_id": "4c9f5359-249e-488b-9a7e-db1a43c2b1f4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Trained Armodon",
+  "oracle_id": "4c9f5359-249e-488b-9a7e-db1a43c2b1f4"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 18,
+   "commander_legal": true,
+   "edhrec_rank": 2382,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 18,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Neoform",
+     "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nSearch your library for a creature card with mana value equal to 1 plus the sacrificed creature's mana value, put that card onto the battlefield with an additional +1/+1 counter on it, then shuffle.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Neoform",
+   "oracle_id": "420c6dcf-966d-4a4c-a0ef-23037ab8b325",
+   "scryfall_uri": "https://scryfall.com/card/war/206/neoform?utm_source=api"
+  },
+  "card_hash": "944ca2f980619a550bae9bc6d9fc5db2",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "filter": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 4
+          },
+          "kind": 10,
+          "text": "sacrifice"
+         }
+        ]
+       },
+       "text": "as an additional cost"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "As an additional cost to cast this spell, sacrifice a creature."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "mana_value": {
+          "$": "NumericConstraint",
+          "comparison": 0,
+          "value": {
+           "$": "Value",
+           "kind": 11,
+           "operands": [
+            {
+             "$": "Value",
+             "constant": 1
+            },
+            {
+             "$": "Value",
+             "kind": 30,
+             "operands": [
+              {
+               "$": "Value",
+               "kind": 5
+              }
+             ]
+            }
+           ]
+          }
+         },
+         "types_all": 4,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 2
+       }
+      ],
+      "kind": 0,
+      "text": "Search your library for a creature card with mana value equal to 1 plus the sacrificed creature's mana value, put that card onto the battlefield with an additional +1/+1 counter on it, then shuffle."
+     }
+    ],
+    "card_hash": "944ca2f980619a550bae9bc6d9fc5db2",
+    "face": 0,
+    "face_name": "Neoform",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Neoform",
+    "oracle_id": "420c6dcf-966d-4a4c-a0ef-23037ab8b325"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Neoform",
+  "oracle_id": "420c6dcf-966d-4a4c-a0ef-23037ab8b325"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 9322,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Curse of Death's Hold",
+     "oracle_text": "Enchant player\nCreatures enchanted player controls get -1/-1.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura",
+       "Curse"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Curse of Death's Hold",
+   "oracle_id": "7194cf15-69fc-46f0-987a-2cea8b498f50",
+   "scryfall_uri": "https://scryfall.com/card/isd/94/curse-of-deaths-hold?utm_source=api"
+  },
+  "card_hash": "af402b880572a97cb48b646658321fd1",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "PlayerFilter",
+       "scope": 2
+      },
+      "text": "Enchant player"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": -1
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 6,
+         "types_all": 4
+        },
+        "text": "gets -1/-1"
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures enchanted player controls get -1/-1."
+     }
+    ],
+    "card_hash": "af402b880572a97cb48b646658321fd1",
+    "face": 0,
+    "face_name": "Curse of Death's Hold",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Curse of Death's Hold",
+    "oracle_id": "7194cf15-69fc-46f0-987a-2cea8b498f50"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Curse of Death's Hold",
+  "oracle_id": "7194cf15-69fc-46f0-987a-2cea8b498f50"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 9465,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Vigilance"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Serra Angel",
+     "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Angel"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Serra Angel",
+   "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+   "scryfall_uri": "https://scryfall.com/card/fdn/740/serra-angel?utm_source=api"
+  },
+  "card_hash": "2db958bc2aacd123412190342a4f9774",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "Vigilance",
+      "kind": 3,
+      "text": "Vigilance"
+     }
+    ],
+    "card_hash": "2db958bc2aacd123412190342a4f9774",
+    "face": 0,
+    "face_name": "Serra Angel",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Serra Angel",
+    "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Serra Angel",
+  "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 8720,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 6,
+        "kind": 0,
+        "text": "{6}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Overwhelming Splendor",
+     "oracle_text": "Enchant player\nCreatures enchanted player controls lose all abilities and have base power and toughness 1/1.\nEnchanted player can't activate abilities that aren't mana abilities or loyalty abilities.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura",
+       "Curse"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 8,
+   "name": "Overwhelming Splendor",
+   "oracle_id": "1099588c-cc26-4523-8bd2-90e1e1433f53",
+   "scryfall_uri": "https://scryfall.com/card/hou/19/overwhelming-splendor?utm_source=api"
+  },
+  "card_hash": "63c74a4a4a5b99199138c7752911f77b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "PlayerFilter",
+       "scope": 2
+      },
+      "text": "Enchant player"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "keywords": [
+         "*"
+        ],
+        "kind": 144,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 6,
+         "types_all": 4
+        },
+        "text": "loses all abilities"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "kind": 141,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 6,
+         "types_all": 4
+        },
+        "text": "base power and toughness 1/1"
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures enchanted player controls lose all abilities and have base power and toughness 1/1."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "activated-abilities-cant-be-activated",
+        "text": "Enchanted player can't activate abilities that aren't mana abilities or loyalty abilities."
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted player can't activate abilities that aren't mana abilities or loyalty abilities."
+     }
+    ],
+    "card_hash": "63c74a4a4a5b99199138c7752911f77b",
+    "face": 0,
+    "face_name": "Overwhelming Splendor",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Overwhelming Splendor",
+    "oracle_id": "1099588c-cc26-4523-8bd2-90e1e1433f53"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Overwhelming Splendor",
+  "oracle_id": "1099588c-cc26-4523-8bd2-90e1e1433f53"
+ }
+]

@@ -1315,6 +1315,10 @@ def _apply_cda(game: Game, obj: GameObject, current: Characteristics) -> Charact
 
 def compute_characteristics(game: Game, obj: GameObject) -> Characteristics:
     """One object's characteristics, from the whole-board computation."""
+    # A permanent that left is asked about only as it last existed (CR 603.10a,
+    # 608.2h): its counters, and what was changing it then, count.
+    if obj.last_known_characteristics is not None:
+        return obj.last_known_characteristics
     if obj.zone not in (Zone.BATTLEFIELD, Zone.STACK):
         if obj.face_down:
             # CR 406.3a: a card exiled face down has no characteristics.

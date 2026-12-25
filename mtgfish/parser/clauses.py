@@ -156,21 +156,60 @@ def _player_target_in_filter(effect: Effect, tokens) -> Effect:
     for i in range(len(words) - 2):
         if words[i] == "target" and words[i + 2] == "controls" and words[i + 1] in ("player", "opponent"):
             scopes.append(PlayerScope.TARGET_PLAYER if words[i + 1] == "player" else PlayerScope.TARGET_OPPONENT)
-    spec = effect.targets
+    # "... controls loses all abilities and becomes a Frog": several changes
+    # to that one player's creatures, one target between them.
+    leaves = [effect]
+    while any(leaf.kind is EffectKind.SEQUENCE for leaf in leaves):
+        leaves = [part for leaf in leaves for part in (leaf.children if leaf.kind is EffectKind.SEQUENCE else (leaf,))]
+    spec = leaves[0].targets if leaves else None
+    them = ObjectFilter(remembered=True)
     if (
         len(scopes) != 1
-        or effect.players is not None
-        or effect.is_targeted
         or spec is None
         or spec.controller not in (ControllerRelation.SPECIFIC, ControllerRelation.OPPONENT)
+        or any(leaf.players is not None or leaf.is_targeted or leaf.targets not in (spec, them) for leaf in leaves)
     ):
+        return _counting_what_a_target_controls(effect, scopes)
+    theirs = replace(spec, controller=ControllerRelation.SPECIFIC)
+
+    def aimed(part: Effect) -> Effect:
+        if part.kind is EffectKind.SEQUENCE:
+            return replace(part, children=tuple(aimed(child) for child in part.children))
+        return replace(part, players=PlayerFilter(scope=scopes[0]), is_targeted=True, targets=theirs)
+
+    return aimed(effect)
+
+
+def _counting_what_a_target_controls(effect: Effect, scopes: list) -> Effect:
+    """"Draw a card for each tapped creature *target opponent controls*"
+    (Theft of Dreams), "prevent all damage by creatures target opponent
+    controls": the player is chosen first (CR 115.1a), and what is counted is
+    that player's."""
+    if len(scopes) != 1 or effect.kind is EffectKind.SEQUENCE:
         return effect
-    return replace(
-        effect,
-        players=PlayerFilter(scope=scopes[0]),
-        is_targeted=True,
-        targets=replace(spec, controller=ControllerRelation.SPECIFIC),
+    if effect.players is not None and effect.players.scope in scopes:
+        return effect  # chosen already (Clone Legion's "for each creature target player controls")
+    named = {PlayerScope.TARGET_PLAYER: ControllerRelation.SPECIFIC, PlayerScope.TARGET_OPPONENT: ControllerRelation.OPPONENT}[scopes[0]]
+    found = 0
+
+    def theirs(value):
+        nonlocal found
+        if isinstance(value, tuple):
+            return tuple(theirs(item) for item in value)
+        if isinstance(value, ObjectFilter) and value.controller is named:
+            found += 1
+            return replace(value, controller=ControllerRelation.SPECIFIC)
+        if isinstance(value, Value):
+            return replace(value, filter=theirs(value.filter), operands=theirs(value.operands))
+        return value
+
+    counted = replace(
+        effect, amount=theirs(effect.amount), amount2=theirs(effect.amount2), damage_source=theirs(effect.damage_source)
     )
+    if found != 1:
+        return effect
+    player = Effect(EffectKind.NOTHING, players=PlayerFilter(scopes[0]), is_targeted=True, text="choose a player")
+    return Effect(EffectKind.SEQUENCE, children=(player, counted), text=effect.text)
 
 
 def parse_effects(stream: Stream) -> list[Effect] | None:
@@ -1705,9 +1744,10 @@ def _one_bite_recipient_ok(effect: Effect) -> bool:
     """Whether what a designated target deals damage to is read faithfully.
 
     After a targeted dealer, "each *other* creature" means other than the
-    dealer, and an untargeted filter's "other" can only say "other than
-    the source" - wrong on a spell. ("Another *target* creature" is a
-    target, settled against the earlier one by ``compile``.) "That player"
+    dealer: a spell's "other" is other than what it last acted on, and
+    ``compile`` refuses it on a permanent's ability, where it would be other
+    than that permanent. ("Another *target* creature" is a target, settled
+    against the earlier one by ``compile``.) "That player"
     names the dealer's controller, which nothing here binds, and "that
     creature" something the choice of dealer has replaced.
     """
@@ -1721,8 +1761,6 @@ def _one_bite_recipient_ok(effect: Effect) -> bool:
             # "Target land deals 3 damage to that creature": choosing the
             # dealer replaces what the resolution remembers, so "that
             # creature" would name the dealer.
-            return False
-        if spec.other_than_source and not effect.is_targeted:
             return False
         if spec.controller == ControllerRelation.SPECIFIC:
             return False
@@ -1863,6 +1901,15 @@ def _damage_amount_to(stream: Stream, dealer: ObjectFilter | None, each: ObjectF
             damage_source=dealer,
             text=_TO_ITSELF,
         ))
+    if each is not None and stream.accept_phrase("its controller"):
+        # "Each creature deals 1 damage to its controller" (Rakdos Charm).
+        return _once_for(each, Effect(
+            EffectKind.DAMAGE,
+            players=PlayerFilter(PlayerScope.REMEMBERED_CONTROLLER),
+            amount=_scaled(stream, amount or Value.of(1)),
+            damage_source=dealer,
+            text="deal damage",
+        ))
     if each is not None:
         # "Each of those creatures ...": they are what "that creature" was.
         rest = [token.lower for token in stream.tokens[stream.mark() :]]
@@ -1891,37 +1938,56 @@ def _damage_amount_to(stream: Stream, dealer: ObjectFilter | None, each: ObjectF
 
     targets, targeted = parse_target(stream)
     if targets is not None:
-        # "to each other creature *and each opponent*" - one damage event
-        # with recipients on both sides of the object/player line, which the
-        # filter carries as a flag (CR 115.4).
+        # "to each other creature *and each opponent*": the same amount to
+        # those players too, as one event when neither is a target. (It was a
+        # flag on the filter, which only a target's reader looks at, so
+        # Earthquake and Pestilence dealt the players nothing.)
         look = stream.mark()
+        also = None
         if stream.accept("and"):
-            also, _ = parse_player_filter(stream)
-            if also is not None:
-                targets = replace(targets, includes_players=True)
-            else:
+            also, also_targeted = parse_player_filter(stream)
+            if also is None or also_targeted:
                 stream.reset(look)
-        else:
-            stream.reset(look)
-        return _once_for(each, Effect(
+                also = None
+        dealt = Effect(
             EffectKind.DAMAGE,
             targets=targets,
+            players=None if targeted else also,
             amount=_scaled(stream, amount or Value.of(1)),
             is_targeted=targeted,
             damage_source=dealer,
             text="deal damage",
-        ))
+        )
+        if targeted and also is not None:
+            theirs = replace(dealt, targets=None, players=also, is_targeted=False)
+            dealt = Effect(EffectKind.SEQUENCE, children=(dealt, theirs), text="deal damage")
+        return _once_for(each, dealt)
     players, player_targeted = parse_player_filter(stream)
     if players is None:
         return None
     return _once_for(each, Effect(
         EffectKind.DAMAGE,
+        targets=None if player_targeted else _and_what_they_control(stream, players),
         players=players,
         amount=_scaled(stream, amount or Value.of(1)),
         is_targeted=player_targeted,
         damage_source=dealer,
         text="deal damage",
     ))
+
+
+def _and_what_they_control(stream: Stream, players: PlayerFilter) -> ObjectFilter | None:
+    """"To each opponent *and each creature and planeswalker they control*":
+    "they" are those players, whoever controls the source, and it is all one
+    event (CR 120.1)."""
+    whose = {PlayerScope.EACH_OPPONENT: ControllerRelation.OPPONENT, PlayerScope.EACH_PLAYER: ControllerRelation.ANY}.get(players.scope)
+    look = stream.mark()
+    if whose is not None and stream.accept("and") and stream.at("each"):
+        spec, targeted = parse_target(stream)
+        if spec is not None and not targeted and spec.controller is ControllerRelation.SPECIFIC:
+            return replace(spec, controller=whose)
+    stream.reset(look)
+    return None
 
 
 #: Damage a permanent deals to itself: the one recipient that is the dealer.
@@ -1931,10 +1997,12 @@ _TO_ITSELF = "deal damage to itself"
 def _once_for(each: ObjectFilter | None, effect: Effect) -> Effect:
     """The instruction done once for each of those objects, each being "it"
     in turn; or as it is, for one dealer."""
+    from .object_referents import ONCE_FOR_EACH
+
     if each is None:
         return effect
     return Effect(
-        EffectKind.REPEAT, amount=Value(kind=ValueKind.COUNT, filter=each), children=(effect,), text="for each ..."
+        EffectKind.REPEAT, amount=Value(kind=ValueKind.COUNT, filter=each), children=(effect,), text=ONCE_FOR_EACH
     )
 
 

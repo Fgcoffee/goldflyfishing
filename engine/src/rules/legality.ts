@@ -34,7 +34,7 @@ import {
   targetedNodes,
   targetingEffects,
 } from "./cr600_spells_and_abilities/targeting";
-import { applyCostChanges, asItWouldBeCast, cheapestModeCost, payableAlternatives } from "./cr600_spells_and_abilities/total_cost";
+import { applyCostChanges, asItWouldBeCast, cheapestModeCost, payableAlternatives, recordedPayments } from "./cr600_spells_and_abilities/total_cost";
 import { castableFaceIndices, playableLandFaceIndices } from "./cr700_additional_rules/faces";
 import { emergeDiscount } from "./cr700_additional_rules/paid_costs";
 import { flag, ir, num, str } from "./ir_read";
@@ -145,7 +145,7 @@ function castable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Action
         out.push(action(ActionKind.CAST_SPELL, { source: id, faceIndex, alternativeCost }));
         // CR 601.2b, 118.8a: announcing an optional additional cost is another way to cast it.
         for (let announced of optionalCostChoices(chars)) {
-          while (affordable(game, playerId, obj, zone, chars, announced, manaIs)) {
+          while (affordable(game, playerId, obj, zone, chars, announced, manaIs) && targetsAvailableKicked(game, obj, playerId, recordedPayments(chars, announced))) {
             out.push(action(ActionKind.CAST_SPELL, { source: id, faceIndex, alternativeCost, additionalCosts: announced }));
             if (!repeatableAlone(chars, announced)) break;
             announced = [...announced, announced[0]!];
@@ -171,10 +171,27 @@ function castable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Action
   return out;
 }
 
+/** CR 601.2c, 702.33g: with these optional costs paid, the spell may need targets it otherwise hasn't got. */
+function targetsAvailableKicked(game: Game, obj: GameObject, playerId: PlayerId, payments: number[]): boolean {
+  const before = obj.additionalCostsPaid;
+  obj.additionalCostsPaid = payments;
+  try {
+    return targetsAvailable(game, obj, playerId);
+  } finally {
+    obj.additionalCostsPaid = before;
+  }
+}
+
 /** CR 601.2c as this alternative cost makes the spell: bestowed, it needs a creature (CR 702.103b). */
 function targetsAvailableCastAs(game: Game, obj: GameObject, playerId: PlayerId, alternative: AlternativeCost): boolean {
   if (str(alternative.keyword).toLowerCase() === "overload") return true; // CR 702.96b: "each", so no targets
-  if (!targetsAvailable(game, obj, playerId)) return false;
+  const before = obj.alternativeCostPaid;
+  obj.alternativeCostPaid = str(alternative.keyword); // CR 702.113b: awaken's target only for its cost
+  try {
+    if (!targetsAvailable(game, obj, playerId)) return false;
+  } finally {
+    obj.alternativeCostPaid = before;
+  }
   if (str(alternative.keyword).toLowerCase() !== "bestow") return true;
   const enchantCreature = {
     $: "Effect" as const, kind: ir("EffectKind.NOTHING"), is_targeted: true,

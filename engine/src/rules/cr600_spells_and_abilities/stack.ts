@@ -212,19 +212,23 @@ function resolveSpell(game: Game, obj: GameObject): void {
   }
   if (isPermanentType(chars.typeLine)) {
     // CR 608.3: a permanent spell resolves by becoming a permanent.
-    const permanent = moveObject(game, obj, Zone.BATTLEFIELD, { toPlayer: obj.controller });
+    const permanent = moveObject(game, obj, Zone.BATTLEFIELD, {
+      toPlayer: obj.controller,
+      asItEnters: (entering) => {
+        if (obj.bestowed) {
+          entering.bestowed = true; // CR 702.103b
+          invalidateAllCharacteristics(game);
+        }
+        attachAuraOnEntry(game, obj, entering); // CR 608.3c: "put onto the battlefield ... attached"
+      },
+    });
     permanent.controller = obj.controller;
     permanent.baseController = obj.baseController; // CR 110.2b
-    if (obj.bestowed) {
-      permanent.bestowed = true; // CR 702.103b
-      invalidateAllCharacteristics(game);
-    }
     carryEffectsOntoThePermanent(game, obj, permanent);
     carryLinks(game, obj.id, permanent.id); // CR 607.2q
     permanent.xValue = obj.xValue;
     applyEntersWithCounters(game, permanent);
     compleatedEnters(game, permanent); // CR 702.150a (rules/dummies.ts)
-    attachAuraOnEntry(game, obj, permanent);
     recordResolution(game, obj, chars);
     if (obj.entersTappedAndAttacking) {
       permanent.tapped = true; // CR 702.190b, 506.3a

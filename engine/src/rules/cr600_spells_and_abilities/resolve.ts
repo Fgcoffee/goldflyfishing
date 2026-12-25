@@ -884,7 +884,7 @@ function evaluateContext(resolution: Resolution, value: Value) {
  * being carried out for (`thatPlayer`, set while an executor goes player by
  * player), else the one player chosen earlier in the resolution, else the
  * trigger event's player ("deals combat damage to a player ... that
- * player's library"). Python bound none of them, so such a filter matched
+ * player's library"), else the one controller of what is targeted. Python bound none of them, so such a filter matched
  * nothing (audit/unbound_that_player.md; fixed in TS).
  */
 export function boundPlayer(resolution: Resolution): PlayerId {
@@ -892,7 +892,17 @@ export function boundPlayer(resolution: Resolution): PlayerId {
   const chosen = living(resolution.game, resolution.chosenPlayers);
   if (chosen.length === 1) return chosen[0]!;
   const e = triggerEventOf(resolution);
-  return e !== null && e.player !== NO_PLAYER ? e.player : NO_PLAYER;
+  const ofEvent = e !== null ? e.player : NO_PLAYER;
+  if (ofEvent !== NO_PLAYER && ofEvent !== resolution.controller) return ofEvent;
+  // "Destroy target creature an opponent controls. Each other creature that
+  // player controls ...": nobody calls you "that player".
+  const controllers = new Set(targetObjects(resolution).map((obj) => obj.controller));
+  return controllers.size === 1 ? [...controllers][0]! : ofEvent;
+}
+
+/** The objects this spell or ability targets, as they last existed. */
+function targetObjects(resolution: Resolution): GameObject[] {
+  return resolution.targets.flat().flatMap((id) => (isPlayerTarget(id) ? [] : (resolution.game.objects.get(id as ObjectId) ?? [])));
 }
 
 const SPECIFIC_RELATION = ir("ControllerRelation.SPECIFIC") as number;
@@ -1896,9 +1906,15 @@ registerExecutor(ir("EffectKind.RESTRICTION"), (resolution, effect) => {
   }
 });
 
-/** A filter that refers to what this resolution acted on or was triggered by, as the objects it means; others as they are. */
+/** A filter that refers to what this resolution acted on or was triggered by, or to "that player", as what it means now; others as they are. */
 function namedNow(resolution: Resolution, effect: Effect, spec: ObjectFilter | null): ObjectFilter | null | "nothing" {
-  if (spec === null || !(flag(spec.remembered) || flag(spec.trigger_source) || flag(spec.from_pile))) return spec;
+  if (spec === null) return spec;
+  if (!(flag(spec.remembered) || flag(spec.trigger_source) || flag(spec.from_pile))) {
+    // "Creatures target player controls can't block this turn": whose is settled now, for as long as it lasts.
+    if (!readsThatPlayer(spec)) return spec;
+    const whose = boundPlayer(resolution);
+    return whose === NO_PLAYER ? "nothing" : aboutPlayer(spec, whose);
+  }
   const found = objectsOf(resolution, { ...effect, targets: spec, is_targeted: false, same_target: false } as Effect).map((o) => o.id);
   return found.length === 0 ? "nothing" : { $: "ObjectFilter", specific: found, zones: { $set: [] } };
 }

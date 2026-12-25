@@ -707,14 +707,17 @@ def test_as_long_as_monstrous_and_enchanted_permanent_is_a_creature(card_db):
     assert CardType.CREATURE in paint.static_condition.filter.types_all
 
 
-def test_if_this_is_a_type_then_it_is_a_placeholder(card_db):
-    """"If this creature is a Spirit, it becomes ..." would bind "it" to the
-    remembered object; a placeholder that stays off until the source is the
-    referent."""
+def test_if_this_is_a_type_then_it_is_this(card_db):
+    """"If this creature is a Spirit, it becomes ...": "it" is the object the
+    "if" named, this creature, not whatever the resolution remembers."""
     from mtgfish.parser.compile import parse_card, working
 
     ability = parse_card(card_db.lookup("Figure of Destiny")).faces[0].abilities[1]
-    assert ability.cost is not None and not working(ability)
+    assert ability.cost is not None and working(ability)
+    (guarded,) = ability.effects
+    assert guarded.kind is EffectKind.CONDITIONAL
+    changes = [n for n in guarded.walk() if n.targets is not None]
+    assert changes and all(n.targets.source_only and not n.targets.remembered for n in changes)
 
 
 @pytest.mark.parametrize(
@@ -761,7 +764,7 @@ def test_combat_on_your_turn_trigger_is_whole(card_db):
     outline, not an approximate trigger: the owner is already read."""
     from mtgfish.parser.compile import parse_card
 
-    face = parse_card(card_db.lookup("Admiral Brass, Unsinkable")).faces[0]
+    face = parse_card(card_db.lookup("Alacrian Armory")).faces[0]
     rules = [n.rule for a in face.abilities for e in a.effects for n in e.walk() if n.kind is EffectKind.DUMMY]
     assert rules and "approximate-trigger" not in rules
 

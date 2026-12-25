@@ -300,7 +300,7 @@ def test_a_replacement_with_no_engine_shape_is_reported_as_unread():
     always been inert. What changes is that it no longer counts as understood:
     a card whose entire text is one "instead" sentence was scored as fully
     read while doing nothing at all."""
-    found = nodes("If a creature would die this turn, exile it instead.")
+    found = nodes("If you would scry a number of cards, draw that many cards instead.")
     assert any(node.kind is EffectKind.UNPARSED for node in found)
 
 
