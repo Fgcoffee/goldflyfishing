@@ -1,0 +1,124 @@
+{
+ "ir_version": 2,
+ "oracle_id": "e6dfac7c-72ed-4db8-97b0-371ed9108b00",
+ "name": "Cunning Survivor",
+ "card_hash": "017033bbdcac402b693db21f5cc85cb0",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "e6dfac7c-72ed-4db8-97b0-371ed9108b00",
+  "name": "Cunning Survivor",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Cunning Survivor",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Warrior"
+     ]
+    },
+    "oracle_text": "Whenever you cycle or discard a card, this creature gets +1/+0 until end of turn and can't be blocked this turn.",
+    "power": "1",
+    "toughness": "3",
+    "colors": 2
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 17314,
+  "scryfall_uri": "https://scryfall.com/card/hou/33/cunning-survivor?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "e6dfac7c-72ed-4db8-97b0-371ed9108b00",
+   "name": "Cunning Survivor",
+   "face": 0,
+   "face_name": "Cunning Survivor",
+   "card_hash": "017033bbdcac402b693db21f5cc85cb0",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "keywords": [
+        "drawback"
+       ],
+       "rule": "unread-triggered-cant-be-blocked",
+       "text": "can't be blocked this turn ."
+      }
+     ],
+     "text": "Whenever you cycle or discard a card, this creature gets +1/+0 until end of turn and can't be blocked this turn.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        81
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": []
+       },
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "whenever a player cycles or discards a card"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever you cycle or discard a card, this creature gets +1/+0 until end of turn and can't be blocked this turn.",
+     "reason": "not fully consumed",
+     "consumed": 17,
+     "remaining": [
+      "can't",
+      "be",
+      "blocked",
+      "this",
+      "turn",
+      "."
+     ],
+     "rule": "triggered"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

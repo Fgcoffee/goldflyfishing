@@ -1,0 +1,266 @@
+{
+ "ir_version": 2,
+ "oracle_id": "c355180d-fa8f-452c-bca9-ab576d54fd47",
+ "name": "Benalish Partisan",
+ "card_hash": "8191cd46f87f57c94ac77b23294da525",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "c355180d-fa8f-452c-bca9-ab576d54fd47",
+  "name": "Benalish Partisan",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Benalish Partisan",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Soldier"
+     ]
+    },
+    "oracle_text": "Lifelink\nWhenever you cycle another card, you may pay {1}{W}. If you do, return Benalish Partisan from your graveyard to the battlefield tapped and it perpetually gets +1/+0.\nCycling {1}{W}",
+    "power": "1",
+    "toughness": "2",
+    "colors": 1,
+    "keywords": [
+     "Lifelink",
+     "Cycling"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 1,
+  "commander_legal": false,
+  "scryfall_uri": "https://scryfall.com/card/j21/3/benalish-partisan?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "c355180d-fa8f-452c-bca9-ab576d54fd47",
+   "name": "Benalish Partisan",
+   "face": 0,
+   "face_name": "Benalish Partisan",
+   "card_hash": "8191cd46f87f57c94ac77b23294da525",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Lifelink",
+     "keyword": "Lifelink"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 200,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "pay_cost": {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 0,
+            "mana": {
+             "$": "ManaCost",
+             "symbols": [
+              {
+               "$": "ManaSymbol",
+               "kind": 0,
+               "generic": 1,
+               "text": "{1}"
+              },
+              {
+               "$": "ManaSymbol",
+               "kind": 2,
+               "colors": 1,
+               "text": "{W}"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         "text": "pay {1}{W}"
+        }
+       ],
+       "text": "may"
+      },
+      {
+       "$": "Effect",
+       "kind": 204,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 33,
+         "targets": {
+          "$": "ObjectFilter",
+          "source_only": true,
+          "zones": {
+           "$set": [
+            3
+           ]
+          }
+         },
+         "zone": 2,
+         "from_zone": 3,
+         "keywords": [
+          "tapped"
+         ],
+         "text": "return from a zone"
+        },
+        {
+         "$": "Effect",
+         "kind": 6000,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 140,
+           "amount": {
+            "$": "Value",
+            "constant": 1
+           },
+           "duration": 0,
+           "text": "gets +1/+0"
+          }
+         ],
+         "text": "perpetually"
+        }
+       ],
+       "text": "if you do"
+      }
+     ],
+     "text": "Whenever you cycle another card, you may pay {1}{W}. If you do, return this from your graveyard to the battlefield tapped and it perpetually gets +1/+0.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        89
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "other_than_source": true,
+       "zones": {
+        "$set": []
+       },
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "text": "whenever a player cycles a card"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       }
+      }
+     ],
+     "text": "Cycling {1}{W}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 1,
+           "text": "{1}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 1,
+           "text": "{W}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 11,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "discard this card"
+       }
+      ]
+     },
+     "functions_in": {
+      "$set": [
+       1
+      ]
+     },
+     "keyword": "Cycling"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -791,7 +791,11 @@ export function putTriggersOnStack(game: Game): number {
       triggerEvent: entry.event,
     });
     // CR 107.3e: "... put X +1/+1 counters on it" - the X of the spell it refers to, as that was cast.
-    if (flag(ability.trigger?.x_of_spell)) stackObject.xValue = game.objects.get(entry.event.objectId)?.xValue ?? 0;
+    // For "when you cycle this card", the X paid for the cycling cost, which CYCLED carries (CR 702.29c).
+    if (flag(ability.trigger?.x_of_spell)) {
+      stackObject.xValue =
+        entry.event.kind === EventKind.CYCLED ? entry.event.amount : game.objects.get(entry.event.objectId)?.xValue ?? 0;
+    }
     // CR 603.3d: modes and targets are chosen as it goes on the stack. CR
     // 603.3c: a modal ability with no choosable mode never goes on it.
     stackObject.chosenModes = chooseTriggerModes(game, stackObject, controller);
