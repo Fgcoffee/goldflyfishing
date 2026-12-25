@@ -34,9 +34,9 @@ def test_commits_a_crime():
 def test_attack_with_two_or_more():
     t = _trigger("Whenever you attack with two or more creatures, draw a card.")
     assert t.event_kinds == frozenset({EventKind.ATTACKERS_DECLARED})
-    assert t.intervening_if.kind is ConditionKind.OBJECT_COUNT
-    assert t.intervening_if.filter.attacking
-    assert t.intervening_if.constraint.value.constant == 2
+    assert t.trigger_if.kind is ConditionKind.OBJECT_COUNT
+    assert t.trigger_if.filter.attacking
+    assert t.trigger_if.constraint.value.constant == 2
 
 
 def test_combat_damage_to_an_opponent():

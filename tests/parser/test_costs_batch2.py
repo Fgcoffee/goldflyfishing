@@ -87,7 +87,7 @@ def _gate(condition):
 def test_station_gates_every_kind_of_ability(card_db):
     abilities = _abilities(card_db, "Uthros Research Craft")
     trigger = next(a for a in abilities if a.kind is AbilityKind.TRIGGERED)
-    assert _gate(trigger.trigger.intervening_if) == 3
+    assert _gate(trigger.trigger.trigger_if) == 3
     flying = next(a for a in abilities if a.text == "Flying")
     # A keyword becomes a grant to this permanent while the gate holds.
     assert flying.effects[0].kind is EffectKind.GRANT_ABILITY

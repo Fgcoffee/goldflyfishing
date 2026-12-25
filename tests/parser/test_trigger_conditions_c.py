@@ -61,7 +61,7 @@ def test_enters_and_whenever_it_attacks_while_saddled(card_db):
     first, second = ability.trigger.alternatives
     assert second.event_kinds == frozenset({EventKind.ATTACKS})
     assert second.subject.source_only
-    assert second.intervening_if.kind is ConditionKind.IS_SADDLED
+    assert second.trigger_if.kind is ConditionKind.IS_SADDLED
     assert _dummies(ability) == []
 
 
@@ -388,7 +388,8 @@ def test_attacks_enchanted_player(card_db):
 
 def test_attacks_a_player_alone(card_db):
     t = _ability(card_db, "Yuriko, Blade of the Mighty", "Whenever a creature you control attacks a player alone").trigger
-    assert t.attacked == 6 and t.intervening_if.kind is ConditionKind.CONTROLS_MATCHING
+    assert t.attacked == 6 and t.trigger_if.kind is ConditionKind.OBJECT_COUNT
+    assert t.intervening_if.is_always  # not asked again on resolution (CR 506.5)
 
 
 def test_upkeep_of_enchanted_creatures_controller(card_db):

@@ -385,6 +385,8 @@ class TokenSpec:
 
     name: str = ""
     types: CardType = CardType.CREATURE
+    #: "a *legendary* 2/2 white Cat creature token", "a *snow* artifact token".
+    supertypes: Supertype = Supertype.NONE
     subtypes: tuple[str, ...] = ()
     colors: Color = Color.NONE
     power: Value = ZERO
@@ -411,7 +413,10 @@ class TokenSpec:
         parts = []
         if self.types & CardType.CREATURE:
             parts.append(f"{self.power}/{self.toughness}")
+        parts.extend(s.name.lower() for s in self.supertypes)
         parts.append(" ".join(self.subtypes) or self.name)
+        if self.subtypes and self.name and self.name not in self.subtypes:
+            parts.append(f"named {self.name}")
         if self.keywords:
             parts.append("with " + ", ".join(self.keywords))
         if self.abilities:

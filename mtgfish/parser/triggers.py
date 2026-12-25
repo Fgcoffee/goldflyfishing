@@ -457,8 +457,8 @@ def parse_trigger(stream: Stream) -> TriggerCondition | None:
         # origin zone or an expend total fell away the same way.
         from dataclasses import replace
 
-        # "When this Class becomes level 2" already carries its level as an
-        # intervening-if; a written one is checked as well, not instead.
+        # A condition read with the event ("during your turn") stays; a
+        # written one is checked as well, not instead.
         if not condition.intervening_if.is_always:
             intervening = Condition(
                 kind=ConditionKind.AND,
@@ -1862,13 +1862,12 @@ def _self_event(stream: Stream) -> TriggerCondition | None:
                     Value,
                 )
 
-                # CR 716.2. The level is checked as an intervening-if so the
-                # ability fires on reaching *that* level and not on every
-                # level after it.
+                # CR 716.2a. Which level it became is part of the event (CR
+                # 603.2): not asked again once the Class may have left.
                 return TriggerCondition(
                     event_kinds=frozenset({EventKind.CLASS_LEVEL_GAINED}),
                     subject=SELF,
-                    intervening_if=Condition(
+                    trigger_if=Condition(
                         kind=ConditionKind.CLASS_LEVEL,
                         constraint=NumericConstraint(
                             Comparison.GE, Value.of(level)
@@ -1890,14 +1889,14 @@ def _self_event(stream: Stream) -> TriggerCondition | None:
     if unblocked is not None:
         return unblocked
     if stream.accept_phrase("attacks while saddled"):
-        # CR 702.171c: saddled until end of turn; checked as the attack
-        # trigger would trigger (an intervening "if", CR 603.4).
+        # CR 702.171b: saddled as it attacks; part of the event (CR 603.2),
+        # so a Mount that has left doesn't undo it.
         from ..rules.kernel.query import ConditionKind as _CK
 
         return TriggerCondition(
             event_kinds=frozenset({EventKind.ATTACKS}),
             subject=SELF,
-            intervening_if=Condition(kind=_CK.IS_SADDLED, text="it's saddled"),
+            trigger_if=Condition(kind=_CK.IS_SADDLED, text="it's saddled"),
             text="when this attacks while saddled",
         )
     attacks_while = _attacks_while(stream, SELF)
@@ -2666,8 +2665,9 @@ def _attacks_unblocked(stream: Stream, subject) -> TriggerCondition | None:
 def _attacks_alone(stream: Stream, subject) -> TriggerCondition | None:
     """"attacks alone" (CR 506.5): the only creature declared as an attacker.
     All attackers are declared at once (CR 508.1a), so as the attack trigger
-    triggers the attacking creatures you control are all of them: exactly
-    one, checked as an intervening "if" (CR 603.4). "Attacks a player
+    triggers the attacking creatures are all of them: exactly one. Part of
+    the event (CR 603.2), so not asked again on resolution, when a token may
+    have entered attacking or the attacker may be gone. "Attacks a player
     alone" (Yuriko, Blade of the Mighty; Jiang Yanggu) is that, attacking a
     player (``attacked`` 6) rather than a planeswalker or battle."""
     attacked = 0
@@ -2677,14 +2677,13 @@ def _attacks_alone(stream: Stream, subject) -> TriggerCondition | None:
         return None
     from ..rules.kernel.query import Condition, ConditionKind, NumericConstraint, ObjectFilter
     from ..rules.kernel.enums import CardType
-    from ..rules.kernel.query import ControllerRelation
 
     return TriggerCondition(
         event_kinds=frozenset({EventKind.ATTACKS}),
         subject=subject,
-        intervening_if=Condition(
-            kind=ConditionKind.CONTROLS_MATCHING,
-            filter=ObjectFilter(types_all=CardType.CREATURE, attacking=True, controller=ControllerRelation.YOU),
+        trigger_if=Condition(
+            kind=ConditionKind.OBJECT_COUNT,
+            filter=ObjectFilter(types_all=CardType.CREATURE, attacking=True),
             constraint=NumericConstraint.exactly(1),
             text="it attacks alone",
         ),
@@ -3315,9 +3314,9 @@ def _attack_threshold(stream: Stream) -> TriggerCondition | None:
     """"Whenever you attack with two or more creatures" (Firemane Commando,
     Twenty-Toed Toad): the declaration (CR 508.1), once, when at least that
     many of your creatures attack. The declaration event carries no filter
-    on what attacked, so the count is an intervening-if on your attacking
-    creatures, checked as the declaration happens (and again on
-    resolution, which differs only if attackers leave combat first)."""
+    on what attacked, so the count is asked of your attacking creatures as
+    the declaration happens: part of the event (CR 603.2), and not asked
+    again once an attacker may have left combat."""
     number = stream.accept_number()
     if number is None or number < 2 or not stream.accept_phrase("or more"):
         return None
@@ -3330,7 +3329,7 @@ def _attack_threshold(stream: Stream) -> TriggerCondition | None:
     return TriggerCondition(
         event_kinds=frozenset({EventKind.ATTACKERS_DECLARED}),
         players=YOU,
-        intervening_if=Condition(
+        trigger_if=Condition(
             kind=ConditionKind.OBJECT_COUNT,
             filter=attacking,
             constraint=NumericConstraint.at_least(number),

@@ -100,7 +100,6 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Treasure",
         "types": 1,
         "subtypes": [
          "Treasure"

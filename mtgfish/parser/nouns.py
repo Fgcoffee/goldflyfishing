@@ -325,9 +325,9 @@ def parse_object_filter(stream: Stream) -> ObjectFilter | None:
             # "All creature cards *revealed* this way" are the pile a reveal
             # set aside - a set to choose from with a filter, not a pronoun.
             if participle.lower == "revealed":
-                spec = replace(spec, from_pile=True)
+                spec = replace(spec, from_pile=True, this_way="revealed")
             else:
-                spec = replace(spec, remembered=True)
+                spec = replace(spec, remembered=True, this_way=participle.lower)
         else:
             stream.reset(look)
     # Constraints and zones interleave: "creature *on the battlefield* with

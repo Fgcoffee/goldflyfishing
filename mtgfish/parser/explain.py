@@ -216,9 +216,10 @@ def _trigger(trigger) -> str:
     where = _functions_in(trigger.functions_in)
     if where:
         parts.append(f"(works from {where})")
-    condition = str(trigger.intervening_if)
-    if condition not in ("always", ""):
-        parts.append(f"- but only if {condition}")
+    # Part of the event, or a written "if" that is asked again (CR 603.4).
+    for word, asked in (("while", trigger.trigger_if), ("- but only if", trigger.intervening_if)):
+        if str(asked) not in ("always", ""):
+            parts.append(f"{word} {asked}")
     return " ".join(parts)
 
 

@@ -80,7 +80,6 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Clue",
         "types": 1,
         "subtypes": [
          "Clue"

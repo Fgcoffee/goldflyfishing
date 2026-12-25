@@ -223,7 +223,7 @@ def test_the_player_chooses_at_a_fork(board):
     assert agent.room_offers == [["Goblin Lair", "Mine Tunnels"]]
     assert room_name(game) == "Mine Tunnels"
     run(board)
-    assert board.alive(0) == ["Treasure"]
+    assert board.alive(0) == ["Treasure Token"]
 
 
 def test_the_defaults_are_deterministic(board):

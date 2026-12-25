@@ -577,8 +577,9 @@ def _battle_cry(instance: KeywordInstance) -> tuple[Ability, ...]:
 def _exalted(instance: KeywordInstance) -> tuple[Ability, ...]:
     """CR 702.83a: whenever a creature you control attacks alone, it gets +1/+1.
 
-    The "alone" clause is an intervening-if on the count of attackers, so it is
-    checked both when it would trigger and again on resolution (CR 603.4).
+    "Alone" is the only creature declared as an attacker (CR 702.83b, 506.5):
+    part of the event, so a creature that enters attacking later, or the
+    attacker leaving, doesn't change it.
     """
     attacking = ObjectFilter(types_all=CardType.CREATURE, attacking=True)
     alone = Condition(
@@ -592,7 +593,7 @@ def _exalted(instance: KeywordInstance) -> tuple[Ability, ...]:
             TriggerCondition(
                 event_kinds=frozenset({EventKind.ATTACKS}),
                 subject=CREATURES_YOU_CONTROL,
-                intervening_if=alone,
+                trigger_if=alone,
                 functions_in=BATTLEFIELD,
                 text="whenever a creature you control attacks alone",
             ),
@@ -3001,7 +3002,6 @@ def _living_weapon(instance: KeywordInstance) -> tuple[Ability, ...]:
     the Equipment away and a state-based action kills it.
     """
     germ = TokenSpec(
-        name="Germ",
         types=CardType.CREATURE,
         subtypes=("Phyrexian", "Germ"),
         colors=Color.BLACK,
@@ -5008,18 +5008,18 @@ def _gift_effect(what: str) -> Effect | None:
     if what == "a card":
         return Effect(EffectKind.DRAW, players=chosen, amount=Value.of(1), text="the chosen player draws a card")
     if what == "a food":
-        return token(TokenSpec(name="Food", types=CardType.ARTIFACT, subtypes=("Food",)), "the chosen player creates a Food token")
+        return token(TokenSpec(types=CardType.ARTIFACT, subtypes=("Food",)), "the chosen player creates a Food token")
     if what == "a treasure":
-        return token(TokenSpec(name="Treasure", types=CardType.ARTIFACT, subtypes=("Treasure",)), "the chosen player creates a Treasure token")
+        return token(TokenSpec(types=CardType.ARTIFACT, subtypes=("Treasure",)), "the chosen player creates a Treasure token")
     if what == "a tapped fish":
         return token(
-            TokenSpec(name="Fish", types=CardType.CREATURE, subtypes=("Fish",), colors=_Color.BLUE,
+            TokenSpec(types=CardType.CREATURE, subtypes=("Fish",), colors=_Color.BLUE,
                       power=Value.of(1), toughness=Value.of(1), enters_tapped=True),
             "the chosen player creates a tapped 1/1 blue Fish creature token",
         )
     if what == "an octopus":
         return token(
-            TokenSpec(name="Octopus", types=CardType.CREATURE, subtypes=("Octopus",), colors=_Color.BLUE,
+            TokenSpec(types=CardType.CREATURE, subtypes=("Octopus",), colors=_Color.BLUE,
                       power=Value.of(8), toughness=Value.of(8)),
             "the chosen player creates an 8/8 blue Octopus creature token",
         )

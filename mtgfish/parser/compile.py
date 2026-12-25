@@ -901,8 +901,8 @@ def _parse_line(
 def _gate_on_station(ability: Ability, threshold: int) -> Ability:
     """CR 721.2a: "12+ | ..." on a Spacecraft or Planet - the ability
     functions only while this permanent has ``threshold`` or more charge
-    counters on it. Gated as max speed is: an intervening-if on a triggered
-    ability, a static condition on anything else (an activated ability can't
+    counters on it. Gated as max speed is: as a triggered ability would
+    trigger, a static condition on anything else (an activated ability can't
     be activated without it)."""
     from dataclasses import replace
 
@@ -923,7 +923,9 @@ def _gate_on_station(ability: Ability, threshold: int) -> Ability:
         return Condition(kind=ConditionKind.AND, operands=(gate, written), text=f"{gate.text} and {written.text}")
 
     if ability.kind is AbilityKind.TRIGGERED and ability.trigger is not None:
-        return replace(ability, trigger=replace(ability.trigger, intervening_if=both(ability.trigger.intervening_if)))
+        # It has the ability as the event happens (CR 603.2); once triggered,
+        # losing the ability, or the permanent, changes nothing (CR 113.7a).
+        return replace(ability, trigger=replace(ability.trigger, trigger_if=both(ability.trigger.trigger_if)))
     if ability.kind is AbilityKind.ACTIVATED:
         # Asked when it is activated (CR 602.5b), as "Activate only if".
         return replace(ability, activation_condition=both(ability.activation_condition))
@@ -948,10 +950,9 @@ def _gate_on_max_speed(ability: Ability) -> Ability:
     """CR 702.178a: the ability functions only while its controller is at
     maximum speed.
 
-    A triggered ability takes it as an intervening-if (CR 603.4), which is
-    checked both when it would trigger and again on resolution; anything else
-    takes it as a static condition. Both are the same question asked at the
-    time that kind of ability asks questions.
+    A triggered ability is asked as its event happens (CR 603.2), and not
+    again: once triggered it no longer needs its source to have it (CR
+    113.7a). Anything else takes it as a static condition.
     """
     from dataclasses import replace
 
@@ -962,16 +963,15 @@ def _gate_on_max_speed(ability: Ability) -> Ability:
     gate = Condition(kind=ConditionKind.AT_MAX_SPEED, text="at max speed")
 
     if ability.kind is AbilityKind.TRIGGERED and ability.trigger is not None:
-        written = ability.trigger.intervening_if
+        written = ability.trigger.trigger_if
         if not written.is_always:
-            # "Max speed - Whenever ..., if ...": both are checked (CR 603.4).
             gate = Condition(
                 kind=ConditionKind.AND,
                 operands=(gate, written),
                 text=f"at max speed and {written.text}",
             )
         return replace(
-            ability, trigger=replace(ability.trigger, intervening_if=gate)
+            ability, trigger=replace(ability.trigger, trigger_if=gate)
         )
     return replace(ability, static_condition=gate)
 
@@ -1726,6 +1726,7 @@ def _triggered_once(line: Line, result: ParsedFace, *, is_permanent: bool = True
     stream.blocker_is_trigger_source = stream.spell_is_trigger_source = False
     if effects is not None and trigger.subject is not None and trigger.subject.source_only:
         effects = _end_of_combat_it_is_source(effects)
+    effects = _that_card_was_milled(_it_is_this(effects, line.text), line.text)
     if effects is not None and trigger.alternatives:
         effects, it_read = _compound_it(trigger, effects)
         whole_trigger = whole_trigger and it_read
@@ -1910,6 +1911,8 @@ def _activated(line: Line, result: ParsedFace) -> list[Ability]:
         # activated (ROADMAP safeguard 2's reasoning).
 
     effects = _modal_effects(line, stream, result) if line.modes else parse_effects(stream)
+    paid, _, body_text = line.text.partition(":")
+    effects = _that_card_was_milled(_it_is_this(effects, body_text, paid), body_text)
 
     def build(body) -> Ability:
         # Which zones the ability works in depends on the effects as well as
@@ -3116,6 +3119,81 @@ def _finish(
             approximate=approximate or f"unread-{rule or 'ability'}-pile-reference",
         )
     return _bound(text, build(effects), result, rule=rule)
+
+
+#: Words that name something other than what "it" could be: with one of them
+#: in the text, nothing here says which of the two a pronoun is.
+_NAMES_ANOTHER = re.compile(r"\b(?:that (?!would\b)|those|the copy|the (?:exiled|chosen|revealed|discarded|sacrificed|returned|milled) )", re.IGNORECASE)
+#: A cost that uses some other object ("Sacrifice a creature: ...").
+_USES_ANOTHER = re.compile(r"\b(?:sacrifice|exile|discard|return|reveal|tap an?|another)\b", re.IGNORECASE)
+
+
+def _it_is_this(effects, body: str, cost: str | None = None):
+    """"This creature gains indestructible until end of turn. Tap it." and
+    "Remove two +1/+1 counters from this creature: Regenerate it.": "it" is
+    the permanent the sentence or the cost before was about (CR 608.2c). The
+    resolution remembers what was acted on, and an instruction that only
+    describes the source leaves that alone, so the pronoun is settled here.
+    Only a bare "it", with no other object named that it could be."""
+    from dataclasses import replace as _replace
+
+    if effects is None or not re.search(r"\bits?\b", body, re.IGNORECASE) or _NAMES_ANOTHER.search(body):
+        return effects
+    plain, this = ObjectFilter(remembered=True), ObjectFilter(source_only=True)
+
+    def rebind(effect):
+        return _replace(
+            effect,
+            targets=this if effect.targets == plain else effect.targets,
+            children=tuple(rebind(c) for c in effect.children),
+            otherwise=tuple(rebind(c) for c in effect.otherwise),
+        )
+
+    def settle(sequence, about_this: bool):
+        out = []
+        for effect in sequence:
+            if effect.kind is EffectKind.SEQUENCE and effect.condition.is_always:
+                children, about_this = settle(effect.children, about_this)
+                out.append(_replace(effect, children=tuple(children)))
+                continue
+            if about_this:
+                effect = rebind(effect)
+            out.append(effect)
+            about_this = effect.targets is not None and effect.targets.source_only
+        return out, about_this
+
+    return settle(effects, cost is not None and not _USES_ANOTHER.search(cost))[0]
+
+
+def _that_card_was_milled(effects, body: str):
+    """"Mill a card. You may play *that card* this turn.": the card milled,
+    which "it" doesn't name (``ObjectFilter.this_way``)."""
+    from dataclasses import replace as _replace
+
+    if effects is None or not re.search(r"\bmills? an? .*\bthat card\b", body, re.IGNORECASE | re.DOTALL):
+        return effects
+
+    def milled(effect):
+        spec = effect.targets
+        if spec is not None and spec.remembered and not spec.this_way:
+            spec = _replace(spec, this_way="milled")
+        return _replace(
+            effect, targets=spec,
+            children=tuple(milled(c) for c in effect.children), otherwise=tuple(milled(c) for c in effect.otherwise),
+        )
+
+    def settle(sequence):
+        out, after = [], False
+        for effect in sequence:
+            if after:
+                effect = milled(effect)
+            elif effect.children:
+                effect = _replace(effect, children=tuple(settle(effect.children)))
+            after = after or effect.kind is EffectKind.MILL
+            out.append(effect)
+        return out
+
+    return settle(effects)
 
 
 def _end_of_combat_it_is_source(effects):

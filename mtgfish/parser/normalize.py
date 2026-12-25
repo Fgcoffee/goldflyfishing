@@ -104,6 +104,10 @@ _CHOOSE_THEN_REFER = re.compile(
 )
 
 
+#: The card's own power or toughness, named, where a quantity goes.
+_OWN_QUANTITY = re.compile(r"(?P<before>\b(?:is|than|equal to|[Dd]ouble|[Ss]witch) )this's (?P<what>power|toughness)\b(?! (?:and toughness )?(?:is|are)\b)")
+
+
 def _strip_ability_word(line: str) -> str:
     """Drop a leading ability word (CR 207.2c).
 
@@ -302,8 +306,12 @@ def _resolve_self_reference(
             lambda m: "this" if _is_self_mention(m.string, m.start(), m.end()) else m.group(0),
             text,
         )
-    # "Ajani's Pridemate's power" becomes "this's power", which is not
-    # English and not a phrase the grammar knows. The rules say "its
+    # "another target creature gets +X/+X ..., where X is *Picard's* power",
+    # "double *Tifa Lockhart's* power": a quantity said by name is this
+    # card's, whatever else "its" would be there.
+    text = _OWN_QUANTITY.sub(r"\g<before>this creature's \g<what>", text)
+    # Elsewhere "Ajani's Pridemate's power" becomes "this's power", which is
+    # not English and not a phrase the grammar knows. The rules say "its
     # power", which ``parse_value`` already reads.
     return text.replace("this's", "its")
 

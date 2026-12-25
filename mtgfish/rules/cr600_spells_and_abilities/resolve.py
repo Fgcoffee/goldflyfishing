@@ -1976,7 +1976,10 @@ def _do_damage(resolution: Resolution, effect: Effect) -> None:
     deathtouch = bool(chars and chars.has_keyword("Deathtouch"))
     lifelink = bool(chars and chars.has_keyword("Lifelink"))
 
-    for obj in _objects(resolution, effect, chosen=chosen):
+    # "Deals 1 damage to each opponent" names no object. With neither targets
+    # nor players an instruction is about its own source; this one isn't.
+    players_only = effect.targets is None and effect.players is not None
+    for obj in () if players_only else _objects(resolution, effect, chosen=chosen):
         actions.deal_damage(
             game,
             obj,

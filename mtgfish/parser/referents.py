@@ -29,7 +29,7 @@ from dataclasses import dataclass, replace
 from ..rules.cr600_spells_and_abilities.abilities import Ability, AbilityKind
 from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
 from ..rules.kernel.events import EventKind
-from ..rules.kernel.query import ControllerRelation, PlayerFilter, PlayerScope, Value, ValueKind
+from ..rules.kernel.query import Condition, ControllerRelation, ObjectFilter, PlayerFilter, PlayerScope, Value, ValueKind
 
 #: The state is unknowable from the text - two candidates, or one that an
 #: optional or conditional instruction may or may not have produced.
@@ -117,6 +117,8 @@ class _State:
     #: The state at the end of the last "you may ...", had it been done:
     #: what an "if you do" after it goes on from.
     done: "_State | None" = None
+    #: Whether "them" is the player the trigger names, its object being one.
+    them_is_player: bool = False
 
 
 class Unbound(Exception):
@@ -134,13 +136,88 @@ def bind_ability(ability: Ability) -> Ability:
     )
     if one_shot:
         state = _initial_state(ability)
+        ability = _bind_trigger_conditions(ability, state)
+        subject = ability.trigger.subject if ability.trigger is not None else None
+        state.them_is_player = (
+            subject is not None
+            and subject.count == Value.of(1)
+            and not ability.trigger.batched
+            and "damage to them" in ability.text
+            and "damage to it" not in ability.text
+        )
         effects = tuple(_bind_run(ability.effects, state))
         ability = replace(ability, effects=effects)
     if _mentions_referred(ability):
         raise Unbound("unbound player reference")
+    if _asks_about_the_defender(ability) and not (
+        ability.trigger is not None and EventKind.ATTACKS in ability.trigger.event_kinds
+    ):
+        # Only an attack says who the defending player is (CR 508.5). "Can't
+        # attack unless defending player controls an Island" is asked of each
+        # player it might attack, which a standing condition can't be.
+        raise Unbound("a condition about a defending player no event names")
     if ability.kind is AbilityKind.STATIC and _static_prohibits_the_referred(ability):
         raise Unbound("a standing prohibition on whatever was just referred to")
     return ability
+
+
+#: Players a condition can be about because the trigger's own event says who
+#: they are: the engine hands the event to the condition, here and as the
+#: ability resolves (CR 603.4).
+_KNOWN_FROM_THE_EVENT = frozenset(
+    {
+        PlayerScope.TRIGGER_PLAYER,
+        PlayerScope.ATTACKED_PLAYER,
+        PlayerScope.TRIGGER_OBJECT_CONTROLLER,
+        PlayerScope.TRIGGER_SOURCE_CONTROLLER,
+    }
+)
+
+
+def _bind_condition(condition, state: _State):
+    """A condition with "that player" bound to the player the trigger names."""
+    if condition is None:
+        return condition
+    changes: dict = {}
+    if condition.players is not None and condition.players.scope is PlayerScope.REFERRED_PLAYER:
+        if not isinstance(state.player, PlayerFilter) or state.player.scope not in _KNOWN_FROM_THE_EVENT:
+            raise Unbound("a condition about a player the event doesn't name")
+        changes["players"] = state.player
+    if condition.operands:
+        operands = tuple(_bind_condition(c, state) for c in condition.operands)
+        if any(a is not b for a, b in zip(operands, condition.operands)):
+            changes["operands"] = operands
+    return replace(condition, **changes) if changes else condition
+
+
+def _bind_trigger_conditions(ability: Ability, state: _State) -> Ability:
+    """"At the beginning of each opponent's upkeep, if *that player* has two
+    or fewer cards in hand" (Lavaborn Muse)."""
+    trigger = ability.trigger if ability.kind is AbilityKind.TRIGGERED else None
+    if trigger is None:
+        return ability
+    changes = {}
+    for name in ("trigger_if", "intervening_if"):
+        asked = getattr(trigger, name)
+        bound = _bind_condition(asked, state)
+        if bound is not asked:
+            changes[name] = bound
+    return replace(ability, trigger=replace(trigger, **changes)) if changes else ability
+
+
+def _asks_about_the_defender(node) -> bool:
+    """Whether any condition in the IR is about "defending player"."""
+    if isinstance(node, (tuple, list)):
+        return any(_asks_about_the_defender(item) for item in node)
+    if not dataclasses.is_dataclass(node) or isinstance(node, type):
+        return False
+    if (
+        isinstance(node, Condition)
+        and node.players is not None
+        and node.players.scope is PlayerScope.DEFENDING_PLAYER
+    ):
+        return True
+    return any(_asks_about_the_defender(getattr(node, f.name)) for f in dataclasses.fields(node))
 
 
 def _static_prohibits_the_referred(ability: Ability) -> bool:
@@ -264,6 +341,10 @@ _ASKS_WHETHER_DONE = frozenset(
 )
 
 
+#: "It" or "them", as the noun reader has it.
+_THEM = ObjectFilter(remembered=True)
+
+
 def _bind_node(effect: Effect, state: _State) -> Effect:
     kind = effect.kind
     changes: dict = {}
@@ -285,8 +366,24 @@ def _bind_node(effect: Effect, state: _State) -> Effect:
 
     if effect.players is not None and _needs_binding(effect.players):
         changes["players"] = _bind(effect, effect.players, state)
+    if (
+        kind is EffectKind.DAMAGE
+        and effect.players is None
+        and effect.targets == _THEM
+        and (state.obj is None or state.them_is_player)
+        and isinstance(state.player, PlayerFilter)
+    ):
+        # "Whenever an opponent draws a card, this creature deals 1 damage to
+        # *them*" (Razorkin Needlehead): the damage reader takes "them" for
+        # objects, and only a player has been named - or the one object named
+        # ("an artifact", Vengeful Tracker) would be "it".
+        changes.update(players=state.player, targets=None)
     if effect.actor is not None and _needs_binding(effect.actor):
         raise Unbound("player reference on a replacement's actor")
+    if effect.condition is not None:
+        asked = _bind_condition(effect.condition, state)
+        if asked is not effect.condition:
+            changes["condition"] = asked
     if effect.restrictions and kind is EffectKind.RESTRICTION:
         bound = []
         for restriction in effect.restrictions:
