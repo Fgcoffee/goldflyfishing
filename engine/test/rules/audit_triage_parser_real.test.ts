@@ -470,7 +470,7 @@ describe("cards that didn't read (roadmap: cards that don't read yet)", () => {
         .filter((o) => o.kind === 1 /* token */)
         .map((o) => characteristicsOf(b.game, o).name);
     };
-    expect(swarmTokens(2)).toEqual(["Insect"]); // 3 lands: the Insect
+    expect(swarmTokens(2)).toEqual(["Insect Token"]); // 3 lands: the Insect
     expect(swarmTokens(5)).toEqual(["Scute Swarm"]); // 6 lands: a copy, instead
   });
 
