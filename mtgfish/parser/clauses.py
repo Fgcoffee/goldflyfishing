@@ -11361,6 +11361,13 @@ def _choose_target(stream: Stream) -> Effect | None:
     targets, targeted = parse_target(stream)
     if targets is None or not targeted:
         return None
+    after = stream.mark()
+    stream.skip_punct(",")
+    if stream.at_phrase("then roll"):
+        # "..., then roll a d20" (Delina): the results table isn't read, so
+        # the named kind for a target chosen for later keeps the whole.
+        return None
+    stream.reset(after)
     return Effect(EffectKind.NOTHING, targets=targets, is_targeted=True, text="choose target")
 
 

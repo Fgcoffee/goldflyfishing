@@ -94,3 +94,11 @@ def test_from_your_graveyard_is_said_once_for_both():
 def test_its_owner_does_both():
     *_, clue = read("Choose target creature. Its owner shuffles it into their library, then investigates.")
     assert clue.players.scope is PlayerScope.OWNER_OF
+
+
+def test_a_target_for_a_dice_roll_keeps_its_named_kind(card_db):
+    """"Choose target creature, then roll a d20" (Spiked Pit Trap)."""
+    from mtgfish.parser.compile import parse_card
+
+    rules = {e.rule for a in parse_card(card_db.lookup("Spiked Pit Trap")).faces[0].abilities for x in a.effects for e in x.walk()}
+    assert "choose-targets-for-later" in rules
