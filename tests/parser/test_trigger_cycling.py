@@ -79,6 +79,13 @@ def test_a_player_cycles_a_card():
     assert t.players.scope is not PlayerScope.YOU
 
 
+def test_cycle_another_card_for_the_first_time_each_turn():
+    # Valiant Rescuer: the first card you cycle this turn (CR 603.2).
+    t, whole = _read("Whenever you cycle another card for the first time each turn, create a 1/1 white Human Soldier creature token.")
+    assert whole and t.ordinal == 1 and t.subject.other_than_source
+    assert t.event_kinds == frozenset({EventKind.CYCLED})
+
+
 def test_cast_or_cycle_this():
     t, whole = _read("When you cast or cycle this, draw a card.")
     assert whole
@@ -91,8 +98,6 @@ def test_cast_or_cycle_this():
     [
         # Typed: what the card was is not asked (yet).
         "Whenever you cycle a creature card, draw a card.",
-        # A count of cycles this turn.
-        "Whenever you cycle a card for the first time each turn, draw a card.",
         # The second half is a dies trigger from another zone.
         "When you cycle this card and when this creature dies, draw a card.",
     ],
