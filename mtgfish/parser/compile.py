@@ -3319,8 +3319,10 @@ def _inert_to_placeholders(ability: Ability) -> Ability:
         )
 
     swapped = tuple(swap(e) for e in ability.effects)
-    if ability.keyword and len(swapped) == 1 and (named := whole(ability.text)) is not None:
-        # "Ward - Collect evidence 4": the keyword reads, its cost is a named kind
+    whole_unread = ability.kind is AbilityKind.STATIC and swapped[0].kind is EffectKind.DUMMY and swapped[0].rule.startswith(UNREAD_PREFIX)
+    if (ability.keyword or whole_unread) and len(swapped) == 1 and (named := whole(ability.text)) is not None:
+        # "Ward - Collect evidence 4": the keyword reads, its cost is a named kind.
+        # "If you would lose the game, instead ...": the outline alone says less.
         flags = body_flags(named.name, ability.text)
         swapped = (Effect(EffectKind.DUMMY, rule=named.name, text=ability.text, keywords=flags),)
     return replace(ability, effects=swapped)

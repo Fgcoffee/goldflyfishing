@@ -18,7 +18,7 @@ import collections
 from dataclasses import replace
 from typing import Callable
 
-from ..rules.cr600_spells_and_abilities.effects import CopyExceptions, Effect, EffectKind, TokenSpec
+from ..rules.cr600_spells_and_abilities.effects import CONTINUOUS_KINDS, CopyExceptions, Effect, EffectKind, TokenSpec
 from ..rules.kernel.enums import CardType, Color, Duration, Supertype, Zone
 from ..rules.kernel.query import (
     ControllerRelation,
@@ -186,6 +186,12 @@ def parse_effects(stream: Stream) -> list[Effect] | None:
     nothing.
     """
     start = stream.mark()
+    otherwise = _otherwise_at(stream)
+    if otherwise is not None:
+        effects = _with_otherwise(stream, otherwise)
+        if effects is not None:
+            return effects
+        stream.reset(start)
     effects = _effect_run(stream, allow_or=False)
     if effects is not None:
         return effects
@@ -226,6 +232,87 @@ def parse_effects(stream: Stream) -> list[Effect] | None:
             text="one of several",
         )
     ]
+
+
+def _otherwise_at(stream: Stream) -> int | None:
+    """Where a sentence of this text starts "Otherwise," (not one in a quotation)."""
+    quoted = False
+    for i in range(stream.pos, len(stream.tokens)):
+        token = stream.tokens[i]
+        if token.text == '"':
+            quoted = not quoted
+        elif not quoted and token.lower == "otherwise" and i > stream.pos and stream.tokens[i - 1].text in (".", '"'):
+            return i if i + 1 < len(stream.tokens) and stream.tokens[i + 1].text == "," else None
+    return None
+
+
+def _with_otherwise(stream: Stream, at: int) -> list[Effect] | None:
+    """"If it's a land card, put it onto the battlefield. Otherwise, put that
+    card into your hand." (CR 608.2c): the sentence is the other branch of the
+    question asked just before it.
+
+    Unread, rather than guessed: after "if it's a land card, you *may* put it
+    onto the battlefield", where "otherwise" may be the land kept back too;
+    after two questions in a row ("If it was a creature card, A. If it was a
+    land card, B. Otherwise, C."); where the branch speaks of what the first
+    one targeted, or of "that much"; and where what comes after speaks of
+    "it", which is whatever either branch made it. A static ability's ("...
+    has trample as long as ... . Otherwise, it has hexproof") is not one
+    instruction after another.
+    """
+    head = replace(stream, tokens=stream.tokens[:at])
+    effects = parse_effects(head)
+    if not effects or not head.done:
+        return None
+    asked = effects[-1]
+    if asked.kind not in (EffectKind.CONDITIONAL, EffectKind.IF_YOU_DO) or asked.otherwise or asked.keywords:
+        return None
+    if len(effects) > 1 and effects[-2].kind is asked.kind is EffectKind.CONDITIONAL:
+        return None
+    done = [node for child in asked.children for node in child.walk()]
+    if asked.kind is EffectKind.CONDITIONAL and any(node.kind is EffectKind.OPTIONAL for node in done):
+        return None
+    end, quoted = at, False
+    while end < len(stream.tokens) and (quoted or stream.tokens[end].text != "."):
+        quoted ^= stream.tokens[end].text == '"'
+        end += 1
+    sentence = replace(stream, tokens=stream.tokens[: end + 1], pos=at + 2)
+    other = parse_effects(sentence)
+    if not other or not sentence.done:
+        return None
+    if any(node.is_targeted for node in done) and _speaks_of_it(other):
+        return None
+    named = " ".join(token.lower for token in stream.tokens[at : end])
+    if "that much" in named or "that many" in named:
+        return None
+    others = [node for effect in other for node in effect.walk()]
+    if any(node.kind in CONTINUOUS_KINDS and node.duration is Duration.PERMANENT for node in (*done, *others)):
+        return None
+    inner = asked.children[0] if len(asked.children) == 1 else None
+    if asked.kind is EffectKind.IF_YOU_DO and inner is not None and inner.kind is EffectKind.CONDITIONAL:
+        # "If a land was destroyed this way, A. Otherwise, B.": B when nothing
+        # was destroyed, and when what was is no land.
+        if inner.otherwise or any(node.is_targeted for node in others):
+            return None
+        asked = replace(asked, children=(replace(inner, otherwise=tuple(other)),))
+    effects[-1] = replace(asked, otherwise=tuple(other))
+    stream.pos = min(end + 1, len(stream.tokens))
+    if not stream.done:
+        rest = parse_effects(stream)
+        if rest is None or not stream.done or _speaks_of_it(rest):
+            return None
+        effects.extend(rest)
+    return effects
+
+
+def _speaks_of_it(effects: list[Effect]) -> bool:
+    """Whether any of these is about something named before ("it", "that card")."""
+    return any(
+        spec is not None and spec.remembered
+        for effect in effects
+        for node in effect.walk()
+        for spec in (node.targets, node.damage_source)
+    )
 
 
 def _group_choices(effects: list[Effect], joins: list[str]) -> list[Effect] | None:
@@ -309,6 +396,8 @@ def _effect_run(stream: Stream, *, allow_or: bool, joins: list[str] | None = Non
             effect = parse_effect(stream)
         finally:
             stream.offer_to_another_player = False
+        if effect is None and joined != "or" and "." not in gap_text:
+            effect = _to_another_target(stream, effects)
         if effect is None:
             stream.reset(stuck)
             # Where no clause could match, which is the honest failure point.
@@ -324,6 +413,10 @@ def _effect_run(stream: Stream, *, allow_or: bool, joins: list[str] | None = Non
         # choice" reads as, the "put it onto the battlefield" of a search -
         # did not express one.
         spoken = [e for e in effects if e.players is not None]
+        if same_sentence and not spoken and effects and _said_its_owner(stream, gap):
+            # "Its owner shuffles it into their library, then investigates."
+            # (Blink): the owner does both.
+            spoken = [replace(effects[-1], players=PlayerFilter(PlayerScope.OWNER_OF), is_targeted=False)]
         if spoken and same_sentence:
             effect = _elided_subject(stream.tokens[stuck], effect, spoken[-1])
             if effect is None:
@@ -406,7 +499,7 @@ def _effect_run(stream: Stream, *, allow_or: bool, joins: list[str] | None = Non
         effects[-1:] = _questions_apart(effects[-1])
         if joins is not None:
             joins.extend(["seq"] * (len(effects) - len(joins)))
-    if not effects:
+    if not effects or _named_target_lost(effects):
         return None
     if allow_or and not used_or:
         # Nothing changed, so let the caller keep the ordinary reading.
@@ -428,6 +521,57 @@ _APART_FROM_A_MAY = frozenset(
         EffectKind.NOTHING,
     }
 )
+
+
+#: Marks an instruction done to one more target of the same verb, at the same
+#: time ("Destroy target creature and target land"): "they" names both.
+AND_TARGET = "and target"
+
+_TAKES_ANOTHER_TARGET = frozenset({
+    EffectKind.DESTROY, EffectKind.EXILE, EffectKind.TAP, EffectKind.UNTAP, EffectKind.GOAD, EffectKind.NOTHING, EffectKind.ADD_COUNTERS,
+})
+
+
+def _to_another_target(stream: Stream, effects: list[Effect]) -> Effect | None:
+    """"Destroy target creature *and target land*." (Fumarole): the verb once,
+    each target its own (CR 115.3, 601.2c)."""
+    before = effects[-1] if effects else None
+    if before is None or before.kind not in _TAKES_ANOTHER_TARGET or not before.is_targeted or before.targets is None:
+        return None
+    mark = stream.mark()
+    targets, targeted = parse_target(stream)
+    if targets is None or not targeted:
+        stream.reset(mark)
+        return None
+    return replace(before, targets=targets, keywords=(*(k for k in before.keywords if k != AND_TARGET), AND_TARGET))
+
+
+#: Instructions whose own object a later "it" names instead.
+_NAMES_ANOTHER = frozenset({
+    EffectKind.EXILE, EffectKind.RETURN_TO_HAND, EffectKind.PUT_ONTO_BATTLEFIELD, EffectKind.CREATE_TOKEN, EffectKind.MOVE_ZONE,
+    EffectKind.SEARCH_LIBRARY, EffectKind.REVEAL, EffectKind.LOOK_AT_TOP, EffectKind.SACRIFICE, EffectKind.DISCARD, EffectKind.TAP,
+    EffectKind.UNTAP, EffectKind.DESTROY, EffectKind.ADD_COUNTERS, EffectKind.CAST_WITHOUT_PAYING, EffectKind.COPY_PERMANENT,
+})
+
+
+def _named_target_lost(effects: list[Effect]) -> bool:
+    """"Choose target creature. Exile the top card of your library. You may
+    have this deal damage to *that creature* equal to the exiled card's mana
+    value." (Spark of Creativity): the engine remembers one thing at a time,
+    and by then it is the card. Better unread than aimed at the wrong one."""
+    chosen = next((i for i, e in enumerate(effects) if e.kind is EffectKind.NOTHING and e.is_targeted and e.targets is not None), None)
+    if chosen is None:
+        return False
+    lost = False
+    for effect in effects[chosen + 1 :]:
+        nodes = list(effect.walk())
+        if lost and any(spec is not None and spec.remembered for node in nodes for spec in (node.targets, node.damage_source, node.amount.filter)):
+            return True
+        lost = lost or any(
+            node.kind in _NAMES_ANOTHER and AND_TARGET not in node.keywords and not (node.targets is not None and (node.targets.remembered or node.targets.source_only))
+            for node in nodes
+        )
+    return False
 
 
 def _stands_alone(effect: Effect) -> bool:
@@ -489,7 +633,7 @@ _THIRD_PERSON_VERBS = frozenset(
     {
         "adds", "creates", "discards", "draws", "gains", "gets", "loses",
         "mills", "pays", "reveals", "sacrifices", "scries", "shuffles",
-        "surveils",
+        "surveils", "investigates", "proliferates",
     }
 )
 
@@ -499,6 +643,14 @@ _THIRD_PERSON_VERBS = frozenset(
 #: follow-ups out as the ability's controller, so the land would enter under
 #: the wrong player's control (CR 110.2a) - refused rather than half-read.
 _THIRD_PERSON_MOVERS = frozenset({"exiles", "puts", "searches"})
+
+
+def _said_its_owner(stream: Stream, at: int) -> bool:
+    """Whether the sentence being read, up to ``at``, starts "Its owner"."""
+    start = at
+    while start > 0 and stream.tokens[start - 1].text != ".":
+        start -= 1
+    return stream.tokens[start].lower == "its" and stream.tokens[start + 1].lower == "owner"
 
 
 def _elided_subject(first, effect: Effect, previous: Effect) -> Effect | None:
@@ -1915,6 +2067,18 @@ def _return_to_hand(stream: Stream) -> Effect | None:
     targets, targeted = parse_target(stream)
     if targets is None:
         return None
+    others: list[ObjectFilter] = []
+    while targeted:
+        look = stream.mark()
+        stream.skip_punct(",")
+        stream.accept("and")
+        other, again = parse_target(stream) if stream.mark() != look else (None, False)
+        if other is None or not again:
+            stream.reset(look)
+            break
+        others.append(other)
+    if others:
+        return _return_each(stream, [targets, *others])
     # The plural is a different string entirely - the tokenizer keeps a
     # possessive whole, so "owners'" and "owner's" share no prefix - and mass
     # bounce is written in the plural without exception.
@@ -1953,6 +2117,21 @@ def _return_to_hand(stream: Stream) -> Effect | None:
 # ---------------------------------------------------------------------------
 # Permanents
 # ---------------------------------------------------------------------------
+
+
+def _return_each(stream: Stream, specs: list[ObjectFilter]) -> Effect | None:
+    """"Return target creature you control and target creature you don't
+    control to their owners' hands." (Peel from Reality); "Return up to one
+    target instant card and up to one target sorcery card from your graveyard
+    to your hand." - "from your graveyard" is said once, for both."""
+    if not (stream.accept_phrase("to their owners' hands") or stream.accept_phrase("to your hand")):
+        return None
+    last = specs[-1]
+    if Zone.BATTLEFIELD not in last.zones:
+        # "a target creature *card*" names no zone of its own.
+        specs = [s if s.owner is not ControllerRelation.ANY or Zone.GRAVEYARD in s.zones else replace(s, zones=last.zones, owner=last.owner) for s in specs]
+    each = [Effect(EffectKind.RETURN_TO_HAND, targets=s, is_targeted=True, keywords=(AND_TARGET,) if i else (), text="return to hand") for i, s in enumerate(specs)]
+    return Effect(EffectKind.SEQUENCE, children=tuple(each), text="return each")
 
 
 @clause("tap-untap")
@@ -11114,6 +11293,28 @@ def _of_their_choice(stream: Stream) -> Effect | None:
         stream.reset(mark)
         return None
     return Effect(EffectKind.NOTHING, text="of their choice")
+
+
+@clause("choose-target")
+def _choose_target(stream: Stream) -> Effect | None:
+    """"Choose target creature. You lose 2 life. Until end of turn, that
+    creature gains ..." (Malakir Rebirth): the target is chosen as the spell
+    is cast or the ability put on the stack (CR 601.2c, 115.1), and nothing
+    is done to it yet; what follows calls it "it", "that creature" or "the
+    chosen creature"."""
+    if not stream.accept("choose", "chooses"):
+        return None
+    if not (stream.at("target") or stream.at("another") or stream.at("up")):
+        return None
+    look = stream.mark()
+    who, _ = parse_player_filter(stream)
+    if who is not None and who.scope in (PlayerScope.TARGET_PLAYER, PlayerScope.TARGET_OPPONENT):
+        return Effect(EffectKind.NOTHING, players=who, is_targeted=True, text="choose target")
+    stream.reset(look)
+    targets, targeted = parse_target(stream)
+    if targets is None or not targeted:
+        return None
+    return Effect(EffectKind.NOTHING, targets=targets, is_targeted=True, text="choose target")
 
 
 @clause("modal-inline")

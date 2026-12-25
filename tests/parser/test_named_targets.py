@@ -1,0 +1,91 @@
+""""Choose target creature." as an instruction of its own (CR 601.2c, 115.1),
+"Otherwise, ..." (CR 608.2c), and one verb with several targets (CR 115.3)."""
+
+from __future__ import annotations
+
+import pytest
+
+from mtgfish.parser.clauses import parse_effects
+from mtgfish.parser.tokens import Stream
+from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
+from mtgfish.rules.kernel.enums import CardType, Zone
+from mtgfish.rules.kernel.query import ControllerRelation, PlayerScope
+
+
+def read(text: str):
+    stream = Stream.of(text)
+    effects = parse_effects(stream)
+    return effects if effects and stream.done else None
+
+
+def kinds(text: str) -> list[str] | None:
+    effects = read(text)
+    return effects and [e.kind.name for e in effects]
+
+
+def test_choose_target_creature_targets_and_does_nothing():
+    chosen, *_ = read("Choose target creature. You lose 2 life. Until end of turn, that creature gains flying.")
+    assert chosen.kind is EffectKind.NOTHING and chosen.is_targeted
+    assert chosen.targets.types_all | chosen.targets.types_any == CardType.CREATURE
+
+
+def test_choose_target_opponent():
+    chosen, lose = read("Choose target opponent. That player loses 2 life.")
+    assert chosen.is_targeted and chosen.players.scope is PlayerScope.TARGET_OPPONENT
+    assert lose.kind is EffectKind.LOSE_LIFE
+
+
+@pytest.mark.parametrize("text", [
+    # By then "that creature" is the card exiled, or revealed.
+    "Choose target creature. Exile the top card of your library. This deals 2 damage to that creature.",
+    # Two questions in a row, or a "may" in the first branch: when does "otherwise" hold?
+    "If it was a creature card, create a Treasure token. If it was a land card, draw a card. Otherwise, you gain 3 life.",
+    "If it's a land card, you may put it onto the battlefield tapped. Otherwise, put it into your hand.",
+    # A static ability's "otherwise" is no second instruction.
+    "This creature has trample as long as it has two or fewer oil counters on it. Otherwise, it has hexproof.",
+])
+def test_left_unread(text):
+    assert read(text) is None
+
+
+def test_otherwise_is_the_other_branch():
+    *_, asked = read("Reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put that card into your hand.")
+    assert asked.kind is EffectKind.CONDITIONAL
+    assert [e.kind.name for e in asked.children] == ["PUT_ONTO_BATTLEFIELD"]
+    assert [e.zone for e in asked.otherwise] == [Zone.HAND]
+
+
+def test_otherwise_after_if_you_do_and_what_follows_it():
+    offer, asked, after = read("You may sacrifice two Foods. If you do, draw a card. Otherwise, create three Food tokens. You gain 1 life.")
+    assert (offer.kind, asked.kind, after.kind) == (EffectKind.OPTIONAL, EffectKind.IF_YOU_DO, EffectKind.GAIN_LIFE)
+    assert [e.kind.name for e in asked.otherwise] == ["CREATE_TOKEN"]
+
+
+def test_destroy_two_targets_is_two_targets():
+    first, second = read("Destroy target creature and target land.")
+    assert first.is_targeted and second.is_targeted
+    assert first.targets.types_all | first.targets.types_any == CardType.CREATURE
+    assert second.targets.types_all | second.targets.types_any == CardType.LAND
+
+
+def test_destroy_four_targets():
+    assert kinds("Destroy target artifact, target creature, target enchantment, and target land.") == ["DESTROY"] * 4
+
+
+def test_creature_or_land_is_still_one_target():
+    assert kinds("Destroy target creature or land.") == ["DESTROY"]
+
+
+def test_return_yours_and_theirs():
+    (both,) = read("Return target creature you control and target creature you don't control to their owners' hands.")
+    assert [e.targets.controller for e in both.children] == [ControllerRelation.YOU, ControllerRelation.OPPONENT]
+
+
+def test_from_your_graveyard_is_said_once_for_both():
+    (both,) = read("Return up to one target instant card and up to one target sorcery card from your graveyard to your hand.")
+    assert all(e.targets.zones == frozenset({Zone.GRAVEYARD}) and e.targets.owner is ControllerRelation.YOU for e in both.children)
+
+
+def test_its_owner_does_both():
+    *_, clue = read("Choose target creature. Its owner shuffles it into their library, then investigates.")
+    assert clue.players.scope is PlayerScope.OWNER_OF
