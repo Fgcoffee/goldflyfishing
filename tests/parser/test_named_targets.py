@@ -124,3 +124,10 @@ def test_a_triggers_own_if_covers_all_of_it(card_db):
 
     (ability,) = [a for a in parse_card(card_db.lookup("Loyal Unicorn")).faces[0].abilities if "combat" in a.text]
     assert len(ability.effects) == 1  # CR 603.4
+
+
+def test_otherwise_after_two_questions_is_not_read(card_db):
+    """"If creature, A. If land, B. Otherwise, C.": C is for neither."""
+    from mtgfish.parser.compile import parse_card
+
+    assert not parse_card(card_db.lookup("Misfortune Teller")).fully_parsed
