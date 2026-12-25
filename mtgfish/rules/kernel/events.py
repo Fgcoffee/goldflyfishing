@@ -90,6 +90,13 @@ class EventKind(IntEnum):
     #: CR 716.2: a Class gained a level. ``amount`` is the new level.
     CLASS_LEVEL_GAINED = 87
     SHUFFLED = 88
+    #: CR 702.29c-f: a card was discarded to pay a cycling cost (typecycling
+    #: included). ``object_id`` is the card as it is after the discard -
+    #: "when you cycle this card" triggers from wherever it went - and
+    #: ``player`` who cycled it; ``amount`` the X paid for the cost. Emitted
+    #: once, after the card's DISCARDED, so "cycle or discard" is read as the
+    #: discard alone (CR 702.29d: it triggers once).
+    CYCLED = 89
 
     # -- combat (CR 506-511) -----------------------------------------------
     ATTACKERS_DECLARED = 100

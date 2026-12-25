@@ -767,6 +767,17 @@ export function payActivation(game: Game, source: GameObject, ability: Ability, 
       invalidateAllCharacteristics(game);
       continue;
     }
-    payComponent(game, source.controller, component, source);
+    const cycler = source.controller;
+    payComponent(game, cycler, component, source);
+    if (kind === CostKind.DISCARD && isThisCard(component) && isCyclingAbility(ability)) {
+      // CR 702.29c-f: cycled - the card as it is now (it triggers from where it went).
+      const now = game.objects.get(source.supersededBy) ?? source;
+      emit(game, event(EventKind.CYCLED, { objectId: now.id, player: cycler, amount: xValue }));
+    }
   }
+}
+
+/** CR 702.29a, 702.29e-f: cycling and every typecycling ability ("Islandcycling", "Basic landcycling"). Python `is_cycling_ability`. */
+export function isCyclingAbility(ability: Ability): boolean {
+  return /cycling$/i.test(String(ability.keyword ?? ""));
 }

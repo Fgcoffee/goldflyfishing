@@ -1287,6 +1287,50 @@ things, which I haven't started (for the auditor to decide):
   Beacon). Refused: Orca's "damage equal to its power" from a dies trigger
   (its last known power, CR 608.2h, not checked). Tests:
   `divided_bodies_real.test.ts` (cards in `engine/test/fixtures/divided_bodies_real/`).
+- **Triggers (25 Dec): cycling - the CYCLED event (CR 702.29c-f).** New
+  EventKind CYCLED (89), emitted by both engines' activation payment
+  (`cr601_casting.py` `_pay_activation`, `paying.ts` `payActivation`) once
+  the card is discarded to pay a cycling cost - any ability whose keyword
+  ends in "cycling", so typecycling and landcycling are cycling (CR
+  702.29e-f). It is about the card as it is after the discard (CR 400.7:
+  "when you cycle this card" triggers from wherever it went, CR 702.29c),
+  names the player who cycled it, and carries the X paid as `amount`. It
+  comes after the card's DISCARDED, so the discard is still a discard.
+  Readings (`triggers.py` `_cycle_event`, whole up to the comma):
+  "when you cycle this card / this" (you; works in graveyard, exile,
+  library, command zone - not the hand it left); "whenever you cycle a
+  card / another card"; "whenever a player / an opponent cycles a card";
+  "whenever you cycle or discard a card / another card" is read as
+  DISCARDED alone, which a cycle already is, so it triggers once (CR
+  702.29d); "when you cast or cycle this" is two alternatives, cast on the
+  stack (CR 113.6k) or cycled (CR 603.2) - Python's
+  `_cast_trigger_on_the_stack` now looks into alternatives, as TS's
+  `castAlternativeOnTheStack` did. "When you cycle this card, ... X" with
+  the X not defined by the effect takes the X paid for the cycling cost
+  (`x_of_spell`, CR 107.3e; Shark Typhoon). The X test in the effect now
+  also sees an X in a P/T ("an X/X Shark"), for the cast trigger too.
+  **Refused:** a typed card ("cycle a creature card": what it was is not
+  asked), "for the first time each turn" (Valiant Rescuer), "when you
+  cycle this card and when this creature dies" (Bant Sojourners: the
+  second half is from another zone), Astral Drift's "while" form.
+  Changed (97 cards with "cycle"; 83 change): the
+  `unread-trigger-you-cycle-this / -a / -another / -or`,
+  `unread-trigger-a-player-cycles` placeholders and Drownyard Lurker's and
+  Warped Tusker's approximate-trigger are gone; the 23
+  `cycled-spell-trigger` cards (Decree of Pain, Fractured Sanity,
+  Dismantling Wave, Decree of Justice ...) are now real triggered
+  abilities working from the graveyard rather than the dummy; Radiant
+  Smite's trigger is read and its ", if you weren't the starting player"
+  is an unbuilt placeholder (`unread-triggered-if-you-werent`), as is
+  the effect of 8 others (Valor's Flagship, Shefet Monitor, Reptilian
+  Reflection, Crystalline Resonance, Sanctuary Smasher, Cunning Survivor,
+  Yidaro, Rampaging War Mammoth). Tests: `cycling_triggers_real.test.ts`
+  (Decree of Pain cycled kills 2/2s, cast does not trigger; Shark Typhoon
+  X = 3 makes a 3/3; Drownyard Lurker cast and cycled; Archfiend of Ifnir
+  once per cycle, Ash Barrens' basic landcycling counts; Fleeting Aven on
+  an opponent's cycle; Benalish Partisan not on its own cycle),
+  `tests/rules/test_cycling_triggers.py` (the same in Python),
+  `tests/parser/test_trigger_cycling.py`.
 - **Triggers, list A (24 Dec): "a Doctor spell or creature spell with
   doctor's companion".** A second spell noun after "or" with its article
   left out, read as "a <words>" on its own, whole, up to the comma, and

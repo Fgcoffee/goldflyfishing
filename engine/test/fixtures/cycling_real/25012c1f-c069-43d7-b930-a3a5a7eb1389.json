@@ -1,0 +1,212 @@
+{
+ "ir_version": 2,
+ "oracle_id": "25012c1f-c069-43d7-b930-a3a5a7eb1389",
+ "name": "Dismantling Wave",
+ "card_hash": "4cba4430c01da82aef1107a45a34e4d6",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "25012c1f-c069-43d7-b930-a3a5a7eb1389",
+  "name": "Dismantling Wave",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Dismantling Wave",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "For each opponent, destroy up to one target artifact or enchantment that player controls.\nCycling {6}{W}{W} ({6}{W}{W}, Discard this card: Draw a card.)\nWhen you cycle this card, destroy all artifacts and enchantments.",
+    "colors": 1,
+    "keywords": [
+     "Cycling"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 4156,
+  "scryfall_uri": "https://scryfall.com/card/msc/129/dismantling-wave?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "25012c1f-c069-43d7-b930-a3a5a7eb1389",
+   "name": "Dismantling Wave",
+   "face": 0,
+   "face_name": "Dismantling Wave",
+   "card_hash": "4cba4430c01da82aef1107a45a34e4d6",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 2,
+       "amount": {
+        "$": "Value",
+        "kind": 2,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 3
+        }
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 29,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_any": 9,
+          "controller": 4,
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "up_to": true
+         },
+         "is_targeted": true,
+         "text": "destroy"
+        }
+       ],
+       "text": "for each ..."
+      }
+     ],
+     "text": "For each opponent, destroy up to one target artifact or enchantment that player controls."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       }
+      }
+     ],
+     "text": "Cycling {6}{W}{W}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 6,
+           "text": "{6}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 1,
+           "text": "{W}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 1,
+           "text": "{W}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 11,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "discard this card"
+       }
+      ]
+     },
+     "functions_in": {
+      "$set": [
+       1
+      ]
+     },
+     "keyword": "Cycling"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 29,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_any": 9
+       },
+       "text": "destroy"
+      }
+     ],
+     "text": "When you cycle this card, destroy all artifacts and enchantments.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        89
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "functions_in": {
+       "$set": [
+        0,
+        3,
+        5,
+        6
+       ]
+      },
+      "text": "when you cycle this card"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

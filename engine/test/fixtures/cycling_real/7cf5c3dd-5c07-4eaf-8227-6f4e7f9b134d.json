@@ -1,0 +1,270 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7cf5c3dd-5c07-4eaf-8227-6f4e7f9b134d",
+ "name": "Drownyard Lurker",
+ "card_hash": "96cca3f0adbc9dfce9bbb4b761bc878a",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7cf5c3dd-5c07-4eaf-8227-6f4e7f9b134d",
+  "name": "Drownyard Lurker",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Drownyard Lurker",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 7,
+       "text": "{7}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Eldrazi",
+      "Trilobite"
+     ]
+    },
+    "oracle_text": "Vigilance\nWhen you cast or cycle Drownyard Lurker, create a 0/1 colorless Eldrazi Spawn creature token with \"Sacrifice this token: Add {C}.\"\nCycling {2}{U} ({2}{U}, Discard this card: Draw a card.)",
+    "power": "7",
+    "toughness": "7",
+    "keywords": [
+     "Vigilance",
+     "Cycling"
+    ],
+    "produced_mana": [
+     "C"
+    ]
+   }
+  ],
+  "mana_value": 7,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 13371,
+  "scryfall_uri": "https://scryfall.com/card/mh3/3/drownyard-lurker?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7cf5c3dd-5c07-4eaf-8227-6f4e7f9b134d",
+   "name": "Drownyard Lurker",
+   "face": 0,
+   "face_name": "Drownyard Lurker",
+   "card_hash": "96cca3f0adbc9dfce9bbb4b761bc878a",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Vigilance",
+     "keyword": "Vigilance"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "subtypes": [
+         "Eldrazi",
+         "Spawn"
+        ],
+        "toughness": {
+         "$": "Value",
+         "constant": 1
+        },
+        "abilities": [
+         {
+          "$": "Ability",
+          "kind": 1,
+          "effects": [
+           {
+            "$": "Effect",
+            "kind": 120,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "mana_produced": [
+             "{C}"
+            ],
+            "text": "add {C}"
+           }
+          ],
+          "text": "Sacrifice this token : Add {C} .",
+          "cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "kind": 10,
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "filter": {
+              "$": "ObjectFilter",
+              "source_only": true
+             },
+             "text": "sacrifice this"
+            }
+           ]
+          },
+          "is_mana_ability": true
+         }
+        ]
+       },
+       "text": "create token"
+      }
+     ],
+     "text": "When you cast or cycle this, create a 0/1 colorless Eldrazi Spawn creature token with \"Sacrifice this token: Add {C}.\"",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        20,
+        89
+       ]
+      },
+      "alternatives": [
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          20
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "whenever a player casts a spell"
+       },
+       {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          89
+         ]
+        },
+        "subject": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "functions_in": {
+         "$set": [
+          0,
+          3,
+          5,
+          6
+         ]
+        },
+        "text": "when you cycle this card"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        0,
+        3,
+        5,
+        6
+       ]
+      },
+      "text": "whenever a player casts a spell or when you cycle this card"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       }
+      }
+     ],
+     "text": "Cycling {2}{U}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 2,
+           "text": "{2}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 2,
+           "text": "{U}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 11,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "discard this card"
+       }
+      ]
+     },
+     "functions_in": {
+      "$set": [
+       1
+      ]
+     },
+     "keyword": "Cycling"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
