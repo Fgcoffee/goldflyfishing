@@ -94,7 +94,7 @@ import { moveObject, removeFromZone } from "../zones";
 import { linkedObjects } from "../cr100_game_concepts/actions";
 import { chooseNewTargets, copyPermanent, copySpell, MAY_CHOOSE_NEW_TARGETS, transform } from "../cr700_additional_rules/faces";
 import { canPayCost, payCost } from "./paying";
-import { animationOf, quotedAnimationOf, COPY_THE_SPELL_CAST, ITS_SPELL_IS_SAFE, makeTokenCopies, manaProductionFactor, nextTimeShieldOf, protectionColour, searchingForbidden, protectionGrant, resolveDummy, tagMana, withColourLimit } from "../dummies";
+import { animationOf, attackRequirementThisTurn, quotedAnimationOf, requireAttackThisTurn, COPY_THE_SPELL_CAST, ITS_SPELL_IS_SAFE, makeTokenCopies, manaProductionFactor, nextTimeShieldOf, protectionColour, searchingForbidden, protectionGrant, resolveDummy, tagMana, withColourLimit } from "../dummies";
 import { Act, registerStandingRequirement, requirement } from "../cr500_turn_structure/restrictions";
 import { commanderColorIdentity } from "../cr903_commander/color_identity";
 import { emit, eventsEmitted } from "../emit";
@@ -2426,6 +2426,11 @@ registerExecutor(ir("EffectKind.DUMMY"), (resolution, effect) => {
     const made = makeTokenCopies(resolution.game, resolution.controller, resolution.source, effect, objectsOf(resolution, effect));
     for (const id of made) recordLink(resolution.game, resolution.source, id, linkOf(resolution)); // CR 607.2c
     if (made.length > 0) resolution.remembered = made;
+    return;
+  }
+  if (effect.rule === "attack-requirement" && attackRequirementThisTurn(effect)) {
+    // CR 508.1d, 611.2c: "attacks this turn if able", settled on these objects now (rules/dummies.ts).
+    requireAttackThisTurn(resolution.game, objectsOf(resolution, effect));
     return;
   }
   if (effect.rule === "doesnt-untap-next-untap-step") {

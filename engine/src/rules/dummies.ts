@@ -161,6 +161,36 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "attack-block-alone-restriction": (e) => aloneRestrictionOf(String(e.text ?? "")) !== null,
 };
 
+// -- attack-requirement: "... attack(s) this turn if able" ---------------------------------
+
+/**
+ * The resolving form (for the parser): DUMMY rule "attack-requirement" with
+ * `targets` naming the objects (a target, or a group such as "creatures
+ * your opponents control"), text ending "attack(s) this turn if able".
+ * Other wordings ("attacks you", "attacks target opponent", "attacks or
+ * blocks", "each combat") are refused.
+ */
+export function attackRequirementThisTurn(effect: Effect): boolean {
+  if (effect.targets == null) return false;
+  const t = String(effect.text ?? "").trim().replace(/\.$/, "").toLowerCase();
+  return /\battacks? this turn if able$/.test(t) && !/\battacks? (you|target|that|a player|each)\b|\bor blocks?\b/.test(t);
+}
+const ATTACK_REQ_KEY = (obj: GameObject): string => `placeholder|attack-requirement|${obj.id}@${obj.enteredBatch}`;
+
+/**
+ * CR 508.1d: a requirement to attack, settled on these objects as the
+ * effect resolves (CR 611.2c: objects that come later aren't affected),
+ * until the turn ends. Kept by the engine, not as a granted ability, so a
+ * creature that loses its abilities still has it. A new object after a
+ * zone change does not (CR 400.7: keyed by its entry).
+ */
+export function requireAttackThisTurn(game: Game, objects: readonly GameObject[]): void {
+  for (const obj of objects) if (obj.zone === Zone.BATTLEFIELD) game.turnHistory.set(ATTACK_REQ_KEY(obj), 1);
+}
+export function attacksThisTurnIfAble(game: Game, obj: GameObject): boolean {
+  return game.turnHistory.has(ATTACK_REQ_KEY(obj));
+}
+
 // -- discards-counted-cards ----------------------------------------------------------------
 
 const handSwapOf = (text: string): "greatest" | "minusOne" | null => {

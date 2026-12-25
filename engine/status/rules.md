@@ -2116,6 +2116,21 @@ things, which I haven't started (for the auditor to decide):
   spells (Mirror Strike, Kor Chant, Harm's Way, Captain's Maneuver ...),
   the untapped Bodyguards, Treacherous Link (to a player): 7 of 21 texts (4
   of 17 wordings). Test: `damage_redirect_real.test.ts`.
+- **attack-requirement, engine form (25 Dec), for the parser to read into.**
+  DUMMY rule `attack-requirement` with `targets` (a target, or a group such
+  as "creatures your opponents control", read as for any effect on
+  objects) and the text ending "attack(s) this turn if able". As it
+  resolves, the objects then on the battlefield get a requirement until
+  the turn ends (CR 508.1d; CR 611.2c, so a creature that arrives later
+  is not bound). The engine keeps it in the turn's history, keyed by the
+  object's entry: losing all abilities doesn't end it, and a new object
+  after a zone change doesn't have it (CR 400.7). combat.ts `mustAttack`
+  reads it. Refused: "attacks you", "attacks target opponent", "attacks or
+  blocks", "each combat", and any text without `targets`. The kind is not
+  in IMPLEMENTED_DUMMIES / ENGINE_IMPLEMENTED yet, because no IR has
+  `targets` today; add it to both lists and to UNDERSTOOD
+  (`attackRequirementThisTurn`) with the parser change. Test:
+  `attack_requirement.test.ts` (hand-built IR).
 - **Built: `action-amount-replacement`, the token wordings** (25 Dec).
   Academy Manufactor ("If you would create a Clue, Food, or Treasure
   token, instead create one of each": each such token becomes one of each,
@@ -2133,6 +2148,8 @@ things, which I haven't started (for the auditor to decide):
     DELAYED_TRIGGER(your next upkeep)[PAY_COST(cost), IF_YOU_DONT[
     PLAYER_LOSES(you)]]. The engine half has run since 28 Nov
     (`pact_upkeep.test.ts`, hand-built IR, real turns). CR 603.7, 117.3.
+  - **Superseded (25 Dec, later):** the engine now keeps the requirement
+    itself; see "attack-requirement, engine form" below.
   - `attack-requirement`, "Target creature attacks this turn if able"
     (Basandra, 7 cards) and "Creatures your opponents control attack this
     turn if able" (Bident of Thassa): the engine's attack requirement

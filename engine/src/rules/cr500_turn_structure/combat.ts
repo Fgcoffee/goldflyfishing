@@ -11,7 +11,7 @@
  * (CR 510.4), checked at that moment. Blocked stays blocked (CR 509.1h).
  */
 
-import { attackConditionHolds, attacksDespiteDefender, attacksOnlyAlone, blockCapacity, cantAttackAlone, cantBlockAlone, combatLimits, hasPlaceholder, minimumBlockers, staticGoaders } from "../dummies";
+import { attackConditionHolds, attacksThisTurnIfAble, attacksDespiteDefender, attacksOnlyAlone, blockCapacity, cantAttackAlone, cantBlockAlone, combatLimits, hasPlaceholder, minimumBlockers, staticGoaders } from "../dummies";
 import type { Ability, Effect } from "../../ir";
 import { CardType, Color, Duration, Phase, Step } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -530,6 +530,7 @@ function goadersOf(game: Game, obj: GameObject): ReadonlySet<PlayerId> {
 /** CR 508.1e: goad (CR 701.38) and "attacks each combat if able". */
 function mustAttack(game: Game, obj: GameObject): boolean {
   if (goadersOf(game, obj).size > 0) return true;
+  if (attacksThisTurnIfAble(game, obj)) return true; // Basandra, Bident of Thassa (rules/dummies.ts)
   return hasKeyword(charsOf(game, obj), "Attacks each combat if able");
 }
 
