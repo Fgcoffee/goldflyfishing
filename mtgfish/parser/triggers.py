@@ -1555,9 +1555,11 @@ def _cycle_event(stream: Stream, players) -> TriggerCondition | None:
     CR 702.29c); "a card", "another card" (CYCLED, CR 702.29c, 702.29f);
     "or discard(s) a card / another card" - every discard, cycling one
     included, so the DISCARDED event alone: it triggers once for a cycled
-    card (CR 702.29d). Null, with nothing consumed, for anything else
-    ("for the first time each turn", "this card or cycle another card while
-    ...")."""
+    card (CR 702.29d). "... for the first time each turn" (Valiant
+    Rescuer) is the first CYCLED by that player this turn, whenever it was
+    (CR 603.2: the engines count each event kind per player per turn).
+    Null, with nothing consumed, for anything else ("this card or cycle
+    another card while ...")."""
     look = stream.mark()
     if stream.accept_phrase("this card") or stream.accept("this"):
         if players is None or players.scope is not PlayerScope.YOU or not stream.at(","):
@@ -1568,6 +1570,7 @@ def _cycle_event(stream: Stream, players) -> TriggerCondition | None:
     if not discards:
         stream.reset(look)
     spec, batched = _event_subject(stream)
+    ordinal = 0 if discards else _first_time_each_turn(stream)
     if spec is None or spec is _UNREADABLE or batched or not stream.at(","):
         stream.reset(look)
         return None
@@ -1583,6 +1586,7 @@ def _cycle_event(stream: Stream, players) -> TriggerCondition | None:
         subject=spec,
         players=players,
         text="whenever a player cycles or discards a card" if discards else "whenever a player cycles a card",
+        **({"ordinal": ordinal} if ordinal else {}),
     )
 
 

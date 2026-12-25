@@ -1310,9 +1310,17 @@ things, which I haven't started (for the auditor to decide):
   (`x_of_spell`, CR 107.3e; Shark Typhoon). The X test in the effect now
   also sees an X in a P/T ("an X/X Shark"), for the cast trigger too.
   **Refused:** a typed card ("cycle a creature card": what it was is not
-  asked), "for the first time each turn" (Valiant Rescuer), "when you
-  cycle this card and when this creature dies" (Bant Sojourners: the
-  second half is from another zone), Astral Drift's "while" form.
+  asked), "when you cycle this card and when this creature dies" (the
+  five Sojourners: the halves work in different zones, and a dies event
+  names the card in the graveyard too, so the cycle half's zones would
+  let it fire twice), Astral Drift's "while" form, Complicate (its "you
+  may counter target spell unless ..." does not read in a trigger, so
+  it keeps `cycled-spell-trigger`). **Later (25 Dec):** "whenever you
+  cycle another card for the first time each turn" (Valiant Rescuer) is
+  `ordinal` 1 on CYCLED - the first cycle by you this turn, including one
+  before it was on the battlefield (CR 603.2; both engines already count
+  every event kind per player per turn). 141 cards with "cycle" or "first
+  time each turn": 1 changed (Valiant Rescuer).
   Changed (97 cards with "cycle"; 83 change): the
   `unread-trigger-you-cycle-this / -a / -another / -or`,
   `unread-trigger-a-player-cycles` placeholders and Drownyard Lurker's and
@@ -1328,7 +1336,8 @@ things, which I haven't started (for the auditor to decide):
   (Decree of Pain cycled kills 2/2s, cast does not trigger; Shark Typhoon
   X = 3 makes a 3/3; Drownyard Lurker cast and cycled; Archfiend of Ifnir
   once per cycle, Ash Barrens' basic landcycling counts; Fleeting Aven on
-  an opponent's cycle; Benalish Partisan not on its own cycle),
+  an opponent's cycle; Benalish Partisan not on its own cycle; Valiant
+  Rescuer only on the first cycle of the turn),
   `tests/rules/test_cycling_triggers.py` (the same in Python),
   `tests/parser/test_trigger_cycling.py`.
 - **Triggers, list A (24 Dec): "a Doctor spell or creature spell with
