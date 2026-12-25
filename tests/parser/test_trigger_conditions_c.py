@@ -465,3 +465,16 @@ def test_draw_your_first_card_during_each_of_your_draw_steps(card_db):
     assert trigger.ordinal == 0
     assert trigger.trigger_if.kind is ConditionKind.FIRST_DRAW_IN_OWN_DRAW_STEP
     assert trigger.players.scope is PlayerScope.YOU
+
+
+def test_token_tapped_and_attacking_that_player(card_db):
+    from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind as _EK
+
+    surfer = _ability(card_db, "Stampede Surfer", "Whenever")
+    (create,) = surfer.effects[0].children
+    assert create.kind is _EK.CREATE_TOKEN
+    assert create.token.attacking_player.scope is PlayerScope.THAT_PLAYER
+    sword = _ability(card_db, "Seraphic Greatsword", "Whenever")
+    assert sword.effects[0].token.attacking_player.scope is PlayerScope.ATTACKED_PLAYER
+    # "that player or a planeswalker they control" is a choice: unread.
+    assert _dummies(_ability(card_db, "Adeline, Resplendent Cathar", "Whenever"))

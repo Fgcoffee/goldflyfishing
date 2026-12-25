@@ -1294,9 +1294,23 @@ def _do_create_token(resolution: Resolution, effect: Effect) -> None:
             for original in copy_originals(resolution, effect)
         ]
     made: list = []
+    named = (
+        _players(resolution, replace(effect, players=spec.attacking_player))
+        if spec.attacking_player is not None
+        else None
+    )
     for player_id, card in (
         (player_id, card) for player_id in _players(resolution, effect) for card in cards
     ):
+        # "... tapped and attacking that player" (CR 508.4): that one player,
+        # if it's an opponent the token can attack; else it isn't attacking.
+        defender = None
+        if named is not None:
+            defender = (
+                named[0]
+                if len(named) == 1 and named[0] in resolution.game.opponents(player_id)
+                else NO_PLAYER
+            )
         created = create_tokens(
             resolution.game,
             spec,
@@ -1304,6 +1318,7 @@ def _do_create_token(resolution: Resolution, effect: Effect) -> None:
             count,
             source=resolution.source,
             card=card,
+            defender=defender,
         )
         # CR 607.2c: "tokens created with this" are these and no others.
         for token in created:

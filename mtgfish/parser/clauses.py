@@ -2934,7 +2934,19 @@ def _token_effect(stream: Stream, maker, amount: Value) -> Effect | None:
     # says, which isn't read here.
     if spec.tapped and stream.accept_phrase("and attacking"):
         spec = replace(spec, attacking=True)
-    if spec.attacking and stream.at("that", "a", "the", "you", "target"):
+    attacking_player = None
+    if spec.attacking and spec.tapped and stream.at("that"):
+        # "... that's tapped and attacking *that player*" (Seraphic Greatsword,
+        # Stampede Surfer's "that opponent"): the player named before, bound
+        # like any "that player" (CR 508.4). "That player or a planeswalker
+        # they control" is a choice, not read here.
+        look = stream.mark()
+        stream.next()
+        if stream.accept("player", "opponent") and not stream.at("or"):
+            attacking_player = PlayerFilter(PlayerScope.REFERRED_PLAYER)
+        else:
+            stream.reset(look)
+    if spec.attacking and attacking_player is None and stream.at("that", "a", "the", "you", "target"):
         return None
     keywords, abilities = _token_abilities(stream)
     # "... token with flying" is read by the *noun* reader, which takes
@@ -2969,7 +2981,10 @@ def _token_effect(stream: Stream, maker, amount: Value) -> Effect | None:
     types = _token_types(spec)
     if types is None:
         return None
-    return _token(spec, types, power, toughness, keywords, abilities, maker, amount)
+    made = _token(spec, types, power, toughness, keywords, abilities, maker, amount)
+    if made is not None and attacking_player is not None:
+        made = replace(made, token=replace(made.token, attacking_player=attacking_player))
+    return made
 
 
 def _token(spec, types, power, toughness, keywords, abilities, maker, amount) -> Effect | None:

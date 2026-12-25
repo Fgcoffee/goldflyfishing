@@ -98,7 +98,6 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Bird",
         "subtypes": [
          "Bird"
         ],

@@ -52,6 +52,7 @@ import {
   livingPlayers,
   logRecord,
   nextPlayer,
+  opponents,
   permanents,
   player,
   releasePlayer,
@@ -1749,11 +1750,15 @@ registerExecutor(ir("EffectKind.CREATE_TOKEN"), (resolution, effect) => {
   let cards: (unknown | null)[] = [null];
   if (spec.copy_of != null) cards = copyOriginals(resolution, effect).map((original) => copyTokenCard(game, original, spec));
   const made: ObjectId[] = [];
+  const named = spec.attacking_player != null ? playersOf(resolution, { ...effect, players: spec.attacking_player }) : null;
   for (const pid of playersOf(resolution, effect)) {
     // "Each player creates a 1/1 Cat for each untapped Forest they control."
     const theirs = constantOf(effect.amount ?? { $: "Value" }) !== null ? count : Math.max(0, amountFor(resolution, effect, pid, count));
+    // "... tapped and attacking that player" (CR 508.4): that one player, if
+    // it's an opponent the token can attack; else it isn't attacking. Python `_do_create_token`.
+    const defender = named === null ? undefined : named.length === 1 && opponents(game, pid).includes(named[0]!) ? named[0]! : NO_PLAYER;
     for (const card of cards) {
-      const created = createTokens(game, spec, pid, theirs, { source: resolution.source, ...(card !== null ? { card } : {}) });
+      const created = createTokens(game, spec, pid, theirs, { source: resolution.source, ...(card !== null ? { card } : {}), ...(defender !== undefined ? { defender } : {}) });
       for (const token of created) recordLink(game, resolution.source, token.id, linkOf(resolution)); // CR 607.2c
       made.push(...created.map((t) => t.id));
     }
