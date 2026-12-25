@@ -153,7 +153,7 @@ Reading every placeholder for real is the long route to 100%. The one-stretch ph
 
 | | whole pool (32,220) | top 5,000 | top 1,000 |
 |---|---|---|---|
-| old parser, fully read | 24,543 (76.2%) | 3,867 (77.6%) | 906 (91.6%) |
+| old parser, fully read | 24,542 (76.2%) | 3,867 (77.6%) | 906 (91.6%) |
 | mesh, fully read, no placeholders | 27,341 (84.9%) | 4,293 (86.1%) | 937 (94.7%) |
 | mesh, working | 21,736 (67.5%) | 3,461 (69.4%) | 878 (88.8%) |
 | **mesh, read with named placeholders** | **32,141 (99.8%)** | **4,973 (99.8%)** | **988 (99.9%)** |

@@ -242,12 +242,4 @@ describe("two questions in a row (CR 608.2c, F182)", () => {
     expect(satchel("Grizzly Bears").life).toBe(0);
     expect(satchel("Grizzly Bears").play).toHaveLength(1);
   });
-
-  it("Fires of Victory: the damage, not kicked", () => {
-    const b = board();
-    const bear = b.play("Grizzly Bears", 1);
-    for (let i = 0; i < 2; i += 1) b.hand("Forest");
-    cast(b, "Fires of Victory", [[bear.id]]);
-    expect(inPlay(b, 1)).toEqual([]);
-  });
 });

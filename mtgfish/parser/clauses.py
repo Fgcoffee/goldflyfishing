@@ -588,36 +588,24 @@ def _stands_alone(effect: Effect) -> bool:
 
 
 def _not_asked_here(effect: Effect, index: int) -> bool:
-    """Whether the sentence at ``index`` of "If <question>, A. B." is outside
-    the question (CR 608.2c, auditor's F182). "If it's a creature card, A. If
-    it's a land card, B." (Druidic Satchel) asks the same sort of thing twice,
-    side by side; and "If this spell was kicked, draw a card. This deals
-    damage ..." (Fires of Victory) goes on with something that speaks of
-    nothing before it. A trigger's own "if" ("At the beginning of combat, if
-    you control your commander, A. B.") covers all of it (CR 603.4), so any
-    other question is left as read."""
+    """Whether the instruction at ``index`` of "If <question>, A. B." is a
+    question of its own (CR 608.2c, auditor's F182): "If it's a creature
+    card, A. If it's a land card, B." (Druidic Satchel) asks the same sort of
+    thing twice, side by side. A trigger's own "if" ("At the beginning of
+    combat, if another Human entered ..., A. Then if you control six or more
+    Humans, B.") covers all of it (CR 603.4), so a different question is left
+    as read; so is an instruction without one, which may belong to the same
+    sentence ("put a +1/+1 counter on this creature and you gain 1 life",
+    Scavenging Ooze)."""
     from ..rules.kernel.query import ConditionKind
 
     asked, child = effect.condition, effect.children[index]
     if effect.text != "if" or effect.keywords:
         return False
-    if child.kind is EffectKind.CONDITIONAL and child.text == "if" and not child.keywords:
-        plain = [c.operands[0].kind if c.kind is ConditionKind.NOT and c.operands else c.kind for c in (asked, child.condition)]
-        return plain[0] is plain[1]
-    if asked.kind not in (ConditionKind.WAS_KICKED, ConditionKind.REMEMBERED_MATCHES):
+    if child.kind is not EffectKind.CONDITIONAL or child.text != "if" or child.keywords:
         return False
-    if any(c.kind is EffectKind.OPTIONAL for c in effect.children[:index]):
-        return False
-    return not any(
-        node.kind in _ANSWERS or node.kind in (EffectKind.NOTHING, EffectKind.DUMMY)
-        or any(spec is not None and spec.remembered for spec in (node.targets, node.damage_source, node.amount.filter))
-        for later in effect.children[index:]
-        for node in later.walk()
-    )
-
-
-#: Sentences that ask about what was just done.
-_ANSWERS = frozenset({EffectKind.IF_YOU_DO, EffectKind.IF_YOU_DONT, EffectKind.REFLEXIVE_TRIGGER, EffectKind.CONDITIONAL, EffectKind.PERMISSION})
+    plain = [c.operands[0].kind if c.kind is ConditionKind.NOT and c.operands else c.kind for c in (asked, child.condition)]
+    return plain[0] is plain[1]
 
 
 def _questions_apart(effect: Effect) -> list[Effect]:
