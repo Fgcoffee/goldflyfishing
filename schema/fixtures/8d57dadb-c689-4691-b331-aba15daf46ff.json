@@ -67,9 +67,29 @@
      "effects": [
       {
        "$": "Effect",
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "is_targeted": true,
+       "text": "choose target"
+      },
+      {
+       "$": "Effect",
+       "kind": 202,
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "dice_sides": 20,
+       "text": "roll dice"
+      },
+      {
+       "$": "Effect",
        "kind": 998,
-       "rule": "choose-targets-for-later",
-       "text": "choose target creature you control, then roll a d 20."
+       "rule": "die-result-row",
+       "text": "the results table"
       }
      ],
      "text": "Whenever this attacks, choose target creature you control, then roll a d20.",

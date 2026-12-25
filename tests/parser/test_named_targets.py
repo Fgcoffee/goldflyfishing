@@ -95,12 +95,16 @@ def test_its_owner_does_both():
     assert clue.players.scope is PlayerScope.OWNER_OF
 
 
-def test_a_target_for_a_dice_roll_keeps_its_named_kind(card_db):
-    """"Choose target creature, then roll a d20" (Spiked Pit Trap)."""
-    from mtgfish.parser.compile import parse_card
+def test_a_target_chosen_before_a_dice_roll(card_db):
+    """"Choose target creature, then roll a d20" (Spiked Pit Trap): both rows
+    deal their damage to that creature."""
+    from mtgfish.parser.compile import parse_card, working
 
-    rules = {e.rule for a in parse_card(card_db.lookup("Spiked Pit Trap")).faces[0].abilities for x in a.effects for e in x.walk()}
-    assert "choose-targets-for-later" in rules
+    ability = parse_card(card_db.lookup("Spiked Pit Trap")).faces[0].abilities[-1]
+    assert working(ability)
+    chosen, roll, *rows = ability.effects
+    assert chosen.is_targeted and roll.kind is EffectKind.ROLL_DICE
+    assert all(row.children[0].kind is EffectKind.DAMAGE and row.children[0].targets.remembered for row in rows)
 
 
 def test_two_questions_in_a_row_are_two(card_db):
