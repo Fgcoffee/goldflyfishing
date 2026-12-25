@@ -994,9 +994,8 @@ def _spell_with_x(stream: Stream, spec, ordinal: bool = False):
     look = stream.mark()
     if not stream.accept_phrase("with {X} in its mana cost"):
         return spec
-    effect = [t.text for t in stream.tokens[stream.mark() :]]
     ends = stream.at(",") or (ordinal and stream.at_phrase("each turn"))
-    if not ends or ("X" in effect and not _effect_x_is_spells(stream)):
+    if not ends or (_mentions_x(stream) and not _effect_x_is_spells(stream)):
         stream.reset(look)
         return spec
     return replace(spec, mana_cost_has_x=True)
@@ -1010,10 +1009,16 @@ def _effect_x_is_spells(stream: Stream) -> bool:
     Arthropod). Not when the effect defines X ("where X is", "X is"), sets
     it ("the value of X"), or has an {X} of its own to pay."""
     words = [t.lower for t in stream.tokens[stream.mark() :]]
-    if "x" not in words or "{x}" in words:
+    if not _mentions_x(stream) or "{x}" in words:
         return False
     text = " ".join(words)
     return not re.search(r"\bx (is|are|become|becomes)\b|value of x", text)
+
+
+def _mentions_x(stream: Stream) -> bool:
+    """Whether the rest of the text speaks of an X: the word, or a P/T with
+    one ("an X/X blue Shark", "+X/+0")."""
+    return any(t.lower == "x" or ("/" in t.lower and "x" in t.lower) for t in stream.tokens[stream.mark() :])
 
 
 _CAST_FROM_OWN = frozenset({Zone.HAND, Zone.GRAVEYARD, Zone.LIBRARY})
@@ -1530,15 +1535,18 @@ _UNREADABLE = object()
 _CYCLED_TO = frozenset({Zone.GRAVEYARD, Zone.EXILE, Zone.LIBRARY, Zone.COMMAND})
 
 
-def _cycle_this(players) -> TriggerCondition:
+def _cycle_this(players, x_of_cost: bool = False) -> TriggerCondition:
     """"When you cycle this card" (CR 702.29c): this card, discarded to pay
-    a cycling cost (CYCLED, CR 702.29f for typecycling), by you."""
+    a cycling cost (CYCLED, CR 702.29f for typecycling), by you. With
+    ``x_of_cost``, the effect's X is the X paid for the cycling cost (Shark
+    Typhoon's "create an X/X", CR 107.3e: ``x_of_spell``, the event's X)."""
     return TriggerCondition(
         event_kinds=frozenset({EventKind.CYCLED}),
         subject=ObjectFilter(source_only=True),
         players=players,
         functions_in=_CYCLED_TO,
         text="when you cycle this card",
+        **({"x_of_spell": True} if x_of_cost else {}),
     )
 
 
@@ -1555,7 +1563,7 @@ def _cycle_event(stream: Stream, players) -> TriggerCondition | None:
         if players is None or players.scope is not PlayerScope.YOU or not stream.at(","):
             stream.reset(look)
             return None
-        return _cycle_this(players)
+        return _cycle_this(players, _effect_x_is_spells(stream))
     discards = stream.accept("or") and stream.accept("discard", "discards")
     if not discards:
         stream.reset(look)
@@ -3044,6 +3052,21 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         if stream.accept("or"):
             if stream.accept("copy", "copies"):
                 kinds.add(EventKind.COPIED)
+            elif stream.accept("cycle") and (stream.accept_phrase("this card") or stream.accept("this")) and stream.at(","):
+                # "When you cast or cycle this" (Drownyard Lurker): cast on
+                # the stack (CR 113.6k) or cycled, from wherever it went (CR
+                # 702.29c) - either triggers it (CR 603.2).
+                cast = _player_event(Stream.of("cast this spell ,"), players)
+                if cast is None or players is None or players.scope is not PlayerScope.YOU:
+                    stream.reset(look)
+                    return None
+                cycled = _cycle_this(players)
+                return TriggerCondition(
+                    event_kinds=cast.event_kinds | cycled.event_kinds,
+                    alternatives=(cast, cycled),
+                    functions_in=_CYCLED_TO,
+                    text=f"{cast.text} or {cycled.text}",
+                )
             else:
                 stream.reset(look)
 
@@ -3100,7 +3123,7 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         # "put a +1/+1 counter on it": the target the spell has (see above).
         remembers = spec.targets_matching is not None and _effect_names_target(stream)
         # "put X +1/+1 counters on it": the spell's X (CR 107.3e).
-        x_of_spell = spec.mana_cost_has_x is True and "X" in [t.text for t in stream.tokens[stream.mark() :]]
+        x_of_spell = spec.mana_cost_has_x is True and _effect_x_is_spells(stream)
         event_state = extra_if
         if meanwhile is not None:
             event_state = meanwhile if event_state is None else Condition(

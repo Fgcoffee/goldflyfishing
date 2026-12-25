@@ -1,0 +1,161 @@
+{
+ "ir_version": 2,
+ "oracle_id": "58257464-278e-45fa-8e0b-bcd9a7500bc1",
+ "name": "Ash Barrens",
+ "card_hash": "17e3c9cc65d12ab650799fbd2fc7098c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "58257464-278e-45fa-8e0b-bcd9a7500bc1",
+  "name": "Ash Barrens",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Ash Barrens",
+    "mana_cost": {
+     "$": "ManaCost"
+    },
+    "has_mana_cost": false,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 16
+    },
+    "oracle_text": "{T}: Add {C}.\nBasic landcycling {1} ({1}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+    "keywords": [
+     "Landcycling",
+     "Basic landcycling",
+     "Typecycling",
+     "Cycling"
+    ],
+    "produced_mana": [
+     "C"
+    ]
+   }
+  ],
+  "mana_value": 0,
+  "color_identity": 0,
+  "commander_legal": true,
+  "edhrec_rank": 211,
+  "scryfall_uri": "https://scryfall.com/card/tmc/60/ash-barrens?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "58257464-278e-45fa-8e0b-bcd9a7500bc1",
+   "name": "Ash Barrens",
+   "face": 0,
+   "face_name": "Ash Barrens",
+   "card_hash": "17e3c9cc65d12ab650799fbd2fc7098c",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "mana_produced": [
+        "{C}"
+       ],
+       "text": "add {C}"
+      }
+     ],
+     "text": "{T}: Add {C}.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 1,
+        "text": "{T}"
+       }
+      ]
+     },
+     "is_mana_ability": true
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 23,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 16,
+        "supertypes_all": 1,
+        "zones": {
+         "$set": [
+          0
+         ]
+        },
+        "count": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "search your library for a card"
+      }
+     ],
+     "text": "Basic landcycling {1}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 1,
+           "text": "{1}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 11,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "discard this card"
+       }
+      ]
+     },
+     "functions_in": {
+      "$set": [
+       1
+      ]
+     },
+     "keyword": "Basic landcycling"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

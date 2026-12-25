@@ -1,0 +1,192 @@
+{
+ "ir_version": 2,
+ "oracle_id": "cf32524e-0df9-4af8-9371-84feeb0a86c6",
+ "name": "Fractured Sanity",
+ "card_hash": "96da4198de428c49dc904acea6f91ef5",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "cf32524e-0df9-4af8-9371-84feeb0a86c6",
+  "name": "Fractured Sanity",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Fractured Sanity",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Each opponent mills fourteen cards.\nCycling {1}{U} ({1}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, each opponent mills four cards.",
+    "colors": 2,
+    "keywords": [
+     "Mill",
+     "Cycling"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 2057,
+  "scryfall_uri": "https://scryfall.com/card/clb/722/fractured-sanity?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "cf32524e-0df9-4af8-9371-84feeb0a86c6",
+   "name": "Fractured Sanity",
+   "face": 0,
+   "face_name": "Fractured Sanity",
+   "card_hash": "96da4198de428c49dc904acea6f91ef5",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "mill-described-amount",
+       "text": "Each opponent mills fourteen cards."
+      }
+     ],
+     "text": "Each opponent mills fourteen cards."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       }
+      }
+     ],
+     "text": "Cycling {1}{U}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 1,
+           "text": "{1}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 2,
+           "text": "{U}"
+          }
+         ]
+        }
+       },
+       {
+        "$": "CostComponent",
+        "kind": 11,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "discard this card"
+       }
+      ]
+     },
+     "functions_in": {
+      "$set": [
+       1
+      ]
+     },
+     "keyword": "Cycling"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 22,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 3
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 4
+       },
+       "text": "mill"
+      }
+     ],
+     "text": "When you cycle this card, each opponent mills four cards.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        89
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "functions_in": {
+       "$set": [
+        0,
+        3,
+        5,
+        6
+       ]
+      },
+      "text": "when you cycle this card"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

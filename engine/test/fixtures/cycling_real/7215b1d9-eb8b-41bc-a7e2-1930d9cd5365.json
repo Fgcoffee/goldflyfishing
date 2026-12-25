@@ -1,0 +1,122 @@
+{
+ "ir_version": 2,
+ "oracle_id": "7215b1d9-eb8b-41bc-a7e2-1930d9cd5365",
+ "name": "Fleeting Aven",
+ "card_hash": "9a0a34d48435c0aa09923b5edb6e54ef",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "7215b1d9-eb8b-41bc-a7e2-1930d9cd5365",
+  "name": "Fleeting Aven",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Fleeting Aven",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Bird",
+      "Wizard"
+     ]
+    },
+    "oracle_text": "Flying\nWhenever a player cycles a card, return this creature to its owner's hand.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 2,
+    "keywords": [
+     "Flying"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 32345,
+  "scryfall_uri": "https://scryfall.com/card/ons/83/fleeting-aven?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "7215b1d9-eb8b-41bc-a7e2-1930d9cd5365",
+   "name": "Fleeting Aven",
+   "face": 0,
+   "face_name": "Fleeting Aven",
+   "card_hash": "9a0a34d48435c0aa09923b5edb6e54ef",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 32,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "return to hand"
+      }
+     ],
+     "text": "Whenever a player cycles a card, return this creature to its owner's hand.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        89
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "zones": {
+        "$set": []
+       },
+       "count": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 2
+      },
+      "text": "whenever a player cycles a card"
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

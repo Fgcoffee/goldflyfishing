@@ -174,7 +174,10 @@ def _source_for(
 def _cast_trigger_on_the_stack(obj: GameObject, trigger) -> bool:
     """CR 113.6k: "when you cast this spell" can't trigger from the
     battlefield - the object is a spell when it is cast - so it functions on
-    the stack, whatever zones the ability otherwise works in."""
+    the stack, whatever zones the ability otherwise works in - also as one
+    half of "when you cast or cycle this" (TS `castAlternativeOnTheStack`)."""
+    if any(_cast_trigger_on_the_stack(obj, alternative) for alternative in trigger.alternatives):
+        return True
     return (
         obj.zone is Zone.STACK
         and EventKind.CAST_SPELL in trigger.event_kinds
@@ -1066,9 +1069,14 @@ def put_triggers_on_stack(game: Game) -> int:
             trigger_event=entry.event,
         )
         if ability.trigger is not None and ability.trigger.x_of_spell:
-            # CR 107.3e: the X of the spell it refers to, as that was cast.
-            spell = game.objects.get(getattr(entry.event, "object_id", NO_OBJECT))
-            stack_object.x_value = spell.x_value if spell is not None else 0
+            # CR 107.3e: the X of the spell it refers to, as that was cast -
+            # or, for "when you cycle this card", the X paid for the cycling
+            # cost, which CYCLED carries (CR 702.29c, Shark Typhoon).
+            if entry.event.kind is EventKind.CYCLED:
+                stack_object.x_value = entry.event.amount
+            else:
+                spell = game.objects.get(getattr(entry.event, "object_id", NO_OBJECT))
+                stack_object.x_value = spell.x_value if spell is not None else 0
         # CR 603.3d: modes and targets are chosen now, as the ability is put
         # on the stack - not when it triggered and not when it resolves. An
         # ability that finds no legal target is still put on the stack; it is
