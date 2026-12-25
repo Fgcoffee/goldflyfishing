@@ -19,7 +19,7 @@ import { event, EventKind } from "../../kernel/events";
 import { createObject, invalidateAllCharacteristics, invalidateObjects, logRecord, player, type Game } from "../../kernel/game";
 import { ObjectKind, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
-import { NO_OBJECT, type ObjectId, type PlayerId } from "../../kernel/ids";
+import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { emit } from "../emit";
 import { flag, ir, irEqual, list, num, str, strs } from "../ir_read";
 import { enterAttacking } from "../cr500_turn_structure/combat";
@@ -198,7 +198,7 @@ export function createTokens(
   spec: TokenSpec,
   controller: PlayerId,
   count = 1,
-  options: { source?: ObjectId; card?: unknown; applied?: ReadonlySet<ObjectId> } = {},
+  options: { source?: ObjectId; card?: unknown; applied?: ReadonlySet<ObjectId>; defender?: PlayerId } = {},
 ): GameObject[] {
   const source = options.source ?? NO_OBJECT;
   if (count <= 0) return [];
@@ -236,7 +236,10 @@ export function createTokens(
     created.push(obj);
     // CR 508.4: put onto the battlefield attacking - what it attacks is
     // chosen as it enters. It never "attacked" (no ATTACKS event).
-    if (flag(spec.enters_attacking)) enterAttacking(game, obj, { beside: source });
+    // "attacking that player": `defender`, or NO_PLAYER when that one can't be attacked.
+    if (flag(spec.enters_attacking) && options.defender !== NO_PLAYER) {
+      enterAttacking(game, obj, { beside: source, ...(options.defender !== undefined ? { defender: options.defender } : {}) });
+    }
     emit(game, event(EventKind.TOKEN_CREATED, { objectId: obj.id, player: controller, source }));
     emit(game, event(EventKind.ENTERS_BATTLEFIELD, { objectId: obj.id, player: controller }));
   }

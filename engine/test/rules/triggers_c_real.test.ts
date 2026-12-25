@@ -19,6 +19,7 @@ import { legalActions } from "../../src/rules/legality";
 import { moveObject } from "../../src/rules/zones";
 import { hasKeyword } from "../../src/rules/cr200_parts_of_a_card/characteristics";
 import { addCounters, attach, dealDamage, destroy, exile, gainLife, loseLife, sacrifice, tap } from "../../src/rules/cr100_game_concepts/actions";
+import { createTokens } from "../../src/rules/cr100_game_concepts/tokens";
 import { ExtraBoard, extraCard, extraDocument } from "./extra_cards";
 
 function board(): ExtraBoard {
@@ -51,6 +52,10 @@ function resolveAll(b: ExtraBoard): void {
 /** The abilities on the stack whose source is `source`. */
 function triggersFrom(b: ExtraBoard, source: GameObject): number {
   return b.game.stack.filter((id) => b.game.objects.get(id)?.source === source.id).length;
+}
+/** Whom each attacking creature attacks (the combat record). */
+function attackingOf(game: Game): Map<number, number> {
+  return (game.combat as { attacking: Map<number, number> }).attacking;
 }
 function counters(o: GameObject, kind: string): number {
   return (o.counters as Map<string, number> | undefined)?.get?.(kind) ?? 0;
@@ -920,7 +925,12 @@ describe('"if it\'s not their turn", "while you\'re the monarch", "attacks the p
     b.game.players[0]!.life = 20;
     b.game.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map([[bears.id, 1]]) }));
     declareAttackers(b.game);
-    expect(triggersFrom(b, sword)).toBe(0); // its body ("tapped and attacking that player") is unread: off
+    settle(b.game);
+    expect(triggersFrom(b, sword)).toBe(1);
+    resolveAll(b); // a 4/4 Angel, tapped and attacking that player (CR 508.4)
+    const angel = [...b.game.objects.values()].find((o) => o.zone === Zone.BATTLEFIELD && isToken(o))!;
+    expect(angel.tapped).toBe(true);
+    expect(attackingOf(b.game).get(angel.id)).toBe(1);
     const attack = event(EventKind.ATTACKS, { objectId: bears.id, player: 0, amount: 1, data: [0] });
     expect(conditionMet(b.game, sword, trigger, attack)).toBe(true);
     b.game.players[0]!.life = 41;
@@ -930,7 +940,7 @@ describe('"if it\'s not their turn", "while you\'re the monarch", "attacks the p
 
 describe('"whenever you sacrifice this or another creature"', () => {
   function treasures(b: ExtraBoard): number {
-    return [...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && isToken(o) && b.chars(o).name === "Treasure").length;
+    return [...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && isToken(o) && b.chars(o).name.startsWith("Treasure")).length;
   }
 
   it("Kingpin: sacrificing another creature makes two Treasures, once each turn", () => {
@@ -1031,5 +1041,76 @@ describe('"that player may pay ... If the player does"', () => {
       expect(now(b.game, island).tapped).toBe(pays);
       expect(now(b.game, mine).tapped).toBe(false);
     }
+  });
+});
+
+describe('"whenever you create one or more tokens for the first time each turn"', () => {
+  const treasure = { $: "TokenSpec", name: "Treasure", types: 1, subtypes: ["Treasure"] } as never;
+
+  it("Akim: the turn's first batch of tokens triggers it once; a later batch, its own Bird or an opponent's tokens don't", () => {
+    const b = board();
+    const akim = b.play("Akim, the Soaring Wind", 0);
+    b.game.turnHistory.clear();
+    createTokens(b.game, treasure, 1, 2); // an opponent's
+    settle(b.game);
+    expect(triggersFrom(b, akim)).toBe(0);
+    createTokens(b.game, treasure, 0, 2);
+    settle(b.game);
+    expect(triggersFrom(b, akim)).toBe(1);
+    resolveAll(b); // its Bird is a token too: not the first
+    expect(b.game.stack.length).toBe(0);
+    createTokens(b.game, treasure, 0, 1);
+    settle(b.game);
+    expect(triggersFrom(b, akim)).toBe(0);
+    b.game.turnHistory.clear(); // a new turn
+    createTokens(b.game, treasure, 0, 1);
+    settle(b.game);
+    expect(triggersFrom(b, akim)).toBe(1);
+  });
+});
+
+describe('"whenever you draw your first card during each of your draw steps"', () => {
+  it("Wiretapping: your draw step's first card triggers it once; its own draw, a later draw or an opponent's draw step don't", () => {
+    const b = board();
+    const tapping = b.play("Wiretapping", 0);
+    for (const p of [0, 1]) for (let i = 0; i < 10; i += 1) createObject(b.game, extraCard("Forest"), p, Zone.LIBRARY);
+    b.game.turnHistory.clear();
+    draw(b.game, 0, 1); // main phase, before the draw step: not in it
+    settle(b.game);
+    expect(triggersFrom(b, tapping)).toBe(0);
+    b.game.phase = Phase.BEGINNING;
+    b.game.step = Step.DRAW;
+    turnBasedActions(b.game, Step.DRAW, DEFAULT_TURN_OPTIONS);
+    settle(b.game);
+    expect(triggersFrom(b, tapping)).toBe(1);
+    const hand = b.game.players[0]!.hand.length;
+    resolveAll(b);
+    expect(b.game.players[0]!.hand.length).toBe(hand + 1);
+    expect(b.game.stack.length).toBe(0); // the card it draws isn't the first
+    b.game.activePlayer = 1;
+    b.game.turnHistory.clear();
+    turnBasedActions(b.game, Step.DRAW, DEFAULT_TURN_OPTIONS);
+    settle(b.game);
+    expect(triggersFrom(b, tapping)).toBe(0);
+  });
+});
+
+describe('"for each opponent, create a token that\'s tapped and attacking that opponent"', () => {
+  it("Stampede Surfer: one Boar for each opponent, each attacking that opponent, whichever player it attacks", () => {
+    const b = new ExtraBoard(4);
+    b.game.activePlayer = 0;
+    for (const p of b.game.players) b.game.agents.set(p.id, new PassingAgent());
+    const surfer = b.play("Stampede Surfer", 0);
+    b.game.phase = Phase.COMBAT;
+    b.game.step = Step.DECLARE_ATTACKERS;
+    b.game.agents.set(0, Object.assign(new PassingAgent(), { declareAttackers: () => new Map([[surfer.id, 2]]) }));
+    declareAttackers(b.game);
+    settle(b.game);
+    expect(triggersFrom(b, surfer)).toBe(1);
+    resolveAll(b);
+    const boars = [...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && isToken(o));
+    expect(boars.length).toBe(3);
+    expect(boars.every((o) => o.tapped && o.controller === 0)).toBe(true);
+    expect(boars.map((o) => attackingOf(b.game).get(o.id)).sort()).toEqual([1, 2, 3]);
   });
 });

@@ -58,7 +58,7 @@
    "face": 0,
    "face_name": "Seraphic Greatsword",
    "card_hash": "884ed1f3772941270afa8229a54c1bb8",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -94,9 +94,39 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-triggered-attacking-that-player",
-       "text": "attacking that player ."
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "subtypes": [
+         "Angel"
+        ],
+        "colors": 1,
+        "power": {
+         "$": "Value",
+         "constant": 4
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 4
+        },
+        "keywords": [
+         "flying"
+        ],
+        "enters_tapped": true,
+        "enters_attacking": true,
+        "attacking_player": {
+         "$": "PlayerFilter",
+         "scope": 13020
+        }
+       },
+       "text": "create token"
       }
      ],
      "text": "Whenever equipped creature attacks the player with the most life or tied for most life, create a 4/4 white Angel creature token with flying that's tapped and attacking that player.",
@@ -164,24 +194,8 @@
      "keyword": "Equip"
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Whenever equipped creature attacks the player with the most life or tied for most life, create a 4/4 white Angel creature token with flying that's tapped and attacking that player.",
-     "reason": "not fully consumed",
-     "consumed": 28,
-     "remaining": [
-      "attacking",
-      "that",
-      "player",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

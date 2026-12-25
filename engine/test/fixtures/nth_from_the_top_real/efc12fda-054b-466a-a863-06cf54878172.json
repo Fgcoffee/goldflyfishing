@@ -1,0 +1,93 @@
+{
+ "ir_version": 2,
+ "oracle_id": "efc12fda-054b-466a-a863-06cf54878172",
+ "name": "Oust",
+ "card_hash": "b615e89baa2b6f7249aff1c1967cb77f",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "efc12fda-054b-466a-a863-06cf54878172",
+  "name": "Oust",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Oust",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Put target creature into its owner's library second from the top. Its controller gains 3 life.",
+    "colors": 1
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 16656,
+  "scryfall_uri": "https://scryfall.com/card/clu/67/oust?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "efc12fda-054b-466a-a863-06cf54878172",
+   "name": "Oust",
+   "face": 0,
+   "face_name": "Oust",
+   "card_hash": "b615e89baa2b6f7249aff1c1967cb77f",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 0,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 34,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount2": {
+        "$": "Value",
+        "constant": 2
+       },
+       "is_targeted": true,
+       "text": "put into library nth from the top"
+      },
+      {
+       "$": "Effect",
+       "kind": 51,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13003
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "text": "gain life"
+      }
+     ],
+     "text": "Put target creature into its owner's library second from the top. Its controller gains 3 life."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

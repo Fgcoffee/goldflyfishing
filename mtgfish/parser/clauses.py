@@ -2934,7 +2934,19 @@ def _token_effect(stream: Stream, maker, amount: Value) -> Effect | None:
     # says, which isn't read here.
     if spec.tapped and stream.accept_phrase("and attacking"):
         spec = replace(spec, attacking=True)
-    if spec.attacking and stream.at("that", "a", "the", "you", "target"):
+    attacking_player = None
+    if spec.attacking and spec.tapped and stream.at("that"):
+        # "... that's tapped and attacking *that player*" (Seraphic Greatsword,
+        # Stampede Surfer's "that opponent"): the player named before, bound
+        # like any "that player" (CR 508.4). "That player or a planeswalker
+        # they control" is a choice, not read here.
+        look = stream.mark()
+        stream.next()
+        if stream.accept("player", "opponent") and not stream.at("or"):
+            attacking_player = PlayerFilter(PlayerScope.REFERRED_PLAYER)
+        else:
+            stream.reset(look)
+    if spec.attacking and attacking_player is None and stream.at("that", "a", "the", "you", "target"):
         return None
     keywords, abilities = _token_abilities(stream)
     # "... token with flying" is read by the *noun* reader, which takes
@@ -2969,7 +2981,10 @@ def _token_effect(stream: Stream, maker, amount: Value) -> Effect | None:
     types = _token_types(spec)
     if types is None:
         return None
-    return _token(spec, types, power, toughness, keywords, abilities, maker, amount)
+    made = _token(spec, types, power, toughness, keywords, abilities, maker, amount)
+    if made is not None and attacking_player is not None:
+        made = replace(made, token=replace(made.token, attacking_player=attacking_player))
+    return made
 
 
 def _token(spec, types, power, toughness, keywords, abilities, maker, amount) -> Effect | None:
@@ -8031,8 +8046,22 @@ def _put_on_library(stream: Stream) -> Effect | None:
     if not stream.accept("put", "puts"):
         return None
     targets, targeted = parse_target(stream)
-    if targets is None and not stream.accept("it", "them"):
-        return None
+    if targets is None and not stream.accept("it"):
+        if not stream.accept("them"):
+            return None
+    elif (nth := _nth_from_the_top(stream)) and (targets is None or targets.count in (None, 1)):
+        # "Put target nonland permanent into its owner's library third from
+        # the top" (Teferi, Hero of Dominaria; the God-Eternals' "it"): one
+        # object, placed with N - 1 cards above it, or on the bottom of a
+        # library with fewer than N cards (CR 401.7).
+        return Effect(
+            EffectKind.PUT_ON_LIBRARY,
+            targets=targets,
+            players=YOU,
+            is_targeted=targeted,
+            amount2=Value.of(nth),
+            text="put into library nth from the top",
+        )
     if not stream.accept("on"):
         return None
     stream.accept("the")
@@ -8056,6 +8085,22 @@ def _put_on_library(stream: Stream) -> Effect | None:
         keywords=("bottom", *order) if bottom else order,
         text="put on library",
     )
+
+
+def _nth_from_the_top(stream: Stream) -> int:
+    """"into its owner's library third from the top": N (second to tenth),
+    else 0 with nothing read."""
+    from .tokens import ORDINALS
+
+    look = stream.mark()
+    if _library_words(stream, "into"):
+        n = ORDINALS.get(stream.peek().lower, 0)
+        if n >= 2:
+            stream.next()
+            if stream.accept_phrase("from the top"):
+                return n
+    stream.reset(look)
+    return 0
 
 
 # ---------------------------------------------------------------------------
