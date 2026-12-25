@@ -1344,11 +1344,11 @@
        {
         "$": "Effect",
         "kind": 998,
-        "rule": "unread-inert-if-would-instead",
-        "text": "if ... would ..., ... instead"
+        "rule": "graveyard-replacement",
+        "text": "If a card would be put into your graveyard from anywhere this turn, exile that card instead."
        }
       ],
-      "kind": 0,
+      "kind": 3,
       "text": "If a card would be put into your graveyard from anywhere this turn, exile that card instead."
      }
     ],
@@ -1356,7 +1356,7 @@
     "face": 0,
     "face_name": "Yawgmoth's Will",
     "failures": [],
-    "fully_read": false,
+    "fully_read": true,
     "ir_version": 2,
     "name": "Yawgmoth's Will",
     "oracle_id": "322f0459-f394-44f0-977b-55fd0cbe0712"

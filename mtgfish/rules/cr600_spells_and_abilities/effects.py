@@ -641,6 +641,9 @@ class Effect:
     #: CR 706.2: added to the natural result to give the result. Modifiers
     #: from other sources are continuous effects and do not live here.
     dice_modifier: int = 0
+    #: CR 706.2, the same for a modifier worked out as the die is rolled:
+    #: "roll a d20 and add the number of cards in your hand".
+    dice_add: Value | None = None
     #: CR 706.6: how many of the lowest rolls to ignore, as "ignore the lowest
     #: roll" asks. An ignored roll never happened, so nothing triggers on it.
     dice_ignore_lowest: int = 0

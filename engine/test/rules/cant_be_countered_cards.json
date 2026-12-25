@@ -2185,7 +2185,6 @@
         "token": {
          "$": "TokenSpec",
          "colors": 16,
-         "name": "Ape",
          "power": {
           "$": "Value",
           "constant": 3

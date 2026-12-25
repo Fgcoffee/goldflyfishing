@@ -22,7 +22,7 @@ from .errors import ParseFailure
 from .normalize import normalize
 from .permissions import standing
 from .split import Line, LineKind, split_abilities
-from .nouns import REVEALED_AS_A_COST
+from .nouns import OWN_NAME, REVEALED_AS_A_COST
 from .tokens import Stream
 from .triggers import parse_trigger
 
@@ -149,9 +149,10 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
 
     anchors: set[str] = set()
     REVEALED_AS_A_COST.set(False)
+    OWN_NAME.set(face.name)
     #: The last spell paragraph read whole, and where its ability is.
     spell_line: tuple[Line, int] | None = None
-    for line in split_abilities(text, is_permanent=is_permanent):
+    for line in _with_results_tables(split_abilities(text, is_permanent=is_permanent), is_permanent):
         failed = len(result.failures)
         header = re.fullmatch(r"as this(?: [a-z]+)? enters, choose ([A-Za-z']+) or ([A-Za-z']+)\.", line.text, re.I)
         if header:
@@ -179,6 +180,10 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
                 # Recognised, not implemented: no longer a parse failure.
                 del result.failures[failed:]
                 ability = [recognised]
+        elif len(ability) == 1 and any(n.kind is EffectKind.UNPARSED for e in ability[0].effects for n in e.walk()):
+            # Read but for one sentence ("If this land would enter, sacrifice
+            # a Plains instead. If you do, ..."): a kind that names it whole says more.
+            ability = [_dummy(line, is_permanent=is_permanent) or ability[0]]
         read_spell = (
             line.kind is LineKind.SPELL
             and len(ability) == 1
@@ -279,6 +284,38 @@ def _spell_instead(spell_line: tuple[Line, int] | None, line: Line, *, is_perman
     return ability
 
 
+#: "10 - 19 | Create two Treasure tokens.", "15+ | ...", "20 | ...".
+_RESULTS_ROW = re.compile(r"\d+(?: ?- ?\d+|\+| or less)? \| .")
+_LAST_ACTIVATE_ONLY = re.compile(r"(.*[.\"])( Activate only [^.]*\.)$", re.S)
+
+
+def _with_results_tables(lines: list[Line], is_permanent: bool) -> list[Line]:
+    """The rows under "roll a d20" joined to it: the roll and its table are
+    one ability (CR 706.3b). Only where the whole can be read; otherwise each
+    row stays a line of its own, named as such."""
+    out: list[Line] = []
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        rows = index + 1
+        while rows < len(lines) and _RESULTS_ROW.match(lines[rows].text):
+            rows += 1
+        table = [row.text for row in lines[index + 1 : rows]]
+        index = rows
+        if not table:
+            out.append(line)
+            continue
+        only = _LAST_ACTIVATE_ONLY.match(line.text)
+        said, tail = only.groups() if only else (line.text, "")
+        whole = Line(f"{said} | {' | '.join(table)} |{tail}", line.kind, chapters=line.chapters)
+        read = _parse_line(whole, ParsedFace(), is_permanent=is_permanent)
+        if len(read) == 1 and not read[0].unparsed and not has_unread_placeholder(read[0]):
+            out.append(whole)
+        else:
+            out.extend(lines[rows - len(table) - 1 : rows])
+    return out
+
+
 def _anchored_line(line: Line, anchors: set[str], result: ParsedFace, *, is_permanent: bool):
     """"• Khans - At the beginning of your draw step, ..." after "As this
     enchantment enters, choose Khans or Dragons." (the Sieges): an ability
@@ -356,6 +393,20 @@ def _on_the_stack(ability: Ability) -> Ability:
     )
 
 
+def _named_static(ability: Ability) -> Ability | None:
+    """The registered whole-ability kind for a static ability ("if this would
+    be put into a graveyard from anywhere, exile it instead"): the shape the
+    rules session builds, as if the grammar hadn't read the words at all."""
+    from . import dummies as _dummies
+
+    named = _dummies.whole(ability.text) if ability.kind is AbilityKind.STATIC else None
+    if named is None:
+        return None
+    return Ability(
+        AbilityKind.STATIC, effects=(Effect(EffectKind.DUMMY, rule=named.name, text=ability.text),), text=ability.text
+    )
+
+
 def _bind_it(ability: Ability, result: ParsedFace) -> Ability:
     """"It" where nothing has been acted on yet.
 
@@ -398,18 +449,9 @@ def _bind_it(ability: Ability, result: ParsedFace) -> Ability:
         # "deals 1 damage to them" (the player the trigger is about), "a
         # token copy of it" inside a for-each: the engine binds those.
         return ability
-    from . import dummies as _dummies
-
-    named = _dummies.whole(ability.text) if ability.kind is AbilityKind.STATIC else None
+    named = _named_static(ability)
     if named is not None:
-        # A registered whole-ability kind ("if this would be put into a
-        # graveyard from anywhere, exile it instead"): the shape the rules
-        # session builds, as if the grammar hadn't read the words at all.
-        return Ability(
-            AbilityKind.STATIC,
-            effects=(Effect(EffectKind.DUMMY, rule=named.name, text=ability.text),),
-            text=ability.text,
-        )
+        return named
     result.failures.append(
         ParseFailure(ability.text, '"it" names nothing here', rule="static-it")
     )
@@ -528,6 +570,9 @@ def _bind_gate(ability: Ability, result: ParsedFace) -> Ability:
                     for effect, spec in zip(ability.effects, narrowed, strict=True)
                 ),
             )
+    named = _named_static(ability)
+    if named is not None:
+        return named
     result.failures.append(
         ParseFailure(ability.text, '"it" in the condition names nothing here', rule="static-it")
     )
@@ -3762,6 +3807,9 @@ def _bound(text: str, ability: Ability, result: ParsedFace, *, rule: str) -> Abi
     if not _coins_are_flipped_first(settled.effects):
         result.failures.append(ParseFailure(text, "a coin flip's result with no flip before it", rule=rule))
         return Ability.unreadable(text)
+    if not _dice_are_rolled_first(settled.effects, text):
+        result.failures.append(ParseFailure(text, "a die roll's result with no one roll before it", rule=rule))
+        return Ability.unreadable(text)
     if ability.kind is not AbilityKind.SPELL and _hits_all_but_its_dealer(settled.effects):
         result.failures.append(ParseFailure(text, "'each other' than the creature dealing the damage", rule=rule))
         return Ability.unreadable(text)
@@ -3820,38 +3868,59 @@ def _coins_are_flipped_first(effects) -> bool:
     "Flip a coin at end of combat. If you lose the flip, ..." flips it in
     another ability, and "for each blocking creature, flip a coin. If you win
     the flip, ..." has no one flip to ask about."""
-    from dataclasses import fields, is_dataclass
-
     from .clauses import ONE_FLIP
 
+    def of_one(questions, flip) -> bool:
+        return ONE_FLIP not in questions or (not flip.until_loss and flip.amount == Value.of(1))
+
+    return _asked_after(effects, _COIN_VALUES, EffectKind.FLIP_COIN, of_one)
+
+
+def _dice_are_rolled_first(effects, text: str) -> bool:
+    """The same for "the result" of a die roll (CR 706.4), which is one
+    number: of several dice only "the total of those results" is. A "when you
+    do" keeps it (CR 603.12)."""
+
+    def one_number(_questions, roll) -> bool:
+        kept = roll.amount.constant - roll.dice_ignore_lowest if roll.amount.is_constant else 2
+        return kept == 1 or "total of those results" in text
+
+    return _asked_after(
+        effects, frozenset({ValueKind.DIE_ROLL_RESULT}), EffectKind.ROLL_DICE, one_number, keeps=EffectKind.REFLEXIVE_TRIGGER
+    )
+
+
+def _asked_after(effects, values: frozenset, made_by: EffectKind, fits, *, keeps: EffectKind | None = None) -> bool:
+    """Whether every question about ``values`` in the instructions has a
+    ``made_by`` before it, in the same resolution, that ``fits`` it."""
+    from dataclasses import fields, is_dataclass
+
     def asked(node) -> set[str]:
-        """The coin questions in an effect's own fields: their texts."""
+        """The questions in an effect's own fields: their texts."""
         if isinstance(node, (tuple, list, frozenset)):
             return set().union(*(asked(n) for n in node)) if node else set()
         if isinstance(node, (Effect, Ability)) or not is_dataclass(node):
             return set()
-        if getattr(node, "kind", None) in _COIN_VALUES and isinstance(node, Value):
+        if getattr(node, "kind", None) in values and isinstance(node, Value):
             return {""}
         found = set().union(*(asked(getattr(node, f.name)) for f in fields(node)))
         return {getattr(node, "text", "")} if found and hasattr(node, "constraint") and hasattr(node, "operands") else found
 
     ok = True
 
-    def follow(run, flip):
+    def follow(run, made):
         nonlocal ok
         for effect in run:
             questions = set().union(*(asked(getattr(effect, f.name)) for f in fields(effect)))
-            if questions and flip is None:
+            if questions and (made is None or not fits(questions, made)):
                 ok = False
-            if ONE_FLIP in questions and flip is not None and (flip.until_loss or flip.amount != Value.of(1)):
-                ok = False
-            if effect.kind is EffectKind.FLIP_COIN:
-                flip = effect
-            later = effect.kind in _OWN_FLIPS and effect.kind is not EffectKind.REPEAT
-            inside = follow(effect.otherwise, follow(effect.children, None if later else flip))
+            if effect.kind is made_by:
+                made = effect
+            later = effect.kind in _OWN_FLIPS and effect.kind not in (EffectKind.REPEAT, keeps)
+            inside = follow(effect.otherwise, follow(effect.children, None if later else made))
             if effect.kind not in _OWN_FLIPS:
-                flip = inside
-        return flip
+                made = inside
+        return made
 
     follow(effects, None)
     return ok

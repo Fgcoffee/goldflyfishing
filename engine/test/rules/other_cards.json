@@ -2832,9 +2832,7 @@
   "oracle_id": "d709f396-021f-49eb-adb5-374aa790eaae"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 25,
@@ -2970,9 +2968,59 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-activated-until-end-of",
-        "text": "Until end of turn , target creature you control has base power and toughness X/X and becomes a Giant in addition to its other types . Activate only as a sorcery ."
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 1
+          },
+          "amount2": {
+           "$": "Value",
+           "kind": 1
+          },
+          "duration": 1,
+          "is_targeted": true,
+          "kind": 141,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "text": "base power and toughness X/X"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "duration": 1,
+            "is_targeted": true,
+            "keywords": [
+             "Giant"
+            ],
+            "kind": 146,
+            "same_target": true,
+            "targets": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 4
+            },
+            "text": "becomes"
+           }
+          ],
+          "duration": 1,
+          "kind": 0,
+          "text": "becomes"
+         }
+        ],
+        "duration": 1,
+        "kind": 0,
+        "text": "for a duration"
+       },
+       {
+        "$": "Effect",
+        "text": "activate only ..."
        }
       ],
       "kind": 1,
@@ -2983,49 +3031,8 @@
     "card_hash": "08ec9fdafb734d3292ac4bff64ae0e40",
     "face": 0,
     "face_name": "Minsc, Beloved Ranger",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "reason": "not fully consumed",
-      "remaining": [
-       "Until",
-       "end",
-       "of",
-       "turn",
-       ",",
-       "target",
-       "creature",
-       "you",
-       "control",
-       "has",
-       "base",
-       "power",
-       "and",
-       "toughness",
-       "X/X",
-       "and",
-       "becomes",
-       "a",
-       "Giant",
-       "in",
-       "addition",
-       "to",
-       "its",
-       "other",
-       "types",
-       ".",
-       "Activate",
-       "only",
-       "as",
-       "a",
-       "sorcery",
-       "."
-      ],
-      "rule": "activated",
-      "text": "{X}: Until end of turn, target creature you control has base power and toughness X/X and becomes a Giant in addition to its other types. Activate only as a sorcery."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Minsc, Beloved Ranger",
     "oracle_id": "2cd10c6c-f946-457e-9175-92501322f7a5"
@@ -3036,9 +3043,7 @@
   "oracle_id": "2cd10c6c-f946-457e-9175-92501322f7a5"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 12,
@@ -3198,9 +3203,12 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "flip-coin",
-        "text": "flip a coin."
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 203,
+        "text": "flip a coin"
        }
       ],
       "kind": 2,
@@ -3232,12 +3240,6 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-trigger-you-win-a",
-        "text": "Whenever you win a coin flip"
-       },
-       {
-        "$": "Effect",
         "amount": {
          "$": "Value",
          "constant": 2
@@ -3261,37 +3263,23 @@
       "text": "Whenever you win a coin flip, create two tapped Treasure tokens.",
       "trigger": {
        "$": "TriggerCondition",
-       "text": "Whenever you win a coin flip"
+       "event_kinds": {
+        "$set": [
+         705001
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "whenever a player wins a coin flip"
       }
      }
     ],
     "card_hash": "68e1e183cc9efffd36051a70e4031e2a",
     "face": 0,
     "face_name": "Setzer, Wandering Gambler",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "reason": "unreadable trigger condition",
-      "remaining": [
-       "Whenever",
-       "you",
-       "win",
-       "a",
-       "coin",
-       "flip",
-       ",",
-       "create",
-       "two",
-       "tapped",
-       "Treasure",
-       "tokens",
-       "."
-      ],
-      "rule": "trigger",
-      "text": "Whenever you win a coin flip, create two tapped Treasure tokens."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Setzer, Wandering Gambler",
     "oracle_id": "acdd5082-7b3c-4fd3-941b-d19dd72698ec"

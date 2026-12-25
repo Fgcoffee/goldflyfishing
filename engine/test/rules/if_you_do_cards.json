@@ -554,7 +554,6 @@
           "token": {
            "$": "TokenSpec",
            "colors": 4,
-           "name": "Zombie",
            "power": {
             "$": "Value",
             "constant": 2
@@ -1867,7 +1866,6 @@
             "text": "create token",
             "token": {
              "$": "TokenSpec",
-             "name": "Treasure",
              "subtypes": [
               "Treasure"
              ],
@@ -1920,7 +1918,6 @@
             "token": {
              "$": "TokenSpec",
              "colors": 16,
-             "name": "Insect",
              "power": {
               "$": "Value",
               "constant": 1
@@ -1979,7 +1976,6 @@
             "text": "create token",
             "token": {
              "$": "TokenSpec",
-             "name": "Blood",
              "subtypes": [
               "Blood"
              ],

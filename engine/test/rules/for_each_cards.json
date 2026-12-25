@@ -448,6 +448,7 @@
          "filter": {
           "$": "ObjectFilter",
           "remembered": true,
+          "this_way": "destroyed",
           "types_all": 4
          },
          "kind": 2
@@ -471,7 +472,6 @@
            "keywords": [
             "flying"
            ],
-           "name": "Spirit",
            "power": {
             "$": "Value",
             "constant": 1
@@ -592,6 +592,7 @@
          "filter": {
           "$": "ObjectFilter",
           "remembered": true,
+          "this_way": "exiled",
           "types_all": 4
          },
          "kind": 2
@@ -615,7 +616,6 @@
            "keywords": [
             "flying"
            ],
-           "name": "Sphinx",
            "power": {
             "$": "Value",
             "constant": 4
@@ -963,6 +963,7 @@
          "filter": {
           "$": "ObjectFilter",
           "remembered": true,
+          "this_way": "exiled",
           "types_all": 16,
           "zones": {
            "$set": []
@@ -984,7 +985,6 @@
           "text": "create token",
           "token": {
            "$": "TokenSpec",
-           "name": "Treasure",
            "subtypes": [
             "Treasure"
            ],
@@ -1003,6 +1003,7 @@
           "$": "ObjectFilter",
           "colors_any": 2,
           "remembered": true,
+          "this_way": "exiled",
           "zones": {
            "$set": []
           }
@@ -1034,6 +1035,7 @@
           "$": "ObjectFilter",
           "colors_any": 8,
           "remembered": true,
+          "this_way": "exiled",
           "zones": {
            "$set": []
           }
@@ -1254,7 +1256,6 @@
         "token": {
          "$": "TokenSpec",
          "colors": 16,
-         "name": "Cat",
          "power": {
           "$": "Value",
           "constant": 1
@@ -1365,6 +1366,7 @@
          "filter": {
           "$": "ObjectFilter",
           "remembered": true,
+          "this_way": "destroyed",
           "types_all": 4
          },
          "kind": 2
@@ -1577,7 +1579,6 @@
         "token": {
          "$": "TokenSpec",
          "colors": 8,
-         "name": "Hellion",
          "power": {
           "$": "Value",
           "constant": 4
@@ -1611,9 +1612,7 @@
   "oracle_id": "e1894a57-0faa-4e0d-8ab9-e4785f0457a4"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 4,
@@ -1731,13 +1730,33 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-triggered-you-may-put",
-        "text": "you may put her into her owner's library third from the top ."
+        "children": [
+         {
+          "$": "Effect",
+          "amount2": {
+           "$": "Value",
+           "constant": 3
+          },
+          "kind": 34,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "put into library nth from the top"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
        }
       ],
       "kind": 2,
-      "text": "When this dies or is put into exile from the battlefield, you may put her into her owner's library third from the top.",
+      "text": "When this dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.",
       "trigger": {
        "$": "TriggerCondition",
        "event_kinds": {
@@ -1763,31 +1782,8 @@
     "card_hash": "6afc27d330e228a39b69104a793335b0",
     "face": 0,
     "face_name": "God-Eternal Bontu",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 12,
-      "reason": "not fully consumed",
-      "remaining": [
-       "you",
-       "may",
-       "put",
-       "her",
-       "into",
-       "her",
-       "owner's",
-       "library",
-       "third",
-       "from",
-       "the",
-       "top",
-       "."
-      ],
-      "rule": "triggered",
-      "text": "When this dies or is put into exile from the battlefield, you may put her into her owner's library third from the top."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "God-Eternal Bontu",
     "oracle_id": "183891b0-b5ec-47f4-8d09-b9d3cfc4e7f1"
@@ -2039,7 +2035,6 @@
         "text": "create token",
         "token": {
          "$": "TokenSpec",
-         "name": "Treasure",
          "subtypes": [
           "Treasure"
          ],
@@ -2118,9 +2113,7 @@
   "oracle_id": "6754753d-790e-4a95-a150-76741c4a02d4"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 8,
@@ -2232,7 +2225,6 @@
              "text": "create token",
              "token": {
               "$": "TokenSpec",
-              "name": "Treasure",
               "subtypes": [
                "Treasure"
               ],
@@ -2258,7 +2250,6 @@
           }
          ],
          "colors": 8,
-         "name": "Goblin",
          "power": {
           "$": "Value",
           "constant": 2
@@ -2460,12 +2451,72 @@
       "effects": [
        {
         "$": "Effect",
-        "keywords": [
-         "drawback"
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "copy_except": {
+         "$": "CopyExceptions",
+         "abilities": [
+          {
+           "$": "Ability",
+           "keyword": "haste",
+           "kind": 3,
+           "text": "haste"
+          }
+         ]
+        },
+        "is_targeted": true,
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "other_than_source": true,
+         "supertypes_none": 2,
+         "types_all": 4
+        },
+        "text": "create a token copy",
+        "token": {
+         "$": "TokenSpec",
+         "copy_of": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "other_than_source": true,
+          "supertypes_none": 2,
+          "types_all": 4
+         }
+        }
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "sacrifice"
+         }
         ],
-        "kind": 998,
-        "rule": "unread-activated-except-it-has",
-        "text": "except it has haste . Sacrifice it at the beginning of the next end step ."
+        "kind": 213,
+        "text": "later",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           129
+          ]
+         },
+         "text": "at the next end step"
+        }
        }
       ],
       "kind": 1,
@@ -2475,34 +2526,8 @@
     "card_hash": "22e362e21d3c41b4342642499f4a2b14",
     "face": 1,
     "face_name": "Reflection of Kiki-Jiki",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 14,
-      "reason": "not fully consumed",
-      "remaining": [
-       "except",
-       "it",
-       "has",
-       "haste",
-       ".",
-       "Sacrifice",
-       "it",
-       "at",
-       "the",
-       "beginning",
-       "of",
-       "the",
-       "next",
-       "end",
-       "step",
-       "."
-      ],
-      "rule": "activated",
-      "text": "{1}, {T}: Create a token that's a copy of another target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Fable of the Mirror-Breaker // Reflection of Kiki-Jiki",
     "oracle_id": "c0957e5e-c71b-439c-931c-9f55d2f76ace"
@@ -3158,7 +3183,6 @@
         "token": {
          "$": "TokenSpec",
          "colors": 1,
-         "name": "Soldier",
          "power": {
           "$": "Value",
           "constant": 1

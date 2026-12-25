@@ -1,0 +1,2352 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 624,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Treasure"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Ancient Copper Dragon",
+     "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, roll a d20. You create a number of Treasure tokens equal to the result.",
+     "power": "6",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elder",
+       "Dragon"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Ancient Copper Dragon",
+   "oracle_id": "48daee9d-ddaf-410f-8c3a-12fa1064ab56",
+   "scryfall_uri": "https://scryfall.com/card/clb/161/ancient-copper-dragon?utm_source=api"
+  },
+  "card_hash": "cc5751693d0d46878821d5d0d69afb85",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "dice_sides": 20,
+        "kind": 202,
+        "text": "roll dice"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 29
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "subtypes": [
+          "Treasure"
+         ],
+         "types": 1
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature deals combat damage to a player, roll a d20. You create a number of Treasure tokens equal to the result.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         61
+        ]
+       },
+       "source": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this deals combat damage to a player",
+       "to_player": true
+      }
+     }
+    ],
+    "card_hash": "cc5751693d0d46878821d5d0d69afb85",
+    "face": 0,
+    "face_name": "Ancient Copper Dragon",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ancient Copper Dragon",
+    "oracle_id": "48daee9d-ddaf-410f-8c3a-12fa1064ab56"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ancient Copper Dragon",
+  "oracle_id": "48daee9d-ddaf-410f-8c3a-12fa1064ab56"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 2671,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Ancient Bronze Dragon",
+     "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, roll a d20. When you do, put X +1/+1 counters on each of up to two target creatures, where X is the result.",
+     "power": "7",
+     "toughness": "7",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elder",
+       "Dragon"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 7,
+   "name": "Ancient Bronze Dragon",
+   "oracle_id": "8ce74097-97b1-493d-9585-bd1336f95927",
+   "scryfall_uri": "https://scryfall.com/card/clb/214/ancient-bronze-dragon?utm_source=api"
+  },
+  "card_hash": "a188fedcea6c849fbd20eef027fb4b49",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "dice_sides": 20,
+        "kind": 202,
+        "text": "roll dice"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 29
+          },
+          "counter_type": "+1/+1",
+          "is_targeted": true,
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 2
+           },
+           "types_all": 4,
+           "up_to": true
+          },
+          "text": "add counters"
+         }
+        ],
+        "kind": 219,
+        "text": "when you do"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature deals combat damage to a player, roll a d20. When you do, put X +1/+1 counters on each of up to two target creatures, where X is the result.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         61
+        ]
+       },
+       "source": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this deals combat damage to a player",
+       "to_player": true
+      }
+     }
+    ],
+    "card_hash": "a188fedcea6c849fbd20eef027fb4b49",
+    "face": 0,
+    "face_name": "Ancient Bronze Dragon",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ancient Bronze Dragon",
+    "oracle_id": "8ce74097-97b1-493d-9585-bd1336f95927"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ancient Bronze Dragon",
+  "oracle_id": "8ce74097-97b1-493d-9585-bd1336f95927"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 20771,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Velukan Dragon",
+     "oracle_text": "Flying\nWhenever this creature attacks or blocks, roll a six-sided die. This creature gets +X/+0 until end of turn, where X is the result minus 1.",
+     "power": "5",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dragon"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 7,
+   "name": "Velukan Dragon",
+   "oracle_id": "667aef37-a47a-4593-a252-807c02416863",
+   "scryfall_uri": "https://scryfall.com/card/mb2/145/velukan-dragon?utm_source=api"
+  },
+  "card_hash": "efb84aa5fff56a50800c058b08e280a4",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "dice_sides": 6,
+        "kind": 202,
+        "text": "roll dice"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 13,
+         "operands": [
+          {
+           "$": "Value",
+           "kind": 29
+          },
+          {
+           "$": "Value",
+           "constant": 1
+          }
+         ]
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +X/+0"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature attacks or blocks, roll a six-sided die. This creature gets +X/+0 until end of turn, where X is the result minus 1.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101,
+         103
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this does one of two things"
+      }
+     }
+    ],
+    "card_hash": "efb84aa5fff56a50800c058b08e280a4",
+    "face": 0,
+    "face_name": "Velukan Dragon",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Velukan Dragon",
+    "oracle_id": "667aef37-a47a-4593-a252-807c02416863"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Velukan Dragon",
+  "oracle_id": "667aef37-a47a-4593-a252-807c02416863"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 22902,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Non-Human Cannonball",
+     "oracle_text": "When this creature dies, roll a six-sided die. If the result is 4 or less, this creature deals that much damage to you.",
+     "power": "4",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Clown",
+       "Robot"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Non-Human Cannonball",
+   "oracle_id": "d4f3d013-d9e3-47bc-a615-b25f2c932b7c",
+   "scryfall_uri": "https://scryfall.com/card/unf/115/non-human-cannonball?utm_source=api"
+  },
+  "card_hash": "20db39bdcc6684ce49114d8a7bc6c254",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "dice_sides": 6,
+        "kind": 202,
+        "text": "roll dice"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 29
+          },
+          "kind": 50,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "deal damage"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 3,
+          "value": {
+           "$": "Value",
+           "constant": 4
+          }
+         },
+         "kind": 2003,
+         "text": "a value comparison",
+         "value": {
+          "$": "Value",
+          "kind": 29
+         }
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature dies, roll a six-sided die. If the result is 4 or less, this creature deals that much damage to you.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "20db39bdcc6684ce49114d8a7bc6c254",
+    "face": 0,
+    "face_name": "Non-Human Cannonball",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Non-Human Cannonball",
+    "oracle_id": "d4f3d013-d9e3-47bc-a615-b25f2c932b7c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Non-Human Cannonball",
+  "oracle_id": "d4f3d013-d9e3-47bc-a615-b25f2c932b7c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 3643,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Treasure"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hoarding Ogre",
+     "oracle_text": "Whenever this creature attacks, roll a d20.\n1—9 | Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\n10—19 | Create two Treasure tokens.\n20 | Create three Treasure tokens.",
+     "power": "3",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Ogre"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hoarding Ogre",
+   "oracle_id": "faeee3a7-c66c-48d8-a994-12377d3bb729",
+   "scryfall_uri": "https://scryfall.com/card/clb/181/hoarding-ogre?utm_source=api"
+  },
+  "card_hash": "1861b94d858a4e47dc93709734267c79",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "dice_sides": 20,
+        "kind": 202,
+        "text": "roll dice"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "subtypes": [
+            "Treasure"
+           ],
+           "types": 1
+          }
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 20,
+         "operands": [
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 1
+            }
+           },
+           "kind": 2003,
+           "text": "the result was in this range",
+           "value": {
+            "$": "Value",
+            "kind": 29
+           }
+          },
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 3,
+            "value": {
+             "$": "Value",
+             "constant": 9
+            }
+           },
+           "kind": 2003,
+           "text": "the result was in this range",
+           "value": {
+            "$": "Value",
+            "kind": 29
+           }
+          }
+         ],
+         "text": "the result was in this range"
+        },
+        "kind": 1,
+        "text": "results table"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "subtypes": [
+            "Treasure"
+           ],
+           "types": 1
+          }
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 20,
+         "operands": [
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 10
+            }
+           },
+           "kind": 2003,
+           "text": "the result was in this range",
+           "value": {
+            "$": "Value",
+            "kind": 29
+           }
+          },
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 3,
+            "value": {
+             "$": "Value",
+             "constant": 19
+            }
+           },
+           "kind": 2003,
+           "text": "the result was in this range",
+           "value": {
+            "$": "Value",
+            "kind": 29
+           }
+          }
+         ],
+         "text": "the result was in this range"
+        },
+        "kind": 1,
+        "text": "results table"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "subtypes": [
+            "Treasure"
+           ],
+           "types": 1
+          }
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 0,
+          "value": {
+           "$": "Value",
+           "constant": 20
+          }
+         },
+         "kind": 2003,
+         "text": "the result was in this range",
+         "value": {
+          "$": "Value",
+          "kind": 29
+         }
+        },
+        "kind": 1,
+        "text": "results table"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature attacks, roll a d20. | 1 - 9 | Create a Treasure token. | 10 - 19 | Create two Treasure tokens. | 20 | Create three Treasure tokens. |",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     }
+    ],
+    "card_hash": "1861b94d858a4e47dc93709734267c79",
+    "face": 0,
+    "face_name": "Hoarding Ogre",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hoarding Ogre",
+    "oracle_id": "faeee3a7-c66c-48d8-a994-12377d3bb729"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hoarding Ogre",
+  "oracle_id": "faeee3a7-c66c-48d8-a994-12377d3bb729"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 16252,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Weird Insight"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Nothic",
+     "oracle_text": "Weird Insight — When this creature dies, roll a d20.\n1—9 | You draw a card and you lose 1 life.\n10—19 | You draw two cards and you lose 2 life.\n20 | You draw seven cards and you lose 7 life.",
+     "power": "4",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Horror"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Nothic",
+   "oracle_id": "ec8c2927-d857-426e-b81b-c3b1aa81045a",
+   "scryfall_uri": "https://scryfall.com/card/clb/138/nothic?utm_source=api"
+  },
+  "card_hash": "d73c47619c47f3117f372b5f91109d2b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "dice_sides": 20,
+        "kind": 202,
+        "text": "roll dice"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 52,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "lose life"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 20,
+         "operands": [
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 1
+            }
+           },
+           "kind": 2003,
+           "text": "the result was in this range",
+           "value": {
+            "$": "Value",
+            "kind": 29
+           }
+          },
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 3,
+            "value": {
+             "$": "Value",
+             "constant": 9
+            }
+           },
+           "kind": 2003,
+           "text": "the result was in this range",
+           "value": {
+            "$": "Value",
+            "kind": 29
+           }
+          }
+         ],
+         "text": "the result was in this range"
+        },
+        "kind": 1,
+        "text": "results table"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "kind": 52,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "lose life"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 20,
+         "operands": [
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 10
+            }
+           },
+           "kind": 2003,
+           "text": "the result was in this range",
+           "value": {
+            "$": "Value",
+            "kind": 29
+           }
+          },
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 3,
+            "value": {
+             "$": "Value",
+             "constant": 19
+            }
+           },
+           "kind": 2003,
+           "text": "the result was in this range",
+           "value": {
+            "$": "Value",
+            "kind": 29
+           }
+          }
+         ],
+         "text": "the result was in this range"
+        },
+        "kind": 1,
+        "text": "results table"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 7
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 7
+          },
+          "kind": 52,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "lose life"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 0,
+          "value": {
+           "$": "Value",
+           "constant": 20
+          }
+         },
+         "kind": 2003,
+         "text": "the result was in this range",
+         "value": {
+          "$": "Value",
+          "kind": 29
+         }
+        },
+        "kind": 1,
+        "text": "results table"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature dies, roll a d20. | 1 - 9 | You draw a card and you lose 1 life. | 10 - 19 | You draw two cards and you lose 2 life. | 20 | You draw seven cards and you lose 7 life. |",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "d73c47619c47f3117f372b5f91109d2b",
+    "face": 0,
+    "face_name": "Nothic",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Nothic",
+    "oracle_id": "ec8c2927-d857-426e-b81b-c3b1aa81045a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Nothic",
+  "oracle_id": "ec8c2927-d857-426e-b81b-c3b1aa81045a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 9783,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Scry"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Diviner's Portent",
+     "oracle_text": "Roll a d20 and add the number of cards in your hand.\n1—14 | Draw X cards.\n15+ | Scry X, then draw X cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Diviner's Portent",
+   "oracle_id": "119585c7-ddfa-47ed-b2f8-488ebc156222",
+   "scryfall_uri": "https://scryfall.com/card/afc/15/diviners-portent?utm_source=api"
+  },
+  "card_hash": "55e9b67611cf3a162c5f171a5082552c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "dice_add": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "owner": 1,
+          "zones": {
+           "$set": [
+            1
+           ]
+          }
+         },
+         "kind": 2
+        },
+        "dice_sides": 20,
+        "kind": 202,
+        "text": "roll dice"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 1
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 20,
+         "operands": [
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 1
+            }
+           },
+           "kind": 2003,
+           "text": "the result was in this range",
+           "value": {
+            "$": "Value",
+            "kind": 29
+           }
+          },
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 3,
+            "value": {
+             "$": "Value",
+             "constant": 14
+            }
+           },
+           "kind": 2003,
+           "text": "the result was in this range",
+           "value": {
+            "$": "Value",
+            "kind": 29
+           }
+          }
+         ],
+         "text": "the result was in this range"
+        },
+        "kind": 1,
+        "text": "results table"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 1
+          },
+          "kind": 26,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "scry/surveil"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 1
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 15
+          }
+         },
+         "kind": 2003,
+         "text": "the result was in this range",
+         "value": {
+          "$": "Value",
+          "kind": 29
+         }
+        },
+        "kind": 1,
+        "text": "results table"
+       }
+      ],
+      "kind": 0,
+      "text": "Roll a d20 and add the number of cards in your hand. | 1 - 14 | Draw X cards. | 15+ | Scry X, then draw X cards. |"
+     }
+    ],
+    "card_hash": "55e9b67611cf3a162c5f171a5082552c",
+    "face": 0,
+    "face_name": "Diviner's Portent",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Diviner's Portent",
+    "oracle_id": "119585c7-ddfa-47ed-b2f8-488ebc156222"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Diviner's Portent",
+  "oracle_id": "119585c7-ddfa-47ed-b2f8-488ebc156222"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 3422,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Chittering Witch",
+     "oracle_text": "When this creature enters, create a number of 1/1 black Rat creature tokens equal to the number of opponents you have.\n{1}{B}, Sacrifice a creature: Target creature gets -2/-2 until end of turn.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Warlock"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Chittering Witch",
+   "oracle_id": "8b1aa532-4f19-407e-83a5-13b3160ad8c2",
+   "scryfall_uri": "https://scryfall.com/card/tdc/175/chittering-witch?utm_source=api"
+  },
+  "card_hash": "dd7824ce3cc4011f354cc4f5981bcfea",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 18002,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 3
+         }
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 4,
+         "power": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes": [
+          "Rat"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, create a number of 1/1 black Rat creature tokens equal to the number of opponents you have.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 4,
+            "kind": 2,
+            "text": "{B}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "types_all": 4
+         },
+         "kind": 10,
+         "text": "sacrifice"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -2
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": -2
+        },
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "gets -2/-2"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}{B}, Sacrifice a creature: Target creature gets -2/-2 until end of turn."
+     }
+    ],
+    "card_hash": "dd7824ce3cc4011f354cc4f5981bcfea",
+    "face": 0,
+    "face_name": "Chittering Witch",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Chittering Witch",
+    "oracle_id": "8b1aa532-4f19-407e-83a5-13b3160ad8c2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Chittering Witch",
+  "oracle_id": "8b1aa532-4f19-407e-83a5-13b3160ad8c2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 11003,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Deluge of Doom",
+     "oracle_text": "All creatures get -X/-X until end of turn, where X is the number of card types among cards in your graveyard.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Deluge of Doom",
+   "oracle_id": "a81fcdf8-59e7-471d-96ce-f87e656572b1",
+   "scryfall_uri": "https://scryfall.com/card/dsc/18/deluge-of-doom?utm_source=api"
+  },
+  "card_hash": "a6b428c9001e4c3c3f864ed26d22e1cb",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 13,
+         "operands": [
+          {
+           "$": "Value"
+          },
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "owner": 1,
+            "zones": {
+             "$set": [
+              3
+             ]
+            }
+           },
+           "kind": 22001
+          }
+         ]
+        },
+        "amount2": {
+         "$": "Value",
+         "kind": 13,
+         "operands": [
+          {
+           "$": "Value"
+          },
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "owner": 1,
+            "zones": {
+             "$set": [
+              3
+             ]
+            }
+           },
+           "kind": 22001
+          }
+         ]
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "gets -X/-X"
+       }
+      ],
+      "kind": 0,
+      "text": "All creatures get -X/-X until end of turn, where X is the number of card types among cards in your graveyard."
+     }
+    ],
+    "card_hash": "a6b428c9001e4c3c3f864ed26d22e1cb",
+    "face": 0,
+    "face_name": "Deluge of Doom",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Deluge of Doom",
+    "oracle_id": "a81fcdf8-59e7-471d-96ce-f87e656572b1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Deluge of Doom",
+  "oracle_id": "a81fcdf8-59e7-471d-96ce-f87e656572b1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 12627,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Malakir Blood-Priest",
+     "oracle_text": "When this creature enters, each opponent loses X life and you gain X life, where X is the number of creatures in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)",
+     "power": "2",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Vampire",
+       "Cleric"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Malakir Blood-Priest",
+   "oracle_id": "3a3cb6fe-24ef-4c09-8ff8-f303fc472a8b",
+   "scryfall_uri": "https://scryfall.com/card/clb/760/malakir-blood-priest?utm_source=api"
+  },
+  "card_hash": "62029ec57bc8abec8a77782cfe97ca96",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 60
+        },
+        "kind": 52,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 3
+        },
+        "text": "lose life"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 60
+        },
+        "kind": 51,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "gain life"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, each opponent loses X life and you gain X life, where X is the number of creatures in your party.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "62029ec57bc8abec8a77782cfe97ca96",
+    "face": 0,
+    "face_name": "Malakir Blood-Priest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Malakir Blood-Priest",
+    "oracle_id": "3a3cb6fe-24ef-4c09-8ff8-f303fc472a8b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Malakir Blood-Priest",
+  "oracle_id": "3a3cb6fe-24ef-4c09-8ff8-f303fc472a8b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 9419,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flash",
+      "Mill"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Thieves' Guild Enforcer",
+     "oracle_text": "Flash\nWhenever this creature or another Rogue you control enters, each opponent mills two cards.\nAs long as an opponent has eight or more cards in their graveyard, this creature gets +2/+1 and has deathtouch.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Rogue"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Thieves' Guild Enforcer",
+   "oracle_id": "84c0db59-255d-41af-a3d4-3f3548f1195f",
+   "scryfall_uri": "https://scryfall.com/card/j25/493/thieves-guild-enforcer?utm_source=api"
+  },
+  "card_hash": "8682c7864fcd0b1549c477a72b010ddb",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flash",
+      "kind": 3,
+      "text": "Flash"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 22,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 3
+        },
+        "text": "mill"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature or another Rogue you control enters, each opponent mills two cards.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "subtypes_all": [
+         "Rogue"
+        ]
+       },
+       "text": "whenever something enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +2/+1"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "deathtouch",
+          "kind": 3,
+          "text": "deathtouch"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "and has deathtouch"
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 8
+        }
+       },
+       "filter": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": [
+          3
+         ]
+        }
+       },
+       "kind": 19,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 1
+       },
+       "text": "cards in a graveyard"
+      },
+      "text": "As long as an opponent has eight or more cards in their graveyard, this creature gets +2/+1 and has deathtouch."
+     }
+    ],
+    "card_hash": "8682c7864fcd0b1549c477a72b010ddb",
+    "face": 0,
+    "face_name": "Thieves' Guild Enforcer",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Thieves' Guild Enforcer",
+    "oracle_id": "84c0db59-255d-41af-a3d4-3f3548f1195f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Thieves' Guild Enforcer",
+  "oracle_id": "84c0db59-255d-41af-a3d4-3f3548f1195f"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 798,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "text": "{0}"
+       }
+      ]
+     },
+     "name": "Ornithopter",
+     "oracle_text": "Flying",
+     "power": "0",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Thopter"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Ornithopter",
+   "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+   "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+  },
+  "card_hash": "3fa7d66a82f26be4b47835075b6dca57",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     }
+    ],
+    "card_hash": "3fa7d66a82f26be4b47835075b6dca57",
+    "face": 0,
+    "face_name": "Ornithopter",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ornithopter",
+    "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ornithopter",
+  "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 11200,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Shivan Dragon",
+     "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+     "power": "5",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dragon"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Shivan Dragon",
+   "oracle_id": "711eea87-0fa3-46e0-a42b-fa5a86455f04",
+   "scryfall_uri": "https://scryfall.com/card/fdn/763/shivan-dragon?utm_source=api"
+  },
+  "card_hash": "dc08cd91726541d93b6c051040f060e2",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "colors": 8,
+            "kind": 2,
+            "text": "{R}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +1/+0"
+       }
+      ],
+      "kind": 1,
+      "text": "{R}: This creature gets +1/+0 until end of turn."
+     }
+    ],
+    "card_hash": "dc08cd91726541d93b6c051040f060e2",
+    "face": 0,
+    "face_name": "Shivan Dragon",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shivan Dragon",
+    "oracle_id": "711eea87-0fa3-46e0-a42b-fa5a86455f04"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shivan Dragon",
+  "oracle_id": "711eea87-0fa3-46e0-a42b-fa5a86455f04"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 104,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Elvish Mystic",
+     "oracle_text": "{T}: Add {G}.",
+     "power": "1",
+     "produced_mana": [
+      "G"
+     ],
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Druid"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Elvish Mystic",
+   "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+   "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+  },
+  "card_hash": "ecb1628fc2b1bba3978227487655895e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 16,
+        "kind": 120,
+        "mana_produced": [
+         "{G}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {G}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {G}."
+     }
+    ],
+    "card_hash": "ecb1628fc2b1bba3978227487655895e",
+    "face": 0,
+    "face_name": "Elvish Mystic",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Elvish Mystic",
+    "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Elvish Mystic",
+  "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Mountain",
+     "oracle_text": "({T}: Add {R}.)",
+     "produced_mana": [
+      "R"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Mountain"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Mountain",
+   "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+   "scryfall_uri": "https://scryfall.com/card/mdd/298/mountain?utm_source=api"
+  },
+  "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+    "face": 0,
+    "face_name": "Mountain",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mountain",
+    "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mountain",
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+ }
+]

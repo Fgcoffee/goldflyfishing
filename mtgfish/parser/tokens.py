@@ -52,7 +52,7 @@ _WORD = re.compile(r"[A-Za-z][A-Za-z'-]*")
 #: Dropping the ``+`` made "+1:" and "1:" tokenize identically, and dropping
 #: the sign entirely is how every planeswalker ability in the format failed to
 #: parse - the effect read fine and the cost was unreadable.
-_PUNCT = re.compile(r'[,.:;"()\[\]+−]|--?')
+_PUNCT = re.compile(r'[,.:;"()\[\]+−|]|--?')
 
 
 @dataclass(frozen=True, slots=True)

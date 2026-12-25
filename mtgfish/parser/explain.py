@@ -582,6 +582,10 @@ def _one_shot(effect: Effect, who: str, amount: str, objects: str) -> str | None
         return "proliferate"
     if kind is EffectKind.FLIP_COIN:
         return "flip a coin until a flip is lost" if effect.until_loss else f"flip {amount} coin(s)"
+    if kind is EffectKind.ROLL_DICE:
+        ignoring = ", ignoring the lowest" if effect.dice_ignore_lowest else ""
+        adding = f", adding {_amount(effect.dice_add)}" if effect.dice_add is not None else ""
+        return f"roll {amount} d{effect.dice_sides}{ignoring}{adding}"
     if kind is EffectKind.DOUBLE_COUNTERS:
         what = f"{effect.counter_type} counters" if effect.counter_type else "each kind of counter"
         return f"double the number of {what} on {objects}"

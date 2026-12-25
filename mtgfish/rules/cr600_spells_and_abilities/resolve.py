@@ -1581,7 +1581,8 @@ def _do_roll_dice(resolution: Resolution, effect: Effect) -> None:
     kept = sorted(natural)[max(0, effect.dice_ignore_lowest):] if effect.dice_ignore_lowest else natural
 
     # CR 706.2: the natural result plus the modifiers is the result.
-    results = tuple(roll + effect.dice_modifier for roll in kept)
+    added = effect.dice_modifier + (_value_of(resolution, effect.dice_add) if effect.dice_add is not None else 0)
+    results = tuple(roll + added for roll in kept)
     resolution.die_results = results
 
     if not effect.outcomes:

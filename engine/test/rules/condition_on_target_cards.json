@@ -94,6 +94,7 @@
             "constant": 1
            },
            "remembered": true,
+           "this_way": "destroyed",
            "types_all": 4
           },
           "text": "can't be_regenerated"
@@ -106,6 +107,7 @@
           "constant": 1
          },
          "remembered": true,
+         "this_way": "destroyed",
          "types_all": 4
         },
         "text": "can't"

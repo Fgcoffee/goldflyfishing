@@ -74,13 +74,22 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "enters-with-counters",
-        "text": "this enters with a +1/+1 counter on him for each land you control."
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "types_all": 16
+         },
+         "kind": 2
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "text": "enters with counters"
        }
       ],
       "kind": 3,
-      "text": "this enters with a +1/+1 counter on him for each land you control."
+      "text": "this enters with a +1/+1 counter on it for each land you control."
      },
      {
       "$": "Ability",
@@ -530,9 +539,82 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "becomes-creature-until-end-of-turn",
-        "text": "This artifact becomes a 5/3 green Treefolk artifact creature with trample until end of turn."
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 1,
+          "kind": 146,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "becomes",
+          "types": 5
+         },
+         {
+          "$": "Effect",
+          "duration": 1,
+          "keywords": [
+           "Treefolk"
+          ],
+          "kind": 146,
+          "rule": "replaces-types",
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "becomes"
+         },
+         {
+          "$": "Effect",
+          "colors": 16,
+          "duration": 1,
+          "kind": 145,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "becomes that color"
+         },
+         {
+          "$": "Effect",
+          "duration": 1,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "trample",
+            "kind": 3,
+            "text": "trample"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "and has trample"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 5
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 3
+          },
+          "duration": 1,
+          "kind": 141,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "base power and toughness"
+         }
+        ],
+        "kind": 0,
+        "text": "becomes"
        }
       ],
       "kind": 1,

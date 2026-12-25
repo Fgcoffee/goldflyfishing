@@ -1,8 +1,6 @@
 [
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 0,
@@ -111,12 +109,45 @@
       "effects": [
        {
         "$": "Effect",
-        "keywords": [
-         "drawback"
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "hexproof",
+          "kind": 3,
+          "text": "hexproof"
+         }
         ],
-        "kind": 998,
-        "rule": "unread-activated-cant-be-blocked",
-        "text": "can't be blocked this turn ."
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "gains hexproof"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 24,
+          "subject": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "text": "can't be_blocked"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "can't"
        }
       ],
       "kind": 1,
@@ -126,24 +157,8 @@
     "card_hash": "3ba2527f12f5cd6f1ab1b3c93ae6d0e8",
     "face": 0,
     "face_name": "Glaring Spotlight",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 10,
-      "reason": "not fully consumed",
-      "remaining": [
-       "can't",
-       "be",
-       "blocked",
-       "this",
-       "turn",
-       "."
-      ],
-      "rule": "activated",
-      "text": "{3}, Sacrifice this artifact: Creatures you control gain hexproof until end of turn and can't be blocked this turn."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Glaring Spotlight",
     "oracle_id": "21570481-190e-4cfa-a5fd-a0642e2af569"

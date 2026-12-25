@@ -661,25 +661,15 @@
       "effects": [
        {
         "$": "Effect",
-        "children": [
-         {
-          "$": "Effect",
-          "amount": {
-           "$": "Value",
-           "constant": 1
-          },
-          "kind": 176,
-          "players": {
-           "$": "PlayerFilter"
-          },
-          "text": "an additional land drop"
-         }
-        ],
-        "kind": 4,
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 176,
         "players": {
          "$": "PlayerFilter"
         },
-        "text": "may"
+        "text": "an additional land drop"
        }
       ],
       "kind": 3,
@@ -1742,9 +1732,7 @@
   "oracle_id": "8b1e6b7c-892d-4058-b183-9121cdd623f0"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 1,
@@ -1801,9 +1789,31 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-triggered-in-your-party",
-        "text": "in your party ."
+        "amount": {
+         "$": "Value",
+         "kind": 60
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 1,
+         "power": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes": [
+          "Kor",
+          "Warrior"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
        }
       ],
       "kind": 2,
@@ -1929,22 +1939,8 @@
     "card_hash": "bb5740ca11186816f38346ee9efce0d7",
     "face": 0,
     "face_name": "Squad Commander",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 16,
-      "reason": "not fully consumed",
-      "remaining": [
-       "in",
-       "your",
-       "party",
-       "."
-      ],
-      "rule": "triggered",
-      "text": "When this creature enters, create a 1/1 white Kor Warrior creature token for each creature in your party."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Squad Commander",
     "oracle_id": "11f21b50-b4b6-449e-a66a-eedd2920ed93"
@@ -2677,7 +2673,6 @@
            "text": "This token can't block ."
           }
          ],
-         "name": "Phyrexian",
          "power": {
           "$": "Value",
           "constant": 1
@@ -2897,7 +2892,6 @@
          "keywords": [
           "flying"
          ],
-         "name": "Angel",
          "power": {
           "$": "Value",
           "constant": 4

@@ -791,6 +791,17 @@
      "type": "integer",
      "default": 0
     },
+    "dice_add": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Value"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
     "dice_ignore_lowest": {
      "type": "integer",
      "default": 0

@@ -1147,12 +1147,26 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "damage-to-described-recipients",
-        "text": "this deals X damage to each creature without flying and each player."
+        "amount": {
+         "$": "Value",
+         "kind": 1
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "lacks_keyword": [
+          "flying"
+         ],
+         "types_all": 4
+        },
+        "text": "deal damage"
        }
       ],
-      "kind": 3,
+      "kind": 0,
       "text": "this deals X damage to each creature without flying and each player."
      }
     ],
@@ -1249,7 +1263,6 @@
           }
          ],
          "colors": 16,
-         "name": "Phyrexian",
          "power": {
           "$": "Value",
           "constant": 3

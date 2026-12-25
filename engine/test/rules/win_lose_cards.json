@@ -194,9 +194,11 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-triggered-if-you-didnt",
-        "text": "if you didn't cast it from your hand , you lose the game ."
+        "kind": 191,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "loses the game"
        }
       ],
       "kind": 2,
@@ -207,6 +209,19 @@
         "$set": [
          1
         ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "kind": 22,
+        "operands": [
+         {
+          "$": "Condition",
+          "keyword": "hand",
+          "kind": 22004,
+          "text": "cast from hand"
+         }
+        ],
+        "text": "you didn't cast it from your hand"
        },
        "subject": {
         "$": "ObjectFilter",
@@ -297,29 +312,6 @@
     "face": 0,
     "face_name": "Phage the Untouchable",
     "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 4,
-      "reason": "not fully consumed",
-      "remaining": [
-       "if",
-       "you",
-       "didn't",
-       "cast",
-       "it",
-       "from",
-       "your",
-       "hand",
-       ",",
-       "you",
-       "lose",
-       "the",
-       "game",
-       "."
-      ],
-      "rule": "triggered",
-      "text": "When this enters, if you didn't cast it from your hand, you lose the game."
-     },
      {
       "$": "ParseFailure",
       "reason": "unreadable trigger condition",
@@ -1825,9 +1817,34 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "stated-restriction",
-        "text": "Cowards can't block Warriors."
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 23,
+          "counterpart": {
+           "$": "ObjectFilter",
+           "subtypes_all": [
+            "Warrior"
+           ]
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "subtypes_all": [
+            "Coward"
+           ]
+          },
+          "text": "can't block"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "subtypes_all": [
+          "Coward"
+         ]
+        },
+        "text": "can't"
        }
       ],
       "kind": 3,

@@ -1407,8 +1407,14 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
 
         mark = stream.mark()
 
-        if stream.accept("named"):
+        named, negated = stream.accept("named"), False
+        if not named and stream.at("not") and stream.peek(1).lower == "named":
+            named = negated = stream.accept_phrase("not named")
+        if named:
             name = _card_name(stream)
+            if name and negated:
+                spec = replace(spec, not_named=(*spec.not_named, name))
+                continue
             if name:
                 spec = replace(spec, named=(*spec.named, name))
                 continue
@@ -1736,8 +1742,17 @@ def _counter_type(stream: Stream) -> str:
     return ""
 
 
+#: The name of the face being read, for "named this".
+OWN_NAME: ContextVar[str] = ContextVar("OWN_NAME", default="")
+
+
 def _card_name(stream: Stream) -> str:
-    """A quoted or capitalised card name."""
+    """A quoted or capitalised card name, or this card's own ("a card named
+    this", once ``normalize`` has put "this" for the name: the printed name,
+    whatever the object is called now)."""
+    if stream.at("this") and OWN_NAME.get():
+        stream.next()
+        return OWN_NAME.get()
     if stream.accept('"'):
         words = []
         while stream and not stream.at('"'):
@@ -2701,6 +2716,32 @@ def coin_tally(stream: Stream) -> Value | None:
     return None
 
 
+def _counted_noun(stream: Stream) -> Value | None:
+    """What is counted without being an object: "opponents you have", "card
+    types among cards in your graveyard" (CR 205.2a), "creatures in your
+    party" (CR 700.8), "cards you've drawn this turn"."""
+    from ..rules.kernel.events import EventKind
+
+    mark = stream.mark()
+    if stream.accept_phrase("opponents you have") or stream.accept_phrase("opponent you have"):
+        return Value(kind=ValueKind.PLAYER_COUNT, players=PlayerFilter(PlayerScope.EACH_OPPONENT))
+    if stream.accept_phrase("creatures in your party") or stream.accept_phrase("creature in your party"):
+        return Value(kind=ValueKind.PARTY_SIZE)
+    if stream.accept_phrase("cards you've drawn this turn") or stream.accept_phrase("card you've drawn this turn"):
+        return Value(
+            kind=ValueKind.EVENT_COUNT_THIS_TURN,
+            players=PlayerFilter(PlayerScope.YOU),
+            event_kinds=(int(EventKind.DREW_CARD),),
+        )
+    if stream.accept_phrase("card types among") or stream.accept_phrase("card type among"):
+        spec = parse_object_filter(stream)
+        # "... among cards in your graveyard and cards you own in exile": two sets.
+        if spec is not None and spec.count is None and not stream.at("and"):
+            return Value(kind=ValueKind.CARD_TYPES_AMONG, filter=spec)
+    stream.reset(mark)
+    return None
+
+
 def parse_for_each(stream: Stream) -> Value | None:
     """A trailing "for each <filter>" or "for each <kind> counter on X".
 
@@ -2740,7 +2781,7 @@ def parse_for_each(stream: Stream) -> Value | None:
             return counted
     stream.reset(look)
 
-    coins = coin_tally(stream)
+    coins = coin_tally(stream) or _counted_noun(stream)
     if coins is not None:
         return coins
 
@@ -2843,12 +2884,15 @@ def parse_value(stream: Stream) -> Value | None:
 
     if stream.accept_phrase("for each"):
         # "1 damage for each artifact you control" - the count *is* the amount.
+        noun = _counted_noun(stream)
+        if noun is not None:
+            return noun
         spec = parse_object_filter(stream)
         if spec is not None:
             return Value(kind=ValueKind.COUNT, filter=spec)
         players = parse_player_filter(stream)[0]
         if players is not None:
-            return Value(kind=ValueKind.COUNT, players=players)
+            return Value(kind=ValueKind.PLAYER_COUNT, players=players)
         stream.reset(mark)
         return None
 
@@ -2908,7 +2952,18 @@ def parse_value(stream: Stream) -> Value | None:
         if stream.accept_phrase(phrase):
             return Value(kind=ValueKind.COMMANDER_COLOUR_IDENTITY)
 
+    for phrase in ("the total of those results", "the result", "that result"):
+        if stream.at_phrase(phrase):
+            stream.accept_phrase(phrase)
+            if not stream.at("of"):
+                # CR 706.2, 706.4: of the dice just rolled, modifiers and all.
+                return _arithmetic_tail(stream, Value(kind=ValueKind.DIE_ROLL_RESULT))
+            stream.reset(mark)
+
     if stream.accept_phrase("the number of") or stream.accept_phrase("a number of"):
+        noun = _counted_noun(stream)
+        if noun is not None:
+            return _arithmetic_tail(stream, noun)
         # "the number of colors among permanents you control" (Aurora
         # Awakener, Moonveil Regent): distinct colours, as "for each color
         # among" already reads (COLOURS_AMONG).

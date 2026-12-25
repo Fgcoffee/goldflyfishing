@@ -346,7 +346,6 @@
         "token": {
          "$": "TokenSpec",
          "colors": 1,
-         "name": "Kor",
          "power": {
           "$": "Value",
           "constant": 1
@@ -458,7 +457,7 @@
         "text": "create token",
         "token": {
          "$": "TokenSpec",
-         "name": "Equipment",
+         "name": "Stoneforged Blade",
          "subtypes": [
           "Equipment"
          ],

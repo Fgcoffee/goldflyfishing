@@ -15,7 +15,8 @@ describe("partial_kinds.json is in step with UNDERSTOOD", () => {
     it(`${kind}: every accepted wording is read and every rejected one isn't`, () => {
       expect(file[kind]!.accepted.filter((t) => !understoodWording(kind, t))).toEqual([]);
       expect(file[kind]!.rejected.filter((t) => understoodWording(kind, t))).toEqual([]);
-      expect(file[kind]!.accepted.length).toBeGreaterThan(0);
+      // A kind whose built wordings the grammar has come to read itself has none left to accept.
+      expect(file[kind]!.accepted.length + file[kind]!.rejected.length).toBeGreaterThan(0);
     });
   }
 });

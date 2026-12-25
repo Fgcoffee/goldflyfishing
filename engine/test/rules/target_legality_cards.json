@@ -934,7 +934,6 @@
         "kind": 50,
         "targets": {
          "$": "ObjectFilter",
-         "includes_players": true,
          "types_all": 4
         },
         "text": "deal damage"
@@ -1100,53 +1099,46 @@
       "effects": [
        {
         "$": "Effect",
-        "children": [
-         {
-          "$": "Effect",
-          "amount": {
-           "$": "Value",
-           "constant": -3
-          },
-          "duration": 0,
-          "kind": 152,
-          "targets": {
-           "$": "ObjectFilter",
-           "source_only": true
-          },
-          "text": "costs less to cast"
-         }
-        ],
-        "condition": {
-         "$": "Condition",
-         "constraint": {
-          "$": "NumericConstraint",
-          "comparison": 5,
-          "value": {
-           "$": "Value",
-           "constant": 1
-          }
-         },
-         "filter": {
-          "$": "ObjectFilter",
-          "controller": 1,
-          "power": {
-           "$": "NumericConstraint",
-           "comparison": 5,
-           "value": {
-            "$": "Value",
-            "constant": 4
-           }
-          },
-          "types_all": 4
-         },
-         "kind": 5,
-         "text": "you control ..."
+        "amount": {
+         "$": "Value",
+         "constant": -3
         },
-        "kind": 1,
-        "text": "if ..."
+        "duration": 0,
+        "kind": 152,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "costs less to cast"
        }
       ],
-      "kind": 0,
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "filter": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "power": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 4
+         }
+        },
+        "types_all": 4
+       },
+       "kind": 5,
+       "text": "you control ..."
+      },
       "text": "This spell costs {3} less to cast if you control a creature with power 4 or greater."
      },
      {

@@ -206,9 +206,7 @@
   "oracle_id": "98aa9424-5912-4bd6-9300-b3972a31d8af"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 3,
@@ -281,9 +279,65 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-triggered-attacking-exile-that",
-        "text": "attacking . Exile that token at end of combat ."
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 1,
+         "enters_attacking": true,
+         "enters_tapped": true,
+         "keywords": [
+          "flying"
+         ],
+         "power": {
+          "$": "Value",
+          "constant": 4
+         },
+         "subtypes": [
+          "Angel"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 4
+         }
+        }
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 30,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "exile"
+         }
+        ],
+        "kind": 213,
+        "text": "later",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           122
+          ]
+         },
+         "steps": {
+          "$set": [
+           9
+          ]
+         },
+         "text": "at end of combat"
+        }
        }
       ],
       "kind": 2,
@@ -306,28 +360,8 @@
     "card_hash": "8bf9047aefd77b93f4064987855a1141",
     "face": 0,
     "face_name": "Geist of Saint Traft",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 16,
-      "reason": "not fully consumed",
-      "remaining": [
-       "attacking",
-       ".",
-       "Exile",
-       "that",
-       "token",
-       "at",
-       "end",
-       "of",
-       "combat",
-       "."
-      ],
-      "rule": "triggered",
-      "text": "Whenever this attacks, create a 4/4 white Angel creature token with flying that's tapped and attacking. Exile that token at end of combat."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Geist of Saint Traft",
     "oracle_id": "4304035c-c3e4-4a19-aa1f-92a83d8aed1f"
@@ -1245,7 +1279,6 @@
          "keywords": [
           "flying"
          ],
-         "name": "Drake",
          "power": {
           "$": "Value",
           "constant": 2
@@ -1301,7 +1334,6 @@
          "keywords": [
           "flying"
          ],
-         "name": "Drake",
          "power": {
           "$": "Value",
           "constant": 2
@@ -1325,7 +1357,24 @@
          20
         ]
        },
-       "intervening_if": {
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell",
+       "trigger_if": {
         "$": "Condition",
         "kind": 21,
         "operands": [
@@ -1351,24 +1400,7 @@
          }
         ],
         "text": "that spell was kicked"
-       },
-       "players": {
-        "$": "PlayerFilter"
-       },
-       "subject": {
-        "$": "ObjectFilter",
-        "count": {
-         "$": "Value",
-         "constant": 1
-        },
-        "is_ability": false,
-        "zones": {
-         "$set": [
-          4
-         ]
-        }
-       },
-       "text": "whenever a player casts a spell"
+       }
       }
      }
     ],

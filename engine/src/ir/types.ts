@@ -193,6 +193,7 @@ export interface Effect {
   restrictions?: Array<Restriction>;  // default []
   dice_sides?: number;  // default 0
   dice_modifier?: number;  // default 0
+  dice_add?: Value | null;  // default null
   dice_ignore_lowest?: number;  // default 0
   until_loss?: boolean;  // default false
   uncalled?: boolean;  // default false

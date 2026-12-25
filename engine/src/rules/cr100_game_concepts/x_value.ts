@@ -12,24 +12,41 @@ import { num } from "../ir_read";
 import { ManaSymbolKind } from "../mana/cost";
 
 const X = ValueKindValues.X;
+const ROLLED = ValueKindValues.DIE_ROLL_RESULT;
 
-/** The same IR with every X in it, {X} symbols included, made this number; itself if there is none. */
-export function withX<T>(node: T, x: number): T {
+/** The same IR with every such node replaced; itself if there is none. */
+function replaced<T>(node: T, by: (o: Record<string, unknown>) => unknown): T {
   if (node === null || typeof node !== "object" || node instanceof Set || node instanceof Map) return node;
   if (Array.isArray(node)) {
-    const out = node.map((each) => withX(each, x));
+    const out = node.map((each) => replaced(each, by));
     return out.some((each, i) => each !== node[i]) ? (out as T) : node;
   }
   const o = node as Record<string, unknown>;
-  if (o.$ === "Value" && num(o.kind as never) === X) return { $: "Value", constant: x } as T;
-  if (o.$ === "ManaSymbol" && o.kind === ManaSymbolKind.VARIABLE) return { $: "ManaSymbol", kind: ManaSymbolKind.GENERIC, generic: x, text: `{${x}}` } as T;
+  const other = by(o);
+  if (other !== undefined) return other as T;
   let changed = false;
   const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(o)) {
-    out[key] = withX(value, x);
+    out[key] = replaced(value, by);
     changed ||= out[key] !== value;
   }
   return changed ? (out as T) : node;
+}
+
+/** The same IR with every X in it, {X} symbols included, made this number; itself if there is none. */
+export function withX<T>(node: T, x: number): T {
+  return replaced(node, (o) => {
+    if (o.$ === "Value" && num(o.kind as never) === X) return { $: "Value", constant: x };
+    if (o.$ === "ManaSymbol" && o.kind === ManaSymbolKind.VARIABLE) return { $: "ManaSymbol", kind: ManaSymbolKind.GENERIC, generic: x, text: `{${x}}` };
+    return undefined;
+  });
+}
+
+/** The same IR with "the result" made what was rolled, for an ability that outlives the resolution that rolled it. */
+export function withDieResult<T>(node: T, results: readonly number[]): T {
+  if (results.length === 0) return node;
+  const total = results.reduce((a, b) => a + b, 0);
+  return replaced(node, (o) => (o.$ === "Value" && num(o.kind as never) === ROLLED ? { $: "Value", constant: total } : undefined));
 }
 
 /** Whether there is an X in it left to settle. */

@@ -1506,15 +1506,15 @@ def _substitute_x(effect: Effect, value: Value) -> Effect:
 _OWN_X_FIELDS = frozenset({"granted_abilities", "abilities", "trigger"})
 
 
-def _replace_x(node, value: Value):
-    """``node`` with each ``Value`` of kind X replaced, rebuilt only where
-    something changed."""
+def _replace_x(node, value: Value, kind: ValueKind = ValueKind.X):
+    """``node`` with each ``Value`` of kind X (or another kind) replaced,
+    rebuilt only where something changed."""
     import dataclasses
 
-    if isinstance(node, Value) and node.kind is ValueKind.X:
+    if isinstance(node, Value) and node.kind is kind:
         return value
     if isinstance(node, tuple):
-        rebuilt = tuple(_replace_x(item, value) for item in node)
+        rebuilt = tuple(_replace_x(item, value, kind) for item in node)
         return rebuilt if any(a is not b for a, b in zip(rebuilt, node)) else node
     if not dataclasses.is_dataclass(node) or isinstance(node, type):
         return node
@@ -1532,7 +1532,7 @@ def _replace_x(node, value: Value):
         current = getattr(node, field.name)
         if not isinstance(current, tuple) and not dataclasses.is_dataclass(current):
             continue
-        rebuilt = _replace_x(current, value)
+        rebuilt = _replace_x(current, value, kind)
         if rebuilt is not current:
             changes[field.name] = rebuilt
     return dataclasses.replace(node, **changes) if changes else node
@@ -1946,7 +1946,10 @@ def _damage_amount_to(stream: Stream, dealer: ObjectFilter | None, each: ObjectF
         also = None
         if stream.accept("and"):
             also, also_targeted = parse_player_filter(stream)
-            if also is None or also_targeted:
+            # "... to target creature and *you gain* 2 life" (Last Kiss)
+            # starts another instruction: nobody else is dealt damage.
+            ends = stream.done or stream.at(".", ",", ";", "and", "equal", "where", "for", "instead", "unless", "if")
+            if also is None or also_targeted or not ends:
                 stream.reset(look)
                 also = None
         dealt = Effect(
@@ -2455,7 +2458,7 @@ def _add_counters(stream: Stream) -> Effect | None:
 def _counters_on(stream: Stream) -> Effect | None:
     """"a +1/+1 counter on target creature", after "put"; "two +1/+1 counters
     and a flying counter on this creature", every kind on the one object."""
-    kinds = [_how_many_counters(stream)]
+    kinds = [_how_many_counters(stream, said_later=True)]
     if kinds[0] is None:
         return None
     while not stream.at("on"):
@@ -2478,6 +2481,8 @@ def _counters_on(stream: Stream) -> Effect | None:
         if trailing is None or len(kinds) > 1:
             return None
         amount = trailing
+    if any(count is A_NUMBER for count in (amount, *(k[0] for k in kinds[1:]))):
+        return None  # "a number of counters", and the text doesn't say what number
     if len(kinds) == 1:
         kinds = [(_scaled(stream, amount), kinds[0][1])]
     put = tuple(
@@ -2494,9 +2499,22 @@ def _counters_on(stream: Stream) -> Effect | None:
     return put[0] if len(put) == 1 else Effect(EffectKind.SEQUENCE, children=put, text="add counters")
 
 
-def _how_many_counters(stream: Stream) -> tuple[Value, str] | None:
-    """"a +1/+1 counter", "three charge counters": how many and which."""
-    amount = parse_value(stream) or Value.of(1)
+#: "A number of ...", until "equal to ..." says what number.
+A_NUMBER = Value(constant=1)
+
+
+def _number_said(stream: Stream, amount: Value) -> Value | None:
+    """"... equal to its power", which "a number of ..." needs after it."""
+    if amount is not A_NUMBER:
+        return amount
+    return parse_value(stream) if stream.accept_phrase("equal to") else None
+
+
+def _how_many_counters(stream: Stream, *, said_later: bool = False) -> tuple[Value, str] | None:
+    """"a +1/+1 counter", "three charge counters", "a number of oil counters
+    equal to its power": how many and which. ``said_later``: the caller reads
+    the "equal to ..." that comes after "on it"."""
+    amount = A_NUMBER if stream.accept_phrase("a number of") else parse_value(stream) or Value.of(1)
     stream.accept("additional")
     token = stream.peek()
     if token.kind is TokenKind.PT:
@@ -2509,7 +2527,11 @@ def _how_many_counters(stream: Stream) -> tuple[Value, str] | None:
     if stream.at("strike") and counter in ("first", "double"):
         stream.next()
         counter += " strike"
-    return (amount, counter) if stream.accept("counter", "counters") else None
+    if not stream.accept("counter", "counters"):
+        return None
+    if amount is A_NUMBER and (stream.at_phrase("equal to") or not said_later):
+        amount = _number_said(stream, amount)
+    return None if amount is None else (amount, counter)
 
 
 @clause("remove-counters")
@@ -3357,6 +3379,13 @@ def _create_token(stream: Stream) -> Effect | None:
     named = _legendary_token_by_name(stream, maker)
     if named is not None:
         return named
+    if stream.accept_phrase("a number of"):
+        # "... Goblin creature tokens equal to its power": the number comes last.
+        made = _token_effect(stream, maker, Value.of(1))
+        amount = _number_said(stream, A_NUMBER)
+        if made is None or amount is None or made.kind is not EffectKind.CREATE_TOKEN:
+            return None
+        return replace(made, amount=amount)
     amount = parse_value(stream) or Value.of(1)
     return _token_effect(stream, maker, amount)
 
@@ -4112,7 +4141,7 @@ def _with_counters_on_it(stream: Stream) -> tuple[Value, str] | None:
     mark = stream.mark()
     if not stream.accept("with"):
         return None
-    put = _how_many_counters(stream)
+    put = _how_many_counters(stream, said_later=True)
     if put is None or not (stream.accept_phrase("on it") or stream.accept_phrase("on them") or stream.accept_phrase("on each")):
         stream.reset(mark)
         return None
@@ -4123,6 +4152,9 @@ def _with_counters_on_it(stream: Stream) -> tuple[Value, str] | None:
         if amount is None:
             stream.reset(mark)
             return None
+    if amount is A_NUMBER:
+        stream.reset(mark)
+        return None
     return amount, counter
 
 
@@ -4414,11 +4446,14 @@ def _enters_with_counters(stream: Stream) -> Effect | None:
         return None
     if not stream.accept("with"):
         return None
-    amount = parse_value(stream) or Value.of(1)
+    amount = A_NUMBER if stream.accept_phrase("a number of") else parse_value(stream) or Value.of(1)
     counter = _counter_word(stream)
     if counter is None:
         return None
     stream.accept_phrase("on it")
+    amount = _number_said(stream, amount)
+    if amount is None:
+        return None
     return Effect(
         EffectKind.ADD_COUNTERS,
         counter_type=counter,
@@ -5393,6 +5428,7 @@ def _no_maximum_hand_size(stream: Stream) -> Effect | None:
     ):
         stream.reset(mark)
         return None
+    stream.accept_phrase("for the rest of the game")  # how long it lasts anyway (CR 611.2a)
     return Effect(
         EffectKind.PERMISSION,
         players=players,
@@ -6290,6 +6326,9 @@ def _if_condition(stream: Stream) -> Effect | None:
     inner = parse_effects(stream)
     if inner is None:
         return None
+    if condition.value is not None and condition.value.kind is ValueKind.DIE_ROLL_RESULT:
+        # "If the result is 3 or less, you lose *that much* life": the result.
+        inner = [_replace_x(e, condition.value, ValueKind.EVENT_AMOUNT) for e in inner]
     if any(e.kind is EffectKind.CONDITIONAL and e.otherwise and e.text == "if" and e.condition.kind is condition.kind for e in inner[1:]):
         # "If it was a creature card, A. If it was a land card, B. Otherwise,
         # C." (Misfortune Teller): C is for neither, which isn't read.
@@ -7217,6 +7256,7 @@ def _value_condition(stream: Stream):
             ValueKind.COUNT,
             ValueKind.TOTAL_AMONG,
             ValueKind.LIFE_TOTAL,
+            ValueKind.DIE_ROLL_RESULT,
         ):
             stream.reset(mark)
             return None
@@ -9384,19 +9424,15 @@ def _ability_cost_change(stream: Stream) -> Effect | None:
     stream.accept_phrase("to cast")
 
     # "for each legendary creature you control" scales the reduction.
-    per = None
-    look = stream.mark()
-    if stream.accept_phrase("for each"):
-        per = parse_object_filter(stream)
-        if per is None:
-            stream.reset(look)
+    from .nouns import parse_for_each
 
+    per = parse_for_each(stream)
     mana = () if own_ability else _more_than_generic(symbols)
     amount = Value.of(sign if mana else sign * cost.mana_value)
     if per is not None:
         amount = Value(
             kind=ValueKind.PRODUCT,
-            operands=(amount, Value(kind=ValueKind.COUNT, filter=per)),
+            operands=(amount, per),
         )
     if own_ability:
         # It changes the cost of activating the ability it sits in (CR
@@ -10057,6 +10093,102 @@ def _flip_coin(stream: Stream) -> Effect | None:
         uncalled=bool(rest & {"heads", "tails"}),
         text="flip a coin",
     )
+
+
+_SIDES = {"four-sided": 4, "six-sided": 6, "eight-sided": 8, "ten-sided": 10, "twelve-sided": 12, "twenty-sided": 20}
+
+
+@clause("roll-dice")
+def _roll_dice(stream: Stream) -> Effect | None:
+    """"Roll a d20", "roll two six-sided dice", "roll a d20 and add the number
+    of cards in your hand", "roll two d20 and ignore the lower roll" (CR
+    706.1, 706.2, 706.6). "The result" after it reads what came of it."""
+    if not stream.accept("roll"):
+        return None
+    count = parse_value(stream)
+    if count is None or count.kind not in (ValueKind.CONSTANT, ValueKind.X):
+        return None
+    if stream.accept("d"):
+        sides = stream.accept_number()
+    else:
+        sides = _SIDES.get(stream.next().lower)
+        if not stream.accept("die", "dice"):
+            return None
+    if not sides:
+        return None
+    ignore, added = 0, None
+    if stream.accept_phrase("and ignore the lower roll") or stream.accept_phrase("and ignore the lowest roll"):
+        if not count.is_constant or count.constant < 2:
+            return None
+        ignore = 1
+    if stream.at_phrase("and add") or stream.at_phrase("and subtract"):
+        stream.next()
+        less = stream.next().lower == "subtract"
+        added = parse_value(stream)
+        if added is None:
+            return None
+        if less:
+            added = Value(kind=ValueKind.PRODUCT, operands=(Value.of(-1), added))
+    if stream.at("for", "plus", "again", "or", "until", "to"):
+        return None  # "... for each player being attacked", "to visit your Attractions"
+    return Effect(
+        EffectKind.ROLL_DICE, amount=count, dice_sides=sides, dice_ignore_lowest=ignore, dice_add=added, text="roll dice"
+    )
+
+
+@clause("die-result-row")
+def _die_result_row(stream: Stream) -> Effect | None:
+    """"| 10 - 19 | Create two Treasure tokens. |": a row of a results table,
+    which means "if the result was in this range, [effect]" (CR 706.3a). The
+    lines of the table are joined to the roll in ``compile``: it is all one
+    ability (CR 706.3b)."""
+    from ..rules.kernel.query import Condition, ConditionKind, NumericConstraint
+
+    if not stream.accept("|"):
+        return None
+    low = high = stream.accept_number()
+    if low is None:
+        return None
+    if stream.accept("-"):
+        high = stream.accept_number()
+        if high is None:
+            return None
+    elif stream.accept("+"):
+        high = None
+    elif stream.accept_phrase("or less"):
+        low = None
+    if not stream.accept("|"):
+        return None
+    start = end = stream.mark()
+    while end < len(stream.tokens) and stream.tokens[end].text != "|":
+        end += 1
+    said = Stream(stream.tokens[start:end])
+    done = parse_effects(said)
+    if not done or not said.done:
+        stream.blocked = max(stream.blocked, start + said.blocked)
+        return None
+    stream.reset(end)
+    if stream.peek(1).kind is not TokenKind.NUMBER:
+        stream.accept("|")  # the last row
+
+    def asks(constraint):
+        return Condition(
+            kind=ConditionKind.VALUE_COMPARE,
+            value=Value(kind=ValueKind.DIE_ROLL_RESULT),
+            constraint=constraint,
+            text="the result was in this range",
+        )
+
+    if low == high:
+        asked = asks(NumericConstraint.exactly(low))
+    elif low is None:
+        asked = asks(NumericConstraint.at_most(high))
+    else:
+        asked = asks(NumericConstraint.at_least(low))
+        if high is not None:
+            both = (asked, asks(NumericConstraint.at_most(high)))
+            asked = Condition(kind=ConditionKind.AND, operands=both, text="the result was in this range")
+    return Effect(EffectKind.CONDITIONAL, condition=asked, children=tuple(done), text="results table")
 
 
 #: "The flip", one coin: what the check in compile asks for.

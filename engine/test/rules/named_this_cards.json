@@ -1,0 +1,1128 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 25231,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Accumulated Knowledge",
+     "oracle_text": "Draw a card, then draw cards equal to the number of cards named Accumulated Knowledge in all graveyards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Accumulated Knowledge",
+   "oracle_id": "1ca25379-d194-4670-a7bf-525ad11cf436",
+   "scryfall_uri": "https://scryfall.com/card/a25/40/accumulated-knowledge?utm_source=api"
+  },
+  "card_hash": "94286147e637f5730ff3e0912a3c00ec",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "named": [
+           "Accumulated Knowledge"
+          ],
+          "zones": {
+           "$set": [
+            3
+           ]
+          }
+         },
+         "kind": 2
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw a card, then draw cards equal to the number of cards named this in all graveyards."
+     }
+    ],
+    "card_hash": "94286147e637f5730ff3e0912a3c00ec",
+    "face": 0,
+    "face_name": "Accumulated Knowledge",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Accumulated Knowledge",
+    "oracle_id": "1ca25379-d194-4670-a7bf-525ad11cf436"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Accumulated Knowledge",
+  "oracle_id": "1ca25379-d194-4670-a7bf-525ad11cf436"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 4808,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Ancestral Anger",
+     "oracle_text": "Target creature gains trample and gets +X/+0 until end of turn, where X is 1 plus the number of cards named Ancestral Anger in your graveyard.\nDraw a card.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Ancestral Anger",
+   "oracle_id": "e0828e8d-f01f-4088-9123-6d923ddb3242",
+   "scryfall_uri": "https://scryfall.com/card/sos/106/ancestral-anger?utm_source=api"
+  },
+  "card_hash": "5c387337ea9167926ee1e3134a6abe2c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 1,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "trample",
+            "kind": 3,
+            "text": "trample"
+           }
+          ],
+          "is_targeted": true,
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "text": "gains trample"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 11,
+           "operands": [
+            {
+             "$": "Value",
+             "constant": 1
+            },
+            {
+             "$": "Value",
+             "filter": {
+              "$": "ObjectFilter",
+              "named": [
+               "Ancestral Anger"
+              ],
+              "owner": 1,
+              "zones": {
+               "$set": [
+                3
+               ]
+              }
+             },
+             "kind": 2
+            }
+           ]
+          },
+          "duration": 1,
+          "is_targeted": true,
+          "kind": 140,
+          "same_target": true,
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "text": "gets +X/+0"
+         }
+        ],
+        "kind": 0,
+        "text": "gains abilities and changes power"
+       }
+      ],
+      "kind": 0,
+      "text": "Target creature gains trample and gets +X/+0 until end of turn, where X is 1 plus the number of cards named this in your graveyard."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw a card."
+     }
+    ],
+    "card_hash": "5c387337ea9167926ee1e3134a6abe2c",
+    "face": 0,
+    "face_name": "Ancestral Anger",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ancestral Anger",
+    "oracle_id": "e0828e8d-f01f-4088-9123-6d923ddb3242"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ancestral Anger",
+  "oracle_id": "e0828e8d-f01f-4088-9123-6d923ddb3242"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 18,
+   "commander_legal": true,
+   "edhrec_rank": 8769,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 18,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Biovisionary",
+     "oracle_text": "At the beginning of the end step, if you control four or more creatures named Biovisionary, you win the game.",
+     "power": "2",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Biovisionary",
+   "oracle_id": "e99fde0d-ca28-4a49-abe0-d01cf4e322b6",
+   "scryfall_uri": "https://scryfall.com/card/gtc/146/biovisionary?utm_source=api"
+  },
+  "card_hash": "23c04b0b3db0d1edc07e70b007968a18",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 190,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "wins the game"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of the end step, if you control four or more creatures named this, you win the game.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         129
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 4
+         }
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "named": [
+          "Biovisionary"
+         ],
+         "types_all": 4
+        },
+        "kind": 5,
+        "text": "if you control ..."
+       },
+       "text": "at the beginning of end step"
+      }
+     }
+    ],
+    "card_hash": "23c04b0b3db0d1edc07e70b007968a18",
+    "face": 0,
+    "face_name": "Biovisionary",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Biovisionary",
+    "oracle_id": "e99fde0d-ca28-4a49-abe0-d01cf4e322b6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Biovisionary",
+  "oracle_id": "e99fde0d-ca28-4a49-abe0-d01cf4e322b6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 19989,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Lifelink"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Charmed Stray",
+     "oracle_text": "Lifelink\nWhen this creature enters, put a +1/+1 counter on each other creature you control named Charmed Stray.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Cat"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Charmed Stray",
+   "oracle_id": "6781166b-f6ab-4076-8e97-0cd9342f1b41",
+   "scryfall_uri": "https://scryfall.com/card/war/8/charmed-stray?utm_source=api"
+  },
+  "card_hash": "f4192e1fa092635d98c9818794fdfd9c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Lifelink",
+      "kind": 3,
+      "text": "Lifelink"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "named": [
+          "Charmed Stray"
+         ],
+         "other_than_source": true,
+         "types_all": 4
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, put a +1/+1 counter on each other creature you control named this.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "f4192e1fa092635d98c9818794fdfd9c",
+    "face": 0,
+    "face_name": "Charmed Stray",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Charmed Stray",
+    "oracle_id": "6781166b-f6ab-4076-8e97-0cd9342f1b41"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Charmed Stray",
+  "oracle_id": "6781166b-f6ab-4076-8e97-0cd9342f1b41"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 10727,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Shadowborn Apostle",
+     "oracle_text": "A deck can have any number of cards named Shadowborn Apostle.\n{B}, Sacrifice six creatures named Shadowborn Apostle: Search your library for a Demon creature card, put it onto the battlefield, then shuffle.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Cleric"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Shadowborn Apostle",
+   "oracle_id": "595a15f0-77f3-4544-8acc-10630e12cc14",
+   "scryfall_uri": "https://scryfall.com/card/2x2/89/shadowborn-apostle?utm_source=api"
+  },
+  "card_hash": "dd06063d33a266f5641c10c4457e9dac",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "deck-construction-only",
+        "text": "A deck can have any number of cards named this."
+       }
+      ],
+      "kind": 3,
+      "text": "A deck can have any number of cards named this."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "colors": 4,
+            "kind": 2,
+            "text": "{B}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 6
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 6
+          },
+          "named": [
+           "Shadowborn Apostle"
+          ],
+          "types_all": 4
+         },
+         "kind": 10,
+         "text": "sacrifice"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes_all": [
+          "Demon"
+         ],
+         "types_all": 4,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 2
+       }
+      ],
+      "kind": 1,
+      "text": "{B}, Sacrifice six creatures named this: Search your library for a Demon creature card, put it onto the battlefield, then shuffle."
+     }
+    ],
+    "card_hash": "dd06063d33a266f5641c10c4457e9dac",
+    "face": 0,
+    "face_name": "Shadowborn Apostle",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shadowborn Apostle",
+    "oracle_id": "595a15f0-77f3-4544-8acc-10630e12cc14"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shadowborn Apostle",
+  "oracle_id": "595a15f0-77f3-4544-8acc-10630e12cc14"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 9746,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Clever Conjurer",
+     "oracle_text": "Mage Hand — {T}: Untap target permanent not named Clever Conjurer. Activate only as a sorcery.",
+     "power": "2",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Gnome",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Clever Conjurer",
+   "oracle_id": "628e59e2-3665-40dd-ba4f-11ab5824de22",
+   "scryfall_uri": "https://scryfall.com/card/afr/51/clever-conjurer?utm_source=api"
+  },
+  "card_hash": "b2e6f5261cca16ed4b6701929d041209",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 71,
+        "targets": {
+         "$": "ObjectFilter",
+         "not_named": [
+          "Clever Conjurer"
+         ]
+        },
+        "text": "tap/untap"
+       },
+       {
+        "$": "Effect",
+        "text": "activate only ..."
+       }
+      ],
+      "kind": 1,
+      "text": "{T}: Untap target permanent not named this. Activate only as a sorcery.",
+      "timing": 0
+     }
+    ],
+    "card_hash": "b2e6f5261cca16ed4b6701929d041209",
+    "face": 0,
+    "face_name": "Clever Conjurer",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Clever Conjurer",
+    "oracle_id": "628e59e2-3665-40dd-ba4f-11ab5824de22"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Clever Conjurer",
+  "oracle_id": "628e59e2-3665-40dd-ba4f-11ab5824de22"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 932,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Krenko, Tin Street Kingpin",
+     "oracle_text": "Whenever Krenko attacks, put a +1/+1 counter on it, then create a number of 1/1 red Goblin creature tokens equal to Krenko's power.",
+     "power": "1",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Goblin"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Krenko, Tin Street Kingpin",
+   "oracle_id": "e8065e1d-e937-4b56-8011-78f0d07328a0",
+   "scryfall_uri": "https://scryfall.com/card/j25/572/krenko-tin-street-kingpin?utm_source=api"
+  },
+  "card_hash": "f7c8933fd0c1569d9ae65071f9eb130b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "add counters"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 3
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 8,
+         "power": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes": [
+          "Goblin"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this attacks, put a +1/+1 counter on it, then create a number of 1/1 red Goblin creature tokens equal to this creature's power.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     }
+    ],
+    "card_hash": "f7c8933fd0c1569d9ae65071f9eb130b",
+    "face": 0,
+    "face_name": "Krenko, Tin Street Kingpin",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Krenko, Tin Street Kingpin",
+    "oracle_id": "e8065e1d-e937-4b56-8011-78f0d07328a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Krenko, Tin Street Kingpin",
+  "oracle_id": "e8065e1d-e937-4b56-8011-78f0d07328a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 1426,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Vigilance",
+      "Treasure",
+      "Haste",
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Goldvein Hydra",
+     "oracle_text": "Vigilance, trample, haste\nThis creature enters with X +1/+1 counters on it.\nWhen this creature dies, create a number of tapped Treasure tokens equal to its power.",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Hydra"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Goldvein Hydra",
+   "oracle_id": "2b62543f-a475-457a-a96b-b5d070383d3c",
+   "scryfall_uri": "https://scryfall.com/card/soc/270/goldvein-hydra?utm_source=api"
+  },
+  "card_hash": "b9a4588370a335b56532ba608bd0df05",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Vigilance",
+      "kind": 3,
+      "text": "Vigilance"
+     },
+     {
+      "$": "Ability",
+      "keyword": "trample",
+      "kind": 3,
+      "text": "trample"
+     },
+     {
+      "$": "Ability",
+      "keyword": "haste",
+      "kind": 3,
+      "text": "haste"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "text": "enters with counters"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature enters with X +1/+1 counters on it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 3
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "enters_tapped": true,
+         "subtypes": [
+          "Treasure"
+         ],
+         "types": 1
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature dies, create a number of tapped Treasure tokens equal to its power.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "b9a4588370a335b56532ba608bd0df05",
+    "face": 0,
+    "face_name": "Goldvein Hydra",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Goldvein Hydra",
+    "oracle_id": "2b62543f-a475-457a-a96b-b5d070383d3c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Goldvein Hydra",
+  "oracle_id": "2b62543f-a475-457a-a96b-b5d070383d3c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Mountain",
+     "oracle_text": "({T}: Add {R}.)",
+     "produced_mana": [
+      "R"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Mountain"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Mountain",
+   "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+   "scryfall_uri": "https://scryfall.com/card/mdd/298/mountain?utm_source=api"
+  },
+  "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+    "face": 0,
+    "face_name": "Mountain",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mountain",
+    "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mountain",
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+ }
+]

@@ -179,12 +179,12 @@ def test_a_partly_built_kind_works_only_for_the_wordings_the_engine_reads():
     engine/test/rules/partial_kinds.test.ts) decides "working" for those kinds."""
     partial = dummies.PARTIAL_KINDS
     assert set(partial) <= set(dummies.ENGINE_IMPLEMENTED)
-    assert "becomes-creature-until-end-of-turn" in partial
-    read = "This land becomes a 2/2 creature with all creature types until end of turn. It's still a land."
-    assert read in partial["becomes-creature-until-end-of-turn"]
-    assert dummies.is_working("becomes-creature-until-end-of-turn", (), read)
-    assert not dummies.is_working("becomes-creature-until-end-of-turn", (), "This land becomes an X/X creature until end of turn.")
-    assert not dummies.is_working("becomes-creature-until-end-of-turn")  # no text: not known to be read
+    read = "If a card or token would be put into a graveyard from anywhere, exile it instead."
+    unread = "If a card you didn't control would be put into an opponent's graveyard from anywhere, exile it instead."
+    assert read in partial["graveyard-replacement"]
+    assert dummies.is_working("graveyard-replacement", (), read)
+    assert not dummies.is_working("graveyard-replacement", (), unread)
+    assert not dummies.is_working("graveyard-replacement")  # no text: not known to be read
     assert dummies.is_working("keyword-ripple")  # a fully built kind needs no text
 
 

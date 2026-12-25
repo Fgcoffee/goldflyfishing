@@ -105,7 +105,7 @@ import { countsOthers, otherThan, valueOtherThan } from "../match/excluding";
 import { givePermission, mayPlayAnotherLand } from "../play_permissions";
 import { parseManaSymbol } from "../mana/cost";
 import { addMana, manaKind, manaKindKey, poolSnapshot, type ManaKind, type ManaRestriction } from "../mana/pool";
-import { greatestPayable, readsX, withX, type XChooser } from "../cr100_game_concepts/x_value";
+import { greatestPayable, readsX, withDieResult, withX, type XChooser } from "../cr100_game_concepts/x_value";
 import { constantOf, dividesDamage, isTargeted, targetsAPlayer, targetsItsPlayer, walk } from "./effect_props";
 import { characteristicsOf, copiableCharacteristics, EFFECT_LAYERS, intrinsicAbilities, layerFor, printedCharacteristics } from "./layers";
 import { attackers, leftAttacking } from "../cr500_turn_structure/combat";
@@ -760,7 +760,7 @@ export function conditionHolds(resolution: Resolution, effect: Effect): boolean 
     controller: resolution.controller,
     remembered,
     event: (resolution.stackObject?.triggerEvent as GameEvent | null) ?? null,
-    numbers: { coins: resolution.coins },
+    numbers: { coins: resolution.coins, dieResults: resolution.dieResults },
   });
 }
 
@@ -1557,7 +1557,7 @@ registerExecutor(ir("EffectKind.REFLEXIVE_TRIGGER"), (resolution, effect) => {
   const ability: Ability = {
     $: "Ability",
     kind: ir("AbilityKind.TRIGGERED"),
-    effects: withX(list(effect.children).slice(), xOf(resolution)),
+    effects: withDieResult(withX(list(effect.children).slice(), xOf(resolution)), resolution.dieResults),
     text: effect.text || "when you do",
   };
   resolution.game.pendingTriggers.push(
@@ -1994,7 +1994,8 @@ registerExecutor(ir("EffectKind.ROLL_DICE"), (resolution, effect) => {
   if (natural.length === 0) return;
   const ignore = num(effect.dice_ignore_lowest);
   const kept = ignore ? [...natural].sort((a, b) => a - b).slice(Math.max(0, ignore)) : natural;
-  const results = kept.map((roll) => roll + num(effect.dice_modifier));
+  const added = num(effect.dice_modifier) + (effect.dice_add ? valueOf(resolution, effect.dice_add) : 0);
+  const results = kept.map((roll) => roll + added);
   resolution.dieResults = results;
   const outcomes = list(effect.outcomes) as unknown as DieOutcome[];
   if (outcomes.length === 0) return; // CR 706.4: what follows reads the number
