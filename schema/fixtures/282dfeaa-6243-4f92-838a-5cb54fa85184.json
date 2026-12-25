@@ -49,131 +49,190 @@
    "face": 0,
    "face_name": "Three Steps Ahead",
    "card_hash": "c30bfb44efdc2b2ca22f51a174783663",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "keyword-spree",
+       "kind": 3,
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 0,
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 100,
+           "targets": {
+            "$": "ObjectFilter",
+            "zones": {
+             "$set": [
+              4
+             ]
+            },
+            "is_ability": false
+           },
+           "is_targeted": true,
+           "text": "counter"
+          }
+         ],
+         "text": "Counter target spell."
+        },
+        {
+         "$": "Effect",
+         "kind": 0,
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 35,
+           "targets": {
+            "$": "ObjectFilter",
+            "types_any": 5,
+            "controller": 1
+           },
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "amount": {
+            "$": "Value",
+            "constant": 1
+           },
+           "is_targeted": true,
+           "token": {
+            "$": "TokenSpec",
+            "copy_of": {
+             "$": "ObjectFilter",
+             "types_any": 5,
+             "controller": 1
+            }
+           },
+           "text": "create a token copy"
+          }
+         ],
+         "text": "Create a token that's a copy of target artifact or creature you control."
+        },
+        {
+         "$": "Effect",
+         "kind": 0,
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 20,
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "amount": {
+            "$": "Value",
+            "constant": 2
+           },
+           "text": "draw"
+          },
+          {
+           "$": "Effect",
+           "kind": 21,
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "amount": {
+            "$": "Value",
+            "constant": 1
+           },
+           "text": "discard"
+          }
+         ],
+         "text": "Draw two cards, then discard a card."
+        }
+       ],
+       "mode_costs": [
+        {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "kind": 0,
+           "mana": {
+            "$": "ManaCost",
+            "symbols": [
+             {
+              "$": "ManaSymbol",
+              "kind": 0,
+              "generic": 1,
+              "text": "{1}"
+             },
+             {
+              "$": "ManaSymbol",
+              "kind": 2,
+              "colors": 2,
+              "text": "{U}"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "kind": 0,
+           "mana": {
+            "$": "ManaCost",
+            "symbols": [
+             {
+              "$": "ManaSymbol",
+              "kind": 0,
+              "generic": 3,
+              "text": "{3}"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "kind": 0,
+           "mana": {
+            "$": "ManaCost",
+            "symbols": [
+             {
+              "$": "ManaSymbol",
+              "kind": 0,
+              "generic": 2,
+              "text": "{2}"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ],
+       "modes_up_to": true,
+       "modes_at_least": 1,
        "text": "Spree"
       }
      ],
      "text": "Spree",
-     "keyword": "Spree"
-    },
-    {
-     "$": "Ability",
-     "kind": 0,
-     "effects": [
-      {
-       "$": "Effect",
-       "kind": 998,
-       "rule": "unread-plain-counter-target-spell",
-       "text": "+ {1} {U} - Counter target spell ."
-      }
-     ],
-     "text": "+ {1}{U} - Counter target spell."
-    },
-    {
-     "$": "Ability",
-     "kind": 0,
-     "effects": [
-      {
-       "$": "Effect",
-       "kind": 998,
-       "rule": "unread-plain-create-a-token",
-       "text": "+ {3} - Create a token that's a copy of target artifact or creature you control ."
-      }
-     ],
-     "text": "+ {3} - Create a token that's a copy of target artifact or creature you control."
-    },
-    {
-     "$": "Ability",
-     "kind": 0,
-     "effects": [
-      {
-       "$": "Effect",
-       "kind": 998,
-       "keywords": [
-        "drawback"
-       ],
-       "rule": "unread-plain-draw-two-cards",
-       "text": "+ {2} - Draw two cards , then discard a card ."
-      }
-     ],
-     "text": "+ {2} - Draw two cards, then discard a card."
+     "functions_in": {
+      "$set": [
+       4
+      ]
+     }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "+ {1}{U} - Counter target spell.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "+",
-      "{1}",
-      "{U}",
-      "-",
-      "Counter",
-      "target",
-      "spell",
-      "."
-     ],
-     "rule": "plain"
-    },
-    {
-     "$": "ParseFailure",
-     "text": "+ {3} - Create a token that's a copy of target artifact or creature you control.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "+",
-      "{3}",
-      "-",
-      "Create",
-      "a",
-      "token",
-      "that's",
-      "a",
-      "copy",
-      "of",
-      "target",
-      "artifact",
-      "or",
-      "creature",
-      "you",
-      "control",
-      "."
-     ],
-     "rule": "plain"
-    },
-    {
-     "$": "ParseFailure",
-     "text": "+ {2} - Draw two cards, then discard a card.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "+",
-      "{2}",
-      "-",
-      "Draw",
-      "two",
-      "cards",
-      ",",
-      "then",
-      "discard",
-      "a",
-      "card",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

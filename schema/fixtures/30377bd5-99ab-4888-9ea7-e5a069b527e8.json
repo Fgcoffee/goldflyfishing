@@ -59,59 +59,116 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "keyword-spree",
+       "kind": 3,
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 0,
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 998,
+           "rule": "unread-modal-sorcery-spell-activated",
+           "text": "sorcery spell , activated ability , or triggered ability . You may choose new targets for the copy ."
+          }
+         ],
+         "text": "Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy."
+        },
+        {
+         "$": "Effect",
+         "kind": 0,
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 102,
+           "targets": {
+            "$": "ObjectFilter",
+            "zones": {
+             "$set": [
+              4
+             ]
+            }
+           },
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "is_targeted": true,
+           "text": "change targets"
+          }
+         ],
+         "text": "Change the target of target spell or ability with a single target."
+        }
+       ],
+       "mode_costs": [
+        {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "kind": 0,
+           "mana": {
+            "$": "ManaCost",
+            "symbols": [
+             {
+              "$": "ManaSymbol",
+              "kind": 0,
+              "generic": 1,
+              "text": "{1}"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "kind": 0,
+           "mana": {
+            "$": "ManaCost",
+            "symbols": [
+             {
+              "$": "ManaSymbol",
+              "kind": 0,
+              "generic": 1,
+              "text": "{1}"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ],
+       "modes_up_to": true,
+       "modes_at_least": 1,
        "text": "Spree"
       }
      ],
      "text": "Spree",
-     "keyword": "Spree"
-    },
-    {
-     "$": "Ability",
-     "kind": 0,
-     "effects": [
-      {
-       "$": "Effect",
-       "kind": 998,
-       "rule": "unread-plain-copy-target-instant",
-       "text": "+ {1} - Copy target instant spell , sorcery spell , activated ability , or triggered ability . You may choose new targets for the copy ."
-      }
-     ],
-     "text": "+ {1} - Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy."
-    },
-    {
-     "$": "Ability",
-     "kind": 0,
-     "effects": [
-      {
-       "$": "Effect",
-       "kind": 998,
-       "rule": "unread-plain-change-the-target",
-       "text": "+ {1} - Change the target of target spell or ability with a single target ."
-      }
-     ],
-     "text": "+ {1} - Change the target of target spell or ability with a single target."
+     "functions_in": {
+      "$set": [
+       4
+      ]
+     }
     }
    ],
    "failures": [
     {
      "$": "ParseFailure",
-     "text": "+ {1} - Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy.",
-     "reason": "not fully consumed",
+     "text": "Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy.",
+     "reason": "unreadable mode",
+     "consumed": 5,
      "remaining": [
-      "+",
-      "{1}",
-      "-",
-      "Copy",
-      "target",
-      "instant",
-      "spell",
-      ",",
       "sorcery",
       "spell",
       ",",
@@ -132,31 +189,7 @@
       "copy",
       "."
      ],
-     "rule": "plain"
-    },
-    {
-     "$": "ParseFailure",
-     "text": "+ {1} - Change the target of target spell or ability with a single target.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "+",
-      "{1}",
-      "-",
-      "Change",
-      "the",
-      "target",
-      "of",
-      "target",
-      "spell",
-      "or",
-      "ability",
-      "with",
-      "a",
-      "single",
-      "target",
-      "."
-     ],
-     "rule": "plain"
+     "rule": "modal"
     }
    ]
   }

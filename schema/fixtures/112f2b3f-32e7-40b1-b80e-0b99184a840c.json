@@ -59,13 +59,72 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "create-token-copy",
-       "text": "Create a token that's a copy of target creature you control, except it has haste and \"At the beginning of the end step, sacrifice this token.\""
+       "kind": 35,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "is_targeted": true,
+       "token": {
+        "$": "TokenSpec",
+        "copy_of": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        }
+       },
+       "copy_except": {
+        "$": "CopyExceptions",
+        "abilities": [
+         {
+          "$": "Ability",
+          "kind": 3,
+          "text": "haste",
+          "keyword": "haste"
+         },
+         {
+          "$": "Ability",
+          "kind": 2,
+          "effects": [
+           {
+            "$": "Effect",
+            "kind": 31,
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "sacrifice"
+           }
+          ],
+          "text": "At the beginning of the end step , sacrifice this token .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             129
+            ]
+           },
+           "text": "at the beginning of end step"
+          }
+         }
+        ]
+       },
+       "text": "create a token copy"
       }
      ],
      "text": "Create a token that's a copy of target creature you control, except it has haste and \"At the beginning of the end step, sacrifice this token.\""

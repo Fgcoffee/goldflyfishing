@@ -59,13 +59,37 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "create-token-copy",
-       "text": "Create a token that's a copy of target creature you control, except it isn't legendary."
+       "kind": 35,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "is_targeted": true,
+       "token": {
+        "$": "TokenSpec",
+        "copy_of": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "controller": 1
+        }
+       },
+       "copy_except": {
+        "$": "CopyExceptions",
+        "nonlegendary": true
+       },
+       "text": "create a token copy"
       }
      ],
      "text": "Create a token that's a copy of target creature you control, except it isn't legendary."

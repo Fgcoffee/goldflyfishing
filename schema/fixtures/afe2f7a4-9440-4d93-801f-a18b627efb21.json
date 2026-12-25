@@ -54,74 +54,179 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "keyword-spree",
+       "kind": 3,
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 0,
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 998,
+           "rule": "unread-modal-if-its-your",
+           "text": "If it's your combat phase , there is an additional combat phase after this phase ."
+          }
+         ],
+         "text": "Untap all creatures you control. If it's your combat phase, there is an additional combat phase after this phase."
+        },
+        {
+         "$": "Effect",
+         "kind": 0,
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 0,
+           "children": [
+            {
+             "$": "Effect",
+             "kind": 140,
+             "targets": {
+              "$": "ObjectFilter",
+              "types_all": 4,
+              "controller": 1
+             },
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "duration": 1,
+             "text": "gets +1/+0"
+            },
+            {
+             "$": "Effect",
+             "kind": 143,
+             "targets": {
+              "$": "ObjectFilter",
+              "types_all": 4,
+              "controller": 1
+             },
+             "duration": 1,
+             "granted_abilities": [
+              {
+               "$": "Ability",
+               "kind": 3,
+               "text": "first strike",
+               "keyword": "first strike"
+              }
+             ],
+             "text": "and has first strike"
+            }
+           ],
+           "text": "gets P/T and gains abilities"
+          }
+         ],
+         "text": "Creatures you control get +1/+0 and gain first strike until end of turn."
+        },
+        {
+         "$": "Effect",
+         "kind": 0,
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 998,
+           "rule": "unread-modal-choose-target-opponent",
+           "text": "Choose target opponent . Whenever a creature you control deals combat damage to that player this turn , create a tapped Treasure token ."
+          }
+         ],
+         "text": "Choose target opponent. Whenever a creature you control deals combat damage to that player this turn, create a tapped Treasure token."
+        }
+       ],
+       "mode_costs": [
+        {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "kind": 0,
+           "mana": {
+            "$": "ManaCost",
+            "symbols": [
+             {
+              "$": "ManaSymbol",
+              "kind": 0,
+              "generic": 2,
+              "text": "{2}"
+             },
+             {
+              "$": "ManaSymbol",
+              "kind": 2,
+              "colors": 8,
+              "text": "{R}"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "kind": 0,
+           "mana": {
+            "$": "ManaCost",
+            "symbols": [
+             {
+              "$": "ManaSymbol",
+              "kind": 0,
+              "generic": 2,
+              "text": "{2}"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "kind": 0,
+           "mana": {
+            "$": "ManaCost",
+            "symbols": [
+             {
+              "$": "ManaSymbol",
+              "kind": 2,
+              "colors": 8,
+              "text": "{R}"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ],
+       "modes_up_to": true,
+       "modes_at_least": 1,
        "text": "Spree"
       }
      ],
      "text": "Spree",
-     "keyword": "Spree"
-    },
-    {
-     "$": "Ability",
-     "kind": 0,
-     "effects": [
-      {
-       "$": "Effect",
-       "kind": 998,
-       "rule": "unread-plain-untap-all-creatures",
-       "text": "+ {2} {R} - Untap all creatures you control . If it's your combat phase , there is an additional combat phase after this phase ."
-      }
-     ],
-     "text": "+ {2}{R} - Untap all creatures you control. If it's your combat phase, there is an additional combat phase after this phase."
-    },
-    {
-     "$": "Ability",
-     "kind": 0,
-     "effects": [
-      {
-       "$": "Effect",
-       "kind": 998,
-       "rule": "unread-plain-creatures-you-control",
-       "text": "+ {2} - Creatures you control get +1/+0 and gain first strike until end of turn ."
-      }
-     ],
-     "text": "+ {2} - Creatures you control get +1/+0 and gain first strike until end of turn."
-    },
-    {
-     "$": "Ability",
-     "kind": 0,
-     "effects": [
-      {
-       "$": "Effect",
-       "kind": 998,
-       "rule": "unread-plain-choose-target-opponent",
-       "text": "+ {R} - Choose target opponent . Whenever a creature you control deals combat damage to that player this turn , create a tapped Treasure token ."
-      }
-     ],
-     "text": "+ {R} - Choose target opponent. Whenever a creature you control deals combat damage to that player this turn, create a tapped Treasure token."
+     "functions_in": {
+      "$set": [
+       4
+      ]
+     }
     }
    ],
    "failures": [
     {
      "$": "ParseFailure",
-     "text": "+ {2}{R} - Untap all creatures you control. If it's your combat phase, there is an additional combat phase after this phase.",
-     "reason": "not fully consumed",
+     "text": "Untap all creatures you control. If it's your combat phase, there is an additional combat phase after this phase.",
+     "reason": "unreadable mode",
+     "consumed": 6,
      "remaining": [
-      "+",
-      "{2}",
-      "{R}",
-      "-",
-      "Untap",
-      "all",
-      "creatures",
-      "you",
-      "control",
-      ".",
       "If",
       "it's",
       "your",
@@ -139,41 +244,13 @@
       "phase",
       "."
      ],
-     "rule": "plain"
+     "rule": "modal"
     },
     {
      "$": "ParseFailure",
-     "text": "+ {2} - Creatures you control get +1/+0 and gain first strike until end of turn.",
-     "reason": "not fully consumed",
+     "text": "Choose target opponent. Whenever a creature you control deals combat damage to that player this turn, create a tapped Treasure token.",
+     "reason": "unreadable mode",
      "remaining": [
-      "+",
-      "{2}",
-      "-",
-      "Creatures",
-      "you",
-      "control",
-      "get",
-      "+1/+0",
-      "and",
-      "gain",
-      "first",
-      "strike",
-      "until",
-      "end",
-      "of",
-      "turn",
-      "."
-     ],
-     "rule": "plain"
-    },
-    {
-     "$": "ParseFailure",
-     "text": "+ {R} - Choose target opponent. Whenever a creature you control deals combat damage to that player this turn, create a tapped Treasure token.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "+",
-      "{R}",
-      "-",
       "Choose",
       "target",
       "opponent",
@@ -199,7 +276,7 @@
       "token",
       "."
      ],
-     "rule": "plain"
+     "rule": "modal"
     }
    ]
   }
