@@ -161,7 +161,6 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Human",
         "subtypes": [
          "Human",
          "Soldier"

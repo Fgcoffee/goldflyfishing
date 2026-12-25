@@ -1807,6 +1807,21 @@ things, which I haven't started (for the auditor to decide):
   target ... third from the top" (Riptide Gearhulk), "put that card Nth
   from the top", and "this card from your graveyard" (Bookwurm, Screaming
   Swarm: activated from the graveyard).
+- **Bodies (25 Dec): tokens "tapped and attacking that player / that
+  opponent" (CR 508.4).** `TokenSpec.attacking_player` holds the player named,
+  bound like any "that player": the attacked player in an attack trigger
+  (Seraphic Greatsword) or the one being gone through in "for each opponent"
+  (Stampede Surfer, Endless Foot Assault). Both executors make it attack
+  that player if that player is an opponent of the token's controller (Python
+  `create_tokens(defender=)` / `enter_attacking(defender=)`, TS `createTokens`
+  `defender`); otherwise it enters tapped and isn't attacking. Left unread:
+  "that player or a planeswalker they control" (Adeline: the controller's
+  choice, which no agent is asked yet), "that attacking player creates"
+  (Combat Calligrapher, Ellie), "whenever you attack a player" (Soaring
+  Lightbringer: its trigger) and Ainok Strike Leader's "and/or" trigger.
+  Python's REPEAT doesn't go through players one at a time for "for each
+  opponent", so Stampede Surfer makes no tokens there; this is tested in TS
+  only.
 - **Triggers, list B (23 Dec): "blocks a creature", "blocks or becomes
   blocked by a creature".** New event BLOCKS_CREATURE (18021), emitted by
   both engines once for each (blocker, attacker) pair with the attacker as

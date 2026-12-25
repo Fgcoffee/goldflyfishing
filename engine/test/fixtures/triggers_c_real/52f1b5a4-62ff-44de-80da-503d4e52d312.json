@@ -79,7 +79,6 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Food",
         "types": 1,
         "subtypes": [
          "Food"
@@ -119,7 +118,6 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Cat",
         "subtypes": [
          "Cat"
         ],

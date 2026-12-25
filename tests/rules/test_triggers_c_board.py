@@ -313,3 +313,20 @@ def test_wiretapping_takes_your_draw_steps_first_card(card_db):
     assert _from(board, tapping) == 1
     board.resolve_stack()  # the card it draws is the second
     assert not board.game.stack
+
+
+def _tokens(board):
+    return [o for o in board.game.objects.values() if o.zone is Zone.BATTLEFIELD and o.is_token]
+
+
+def test_seraphic_greatsword_angel_attacking_that_player(card_db):
+    board = _attack_board(card_db, ["Seraphic Greatsword"])
+    sword = board.play("Seraphic Greatsword", 0)
+    bears = board.play("Grizzly Bears", 0)
+    actions.attach(board.game, sword, bears)
+    board.game.player(PlayerId(2)).life = 50
+    _attack(board, [(bears, PlayerId(2))])
+    assert _from(board, sword) == 1
+    board.resolve_stack()
+    (angel,) = _tokens(board)
+    assert angel.tapped and board.game.combat.attacking[angel.id] == 2

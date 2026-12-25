@@ -395,6 +395,9 @@ class TokenSpec:
     abilities: tuple = ()
     enters_tapped: bool = False
     enters_attacking: bool = False
+    #: "that's tapped and attacking *that player*": whom it attacks, when the
+    #: sentence says (CR 508.4); ``None`` leaves it to the default.
+    attacking_player: PlayerFilter | None = None
     #: A token copy of an existing object rather than a fresh definition.
     copy_of: ObjectFilter | None = None
     #: CR 111.10i, 712: a double-faced token's back face. The token is made

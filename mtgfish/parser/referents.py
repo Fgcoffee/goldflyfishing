@@ -384,6 +384,10 @@ def _bind_node(effect: Effect, state: _State) -> Effect:
         asked = _bind_condition(effect.condition, state)
         if asked is not effect.condition:
             changes["condition"] = asked
+    token = effect.token
+    if token is not None and token.attacking_player is not None and _needs_binding(token.attacking_player):
+        # "create a token that's tapped and attacking that player" (CR 508.4).
+        changes["token"] = replace(token, attacking_player=_bind(effect, token.attacking_player, state))
     if effect.restrictions and kind is EffectKind.RESTRICTION:
         bound = []
         for restriction in effect.restrictions:

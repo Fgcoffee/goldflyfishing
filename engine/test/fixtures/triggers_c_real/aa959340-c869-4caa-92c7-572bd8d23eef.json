@@ -108,7 +108,6 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Zombie",
         "subtypes": [
          "Zombie"
         ],
