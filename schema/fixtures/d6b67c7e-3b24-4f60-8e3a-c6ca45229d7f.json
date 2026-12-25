@@ -83,8 +83,8 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Warrior",
         "subtypes": [
+         "Goblin",
          "Warrior"
         ],
         "colors": 24,

@@ -78,7 +78,7 @@ describe("For Mirrodin!: Bladehold War-Whip", () => {
   it("enters with a 2/2 red Rebel token, attached to it", () => {
     const b = new RealBoard();
     const whip = castAndResolve(b, "Bladehold War-Whip", [[Color.RED, 1], [Color.WHITE, 1], [Color.NONE, 1]]);
-    const rebel = b.game.battlefield.map((id) => b.game.objects.get(id)!).find((o) => (o.card as { name?: string }).name === "Rebel");
+    const rebel = b.game.battlefield.map((id) => b.game.objects.get(id)!).find((o) => (o.card as { name?: string }).name === "Rebel Token");
     expect(rebel).toBeDefined();
     expect(whip.attachedTo).toBe(rebel!.id);
     expect(["keyword-sunburst", "keyword-training", "keyword-for-mirrodin"].every((k) => IMPLEMENTED_DUMMIES.has(k))).toBe(true);

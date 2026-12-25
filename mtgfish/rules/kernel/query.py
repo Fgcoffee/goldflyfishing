@@ -648,6 +648,11 @@ class ObjectFilter:
     #: revealing moves nothing), so the filter's ``zones`` say nothing here;
     #: the rest of it narrows which of the pile may be chosen.
     from_pile: bool = False
+    #: "an instant or sorcery card *milled this way*": the participle, when a
+    #: description picks among what this resolution did it to (CR 608.2c).
+    #: With ``remembered`` alone the filter's words only name what is meant
+    #: ("that creature"); with this they choose among it.
+    this_way: str = ""
 
     # -- zone and control ---------------------------------------------------
     zones: frozenset[Zone] = frozenset({Zone.BATTLEFIELD})
@@ -868,7 +873,9 @@ class ObjectFilter:
         parts: list[str] = []
         if self.source_only:
             parts.append("(this permanent itself)")
-        if self.remembered:
+        if self.this_way and not self.from_pile:
+            parts.append(f"among those {self.this_way} this way")
+        elif self.remembered:
             parts.append("(whatever was just referred to)")
         if self.trigger_source:
             parts.append("(the spell or ability that triggered this)")

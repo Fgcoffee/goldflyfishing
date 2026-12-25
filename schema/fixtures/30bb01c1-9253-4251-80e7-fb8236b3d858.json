@@ -198,7 +198,6 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Vehicle",
         "types": 1,
         "subtypes": [
          "Vehicle"

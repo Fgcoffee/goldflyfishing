@@ -73,9 +73,37 @@ function isEach(players: PlayerFilter | null | undefined): boolean {
   return scope === PlayerScope.EACH_OPPONENT || scope === PlayerScope.EACH_PLAYER;
 }
 
+/**
+ * The players a condition is about: by relation to its controller, or the one
+ * the trigger's event names - "if that player has no cards in hand", "if
+ * defending player controls an Island" (CR 603.4 asks it again on resolution,
+ * of the same event).
+ */
+function playersAsked(game: Game, spec: PlayerFilter, options: HoldsOptions): PlayerId[] {
+  const event = options.event ?? null;
+  const one = (p: PlayerId | undefined): PlayerId[] => (p === undefined || p === NO_PLAYER ? [] : [p]);
+  switch (num(spec.scope)) {
+    case PlayerScope.TRIGGER_PLAYER:
+      return one(event?.player);
+    case PlayerScope.TRIGGER_SOURCE_CONTROLLER:
+      return one(event?.sourceController);
+    case PlayerScope.TRIGGER_OBJECT_CONTROLLER:
+      return one(objectOfEvent(game, event)?.controller);
+    case PlayerScope.ATTACKED_PLAYER:
+      return one(event?.kind === EventKind.ATTACKS ? (event.amount as PlayerId) : undefined);
+    case PlayerScope.DEFENDING_PLAYER:
+      // CR 508.5: the player it attacked, though it may have left combat.
+      if (event?.kind === EventKind.ATTACKS) return one(event.amount as PlayerId);
+      return one(combatOf(game)?.attacking.get(options.source ?? NO_OBJECT) as PlayerId | undefined);
+    default:
+      return resolvePlayers(game, spec, { controller: options.controller ?? NO_PLAYER });
+  }
+}
+
 /** How much of something happened in the turn `history` tells of, against a constraint; "count" asks how many times. */
-function happened(game: Game, condition: Condition, controller: PlayerId, history: ReadonlyMap<string, number>): boolean {
-  const players = resolvePlayers(game, condition.players ?? YOU, { controller });
+function happened(game: Game, condition: Condition, options: HoldsOptions, history: ReadonlyMap<string, number>): boolean {
+  const controller = options.controller ?? NO_PLAYER;
+  const players = playersAsked(game, condition.players ?? YOU, options);
   if (players.length === 0) return false;
   const counting = (condition.counter_type ?? "") === "count";
   const constraint = condition.constraint;
@@ -124,10 +152,11 @@ function castObject(game: Game, condition: Condition, source: ObjectId, event: G
 }
 
 /** One player's count against a value, player by player: "an opponent controls more lands than you". */
-function compareCounts(game: Game, condition: Condition, controller: PlayerId): boolean {
+function compareCounts(game: Game, condition: Condition, options: HoldsOptions): boolean {
+  const controller = options.controller ?? NO_PLAYER;
   const { filter, constraint } = condition;
   if (!filter || !constraint) return false;
-  const players = resolvePlayers(game, condition.players ?? OPPONENT, { controller });
+  const players = playersAsked(game, condition.players ?? OPPONENT, options);
   const target = evaluate(game, constraint.value, { controller });
   const results: boolean[] = [];
   for (const p of players) {
@@ -190,11 +219,11 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
     case ConditionKind.WAS_CAST:
       return castObject(game, condition, source, event)?.wasCast ?? false;
     case ConditionKind.COMPARE_COUNTS:
-      return compareCounts(game, condition, controller);
+      return compareCounts(game, condition, options);
     case ConditionKind.EVENT_THIS_TURN:
-      return happened(game, condition, controller, game.turnHistory);
+      return happened(game, condition, options, game.turnHistory);
     case ConditionKind.EVENT_LAST_TURN:
-      return happened(game, condition, controller, game.lastTurnHistory);
+      return happened(game, condition, options, game.lastTurnHistory);
     case ConditionKind.CAST_FROM: {
       const from = castObject(game, condition, source, event)?.castFrom ?? null;
       return from !== null && from === CAST_ZONES[str(condition.keyword)];
@@ -230,7 +259,7 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
     case ConditionKind.LIFE:
     case ConditionKind.CARDS_IN_HAND: {
       if (!constraint) return false;
-      const players = resolvePlayers(game, condition.players ?? YOU, { controller });
+      const players = playersAsked(game, condition.players ?? YOU, options);
       if (players.length === 0) return false;
       const expected = expectedValue();
       const results = players

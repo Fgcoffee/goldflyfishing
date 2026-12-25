@@ -1,0 +1,193 @@
+{
+ "ir_version": 2,
+ "oracle_id": "064f371c-e4f2-423b-9f35-443191dfbb4c",
+ "name": "Infesting Radroach",
+ "card_hash": "4cf7748b739ad856b84bb31eb895f989",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "064f371c-e4f2-423b-9f35-443191dfbb4c",
+  "name": "Infesting Radroach",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Infesting Radroach",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Insect",
+      "Mutant"
+     ]
+    },
+    "oracle_text": "Flying\nThis creature can't block.\nWhenever this creature deals combat damage to a player, they get that many rad counters.\nWhenever an opponent mills a nonland card, if this creature is in your graveyard, you may return it to your hand.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 4,
+    "keywords": [
+     "Flying",
+     "Mill"
+    ]
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 5127,
+  "scryfall_uri": "https://scryfall.com/card/pip/46/infesting-radroach?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "064f371c-e4f2-423b-9f35-443191dfbb4c",
+   "name": "Infesting Radroach",
+   "face": 0,
+   "face_name": "Infesting Radroach",
+   "card_hash": "4cf7748b739ad856b84bb31eb895f989",
+   "fully_read": false,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 150,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "duration": 0,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 23,
+         "subject": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "text": "can't block"
+        }
+       ],
+       "text": "can't"
+      }
+     ],
+     "text": "This creature can't block."
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 258,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13002
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 25
+       },
+       "counter_type": "rad",
+       "text": "get counters"
+      }
+     ],
+     "text": "Whenever this creature deals combat damage to a player, they get that many rad counters.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        61
+       ]
+      },
+      "source": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "to_player": true,
+      "text": "when this deals combat damage to a player"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "unread-trigger-an-opponent-mills",
+       "text": "Whenever an opponent mills a nonland card"
+      }
+     ],
+     "text": "Whenever an opponent mills a nonland card, if this creature is in your graveyard, you may return it to your hand.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "text": "Whenever an opponent mills a nonland card"
+     }
+    }
+   ],
+   "failures": [
+    {
+     "$": "ParseFailure",
+     "text": "Whenever an opponent mills a nonland card, if this creature is in your graveyard, you may return it to your hand.",
+     "reason": "unreadable trigger condition",
+     "remaining": [
+      "Whenever",
+      "an",
+      "opponent",
+      "mills",
+      "a",
+      "nonland",
+      "card",
+      ",",
+      "if",
+      "this",
+      "creature",
+      "is",
+      "in",
+      "your",
+      "graveyard",
+      ",",
+      "you",
+      "may",
+      "return",
+      "it",
+      "to",
+      "your",
+      "hand",
+      "."
+     ],
+     "rule": "trigger"
+    }
+   ]
+  }
+ ],
+ "bracket": [
+  "unread"
+ ]
+}

@@ -115,7 +115,7 @@ def test_a_max_speed_ability_is_gated_on_speed(card_db):
         for face in parse_card(card).faces
         for a in face.abilities
         if a.trigger is not None
-        and a.trigger.intervening_if.kind is ConditionKind.AT_MAX_SPEED
+        and a.trigger.trigger_if.kind is ConditionKind.AT_MAX_SPEED
     ]
     assert gated, "the Max speed ability must carry the gate"
 

@@ -1951,6 +1951,22 @@ things, which I haven't started (for the auditor to decide):
   (a targeted source), Pyromancer's Gauntlet (two kinds of source),
   Lightning, Army of One ("that player" from the trigger, for a lasting
   effect: F135), Don't Try This at Home ("hot").
+- **player-gets-counters (24 Dec): read by the grammar** (CR 122.1). "You
+  get an experience counter" is ADD_EXPERIENCE (11 abilities: Meren, Mizzix,
+  Daxos, Ezuri, Kalemne, Toph, the Avatar masters ...); energy by number
+  ("you get six {E}"), "that many {E}" (the trigger's amount) and "an
+  amount of {E} equal to <value>" are ADD_ENERGY (CR 107.14: Aethertide
+  Whale, Sphinx of the Revelation, Robobrain War Mind, Peema, Scurry of
+  Gremlins, Aetherflux Conduit, Electrosiphon); rad counters are a new
+  instruction, ADD_PLAYER_COUNTERS with the kind in `counter_type` (CR
+  728.1: Mirelurk Queen, The Wise Mothman, Screeching Scorchbeast, Glowing
+  One, Infesting Radroach, Nightkin Ambusher, Acquired Mutation, The Master,
+  Vault 12), done by givePlayerCounters (TS) and Player.add_counters
+  (Python). 29 of the 33 abilities read; none of the cards already read
+  changed. Unread: Azula ("for each player who discarded a card this
+  turn"), Feral Ghoul ("equal to its power", the dying creature's), Norn's
+  Decree ("that opponent"), Necrogen Rotpriest ("an additional poison
+  counter").
 - **20 Dec, late:** F104 (Isshin also doubles "whenever you attack"
   triggers: ATTACKERS_DECLARED with at least one attacker; test with Araña).
   And mana abilities' activation conditions are now honoured when paying

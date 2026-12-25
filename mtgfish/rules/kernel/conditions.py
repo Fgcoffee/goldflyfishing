@@ -62,7 +62,44 @@ def _remembered_matches(game, condition, remembered, controller, source=NO_OBJEC
     return False
 
 
-def _happened_this_turn(game, condition, controller) -> bool:
+def _players_asked(game, condition, default, controller, source, event):
+    """The players a condition is about: by relation to its controller, or
+    the one the event names ("if that player ...", CR 603.4)."""
+    from .matching import resolve_players
+    from .query import PlayerScope
+
+    spec = condition.players or default
+    named = _event_player(game, spec.scope, source, event)
+    if named is not None:
+        return [] if named == NO_PLAYER else [named]
+    if spec.scope is PlayerScope.DEFENDING_PLAYER:
+        return []
+    return resolve_players(game, spec, controller=controller)
+
+
+def _event_player(game, scope, source, event):
+    """The player this event names for a scope; None for any other scope."""
+    from .events import EventKind
+    from .query import PlayerScope
+
+    if scope is PlayerScope.TRIGGER_PLAYER:
+        return event.player if event is not None else NO_PLAYER
+    if scope is PlayerScope.TRIGGER_SOURCE_CONTROLLER:
+        return getattr(event, "source_controller", NO_PLAYER) if event is not None else NO_PLAYER
+    if scope is PlayerScope.TRIGGER_OBJECT_CONTROLLER:
+        obj = game.objects.get(event.object_id) if event is not None else None
+        return obj.controller if obj is not None else NO_PLAYER
+    if scope in (PlayerScope.ATTACKED_PLAYER, PlayerScope.DEFENDING_PLAYER):
+        # CR 508.5: the player it attacked, though it may have left combat.
+        if event is not None and event.kind is EventKind.ATTACKS:
+            return event.amount
+        if scope is PlayerScope.DEFENDING_PLAYER and game.combat is not None:
+            return game.combat.attacking.get(source, NO_PLAYER)
+        return NO_PLAYER
+    return None
+
+
+def _happened_this_turn(game, condition, controller, source=NO_OBJECT, event=None) -> bool:
     """How much of something happened this turn, against a constraint.
 
     ``counter_type`` selects between "how many times" and "how much" - three
@@ -73,7 +110,7 @@ def _happened_this_turn(game, condition, controller) -> bool:
     from .query import YOU
     from .values import evaluate
 
-    players = resolve_players(game, condition.players or YOU, controller=controller)
+    players = _players_asked(game, condition, YOU, controller, source, event)
     if not players:
         return False
 
@@ -167,7 +204,7 @@ def _cast_object(game, condition, source, event):
     return game.objects.get(source)
 
 
-def _compare_counts(game, condition, controller) -> bool:
+def _compare_counts(game, condition, controller, source=NO_OBJECT, event=None) -> bool:
     """One player's count of something against a value, player by player.
 
     ``players`` says whose permanents to count and ``constraint`` what to
@@ -185,9 +222,8 @@ def _compare_counts(game, condition, controller) -> bool:
     if condition.filter is None or condition.constraint is None:
         return False
 
-    players = resolve_players(
-        game, condition.players or PlayerFilter(PlayerScope.OPPONENT),
-        controller=controller,
+    players = _players_asked(
+        game, condition, PlayerFilter(PlayerScope.OPPONENT), controller, source, event
     )
     target = evaluate(game, condition.constraint.value, controller=controller)
 
@@ -261,10 +297,10 @@ def holds(
         return zone is not None and zone.name.lower() == condition.keyword
 
     if kind is ConditionKind.COMPARE_COUNTS:
-        return _compare_counts(game, condition, controller)
+        return _compare_counts(game, condition, controller, source, event)
 
     if kind is ConditionKind.EVENT_THIS_TURN:
-        return _happened_this_turn(game, condition, controller)
+        return _happened_this_turn(game, condition, controller, source, event)
 
     if kind is ConditionKind.PLAYER_COUNT:
         from .matching import resolve_players
@@ -324,7 +360,7 @@ def holds(
         from .query import YOU
         from .values import evaluate
 
-        players = resolve_players(game, condition.players or YOU, controller=controller)
+        players = _players_asked(game, condition, YOU, controller, source, event)
         if not players:
             return False
         expected = evaluate(game, condition.constraint.value, source=source, controller=controller)

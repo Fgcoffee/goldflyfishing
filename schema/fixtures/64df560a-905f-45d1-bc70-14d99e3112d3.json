@@ -114,7 +114,6 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Goblin",
         "subtypes": [
          "Goblin"
         ],

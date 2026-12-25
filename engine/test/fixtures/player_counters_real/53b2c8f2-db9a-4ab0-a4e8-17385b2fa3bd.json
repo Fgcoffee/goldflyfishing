@@ -1,0 +1,144 @@
+{
+ "ir_version": 2,
+ "oracle_id": "53b2c8f2-db9a-4ab0-a4e8-17385b2fa3bd",
+ "name": "Aethertide Whale",
+ "card_hash": "1a43586ffb1ea13a7526be3d1965cbe3",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "53b2c8f2-db9a-4ab0-a4e8-17385b2fa3bd",
+  "name": "Aethertide Whale",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Aethertide Whale",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Whale"
+     ]
+    },
+    "oracle_text": "Flying\nWhen this creature enters, you get six {E} (energy counters).\nPay {E}{E}{E}{E}: Return this creature to its owner's hand.",
+    "power": "6",
+    "toughness": "4",
+    "colors": 2,
+    "keywords": [
+     "Flying"
+    ]
+   }
+  ],
+  "mana_value": 6,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 8852,
+  "scryfall_uri": "https://scryfall.com/card/aer/27/aethertide-whale?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "53b2c8f2-db9a-4ab0-a4e8-17385b2fa3bd",
+   "name": "Aethertide Whale",
+   "face": 0,
+   "face_name": "Aethertide Whale",
+   "card_hash": "1a43586ffb1ea13a7526be3d1965cbe3",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flying",
+     "keyword": "Flying"
+    },
+    {
+     "$": "Ability",
+     "kind": 2,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 194,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 6
+       },
+       "text": "get energy"
+      }
+     ],
+     "text": "When this creature enters, you get six {E}.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        1
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "text": "when this enters"
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 32,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "return to hand"
+      }
+     ],
+     "text": "Pay {E}{E}{E}{E}: Return this creature to its owner's hand.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 31,
+        "amount": {
+         "$": "Value",
+         "constant": 4
+        },
+        "text": "pay energy"
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

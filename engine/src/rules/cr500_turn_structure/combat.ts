@@ -595,11 +595,12 @@ export function defendingPlayer(game: Game, attacked: GameObject): PlayerId {
 /**
  * Make a permanent just put onto the battlefield an attacker (CR 508.4).
  * What it attacks: what the first of `like` attacked (ninjutsu, CR
- * 702.49c), else the first opponent still in the game. CR 506.3a-c: a
+ * 702.49c), else its controller's choice: the player `beside` (what put it
+ * there) attacks, else the first opponent still in the game. CR 506.3a-c: a
  * noncreature, a creature not the attacking player's, or one headed for
  * something gone, enters but never attacks. Returns whether it attacks.
  */
-export function enterAttacking(game: Game, permanent: GameObject, options: { like?: readonly ObjectId[]; defender?: PlayerId } = {}): boolean {
+export function enterAttacking(game: Game, permanent: GameObject, options: { like?: readonly ObjectId[]; defender?: PlayerId; beside?: ObjectId } = {}): boolean {
   if (game.phase !== Phase.COMBAT || !isPermanent(permanent)) return false;
   if (!isCreature(charsOf(game, permanent))) return false;
   if (permanent.controller !== game.activePlayer) return false;
@@ -621,6 +622,7 @@ export function enterAttacking(game: Game, permanent: GameObject, options: { lik
     }
   }
   if (defender === null && options.defender !== undefined) defender = options.defender; // myriad: that player
+  if (defender === null && options.beside !== undefined) defender = combat.attacking.get(options.beside) ?? null;
   if (defender === null) {
     const others = opponents(game, permanent.controller);
     if (others.length === 0) return false;
