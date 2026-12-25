@@ -1524,6 +1524,60 @@ def _step_owner(stream: Stream) -> PlayerFilter | None:
 _UNREADABLE = object()
 
 
+#: CR 702.29c: "when you cycle this card" triggers from whatever zone the
+#: card winds up in after it's cycled - the graveyard, or exile, a library or
+#: the command zone when something put it there instead.
+_CYCLED_TO = frozenset({Zone.GRAVEYARD, Zone.EXILE, Zone.LIBRARY, Zone.COMMAND})
+
+
+def _cycle_this(players) -> TriggerCondition:
+    """"When you cycle this card" (CR 702.29c): this card, discarded to pay
+    a cycling cost (CYCLED, CR 702.29f for typecycling), by you."""
+    return TriggerCondition(
+        event_kinds=frozenset({EventKind.CYCLED}),
+        subject=ObjectFilter(source_only=True),
+        players=players,
+        functions_in=_CYCLED_TO,
+        text="when you cycle this card",
+    )
+
+
+def _cycle_event(stream: Stream, players) -> TriggerCondition | None:
+    """After "cycle(s)": "this card" / "this" (only "you": it's your card,
+    CR 702.29c); "a card", "another card" (CYCLED, CR 702.29c, 702.29f);
+    "or discard(s) a card / another card" - every discard, cycling one
+    included, so the DISCARDED event alone: it triggers once for a cycled
+    card (CR 702.29d). Null, with nothing consumed, for anything else
+    ("for the first time each turn", "this card or cycle another card while
+    ...")."""
+    look = stream.mark()
+    if stream.accept_phrase("this card") or stream.accept("this"):
+        if players is None or players.scope is not PlayerScope.YOU or not stream.at(","):
+            stream.reset(look)
+            return None
+        return _cycle_this(players)
+    discards = stream.accept("or") and stream.accept("discard", "discards")
+    if not discards:
+        stream.reset(look)
+    spec, batched = _event_subject(stream)
+    if spec is None or spec is _UNREADABLE or batched or not stream.at(","):
+        stream.reset(look)
+        return None
+    # "a card": the card cycled or discarded, wherever it is now.
+    if not spec.zones <= {Zone.HAND, Zone.GRAVEYARD} or spec.types_all or spec.types_any or spec.subtypes_any:
+        stream.reset(look)
+        return None
+    from dataclasses import replace
+
+    spec = replace(spec, zones=frozenset())
+    return TriggerCondition(
+        event_kinds=frozenset({EventKind.DISCARDED if discards else EventKind.CYCLED}),
+        subject=spec,
+        players=players,
+        text="whenever a player cycles or discards a card" if discards else "whenever a player cycles a card",
+    )
+
+
 def _event_subject(stream: Stream):
     """The noun an event is about, and whether it was "one or more".
 
@@ -3202,6 +3256,8 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             players=players,
             text="whenever a player attacks",
         )
+    if stream.accept("cycle", "cycles"):
+        return _cycle_event(stream, players)
     if stream.accept("discard", "discards"):
         # "Whenever an opponent discards *a creature card*" - the card is the
         # event's object, and dropping it made Waste Not's three abilities
