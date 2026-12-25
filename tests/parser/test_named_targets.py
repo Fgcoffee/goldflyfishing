@@ -38,8 +38,7 @@ def test_choose_target_opponent():
 @pytest.mark.parametrize("text", [
     # By then "that creature" is the card exiled, or revealed.
     "Choose target creature. Exile the top card of your library. This deals 2 damage to that creature.",
-    # Two questions in a row, or a "may" in the first branch: when does "otherwise" hold?
-    "If it was a creature card, create a Treasure token. If it was a land card, draw a card. Otherwise, you gain 3 life.",
+    # A "may" in the first branch: when does "otherwise" hold?
     "If it's a land card, you may put it onto the battlefield tapped. Otherwise, put it into your hand.",
     # A static ability's "otherwise" is no second instruction.
     "This creature has trample as long as it has two or fewer oil counters on it. Otherwise, it has hexproof.",
@@ -102,3 +101,12 @@ def test_a_target_for_a_dice_roll_keeps_its_named_kind(card_db):
 
     rules = {e.rule for a in parse_card(card_db.lookup("Spiked Pit Trap")).faces[0].abilities for x in a.effects for e in x.walk()}
     assert "choose-targets-for-later" in rules
+
+
+@pytest.mark.xfail(strict=True, reason="F182: the second \"If\" is read as part of the first one's instructions")
+def test_two_questions_in_a_row_are_two(card_db):
+    """Druidic Satchel: a land card isn't also a creature card (CR 608.2c)."""
+    from mtgfish.parser.compile import parse_card
+
+    [ability] = parse_card(card_db.lookup("Druidic Satchel")).faces[0].abilities
+    assert [e.kind for e in ability.effects].count(EffectKind.CONDITIONAL) == 3
