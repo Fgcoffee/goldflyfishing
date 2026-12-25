@@ -32,7 +32,7 @@ function cluesAfterCasting(dead: number): number {
     resolveTop(b.game);
     settle(b.game);
   }
-  return permanents(b.game, 0).filter((o) => characteristicsOf(b.game, o).name === "Clue").length;
+  return permanents(b.game, 0).filter((o) => characteristicsOf(b.game, o).name === "Clue Token").length;
 }
 
 describe("gravestorm: Follow the Bodies", () => {
