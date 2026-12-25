@@ -953,6 +953,8 @@ def _mode_choice(effect: Effect) -> str:
         text += f" (mode costs {list(effect.mode_weights)})"
     if effect.modes_may_repeat:
         text += " (a mode may be chosen more than once)"
+    if effect.modes_unchosen:
+        text += " that hasn't been chosen" + (" this turn" if effect.modes_unchosen == 2 else "")
     if effect.modes_instead:
         condition, budget, up_to, at_least = effect.modes_instead
         instead = _mode_choice(

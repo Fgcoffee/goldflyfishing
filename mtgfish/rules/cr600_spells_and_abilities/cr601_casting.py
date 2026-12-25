@@ -603,8 +603,25 @@ def modal_effect(effects) -> Effect | None:
     return None
 
 
+def _modes_chosen_already(game: Game, modal: Effect) -> set | None:
+    """Where the choices of "choose one that hasn't been chosen [this turn]"
+    are remembered; ``None`` for a header without those words."""
+    if modal.modes_unchosen == 0:
+        return None
+    return game.modes_chosen_this_turn if modal.modes_unchosen == 2 else game.modes_chosen
+
+
+def note_chosen_modes(game: Game, source_id, effects, chosen) -> None:
+    """The modes chosen as an ability is put on the stack: chosen from then
+    on, whatever becomes of it (Demonic Pact, Monument to Endurance)."""
+    modal = modal_effect(effects) if chosen else None
+    spent = _modes_chosen_already(game, modal) if modal is not None else None
+    if spent is not None:
+        spent.update((source_id, index, modal.text) for index in chosen)
+
+
 def legal_modes(
-    game: Game, source: GameObject | None, modal: Effect, player_id: PlayerId
+    game: Game, source: GameObject | None, modal: Effect, player_id: PlayerId, source_id=None
 ) -> list[int]:
     """Which modes may be chosen (CR 700.2a, 700.2b).
 
@@ -612,7 +629,12 @@ def legal_modes(
     it is not chosen and then fizzled, it cannot be chosen at all.
     """
     chosen: list[int] = []
+    spent = _modes_chosen_already(game, modal)
+    if source is not None:
+        source_id = source.id
     for index, mode in enumerate(modal.children):
+        if spent is not None and (source_id, index, modal.text) in spent:
+            continue
         if _mode_is_choosable(game, source, mode, player_id):
             chosen.append(index)
     return chosen
@@ -713,7 +735,7 @@ def choose_modes(
         return ()
     identifier = source.id if source is not None else source_id
     modal = _upgraded_header(game, modal, identifier, player_id)
-    available = legal_modes(game, source, modal, player_id)
+    available = legal_modes(game, source, modal, player_id, identifier)
     if not available:
         return ()
 
@@ -2306,6 +2328,7 @@ def _activate(game, player_id, action, source, ability, x_value) -> GameObject |
     source.cost_paid_objects = []
     _pay_activation(game, source, ability, x_value)
     record_activation(source, ability, action.ability_index)
+    note_chosen_modes(game, source.id, ability.effects, chosen_modes)
 
     if ability.is_mana_ability:
         # CR 605.3b: resolves immediately, with no chance to respond. There is

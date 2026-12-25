@@ -2317,6 +2317,7 @@ def _mode_header(
     hasn't been chosen this turn" is not "choose one", and a header read as
     something it does not say chooses modes the card does not allow.
 
+    - then optionally "that hasn't been chosen [this turn]"
     - "choose one" / "choose two" / "choose three": exactly that many
     - "choose up to N": at most N, possibly none
     - "choose one or both" / "choose one or more": at least one, at most all
@@ -2332,6 +2333,8 @@ def _mode_header(
     if counted is None:
         return None
     count, fields = counted
+    if stream.accept_phrase("that hasn't been chosen"):
+        fields["modes_unchosen"] = 2 if stream.accept_phrase("this turn") else 1
     if count != 1 or fields:
         fields["amount"] = Value.of(count)
     if stream.at(".") and stream.peek(1).lower == "you":

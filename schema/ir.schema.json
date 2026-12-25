@@ -726,6 +726,10 @@
      "type": "integer",
      "default": 0
     },
+    "modes_unchosen": {
+     "type": "integer",
+     "default": 0
+    },
     "modes_instead": {
      "type": "array",
      "items": {

@@ -75,3 +75,43 @@ def test_as_though_they_had_no_hexproof(text, acts):
     found = [r for top in ability.effects for e in top.walk() for r in e.restrictions]
     assert [r.act.name for r in found] == acts
     assert all("Hexproof" not in (r.subject.has_keyword if r.subject else ()) for r in found)
+
+
+def test_a_token_or_a_land_is_either():
+    """West Wind Avatar: not a land token."""
+    spec = _whole("a token or a land")
+    assert spec.is_token is None and spec.types_all == CardType.NONE and spec.count.constant == 1
+    assert [(s.is_token, s.types_all) for s in spec.any_of] == [(True, CardType.NONE), (None, CardType.LAND)]
+
+
+def test_choose_one_that_hasnt_been_chosen():
+    """Monument to Endurance, Demonic Pact: CR 700.2, 603.3c."""
+    from mtgfish.parser.compile import parse_card
+    from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
+
+    from mtgfish.data.db import CardDatabase
+
+    db = CardDatabase()
+    for name, when in (("Monument to Endurance", 2), ("Demonic Pact", 1), ("The Vision", 2)):
+        nodes = [e for a in parse_card(db.lookup(name)).faces[0].abilities for t in a.effects for e in t.walk()]
+        assert [e.modes_unchosen for e in nodes if e.kind is EffectKind.CHOOSE_MODE] == [when], name
+
+
+@pytest.mark.parametrize(
+    "text, kinds",
+    [
+        ("You lose the game.", ["PLAYER_LOSES"]),
+        ("Target player's life total becomes 10.", ["SET_LIFE"]),
+        ("Your life total becomes equal to your starting life total.", ["SET_LIFE"]),
+        ("You can't lose the game and your opponents can't win the game.", ["LOSE_GAME", "WIN_GAME"]),
+        ("Players can't lose the game or win the game this turn.", ["LOSE_GAME", "WIN_GAME"]),
+    ],
+)
+def test_losing_winning_and_life_totals(text, kinds):
+    """CR 104.3e, 119.5, 101.2."""
+    from mtgfish.parser.clauses import parse_effects
+
+    stream = Stream.of(text)
+    nodes = [e for t in parse_effects(stream) for e in t.walk()]
+    assert stream.done
+    assert ([r.act.name for e in nodes for r in e.restrictions] or [e.kind.name for e in nodes]) == kinds

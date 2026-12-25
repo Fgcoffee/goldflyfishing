@@ -189,7 +189,7 @@ def _classify_body(paragraph: str, *, is_permanent: bool) -> list[Line]:
 #: A mode whose name is printed before a dash: "Sell Contraband - Create a
 #: Treasure token." The label is flavour with no rules meaning, unlike
 #: "Max speed -", which is why it is stripped rather than read.
-_MODE_LABEL = re.compile(r"^[A-Z][A-Za-z'!, ]{2,30} - (?=[A-Z{])")
+_MODE_LABEL = re.compile(r"^[A-Z][A-Za-z'!, ]{2,30} - (?=[A-Z{]|this\b)")
 
 
 def _strip_mode_label(mode: str) -> str:

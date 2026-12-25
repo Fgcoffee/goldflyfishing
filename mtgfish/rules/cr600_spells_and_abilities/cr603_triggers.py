@@ -1092,6 +1092,9 @@ def put_triggers_on_stack(game: Game) -> int:
 
         game.objects[stack_object.id] = stack_object
         game.stack.append(stack_object.id)
+        from .cr601_casting import note_chosen_modes
+
+        note_chosen_modes(game, entry.source, ability.effects, stack_object.chosen_modes)
         # Announced as an activated ability's is, so what watches abilities
         # being put on the stack - a crime (CR 700.13) - sees triggers too.
         game.emit(

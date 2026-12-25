@@ -27,7 +27,7 @@ import { emit } from "../emit";
 import { flag, ir, irEqual, list, num, numSet } from "../ir_read";
 import { standingConditionHolds } from "../static_effects";
 import { characteristicsOf, printedCharacteristics } from "./layers";
-import { chooseModes, modalEffect } from "./modes";
+import { chooseModes, modalEffect, noteChosenModes } from "./modes";
 import { execute, newResolution, targetsDependOnX } from "./resolve";
 import { includesPlayers, targetOptional, targetsAPlayer, walk } from "./effect_props";
 import { greatestPayable, readsX, type XChooser } from "../cr100_game_concepts/x_value";
@@ -808,6 +808,7 @@ export function putTriggersOnStack(game: Game): number {
 
     game.objects.set(stackObject.id, stackObject);
     game.stack.push(stackObject.id);
+    noteChosenModes(game, entry.source, list(ability.effects), stackObject.chosenModes);
     emit(game, event(EventKind.PUT_ON_STACK, { objectId: stackObject.id, player: controller, source: entry.source }));
     // Ward (CR 702.21a) watches a permanent becoming a target.
     announceTargets(game, stackObject, controller);

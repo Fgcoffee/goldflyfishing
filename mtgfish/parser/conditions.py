@@ -167,6 +167,10 @@ _CAST_ZONES = (
 def _cast_from(stream: Stream) -> Condition | None:
     """"You cast it from your hand", "this spell was cast from a graveyard",
     "it was cast from exile", "it was cast" (CR 601.2a, 400.7d)."""
+    if stream.accept_phrase("you didn't cast it from your hand"):
+        # Phage the Untouchable: cast from elsewhere, or not cast at all.
+        hand = Condition(kind=ConditionKind.CAST_FROM, keyword="hand", text="cast from hand")
+        return Condition(kind=ConditionKind.NOT, operands=(hand,), text="you didn't cast it from your hand")
     if stream.accept_phrase("you cast it") or stream.accept_phrase("you cast this spell"):
         cast_by_you = True
     elif (

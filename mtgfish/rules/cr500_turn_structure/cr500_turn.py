@@ -208,6 +208,7 @@ def take_turn(game: Game, options: TurnOptions | None = None) -> None:
     game.turn_history.clear()
     game.turn_objects.clear()
     game.triggered_once_this_turn.clear()
+    game.modes_chosen_this_turn.clear()
     # A loop shortcut last turn may be run again this turn - the untap step
     # has given it back its fuel.
     game.exhausted_loop_steps.clear()

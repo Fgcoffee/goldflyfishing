@@ -62,10 +62,12 @@ _ANSWERS_PLAYERS = frozenset(
         EffectKind.MILL,
         EffectKind.OPTIONAL,
         EffectKind.PAY_COST,
+        EffectKind.PLAYER_LOSES,
         EffectKind.RESTRICTION,
         EffectKind.REVEAL,
         EffectKind.SACRIFICE,
         EffectKind.SEARCH_LIBRARY,
+        EffectKind.SET_LIFE,
         EffectKind.SHUFFLE,
         EffectKind.UNLESS_PAYS,
     }

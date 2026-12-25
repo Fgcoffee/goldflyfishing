@@ -28,7 +28,7 @@ import { commanderIdentity } from "../zones";
 import { moveObject } from "../zones";
 import { CastError } from "./cast_error";
 import { characteristicsOf } from "./layers";
-import { chooseModes, modalEffect } from "./modes";
+import { chooseModes, modalEffect, noteChosenModes } from "./modes";
 import {
   activationLimitReached,
   activationRefusal,
@@ -297,6 +297,7 @@ function activate(game: Game, playerId: PlayerId, act: Action, source: GameObjec
   source.costPaidObjects = [];
   payActivation(game, source, ability, xValue);
   recordActivation(source, ability, act.abilityIndex);
+  noteChosenModes(game, source.id, effects, chosenModes);
 
   if (flag(ability.is_mana_ability)) {
     // CR 605.3b: at once; the modes travel on the resolution.

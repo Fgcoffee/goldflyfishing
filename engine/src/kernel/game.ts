@@ -148,6 +148,9 @@ export interface Game {
   departedBatch: number;
   resolvingSpell: ObjectId;
   triggeredOnceThisTurn: Set<string>;
+  /** Modes chosen by abilities that ask for one that "hasn't been chosen", and "this turn" (rules `modes.ts`). */
+  modesChosen: Set<string>;
+  modesChosenThisTurn: Set<string>;
   standingPermissions: unknown[];
   standingRestrictions: unknown[];
   standingRequirements: unknown[];
@@ -263,6 +266,8 @@ export function newGame(players: Player[], options: NewGameOptions = {}): Game {
     departedBatch: -1,
     resolvingSpell: NO_OBJECT,
     triggeredOnceThisTurn: new Set(),
+    modesChosen: new Set(),
+    modesChosenThisTurn: new Set(),
     standingPermissions: [],
     standingRestrictions: [],
     standingRequirements: [],
@@ -356,6 +361,8 @@ export function cloneGame(game: Game): Game {
     turnHistory: new Map(game.turnHistory),
     departedInBatch: game.departedInBatch.slice(),
     triggeredOnceThisTurn: new Set(game.triggeredOnceThisTurn),
+    modesChosen: new Set(game.modesChosen),
+    modesChosenThisTurn: new Set(game.modesChosenThisTurn),
     armedStateTriggers: new Set(game.armedStateTriggers),
     triggerIndex: null,
     triggerIndexKey: "",

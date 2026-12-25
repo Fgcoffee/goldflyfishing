@@ -169,6 +169,7 @@ export function takeTurn(game: Game, options: TurnOptions = DEFAULT_TURN_OPTIONS
   // "This turn" starts over for whatever the board asks about it.
   invalidateAllCharacteristics(game);
   game.triggeredOnceThisTurn.clear();
+  game.modesChosenThisTurn.clear();
   game.exhaustedLoopSteps.clear();
   game.continuingLoopSteps.clear();
   for (const p of game.players) beginPlayerTurn(p);

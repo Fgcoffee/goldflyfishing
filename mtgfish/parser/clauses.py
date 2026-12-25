@@ -3909,8 +3909,16 @@ def _player_cant(stream: Stream) -> Effect | None:
             act = Act.DRAW_CARD
         elif stream.accept("gain"):
             act = Act.GAIN_LIFE
-        elif stream.accept("win"):
-            act = Act.WIN_GAME
+        elif stream.accept_phrase("win the game") or stream.accept_phrase("lose the game"):
+            # Platinum Angel: no effect or state-based action does it (CR 101.2,
+            # 104.3a: conceding still does).
+            acts.append((Act.WIN_GAME if stream.peek(-3).lower == "win" else Act.LOSE_GAME, None))
+            from_zone.append(False)
+            look = stream.mark()
+            if stream.accept("or", "and") and stream.at("win", "lose"):
+                continue
+            stream.reset(look)
+            break
         elif stream.accept_phrase("activate abilities of") or stream.accept(
             "activate"
         ):
@@ -3938,10 +3946,9 @@ def _player_cant(stream: Stream) -> Effect | None:
             # player* controls": that player is whoever is casting, and the
             # restriction evaluates its numbers for its own controller.
             return None
-        if act in (Act.SEARCH_LIBRARY, Act.WIN_GAME):
-            # Nothing in the engine asks whether a search or a win is
-            # forbidden, so reading one would be a prohibition that stops
-            # nothing.
+        if act is Act.SEARCH_LIBRARY:
+            # Nothing in the engine asks whether a search is forbidden, so
+            # reading one would be a prohibition that stops nothing.
             return None
         if act in (Act.DRAW_CARD, Act.GAIN_LIFE):
             # "can't draw cards", "can't gain life": the noun names what is
@@ -4049,7 +4056,7 @@ _CAST_FROM_ELSEWHERE = frozenset(
 
 #: The verbs ``_player_cant`` reads, for telling "or <another act>" apart
 #: from an "or" inside the object phrase.
-_PROHIBITED_VERBS = ("cast", "play", "search", "draw", "gain", "win", "activate")
+_PROHIBITED_VERBS = ("cast", "play", "search", "draw", "gain", "win", "lose", "activate")
 
 
 def _names_the_prohibited_player(stream: Stream, start) -> bool:
@@ -10460,6 +10467,68 @@ def _win_the_game(stream: Stream) -> Effect | None:
         is_targeted=targeted,
         text="wins the game",
     )
+
+
+@clause("lose-the-game")
+def _lose_the_game(stream: Stream) -> Effect | None:
+    """"You lose the game." (Demonic Pact), "that player loses the game"
+    (Phage), "target player loses the game" (Door to Nothingness). CR 104.3e."""
+    mark = stream.mark()
+    players, targeted = parse_player_filter(stream)
+    if players is None or not stream.accept("lose", "loses") or not stream.accept_phrase("the game"):
+        stream.reset(mark)
+        return None
+    return Effect(EffectKind.PLAYER_LOSES, players=players, is_targeted=targeted, text="loses the game")
+
+
+@clause("life-total-becomes")
+def _life_total_becomes(stream: Stream) -> Effect | None:
+    """"Your life total becomes 10", "target opponent's life total becomes
+    10", "each player's life total becomes the number of creatures they
+    control". They gain or lose the difference (CR 119.5)."""
+    mark = stream.mark()
+    whose = _life_total_of(stream)
+    if whose is None or not stream.accept_phrase("life total becomes"):
+        stream.reset(mark)
+        return None
+    players, targeted = whose
+    value = _new_life_total(stream)
+    if value is None:
+        stream.reset(mark)
+        return None
+    return Effect(EffectKind.SET_LIFE, players=players, is_targeted=targeted, amount=value, text="life total becomes")
+
+
+def _life_total_of(stream: Stream):
+    """"your", "target player's", "each player's", "that player's"."""
+    for words, scope in (
+        ("your", PlayerScope.YOU),
+        ("target player's", PlayerScope.TARGET_PLAYER),
+        ("target opponent's", PlayerScope.TARGET_OPPONENT),
+        ("each player's", PlayerScope.EACH_PLAYER),
+        ("each opponent's", PlayerScope.EACH_OPPONENT),
+        ("that player's", PlayerScope.REFERRED_PLAYER),
+    ):
+        if stream.accept_phrase(words):
+            return PlayerFilter(scope), scope in (PlayerScope.TARGET_PLAYER, PlayerScope.TARGET_OPPONENT)
+    return None
+
+
+def _new_life_total(stream: Stream) -> Value | None:
+    """A number, a count, "[equal to] your starting life total", or "half
+    your starting life total, rounded up"."""
+    stream.accept_phrase("equal to")
+    start = Value(kind=ValueKind.STARTING_LIFE)
+    if stream.accept_phrase("your starting life total") or stream.accept_phrase("their starting life total"):
+        return start
+    if stream.accept_phrase("half your starting life total") or stream.accept_phrase("half their starting life total"):
+        stream.skip_punct(",")
+        if stream.accept_phrase("rounded up"):
+            return Value(kind=ValueKind.HALF_ROUNDED_UP, operands=(start,))
+        if stream.accept_phrase("rounded down"):
+            return Value(kind=ValueKind.HALF_ROUNDED_DOWN, operands=(start,))
+        return None
+    return parse_value(stream)
 
 
 @clause("two-player-subject")

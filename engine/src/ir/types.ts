@@ -184,6 +184,7 @@ export interface Effect {
   modes_may_repeat?: boolean;  // default false
   modes_up_to?: boolean;  // default false
   modes_at_least?: number;  // default 0
+  modes_unchosen?: number;  // default 0
   modes_instead?: Array<Condition | boolean | number>;  // default []
   otherwise?: Array<Effect>;  // default []
   granted_abilities?: Array<Ability>;  // default []

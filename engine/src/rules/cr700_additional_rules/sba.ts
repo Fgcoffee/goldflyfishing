@@ -29,7 +29,7 @@ import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { emit } from "../emit";
 import { num } from "../ir_read";
-import { destroy, detach, isIndestructible, playerLoses, putIntoGraveyard, sacrifice } from "../cr100_game_concepts/actions";
+import { cantLoseTheGame, destroy, detach, isIndestructible, playerLoses, putIntoGraveyard, sacrifice } from "../cr100_game_concepts/actions";
 import { lethalCommanderDamage, startEngines } from "../cr100_game_concepts/player";
 import { Rule, ruleIsSuspended } from "../cr100_game_concepts/rule_overrides";
 import { playerProtectedFrom, protectedFrom } from "../cr100_game_concepts/protection";
@@ -220,6 +220,8 @@ function checkPlayers(game: Game, losers: [PlayerId, LossReason][]): void {
     // CR 704.6c (CR 903.10a): 21 or more combat damage from one commander.
     else if (lethalCommanderDamage(p) !== NO_OBJECT) losers.push([p.id, LossReason.COMMANDER_DAMAGE]);
   }
+  // Platinum Angel: a player who can't lose has nothing to be done to them, or every pass would do it again.
+  if (losers.length > 0) losers.splice(0, losers.length, ...losers.filter(([id]) => !cantLoseTheGame(game, id)));
 }
 
 // ---------------------------------------------------------------------------

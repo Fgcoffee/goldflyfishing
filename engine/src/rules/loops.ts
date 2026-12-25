@@ -50,6 +50,7 @@ import {
 } from "../kernel/game";
 import { addCounters, isToken, type GameObject } from "../kernel/gameobject";
 import { allocateTimestamp, isPlayerTarget, targetPlayer, type PlayerId } from "../kernel/ids";
+import { cantLoseTheGame } from "./cr100_game_concepts/actions";
 import { gainLife, loseLife, type Player } from "./cr100_game_concepts/player";
 import { addMana, manaKindKey, removeMana, type ManaKind } from "./cr100_game_concepts/mana_pool";
 import { actionKindName, type Action } from "./cr100_game_concepts/priority";
@@ -376,7 +377,7 @@ function resolveLoop(game: Game, cycle: readonly string[], values: Values, delta
 }
 
 function contestants(game: Game): Contestant[] {
-  return livingPlayers(game).map((p) => ({ id: p.id, life: p.life, poison: p.poison, library: p.library.length, cannotLose: p.cannotLose }));
+  return livingPlayers(game).map((p) => ({ id: p.id, life: p.life, poison: p.poison, library: p.library.length, cannotLose: cantLoseTheGame(game, p.id) }));
 }
 
 /** What a loop can do to a player that it would do to another just the same if aimed at them. */

@@ -2026,8 +2026,10 @@ registerExecutor(EK.LOSE_LIFE, (resolution, effect) => {
 });
 
 registerExecutor(ir("EffectKind.SET_LIFE"), (resolution, effect) => {
-  const wanted = amountOf(resolution, effect);
-  for (const pid of playersOf(resolution, effect)) {
+  const amount = amountOf(resolution, effect);
+  // CR 119.5: all the new totals are worked out before anyone's changes ("the highest life total among all players").
+  const totals = playersOf(resolution, effect).map((pid): [PlayerId, number] => [pid, amountFor(resolution, effect, pid, amount)]);
+  for (const [pid, wanted] of totals) {
     const delta = wanted - player(resolution.game, pid).life;
     if (delta > 0) gainLife(resolution.game, pid, delta, { source: resolution.source });
     else if (delta < 0) loseLife(resolution.game, pid, -delta, { source: resolution.source });

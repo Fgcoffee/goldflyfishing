@@ -254,7 +254,7 @@ def parse_object_filter(stream: Stream) -> ObjectFilter | None:
     # "token" is both an adjective and a noun - "token creature you control"
     # and "for each token you control" - and the qualifier pass eats it either
     # way. When nothing else followed it, it *was* the noun.
-    if not saw_noun and spec.is_token:
+    if not saw_noun and (spec.is_token or (spec.any_of and spec.any_of[0].is_token)):
         saw_noun = True
 
     if not saw_noun:
@@ -1128,6 +1128,12 @@ def _alternatives(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
     if not matched:
         stream.reset(mark)
         return spec
+
+    if entry.is_token and entry == ObjectFilter(is_token=True, zones=entry.zones, count=entry.count, up_to=entry.up_to):
+        # "Sacrifice a token or a land" (West Wind Avatar): either, where the
+        # pooled filter asked for a land token.
+        first = ObjectFilter(is_token=True, zones=frozenset())
+        return replace(entry, is_token=None, any_of=(first, *alternatives))
 
     # A comma list that had a conjunction ("artifact, enchantment, or
     # *tapped* creature", Banishing Slash) is as much a list as "A or B": its

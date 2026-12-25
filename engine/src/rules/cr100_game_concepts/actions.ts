@@ -116,6 +116,16 @@ export function mill(game: Game, playerId: PlayerId, count: number, options: { s
   return milled;
 }
 
+/** "You can't lose the game" (Platinum Angel): no way but conceding (CR 101.2, 104.3a). */
+export function cantLoseTheGame(game: Game, playerId: PlayerId): boolean {
+  return player(game, playerId).cannotLose || prohibited(game, Act.LOSE_GAME, { player: playerId }) !== null;
+}
+
+/** "Your opponents can't win the game": no effect makes them (CR 101.2); the last player left still wins (CR 104.2a). */
+function cantWinTheGame(game: Game, playerId: PlayerId): boolean {
+  return player(game, playerId).cannotWin || prohibited(game, Act.WIN_GAME, { player: playerId }) !== null;
+}
+
 /**
  * A player leaves the game (CR 104.3, 800.4): everything they own leaves
  * with them, and control effects giving them others' permanents end.
@@ -123,7 +133,7 @@ export function mill(game: Game, playerId: PlayerId, count: number, options: { s
 export function playerLoses(game: Game, playerId: PlayerId, reason: LossReason): void {
   const p = player(game, playerId);
   if (p.hasLost) return;
-  if (p.cannotLose && reason !== LossReason.CONCEDE) return;
+  if (reason !== LossReason.CONCEDE && cantLoseTheGame(game, playerId)) return;
   p.hasLost = true;
   p.lossReason = reason;
   p.leftOnTurn = game.turn;
@@ -164,7 +174,7 @@ export function concede(game: Game, playerId: PlayerId): boolean {
 /** CR 104.2b: a spell or ability says a player wins; everyone else loses. */
 export function playerWins(game: Game, playerId: PlayerId): void {
   const p = player(game, playerId);
-  if (p.cannotWin) return;
+  if (p.hasLost || cantWinTheGame(game, playerId)) return;
   p.hasWon = true;
   for (const other of game.players) if (other.id !== playerId) playerLoses(game, other.id, LossReason.EFFECT);
   game.gameOver = true;

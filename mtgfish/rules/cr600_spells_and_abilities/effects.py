@@ -577,6 +577,11 @@ class Effect:
     #: meaningless, when ``modes_up_to`` is not set: the budget is then both
     #: the floor and the ceiling.
     modes_at_least: int = 0
+    #: "Choose one that hasn't been chosen" (Demonic Pact) is 1, "... hasn't
+    #: been chosen this turn" (Monument to Endurance) is 2, 0 is no such
+    #: words. What this ability of this object chose is remembered; with
+    #: every mode chosen there is none to choose (CR 700.2b, 603.3c).
+    modes_unchosen: int = 0
     #: CR 700.2: a header that changes when a condition holds as the modes
     #: are chosen - "Choose one. If this spell was kicked, choose any number
     #: instead." Empty, or ``(condition, budget, up_to, at_least)``: the

@@ -292,6 +292,10 @@ class Game:
     #: turn" and have triggered this turn, as (object id, ability). Cleared
     #: with ``turn_history``; a new object is a new id (CR 400.7).
     triggered_once_this_turn: set = field(default_factory=set)
+    #: Modes chosen by abilities asking for one that "hasn't been chosen",
+    #: and "hasn't been chosen this turn" (``cr601_casting.legal_modes``).
+    modes_chosen: set = field(default_factory=set)
+    modes_chosen_this_turn: set = field(default_factory=set)
     #: Permissions (CR 113.6) - the mirror of restrictions. Cached the same
     #: way and invalidated by the same epoch, because both are derived from
     #: the same static abilities.

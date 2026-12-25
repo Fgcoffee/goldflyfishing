@@ -8,7 +8,7 @@ import type { Ability, Condition, Effect } from "../../ir";
 import { agentFor, type Game } from "../../kernel/game";
 import type { GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
-import type { ObjectId, PlayerId } from "../../kernel/ids";
+import { NO_OBJECT, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { flag, ir, list, num } from "../ir_read";
 import { constantOf, includesPlayers, isTargeted, targetOptional, targetsAPlayer, walk } from "./effect_props";
 import { candidatesFor, distinctTargetsAvailable, targetablePlayers, targetedNodes } from "./targeting";
@@ -31,12 +31,34 @@ export function modalEffect(effects: readonly Effect[]): Effect | null {
 }
 
 /** Which modes may be chosen (CR 700.2a-b): a mode whose targets can't all be supplied can't be. */
-export function legalModes(game: Game, source: GameObject | null, modal: Effect, player: PlayerId): number[] {
+export function legalModes(game: Game, source: GameObject | null, modal: Effect, player: PlayerId, sourceId: ObjectId = source?.id ?? NO_OBJECT): number[] {
   const out: number[] = [];
+  const spent = chosenAlready(game, modal);
   list(modal.children).forEach((mode, index) => {
+    if (spent !== null && spent.has(modeKey(sourceId, modal, index))) return;
     if (modeIsChoosable(game, source, mode, player)) out.push(index);
   });
   return out;
+}
+
+/**
+ * "Choose one that hasn't been chosen" (Demonic Pact), "... this turn"
+ * (Monument to Endurance): where this ability's choices are remembered; null
+ * for a header without those words. By object: one that left and came back is
+ * new (CR 400.7), and another with the same ability has choices of its own.
+ */
+function chosenAlready(game: Game, modal: Effect): Set<string> | null {
+  const unchosen = num(modal.modes_unchosen);
+  return unchosen === 0 ? null : unchosen === 2 ? game.modesChosenThisTurn : game.modesChosen;
+}
+const modeKey = (source: ObjectId, modal: Effect, index: number): string => `${source}|${index}|${modal.text ?? ""}`;
+
+/** The modes chosen, as the ability is put on the stack: chosen from then on, whatever becomes of it. */
+export function noteChosenModes(game: Game, source: ObjectId, effects: readonly Effect[], chosen: readonly number[]): void {
+  if (chosen.length === 0) return;
+  const modal = modalEffect(effects);
+  const spent = modal === null ? null : chosenAlready(game, modal);
+  if (spent !== null) for (const index of chosen) spent.add(modeKey(source, modal!, index));
 }
 
 function modeIsChoosable(game: Game, source: GameObject | null, mode: Effect, player: PlayerId): boolean {
@@ -92,7 +114,7 @@ export function chooseModes(
   if (found === null) return [];
   const identifier = source !== null ? source.id : (options.sourceId ?? 0);
   const modal = upgradedHeader(game, found, identifier, player);
-  const available = legalModes(game, source, modal, player);
+  const available = legalModes(game, source, modal, player, identifier);
   if (available.length === 0) return [];
   const budget = modeBudget(modal);
   const announced = options.announced ?? [];
