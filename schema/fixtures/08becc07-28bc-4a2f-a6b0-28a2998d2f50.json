@@ -1,0 +1,75 @@
+{
+ "ir_version": 2,
+ "oracle_id": "08becc07-28bc-4a2f-a6b0-28a2998d2f50",
+ "name": "Windfall",
+ "card_hash": "0763c03f267a35743595dd7b96ffee66",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "08becc07-28bc-4a2f-a6b0-28a2998d2f50",
+  "name": "Windfall",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Windfall",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 128
+    },
+    "oracle_text": "Each player discards their hand, then draws cards equal to the greatest number of cards a player discarded this way.",
+    "colors": 2
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 162,
+  "scryfall_uri": "https://scryfall.com/card/otc/123/windfall?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "08becc07-28bc-4a2f-a6b0-28a2998d2f50",
+   "name": "Windfall",
+   "face": 0,
+   "face_name": "Windfall",
+   "card_hash": "0763c03f267a35743595dd7b96ffee66",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "discards-counted-cards",
+       "text": "Each player discards their hand, then draws cards equal to the greatest number of cards a player discarded this way."
+      }
+     ],
+     "text": "Each player discards their hand, then draws cards equal to the greatest number of cards a player discarded this way."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

@@ -1,0 +1,98 @@
+{
+ "ir_version": 2,
+ "oracle_id": "f8dab16e-1d50-443e-9431-8b6f1cf61c9c",
+ "name": "Notion Thief",
+ "card_hash": "027fa1c5777b873407c23650d1b3d3e4",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "f8dab16e-1d50-443e-9431-8b6f1cf61c9c",
+  "name": "Notion Thief",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Notion Thief",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Human",
+      "Rogue"
+     ]
+    },
+    "oracle_text": "Flash\nIf an opponent would draw a card except the first one they draw in each of their draw steps, instead that player skips that draw and you draw a card.",
+    "power": "3",
+    "toughness": "1",
+    "colors": 6,
+    "keywords": [
+     "Flash"
+    ]
+   }
+  ],
+  "mana_value": 4,
+  "color_identity": 6,
+  "commander_legal": true,
+  "edhrec_rank": 1230,
+  "scryfall_uri": "https://scryfall.com/card/znc/96/notion-thief?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "f8dab16e-1d50-443e-9431-8b6f1cf61c9c",
+   "name": "Notion Thief",
+   "face": 0,
+   "face_name": "Notion Thief",
+   "card_hash": "027fa1c5777b873407c23650d1b3d3e4",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Flash",
+     "keyword": "Flash"
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "rule": "draw-replacement",
+       "text": "If an opponent would draw a card except the first one they draw in each of their draw steps, instead that player skips that draw and you draw a card."
+      }
+     ],
+     "text": "If an opponent would draw a card except the first one they draw in each of their draw steps, instead that player skips that draw and you draw a card."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": [
+  "game_changer"
+ ]
+}

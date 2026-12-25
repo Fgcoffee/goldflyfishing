@@ -2116,6 +2116,69 @@ things, which I haven't started (for the auditor to decide):
   spells (Mirror Strike, Kor Chant, Harm's Way, Captain's Maneuver ...),
   the untapped Bodyguards, Treacherous Link (to a player): 7 of 21 texts (4
   of 17 wordings). Test: `damage_redirect_real.test.ts`.
+- **Built: `action-amount-replacement`, the token wordings** (25 Dec).
+  Academy Manufactor ("If you would create a Clue, Food, or Treasure
+  token, instead create one of each": each such token becomes one of each,
+  so two Manufactors make three of each, and two Foods make two of each)
+  and Bilbo ("... a Food token, instead create a Food token and a Treasure
+  token": one Treasure per Food). They join Peregrin Took / Xorn /
+  Chatterfang in `extraTokensInstead`'s rounds: CR 614.1a, 614.5 (each
+  once per event), 616.1f (the modified event is checked again). Refused
+  (10 texts): Ashiok, Eligeth, Flitwing, Ichor Elixir, Jinnie Fay,
+  Kenessos, Geordi La Forge, Melira, ... Test:
+  `action_amount_tokens_real.test.ts`.
+- **For the parser, no engine work needed (25 Dec):**
+  - `upkeep-pay-or-lose` (the five Pacts): read "At the beginning of your
+    next upkeep, pay {cost}. If you don't, you lose the game." as
+    DELAYED_TRIGGER(your next upkeep)[PAY_COST(cost), IF_YOU_DONT[
+    PLAYER_LOSES(you)]]. The engine half has run since 28 Nov
+    (`pact_upkeep.test.ts`, hand-built IR, real turns). CR 603.7, 117.3.
+  - `attack-requirement`, "Target creature attacks this turn if able"
+    (Basandra, 7 cards) and "Creatures your opponents control attack this
+    turn if able" (Bident of Thassa): the engine's attack requirement
+    (combat.ts `mustAttack`, CR 508.1d) reads the keyword "Attacks each
+    combat if able", so GRANT_ABILITY of that keyword until end of turn to
+    the target / the group works today. Doubt: a requirement from a
+    resolved effect is not an ability, so a creature that later loses all
+    abilities would wrongly lose it; rare, and the auditor may prefer an
+    engine flag instead. Iron Golem ("attacks or blocks"), Alluring Siren
+    / Dulcet Sirens ("attacks you / target opponent") are not covered.
+- **Not done yet from group 1:** `mana-at-next-main-phase` (Mana Drain
+  needs the countered spell's mana value kept for the delayed trigger),
+  `protection-from-chosen-or-each` (Commander's Plate's text overlaps
+  attached-object-static, which another builder holds), `adds-mana-described`,
+  `as-enters-do`, `unless-name-is-shared`, `enters-tapped-unless-early-turn`
+  (needs a count of each player's own turns; the kernel has only the game
+  turn number), `stated-replacement-effect`.
+- **Built: `discards-counted-cards`** (25 Dec). Windfall, Whispering
+  Madness ("Each player discards their hand, then draws cards equal to the
+  greatest number of cards a player discarded this way") and Dark Deal
+  ("... discards all the cards in their hand, then draws that many cards
+  minus one"). CR 701.9a ("this way" counts the cards discarded), CR 101.4
+  (the discards happen at once; draws then go in APNAP order). Refused (5
+  texts): Arcane Omens, Awaken the Erstwhile, Forget, Mind Burst,
+  Skullscorch. **For the parser:** these one-line sorceries come through
+  as a STATIC ability (kind 3), not a SPELL ability, so the engine reads
+  them in `spellStaticsAsItResolves` (the Shadow of Doubt path). If the
+  parser gives them as SPELL abilities, `resolveDummy` handles them too.
+  Test: `discards_counted_real.test.ts`.
+- **Built: `draw-more-instead`, `draw-replacement`** (25 Dec). CR 121.6 /
+  614.11: each single draw is checked for a replacement before it happens
+  (`drawSingle` in actions.ts, `replaceDraw` in dummies.ts), also with an
+  empty library (CR 121.6a). CR 614.5: an effect replaces a given draw once;
+  the draws it makes can still be replaced by others (two Archives: four
+  cards). Read: "If you would draw a card[ while you have no cards in hand |
+  while your library has no cards in it | except the first one you draw in
+  each of your draw steps], draw two cards instead / you win the game
+  instead / skip that draw instead / instead you draw two cards and you
+  lose 1 life", and Notion Thief's opponent wording. Refused (ability stays
+  off): Quantum Riddler, Alms Collector, Asmodeus, Hullbreacher, Obstinate
+  Familiar, Ormos, Plagiarize and the other draw-replacement texts. CR
+  616.1: with several, the player who would draw chooses through the
+  agent's `orderDrawReplacements`; with no answer, the first on the
+  battlefield applies first (deterministic for replays).
+  Test: `draw_replacement_real.test.ts` (Archive, Laboratory Maniac, Notion
+  Thief, Phial of Galadriel, each with a case where it must not apply).
 - **Built: `maximum-hand-size-change`, `additional-land-plays`,
   `mana-doesnt-empty`** (22 Dec). CR 402.2 / 514.1: Minamo Scrollkeeper, the
   Misers, Thought Eaters, Null Profusion, Necrodominance change the maximum
