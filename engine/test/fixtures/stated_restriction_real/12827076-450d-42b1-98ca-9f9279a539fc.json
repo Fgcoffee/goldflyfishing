@@ -1,0 +1,95 @@
+{
+ "ir_version": 2,
+ "oracle_id": "12827076-450d-42b1-98ca-9f9279a539fc",
+ "name": "Hunted Ghoul",
+ "card_hash": "294d89de39c78ea270090ee2d2c99a61",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "12827076-450d-42b1-98ca-9f9279a539fc",
+  "name": "Hunted Ghoul",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Hunted Ghoul",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 4,
+       "text": "{B}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Zombie"
+     ]
+    },
+    "oracle_text": "This creature can't block Humans.",
+    "power": "1",
+    "toughness": "2",
+    "colors": 4
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 4,
+  "commander_legal": true,
+  "edhrec_rank": 29436,
+  "scryfall_uri": "https://scryfall.com/card/avr/110/hunted-ghoul?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "12827076-450d-42b1-98ca-9f9279a539fc",
+   "name": "Hunted Ghoul",
+   "face": 0,
+   "face_name": "Hunted Ghoul",
+   "card_hash": "294d89de39c78ea270090ee2d2c99a61",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 150,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "duration": 0,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 23,
+         "subject": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "counterpart": {
+          "$": "ObjectFilter",
+          "subtypes_all": [
+           "Human"
+          ]
+         },
+         "text": "can't block"
+        }
+       ],
+       "text": "can't"
+      }
+     ],
+     "text": "This creature can't block Humans."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

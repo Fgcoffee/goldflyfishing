@@ -1,0 +1,153 @@
+{
+ "ir_version": 2,
+ "oracle_id": "a3b66180-ee08-4bef-90aa-7859dc77cb10",
+ "name": "Orcish Veteran",
+ "card_hash": "f3b32111ab649a991def4e8d49a404f5",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "a3b66180-ee08-4bef-90aa-7859dc77cb10",
+  "name": "Orcish Veteran",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Orcish Veteran",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 2,
+       "text": "{2}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Orc"
+     ]
+    },
+    "oracle_text": "This creature can't block white creatures with power 2 or greater.\n{R}: This creature gains first strike until end of turn.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 8
+   }
+  ],
+  "mana_value": 3,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 32417,
+  "scryfall_uri": "https://scryfall.com/card/me2/144/orcish-veteran?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "a3b66180-ee08-4bef-90aa-7859dc77cb10",
+   "name": "Orcish Veteran",
+   "face": 0,
+   "face_name": "Orcish Veteran",
+   "card_hash": "f3b32111ab649a991def4e8d49a404f5",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 150,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "duration": 0,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 23,
+         "subject": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "counterpart": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "colors_any": 1,
+          "power": {
+           "$": "NumericConstraint",
+           "comparison": 5,
+           "value": {
+            "$": "Value",
+            "constant": 2
+           }
+          }
+         },
+         "text": "can't block"
+        }
+       ],
+       "text": "can't"
+      }
+     ],
+     "text": "This creature can't block white creatures with power 2 or greater."
+    },
+    {
+     "$": "Ability",
+     "kind": 1,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "duration": 1,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "first strike",
+         "keyword": "first strike"
+        }
+       ],
+       "text": "gains first strike"
+      }
+     ],
+     "text": "{R}: This creature gains first strike until end of turn.",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 8,
+           "text": "{R}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

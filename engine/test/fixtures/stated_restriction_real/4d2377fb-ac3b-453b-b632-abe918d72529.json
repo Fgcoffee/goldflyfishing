@@ -1,0 +1,177 @@
+{
+ "ir_version": 2,
+ "oracle_id": "4d2377fb-ac3b-453b-b632-abe918d72529",
+ "name": "Spectral Grasp",
+ "card_hash": "f809023f72eec0204efa47864ab4801c",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "4d2377fb-ac3b-453b-b632-abe918d72529",
+  "name": "Spectral Grasp",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Spectral Grasp",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 8,
+     "subtypes": [
+      "Aura"
+     ]
+    },
+    "oracle_text": "Enchant creature\nEnchanted creature can't attack you or planeswalkers you control.\nEnchanted creature can't block creatures you control.",
+    "colors": 1,
+    "keywords": [
+     "Enchant"
+    ]
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 15871,
+  "scryfall_uri": "https://scryfall.com/card/cmm/58/spectral-grasp?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "4d2377fb-ac3b-453b-b632-abe918d72529",
+   "name": "Spectral Grasp",
+   "face": 0,
+   "face_name": "Spectral Grasp",
+   "card_hash": "f809023f72eec0204efa47864ab4801c",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "text": "Enchant creature",
+     "functions_in": {
+      "$set": [
+       2,
+       4
+      ]
+     },
+     "keyword": "Enchant",
+     "quality": {
+      "$": "ObjectFilter",
+      "types_all": 4
+     }
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 150,
+       "targets": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "duration": 0,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 21,
+         "subject": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "text": "can't attack you"
+        },
+        {
+         "$": "Restriction",
+         "act": 22,
+         "subject": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "counterpart": {
+          "$": "ObjectFilter",
+          "types_all": 32,
+          "controller": 1
+         },
+         "text": "can't attack planeswalkers you control"
+        }
+       ],
+       "text": "can't"
+      }
+     ],
+     "text": "Enchanted creature can't attack you or planeswalkers you control."
+    },
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 150,
+       "targets": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "duration": 0,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 23,
+         "subject": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "counterpart": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "controller": 1
+         },
+         "text": "can't block"
+        }
+       ],
+       "text": "can't"
+      }
+     ],
+     "text": "Enchanted creature can't block creatures you control."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

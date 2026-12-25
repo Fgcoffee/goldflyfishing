@@ -164,6 +164,32 @@ describe("whenever you / a player cycle(s) a card (CR 702.29c-f)", () => {
     expect(b.game.objects.get(aven.supersededBy ?? aven.id)?.zone ?? Zone.HAND).toBe(Zone.HAND);
     expect(named(b, "Fleeting Aven", Zone.HAND, 0)).toHaveLength(1);
   });
+  it("Valiant Rescuer: for the first time each turn - the second cycle does not trigger it (CR 603.2)", () => {
+    const b = board();
+    b.play("Valiant Rescuer", 0);
+    for (let i = 0; i < 2; i++) {
+      const sanity = b.hand("Fractured Sanity", 0);
+      pool(b, 0, Color.BLUE, 1);
+      pool(b, 0, Color.NONE, 1);
+      // The first: Valiant Rescuer's and Fractured Sanity's own; the second: Fractured Sanity's alone.
+      expect(cycle(b, 0, sanity)).toBe(i === 0 ? 2 : 1);
+      resolveAll(b);
+    }
+    expect(zoneList(b.game, Zone.BATTLEFIELD, 0).filter((id) => b.game.objects.get(id)!.kind === ObjectKind.TOKEN)).toHaveLength(1);
+  });
+  it("Valiant Rescuer: a card cycled earlier in the turn counts, even before it was on the battlefield", () => {
+    const b = board();
+    const sanity = b.hand("Fractured Sanity", 0);
+    pool(b, 0, Color.BLUE, 1);
+    pool(b, 0, Color.NONE, 1);
+    cycle(b, 0, sanity);
+    resolveAll(b);
+    b.play("Valiant Rescuer", 0);
+    const again = b.hand("Fractured Sanity", 0);
+    pool(b, 0, Color.BLUE, 1);
+    pool(b, 0, Color.NONE, 1);
+    expect(cycle(b, 0, again)).toBe(1);
+  });
   it("Benalish Partisan: whenever you cycle another card - cycling itself does not trigger it", () => {
     const b = board();
     const partisan = b.hand("Benalish Partisan", 0);

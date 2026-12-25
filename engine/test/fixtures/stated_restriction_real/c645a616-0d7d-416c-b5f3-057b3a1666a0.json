@@ -1,0 +1,107 @@
+{
+ "ir_version": 2,
+ "oracle_id": "c645a616-0d7d-416c-b5f3-057b3a1666a0",
+ "name": "Ironclaw Orcs",
+ "card_hash": "987dc9d20433d26d5cb51ef819dee37e",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "c645a616-0d7d-416c-b5f3-057b3a1666a0",
+  "name": "Ironclaw Orcs",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Ironclaw Orcs",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 1,
+       "text": "{1}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 8,
+       "text": "{R}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Orc"
+     ]
+    },
+    "oracle_text": "This creature can't block creatures with power 2 or greater.",
+    "power": "2",
+    "toughness": "2",
+    "colors": 8
+   }
+  ],
+  "mana_value": 2,
+  "color_identity": 8,
+  "commander_legal": true,
+  "edhrec_rank": 31623,
+  "scryfall_uri": "https://scryfall.com/card/me2/132/ironclaw-orcs?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "c645a616-0d7d-416c-b5f3-057b3a1666a0",
+   "name": "Ironclaw Orcs",
+   "face": 0,
+   "face_name": "Ironclaw Orcs",
+   "card_hash": "987dc9d20433d26d5cb51ef819dee37e",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 150,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "duration": 0,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 23,
+         "subject": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "counterpart": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "power": {
+           "$": "NumericConstraint",
+           "comparison": 5,
+           "value": {
+            "$": "Value",
+            "constant": 2
+           }
+          }
+         },
+         "text": "can't block"
+        }
+       ],
+       "text": "can't"
+      }
+     ],
+     "text": "This creature can't block creatures with power 2 or greater."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

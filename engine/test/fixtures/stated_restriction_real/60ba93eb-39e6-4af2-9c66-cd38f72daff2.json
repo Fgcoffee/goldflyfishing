@@ -1,0 +1,60 @@
+{
+ "ir_version": 2,
+ "oracle_id": "60ba93eb-39e6-4af2-9c66-cd38f72daff2",
+ "name": "Savannah Lions",
+ "card_hash": "32defdb6935a73c9d19a97a3e42cf40e",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "60ba93eb-39e6-4af2-9c66-cd38f72daff2",
+  "name": "Savannah Lions",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Savannah Lions",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 1,
+       "text": "{W}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Cat"
+     ]
+    },
+    "oracle_text": "",
+    "power": "2",
+    "toughness": "1",
+    "colors": 1
+   }
+  ],
+  "mana_value": 1,
+  "color_identity": 1,
+  "commander_legal": true,
+  "edhrec_rank": 10862,
+  "scryfall_uri": "https://scryfall.com/card/fdn/146/savannah-lions?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "60ba93eb-39e6-4af2-9c66-cd38f72daff2",
+   "name": "Savannah Lions",
+   "face": 0,
+   "face_name": "Savannah Lions",
+   "card_hash": "32defdb6935a73c9d19a97a3e42cf40e",
+   "fully_read": true,
+   "abilities": [],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}

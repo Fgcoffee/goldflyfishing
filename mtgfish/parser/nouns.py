@@ -1512,8 +1512,10 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
 
         # "permanents they control *that are one or more colors*" - coloured
         # rather than colourless, which the filter says the other way round.
-        if stream.accept_phrase("that are one or more colors") or stream.accept_phrase(
-            "that are one or more colours"
+        if (
+            stream.accept_phrase("that are one or more colors")
+            or stream.accept_phrase("that are one or more colours")
+            or stream.accept_phrase("that's one or more colors")
         ):
             spec = replace(spec, must_be_colorless=False, must_be_coloured=True)
             continue

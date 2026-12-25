@@ -1,0 +1,84 @@
+{
+ "ir_version": 2,
+ "oracle_id": "21d9ce2c-eb6a-4f43-a79b-0b99b3dc4a00",
+ "name": "Whimwader",
+ "card_hash": "206e303da7a97856b3a53b16d28cc873",
+ "card": {
+  "$": "CardDef",
+  "oracle_id": "21d9ce2c-eb6a-4f43-a79b-0b99b3dc4a00",
+  "name": "Whimwader",
+  "layout": 0,
+  "faces": [
+   {
+    "$": "FaceDef",
+    "name": "Whimwader",
+    "mana_cost": {
+     "$": "ManaCost",
+     "symbols": [
+      {
+       "$": "ManaSymbol",
+       "kind": 0,
+       "generic": 4,
+       "text": "{4}"
+      },
+      {
+       "$": "ManaSymbol",
+       "kind": 2,
+       "colors": 2,
+       "text": "{U}"
+      }
+     ]
+    },
+    "has_mana_cost": true,
+    "type_line": {
+     "$": "TypeLine",
+     "types": 4,
+     "subtypes": [
+      "Elemental"
+     ]
+    },
+    "oracle_text": "This creature can't attack unless defending player controls a blue permanent.",
+    "power": "6",
+    "toughness": "4",
+    "colors": 2
+   }
+  ],
+  "mana_value": 5,
+  "color_identity": 2,
+  "commander_legal": true,
+  "edhrec_rank": 32566,
+  "scryfall_uri": "https://scryfall.com/card/shm/54/whimwader?utm_source=api"
+ },
+ "faces": [
+  {
+   "ir_version": 2,
+   "oracle_id": "21d9ce2c-eb6a-4f43-a79b-0b99b3dc4a00",
+   "name": "Whimwader",
+   "face": 0,
+   "face_name": "Whimwader",
+   "card_hash": "206e303da7a97856b3a53b16d28cc873",
+   "fully_read": true,
+   "abilities": [
+    {
+     "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "kind": 998,
+       "targets": {
+        "$": "ObjectFilter",
+        "colors_any": 2
+       },
+       "rule": "attack-only-if-defender-controls",
+       "text": "this creature can't attack unless defending player controls the described permanent"
+      }
+     ],
+     "text": "This creature can't attack unless defending player controls a blue permanent."
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "bracket": []
+}
