@@ -66,8 +66,14 @@
       {
        "$": "Effect",
        "kind": 998,
+       "targets": {
+        "$": "ObjectFilter",
+        "subtypes_all": [
+         "Island"
+        ]
+       },
        "rule": "attack-only-if-defender-controls",
-       "text": "This creature can't attack unless defending player controls an Island."
+       "text": "this creature can't attack unless defending player controls the described permanent"
       }
      ],
      "text": "This creature can't attack unless defending player controls an Island."

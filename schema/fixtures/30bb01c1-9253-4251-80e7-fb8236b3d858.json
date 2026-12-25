@@ -57,7 +57,7 @@
    "face": 0,
    "face_name": "Chandra, Spark Hunter",
    "card_hash": "68161ffcb1835aed25579a4a33641ba2",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -65,9 +65,78 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-triggered-target-vehicle-you",
-       "text": "target Vehicle you control . Until end of turn , it becomes an artifact creature and gains haste ."
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 6,
+        "text": "during your turn"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "targets": {
+          "$": "ObjectFilter",
+          "subtypes_all": [
+           "Vehicle"
+          ],
+          "controller": 1,
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "up_to": true
+         },
+         "is_targeted": true,
+         "text": "choose target"
+        },
+        {
+         "$": "Effect",
+         "kind": 0,
+         "duration": 1,
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 0,
+           "duration": 1,
+           "children": [
+            {
+             "$": "Effect",
+             "kind": 146,
+             "targets": {
+              "$": "ObjectFilter",
+              "remembered": true
+             },
+             "duration": 1,
+             "types": 5,
+             "rule": "replaces-types",
+             "text": "becomes"
+            },
+            {
+             "$": "Effect",
+             "kind": 143,
+             "targets": {
+              "$": "ObjectFilter",
+              "remembered": true
+             },
+             "duration": 1,
+             "granted_abilities": [
+              {
+               "$": "Ability",
+               "kind": 3,
+               "text": "haste",
+               "keyword": "haste"
+              }
+             ],
+             "text": "and has haste"
+            }
+           ],
+           "text": "becomes"
+          }
+         ],
+         "text": "for a duration"
+        }
+       ],
+       "text": "during your turn"
       }
      ],
      "text": "At the beginning of combat on your turn, choose up to one target Vehicle you control. Until end of turn, it becomes an artifact creature and gains haste.",
@@ -345,39 +414,8 @@
      "once_each_turn": true
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "At the beginning of combat on your turn, choose up to one target Vehicle you control. Until end of turn, it becomes an artifact creature and gains haste.",
-     "reason": "not fully consumed",
-     "consumed": 13,
-     "remaining": [
-      "target",
-      "Vehicle",
-      "you",
-      "control",
-      ".",
-      "Until",
-      "end",
-      "of",
-      "turn",
-      ",",
-      "it",
-      "becomes",
-      "an",
-      "artifact",
-      "creature",
-      "and",
-      "gains",
-      "haste",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

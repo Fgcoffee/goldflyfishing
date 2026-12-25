@@ -132,8 +132,8 @@
           {
            "$": "Effect",
            "kind": 998,
-           "rule": "unread-modal-choose-target-opponent",
-           "text": "Choose target opponent . Whenever a creature you control deals combat damage to that player this turn , create a tapped Treasure token ."
+           "rule": "unread-modal-whenever-a-creature",
+           "text": "Whenever a creature you control deals combat damage to that player this turn , create a tapped Treasure token ."
           }
          ],
          "text": "Choose target opponent. Whenever a creature you control deals combat damage to that player this turn, create a tapped Treasure token."
@@ -250,11 +250,8 @@
      "$": "ParseFailure",
      "text": "Choose target opponent. Whenever a creature you control deals combat damage to that player this turn, create a tapped Treasure token.",
      "reason": "unreadable mode",
+     "consumed": 4,
      "remaining": [
-      "Choose",
-      "target",
-      "opponent",
-      ".",
       "Whenever",
       "a",
       "creature",

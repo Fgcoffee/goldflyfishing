@@ -61,8 +61,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-plain-choose-target-spell",
-       "text": "Choose target spell or ability with one or more targets . Roll a d 20 and add the greatest power among creatures you control ."
+       "rule": "unread-plain-ability-with-one",
+       "text": "ability with one or more targets . Roll a d 20 and add the greatest power among creatures you control ."
       }
      ],
      "text": "Choose target spell or ability with one or more targets. Roll a d20 and add the greatest power among creatures you control."
@@ -99,11 +99,8 @@
      "$": "ParseFailure",
      "text": "Choose target spell or ability with one or more targets. Roll a d20 and add the greatest power among creatures you control.",
      "reason": "not fully consumed",
+     "consumed": 4,
      "remaining": [
-      "Choose",
-      "target",
-      "spell",
-      "or",
       "ability",
       "with",
       "one",
