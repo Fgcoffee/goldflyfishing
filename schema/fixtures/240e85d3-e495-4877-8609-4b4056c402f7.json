@@ -60,6 +60,25 @@
      "effects": [
       {
        "$": "Effect",
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "zones": {
+         "$set": [
+          3
+         ]
+        },
+        "owner": 1,
+        "count": {
+         "$": "Value",
+         "constant": 2
+        }
+       },
+       "is_targeted": true,
+       "text": "choose target"
+      },
+      {
+       "$": "Effect",
        "kind": 31,
        "targets": {
         "$": "ObjectFilter",
@@ -96,6 +115,7 @@
           }
          },
          "is_targeted": true,
+         "same_target": true,
          "zone": 2,
          "keywords": [
           "tapped"
@@ -109,8 +129,7 @@
      "text": "Choose two target creature cards in your graveyard. Sacrifice a creature. If you do, return the chosen cards to the battlefield tapped."
     }
    ],
-   "failures": [],
-   "authored": true
+   "failures": []
   }
  ],
  "bracket": []

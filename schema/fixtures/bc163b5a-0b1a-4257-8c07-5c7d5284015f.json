@@ -93,6 +93,9 @@
           127
          ]
         },
+        "players": {
+         "$": "PlayerFilter"
+        },
         "text": "at the next upkeep"
        },
        "children": [

@@ -92,9 +92,66 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "exiled-name-cant-be-cast",
-       "text": "Your opponents can't cast spells with the same name as the exiled card."
+       "kind": 150,
+       "targets": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": [
+          4
+         ]
+        },
+        "is_ability": false,
+        "shares": "name",
+        "shares_with": [
+         {
+          "$": "ObjectFilter",
+          "linked_to_source": true,
+          "zones": {
+           "$set": [
+            5
+           ]
+          }
+         }
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 3
+       },
+       "duration": 0,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 0,
+         "subject": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": [
+            4
+           ]
+          },
+          "is_ability": false,
+          "shares": "name",
+          "shares_with": [
+           {
+            "$": "ObjectFilter",
+            "linked_to_source": true,
+            "zones": {
+             "$set": [
+              5
+             ]
+            }
+           }
+          ]
+         },
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 3
+         },
+         "text": "can't cast_spell"
+        }
+       ],
+       "text": "a player can't ..."
       }
      ],
      "text": "Your opponents can't cast spells with the same name as the exiled card."

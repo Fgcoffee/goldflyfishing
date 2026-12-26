@@ -134,11 +134,10 @@
        "text": "if ... instead"
       }
      ],
-     "text": "Add {B}{B}{B}."
+     "text": "Add {B}{B}{B}. Add {B}{B}{B}{B}{B} instead if there are seven or more cards in your graveyard."
     }
    ],
-   "failures": [],
-   "authored": true
+   "failures": []
   }
  ],
  "bracket": []

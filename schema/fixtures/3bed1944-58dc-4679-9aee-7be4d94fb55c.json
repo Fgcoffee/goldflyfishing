@@ -93,9 +93,55 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "gets-counted-bonus",
-       "text": "Each nontoken creature you control gets +1/+1 for each other creature you control with the same name as that creature."
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1,
+        "is_token": false
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 2,
+        "filter": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "other_than_source": true,
+         "controller": 1,
+         "shares": "name",
+         "shares_with": [
+          {
+           "$": "ObjectFilter",
+           "remembered": true,
+           "zones": {
+            "$set": []
+           }
+          }
+         ]
+        }
+       },
+       "amount2": {
+        "$": "Value",
+        "kind": 2,
+        "filter": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "other_than_source": true,
+         "controller": 1,
+         "shares": "name",
+         "shares_with": [
+          {
+           "$": "ObjectFilter",
+           "remembered": true,
+           "zones": {
+            "$set": []
+           }
+          }
+         ]
+        }
+       },
+       "duration": 0,
+       "text": "gets +1/+1"
       }
      ],
      "text": "Each nontoken creature you control gets +1/+1 for each other creature you control with the same name as that creature."
