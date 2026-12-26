@@ -78,45 +78,15 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 0,
-       "children": [
-        {
-         "$": "Effect",
-         "kind": 20,
-         "players": {
-          "$": "PlayerFilter"
-         },
-         "amount": {
-          "$": "Value",
-          "constant": 1
-         }
-        },
-        {
-         "$": "Effect",
-         "kind": 21,
-         "players": {
-          "$": "PlayerFilter"
-         },
-         "amount": {
-          "$": "Value",
-          "constant": 1
-         }
-        },
-        {
-         "$": "Effect",
-         "kind": 72,
-         "targets": {
-          "$": "ObjectFilter",
-          "source_only": true
-         },
-         "amount": {
-          "$": "Value",
-          "constant": 1
-         },
-         "counter_type": "+1/+1",
-         "text": "connives"
-        }
-       ],
+       "kind": 701050,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
        "text": "connives"
       }
      ],

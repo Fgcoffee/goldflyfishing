@@ -74,6 +74,15 @@
          "children": [
           {
            "$": "Effect",
+           "players": {
+            "$": "PlayerFilter",
+            "scope": 5
+           },
+           "is_targeted": true,
+           "text": "choose target"
+          },
+          {
+           "$": "Effect",
            "kind": 21,
            "players": {
             "$": "PlayerFilter"
@@ -103,7 +112,7 @@
                1
               ]
              },
-             "controller": 2
+             "owner": 4
             }
            },
            "text": "draw"

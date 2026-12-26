@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from mtgfish.data.db import CardDatabase
+from mtgfish.parser.compile import parse_card
 from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "prototypes" / "bricks"))

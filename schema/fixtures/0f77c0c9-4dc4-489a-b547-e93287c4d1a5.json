@@ -146,7 +146,11 @@
         "$": "Value",
         "constant": 1
        },
-       "zone": 1,
+       "zone": 0,
+       "keywords": [
+        "stays",
+        "not shuffled yet"
+       ],
        "text": "search library"
       },
       {
