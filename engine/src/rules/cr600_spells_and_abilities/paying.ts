@@ -79,7 +79,7 @@ import {
 } from "./cost_checks";
 import { walk } from "./effect_props";
 import { characteristicsOf } from "./layers";
-import { canProduceFor, executePlanFor, paymentContextOf, planPaymentFor } from "./mana_host";
+import { canProduceFor, executePlanFor, paymentContextOf, planPaymentFor, type PayingFor } from "./mana_host";
 import { asItWouldBeCast } from "./total_cost";
 
 const chars = (game: Game, obj: GameObject) => characteristicsOf(game, obj);
@@ -88,8 +88,10 @@ const UNPARSED_KIND: number = ir("EffectKind.UNPARSED");
 // -- paying for a spell -------------------------------------------------------------
 
 /** Activate mana abilities as needed, then pay the whole cost (CR 601.2g-h). */
-export function pay(game: Game, playerId: PlayerId, total: TotalCost, context: GameObject | null): void {
+export function pay(game: Game, playerId: PlayerId, total: TotalCost, context: GameObject | null, named: readonly string[] = []): void {
   const p = player(game, playerId);
+  // A special action's cost (turning a permanent face up, foretelling) isn't a spell's.
+  const paying: PayingFor = context !== null && context.zone === Zone.STACK ? { spell: context } : { named };
   const manaCost = finalMana(total);
   let helpedWith = 0;
   // CR 118.3, 601.2h: every non-mana component is checked before any mana is spent.
@@ -98,11 +100,11 @@ export function pay(game: Game, playerId: PlayerId, total: TotalCost, context: G
   for (const component of total.additional) checkPayable(game, playerId, component, context!);
 
   if (!isEmpty(manaCost)) {
-    const paymentContext = paymentContextOf(context);
+    const paymentContext = paymentContextOf(game, playerId, paying);
     const find = () => findPayment(p.manaPool, manaCost, { lifeAvailable: p.life, context: paymentContext });
     let payment = find();
     if (payment === null) {
-      tapForMana(game, playerId, manaCost, context);
+      tapForMana(game, playerId, manaCost, paying);
       payment = find();
     }
     if (payment === null && context !== null) {
@@ -110,9 +112,9 @@ export function pay(game: Game, playerId: PlayerId, total: TotalCost, context: G
       let found = false;
       const capacity = helperCapacity(game, context, playerId);
       for (let helped = 1; helped <= capacity; helped += 1) {
-        if (canProduceFor(game, playerId, reducedBy(manaCost, helped), context)) {
+        if (canProduceFor(game, playerId, reducedBy(manaCost, helped), paying)) {
           helpedWith = payWithHelpers(game, playerId, manaCost, context, helped);
-          tapForMana(game, playerId, manaCost, context);
+          tapForMana(game, playerId, manaCost, paying);
           found = true;
           break;
         }
@@ -120,7 +122,7 @@ export function pay(game: Game, playerId: PlayerId, total: TotalCost, context: G
       if (!found) {
         // CR 702.51a: a creature pays a coloured pip of its own colour too.
         helpedWith = payWithHelpers(game, playerId, manaCost, context);
-        tapForMana(game, playerId, manaCost, context);
+        tapForMana(game, playerId, manaCost, paying);
       }
       payment = find();
     }
@@ -148,10 +150,10 @@ export function pay(game: Game, playerId: PlayerId, total: TotalCost, context: G
 export function manaPayable(game: Game, playerId: PlayerId, cost: ManaCost, spell: GameObject): boolean {
   const p = player(game, playerId);
   // The spell is the context "spend this mana only on creature spells" asks about.
-  if (findPayment(p.manaPool, cost, { lifeAvailable: p.life, context: paymentContextOf(spell) }) !== null) return true;
+  if (findPayment(p.manaPool, cost, { lifeAvailable: p.life, context: paymentContextOf(game, playerId, { spell }) }) !== null) return true;
   // CR 702.51a and friends: what helpers can stand in for comes off what sources must make.
   const left = helperCapacity(game, spell, playerId) ? costLeftForSources(game, spell, playerId, cost) : cost;
-  return canProduceFor(game, playerId, left, spell);
+  return canProduceFor(game, playerId, left, { spell });
 }
 
 /** Which keyword draws on which resource, and whether its mana takes the source's colour. */
@@ -291,8 +293,8 @@ function helperSources(game: Game, playerId: PlayerId, resource: string): GameOb
 }
 
 /** CR 601.2g: activate mana abilities for what is still needed, as the planner says; nothing if no plan. */
-export function tapForMana(game: Game, playerId: PlayerId, cost: ManaCost, context: GameObject | null): void {
-  const plan = planPaymentFor(game, playerId, cost, context);
+export function tapForMana(game: Game, playerId: PlayerId, cost: ManaCost, paying: PayingFor): void {
+  const plan = planPaymentFor(game, playerId, cost, paying);
   if (plan !== null && plan.length > 0) executePlanFor(game, playerId, plan);
 }
 
@@ -750,10 +752,11 @@ export function canPayActivation(game: Game, source: GameObject, ability: Abilit
   }
   const manaCost = substituteX(activationManaCost(game, source, ability), xValue);
   if (isEmpty(manaCost)) return true;
-  if (findPayment(p.manaPool, manaCost, { lifeAvailable: p.life }) !== null) return true;
+  const paying: PayingFor = { source, ability };
+  if (findPayment(p.manaPool, manaCost, { lifeAvailable: p.life, context: paymentContextOf(game, p.id, paying) }) !== null) return true;
   // A mana ability's own cost is left to the planner's search rather than recursing.
   if (flag(ability.is_mana_ability)) return couldProduce(game, source.controller, manaCost);
-  return canProduceFor(game, source.controller, manaCost, source);
+  return canProduceFor(game, source.controller, manaCost, paying);
 }
 
 /** A cheap upper bound on whether untapped sources could cover a cost: never too low. */
@@ -782,10 +785,12 @@ export function payActivation(game: Game, source: GameObject, ability: Ability, 
   }
   const manaCost = substituteX(activationManaCost(game, source, ability), xValue);
   if (!isEmpty(manaCost)) {
-    let payment = findPayment(p.manaPool, manaCost, { lifeAvailable: p.life });
+    const paying: PayingFor = { source, ability };
+    const find = () => findPayment(p.manaPool, manaCost, { lifeAvailable: p.life, context: paymentContextOf(game, p.id, paying) });
+    let payment = find();
     if (payment === null) {
-      tapForMana(game, source.controller, manaCost, source);
-      payment = findPayment(p.manaPool, manaCost, { lifeAvailable: p.life });
+      tapForMana(game, source.controller, manaCost, paying);
+      payment = find();
     }
     if (payment === null) throw new CastError("cannot pay the mana cost");
     for (const [kind, amount] of payment.mana) removeMana(p.manaPool, kind, amount);

@@ -421,7 +421,8 @@ def _bind_node(effect: Effect, state: _State) -> Effect:
         changes["restrictions"] = tuple(bound)
 
     if effect.children or effect.otherwise:
-        changes.update(_bind_children(effect, state))
+        asked = replace(effect, players=changes["players"]) if "players" in changes else effect
+        changes.update(_bind_children(asked, state))
 
     bound_effect = replace(effect, **changes) if changes else effect
     _advance(bound_effect, state)
@@ -487,6 +488,11 @@ def _bind_children(effect: Effect, state: _State) -> dict:
                 local.obj = REMEMBERED
             elif effect.amount.players is not None:
                 local.player = PlayerFilter(PlayerScope.THAT_PLAYER)
+        if kind is EffectKind.OPTIONAL and effect.players is not None and effect.players.scope in _SINGLE_BOUND:
+            # "Then that permanent's controller may sacrifice a land. If the
+            # player does, *they* may copy this spell" (Chain of Vapor): the
+            # player asked, not the owner named a sentence before.
+            local.player = effect.players
         out[name] = tuple(_bind_run(branch, local))
         after.append(local)
     if kind is EffectKind.OPTIONAL and after:

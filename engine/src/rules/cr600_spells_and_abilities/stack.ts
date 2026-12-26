@@ -227,7 +227,6 @@ function resolveSpell(game: Game, obj: GameObject): void {
     permanent.baseController = obj.baseController; // CR 110.2b
     carryEffectsOntoThePermanent(game, obj, permanent);
     carryLinks(game, obj.id, permanent.id); // CR 607.2q
-    permanent.xValue = obj.xValue;
     applyEntersWithCounters(game, permanent);
     compleatedEnters(game, permanent); // CR 702.150a (rules/dummies.ts)
     recordResolution(game, obj, chars);

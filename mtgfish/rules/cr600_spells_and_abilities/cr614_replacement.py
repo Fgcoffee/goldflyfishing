@@ -44,6 +44,7 @@ from typing import TYPE_CHECKING
 from ..kernel.enums import Zone
 from ..kernel.events import Event, EventKind
 from ..kernel.ids import NO_OBJECT, NO_PLAYER, ObjectId, PlayerId
+from ..kernel.values import ValueKind
 
 if TYPE_CHECKING:
     from ..kernel.game import Game
@@ -818,7 +819,7 @@ def apply_self_entry_replacements(game: Game, obj) -> None:
                     # applies only while its condition holds as it enters.
                     if not _entry_condition_holds(game, obj, node):
                         continue
-                    amount = max(1, node.amount.constant)
+                    amount = _enters_with_how_many(game, obj, node)
                     if ability.keyword.lower() == "amplify":
                         # CR 702.38a: N counters for each card revealed.
                         amount *= amplify_reveals(game, obj)
@@ -831,6 +832,30 @@ def apply_self_entry_replacements(game: Game, obj) -> None:
                         amount,
                         source=obj.id,
                     )
+
+
+def _enters_with_how_many(game: Game, obj, node) -> int:
+    """How many counters "enters with" gives: a number the card says, or one
+    found as it enters - the X its spell was cast with (CR 107.3m), "for each
+    creature card in your graveyard" - with the permanent not there yet."""
+    from ..kernel.values import evaluate
+
+    amount = node.amount
+    if amount.kind is ValueKind.CONSTANT:
+        return max(1, amount.constant)
+    at = game.battlefield.index(obj.id) if obj.id in game.battlefield else None
+    if at is not None:
+        del game.battlefield[at]
+    game.invalidate_characteristics()
+    try:
+        counted = evaluate(
+            game, amount, source=obj.id, controller=obj.controller, x_value=obj.x_value, remembered=(obj.id,)
+        )
+    finally:
+        if at is not None:
+            game.battlefield.insert(at, obj.id)
+        game.invalidate_characteristics()
+    return max(0, counted)
 
 
 def amplify_reveals(game: Game, obj) -> int:

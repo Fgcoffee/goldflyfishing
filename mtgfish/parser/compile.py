@@ -3348,18 +3348,29 @@ def _it_is_this(effects, body: str, cost: str | None = None):
 
 def _that_card_was_milled(effects, body: str):
     """"Mill a card. You may play *that card* this turn.": the card milled,
-    which "it" doesn't name (``ObjectFilter.this_way``)."""
+    which "it" doesn't name (``ObjectFilter.this_way``). "You mill three
+    cards, then this creature deals damage equal to the total mana value of
+    *those cards*" (Combustible Gearhulk): likewise, in a value."""
     from dataclasses import replace as _replace
 
-    if effects is None or not re.search(r"\bmills? an? .*\bthat card\b", body, re.IGNORECASE | re.DOTALL):
+    one = re.search(r"\bmills? an? .*\bthat card\b", body, re.IGNORECASE | re.DOTALL)
+    if effects is None or not (one or re.search(r"\bmills? .*\bof those cards\b", body, re.IGNORECASE | re.DOTALL)):
         return effects
+
+    def of_the_milled(value):
+        if value is None:
+            return None
+        spec = value.filter
+        if spec is not None and spec.remembered and not spec.this_way:
+            spec = _replace(spec, this_way="milled")
+        return _replace(value, filter=spec, operands=tuple(of_the_milled(v) for v in value.operands))
 
     def milled(effect):
         spec = effect.targets
-        if spec is not None and spec.remembered and not spec.this_way:
+        if one and spec is not None and spec.remembered and not spec.this_way:
             spec = _replace(spec, this_way="milled")
         return _replace(
-            effect, targets=spec,
+            effect, targets=spec, amount=of_the_milled(effect.amount),
             children=tuple(milled(c) for c in effect.children), otherwise=tuple(milled(c) for c in effect.otherwise),
         )
 

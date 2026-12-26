@@ -437,6 +437,9 @@ export interface SpendOnlyOn {
   $: "SpendOnlyOn";
   key: string;
   filter?: ObjectFilter | null;  // default null
+  abilities?: ObjectFilter | null;  // default null
+  purposes?: Array<string>;  // default []
+  forbids?: boolean;  // default false
 }
 
 export interface Restriction {

@@ -632,7 +632,7 @@ function perform(game: Game, effect: ReplacementEffect, e: GameEvent): GameEvent
  * battlefield yet, so applied at the moment of entry rather than registered.
  * Taplands enter tapped through here.
  */
-export function applySelfEntryReplacements(game: Game, obj: GameObject): void {
+export function applySelfEntryReplacements(game: Game, obj: GameObject, fromZone: Zone | null = null): void {
   sagaEntersWithLoreCounters(game, obj);
   for (const ability of characteristicsOf(game, obj).abilities) {
     if (num(ability.kind) !== STATIC || flag(ability.unparsed)) continue;
@@ -660,7 +660,7 @@ export function applySelfEntryReplacements(game: Game, obj: GameObject): void {
         else if (kind === EK.ADD_COUNTERS) {
           // CR 702.54a, 702.176a: only while its condition holds as it enters.
           if (!entryConditionHolds(game, obj, node)) continue;
-          let amount = Math.max(1, num(node.amount?.constant));
+          let amount = entersWithHowMany(game, obj, node, fromZone);
           // CR 702.38a: N counters for each card revealed.
           if (str(ability.keyword).toLowerCase() === "amplify") amount *= amplifyReveals(game, obj);
           if (amount <= 0) continue;
@@ -670,6 +670,35 @@ export function applySelfEntryReplacements(game: Game, obj: GameObject): void {
     }
   }
 }
+
+/**
+ * How many counters "enters with" gives: a number the card says, or one
+ * found as it enters - the X its spell was cast with (CR 107.3m), "for each
+ * creature card in your graveyard", "equal to the greatest power among other
+ * creatures you control". The permanent isn't there yet while that is
+ * counted, and one entering from a graveyard is still a card in it.
+ */
+function entersWithHowMany(game: Game, obj: GameObject, node: Effect, fromZone: Zone | null): number {
+  const amount = node.amount;
+  if (amount === undefined || num(amount.kind) === VALUE_CONSTANT) return Math.max(1, num(amount?.constant));
+  const [zone, at] = [obj.zone, game.battlefield.indexOf(obj.id)];
+  const graveyard = fromZone === Zone.GRAVEYARD ? player(game, obj.owner).graveyard : null;
+  if (at >= 0) game.battlefield.splice(at, 1);
+  if (graveyard !== null) {
+    graveyard.push(obj.id);
+    obj.zone = Zone.GRAVEYARD;
+  }
+  invalidateAllCharacteristics(game);
+  try {
+    return Math.max(0, matchHooks().evaluate(game, amount, { source: obj.id, controller: obj.controller, xValue: obj.xValue, remembered: [obj.id] }));
+  } finally {
+    if (graveyard !== null) graveyard.splice(graveyard.lastIndexOf(obj.id), 1);
+    obj.zone = zone;
+    if (at >= 0) game.battlefield.splice(at, 0, obj.id);
+    invalidateAllCharacteristics(game);
+  }
+}
+const VALUE_CONSTANT = ir("ValueKind.CONSTANT");
 
 interface EntryChooser {
   chooseAmplifyReveals?(game: Game, playerId: PlayerId, obj: GameObject, eligible: readonly ObjectId[]): readonly ObjectId[] | null;
@@ -905,7 +934,7 @@ export function installReplacements(): void {
     hasReplacements: (game) => hasReplacements(game),
     replace: (game, e) => (hasReplacements(game) ? applyReplacements(game, e) : e),
     commanderZoneReplacement: (game, e) => commanderZoneReplacement(game, e),
-    applySelfEntryReplacements: (game, obj) => applySelfEntryReplacements(game, obj),
+    applySelfEntryReplacements: (game, obj, fromZone) => applySelfEntryReplacements(game, obj, fromZone),
     // CR 717.6, after the other replacements (zones.ts calls it last).
     junkyardReplacement: (game, obj, e) => junkyardReplacement(game, obj, e),
   });

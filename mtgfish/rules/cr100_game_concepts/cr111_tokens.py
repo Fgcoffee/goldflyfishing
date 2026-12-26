@@ -135,6 +135,7 @@ def _token_face(
 ) -> tuple[_SyntheticFace, tuple[Ability, ...]]:
     """One face of a token, and the abilities that face has."""
     from ..kernel.values import evaluate
+    from .cr111_predefined import defined_abilities
 
     power = evaluate(game, spec.power, source=source)
     toughness = evaluate(game, spec.toughness, source=source)
@@ -142,7 +143,7 @@ def _token_face(
     # CR 208.3, 301.7a: a Vehicle has them while it isn't a creature too.
     sized = bool(spec.types & CardType.CREATURE) or "Vehicle" in spec.subtypes
 
-    abilities = tuple(spec.abilities) + tuple(
+    abilities = defined_abilities(spec) + tuple(spec.abilities) + tuple(
         Ability(AbilityKind.STATIC, keyword=word, text=word) for word in spec.keywords
     )
 

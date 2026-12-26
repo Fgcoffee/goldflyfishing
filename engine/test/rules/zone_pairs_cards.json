@@ -1,0 +1,1008 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 1919,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Reach",
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Multani, Yavimaya's Avatar",
+     "oracle_text": "Reach, trample\nMultani gets +1/+1 for each land you control and each land card in your graveyard.\n{1}{G}, Return two lands you control to their owner's hand: Return this card from your graveyard to your hand.",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elemental",
+       "Avatar"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Multani, Yavimaya's Avatar",
+   "oracle_id": "4b8bf64b-4800-45ff-81c6-2857f34999b5",
+   "scryfall_uri": "https://scryfall.com/card/eoc/100/multani-yavimayas-avatar?utm_source=api"
+  },
+  "card_hash": "33dc4240b152cd568a11582b35e3fe42",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Reach",
+      "kind": 3,
+      "text": "Reach"
+     },
+     {
+      "$": "Ability",
+      "keyword": "trample",
+      "kind": 3,
+      "text": "trample"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "types_any": 16,
+          "zones": {
+           "$set": [
+            2,
+            3
+           ]
+          }
+         },
+         "kind": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "types_any": 16,
+          "zones": {
+           "$set": [
+            2,
+            3
+           ]
+          }
+         },
+         "kind": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 3,
+      "text": "this gets +1/+1 for each land you control and each land card in your graveyard."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 2
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "count": {
+           "$": "Value",
+           "constant": 2
+          },
+          "types_all": 16
+         },
+         "kind": 15,
+         "text": "return to hand"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "from_zone": 3,
+        "kind": 28,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "return from a zone",
+        "zone": 1
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "kind": 1,
+      "text": "{1}{G}, Return two lands you control to their owner's hand: Return this card from your graveyard to your hand."
+     }
+    ],
+    "card_hash": "33dc4240b152cd568a11582b35e3fe42",
+    "face": 0,
+    "face_name": "Multani, Yavimaya's Avatar",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Multani, Yavimaya's Avatar",
+    "oracle_id": "4b8bf64b-4800-45ff-81c6-2857f34999b5"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Multani, Yavimaya's Avatar",
+  "oracle_id": "4b8bf64b-4800-45ff-81c6-2857f34999b5"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 10357,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Moon-Vigil Adherents",
+     "oracle_text": "Trample\nThis creature gets +1/+1 for each creature you control and each creature card in your graveyard.",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Druid"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Moon-Vigil Adherents",
+   "oracle_id": "d0fa43f6-d8f6-4674-b538-6d546b7dcf40",
+   "scryfall_uri": "https://scryfall.com/card/ecl/184/moon-vigil-adherents?utm_source=api"
+  },
+  "card_hash": "eb1f146f0406afd0d01399e51d63b8b0",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "types_any": 4,
+          "zones": {
+           "$set": [
+            2,
+            3
+           ]
+          }
+         },
+         "kind": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "types_any": 4,
+          "zones": {
+           "$set": [
+            2,
+            3
+           ]
+          }
+         },
+         "kind": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature gets +1/+1 for each creature you control and each creature card in your graveyard."
+     }
+    ],
+    "card_hash": "eb1f146f0406afd0d01399e51d63b8b0",
+    "face": 0,
+    "face_name": "Moon-Vigil Adherents",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Moon-Vigil Adherents",
+    "oracle_id": "d0fa43f6-d8f6-4674-b538-6d546b7dcf40"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Moon-Vigil Adherents",
+  "oracle_id": "d0fa43f6-d8f6-4674-b538-6d546b7dcf40"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 13122,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Ambitious Dragonborn",
+     "oracle_text": "This creature enters with X +1/+1 counters on it, where X is the greatest power among creatures you control and creature cards in your graveyard.",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dragon",
+       "Barbarian"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Ambitious Dragonborn",
+   "oracle_id": "934094d6-c897-4ae2-89cd-08d106600d3c",
+   "scryfall_uri": "https://scryfall.com/card/clb/213/ambitious-dragonborn?utm_source=api"
+  },
+  "card_hash": "ec37712ae2d63ab303d2c30b32b62072",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "types_any": 4,
+          "zones": {
+           "$set": [
+            2,
+            3
+           ]
+          }
+         },
+         "kind": 18,
+         "operands": [
+          {
+           "$": "Value",
+           "kind": 3,
+           "of_affected": true
+          }
+         ]
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "text": "enters with counters"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature enters with X +1/+1 counters on it, where X is the greatest power among creatures you control and creature cards in your graveyard."
+     }
+    ],
+    "card_hash": "ec37712ae2d63ab303d2c30b32b62072",
+    "face": 0,
+    "face_name": "Ambitious Dragonborn",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ambitious Dragonborn",
+    "oracle_id": "934094d6-c897-4ae2-89cd-08d106600d3c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ambitious Dragonborn",
+  "oracle_id": "934094d6-c897-4ae2-89cd-08d106600d3c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 7147,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Surrak, Elusive Hunter",
+     "oracle_text": "This spell can't be countered.\nTrample\nWhenever a creature you control or a creature spell you control becomes the target of a spell or ability an opponent controls, draw a card.",
+     "power": "4",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Warrior"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Surrak, Elusive Hunter",
+   "oracle_id": "7a0fe73f-6e08-4c9a-80e1-c2ead6cebe06",
+   "scryfall_uri": "https://scryfall.com/card/tdm/161/surrak-elusive-hunter?utm_source=api"
+  },
+  "card_hash": "900c0c33e09203a95257d3b27c5460c2",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 40,
+          "subject": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "can't be_countered"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "can't"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "This spell can't be countered."
+     },
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a creature you control or a creature spell you control becomes the target of a spell or ability an opponent controls, draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         27
+        ]
+       },
+       "source": {
+        "$": "ObjectFilter",
+        "controller": 2,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "types_any": 4,
+        "zones": {
+         "$set": [
+          2,
+          4
+         ]
+        }
+       },
+       "text": "whenever something happens to it"
+      }
+     }
+    ],
+    "card_hash": "900c0c33e09203a95257d3b27c5460c2",
+    "face": 0,
+    "face_name": "Surrak, Elusive Hunter",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Surrak, Elusive Hunter",
+    "oracle_id": "7a0fe73f-6e08-4c9a-80e1-c2ead6cebe06"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Surrak, Elusive Hunter",
+  "oracle_id": "7a0fe73f-6e08-4c9a-80e1-c2ead6cebe06"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 3297,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Giant Growth",
+     "oracle_text": "Target creature gets +3/+3 until end of turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Giant Growth",
+   "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+   "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+  },
+  "card_hash": "707fe58a268f2d468e70da8e364744ab",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 3
+        },
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "gets +3/+3"
+       }
+      ],
+      "kind": 0,
+      "text": "Target creature gets +3/+3 until end of turn."
+     }
+    ],
+    "card_hash": "707fe58a268f2d468e70da8e364744ab",
+    "face": 0,
+    "face_name": "Giant Growth",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Giant Growth",
+    "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Giant Growth",
+  "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 8334,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Unbreathing Horde",
+     "oracle_text": "This creature enters with a +1/+1 counter on it for each other Zombie you control and each Zombie card in your graveyard.\nIf this creature would be dealt damage, prevent that damage and remove a +1/+1 counter from it.",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Zombie"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Unbreathing Horde",
+   "oracle_id": "e6cd9203-e4d3-4d9f-b59f-4e454fc5a477",
+   "scryfall_uri": "https://scryfall.com/card/ddq/66/unbreathing-horde?utm_source=api"
+  },
+  "card_hash": "d209ae7e88d4101a1d72b42cd1d8c4ce",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "other_than_source": true,
+          "subtypes_all": [
+           "Zombie"
+          ],
+          "subtypes_any": [
+           "Zombie"
+          ],
+          "zones": {
+           "$set": [
+            2,
+            3
+           ]
+          }
+         },
+         "kind": 2
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "text": "enters with counters"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature enters with a +1/+1 counter on it for each other Zombie you control and each Zombie card in your graveyard."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "stated-replacement-effect",
+        "text": "If this creature would be dealt damage, prevent that damage and remove a +1/+1 counter from it."
+       }
+      ],
+      "kind": 3,
+      "text": "If this creature would be dealt damage, prevent that damage and remove a +1/+1 counter from it."
+     }
+    ],
+    "card_hash": "d209ae7e88d4101a1d72b42cd1d8c4ce",
+    "face": 0,
+    "face_name": "Unbreathing Horde",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Unbreathing Horde",
+    "oracle_id": "e6cd9203-e4d3-4d9f-b59f-4e454fc5a477"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Unbreathing Horde",
+  "oracle_id": "e6cd9203-e4d3-4d9f-b59f-4e454fc5a477"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 24245,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Walking Corpse",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Zombie"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Walking Corpse",
+   "oracle_id": "fea95888-e16a-4209-9cd4-623f7f4d2f67",
+   "scryfall_uri": "https://scryfall.com/card/m21/128/walking-corpse?utm_source=api"
+  },
+  "card_hash": "358e1e76b960d7d4ef5cdea4e14fe2e1",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "358e1e76b960d7d4ef5cdea4e14fe2e1",
+    "face": 0,
+    "face_name": "Walking Corpse",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Walking Corpse",
+    "oracle_id": "fea95888-e16a-4209-9cd4-623f7f4d2f67"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Walking Corpse",
+  "oracle_id": "fea95888-e16a-4209-9cd4-623f7f4d2f67"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 22702,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Craw Wurm",
+     "oracle_text": "",
+     "power": "6",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Wurm"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Craw Wurm",
+   "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+   "scryfall_uri": "https://scryfall.com/card/m10/173/craw-wurm?utm_source=api"
+  },
+  "card_hash": "cd6362c6d738c1ef2f02914bbdbc0c2f",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cd6362c6d738c1ef2f02914bbdbc0c2f",
+    "face": 0,
+    "face_name": "Craw Wurm",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Craw Wurm",
+    "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Craw Wurm",
+  "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69"
+ }
+]

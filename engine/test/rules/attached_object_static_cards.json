@@ -7088,9 +7088,7 @@
   "oracle_id": "bc700a38-7467-41fd-861f-940e0e5982bd"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 10,
@@ -7167,11 +7165,43 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-activated-activate-abilities-of",
-        "text": "activate abilities of artifacts ."
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}",
+         "{C}"
+        ],
+        "mana_restriction": {
+         "$": "SpendOnlyOn",
+         "abilities": {
+          "$": "ObjectFilter",
+          "types_all": 1,
+          "zones": {
+           "$set": []
+          }
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "is_ability": false,
+          "types_all": 1,
+          "zones": {
+           "$set": [
+            4
+           ]
+          }
+         },
+         "key": "to cast artifact spells or activate abilities of artifacts"
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}{C}"
        }
       ],
+      "is_mana_ability": true,
       "kind": 1,
       "text": "{T}: Add {C}{C}. Spend this mana only to cast artifact spells or activate abilities of artifacts."
      },
@@ -7192,23 +7222,8 @@
     "card_hash": "0a95e998a4e64a7b4bbc854fb425e5f9",
     "face": 0,
     "face_name": "Dalakos, Crafter of Wonders",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 13,
-      "reason": "not fully consumed",
-      "remaining": [
-       "activate",
-       "abilities",
-       "of",
-       "artifacts",
-       "."
-      ],
-      "rule": "activated",
-      "text": "{T}: Add {C}{C}. Spend this mana only to cast artifact spells or activate abilities of artifacts."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Dalakos, Crafter of Wonders",
     "oracle_id": "211814a5-195d-41c6-b96c-4c26b2cbb33c"

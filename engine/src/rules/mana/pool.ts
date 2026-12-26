@@ -9,59 +9,46 @@
  */
 
 import type { ObjectFilter } from "../../ir";
-import { enumValue } from "../../ir/decode";
 import { Color, colorLetters } from "../../kernel/enums";
 
-/** "Spend this mana only on ..." (CR 106.6). `key` names the restriction. */
+/**
+ * "Spend this mana only to cast creature spells or activate abilities of
+ * creatures" (CR 106.6). `key` names the restriction; `spells` and
+ * `abilities` (of which sources; no fields is any ability) are what it may
+ * be spent on, `purposes` other costs by name. `forbids`: "this mana can't
+ * be spent to cast ...", with everything else allowed.
+ */
 export interface ManaRestriction {
   readonly key: string;
-  readonly filter: ObjectFilter | null;
+  readonly spells: ObjectFilter | null;
+  readonly abilities: ObjectFilter | null;
+  readonly purposes: readonly string[];
+  readonly forbids: boolean;
 }
 
 /**
- * What a payment is for, as far as a restriction can tell: the printed card
- * types and subtypes of the spell being cast. `null` for a bare payability
- * check (nothing is being paid for yet), `undefined` fields for something
- * that isn't a spell (a token, an emblem, an ability).
+ * What a cost is being paid for, as a restriction asks about it: a spell, an
+ * ability, or another cost (null: one with no name). `named` are the names
+ * that fit it ("foretell", "turn face up", "equip", "{X}" for a cost with
+ * an {X} in it).
  */
 export interface PaymentContext {
-  readonly types?: number;
-  readonly subtypes?: readonly string[];
-  /** The spell is a commander (CR 903.3), for "spend this mana only to cast your commander". */
-  readonly commander?: boolean;
-}
-
-/** An IR string field's text, whether plain or wrapped as `{ $str }` (IR v1). */
-function irText(value: unknown): string {
-  return typeof value === "string" ? value : (value as { $str: string }).$str;
-}
-
-function filterTypes(value: unknown): number {
-  return value === undefined || value === null ? 0 : enumValue(value as number | string);
+  readonly purpose: "spell" | "ability" | "other";
+  readonly named: readonly string[];
+  /** Whether the spell, or the ability's source, is what the filter describes. */
+  matches(filter: ObjectFilter): boolean;
 }
 
 /**
- * Whether a restriction lets its mana pay for `context` (SpendOnlyOn.permits).
- * A restriction with no filter permits nothing: an unreadable rider must not
- * widen the mana. With no context (a bare payability check) it says yes, so
- * the mana still counts as available. Tested against printed types, as
- * Python does.
+ * Whether a restriction lets its mana pay for `context` (CR 106.6). One that
+ * names nothing permits nothing: an unreadable rider must not widen the
+ * mana.
  */
 export function restrictionPermits(restriction: ManaRestriction, context: PaymentContext | null): boolean {
-  const filter = restriction.filter;
-  if (filter === null) return false;
-  if (context === null) return true;
-  if (context.types === undefined) return true; // not a spell being cast
-  // Jeweled Lotus: only a commander. A context that doesn't say is not one.
-  if (filter.is_commander === true && context.commander !== true) return false;
-  const wanted = filterTypes(filter.types_all) | filterTypes(filter.types_any);
-  if (wanted && (context.types & wanted) === 0) return false;
-  const subtypes = [...(filter.subtypes_all ?? []), ...(filter.subtypes_any ?? [])].map(irText);
-  if (subtypes.length > 0) {
-    const have = new Set(context.subtypes ?? []);
-    if (!subtypes.some((s) => have.has(s))) return false;
-  }
-  return true;
+  if (context === null) return restriction.forbids;
+  const said = context.purpose === "spell" ? restriction.spells : context.purpose === "ability" ? restriction.abilities : null;
+  const meant = context.named.some((name) => restriction.purposes.includes(name)) || (said !== null && context.matches(said));
+  return meant !== restriction.forbids;
 }
 
 /** Whether a unit of this kind may be spent on `context` (CR 106.6). */

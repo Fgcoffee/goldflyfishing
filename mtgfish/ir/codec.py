@@ -170,6 +170,7 @@ OVERRIDES: dict[tuple[str, str], Any] = {
     ("AlternativeCost", "from_zone"): ("union", ("enum", "Zone"), "null"),
     ("AlternativeCost", "condition"): ("union", "Condition", "null"),
     ("SpendOnlyOn", "filter"): ("union", "ObjectFilter", "null"),
+    ("SpendOnlyOn", "abilities"): ("union", "ObjectFilter", "null"),
     ("TriggerCondition", "alternatives"): ("tuple", "TriggerCondition"),
     # Hinted narrower than they are.
     ("Effect", "duration"): ("union", ("enum", "Duration"), "int"),

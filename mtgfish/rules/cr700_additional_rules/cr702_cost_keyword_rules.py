@@ -50,6 +50,8 @@ def carry_payment_record(spell: GameObject, permanent: GameObject) -> None:
     # CR 603.4: "when this enters, if you cast it" is checked as it enters,
     # so the record is there before the event.
     permanent.was_cast = spell.was_cast
+    # CR 107.3m: the X in "enters with X +1/+1 counters" is the spell's.
+    permanent.x_value = spell.x_value
 
 
 def times_paid_for(game: Game, resolution: Resolution, keyword: str) -> int:

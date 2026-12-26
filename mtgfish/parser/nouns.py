@@ -2706,7 +2706,12 @@ def _whole_phrase_disjunction(stream: Stream, spec: ObjectFilter) -> ObjectFilte
     # be lost: after one determiner it is said of both, as a trailing "you
     # control" is; of a second object, it can't be pooled.
     more = _said_only_of(other, spec)
-    if more is None or (more and second_object):
+    if more:
+        more = _not_said_by_the_zone(more, spec, other)
+    # "A colorless spell you control or *another* colorless permanent": this
+    # permanent isn't a spell, so "another" can be asked of both halves.
+    of_both = {"other_than_source"} if spec.zones == {Zone.STACK} else set()
+    if more is None or (second_object and more.keys() - of_both):
         stream.reset(mark)
         return spec
     return replace(
@@ -2748,6 +2753,23 @@ def _said_only_of(other: ObjectFilter, spec: ObjectFilter) -> dict | None:
             return None
         more[f.name] = said
     return more
+
+
+def _not_said_by_the_zone(more: dict, spec: ObjectFilter, other: ObjectFilter) -> dict:
+    """What ``_said_only_of`` found, without what only repeats which zone the
+    second half is in. "Each land you control and each land card *in your
+    graveyard*": a graveyard is its owner's, so the owner is the controller
+    the filter already asks for, and asked of the battlefield half as well it
+    would leave out a land you control and don't own. "A creature you control
+    or a creature *spell*": a permanent is no ability either."""
+    if spec.zones & other.zones:
+        return more
+    said = dict(more)
+    if said.get("owner") is spec.controller:
+        said.pop("owner")
+    if "is_ability" in said and Zone.STACK in other.zones:
+        said.pop("is_ability")
+    return said
 
 
 def _in_a_players_zone(stream: Stream, spec: ObjectFilter) -> ObjectFilter:

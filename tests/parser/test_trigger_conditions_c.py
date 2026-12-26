@@ -447,8 +447,8 @@ def test_that_player_may_pay_if_the_player_does(card_db):
         assert ability.effects[0].kind is EffectKind.OPTIONAL
         assert ability.effects[1].kind in (EffectKind.IF_YOU_DO, EffectKind.IF_YOU_DONT)
         assert _dummies(ability) == [], name
-    # A discard from an empty hand counts as done in the engines: off.
-    assert _dummies(_ability(card_db, "Apathy", "At the beginning"))
+    # An empty hand can't discard (CR 608.2d): engine/test/rules/they_do_real.test.ts.
+    assert _dummies(_ability(card_db, "Apathy", "At the beginning")) == []
     # "If they do" after an instruction that isn't another player's offer: as before.
     assert _dummies(_ability(card_db, "Fraying Line", "At the beginning"))
 

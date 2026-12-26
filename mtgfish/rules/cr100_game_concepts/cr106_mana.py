@@ -19,7 +19,7 @@ that spends both symbols' first choice would wrongly fail it.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import IntEnum
 from typing import Iterable, Iterator, Protocol
 
@@ -467,12 +467,23 @@ class SpendOnlyOn:
     unreadable rider must not quietly widen the mana.
     """
 
+    #: The card's words, which tell one restriction from another.
     key: str
+    #: The spells it may be spent on.
     filter: object | None = None
+    #: The sources whose abilities it may be spent on; no fields at all is any ability.
+    abilities: object | None = None
+    #: Other costs, by name: "foretell", "turn face up", "equip", "{X}" (any cost with an {X}).
+    purposes: tuple[str, ...] = ()
+    #: "This mana *can't* be spent to cast ...": the spells are what it can't
+    #: be spent on, and everything else is fine.
+    forbids: bool = False
 
     def permits(self, context: object) -> bool:
+        if self.forbids:
+            return context is None or not replace(self, forbids=False).permits(context)
         if self.filter is None:
-            return False
+            return context is None and (self.abilities is not None or bool(self.purposes))
         if context is None:
             # Nothing is being paid for yet - a bare payability check. Say yes
             # so the mana still counts as available; the real check happens
@@ -497,6 +508,8 @@ class SpendOnlyOn:
 
         wanted = self.filter.types_all | self.filter.types_any
         if wanted and not (type_line.types & wanted):
+            return False
+        if self.filter.types_none & type_line.types:
             return False
         subtypes = self.filter.subtypes_all + self.filter.subtypes_any
         if subtypes and not (set(subtypes) & set(type_line.subtypes)):

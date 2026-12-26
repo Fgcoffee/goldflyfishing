@@ -930,27 +930,19 @@ def _attach_mana_restriction(effects: list[Effect]) -> list[Effect]:
     would be a no-op, and the mana would stay general-purpose - which makes
     every ritual and every narrow ramp source better than it is.
     """
-    from ..rules.cr100_game_concepts.cr106_mana import SpendOnlyOn
-
-    rider = next(
-        (e for e in effects if e.text.startswith(SPEND_ONLY_MARK)), None
-    )
+    rider = next((e for e in effects if e.kind is EffectKind.NOTHING and e.mana_restriction is not None), None)
     if rider is None:
         return effects
 
-    out: list[Effect] = []
-    for effect in effects:
-        if effect is rider:
-            continue
+    def restricted(effect: Effect) -> Effect:
         if effect.kind is EffectKind.ADD_MANA:
-            effect = replace(
-                effect,
-                mana_restriction=SpendOnlyOn(
-                    key=rider.text[len(SPEND_ONLY_MARK) :], filter=rider.targets
-                ),
-            )
-        out.append(effect)
-    return out or effects
+            return replace(effect, mana_restriction=rider.mana_restriction)
+        if effect.kind in (EffectKind.CHOOSE_MODE, EffectKind.OPTIONAL, EffectKind.SEQUENCE):
+            # "Add {R}, {W}, or {B}. Spend this mana only to ..."
+            return replace(effect, children=tuple(map(restricted, effect.children)))
+        return effect
+
+    return [restricted(effect) for effect in effects if effect is not rider] or effects
 
 
 def _unless_tail(stream: Stream, effect: Effect) -> Effect | None:
@@ -3461,9 +3453,29 @@ def _legendary_token_by_name(stream: Stream, maker) -> Effect | None:
     return replace(made, token=replace(made.token, name=" ".join(words).replace(" ,", ",")))
 
 
+def _walker(stream: Stream, maker, amount: Value) -> Effect | None:
+    """"create three Walker tokens": "a 2/2 black Zombie creature token named
+    Walker" (CR 111.10d). Walker is a name, not a subtype, so no noun."""
+    mark = stream.mark()
+    tapped = bool(stream.accept("tapped"))
+    if stream.accept("Walker") and stream.accept("token", "tokens"):
+        two = Value.of(2)
+        spec = TokenSpec(
+            name="Walker", types=CardType.CREATURE, subtypes=("Zombie",), colors=Color.BLACK,
+            power=two, toughness=two, enters_tapped=tapped,
+        )
+        return Effect(EffectKind.CREATE_TOKEN, token=spec, players=maker or YOU, amount=amount, text="create token")
+    stream.reset(mark)
+    return None
+
+
 def _token_effect(stream: Stream, maker, amount: Value) -> Effect | None:
     """The token part of a create: "1/1 white Soldier creature token with
     flying", read after the count."""
+    walker = _walker(stream, maker, amount)
+    if walker is not None:
+        return walker
+
     token = stream.peek()
     power = toughness = None
     if token.kind is TokenKind.PT:
@@ -5160,24 +5172,49 @@ def _you_may(stream: Stream) -> Effect | None:
     player wherever it did parse.
     """
     mark = stream.mark()
-    players, _ = parse_player_filter(stream)
+    players, targeted = parse_player_filter(stream)
     if players is None:
         stream.reset(mark)
         return None
     if not stream.accept("may"):
         stream.reset(mark)
         return None
+    if not targeted:
+        return _may_after(stream, mark, players)
+    if players.scope not in (PlayerScope.TARGET_PLAYER, PlayerScope.TARGET_OPPONENT):
+        stream.reset(mark)
+        return None
+    offer = _may_after(stream, mark, PlayerFilter(PlayerScope.CHOSEN_PLAYER))
+    if offer is None:
+        return None
+    chosen = Effect(EffectKind.NOTHING, players=players, is_targeted=True, text="choose target")
+    return Effect(EffectKind.SEQUENCE, children=(chosen, offer), text="may")
+
+
+#: On an ``OPTIONAL`` for a player other than you: "that player may *have you
+#: draw a card*". They choose, and the ability's controller carries it out.
+_HAVE = "have"
+
+
+def _may_after(stream: Stream, mark: int, players: PlayerFilter) -> Effect | None:
+    """What ``players`` may do, after "may"."""
     # "You may have this creature deal 1 damage to target player", "you may
     # have it fight target creature", "you may have target player mill X
     # cards": the controller chooses whether the named object or player does
     # it (CR 608.2d), and what is done is the plain sentence, with the bare
     # verb the clauses already read.
-    if players.scope is PlayerScope.YOU and stream.at("have"):
+    if stream.at("have"):
         causative = stream.mark()
         stream.next()
         inner = parse_effect(stream)
         if inner is not None:
-            return Effect(EffectKind.OPTIONAL, children=(inner,), players=players, text="may have")
+            return Effect(
+                EffectKind.OPTIONAL,
+                children=(inner,),
+                players=players,
+                keywords=() if players.scope is PlayerScope.YOU else (_HAVE,),
+                text="may have",
+            )
         stream.reset(causative)
     body = stream.mark()
     inner = parse_effect(stream)
@@ -5510,20 +5547,32 @@ def _offered_to_another_player(effects: list[Effect]) -> bool:
     """Whether the instruction before is one other player's "may" ("that
     player may pay {4}"), whose choice and payment the engines give that
     player (``_another_player_may``) - what "if they do" asks about. Not
-    after "each opponent may": that choice isn't each player's yet. Only a
-    payment, which records whether it was made (CR 608.2d): a discard from
-    an empty hand still counts as done in both engines (Apathy stays off)."""
-    if not effects or effects[-1].kind is not EffectKind.OPTIONAL:
+    after "each opponent may": that choice isn't each player's yet. Nobody
+    may choose what can't be done (CR 608.2d; ``canBeDone``, resolve.ts), so
+    a choice made is a thing done. After "unless that player pays {2}" it
+    asks about the payment, and after "that player sacrifices a creature"
+    whether one was sacrificed (CR 608.2c)."""
+    if not effects:
         return False
-    if not effects[-1].children or any(c.kind is not EffectKind.PAY_COST for c in effects[-1].children):
+    before = effects[-1]
+    if before.kind is EffectKind.SEQUENCE and len(before.children) == 2 and before.children[0].kind is EffectKind.NOTHING:
+        before = before.children[1]  # "target opponent may ..."
+    if before.kind not in _DONE_BY_SOMEBODY:
         return False
-    players = effects[-1].players
+    players = before.players
     return players is not None and players.scope not in (
         PlayerScope.YOU,
         PlayerScope.EACH_PLAYER,
         PlayerScope.EACH_OPPONENT,
         PlayerScope.OPPONENT,
     )
+
+
+#: What "if they do" can be about: a choice, a payment, or an instruction
+#: the engine sees carried out or not (``ANNOUNCED_IF_DONE``, resolve.ts).
+_DONE_BY_SOMEBODY = frozenset(
+    {EffectKind.OPTIONAL, EffectKind.UNLESS_PAYS, EffectKind.SACRIFICE, EffectKind.DISCARD, EffectKind.GAIN_CONTROL}
+)
 
 
 @clause("if-you-do")
@@ -12300,36 +12349,10 @@ def _spend_only(stream: Stream) -> Effect | None:
     it produces no opcode - it narrows the ADD_MANA that came before it, which
     ``_attach_mana_restriction`` does once the sentence is complete.
     """
-    mark = stream.mark()
-    if not stream.accept_phrase("spend this mana only"):
-        stream.reset(mark)
-        return None
-    stream.accept("to")
-    cast = stream.accept("cast")
-    stream.accept("play", "activate")
+    from .spending import spending
 
-    spec = parse_object_filter(stream)
-    if spec is None:
-        stream.reset(mark)
-        return None
-    if cast and spec.is_commander and spec.zones == frozenset({Zone.BATTLEFIELD}):
-        # "Spend this mana only to cast your commander" (Jeweled Lotus): a
-        # spell being cast, not the permanent the bare noun would mean.
-        spec = replace(spec, zones=frozenset({Zone.STACK}))
-    # "...of the chosen type" (Cavern of Souls). The type was chosen as the
-    # permanent entered; the engine holds it, so the phrase narrows the
-    # restriction without adding to it here.
-    stream.accept_phrase("of the chosen type")
-    return Effect(
-        EffectKind.NOTHING,
-        targets=spec,
-        text=SPEND_ONLY_MARK + spec.describe(),
-    )
-
-
-#: Marks the effect that carries a "spend this mana only on" rider, so the
-#: preceding ADD_MANA can pick it up.
-SPEND_ONLY_MARK = "spend only: "
+    said = spending(stream)
+    return None if said is None else Effect(EffectKind.NOTHING, mana_restriction=said, text="spend only: " + said.key)
 
 
 @clause("prevent-damage")

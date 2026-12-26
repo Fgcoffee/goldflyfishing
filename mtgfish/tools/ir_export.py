@@ -2,6 +2,7 @@
 
     python -m mtgfish.tools.ir_export schema            # schema/ir.schema.json, engine/src/ir/{types,defaults}.ts
     python -m mtgfish.tools.ir_export samples           # schema/samples/: the bench decks' cards
+    python -m mtgfish.tools.ir_export tokens            # engine/src/ir/predefined_tokens.ts: Treasure, Food, Clue, ...
     python -m mtgfish.tools.ir_export usage             # schema/usage.json: which kinds the pool uses
     python -m mtgfish.tools.ir_export export            # cache/ir/v1/<oracle_id>.json + index.json
     python -m mtgfish.tools.ir_export export --out DIR
@@ -184,6 +185,18 @@ def cmd_dungeons(args) -> int:
         (engine / "dungeons.ts").write_text(dungeons_typescript(db), encoding="utf-8", newline="\n")
         written.append(engine / "dungeons.ts")
     print("wrote " + ", ".join(str(p) for p in written))
+    return 0
+
+
+def cmd_tokens(args) -> int:
+    """engine/src/ir/predefined_tokens.ts: what the rules' own tokens can do
+    (mtgfish/ir/predefined_tokens.py)."""
+    from ..ir.predefined_tokens import predefined_tokens_typescript
+
+    _db()  # the subtypes the parser knows
+    out = Path(args.engine) / "predefined_tokens.ts"
+    out.write_text(predefined_tokens_typescript(), encoding="utf-8", newline="\n")
+    print(f"wrote {out}")
     return 0
 
 
@@ -546,6 +559,9 @@ def main(argv: list[str] | None = None) -> int:
     dungeons.add_argument("--out", default=str(_REPO / "schema" / "dungeons.json"))
     dungeons.add_argument("--engine", default=str(_REPO / "engine" / "src" / "ir"))
     dungeons.set_defaults(func=cmd_dungeons)
+    tokens = sub.add_parser("tokens")
+    tokens.add_argument("--engine", default=str(_REPO / "engine" / "src" / "ir"))
+    tokens.set_defaults(func=cmd_tokens)
     brackets = sub.add_parser("brackets")
     brackets.add_argument("--out", default=str(_REPO / "schema" / "brackets.json"))
     brackets.add_argument("--jobs", type=int, default=None)

@@ -88,6 +88,9 @@ export function perform(game: Game, playerId: PlayerId, act: Action): boolean {
 
 export const FACE_UP_KEYWORDS: Readonly<Record<string, number>> = { Morph: 0, Megamorph: 1, Disguise: 0 };
 
+/** What these costs are, for "spend this mana only to turn permanents face up" (CR 106.6). */
+const TURNING_FACE_UP: readonly string[] = ["turn face up"];
+
 function* turnFaceUpOptions(game: Game, playerId: PlayerId): Generator<SpecialAction> {
   for (const id of game.battlefield) {
     const obj = game.objects.get(id);
@@ -95,7 +98,7 @@ function* turnFaceUpOptions(game: Game, playerId: PlayerId): Generator<SpecialAc
     const options = faceUpOptions(game, obj);
     for (let option = 0; option < options.length; option += 1) {
       const [keyword, cost] = options[option]!;
-      if (canAfford(game, playerId, cost)) yield special(SpecialKind.TURN_FACE_UP, { source: id, cost, keyword, option });
+      if (canAfford(game, playerId, cost, TURNING_FACE_UP)) yield special(SpecialKind.TURN_FACE_UP, { source: id, cost, keyword, option });
     }
   }
 }
@@ -134,7 +137,7 @@ function payAndTurnFaceUp(game: Game, playerId: PlayerId, obj: GameObject, optio
   if (options.length === 0) return false;
   const [keyword, cost] = options[option >= 0 && option < options.length ? option : 0]!;
   try {
-    pay(game, playerId, newTotalCost({ base: cost, xValue }), obj);
+    pay(game, playerId, newTotalCost({ base: cost, xValue }), obj, TURNING_FACE_UP);
   } catch (e) {
     if (!(e instanceof CastError)) throw e;
     logRecord(game, `cannot turn ${objectText(obj, characteristicsOf(game, obj).name)} face up: ${e.message}`, { kind: "illegal", player: playerId });
@@ -165,7 +168,7 @@ function* fromHand(game: Game, playerId: PlayerId): Generator<SpecialAction> {
       if (ownTurn && !isOwnTurn) continue;
       if (emptyStack && !stackEmpty) continue;
       const cost = costText ? parseCost(costText) : null;
-      if (!canAfford(game, playerId, cost)) continue;
+      if (!canAfford(game, playerId, cost, [keyword.toLowerCase()])) continue;
       yield special(kind, { source: id, cost, keyword });
     }
     if (chars.name === "Circling Vultures") yield special(SpecialKind.DISCARD_SELF, { source: id });
@@ -177,7 +180,7 @@ function exileFromHand(game: Game, playerId: PlayerId, obj: GameObject, kind: Sp
   const costText = HAND_ACTIONS.find(([, k]) => k === kind)?.[2] ?? "";
   if (costText) {
     try {
-      pay(game, playerId, newTotalCost({ base: parseCost(costText) }), obj);
+      pay(game, playerId, newTotalCost({ base: parseCost(costText) }), obj, [KIND_NAMES[kind]!.toLowerCase()]);
     } catch (e) {
       if (!(e instanceof CastError)) throw e;
       logRecord(game, `cannot ${KIND_NAMES[kind]!.toLowerCase()} ${objectText(obj, characteristicsOf(game, obj).name)}: ${e.message}`, { kind: "illegal", player: playerId });
