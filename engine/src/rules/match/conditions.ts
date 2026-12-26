@@ -12,7 +12,7 @@ import { EventKind, looksBackInTime, type GameEvent } from "../../kernel/events"
 import { BoardRead, COMBAT_PHASES_KEY, drawStepStartKey, noteBoardRead, player as playerOf, turnHistoryCountKey, turnHistoryKey, type Game } from "../../kernel/game";
 import { counterCount, type GameObject } from "../../kernel/gameobject";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
-import { hasType } from "../cr200_parts_of_a_card/characteristics";
+import { charsManaValue, hasType } from "../cr200_parts_of_a_card/characteristics";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { atMaxSpeed } from "../cr100_game_concepts/player";
 import { flag, list, num, str } from "../ir_read";
@@ -21,7 +21,7 @@ import { paidAdditionalKeywords } from "../cr700_additional_rules/paid_costs";
 import { ConditionKind, ControllerRelation, PlayerScope, ValueKind } from "./enums";
 import { combatOf, compare, find, matches, partnerOf, resolvePlayers } from "./matching";
 import { turnObjectCount } from "../turn_objects";
-import { evaluate, type EvaluateOptions } from "./values";
+import { evaluate, manaSpentOf, popcount, type EvaluateOptions } from "./values";
 
 export interface HoldsOptions {
   readonly source?: ObjectId;
@@ -298,8 +298,17 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
       return subject !== NO_OBJECT && game.solvedPermanents.has(subject);
     }
     case ConditionKind.NO_MANA_SPENT: {
-      const spell = castObject(game, condition, source, event);
+      const spell = str(condition.keyword) === "the target" ? game.objects.get(options.remembered?.[0] ?? NO_OBJECT) : castObject(game, condition, source, event);
       return spell !== undefined && !spell.manaSpent;
+    }
+    case ConditionKind.MANA_WAS_SPENT: {
+      const about = flag(condition.filter?.remembered);
+      const spell = castObject(game, condition, source, event) ?? (about ? game.objects.get(options.remembered?.[0] ?? NO_OBJECT) : undefined);
+      if (spell === undefined || !condition.value || !constraint) return false;
+      const spent = num(condition.value.kind) === ValueKind.COLORS_OF_MANA_SPENT ? popcount(spell.manaSpentColors) : manaSpentOf(spell, condition.value);
+      // "Less than its mana value": the spell's own.
+      const bound = flag(constraint.value.of_affected) ? charsManaValue(characteristicsOf(game, spell)) : expectedValue();
+      return compare(constraint.comparison, spent, bound);
     }
     case ConditionKind.IS_PAIRED: {
       const obj = game.objects.get(source);

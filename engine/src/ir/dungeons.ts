@@ -1018,7 +1018,7 @@ export const DUNGEONS: readonly DungeonDef[] = [
       "kind": 6,
       "players": {
        "$": "PlayerFilter",
-       "scope": 13001
+       "scope": 2
       },
       "pay_cost": {
        "$": "Cost",
@@ -1050,7 +1050,7 @@ export const DUNGEONS: readonly DungeonDef[] = [
         "kind": 52,
         "players": {
          "$": "PlayerFilter",
-         "scope": 2
+         "scope": 12
         },
         "amount": {
          "$": "Value",
@@ -1059,7 +1059,7 @@ export const DUNGEONS: readonly DungeonDef[] = [
         "text": "lose life"
        }
       ],
-      "text": "unless that player (unresolved) pays discard 1 object"
+      "text": "unless each player pays discard 1 object"
      }
     ],
     "text": "Veils of Fear — Each player loses 2 life unless they discard a card.",
@@ -1090,8 +1090,49 @@ export const DUNGEONS: readonly DungeonDef[] = [
     "effects": [
      {
       "$": "Effect",
-      "kind": 999,
-      "text": "Each player loses 2 life unless they sacrifice a creature, artifact, or land of their choice."
+      "kind": 6,
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 2
+      },
+      "pay_cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 10,
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "types_any": 21,
+          "count": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "text": "sacrifice 1 artifact or creature or land"
+        }
+       ]
+      },
+      "children": [
+       {
+        "$": "Effect",
+        "kind": 52,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 12
+        },
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "text": "lose life"
+       }
+      ],
+      "text": "unless each player pays sacrifice 1 artifact or creature or land"
      }
     ],
     "text": "Sandfall Cell — Each player loses 2 life unless they sacrifice a creature, artifact, or land of their choice.",

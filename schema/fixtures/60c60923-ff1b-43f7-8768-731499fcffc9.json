@@ -212,9 +212,38 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "exchange-control",
-       "text": "Exchange control of target artifact or creature you control and target creature an opponent controls with power 3 or less."
+       "kind": 78,
+       "children": [
+        {
+         "$": "Effect",
+         "targets": {
+          "$": "ObjectFilter",
+          "types_any": 5,
+          "controller": 1
+         },
+         "is_targeted": true,
+         "text": "exchange this"
+        },
+        {
+         "$": "Effect",
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "controller": 2,
+          "power": {
+           "$": "NumericConstraint",
+           "comparison": 3,
+           "value": {
+            "$": "Value",
+            "constant": 3
+           }
+          }
+         },
+         "is_targeted": true,
+         "text": "exchange this"
+        }
+       ],
+       "text": "exchange control"
       }
      ],
      "text": "-5: Exchange control of target artifact or creature you control and target creature an opponent controls with power 3 or less.",
@@ -231,7 +260,10 @@
         "text": "-5"
        }
       ]
-     }
+     },
+     "timing": 0,
+     "is_loyalty_ability": true,
+     "once_each_turn": true
     }
    ],
    "failures": []

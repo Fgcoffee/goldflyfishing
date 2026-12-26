@@ -76,6 +76,8 @@ class KeywordInstance:
     cost: Cost | None = None
     filter: ObjectFilter | None = None
     text: str = ""
+    #: "Suspend X - {X}{W}{W}": the number is the X of the cost.
+    amount_is_x: bool = False
     #: Where an alternative-cost keyword lets the card be cast from.
     from_zone: Zone | None = None
     #: For a keyword whose parameter is a kind of player rather than an
@@ -1369,13 +1371,21 @@ def _kicker(instance: KeywordInstance) -> tuple[Ability, ...]:
 
 
 @register("Casualty")
-def _mandatory_additional(instance: KeywordInstance) -> tuple[Ability, ...]:
+def _casualty(instance: KeywordInstance) -> tuple[Ability, ...]:
+    """CR 702.153a: "you may sacrifice a creature with power N or greater";
+    the copy it makes is the engine's (``putCastTriggers``)."""
+    creature = ObjectFilter(
+        types_all=CardType.CREATURE,
+        controller=ControllerRelation.YOU,
+        power=NumericConstraint.at_least(instance.amount),
+    )
+    sacrifice = CostComponent(CostKind.SACRIFICE, amount=Value.of(1), filter=creature, text="sacrifice a creature")
     return (
         Ability(
             AbilityKind.STATIC,
             keyword=instance.name,
             additional_cost=AdditionalCost(
-                cost=instance.cost or Cost(()),
+                cost=Cost((sacrifice,)),
                 optional=True,
                 keyword=instance.name,
                 text=instance.text or instance.name,
@@ -1427,10 +1437,54 @@ def _graveyard_alternative(instance: KeywordInstance) -> tuple[Ability, ...]:
     return _alternative(instance, Zone.GRAVEYARD)
 
 
-@register("Dash", "Blitz", "Surge", "Evoke", "Madness", "Mayhem")
+@register("Dash", "Blitz", "Madness")
 def _hand_alternative(instance: KeywordInstance) -> tuple[Ability, ...]:
-    """Alternative costs paid instead of the mana cost, from hand."""
+    """Alternative costs paid instead of the mana cost. Dash and blitz from
+    the hand; madness only as its trigger resolves, once the card has been
+    discarded into exile (CR 702.35a, the engine's ``discard``)."""
     return _alternative(instance, None)
+
+
+@register("Mayhem")
+def _mayhem(instance: KeywordInstance) -> tuple[Ability, ...]:
+    """CR 702.187b: from the graveyard, "as long as you discarded this card
+    this turn" (the engine asks when it was discarded)."""
+    return _alternative(instance, Zone.GRAVEYARD)
+
+
+@register("Surge")
+def _surge(instance: KeywordInstance) -> tuple[Ability, ...]:
+    """CR 702.117a: "if you or one of your teammates has cast another spell
+    this turn"."""
+    return _alternative(
+        instance,
+        None,
+        condition=Condition(
+            ConditionKind.EVENT_THIS_TURN,
+            players=PlayerFilter(PlayerScope.YOU),
+            event_kinds=(int(EventKind.CAST_SPELL),),
+            text="you've cast another spell this turn",
+        ),
+    )
+
+
+@register("Evoke")
+def _evoke(instance: KeywordInstance) -> tuple[Ability, ...]:
+    """CR 702.74a: the cost, and "When this permanent enters, if its evoke
+    cost was paid, its controller sacrifices it"."""
+    return (
+        *_alternative(instance, None),
+        Ability.triggered(
+            TriggerCondition(
+                event_kinds=frozenset({EventKind.ENTERS_BATTLEFIELD}),
+                subject=SOURCE_ONLY,
+                intervening_if=Condition(ConditionKind.ALTERNATIVE_COST_PAID, keyword=instance.name),
+                text="when this enters, if its evoke cost was paid",
+            ),
+            Effect(EffectKind.SACRIFICE, targets=SOURCE_ONLY, players=PlayerFilter(PlayerScope.YOU), text="sacrifice it"),
+            text=f"{instance.name} (enters)",
+        ),
+    )
 
 
 @register("Jump-start")
@@ -4307,6 +4361,7 @@ def _suspend(instance: KeywordInstance) -> tuple[Ability, ...]:
             Effect(
                 EffectKind.CAST_WITHOUT_PAYING,
                 targets=SOURCE_ONLY,
+                keywords=(instance.name,),
                 text="cast it without paying its mana cost",
             ),
         ),
@@ -4327,17 +4382,34 @@ def _suspend(instance: KeywordInstance) -> tuple[Ability, ...]:
         functions_in=frozenset({Zone.EXILE}),
         text="When the last time counter is removed, cast it without paying its mana cost.",
     )
-    haste = Ability.static(
-        Effect(
-            EffectKind.GRANT_ABILITY,
-            targets=SOURCE_ONLY,
-            granted_abilities=(Ability(AbilityKind.STATIC, keyword="Haste", text="Haste"),),
-            duration=Duration.WHILE_SOURCE_PERSISTS,
-            text="it has haste",
+    haste = Ability(
+        AbilityKind.STATIC,
+        effects=(
+            Effect(
+                EffectKind.GRANT_ABILITY,
+                targets=SOURCE_ONLY,
+                granted_abilities=(Ability(AbilityKind.STATIC, keyword="Haste", text="Haste"),),
+                duration=Duration.WHILE_SOURCE_PERSISTS,
+                text="it has haste",
+            ),
         ),
+        static_condition=Condition(ConditionKind.ALTERNATIVE_COST_PAID, keyword=instance.name, text="it was cast this way"),
         text="If you cast it this way, it gains haste until you lose control of it.",
     )
-    return (tick, cast_it, haste)
+    if instance.cost is None:  # "it gains suspend": already in exile
+        return (tick, cast_it, haste)
+    # What the special action charges, and how many counters it puts on
+    # (``special_actions``): it works from the hand.
+    counters = Value(kind=ValueKind.X) if instance.amount_is_x else Value.of(max(1, instance.amount))
+    in_hand = Ability(
+        AbilityKind.STATIC,
+        effects=(Effect(EffectKind.NOTHING, amount=counters, counter_type="time", text="exile it with time counters on it"),),
+        keyword=instance.name,
+        cost=instance.cost,
+        functions_in=HAND,
+        text=instance.text or instance.name,
+    )
+    return (in_hand, tick, cast_it, haste)
 
 
 @register("Awaken")

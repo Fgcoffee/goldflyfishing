@@ -194,6 +194,7 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   ) {
     return false;
   }
+  if (spec.convoked_source && !game.objects.get(options.source ?? NO_OBJECT)?.convokedBy.includes(obj.id)) return false;
   if (spec.entered_this_turn !== undefined && spec.entered_this_turn !== null) {
     if (enteredThisTurn(obj, game.turn) !== spec.entered_this_turn) return false;
   }

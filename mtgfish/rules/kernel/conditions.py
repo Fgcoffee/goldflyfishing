@@ -416,6 +416,8 @@ def holds(
         subject = _subject(game, condition, source)
         return subject != NO_OBJECT and is_solved(game, subject)
 
+    if kind is ConditionKind.MANA_WAS_SPENT:
+        return False  # the TypeScript engine's: this one keeps no record of which mana was spent
     if kind is ConditionKind.NO_MANA_SPENT:
         # Asked of the spell that triggered this, which the engine records as
         # it is cast. A spell cast for free spent nothing; so did one whose

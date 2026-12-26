@@ -15,7 +15,7 @@ import type { CardDef } from "../../kernel/card";
 import { agentFor, invalidateAllCharacteristics, livingPlayers, type Game } from "../../kernel/game";
 import type { GameObject } from "../../kernel/gameobject";
 import type { PlayerId } from "../../kernel/ids";
-import { additionalCosts, charsManaValue } from "../cr200_parts_of_a_card/characteristics";
+import { additionalCosts, alternativeCosts, charsManaValue } from "../cr200_parts_of_a_card/characteristics";
 import { matchHooks } from "../../kernel/hooks";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { ir, list, num, str } from "../ir_read";
@@ -47,8 +47,8 @@ export function promiseGift(game: Game, spell: GameObject, playerId: PlayerId): 
   spell.chosenPlayer = chosen !== undefined && opponents.includes(chosen) ? chosen : opponents[0]!;
 }
 
-/** CR 702.162a: alternative costs that cast the card converted. */
-const CONVERTED_CAST_KEYWORDS = new Set(["more than meets the eye"]);
+/** CR 702.162a, 702.146a: alternative costs that cast the card converted, or transformed. */
+const CONVERTED_CAST_KEYWORDS = new Set(["more than meets the eye", "disturb"]);
 
 /** The face a spell is cast with: its back face when cast converted (CR 712.8c). */
 export function castFaceIndex(spell: GameObject, alternative: AlternativeCost | null, faceIndex: number): number {
@@ -60,10 +60,11 @@ export function castFaceIndex(spell: GameObject, alternative: AlternativeCost | 
 const COPIED_AS_CAST: readonly [string, string][] = [
   ["replicate", "copy it for each time its replicate cost was paid"],
   ["conspire", "copy it"],
+  ["casualty", "copy it"], // CR 702.153a
 ];
 
 /**
- * CR 702.56a, 702.78a: the "when you cast this spell" copy triggers.
+ * CR 702.56a, 702.78a, 702.153a: the "when you cast this spell" copy triggers.
  * Replicate copies once per payment, each paid conspire once (CR 702.78b);
  * they go on the stack above the spell.
  */
@@ -186,6 +187,33 @@ export function onPermanentSpellResolved(game: Game, permanent: GameObject): voi
   if (effects.length === 0) return;
   execute(newResolution(game, permanent.id, permanent.controller, { remembered: [permanent.id] }), effects);
   invalidateAllCharacteristics(game);
+}
+
+/** The madness cost of a card about to be discarded, or null (CR 702.35a). */
+export function madnessCost(game: Game, card: GameObject): AlternativeCost | null {
+  const costs = alternativeCosts(characteristicsOf(game, card)) as AlternativeCost[];
+  return costs.find((c) => str(c.keyword).toLowerCase() === "madness") ?? null;
+}
+
+/**
+ * CR 702.35a: "When this card is exiled this way, its owner may cast it by
+ * paying [cost] rather than paying its mana cost. If that player doesn't,
+ * they put this card into their graveyard."
+ */
+export function putMadnessTrigger(game: Game, exiled: GameObject, cost: AlternativeCost): void {
+  const inExile = { ...SELF, zones: { $set: [Zone.EXILE] } } as ObjectFilter;
+  const ability = {
+    $: "Ability",
+    kind: ir("AbilityKind.TRIGGERED"),
+    trigger: { $: "TriggerCondition", event_kinds: { $set: [EventKind.DISCARDED] }, functions_in: { $set: [Zone.EXILE] }, text: "when this card is exiled this way" },
+    effects: [
+      { $: "Effect", kind: EK("CAST_WITHOUT_PAYING"), targets: inExile, optional: true, pay_cost: cost.cost, keywords: ["Madness"], text: "cast it for its madness cost" },
+      { $: "Effect", kind: EK("MOVE_ZONE"), targets: inExile, zone: Zone.GRAVEYARD, text: "put it into your graveyard" },
+    ],
+    keyword: "Madness",
+    text: "Madness",
+  } as unknown as Ability;
+  game.pendingTriggers.push(pendingTrigger(exiled.id, ability, event(EventKind.DISCARDED, { objectId: exiled.id, player: exiled.owner }), exiled.owner));
 }
 
 /** CR 702.27a: a paid buyback cost sends a resolving instant or sorcery to its owner's hand. */

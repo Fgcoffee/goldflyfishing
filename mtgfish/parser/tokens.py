@@ -169,6 +169,9 @@ class Stream:
     #: Set while reading the body of "if this creature was kicked, it enters
     #: with ..." (``clauses._if_condition``): there "it" is the source.
     it_is_source: bool = False
+    #: Where the body of a triggered ability starts: an "if" there is the
+    #: trigger's own and covers everything after it (CR 603.4).
+    trigger_body: int = -1
     #: Set when the clause being tried read "for as long as you control this"
     #: or one of its kind (``clauses._while_the_source``).
     while_source: bool = False

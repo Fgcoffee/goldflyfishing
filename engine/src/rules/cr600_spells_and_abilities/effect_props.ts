@@ -45,6 +45,7 @@ export function targetsAPlayer(e: Effect): boolean {
 
 /** "Up to one target" (not "one or two target creatures"): the target may be left unchosen (CR 601.2c). */
 export function targetOptional(e: Effect): boolean {
+  if (targetsAPlayer(e)) return e.players?.fewest === 0; // "up to one target player", "any number of target players"
   return e.targets != null && flag(e.targets.up_to) && num(e.targets.fewest) === 0 && !targetsItsPlayer(e);
 }
 

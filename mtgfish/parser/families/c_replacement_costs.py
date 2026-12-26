@@ -220,17 +220,6 @@ DUMMIES: tuple[Dummy, ...] = (
         "701.10d",
         whole=(r"double (?:your|its controller's|target player's) life total\.",),
     ),
-    Dummy(
-        "exchange-life-total",
-        "exchange two players' life totals (701.12c), or a player's life total with a creature's power or"
-        " toughness (701.12g): each becomes the other's previous value",
-        "701.12c",
-        whole=(
-            r"(?:have )?two target players exchange life totals\.",
-            r"exchange life totals with (?:that|target) player\.",
-            r"exchange (?:your|target opponent's) life total with (?:this's|its) (?:power|toughness)\.",
-        ),
-    ),
     # -- Costs ----------------------------------------------------------------
     Dummy(
         "spell-cost-reduction",

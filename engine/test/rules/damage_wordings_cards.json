@@ -3042,6 +3042,54 @@
      },
      {
       "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 1,
+            "kind": 2,
+            "text": "{W}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 5
+        },
+        "counter_type": "time",
+        "text": "exile it with time counters on it"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Suspend",
+      "kind": 3,
+      "text": "Suspend 5 - {1}{W}"
+     },
+     {
+      "$": "Ability",
       "effects": [
        {
         "$": "Effect",
@@ -3107,6 +3155,9 @@
       "effects": [
        {
         "$": "Effect",
+        "keywords": [
+         "Suspend"
+        ],
         "kind": 103,
         "targets": {
          "$": "ObjectFilter",
@@ -3183,6 +3234,12 @@
       ],
       "keyword": "Suspend",
       "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "keyword": "Suspend",
+       "kind": 24,
+       "text": "it was cast this way"
+      },
       "text": "If you cast it this way, it gains haste until you lose control of it."
      }
     ],

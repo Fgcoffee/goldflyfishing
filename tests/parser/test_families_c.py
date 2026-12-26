@@ -123,10 +123,6 @@ CASES = {
         ["double your life total", "double its controller's life total"],
         ["double target creature's power"],
     ),
-    "exchange-life-total": (
-        ["two target players exchange life totals", "exchange your life total with this's toughness"],
-        ["exchange control of two target creatures"],
-    ),
     "spell-cost-reduction": (
         ["the first creature spell you cast each turn costs {2} less to cast",
          "spells you cast from anywhere other than your hand cost {2} less to cast",

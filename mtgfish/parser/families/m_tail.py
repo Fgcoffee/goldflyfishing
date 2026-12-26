@@ -618,13 +618,6 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "end-the-turn",
-        "end the turn: exile every object on the stack, remove creatures from combat, then go to the"
-        " cleanup step",
-        "724.1",
-        whole=(r"end the turn\.",),
-    ),
-    Dummy(
         "enchanted-land-is-basic-type",
         "enchanted land's land type is the named basic land type: it loses its other land types and"
         " rules-text abilities and has the basic type's mana ability",
@@ -1239,13 +1232,6 @@ DUMMIES = (
         "this spell costs {1} less to cast for each object of the stated kind you control",
         "702.41a",
         whole=(r"affinity for [^.\"]+\.",),
-    ),
-    Dummy(
-        "suspend-x",
-        "suspend with X chosen as the card is exiled: it gets X time counters, X is part of the"
-        " cost paid then, and X can't be 0",
-        "702.62a",
-        whole=(r"suspend x - (?:\{[^}]+\})+\. x can't be 0\.",),
     ),
     Dummy(
         "craft-with-described",

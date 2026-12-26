@@ -68,6 +68,8 @@ export interface ManaKind {
   readonly untilEndOfTurn: boolean;
   /** "When that mana is spent to cast ..." (Path of Ancestry): what this mana does when spent (rules/dummies.ts). */
   readonly spentRider: ManaRider | null;
+  /** What made it, in the words the game's cards ask about ("treasure", "artifact treasure"; `originOf`), or "convoke" and its kin, which isn't mana spent. */
+  readonly from: string;
 }
 
 /** A rider on mana an ability made: its source and the dummy's words. */
@@ -84,12 +86,13 @@ export function manaKind(color: Color, options: Partial<Omit<ManaKind, "color">>
     untilEndOfCombat: options.untilEndOfCombat ?? false,
     untilEndOfTurn: options.untilEndOfTurn ?? false,
     spentRider: options.spentRider ?? null,
+    from: options.from ?? "",
   };
 }
 
 /** Canonical identity of a kind: equal kinds have equal keys. */
 export function manaKindKey(kind: ManaKind): string {
-  return `${kind.color}|${kind.snow ? 1 : 0}|${kind.restriction?.key ?? ""}|${kind.untilEndOfCombat ? 1 : 0}${kind.untilEndOfTurn ? "|t" : ""}${kind.spentRider ? `|r${kind.spentRider.source}:${kind.spentRider.text}` : ""}`;
+  return `${kind.color}|${kind.snow ? 1 : 0}|${kind.restriction?.key ?? ""}|${kind.untilEndOfCombat ? 1 : 0}${kind.untilEndOfTurn ? "|t" : ""}${kind.spentRider ? `|r${kind.spentRider.source}:${kind.spentRider.text}` : ""}${kind.from ? `|f${kind.from}` : ""}`;
 }
 
 export function manaKindText(kind: ManaKind): string {
@@ -97,6 +100,7 @@ export function manaKindText(kind: ManaKind): string {
   if (kind.snow) base += "(snow)";
   if (kind.untilEndOfCombat) base += "(until end of combat)";
   if (kind.untilEndOfTurn) base += "(until end of turn)";
+  if (kind.from) base += `(${kind.from})`;
   if (kind.spentRider) base += `(from #${kind.spentRider.source}, with a rider)`;
   if (kind.restriction !== null) base += `[${kind.restriction.key}]`;
   return base;

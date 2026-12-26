@@ -105,6 +105,13 @@ def _skip_keyword_prefix(stream: Stream) -> None:
 
 
 def _component(stream: Stream) -> CostComponent | None:
+    mark = stream.mark()
+    if stream.accept("exile", "sacrifice", "tap", "untap", "return") and stream.at_phrase("one or more"):
+        # "Exile one or more creature cards from your graveyard" (Corpseweft):
+        # as many as the player likes, which no component says; charged as
+        # one, the "for each card exiled this way" would always be one.
+        return None
+    stream.reset(mark)
     return (
         _loyalty(stream)
         or _mana(stream)

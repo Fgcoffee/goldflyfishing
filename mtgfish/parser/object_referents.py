@@ -54,6 +54,7 @@ _CHARACTERISTICS = frozenset(
         ValueKind.MANA_VALUE,
         ValueKind.COUNTERS,
         ValueKind.MANA_SPENT,
+        ValueKind.COLORS_OF_MANA_SPENT,
     }
 )
 #: "The sacrificed creature's power", "the exiled card's mana value": an
@@ -106,7 +107,7 @@ REMEMBERS = frozenset(
 #: Conditions that name the spell itself ("if this spell was kicked"), after
 #: which "it" is the spell.
 _ABOUT_THIS_SPELL = frozenset(
-    {ConditionKind.WAS_KICKED, ConditionKind.ALTERNATIVE_COST_PAID, ConditionKind.WAS_CAST}
+    {ConditionKind.WAS_KICKED, ConditionKind.ALTERNATIVE_COST_PAID, ConditionKind.WAS_CAST, ConditionKind.MANA_WAS_SPENT}
 )
 
 #: Instructions that record what they acted on even with no object filter

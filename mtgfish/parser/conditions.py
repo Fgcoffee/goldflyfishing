@@ -32,6 +32,7 @@ from ..rules.kernel.query import (
     ValueKind,
 )
 from .nouns import parse_comparison, parse_object_filter, parse_value
+from .mana_spent import spent_condition
 from .tokens import Stream
 from .votes import more_votes
 
@@ -44,6 +45,8 @@ def more_conditions(stream: Stream) -> Condition | None:
     """One condition of the kinds above, or ``None`` with the stream where it
     was."""
     for reader in (
+        spent_condition,
+        _cost_paid,
         _the_greatest,
         _designations,
         _day_or_night,
@@ -168,6 +171,43 @@ _CAST_ZONES = (
 )
 
 
+#: Keywords whose alternative cost a card asks about by name (CR 118.9).
+_ALTERNATIVES = (
+    "bestow", "blitz", "cleave", "dash", "disturb", "emerge", "escape", "evoke", "flashback", "freerunning", "impending",
+    "madness", "mayhem", "miracle", "mutate", "overload", "prowl", "sneak", "spectacle", "surge", "warp", "web-slinging",
+)
+
+#: What the engine calls a cost a card states with no keyword ("You may pay
+#: {1}{B} rather than pay this spell's mana cost").
+STATED_COST = "alternative cost"
+
+
+def _cost_paid(stream: Stream) -> Condition | None:
+    """"Its surge cost was paid", "the {1}{B} cost was paid", "this spell was
+    foretold": how the spell, or the spell this permanent was, was paid for
+    (CR 118.9, 400.7d, 607.2)."""
+
+    def paid(keyword: str, words: str) -> Condition:
+        return Condition(kind=ConditionKind.ALTERNATIVE_COST_PAID, keyword=keyword, text=words)
+
+    if stream.accept_phrase("this spell was foretold"):
+        return paid("foretell", "this spell was foretold")  # CR 702.143c
+    if stream.accept("the"):
+        if stream.peek().text[:1] != "{":
+            return None
+        while stream.peek().text[:1] == "{":
+            stream.next()
+        return paid(STATED_COST, "that cost was paid") if stream.accept_phrase("cost was paid") else None
+    if stream.accept_phrase("that cost wasn't paid"):
+        return _not(paid(STATED_COST, "that cost was paid"))
+    if not (stream.accept_phrase("this spell's") or stream.accept_phrase("this creature's") or stream.accept("its", "this")):
+        return None
+    for keyword in _ALTERNATIVES:
+        if stream.accept_phrase(f"{keyword} cost was paid"):
+            return paid(keyword, f"its {keyword} cost was paid")
+    return None
+
+
 def _cast_from(stream: Stream) -> Condition | None:
     """"You cast it from your hand", "this spell was cast from a graveyard",
     "it was cast from exile", "it was cast" (CR 601.2a, 400.7d)."""
@@ -175,6 +215,9 @@ def _cast_from(stream: Stream) -> Condition | None:
         # Phage the Untouchable: cast from elsewhere, or not cast at all.
         hand = Condition(kind=ConditionKind.CAST_FROM, keyword="hand", text="cast from hand")
         return Condition(kind=ConditionKind.NOT, operands=(hand,), text="you didn't cast it from your hand")
+    if stream.accept_phrase("this spell wasn't cast from your hand"):
+        hand = Condition(kind=ConditionKind.CAST_FROM, keyword="hand", text="cast from hand")
+        return Condition(kind=ConditionKind.NOT, operands=(hand,), text="it wasn't cast from your hand")
     if stream.accept_phrase("you cast it") or stream.accept_phrase("you cast this spell"):
         cast_by_you = True
     elif (

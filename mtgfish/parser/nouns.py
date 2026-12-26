@@ -660,7 +660,7 @@ def parse_target(stream: Stream) -> tuple[ObjectFilter | None, bool]:
     spec = parse_object_filter(stream)
     if spec is not None:
         if targeted:
-            spec = _and_all_others(stream, spec)
+            spec = _and_all_others(stream, _targets_together(stream, spec))
         # "Up to two target creatures *each* get +1/+1": what all of them do.
         if (spec.count is not None or spec.up_to) and stream.at("each") and stream.peek(1).lower in _PLURAL_VERBS:
             stream.next()
@@ -673,6 +673,29 @@ def parse_target(stream: Stream) -> tuple[ObjectFilter | None, bool]:
 
     stream.reset(mark)
     return None, False
+
+
+_TOGETHER_AS_TARGETS = (
+    ("controlled by different players", "different controllers"),
+    ("with different names", "different names"),
+    ("with different mana values", "different mana values"),
+    ("that share a creature type", "share a creature type"),
+    ("that share a card type", "share a card type"),
+    ("that share a permanent type", "share a card type"),
+)
+
+
+def _targets_together(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
+    """"Two target creatures *controlled by different players*", "up to six
+    target creature cards *with different names* from your graveyard": what
+    the targets must be as a group (CR 601.2c)."""
+    several = spec.count is not None and spec.count != Value.of(1) or spec.count is None and spec.up_to
+    if not several or spec.together:
+        return spec
+    for words, together in _TOGETHER_AS_TARGETS:
+        if stream.accept_phrase(words):
+            return replace(_zone(stream, spec), together=together)
+    return spec
 
 
 def _and_all_others(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
@@ -759,7 +782,10 @@ def _peek_targeted(stream: Stream) -> bool:
         # "X target creatures", "one or two target creatures", "one, two, or
         # three target creatures", "one or more target creatures" (F206).
         if token.lower in ("up", "to", "another", "other", "each", "of", "all", "any", "x", "or", "more", ",") or (
-            token.lower in ("a", "third") and stream.tokens[mark].lower == "a" and stream.tokens[mark + 1].lower == "third"
+            token.lower == "that" and stream.peek(1).lower == "many"
+        ) or (
+            token.lower == "many" and stream.tokens[stream.mark() - 1].lower == "that"
+        ) or (            token.lower in ("a", "third") and stream.tokens[mark].lower == "a" and stream.tokens[mark + 1].lower == "third"
         ) or (
             token.kind is TokenKind.NUMBER
         ) or (token.lower == "number" and stream.tokens[stream.mark() - 1].lower == "any"):
@@ -908,7 +934,9 @@ def _quantifier(
     elif stream.accept_phrase("up to"):
         up_to = True
         count = stream.accept_number()
-        if count is None and stream.accept("X"):
+        if count is None and stream.accept_phrase("that many"):
+            spec = replace(spec, count=Value(kind=ValueKind.EVENT_AMOUNT))  # "up to that many target creatures"
+        elif count is None and stream.accept("X"):
             spec = replace(spec, count=Value(kind=ValueKind.X))  # "up to X basic land cards"
         elif count is None:
             count = 1
@@ -1598,6 +1626,8 @@ def _ownership(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
         return replace(spec, owner=ControllerRelation.YOU)
     if stream.accept_phrase("owned by the voter"):
         return replace(spec, owner=ControllerRelation.SPECIFIC)
+    if stream.accept_phrase("you neither own nor control"):
+        return replace(spec, owner=ControllerRelation.OPPONENT, controller=ControllerRelation.OPPONENT)
     if stream.accept_phrase("you don't own") or stream.accept_phrase("you do not own"):
         # Owned by another player (CR 108.3). Both engines' matchers read an
         # OPPONENT owner as "not owned by you", which is what this says; in
@@ -1727,6 +1757,10 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
                 continue
             stream.reset(mark)
             return spec
+
+        if stream.accept_phrase("that convoked this spell") or stream.accept_phrase("that convoked it") or stream.accept_phrase("that convoked this creature"):
+            spec = replace(spec, convoked_source=True)  # CR 702.51c
+            continue
 
         if stream.at_phrase("with the most votes"):
             from .votes import with_most_votes
@@ -2332,6 +2366,9 @@ def parse_player_filter(stream: Stream) -> tuple[PlayerFilter | None, bool]:
 
         voters = voted_like_you(stream)
         return voters, False
+    several = _several_target_players(stream)
+    if several is not None:
+        return several, True
     if getattr(stream, "blocker_is_trigger_source", False) and stream.accept_phrase(
         "that creature's controller"
     ):
@@ -2349,6 +2386,30 @@ def parse_player_filter(stream: Stream) -> tuple[PlayerFilter | None, bool]:
 
     stream.reset(mark)
     return None, False
+
+
+def _several_target_players(stream: Stream) -> PlayerFilter | None:
+    """"Any number of target players each", "two target players each", "up to
+    one target player" (CR 115.1d, 601.2c): the subject of an instruction
+    each of them carries out."""
+    if not (stream.at("any", "up", "two", "three")):
+        return None
+    mark = stream.mark()
+    fewest, most = 0, 0
+    if not stream.accept_phrase("any number of"):
+        up_to = stream.accept_phrase("up to")
+        number = stream.accept_number()
+        if number is not None:
+            fewest, most = 0 if up_to else number, number
+    if most or stream.at("target"):
+        for words, scope in (("target players", PlayerScope.TARGET_PLAYER), ("target opponents", PlayerScope.TARGET_OPPONENT)):
+            if most != 1 and stream.accept_phrase(words) and stream.accept("each"):
+                return PlayerFilter(scope, fewest=fewest, most=most)
+        for words, scope in (("target player", PlayerScope.TARGET_PLAYER), ("target opponent", PlayerScope.TARGET_OPPONENT)):
+            if (fewest, most) == (0, 1) and stream.accept_phrase(words) and not stream.at("or"):
+                return PlayerFilter(scope, fewest=fewest, most=most)
+    stream.reset(mark)
+    return None
 
 
 def _possessive_player(stream: Stream) -> PlayerFilter | None:
@@ -2370,7 +2431,7 @@ def _possessive_player(stream: Stream) -> PlayerFilter | None:
             if stream.peek(-1).lower.startswith("owner")
             else PlayerScope.CONTROLLER_OF
         )
-        if stream.accept("of") and (not stream.at("each") or stream.at_phrase("each of those")) and parse_object_filter(stream) is not None:
+        if stream.accept("of") and not stream.at("each") and parse_object_filter(stream) is not None:
             return PlayerFilter(role)
         stream.reset(mark)
         return None
@@ -3327,7 +3388,9 @@ def _counted_noun(stream: Stream) -> Value | None:
     from .payments import paid_this_way
     from .votes import vote_tally
 
-    this_turn = turn_tally(stream) or paid_this_way(stream) or vote_tally(stream)
+    from .mana_spent import spent_for_each
+
+    this_turn = turn_tally(stream) or paid_this_way(stream) or vote_tally(stream) or spent_for_each(stream)
     if this_turn is not None:
         return this_turn
     mark = stream.mark()
@@ -3499,6 +3562,14 @@ def parse_value(stream: Stream) -> Value | None:
 
     if stream.accept("X"):
         return Value(kind=ValueKind.X)
+
+    if stream.at("half", "twice") or stream.at_phrase("three times"):
+        from .scaled_amounts import scaled_amount
+
+        scaled = scaled_amount(stream)
+        if scaled is not None or stream.at("half", "twice"):
+            return scaled
+        stream.reset(mark)  # "investigate three times": how often, not an amount
 
     if stream.accept_phrase("for each"):
         # "1 damage for each artifact you control" - the count *is* the amount.

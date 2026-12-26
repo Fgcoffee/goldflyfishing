@@ -932,9 +932,7 @@
   "oracle_id": "c396db03-bf11-4e20-b630-4f9aa8fd78da"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 2,
@@ -1095,9 +1093,53 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-activated-hand-and-graveyard",
-        "text": "hand and graveyard into their library , then draws seven cards . Put a +1/+1 counter on this ."
+        "keywords": [
+         "shuffle"
+        ],
+        "kind": 28,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "owner": 1,
+         "zones": {
+          "$set": [
+           1,
+           3
+          ]
+         }
+        },
+        "text": "shuffle into library",
+        "zone": 0
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 7
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "draw"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
        }
       ],
       "kind": 1,
@@ -1107,37 +1149,8 @@
     "card_hash": "455dcaf722c68bfc4dc91d4d6fbfafa4",
     "face": 0,
     "face_name": "Immortus, Master of Eternity",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 4,
-      "reason": "not fully consumed",
-      "remaining": [
-       "hand",
-       "and",
-       "graveyard",
-       "into",
-       "their",
-       "library",
-       ",",
-       "then",
-       "draws",
-       "seven",
-       "cards",
-       ".",
-       "Put",
-       "a",
-       "+1/+1",
-       "counter",
-       "on",
-       "this",
-       "."
-      ],
-      "rule": "activated",
-      "text": "Power-up - {5}{U}{U}: Each player shuffles their hand and graveyard into their library, then draws seven cards. Put a +1/+1 counter on this."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Immortus, Master of Eternity",
     "oracle_id": "8952a7e6-4ede-42bb-b90c-00ea4f24f8f8"

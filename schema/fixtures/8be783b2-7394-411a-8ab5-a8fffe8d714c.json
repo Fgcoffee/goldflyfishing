@@ -62,13 +62,21 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "exchange-control",
-       "text": "Exchange control of two target permanents that share a permanent type."
+       "kind": 78,
+       "targets": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 2
+        },
+        "together": "share a card type"
+       },
+       "is_targeted": true,
+       "text": "exchange control"
       }
      ],
      "text": "Exchange control of two target permanents that share a permanent type."

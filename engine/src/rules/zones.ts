@@ -361,6 +361,8 @@ export function carryPaymentRecord(spell: GameObject, permanent: GameObject): vo
   permanent.alternativeCostPaid = spell.alternativeCostPaid;
   permanent.manaSpent = spell.manaSpent;
   permanent.manaSpentColors = spell.manaSpentColors;
+  permanent.manaPaid = spell.manaPaid;
+  permanent.convokedBy = spell.convokedBy;
   permanent.phyrexianPaidWithLife = spell.phyrexianPaidWithLife;
   permanent.chosenPlayer = spell.chosenPlayer;
   permanent.wasCast = spell.wasCast;

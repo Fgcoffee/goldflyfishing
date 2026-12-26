@@ -9,7 +9,7 @@
  * game from its seed alone.
  */
 
-import type { Effect } from "../ir";
+import type { Effect, PlayerFilter } from "../ir";
 import { IMPLEMENTED_DUMMIES } from "../rules/dummies";
 import type { CardDef } from "../kernel/card";
 import { CardType, Phase, Step } from "../kernel/enums";
@@ -21,7 +21,7 @@ import { ActionKind, PASS, type Action, type Agent } from "../rules/cr100_game_c
 import { charsManaValue, hasType, isCreature, type Characteristics } from "../rules/cr200_parts_of_a_card/characteristics";
 import { canBlock, lethalDamage, type Combat, type CombatAgent, type Defender, type Recipient } from "../rules/cr500_turn_structure/combat";
 import { characteristicsOf, printedCharacteristics } from "../rules/cr600_spells_and_abilities/layers";
-import { dividesDamage } from "../rules/cr600_spells_and_abilities/effect_props";
+import { dividesDamage, targetsAPlayer } from "../rules/cr600_spells_and_abilities/effect_props";
 import { dividedTotal } from "../rules/cr600_spells_and_abilities/targeting";
 import { counterCount } from "../kernel/gameobject";
 import { matchHooks } from "../kernel/hooks";
@@ -435,8 +435,20 @@ export class SimpleAgent implements Agent, CombatAgent {
       if (e !== undefined && dividesDamage(e)) return this.dividedTargets(game, playerId, source, e, group);
       if (e !== undefined && num(e.kind) === DAMAGE && e.targets?.count != null) return this.damageTargets(game, playerId, source, e, group);
       const harmful = e !== undefined && (HARMFUL.has(num(e.kind)) || (num(e.kind) === NOTHING && harmsWhatWasNamed(game, source)));
+      if (e !== undefined && targetsAPlayer(e) && e.players?.most !== undefined && e.players.most !== 1) return this.targetPlayers(game, playerId, e.players, group, harmful);
       return [this.best(game, playerId, group, harmful)];
     });
+  }
+
+  /** "Any number of target players each ...", "two target players": every opponent for something harmful, otherwise you, and only as many others as it must. */
+  private targetPlayers(game: Game, playerId: PlayerId, spec: PlayerFilter, group: readonly number[], harmful: boolean): number[] {
+    const mine = group.filter((id) => targetPlayer(id) === playerId);
+    const theirs = group.filter((id) => !mine.includes(id)).sort((a, b) => player(game, targetPlayer(a)).life - player(game, targetPlayer(b)).life || a - b);
+    const wanted = harmful ? theirs : mine;
+    const most = spec.most === 0 ? group.length : (spec.most ?? 1);
+    const picked = wanted.slice(0, most);
+    const rest = harmful ? mine : theirs;
+    return [...picked, ...rest.slice(0, Math.max(0, (spec.fewest ?? 1) - picked.length))];
   }
 
   /**

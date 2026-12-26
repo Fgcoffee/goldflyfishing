@@ -17,6 +17,7 @@ from ..rules.cr600_spells_and_abilities.abilities import BATTLEFIELD_ONLY, STACK
 from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
 from ..rules.cr700_additional_rules.keywords import lookup as keyword_lookup
 from ..rules.kernel.enums import Timing, Zone
+from ..rules.kernel.events import EventKind
 from ..rules.kernel.query import ALWAYS, Condition, ConditionKind, NumericConstraint, ObjectFilter, PlayerFilter, PlayerScope, Value, ValueKind
 from .clauses import AS_IT_ENTERS, _THE_COPIES, parse_effects, pile_references_ok
 from .errors import ParseFailure
@@ -578,10 +579,22 @@ def _bind_gate(ability: Ability, result: ParsedFace) -> Ability:
     from dataclasses import replace as _replace
 
     gate = ability.static_condition
-    if ability.unparsed or ability.kind is not AbilityKind.STATIC or not _asks_about_it(gate):
+    if ability.unparsed or ability.kind is not AbilityKind.STATIC:
         return ability
     subjects = [effect.targets for effect in ability.effects]
-    if subjects and all(s is None or s.source_only for s in subjects):
+    # "Each spell you cast has split second if mana from an artifact was
+    # spent to cast it" (Shadow the Hedgehog): asked of each spell, which a
+    # standing condition can't be.
+    of_each = (
+        _asks_how_it_was_cast(gate)
+        and "to cast it" in ability.text
+        and any(s is not None and not s.source_only for s in subjects)
+    )
+    if not of_each and not _asks_about_it(gate):
+        return ability
+    if of_each:
+        pass
+    elif subjects and all(s is None or s.source_only for s in subjects):
         bound = _gate_about(gate, ObjectFilter(source_only=True))
         if bound is not None:
             return _replace(ability, static_condition=bound)
@@ -669,6 +682,7 @@ _CAST_QUESTIONS = frozenset(
         ConditionKind.WAS_CAST,
         ConditionKind.CAST_FROM,
         ConditionKind.NO_MANA_SPENT,
+        ConditionKind.MANA_WAS_SPENT,
         ConditionKind.WAS_KICKED,
         ConditionKind.ALTERNATIVE_COST_PAID,
     }
@@ -676,7 +690,9 @@ _CAST_QUESTIONS = frozenset(
 
 
 def _asks_how_it_was_cast(condition) -> bool:
-    return condition.kind in _CAST_QUESTIONS or any(map(_asks_how_it_was_cast, condition.operands))
+    if condition.kind in _CAST_QUESTIONS:
+        return condition.filter is None  # "that spell" is told already
+    return any(map(_asks_how_it_was_cast, condition.operands))
 
 
 def _cast_about_it(condition):
@@ -1136,9 +1152,35 @@ def _gate_on_max_speed(ability: Ability) -> Ability:
     return replace(ability, static_condition=gate)
 
 
+def _cleave(line: Line, result: ParsedFace) -> Ability | None:
+    """"Destroy target [attacking] creature.": both texts, the one without
+    what is in brackets for a spell whose cleave cost was paid (CR 702.148a)."""
+    whole = line.text.replace("[", "").replace("]", "")
+    cleaved = re.sub(r"\[[^\]]*\] ?", "", line.text)
+    cleaved = re.sub(r" +([.,])", r"\1", cleaved).strip()
+    read = []
+    for text in (cleaved, whole):
+        abilities = _parse_line_body(_dc_replace(line, text=text), result, is_permanent=False)
+        if len(abilities) != 1 or abilities[0].kind is not AbilityKind.SPELL or not understood(abilities[0]):
+            return None
+        read.append(abilities[0])
+    either = Effect(
+        EffectKind.CONDITIONAL,
+        condition=Condition(ConditionKind.ALTERNATIVE_COST_PAID, keyword="Cleave", text="its cleave cost was paid"),
+        children=read[0].effects,
+        otherwise=read[1].effects,
+        text="as its cleave cost was paid or not",
+    )
+    return _dc_replace(read[1], effects=(either,), text=line.text)
+
+
 def _parse_line_body(
     line: Line, result: ParsedFace, *, is_permanent: bool
 ) -> list[Ability]:
+    if not is_permanent and "[" in line.text and "]" in line.text:
+        either = _cleave(line, result)
+        if either is not None:
+            return [either]
     if line.text.lower().startswith(("to solve - ", "to solve -- ")):
         return _to_solve(line, result)
     if line.kind is LineKind.KEYWORD:
@@ -1387,6 +1429,13 @@ def _keyword_instance(name: str, argument: str, text: str):
     spec = None
 
     argument = argument.strip().lstrip("-").strip()
+    if name.lower() == "suspend" and argument.startswith("X - "):
+        # "Suspend X - {X}{W}{W}. X can't be 0.": as the card is exiled, the
+        # X paid is how many time counters it gets (CR 702.62a).
+        price, _, rest = argument[4:].partition(". ")
+        if rest.lower().rstrip(".") != "x can't be 0":
+            return None
+        return KeywordInstance(name, cost=_keyword_cost(price), amount_is_x=True, text=text)
     if name.lower() == "craft":
         return _craft_instance(name, argument, text)
     if name.lower() == "enchant" and argument.lower().rstrip(".") in ("player", "opponent"):
@@ -1918,6 +1967,7 @@ def _triggered_once(line: Line, result: ParsedFace, *, is_permanent: bool = True
         trigger.event_kinds == frozenset({_EK.ATTACHED}) and trigger.source is not None and not trigger.alternatives
     )
     stream.spell_is_trigger_source = trigger.event_kinds == frozenset({_EK.TARGETED})
+    stream.trigger_body = stream.mark()
     effects = _modal_effects(line, stream, result) if line.modes else parse_effects(stream)
     stream.blocker_is_trigger_source = stream.spell_is_trigger_source = False
     if effects is not None and trigger.subject is not None and trigger.subject.source_only:
@@ -2049,6 +2099,14 @@ def _trigger_zones(trigger, effects):
         # graveyard, ...": it says where it functions (CR 113.6b).
         return _replace(trigger, functions_in=GRAVEYARD_ONLY)
     subject = trigger.subject
+    if subject is not None and subject.source_only:
+        # "When this is put into a graveyard from anywhere" (Kozilek, Butcher
+        # of Truth) is never a leaves-the-battlefield ability (CR 603.6c), and
+        # "from your library" (Narcomoeba) isn't either: it triggers in the
+        # graveyard. "When you discard this card" triggers from the hand.
+        for kind, zones in _WHERE_IT_GOES.items():
+            if trigger.event_kinds == {kind}:
+                return _replace(trigger, functions_in=zones, uses_last_known_information=False)
     if subject is not None and (
         subject.source_only
         or (subject.has_attached is not None and subject.has_attached.source_only)
@@ -2134,6 +2192,12 @@ def _activated(line: Line, result: ParsedFace) -> list[Ability]:
 
 
 GRAVEYARD_ONLY = frozenset({Zone.GRAVEYARD})
+
+#: Where an ability about this card itself triggers, by what happened to it.
+_WHERE_IT_GOES = {
+    EventKind.PUT_INTO_GRAVEYARD: GRAVEYARD_ONLY,
+    EventKind.DISCARDED: frozenset({Zone.HAND, Zone.GRAVEYARD, Zone.EXILE}),
+}
 
 
 def _zones_paid_from(cost, effects=()) -> frozenset[Zone]:

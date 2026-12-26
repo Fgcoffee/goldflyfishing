@@ -18,7 +18,7 @@ from mtgfish.parser.tokens import Stream
 from mtgfish.parser.triggers import parse_trigger
 from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
 from mtgfish.rules.kernel.enums import CardType
-from mtgfish.rules.kernel.query import ValueKind
+from mtgfish.rules.kernel.query import PlayerScope, ValueKind
 
 
 def _reads(text, parser=parse_effects):
@@ -1100,7 +1100,9 @@ def test_shuffle_your_graveyard_into_your_library():
     assert stream.done and found[0].kind is EffectKind.MOVE_ZONE and "shuffle" in found[0].keywords
     stream = Stream.of("target player shuffles their graveyard into their library")
     found = parse_effects(stream)
-    assert not (found and stream.done and found[0].kind is EffectKind.MOVE_ZONE)
+    # The player named shuffles theirs (CR 701.24): `playersWhoseZoneIsShuffledIn`.
+    assert stream.done and found[0].kind is EffectKind.MOVE_ZONE and found[0].is_targeted
+    assert found[0].players.scope is PlayerScope.TARGET_PLAYER
 
 
 @pytest.mark.parametrize("name", ["Phyrexian Purge", "Scapegoat"])

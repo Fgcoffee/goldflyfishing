@@ -24,7 +24,7 @@ import { abilityKeyword, hasKeyword, hasType } from "../cr200_parts_of_a_card/ch
 import { Act, prohibited } from "../cr500_turn_structure/restrictions";
 import type { Agent } from "../cr100_game_concepts/priority";
 import { emit } from "../emit";
-import { flag, ir, irEqual, list, num, numSet } from "../ir_read";
+import { flag, ir, irEqual, list, num, numSet, str } from "../ir_read";
 import { standingConditionHolds } from "../static_effects";
 import { characteristicsOf, printedCharacteristics } from "./layers";
 import { chooseModes, modalEffect, noteChosenModes } from "./modes";
@@ -34,7 +34,7 @@ import { greatestPayable, readsX, type XChooser } from "../cr100_game_concepts/x
 import { canPayCost } from "./paying";
 import { CastError } from "./cast_error";
 import { TURN_OBJECT_EVENTS, turnObjectCount } from "../turn_objects";
-import { abilityIsTargeted, announceDivision, announceTargets, candidatesFor, settleTargetChoices, targetablePlayers, targetBounds, targetedNodes } from "./targeting";
+import { abilityIsTargeted, announceDivision, announceTargets, candidatesFor, candidatesForEach, settleTargetChoices, targetablePlayers, targetBounds, targetedNodes } from "./targeting";
 
 const TRIGGERED: number = ir("AbilityKind.TRIGGERED");
 const STATIC: number = ir("AbilityKind.STATIC");
@@ -729,10 +729,10 @@ export function conditionMet(game: Game, source: GameObject, trigger: TriggerCon
   }
 
   // CR 714.2b: a chapter ability triggers when the lore count "was less than
-  // N and became at least N".
+  // N and became at least N"; CR 122.7: "when the twelfth hour counter is put on this" the same.
   const chapter = num(trigger.chapter);
   if (chapter) {
-    const now = counterCount(source, "lore");
+    const now = counterCount(source, str(trigger.counter_kind) || "lore");
     const before = now - Math.max(1, e.amount);
     if (!(before < chapter && chapter <= now)) return false;
     // CR 702.155a: read ahead skips the chapters below the number chosen.
@@ -999,7 +999,6 @@ function chooseTriggerTargets(game: Game, stackObject: GameObject, controller: P
   // "That player" in a target's filter: the trigger event's player.
   const thatPlayer = playerNamedBy(stackObject.triggerEvent as GameEvent | null);
   const candidatesOf = (effect: Effect): number[] => {
-    if (source !== undefined) return candidatesFor(game, source, effect, controller, thatPlayer);
     // The source is gone: the filters alone decide.
     if (targetsAPlayer(effect)) return targetablePlayers(game, effect.players ?? null, controller).map(playerTarget);
     const found = hooks.find(game, effect.targets!, { source: stackObject.source, controller, thatPlayer }).map((o) => o.id);
@@ -1007,7 +1006,7 @@ function chooseTriggerTargets(game: Game, stackObject: GameObject, controller: P
     return found;
   };
 
-  const candidates = effects.map(candidatesOf);
+  const candidates = source !== undefined ? candidatesForEach(game, source, effects, controller, thatPlayer) : effects.map(candidatesOf);
   const agent = agentFor(game, controller) as Partial<Agent> | null | undefined;
   const chooser = agent?.chooseTargets;
   // With no agent the engine makes the deterministic choice (CR 601.2c).

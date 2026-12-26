@@ -24,6 +24,13 @@ export type ObjectKind = number;
 /** The counter key meaning "counters of any kind". */
 export const ANY_COUNTER = "*";
 
+/** Some of the mana spent on a spell: `from` is what its source was, in the words cards ask about (`originOf`). */
+export interface ManaPaid {
+  readonly color: number;
+  readonly amount: number;
+  readonly from: string;
+}
+
 export interface GameObject {
   id: ObjectId;
   kind: ObjectKind;
@@ -111,6 +118,8 @@ export interface GameObject {
   entersTapped: boolean;
   additionalCostsPaid: number[];
   alternativeCostPaid: string;
+  /** The turn this card in a graveyard was discarded, or -1 (CR 702.187b). */
+  discardedOnTurn: number;
   /** CR 702.104b: the opponent chosen for tribute put the counters on it as it entered. */
   tributePaid: boolean;
   bestowed: boolean;
@@ -130,6 +139,10 @@ export interface GameObject {
   entersAttackingLike: ObjectId[];
   manaSpent: number;
   manaSpentColors: number;
+  /** The mana spent to cast it, by colour and by what made it (CR 601.2h, 106.3). */
+  manaPaid: readonly ManaPaid[];
+  /** The creatures that convoked it (CR 702.51c). */
+  convokedBy: readonly ObjectId[];
   phyrexianPaidWithLife: number;
   isCommander: boolean;
   commandPile: string;
@@ -209,6 +222,7 @@ export function newGameObject(id: ObjectId, fields: Partial<GameObject> = {}): G
     entersTapped: false,
     additionalCostsPaid: [],
     alternativeCostPaid: "",
+    discardedOnTurn: -1,
     tributePaid: false,
     bestowed: false,
     castFrom: null,
@@ -226,6 +240,8 @@ export function newGameObject(id: ObjectId, fields: Partial<GameObject> = {}): G
     entersAttackingLike: [],
     manaSpent: 0,
     manaSpentColors: 0,
+    manaPaid: [],
+    convokedBy: [],
     phyrexianPaidWithLife: 0,
     isCommander: false,
     commandPile: "",

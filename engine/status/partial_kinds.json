@@ -120,7 +120,6 @@
    "Enchanted creature deals 1 damage to target creature with flying.",
    "Enchanted creature gets +0/+2 and assigns combat damage equal to its toughness rather than its power.",
    "Enchanted creature gets +0/+2 and can block creatures with landwalk abilities as though they didn't have those abilities.",
-   "Enchanted creature gets +1/+1 and has \"Whenever this creature deals combat damage to a player, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost.\"",
    "Enchanted creature gets +1/+1, has reach, and can block creatures with shadow as though they didn't have shadow.",
    "Enchanted creature gets +2/+1 and has \"{S}: This creature can't be blocked this turn except by snow creatures.\"",
    "Enchanted creature gets +2/+2 and can't be blocked unless it's attacking its owner or a permanent its owner controls.",
@@ -475,16 +474,13 @@
    "this deals X damage divided evenly, rounded down, among any number of targets.",
    "this deals X damage to any target and you gain X life, where X is the number of cards with a cycling ability in your graveyard.",
    "this deals X damage to any target, where X is the number of basic land types among lands you control.",
-   "this deals X damage to any target, where X is the number of colors of mana spent to cast this spell.",
    "this deals X damage to each creature and each planeswalker, where X is the number of Caves you control plus the number of Cave cards in your graveyard.",
    "this deals X damage to each creature with flying and 1 additional damage to each blue creature.",
-   "this deals X damage to each creature, where X is the number of colors of mana spent to cast this spell.",
    "this deals X damage to target creature and 5 minus X damage to that creature's controller, where X is the chosen number.",
    "this deals X damage to target creature without flying you don't control.",
    "this deals X damage to target creature, where X is 2 plus the number of cards in your graveyard that are instant cards, sorcery cards, and/or have an Adventure.",
    "this deals X damage to target creature, where X is the number of creatures you control plus the number of Foods you control.",
    "this deals X damage to target opponent or planeswalker and half X damage, rounded up, to you, where X is the number of Mountains you control.",
-   "this deals X damage to target opponent, where X is twice the number of white creatures that player controls.",
    "this deals X damage to target tapped creature, where X is 1 plus the number of basic land types among lands you control.",
    "this deals X plus 2 damage to each creature that didn't enter this turn.",
    "this enchantment deals 1 damage to the player or planeswalker that creature is attacking."
@@ -508,7 +504,6 @@
   "accepted": [],
   "rejected": [
    "Until end of turn, whenever a player gains life, that player loses 2 life for each 1 life they gained.",
-   "Until end of turn, whenever one or more Gorgons and or Snakes you control deal combat damage to a player, that player loses half their life, rounded up.",
    "Until end of turn, whenever target creature deals damage, you gain that much life.",
    "Until your next turn, whenever a creature an opponent controls attacks, it gets -1/-0 until end of turn.",
    "Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -1/-0 until end of turn.",
@@ -528,7 +523,6 @@
   ],
   "rejected": [
    "Each player discards all the cards in their hand, then creates that many 2/2 black Zombie creature tokens.",
-   "Target player discards X cards, where X is the number of colors of mana spent to cast this spell.",
    "Target player discards two cards at random unless that player has this deal 4 damage to them.",
    "Target player discards two cards, then draws as many cards as they discarded this way."
   ]
@@ -614,15 +608,12 @@
  "enters-with-counters": {
   "accepted": [
    "This artifact enters with a charge counter on it for each time it was kicked.",
-   "This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.",
    "This creature enters with a +1/+1 counter on it for each time it was kicked.",
-   "This creature enters with two +1/+1 counters on it for each color of mana spent to cast it.",
    "This creature enters with two +1/+1 counters on it for each time it was kicked.",
    "This creature enters with your choice of a deathtouch counter or a lifelink counter on it.",
    "This creature enters with your choice of a flying counter or a hexproof counter on it.",
    "This creature enters with your choice of a reach counter or a vigilance counter on it.",
    "This creature enters with your choice of a trample counter or a menace counter on it.",
-   "This enchantment enters with a crystal counter on it for each color of mana spent to cast it.",
    "this enters with a +1/+1 counter on it for each time it was kicked."
   ],
   "rejected": [
@@ -635,13 +626,9 @@
    "This creature enters with a +1/+1 counter on it for each different mana cost among nonland cards in your graveyard.",
    "This creature enters with a number of +1/+1 counters on it equal to the greatest number of cards an opponent has drawn this turn.",
    "This creature enters with three +1/+1 counters on it for each {G}{G} spent to cast it.",
-   "This creature enters with twice X +1/+1 counters on it.",
-   "This creature enters with two +1/+1 counters on it for each creature that convoked it.",
    "This creature enters with your choice of a flying counter or a first strike counter on it.",
-   "this enters with a +1/+1 counter on it for each mana spent to cast it.",
    "this enters with a +1/+1 counter on it for each other red creature you control and a +1/+1 counter on it for each other green creature you control.",
    "this enters with an additional loyalty counter on it for each instant and sorcery spell you've cast this turn.",
-   "this enters with twice X +1/+1 counters on it.",
    "this enters with your choice of a +1/+1, first strike, or vigilance counter on it."
   ]
  },
@@ -674,7 +661,6 @@
   "rejected": [
    "For as long as this creature remains tapped, gain control of target creature of an opponent's choice they control.",
    "Gain control of target creature for as long as that creature is enchanted.",
-   "Gain control of target creature if its power is less than or equal to the number of colors of mana spent to cast this spell.",
    "Gain control of target creature of an opponent's choice they control.",
    "Gain control of target creature whose controller controls an Island for as long as you control this creature and this creature remains tapped.",
    "Gain control of target creature with power less than or equal to this creature's power for as long as this creature remains tapped and that creature's power remains less than or equal to this creature's power.",
@@ -972,7 +958,6 @@
  },
  "pt-defined-by-count": {
   "accepted": [
-   "its power and toughness are each equal to 1 plus twice the number of age counters on it.",
    "its power and toughness are each equal to the number of Elves you control plus the number of Elf cards in your graveyard.",
    "its power and toughness are each equal to the number of Forests you control plus the number of Treefolk you control.",
    "its power and toughness are each equal to the number of Zombies on the battlefield plus the number of Zombie cards in all graveyards.",
@@ -985,10 +970,6 @@
    "its power and toughness are each equal to the number of permanents you control that are Spirits and/or enchantments.",
    "its power and toughness are each equal to the total number of cards in all players' hands.",
    "its power and toughness are each equal to twice the number of basic land types among lands you control.",
-   "its power and toughness are each equal to twice the number of cards in your hand.",
-   "its power and toughness are each equal to twice the number of creatures you control.",
-   "its power and toughness are each equal to twice the number of instant and sorcery cards in your graveyard.",
-   "its power and toughness are each equal to twice the number of oil counters on it.",
    "its power is equal to 1 plus the number of card types among cards in your opponents' graveyards.",
    "its power is equal to the number of basic land types among lands you control.",
    "its power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.",

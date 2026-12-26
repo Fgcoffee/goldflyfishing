@@ -124,14 +124,19 @@ def test_one_or_more_counters_of_any_kind(board):
 @pytest.mark.parametrize(
     "text",
     [
-        "When the twelfth hour counter is put on this artifact, draw a card.",
         "Whenever two +1/+1 counters are put on this creature, draw a card.",
     ],
 )
 def test_other_counter_counts_are_not_read(text):
-    """CR 122.7: "the Nth counter" is a threshold, and "two counters" is
-    neither "a counter" nor "one or more" - left unread, not widened."""
+    """"Two counters" is neither "a counter" nor "one or more" - left unread,
+    not widened."""
     assert parse_trigger(Stream.of(text)) is None
+
+
+def test_the_nth_counter_is_its_own_condition():
+    """CR 122.7: "the twelfth hour counter" is the one that makes twelve."""
+    trigger = parse_trigger(Stream.of("When the twelfth hour counter is put on this artifact, draw a card."))
+    assert trigger is not None and trigger.counter_kind == "hour" and trigger.chapter == 12
 
 
 # ---------------------------------------------------------------------------

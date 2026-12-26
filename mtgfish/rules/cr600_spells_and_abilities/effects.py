@@ -340,6 +340,10 @@ class EffectKind(IntEnum):
     #: your hand and the other into your graveyard", "sacrifices all
     #: permanents in the pile of their choice".
     SEPARATE_INTO_PILES = 287
+    #: CR 701.12d, 701.12f: every card in one of the players' zones and every
+    #: card in another (``from_zone``, ``zone``) change places, an empty zone
+    #: too.
+    EXCHANGE_ZONES = 701121
     #: CR 701.40a, 701.58a, 701.62a: manifest, cloak, or manifest dread -
     #: ``keywords[0]`` says which. Put the ``targets`` cards onto the
     #: battlefield face down, one at a time; for manifest dread, look at the

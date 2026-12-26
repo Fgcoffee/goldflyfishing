@@ -14,7 +14,7 @@ import { creatureTypesOf } from "../cr200_parts_of_a_card/typeline";
 import { COMMANDER_STARTING_LIFE } from "../cr100_game_concepts/player";
 import type { Coins } from "../cr700_additional_rules/coins";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
-import { flag, list, num, numSet } from "../ir_read";
+import { flag, list, num, numSet, str } from "../ir_read";
 import { fromIR } from "../mana/cost";
 import { turnObjectCount } from "../turn_objects";
 import { ValueKind, PlayerScope } from "./enums";
@@ -59,7 +59,7 @@ export function wasUndeterminable(): boolean {
 
 const YOU = { $: "PlayerFilter", scope: PlayerScope.YOU } as const;
 
-function popcount(value: number): number {
+export function popcount(value: number): number {
   let count = 0;
   for (let v = value >>> 0; v; v &= v - 1) count++;
   return count;
@@ -152,7 +152,7 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
   }
   if (kind === ValueKind.MANA_SPENT) {
     const obj = game.objects.get(source);
-    return obj?.manaSpent ?? 0;
+    return obj === undefined ? 0 : manaSpentOf(obj, value);
   }
   if (kind === ValueKind.COLOURS_AMONG) {
     if (!value.filter) return 0;
@@ -262,7 +262,19 @@ const NAMED_OBJECT_VALUES = new Set<number>([
   ValueKind.MANA_VALUE,
   ValueKind.COUNTERS,
   ValueKind.MANA_SPENT,
+  ValueKind.COLORS_OF_MANA_SPENT,
 ]);
+
+/** The mana spent to cast it that is what the value says: of these colours, colorless, or "from treasure" (CR 601.2h, 106.3). */
+export function manaSpentOf(obj: GameObject, value: Value): number {
+  const [colors, quality] = [num(value.colors), str(value.counter_type)];
+  if (colors === 0 && quality === "") return obj.manaSpent;
+  if (quality === "colorless") return sum(obj.manaPaid.filter((paid) => paid.color === 0));
+  const from = quality.replace(/^from /, "");
+  return sum(obj.manaPaid.filter((paid) => (colors === 0 || (paid.color & colors) !== 0) && (from === "" || paid.from.split(" ").includes(from))));
+}
+
+const sum = (paid: readonly { amount: number }[]): number => paid.reduce((total, { amount }) => total + amount, 0);
 
 /** "Its power", "that card's mana value": a characteristic of the object the text names; several total. */
 function ofNamedObjects(
@@ -276,7 +288,8 @@ function ofNamedObjects(
   let total = 0;
   for (const obj of among(game, value.filter as ObjectFilter, source, controller, remembered)) {
     if (kind === ValueKind.COUNTERS) total += counterCount(obj, value.counter_type ?? "");
-    else if (kind === ValueKind.MANA_SPENT) total += obj.manaSpent;
+    else if (kind === ValueKind.MANA_SPENT) total += manaSpentOf(obj, value);
+    else if (kind === ValueKind.COLORS_OF_MANA_SPENT) total += popcount(obj.manaSpentColors);
     else total += characteristicOf(characteristicsOf(game, obj), kind);
   }
   return total;

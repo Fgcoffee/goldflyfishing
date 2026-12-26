@@ -62,7 +62,7 @@
        "kind": 20,
        "players": {
         "$": "PlayerFilter",
-        "scope": 3
+        "scope": 13010
        },
        "amount": {
         "$": "Value",

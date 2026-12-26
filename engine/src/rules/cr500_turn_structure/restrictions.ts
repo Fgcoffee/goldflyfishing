@@ -192,6 +192,8 @@ function active(game: Game): Restriction[] {
 /** A restriction or permission in force, with the ability it is, for counting uses of it. */
 export interface StandingPermission extends Restriction {
   readonly key?: string;
+  /** The first turn it can be used: a foretold card's (CR 702.143a). */
+  readonly from_turn?: number;
 }
 
 /** Every permission in force, its own condition not yet asked. */

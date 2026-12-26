@@ -429,6 +429,7 @@ export const MAX_CLEANUP_ROUNDS = 20;
  */
 function cleanupStep(game: Game): void {
   for (let i = 0; i < MAX_CLEANUP_ROUNDS; i += 1) {
+    game.endTurnRequested = false; // here already; ended during this step, a new one begins (CR 724.1d)
     discardToHandSize(game);
     clearDamageAndExpireEffects(game);
     emit(game, event(EventKind.CLEANUP, { player: game.activePlayer }));

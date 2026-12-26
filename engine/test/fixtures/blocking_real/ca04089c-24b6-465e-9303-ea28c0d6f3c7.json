@@ -92,6 +92,60 @@
     },
     {
      "$": "Ability",
+     "kind": 3,
+     "effects": [
+      {
+       "$": "Effect",
+       "amount": {
+        "$": "Value",
+        "constant": 6
+       },
+       "counter_type": "time",
+       "text": "exile it with time counters on it"
+      }
+     ],
+     "text": "Suspend 6 - {1}{R}{W}",
+     "cost": {
+      "$": "Cost",
+      "components": [
+       {
+        "$": "CostComponent",
+        "kind": 0,
+        "mana": {
+         "$": "ManaCost",
+         "symbols": [
+          {
+           "$": "ManaSymbol",
+           "kind": 0,
+           "generic": 1,
+           "text": "{1}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 8,
+           "text": "{R}"
+          },
+          {
+           "$": "ManaSymbol",
+           "kind": 2,
+           "colors": 1,
+           "text": "{W}"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "functions_in": {
+      "$set": [
+       1
+      ]
+     },
+     "keyword": "Suspend"
+    },
+    {
+     "$": "Ability",
      "kind": 2,
      "effects": [
       {
@@ -163,6 +217,9 @@
         "$": "ObjectFilter",
         "source_only": true
        },
+       "keywords": [
+        "Suspend"
+       ],
        "text": "cast it without paying its mana cost"
       }
      ],
@@ -233,6 +290,12 @@
       }
      ],
      "text": "If you cast it this way, it gains haste until you lose control of it.",
+     "static_condition": {
+      "$": "Condition",
+      "kind": 24,
+      "keyword": "Suspend",
+      "text": "it was cast this way"
+     },
      "keyword": "Suspend"
     }
    ],

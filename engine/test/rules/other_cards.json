@@ -4978,9 +4978,7 @@
   "oracle_id": "fe540a23-0357-44fa-8e1c-0a5c2a04cb01"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 8,
@@ -5064,9 +5062,16 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-triggered-if-no-mana",
-        "text": "if no mana was spent to cast that spell , this enchantment deals 5 damage to that player ."
+        "amount": {
+         "$": "Value",
+         "constant": 5
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "deal damage"
        }
       ],
       "kind": 2,
@@ -5077,6 +5082,26 @@
         "$set": [
          20
         ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 0,
+         "value": {
+          "$": "Value"
+         }
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "kind": 601208,
+        "text": "so much mana was spent to cast it",
+        "value": {
+         "$": "Value",
+         "kind": 24
+        }
        },
        "players": {
         "$": "PlayerFilter",
@@ -5150,37 +5175,8 @@
     "card_hash": "adec1361f2f8e474d642ec65098396d9",
     "face": 0,
     "face_name": "Roiling Vortex",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 7,
-      "reason": "not fully consumed",
-      "remaining": [
-       "if",
-       "no",
-       "mana",
-       "was",
-       "spent",
-       "to",
-       "cast",
-       "that",
-       "spell",
-       ",",
-       "this",
-       "enchantment",
-       "deals",
-       "5",
-       "damage",
-       "to",
-       "that",
-       "player",
-       "."
-      ],
-      "rule": "triggered",
-      "text": "Whenever a player casts a spell, if no mana was spent to cast that spell, this enchantment deals 5 damage to that player."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Roiling Vortex",
     "oracle_id": "34f83b7a-45a7-40a8-abcb-31d7aae4cea1"

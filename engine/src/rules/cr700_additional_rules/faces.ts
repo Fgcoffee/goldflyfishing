@@ -28,7 +28,7 @@ import { hasPrototypeLine } from "../cr300_card_types/card_types";
 import { characteristicsOf, copiableCharacteristics, layerFor, withCopyExceptions, type CopyEffect } from "../cr600_spells_and_abilities/layers";
 import {
   abilityTargetingEffects,
-  candidatesFor,
+  candidatesForEach,
   settleTargetChoices,
   targetingEffects,
   type Targets,
@@ -234,7 +234,7 @@ export function chooseNewTargets(game: Game, copy: GameObject, controller: Playe
   const chosen = copy.chosenModes.length ? copy.chosenModes : null;
   const effects = copy.ability !== null ? abilityTargetingEffects(copy.ability as Ability, chosen, { game, controller, source: game.objects.get(copy.source) ?? copy }) : targetingEffects(game, copy);
   if (effects.length !== copy.targets.length) return;
-  const candidates = effects.map((effect) => candidatesFor(game, copy, effect, controller));
+  const candidates = candidatesForEach(game, copy, effects, controller);
   const picked = chooser.call(agent, game, controller, copy.id, copy.targets, candidates);
   if (picked === null || picked === undefined || sameTargets(picked, copy.targets)) return;
   const settled = settleTargetChoices(game, effects, candidates, picked, { fillRequired: true });

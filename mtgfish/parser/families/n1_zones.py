@@ -1209,13 +1209,6 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "exchange-hand-with-zone",
-        "every card in your hand and every card in the other zone named (graveyard, library) change"
-        " places at once; an empty zone counts, and a library is shuffled after where it says so",
-        "701.12d",
-        whole=(r"exchange your hand and (?:graveyard|library)(?:, then shuffle)?\.",),
-    ),
-    Dummy(
         "put-same-counters",
         "as many counters of each kind as were just put on the other creature, or are on this, are put on"
         " the permanent named"

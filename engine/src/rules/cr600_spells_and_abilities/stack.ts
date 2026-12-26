@@ -29,7 +29,7 @@ import { moveObject } from "../zones";
 import { withAnnouncedX } from "./casting";
 import { characteristicsOf } from "./layers";
 import { execute, newResolution, type Resolution } from "./resolve";
-import { asOverloaded, auraTargetEffect, illegalTargets, isOverloaded, spellEffects, targetedNodes, targetingEffects, targetStillLegal } from "./targeting";
+import { aboutWhoWasPicked, asOverloaded, auraTargetEffect, illegalTargets, isOverloaded, spellEffects, targetedNodes, targetingEffects, targetStillLegal } from "./targeting";
 import { checkInterveningIf, subjectOf } from "./triggers";
 import { matches } from "../match/matching";
 import type { Characteristics } from "../cr200_parts_of_a_card/characteristics";
@@ -349,13 +349,14 @@ function applyEntersWithCounters(game: Game, permanent: GameObject): void {
 function targetingNodes(game: Game, obj: GameObject): Effect[] {
   // A spell's, with what an Aura enchants (CR 303.4a); an Aura whose target is
   // illegal doesn't enter the battlefield (CR 608.2b, 608.3b).
-  if (obj.ability === null) return targetingEffects(game, obj);
+  if (obj.ability === null) return aboutWhoWasPicked(game, targetingEffects(game, obj), obj.targets);
   // CR 700.2c: only the chosen modes' slots exist.
-  return targetedNodes(list(obj.ability.effects), obj.chosenModes.length > 0 ? obj.chosenModes : null, {
+  const nodes = targetedNodes(list(obj.ability.effects), obj.chosenModes.length > 0 ? obj.chosenModes : null, {
     game,
     controller: obj.controller,
     source: game.objects.get(obj.source) ?? obj,
   });
+  return aboutWhoWasPicked(game, nodes, obj.targets);
 }
 
 /** Countered only when every target is illegal; no targets never fizzles. */
@@ -364,6 +365,8 @@ export function allTargetsIllegal(game: Game, obj: GameObject): boolean {
   const chosen = nodes.reduce((n, _, slot) => n + (obj.targets[slot]?.length ?? 0), 0);
   // CR 115.6: with no target chosen (zero allowed), it isn't targeted, so it resolves.
   if (chosen === 0) return false;
+  // "This ability still resolves if its target becomes illegal." (Gilded Drake; CR 101.1)
+  if (list(obj.ability?.effects).some((e) => list(e.keywords).includes("resolves anyway"))) return false;
   return nodes.every((node, slot) => (obj.targets[slot] ?? []).every((id) => !targetStillLegal(game, obj, node, id)));
 }
 

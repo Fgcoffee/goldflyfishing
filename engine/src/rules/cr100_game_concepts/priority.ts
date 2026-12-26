@@ -166,6 +166,10 @@ export function runPriority(game: Game): void {
         if (game.stack.length > 0) {
           const resolving = resolutionStep(game, game.objects.get(game.stack[game.stack.length - 1] as ObjectId));
           resolveTop(game);
+          if (game.endTurnRequested) {
+            checkStateBasedActions(game); // CR 724.1c: and nobody gets priority
+            return;
+          }
           passedInSuccession = 0;
           current = order.includes(game.activePlayer) ? game.activePlayer : (order[0] as PlayerId);
           if (noteStep(game, resolving) && game.gameOver) return;

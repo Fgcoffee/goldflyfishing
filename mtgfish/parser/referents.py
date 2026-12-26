@@ -24,6 +24,7 @@ reference to nobody, so nothing unbound is ever allowed through as read.
 from __future__ import annotations
 
 import dataclasses
+import re
 from dataclasses import dataclass, replace
 
 from ..rules.cr600_spells_and_abilities.abilities import Ability, AbilityKind
@@ -39,6 +40,7 @@ AMBIGUOUS = "ambiguous"
 
 #: Referents for "its": what the engine can answer "its controller" about.
 REMEMBERED = "remembered"  # the objects the resolution last acted on
+THIS = "this"  # the source itself, which calls its controller "you" but its owner "its owner"
 TRIGGER_OBJECT = "trigger object"  # the object the triggering event is about
 TRIGGER_SOURCE = "trigger source"  # what caused the triggering event
 
@@ -78,9 +80,11 @@ _ANSWERS_PLAYERS = frozenset(
         EffectKind.RESTRICTION,
         EffectKind.REVEAL,
         EffectKind.SACRIFICE,
+        EffectKind.SCRY,
         EffectKind.SEARCH_LIBRARY,
         EffectKind.SET_LIFE,
         EffectKind.SHUFFLE,
+        EffectKind.SURVEIL,
         EffectKind.UNLESS_PAYS,
     }
 )
@@ -139,6 +143,8 @@ class _State:
     done: "_State | None" = None
     #: Whether "them" is the player the trigger names, its object being one.
     them_is_player: bool = False
+    #: ``player`` itself, where it is the target of an earlier instruction.
+    target: object = None
 
 
 class Unbound(Exception):
@@ -155,7 +161,7 @@ def bind_ability(ability: Ability) -> Ability:
         AbilityKind.ACTIVATED,
     )
     if one_shot:
-        ability = replace(ability, effects=tuple(_of_their_own(e, ability.text) for e in ability.effects))
+        ability = replace(ability, effects=tuple(_of_their_own(e, ability.text) for e in _an_opponent_chosen(ability.effects)))
         state = _initial_state(ability)
         ability = _bind_trigger_conditions(ability, state)
         subject = ability.trigger.subject if ability.trigger is not None else None
@@ -167,7 +173,7 @@ def bind_ability(ability: Ability) -> Ability:
             and "damage to it" not in ability.text
         )
         effects = tuple(_bind_run(ability.effects, state))
-        ability = replace(ability, effects=effects)
+        ability = _each_other_player(replace(ability, effects=effects))
     if _mentions_referred(ability):
         raise Unbound("unbound player reference")
     if _mentions_referred(ability, PlayerScope.TRIGGER_OTHER_OPPONENTS) and not (
@@ -206,6 +212,72 @@ _EACH_WITH_THEIR_OWN = frozenset(
 )
 
 
+#: Instructions "an opponent" carries out: one opponent, whom you choose as
+#: you get there. The rest (demonstrate, tribute, "an opponent gains control
+#: of it") are carried out by executors that choose the player themselves.
+_DONE_BY_AN_OPPONENT = frozenset(
+    {
+        EffectKind.DRAW, EffectKind.DISCARD, EffectKind.CREATE_TOKEN, EffectKind.SCRY, EffectKind.MILL,
+        EffectKind.GAIN_LIFE, EffectKind.LOSE_LIFE, EffectKind.SACRIFICE,
+    }
+)
+
+
+def _an_opponent_chosen(effects: tuple[Effect, ...]) -> tuple[Effect, ...]:
+    """"An opponent draws a card" (Baleful Mastery) is one of them, not each:
+    you choose which (CR 608.2d), and "an opponent discards any number of
+    cards, then draws that many" is the same one twice."""
+    out: list[Effect] = []
+    chosen = False
+    for effect in effects:
+        if (
+            effect.kind in _DONE_BY_AN_OPPONENT
+            and not effect.is_targeted
+            and effect.players is not None
+            and effect.players == PlayerFilter(PlayerScope.OPPONENT)
+        ):
+            if not chosen:
+                out.append(Effect(EffectKind.CHOOSE_PLAYER, players=PlayerFilter(PlayerScope.EACH_OPPONENT), text="choose an opponent"))
+            chosen = True
+            effect = replace(effect, players=PlayerFilter(PlayerScope.CHOSEN_PLAYER))
+        else:
+            chosen = False
+        if effect.children or effect.otherwise:
+            effect = replace(
+                effect, children=_an_opponent_chosen(effect.children), otherwise=_an_opponent_chosen(effect.otherwise)
+            )
+        out.append(effect)
+    return tuple(out)
+
+
+def _each_other_player(ability: Ability) -> Ability:
+    """"Each other player" is everybody but the player just spoken of: you,
+    in "you draw two cards, then each other player draws a card", which the
+    noun phrase reads as your opponents, but the one who cast it in "whenever
+    a player casts their first multicolored spell each turn, each other
+    player draws a card" (Zenith Chronicler)."""
+    text = ability.text.lower()
+    if "each other player" not in text:
+        return ability
+    if re.search(r"its owner [^.]*each other player", text):
+        raise Unbound("each player but its owner")  # Oft-Nabbed Goat
+    trigger = ability.trigger
+    if trigger is None or trigger.players is None or trigger.players.scope is not PlayerScope.EACH_PLAYER:
+        return ability
+    if "each opponent" in text:
+        raise Unbound("each other player, and each opponent")
+
+    def swap(effect: Effect) -> Effect:
+        who = effect.players
+        if who is not None and who.scope is PlayerScope.EACH_OPPONENT:
+            who = replace(who, scope=PlayerScope.TRIGGER_OTHER_PLAYERS)
+        return replace(
+            effect, players=who, children=tuple(map(swap, effect.children)), otherwise=tuple(map(swap, effect.otherwise))
+        )
+
+    return replace(ability, effects=tuple(map(swap, ability.effects)))
+
+
 def _of_their_own(effect: Effect, text: str, asked: bool = False) -> Effect:
     """"Each player may put a creature card from *their* hand onto the
     battlefield": from the hand of the player doing it. The noun phrase says
@@ -225,6 +297,18 @@ def _of_their_own(effect: Effect, text: str, asked: bool = False) -> Effect:
             otherwise=tuple(_of_their_own(child, text, inside) for child in effect.otherwise),
         )
     spec = effect.targets
+    if (
+        spec is not None
+        and effect.is_targeted
+        and who is None
+        and spec.zones == frozenset({Zone.GRAVEYARD})
+        and spec.owner is ControllerRelation.ANY
+        and spec.controller is ControllerRelation.ANY
+        and "from their graveyard" in text.lower()
+    ):
+        # "... to a player, exile up to that many target cards from their
+        # graveyard" (Froghemoth): that player's, not any graveyard.
+        return replace(effect, targets=replace(spec, owner=ControllerRelation.SPECIFIC))
     if (
         spec is None
         or effect.is_targeted
@@ -455,7 +539,9 @@ def _initial_state(ability: Ability) -> _State:
             # targeting object, so "that spell" is still it.
             TRIGGER_SOURCE
             if set(getattr(trigger, "event_kinds", ())) == {EventKind.TARGETED}
-            else AMBIGUOUS
+            # "Enchanted creature's owner" is somebody else.
+            else AMBIGUOUS if re.search(r"\b(?:enchanted|equipped|attached)\b", ability.text, re.I)
+            else THIS
         )
     elif trigger.subject is not None and trigger.source is not None and not _only_whose(trigger.source):
         state.obj = AMBIGUOUS
@@ -532,6 +618,8 @@ def _check_whose_zone(effect: Effect, state: _State) -> None:
         or not spec.zones <= {Zone.GRAVEYARD, Zone.HAND, Zone.EXILE}
     ):
         return
+    if state.player is state.target and state.target is not None:
+        return  # an earlier target of the same instruction: picked together (``candidatesForEach``, CR 601.2c)
     if not isinstance(state.player, PlayerFilter) or state.player.scope not in _BOUND_FROM_THE_EVENT:
         raise Unbound("whose graveyard the target is in")
 
@@ -761,6 +849,8 @@ def _bind(effect: Effect, players: PlayerFilter, state: _State) -> PlayerFilter:
             if owner
             else PlayerScope.TRIGGER_OBJECT_CONTROLLER
         )
+    if state.obj == THIS and owner:
+        return PlayerFilter(PlayerScope.TRIGGER_OBJECT_OWNER)
     if state.obj == TRIGGER_SOURCE and not owner:
         # CR 603.3d-style capture: the event recorded who controlled its
         # source when it happened.
@@ -787,6 +877,8 @@ def _advance(effect: Effect, state: _State) -> None:
         # "Deals 3 damage to target player or planeswalker. That player or
         # that planeswalker's controller discards two cards."
         state.player = PlayerFilter(PlayerScope.CHOSEN_PLAYER)
+        if effect.is_targeted:
+            state.target = state.player
     if kind is EffectKind.CHOOSE_PLAYER:
         state.player = PlayerFilter(PlayerScope.CHOSEN_PLAYER)
     elif players is not None:
@@ -802,6 +894,8 @@ def _advance(effect: Effect, state: _State) -> None:
                 and kind in _ANSWERS_PLAYERS
                 else AMBIGUOUS
             )
+            if state.player is not AMBIGUOUS:
+                state.target = state.player
         elif scope is not PlayerScope.YOU and kind not in (
             EffectKind.SEQUENCE,
             EffectKind.CHOOSE_MODE,

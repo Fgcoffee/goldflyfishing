@@ -541,6 +541,44 @@
       "keyword": "Evoke",
       "kind": 3,
       "text": "Evoke {1}{B}"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 31,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "sacrifice it"
+       }
+      ],
+      "keyword": "Evoke",
+      "kind": 2,
+      "text": "Evoke (enters)",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "keyword": "Evoke",
+        "kind": 24
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters, if its evoke cost was paid"
+      }
      }
     ],
     "card_hash": "aef4548681db87e218aa1a1cade2d908",

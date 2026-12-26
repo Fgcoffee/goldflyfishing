@@ -2630,6 +2630,9 @@ def _counter_subject(stream: Stream):
     # counters", "the twelfth counter", CR 122.7) is neither and is left
     # unread rather than widened to one of them.
     token = stream.peek()
+    nth = _nth_counter(stream)
+    if nth is not None:
+        return nth
     if stream.accept_phrase("one or more"):
         each_counter = False
     elif token.kind is TokenKind.NUMBER and token.lower in ("a", "an"):
@@ -2665,6 +2668,29 @@ def _counter_subject(stream: Stream):
         stream.reset(mark)
         return None
     return replace(result, counter_kind=kind, each_counter=each_counter)
+
+
+_NTH = ("first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth", "thirteenth")
+
+
+def _nth_counter(stream: Stream) -> TriggerCondition | None:
+    """"When the twelfth hour counter is put on this artifact" (CR 122.7):
+    it had fewer before and has as many now."""
+    mark = stream.mark()
+    if stream.accept("the") and stream.peek().lower in _NTH:
+        number = _NTH.index(stream.next().lower) + 1
+        kind = stream.next().text
+        if stream.accept_phrase("counter is put on this"):
+            stream.accept(*_SELF_NOUNS)
+            return TriggerCondition(
+                event_kinds=frozenset({EventKind.COUNTER_ADDED}),
+                subject=SELF,
+                counter_kind=kind,
+                chapter=number,
+                text="when the nth counter is put on this",
+            )
+    stream.reset(mark)
+    return None
 
 
 def _leaves_zone(stream: Stream, subject: ObjectFilter):
@@ -3638,6 +3664,8 @@ def _refers_back(value) -> bool:
         return any(_refers_back(item) for item in value)
     if not is_dataclass(value):
         return False
+    if isinstance(value, Condition) and value.kind is ConditionKind.MANA_WAS_SPENT:
+        return False  # "that spell" is the one the event is about: known as it happens
     if isinstance(value, Value) and value.kind in _READ_OF_EACH:
         # "creatures you control have total power 8 or greater": "its power"
         # is each creature's in turn.

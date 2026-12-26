@@ -62,6 +62,10 @@ class CostKind(IntEnum):
     #: CR 701.43a: "exert this creature" - it doesn't untap during its
     #: payer's next untap step. Paid whether or not it is tapped (701.43b).
     EXERT_SELF = 4006
+    #: "The flashback cost is equal to its mana cost": the mana cost of the
+    #: object the ability is given to, less ``amount`` generic mana. Turned
+    #: into MANA as the ability is given (CR 613.1f).
+    OWN_MANA_COST = 4007
 
     PAY_LIFE = 30
     #: CR 107.14: {E} is one energy counter, paid by removing it from the

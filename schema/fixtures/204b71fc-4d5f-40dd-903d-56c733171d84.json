@@ -45,7 +45,7 @@
    "face": 0,
    "face_name": "Elixir of Immortality",
    "card_hash": "0a1ab84927057df39374d6c3c6296f92",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -53,9 +53,53 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-activated-your-graveyard-into",
-       "text": "your graveyard into their owner's library ."
+       "kind": 51,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 5
+       },
+       "text": "gain life"
+      },
+      {
+       "$": "Effect",
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 28,
+         "targets": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "zone": 0,
+         "keywords": [
+          "shuffle"
+         ],
+         "text": "shuffle into library"
+        },
+        {
+         "$": "Effect",
+         "kind": 28,
+         "targets": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": [
+            3
+           ]
+          },
+          "owner": 1
+         },
+         "zone": 0,
+         "keywords": [
+          "shuffle"
+         ],
+         "text": "shuffle into library"
+        }
+       ],
+       "text": "shuffle this and those in"
       }
      ],
      "text": "{2}, {T}: You gain 5 life. Shuffle this artifact and your graveyard into their owner's library.",
@@ -86,27 +130,8 @@
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "{2}, {T}: You gain 5 life. Shuffle this artifact and your graveyard into their owner's library.",
-     "reason": "not fully consumed",
-     "consumed": 9,
-     "remaining": [
-      "your",
-      "graveyard",
-      "into",
-      "their",
-      "owner's",
-      "library",
-      "."
-     ],
-     "rule": "activated"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

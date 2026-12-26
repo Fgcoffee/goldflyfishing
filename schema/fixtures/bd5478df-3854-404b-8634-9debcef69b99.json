@@ -56,13 +56,53 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "shuffle-target-graveyard-cards-into-library",
-       "text": "Target player shuffles up to three target cards from their graveyard into their library."
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 4
+         },
+         "is_targeted": true,
+         "text": "choose target"
+        },
+        {
+         "$": "Effect",
+         "kind": 28,
+         "targets": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": [
+            3
+           ]
+          },
+          "owner": 4,
+          "count": {
+           "$": "Value",
+           "constant": 3
+          },
+          "up_to": true
+         },
+         "is_targeted": true,
+         "zone": 0,
+         "text": "put into their library"
+        },
+        {
+         "$": "Effect",
+         "kind": 24,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 12
+         },
+         "text": "shuffle"
+        }
+       ],
+       "text": "shuffle target cards into their library"
       }
      ],
      "text": "Target player shuffles up to three target cards from their graveyard into their library."
@@ -106,7 +146,7 @@
        "keywords": [
         "shuffle"
        ],
-       "text": "shuffle graveyard into library"
+       "text": "shuffle into library"
       }
      ],
      "text": "When this card is put into your graveyard from your library, shuffle your graveyard into your library.",
@@ -122,12 +162,16 @@
        "source_only": true,
        "owner": 1
       },
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
       "from_zones": {
        "$set": [
         0
        ]
       },
-      "uses_last_known_information": true,
       "text": "whenever something is put into a graveyard"
      }
     }

@@ -281,6 +281,8 @@ _OBJECT_VERBS = {
     EffectKind.UNTAP: "untap",
     EffectKind.GAIN_CONTROL: "gain control of",
     EffectKind.EXCHANGE_CONTROL: "exchange control of",
+    EffectKind.EXCHANGE_LIFE: "exchange life totals",
+    EffectKind.EXCHANGE_ZONES: "exchange two zones",
     EffectKind.TRANSFORM: "transform",
     EffectKind.TURN_FACE_UP: "turn face up",
     EffectKind.TURN_FACE_DOWN: "turn face down",

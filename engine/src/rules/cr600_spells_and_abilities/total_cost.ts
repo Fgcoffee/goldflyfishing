@@ -34,6 +34,7 @@ import { commanderIdentity } from "../zones";
 import { CastError } from "./cast_error";
 import { checkPayable, choosePermanents } from "./cost_checks";
 import { characteristicsOf, printedCharacteristics } from "./layers";
+import { asGivenTo } from "./own_mana_cost";
 import { FREE_CAST, WITHOUT_PAYING } from "../play_permissions";
 import { legalModes, modalEffect } from "./modes";
 import { manaPayable } from "./paying";
@@ -53,11 +54,15 @@ export function chosenAlternativeCost(game: Game, spell: GameObject, act: Action
   return act.alternativeCost >= 0 && act.alternativeCost < available.length ? available[act.alternativeCost]! : null;
 }
 
+/** What a paid alternative cost is remembered as: its keyword, or that it was one the card states ("the {1}{B} cost was paid"). */
+export const nameOfCost = (paid: AlternativeCost | null): string =>
+  paid === null ? "" : str(paid.keyword) || (str(paid.text) === "alternative cost" ? "alternative cost" : "");
+
 /** Remember how the spell was paid for ("if its sneak cost was paid", CR 702.190b). */
 export function recordAlternativeCost(game: Game, spell: GameObject, act: Action): void {
   const alternative = chosenAlternativeCost(game, spell, act);
   if (alternative === null) return;
-  spell.alternativeCostPaid = str(alternative.keyword);
+  spell.alternativeCostPaid = nameOfCost(alternative);
   if (flag(alternative.enters_tapped_and_attacking)) {
     spell.entersTappedAndAttacking = true;
     spell.entersAttackingLike = spell.costPaidObjects.slice();
@@ -78,6 +83,10 @@ export function computeTotalCost(game: Game, spell: GameObject, playerId: Player
     total = newTotalCost({ base: manaComponent(alternative.cost), xValue: act.xValue, isAlternative: true });
     total.additional.push(...nonManaComponents(alternative.cost));
     if (str(alternative.keyword).toLowerCase() === "emerge") applyEmerge(game, spell, playerId, total);
+  } else if (spell.castWithoutPaying) {
+    // CR 118.6a, 118.9d: an alternative cost of nothing, even for a spell with
+    // no mana cost, and what is added to it still has to be paid.
+    total = newTotalCost({ xValue: act.xValue, isAlternative: true });
   } else {
     // CR 118.6: no mana cost is unpayable, not zero.
     total = newTotalCost({ base: fromIR(chars.manaCost), xValue: act.xValue, unpayable: !chars.hasManaCost });
@@ -278,7 +287,7 @@ export function asItWouldBeCast(game: Game, card: GameObject, chars: Characteris
       {
         if (!matchesBeingCast(game, card, effect, obj)) continue;
         if (!staticConditionHolds(game, ability, obj)) continue;
-        granted.push(...list(effect.granted_abilities));
+        granted.push(...list(effect.granted_abilities).map((a) => asGivenTo(a, chars)));
         for (const word of list(effect.keywords)) granted.push({ $: "Ability", kind: STATIC as never, keyword: word, text: word });
       }
     }

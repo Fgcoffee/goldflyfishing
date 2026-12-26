@@ -134,11 +134,11 @@ def test_a_delayed_trigger_on_a_spell_is_no_ability_of_the_card(card_db):
 
 
 def test_an_unreadable_mode_is_a_placeholder_mode(card_db):
-    """Heliod's Intervention: the header and the readable mode are kept; the
+    """Defend the Rider: the header and the readable mode are kept; the
     second is an unread-modal-* placeholder (the spell is inactive until built)."""
-    _, ability = _ability(card_db, "Heliod's Intervention", "Choose one")
+    _, ability = _ability(card_db, "Defend the Rider", "Choose one")
     (modal,) = ability.effects
     assert modal.kind is EffectKind.CHOOSE_MODE and len(modal.children) == 2
     (dummy,) = modal.children[1].children
-    assert dummy.rule == "unread-modal-target-player-gains"
+    assert dummy.rule == "unread-modal-with-this-token"
     assert parsed(ability) and not understood(ability)

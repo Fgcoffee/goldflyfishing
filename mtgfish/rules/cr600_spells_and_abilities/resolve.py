@@ -753,6 +753,10 @@ def _referred_players(resolution: Resolution, effect: Effect) -> list[PlayerId] 
         if event is None or event.player == NO_PLAYER:
             return []
         return [event.player]
+    if scope is PlayerScope.TRIGGER_OTHER_PLAYERS:
+        if event is None or event.player == NO_PLAYER:
+            return []
+        return [p.id for p in resolution.game.living_players if p.id != event.player]
     if scope is PlayerScope.TRIGGER_OTHER_OPPONENTS:
         if event is None or event.player == NO_PLAYER:
             return []
@@ -4847,6 +4851,7 @@ EXECUTORS: dict[EffectKind, Executor] = {
     EffectKind.REPEAT_PROCESS: _typescript_only,
     EffectKind.CHOOSE_PLAYER: _typescript_only,
     EffectKind.IN_EXTRA_PHASE: _typescript_only,
+    EffectKind.EXCHANGE_ZONES: _typescript_only,
     EffectKind.VENTURE: _do_venture,
     EffectKind.OPEN_ATTRACTION: _do_open_attraction,
     EffectKind.ROLL_TO_VISIT: _do_roll_to_visit,

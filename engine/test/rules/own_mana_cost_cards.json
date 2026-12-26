@@ -1,0 +1,3264 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 1437,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flash"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Snapcaster Mage",
+     "oracle_text": "Flash\nWhen this creature enters, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its flashback cost. Then exile it.)",
+     "power": "2",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Snapcaster Mage",
+   "oracle_id": "2bb2eda7-3b38-4c56-870f-c3218a1056f5",
+   "scryfall_uri": "https://scryfall.com/card/inr/478/snapcaster-mage?utm_source=api"
+  },
+  "card_hash": "33cedc097c0691b571ce34545188ddec",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flash",
+      "kind": 3,
+      "text": "Flash"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "alternative_cost": {
+           "$": "AlternativeCost",
+           "cost": {
+            "$": "Cost",
+            "components": [
+             {
+              "$": "CostComponent",
+              "kind": 4007,
+              "text": "its mana cost"
+             }
+            ]
+           },
+           "from_zone": 3,
+           "keyword": "flashback",
+           "text": "flashback"
+          },
+          "functions_in": {
+           "$set": [
+            3
+           ]
+          },
+          "keyword": "flashback",
+          "kind": 3,
+          "text": "flashback"
+         }
+        ],
+        "is_targeted": true,
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "owner": 1,
+         "types_any": 192,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "gains flashback"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "33cedc097c0691b571ce34545188ddec",
+    "face": 0,
+    "face_name": "Snapcaster Mage",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Snapcaster Mage",
+    "oracle_id": "2bb2eda7-3b38-4c56-870f-c3218a1056f5"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Snapcaster Mage",
+  "oracle_id": "2bb2eda7-3b38-4c56-870f-c3218a1056f5"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 159,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Lightning Bolt",
+     "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Lightning Bolt",
+   "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+   "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+  },
+  "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 3 damage to any target."
+     }
+    ],
+    "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+    "face": 0,
+    "face_name": "Lightning Bolt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lightning Bolt",
+    "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lightning Bolt",
+  "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+ },
+ {
+  "bracket": [
+   "game_changer"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 388,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Underworld Breach",
+     "oracle_text": "Each nonland card in your graveyard has escape. The escape cost is equal to the card's mana cost plus exile three other cards from your graveyard. (You may cast cards from your graveyard for their escape cost.)\nAt the beginning of the end step, sacrifice this enchantment.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Underworld Breach",
+   "oracle_id": "27e0948b-9916-473b-8d8c-a51bdfbc7457",
+   "scryfall_uri": "https://scryfall.com/card/thb/161/underworld-breach?utm_source=api"
+  },
+  "card_hash": "3f4a691299f9ba6ddaed81a32b52abcd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "alternative_cost": {
+           "$": "AlternativeCost",
+           "cost": {
+            "$": "Cost",
+            "components": [
+             {
+              "$": "CostComponent",
+              "kind": 4007,
+              "text": "its mana cost"
+             },
+             {
+              "$": "CostComponent",
+              "amount": {
+               "$": "Value",
+               "constant": 3
+              },
+              "filter": {
+               "$": "ObjectFilter",
+               "count": {
+                "$": "Value",
+                "constant": 3
+               },
+               "other_than_source": true,
+               "owner": 1,
+               "zones": {
+                "$set": [
+                 3
+                ]
+               }
+              },
+              "kind": 12,
+              "text": "exile a card"
+             }
+            ]
+           },
+           "from_zone": 3,
+           "keyword": "escape",
+           "text": "escape"
+          },
+          "functions_in": {
+           "$set": [
+            3
+           ]
+          },
+          "keyword": "escape",
+          "kind": 3,
+          "text": "escape"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "owner": 1,
+         "types_none": 16,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "gains escape"
+       }
+      ],
+      "kind": 3,
+      "text": "Each nonland card in your graveyard has escape. The escape cost is equal to the card's mana cost plus exile three other cards from your graveyard."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 31,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "sacrifice"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of the end step, sacrifice this enchantment.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         129
+        ]
+       },
+       "text": "at the beginning of end step"
+      }
+     }
+    ],
+    "card_hash": "3f4a691299f9ba6ddaed81a32b52abcd",
+    "face": 0,
+    "face_name": "Underworld Breach",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Underworld Breach",
+    "oracle_id": "27e0948b-9916-473b-8d8c-a51bdfbc7457"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Underworld Breach",
+  "oracle_id": "27e0948b-9916-473b-8d8c-a51bdfbc7457"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 20,
+   "commander_legal": true,
+   "edhrec_rank": 12866,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 20,
+     "has_mana_cost": true,
+     "keywords": [
+      "Regenerate"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Varolz, the Scar-Striped",
+     "oracle_text": "Each creature card in your graveyard has scavenge. The scavenge cost is equal to its mana cost. (Exile a creature card from your graveyard and pay its mana cost: Put a number of +1/+1 counters equal to that card's power on target creature. Scavenge only as a sorcery.)\nSacrifice another creature: Regenerate Varolz.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Troll",
+       "Warrior"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Varolz, the Scar-Striped",
+   "oracle_id": "b6b83b88-0660-4227-895e-78ac43d01b66",
+   "scryfall_uri": "https://scryfall.com/card/dgm/112/varolz-the-scar-striped?utm_source=api"
+  },
+  "card_hash": "5bf8f389c4d94691e62375cde9c3ccaa",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "kind": 4007,
+             "text": "its mana cost"
+            },
+            {
+             "$": "CostComponent",
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "filter": {
+              "$": "ObjectFilter",
+              "source_only": true
+             },
+             "kind": 12,
+             "text": "exile this card from your graveyard"
+            }
+           ]
+          },
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 3
+            },
+            "counter_type": "+1/+1",
+            "is_targeted": true,
+            "kind": 72,
+            "targets": {
+             "$": "ObjectFilter",
+             "types_all": 4
+            },
+            "text": "+1/+1 counters equal to this card's power"
+           }
+          ],
+          "functions_in": {
+           "$set": [
+            3
+           ]
+          },
+          "keyword": "scavenge",
+          "kind": 1,
+          "text": "scavenge",
+          "timing": 0
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "owner": 1,
+         "types_all": 4,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "gains scavenge"
+       }
+      ],
+      "kind": 3,
+      "text": "Each creature card in your graveyard has scavenge. The scavenge cost is equal to its mana cost."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "other_than_source": true,
+          "types_all": 4
+         },
+         "kind": 10,
+         "text": "sacrifice"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 83,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "regenerate"
+       }
+      ],
+      "kind": 1,
+      "text": "Sacrifice another creature: Regenerate this."
+     }
+    ],
+    "card_hash": "5bf8f389c4d94691e62375cde9c3ccaa",
+    "face": 0,
+    "face_name": "Varolz, the Scar-Striped",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Varolz, the Scar-Striped",
+    "oracle_id": "b6b83b88-0660-4227-895e-78ac43d01b66"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Varolz, the Scar-Striped",
+  "oracle_id": "b6b83b88-0660-4227-895e-78ac43d01b66"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 9465,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Vigilance"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Serra Angel",
+     "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Angel"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Serra Angel",
+   "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+   "scryfall_uri": "https://scryfall.com/card/fdn/740/serra-angel?utm_source=api"
+  },
+  "card_hash": "2db958bc2aacd123412190342a4f9774",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "Vigilance",
+      "kind": 3,
+      "text": "Vigilance"
+     }
+    ],
+    "card_hash": "2db958bc2aacd123412190342a4f9774",
+    "face": 0,
+    "face_name": "Serra Angel",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Serra Angel",
+    "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Serra Angel",
+  "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 6441,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Replicate"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Hatchery Sliver",
+     "oracle_text": "Replicate {1}{G} (When you cast this spell, copy it for each time you paid its replicate cost.)\nEach Sliver spell you cast has replicate. The replicate cost is equal to its mana cost. (A copy of a permanent spell becomes a token.)",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Sliver"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Hatchery Sliver",
+   "oracle_id": "6227fb65-d7ef-4bc6-a076-9aa10941632c",
+   "scryfall_uri": "https://scryfall.com/card/cmm/741/hatchery-sliver?utm_source=api"
+  },
+  "card_hash": "591517341f4daa59d2a8faf44c740a7d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 1,
+             "kind": 0,
+             "text": "{1}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 16,
+             "kind": 2,
+             "text": "{G}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "keyword": "Replicate",
+       "optional": true,
+       "text": "Replicate {1}{G}"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "keyword": "Replicate",
+      "kind": 3,
+      "text": "Replicate {1}{G}"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "additional_cost": {
+           "$": "AdditionalCost",
+           "cost": {
+            "$": "Cost",
+            "components": [
+             {
+              "$": "CostComponent",
+              "kind": 4007,
+              "text": "its mana cost"
+             }
+            ]
+           },
+           "keyword": "replicate",
+           "optional": true,
+           "text": "replicate"
+          },
+          "functions_in": {
+           "$set": [
+            1,
+            4
+           ]
+          },
+          "keyword": "replicate",
+          "kind": 3,
+          "text": "replicate"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "is_ability": false,
+         "subtypes_all": [
+          "Sliver"
+         ],
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "gains replicate"
+       }
+      ],
+      "kind": 3,
+      "text": "Each Sliver spell you cast has replicate. The replicate cost is equal to its mana cost."
+     }
+    ],
+    "card_hash": "591517341f4daa59d2a8faf44c740a7d",
+    "face": 0,
+    "face_name": "Hatchery Sliver",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hatchery Sliver",
+    "oracle_id": "6227fb65-d7ef-4bc6-a076-9aa10941632c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hatchery Sliver",
+  "oracle_id": "6227fb65-d7ef-4bc6-a076-9aa10941632c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 18264,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Metallic Sliver",
+     "oracle_text": "",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Sliver"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Metallic Sliver",
+   "oracle_id": "2dfafd63-83fb-4783-8e12-30018680a905",
+   "scryfall_uri": "https://scryfall.com/card/tpr/226/metallic-sliver?utm_source=api"
+  },
+  "card_hash": "82bf2df34fb1c05d6101560bb7bba8f7",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "82bf2df34fb1c05d6101560bb7bba8f7",
+    "face": 0,
+    "face_name": "Metallic Sliver",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Metallic Sliver",
+    "oracle_id": "2dfafd63-83fb-4783-8e12-30018680a905"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Metallic Sliver",
+  "oracle_id": "2dfafd63-83fb-4783-8e12-30018680a905"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 28,
+   "commander_legal": true,
+   "edhrec_rank": 7371,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 28,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Henzie \"Toolbox\" Torre",
+     "oracle_text": "Each creature spell you cast with mana value 4 or greater has blitz. The blitz cost is equal to its mana cost. (You may choose to cast that spell for its blitz cost. If you do, it gains haste and \"When this creature dies, draw a card.\" Sacrifice it at the beginning of the next end step.)\nBlitz costs you pay cost {1} less for each time you've cast your commander from the command zone this game.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Devil",
+       "Rogue"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Henzie \"Toolbox\" Torre",
+   "oracle_id": "5320f5a6-8066-47d4-aa0a-4c879f39d413",
+   "scryfall_uri": "https://scryfall.com/card/ncc/2/henzie-toolbox-torre?utm_source=api"
+  },
+  "card_hash": "67aeb25e0ed67fee551d6d9ff9d9b820",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "alternative_cost": {
+           "$": "AlternativeCost",
+           "cost": {
+            "$": "Cost",
+            "components": [
+             {
+              "$": "CostComponent",
+              "kind": 4007,
+              "text": "its mana cost"
+             }
+            ]
+           },
+           "keyword": "blitz",
+           "text": "blitz"
+          },
+          "functions_in": {
+           "$set": [
+            1
+           ]
+          },
+          "keyword": "blitz",
+          "kind": 3,
+          "text": "blitz"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "is_ability": false,
+         "mana_value": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 4
+          }
+         },
+         "types_all": 4,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "gains blitz"
+       }
+      ],
+      "kind": 3,
+      "text": "Each creature spell you cast with mana value 4 or greater has blitz. The blitz cost is equal to its mana cost."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "keyword-cost-change",
+        "text": "Blitz costs you pay cost {1} less for each time you've cast your commander from the command zone this game."
+       }
+      ],
+      "kind": 3,
+      "text": "Blitz costs you pay cost {1} less for each time you've cast your commander from the command zone this game."
+     }
+    ],
+    "card_hash": "67aeb25e0ed67fee551d6d9ff9d9b820",
+    "face": 0,
+    "face_name": "Henzie \"Toolbox\" Torre",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Henzie \"Toolbox\" Torre",
+    "oracle_id": "5320f5a6-8066-47d4-aa0a-4c879f39d413"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Henzie \"Toolbox\" Torre",
+  "oracle_id": "5320f5a6-8066-47d4-aa0a-4c879f39d413"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 4856,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Dream Devourer",
+     "oracle_text": "Each nonland card in your hand without foretell has foretell. Its foretell cost is equal to its mana cost reduced by {2}. (During your turn, you may pay {2} and exile it from your hand face down. Cast it on a later turn for its foretell cost.)\nWhenever you foretell a card, this creature gets +2/+0 until end of turn.",
+     "power": "0",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Demon",
+       "Cleric"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Dream Devourer",
+   "oracle_id": "0ff7440b-b831-40a9-81c4-99d77bf93b8d",
+   "scryfall_uri": "https://scryfall.com/card/khm/90/dream-devourer?utm_source=api"
+  },
+  "card_hash": "33cbdef84576735935ec0b22cf7e8f85",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "alternative_cost": {
+           "$": "AlternativeCost",
+           "cost": {
+            "$": "Cost",
+            "components": [
+             {
+              "$": "CostComponent",
+              "amount": {
+               "$": "Value",
+               "constant": 2
+              },
+              "kind": 4007,
+              "text": "its mana cost"
+             }
+            ]
+           },
+           "keyword": "foretell",
+           "text": "foretell"
+          },
+          "functions_in": {
+           "$set": [
+            1
+           ]
+          },
+          "keyword": "foretell",
+          "kind": 3,
+          "text": "foretell"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "lacks_keyword": [
+          "foretell"
+         ],
+         "owner": 1,
+         "types_none": 16,
+         "zones": {
+          "$set": [
+           1
+          ]
+         }
+        },
+        "text": "gains foretell"
+       }
+      ],
+      "kind": 3,
+      "text": "Each nonland card in your hand without foretell has foretell. Its foretell cost is equal to its mana cost reduced by {2}."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-trigger-you-foretell-a",
+        "text": "Whenever you foretell a card"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +2/+0"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you foretell a card, this creature gets +2/+0 until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "text": "Whenever you foretell a card"
+      }
+     }
+    ],
+    "card_hash": "33cbdef84576735935ec0b22cf7e8f85",
+    "face": 0,
+    "face_name": "Dream Devourer",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "reason": "unreadable trigger condition",
+      "remaining": [
+       "Whenever",
+       "you",
+       "foretell",
+       "a",
+       "card",
+       ",",
+       "this",
+       "creature",
+       "gets",
+       "+2/+0",
+       "until",
+       "end",
+       "of",
+       "turn",
+       "."
+      ],
+      "rule": "trigger",
+      "text": "Whenever you foretell a card, this creature gets +2/+0 until end of turn."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Dream Devourer",
+    "oracle_id": "0ff7440b-b831-40a9-81c4-99d77bf93b8d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Dream Devourer",
+  "oracle_id": "0ff7440b-b831-40a9-81c4-99d77bf93b8d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 6330,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Divination",
+     "oracle_text": "Draw two cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Divination",
+   "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+   "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+  },
+  "card_hash": "447c59487dc6c2e341d38d58da914c11",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw two cards."
+     }
+    ],
+    "card_hash": "447c59487dc6c2e341d38d58da914c11",
+    "face": 0,
+    "face_name": "Divination",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Divination",
+    "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Divination",
+  "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 2980,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "color_indicator": 2,
+     "colors": 2,
+     "has_mana_cost": false,
+     "keywords": [
+      "Suspend"
+     ],
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Ancestral Vision",
+     "oracle_text": "Suspend 4—{U} (Rather than cast this card from your hand, pay {U} and exile it with four time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\nTarget player draws three cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Ancestral Vision",
+   "oracle_id": "9728dec9-d482-4c7a-8cdc-44d010dc878d",
+   "scryfall_uri": "https://scryfall.com/card/tdc/144/ancestral-vision?utm_source=api"
+  },
+  "card_hash": "d415dabcac68f943b4cb951e4ff7f714",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "colors": 2,
+            "kind": 2,
+            "text": "{U}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 4
+        },
+        "counter_type": "time",
+        "text": "exile it with time counters on it"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Suspend",
+      "kind": 3,
+      "text": "Suspend 4 - {U}"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "time",
+        "kind": 73,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "remove a time counter"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        5
+       ]
+      },
+      "keyword": "Suspend",
+      "kind": 2,
+      "text": "At the beginning of your upkeep, remove a time counter.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "functions_in": {
+        "$set": [
+         5
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "counter_type": "time",
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "kind": 11,
+        "text": "it has a time counter on it"
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of your upkeep, if it is suspended"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "Suspend"
+        ],
+        "kind": 103,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "cast it without paying its mana cost"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        5
+       ]
+      },
+      "keyword": "Suspend",
+      "kind": 2,
+      "text": "When the last time counter is removed, cast it without paying its mana cost.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         43
+        ]
+       },
+       "functions_in": {
+        "$set": [
+         5
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 0,
+         "value": {
+          "$": "Value"
+         }
+        },
+        "counter_type": "time",
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "kind": 11,
+        "text": "the last time counter was removed"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when the last time counter is removed"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 5,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "Haste",
+          "kind": 3,
+          "text": "Haste"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "it has haste"
+       }
+      ],
+      "keyword": "Suspend",
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "keyword": "Suspend",
+       "kind": 24,
+       "text": "it was cast this way"
+      },
+      "text": "If you cast it this way, it gains haste until you lose control of it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "is_targeted": true,
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 4
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Target player draws three cards."
+     }
+    ],
+    "card_hash": "d415dabcac68f943b4cb951e4ff7f714",
+    "face": 0,
+    "face_name": "Ancestral Vision",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ancestral Vision",
+    "oracle_id": "9728dec9-d482-4c7a-8cdc-44d010dc878d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ancestral Vision",
+  "oracle_id": "9728dec9-d482-4c7a-8cdc-44d010dc878d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 3916,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Foretell",
+      "Scry"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Behold the Multiverse",
+     "oracle_text": "Scry 2, then draw two cards.\nForetell {1}{U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Behold the Multiverse",
+   "oracle_id": "d7d2f701-77df-4169-bf98-0d51d6886e9b",
+   "scryfall_uri": "https://scryfall.com/card/khm/46/behold-the-multiverse?utm_source=api"
+  },
+  "card_hash": "164ee8a15494cc5d2aa7a4d61d83fd3a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 26,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "scry/surveil"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Scry 2, then draw two cards."
+     },
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 1,
+             "kind": 0,
+             "text": "{1}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 2,
+             "kind": 2,
+             "text": "{U}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "keyword": "Foretell",
+       "text": "Foretell {1}{U}"
+      },
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Foretell",
+      "kind": 3,
+      "text": "Foretell {1}{U}"
+     }
+    ],
+    "card_hash": "164ee8a15494cc5d2aa7a4d61d83fd3a",
+    "face": 0,
+    "face_name": "Behold the Multiverse",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Behold the Multiverse",
+    "oracle_id": "d7d2f701-77df-4169-bf98-0d51d6886e9b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Behold the Multiverse",
+  "oracle_id": "d7d2f701-77df-4169-bf98-0d51d6886e9b"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 10440,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Suspend"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Aeon Chronicler",
+     "oracle_text": "Aeon Chronicler's power and toughness are each equal to the number of cards in your hand.\nSuspend X—{X}{3}{U}. X can't be 0.\nWhenever a time counter is removed from this card while it's exiled, draw a card.",
+     "power": "*",
+     "toughness": "*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Avatar"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Aeon Chronicler",
+   "oracle_id": "a1399cb8-f22a-487e-b539-2db47b09a790",
+   "scryfall_uri": "https://scryfall.com/card/tsr/51/aeon-chronicler?utm_source=api"
+  },
+  "card_hash": "009c6b6148cf961d98e12ccefc2feda9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "owner": 1,
+          "zones": {
+           "$set": [
+            1
+           ]
+          }
+         },
+         "kind": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "owner": 1,
+          "zones": {
+           "$set": [
+            1
+           ]
+          }
+         },
+         "kind": 2
+        },
+        "duration": 0,
+        "kind": 141,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "cda: power and toughness equal to the number of all object you own in hand"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      "is_characteristic_defining": true,
+      "kind": 3,
+      "text": "its power and toughness are each equal to the number of cards in your hand."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 1,
+            "text": "{X}"
+           },
+           {
+            "$": "ManaSymbol",
+            "generic": 3,
+            "kind": 0,
+            "text": "{3}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 2,
+            "kind": 2,
+            "text": "{U}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 1
+        },
+        "counter_type": "time",
+        "text": "exile it with time counters on it"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Suspend",
+      "kind": 3,
+      "text": "Suspend X - {X}{3}{U}. X can't be 0"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "time",
+        "kind": 73,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "remove a time counter"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        5
+       ]
+      },
+      "keyword": "Suspend",
+      "kind": 2,
+      "text": "At the beginning of your upkeep, remove a time counter.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "functions_in": {
+        "$set": [
+         5
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "counter_type": "time",
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "kind": 11,
+        "text": "it has a time counter on it"
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of your upkeep, if it is suspended"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "Suspend"
+        ],
+        "kind": 103,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "cast it without paying its mana cost"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        5
+       ]
+      },
+      "keyword": "Suspend",
+      "kind": 2,
+      "text": "When the last time counter is removed, cast it without paying its mana cost.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         43
+        ]
+       },
+       "functions_in": {
+        "$set": [
+         5
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 0,
+         "value": {
+          "$": "Value"
+         }
+        },
+        "counter_type": "time",
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "kind": 11,
+        "text": "the last time counter was removed"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when the last time counter is removed"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 5,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "Haste",
+          "kind": 3,
+          "text": "Haste"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "it has haste"
+       }
+      ],
+      "keyword": "Suspend",
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "keyword": "Suspend",
+       "kind": 24,
+       "text": "it was cast this way"
+      },
+      "text": "If you cast it this way, it gains haste until you lose control of it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-trigger-a-time-counter",
+        "text": "Whenever a time counter is removed from this card while it's exiled"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a time counter is removed from this card while it's exiled, draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "text": "Whenever a time counter is removed from this card while it's exiled"
+      }
+     }
+    ],
+    "card_hash": "009c6b6148cf961d98e12ccefc2feda9",
+    "face": 0,
+    "face_name": "Aeon Chronicler",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "reason": "unreadable trigger condition",
+      "remaining": [
+       "Whenever",
+       "a",
+       "time",
+       "counter",
+       "is",
+       "removed",
+       "from",
+       "this",
+       "card",
+       "while",
+       "it's",
+       "exiled",
+       ",",
+       "draw",
+       "a",
+       "card",
+       "."
+      ],
+      "rule": "trigger",
+      "text": "Whenever a time counter is removed from this card while it's exiled, draw a card."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Aeon Chronicler",
+    "oracle_id": "a1399cb8-f22a-487e-b539-2db47b09a790"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Aeon Chronicler",
+  "oracle_id": "a1399cb8-f22a-487e-b539-2db47b09a790"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 9538,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Plot",
+      "Haste"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Slickshot Show-Off",
+     "oracle_text": "Flying, haste\nWhenever you cast a noncreature spell, this creature gets +2/+0 until end of turn.\nPlot {1}{R} (You may pay {1}{R} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)",
+     "power": "1",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bird",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Slickshot Show-Off",
+   "oracle_id": "74c7a029-59aa-4511-8e4c-f8f167cda4e2",
+   "scryfall_uri": "https://scryfall.com/card/otj/146/slickshot-show-off?utm_source=api"
+  },
+  "card_hash": "a95626bb8c8885535fee9bc9aa06f08e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "haste",
+      "kind": 3,
+      "text": "haste"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +2/+0"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you cast a noncreature spell, this creature gets +2/+0 until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "types_none": 4,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "pay_cost": {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "kind": 0,
+           "mana": {
+            "$": "ManaCost",
+            "symbols": [
+             {
+              "$": "ManaSymbol",
+              "generic": 1,
+              "kind": 0,
+              "text": "{1}"
+             },
+             {
+              "$": "ManaSymbol",
+              "colors": 8,
+              "kind": 2,
+              "text": "{R}"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "rule": "keyword-plot",
+        "text": "Plot {1}{R}"
+       }
+      ],
+      "keyword": "Plot",
+      "kind": 3,
+      "text": "Plot {1}{R}"
+     }
+    ],
+    "card_hash": "a95626bb8c8885535fee9bc9aa06f08e",
+    "face": 0,
+    "face_name": "Slickshot Show-Off",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Slickshot Show-Off",
+    "oracle_id": "74c7a029-59aa-4511-8e4c-f8f167cda4e2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Slickshot Show-Off",
+  "oracle_id": "74c7a029-59aa-4511-8e4c-f8f167cda4e2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 14828,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Suspend"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Rift Bolt",
+     "oracle_text": "Rift Bolt deals 3 damage to any target.\nSuspend 1—{R} (Rather than cast this card from your hand, you may pay {R} and exile it with a time counter on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Rift Bolt",
+   "oracle_id": "2b8afa9f-4236-4c02-a8d5-3c145caecfd6",
+   "scryfall_uri": "https://scryfall.com/card/2x2/122/rift-bolt?utm_source=api"
+  },
+  "card_hash": "7a8c747e7f1db006e5cf3332fd1fccf9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 3 damage to any target."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "colors": 8,
+            "kind": 2,
+            "text": "{R}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "time",
+        "text": "exile it with time counters on it"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Suspend",
+      "kind": 3,
+      "text": "Suspend 1 - {R}"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "time",
+        "kind": 73,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "remove a time counter"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        5
+       ]
+      },
+      "keyword": "Suspend",
+      "kind": 2,
+      "text": "At the beginning of your upkeep, remove a time counter.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "functions_in": {
+        "$set": [
+         5
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "counter_type": "time",
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "kind": 11,
+        "text": "it has a time counter on it"
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of your upkeep, if it is suspended"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "Suspend"
+        ],
+        "kind": 103,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "cast it without paying its mana cost"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        5
+       ]
+      },
+      "keyword": "Suspend",
+      "kind": 2,
+      "text": "When the last time counter is removed, cast it without paying its mana cost.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         43
+        ]
+       },
+       "functions_in": {
+        "$set": [
+         5
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 0,
+         "value": {
+          "$": "Value"
+         }
+        },
+        "counter_type": "time",
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "kind": 11,
+        "text": "the last time counter was removed"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when the last time counter is removed"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 5,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "Haste",
+          "kind": 3,
+          "text": "Haste"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "it has haste"
+       }
+      ],
+      "keyword": "Suspend",
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "keyword": "Suspend",
+       "kind": 24,
+       "text": "it was cast this way"
+      },
+      "text": "If you cast it this way, it gains haste until you lose control of it."
+     }
+    ],
+    "card_hash": "7a8c747e7f1db006e5cf3332fd1fccf9",
+    "face": 0,
+    "face_name": "Rift Bolt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Rift Bolt",
+    "oracle_id": "2b8afa9f-4236-4c02-a8d5-3c145caecfd6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Rift Bolt",
+  "oracle_id": "2b8afa9f-4236-4c02-a8d5-3c145caecfd6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 25893,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Suspend"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Durkwood Baloth",
+     "oracle_text": "Suspend 5—{G} (Rather than cast this card from your hand, you may pay {G} and exile it with five time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)",
+     "power": "5",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Beast"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Durkwood Baloth",
+   "oracle_id": "1732cd31-1393-426f-a2fe-9b6b3f27136b",
+   "scryfall_uri": "https://scryfall.com/card/tsr/200/durkwood-baloth?utm_source=api"
+  },
+  "card_hash": "084f360c090b13225999c51dcf449b1c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 5
+        },
+        "counter_type": "time",
+        "text": "exile it with time counters on it"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Suspend",
+      "kind": 3,
+      "text": "Suspend 5 - {G}"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "time",
+        "kind": 73,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "remove a time counter"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        5
+       ]
+      },
+      "keyword": "Suspend",
+      "kind": 2,
+      "text": "At the beginning of your upkeep, remove a time counter.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "functions_in": {
+        "$set": [
+         5
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "counter_type": "time",
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "kind": 11,
+        "text": "it has a time counter on it"
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of your upkeep, if it is suspended"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "Suspend"
+        ],
+        "kind": 103,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "cast it without paying its mana cost"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        5
+       ]
+      },
+      "keyword": "Suspend",
+      "kind": 2,
+      "text": "When the last time counter is removed, cast it without paying its mana cost.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         43
+        ]
+       },
+       "functions_in": {
+        "$set": [
+         5
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 0,
+         "value": {
+          "$": "Value"
+         }
+        },
+        "counter_type": "time",
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "kind": 11,
+        "text": "the last time counter was removed"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when the last time counter is removed"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 5,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "Haste",
+          "kind": 3,
+          "text": "Haste"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "it has haste"
+       }
+      ],
+      "keyword": "Suspend",
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "keyword": "Suspend",
+       "kind": 24,
+       "text": "it was cast this way"
+      },
+      "text": "If you cast it this way, it gains haste until you lose control of it."
+     }
+    ],
+    "card_hash": "084f360c090b13225999c51dcf449b1c",
+    "face": 0,
+    "face_name": "Durkwood Baloth",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Durkwood Baloth",
+    "oracle_id": "1732cd31-1393-426f-a2fe-9b6b3f27136b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Durkwood Baloth",
+  "oracle_id": "1732cd31-1393-426f-a2fe-9b6b3f27136b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 3313,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Mishra's Factory",
+     "oracle_text": "{T}: Add {C}.\n{1}: This land becomes a 2/2 Assembly-Worker artifact creature until end of turn. It's still a land.\n{T}: Target Assembly-Worker creature gets +1/+1 until end of turn.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Mishra's Factory",
+   "oracle_id": "5963e0ef-e0bc-4611-ad4f-813a4c0eacfb",
+   "scryfall_uri": "https://scryfall.com/card/dmr/251/mishras-factory?utm_source=api"
+  },
+  "card_hash": "3c7077047c8664bf40ff914f45e47ecc",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 1,
+          "kind": 146,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "becomes",
+          "types": 5
+         },
+         {
+          "$": "Effect",
+          "duration": 1,
+          "keywords": [
+           "Assembly-Worker"
+          ],
+          "kind": 146,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "becomes"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 2
+          },
+          "duration": 1,
+          "kind": 141,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "base power and toughness"
+         }
+        ],
+        "kind": 0,
+        "text": "becomes"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}: This land becomes a 2/2 Assembly-Worker artifact creature until end of turn. It's still a land."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "subtypes_all": [
+          "Assembly-Worker"
+         ],
+         "types_all": 4
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 1,
+      "text": "{T}: Target Assembly-Worker creature gets +1/+1 until end of turn."
+     }
+    ],
+    "card_hash": "3c7077047c8664bf40ff914f45e47ecc",
+    "face": 0,
+    "face_name": "Mishra's Factory",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mishra's Factory",
+    "oracle_id": "5963e0ef-e0bc-4611-ad4f-813a4c0eacfb"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mishra's Factory",
+  "oracle_id": "5963e0ef-e0bc-4611-ad4f-813a4c0eacfb"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 11224,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Foretell",
+      "Scry"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Poison the Cup",
+     "oracle_text": "Destroy target creature. If this spell was foretold, scry 2.\nForetell {1}{B} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Poison the Cup",
+   "oracle_id": "58020778-554c-4af6-8484-0b90f64bc5d9",
+   "scryfall_uri": "https://scryfall.com/card/khm/103/poison-the-cup?utm_source=api"
+  },
+  "card_hash": "fea531ef97d727c7109484024537cb51",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "destroy"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "kind": 26,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "scry/surveil"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "keyword": "foretell",
+         "kind": 24,
+         "text": "this spell was foretold"
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy target creature. If this spell was foretold, scry 2."
+     },
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 1,
+             "kind": 0,
+             "text": "{1}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 4,
+             "kind": 2,
+             "text": "{B}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "keyword": "Foretell",
+       "text": "Foretell {1}{B}"
+      },
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Foretell",
+      "kind": 3,
+      "text": "Foretell {1}{B}"
+     }
+    ],
+    "card_hash": "fea531ef97d727c7109484024537cb51",
+    "face": 0,
+    "face_name": "Poison the Cup",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Poison the Cup",
+    "oracle_id": "58020778-554c-4af6-8484-0b90f64bc5d9"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Poison the Cup",
+  "oracle_id": "58020778-554c-4af6-8484-0b90f64bc5d9"
+ }
+]

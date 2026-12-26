@@ -68,9 +68,14 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "enters-with-counters",
-       "text": "This creature enters with a +1/+1 counter on it for each color of mana spent to cast it."
+       "kind": 72,
+       "amount": {
+        "$": "Value",
+        "kind": 61,
+        "of_affected": true
+       },
+       "counter_type": "+1/+1",
+       "text": "enters with counters"
       }
      ],
      "text": "This creature enters with a +1/+1 counter on it for each color of mana spent to cast it."

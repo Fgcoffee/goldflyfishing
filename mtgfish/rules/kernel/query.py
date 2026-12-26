@@ -108,7 +108,9 @@ class ValueKind(IntEnum):
     #: the objects: two green permanents are one colour.
     COLOURS_AMONG = 23
     #: CR 601.2g: mana actually spent casting a spell, which differs from its
-    #: mana value whenever X or a cost modification was involved.
+    #: mana value whenever X or a cost modification was involved. ``colors``
+    #: counts only mana of those colours; ``counter_type`` "colorless", or
+    #: "from treasure" and the like: mana such a source produced (CR 106.3).
     MANA_SPENT = 24
     #: The total power of whatever was consumed to pay this ability's cost.
     #: Station is the reason: "put charge counters equal to that creature's
@@ -527,6 +529,9 @@ class PlayerScope(IntEnum):
     #: "Whenever this deals combat damage to an opponent, it deals that much
     #: damage to *each other opponent*": every opponent but the event's.
     TRIGGER_OTHER_OPPONENTS = 13009
+    #: "Whenever a player casts their first multicolored spell each turn, *each
+    #: other player* draws a card": every player but the event's.
+    TRIGGER_OTHER_PLAYERS = 13010
     #: "Each opponent who voted for a choice you voted for", "... you didn't
     #: vote for" (CR 701.38), in the last vote.
     OPPONENTS_VOTED_ALIKE = 701381
@@ -549,13 +554,19 @@ class PlayerFilter:
     #: Further narrowing, e.g. "each opponent who controls a creature".
     controls: ObjectFilter | None = None
     life_constraint: NumericConstraint | None = None
+    #: How many target players (CR 601.2c, 115.6): "up to one target player"
+    #: is 0 and 1, "two target players" 2 and 2, "any number of target
+    #: players" 0 and 0 - no most.
+    fewest: int = 1
+    most: int = 1
 
     @property
     def is_single(self) -> bool:
-        return self.scope not in (
+        return self.most == 1 and self.scope not in (
             PlayerScope.EACH_PLAYER,
             PlayerScope.EACH_OPPONENT,
             PlayerScope.TRIGGER_OTHER_OPPONENTS,
+            PlayerScope.TRIGGER_OTHER_PLAYERS,
             PlayerScope.OPPONENTS_VOTED_ALIKE,
             PlayerScope.OPPONENTS_VOTED_OTHERWISE,
         )
@@ -588,6 +599,7 @@ class PlayerFilter:
             PlayerScope.AFFECTED_CONTROLLER: "the player it acts on (or its controller)",
             PlayerScope.CHOSEN_PLAYER: "the player targeted earlier",
             PlayerScope.TRIGGER_OTHER_OPPONENTS: "each other opponent",
+            PlayerScope.TRIGGER_OTHER_PLAYERS: "each other player",
             PlayerScope.OPPONENTS_VOTED_ALIKE: "each opponent who voted for a choice you voted for",
             PlayerScope.OPPONENTS_VOTED_OTHERWISE: "each opponent who voted for a choice you didn't vote for",
             PlayerScope.ENCHANTED_PLAYER: "enchanted player",
@@ -788,6 +800,9 @@ class ObjectFilter:
     phased_out: bool | None = None
     #: "a creature that entered the battlefield this turn", etc.
     entered_this_turn: bool | None = None
+    #: "each creature that convoked this spell" (CR 702.51c): tapped to pay
+    #: for the source, the spell or the permanent it became.
+    convoked_source: bool = field(default=False, repr=False)
     #: "It attacked this turn": it was declared as an attacker (CR 508.1). A
     #: creature put onto the battlefield attacking never attacked (CR 508.4).
     attacked_this_turn: bool | None = field(default=None, repr=False)
@@ -1089,6 +1104,8 @@ class ObjectFilter:
             parts.append(f"attached to {self.attached_to.describe()}")
         if self.has_attached is not None:
             parts.append(f"with {self.has_attached.describe()} attached")
+        if self.convoked_source:
+            parts.append("that convoked it")
         if self.targets_matching is not None:
             parts.append(f"that targets {'only ' if self.targets_only else ''}{self.targets_matching.describe()}")
         if self.targets_player is not None:
@@ -1193,6 +1210,12 @@ class ConditionKind(IntEnum):
     #: Free spells - cascade, "without paying its mana cost", zero-cost casts
     #: - are what this exists to catch.
     NO_MANA_SPENT = 15
+    #: "If at least three red mana was spent to cast this spell", "if five or
+    #: more mana was spent to cast that spell" (CR 601.2h, 400.7d): ``value``,
+    #: a MANA_SPENT or COLORS_OF_MANA_SPENT, counted on the spell itself or,
+    #: with a remembered ``filter``, on the one spoken of, against
+    #: ``constraint`` ("less than its mana value": that spell's).
+    MANA_WAS_SPENT = 601208
     #: CR 702.33: whether this spell's optional additional cost was paid.
     #: Answered from the spell object, because "kicked" is a fact about how
     #: this particular spell was cast rather than about the board.
@@ -1462,6 +1485,8 @@ class Condition:
             return "it is a main phase"
         if kind is ConditionKind.NO_MANA_SPENT:
             return "no mana was spent casting it"
+        if kind is ConditionKind.MANA_WAS_SPENT:
+            return f"{self.value} {self.constraint}"
         if kind is ConditionKind.SPELL_MANA_EXCEEDS_POWER_OR_TOUGHNESS:
             return (
                 "this is a creature and the mana spent to cast that spell is"

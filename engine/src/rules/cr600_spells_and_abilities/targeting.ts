@@ -8,7 +8,7 @@
  */
 
 import { PlayerScopeValues } from "../../ir";
-import type { Ability, Effect, PlayerFilter } from "../../ir";
+import type { Ability, Effect, ObjectFilter, PlayerFilter } from "../../ir";
 import { Zone } from "../../kernel/enums";
 import { EventKind, event, playerNamedBy, type GameEvent } from "../../kernel/events";
 import { agentFor, livingPlayers, player, type Game } from "../../kernel/game";
@@ -18,8 +18,9 @@ import { isPlayerTarget, NO_PLAYER, playerTarget, targetPlayer, type ObjectId, t
 import type { Agent } from "../cr100_game_concepts/priority";
 import { playerShieldedFrom, protectedFrom } from "../cr100_game_concepts/protection";
 import { targetableDespiteHexproof } from "../cr500_turn_structure/restrictions";
-import { abilityKeyword, hasKeyword, hasSubtype, keywordAbilities, type Characteristics } from "../cr200_parts_of_a_card/characteristics";
+import { abilityKeyword, charsManaValue, hasKeyword, hasSubtype, keywordAbilities, type Characteristics } from "../cr200_parts_of_a_card/characteristics";
 import { emit } from "../emit";
+import { allShare, differentNames } from "../match/matching";
 import { flag, ir, list, num, str } from "../ir_read";
 import { CastError } from "./cast_error";
 import { constantOf, dividesAmongTargets, includesPlayers, isTargeted, playerFilter, targetOptional, targetsAPlayer, targetsItsPlayer } from "./effect_props";
@@ -233,6 +234,83 @@ export function candidatesFor(game: Game, source: GameObject, effect: Effect, pl
   return out;
 }
 
+/**
+ * "1 damage to target player or planeswalker and 1 damage to target creature
+ * *that player* or that planeswalker's controller controls" (Searing Blaze):
+ * the earlier slot that says who "that player" is, or -1 for a slot that
+ * doesn't depend on another. All of a spell's targets are announced together
+ * (CR 601.2c), so the later one answers to what was picked for the earlier.
+ */
+export function slotNaming(effects: readonly Effect[], index: number): number {
+  const spec = effects[index]!.targets;
+  if (spec == null || spec.controller_specific != null || targetsAPlayer(effects[index]!)) return -1;
+  if (![spec.controller, spec.owner].some((r) => num(r as never) === SPECIFIC_PLAYER)) return -1;
+  for (let slot = index - 1; slot >= 0; slot -= 1) if (targetsAPlayer(effects[slot]!) || includesPlayers(effects[slot]!.targets)) return slot;
+  return -1;
+}
+
+/**
+ * "Target nonland permanent you control and target permanent an opponent
+ * controls that shares a card type *with it*" (Daring Thief): the earlier slot
+ * "it" is, or -1 (CR 601.2c).
+ */
+export function slotLikened(effects: readonly Effect[], index: number): number {
+  const spec = effects[index]!.targets;
+  if (spec == null || !spec.shares || !list(spec.shares_with).some((reference) => reference.remembered)) return -1;
+  for (let slot = index - 1; slot >= 0; slot -= 1) if (!targetsAPlayer(effects[slot]!) && effects[slot]!.targets != null) return slot;
+  return -1;
+}
+
+/** Only the "shares a card type with it" of a filter: the rest was asked as the candidates were found. */
+const inCommonOnly = (spec: ObjectFilter): ObjectFilter => ({ $: "ObjectFilter", shares: spec.shares, shares_with: spec.shares_with, zones: { $set: [] } }) as ObjectFilter;
+
+/** The instruction with "shares ... with it" about this object. */
+const likened = (effect: Effect, id: number): Effect => ({
+  ...effect,
+  targets: { ...effect.targets!, shares_with: [{ $: "ObjectFilter", specific: [id], zones: { $set: [] } }] },
+});
+
+/** Who a target stands for: the player, or the controller of the planeswalker. */
+const whoseTarget = (game: Game, id: number): PlayerId => (isPlayerTarget(id) ? targetPlayer(id) : (game.objects.get(id)?.controller ?? NO_PLAYER));
+
+/** The targeting instructions with "that player" made the one an earlier slot of theirs picked. */
+export function aboutWhoWasPicked(game: Game, effects: readonly Effect[], targets: Targets): Effect[] {
+  return effects.map((effect, index) => {
+    const slot = slotNaming(effects, index);
+    const picked = slot < 0 ? undefined : targets[slot]?.[0];
+    if (picked !== undefined) return { ...effect, targets: { ...effect.targets!, controller_specific: whoseTarget(game, picked) } };
+    const like = targets[slotLikened(effects, index)]?.[0];
+    return like === undefined ? effect : likened(effect, like);
+  });
+}
+
+/**
+ * What each slot could legally point at. A slot about "that player" offers
+ * the things of everyone the earlier slot could name; and that one names only
+ * players with enough of them, unless the later target may be left out.
+ */
+export function candidatesForEach(game: Game, source: GameObject, effects: readonly Effect[], playerId: PlayerId, boundPlayer: PlayerId = NO_PLAYER): number[][] {
+  const all = effects.map((effect) => candidatesFor(game, source, effect, playerId, boundPlayer));
+  effects.forEach((effect, index) => {
+    const like = slotLikened(effects, index);
+    if (like >= 0) {
+      const those = new Map(all[like]!.map((id) => [id, candidatesFor(game, source, likened(effect, id), playerId, boundPlayer)]));
+      all[index] = [...new Set([...those.values()].flat())];
+      if (!targetOptional(effect)) all[like] = all[like]!.filter((id) => those.get(id)!.length > 0);
+      return;
+    }
+    const slot = slotNaming(effects, index);
+    if (slot < 0) return;
+    const theirs = new Map<PlayerId, number[]>();
+    for (const pid of new Set(all[slot]!.map((id) => whoseTarget(game, id)))) theirs.set(pid, candidatesFor(game, source, effect, playerId, pid));
+    all[index] = [...theirs.values()].flat();
+    if (targetOptional(effect)) return;
+    const [fewest] = targetBounds(game, effect, playerId, source.xValue, source.id);
+    all[slot] = all[slot]!.filter((id) => theirs.get(whoseTarget(game, id))!.length >= fewest);
+  });
+  return all;
+}
+
 /** Players a player-only target may point at (CR 115.4); "target opponent" narrows it. */
 export function targetablePlayers(game: Game, spec: PlayerFilter | null, playerId: PlayerId): PlayerId[] {
   const living = livingPlayers(game).map((p) => p.id);
@@ -250,7 +328,7 @@ const required = (effect: Effect): boolean => !targetOptional(effect);
 /** Targets for a list of targeting nodes, one group each (CR 601.2c), via the agent. */
 export function chooseTargets(game: Game, source: GameObject, effects: readonly Effect[], playerId: PlayerId): number[][] {
   if (effects.length === 0) return [];
-  const candidates = effects.map((e) => candidatesFor(game, source, e, playerId));
+  const candidates = candidatesForEach(game, source, effects, playerId);
   const agent = agentFor(game, playerId) as Partial<Agent> | null;
   const picked: Targets =
     agent?.chooseTargets === undefined
@@ -275,6 +353,42 @@ export function fromOneGraveyard(game: Game, effect: Effect, ids: readonly numbe
   const wanted = first === undefined ? [] : [...byOwner.values()].find((group) => group.includes(first)) ?? [];
   if (wanted.length > 0 && wanted.length >= fewest) return wanted;
   return [...byOwner.values()].reduce((most, group) => (group.length > most.length ? group : most), []);
+}
+
+/**
+ * What the chosen targets must be as a group: "two target creatures
+ * controlled by different players", "two target creatures you control that
+ * share a creature type", "up to six target creature cards with different
+ * names" (CR 601.2c). Null where the words say nothing of the kind.
+ */
+function goTogether(game: Game, effect: Effect): ((ids: readonly number[]) => boolean) | null {
+  const quality = str(effect.targets?.together);
+  const seen = (ids: readonly number[]): Characteristics[] => ids.map((id) => characteristicsOf(game, game.objects.get(id)!));
+  const differ = (values: readonly unknown[]): boolean => new Set(values).size === values.length;
+  if (quality === "different controllers") return (ids) => differ(ids.map((id) => game.objects.get(id)!.controller));
+  if (quality === "different names") return (ids) => differentNames(seen(ids));
+  if (quality === "different mana values") return (ids) => differ(seen(ids).map((chars) => charsManaValue(chars)));
+  if (quality === "different powers") return (ids) => differ(seen(ids).map((chars) => chars.power));
+  if (quality === "share a creature type") return (ids) => allShare("creature type", seen(ids));
+  if (quality === "share a card type") return (ids) => ids.length < 2 || seen(ids).reduce((types, chars) => types & chars.typeLine.types, -1) !== 0;
+  return null;
+}
+
+/** `kept` made up to `wanted` from these, all going together; as it is if they can't be. */
+function fillTogether(fit: (ids: readonly number[]) => boolean, kept: readonly number[], from: readonly number[], wanted: number): number[] | null {
+  if (kept.length >= wanted) return [...kept];
+  for (const [i, id] of from.entries()) {
+    if (kept.includes(id) || !fit([...kept, id])) continue;
+    const done = fillTogether(fit, [...kept, id], from.slice(i + 1), wanted);
+    if (done !== null) return done;
+  }
+  return null;
+}
+
+/** Whether as many of these as the instruction needs can be its targets together. */
+export function enoughTogether(game: Game, effect: Effect, ids: readonly number[], fewest: number): boolean {
+  const fit = goTogether(game, effect);
+  return fit === null ? fromOneGraveyard(game, effect, ids, undefined, 0).length >= fewest : fillTogether(fit, [], ids, fewest) !== null;
 }
 
 /** One target for each required slot, obeying "another target", or null (CR 601.2c). */
@@ -373,7 +487,8 @@ export function isDivision(shares: readonly number[] | null | undefined, amount:
 /** How many targets one node's words take, before any division (CR 601.2c, 115.1d). */
 function countBounds(game: Game, effect: Effect, controller: PlayerId, xValue: number, scope: { controller: PlayerId; xValue: number; source?: number; eventAmount?: number } = { controller, xValue }): Bounds {
   const spec = effect.targets;
-  if (spec == null || targetsItsPlayer(effect)) return [1, 1];
+  // "Two target players", "any number of target players" (no most).
+  if (spec == null || targetsItsPlayer(effect)) return [effect.players?.fewest ?? 1, effect.players?.most === 0 ? null : (effect.players?.most ?? 1)];
   if (spec.count == null) return flag(spec.up_to) ? [num(spec.fewest), null] : [1, 1];
   const count = spec.count;
   const most = Math.max(
@@ -400,18 +515,25 @@ export function settleTargetChoices(
   const earlier = new Set<number>();
   effects.forEach((effect, index) => {
     const offered = index < picked.length ? picked[index]! : [];
-    const open = index < candidates.length ? candidates[index]! : [];
+    const about = aboutWhoWasPicked(game, effects.slice(0, index + 1), cleaned)[index]!.targets;
+    const named = slotNaming(effects, index) < 0 ? null : (about?.controller_specific ?? null);
+    const like = slotLikened(effects, index) >= 0;
+    const fits = (id: number): boolean => (named === null || whoseThing(game, effect, id) === named) && (!like || matchHooks().matches(game, game.objects.get(id)!, inCommonOnly(about!), {}));
+    const open = (index < candidates.length ? candidates[index]! : []).filter(fits);
     const pool = fromOneGraveyard(game, effect, open, offered.find((id) => open.includes(id)), bounds?.[index]?.[0] ?? 0);
     const legal = new Set(pool);
     const distinct = flag(effect.distinct_from_earlier_targets);
     let kept = [...new Set(offered.filter((id) => legal.has(id) && !(distinct && earlier.has(id))))];
     const [fewest, most] = bounds !== undefined && index < bounds.length ? bounds[index]! : [0, null];
+    const fit = goTogether(game, effect);
+    if (fit !== null) kept = kept.reduce<number[]>((sofar, id) => (fit([...sofar, id]) ? [...sofar, id] : sofar), []);
     if (most !== null) kept = kept.slice(0, most);
     // CR 601.2c: never more than the text's number of targets, which may be 0 ("X targets", X = 0).
     const wanted = Math.min(Math.max(fewest, fillRequired && required(effect) ? 1 : 0), most ?? Infinity);
     if (kept.length < wanted && legal.size > 0) {
       const free = pool.filter((id) => !kept.includes(id) && !(distinct && earlier.has(id)));
-      kept = [...kept, ...free.slice(0, wanted - kept.length)];
+      if (fit !== null) kept = fillTogether(fit, kept, free, wanted) ?? fillTogether(fit, [], [...kept, ...free], wanted) ?? kept;
+      else kept = [...kept, ...free.slice(0, wanted - kept.length)];
     }
     cleaned.push(kept);
     for (const id of kept) earlier.add(id);
@@ -426,6 +548,12 @@ export function settleTargetChoices(
   }
   return cleaned;
 }
+
+/** Whose this is, in the sense a slot about "that player" means: "that player controls", or "from their graveyard". */
+const whoseThing = (game: Game, effect: Effect, id: number): PlayerId => {
+  const obj = game.objects.get(id);
+  return (num(effect.targets!.controller as never) === SPECIFIC_PLAYER ? obj?.controller : obj?.owner) ?? NO_PLAYER;
+};
 
 /** CR 115.3, 601.2c: no object twice for one "target"; no earlier target in an "another" slot. */
 export function checkDistinctTargets(effects: readonly Effect[], targets: Targets): void {
@@ -446,11 +574,13 @@ function checkNumberOfTargets(game: Game, effect: Effect, chosen: readonly numbe
   if (chosen.length < fewest) throw new CastError(`${fewest} targets are required, ${chosen.length} chosen`);
   if (most !== null && chosen.length > most) throw new CastError(`at most ${most} targets may be chosen`);
   if (fromOneGraveyard(game, effect, chosen, chosen[0], 0).length !== chosen.length) throw new CastError("those cards aren't all in a single graveyard");
+  if (chosen.length > 1 && goTogether(game, effect)?.(chosen) === false) throw new CastError("those targets can't be chosen together");
 }
 
 /** CR 601.2c: a spell can't be cast without legal targets for every target it requires. */
 export function validateTargets(game: Game, spell: GameObject, targets: Targets): void {
-  const effects = targetedNodes(spellEffects(game, spell), chosenOrNull(spell.chosenModes), { game, controller: spell.controller, source: spell });
+  const slots = targetedNodes(spellEffects(game, spell), chosenOrNull(spell.chosenModes), { game, controller: spell.controller, source: spell });
+  const effects = aboutWhoWasPicked(game, slots, targets);
   if (targets.length < effects.length) throw new CastError("not every required target was chosen");
   checkDistinctTargets(effects, targets);
   effects.forEach((effect, index) => {
@@ -560,7 +690,8 @@ export function validateAbilityTargets(
   chosenModes: readonly number[] = [],
   xValue = 0,
 ): void {
-  const effects = targetedNodes(list(ability.effects), chosenOrNull(chosenModes), { game, controller: source.controller, source });
+  const slots = targetedNodes(list(ability.effects), chosenOrNull(chosenModes), { game, controller: source.controller, source });
+  const effects = aboutWhoWasPicked(game, slots, targets);
   if (targets.length < effects.length) throw new CastError("not every required target was chosen");
   checkDistinctTargets(effects, targets);
   effects.forEach((effect, index) => {

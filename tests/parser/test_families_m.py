@@ -73,7 +73,6 @@ MATCHES = [
     ("protection-from-described", "Protection from snow"),
     ("hexproof-from-described", "hexproof from activated and triggered abilities"),
     ("affinity-for-described", "Affinity for outlaws"),
-    ("suspend-x", "Suspend X - {X}{3}{U}. X can't be 0"),
     ("craft-with-described", "Craft with two that share a card type {6}"),
     ("craft-with-described", "Craft with four or more nonlands with activated abilities {8}{U}"),
     ("emerge-from-quality", "Emerge from artifact {5}{B}{B}"),
@@ -459,7 +458,6 @@ MATCHES = [
     ),
     ("play-with-revealed", "players play with their hands revealed"),
     ("play-with-revealed", "players play with the top card of their libraries revealed"),
-    ("end-the-turn", "end the turn"),
     ("enchanted-land-is-basic-type", "enchanted land is an Island"),
     (
         "cast-not-in-first-turns",

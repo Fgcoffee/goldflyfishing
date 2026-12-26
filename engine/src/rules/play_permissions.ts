@@ -66,6 +66,7 @@ export function permissionsToPlay(game: Game, act: number, obj: GameObject, play
   const out: StandingPermission[] = [];
   for (const permission of standingPermissionsInForce(game)) {
     if (num(permission.act) !== act || !isPlay(permission) || !usesLeft(game, permission)) continue;
+    if (game.turn < num(permission.from_turn)) continue; // CR 702.143a: "after the current turn has ended"
     const scope = { source: num(permission.source, NO_OBJECT), controller: num(permission.controller, NO_PLAYER) };
     if (permission.players != null && !hooks.resolvePlayers(game, permission.players, { controller: scope.controller }).includes(playerId)) continue;
     if (!hooks.matches(game, obj, permission.subject!, { ...scope, override: chars })) continue;

@@ -196,6 +196,8 @@ def matches(
         and obj.arrived_since_last_turn != spec.arrived_since_last_turn
     ):
         return False
+    if spec.convoked_source:
+        return False  # only the TypeScript engine records who convoked
     if spec.entered_this_turn is not None:
         if obj.entered_this_turn(game.turn) != spec.entered_this_turn:
             return False

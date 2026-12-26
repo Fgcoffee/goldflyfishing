@@ -3059,29 +3059,6 @@
            "$": "PlayerFilter"
           },
           "text": "draw"
-         },
-         {
-          "$": "Effect",
-          "amount": {
-           "$": "Value",
-           "filter": {
-            "$": "ObjectFilter",
-            "owner": 1,
-            "zones": {
-             "$set": [
-              1
-             ]
-            }
-           },
-           "kind": 2
-          },
-          "is_targeted": true,
-          "kind": 50,
-          "targets": {
-           "$": "ObjectFilter",
-           "types_any": 36
-          },
-          "text": "deal damage"
          }
         ],
         "condition": {
@@ -3091,6 +3068,29 @@
         },
         "kind": 1,
         "text": "if"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "owner": 1,
+          "zones": {
+           "$set": [
+            1
+           ]
+          }
+         },
+         "kind": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_any": 36
+        },
+        "text": "deal damage"
        }
       ],
       "kind": 0,

@@ -23,7 +23,6 @@ import { Act, prohibited } from "../cr500_turn_structure/restrictions";
 import { castFaceIndex, entwinedModes, promiseGift, putCastTriggers } from "../cr700_additional_rules/paid_costs";
 import { emit } from "../emit";
 import { flag, ir, list, num, str } from "../ir_read";
-import { ZERO_COST } from "../mana/cost";
 import { commanderIdentity } from "../zones";
 import { moveObject } from "../zones";
 import { CastError } from "./cast_error";
@@ -60,7 +59,7 @@ import { putStormTriggers, spliceOnto, takeSpellRiders } from "../dummies";
 import { FREE_CAST, mayPlayAnotherLand, permissionsFollow, permissionsToPlay, PRICED_CAST, priceFor, pricedPermissions, recordUse } from "../play_permissions";
 import type { StandingPermission } from "../cr500_turn_structure/restrictions";
 import { faceCharacteristics } from "./layers";
-import { asItWouldBeCast } from "./total_cost";
+import { asItWouldBeCast, nameOfCost } from "./total_cost";
 import { fromIR } from "../mana/cost";
 import { payCost } from "./paying";
 
@@ -192,10 +191,10 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action, options: 
       ? entwined
       : chooseModes(game, spell, spellEffects(game, spell), playerId, { announced: act.modeChoices });
     // CR 107.3b: without paying the mana cost, the only choice for its X is 0.
-    const announced = act.alternativeCost === FREE_CAST || (price !== null && !flag(price.pays_mana_cost)) ? { ...act, xValue: 0 } : act;
+    const announced = act.alternativeCost === FREE_CAST || (price !== null && !flag(price.pays_mana_cost) && !asksForX(price.cost)) ? { ...act, xValue: 0 } : act;
     spell.xValue = announced.xValue;
     // CR 601.2b-c: which cost was chosen comes first; some targets are there only for it (CR 702.113b).
-    spell.alternativeCostPaid = str(chosenAlternativeCost(game, spell, act)?.keyword);
+    spell.alternativeCostPaid = nameOfCost(chosenAlternativeCost(game, spell, act));
     // CR 601.2c-d: targets, chosen now if the action didn't bring them.
     const chosen = act.targets.length > 0 ? act.targets : chooseTargets(game, spell, targetingEffects(game, spell), playerId);
     validateTargets(game, spell, chosen);
@@ -206,16 +205,8 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action, options: 
     // CR 601.2f: the total cost, only now.
     const total = computeTotalCost(game, spell, playerId, announced, fromCommandZone);
     if (!isPayable(total)) throw new CastError("this spell has no mana cost, so its cost is unpayable"); // CR 118.6
-    // CR 601.2g-h: "without paying its mana cost" skips only the mana.
-    if (spell.castWithoutPaying) {
-      total.base = ZERO_COST;
-      total.increase = 0;
-      total.reduction = 0;
-      total.unpayable = false;
-    }
     pay(game, playerId, total, spell);
     for (const cost of spliced.costs) if (!payCost(game, playerId, cost)) throw new CastError("cannot pay the splice cost");
-    if (spell.castWithoutPaying) spell.manaSpent = 0;
     recordAlternativeCost(game, spell, act);
   } catch (e) {
     if (!(e instanceof CastError)) throw e;

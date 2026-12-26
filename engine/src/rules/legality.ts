@@ -28,11 +28,14 @@ import {
   abilityIsTargeted,
   auraTargetEffect,
   candidatesFor,
+  candidatesForEach,
   distinctTargetsAvailable,
   spellEffects,
-  fromOneGraveyard,
+  enoughTogether,
   targetBounds,
   targetedNodes,
+  slotLikened,
+  slotNaming,
   targetingEffects,
 } from "./cr600_spells_and_abilities/targeting";
 import { applyCostChanges, asItWouldBeCast, cheapestModeCost, payableAlternatives, recordedPayments } from "./cr600_spells_and_abilities/total_cost";
@@ -237,6 +240,13 @@ function alternativeAvailableNow(
   // Miracle: only while its trigger resolves (rules/dummies.ts).
   if (str(alternative.keyword) === "Miracle") return miracleOpenFor(obj);
   if (miracleOpenFor(obj)) return false;
+  // CR 702.143a: for its foretell cost only from exile, once foretold (special_actions.ts).
+  const keyword = str(alternative.keyword).toLowerCase();
+  if (keyword === "foretell") return false;
+  // CR 702.35a: for its madness cost only as its madness trigger resolves (paid_costs.ts).
+  if (keyword === "madness") return false;
+  // CR 702.187b: "as long as you discarded this card this turn".
+  if (keyword === "mayhem" && obj.discardedOnTurn !== game.turn) return false;
   // "As though it had flash if you pay {2} more": at sorcery speed it's cast for its mana cost.
   if (sorcerySpeed && flag(alternative.instant_speed) && flag(alternative.pays_mana_cost)) return false;
   if (sorcerySpeed || flag(alternative.instant_speed)) return true;
@@ -290,6 +300,16 @@ function affordableAlternative(
 function spellTiming(chars: Characteristics): number {
   if (hasType(chars, CardType.INSTANT) || hasKeyword(chars, "Flash")) return Timing.INSTANT;
   return Timing.SORCERY;
+}
+
+/** CR 702.62a, 702.62c: "if you could begin to cast this card by putting it onto the stack from your hand". */
+export function couldBeginToCast(game: Game, playerId: PlayerId, obj: GameObject): boolean {
+  if (prohibited(game, Act.CAST_SPELL, { obj, player: playerId }) !== null) return false;
+  if (!castRestrictionsAllow(game, obj, playerId) || spellLimitReached(game, playerId)) return false;
+  const chars = asItWouldBeCast(game, obj, characteristicsOf(game, obj));
+  if (isLand(chars)) return false;
+  if (spellTiming(chars) !== Timing.SORCERY || hasSorcerySpeed(game, playerId)) return true;
+  return permitted(game, Act.CAST_AS_THOUGH_FLASH, { obj, player: playerId }) !== null;
 }
 
 /** Whether a player could plausibly pay a bare mana cost (special actions: no cost changes). */
@@ -375,11 +395,14 @@ function targetsAvailable(game: Game, obj: GameObject, playerId: PlayerId): bool
     const enchant = auraTargetEffect(characteristicsOf(game, obj));
     if (enchant !== null) nodes.unshift(enchant);
   }
-  for (const node of nodes) {
-    if (targetsAPlayer(node) || targetOptional(node) || includesPlayers(node.targets)) continue; // CR 115.4
+  // "Target creature that player controls", after a target that says who: somebody must have one.
+  const dependent = nodes.map((node, slot) => (slotNaming(nodes, slot) >= 0 || slotLikened(nodes, slot) >= 0) && !targetOptional(node));
+  if (dependent.includes(true) && candidatesForEach(game, obj, nodes, playerId).some((ids, slot) => dependent[slot] && ids.length === 0)) return false;
+  for (const [slot, node] of nodes.entries()) {
+    if (targetsAPlayer(node) || targetOptional(node) || includesPlayers(node.targets) || dependent[slot]) continue; // CR 115.4
     const [fewest] = targetBounds(game, node, playerId, 0, obj.id);
     const found = matchHooks().find(game, node.targets!, { source: obj.id, controller: playerId });
-    if (fromOneGraveyard(game, node, found.map((o) => o.id), undefined, 0).length < Math.max(1, fewest)) return false;
+    if (!enoughTogether(game, node, found.map((o) => o.id), Math.max(1, fewest))) return false;
   }
   if (nodes.some((n) => flag(n.distinct_from_earlier_targets))) {
     return distinctTargetsAvailable(nodes, nodes.map((n) => candidatesFor(game, obj, n, playerId)));

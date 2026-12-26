@@ -771,7 +771,7 @@
            "$": "ObjectFilter",
            "source_only": true
           },
-          "text": "shuffle this into its owner's library",
+          "text": "shuffle into library",
           "zone": 0
          }
         ],

@@ -770,8 +770,6 @@ MATCHES = [
         "cards-to-library-instead-of-graveyard",
         "if a card would be put into enchanted player's graveyard from anywhere, instead that card is revealed and put on the bottom of that player's library",
     ),
-    ("exchange-hand-with-zone", "exchange your hand and graveyard"),
-    ("exchange-hand-with-zone", "exchange your hand and library, then shuffle"),
     ("put-same-counters", "they put the same number and kind of counters on this"),
     ("put-same-counters", "put the same number of each kind of counter on that creature"),
     ("put-same-counters", "put the same number and kind of counters on this"),

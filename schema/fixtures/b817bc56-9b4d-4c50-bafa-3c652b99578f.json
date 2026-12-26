@@ -55,7 +55,7 @@
    "face": 0,
    "face_name": "Ulamog, the Infinite Gyre",
    "card_hash": "b4f3bbd4e3a43e97f3f7c5a57452261c",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -119,9 +119,25 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-triggered-graveyard-into-their",
-       "text": "graveyard into their library ."
+       "kind": 28,
+       "targets": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": [
+          3
+         ]
+        },
+        "owner": 1
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13006
+       },
+       "zone": 0,
+       "keywords": [
+        "shuffle"
+       ],
+       "text": "shuffle into library"
       }
      ],
      "text": "When this is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.",
@@ -136,30 +152,17 @@
        "$": "ObjectFilter",
        "source_only": true
       },
-      "uses_last_known_information": true,
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
       "text": "whenever something is put into a graveyard"
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "When this is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.",
-     "reason": "not fully consumed",
-     "consumed": 14,
-     "remaining": [
-      "graveyard",
-      "into",
-      "their",
-      "library",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

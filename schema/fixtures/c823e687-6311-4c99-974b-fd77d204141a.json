@@ -52,7 +52,7 @@
    "face": 0,
    "face_name": "Timetwister",
    "card_hash": "7c7b872dc90546763fc527f25cf677cf",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -60,40 +60,46 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-plain-hand-and-graveyard",
-       "text": "hand and graveyard into their library , then draws seven cards ."
+       "kind": 28,
+       "targets": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": [
+          1,
+          3
+         ]
+        },
+        "owner": 1
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "zone": 0,
+       "keywords": [
+        "shuffle"
+       ],
+       "text": "shuffle into library"
+      },
+      {
+       "$": "Effect",
+       "kind": 20,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 7
+       },
+       "text": "draw"
       }
      ],
      "text": "Each player shuffles their hand and graveyard into their library, then draws seven cards."
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Each player shuffles their hand and graveyard into their library, then draws seven cards.",
-     "reason": "not fully consumed",
-     "consumed": 4,
-     "remaining": [
-      "hand",
-      "and",
-      "graveyard",
-      "into",
-      "their",
-      "library",
-      ",",
-      "then",
-      "draws",
-      "seven",
-      "cards",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

@@ -11,7 +11,7 @@ import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { flag, ir, list, num } from "../ir_read";
 import { constantOf, includesPlayers, isTargeted, targetOptional, targetsAPlayer, walk } from "./effect_props";
-import { candidatesFor, distinctTargetsAvailable, fromOneGraveyard, targetablePlayers, targetBounds, targetedNodes } from "./targeting";
+import { candidatesForEach, distinctTargetsAvailable, enoughTogether, targetablePlayers, targetBounds, targetedNodes } from "./targeting";
 
 const CHOOSE_MODE: number = ir("EffectKind.CHOOSE_MODE");
 
@@ -62,12 +62,13 @@ export function noteChosenModes(game: Game, source: ObjectId, effects: readonly 
 }
 
 function modeIsChoosable(game: Game, source: GameObject | null, mode: Effect, player: PlayerId): boolean {
-  for (const node of walk(mode)) {
-    if (!isTargeted(node)) continue;
+  const nodes = [...walk(mode)].filter(isTargeted);
+  const candidates = source === null ? [] : candidatesForEach(game, source, nodes, player);
+  for (const [slot, node] of nodes.entries()) {
     // "Up to one" is satisfiable with none; a player is always there (CR 115.4).
     if (targetOptional(node) || includesPlayers(node.targets)) continue;
     if (source !== null) {
-      if (!enoughToTarget(game, source, node, player)) return false;
+      if (!enoughToTarget(game, source, node, player, candidates[slot]!)) return false;
       continue;
     }
     // The source is gone (a dies-trigger): the filters alone decide.
@@ -170,9 +171,9 @@ function cleanedModes(picked: readonly number[], available: readonly number[], m
 }
 
 /** CR 601.2c: "two target creatures" needs two. */
-function enoughToTarget(game: Game, source: GameObject, node: Effect, player: PlayerId): boolean {
+function enoughToTarget(game: Game, source: GameObject, node: Effect, player: PlayerId, candidates: readonly number[]): boolean {
   const [fewest] = targetBounds(game, node, player, 0, source.id);
-  return fromOneGraveyard(game, node, candidatesFor(game, source, node, player), undefined, 0).length >= Math.max(1, fewest);
+  return enoughTogether(game, node, candidates, Math.max(1, fewest));
 }
 
 /** CR 602.2b / 601.2c: an ability needing a target needs a legal one (one legal mode suffices). */
@@ -181,10 +182,11 @@ export function abilityTargetsAvailable(game: Game, source: GameObject, ability:
   const modal = modalEffect(effects);
   if (modal !== null && legalModes(game, source, modal, player).length === 0) return false;
   const nodes = targetedNodes(effects, [], { game, controller: player, source });
-  for (const node of nodes) {
-    if (targetOptional(node) || includesPlayers(node.targets)) continue;
-    if (!enoughToTarget(game, source, node, player)) return false;
+  const candidates = candidatesForEach(game, source, nodes, player);
+  for (const [slot, node] of nodes.entries()) {
+    if (targetOptional(node) || (includesPlayers(node.targets) && candidates[slot]!.length > 0)) continue;
+    if (!enoughToTarget(game, source, node, player, candidates[slot]!)) return false;
   }
   if (!nodes.some((n) => flag(n.distinct_from_earlier_targets))) return true;
-  return distinctTargetsAvailable(nodes, nodes.map((n) => candidatesFor(game, source, n, player)));
+  return distinctTargetsAvailable(nodes, candidates);
 }

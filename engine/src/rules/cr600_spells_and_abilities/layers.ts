@@ -18,6 +18,7 @@ import { DEFAULTS as IR_DEFAULTS } from "../../ir/defaults";
 import type { CardDef } from "../../kernel/card";
 import { CardType, Color, Layer, Layout, Supertype, Zone } from "../../kernel/enums";
 import { endWhatIsNoLongerYours } from "./durations";
+import { asGivenTo } from "./own_mana_cost";
 import type { CardTypeLine, FaceDef } from "../../kernel/card";
 import { printedNumber } from "../../kernel/card";
 import { BoardRead, noteBoardRead, type ContinuousEffect, type Game } from "../../kernel/game";
@@ -1159,7 +1160,7 @@ export function applyEffect(game: Game, obj: GameObject, current: Characteristic
       return withTypeLine(stripped, line);
     }
     case EK.GRANT_ABILITY: {
-      const granted = [...list(effect.granted_abilities), ...strs(effect.keywords).map(keywordAbility)];
+      const granted = [...list(effect.granted_abilities).map((a) => asGivenTo(a, current)), ...strs(effect.keywords).map(keywordAbility)];
       return replaceCharacteristics(current, { abilities: [...current.abilities, ...granted] });
     }
     case EK.REMOVE_ABILITIES: {

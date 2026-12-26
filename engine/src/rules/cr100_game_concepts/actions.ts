@@ -31,6 +31,7 @@ import { commanderIdentity } from "../zones";
 import { combatRemove, type Combat } from "../cr500_turn_structure/combat";
 import { hasKeyword, hasType, keywordAbilities, type Characteristics } from "../cr200_parts_of_a_card/characteristics";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
+import { madnessCost, putMadnessTrigger } from "../cr700_additional_rules/paid_costs";
 import { initiativeLeftTheGame, monarchLeftTheGame } from "../cr700_additional_rules/designations";
 import { endWhileSourceTapped } from "../cr600_spells_and_abilities/durations";
 import { moveObject, removeFromZone } from "../zones";
@@ -113,7 +114,15 @@ export function drawSingle(game: Game, playerId: PlayerId, applied: ReadonlySet<
 /** CR 701.9: discard a card. */
 export function discard(game: Game, obj: GameObject, options: { source?: ObjectId } = {}): GameObject {
   emit(game, event(EventKind.DISCARDED, { objectId: obj.id, player: obj.owner, source: options.source ?? NO_OBJECT }));
-  return moveObject(game, obj, Zone.GRAVEYARD, { toPlayer: obj.owner });
+  const madness = madnessCost(game, obj);
+  if (madness !== null) {
+    const exiled = moveObject(game, obj, Zone.EXILE, { toPlayer: obj.owner }); // CR 702.35a
+    if (exiled.zone === Zone.EXILE) putMadnessTrigger(game, exiled, madness);
+    return exiled;
+  }
+  const discarded = moveObject(game, obj, Zone.GRAVEYARD, { toPlayer: obj.owner });
+  discarded.discardedOnTurn = game.turn; // CR 702.187b
+  return discarded;
 }
 
 /** CR 701.17: mill cards. Returns how many. */

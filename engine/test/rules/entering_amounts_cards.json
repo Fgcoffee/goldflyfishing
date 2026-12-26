@@ -516,9 +516,33 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "player-moves-own-objects",
-        "text": "target opponent exiles the top half of their library, rounded up."
+        "amount": {
+         "$": "Value",
+         "kind": 14,
+         "operands": [
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "owner": 4,
+            "zones": {
+             "$set": [
+              0
+             ]
+            }
+           },
+           "kind": 2
+          }
+         ]
+        },
+        "from_zone": 0,
+        "is_targeted": true,
+        "kind": 30,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 5
+        },
+        "text": "exile from the top of a library"
        }
       ],
       "kind": 2,

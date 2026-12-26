@@ -130,10 +130,14 @@ export function pay(game: Game, playerId: PlayerId, total: TotalCost, context: G
 
     const onStack = context !== null && context.zone === Zone.STACK;
     // CR 601.2h, 702.51a, 702.66a: the mana actually spent.
-    if (onStack) context!.manaSpent = Math.max(0, payment.mana.reduce((t, [, n]) => t + n, 0) - helpedWith);
+    if (onStack) {
+      context!.manaSpent = Math.max(0, payment.mana.reduce((t, [, n]) => t + n, 0) - helpedWith);
+      // CR 702.51a, 702.126a: a creature tapped for convoke pays for mana; it isn't mana.
+      context!.manaPaid = payment.mana.filter(([kind, n]) => n > 0 && kind.from !== HELPED).map(([kind, n]) => ({ color: kind.color, amount: n, from: kind.from }));
+    }
     for (const [kind, amount] of payment.mana) {
       removeMana(p.manaPool, kind, amount);
-      if (amount > 0 && onStack) context!.manaSpentColors |= kind.color; // CR 702.44a, converge
+      if (amount > 0 && onStack && kind.from !== HELPED) context!.manaSpentColors |= kind.color; // CR 702.44a, converge
       // "When that mana is spent to cast ..." (Path of Ancestry; rules/dummies.ts).
       if (amount > 0 && onStack && kind.spentRider !== null) manaSpentOn(game, playerId, context!, kind.spentRider, amount);
     }
@@ -155,6 +159,9 @@ export function manaPayable(game: Game, playerId: PlayerId, cost: ManaCost, spel
   const left = helperCapacity(game, spell, playerId) ? costLeftForSources(game, spell, playerId, cost) : cost;
   return canProduceFor(game, playerId, left, { spell });
 }
+
+/** `ManaKind.from` of what convoke, improvise and delve pay with. */
+const HELPED = "helped";
 
 /** Which keyword draws on which resource, and whether its mana takes the source's colour. */
 const COST_HELPERS: readonly [string, "creature" | "artifact" | "graveyard", boolean][] = [
@@ -200,7 +207,7 @@ function payWithHelpers(game: Game, playerId: PlayerId, cost: ManaCost, context:
       if (shortfall <= 0) return paid;
       if (resource === "graveyard") {
         exile(game, source, { source: context.id }); // CR 607.2a: "each card exiled with it" (Murktide Regent)
-        addMana(p.manaPool, manaKind(Color.NONE), 1);
+        addMana(p.manaPool, manaKind(Color.NONE, { from: HELPED }), 1);
       } else {
         source.tapped = true;
         boardStateChanged(game, BoardRead.TAPPED);
@@ -209,7 +216,8 @@ function payWithHelpers(game: Game, playerId: PlayerId, cost: ManaCost, context:
           const own = chars(game, source).colors as number;
           colour = own ? (lowestBit(own) as Color) : undefined;
         }
-        addMana(p.manaPool, manaKind(colour ?? Color.NONE), 1);
+        addMana(p.manaPool, manaKind(colour ?? Color.NONE, { from: HELPED }), 1);
+        if (coloured) context.convokedBy = [...context.convokedBy, source.id];
       }
       shortfall -= 1;
       paid += 1;
