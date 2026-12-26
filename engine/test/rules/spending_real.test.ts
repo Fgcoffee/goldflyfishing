@@ -84,6 +84,15 @@ describe("spells", () => {
     expect(mayCast(b, b.hand("Grizzly Bears"))).toBe(false);
     expect(canPayCost(b.game, 0, { $: "Cost", components: [{ $: "CostComponent", kind: 0, mana: parseCost("{2}") }] } as never)).toBe(true); // an attack tax
   });
+  it("Tournament Grounds: the restriction is on each of its colours", () => {
+    const [b, [grounds]] = having("Tournament Grounds");
+    expect(mayCast(b, b.hand("Shock"))).toBe(false); // {R}, but no Knight
+    expect(mayCast(b, b.hand("Isamaru, Hound of Konda"))).toBe(false);
+    expect(mayCast(b, b.hand("Steelclaw Lance"))).toBe(false); // {B}{R}: one is missing
+    addMana(player(b.game, 0).manaPool, manaKind(4), 1);
+    expect(mayCast(b, b.hand("Steelclaw Lance"))).toBe(true);
+    expect(grounds!.tapped).toBe(false);
+  });
   it("Troyan: mana value 5 or greater, or an {X} in the cost", () => {
     const [b, [troyan]] = having("Troyan, Gutsy Explorer");
     tapFor(b, troyan!);

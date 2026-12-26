@@ -624,10 +624,10 @@ def test_spell_that_doesnt_share_a_creature_type():
     )
     assert whole
     assert t.subject.shares == "creature type" and t.subject.shares_none
-    yours, graveyard = t.subject.shares_with
-    assert yours.zones == frozenset({Zone.BATTLEFIELD}) or not yours.zones
-    assert graveyard.zones == frozenset({Zone.GRAVEYARD})
-    assert yours.count is None and graveyard.count is None
+    (both,) = t.subject.shares_with
+    assert both.zones == frozenset({Zone.BATTLEFIELD, Zone.GRAVEYARD})
+    assert both.controller is ControllerRelation.YOU
+    assert both.count is None
 
 
 def test_spell_that_doesnt_share_a_creature_type_unreadable_noun():

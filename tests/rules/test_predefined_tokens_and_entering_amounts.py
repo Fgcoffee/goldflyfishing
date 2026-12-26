@@ -47,3 +47,15 @@ def test_counted_counters_as_it_enters(box):
     box.put("Golgari Grave-Troll", "battlefield", 0)
     [troll] = _named(box, "Golgari Grave-Troll")
     assert troll.counter_count("+1/+1") == 3
+
+
+def test_the_engines_copy_is_current(card_db):
+    from pathlib import Path
+
+    from mtgfish.ir.predefined_tokens import predefined_tokens_typescript
+
+    card_db.registry()
+    generated = Path(__file__).resolve().parents[2] / "engine" / "src" / "ir" / "predefined_tokens.ts"
+    assert generated.read_text(encoding="utf-8") == predefined_tokens_typescript(), (
+        "run `python -m mtgfish.tools.ir_export tokens`"
+    )

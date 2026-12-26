@@ -4473,6 +4473,20 @@
            "{C}",
            "{C}"
           ],
+          "mana_restriction": {
+           "$": "SpendOnlyOn",
+           "filter": {
+            "$": "ObjectFilter",
+            "is_ability": false,
+            "zones": {
+             "$set": [
+              4
+             ]
+            }
+           },
+           "forbids": true,
+           "key": "anything but cast spells"
+          },
           "players": {
            "$": "PlayerFilter"
           },
@@ -4869,6 +4883,23 @@
               "mana_produced": [
                "{U}"
               ],
+              "mana_restriction": {
+               "$": "SpendOnlyOn",
+               "filter": {
+                "$": "ObjectFilter",
+                "is_ability": false,
+                "types_any": 192,
+                "zones": {
+                 "$set": [
+                  4
+                 ]
+                }
+               },
+               "key": "to cast an instant or sorcery spell or to gain a Class level",
+               "purposes": [
+                "class level"
+               ]
+              },
               "players": {
                "$": "PlayerFilter"
               },
@@ -4885,6 +4916,23 @@
               "mana_produced": [
                "{R}"
               ],
+              "mana_restriction": {
+               "$": "SpendOnlyOn",
+               "filter": {
+                "$": "ObjectFilter",
+                "is_ability": false,
+                "types_any": 192,
+                "zones": {
+                 "$set": [
+                  4
+                 ]
+                }
+               },
+               "key": "to cast an instant or sorcery spell or to gain a Class level",
+               "purposes": [
+                "class level"
+               ]
+              },
               "players": {
                "$": "PlayerFilter"
               },
@@ -5319,5 +5367,218 @@
   "ir_version": 2,
   "name": "Ulamog, the Ceaseless Hunger",
   "oracle_id": "0bfa4512-e35a-4c93-b324-80ec659f5a97"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 13,
+   "commander_legal": true,
+   "edhrec_rank": 12059,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Tournament Grounds",
+     "oracle_text": "{T}: Add {C}.\n{T}: Add {R}, {W}, or {B}. Spend this mana only to cast a Knight or Equipment spell.",
+     "produced_mana": [
+      "B",
+      "C",
+      "R",
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Tournament Grounds",
+   "oracle_id": "a3ed5d7f-c554-4d46-86e5-7bb8df2693f6",
+   "scryfall_uri": "https://scryfall.com/card/eld/248/tournament-grounds?utm_source=api"
+  },
+  "card_hash": "86e394b2766b523b88a10d420ba257b9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "colors": 8,
+          "kind": 120,
+          "mana_produced": [
+           "{R}"
+          ],
+          "mana_restriction": {
+           "$": "SpendOnlyOn",
+           "filter": {
+            "$": "ObjectFilter",
+            "is_ability": false,
+            "subtypes_any": [
+             "Knight",
+             "Equipment"
+            ],
+            "zones": {
+             "$set": [
+              4
+             ]
+            }
+           },
+           "key": "to cast a Knight or Equipment spell"
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add {R}"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "colors": 1,
+          "kind": 120,
+          "mana_produced": [
+           "{W}"
+          ],
+          "mana_restriction": {
+           "$": "SpendOnlyOn",
+           "filter": {
+            "$": "ObjectFilter",
+            "is_ability": false,
+            "subtypes_any": [
+             "Knight",
+             "Equipment"
+            ],
+            "zones": {
+             "$set": [
+              4
+             ]
+            }
+           },
+           "key": "to cast a Knight or Equipment spell"
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add {W}"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "colors": 4,
+          "kind": 120,
+          "mana_produced": [
+           "{B}"
+          ],
+          "mana_restriction": {
+           "$": "SpendOnlyOn",
+           "filter": {
+            "$": "ObjectFilter",
+            "is_ability": false,
+            "subtypes_any": [
+             "Knight",
+             "Equipment"
+            ],
+            "zones": {
+             "$set": [
+              4
+             ]
+            }
+           },
+           "key": "to cast a Knight or Equipment spell"
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add {B}"
+         }
+        ],
+        "kind": 3,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add one of several"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {R}, {W}, or {B}. Spend this mana only to cast a Knight or Equipment spell."
+     }
+    ],
+    "card_hash": "86e394b2766b523b88a10d420ba257b9",
+    "face": 0,
+    "face_name": "Tournament Grounds",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Tournament Grounds",
+    "oracle_id": "a3ed5d7f-c554-4d46-86e5-7bb8df2693f6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Tournament Grounds",
+  "oracle_id": "a3ed5d7f-c554-4d46-86e5-7bb8df2693f6"
  }
 ]

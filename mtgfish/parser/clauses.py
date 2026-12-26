@@ -934,14 +934,15 @@ def _attach_mana_restriction(effects: list[Effect]) -> list[Effect]:
     if rider is None:
         return effects
 
-    out: list[Effect] = []
-    for effect in effects:
-        if effect is rider:
-            continue
+    def restricted(effect: Effect) -> Effect:
         if effect.kind is EffectKind.ADD_MANA:
-            effect = replace(effect, mana_restriction=rider.mana_restriction)
-        out.append(effect)
-    return out or effects
+            return replace(effect, mana_restriction=rider.mana_restriction)
+        if effect.kind in (EffectKind.CHOOSE_MODE, EffectKind.OPTIONAL, EffectKind.SEQUENCE):
+            # "Add {R}, {W}, or {B}. Spend this mana only to ..."
+            return replace(effect, children=tuple(map(restricted, effect.children)))
+        return effect
+
+    return [restricted(effect) for effect in effects if effect is not rider] or effects
 
 
 def _unless_tail(stream: Stream, effect: Effect) -> Effect | None:
