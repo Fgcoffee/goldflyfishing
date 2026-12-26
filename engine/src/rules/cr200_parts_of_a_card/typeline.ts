@@ -243,7 +243,7 @@ export function typeLineText(line: TypeLine): string {
 
 const BUILTIN_KINDS: ReadonlyMap<CardType, ReadonlySet<string>> = new Map([
   [CardType.LAND, new Set(["Plains", "Island", "Swamp", "Mountain", "Forest", "Wastes", "Desert", "Gate", "Lair", "Locus", "Mine", "Power-Plant", "Tower", "Urza's", "Cave", "Sphere", "Town", "Planet"])],
-  [CardType.ARTIFACT, new Set(["Equipment", "Vehicle", "Food", "Clue", "Treasure", "Blood", "Gold", "Map", "Powerstone", "Incubator", "Fortification", "Contraption", "Attraction", "Junk", "Spacecraft", "Bobblehead", "Lander", "Infinity", "Stone", "Terminus"])],
+  [CardType.ARTIFACT, new Set(["Equipment", "Vehicle", "Food", "Clue", "Treasure", "Blood", "Gold", "Map", "Powerstone", "Incubator", "Fortification", "Contraption", "Attraction", "Junk", "Spacecraft", "Bobblehead", "Lander", "Mutagen", "Vibranium", "Book", "Infinity", "Stone", "Terminus"])],
   [CardType.ENCHANTMENT, new Set(["Aura", "Saga", "Class", "Case", "Room", "Shrine", "Curse", "Cartouche", "Background", "Role", "Rune", "Shard", "Plan"])],
   [CardType.INSTANT | CardType.SORCERY, new Set(["Adventure", "Arcane", "Lesson", "Trap", "Omen", "Chorus"])],
   [CardType.BATTLE, new Set(["Siege"])],

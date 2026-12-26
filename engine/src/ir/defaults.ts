@@ -18,7 +18,7 @@ export const DEFAULTS: Record<string, Record<string, unknown>> = {
   AlternativeCost: {"from_zone": null, "condition": null, "instant_speed": false, "enters_tapped_and_attacking": false, "pays_mana_cost": false, "keyword": "", "text": ""},
   ManaCost: {"symbols": []},
   ManaSymbol: {"colors": 0, "generic": 0, "text": ""},
-  SpendOnlyOn: {"filter": null},
+  SpendOnlyOn: {"filter": null, "abilities": null, "purposes": [], "forbids": false},
   Restriction: {"subject": null, "players": null, "source": 0, "controller": -1, "condition": {"$": "Condition"}, "counterpart": null, "text": "", "duration": 0, "created_turn": 0, "per_turn": 0, "without_paying": false, "any_mana": false, "exile_after": false},
   ParseFailure: {"consumed": 0, "remaining": [], "rule": ""},
   CardDef: {"edhrec_rank": null, "scryfall_uri": "", "attraction_lights": []},

@@ -1,0 +1,2548 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 9304,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Amass",
+      "Treasure"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Swarming of Moria",
+     "oracle_text": "Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nAmass Orcs 2. (Put two +1/+1 counters on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Swarming of Moria",
+   "oracle_id": "c96402dc-1509-4136-bbfd-c86a85e3ee6f",
+   "scryfall_uri": "https://scryfall.com/card/ltr/150/swarming-of-moria?utm_source=api"
+  },
+  "card_hash": "a7661ede2c8ae32fb784752db5a16797",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "subtypes": [
+          "Treasure"
+         ],
+         "types": 1
+        }
+       }
+      ],
+      "kind": 0,
+      "text": "Create a Treasure token."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "keywords": [
+         "Orc"
+        ],
+        "kind": 303,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "amass"
+       }
+      ],
+      "kind": 0,
+      "text": "Amass Orcs 2."
+     }
+    ],
+    "card_hash": "a7661ede2c8ae32fb784752db5a16797",
+    "face": 0,
+    "face_name": "Swarming of Moria",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Swarming of Moria",
+    "oracle_id": "c96402dc-1509-4136-bbfd-c86a85e3ee6f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Swarming of Moria",
+  "oracle_id": "c96402dc-1509-4136-bbfd-c86a85e3ee6f"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 806,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Food"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Gilded Goose",
+     "oracle_text": "Flying\nWhen this creature enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\n{1}{G}, {T}: Create a Food token.\n{T}, Sacrifice a Food: Add one mana of any color.",
+     "power": "0",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bird"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Gilded Goose",
+   "oracle_id": "f2f09757-1931-47c0-a5f0-39280445489d",
+   "scryfall_uri": "https://scryfall.com/card/soc/269/gilded-goose?utm_source=api"
+  },
+  "card_hash": "90a1c795f9bac890838c59b7038a6ec1",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "subtypes": [
+          "Food"
+         ],
+         "types": 1
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, create a Food token.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "subtypes": [
+          "Food"
+         ],
+         "types": 1
+        }
+       }
+      ],
+      "kind": 1,
+      "text": "{1}{G}, {T}: Create a Food token."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "subtypes_all": [
+           "Food"
+          ]
+         },
+         "kind": 10,
+         "text": "sacrifice"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 31,
+        "kind": 120,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add mana of any color"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}, Sacrifice a Food: Add one mana of any color."
+     }
+    ],
+    "card_hash": "90a1c795f9bac890838c59b7038a6ec1",
+    "face": 0,
+    "face_name": "Gilded Goose",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Gilded Goose",
+    "oracle_id": "f2f09757-1931-47c0-a5f0-39280445489d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Gilded Goose",
+  "oracle_id": "f2f09757-1931-47c0-a5f0-39280445489d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 7020,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Investigate"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Thraben Inspector",
+     "oracle_text": "When this creature enters, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+     "power": "1",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Soldier"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Thraben Inspector",
+   "oracle_id": "caa02547-66e3-4e27-a2d3-5e94f3e7a069",
+   "scryfall_uri": "https://scryfall.com/card/inr/45/thraben-inspector?utm_source=api"
+  },
+  "card_hash": "4dcadeb20cee2918cf43757d4b474215",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "investigate",
+        "token": {
+         "$": "TokenSpec",
+         "subtypes": [
+          "Clue"
+         ],
+         "types": 1
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, investigate.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "4dcadeb20cee2918cf43757d4b474215",
+    "face": 0,
+    "face_name": "Thraben Inspector",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Thraben Inspector",
+    "oracle_id": "caa02547-66e3-4e27-a2d3-5e94f3e7a069"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Thraben Inspector",
+  "oracle_id": "caa02547-66e3-4e27-a2d3-5e94f3e7a069"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 5252,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Voldaren Epicure",
+     "oracle_text": "When this creature enters, it deals 1 damage to each opponent. Create a Blood token. (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Vampire"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Voldaren Epicure",
+   "oracle_id": "cef82674-1f61-407b-801b-a76a3803e598",
+   "scryfall_uri": "https://scryfall.com/card/inr/182/voldaren-epicure?utm_source=api"
+  },
+  "card_hash": "448e8517c22da7bbf19c0c3feba1b47a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 3
+        },
+        "text": "deal damage"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "subtypes": [
+          "Blood"
+         ],
+         "types": 1
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, it deals 1 damage to each opponent. Create a Blood token.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "448e8517c22da7bbf19c0c3feba1b47a",
+    "face": 0,
+    "face_name": "Voldaren Epicure",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Voldaren Epicure",
+    "oracle_id": "cef82674-1f61-407b-801b-a76a3803e598"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Voldaren Epicure",
+  "oracle_id": "cef82674-1f61-407b-801b-a76a3803e598"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 24,
+   "commander_legal": true,
+   "edhrec_rank": 12190,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 24,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Sarinth Greatwurm",
+     "oracle_text": "Trample\nWhenever a land enters, create a tapped Powerstone token. (It's an artifact with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")",
+     "power": "7",
+     "produced_mana": [
+      "C"
+     ],
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Wurm"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Sarinth Greatwurm",
+   "oracle_id": "5b5b9390-bb3a-4f71-809a-cfe2a6566b59",
+   "scryfall_uri": "https://scryfall.com/card/bro/220/sarinth-greatwurm?utm_source=api"
+  },
+  "card_hash": "38670266ef1eeecb4db920e38327e79c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "enters_tapped": true,
+         "subtypes": [
+          "Powerstone"
+         ],
+         "types": 1
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a land enters, create a tapped Powerstone token.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "types_all": 16
+       },
+       "text": "whenever something enters"
+      }
+     }
+    ],
+    "card_hash": "38670266ef1eeecb4db920e38327e79c",
+    "face": 0,
+    "face_name": "Sarinth Greatwurm",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sarinth Greatwurm",
+    "oracle_id": "5b5b9390-bb3a-4f71-809a-cfe2a6566b59"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sarinth Greatwurm",
+  "oracle_id": "5b5b9390-bb3a-4f71-809a-cfe2a6566b59"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 11966,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Sami's Curiosity",
+     "oracle_text": "You gain 2 life. Create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Sami's Curiosity",
+   "oracle_id": "5f532b7f-cb76-4be7-b361-0106c561dcb2",
+   "scryfall_uri": "https://scryfall.com/card/eoe/203/samis-curiosity?utm_source=api"
+  },
+  "card_hash": "d246d933ab1ffc56b94b4dd3c492d50a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 51,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "gain life"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "subtypes": [
+          "Lander"
+         ],
+         "types": 1
+        }
+       }
+      ],
+      "kind": 0,
+      "text": "You gain 2 life. Create a Lander token."
+     }
+    ],
+    "card_hash": "d246d933ab1ffc56b94b4dd3c492d50a",
+    "face": 0,
+    "face_name": "Sami's Curiosity",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sami's Curiosity",
+    "oracle_id": "5f532b7f-cb76-4be7-b361-0106c561dcb2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sami's Curiosity",
+  "oracle_id": "5f532b7f-cb76-4be7-b361-0106c561dcb2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 7157,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Partner",
+      "Double"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Raphael, the Muscle",
+     "oracle_text": "Double all damage that creatures you control with counters on them would deal.\nWhen Raphael enters, create a Mutagen token.\nPartner—Character select (You can have two commanders if both have this ability.)",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Mutant",
+       "Ninja",
+       "Turtle"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Raphael, the Muscle",
+   "oracle_id": "22008c3b-6e15-41cc-a15c-7871495191aa",
+   "scryfall_uri": "https://scryfall.com/card/tmc/4/raphael-the-muscle?utm_source=api"
+  },
+  "card_hash": "4e191835da135181964ab4cce0a389fe",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "damage_source": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "counter_constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "has_counter": "*",
+         "types_all": 4
+        },
+        "duration": 0,
+        "kind": 153,
+        "multiplier": 2,
+        "replacement_kind": 5,
+        "text": "replacement: change the amount"
+       }
+      ],
+      "kind": 3,
+      "text": "Double all damage that creatures you control with counters on them would deal."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "subtypes": [
+          "Mutagen"
+         ],
+         "types": 1
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "When this enters, create a Mutagen token.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      "keyword": "Partner",
+      "kind": 3,
+      "text": "Partner - Character select"
+     }
+    ],
+    "card_hash": "4e191835da135181964ab4cce0a389fe",
+    "face": 0,
+    "face_name": "Raphael, the Muscle",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Raphael, the Muscle",
+    "oracle_id": "22008c3b-6e15-41cc-a15c-7871495191aa"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Raphael, the Muscle",
+  "oracle_id": "22008c3b-6e15-41cc-a15c-7871495191aa"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 20,
+   "commander_legal": true,
+   "edhrec_rank": 21954,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 20,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Enkira, Hostile Scavenger",
+     "oracle_text": "When Enkira, Hostile Scavenger enters, create two Walker tokens. (They're 2/2 black Zombie creatures.)\nAs long as Enkira is equipped, it must be blocked if able.\nWhenever Enkira and at least two Zombies attack, Enkira gains indestructible until end of turn.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Warrior"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Enkira, Hostile Scavenger",
+   "oracle_id": "558fd7a9-9b39-4c82-b909-5febf55dc010",
+   "scryfall_uri": "https://scryfall.com/card/slx/20/enkira-hostile-scavenger?utm_source=api"
+  },
+  "card_hash": "119c3ca5ac447a19c36d1ec006cf3a61",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 4,
+         "name": "Walker",
+         "power": {
+          "$": "Value",
+          "constant": 2
+         },
+         "subtypes": [
+          "Zombie"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 2
+         }
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "When this enters, create two Walker tokens.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "must-be-blocked-described",
+        "text": "As long as this is equipped, it must be blocked if able."
+       }
+      ],
+      "kind": 3,
+      "text": "As long as this is equipped, it must be blocked if able."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-trigger-this-and-at",
+        "text": "Whenever this and at least two Zombies attack"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "indestructible",
+          "kind": 3,
+          "text": "indestructible"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gains indestructible"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this and at least two Zombies attack, this gains indestructible until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "text": "Whenever this and at least two Zombies attack"
+      }
+     }
+    ],
+    "card_hash": "119c3ca5ac447a19c36d1ec006cf3a61",
+    "face": 0,
+    "face_name": "Enkira, Hostile Scavenger",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "reason": "unreadable trigger condition",
+      "remaining": [
+       "Whenever",
+       "this",
+       "and",
+       "at",
+       "least",
+       "two",
+       "Zombies",
+       "attack",
+       ",",
+       "this",
+       "gains",
+       "indestructible",
+       "until",
+       "end",
+       "of",
+       "turn",
+       "."
+      ],
+      "rule": "trigger",
+      "text": "Whenever this and at least two Zombies attack, this gains indestructible until end of turn."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Enkira, Hostile Scavenger",
+    "oracle_id": "558fd7a9-9b39-4c82-b909-5febf55dc010"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Enkira, Hostile Scavenger",
+  "oracle_id": "558fd7a9-9b39-4c82-b909-5febf55dc010"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 3,
+   "commander_legal": true,
+   "edhrec_rank": 3502,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Restless Anchorage",
+     "oracle_text": "This land enters tapped.\n{T}: Add {W} or {U}.\n{1}{W}{U}: Until end of turn, this land becomes a 2/3 white and blue Bird creature with flying. It's still a land.\nWhenever this land attacks, create a Map token.",
+     "produced_mana": [
+      "U",
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Restless Anchorage",
+   "oracle_id": "91320daf-f69c-4350-b0fc-4bb37a6904b1",
+   "scryfall_uri": "https://scryfall.com/card/frc/81/restless-anchorage?utm_source=api"
+  },
+  "card_hash": "050bc81fe3d6e1917d3504265460961f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 70,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "enters tapped"
+       }
+      ],
+      "kind": 3,
+      "text": "This land enters tapped."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "colors": 1,
+          "kind": 120,
+          "mana_produced": [
+           "{W}"
+          ],
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add {W}"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "colors": 2,
+          "kind": 120,
+          "mana_produced": [
+           "{U}"
+          ],
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add {U}"
+         }
+        ],
+        "kind": 3,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add one of several"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {W} or {U}."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 1,
+            "kind": 2,
+            "text": "{W}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 2,
+            "kind": 2,
+            "text": "{U}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "duration": 1,
+            "keywords": [
+             "Bird"
+            ],
+            "kind": 146,
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "becomes",
+            "types": 4
+           },
+           {
+            "$": "Effect",
+            "colors": 3,
+            "duration": 1,
+            "kind": 145,
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "becomes that color"
+           },
+           {
+            "$": "Effect",
+            "duration": 1,
+            "granted_abilities": [
+             {
+              "$": "Ability",
+              "keyword": "flying",
+              "kind": 3,
+              "text": "flying"
+             }
+            ],
+            "kind": 143,
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "and has flying"
+           },
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 2
+            },
+            "amount2": {
+             "$": "Value",
+             "constant": 3
+            },
+            "duration": 1,
+            "kind": 141,
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "base power and toughness"
+           }
+          ],
+          "duration": 1,
+          "kind": 0,
+          "text": "becomes"
+         }
+        ],
+        "duration": 1,
+        "kind": 0,
+        "text": "for a duration"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}{W}{U}: Until end of turn, this land becomes a 2/3 white and blue Bird creature with flying. It's still a land."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "subtypes": [
+          "Map"
+         ],
+         "types": 1
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this land attacks, create a Map token.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     }
+    ],
+    "card_hash": "050bc81fe3d6e1917d3504265460961f",
+    "face": 0,
+    "face_name": "Restless Anchorage",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Restless Anchorage",
+    "oracle_id": "91320daf-f69c-4350-b0fc-4bb37a6904b1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Restless Anchorage",
+  "oracle_id": "91320daf-f69c-4350-b0fc-4bb37a6904b1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 6790,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Partner"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Donatello, the Brains",
+     "oracle_text": "If one or more tokens would be created under your control, those tokens plus a Mutagen token are created instead.\nPartner—Character select (You can have two commanders if both have this ability.)",
+     "power": "2",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Mutant",
+       "Ninja",
+       "Turtle"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Donatello, the Brains",
+   "oracle_id": "1ba2f763-5895-4663-b38f-95591ebb2ef4",
+   "scryfall_uri": "https://scryfall.com/card/tmc/2/donatello-the-brains?utm_source=api"
+  },
+  "card_hash": "a4c8d37935d43d505e45e4b32274505d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "extra-tokens-instead",
+        "text": "If one or more tokens would be created under your control, those tokens plus a Mutagen token are created instead."
+       }
+      ],
+      "kind": 3,
+      "text": "If one or more tokens would be created under your control, those tokens plus a Mutagen token are created instead."
+     },
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      "keyword": "Partner",
+      "kind": 3,
+      "text": "Partner - Character select"
+     }
+    ],
+    "card_hash": "a4c8d37935d43d505e45e4b32274505d",
+    "face": 0,
+    "face_name": "Donatello, the Brains",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Donatello, the Brains",
+    "oracle_id": "1ba2f763-5895-4663-b38f-95591ebb2ef4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Donatello, the Brains",
+  "oracle_id": "1ba2f763-5895-4663-b38f-95591ebb2ef4"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 2229,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Shock",
+     "oracle_text": "Shock deals 2 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Shock",
+   "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+   "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+  },
+  "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to any target."
+     }
+    ],
+    "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+    "face": 0,
+    "face_name": "Shock",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shock",
+    "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shock",
+  "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 1,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Sol Ring",
+     "oracle_text": "{T}: Add {C}{C}.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Sol Ring",
+   "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+   "scryfall_uri": "https://scryfall.com/card/trc/499/sol-ring?utm_source=api"
+  },
+  "card_hash": "aa4762effaf477444dbc92fe0079debf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}",
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}{C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}{C}."
+     }
+    ],
+    "card_hash": "aa4762effaf477444dbc92fe0079debf",
+    "face": 0,
+    "face_name": "Sol Ring",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sol Ring",
+    "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sol Ring",
+  "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ },
+ {
+  "bracket": [
+   "game_changer"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 68,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Treasure"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Smothering Tithe",
+     "oracle_text": "Whenever an opponent draws a card, that player may pay {2}. If the player doesn't, you create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Smothering Tithe",
+   "oracle_id": "153376c9-dffd-458c-8ce3-a4c8269bc4e9",
+   "scryfall_uri": "https://scryfall.com/card/cmm/57/smothering-tithe?utm_source=api"
+  },
+  "card_hash": "33ccf5b823ea12149ce53ab57472a78d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 200,
+          "pay_cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "kind": 0,
+             "mana": {
+              "$": "ManaCost",
+              "symbols": [
+               {
+                "$": "ManaSymbol",
+                "generic": 2,
+                "kind": 0,
+                "text": "{2}"
+               }
+              ]
+             }
+            }
+           ]
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "pay {2}"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "subtypes": [
+            "Treasure"
+           ],
+           "types": 1
+          }
+         }
+        ],
+        "kind": 201,
+        "text": "if you don't"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever an opponent draws a card, that player may pay {2}. If the player doesn't, you create a Treasure token.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         80
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 1
+       },
+       "text": "whenever a player draws"
+      }
+     }
+    ],
+    "card_hash": "33ccf5b823ea12149ce53ab57472a78d",
+    "face": 0,
+    "face_name": "Smothering Tithe",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Smothering Tithe",
+    "oracle_id": "153376c9-dffd-458c-8ce3-a4c8269bc4e9"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Smothering Tithe",
+  "oracle_id": "153376c9-dffd-458c-8ce3-a4c8269bc4e9"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 360,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Treasure",
+      "Haste"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Goldspan Dragon",
+     "oracle_text": "Flying, haste\nWhenever this creature attacks or becomes the target of a spell, create a Treasure token.\nTreasures you control have \"{T}, Sacrifice this artifact: Add two mana of any one color.\"",
+     "power": "4",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dragon"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Goldspan Dragon",
+   "oracle_id": "716b3ea2-45b7-4a8f-af72-de7f4e510eff",
+   "scryfall_uri": "https://scryfall.com/card/soc/245/goldspan-dragon?utm_source=api"
+  },
+  "card_hash": "06ff31c93b0657e93a39056044915d9c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "haste",
+      "kind": 3,
+      "text": "haste"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "subtypes": [
+          "Treasure"
+         ],
+         "types": 1
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature attacks or becomes the target of a spell, create a Treasure token.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "alternatives": [
+        {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           101
+          ]
+         },
+         "subject": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "text": "when this attacks"
+        },
+        {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           27
+          ]
+         },
+         "source": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "is_ability": false,
+          "zones": {
+           "$set": [
+            4
+           ]
+          }
+         },
+         "subject": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "text": "when this has something happen to it"
+        }
+       ],
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "kind": 1,
+             "text": "{T}"
+            },
+            {
+             "$": "CostComponent",
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "filter": {
+              "$": "ObjectFilter",
+              "source_only": true
+             },
+             "kind": 10,
+             "text": "sacrifice this"
+            }
+           ]
+          },
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 2
+            },
+            "colors": 31,
+            "kind": 120,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "add mana of any color"
+           }
+          ],
+          "is_mana_ability": true,
+          "kind": 1,
+          "text": "{T}, Sacrifice this artifact: Add two mana of any one color."
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "subtypes_all": [
+          "Treasure"
+         ]
+        },
+        "text": "gains {T}, Sacrifice this artifact: Add two mana of any one color."
+       }
+      ],
+      "kind": 3,
+      "text": "Treasures you control have \"{T}, Sacrifice this artifact: Add two mana of any one color.\""
+     }
+    ],
+    "card_hash": "06ff31c93b0657e93a39056044915d9c",
+    "face": 0,
+    "face_name": "Goldspan Dragon",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Goldspan Dragon",
+    "oracle_id": "716b3ea2-45b7-4a8f-af72-de7f4e510eff"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Goldspan Dragon",
+  "oracle_id": "716b3ea2-45b7-4a8f-af72-de7f4e510eff"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 1661,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       }
+      ]
+     },
+     "name": "Prismatic Lens",
+     "oracle_text": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.",
+     "produced_mana": [
+      "B",
+      "C",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Prismatic Lens",
+   "oracle_id": "e3056f28-868b-401a-a528-7528d639bdeb",
+   "scryfall_uri": "https://scryfall.com/card/otc/264/prismatic-lens?utm_source=api"
+  },
+  "card_hash": "cda6bfa09e74ac57a50d0992110cf92a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 31,
+        "kind": 120,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add mana of any color"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{1}, {T}: Add one mana of any color."
+     }
+    ],
+    "card_hash": "cda6bfa09e74ac57a50d0992110cf92a",
+    "face": 0,
+    "face_name": "Prismatic Lens",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Prismatic Lens",
+    "oracle_id": "e3056f28-868b-401a-a528-7528d639bdeb"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Prismatic Lens",
+  "oracle_id": "e3056f28-868b-401a-a528-7528d639bdeb"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 877,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Treasure"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Xorn",
+     "oracle_text": "If you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token.",
+     "power": "3",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elemental"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Xorn",
+   "oracle_id": "11d8fab8-93af-4291-80bd-cf9436e99f4b",
+   "scryfall_uri": "https://scryfall.com/card/afr/167/xorn?utm_source=api"
+  },
+  "card_hash": "b4e647edb9303650b1e0edff2a98d94e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "extra-tokens-instead",
+        "text": "If you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token."
+       }
+      ],
+      "kind": 3,
+      "text": "If you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token."
+     }
+    ],
+    "card_hash": "b4e647edb9303650b1e0edff2a98d94e",
+    "face": 0,
+    "face_name": "Xorn",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Xorn",
+    "oracle_id": "11d8fab8-93af-4291-80bd-cf9436e99f4b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Xorn",
+  "oracle_id": "11d8fab8-93af-4291-80bd-cf9436e99f4b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 186,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Doubling Season",
+     "oracle_text": "If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead.\nIf an effect would put one or more counters on a permanent you control, it puts twice that many of those counters on that permanent instead.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Doubling Season",
+   "oracle_id": "01546b7d-a233-4176-8843-d732074dc5b6",
+   "scryfall_uri": "https://scryfall.com/card/fdn/216/doubling-season?utm_source=api"
+  },
+  "card_hash": "3e9550fa6c503513715d970e02582470",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 153,
+        "multiplier": 2,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "replacement_kind": 13,
+        "text": "replacement: change the amount"
+       }
+      ],
+      "kind": 3,
+      "text": "If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "keywords": [
+         "an effect"
+        ],
+        "kind": 153,
+        "multiplier": 2,
+        "replacement_kind": 7,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1
+        },
+        "text": "replacement: change the amount"
+       }
+      ],
+      "kind": 3,
+      "text": "If an effect would put one or more counters on a permanent you control, it puts twice that many of those counters on that permanent instead."
+     }
+    ],
+    "card_hash": "3e9550fa6c503513715d970e02582470",
+    "face": 0,
+    "face_name": "Doubling Season",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Doubling Season",
+    "oracle_id": "01546b7d-a233-4176-8843-d732074dc5b6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Doubling Season",
+  "oracle_id": "01546b7d-a233-4176-8843-d732074dc5b6"
+ }
+]

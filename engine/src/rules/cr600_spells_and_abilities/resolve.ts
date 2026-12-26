@@ -101,7 +101,7 @@ import { animationOf, quotedAnimationOf, requireAttackThisTurn, COPY_THE_SPELL_C
 import { Act, registerStandingRequirement, requirement } from "../cr500_turn_structure/restrictions";
 import { commanderColorIdentity } from "../cr903_commander/color_identity";
 import { emit, eventsEmitted } from "../emit";
-import { flag, ir, irEqual, list, num, str } from "../ir_read";
+import { flag, ir, irEqual, list, num, str, strs } from "../ir_read";
 import { countsOthers, otherThan, valueOtherThan } from "../match/excluding";
 import { givePermission, mayPlayAnotherLand } from "../play_permissions";
 import { parseManaSymbol } from "../mana/cost";
@@ -1020,10 +1020,33 @@ registerExecutor(EK.SEQUENCE, (resolution, effect) => execute(resolution, list(e
 
 // -- mana (CR 106) -----------------------------------------------------------------
 
-/** IR's "spend only on" rider as the pool's restriction. */
-export function manaRestrictionOf(effect: Effect): ManaRestriction | null {
+/**
+ * IR's "spend only on" rider as the pool's restriction. "The chosen type" and
+ * "that color" are what `source` chose, and are part of what the mana is:
+ * two Cavern of Souls with different types make different mana.
+ */
+export function manaRestrictionOf(effect: Effect, source: GameObject | undefined): ManaRestriction | null {
   const r = effect.mana_restriction;
-  return r == null ? null : { key: r.key, filter: r.filter ?? null };
+  if (r == null) return null;
+  const chosen: string[] = [];
+  const settled = (spec: ObjectFilter | null | undefined): ObjectFilter | null => {
+    if (spec == null) return null;
+    let out: ObjectFilter = spec;
+    if (flag(spec.of_chosen_type)) {
+      const type = source?.chosenType ?? "";
+      chosen.push(type);
+      out = { ...out, of_chosen_type: false, subtypes_all: [...list(spec.subtypes_all), type] }; // none chosen: nothing has it
+    }
+    if (flag(spec.of_chosen_color)) {
+      chosen.push(String(source?.chosenColor ?? 0));
+      out = { ...out, of_chosen_color: false, colors_all: (source?.chosenColor ?? 0) as never };
+      if (!source?.chosenColor) out = { ...out, must_be_coloured: true, must_be_colorless: true };
+    }
+    return list(spec.any_of).length > 0 ? { ...out, any_of: list(spec.any_of).map((one) => settled(one)!) } : out;
+  };
+  const [spells, abilities] = [settled(r.filter), settled(r.abilities)];
+  const key = chosen.length > 0 ? `${r.key} (${[...new Set(chosen)].join(", ")})` : r.key;
+  return { key, spells, abilities, purposes: strs(r.purposes), forbids: flag(r.forbids) };
 }
 
 /** One printed mana symbol as a unit of mana; a hybrid's first colour (deterministic). */
@@ -1075,7 +1098,7 @@ function doAddMana(resolution: Resolution, effect: Effect): void {
   const sourceObj = game.objects.get(resolution.source);
   const snow = isSnowSource(game, sourceObj); // CR 107.4h
   const pool = player(game, resolution.controller).manaPool;
-  const restriction = manaRestrictionOf(effect);
+  const restriction = manaRestrictionOf(effect, sourceObj);
   const produced = list(effect.mana_produced);
 
   if (produced.length > 0) {
@@ -1319,7 +1342,9 @@ function canBeDone(resolution: Resolution, effect: Effect): boolean {
   if (!DONE_TO_WHAT_IS_THERE.has(kind) || spec == null || flag(effect.is_targeted)) return true;
   if (flag(spec.remembered) || flag(spec.source_only) || flag(spec.up_to) || flag(spec.linked_to_source)) return true;
   const wanted = spec.count == null ? 1 : typeof spec.count === "number" ? spec.count : Math.max(1, matchHooks().evaluate(game, spec.count, { source: resolution.source, controller }));
-  return matchHooks().find(game, spec, { source: resolution.source, controller }).length >= wanted;
+  const there = matchHooks().find(game, spec, { source: resolution.source, controller });
+  // CR 701.21a: a player can sacrifice only what they control, whether or not the text says "you control".
+  return (kind === EK.SACRIFICE ? there.filter((o) => o.controller === controller) : there).length >= wanted;
 }
 
 /**
@@ -1342,11 +1367,13 @@ function anotherPlayerMay(resolution: Resolution, effect: Effect): void {
   const game = resolution.game;
   resolution.didIt = false;
   const asked = playersOf(resolution, effect);
+  // "That player may have you draw a card": they choose, you do it.
+  const have = list(effect.keywords).includes("have");
   onTheSameTargets(resolution, list(effect.children), (again) => {
     for (const pid of asked) {
       const agent = agentOf(game, pid);
       const saved = resolution.controller;
-      resolution.controller = pid;
+      if (!have) resolution.controller = pid;
       try {
         // CR 608.2d: with an empty hand they can't choose to discard (Apathy).
         if (!allCanBeDone(resolution, list(effect.children))) continue;
@@ -1369,19 +1396,19 @@ registerExecutor(ir("EffectKind.UNLESS_PAYS"), (resolution, effect) => {
   const payers = playersOf(resolution, effect);
   // "Counter target spell unless its controller pays {X}": this spell's X.
   const cost = effect.pay_cost == null ? null : withX(effect.pay_cost, xOf(resolution));
+  let paid = payers.length > 0;
   onTheSameTargets(resolution, list(effect.children), (again) => {
     if (payers.length === 0) again();
     for (const pid of payers) {
-      if (cost == null || !canPayCost(game, pid, cost, { source: resolution.source })) {
-        again();
-        continue;
-      }
       const agent = agentOf(game, pid);
-      const willing = agent?.choosePay === undefined ? true : agent.choosePay(game, pid, cost, effect);
+      const willing = cost != null && canPayCost(game, pid, cost, { source: resolution.source }) && (agent?.choosePay === undefined || agent.choosePay(game, pid, cost, effect));
       // A failed payment must not waive the effect.
-      if (!(willing && payCost(game, pid, cost, { source: resolution.source }))) again();
+      if (willing && payCost(game, pid, cost, { source: resolution.source })) continue;
+      paid = false;
+      again();
     }
   });
+  resolution.didIt = paid; // "Counter target spell unless its controller pays {2}. If they do, surveil 2."
 });
 
 const doNothing: Executor = () => {};
@@ -2489,6 +2516,8 @@ registerExecutor(ir("EffectKind.GAIN_CONTROL"), (resolution, effect) => {
   const { controller, thatPlayer } = resolution;
   const one = num(effect.players.scope) === PS.OPPONENT ? chooseCopyingOpponent(resolution, null) : null;
   const objects = isTargeted(effect) ? objectsOf(resolution, effect).map((o) => o.id) : null;
+  // "Target opponent gains control of ... . If they do, you draw a card" (CR 608.2c).
+  resolution.didIt = objects === null ? objectsOf(resolution, effect).some((o) => o.zone === Zone.BATTLEFIELD) : objects.length > 0;
   const settled: Effect = objects === null ? effect : { ...effect, is_targeted: false, targets: { $: "ObjectFilter", specific: objects, zones: { $set: [Zone.BATTLEFIELD, Zone.STACK] } } };
   if (objects !== null && objects.length === 0) return;
   for (const pid of num(effect.players.scope) === PS.OPPONENT ? (one === null ? [] : [one]) : playersOf(resolution, effect)) {

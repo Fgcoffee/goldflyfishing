@@ -2242,6 +2242,28 @@
       }
      ],
      "default": null
+    },
+    "abilities": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ObjectFilter"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "purposes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "default": []
+    },
+    "forbids": {
+     "type": "boolean",
+     "default": false
     }
    },
    "required": [

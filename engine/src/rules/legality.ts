@@ -21,7 +21,7 @@ import { CastError } from "./cr600_spells_and_abilities/cast_error";
 import { checkPayable } from "./cr600_spells_and_abilities/cost_checks";
 import { includesPlayers, targetOptional, targetsAPlayer } from "./cr600_spells_and_abilities/effect_props";
 import { characteristicsOf, faceCharacteristics, faceDownCharacteristics } from "./cr600_spells_and_abilities/layers";
-import { canProduceFor } from "./cr600_spells_and_abilities/mana_host";
+import { canProduceFor, paymentContextOf } from "./cr600_spells_and_abilities/mana_host";
 import { abilityTargetsAvailable, legalModes, modalEffect } from "./cr600_spells_and_abilities/modes";
 import { activationLimitReached, activationRefusal, canPayActivation, manaPayable } from "./cr600_spells_and_abilities/paying";
 import {
@@ -249,8 +249,8 @@ function affordableAlternative(game: Game, playerId: PlayerId, alternative: Alte
   // face-down spell isn't what the card is (CR 708.4): left out here.
   if (!["Morph", "Megamorph", "Disguise"].includes(str(alternative.keyword))) applyCostChanges(game, obj, playerId, total);
   cost = finalMana(total);
-  if (findPayment(p.manaPool, cost, { lifeAvailable: p.life }) !== null) return true;
-  return canProduceFor(game, playerId, cost, obj);
+  if (findPayment(p.manaPool, cost, { lifeAvailable: p.life, context: paymentContextOf(game, playerId, { spell: obj }) }) !== null) return true;
+  return canProduceFor(game, playerId, cost, { spell: obj });
 }
 
 /** CR 307.1: instants and flash can be cast any time (granted timing is asked separately). */
@@ -260,11 +260,11 @@ function spellTiming(chars: Characteristics): number {
 }
 
 /** Whether a player could plausibly pay a bare mana cost (special actions: no cost changes). */
-export function canAfford(game: Game, playerId: PlayerId, cost: ManaCost | null): boolean {
+export function canAfford(game: Game, playerId: PlayerId, cost: ManaCost | null, named: readonly string[] = []): boolean {
   const p = player(game, playerId);
   if (cost === null || manaValue(cost) === 0) return true;
-  if (findPayment(p.manaPool, cost, { lifeAvailable: p.life }) !== null) return true;
-  return canProduceFor(game, playerId, cost);
+  if (findPayment(p.manaPool, cost, { lifeAvailable: p.life, context: paymentContextOf(game, playerId, { named }) }) !== null) return true;
+  return canProduceFor(game, playerId, cost, { named });
 }
 
 /** Each optional additional cost alone, then all of them together. */

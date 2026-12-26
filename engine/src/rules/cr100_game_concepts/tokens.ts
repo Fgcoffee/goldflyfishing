@@ -13,6 +13,7 @@
  */
 
 import type { Ability, CopyExceptions, ManaCost, TokenSpec } from "../../ir";
+import { PREDEFINED_TOKENS } from "../../ir/predefined_tokens";
 import type { FaceDef } from "../../kernel/card";
 import { CardType, Color, Layout, Supertype, Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -64,6 +65,7 @@ function tokenFace(game: Game, spec: TokenSpec, source: ObjectId): [FaceDef, Abi
   const value = (v: TokenSpec["power"]) => matchHooks().evaluate(game, v ?? { $: "Value" }, { source });
   const keywords = strs(spec.keywords);
   const abilities: Ability[] = [
+    ...predefinedAbilities(spec, types),
     ...list(spec.abilities),
     ...keywords.map((word): Ability => ({ $: "Ability", kind: STATIC, keyword: word, text: word })),
   ];
@@ -83,6 +85,18 @@ function tokenFace(game: Game, spec: TokenSpec, source: ObjectId): [FaceDef, Abi
     produced_mana: [],
   };
   return [face, abilities];
+}
+
+/**
+ * CR 111.10: "create a Treasure token" names a definition in the rules, which
+ * says what the token can do. The effect creating it "may also modify or add
+ * to the predefined characteristics", so what the spec says comes on top. A
+ * creature that is also a Treasure (Vraska) is described in full instead.
+ */
+function predefinedAbilities(spec: TokenSpec, types: number): readonly Ability[] {
+  const subtypes = strs(spec.subtypes);
+  const known = subtypes.length === 1 ? PREDEFINED_TOKENS[subtypes[0]!] : undefined;
+  return known !== undefined && types === known.types ? known.abilities : [];
 }
 
 function syntheticCard(name: string, faces: FaceDef[], fields: Partial<SyntheticCard> = {}): SyntheticCard {

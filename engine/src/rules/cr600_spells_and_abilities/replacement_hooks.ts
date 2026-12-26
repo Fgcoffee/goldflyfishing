@@ -8,6 +8,7 @@
  * installs the real thing with `installReplacementHooks`.
  */
 
+import type { Zone } from "../../kernel/enums";
 import type { GameEvent } from "../../kernel/events";
 import type { Game } from "../../kernel/game";
 import type { GameObject } from "../../kernel/gameobject";
@@ -23,7 +24,7 @@ export interface ReplacementHooks {
   /** CR 717.6: an Attraction goes to the command zone instead. */
   junkyardReplacement(game: Game, obj: GameObject, e: GameEvent): GameEvent;
   /** CR 614.1c-e: "enters with", "as this enters", applied as it enters. */
-  applySelfEntryReplacements(game: Game, obj: GameObject): void;
+  applySelfEntryReplacements(game: Game, obj: GameObject, fromZone?: Zone): void;
   /** CR 303.4f-g: does this govern how an Aura not cast enters? */
   auraGovernsEntry(game: Game, obj: GameObject): boolean;
   /** What such an Aura could enchant, as target ids. */

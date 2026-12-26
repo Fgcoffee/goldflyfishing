@@ -516,14 +516,10 @@
            "$": "ObjectFilter",
            "controller": 1,
            "other_than_source": true,
-           "types_all": 4
-          },
-          {
-           "$": "ObjectFilter",
-           "owner": 1,
-           "types_all": 4,
+           "types_any": 4,
            "zones": {
             "$set": [
+             2,
              3
             ]
            }

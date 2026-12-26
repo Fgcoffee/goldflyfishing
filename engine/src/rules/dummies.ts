@@ -10,6 +10,7 @@
 import { register as registerReplacementEffect, replacementFromEffect, ReplacementKind } from "./cr600_spells_and_abilities/replacement";
 import { isStillPaired, pair } from "./cr700_additional_rules/soulbond";
 import type { Ability, Condition, Cost, Effect, ObjectFilter, TokenSpec } from "../ir";
+import { PREDEFINED_TOKENS } from "../ir/predefined_tokens";
 import { CardType, cardTypesOf, Color, Duration, Phase, SPELL_TYPES, Step, Zone } from "../kernel/enums";
 import { agentFor, apnapOrder, drawStepStartKey, invalidateAllCharacteristics, invalidateObjects, logRecord, permanents, player, turnHistoryCountKey, type Game, type SpellRider } from "../kernel/game";
 import { addCounters, ANY_COUNTER, counterCount, isLive, ObjectKind, removeCounters } from "../kernel/gameobject";
@@ -1187,7 +1188,6 @@ const ESCAPES_WITH: ReadonlySet<string> = new Set(["escapes-with-counters"]);
 
 // -- extra-tokens-instead -----------------------------------------------------------------
 
-const PREDEFINED_ARTIFACT_TOKENS = new Set(["Food", "Treasure", "Clue", "Blood", "Gold", "Map", "Powerstone", "Junk", "Shard", "Incubator"]);
 
 /** What an "if one or more tokens would be created ..., those tokens plus ..." replacement says. */
 export interface ExtraTokensRule {
@@ -1232,10 +1232,10 @@ const ACTION_AMOUNT: ReadonlySet<string> = new Set(["action-amount-replacement"]
  */
 export function extraTokensOf(text: string): ExtraTokensRule | null {
   const t = text.trim();
-  let m = /^if one or more tokens would be created under your control, those tokens plus an additional (\w+) token are created instead\.?$/i.exec(t);
-  if (m !== null) return PREDEFINED_ARTIFACT_TOKENS.has(m[1]!) ? { onlySubtype: "", extra: predefinedToken(m[1]!), thatMany: false } : null;
+  let m = /^if one or more tokens would be created under your control, those tokens plus an? (?:additional )?(\w+) token are created instead\.?$/i.exec(t);
+  if (m !== null) return m[1]! in PREDEFINED_TOKENS ? { onlySubtype: "", extra: predefinedToken(m[1]!), thatMany: false } : null;
   m = /^if you would create one or more (\w+) tokens, instead create those tokens plus an additional (\w+) token\.?$/i.exec(t);
-  if (m !== null) return PREDEFINED_ARTIFACT_TOKENS.has(m[2]!) ? { onlySubtype: m[1]!, extra: predefinedToken(m[2]!), thatMany: false } : null;
+  if (m !== null) return m[2]! in PREDEFINED_TOKENS ? { onlySubtype: m[1]!, extra: predefinedToken(m[2]!), thatMany: false } : null;
   m = /^if one or more tokens would be created under your control, those tokens plus that many (\d+)\/(\d+) (white|blue|black|red|green) ([A-Z][a-z]+) creature tokens are created instead\.?$/i.exec(t);
   if (m !== null) {
     const extra = {
@@ -1248,7 +1248,7 @@ export function extraTokensOf(text: string): ExtraTokensRule | null {
 }
 
 function predefinedToken(name: string): TokenSpec {
-  return { $: "TokenSpec", types: CardType.ARTIFACT, subtypes: [name] } as unknown as TokenSpec;
+  return { $: "TokenSpec", types: PREDEFINED_TOKENS[name]!.types, subtypes: [name] } as unknown as TokenSpec;
 }
 
 /**

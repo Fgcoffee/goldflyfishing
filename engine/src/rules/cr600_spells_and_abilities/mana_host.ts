@@ -6,17 +6,16 @@
  */
 
 import { activationForbiddenByChosenName } from "../dummies";
-import type { Ability, Effect } from "../../ir";
-import type { CardDef } from "../../kernel/card";
+import type { Ability, Effect, ObjectFilter } from "../../ir";
 import { Color, Zone } from "../../kernel/enums";
 import { permanents, player, type Game } from "../../kernel/game";
 import { isLive, type GameObject } from "../../kernel/gameobject";
 import type { PlayerId } from "../../kernel/ids";
-import { requiresTapping } from "../cr100_game_concepts/costs";
+import { manaComponent, requiresTapping } from "../cr100_game_concepts/costs";
 import { isUsableManaAbility } from "../cr200_parts_of_a_card/characteristics";
 import { matchHooks } from "../../kernel/hooks";
-import { flag, ir, irEqual, list, num, strs } from "../ir_read";
-import { isEmpty, type ManaCost } from "../mana/cost";
+import { flag, ir, irEqual, list, num, numSet, strs } from "../ir_read";
+import { fromIR, isEmpty, variableCount, type ManaCost } from "../mana/cost";
 import { findPayment } from "../mana/payment";
 import {
   executePlan,
@@ -54,16 +53,44 @@ const SEQUENCE: number = ir("EffectKind.SEQUENCE");
 const CHOOSE_QUALITY: number = ir("EffectKind.CHOOSE_QUALITY");
 
 /**
- * What a payment is for, as a mana restriction sees it (SpendOnlyOn.permits):
- * the printed types of the card's face; none for a token or emblem, null
- * for a bare payability check.
+ * What a cost is paid for (CR 106.6): a spell being cast, an ability being
+ * activated, or another cost by its names; null where it has none (ward, an
+ * attack tax, "unless you pay {2}").
  */
-export function paymentContextOf(obj: GameObject | null): PaymentContext | null {
-  if (obj === null) return null;
-  const card = obj.card as CardDef | null;
-  const face = card?.faces[obj.faceIndex];
-  if (face === undefined) return {};
-  return { types: face.type_line.types, subtypes: face.type_line.subtypes, commander: obj.isCommander };
+export type PayingFor =
+  | { readonly spell: GameObject }
+  | { readonly source: GameObject; readonly ability: Ability }
+  | { readonly named: readonly string[] }
+  | null;
+
+const SET_CLASS_LEVEL: number = ir("EffectKind.SET_CLASS_LEVEL");
+const hasX = (cost: ManaCost): boolean => variableCount(cost) > 0;
+
+/** `paying` as a mana restriction asks about it, for `playerId`, who pays. */
+export function paymentContextOf(game: Game, playerId: PlayerId, paying: PayingFor): PaymentContext | null {
+  if (paying === null) return null;
+  if ("named" in paying) return { purpose: "other", named: paying.named, matches: () => false };
+  if ("spell" in paying) {
+    const spell = paying.spell;
+    // CR 601.2a: before it is on the stack, where it is is where it's cast from.
+    const from = spell.zone === Zone.STACK ? spell.castFrom : spell.zone;
+    const is = (spec: ObjectFilter): boolean => {
+      if (list(spec.any_of).length > 0 && !list(spec.any_of).some(is)) return false;
+      const [only, not] = [numSet(spec.cast_from), numSet(spec.not_cast_from)];
+      if (only.size > 0 && (from === null || !only.has(from))) return false;
+      if (not.size > 0 && (from === null || not.has(from))) return false;
+      const rest: ObjectFilter = { ...spec, any_of: [], zones: { $set: [] }, cast_from: { $set: [] }, not_cast_from: { $set: [] }, is_ability: null };
+      return matchHooks().matches(game, spell, rest, { controller: playerId });
+    };
+    return { purpose: "spell", named: hasX(fromIR(characteristicsOf(game, spell).manaCost)) ? ["{X}"] : [], matches: is };
+  }
+  const { source, ability } = paying;
+  const named: string[] = [];
+  if (hasX(manaComponent(ability.cost))) named.push("{X}");
+  if (/^equip\b/i.test(String(ability.keyword ?? ""))) named.push("equip");
+  if (/^power-up\b/i.test(String(ability.keyword ?? ability.text ?? ""))) named.push("power-up");
+  if (list(ability.effects).some((e) => num(e.kind) === SET_CLASS_LEVEL)) named.push("class level");
+  return { purpose: "ability", named, matches: (spec) => matchHooks().matches(game, source, spec, { controller: playerId }) };
 }
 
 export const MANA_HOST: ManaPlanHost<Game> = {
@@ -202,7 +229,7 @@ function produced(game: Game, obj: GameObject, effectsIn: readonly Effect[], pla
 function predict(game: Game, obj: GameObject, effect: Effect, playerId: PlayerId, color: Color): ManaKind[] {
   const snow = isSnowSource(game, obj);
   const resolution = newResolution(game, obj.id, playerId);
-  const restriction = manaRestrictionOf(effect);
+  const restriction = manaRestrictionOf(effect, obj);
   const symbols = list(effect.mana_produced);
   const times = <T>(n: number, make: () => T): T[] => Array.from({ length: Math.max(0, n) }, make);
   if (symbols.length > 0) {
@@ -228,12 +255,12 @@ export function planPaymentFor(
   game: Game,
   playerId: PlayerId,
   cost: ManaCost,
-  context: GameObject | null = null,
+  paying: PayingFor = null,
   options: { pool?: ManaPool; sources?: ManaOption[][] } = {},
 ): ManaOption[] | null {
   const p = player(game, playerId);
   const pool = options.pool ?? p.manaPool;
-  const paymentContext = paymentContextOf(context);
+  const paymentContext = paymentContextOf(game, playerId, paying);
   if (findPayment(pool, cost, { lifeAvailable: p.life - 1, context: paymentContext }) !== null) return [];
   const sources = options.sources ?? manaOptions(game, playerId);
   if (sources.length === 0) return null;
@@ -241,8 +268,8 @@ export function planPaymentFor(
 }
 
 /** Whether the pool plus untapped sources can pay `cost`. */
-export function canProduceFor(game: Game, playerId: PlayerId, cost: ManaCost, context: GameObject | null = null): boolean {
-  return planPaymentFor(game, playerId, cost, context) !== null;
+export function canProduceFor(game: Game, playerId: PlayerId, cost: ManaCost, paying: PayingFor = null): boolean {
+  return planPaymentFor(game, playerId, cost, paying) !== null;
 }
 
 /** Activate the planned abilities in order; a plan that no longer holds rewinds the cast (F61). */

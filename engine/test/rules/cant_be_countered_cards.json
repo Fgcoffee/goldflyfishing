@@ -847,10 +847,6 @@
          "$": "SpendOnlyOn",
          "filter": {
           "$": "ObjectFilter",
-          "count": {
-           "$": "Value",
-           "constant": 1
-          },
           "is_ability": false,
           "of_chosen_type": true,
           "types_all": 4,
@@ -860,7 +856,7 @@
            ]
           }
          },
-         "key": "1 creature of the chosen type that is a spell in stack"
+         "key": "to cast a creature spell of the chosen type"
         },
         "players": {
          "$": "PlayerFilter"
@@ -1031,10 +1027,6 @@
          "$": "SpendOnlyOn",
          "filter": {
           "$": "ObjectFilter",
-          "count": {
-           "$": "Value",
-           "constant": 1
-          },
           "is_ability": false,
           "supertypes_all": 2,
           "zones": {
@@ -1043,7 +1035,7 @@
            ]
           }
          },
-         "key": "1 legendary that is a spell in stack"
+         "key": "to cast a legendary spell"
         },
         "players": {
          "$": "PlayerFilter"

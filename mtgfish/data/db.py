@@ -235,6 +235,8 @@ class CardDatabase:
                     card_type = CardType.INSTANT | CardType.SORCERY
                 if card_type is not None:
                     grouped.setdefault(card_type, []).append(row["subtype"])
+            # CR 205.3g's artifact types that only tokens have (CR 111.10u-w).
+            grouped.setdefault(CardType.ARTIFACT, []).extend(("Lander", "Mutagen", "Vibranium"))
             for card_type, names in grouped.items():
                 registry.register(card_type, names)
             self._registry = registry

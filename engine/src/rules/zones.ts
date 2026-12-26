@@ -262,7 +262,7 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
 function emitZoneSpecific(game: Game, obj: GameObject, fromZone: Zone, toZone: Zone, previous: GameObject | null): void {
   const data = previous !== null ? [previous.id] : [];
   if (toZone === Zone.BATTLEFIELD) {
-    replacementHooks().applySelfEntryReplacements(game, obj);
+    replacementHooks().applySelfEntryReplacements(game, obj, fromZone);
     emit(game, event(EventKind.ENTERS_BATTLEFIELD, { objectId: obj.id, player: obj.controller, fromZone }));
     return;
   }
@@ -348,6 +348,7 @@ export function carryPaymentRecord(spell: GameObject, permanent: GameObject): vo
   permanent.chosenPlayer = spell.chosenPlayer;
   permanent.wasCast = spell.wasCast;
   permanent.castFrom = spell.castFrom; // CR 400.7d: "if you cast it from your hand"
+  permanent.xValue = spell.xValue; // CR 107.3m: "enters with X +1/+1 counters"
 }
 
 /** CR 306.5b, 310.4b: the counters a permanent of this type enters with. */

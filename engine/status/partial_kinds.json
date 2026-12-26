@@ -684,7 +684,6 @@
    "This creature enters with a +1/+1 counter on it for each creature that died under your control this turn.",
    "This creature enters with a +1/+1 counter on it for each different mana cost among nonland cards in your graveyard.",
    "This creature enters with a +1/+1 counter on it for each instant and sorcery card exiled with it.",
-   "This creature enters with a +1/+1 counter on it for each other Zombie you control and each Zombie card in your graveyard.",
    "This creature enters with a +1/+1 counter on it for each other spell cast this turn.",
    "This creature enters with a number of +1/+1 counters on it equal to the greatest number of cards an opponent has drawn this turn.",
    "This creature enters with a number of +1/+1 counters on it equal to the number of creatures that died this turn.",
@@ -718,6 +717,7 @@
  },
  "extra-tokens-instead": {
   "accepted": [
+   "If one or more tokens would be created under your control, those tokens plus a Mutagen token are created instead.",
    "If one or more tokens would be created under your control, those tokens plus an additional Food token are created instead.",
    "If one or more tokens would be created under your control, those tokens plus that many 1/1 green Squirrel creature tokens are created instead.",
    "If you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token.",
@@ -727,7 +727,6 @@
    "If one or more artifact tokens would be created under your control, those tokens plus an additional 1/1 colorless Thopter artifact creature token with flying are created instead.",
    "If one or more creature tokens would be created under your control, those tokens plus a 1/1 white Soldier creature token are created instead.",
    "If one or more tokens would be created under your control, those tokens plus a 1/1 green Frog creature token are created instead.",
-   "If one or more tokens would be created under your control, those tokens plus a Mutagen token are created instead.",
    "If you would create one or more tokens, instead create those tokens plus an additional Food token."
   ]
  },
@@ -1241,7 +1240,6 @@
   "rejected": [
    "As long as this is equipped, if a triggered ability of this or an Equipment attached to it triggers, that ability triggers an additional time.",
    "If a creature you control being dealt damage causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
-   "If a triggered ability of a colorless spell you control or another colorless permanent you control triggers, that ability triggers an additional time.",
    "If a triggered ability of a permanent you control but don't own triggers, that ability triggers an additional time."
   ]
  },

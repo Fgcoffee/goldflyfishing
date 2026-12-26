@@ -29,7 +29,7 @@ import {
   UnknownManaSymbol,
   type ManaKind,
   type ManaPool,
-  type ManaRestriction,
+  restrictionPermits, type ManaRestriction, type PaymentContext,
 } from "./index";
 
 const W = manaKind(Color.WHITE);
@@ -278,14 +278,18 @@ describe("payment (CR 601.2h)", () => {
 });
 
 describe("restricted mana (CR 106.6b)", () => {
-  // Python's test used an ad-hoc restriction; here it is the real SpendOnlyOn
-  // shape, "spend only to cast creature spells".
-  const creaturesOnly: ManaRestriction = {
-    key: "creature-spells-only",
-    filter: { $: "ObjectFilter", types_all: "CardType.CREATURE" } as unknown as ManaRestriction["filter"],
-  };
-  const creatureSpell = { types: CardType.CREATURE, subtypes: [] };
-  const instantSpell = { types: CardType.INSTANT, subtypes: [] };
+  // "Spend this mana only to cast creature spells"; what a spell is, the
+  // caller answers (rules/cr600_spells_and_abilities/mana_host.ts).
+  const creatures = { $: "ObjectFilter", types_all: CardType.CREATURE } as unknown as NonNullable<ManaRestriction["spells"]>;
+  const only = (fields: Partial<ManaRestriction>): ManaRestriction => ({ key: "test", spells: null, abilities: null, purposes: [], forbids: false, ...fields });
+  const creaturesOnly = only({ spells: creatures });
+  const forA = (purpose: PaymentContext["purpose"], types: number, named: string[] = []): PaymentContext => ({
+    purpose,
+    named,
+    matches: (filter) => filter.types_all === undefined || (types & Number(filter.types_all)) !== 0,
+  });
+  const creatureSpell = forA("spell", CardType.CREATURE);
+  const instantSpell = forA("spell", CardType.INSTANT);
 
   it("is unavailable for the wrong spell", () => {
     const p = newManaPool();
@@ -301,9 +305,31 @@ describe("restricted mana (CR 106.6b)", () => {
     expect(canPay(p, cost("{2}"), { context: instantSpell })).toBe(false);
   });
 
-  it("a restriction with no filter permits nothing, but counts for a bare check", () => {
+  it("doesn't pay for an ability of a creature, nor for a cost that is neither", () => {
+    expect(restrictionPermits(creaturesOnly, forA("ability", CardType.CREATURE))).toBe(false);
+    expect(restrictionPermits(creaturesOnly, null)).toBe(false);
+    expect(restrictionPermits(only({ spells: creatures, abilities: creatures }), forA("ability", CardType.CREATURE))).toBe(true);
+    expect(restrictionPermits(only({ spells: creatures, abilities: creatures }), forA("ability", CardType.LAND))).toBe(false);
+  });
+
+  it("pays for costs it names", () => {
+    const faceUp = only({ purposes: ["turn face up"] });
+    expect(restrictionPermits(faceUp, forA("other", 0, ["turn face up"]))).toBe(true);
+    expect(restrictionPermits(faceUp, forA("other", 0, ["foretell"]))).toBe(false);
+    expect(restrictionPermits(faceUp, creatureSpell)).toBe(false);
+  });
+
+  it("what it can't be spent on is all that is forbidden", () => {
+    const notCreatures = only({ spells: creatures, forbids: true });
+    expect(restrictionPermits(notCreatures, creatureSpell)).toBe(false);
+    expect(restrictionPermits(notCreatures, instantSpell)).toBe(true);
+    expect(restrictionPermits(notCreatures, forA("ability", CardType.CREATURE))).toBe(true);
+    expect(restrictionPermits(notCreatures, null)).toBe(true);
+  });
+
+  it("a restriction that names nothing permits nothing", () => {
     const p = newManaPool();
-    addMana(p, manaKind(Color.GREEN, { restriction: { key: "unreadable", filter: null } }), 1);
+    addMana(p, manaKind(Color.GREEN, { restriction: only({ key: "unreadable" }) }), 1);
     expect(canPay(p, cost("{1}"), { context: creatureSpell })).toBe(false);
     expect(canPay(p, cost("{1}"), { context: null })).toBe(false);
   });
