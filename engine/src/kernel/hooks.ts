@@ -25,6 +25,8 @@ export interface MatchContext {
   readonly controller?: PlayerId;
   /** Who "that player" / "they" is in a filter with no player named (match/matching.ts). */
   readonly thatPlayer?: PlayerId;
+  /** The objects spoken of so far, for "with the same name as that creature" (ObjectFilter.shares_with). */
+  readonly remembered?: readonly ObjectId[];
 }
 
 export interface MatchHooks {

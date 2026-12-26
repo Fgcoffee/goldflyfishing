@@ -238,7 +238,7 @@ export function createTokens(
     // chosen as it enters. It never "attacked" (no ATTACKS event).
     // "attacking that player": `defender`, or NO_PLAYER when that one can't be attacked.
     if (flag(spec.enters_attacking) && options.defender !== NO_PLAYER) {
-      enterAttacking(game, obj, { beside: source, ...(options.defender !== undefined ? { defender: options.defender } : {}) });
+      enterAttacking(game, obj, { beside: source, ...(options.defender !== undefined ? { defender: options.defender, orTheirPlaneswalker: flag(spec.or_their_planeswalker) } : {}) });
     }
     emit(game, event(EventKind.TOKEN_CREATED, { objectId: obj.id, player: controller, source }));
     emit(game, event(EventKind.ENTERS_BATTLEFIELD, { objectId: obj.id, player: controller }));

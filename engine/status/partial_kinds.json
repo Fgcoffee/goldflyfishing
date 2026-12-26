@@ -134,12 +134,10 @@
    "Enchanted creature gets +2/+2 and can't be blocked unless it's attacking its owner or a permanent its owner controls.",
    "Enchanted creature gets +2/+2 and can't become suspected.",
    "Enchanted creature gets +2/+2 and has \"{2}{R}: Target creature can't block this creature this turn.\"",
-   "Enchanted creature gets +2/+2 for each other creature on the battlefield that shares a creature type with it.",
    "Enchanted creature gets +2/+2, has reach, and is every creature type.",
    "Enchanted creature gets +3/+3 unless it shares a color with the most common color among all permanents or a color tied for most common.",
    "Enchanted creature gets +5/+5 and has \"Whenever this creature attacks, create a Monster Role token attached to up to one target attacking creature.\"",
    "Enchanted creature has \"At the beginning of your upkeep, sacrifice this creature unless you pay its mana cost.\"",
-   "Enchanted creature has \"At the beginning of your upkeep, target opponent gains control of this creature unless you sacrifice a land.\"",
    "Enchanted creature has \"Cumulative upkeep {1}.\"",
    "Enchanted creature has \"If this creature would untap during your untap step, remove a +1/+1 counter from it instead. If you do, untap it.\"",
    "Enchanted creature has \"Whenever this creature attacks, create a 1/1 green Squirrel creature token. Put a +1/+1 counter on that token for each Aura and Equipment attached to this creature other than this.\"",
@@ -176,8 +174,6 @@
    "Equipped creature gets +1/+1 and is all creature types.",
    "Equipped creature gets +1/+1 and is every creature type.",
    "Equipped creature gets +1/+1 for each creature you control with base power or toughness 1.",
-   "Equipped creature gets +1/+1 for each land on the battlefield with the same name as the exiled card.",
-   "Equipped creature gets +1/+1 for each other creature you control that shares a creature type with it.",
    "Equipped creature gets +2/+0 and has \"Whenever this creature attacks, it gains your choice of trample or deathtouch until end of turn.\"",
    "Equipped creature gets +2/+0 and has artifact landwalk.",
    "Equipped creature gets +2/+0 and has protection from the last chosen color.",
@@ -374,8 +370,7 @@
  },
  "chosen-name-cant-be-cast": {
   "accepted": [
-   "Spells with the chosen name can't be cast.",
-   "Your opponents can't cast spells with the chosen name."
+   "Spells with the chosen name can't be cast."
   ],
   "rejected": []
  },
@@ -429,25 +424,13 @@
   ]
  },
  "create-token-copy": {
-  "accepted": [
-   "Create a tapped token that's a copy of target token you control."
-  ],
+  "accepted": [],
   "rejected": [
-   "Create a tapped token that's a copy of target token that entered this turn.",
    "Create a token that's a copy of a card exiled with this Saga, except it isn't legendary and is a Mutant in addition to its other types.",
    "Create a token that's a copy of target creature, except it's a legendary Alien named Prisoner Zero.",
    "Create two tokens that are copies of the sacrificed creature.",
    "For each creature target player controls, create a token that's a copy of that creature, except it has haste and \"At the beginning of the end step, if you don't control a planeswalker, sacrifice this token.\"",
-   "For each creature token on the battlefield, its controller creates a token that's a copy of that creature.",
-   "For each of X target permanents, create X tokens that are copies of that permanent.",
-   "For each opponent, you create a token that's a copy of up to one target creature that player controls.",
-   "Its controller creates a token that's a copy of it, except it's not legendary and it's an artifact in addition to its other types.",
-   "Target player creates a token that's a copy of target creature you control.",
-   "create a tapped token that's a copy of this creature.",
-   "create two tapped tokens that are copies of this artifact.",
-   "its controller creates a token that's a copy of that creature.",
-   "target opponent creates a token that's a copy of it.",
-   "you create a token that's a copy of that creature, except it's a Tyranid in addition to its other types."
+   "For each of X target permanents, create X tokens that are copies of that permanent."
   ]
  },
  "damage-cant-be-prevented": {
@@ -501,7 +484,6 @@
   "rejected": [
    "It deals 7 damage to each of up to three targets.",
    "it deals 1 damage to the player or planeswalker it's attacking.",
-   "it deals X damage to each of up to X target creatures.",
    "this creature deals 1 damage to the player or planeswalker it's attacking.",
    "this deals 1 damage to any target that was dealt damage this turn.",
    "this deals 1 damage to each nonblack creature and an additional 1 damage to each green creature.",
@@ -512,10 +494,7 @@
    "this deals 2 damage to each creature for each Aura attached to that creature.",
    "this deals 2 damage to each of one or two targets.",
    "this deals 2 damage to each white creature and each player who controls a white creature.",
-   "this deals 2 damage to target creature and each other creature that shares a color with it.",
    "this deals 3 damage to each creature without flying if {R} was spent to cast this spell and 3 damage to each creature with flying if {G} was spent to cast this spell.",
-   "this deals 3 damage to target creature and each other creature that shares a creature type with it.",
-   "this deals 4 damage to target creature and each other creature with the same name as that creature.",
    "this deals 4 damage to target creature that blocked this turn.",
    "this deals 4 damage to target player who attacked this turn and 4 damage to you.",
    "this deals 4 damage to the controller of the last red instant or sorcery spell that dealt damage to you this turn.",
@@ -705,6 +684,7 @@
    "This creature enters with a +1/+1 counter on it for each creature that died under your control this turn.",
    "This creature enters with a +1/+1 counter on it for each different mana cost among nonland cards in your graveyard.",
    "This creature enters with a +1/+1 counter on it for each instant and sorcery card exiled with it.",
+   "This creature enters with a +1/+1 counter on it for each other Zombie you control and each Zombie card in your graveyard.",
    "This creature enters with a +1/+1 counter on it for each other spell cast this turn.",
    "This creature enters with a number of +1/+1 counters on it equal to the greatest number of cards an opponent has drawn this turn.",
    "This creature enters with a number of +1/+1 counters on it equal to the number of creatures that died this turn.",
@@ -732,8 +712,7 @@
  },
  "exiled-name-cant-be-cast": {
   "accepted": [
-   "Your opponents can't cast spells with the same name as a card exiled with this.",
-   "Your opponents can't cast spells with the same name as the exiled card."
+   "Your opponents can't cast spells with the same name as a card exiled with this."
   ],
   "rejected": []
  },
@@ -764,10 +743,7 @@
    "Gain control of target nonartifact, nonblack creature that attacked you this turn and put a -1/-0 counter on it.",
    "Gain control of up to two target creatures with total mana value 6 or less for as long as this Saga remains on the battlefield.",
    "Unless an opponent pays {2}, gain control of target artifact for as long as this creature remains on the battlefield.",
-   "You gain control of that creature for as long as it has a shield counter on it.",
-   "You gain control of that land until end of turn.",
    "gain control of the other creature for as long as this Aura remains on the battlefield.",
-   "you gain control of all enchantments.",
    "{T}, Remove one or more +1/+1 counters from this creature: Gain control of target creature with power less than or equal to the number of +1/+1 counters removed this way."
   ]
  },
@@ -1151,7 +1127,6 @@
    "If they do, spells they cast this turn cost {2} more to cast.",
    "Noncreature spells your opponents cast cost {2} more to cast until your next turn.",
    "Spells cast from among cards your opponents drew this turn cost {1} more to cast.",
-   "Spells with the chosen name cost {3} more to cast.",
    "Spells with the chosen name enchanted player casts cost {2} more to cast.",
    "Spells your opponents cast cost {1} more to cast for each target.",
    "Spells your opponents cast during your turn cost {1} more to cast.",
@@ -1159,7 +1134,6 @@
    "Spells your opponents cast that target one or more commanders you control cost {3} more to cast.",
    "Spells your opponents cast that target this creature cost an additional 3 life to cast.",
    "Spells your opponents cast that target you or a permanent you control cost {2} more to cast.",
-   "Spells your opponents cast with the chosen name cost {2} more to cast.",
    "When this enters, the next noncreature spell target opponent casts costs {2} more to cast."
   ]
  },
@@ -1267,6 +1241,7 @@
   "rejected": [
    "As long as this is equipped, if a triggered ability of this or an Equipment attached to it triggers, that ability triggers an additional time.",
    "If a creature you control being dealt damage causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+   "If a triggered ability of a colorless spell you control or another colorless permanent you control triggers, that ability triggers an additional time.",
    "If a triggered ability of a permanent you control but don't own triggers, that ability triggers an additional time."
   ]
  },

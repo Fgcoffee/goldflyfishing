@@ -24,7 +24,7 @@ import {
   hasType,
   type Characteristics,
 } from "../cr200_parts_of_a_card/characteristics";
-import { creatureTypesOf } from "../cr200_parts_of_a_card/typeline";
+import { creatureTypesOf, landTypesOf } from "../cr200_parts_of_a_card/typeline";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { list, num, numSet, str, strs } from "../ir_read";
 import { ControllerRelation, PlayerScope, ValueKind } from "./enums";
@@ -46,6 +46,8 @@ export interface MatchOptions {
    * earlier, else the trigger event's). Unset, such a filter matches nothing.
    */
   readonly thatPlayer?: PlayerId;
+  /** The objects spoken of so far, for "with the same name as that creature" (`shares_with`). */
+  readonly remembered?: readonly ObjectId[];
 }
 
 /** "Of the chosen type": a subtype, or a card type where that's what was chosen (Serra's Emissary; CR 205.2a). */
@@ -96,7 +98,8 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   if (!isLive(obj) && !options.allowStale) return false;
 
   if (spec.source_only && !isSameObject(game, obj.id, source)) return false;
-  if (spec.other_than_source) {
+  // "Each other creature that shares a color with it" is other than that one (`inCommon`).
+  if (spec.other_than_source && !(spec.shares && list(spec.shares_with).some((r) => r.remembered))) {
     const others = (spec as ExcludingFilter).otherThan;
     if (others === undefined ? isSameObject(game, obj.id, source) : others.some((id) => isSameObject(game, obj.id, id))) return false;
   }
@@ -318,9 +321,10 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   if (spec.owned_by_controller != null && (obj.owner === obj.controller) !== spec.owned_by_controller) return false;
   // "with the same name as a card in their graveyard" (CR 201.2a): its controller's.
   if (spec.same_name_in_graveyard && !nameInGraveyard(game, obj, chars.name)) return false;
-  // "that doesn't share a creature type with a creature you control or ..." (CR 205.3m, 702.73a).
-  const notSharing = list(spec.shares_no_creature_type_with);
-  if (notSharing.length > 0 && sharesCreatureType(game, obj, chars, notSharing, source, controller)) return false;
+  // "with the same name as that permanent", "that shares a creature type with it" (CR 201.2a, 205.3m).
+  // "a card other than a basic land card", "all permanents except for basic lands".
+  if (list(spec.not_matching).some((leftOut) => matches(game, obj, leftOut, options))) return false;
+  if (spec.shares && inCommon(game, obj, chars, spec, options) === (spec.shares_none === true)) return false;
   // "a spell that targets you" (CR 115.1): one of its targets is such a player.
   if (spec.targets_player) {
     const wanted = new Set(resolvePlayers(game, spec.targets_player, { controller, source }));
@@ -486,27 +490,36 @@ function creatureTypesFor(chars: Characteristics): Set<string> | null {
 }
 
 /**
- * Whether `obj` has a creature type in common with an object (not itself)
- * matching one of `among`; an object with no creature type shares none, and
- * every one only with an object that has one. Python `_shares_creature_type`.
+ * Whether `obj` has what `spec.shares` names in common with another object
+ * that is one of `spec.shares_with`; a remembered one there is asked as it is
+ * or, if it has left, as it last was (CR 608.2h). Python `_in_common`.
  */
-function sharesCreatureType(game: Game, obj: GameObject, chars: Characteristics, among: readonly ObjectFilter[], source: ObjectId | undefined, controller: PlayerId | undefined): boolean {
-  const mine = creatureTypesFor(chars);
-  if (mine !== null && mine.size === 0) return false;
+function inCommon(game: Game, obj: GameObject, chars: Characteristics, spec: ObjectFilter, options: MatchOptions): boolean {
   noteBoardRead(game, BoardRead.ANYTHING);
-  for (const spec of among) {
-    for (const other of find(game, spec, { source, controller })) {
-      if (other.id === obj.id) continue;
-      const theirs = creatureTypesFor(characteristicsOf(game, other));
-      if (theirs === null || mine === null) {
-        if (theirs === null && mine === null) return true;
-        if ((mine === null ? theirs! : mine).size > 0) return true;
-      } else {
-        for (const t of mine) if (theirs.has(t)) return true;
-      }
-    }
+  const quality = String(spec.shares);
+  for (const reference of list(spec.shares_with)) {
+    // An object has everything in common with itself, unless told apart: "each
+    // *other* creature that shares ... with it", "the same name as *another* creature".
+    const apart = reference.remembered ? spec.other_than_source : reference.other_than_source;
+    const others = reference.remembered
+      ? (options.remembered ?? []).map((id) => game.objects.get(id)).filter((o) => o !== undefined)
+      : find(game, { ...reference, other_than_source: false }, { source: options.source, controller: options.controller, thatPlayer: options.thatPlayer });
+    for (const other of others) if (!(apart && other.id === obj.id) && shares(quality, chars, characteristicsOf(game, other))) return true;
   }
   return false;
+}
+
+/** Whether two objects have this in common; nothing in common with an object that has none of it. */
+function shares(quality: string, mine: Characteristics, theirs: Characteristics): boolean {
+  const meet = (a: ReadonlySet<string>, b: ReadonlySet<string>): boolean => [...a].some((each) => b.has(each));
+  if (quality === "name") return meet(namesOf(mine.name), namesOf(theirs.name)); // CR 201.2a
+  if (quality === "color") return (mine.colors & theirs.colors) !== 0;
+  if (quality === "card type") return (mine.typeLine.types & theirs.typeLine.types) !== 0; // CR 205.2a
+  if (quality === "land type") return meet(new Set(landTypesOf(mine.typeLine)), new Set(landTypesOf(theirs.typeLine))); // CR 205.3i
+  if (quality !== "creature type") return false;
+  const [a, b] = [creatureTypesFor(mine), creatureTypesFor(theirs)]; // CR 205.3m, 702.73a
+  if (a !== null && b !== null) return meet(a, b);
+  return a === b || (a ?? b)!.size > 0;
 }
 
 function nameInGraveyard(game: Game, obj: GameObject, name: string): boolean {
@@ -594,6 +607,14 @@ function numericHolds(
   if (actual === null) return false;
   const value = constraint.value;
   if (num(value.kind) === ValueKind.CONSTANT) return compare(constraint.comparison, actual, value.constant ?? 0);
+  if ((num(value.kind) === ValueKind.GREATEST_AMONG || num(value.kind) === ValueKind.LEAST_AMONG) && value.filter) {
+    // "The greatest power among creatures *they* control": the same player's
+    // as this one. "Each *other* creature's power": other than this one.
+    const others = value.filter.other_than_source === true;
+    const asking = { source: others ? obj.id : source, controller: controller !== NO_PLAYER ? controller : obj.controller, thatPlayer: obj.controller };
+    if (others && find(game, value.filter, asking).length === 0) return true; // nothing to fall short of
+    return compare(constraint.comparison, actual, evaluate(game, value, asking));
+  }
   const [affected, fromSource, contextual] = valueSubjects(value);
   if (affected && fromSource) return false;
   let subject: ObjectId;
@@ -640,7 +661,7 @@ export function find(game: Game, spec: ObjectFilter, options: MatchOptions = {})
   const out: GameObject[] = [];
   for (const zone of zones.length > 0 ? zones : [Zone.BATTLEFIELD]) {
     for (const obj of objectsInZone(game, zone)) {
-      if (matches(game, obj, spec, { source: options.source, controller: options.controller, thatPlayer: options.thatPlayer })) out.push(obj);
+      if (matches(game, obj, spec, { source: options.source, controller: options.controller, thatPlayer: options.thatPlayer, remembered: options.remembered })) out.push(obj);
     }
   }
   if (spec.source_only && out.length === 0) return theSourceWhereverItIs(game, spec, options);

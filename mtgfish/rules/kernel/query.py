@@ -758,12 +758,24 @@ class ObjectFilter:
     #: graveyard - for a spell, its caster's (CR 601.2a) - has a name in
     #: common with it (CR 201.2a). False is no constraint.
     same_name_in_graveyard: bool = False
-    #: "a creature spell *that doesn't share a creature type with a creature
-    #: you control or a creature card in your graveyard*" (Volo, Guide to
-    #: Monsters): no object matching any of these has a creature type (CR
-    #: 205.3m) in common with it; changeling is every one (CR 702.73a), and
-    #: an object with none shares none. Empty is no constraint.
-    shares_no_creature_type_with: tuple[ObjectFilter, ...] = ()
+    #: "... with the same name as that permanent", "that shares a creature
+    #: type with it", "that doesn't have the same name as another creature
+    #: you control or a creature card in your graveyard": what is had in
+    #: common ("name", "creature type", "card type", "color", "land type";
+    #: CR 201.2a, 205.2a, 205.3i, 205.3m, 105.2) with an object, other than
+    #: itself, that matches one of ``shares_with`` - or, with
+    #: ``shares_none``, with no such object. A remembered filter there is
+    #: the object spoken of (in a static ability, the one it applies to).
+    shares: str = ""
+    shares_with: tuple[ObjectFilter, ...] = ()
+    shares_none: bool = False
+    #: "a card *other than a basic land card*", "all permanents *except for
+    #: basic lands*": none of these.
+    not_matching: tuple[ObjectFilter, ...] = ()
+    #: "Destroy target creature *and all other creatures with the same name
+    #: as that creature*": beside the target, these too, found as it
+    #: happens and part of the one event (CR 608.2c, 608.2h).
+    and_all: ObjectFilter | None = None
     #: CR 115.9c: "a spell that targets *only* [something]" - one different
     #: object or player was chosen as its targets, and it is
     #: ``targets_matching``. False is no constraint.
@@ -989,11 +1001,16 @@ class ObjectFilter:
             parts.append(f"that targets {self.targets_player}")
         if self.same_name_in_graveyard:
             parts.append("with the same name as a card in its controller's graveyard")
-        if self.shares_no_creature_type_with:
+        if self.shares:
             parts.append(
-                "that shares no creature type with "
-                + " or ".join(f.describe() for f in self.shares_no_creature_type_with)
+                ("that shares no " if self.shares_none else "that shares a ")
+                + f"{self.shares} with "
+                + " or ".join(f.describe() for f in self.shares_with)
             )
+        for left_out in self.not_matching:
+            parts.append("other than " + left_out.describe(quantified=False))
+        if self.and_all is not None:
+            parts.append("and all " + self.and_all.describe(quantified=False))
         if self.owned_by_controller is not None:
             parts.append("its controller owns" if self.owned_by_controller else "its controller doesn't own")
         if self.cast_from:

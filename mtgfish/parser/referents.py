@@ -48,6 +48,7 @@ TRIGGER_SOURCE = "trigger source"  # what caused the triggering event
 _ANSWERS_PLAYERS = frozenset(
     {
         EffectKind.ADD_ENERGY,
+        EffectKind.AMASS,
         EffectKind.ADD_EXPERIENCE,
         EffectKind.ADD_PLAYER_COUNTERS,
         EffectKind.ADD_MANA,
@@ -57,6 +58,8 @@ _ANSWERS_PLAYERS = frozenset(
         EffectKind.DISCARD,
         EffectKind.DRAW,
         EffectKind.EXTRA_TURN,
+        EffectKind.GAIN_CONTROL,
+        EffectKind.MANIFEST,
         EffectKind.GAIN_LIFE,
         EffectKind.LOOK_AT_TOP,
         EffectKind.LOSE_LIFE,
@@ -94,6 +97,11 @@ _SINGLE_BOUND = frozenset(
 #: Instructions whose children run in a resolution of their own (CR 603.7,
 #: 603.12): nothing this resolution knows travels with them.
 _OWN_RESOLUTION = frozenset({EffectKind.REFLEXIVE_TRIGGER, EffectKind.DELAYED_TRIGGER})
+
+#: Players a delayed trigger can be told of as it is created.
+_SETTLED_WHEN_CREATED = frozenset(
+    {PlayerScope.REMEMBERED_CONTROLLER, PlayerScope.REMEMBERED_OWNER, PlayerScope.CHOSEN_PLAYER}
+)
 
 #: Instructions whose children always run, so what they establish holds after.
 _ALWAYS_RUNS = frozenset({EffectKind.SEQUENCE})
@@ -187,6 +195,17 @@ def _bind_condition(condition, state: _State):
         if not isinstance(state.player, PlayerFilter) or state.player.scope not in _KNOWN_FROM_THE_EVENT:
             raise Unbound("a condition about a player the event doesn't name")
         changes["players"] = state.player
+    asked = condition.value
+    if (
+        asked is not None
+        and asked.kind is ValueKind.OBJECT_EVENTS_THIS_TURN
+        and asked.players is not None
+        and asked.players.scope is PlayerScope.REFERRED_PLAYER
+    ):
+        # "if that player didn't cast a creature spell this turn"
+        if not isinstance(state.player, PlayerFilter) or state.player.scope not in _KNOWN_FROM_THE_EVENT:
+            raise Unbound("a condition about a player the event doesn't name")
+        changes["value"] = replace(asked, players=state.player)
     if condition.operands:
         operands = tuple(_bind_condition(c, state) for c in condition.operands)
         if any(a is not b for a, b in zip(operands, condition.operands)):
@@ -413,6 +432,16 @@ def _bind_children(effect: Effect, state: _State) -> dict:
     kind = effect.kind
     if kind in _OWN_RESOLUTION:
         fresh = _State()
+        trigger = effect.trigger
+        if kind is EffectKind.DELAYED_TRIGGER and trigger is not None and trigger.subject is None and trigger.players in (None, PlayerFilter(PlayerScope.YOU)):
+            # "Its controller may draw up to two cards at the beginning of the
+            # next turn's upkeep" (Arcane Denial): a step names nobody, so
+            # they are who they were, settled as this is created (CR 603.7c;
+            # resolve.ts, withPlayersSettled).
+            if state.obj == REMEMBERED:
+                fresh.obj = REMEMBERED
+            if isinstance(state.player, PlayerFilter) and state.player.scope in _SETTLED_WHEN_CREATED:
+                fresh.player = state.player
         return {
             "children": tuple(_bind_run(effect.children, fresh)),
             "otherwise": tuple(_bind_run(effect.otherwise, _State())),
@@ -604,6 +633,8 @@ def _advance(effect: Effect, state: _State) -> None:
             state.obj = AMBIGUOUS
         elif _single(effect):
             state.obj = REMEMBERED
+            if effect.targets.and_all is not None and effect.targets.and_all.controller is ControllerRelation.ANY:
+                state.obj = AMBIGUOUS  # several objects, whoever controls them
             named = _player_named_by(effect)
             if named is not None:
                 state.player = named
@@ -635,7 +666,12 @@ def _player_named_by(effect: Effect):
     off the object as it was (CR 608.2h). Both at once is two candidates.
     """
     spec = effect.targets
-    by_control = spec is not None and spec.controller is ControllerRelation.OPPONENT
+    by_control = spec is not None and (
+        spec.controller is ControllerRelation.OPPONENT
+        # "Exile target creature and all other creatures *its controller*
+        # controls ...": everything acted on is that one player's.
+        or (spec.and_all is not None and spec.and_all.controller is ControllerRelation.SPECIFIC)
+    )
     by_owner = effect.kind is EffectKind.RETURN_TO_HAND
     if by_control and by_owner:
         return AMBIGUOUS

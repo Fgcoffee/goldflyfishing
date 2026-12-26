@@ -75,13 +75,11 @@ def test_scry_and_surveil_are_the_same_shape_but_not_the_same_opcode():
 
 
 def test_amass_creates_an_army_only_when_you_have_none():
-    """CR 701.44: put counters on an Army you control, creating one first if
-    you have none. Two effects, and the order between them is load-bearing."""
+    """CR 701.47a: one instruction, carried out in that order: make an Army if
+    you have none, choose one, put the counters on it, make it the subtype."""
     effects = build("Amass", amount=3)
-    assert len(effects) == 2
-    assert effects[0].kind is EffectKind.CONDITIONAL
-    assert effects[1].kind is EffectKind.ADD_COUNTERS
-    assert effects[1].counter_type == "+1/+1"
+    assert [e.kind for e in effects] == [EffectKind.AMASS]
+    assert effects[0].amount.constant == 3
 
 
 def test_support_targets_other_creatures():

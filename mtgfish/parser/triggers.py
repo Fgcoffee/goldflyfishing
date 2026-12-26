@@ -18,6 +18,8 @@ import re
 from ..rules.cr600_spells_and_abilities.abilities import TriggerCondition
 from ..rules.kernel.enums import CardType, Color, Phase, Zone
 from ..rules.kernel.events import EventKind
+from dataclasses import replace
+
 from ..rules.kernel.query import (
     ALWAYS,
     Comparison,
@@ -771,34 +773,6 @@ def _cast_or_enters(stream: Stream, players, kinds) -> TriggerCondition | None:
 _COLOR_WORDS = {"white": Color.WHITE, "blue": Color.BLUE, "black": Color.BLACK, "red": Color.RED, "green": Color.GREEN}
 
 
-def _noun_list_to_comma(stream: Stream):
-    """"a creature you control or a creature card in your graveyard": the
-    nouns up to the next comma, split at each "or a"/"or an", each read
-    whole on its own; empty, with nothing consumed, unless every one is."""
-    from dataclasses import replace
-
-    look = stream.mark()
-    pieces: list[list[str]] = [[]]
-    while not stream.at(",") and not stream.done and stream.peek().lower != ".":
-        token = stream.next()
-        if token.lower == "or" and stream.at("a", "an") and pieces[-1]:
-            pieces.append([])
-            continue
-        pieces[-1].append(token.text)
-    if not stream.at(","):
-        stream.reset(look)
-        return ()
-    nouns = []
-    for words in pieces:
-        alone = Stream.of(" ".join(words) + " ,")
-        noun = parse_object_filter(alone)
-        if noun is None or not alone.at(",") or noun.zones == frozenset({Zone.STACK}):
-            stream.reset(look)
-            return ()
-        nouns.append(replace(noun, count=None))
-    return tuple(nouns)
-
-
 def _spell_relative(stream: Stream, spec):
     """What the noun reader leaves after "a spell": "that's both red and
     white" (both colours, CR 105.2), "that's one or more colors" (coloured,
@@ -821,13 +795,6 @@ def _spell_relative(stream: Stream, spec):
     elif stream.accept_phrase("that's one or more colors"):
         if stream.at(","):
             return replace(spec, must_be_coloured=True)
-    elif stream.accept_phrase("that doesn't share a creature type with"):
-        # Volo, Guide to Monsters: "... with a creature you control or a
-        # creature card in your graveyard" - each noun read on its own
-        # (the noun reader would fold "you control" into both).
-        among = _noun_list_to_comma(stream)
-        if among and stream.at(",") and not spec.shares_no_creature_type_with:
-            return replace(spec, shares_no_creature_type_with=among)
     elif stream.accept_phrase("with the chosen name"):
         # "As this creature enters, choose a nonland card name" (CR 201.4):
         # the name recorded on the source, which ``of_chosen_name`` asks.
@@ -1383,11 +1350,10 @@ def parse_delayed_when(stream: Stream) -> TriggerCondition | None:
     if not stream.accept_phrase("at the beginning of"):
         stream.reset(mark)
         return None
-    if not (
-        stream.accept_phrase("the next turn's")
-        or stream.accept_phrase("the next")
-        or stream.accept_phrase("your next")
-    ):
+    # "*Your* next upkeep" is one of yours: the Pacts aren't paid for in the
+    # upkeep of the opponent whose turn comes first.
+    yours = not (stream.accept_phrase("the next turn's") or stream.accept_phrase("the next"))
+    if yours and not stream.accept_phrase("your next"):
         stream.reset(mark)
         return None
 
@@ -1395,7 +1361,7 @@ def parse_delayed_when(stream: Stream) -> TriggerCondition | None:
     if condition is None:
         stream.reset(mark)
         return None
-    return condition
+    return replace(condition, players=PlayerFilter(PlayerScope.YOU)) if yours else condition
 
 
 def _step_words(stream: Stream) -> TriggerCondition | None:
@@ -3462,7 +3428,7 @@ def _intervening_if(stream: Stream) -> Condition | None:
         from .clauses import _condition
 
         look = stream.mark()
-        condition = _condition(stream)
+        condition = _of_the_trigger_object(_condition(stream))
         if (
             condition is None
             or not stream.at(",")
@@ -3483,6 +3449,17 @@ def _intervening_if(stream: Stream) -> Condition | None:
 
     stream.skip_punct(",")
     return condition
+
+
+def _of_the_trigger_object(condition: Condition | None) -> Condition | None:
+    """"Whenever a nontoken creature you control enters, if *it* doesn't have
+    the same name as another creature you control" (Guardian Project): asked
+    of what the event was about, as it happens and again on resolution."""
+    from dataclasses import replace
+
+    if condition is None or condition.kind is not ConditionKind.REMEMBERED_MATCHES or not condition.filter.shares:
+        return condition
+    return replace(condition, kind=ConditionKind.TRIGGER_OBJECT_MATCHES, filter=replace(condition.filter, remembered=False))
 
 
 def _names_was_cast(condition) -> bool:

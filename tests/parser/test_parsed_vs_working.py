@@ -124,10 +124,13 @@ def test_an_unread_trigger_keeps_an_outline_that_never_fires(card_db):
 
 def test_a_delayed_trigger_on_a_spell_is_no_ability_of_the_card(card_db):
     """Pact of Negation's upkeep line is a delayed trigger the spell makes
-    (CR 603.7), not a triggered ability of the card: a named kind, no outline."""
+    (CR 603.7), at *your* next upkeep, not a triggered ability of the card."""
+    from mtgfish.rules.kernel.query import YOU
+
     _, ability = _ability(card_db, "Pact of Negation", "At the beginning")
-    assert ability.kind is not AbilityKind.TRIGGERED and ability.trigger is None
-    assert [e.rule for e in ability.effects] == ["upkeep-pay-or-lose"]
+    assert ability.kind is AbilityKind.SPELL and ability.trigger is None
+    (delayed,) = ability.effects
+    assert delayed.kind is EffectKind.DELAYED_TRIGGER and delayed.trigger.players == YOU
 
 
 def test_an_unreadable_mode_is_a_placeholder_mode(card_db):

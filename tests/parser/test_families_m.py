@@ -516,14 +516,6 @@ MATCHES = [
     ("more-modes-if", "if this spell was cast using teamwork, choose both instead"),
     ("more-modes-if", "if you have exactly 13 life, you may choose both instead"),
     (
-        "upkeep-pay-or-lose",
-        "at the beginning of your next upkeep, pay {3}{U}{U}. if you don't, you lose the game",
-    ),
-    (
-        "upkeep-pay-or-lose",
-        "at the beginning of your next upkeep, pay {2}{G}{G}. if you don't, you lose the game",
-    ),
-    (
         "mana-at-next-main-phase",
         "at the beginning of your next main phase, add an amount of {C} equal to that spell's mana value",
     ),

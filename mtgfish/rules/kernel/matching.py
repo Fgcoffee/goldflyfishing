@@ -56,8 +56,12 @@ def matches(
     controller: PlayerId = NO_PLAYER,
     override: object | None = None,
     allow_stale: bool = False,
+    remembered: tuple[ObjectId, ...] = (),
 ) -> bool:
     """Whether ``obj`` satisfies ``spec``.
+
+    ``remembered`` are the objects spoken of so far, for "with the same name
+    as that creature" (``spec.shares_with``).
 
     ``source`` and ``controller`` are the ability's source and its controller,
     needed for "you control", "another", and "this creature".
@@ -81,7 +85,12 @@ def matches(
     # decoration, so persist returned a creature however many counters it had.
     if spec.source_only and not _is_same_object(game, obj.id, source):
         return False
-    if spec.other_than_source and _is_same_object(game, obj.id, source):
+    if (
+        spec.other_than_source
+        # "Each other creature that shares a color with it" is other than that one.
+        and not (spec.shares and any(r.remembered for r in spec.shares_with))
+        and _is_same_object(game, obj.id, source)
+    ):
         return False
     if spec.specific and obj.id not in spec.specific:
         return False
@@ -371,9 +380,13 @@ def matches(
     if spec.same_name_in_graveyard and not _name_in_graveyard(game, obj, chars):
         return False
 
-    if spec.shares_no_creature_type_with and _shares_creature_type(
-        game, obj, chars, spec.shares_no_creature_type_with, source, controller
+    if any(
+        matches(game, obj, left_out, source=source, controller=controller, override=override, allow_stale=allow_stale)
+        for left_out in spec.not_matching
     ):
+        return False
+
+    if spec.shares and _in_common(game, obj, chars, spec, source, controller, remembered) == spec.shares_none:
         return False
 
     if spec.targets_player is not None:
@@ -622,6 +635,19 @@ def _numeric(
         return constraint.comparison.holds(actual, value.constant)
     from .values import evaluate
 
+    if value.kind in (ValueKind.GREATEST_AMONG, ValueKind.LEAST_AMONG) and value.filter is not None:
+        # "The greatest power among creatures *they* control": the same
+        # player's as this one. "Each *other* creature's power": than this one.
+        among = value.filter
+        if among.controller is ControllerRelation.SPECIFIC and among.controller_specific is None:
+            among = replace(among, controller_specific=obj.controller)
+        asking = obj.id if among.other_than_source else source
+        asker = controller if controller != NO_PLAYER else obj.controller
+        if among.other_than_source and not find(game, among, source=asking, controller=asker):
+            return True  # nothing to fall short of
+        expected = evaluate(game, replace(value, filter=among), source=asking, controller=asker)
+        return constraint.comparison.holds(actual, expected)
+
     affected, from_source, contextual = _subjects(value)
     if affected and from_source:
         return False
@@ -688,6 +714,7 @@ def find(
     *,
     source: ObjectId = NO_OBJECT,
     controller: PlayerId = NO_PLAYER,
+    remembered: tuple[ObjectId, ...] = (),
 ) -> list[GameObject]:
     """Every object matching ``spec``, in a deterministic order.
 
@@ -698,7 +725,7 @@ def find(
     out: list[GameObject] = []
     for zone in sorted(spec.zones or {Zone.BATTLEFIELD}):
         for obj in _objects_in_zone(game, zone):
-            if matches(game, obj, spec, source=source, controller=controller):
+            if matches(game, obj, spec, source=source, controller=controller, remembered=remembered):
                 out.append(obj)
     if spec.source_only and not out:
         out = _the_source_wherever_it_is(game, spec, source, controller)
@@ -872,27 +899,46 @@ def _creature_types(chars) -> frozenset[str] | None:
     return frozenset(chars.type_line.creature_types())
 
 
-def _shares_creature_type(game, obj, chars, among, source, controller) -> bool:
-    """Whether ``obj`` has a creature type in common with an object (not
-    itself) matching one of ``among``; an object with no creature type
-    shares none, and every one only with an object that has one. TS
-    `sharesCreatureType`."""
-    mine = _creature_types(chars)
-    if mine is not None and not mine:
-        return False
-    for spec in among:
-        for other in find(game, spec, source=source, controller=controller):
-            if other.id == obj.id:
-                continue
-            theirs = _creature_types(game.characteristics(other))
-            if theirs is None or mine is None:
-                if theirs is None and mine is None:
-                    return True
-                if (theirs if mine is None else mine):
-                    return True
-            elif mine & theirs:
+def _in_common(game, obj, chars, spec, source, controller, remembered) -> bool:
+    """Whether ``obj`` has what ``spec.shares`` names in common with another
+    object that is one of ``spec.shares_with``. TS `inCommon`."""
+    for reference in spec.shares_with:
+        # An object has everything in common with itself, unless told apart:
+        # "each *other* creature that shares ... with it", "*another* creature".
+        if reference.remembered:
+            apart = spec.other_than_source
+            others = [game.objects[i] for i in remembered if i in game.objects]
+        else:
+            apart = reference.other_than_source
+            others = find(game, replace(reference, other_than_source=False), source=source, controller=controller)
+        for other in others:
+            if not (apart and other.id == obj.id) and _shares(spec.shares, chars, game.characteristics(other)):
                 return True
     return False
+
+
+def _shares(quality: str, mine, theirs) -> bool:
+    if quality == "name":
+        return bool(_names(mine.name) & _names(theirs.name))
+    if quality == "color":
+        return bool(mine.colors & theirs.colors)
+    if quality == "card type":
+        return bool(mine.type_line.types & theirs.type_line.types)
+    if quality == "creature type":
+        a, b = _creature_types(mine), _creature_types(theirs)
+        if a is None or b is None:
+            return bool(a is None and b is None or (b if a is None else a))
+        return bool(a & b)
+    if quality == "land type":
+        return bool(_land_types(mine) & _land_types(theirs))
+    return False
+
+
+def _land_types(chars) -> frozenset[str]:
+    from ..cr200_parts_of_a_card.cr205_typeline import active_registry
+
+    types_for = active_registry().types_for
+    return frozenset(s for s in chars.type_line.subtypes if types_for(s) & CardType.LAND)
 
 
 def _name_in_graveyard(game, obj, chars) -> bool:

@@ -1111,15 +1111,6 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "upkeep-pay-or-lose",
-        "a delayed trigger at the beginning of your next upkeep: you may pay the stated cost; if you"
-        " don't, you lose the game (the Pacts)",
-        "603.7a",
-        whole=(
-            r"at the beginning of your next upkeep, pay (?:\{[^}]+\})+\. if you don't, you lose the game\.",
-        ),
-    ),
-    Dummy(
         "mana-at-next-main-phase",
         "a delayed trigger at the beginning of your next main phase: add the stated mana (an amount"
         " equal to the countered spell's mana value, for example)",

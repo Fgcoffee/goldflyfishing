@@ -293,12 +293,13 @@ export function among(
     }
     return out;
   }
-  if (!spec.remembered) return find(game, spec, { source, controller, thatPlayer: boundThatPlayer });
+  if (!spec.remembered) return find(game, spec, { source, controller, thatPlayer: boundThatPlayer, remembered });
   const described: ObjectFilter = { ...spec, remembered: false, zones: { $set: [] }, count: null, up_to: false };
   const found: GameObject[] = [];
+  const fromHand = spec.this_way === "exiled from hand"; // each asked of the card as it was then
   for (const id of remembered) {
     const obj = game.objects.get(id);
-    if (obj === undefined || found.includes(obj)) continue;
+    if (obj === undefined || found.includes(obj) || (fromHand && obj.zone !== Zone.HAND)) continue;
     if (matches(game, obj, described, { source, controller, allowStale: true, thatPlayer: boundThatPlayer })) found.push(obj);
   }
   return found;

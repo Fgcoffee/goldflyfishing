@@ -1438,3 +1438,14 @@ Before each commit I compared the old parser's readings of every card that moved
 - The requirement is settled on the objects affected as it resolves and ends with the turn (CR 508.1d, 611.2c, 514.2).
 - Mox Diamond, Lotus Vale and the Ice Age lands: the choice is made before the permanent enters (CR 614.12, 614.13), so an unpaid one was never on the battlefield (CR 614.6), and playing it still uses the land for the turn (CR 305.2).
 - Not covered, noted: a token copy of one of them; a face-down Mox Diamond (it has no abilities, CR 708.2a) may wrongly ask.
+
+**Comparisons between objects, amass, token copies and what happened this turn (26 Dec):**
+- Fixed before it shipped: a kicker's or gift's "instead return target ..." (Into the Flood Maw, Tear Asunder, Bloodchief's Thirst, Rite of Replication, 12 cards). Only the branch that was paid for has targets (CR 601.2b-c), but the engine still stepped over the other branch's, so an unkicked spell found no target and did nothing. All 12 were switched off until now.
+- F195 (fixed): "at the beginning of **your** next upkeep" was anyone's next upkeep: Pact of Negation and Slaughter Pact asked for the mana on the opponent's turn. The delayed trigger is about its controller's (CR 603.7a, 503.1a).
+- F196 (fixed): "exile target creature and all other creatures with the same name as that creature" acted on the target alone where the noun list dropped what followed the "and" (CR 201.2a). Read as target and group together, or left unread.
+- F197 (fixed): "copy **this spell**" (Chain of Smog, Sevinne's Reclamation) was read as copying a permanent (CR 707.10).
+- F198 (fixed): a hand-written reading with a placeholder in it is served in place of the parser's, so Idol of Oblivion stayed off on the site after the parser and the engine could do it. Four hand-written readings the grammar now covers are gone (Idol of Oblivion, Victimize, Malakir Rebirth, Cabal Ritual); three remain (Animate Dead, Sylvan Library and Mana Drain).
+- Amass is one instruction (CR 701.47a): the number is read first, a 0/0 Army is made if there is none, one Army is chosen, and it becomes the subtype named besides its own.
+- "With the greatest power among ..." and "with the least ..." are asked per player where the words say so, ties included (Soul Shatter, Wretched Banquet, Drop of Honey).
+- "Search for up to X" may find fewer or none; "you didn't cast a spell this turn", "an opponent cast", "from your hand" count this turn's spells as they were cast.
+- Token copies: "in addition to its other colors and types" adds, "a 4/4 black Zombie" replaces the colours and creature types (CR 205.1a, 707.9b), "a 6/6 green Dinosaur creature" the card types too; "tapped and attacking that player or a planeswalker they control" is its controller's choice (CR 508.4).

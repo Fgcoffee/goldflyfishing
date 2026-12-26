@@ -1,0 +1,2378 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 20,
+   "commander_legal": true,
+   "edhrec_rank": 3752,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 20,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Maelstrom Pulse",
+     "oracle_text": "Destroy target nonland permanent and all other permanents with the same name as that permanent.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Maelstrom Pulse",
+   "oracle_id": "95ce305f-34bc-4d6d-b7ba-ffd4b2a25336",
+   "scryfall_uri": "https://scryfall.com/card/inr/244/maelstrom-pulse?utm_source=api"
+  },
+  "card_hash": "276e8decb3229cfa528dc8de5815aac2",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "and_all": {
+          "$": "ObjectFilter",
+          "shares": "name",
+          "shares_with": [
+           {
+            "$": "ObjectFilter",
+            "remembered": true,
+            "zones": {
+             "$set": []
+            }
+           }
+          ]
+         },
+         "types_none": 16
+        },
+        "text": "destroy"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy target nonland permanent and all other permanents with the same name as that permanent."
+     }
+    ],
+    "card_hash": "276e8decb3229cfa528dc8de5815aac2",
+    "face": 0,
+    "face_name": "Maelstrom Pulse",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Maelstrom Pulse",
+    "oracle_id": "95ce305f-34bc-4d6d-b7ba-ffd4b2a25336"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Maelstrom Pulse",
+  "oracle_id": "95ce305f-34bc-4d6d-b7ba-ffd4b2a25336"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 25866,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Echoing Decay",
+     "oracle_text": "Target creature and all other creatures with the same name as that creature get -2/-2 until end of turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Echoing Decay",
+   "oracle_id": "a1e46cc7-47da-4165-8c6b-f1cd2aa79aa5",
+   "scryfall_uri": "https://scryfall.com/card/dst/41/echoing-decay?utm_source=api"
+  },
+  "card_hash": "5d0ee3a64978790ef3bd416acaeabf77",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -2
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": -2
+        },
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "and_all": {
+          "$": "ObjectFilter",
+          "shares": "name",
+          "shares_with": [
+           {
+            "$": "ObjectFilter",
+            "remembered": true,
+            "zones": {
+             "$set": []
+            }
+           }
+          ],
+          "types_all": 4
+         },
+         "types_all": 4
+        },
+        "text": "gets -2/-2"
+       }
+      ],
+      "kind": 0,
+      "text": "Target creature and all other creatures with the same name as that creature get -2/-2 until end of turn."
+     }
+    ],
+    "card_hash": "5d0ee3a64978790ef3bd416acaeabf77",
+    "face": 0,
+    "face_name": "Echoing Decay",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Echoing Decay",
+    "oracle_id": "a1e46cc7-47da-4165-8c6b-f1cd2aa79aa5"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Echoing Decay",
+  "oracle_id": "a1e46cc7-47da-4165-8c6b-f1cd2aa79aa5"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 15460,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Investigate"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Declaration in Stone",
+     "oracle_text": "Exile target creature and all other creatures its controller controls with the same name as that creature. That player investigates for each nontoken creature exiled this way.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Declaration in Stone",
+   "oracle_id": "49554441-bb48-4829-b8d6-55e687a6c2e2",
+   "scryfall_uri": "https://scryfall.com/card/ncc/196/declaration-in-stone?utm_source=api"
+  },
+  "card_hash": "0b80bf0b664c62a0163bfebf5c81ec94",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "and_all": {
+          "$": "ObjectFilter",
+          "controller": 4,
+          "shares": "name",
+          "shares_with": [
+           {
+            "$": "ObjectFilter",
+            "remembered": true,
+            "zones": {
+             "$set": []
+            }
+           }
+          ],
+          "types_all": 4
+         },
+         "types_all": 4
+        },
+        "text": "exile"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "is_token": false,
+          "remembered": true,
+          "this_way": "exiled",
+          "types_all": 4
+         },
+         "kind": 2
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13003
+        },
+        "text": "investigate",
+        "token": {
+         "$": "TokenSpec",
+         "subtypes": [
+          "Clue"
+         ],
+         "types": 1
+        }
+       }
+      ],
+      "kind": 0,
+      "text": "Exile target creature and all other creatures its controller controls with the same name as that creature. That player investigates for each nontoken creature exiled this way."
+     }
+    ],
+    "card_hash": "0b80bf0b664c62a0163bfebf5c81ec94",
+    "face": 0,
+    "face_name": "Declaration in Stone",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Declaration in Stone",
+    "oracle_id": "49554441-bb48-4829-b8d6-55e687a6c2e2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Declaration in Stone",
+  "oracle_id": "49554441-bb48-4829-b8d6-55e687a6c2e2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 969,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       }
+      ]
+     },
+     "name": "Coat of Arms",
+     "oracle_text": "Each creature gets +1/+1 for each other creature on the battlefield that shares at least one creature type with it. (For example, if two Goblin Warriors and a Goblin Shaman are on the battlefield, each gets +2/+2.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Coat of Arms",
+   "oracle_id": "5f7f133e-58ea-41ab-b1be-be4b400fac4c",
+   "scryfall_uri": "https://scryfall.com/card/dds/58/coat-of-arms?utm_source=api"
+  },
+  "card_hash": "e3f0d83170d2264c04ee0b65d5b7d0fd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "other_than_source": true,
+          "shares": "creature type",
+          "shares_with": [
+           {
+            "$": "ObjectFilter",
+            "remembered": true,
+            "zones": {
+             "$set": []
+            }
+           }
+          ],
+          "types_all": 4
+         },
+         "kind": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "other_than_source": true,
+          "shares": "creature type",
+          "shares_with": [
+           {
+            "$": "ObjectFilter",
+            "remembered": true,
+            "zones": {
+             "$set": []
+            }
+           }
+          ],
+          "types_all": 4
+         },
+         "kind": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 3,
+      "text": "Each creature gets +1/+1 for each other creature on the battlefield that shares at least one creature type with it."
+     }
+    ],
+    "card_hash": "e3f0d83170d2264c04ee0b65d5b7d0fd",
+    "face": 0,
+    "face_name": "Coat of Arms",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Coat of Arms",
+    "oracle_id": "5f7f133e-58ea-41ab-b1be-be4b400fac4c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Coat of Arms",
+  "oracle_id": "5f7f133e-58ea-41ab-b1be-be4b400fac4c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 321,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Guardian Project",
+     "oracle_text": "Whenever a nontoken creature you control enters, if it doesn't have the same name as another creature you control or a creature card in your graveyard, draw a card.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Guardian Project",
+   "oracle_id": "4f9e07ae-6341-4b46-9f77-f17ab659d266",
+   "scryfall_uri": "https://scryfall.com/card/trc/463/guardian-project?utm_source=api"
+  },
+  "card_hash": "ce10edf52cd641c99c2fcc6bf6d6b2af",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a nontoken creature you control enters, if it doesn't have the same name as another creature you control or a creature card in your graveyard, draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "filter": {
+         "$": "ObjectFilter",
+         "shares": "name",
+         "shares_none": true,
+         "shares_with": [
+          {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "other_than_source": true,
+           "types_all": 4
+          },
+          {
+           "$": "ObjectFilter",
+           "owner": 1,
+           "types_all": 4,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          }
+         ],
+         "zones": {
+          "$set": []
+         }
+        },
+        "kind": 2001,
+        "text": "it shares no name with ..."
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_token": false,
+        "types_all": 4
+       },
+       "text": "whenever something enters"
+      }
+     }
+    ],
+    "card_hash": "ce10edf52cd641c99c2fcc6bf6d6b2af",
+    "face": 0,
+    "face_name": "Guardian Project",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Guardian Project",
+    "oracle_id": "4f9e07ae-6341-4b46-9f77-f17ab659d266"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Guardian Project",
+  "oracle_id": "4f9e07ae-6341-4b46-9f77-f17ab659d266"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 687,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Shared Animosity",
+     "oracle_text": "Whenever a creature you control attacks, it gets +1/+0 until end of turn for each other attacking creature that shares a creature type with it.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Shared Animosity",
+   "oracle_id": "a27445db-33f2-4571-98b5-83206b797484",
+   "scryfall_uri": "https://scryfall.com/card/trc/454/shared-animosity?utm_source=api"
+  },
+  "card_hash": "6bafceac6f2722af8b0351c79521911b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "attacking": true,
+          "other_than_source": true,
+          "shares": "creature type",
+          "shares_with": [
+           {
+            "$": "ObjectFilter",
+            "remembered": true,
+            "zones": {
+             "$set": []
+            }
+           }
+          ],
+          "types_all": 4
+         },
+         "kind": 2
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "gets +1/+0"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a creature you control attacks, it gets +1/+0 until end of turn for each other attacking creature that shares a creature type with it.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "types_all": 4
+       },
+       "text": "whenever something attacks"
+      }
+     }
+    ],
+    "card_hash": "6bafceac6f2722af8b0351c79521911b",
+    "face": 0,
+    "face_name": "Shared Animosity",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shared Animosity",
+    "oracle_id": "a27445db-33f2-4571-98b5-83206b797484"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shared Animosity",
+  "oracle_id": "a27445db-33f2-4571-98b5-83206b797484"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 13770,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 7,
+        "text": "{B/P}"
+       }
+      ]
+     },
+     "name": "Surgical Extraction",
+     "oracle_text": "({B/P} can be paid with either {B} or 2 life.)\nChoose target card in a graveyard other than a basic land card. Search its owner's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Surgical Extraction",
+   "oracle_id": "3bfa088c-9a47-4123-aee5-4de44e355bef",
+   "scryfall_uri": "https://scryfall.com/card/2x2/94/surgical-extraction?utm_source=api"
+  },
+  "card_hash": "cfdda84f87a9ea8aedf5695bfc49c0fb",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "targets": {
+         "$": "ObjectFilter",
+         "not_matching": [
+          {
+           "$": "ObjectFilter",
+           "supertypes_all": 1,
+           "types_all": 16,
+           "zones": {
+            "$set": []
+           }
+          }
+         ],
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "choose target"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "keywords": [
+         "you search"
+        ],
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13004
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "shares": "name",
+         "shares_with": [
+          {
+           "$": "ObjectFilter",
+           "remembered": true,
+           "zones": {
+            "$set": []
+           }
+          }
+         ],
+         "up_to": true,
+         "zones": {
+          "$set": [
+           0,
+           1,
+           3
+          ]
+         }
+        },
+        "text": "search library",
+        "zone": 5
+       },
+       {
+        "$": "Effect",
+        "kind": 24,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13004
+        },
+        "text": "shuffle"
+       }
+      ],
+      "kind": 0,
+      "text": "Choose target card in a graveyard other than a basic land card. Search its owner's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles."
+     }
+    ],
+    "card_hash": "cfdda84f87a9ea8aedf5695bfc49c0fb",
+    "face": 0,
+    "face_name": "Surgical Extraction",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Surgical Extraction",
+    "oracle_id": "3bfa088c-9a47-4123-aee5-4de44e355bef"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Surgical Extraction",
+  "oracle_id": "3bfa088c-9a47-4123-aee5-4de44e355bef"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 22011,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Split second"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Extirpate",
+     "oracle_text": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nChoose target card in a graveyard other than a basic land card. Search its owner's graveyard, hand, and library for all cards with the same name as that card and exile them. Then that player shuffles.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Extirpate",
+   "oracle_id": "fa857e9d-dfe4-4348-9c1f-16aa240d69cd",
+   "scryfall_uri": "https://scryfall.com/card/tsr/114/extirpate?utm_source=api"
+  },
+  "card_hash": "de23ba91240319ead8ee6d2fc67557ae",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 150,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 0,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 2
+          },
+          "text": "split second: can't cast spells"
+         },
+         {
+          "$": "Restriction",
+          "act": 2,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 2
+          },
+          "text": "split second: can't activate non-mana abilities"
+         }
+        ],
+        "text": "Split second"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        4
+       ]
+      },
+      "keyword": "Split second",
+      "kind": 3,
+      "text": "Split second"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "targets": {
+         "$": "ObjectFilter",
+         "not_matching": [
+          {
+           "$": "ObjectFilter",
+           "supertypes_all": 1,
+           "types_all": 16,
+           "zones": {
+            "$set": []
+           }
+          }
+         ],
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "choose target"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "keywords": [
+         "all",
+         "you search"
+        ],
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13004
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "shares": "name",
+         "shares_with": [
+          {
+           "$": "ObjectFilter",
+           "remembered": true,
+           "zones": {
+            "$set": []
+           }
+          }
+         ],
+         "up_to": true,
+         "zones": {
+          "$set": [
+           0,
+           1,
+           3
+          ]
+         }
+        },
+        "text": "search library",
+        "zone": 5
+       },
+       {
+        "$": "Effect",
+        "kind": 24,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13004
+        },
+        "text": "shuffle"
+       }
+      ],
+      "kind": 0,
+      "text": "Choose target card in a graveyard other than a basic land card. Search its owner's graveyard, hand, and library for all cards with the same name as that card and exile them. Then that player shuffles."
+     }
+    ],
+    "card_hash": "de23ba91240319ead8ee6d2fc67557ae",
+    "face": 0,
+    "face_name": "Extirpate",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Extirpate",
+    "oracle_id": "fa857e9d-dfe4-4348-9c1f-16aa240d69cd"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Extirpate",
+  "oracle_id": "fa857e9d-dfe4-4348-9c1f-16aa240d69cd"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 26803,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Necromentia",
+     "oracle_text": "Choose a card name other than a basic land card name. Search target opponent's graveyard, hand, and library for any number of cards with that name and exile them. That player shuffles, then creates a 2/2 black Zombie creature token for each card exiled from their hand this way.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Necromentia",
+   "oracle_id": "92acbbeb-f82b-413b-b243-f7a012f5400c",
+   "scryfall_uri": "https://scryfall.com/card/m21/116/necromentia?utm_source=api"
+  },
+  "card_hash": "9c65ac1b95c79b116264f985a4df38dc",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "card name",
+         "not basic land"
+        ],
+        "kind": 214,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "choose a card name"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_targeted": true,
+        "keywords": [
+         "you search"
+        ],
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 5
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "of_chosen_name": true,
+         "up_to": true,
+         "zones": {
+          "$set": [
+           0,
+           1,
+           3
+          ]
+         }
+        },
+        "text": "search library",
+        "zone": 5
+       },
+       {
+        "$": "Effect",
+        "kind": 24,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13008
+        },
+        "text": "shuffle"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "this_way": "exiled from hand",
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 2
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13008
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 4,
+         "power": {
+          "$": "Value",
+          "constant": 2
+         },
+         "subtypes": [
+          "Zombie"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 2
+         }
+        }
+       }
+      ],
+      "kind": 0,
+      "text": "Choose a card name other than a basic land card name. Search target opponent's graveyard, hand, and library for any number of cards with that name and exile them. That player shuffles, then creates a 2/2 black Zombie creature token for each card exiled from their hand this way."
+     }
+    ],
+    "card_hash": "9c65ac1b95c79b116264f985a4df38dc",
+    "face": 0,
+    "face_name": "Necromentia",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Necromentia",
+    "oracle_id": "92acbbeb-f82b-413b-b243-f7a012f5400c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Necromentia",
+  "oracle_id": "92acbbeb-f82b-413b-b243-f7a012f5400c"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 26530,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Cranial Extraction",
+     "oracle_text": "Choose a nonland card name. Search target player's graveyard, hand, and library for all cards with that name and exile them. Then that player shuffles.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Arcane"
+      ],
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Cranial Extraction",
+   "oracle_id": "33528049-6ef7-4ace-89e1-b83993492193",
+   "scryfall_uri": "https://scryfall.com/card/chk/105/cranial-extraction?utm_source=api"
+  },
+  "card_hash": "4e6921ab278e475569284e10fdb87859",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "card name",
+         "nonland"
+        ],
+        "kind": 214,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "choose a card name"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_targeted": true,
+        "keywords": [
+         "all",
+         "you search"
+        ],
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 4
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "of_chosen_name": true,
+         "up_to": true,
+         "zones": {
+          "$set": [
+           0,
+           1,
+           3
+          ]
+         }
+        },
+        "text": "search library",
+        "zone": 5
+       },
+       {
+        "$": "Effect",
+        "kind": 24,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13008
+        },
+        "text": "shuffle"
+       }
+      ],
+      "kind": 0,
+      "text": "Choose a nonland card name. Search target player's graveyard, hand, and library for all cards with that name and exile them. Then that player shuffles."
+     }
+    ],
+    "card_hash": "4e6921ab278e475569284e10fdb87859",
+    "face": 0,
+    "face_name": "Cranial Extraction",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Cranial Extraction",
+    "oracle_id": "33528049-6ef7-4ace-89e1-b83993492193"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Cranial Extraction",
+  "oracle_id": "33528049-6ef7-4ace-89e1-b83993492193"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 54,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Llanowar Elves",
+     "oracle_text": "{T}: Add {G}.",
+     "power": "1",
+     "produced_mana": [
+      "G"
+     ],
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Druid"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Llanowar Elves",
+   "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3",
+   "scryfall_uri": "https://scryfall.com/card/fdn/227/llanowar-elves?utm_source=api"
+  },
+  "card_hash": "6a062a94c65db7f2c17551d5a59f2b52",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 16,
+        "kind": 120,
+        "mana_produced": [
+         "{G}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {G}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {G}."
+     }
+    ],
+    "card_hash": "6a062a94c65db7f2c17551d5a59f2b52",
+    "face": 0,
+    "face_name": "Llanowar Elves",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Llanowar Elves",
+    "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Llanowar Elves",
+  "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 104,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Elvish Mystic",
+     "oracle_text": "{T}: Add {G}.",
+     "power": "1",
+     "produced_mana": [
+      "G"
+     ],
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Druid"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Elvish Mystic",
+   "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+   "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+  },
+  "card_hash": "ecb1628fc2b1bba3978227487655895e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 16,
+        "kind": 120,
+        "mana_produced": [
+         "{G}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {G}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {G}."
+     }
+    ],
+    "card_hash": "ecb1628fc2b1bba3978227487655895e",
+    "face": 0,
+    "face_name": "Elvish Mystic",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Elvish Mystic",
+    "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Elvish Mystic",
+  "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 11489,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Changeling"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Woodland Changeling",
+     "oracle_text": "Changeling (This card is every creature type.)",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Shapeshifter"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Woodland Changeling",
+   "oracle_id": "338f0ab6-f744-4e5a-a358-05e71b93758d",
+   "scryfall_uri": "https://scryfall.com/card/lrw/242/woodland-changeling?utm_source=api"
+  },
+  "card_hash": "f088c2556a33f1c640511139b69a8db0",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "Advisor",
+         "Aenar",
+         "Aetherborn",
+         "Alien",
+         "Ally",
+         "Andorian",
+         "Android",
+         "Angel",
+         "Antelope",
+         "Ape",
+         "Archer",
+         "Archon",
+         "Armadillo",
+         "Army",
+         "Artificer",
+         "Assassin",
+         "Assembly-Worker",
+         "Astartes",
+         "Atog",
+         "Aurochs",
+         "Automaton",
+         "Avatar",
+         "Azra",
+         "Badger",
+         "Bajoran",
+         "Balloon",
+         "Barbarian",
+         "Bard",
+         "Basilisk",
+         "Bat",
+         "Bear",
+         "Beast",
+         "Beaver",
+         "Beeble",
+         "Beholder",
+         "Berserker",
+         "Betazoid",
+         "Bird",
+         "Bison",
+         "Blinkmoth",
+         "Boar",
+         "Bolian",
+         "Borg",
+         "Brainiac",
+         "Brikar",
+         "Bringer",
+         "Brushwagg",
+         "C'tan",
+         "Caitian",
+         "Camarid",
+         "Camel",
+         "Capybara",
+         "Cardassian",
+         "Caribou",
+         "Carrier",
+         "Cat",
+         "Centaur",
+         "Chicken",
+         "Child",
+         "Chimera",
+         "Citizen",
+         "Cleric",
+         "Clown",
+         "Cockatrice",
+         "Construct",
+         "Coward",
+         "Coyote",
+         "Crab",
+         "Crocodile",
+         "Custodes",
+         "Cyberman",
+         "Cyclops",
+         "Dalek",
+         "Dauthi",
+         "Demigod",
+         "Demon",
+         "Denobulan",
+         "Deserter",
+         "Detective",
+         "Devil",
+         "Dinosaur",
+         "Djinn",
+         "Doctor",
+         "Dog",
+         "Dragon",
+         "Drake",
+         "Dreadnought",
+         "Drix",
+         "Drone",
+         "Druid",
+         "Dryad",
+         "Dwarf",
+         "Echidna",
+         "Edosian",
+         "Efreet",
+         "Egg",
+         "El-Aurian",
+         "Elder",
+         "Eldrazi",
+         "Elemental",
+         "Elephant",
+         "Elf",
+         "Elk",
+         "Employee",
+         "Eternal",
+         "Excalbian",
+         "Eye",
+         "Faerie",
+         "Ferengi",
+         "Ferret",
+         "Fish",
+         "Flagbearer",
+         "Fox",
+         "Fractal",
+         "Frog",
+         "Fungus",
+         "Gamer",
+         "Gamma",
+         "Gargoyle",
+         "Germ",
+         "Giant",
+         "Giraffe",
+         "Gith",
+         "Glimmer",
+         "Gnoll",
+         "Gnome",
+         "Goat",
+         "Goblin",
+         "God",
+         "Golem",
+         "Gorgon",
+         "Gorn",
+         "Graveborn",
+         "Gremlin",
+         "Griffin",
+         "Guest",
+         "Hag",
+         "Halfling",
+         "Hamster",
+         "Harpy",
+         "Head",
+         "Hedgehog",
+         "Hellion",
+         "Hero",
+         "Hippo",
+         "Hippogriff",
+         "Hirogen",
+         "Homarid",
+         "Homunculus",
+         "Horror",
+         "Horse",
+         "Human",
+         "Hydra",
+         "Hyena",
+         "Illusion",
+         "Illyrian",
+         "Imp",
+         "Incarnation",
+         "Inhuman",
+         "Inkling",
+         "Inquisitor",
+         "Insect",
+         "Jackal",
+         "Jellyfish",
+         "Jem'Hadar",
+         "Juggernaut",
+         "Kangaroo",
+         "Kavu",
+         "Kelpien",
+         "Kirin",
+         "Kithkin",
+         "Klingon",
+         "Knight",
+         "Kobold",
+         "Kor",
+         "Kraken",
+         "Kree",
+         "Kwejian",
+         "Lamia",
+         "Lammasu",
+         "Lanthanite",
+         "Leech",
+         "Lemur",
+         "Leviathan",
+         "Lhurgoyf",
+         "Licid",
+         "Lizard",
+         "Llama",
+         "Lobster",
+         "Manticore",
+         "Masticore",
+         "Medusan",
+         "Melkotian",
+         "Mercenary",
+         "Merfolk",
+         "Metathran",
+         "Mindless-One",
+         "Minion",
+         "Minotaur",
+         "Mite",
+         "Mole",
+         "Monger",
+         "Mongoose",
+         "Monk",
+         "Monkey",
+         "Moogle",
+         "Moonfolk",
+         "Mount",
+         "Mouse",
+         "Mutant",
+         "Myr",
+         "Mystic",
+         "Na'kuhl",
+         "Naga",
+         "Nautilus",
+         "Necron",
+         "Nephilim",
+         "Nightmare",
+         "Nightstalker",
+         "Ninja",
+         "Noble",
+         "Noggle",
+         "Nomad",
+         "Nymph",
+         "Ocampa",
+         "Octopus",
+         "Officer",
+         "Ogre",
+         "Ooze",
+         "Orb",
+         "Orc",
+         "Orgg",
+         "Orion",
+         "Otter",
+         "Ouphe",
+         "Ox",
+         "Oyster",
+         "Pangolin",
+         "Peasant",
+         "Pegasus",
+         "Pentavite",
+         "Performer",
+         "Pest",
+         "Phelddagrif",
+         "Phoenix",
+         "Phyrexian",
+         "Pilot",
+         "Pincher",
+         "Pirate",
+         "Plant",
+         "Platypus",
+         "Porcupine",
+         "Possum",
+         "Praetor",
+         "Primarch",
+         "Prism",
+         "Processor",
+         "Q",
+         "Qu",
+         "Rabbit",
+         "Raccoon",
+         "Ranger",
+         "Rat",
+         "Rebel",
+         "Reflection",
+         "Reveler",
+         "Rhino",
+         "Rigger",
+         "Robot",
+         "Rogue",
+         "Romulan",
+         "Rukh",
+         "Sable",
+         "Salamander",
+         "Samurai",
+         "Sand",
+         "Saproling",
+         "Satyr",
+         "Scarecrow",
+         "Scientist",
+         "Scion",
+         "Scorpion",
+         "Scout",
+         "Sculpture",
+         "Seal",
+         "Serf",
+         "Serpent",
+         "Servo",
+         "Shade",
+         "Shaman",
+         "Shapeshifter",
+         "Shark",
+         "Sheep",
+         "Shi'ar",
+         "Siren",
+         "Skeleton",
+         "Skrull",
+         "Skunk",
+         "Slith",
+         "Sliver",
+         "Sloth",
+         "Slug",
+         "Snail",
+         "Snake",
+         "Soldier",
+         "Soltari",
+         "Sorcerer",
+         "Spawn",
+         "Specter",
+         "Spellshaper",
+         "Sphinx",
+         "Spider",
+         "Spike",
+         "Spirit",
+         "Splinter",
+         "Sponge",
+         "Spy",
+         "Squid",
+         "Squirrel",
+         "Starfish",
+         "Surrakar",
+         "Survivor",
+         "Symbiote",
+         "Synth",
+         "Talaxian",
+         "Talosian",
+         "Tamarian",
+         "Teddy",
+         "Tellarite",
+         "Tentacle",
+         "Tetravite",
+         "Thalakos",
+         "Tholian",
+         "Thopter",
+         "Thrull",
+         "Tiefling",
+         "Time Lord",
+         "Tosk",
+         "Toy",
+         "Treefolk",
+         "Tribble",
+         "Trill",
+         "Trilobite",
+         "Triskelavite",
+         "Troll",
+         "Turtle",
+         "Tyranid",
+         "Unicorn",
+         "Urzan",
+         "Utrom",
+         "Vampire",
+         "Varmint",
+         "Vau-N'Akat",
+         "Vedalken",
+         "Villain",
+         "Volver",
+         "Vorta",
+         "Vulcan",
+         "Wall",
+         "Walrus",
+         "Warlock",
+         "Warrior",
+         "Weasel",
+         "Weird",
+         "Werewolf",
+         "Whale",
+         "Wizard",
+         "Wolf",
+         "Wolverine",
+         "Wombat",
+         "Worm",
+         "Wraith",
+         "Wurm",
+         "Xindi",
+         "Yeti",
+         "Zombie",
+         "Zubera"
+        ],
+        "kind": 146,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "is every creature type"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      "is_characteristic_defining": true,
+      "keyword": "Changeling",
+      "kind": 3,
+      "text": "Changeling"
+     }
+    ],
+    "card_hash": "f088c2556a33f1c640511139b69a8db0",
+    "face": 0,
+    "face_name": "Woodland Changeling",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Woodland Changeling",
+    "oracle_id": "338f0ab6-f744-4e5a-a358-05e71b93758d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Woodland Changeling",
+  "oracle_id": "338f0ab6-f744-4e5a-a358-05e71b93758d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 9300,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Runeclaw Bear",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Runeclaw Bear",
+   "oracle_id": "ec49dfcf-d16d-4621-af4b-4a6f09043221",
+   "scryfall_uri": "https://scryfall.com/card/m15/197/runeclaw-bear?utm_source=api"
+  },
+  "card_hash": "27c7b8e563292d80265b55dd41227781",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "27c7b8e563292d80265b55dd41227781",
+    "face": 0,
+    "face_name": "Runeclaw Bear",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Runeclaw Bear",
+    "oracle_id": "ec49dfcf-d16d-4621-af4b-4a6f09043221"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Runeclaw Bear",
+  "oracle_id": "ec49dfcf-d16d-4621-af4b-4a6f09043221"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 159,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Lightning Bolt",
+     "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Lightning Bolt",
+   "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+   "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+  },
+  "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 3 damage to any target."
+     }
+    ],
+    "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+    "face": 0,
+    "face_name": "Lightning Bolt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lightning Bolt",
+    "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lightning Bolt",
+  "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 2232,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Lightning Strike",
+     "oracle_text": "Lightning Strike deals 3 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Lightning Strike",
+   "oracle_id": "f34b9bc4-7bfe-47fd-ba23-4eeeb46026eb",
+   "scryfall_uri": "https://scryfall.com/card/msh/142/lightning-strike?utm_source=api"
+  },
+  "card_hash": "99cb30c9c1bc48db9eea4315ca26c68c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 3 damage to any target."
+     }
+    ],
+    "card_hash": "99cb30c9c1bc48db9eea4315ca26c68c",
+    "face": 0,
+    "face_name": "Lightning Strike",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lightning Strike",
+    "oracle_id": "f34b9bc4-7bfe-47fd-ba23-4eeeb46026eb"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lightning Strike",
+  "oracle_id": "f34b9bc4-7bfe-47fd-ba23-4eeeb46026eb"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ }
+]

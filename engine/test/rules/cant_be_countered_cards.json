@@ -604,8 +604,8 @@
        {
         "$": "Effect",
         "kind": 998,
-        "rule": "unread-plain-return-up-to",
-        "text": "Return up to X cards from your graveyard to your hand , where X is the number of colors that creature was . Exile this card ."
+        "rule": "unread-plain-where-x-is",
+        "text": "where X is the number of colors that creature was . Exile this card ."
        }
       ],
       "kind": 0,
@@ -618,21 +618,9 @@
     "failures": [
      {
       "$": "ParseFailure",
-      "consumed": 4,
+      "consumed": 16,
       "reason": "not fully consumed",
       "remaining": [
-       "Return",
-       "up",
-       "to",
-       "X",
-       "cards",
-       "from",
-       "your",
-       "graveyard",
-       "to",
-       "your",
-       "hand",
-       ",",
        "where",
        "X",
        "is",

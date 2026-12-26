@@ -33,7 +33,7 @@ import { timesPaid, WARPED } from "../cr700_additional_rules/paid_costs";
 import { type DelayedTrigger, delayedTrigger, pendingTrigger } from "./triggers";
 import { CastError } from "./cast_error";
 import { castSpell, playLand } from "./casting";
-import { aboutPlayer, candidatesFor, eachSeat, targetedNodes, type Announcer } from "./targeting";
+import { aboutPlayer, candidatesFor, eachSeat, howItWasCast, targetedNodes, type Announcer } from "./targeting";
 import { manifest, manifestDread, turnFaceDown, turnFaceUp } from "../cr700_additional_rules/face_down";
 import { isStillPaired, pair } from "../cr700_additional_rules/soulbond";
 import { randint, randrange, shuffle } from "../../kernel/random";
@@ -66,7 +66,7 @@ import { mayBeAttachedTo } from "../cr700_additional_rules/sba";
 import { addCounters as putObjectCounters, counterCount, isLive, isPermanent, latestObject, ObjectKind, objectText, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { allocateTimestamp, isPlayerTarget, NO_OBJECT, NO_PLAYER, targetPlayer, type ObjectId, type PlayerId } from "../../kernel/ids";
-import { charsManaValue, hasKeyword, hasSupertype, isCreature, isLand } from "../cr200_parts_of_a_card/characteristics";
+import { charsManaValue, hasKeyword, hasSubtype, hasSupertype, isCreature, isLand } from "../cr200_parts_of_a_card/characteristics";
 import { creatureTypesOf, type TypeLine } from "../cr200_parts_of_a_card/typeline";
 import {
   addCounters,
@@ -86,6 +86,7 @@ import {
   playerLoses,
   playerWins,
   recordLink,
+  removeFromCombat,
   shuffleLibrary,
   sacrifice,
   tap,
@@ -96,7 +97,7 @@ import { moveObject, removeFromZone } from "../zones";
 import { linkedObjects } from "../cr100_game_concepts/actions";
 import { chooseNewTargets, copyPermanent, copySpell, MAY_CHOOSE_NEW_TARGETS, transform } from "../cr700_additional_rules/faces";
 import { canPayCost, payCost } from "./paying";
-import { animationOf, attackRequirementThisTurn, quotedAnimationOf, requireAttackThisTurn, COPY_THE_SPELL_CAST, ITS_SPELL_IS_SAFE, makeTokenCopies, manaProductionFactor, nextTimeShieldOf, protectionColour, searchingForbidden, protectionGrant, resolveDummy, tagMana, withColourLimit } from "../dummies";
+import { animationOf, quotedAnimationOf, requireAttackThisTurn, COPY_THE_SPELL_CAST, ITS_SPELL_IS_SAFE, makeTokenCopies, manaProductionFactor, nextTimeShieldOf, protectionColour, searchingForbidden, protectionGrant, resolveDummy, tagMana, withColourLimit } from "../dummies";
 import { Act, registerStandingRequirement, requirement } from "../cr500_turn_structure/restrictions";
 import { commanderColorIdentity } from "../cr903_commander/color_identity";
 import { emit, eventsEmitted } from "../emit";
@@ -536,7 +537,7 @@ const CREATE_TOKEN: number = ir("EffectKind.CREATE_TOKEN");
 /** Kinds whose subject a following sentence can call "it". */
 const REMEMBERING: ReadonlySet<number> = new Set(
   [
-    "DESTROY", "EXILE", "SACRIFICE", "TAP", "UNTAP", "BLOCKS_SOURCE_IF_ABLE", "RETURN_TO_HAND",
+    "DESTROY", "EXILE", "SACRIFICE", "TAP", "UNTAP", "BLOCKS_SOURCE_IF_ABLE", "RETURN_TO_HAND", "REMOVE_FROM_COMBAT",
     "PUT_ONTO_BATTLEFIELD", "CREATE_TOKEN", "ADD_COUNTERS", "GAIN_CONTROL", "COPY_PERMANENT",
     "SEARCH_LIBRARY", "DAMAGE", "MOVE_ZONE", "PUT_ON_LIBRARY", "COUNTER_SPELL", "REGENERATE",
     "DOUBLE_COUNTERS", "CHANGE_TARGETS", "MODIFY_PT", "GRANT_ABILITY", "DESIGNATE", "RESTRICTION", "GOAD",
@@ -583,7 +584,7 @@ export function isPerPlayerSacrifice(effect: Effect): boolean {
 export function objectsOf(resolution: Resolution, effect: Effect, chosen: readonly number[] | null = null): GameObject[] {
   const game = resolution.game;
   const spec = effect.targets;
-  const scope = { source: resolution.source, controller: resolution.controller, thatPlayer: boundPlayer(resolution) };
+  const scope = { source: resolution.source, controller: resolution.controller, thatPlayer: boundPlayer(resolution), remembered: resolution.remembered };
   if (spec != null && flag(spec.from_pile)) return fromPile(resolution, effect);
   if (spec != null && flag(spec.remembered) && str(spec.this_way) !== "") return amongThoseThisWay(resolution, effect);
   if (spec != null && flag(spec.remembered)) {
@@ -627,7 +628,8 @@ export function objectsOf(resolution: Resolution, effect: Effect, chosen: readon
     for (const id of picked) {
       if (!isPlayerTarget(id) && !legal.includes(id)) logRecord(game, `Target #${id} is no longer legal`, { kind: "fizzle" }); // CR 608.2b
     }
-    return legal.filter((id) => !isPlayerTarget(id)).map((id) => game.objects.get(id)!);
+    const chosenObjects = legal.filter((id) => !isPlayerTarget(id)).map((id) => game.objects.get(id)!);
+    return spec?.and_all != null && chosenObjects.length > 0 ? [...chosenObjects, ...andAllOthers(resolution, spec.and_all, chosenObjects)] : chosenObjects;
   }
   if (spec == null) {
     const obj = game.objects.get(resolution.source);
@@ -644,6 +646,18 @@ export function objectsOf(resolution: Resolution, effect: Effect, chosen: readon
     matching = matching.filter((obj) => theirs.has(obj.zone === Zone.BATTLEFIELD ? obj.controller : obj.owner));
   }
   return narrowedToCount(resolution, effect, matching);
+}
+
+/**
+ * "... and all other creatures with the same name as that creature": what the
+ * target takes with it, as part of the same event. "That player controls" is
+ * the target's controller.
+ */
+function andAllOthers(resolution: Resolution, others: ObjectFilter, chosen: readonly GameObject[]): GameObject[] {
+  const ids = chosen.map((o) => o.id);
+  return matchHooks()
+    .find(resolution.game, others, { source: resolution.source, controller: resolution.controller, thatPlayer: chosen[0]!.controller, remembered: ids })
+    .filter((obj) => !ids.includes(obj.id));
 }
 
 /** Instructions that move a card, which "this card" can follow out of the battlefield. */
@@ -1164,11 +1178,14 @@ registerExecutor(ir("EffectKind.CONDITIONAL"), (resolution, effect) => {
     mine = legalOnes(resolution, effect, targetsFor(resolution, effect)).filter((id) => id >= 0) as ObjectId[];
     resolution.remembered = mine;
   }
+  // An "if" about how the spell was cast: only the targets of the branch it settled were
+  // chosen (CR 601.2b-c), so the other branch holds no slots to pass over.
+  const skip = howItWasCast(announcerOf(resolution), effect) !== null ? () => undefined : skipTargets;
   if (conditionHolds(resolution, effect)) {
     execute(resolution, list(effect.children));
-    skipTargets(resolution, list(effect.otherwise));
+    skip(resolution, list(effect.otherwise));
   } else {
-    skipTargets(resolution, list(effect.children));
+    skip(resolution, list(effect.children));
     execute(resolution, list(effect.otherwise));
   }
   // F68: the target was "it" for this conditional only; an earlier "it" is back for what follows,
@@ -1379,10 +1396,20 @@ registerExecutor(ir("EffectKind.EXTRA_TRIGGER"), doNothing);
 
 // -- cards and zones ------------------------------------------------------------------------
 
+/** "Up to two cards": the player says how many (CR 107.1c); all of them unless they say otherwise. */
+function howManyUpTo(game: Game, pid: PlayerId, effect: Effect, most: number): number {
+  const agent = agentFor(game, pid) as { chooseUpTo?(g: Game, p: PlayerId, e: Effect, most: number): number } | null;
+  const said = agent?.chooseUpTo?.(game, pid, effect, most) ?? most;
+  return Math.max(0, Math.min(most, Math.trunc(said)));
+}
+
 registerExecutor(ir("EffectKind.DRAW"), (resolution, effect) => {
   const count = amountOf(resolution, effect);
   // "Each player draws a card for each creature card in their graveyard."
-  for (const pid of playersOf(resolution, effect)) draw(resolution.game, pid, amountFor(resolution, effect, pid, count));
+  for (const pid of playersOf(resolution, effect)) {
+    const most = amountFor(resolution, effect, pid, count);
+    draw(resolution.game, pid, list(effect.keywords).includes("up to") ? howManyUpTo(resolution.game, pid, effect, most) : most);
+  }
 });
 
 registerExecutor(ir("EffectKind.MILL"), (resolution, effect) => {
@@ -1514,6 +1541,28 @@ export function createDelayedTrigger(
   );
 }
 
+const SETTLED_WHEN_CREATED: ReadonlySet<number> = new Set([PS.REMEMBERED_CONTROLLER, PS.REMEMBERED_OWNER, PS.CHOSEN_PLAYER] as number[]);
+
+/**
+ * "Its controller may draw up to two cards at the beginning of the next
+ * turn's upkeep" (Arcane Denial): that player is settled as the delayed
+ * trigger is created (CR 603.7c), up to the first instruction that acts on
+ * something of its own, whose "its controller" a later one would mean.
+ */
+function withPlayersSettled(resolution: Resolution, effects: readonly Effect[]): Effect[] {
+  const settle = <T>(node: T): T => {
+    if (node === null || typeof node !== "object") return node;
+    if (Array.isArray(node)) return node.map(settle) as T;
+    const out = Object.fromEntries(Object.entries(node).map(([k, v]) => [k, settle(v)])) as Record<string, unknown>;
+    if (out.$ !== "PlayerFilter" || !SETTLED_WHEN_CREATED.has(num(out.scope as never))) return out as T;
+    const [pid] = playersOf(resolution, { $: "Effect", kind: ir("EffectKind.NOTHING"), players: out } as unknown as Effect);
+    return (pid === undefined ? out : { $: "PlayerFilter", scope: PS.SPECIFIC, specific: pid }) as T;
+  };
+  const isNew = (effect: Effect): boolean => actsOnSomethingNew(effect) || [...list(effect.children), ...list(effect.otherwise)].some(isNew);
+  const until = effects.findIndex(isNew);
+  return effects.map((effect, i) => (until === -1 || i < until ? settle(effect) : effect));
+}
+
 /** CR 603.7: "at the beginning of the next end step, sacrifice it". */
 registerExecutor(ir("EffectKind.DELAYED_TRIGGER"), (resolution, effect) => {
   if (effect.trigger == null) return;
@@ -1521,7 +1570,7 @@ registerExecutor(ir("EffectKind.DELAYED_TRIGGER"), (resolution, effect) => {
   // is about the other creature in the block (the trigger event's source),
   // fixed now: what the delayed ability remembers. Python `_do_delayed_trigger`.
   const about = effect.targets != null && flag(effect.targets.trigger_source) ? objectsOf(resolution, effect).map((o) => o.id) : undefined;
-  createDelayedTrigger(resolution, effect.trigger, list(effect.children), { repeating: flag(effect.repeats), remembered: about });
+  createDelayedTrigger(resolution, effect.trigger, withPlayersSettled(resolution, list(effect.children)), { repeating: flag(effect.repeats), remembered: about });
   // "Whenever you cast a creature spell this turn" (CR 603.7b).
   if (num(effect.duration) === ir("Duration.END_OF_TURN")) (resolution.game.delayedTriggers.at(-1) as DelayedTrigger).lastTurn = resolution.game.turn;
 });
@@ -1640,6 +1689,16 @@ registerExecutor(ir("EffectKind.MANIFEST"), (resolution, effect) => {
   how = how.toLowerCase() === "cloak" ? "Cloak" : "Manifest";
   // "Manifest the top card of your library, then put a +1/+1 counter on it."
   const made: ObjectId[] = [];
+  // "Its controller manifests the top card of their library" (Reality Shift).
+  for (const pid of effect.players == null ? [] : playersOf(resolution, effect)) {
+    const top = game.objects.get(player(game, pid).library[0] ?? -1);
+    const permanent = top === undefined ? null : manifest(game, pid, top, how);
+    if (permanent !== null) made.push(permanent.id);
+  }
+  if (effect.players != null) {
+    if (made.length > 0) resolution.remembered = made;
+    return;
+  }
   for (const obj of objectsOf(resolution, effect).slice()) {
     const permanent = manifest(game, resolution.controller, obj, how);
     if (permanent !== null) made.push(permanent.id);
@@ -1833,6 +1892,42 @@ registerExecutor(ir("EffectKind.CREATE_TOKEN"), (resolution, effect) => {
     }
   }
   if (made.length > 0) resolution.remembered = made;
+});
+
+/**
+ * CR 701.47a: "amass Orcs 2". The number is read first: "that spell's mana
+ * value" is still about the spell once there's a token (Saruman, the White Hand).
+ */
+registerExecutor(ir("EffectKind.AMASS"), (resolution, effect) => {
+  const game = resolution.game;
+  const subtype = (effect.keywords as readonly string[])[0]!;
+  const once = amountOf(resolution, effect);
+  const chosen: ObjectId[] = [];
+  for (const pid of playersOf(resolution, effect)) {
+    const amount = amountFor(resolution, effect, pid, once);
+    const armies = () =>
+      permanents(game, pid).filter((o) => {
+        const chars = characteristicsOf(game, o);
+        return isCreature(chars) && hasSubtype(chars, "Army");
+      });
+    if (armies().length === 0) {
+      const zero = { $: "Value", constant: 0 } as unknown as Value;
+      const spec = { $: "TokenSpec", types: CardType.CREATURE, subtypes: [subtype, "Army"], colors: Color.BLACK, power: zero, toughness: zero } as unknown as TokenSpec;
+      createTokens(game, spec, pid, 1, { source: resolution.source });
+    }
+    const choices = armies(); // none if the token couldn't be made
+    const picked = choices.length > 1 ? ((agentFor(game, pid) as ObjectChooser | null)?.chooseObjects?.(game, pid, effect, [...choices], 1) ?? null) : null;
+    const army = choices.find((o) => picked?.includes(o)) ?? choices[0];
+    if (army === undefined) continue;
+    if (amount > 0) addCounters(game, army, "+1/+1", amount, { source: resolution.source });
+    if (!hasSubtype(characteristicsOf(game, army), subtype)) {
+      const becomes = { $: "Effect", kind: ir("EffectKind.ADD_TYPE"), targets: { $: "ObjectFilter", remembered: true }, keywords: [subtype], text: effect.text } as unknown as Effect;
+      resolution.remembered = [army.id];
+      execute(resolution, [becomes]);
+    }
+    chosen.push(army.id); // CR 701.47c: "the amassed Army", whether or not it got counters
+  }
+  resolution.remembered = chosen;
 });
 
 /** CR 608.2h: an X/X token's size is worked out as the effect resolves, then fixed. */
@@ -2384,7 +2479,33 @@ registerExecutor(ir("EffectKind.UNATTACH"), (resolution, effect) => {
 });
 
 /** Control change is a layer 2 continuous effect, not an immediate write. */
-registerExecutor(ir("EffectKind.GAIN_CONTROL"), (resolution, effect) => registerContinuous(resolution, effect));
+/**
+ * CR 613.1b. "That player gains control of it", "each player gains control of
+ * all creatures they own": registered as that player's, each in turn. "An
+ * opponent" is one you choose.
+ */
+registerExecutor(ir("EffectKind.GAIN_CONTROL"), (resolution, effect) => {
+  if (effect.players == null) return registerContinuous(resolution, effect);
+  const { controller, thatPlayer } = resolution;
+  const one = num(effect.players.scope) === PS.OPPONENT ? chooseCopyingOpponent(resolution, null) : null;
+  const objects = isTargeted(effect) ? objectsOf(resolution, effect).map((o) => o.id) : null;
+  const settled: Effect = objects === null ? effect : { ...effect, is_targeted: false, targets: { $: "ObjectFilter", specific: objects, zones: { $set: [Zone.BATTLEFIELD, Zone.STACK] } } };
+  if (objects !== null && objects.length === 0) return;
+  for (const pid of num(effect.players.scope) === PS.OPPONENT ? (one === null ? [] : [one]) : playersOf(resolution, effect)) {
+    resolution.controller = resolution.thatPlayer = pid;
+    try {
+      registerContinuous(resolution, settled);
+    } finally {
+      resolution.controller = controller;
+      resolution.thatPlayer = thatPlayer;
+    }
+  }
+});
+
+/** CR 506.4: "Remove target attacking creature from combat." */
+registerExecutor(ir("EffectKind.REMOVE_FROM_COMBAT"), (resolution, effect) => {
+  for (const obj of objectsOf(resolution, effect)) removeFromCombat(resolution.game, obj);
+});
 
 /** CR 712.18: turn it over, keeping the same object. */
 registerExecutor(ir("EffectKind.TRANSFORM"), (resolution, effect) => {
@@ -2434,12 +2555,12 @@ function copySpells(resolution: Resolution, effect: Effect): void {
 }
 
 /** CR 702.144a: the opponent who also copies it; the agent's pick, else the first in turn order. */
-function chooseCopyingOpponent(resolution: Resolution, spell: GameObject): PlayerId | null {
+function chooseCopyingOpponent(resolution: Resolution, spell: GameObject | null): PlayerId | null {
   const game = resolution.game;
   const me = resolution.controller;
   const opponents = livingPlayers(game).map((p) => p.id).filter((p) => p !== me);
   if (opponents.length === 0) return null;
-  const agent = agentFor(game, me) as { chooseCopyingOpponent?(g: Game, p: PlayerId, s: GameObject, o: readonly PlayerId[]): PlayerId } | null;
+  const agent = agentFor(game, me) as { chooseCopyingOpponent?(g: Game, p: PlayerId, s: GameObject | null, o: readonly PlayerId[]): PlayerId } | null;
   const chosen = agent?.chooseCopyingOpponent?.(game, me, spell, opponents);
   return chosen !== undefined && opponents.includes(chosen) ? chosen : opponents[0]!;
 }
@@ -2501,7 +2622,7 @@ registerExecutor(ir("EffectKind.DUMMY"), (resolution, effect) => {
     if (made.length > 0) resolution.remembered = made;
     return;
   }
-  if (effect.rule === "attack-requirement" && attackRequirementThisTurn(effect)) {
+  if (effect.rule === "attacks-this-turn-if-able") {
     // CR 508.1d, 611.2c: "attacks this turn if able", settled on these objects now (rules/dummies.ts).
     requireAttackThisTurn(resolution.game, objectsOf(resolution, effect));
     return;
@@ -2950,21 +3071,33 @@ registerExecutor(ir("EffectKind.SEARCH_LIBRARY"), (resolution, effect) => {
   const game = resolution.game;
   const spec = effect.targets ?? null;
   const anyNumber = spec !== null && spec.count == null && flag(spec.up_to);
-  const wanted = Math.max(1, amountOf(resolution, effect));
+  const wanted = Math.max(flag(spec?.up_to) && !anyNumber ? 0 : 1, amountOf(resolution, effect)); // "up to X", where X is 0: none
   const destination = effect.zone != null ? (num(effect.zone) as Zone) : Zone.HAND;
   const keywords = list(effect.keywords);
+  // "Search target opponent's graveyard, hand, and library": you do, and the text says who shuffles.
+  const youSearch = keywords.includes("you search");
   // Mindlock Orb, Shadow of Doubt (rules/dummies.ts): the search finds nothing (CR 101.2-3).
   const forbidden = searchingForbidden(game);
+  const allFound: ObjectId[] = [];
+  const before = resolution.remembered.slice();
   for (const pid of playersOf(resolution, effect)) {
     const p = player(game, pid);
+    const searcher = youSearch ? resolution.controller : pid;
+    const elsewhere = [Zone.GRAVEYARD, Zone.HAND].filter((zone) => list((spec?.zones as { $set?: number[] } | undefined)?.$set ?? []).includes(zone));
+    // "Your graveyard, hand, and/or library": the player says which; those whose cards they know cost nothing to search.
+    const inLibrary = !keywords.includes("and/or library") || (!forbidden && searchesTheLibraryToo(game, searcher, effect));
+    if (forbidden && inLibrary) logRecord(game, "Players can't search libraries: the search finds nothing there", { kind: "restriction", player: searcher });
     const matching: GameObject[] = [];
-    if (forbidden) logRecord(game, "Players can't search libraries: the search finds nothing", { kind: "restriction", player: pid });
-    for (const id of forbidden ? [] : p.library.slice()) {
+    const looked = [...elsewhere.flatMap((zone) => (zone === Zone.GRAVEYARD ? p.graveyard : p.hand)), ...(inLibrary && !forbidden ? p.library : [])];
+    for (const id of looked) {
       const obj = game.objects.get(id);
       if (obj === undefined) continue;
-      if (spec === null || matchHooks().matches(game, obj, spec, { source: resolution.source, controller: pid })) matching.push(obj);
+      const scope = { source: resolution.source, controller: youSearch ? resolution.controller : pid, thatPlayer: pid, remembered: before };
+      if (spec === null || matchHooks().matches(game, obj, spec, scope)) matching.push(obj);
     }
-    const found = matching.length === 0 ? [] : anyNumber ? anyNumberOf(game, pid, effect, matching) : foundInSearch(game, pid, effect, matching, wanted);
+    let found = matching.length === 0 ? [] : anyNumber ? anyNumberOf(game, searcher, effect, matching) : foundInSearch(game, searcher, effect, matching, wanted);
+    // CR 701.23b: "all cards" may be left unfound only in a hidden zone.
+    if (keywords.includes("all")) found = matching.filter((o) => o.zone === Zone.GRAVEYARD || found.includes(o));
     const tapped = keywords.includes("tapped"); // CR 614.1c
     // "... onto the battlefield with an additional +1/+1 counter on it" (CR 122.6): how many is `amount2`.
     const counters: [string, number][] = effect.counter_type ? [[effect.counter_type, Math.max(0, amount2Of(resolution, effect))]] : [];
@@ -2977,17 +3110,28 @@ registerExecutor(ir("EffectKind.SEARCH_LIBRARY"), (resolution, effect) => {
       }
       moveObject(game, obj, where, { toPlayer: pid, tapped, counters });
     });
-    emit(game, event(EventKind.SEARCHED_LIBRARY, { player: pid, amount: found.length }));
-    if (onTop.length > 0) {
+    // What asks is "searches *their* library": one searching another player's isn't it.
+    if (inLibrary && !forbidden && searcher === pid) emit(game, event(EventKind.SEARCHED_LIBRARY, { player: pid, amount: found.length }));
+    if (!inLibrary || youSearch) {
+      // Not searched, or shuffled by the instruction that follows.
+    } else if (onTop.length > 0) {
       for (const obj of onTop) p.library.splice(p.library.indexOf(obj.id), 1);
       shuffleLibrary(game, pid);
       for (const obj of [...onTop].reverse()) p.library.unshift(obj.id);
     } else {
       shuffleLibrary(game, pid);
     }
-    resolution.remembered = found.map((o) => o.id);
+    allFound.push(...found.map((o) => o.id));
+    // With nothing found in a named player's zones, "that player" still is that player.
+    if (!youSearch || found.length > 0) resolution.remembered = allFound.slice();
   }
 });
+
+/** "And/or library": whether the player searches their library as well as the zones they can already see. */
+function searchesTheLibraryToo(game: Game, pid: PlayerId, effect: Effect): boolean {
+  const agent = agentFor(game, pid) as { chooseOptional?(game: Game, player: PlayerId, effect: unknown): boolean } | null;
+  return agent?.chooseOptional === undefined || agent.chooseOptional(game, pid, effect);
+}
 
 registerExecutor(ir("EffectKind.SHUFFLE"), (resolution, effect) => {
   for (const pid of playersOf(resolution, effect)) shuffleLibrary(resolution.game, pid);
@@ -3995,9 +4139,9 @@ registerExecutor(ir("EffectKind.CHOOSE_QUALITY"), (resolution, effect) => {
     invalidateAllCharacteristics(game);
     return;
   }
-  const agent = agentFor(game, resolution.controller) as { chooseQuality?(g: Game, p: PlayerId, kind: string): unknown } | null;
+  const agent = agentFor(game, resolution.controller) as { chooseQuality?(g: Game, p: PlayerId, kind: string, narrowed: readonly string[]): unknown } | null;
   if (agent?.chooseQuality !== undefined) {
-    const picked = agent.chooseQuality(game, resolution.controller, kind);
+    const picked = agent.chooseQuality(game, resolution.controller, kind, barred);
     if (picked != null) {
       if (kind === "color") obj.chosenColor = Number(picked);
       else if (kind === "card name") obj.chosenName = String(picked);
@@ -4007,20 +4151,29 @@ registerExecutor(ir("EffectKind.CHOOSE_QUALITY"), (resolution, effect) => {
     }
   }
   if (kind === "color") obj.chosenColor = commonestColour(game, resolution.controller, barred);
-  else if (kind === "card name") obj.chosenName = commonestOpposingName(game, resolution.controller); // CR 201.4 stand-in
+  else if (kind === "card name") obj.chosenName = commonestOpposingName(game, resolution.controller, barred); // CR 201.4 stand-in
   else obj.chosenType = commonestSubtype(game, resolution.controller, kind);
   invalidateAllCharacteristics(game);
 });
 
 const byCountThenName = (a: [string, number], b: [string, number]): number => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
 
-/** The name an opponent has most of on the battlefield; ties by name. */
-function commonestOpposingName(game: Game, controller: PlayerId): string {
+/** Whether a card of this type line may be named: "a nonland card name", "a card name other than a basic land card name" (CR 201.4). */
+function mayBeNamed(line: TypeLine, narrowed: readonly string[]): boolean {
+  return narrowed.every((word) => {
+    if (word === "not basic land") return (line.types & CardType.LAND) === 0 || (line.supertypes & Supertype.BASIC) === 0;
+    const type = CardType[word.replace(/^non/, "").toUpperCase() as keyof typeof CardType] as number;
+    return ((line.types & type) !== 0) !== word.startsWith("non");
+  });
+}
+
+/** The name an opponent has most of on the battlefield, among those that may be named; ties by name. */
+function commonestOpposingName(game: Game, controller: PlayerId, narrowed: readonly string[]): string {
   const seen = new Map<string, number>();
   for (const opponent of game.players.filter((p) => p.id !== controller && !p.hasLost)) {
     for (const obj of permanents(game, opponent.id)) {
-      const name = characteristicsOf(game, obj).name;
-      if (name) seen.set(name, (seen.get(name) ?? 0) + 1);
+      const { name, typeLine } = characteristicsOf(game, obj);
+      if (name && mayBeNamed(typeLine, narrowed)) seen.set(name, (seen.get(name) ?? 0) + 1);
     }
   }
   return [...seen].sort(byCountThenName)[0]?.[0] ?? "";

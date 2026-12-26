@@ -1856,6 +1856,14 @@ def _triggered_once(line: Line, result: ParsedFace, *, is_permanent: bool = True
         # delayed trigger the spell creates (CR 603.7), not an ability of the
         # card: no outline, unread as before.
         if not is_permanent or re.search(r"\bnext\b", line.text.partition(",")[0], re.I):
+            if not is_permanent:
+                # "At the beginning of your next upkeep, pay {3}{U}{U}. If you
+                # don't, you lose the game." (the Pacts)
+                delayed = Stream.of(line.text)
+                effects = parse_effects(delayed)
+                if effects and delayed.done and len(effects) == 1 and effects[0].kind is EffectKind.DELAYED_TRIGGER:
+                    result.failures.pop()
+                    return [Ability(kind=AbilityKind.SPELL, effects=tuple(effects), text=line.text)]
             return [Ability.unreadable(line.text)]
         return [_unread_trigger_outline(line)]
 

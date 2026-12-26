@@ -195,6 +195,12 @@ export function creatureTypesOf(line: TypeLine, registry: SubtypeRegistry = ACTI
   return line.subtypes.filter((s) => registry.isCreatureType(s));
 }
 
+/** CR 205.3i: the land types. */
+export const LAND_SUBTYPES: ReadonlySet<string> = new Set(["Cave", "Desert", "Forest", "Gate", "Island", "Lair", "Locus", "Mine", "Mountain", "Plains", "Planet", "Power-Plant", "Sphere", "Swamp", "Tower", "Town", "Urza's", "Urza’s"]);
+export function landTypesOf(line: TypeLine): string[] {
+  return line.subtypes.filter((s) => LAND_SUBTYPES.has(s));
+}
+
 export function withTypes(line: TypeLine, types: CardType): TypeLine {
   return { supertypes: line.supertypes, types, subtypes: line.subtypes };
 }

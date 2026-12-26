@@ -230,6 +230,7 @@ _REMEMBERING = frozenset(
         EffectKind.SACRIFICE,
         EffectKind.TAP,
         EffectKind.UNTAP,
+        EffectKind.REMOVE_FROM_COMBAT,
         # "Choose target creature.": named, with nothing done to it.
         EffectKind.NOTHING,
         # "Target land becomes a 3/3 creature. Untap it."
@@ -1276,6 +1277,50 @@ def _do_discard(resolution: Resolution, effect: Effect) -> None:
     # was discarded, as it last existed in hand.
     if discarded:
         resolution.remembered = discarded
+
+
+def _do_amass(resolution: Resolution, effect: Effect) -> None:
+    """CR 701.47a: "amass Orcs 2". The number is read before the token is made."""
+    from ..cr100_game_concepts.cr111_tokens import create_tokens
+    from ..kernel.enums import CardType, Color
+    from .effects import TokenSpec
+
+    game = resolution.game
+    subtype = effect.keywords[0]
+    amount = _amount(resolution, effect)
+    chosen = []
+    for player_id in _players(resolution, effect):
+
+        def armies():
+            return [
+                obj
+                for obj in game.permanents(player_id)
+                if game.characteristics(obj).is_creature
+                and game.characteristics(obj).has_subtype("Army")
+            ]
+
+        if not armies():
+            zero = Value.of(0)
+            spec = TokenSpec(
+                types=CardType.CREATURE, subtypes=(subtype, "Army"), colors=Color.BLACK, power=zero, toughness=zero
+            )
+            create_tokens(game, spec, player_id, 1, source=resolution.source)
+        choices = armies()
+        chooser = getattr(game.agent_for(player_id), "choose_objects", None)
+        picked = chooser(game, player_id, effect, list(choices), 1) if chooser and len(choices) > 1 else None
+        army = next((obj for obj in choices if picked and obj in picked), choices[0] if choices else None)
+        if army is None:
+            continue
+        if amount > 0:
+            actions.add_counters(game, army, "+1/+1", amount, source=resolution.source)
+        if not game.characteristics(army).has_subtype(subtype):
+            resolution.remembered = [army.id]
+            becomes = Effect(
+                EffectKind.ADD_TYPE, targets=ObjectFilter(remembered=True), keywords=(subtype,), text=effect.text
+            )
+            execute(resolution, (becomes,))
+        chosen.append(army.id)
+    resolution.remembered = chosen
 
 
 def _do_create_token(resolution: Resolution, effect: Effect) -> None:
@@ -2340,8 +2385,27 @@ def _do_unattach(resolution: Resolution, effect: Effect) -> None:
 
 
 def _do_gain_control(resolution: Resolution, effect: Effect) -> None:
-    """Control change is a layer 2 continuous effect, not an immediate write."""
-    _register_continuous(resolution, effect)
+    """Control change is a layer 2 continuous effect, not an immediate write.
+
+    "That player gains control of it", "each player gains control of all
+    creatures they own": registered as that player's, each in turn.
+    """
+    if effect.players is None:
+        _register_continuous(resolution, effect)
+        return
+    you, said = resolution.controller, resolution.that_player
+    for player in _players(resolution, effect):
+        resolution.controller = resolution.that_player = player
+        try:
+            _register_continuous(resolution, effect)
+        finally:
+            resolution.controller, resolution.that_player = you, said
+
+
+def _do_remove_from_combat(resolution: Resolution, effect: Effect) -> None:
+    """CR 506.4."""
+    for obj in _objects(resolution, effect):
+        actions.remove_from_combat(resolution.game, obj)
 
 
 def _do_transform(resolution: Resolution, effect: Effect) -> None:
@@ -2996,18 +3060,31 @@ def _do_search_library(resolution: Resolution, effect: Effect) -> None:
     game = resolution.game
     spec = effect.targets
     any_number = spec is not None and spec.count is None and spec.up_to
-    wanted = max(1, _amount(resolution, effect))
+    wanted = max(0 if spec is not None and spec.up_to and not any_number else 1, _amount(resolution, effect))
     destination = effect.zone if effect.zone is not None else Zone.HAND
 
+    you_search = "you search" in effect.keywords
+    zones = spec.zones if spec is not None else frozenset()
+    before = tuple(resolution.remembered)
     for player_id in _players(resolution, effect):
         player = game.player(player_id)
         found: list[GameObject] = []
-        for object_id in list(player.library):
+        looked = [
+            *(player.graveyard if Zone.GRAVEYARD in zones else ()),
+            *(player.hand if Zone.HAND in zones else ()),
+            *player.library,
+        ]
+        for object_id in looked:
             obj = game.objects.get(object_id)
             if obj is None:
                 continue
             if spec is None or matches(
-                game, obj, spec, source=resolution.source, controller=player_id
+                game,
+                obj,
+                spec,
+                source=resolution.source,
+                controller=resolution.controller if you_search else player_id,
+                remembered=before,
             ):
                 found.append(obj)
             if not any_number and len(found) >= wanted:
@@ -3032,9 +3109,8 @@ def _do_search_library(resolution: Resolution, effect: Effect) -> None:
             if tapped and where is Zone.BATTLEFIELD and moved.zone is Zone.BATTLEFIELD:
                 # A replacement effect may have sent it somewhere else.
                 moved.tapped = True
-        game.emit(
-            Event(EventKind.SEARCHED_LIBRARY, player=player_id, amount=len(found))
-        )
+        if not you_search:  # what asks is "searches *their* library"
+            game.emit(Event(EventKind.SEARCHED_LIBRARY, player=player_id, amount=len(found)))
         if on_top:
             # "Then shuffle and put that card on top": set the card aside,
             # shuffle the rest, and put it back on top.
@@ -3043,7 +3119,7 @@ def _do_search_library(resolution: Resolution, effect: Effect) -> None:
             game.shuffle_library(player_id)
             for obj in reversed(on_top):
                 player.library.insert(0, obj.id)
-        else:
+        elif not you_search:  # else the instruction that follows says who shuffles
             game.shuffle_library(player_id)
         resolution.remembered = [obj.id for obj in found]
 
@@ -3465,6 +3541,13 @@ def _do_manifest(resolution: Resolution, effect: Effect) -> None:
         manifest_dread(game, resolution.controller)
         return
     how = "Cloak" if how.lower() == "cloak" else "Manifest"
+    if effect.players is not None:
+        # "Its controller manifests the top card of their library."
+        for player in _players(resolution, effect):
+            library = game.player(player).library
+            if library:
+                manifest(game, player, game.objects[library[0]], how)
+        return
     for obj in list(_objects(resolution, effect)):
         manifest(game, resolution.controller, obj, how)
 
@@ -4506,6 +4589,8 @@ EXECUTORS: dict[EffectKind, Executor] = {
     EffectKind.CHOOSE_MODE: _do_choose_mode,
     EffectKind.REPEAT_PER_PAYMENT: _do_repeat_per_payment,
     EffectKind.GIVE_GIFT: _do_give_gift,
+    EffectKind.REMOVE_FROM_COMBAT: _do_remove_from_combat,
+    EffectKind.AMASS: _do_amass,
 }
 
 # Every continuous-effect opcode registers a continuous effect rather than

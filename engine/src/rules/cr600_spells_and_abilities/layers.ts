@@ -35,7 +35,7 @@ import {
   type Characteristics,
 } from "../cr200_parts_of_a_card/characteristics";
 import { perpetualContinuousEffects, perpetuallyChanged } from "../cr700_additional_rules/digital_mechanics";
-import { activeRegistry, addingTypes, creatureTypesOf, removingTypes, settingTypes, type TypeLine } from "../cr200_parts_of_a_card/typeline";
+import { activeRegistry, addingTypes, creatureTypesOf, LAND_SUBTYPES, removingTypes, settingTypes, type TypeLine } from "../cr200_parts_of_a_card/typeline";
 
 // IR enum numbers this module dispatches on (EffectKind, AbilityKind, ValueKind).
 const EK = {
@@ -1239,11 +1239,11 @@ export function withCopyExceptions(chars: Characteristics, except: CopyException
       types: line.types | num(except.types),
       subtypes: [...line.subtypes, ...subtypes.filter((s) => !line.subtypes.includes(s))],
     };
-  } else if (subtypes.length > 0) {
-    // CR 205.1a: the creature types named replace those it had.
-    const creature = new Set(creatureTypesOf(line));
-    line = { ...line, subtypes: [...line.subtypes.filter((s) => !creature.has(s)), ...subtypes] };
-    without("changeling");
+  } else {
+    // CR 205.1a: "a 4/4 black Zombie", "a 6/6 green Dinosaur creature": what is named replaces those it had.
+    if (subtypes.length > 0 || num(except.types) !== 0) line = settingTypes(line, { types: num(except.types), subtypes });
+    line = { ...line, supertypes: line.supertypes | num(except.supertypes) }; // "it's legendary"
+    if (subtypes.length > 0) without("changeling");
   }
   if (except.power != null) {
     power = num(except.power);
@@ -1251,7 +1251,7 @@ export function withCopyExceptions(chars: Characteristics, except: CopyException
     abilities = abilities.filter((a) => !setsSize(a));
   }
   if (num(except.colors) !== 0) {
-    colors = num(except.colors);
+    colors = num(except.colors) | (flag(except.add_colors) ? colors : 0);
     without("devoid");
   }
   if (flag(except.no_mana_cost)) [manaCost, hasManaCost] = [makeCharacteristics().manaCost, false];
@@ -1288,13 +1288,10 @@ function settingTypesOf(game: Game, ce: { source: ObjectId }, current: Character
   return withTypeLine(current, settingTypes(current.typeLine, { types: num(effect.types), subtypes }));
 }
 
-/** CR 205.3i: the land types, known without the card catalog's registry. */
-const LAND_TYPES: ReadonlySet<string> = new Set(["Cave", "Desert", "Forest", "Gate", "Island", "Lair", "Locus", "Mine", "Mountain", "Plains", "Planet", "Power-Plant", "Sphere", "Swamp", "Tower", "Town", "Urza's", "Urza’s"]);
-
 function isLandType(subtype: string): boolean {
   // The engine's entry points install no registry, so the registry alone left
   // Blood Moon's Breeding Pool a Forest Island Mountain (F103, CR 305.7).
-  return LAND_TYPES.has(subtype) || (activeRegistry().typesFor(subtype) & CardType.LAND) !== 0;
+  return LAND_SUBTYPES.has(subtype) || (activeRegistry().typesFor(subtype) & CardType.LAND) !== 0;
 }
 
 /** Set a type line and refresh the abilities its types imply (CR 305.6). */
@@ -1398,7 +1395,8 @@ function valueOf(game: Game, value: Value | undefined, ce: ContinuousEffect, obj
   const subject = affected && obj !== null ? obj.id : ce.source;
   // "Enchanted creature gets +1/+1 for each other creature you control": other than that creature.
   const asked = obj !== null && obj.id !== ce.source ? valueOtherThan(value, [obj.id]) : value;
-  return hooks.evaluate(game, asked, { source: subject, controller: ce.controller });
+  // "... that shares at least one creature type with it": the creature being modified (Coat of Arms).
+  return hooks.evaluate(game, asked, { source: subject, controller: ce.controller, remembered: obj !== null ? [obj.id] : [] });
 }
 
 /**

@@ -184,6 +184,11 @@ class Stream:
     #: other player's "may pay" ("that player may pay {4}"): only then is
     #: "if they do" / "if the player does" read (``clauses._if_you_do``).
     offer_to_another_player: bool = False
+    #: "Exile target creature and all other creatures *its controller controls*":
+    #: set while the second half is read, where "its" is the target's.
+    beside_a_target: bool = False
+    #: What "choose target ..." chose, which "the chosen creature" is.
+    chosen: object = None
 
     @classmethod
     def of(cls, text: str) -> Stream:
