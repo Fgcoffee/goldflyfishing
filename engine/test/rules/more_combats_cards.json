@@ -482,7 +482,7 @@
         "$": "Effect",
         "amount": {
          "$": "Value",
-         "kind": 22007,
+         "kind": 22017,
          "of_affected": true
         },
         "duration": 0,

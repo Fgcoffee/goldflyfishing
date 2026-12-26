@@ -216,10 +216,10 @@ class ValueKind(IntEnum):
     PLAYERS_ATTACKED_THIS_TURN = 22005
     #: "Any amount of {E}", "one or more {E}" (CR 107.1c): chosen by whoever
     #: pays, as they pay it, and at least ``constant``. Only in a PAY_COST.
-    CHOSEN_AS_PAID = 22006
+    CHOSEN_AS_PAID = 22016
     #: "For each time it has attacked this turn": declared as an attacker, by
     #: the one object spoken of (the source, or the one affected).
-    TIMES_ATTACKED_THIS_TURN = 22007
+    TIMES_ATTACKED_THIS_TURN = 22017
     #: "The number of time votes" (CR 701.38): in the last vote, for the
     #: choice ``counter_type`` names.
     VOTES = 701380

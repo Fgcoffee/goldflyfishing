@@ -4642,6 +4642,11 @@ def _do_vote(resolution: Resolution, effect: Effect) -> None:
     game.last_vote = tally
 
 
+def _typescript_only(resolution: Resolution, effect: Effect) -> None:
+    """Carried out by the TypeScript engine alone: said in the log, not done."""
+    resolution.game.log.record(resolution.game, f"{effect.kind.name} isn't carried out by this engine", kind="unsupported")
+
+
 def _do_venture(resolution: Resolution, effect: Effect) -> None:
     """CR 701.49: venture into the dungeon, or into [quality] (701.49d).
 
@@ -4836,6 +4841,12 @@ EXECUTORS: dict[EffectKind, Executor] = {
     EffectKind.EXTRA_STEP: _do_extra_step,
     EffectKind.UNTAP_STEP_SKIP: _do_untap_step_skip,
     EffectKind.VOTE: _do_vote,
+    EffectKind.FOR_EACH_VOTE: _typescript_only,
+    EffectKind.EXTRA_VOTE: _typescript_only,
+    EffectKind.PROCESS: _typescript_only,
+    EffectKind.REPEAT_PROCESS: _typescript_only,
+    EffectKind.CHOOSE_PLAYER: _typescript_only,
+    EffectKind.IN_EXTRA_PHASE: _typescript_only,
     EffectKind.VENTURE: _do_venture,
     EffectKind.OPEN_ATTRACTION: _do_open_attraction,
     EffectKind.ROLL_TO_VISIT: _do_roll_to_visit,

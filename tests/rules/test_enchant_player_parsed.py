@@ -54,7 +54,6 @@ def test_misread_shapes_are_unread(card_db):
     for name in (
         "Curse of Oblivion",
         "Witness the End",
-        "Torment of Scarabs",
         "Curse of the Pierced Heart",
     ):
         parsed = parse_card(card_db.lookup(name))

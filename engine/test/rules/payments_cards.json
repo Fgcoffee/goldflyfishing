@@ -76,7 +76,7 @@
            "$": "CostComponent",
            "amount": {
             "$": "Value",
-            "kind": 22006
+            "kind": 22016
            },
            "kind": 31,
            "text": "pay an amount you choose"
@@ -213,7 +213,7 @@
            "$": "CostComponent",
            "amount": {
             "$": "Value",
-            "kind": 22006
+            "kind": 22016
            },
            "kind": 30,
            "text": "pay an amount you choose"
@@ -361,7 +361,7 @@
            "$": "CostComponent",
            "amount": {
             "$": "Value",
-            "kind": 22006
+            "kind": 22016
            },
            "kind": 0,
            "mana": {
@@ -495,7 +495,7 @@
            "$": "CostComponent",
            "amount": {
             "$": "Value",
-            "kind": 22006
+            "kind": 22016
            },
            "kind": 31,
            "text": "pay an amount you choose"
@@ -1610,7 +1610,7 @@
            "$": "CostComponent",
            "amount": {
             "$": "Value",
-            "kind": 22006
+            "kind": 22016
            },
            "kind": 31,
            "text": "pay an amount you choose"
@@ -2100,7 +2100,7 @@
              "amount": {
               "$": "Value",
               "constant": 1,
-              "kind": 22006
+              "kind": 22016
              },
              "kind": 31,
              "text": "pay an amount you choose"

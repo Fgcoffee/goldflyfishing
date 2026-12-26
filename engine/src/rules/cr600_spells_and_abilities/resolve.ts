@@ -3348,9 +3348,8 @@ function settledCost(resolution: Resolution, cost: Cost, about?: Effect): Cost {
   }
 }
 
-/** An amount that is a count of something, neither a number, X, nor the payer's own choice. */
-const countedNow = (amount: Value | undefined): boolean =>
-  amount != null && num(amount.kind) !== 0 && num(amount.kind) !== CHOSEN_AS_PAID && !readsX(amount);
+/** An amount only the resolution knows ("equal to *that permanent's* mana value"); any other is counted for whoever pays. */
+const countedNow = (amount: Value | undefined): boolean => amount != null && knownOnlyHere(amount);
 
 /** A cost charged `times` times over: mana summed, other amounts multiplied, paid whole or not at all. */
 function costTimes(cost: Cost, times: number): Cost {

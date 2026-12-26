@@ -190,14 +190,14 @@ def test_first_time_each_turn_by_anyone():
     assert whole and t.ordinal == 1 and t.source is None
 
 
-def test_first_time_each_turn_near_misses():
+def test_first_time_each_turn_of_this_becoming_a_target():
+    """About this creature alone, so once each turn says it."""
     for text in (
-        # An opponent's spells: not counted per object by controller here.
         "Whenever this creature becomes the target of a spell or ability an opponent controls for the first time each turn, draw a card.",
         "Whenever this creature becomes the target of a spell for the first time each turn, draw a card.",
     ):
         t, whole = _read(text)
-        assert t.ordinal == 0 and not whole, text
+        assert t.ordinal == 0 and t.once_each_turn and whole, text
 
 
 # -- group 5: the other creature named in a delayed trigger (CR 509.3b, 509.3d, 603.7c)
