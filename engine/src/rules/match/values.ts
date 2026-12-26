@@ -5,7 +5,7 @@
 
 import type { ObjectFilter, Value } from "../../ir";
 import { CardType, Zone } from "../../kernel/enums";
-import { BoardRead, noteBoardRead, player as playerOf, playerDamagedKey, turnHistoryCountKey, turnHistoryKey, type Game } from "../../kernel/game";
+import { attackedPlayerKey, BoardRead, noteBoardRead, player as playerOf, playerDamagedKey, turnHistoryCountKey, turnHistoryKey, type Game } from "../../kernel/game";
 import { EventKind } from "../../kernel/events";
 import { counterCount, type GameObject } from "../../kernel/gameobject";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
@@ -18,6 +18,7 @@ import { flag, list, num, numSet } from "../ir_read";
 import { fromIR } from "../mana/cost";
 import { turnObjectCount } from "../turn_objects";
 import { ValueKind, PlayerScope } from "./enums";
+import { votersFor } from "./votes";
 import { combatOf, find, matches, resolvePlayers } from "./matching";
 
 export interface EvaluateOptions {
@@ -97,6 +98,10 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
   if (kind === ValueKind.COIN_FLIPS_LOST) return options.coins?.lost ?? 0;
   if (kind === ValueKind.COINS_HEADS) return options.coins?.heads ?? 0;
   if (kind === ValueKind.COINS_TAILS) return options.coins?.tails ?? 0;
+  if (kind === ValueKind.PLAYERS_ATTACKED_THIS_TURN) {
+    noteBoardRead(game, BoardRead.ANYTHING);
+    return resolvePlayers(game, value.players ?? YOU, { controller }).filter((p) => game.turnHistory.has(attackedPlayerKey(controller, p))).length;
+  }
   if (kind === ValueKind.EVENT_COUNT_THIS_TURN) return thisTurn(game, value, controller, false);
   if (kind === ValueKind.EVENT_AMOUNT_THIS_TURN) return thisTurn(game, value, controller, true);
   // CR 608.2c: what this resolution has done so far, by amount.
@@ -134,6 +139,12 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
     const obj = game.objects.get(subject);
     if (obj === undefined) return 0;
     return characteristicOf(characteristicsOf(game, obj), kind);
+  }
+  if (kind === ValueKind.VOTES) return votersFor(game, value.counter_type ?? "").length;
+  if (kind === ValueKind.TIMES_ATTACKED_THIS_TURN) {
+    noteBoardRead(game, BoardRead.ANYTHING);
+    const subject = value.of_affected && remembered.length > 0 ? (remembered[0] as ObjectId) : source;
+    return game.objects.get(subject)?.attacksThisTurn ?? 0;
   }
   if (kind === ValueKind.COUNTERS) {
     const obj = game.objects.get(source);

@@ -1,0 +1,3100 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 7459,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Haste",
+      "Exert"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Glorybringer",
+     "oracle_text": "Flying, haste\nYou may exert this creature as it attacks. When you do, it deals 4 damage to target non-Dragon creature an opponent controls. (An exerted creature won't untap during your next untap step.)",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dragon"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Glorybringer",
+   "oracle_id": "b75c3902-633e-4d24-acde-d7a9cc8f466e",
+   "scryfall_uri": "https://scryfall.com/card/tdc/215/glorybringer?utm_source=api"
+  },
+  "card_hash": "124a5cbd87e31ca6cc358bac2040e38f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "haste",
+      "kind": 3,
+      "text": "haste"
+     },
+     {
+      "$": "Ability",
+      "keyword": "Exert as it attacks",
+      "kind": 3,
+      "text": "You may exert this creature as it attacks. When you do, it deals 4 damage to target non-Dragon creature an opponent controls."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 4
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 2,
+         "subtypes_none": [
+          "Dragon"
+         ],
+         "types_all": 4
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 2,
+      "text": "When you do, it deals 4 damage to target non-Dragon creature an opponent controls.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         701043
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever you exert a creature"
+      }
+     }
+    ],
+    "card_hash": "124a5cbd87e31ca6cc358bac2040e38f",
+    "face": 0,
+    "face_name": "Glorybringer",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Glorybringer",
+    "oracle_id": "b75c3902-633e-4d24-acde-d7a9cc8f466e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Glorybringer",
+  "oracle_id": "b75c3902-633e-4d24-acde-d7a9cc8f466e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 1014,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Exert"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Combat Celebrant",
+     "oracle_text": "If this creature hasn't been exerted this turn, you may exert it as it attacks. When you do, untap all other creatures you control and after this phase, there is an additional combat phase. (An exerted creature won't untap during your next untap step.)",
+     "power": "4",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Warrior"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Combat Celebrant",
+   "oracle_id": "5e15ff93-99a0-4000-918e-4bd2c257188d",
+   "scryfall_uri": "https://scryfall.com/card/trc/451/combat-celebrant?utm_source=api"
+  },
+  "card_hash": "1231baef2b78aa4696bafac91c1bc7a4",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Exert as it attacks, once each turn",
+      "kind": 3,
+      "text": "If this creature hasn't been exerted this turn, you may exert it as it attacks. When you do, untap all other creatures you control and after this phase, there is an additional combat phase."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 71,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "other_than_source": true,
+         "types_all": 4
+        },
+        "text": "tap/untap"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 171,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "an additional phase"
+       }
+      ],
+      "kind": 2,
+      "text": "When you do, untap all other creatures you control and after this phase, there is an additional combat phase.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         701043
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever you exert a creature"
+      }
+     }
+    ],
+    "card_hash": "1231baef2b78aa4696bafac91c1bc7a4",
+    "face": 0,
+    "face_name": "Combat Celebrant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Combat Celebrant",
+    "oracle_id": "5e15ff93-99a0-4000-918e-4bd2c257188d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Combat Celebrant",
+  "oracle_id": "5e15ff93-99a0-4000-918e-4bd2c257188d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 1073,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Choose a background"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Karlach, Fury of Avernus",
+     "oracle_text": "Whenever you attack, if it's the first combat phase of the turn, untap all attacking creatures. They gain first strike until end of turn. After this phase, there is an additional combat phase.\nChoose a Background (You can have a Background as a second commander.)",
+     "power": "5",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Tiefling",
+       "Barbarian"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Karlach, Fury of Avernus",
+   "oracle_id": "037355be-71e7-4866-80a6-80352c304970",
+   "scryfall_uri": "https://scryfall.com/card/clb/186/karlach-fury-of-avernus?utm_source=api"
+  },
+  "card_hash": "32f603116942261d1fc14842f58e158a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 71,
+        "targets": {
+         "$": "ObjectFilter",
+         "attacking": true,
+         "types_all": 4
+        },
+        "text": "tap/untap"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "first strike",
+          "kind": 3,
+          "text": "first strike"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "gains first strike"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 171,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "an additional phase"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you attack, if it's the first combat phase of the turn, untap all attacking creatures. They gain first strike until end of turn. After this phase, there is an additional combat phase.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         100
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "kind": 5001,
+        "text": "it's the first combat phase of the turn"
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "whenever a player attacks"
+      }
+     },
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      "keyword": "Choose a Background",
+      "kind": 3,
+      "text": "Choose a Background"
+     }
+    ],
+    "card_hash": "32f603116942261d1fc14842f58e158a",
+    "face": 0,
+    "face_name": "Karlach, Fury of Avernus",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Karlach, Fury of Avernus",
+    "oracle_id": "037355be-71e7-4866-80a6-80352c304970"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Karlach, Fury of Avernus",
+  "oracle_id": "037355be-71e7-4866-80a6-80352c304970"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 964,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Landfall"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Moraug, Fury of Akoum",
+     "oracle_text": "Each creature you control gets +1/+0 for each time it has attacked this turn.\nLandfall — Whenever a land you control enters, if it's your main phase, there's an additional combat phase after this phase. At the beginning of that combat, untap all creatures you control.",
+     "power": "6",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Minotaur",
+       "Warrior"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Moraug, Fury of Akoum",
+   "oracle_id": "6288c0cb-cf32-4ae9-abf0-104ec71654fa",
+   "scryfall_uri": "https://scryfall.com/card/eoc/89/moraug-fury-of-akoum?utm_source=api"
+  },
+  "card_hash": "cb53e213dc074e7fa2da266293131808",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 22007,
+         "of_affected": true
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "gets +1/+0"
+       }
+      ],
+      "kind": 3,
+      "text": "Each creature you control gets +1/+0 for each time it has attacked this turn."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 171,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "an additional phase"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 71,
+            "targets": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 4
+            },
+            "text": "tap/untap"
+           }
+          ],
+          "kind": 213,
+          "text": "later",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             121
+            ]
+           },
+           "phases": {
+            "$set": [
+             2
+            ]
+           },
+           "text": "at the beginning of that combat"
+          }
+         }
+        ],
+        "kind": 5003,
+        "text": "in that combat phase"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a land you control enters, if it's your main phase, there's an additional combat phase after this phase. At the beginning of that combat, untap all creatures you control.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "kind": 20,
+        "operands": [
+         {
+          "$": "Condition",
+          "kind": 6,
+          "text": "it's your turn"
+         },
+         {
+          "$": "Condition",
+          "kind": 7,
+          "text": "it's a main phase"
+         }
+        ],
+        "text": "it's your main phase"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "types_all": 16
+       },
+       "text": "whenever something enters"
+      }
+     }
+    ],
+    "card_hash": "cb53e213dc074e7fa2da266293131808",
+    "face": 0,
+    "face_name": "Moraug, Fury of Akoum",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Moraug, Fury of Akoum",
+    "oracle_id": "6288c0cb-cf32-4ae9-abf0-104ec71654fa"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Moraug, Fury of Akoum",
+  "oracle_id": "6288c0cb-cf32-4ae9-abf0-104ec71654fa"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 3246,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Rebound"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "World at War",
+     "oracle_text": "After the second main phase this turn, there's an additional combat phase followed by an additional main phase. At the beginning of that combat, untap all creatures that attacked this turn.\nRebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "World at War",
+   "oracle_id": "02a8a5cc-62ce-4ae5-aa7d-760124af7d7b",
+   "scryfall_uri": "https://scryfall.com/card/trc/456/world-at-war?utm_source=api"
+  },
+  "card_hash": "0dbc658b330c11ffcc67f120db4ed848",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 2
+          },
+          "kind": 171,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "an additional phase"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 2
+          },
+          "kind": 171,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "an additional phase"
+         }
+        ],
+        "kind": 0,
+        "text": "additional phases"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 71,
+            "targets": {
+             "$": "ObjectFilter",
+             "attacked_this_turn": true,
+             "types_all": 4
+            },
+            "text": "tap/untap"
+           }
+          ],
+          "kind": 213,
+          "text": "later",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             121
+            ]
+           },
+           "phases": {
+            "$set": [
+             2
+            ]
+           },
+           "text": "at the beginning of that combat"
+          }
+         }
+        ],
+        "kind": 5003,
+        "text": "in that combat phase"
+       }
+      ],
+      "kind": 0,
+      "text": "After the second main phase this turn, there's an additional combat phase followed by an additional main phase. At the beginning of that combat, untap all creatures that attacked this turn."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "exile it instead of putting it into your graveyard"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 103,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "you may cast it from exile for free"
+         }
+        ],
+        "kind": 213,
+        "text": "at the beginning of your next upkeep, cast it for free",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           127
+          ]
+         },
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "text": "at the beginning of your next upkeep"
+        }
+       }
+      ],
+      "keyword": "Rebound",
+      "kind": 3,
+      "text": "Rebound"
+     }
+    ],
+    "card_hash": "0dbc658b330c11ffcc67f120db4ed848",
+    "face": 0,
+    "face_name": "World at War",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "World at War",
+    "oracle_id": "02a8a5cc-62ce-4ae5-aa7d-760124af7d7b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "World at War",
+  "oracle_id": "02a8a5cc-62ce-4ae5-aa7d-760124af7d7b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 1290,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Full Throttle",
+     "oracle_text": "After this main phase, there are two additional combat phases.\nAt the beginning of each combat this turn, untap all creatures that attacked this turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Full Throttle",
+   "oracle_id": "3c2f87eb-b0f4-4578-b143-6fba313a82ec",
+   "scryfall_uri": "https://scryfall.com/card/dft/127/full-throttle?utm_source=api"
+  },
+  "card_hash": "38edecd0070e1b4f93684f4490d6fdc4",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "kind": 171,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "an additional phase"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "kind": 171,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "an additional phase"
+         }
+        ],
+        "kind": 0,
+        "text": "additional phases"
+       }
+      ],
+      "kind": 0,
+      "text": "After this main phase, there are two additional combat phases."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "kind": 71,
+            "targets": {
+             "$": "ObjectFilter",
+             "attacked_this_turn": true,
+             "types_all": 4
+            },
+            "text": "tap/untap"
+           }
+          ],
+          "kind": 2,
+          "text": "At the beginning of each combat , untap all creatures that attacked this turn .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             121
+            ]
+           },
+           "phases": {
+            "$set": [
+             {
+              "$int": 2
+             }
+            ]
+           },
+           "players": {
+            "$": "PlayerFilter",
+            "scope": 2
+           },
+           "text": "at the beginning of combat"
+          }
+         }
+        ],
+        "kind": 213,
+        "repeats": true,
+        "text": "at the beginning of each combat this turn"
+       }
+      ],
+      "kind": 0,
+      "text": "At the beginning of each combat this turn, untap all creatures that attacked this turn."
+     }
+    ],
+    "card_hash": "38edecd0070e1b4f93684f4490d6fdc4",
+    "face": 0,
+    "face_name": "Full Throttle",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Full Throttle",
+    "oracle_id": "3c2f87eb-b0f4-4578-b143-6fba313a82ec"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Full Throttle",
+  "oracle_id": "3c2f87eb-b0f4-4578-b143-6fba313a82ec"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 24,
+   "commander_legal": true,
+   "edhrec_rank": 3505,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 24,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample",
+      "Earthbend"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Bumi, Unleashed",
+     "oracle_text": "Trample\nWhen Bumi enters, earthbend 4.\nWhenever Bumi deals combat damage to a player, untap all lands you control. After this phase, there is an additional combat phase. Only land creatures can attack during that combat phase.",
+     "power": "5",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Noble",
+       "Ally"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Bumi, Unleashed",
+   "oracle_id": "1fef13d8-5da2-46a6-91ed-7a31bd46e538",
+   "scryfall_uri": "https://scryfall.com/card/tla/211/bumi-unleashed?utm_source=api"
+  },
+  "card_hash": "3c87cb8a25fd492251a1b72fc0fc35ab",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 4
+          },
+          "counter_type": "+1/+1",
+          "is_targeted": true,
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 16
+          },
+          "text": "put 4 +1/+1 counters on target land you control"
+         },
+         {
+          "$": "Effect",
+          "kind": 146,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "it becomes a creature in addition to its other types",
+          "types": 4
+         },
+         {
+          "$": "Effect",
+          "kind": 141,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "its base power and toughness are 0/0"
+         },
+         {
+          "$": "Effect",
+          "keywords": [
+           "Haste"
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "it has haste"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "keywords": [
+             "tapped"
+            ],
+            "kind": 33,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true,
+             "zones": {
+              "$set": [
+               3,
+               5
+              ]
+             }
+            },
+            "text": "return it to the battlefield tapped under your control"
+           }
+          ],
+          "kind": 213,
+          "text": "when that land dies or is put into exile, return it tapped",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             3,
+             5
+            ]
+           },
+           "functions_in": {
+            "$set": [
+             0,
+             1,
+             2,
+             3,
+             4,
+             5,
+             6
+            ]
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "remembered": true,
+            "types_all": 16,
+            "zones": {
+             "$set": []
+            }
+           },
+           "text": "when that land dies or is put into exile",
+           "uses_last_known_information": true
+          }
+         }
+        ],
+        "kind": 0,
+        "text": "earthbend"
+       }
+      ],
+      "kind": 2,
+      "text": "When this enters, earthbend 4.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 71,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 16
+        },
+        "text": "tap/untap"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 171,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "an additional phase"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 2,
+          "kind": 150,
+          "restrictions": [
+           {
+            "$": "Restriction",
+            "act": 20,
+            "subject": {
+             "$": "ObjectFilter",
+             "not_matching": [
+              {
+               "$": "ObjectFilter",
+               "types_all": 20
+              }
+             ],
+             "types_all": 4
+            },
+            "text": "only those can attack"
+           }
+          ],
+          "targets": {
+           "$": "ObjectFilter",
+           "not_matching": [
+            {
+             "$": "ObjectFilter",
+             "types_all": 20
+            }
+           ],
+           "types_all": 4
+          },
+          "text": "only those can attack during that combat phase"
+         }
+        ],
+        "kind": 5003,
+        "text": "in that combat phase"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this deals combat damage to a player, untap all lands you control. After this phase, there is an additional combat phase. Only land creatures can attack during that combat phase.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         61
+        ]
+       },
+       "source": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this deals combat damage to a player",
+       "to_player": true
+      }
+     }
+    ],
+    "card_hash": "3c87cb8a25fd492251a1b72fc0fc35ab",
+    "face": 0,
+    "face_name": "Bumi, Unleashed",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Bumi, Unleashed",
+    "oracle_id": "1fef13d8-5da2-46a6-91ed-7a31bd46e538"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Bumi, Unleashed",
+  "oracle_id": "1fef13d8-5da2-46a6-91ed-7a31bd46e538"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 3368,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Godo, Bandit Warlord",
+     "oracle_text": "When Godo enters, you may search your library for an Equipment card, put it onto the battlefield, then shuffle.\nWhenever Godo attacks for the first time each turn, untap it and all Samurai you control. After this phase, there is an additional combat phase.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Barbarian"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Godo, Bandit Warlord",
+   "oracle_id": "f890d51a-dc90-4179-8423-4738a72a527c",
+   "scryfall_uri": "https://scryfall.com/card/cmm/227/godo-bandit-warlord?utm_source=api"
+  },
+  "card_hash": "c2c0e12ca918150523029a6c079666ca",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 23,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "subtypes_all": [
+            "Equipment"
+           ],
+           "zones": {
+            "$set": []
+           }
+          },
+          "text": "search library",
+          "zone": 2
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "When this enters, you may search your library for an Equipment card, put it onto the battlefield, then shuffle.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 71,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "tap/untap"
+         },
+         {
+          "$": "Effect",
+          "kind": 71,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "subtypes_all": [
+            "Samurai"
+           ]
+          },
+          "text": "tap/untap"
+         }
+        ],
+        "kind": 0,
+        "text": "tap/untap each"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 171,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "an additional phase"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this attacks for the first time each turn, untap it and all Samurai you control. After this phase, there is an additional combat phase.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "ordinal": 1,
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks for the nth time"
+      }
+     }
+    ],
+    "card_hash": "c2c0e12ca918150523029a6c079666ca",
+    "face": 0,
+    "face_name": "Godo, Bandit Warlord",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Godo, Bandit Warlord",
+    "oracle_id": "f890d51a-dc90-4179-8423-4738a72a527c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Godo, Bandit Warlord",
+  "oracle_id": "f890d51a-dc90-4179-8423-4738a72a527c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 29240,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Exert"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Gust Walker",
+     "oracle_text": "You may exert this creature as it attacks. When you do, it gets +1/+1 and gains flying until end of turn. (An exerted creature won't untap during your next untap step.)",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Gust Walker",
+   "oracle_id": "48bf69ec-0030-44ee-9fbd-6c204b64da7d",
+   "scryfall_uri": "https://scryfall.com/card/akh/17/gust-walker?utm_source=api"
+  },
+  "card_hash": "9721fa21402486a4ce73db6f8799bc7c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Exert as it attacks",
+      "kind": 3,
+      "text": "You may exert this creature as it attacks. When you do, it gets +1/+1 and gains flying until end of turn."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 1
+          },
+          "duration": 1,
+          "kind": 140,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "gets +1/+1"
+         },
+         {
+          "$": "Effect",
+          "duration": 1,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "flying",
+            "kind": 3,
+            "text": "flying"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "and has flying"
+         }
+        ],
+        "kind": 0,
+        "text": "gets P/T and gains abilities"
+       }
+      ],
+      "kind": 2,
+      "text": "When you do, it gets +1/+1 and gains flying until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         701043
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever you exert a creature"
+      }
+     }
+    ],
+    "card_hash": "9721fa21402486a4ce73db6f8799bc7c",
+    "face": 0,
+    "face_name": "Gust Walker",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Gust Walker",
+    "oracle_id": "48bf69ec-0030-44ee-9fbd-6c204b64da7d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Gust Walker",
+  "oracle_id": "48bf69ec-0030-44ee-9fbd-6c204b64da7d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 9,
+   "commander_legal": true,
+   "edhrec_rank": 28708,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 9,
+     "has_mana_cost": true,
+     "keywords": [
+      "Exert"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Resolute Survivors",
+     "oracle_text": "You may exert this creature as it attacks. (It won't untap during your next untap step.)\nWhenever you exert a creature, this creature deals 1 damage to each opponent and you gain 1 life.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Warrior"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Resolute Survivors",
+   "oracle_id": "3d699db7-cc52-4ee3-947b-0ba291bf037a",
+   "scryfall_uri": "https://scryfall.com/card/hou/142/resolute-survivors?utm_source=api"
+  },
+  "card_hash": "1d28c50f1d86b567a0d3ba5e51298ddd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Exert as it attacks",
+      "kind": 3,
+      "text": "You may exert this creature as it attacks."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 3
+        },
+        "text": "deal damage"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 51,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "gain life"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you exert a creature, this creature deals 1 damage to each opponent and you gain 1 life.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         701043
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "text": "whenever you exert a creature"
+      }
+     }
+    ],
+    "card_hash": "1d28c50f1d86b567a0d3ba5e51298ddd",
+    "face": 0,
+    "face_name": "Resolute Survivors",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Resolute Survivors",
+    "oracle_id": "3d699db7-cc52-4ee3-947b-0ba291bf037a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Resolute Survivors",
+  "oracle_id": "3d699db7-cc52-4ee3-947b-0ba291bf037a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 5196,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Pack tactics"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Battle Cry Goblin",
+     "oracle_text": "{1}{R}: Goblins you control get +1/+0 and gain haste until end of turn.\nPack tactics — Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, create a 1/1 red Goblin creature token that's tapped and attacking.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Goblin"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Battle Cry Goblin",
+   "oracle_id": "e74c4001-d958-4d2b-b57d-c3601f01580c",
+   "scryfall_uri": "https://scryfall.com/card/j25/127/battle-cry-goblin?utm_source=api"
+  },
+  "card_hash": "33563ad27a817e4fc781c4ad1be765d0",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 8,
+            "kind": 2,
+            "text": "{R}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "duration": 1,
+          "kind": 140,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "subtypes_all": [
+            "Goblin"
+           ]
+          },
+          "text": "gets +1/+0"
+         },
+         {
+          "$": "Effect",
+          "duration": 1,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "haste",
+            "kind": 3,
+            "text": "haste"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "subtypes_all": [
+            "Goblin"
+           ]
+          },
+          "text": "and has haste"
+         }
+        ],
+        "kind": 0,
+        "text": "gets P/T and gains abilities"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}{R}: Goblins you control get +1/+0 and gain haste until end of turn."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 8,
+         "enters_attacking": true,
+         "enters_tapped": true,
+         "power": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes": [
+          "Goblin"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, create a 1/1 red Goblin creature token that's tapped and attacking.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 6
+         }
+        },
+        "kind": 5002,
+        "text": "you attacked with creatures with total power N or greater this combat"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     }
+    ],
+    "card_hash": "33563ad27a817e4fc781c4ad1be765d0",
+    "face": 0,
+    "face_name": "Battle Cry Goblin",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Battle Cry Goblin",
+    "oracle_id": "e74c4001-d958-4d2b-b57d-c3601f01580c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Battle Cry Goblin",
+  "oracle_id": "e74c4001-d958-4d2b-b57d-c3601f01580c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 23285,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Battlefront"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Korok, Liberated Rage",
+     "oracle_text": "Battlefront — Whenever Korok attacks, creatures you control get +X/+X until end of turn, where X is the number of opponents you attacked this turn.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Klingon",
+       "Borg"
+      ],
+      "supertypes": 2,
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Korok, Liberated Rage",
+   "oracle_id": "2f0bad22-a3f5-4b2b-96bf-ff1473e2262d",
+   "scryfall_uri": "https://scryfall.com/card/trc/22/korok-liberated-rage?utm_source=api"
+  },
+  "card_hash": "765fa04394aecae439d30d89d1b32367",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 22005,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 3
+         }
+        },
+        "amount2": {
+         "$": "Value",
+         "kind": 22005,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 3
+         }
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "gets +X/+X"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this attacks, creatures you control get +X/+X until end of turn, where X is the number of opponents you attacked this turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     }
+    ],
+    "card_hash": "765fa04394aecae439d30d89d1b32367",
+    "face": 0,
+    "face_name": "Korok, Liberated Rage",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Korok, Liberated Rage",
+    "oracle_id": "2f0bad22-a3f5-4b2b-96bf-ff1473e2262d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Korok, Liberated Rage",
+  "oracle_id": "2f0bad22-a3f5-4b2b-96bf-ff1473e2262d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 1587,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Relentless Assault",
+     "oracle_text": "Untap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Relentless Assault",
+   "oracle_id": "dc1c0e8c-d0c1-445c-968f-7dec91e5d5fc",
+   "scryfall_uri": "https://scryfall.com/card/cmr/416/relentless-assault?utm_source=api"
+  },
+  "card_hash": "20221ebbfa8d42351da8581033f9dcef",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 71,
+        "targets": {
+         "$": "ObjectFilter",
+         "attacked_this_turn": true,
+         "types_all": 4
+        },
+        "text": "tap/untap"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "kind": 171,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "an additional phase"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "kind": 171,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "an additional phase"
+         }
+        ],
+        "kind": 0,
+        "text": "additional phases"
+       }
+      ],
+      "kind": 0,
+      "text": "Untap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase."
+     }
+    ],
+    "card_hash": "20221ebbfa8d42351da8581033f9dcef",
+    "face": 0,
+    "face_name": "Relentless Assault",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Relentless Assault",
+    "oracle_id": "dc1c0e8c-d0c1-445c-968f-7dec91e5d5fc"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Relentless Assault",
+  "oracle_id": "dc1c0e8c-d0c1-445c-968f-7dec91e5d5fc"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 8276,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Rout",
+     "oracle_text": "You may cast this spell as though it had flash if you pay {2} more to cast it. (You may cast it any time you could cast an instant.)\nDestroy all creatures. They can't be regenerated.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Rout",
+   "oracle_id": "d69aa624-23d1-406a-b7e0-9140a6f57929",
+   "scryfall_uri": "https://scryfall.com/card/c21/101/rout?utm_source=api"
+  },
+  "card_hash": "9f65254a129231cb03862fd11b314c46",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 2,
+             "kind": 0,
+             "text": "{2}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "instant_speed": true,
+       "pays_mana_cost": true,
+       "text": "cast as though it had flash for more"
+      },
+      "functions_in": {
+       "$set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      "kind": 3,
+      "text": "You may cast this spell as though it had flash if you pay {2} more to cast it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "destroy"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 64,
+          "subject": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "can't be_regenerated"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "can't"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy all creatures. They can't be regenerated."
+     }
+    ],
+    "card_hash": "9f65254a129231cb03862fd11b314c46",
+    "face": 0,
+    "face_name": "Rout",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Rout",
+    "oracle_id": "d69aa624-23d1-406a-b7e0-9140a6f57929"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Rout",
+  "oracle_id": "d69aa624-23d1-406a-b7e0-9140a6f57929"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 19,
+   "commander_legal": true,
+   "edhrec_rank": 8837,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 19,
+     "has_mana_cost": true,
+     "keywords": [
+      "Exalted"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Finest Hour",
+     "oracle_text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\nWhenever a creature you control attacks alone, if it's the first combat phase of the turn, untap that creature. After this phase, there is an additional combat phase.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Finest Hour",
+   "oracle_id": "05678253-a40f-4c11-8ac4-335b3a02532e",
+   "scryfall_uri": "https://scryfall.com/card/c18/180/finest-hour?utm_source=api"
+  },
+  "card_hash": "de1dfacce181ea16cc088b09b68efc10",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": {
+         "$int": 1
+        },
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "attacking": true,
+         "types_all": 4
+        }
+       }
+      ],
+      "keyword": "Exalted",
+      "kind": 2,
+      "text": "Exalted",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "types_all": 4
+       },
+       "text": "whenever a creature you control attacks alone",
+       "trigger_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 0,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "attacking": true,
+         "types_all": 4
+        },
+        "kind": 2,
+        "text": "if it is attacking alone"
+       }
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 71,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "tap/untap"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 171,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "an additional phase"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a creature you control attacks alone, if it's the first combat phase of the turn, untap that creature. After this phase, there is an additional combat phase.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "kind": 5001,
+        "text": "it's the first combat phase of the turn"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "types_all": 4
+       },
+       "text": "whenever something attacks alone",
+       "trigger_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 0,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "attacking": true,
+         "types_all": 4
+        },
+        "kind": 2,
+        "text": "it attacks alone"
+       }
+      }
+     }
+    ],
+    "card_hash": "de1dfacce181ea16cc088b09b68efc10",
+    "face": 0,
+    "face_name": "Finest Hour",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Finest Hour",
+    "oracle_id": "05678253-a40f-4c11-8ac4-335b3a02532e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Finest Hour",
+  "oracle_id": "05678253-a40f-4c11-8ac4-335b3a02532e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 17,
+   "commander_legal": true,
+   "edhrec_rank": 14010,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 17,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Vrestin, Menoptra Leader",
+     "oracle_text": "Flying\nVrestin enters with X +1/+1 counters on it.\nWhen Vrestin enters, create X 1/1 green and white Alien Insect creature tokens with flying.\nWhenever you attack with one or more Insects, put a +1/+1 counter on each of them.",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Alien",
+       "Insect",
+       "Scout"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Vrestin, Menoptra Leader",
+   "oracle_id": "1db6a042-303e-4b76-bb6c-63df846fd6c9",
+   "scryfall_uri": "https://scryfall.com/card/who/166/vrestin-menoptra-leader?utm_source=api"
+  },
+  "card_hash": "93fb72213908942eea906e0db8fd98c3",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "text": "enters with counters"
+       }
+      ],
+      "kind": 3,
+      "text": "this enters with X +1/+1 counters on it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 17,
+         "keywords": [
+          "flying"
+         ],
+         "power": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes": [
+          "Alien",
+          "Insect"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "When this enters, create X 1/1 green and white Alien Insect creature tokens with flying.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you attack with one or more Insects, put a +1/+1 counter on each of them.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "batched": true,
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "subtypes_all": [
+         "Insect"
+        ]
+       },
+       "text": "whenever a player attacks with one or more creatures"
+      }
+     }
+    ],
+    "card_hash": "93fb72213908942eea906e0db8fd98c3",
+    "face": 0,
+    "face_name": "Vrestin, Menoptra Leader",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Vrestin, Menoptra Leader",
+    "oracle_id": "1db6a042-303e-4b76-bb6c-63df846fd6c9"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Vrestin, Menoptra Leader",
+  "oracle_id": "1db6a042-303e-4b76-bb6c-63df846fd6c9"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 9465,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Vigilance"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Serra Angel",
+     "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Angel"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Serra Angel",
+   "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+   "scryfall_uri": "https://scryfall.com/card/fdn/740/serra-angel?utm_source=api"
+  },
+  "card_hash": "2db958bc2aacd123412190342a4f9774",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "Vigilance",
+      "kind": 3,
+      "text": "Vigilance"
+     }
+    ],
+    "card_hash": "2db958bc2aacd123412190342a4f9774",
+    "face": 0,
+    "face_name": "Serra Angel",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Serra Angel",
+    "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Serra Angel",
+  "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 26,
+   "commander_legal": true,
+   "edhrec_rank": 15537,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 26,
+     "has_mana_cost": true,
+     "keywords": [
+      "Reach",
+      "First strike",
+      "Treasure",
+      "Raid"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Lara Croft, Tomb Raider",
+     "oracle_text": "First strike, reach\nWhenever Lara Croft attacks, exile up to one target legendary artifact card or legendary land card from a graveyard and put a discovery counter on it. You may play a card from exile with a discovery counter on it this turn.\nRaid — At end of combat on your turn, if you attacked this turn, create a Treasure token.",
+     "power": "3",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Ranger"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Lara Croft, Tomb Raider",
+   "oracle_id": "ddfd9dca-c886-4e13-b467-990469c31a61",
+   "scryfall_uri": "https://scryfall.com/card/sld/1501/lara-croft-tomb-raider?utm_source=api"
+  },
+  "card_hash": "3735c11c0c3de13ee96f36fcd0dbe7bf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "First strike",
+      "kind": 3,
+      "text": "First strike"
+     },
+     {
+      "$": "Ability",
+      "keyword": "reach",
+      "kind": 3,
+      "text": "reach"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "any_of": [
+          {
+           "$": "ObjectFilter",
+           "supertypes_all": 2,
+           "types_all": 1,
+           "zones": {
+            "$set": []
+           }
+          },
+          {
+           "$": "ObjectFilter",
+           "supertypes_all": 2,
+           "types_all": 16,
+           "zones": {
+            "$set": []
+           }
+          }
+         ],
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "up_to": true,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "exile"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "discovery",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "add counters"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 1,
+          "per_turn": 1,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "counter_constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 1
+            }
+           },
+           "has_counter": "discovery",
+           "zones": {
+            "$set": [
+             5
+            ]
+           }
+          },
+          "text": "may play from elsewhere"
+         },
+         {
+          "$": "Restriction",
+          "act": 0,
+          "per_turn": 1,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "counter_constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 1
+            }
+           },
+           "has_counter": "discovery",
+           "zones": {
+            "$set": [
+             5
+            ]
+           }
+          },
+          "text": "may play from elsewhere"
+         }
+        ],
+        "text": "may play from elsewhere"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this attacks, exile up to one target legendary artifact card or legendary land card from a graveyard and put a discovery counter on it. You may play a card from exile with a discovery counter on it this turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "subtypes": [
+          "Treasure"
+         ],
+         "types": 1
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "At end of combat on your turn, if you attacked this turn, create a Treasure token.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         122
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "counter_type": "count",
+        "event_kinds": [
+         {
+          "$int": 101
+         }
+        ],
+        "kind": 8,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "attacked ... this turn"
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "steps": {
+        "$set": [
+         9
+        ]
+       },
+       "text": "at end of combat"
+      }
+     }
+    ],
+    "card_hash": "3735c11c0c3de13ee96f36fcd0dbe7bf",
+    "face": 0,
+    "face_name": "Lara Croft, Tomb Raider",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lara Croft, Tomb Raider",
+    "oracle_id": "ddfd9dca-c886-4e13-b467-990469c31a61"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lara Croft, Tomb Raider",
+  "oracle_id": "ddfd9dca-c886-4e13-b467-990469c31a61"
+ }
+]

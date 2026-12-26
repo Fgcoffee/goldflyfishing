@@ -31,7 +31,7 @@ export const PAYABLE_KINDS: ReadonlySet<number> = new Set([
   CostKind.UNTAP_OTHER, CostKind.SACRIFICE, CostKind.RETURN_TO_HAND, CostKind.UNATTACH, CostKind.DISCARD,
   CostKind.DISCARD_AT_RANDOM, ...EXILE_ZONES.keys(), CostKind.EXILE_MATERIALS, CostKind.MILL,
   CostKind.REMOVE_COUNTERS, CostKind.PUT_COUNTERS, CostKind.REVEAL, CostKind.CHOOSE, CostKind.BEHOLD,
-  CostKind.COLLECT_EVIDENCE, CostKind.FORAGE,
+  CostKind.COLLECT_EVIDENCE, CostKind.FORAGE, CostKind.EXERT_SELF,
 ]);
 
 /** Agents may implement this to pick what they sacrifice, return, exile or tap to pay a cost. */
@@ -130,6 +130,7 @@ export function checkPayable(
   if ((kind === CostKind.SACRIFICE || kind === CostKind.RETURN_TO_HAND) && component.filter != null) {
     if (costPermanents(game, playerId, component, context.id).length < amount) throw new CastError("not enough permanents to pay the cost");
   }
+  if (kind === CostKind.EXERT_SELF && subject()?.zone !== Zone.BATTLEFIELD) throw new CastError("cannot exert"); // CR 701.43c
   if (kind === CostKind.TAP_SELF) {
     const obj = subject();
     if (obj === undefined || obj.tapped) throw new CastError("cannot tap");

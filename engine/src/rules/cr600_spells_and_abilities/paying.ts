@@ -19,7 +19,7 @@ import { agentFor, BoardRead, boardStateChanged, invalidateAllCharacteristics, p
 import { addCounters as putObjectCounters, ANY_COUNTER, counterCount, enteredThisTurn, isLive, removeCounters as takeObjectCounters, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, type ObjectId, type PlayerId } from "../../kernel/ids";
-import { addCounters, bounce, detach, discard, exile, mill, removeCounters, sacrifice } from "../cr100_game_concepts/actions";
+import { addCounters, bounce, detach, discard, exert, exile, mill, removeCounters, sacrifice } from "../cr100_game_concepts/actions";
 import {
   CostKind,
   componentKind,
@@ -352,8 +352,10 @@ export function payComponent(game: Game, playerId: PlayerId, component: CostComp
     payLife(game, playerId, amount, context.id);
   } else if (kind === CostKind.PAY_ENERGY) {
     if (p.energy < amount) throw new CastError("not enough energy");
-    p.energy -= amount;
-    boardStateChanged(game, BoardRead.ANYTHING);
+    payEnergy(game, playerId, amount, context.id);
+  } else if (kind === CostKind.EXERT_SELF) {
+    const obj = subject();
+    if (obj === undefined || !exert(game, obj, playerId)) throw new CastError("cannot exert");
   } else if (kind === CostKind.TAP_SELF) {
     const obj = subject();
     if (obj === undefined || obj.tapped) throw new CastError("cannot tap");
@@ -490,7 +492,7 @@ function scaledMana(game: Game, playerId: PlayerId, cost: Cost): ManaCost {
  * could never be paid and the land was always sacrificed.
  */
 export const PLAYER_PAYABLE_KINDS: ReadonlySet<number> = new Set([
-  CostKind.MANA, CostKind.PAY_LIFE, CostKind.DISCARD, CostKind.DISCARD_AT_RANDOM, CostKind.SACRIFICE, CostKind.RETURN_TO_HAND,
+  CostKind.MANA, CostKind.PAY_LIFE, CostKind.PAY_ENERGY, CostKind.DISCARD, CostKind.DISCARD_AT_RANDOM, CostKind.SACRIFICE, CostKind.RETURN_TO_HAND,
   CostKind.PUT_COUNTERS, CostKind.MILL, CostKind.EXILE_FROM_GRAVEYARD, CostKind.EXILE_FROM_HAND, CostKind.EXILE_FROM_LIBRARY,
   CostKind.TAP_OTHER, CostKind.REVEAL, CostKind.BEHOLD, CostKind.COLLECT_EVIDENCE, CostKind.FORAGE,
 ]);
@@ -542,6 +544,8 @@ export function canPayCost(game: Game, playerId: PlayerId, cost: Cost, options: 
     }
     if (kind === CostKind.PAY_LIFE) {
       if (p.life <= amount) return false; // CR 119.4 allows paying down to 0; that this never does is a policy
+    } else if (kind === CostKind.PAY_ENERGY) {
+      if (p.energy < amount) return false; // CR 107.14
     } else if (kind === CostKind.PUT_COUNTERS) {
       if (counterBearer(game, component, source) === null) return false;
     } else if (kind === CostKind.DISCARD || kind === CostKind.DISCARD_AT_RANDOM) {
@@ -560,6 +564,14 @@ export function canPayCost(game: Game, playerId: PlayerId, cost: Cost, options: 
 function payLife(game: Game, playerId: PlayerId, amount: number, source: ObjectId = NO_OBJECT): void {
   const lost = loseLife(player(game, playerId), amount);
   if (lost > 0) emit(game, event(EventKind.LIFE_LOST, { player: playerId, amount: lost, source }));
+}
+
+/** CR 107.14: that many energy counters are removed from the player. */
+function payEnergy(game: Game, playerId: PlayerId, amount: number, source: ObjectId): void {
+  if (amount <= 0) return;
+  player(game, playerId).energy -= amount;
+  boardStateChanged(game, BoardRead.ANYTHING);
+  emit(game, event(EventKind.ENERGY_PAID, { player: playerId, amount, source }));
 }
 
 /** Charge a player-scoped cost; false if it could not be paid in full. */
@@ -602,6 +614,8 @@ export function payCost(game: Game, playerId: PlayerId, cost: Cost, options: { s
     const amount = playerAmount(game, playerId, component, source);
     if (kind === CostKind.PAY_LIFE) {
       payLife(game, playerId, amount, source);
+    } else if (kind === CostKind.PAY_ENERGY) {
+      payEnergy(game, playerId, amount, source);
     } else if (kind === CostKind.PUT_COUNTERS) {
       const obj = counterBearer(game, component, source);
       if (obj !== null) addCounters(game, obj, component.counter_type ?? "", amount, { source });

@@ -55,7 +55,7 @@
    "face": 0,
    "face_name": "Return the Favor",
    "card_hash": "eeea5736db1cbe5d8f71b4177d274a76",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -75,9 +75,65 @@
          "children": [
           {
            "$": "Effect",
-           "kind": 998,
-           "rule": "unread-modal-sorcery-spell-activated",
-           "text": "sorcery spell , activated ability , or triggered ability . You may choose new targets for the copy ."
+           "kind": 101,
+           "targets": {
+            "$": "ObjectFilter",
+            "zones": {
+             "$set": [
+              4
+             ]
+            },
+            "any_of": [
+             {
+              "$": "ObjectFilter",
+              "types_all": 64,
+              "zones": {
+               "$set": [
+                4
+               ]
+              },
+              "is_ability": false
+             },
+             {
+              "$": "ObjectFilter",
+              "types_all": 128,
+              "zones": {
+               "$set": [
+                4
+               ]
+              },
+              "is_ability": false
+             },
+             {
+              "$": "ObjectFilter",
+              "zones": {
+               "$set": [
+                4
+               ]
+              },
+              "is_ability": true,
+              "ability_kind": "activated"
+             },
+             {
+              "$": "ObjectFilter",
+              "zones": {
+               "$set": [
+                4
+               ]
+              },
+              "is_ability": true,
+              "ability_kind": "triggered"
+             }
+            ]
+           },
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "is_targeted": true,
+           "keywords": [
+            "may choose new targets"
+           ],
+           "text": "copy"
           }
          ],
          "text": "Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy."
@@ -162,39 +218,8 @@
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy.",
-     "reason": "unreadable mode",
-     "consumed": 5,
-     "remaining": [
-      "sorcery",
-      "spell",
-      ",",
-      "activated",
-      "ability",
-      ",",
-      "or",
-      "triggered",
-      "ability",
-      ".",
-      "You",
-      "may",
-      "choose",
-      "new",
-      "targets",
-      "for",
-      "the",
-      "copy",
-      "."
-     ],
-     "rule": "modal"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

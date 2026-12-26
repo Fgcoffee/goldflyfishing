@@ -28,6 +28,7 @@ from .permissions import standing
 from .tokens import Stream
 
 _FOR_THE_TURN = ("until end of turn", "this turn")
+EACH_COMBAT = ("at", "the", "beginning", "of", "each", "combat", "this", "turn")
 
 #: What a condition can't say here: its own target, or something named before.
 _NAMED_BEFORE = re.compile(
@@ -52,6 +53,35 @@ def delayed_ability(stream: Stream) -> Effect | None:
     if found is None:
         stream.reset(mark)
     return found
+
+
+def each_combat_this_turn(stream: Stream) -> Effect | None:
+    """"At the beginning of each combat this turn, untap all creatures that
+    attacked this turn" (Full Throttle), which a spell sets up as it resolves."""
+    from .compile import parse_inner_ability
+
+    mark = stream.mark()
+    if not (stream.accept_phrase(" ".join(EACH_COMBAT)) and stream.accept(",")):
+        stream.reset(mark)
+        return None
+    does = [token.text for token in stream.tokens[stream.pos :]]
+    if _ITS_OWN_SENTENCE.search(" ".join(word.lower() for word in does)):
+        stream.reset(mark)
+        return None
+    with standing(False):
+        ability = parse_inner_ability(" ".join(["At the beginning of each combat ,", *does]))
+    if ability is None or ability.trigger is None or ability.keyword:
+        stream.reset(mark)
+        return None
+    while not stream.done:
+        stream.next()
+    return Effect(
+        EffectKind.DELAYED_TRIGGER,
+        granted_abilities=(ability,),
+        repeats=True,
+        duration=Duration.END_OF_TURN,
+        text="at the beginning of each combat this turn",
+    )
 
 
 def _read(stream: Stream) -> Effect | None:

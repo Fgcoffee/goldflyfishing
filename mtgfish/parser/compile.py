@@ -1143,6 +1143,9 @@ def _parse_line_body(
         return _to_solve(line, result)
     if line.kind is LineKind.KEYWORD:
         return _keyword(line, result, is_permanent=is_permanent)
+    exerting = _EXERT_AS_IT_ATTACKS.fullmatch(line.text)
+    if exerting is not None and is_permanent:
+        return _exert_as_it_attacks(line, exerting, result)
     if line.kind is LineKind.TRIGGERED:
         return _triggered(line, result, is_permanent=is_permanent)
     if line.kind is LineKind.ACTIVATED:
@@ -1150,6 +1153,30 @@ def _parse_line_body(
     if line.kind is LineKind.MODAL:
         return _modal(line, result)
     return _plain(line, result, is_permanent=is_permanent)
+
+
+_EXERT_AS_IT_ATTACKS = re.compile(
+    r"(If this(?: creature)? hasn't been exerted this turn, )?"
+    r"you may exert (?:this(?: creature)?|it) as (?:it|this(?: creature)?) attacks\."
+    r"(?: When you do, (.+))?",
+    re.IGNORECASE | re.DOTALL,
+)
+
+
+def _exert_as_it_attacks(line: Line, said: re.Match, result: ParsedFace) -> list[Ability]:
+    """"You may exert this creature as it attacks. When you do, ..." (CR
+    701.43d): an optional cost to attack, a static ability, and the triggered
+    ability linked to it (CR 607.2h)."""
+    keyword = "Exert as it attacks, once each turn" if said.group(1) else "Exert as it attacks"
+    may = Ability(kind=AbilityKind.STATIC, keyword=keyword, text=line.text)
+    if not said.group(2):
+        return [may]
+    does = said.group(2)
+    linked = Line(text=f"Whenever you exert this creature, {does}", kind=LineKind.TRIGGERED)
+    abilities = _triggered(linked, result, is_permanent=True)
+    from dataclasses import replace
+
+    return [may, *(replace(ability, text=f"When you do, {does}") for ability in abilities)]
 
 
 # ---------------------------------------------------------------------------
@@ -2933,7 +2960,7 @@ def _lift_static_condition(body):
 #: More of what a static ability may say, which the engine reads off the
 #: ability with its condition.
 _STANDING_KINDS = frozenset(
-    {EffectKind.EXTRA_LAND_DROP, EffectKind.SKIP_STEP, EffectKind.EXTRA_TRIGGER}
+    {EffectKind.EXTRA_LAND_DROP, EffectKind.SKIP_STEP, EffectKind.EXTRA_TRIGGER, EffectKind.EXTRA_VOTE}
 )
 
 
@@ -3140,6 +3167,8 @@ def _alternative_cost_line(text: str):
                     condition=condition,
                     text="cast without paying its mana cost",
                 )
+        if condition is None and stream.accept_phrase("as though it had flash"):
+            return _flash_for_more(stream)
         return None
     stream.reset(look)
 
@@ -3179,6 +3208,35 @@ def _alternative_cost_line(text: str):
     return AlternativeCost(
         cost=cost, condition=condition, text="alternative cost"
     )
+
+
+def _flash_for_more(stream: Stream):
+    """"You may cast this spell as though it had flash *if you pay {2} more to
+    cast it*" (Rout), "*by tapping three untapped creatures you control with
+    flying in addition to paying its other costs*": its mana cost and that on
+    top, at any time an instant could be cast (CR 601.2b, 601.2f)."""
+    from ..rules.cr100_game_concepts.cr118_costs import AlternativeCost
+    from .costs import parse_cost
+
+    for before, after, verb in (
+        ("if you", "more to cast it", ""),
+        ("if you", "as an additional cost to cast it", ""),
+        ("by", "in addition to paying its other costs", "ing"),
+    ):
+        look = stream.mark()
+        words: list[str] = []
+        if stream.accept_phrase(before):
+            while not stream.done and not stream.at_phrase(after):
+                words.append(stream.next().text)
+        if words and stream.accept_phrase(after) and stream.accept(".") and stream.done:
+            if verb:
+                words[0] = {"tapping": "tap", "sacrificing": "sacrifice", "discarding": "discard"}.get(words[0].lower(), "")
+            cost, _reason = parse_cost(" ".join(words))
+            if cost is None:
+                return None
+            return AlternativeCost(cost=cost, pays_mana_cost=True, instant_speed=True, text="cast as though it had flash for more")
+        stream.reset(look)
+    return None
 
 
 def _has_once_each_turn(effects) -> bool:
@@ -3234,7 +3292,10 @@ def parse_inner_ability(text: str) -> Ability | None:
         # the caller has one slot; better to fail than to grant half.
         return None
 
-    abilities = _parse_line(lines[0], scratch, is_permanent=True)
+    from .clauses import an_ability_of_its_own
+
+    with an_ability_of_its_own():
+        abilities = _parse_line(lines[0], scratch, is_permanent=True)
     if scratch.failures or len(abilities) != 1:
         return None
     ability = abilities[0]
@@ -3529,6 +3590,7 @@ _KINDS_A_STATIC_HOLDS = frozenset(
         EffectKind.REPLACEMENT,
         EffectKind.PREVENT_DAMAGE,
         EffectKind.EXTRA_TRIGGER,
+        EffectKind.EXTRA_VOTE,
         EffectKind.EXTRA_LAND_DROP,
         EffectKind.SKIP_STEP,
         EffectKind.PLAY_FROM_ZONE,

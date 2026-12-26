@@ -57,7 +57,7 @@
    "face": 0,
    "face_name": "Robobrain War Mind",
    "card_hash": "cca56af205ed42a52a306c5599694c17",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -148,9 +148,54 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-triggered-you-may-pay",
-       "text": "you may pay {E} {E} {E} . If you do , draw a card ."
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 200,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "pay_cost": {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 31,
+            "amount": {
+             "$": "Value",
+             "constant": 3
+            },
+            "text": "pay energy"
+           }
+          ]
+         },
+         "text": "pay energy"
+        }
+       ],
+       "text": "may"
+      },
+      {
+       "$": "Effect",
+       "kind": 204,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 20,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "text": "draw"
+        }
+       ],
+       "text": "if you do"
       }
      ],
      "text": "Whenever this creature attacks, you may pay {E}{E}{E}. If you do, draw a card.",
@@ -169,35 +214,8 @@
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Whenever this creature attacks, you may pay {E}{E}{E}. If you do, draw a card.",
-     "reason": "not fully consumed",
-     "consumed": 5,
-     "remaining": [
-      "you",
-      "may",
-      "pay",
-      "{E}",
-      "{E}",
-      "{E}",
-      ".",
-      "If",
-      "you",
-      "do",
-      ",",
-      "draw",
-      "a",
-      "card",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

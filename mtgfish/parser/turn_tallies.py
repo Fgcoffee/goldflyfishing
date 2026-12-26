@@ -88,6 +88,12 @@ def _players_who(stream: Stream) -> Value | None:
         players = EACH_PLAYER
     else:
         return None
+    if stream.accept_phrase("you attacked"):
+        # "The number of opponents you attacked this turn", "for each opponent
+        # you attacked" of an "if you attacked this turn" (Rose).
+        if not stream.accept_phrase("this turn") and not stream.done and not stream.at("."):
+            return None
+        return Value(kind=ValueKind.PLAYERS_ATTACKED_THIS_TURN, players=players)
     if not stream.accept("who", "that"):
         return None
     for words, kinds, least in _DEEDS:

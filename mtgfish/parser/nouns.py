@@ -357,6 +357,7 @@ def parse_object_filter(stream: Stream) -> ObjectFilter | None:
     while True:
         before = stream.mark()
         spec = _constraints(stream, spec)
+        spec = _at_random(stream, spec)
         spec = _zone(stream, spec)
         if stream.at("exiled") and stream.mark() != look:
             # "creature card with mana value X exiled with this"
@@ -382,6 +383,17 @@ def parse_object_filter(stream: Stream) -> ObjectFilter | None:
         spec = replace(spec, up_to=True)
     if spec.together == ONE_GRAVEYARD and spec.count in (None, Value.of(1)) and spec.owner is ControllerRelation.OPPONENT:
         spec = replace(spec, together="")  # one card is in one graveyard
+    return spec
+
+
+def _at_random(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
+    """"(a creature card) *at random* from your graveyard", "a card from your
+    graveyard *at random*". Not "discards a card at random", whose card says
+    no zone: there the instruction itself says how it is chosen."""
+    if stream.at_phrase("at random") and (stream.peek(2).lower in ("from", "in", "exiled") or spec.zones != frozenset({Zone.BATTLEFIELD})):
+        stream.next()
+        stream.next()
+        return replace(spec, at_random=True)
     return spec
 
 
@@ -480,6 +492,39 @@ def pile_phrase(stream: Stream) -> bool:
     return any(stream.accept_phrase(phrase) for phrase in _PILE_PHRASES)
 
 
+def _the_one_spoken_of(stream: Stream) -> ObjectFilter | None:
+    """"Sacrifice *the creature* at the beginning of the next end step."
+    (Sneak Attack), "counter *the spell*" (Split Decision): the one just named,
+    said without "that". Not "the creature with the least power", nor "the
+    creature you chose", which go on to say which."""
+    noun = stream.peek(1).lower
+    if not stream.at("the") or noun not in ("creature", "spell", "permanent", "artifact", "land"):
+        return None
+    after = stream.peek(2)
+    if after.kind is TokenKind.WORD and after.lower not in _AFTER_THE_ONE_SPOKEN_OF:
+        return None
+    before = [token.lower for token in stream.tokens[: stream.pos]]
+    named = [i for i, word in enumerate(before) if word == noun]
+    if not named:
+        return None
+    if named[-1] > 0 and before[named[-1] - 1] in ("equipped", "enchanted"):
+        words = Stream(stream.tokens[named[-1] - 1 : named[-1] + 1])
+        host = _self_or_attached(words)
+        if host is None or not words.done:
+            return None
+    else:
+        host = ObjectFilter(remembered=True, zones=frozenset({Zone.STACK})) if noun == "spell" else ObjectFilter(remembered=True)
+    stream.next()
+    stream.next()
+    return host
+
+
+#: What can follow "the creature" when nothing more is said of which one.
+_AFTER_THE_ONE_SPOKEN_OF = frozenset(
+    """at and or for until during gets gains loses becomes has doesn't can't deals instead attacks blocks isn't is to from onto under""".split()
+)
+
+
 def _self_or_attached(stream: Stream) -> ObjectFilter | None:
     """"this creature", "enchanted creature", "equipped creature".
 
@@ -500,7 +545,7 @@ def _self_or_attached(stream: Stream) -> ObjectFilter | None:
     # *not* the source - "Destroy target creature. Its controller loses 2
     # life" means the target's controller. So this is its own filter kind,
     # answered from the resolution's memory rather than from the source.
-    if stream.accept("it", "them", "they"):
+    if stream.accept("it", "them", "they") or stream.accept_phrase("each of them"):
         return ObjectFilter(remembered=True)
     if getattr(stream, "blocker_is_trigger_source", False) and (
         stream.accept_phrase("that creature") or stream.accept_phrase("the blocking creature")
@@ -521,6 +566,9 @@ def _self_or_attached(stream: Stream) -> ObjectFilter | None:
         or stream.accept_phrase("that ability")
     ):
         return ObjectFilter(trigger_source=True, zones=frozenset({Zone.STACK}))
+    named = _the_one_spoken_of(stream)
+    if named is not None:
+        return named
     if stream.accept_phrase("that spell") or stream.accept_phrase("those spells"):
         # A spell lives on the stack, and the pronoun refers to the one the
         # trigger fired on - so the zone matters as much as the reference.
@@ -1548,6 +1596,8 @@ def _ownership(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
         return replace(spec, controller=ControllerRelation.YOU)
     if stream.accept_phrase("you own"):
         return replace(spec, owner=ControllerRelation.YOU)
+    if stream.accept_phrase("owned by the voter"):
+        return replace(spec, owner=ControllerRelation.SPECIFIC)
     if stream.accept_phrase("you don't own") or stream.accept_phrase("you do not own"):
         # Owned by another player (CR 108.3). Both engines' matchers read an
         # OPPONENT owner as "not owned by you", which is what this says; in
@@ -1678,6 +1728,14 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
             stream.reset(mark)
             return spec
 
+        if stream.at_phrase("with the most votes"):
+            from .votes import with_most_votes
+
+            voted = with_most_votes(stream, spec)
+            if voted is None:
+                return spec
+            spec = voted
+            continue
         if stream.at("with") and stream.peek(1).lower in ("the", "greatest", "highest", "least", "lowest"):
             # "a creature with the greatest power among creatures they control"
             stream.next()
@@ -1817,6 +1875,9 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
             "that entered the battlefield this turn"
         ):
             spec = replace(spec, entered_this_turn=True)
+            continue
+        if stream.accept_phrase("that attacked this turn"):
+            spec = replace(spec, attacked_this_turn=True)
             continue
 
         # "permanents they control *that are one or more colors*" - coloured
@@ -2195,6 +2256,7 @@ def _known_card_name(stream: Stream) -> tuple[str, int]:
 _PLAYER_PHRASES: tuple[tuple[str, PlayerScope], ...] = (
     ("each opponent", PlayerScope.EACH_OPPONENT),
     ("each other opponent", PlayerScope.TRIGGER_OTHER_OPPONENTS),
+    ("the voter", PlayerScope.THAT_PLAYER),
     ("each other player", PlayerScope.EACH_OPPONENT),
     ("each player", PlayerScope.EACH_PLAYER),
     ("target opponent", PlayerScope.TARGET_OPPONENT),
@@ -2265,6 +2327,11 @@ def parse_player_filter(stream: Stream) -> tuple[PlayerFilter | None, bool]:
     fail the ability that contains it.
     """
     mark = stream.mark()
+    if stream.at_phrase("each opponent who voted"):
+        from .votes import voted_like_you
+
+        voters = voted_like_you(stream)
+        return voters, False
     if getattr(stream, "blocker_is_trigger_source", False) and stream.accept_phrase(
         "that creature's controller"
     ):
@@ -2303,7 +2370,7 @@ def _possessive_player(stream: Stream) -> PlayerFilter | None:
             if stream.peek(-1).lower.startswith("owner")
             else PlayerScope.CONTROLLER_OF
         )
-        if stream.accept("of") and parse_object_filter(stream) is not None:
+        if stream.accept("of") and (not stream.at("each") or stream.at_phrase("each of those")) and parse_object_filter(stream) is not None:
             return PlayerFilter(role)
         stream.reset(mark)
         return None
@@ -2366,7 +2433,11 @@ def _amount_this_way(stream: Stream) -> Value | None:
     way" and "the mana spent this way" have no tally and stay unread.
     """
     from ..rules.kernel.events import EventKind
+    from .payments import paid_this_way
 
+    paid = paid_this_way(stream)
+    if paid is not None:
+        return paid
     mark = stream.mark()
     stream.accept("the")
     measured = {
@@ -2912,6 +2983,14 @@ def _whole_phrase_disjunction(stream: Stream, spec: ObjectFilter) -> ObjectFilte
         stream.reset(mark)
         return spec
 
+    if spec.controller is not ControllerRelation.ANY and other.controller is not spec.controller:
+        # "All nonland permanents you control and all nonland permanents that
+        # player controls": whose they are is said of each apart. "Each land
+        # you control and each land card in your graveyard" are both yours.
+        if other.controller is not ControllerRelation.ANY or (second_object and other.owner is not spec.controller):
+            stream.reset(mark)
+            return spec
+
     # A second phrase that constrains nothing is not a disjunction - it is
     # the start of another clause that happened to begin with a noun.
     # "Colorless spells" names no card type and is still a real half, so the
@@ -3245,7 +3324,10 @@ def _counted_noun(stream: Stream) -> Value | None:
     party" (CR 700.8), "cards you've drawn this turn"."""
     from .turn_tallies import turn_tally
 
-    this_turn = turn_tally(stream)
+    from .payments import paid_this_way
+    from .votes import vote_tally
+
+    this_turn = turn_tally(stream) or paid_this_way(stream) or vote_tally(stream)
     if this_turn is not None:
         return this_turn
     mark = stream.mark()
@@ -3369,6 +3451,12 @@ def _events_this_turn(stream: Stream) -> Value | None:
     from ..rules.kernel.events import EventKind
 
     mark = stream.mark()
+    if any(
+        stream.accept_phrase(words)
+        for words in ("time it has attacked this turn", "time it's attacked this turn", "time it attacked this turn")
+    ):
+        # That creature's own attacks, whoever's effect counts them (Moraug).
+        return Value(kind=ValueKind.TIMES_ATTACKED_THIS_TURN, of_affected=True)
 
     # "for each spell you've cast this turn" names the noun before the verb;
     # "for each time it has attacked this turn" uses "time" as the unit.

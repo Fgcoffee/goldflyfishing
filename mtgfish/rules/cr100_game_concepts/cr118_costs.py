@@ -59,6 +59,9 @@ class CostKind(IntEnum):
     COLLECT_EVIDENCE = 4004
     #: CR 701.61a: exile three cards from your graveyard or sacrifice a Food.
     FORAGE = 4005
+    #: CR 701.43a: "exert this creature" - it doesn't untap during its
+    #: payer's next untap step. Paid whether or not it is tapped (701.43b).
+    EXERT_SELF = 4006
 
     PAY_LIFE = 30
     #: CR 107.14: {E} is one energy counter, paid by removing it from the

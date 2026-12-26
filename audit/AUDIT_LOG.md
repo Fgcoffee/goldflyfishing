@@ -1508,3 +1508,17 @@ Before each commit I compared the old parser's readings of every card that moved
 - F245 (fixed): a delayed triggered ability with either of two conditions ("deals combat damage to a player or planeswalker"), set up by a spell, never triggered: its halves were only asked while the spell was in a zone it functions in, which a delayed ability doesn't need (CR 603.7d).
 - New: delayed triggered abilities set up inside another ability are read as whole abilities, so their "it", "that creature" and "that player" are the ones their own condition names (CR 603.7c): "When you next cast a creature spell this turn, that creature enters with two additional +1/+1 counters on it". "Each other opponent" is each opponent but the one the event was about.
 - New: clash (CR 701.30), goad for the rest of the game or for as long as a static ability says (CR 701.15), "goaded / suspected / renowned" as descriptions.
+
+## 26 Dec (third part): extra combats, votes, payments, random picks
+
+- F246 (fixed): an additional combat phase made **during** combat began as soon as the current step ended, not after the phase (CR 500.8), so the first combat's damage was never dealt: Aurelia, the Warleader, Hellkite Charger, Fear of Missing Out, Akki Battle Squad, Anzrag and Najeela. Extra phases now wait for the phase to end; extra steps still follow their step (CR 500.9).
+- F247 (fixed): **exert** was free: the creature untapped as usual (CR 701.43a). Seven cards were counted as working that way. "Hasn't been exerted this turn" and "whenever you exert a creature" work too.
+- F248 (fixed): Moraug's "+1/+0 for each time it has attacked this turn" counted all attacks, by anything. Full Throttle's "at the beginning of each combat this turn, untap ..." did nothing.
+- F249 (fixed): **voting** began with the next player and picked one winner by number (CR 701.38a). Votes are kept now by who voted for what: for a word or for an object, ties, "for each time vote", an additional vote (CR 701.38d), and "each opponent who voted for a choice you didn't vote for".
+- F250 (fixed): a bound worked out from what this resolution did ("with mana value less than or equal to the amount of {E} paid this way", "to the result") compared with 0, as each object was asked without knowing the resolution. A payment of "{E} equal to its mana value" cost nothing as well.
+- F251 (fixed): "you may put a land card from your hand onto the battlefield. **If you do**, ..." was a yes with no land in hand (CR 608.2d).
+- F252 (fixed): two noun phrases joined by "and" lost the first one's "you control": Intellectual Offering untapped only the opponent's permanents.
+- F253 (fixed): "discards a creature card **at random**", "return two creature cards at random": the player chose (CR 701.9b). With nothing to pick from, "that card" is nothing.
+- F254 (fixed): Double Major copied only legendary creatures.
+- New: "repeat this process" (CR 608.2c), with "if you do", "for as long as" and an amount; "any amount of {E} / life / mana" chosen as it is paid (CR 107.14); "unless" with a choice between costs or asked of each player (CR 118.12a); "choose an opponent. You and that player each ..."; combats with their own terms ("only land creatures can attack during that combat phase", "at the beginning of that combat, untap ..."); "if it's the first combat phase of the turn"; total power that attacked; flash for {2} more.
+- Off on purpose: Crooked Scales (its "unless you pay {3} and repeat this process" isn't read right).

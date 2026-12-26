@@ -31,8 +31,9 @@ from ..rules.kernel.query import (
     Value,
     ValueKind,
 )
-from .nouns import parse_object_filter, parse_value
+from .nouns import parse_comparison, parse_object_filter, parse_value
 from .tokens import Stream
+from .votes import more_votes
 
 OPPONENT = PlayerFilter(PlayerScope.OPPONENT)
 EACH_OPPONENT = PlayerFilter(PlayerScope.EACH_OPPONENT)
@@ -47,6 +48,8 @@ def more_conditions(stream: Stream) -> Condition | None:
         _designations,
         _day_or_night,
         _spells_last_turn,
+        _combat_phase,
+        more_votes,
         _objects_this_turn,
         _in_a_graveyard,
         _their_graveyard,
@@ -256,6 +259,29 @@ def _known_afterwards(spec: ObjectFilter) -> bool:
     ) and all(_known_afterwards(each) for each in spec.any_of)
 
 
+def _combat_phase(stream: Stream) -> Condition | None:
+    """"It's the first combat phase of the turn", "you attacked with creatures
+    with total power 6 or greater this combat" (pack tactics)."""
+    if stream.accept_phrase("it's the first combat phase of"):
+        first = Condition(kind=ConditionKind.FIRST_COMBAT_PHASE, text="it's the first combat phase of the turn")
+        if stream.accept_phrase("the turn"):
+            return first
+        if not stream.accept_phrase("your turn"):
+            return None
+        yours = Condition(kind=ConditionKind.IS_YOUR_TURN, text="it's your turn")
+        return Condition(kind=ConditionKind.AND, operands=(yours, first), text="it's the first combat phase of your turn")
+    if stream.accept_phrase("you attacked with creatures with total power"):
+        constraint = parse_comparison(stream)
+        if constraint is None or not stream.accept_phrase("this combat"):
+            return None
+        return Condition(
+            kind=ConditionKind.ATTACKED_WITH_TOTAL_POWER,
+            constraint=constraint,
+            text="you attacked with creatures with total power N or greater this combat",
+        )
+    return None
+
+
 def _objects_this_turn(stream: Stream) -> Condition | None:
     """"A creature died this turn" (morbid), "a permanent left the battlefield
     under your control this turn" (revolt), "two or more nonland permanents
@@ -289,7 +315,13 @@ def _objects_this_turn(stream: Stream) -> Condition | None:
     elif stream.accept_phrase("you've sacrificed") or stream.accept_phrase("you sacrificed"):
         verb = EventKind.SACRIFICED
 
-    constraint, spec = _counted_filter(stream)
+    if verb is None and stream.at("no") and stream.accept("no"):
+        # "No creatures attacked this turn" (Keldon Twilight).
+        negated, spec, constraint = True, parse_object_filter(stream), NumericConstraint.at_least(1)
+        if spec is None or spec.count is not None:
+            return None
+    else:
+        constraint, spec = _counted_filter(stream)
     if spec is None or constraint is None:
         return None
 
@@ -315,6 +347,8 @@ def _objects_this_turn(stream: Stream) -> Condition | None:
         elif stream.accept_phrase("left the battlefield"):
             verb = EventKind.LEAVES_BATTLEFIELD
             players = YOU if controlled else EACH_PLAYER
+        elif stream.accept("attacked"):
+            verb, players = EventKind.ATTACKS, EACH_PLAYER
         else:
             return None
     if verb is EventKind.CAST_SPELL:

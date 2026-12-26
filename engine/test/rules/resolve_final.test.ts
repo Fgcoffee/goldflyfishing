@@ -14,6 +14,7 @@ import { Board, CARDS, effect, filter } from "./board";
 const E = (kind: string, fields: Partial<Effect> = {}): Effect => effect({ kind: ir(`EffectKind.${kind}` as never), ...fields });
 const n = (v: number) => ({ $: "Value" as const, constant: v });
 const draw = (k: number) => E("DRAW", { amount: n(k) });
+const votes = (board: Board, word: string): number => [...board.game.lastVote.values()].flat().filter((v) => v === word).length;
 
 function stock(board: Board, names: string[]) {
   return names.map((name) => createObject(board.game, CARDS[name]!, 0, Zone.LIBRARY));
@@ -57,13 +58,13 @@ describe("the last executors", () => {
     expect(player(board.game, 0).library).toHaveLength(1);
   });
 
-  it("a vote is tallied from the next player on, and the winner's child happens (CR 701.34)", () => {
+  it("a vote is tallied by what was voted for (CR 701.38)", () => {
     const board = new Board();
     stock(board, ["Forest", "Forest"]);
     const source = board.play("Glorious Anthem");
-    execute(newResolution(board.game, source.id, 0), [E("VOTE", { children: [draw(1), draw(2)] })]);
-    expect([...board.game.lastVote.entries()]).toEqual([[0, 2], [1, 0]]);
-    expect(player(board.game, 0).hand).toHaveLength(1);
+    execute(newResolution(board.game, source.id, 0), [E("VOTE", { players: { $: "PlayerFilter", scope: ir("PlayerScope.EACH_PLAYER") }, keywords: ["grace", "condemnation"] })]);
+    // With nobody to ask, the controller takes the first and the others the last.
+    expect([votes(board, "grace"), votes(board, "condemnation")]).toEqual([1, 1]);
   });
 });
 

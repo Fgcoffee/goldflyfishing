@@ -1069,17 +1069,18 @@ def test_hand_attack_is_the_named_kind_with_its_filter(card_db):
     assert node.rule == "choose-discard-from-hand" and node.targets.mana_value is not None
 
 
-@pytest.mark.parametrize("text, reads", [
-    ("target activated or triggered ability", True),
-    ("target activated ability", False),
-    ("target triggered ability you control", False),
+@pytest.mark.parametrize("text, kind", [
+    ("target activated or triggered ability", ""),
+    ("target activated ability", "activated"),
+    ("target triggered ability you control", "triggered"),
 ])
-def test_an_ability_kind_the_filter_cannot_hold_is_not_read(card_db, text, reads):
-    """Stifle reads; "counter target activated ability" (Squelch) would also
-    counter triggered abilities, so it is not read (audit note, 12 Dec)."""
+def test_the_filter_holds_the_kind_of_ability(card_db, text, kind):
+    """Stifle takes either; Squelch's "counter target activated ability" must
+    not counter a triggered one (audit note, 12 Dec; the kind is kept now)."""
     stream = Stream.of(text)
     found = parse_object_filter(stream)
-    assert (found is not None and stream.done and found.is_ability) is reads
+    assert found is not None and stream.done and found.is_ability
+    assert found.ability_kind == kind
 
 
 @pytest.mark.parametrize("name", ["Energy Storm", "Choke", "Back to Basics", "Meekstone"])

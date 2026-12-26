@@ -51,11 +51,10 @@ def test_the_copy_rider_is_carried_onto_the_copy(card_db):
     assert keywords == [("may choose new targets",)]
 
 
-def test_a_rider_after_another_instruction_is_a_named_kind(card_db):
+def test_a_rider_after_another_instruction_is_the_copys(card_db):
     """Narset's Reversal: "Copy target instant or sorcery spell, then return it
-    to its owner's hand. You may choose new targets for the copy." The rider
-    is not carried onto the copy there, so the words are never read as a plain
-    copy: they are a kind of their own."""
+    to its owner's hand. You may choose new targets for the copy"."""
     parsed = parse_card(card_db.lookup("Narset's Reversal"))
     effects = [n for f in parsed.faces for a in f.abilities for e in a.effects for n in e.walk()]
-    assert [(e.kind, e.rule) for e in effects] == [(EffectKind.DUMMY, "copy-then-return-spell")]
+    kinds = [e.kind for e in effects]
+    assert EffectKind.COPY_SPELL in kinds and EffectKind.RETURN_TO_HAND in kinds and EffectKind.DUMMY not in kinds

@@ -10,11 +10,14 @@
 
 import { manaKeptAtStepEnd, maximumHandSize } from "../dummies";
 import { staticDummies, untapDuringOthersUntapStep } from "../dummies";
+import type { Effect } from "../../ir";
 import { Phase, Step } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
 import {
   agentFor,
+  COMBAT_PHASES_KEY,
   drawStepStartKey,
+  extraPhase,
   invalidateAllCharacteristics,
   turnHistoryCountKey,
   logRecord,
@@ -22,6 +25,7 @@ import {
   permanents,
   player,
   releasePlayer,
+  type ExtraPhase,
   type Game,
 } from "../../kernel/game";
 import type { GameObject } from "../../kernel/gameobject";
@@ -36,6 +40,7 @@ import { ir, num } from "../ir_read";
 import { isAbout, staticEffects } from "../static_effects";
 import { endWhileSourcePersists, endWhileSourceTapped, expireAsEndStepBegins, expireAtCleanup, expireAtEndOfCombat, expireAtStartOfTurn, somethingLastsWhileTapped } from "../cr600_spells_and_abilities/durations";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
+import { execute, newResolution } from "../cr600_spells_and_abilities/resolve";
 import { controlsAnAttraction, rollToVisit } from "../cr700_additional_rules/attractions";
 import {
   checkDayNightTransition,
@@ -181,41 +186,63 @@ export function takeTurn(game: Game, options: TurnOptions = DEFAULT_TURN_OPTIONS
   logRecord(game, `--- Turn ${game.turn}: ${active.name} ---`, { kind: "turn", player: active.id });
   emit(game, event(EventKind.TURN_BEGAN, { player: game.activePlayer }));
   const progress: TurnProgress = { mainPhases: 0 };
-  for (const [phase, step] of TURN_SEQUENCE) {
+  for (const [i, [phase, step]] of TURN_SEQUENCE.entries()) {
     if (game.gameOver) return;
-    if (game.endTurnRequested && step !== Step.CLEANUP) continue;
-    if (game.skippedSteps.has(step) || skippedByStaticAbility(game, step)) continue;
-    runStep(game, phase, step, options, progress);
-    runExtras(game, options, progress);
+    const ending = game.endTurnRequested && step !== Step.CLEANUP;
+    if (!ending && !game.skippedSteps.has(step) && !skippedByStaticAbility(game, step)) {
+      runStep(game, phase, step, options, progress);
+      runExtraSteps(game, options, progress);
+    }
+    // CR 500.8: directly after the phase, so not until its last step has ended.
+    if (TURN_SEQUENCE[i + 1]?.[0] !== phase) runExtraPhases(game, options, progress);
   }
   emit(game, event(EventKind.TURN_ENDED, { player: game.activePlayer }));
   releasePlayer(game, game.activePlayer);
   game.endTurnRequested = false;
   game.skippedSteps.clear();
+  game.extraPhases = []; // one still waiting for a main phase that never came
   endOfTurnCleanup(game);
 }
 
+/** More extra steps, or phases, than any turn has: a loop with nothing to stop it. */
+const MOST_EXTRAS = 100;
+
+function capExtras(game: Game): void {
+  logRecord(game, "Extra phase/step loop capped", { kind: "cap" });
+  game.extraSteps = [];
+  game.extraPhases = [];
+}
+
+/** CR 500.9: extra steps, directly after the step that made them, the most recently created first; one can create another. */
+function runExtraSteps(game: Game, options: TurnOptions, progress: TurnProgress): void {
+  for (let guard = 0; game.extraSteps.length > 0 && !game.gameOver && !game.endTurnRequested; guard += 1) {
+    if (guard === MOST_EXTRAS) return capExtras(game);
+    runStep(game, game.phase, game.extraSteps.pop()!, options, progress);
+  }
+}
+
 /**
- * CR 500.8, 500.9: extra phases and steps, after the one that made them, the
- * most recently created first. Drained in a loop: one can create another.
+ * CR 500.8: extra phases, directly after the phase that made them, the most
+ * recently created first. Drained in a loop: one can create another, which
+ * comes before those still waiting.
  */
-function runExtras(game: Game, options: TurnOptions, progress: TurnProgress): void {
-  let guard = 0;
-  while ((game.extraSteps.length > 0 || game.extraPhases.length > 0) && !game.gameOver) {
-    guard += 1;
-    if (guard > 100) {
-      logRecord(game, "Extra phase/step loop capped", { kind: "cap" });
-      game.extraSteps = [];
-      game.extraPhases = [];
-      return;
+function runExtraPhases(game: Game, options: TurnOptions, progress: TurnProgress): void {
+  if (game.step === Step.MAIN) {
+    // "After the second main phase this turn, there's an additional combat phase": here it is.
+    game.extraPhases = game.extraPhases.map((e) => (extraPhase(e).afterMain === progress.mainPhases ? { ...extraPhase(e), afterMain: 0 } : e));
+  }
+  const next = (): number => game.extraPhases.map((e) => extraPhase(e).afterMain).lastIndexOf(0);
+  for (let guard = 0; next() >= 0; guard += 1) {
+    if (guard === MOST_EXTRAS) return capExtras(game);
+    const [{ phase, riders }] = game.extraPhases.splice(next(), 1).map(extraPhase) as [ExtraPhase];
+    // "At the beginning of that combat, ...": waiting for this beginning only.
+    for (const { effects, source, controller, remembered } of riders) execute(newResolution(game, source, controller, { remembered: [...remembered] }), effects as readonly Effect[]);
+    for (const [sequencePhase, step] of TURN_SEQUENCE) {
+      if (game.gameOver || game.endTurnRequested) return;
+      if (sequencePhase !== phase || skippedByStaticAbility(game, step)) continue;
+      runStep(game, phase, step, options, progress);
+      runExtraSteps(game, options, progress);
     }
-    const step = game.extraSteps.pop();
-    if (step !== undefined) {
-      runStep(game, game.phase, step, options, progress);
-      continue;
-    }
-    const phase = game.extraPhases.pop() as Phase;
-    for (const [sequencePhase, s] of TURN_SEQUENCE) if (sequencePhase === phase) runStep(game, phase, s, options, progress);
   }
 }
 
@@ -227,6 +254,7 @@ function runStep(game: Game, phaseIn: Phase, step: Step, options: TurnOptions, p
   game.phase = phase;
   game.step = step;
   if (step === Step.END_STEP) expireAsEndStepBegins(game);
+  if (step === Step.BEGINNING_OF_COMBAT) game.turnHistory.set(COMBAT_PHASES_KEY, (game.turnHistory.get(COMBAT_PHASES_KEY) ?? 0) + 1);
   if (FIRST_STEP_OF_PHASE.has(step)) emit(game, event(EventKind.PHASE_BEGAN, { player: game.activePlayer, amount: phase }));
   emit(game, event(EventKind.STEP_BEGAN, { player: game.activePlayer, amount: step }));
   turnBasedActions(game, step, options);
@@ -446,6 +474,8 @@ function endOfTurnCleanup(game: Game): void {
   for (const p of game.players) p.maxLands = 1;
   for (const obj of permanents(game)) {
     obj.attackedThisTurn = false;
+    obj.attacksThisTurn = 0;
+    obj.exertedThisTurn = false;
     obj.blockedThisTurn = false;
   }
 }

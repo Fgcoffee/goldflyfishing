@@ -237,6 +237,8 @@ function alternativeAvailableNow(
   // Miracle: only while its trigger resolves (rules/dummies.ts).
   if (str(alternative.keyword) === "Miracle") return miracleOpenFor(obj);
   if (miracleOpenFor(obj)) return false;
+  // "As though it had flash if you pay {2} more": at sorcery speed it's cast for its mana cost.
+  if (sorcerySpeed && flag(alternative.instant_speed) && flag(alternative.pays_mana_cost)) return false;
   if (sorcerySpeed || flag(alternative.instant_speed)) return true;
   let chars = charsIn;
   // CR 708.4: cast face down, it is judged as the 2/2 it will be.

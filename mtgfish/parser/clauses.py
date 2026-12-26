@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import collections
 import re
+from contextlib import contextmanager
 from dataclasses import dataclass, replace
 from typing import Callable
 
@@ -99,15 +100,32 @@ def _play_permission(stream: Stream) -> Effect | None:
     return play_permission(stream)
 
 
+@clause("repeat-process")
+def _repeat_process(stream: Stream) -> Effect | None:
+    """"Repeat this process", "repeat the following process X times"."""
+    from .processes import repeat_process
+
+    return repeat_process(stream)
+
+
+@clause("vote")
+def _vote(stream: Stream) -> Effect | None:
+    """"Starting with you, each player votes for time or money" (CR 701.38)
+    and "for each time vote, ..."."""
+    from .votes import additional_vote, for_each_vote, vote
+
+    return vote(stream) or for_each_vote(stream) or additional_vote(stream)
+
+
 @clause("delayed-ability")
 def _delayed_ability(stream: Stream) -> Effect | None:
     """"When you next cast a creature spell this turn, ...", "until end of
     turn, whenever ...": a triggered ability of its own (CR 603.7)."""
-    if not stream.at("when", "whenever", "until"):
+    if not stream.at("when", "whenever", "until", "at"):
         return None
-    from .delayed_abilities import delayed_ability
+    from .delayed_abilities import delayed_ability, each_combat_this_turn
 
-    return delayed_ability(stream)
+    return each_combat_this_turn(stream) if stream.at("at") else delayed_ability(stream)
 
 
 def parse_effect(stream: Stream) -> Effect | None:
@@ -330,7 +348,37 @@ def _counting_what_a_target_controls(effect: Effect, scopes: list) -> Effect:
     return Effect(EffectKind.SEQUENCE, children=(player, counted), text=effect.text)
 
 
+#: How many ``parse_effects`` are at work: a sentence inside another ("if you
+#: do, ...") is part of what the outermost one reads.
+_reading = 0
+
+
+@contextmanager
+def an_ability_of_its_own():
+    """While an ability written inside another one is read: it starts afresh."""
+    global _reading
+    outer, _reading = _reading, 0
+    try:
+        yield
+    finally:
+        _reading = outer
+
+
 def parse_effects(stream: Stream) -> list[Effect] | None:
+    """An ability's instructions, and "repeat this process" with the process
+    it repeats (``processes``)."""
+    global _reading
+    from .processes import as_processes
+
+    _reading += 1
+    try:
+        effects = _parse_effects(stream)
+    finally:
+        _reading -= 1
+    return effects if effects is None or _reading else as_processes(effects)
+
+
+def _parse_effects(stream: Stream) -> list[Effect] | None:
     """Every effect in a sentence, in order.
 
     Returns ``None`` if anything is left unconsumed. That is the
@@ -1151,22 +1199,25 @@ def _unless_tail(stream: Stream, effect: Effect) -> Effect | None:
         stream.reset(mark)
         return None
 
-    payer, _ = parse_player_filter(stream)
+    payer, targeted = parse_player_filter(stream)
     if payer is not None:
-        cost = _payment_cost(stream)
+        cost = _either_cost(stream)
         if cost is not None and (
             stream.at("or") or (stream.at("of") and stream.peek(1).lower == "their")
         ):
-            # "unless they sacrifice a permanent of their choice *or discard
-            # a card*": a choice of two costs, which one cost cannot say.
-            # Read as the first, the rest became a separate "or" of effects
-            # (Torment of Scarabs).
+            # A second way to pay that isn't one of the costs read here.
             stream.reset(mark)
             return None
         if cost is not None:
+            if payer.scope is PlayerScope.REFERRED_PLAYER and _goes_through_players(effect):
+                # "*Each opponent* loses 3 life unless *that player* discards
+                # a card": each of them is asked, and it happens to those
+                # who don't pay.
+                payer, effect = effect.players, replace(effect, players=PlayerFilter(PlayerScope.THAT_PLAYER))
             return Effect(
                 EffectKind.UNLESS_PAYS,
                 players=payer,
+                is_targeted=targeted,
                 pay_cost=cost,
                 children=(effect,),
                 text=f"unless {payer} pays {cost}",
@@ -1186,6 +1237,17 @@ def _unless_tail(stream: Stream, effect: Effect) -> Effect | None:
         ),
         children=(effect,),
         text="unless ...",
+    )
+
+
+def _goes_through_players(effect: Effect) -> bool:
+    """"Each opponent loses 3 life", "each player sacrifices a permanent of
+    their choice": one plain instruction to each of several players."""
+    return (
+        effect.players is not None
+        and effect.players.scope in (PlayerScope.EACH_OPPONENT, PlayerScope.EACH_PLAYER)
+        and effect.kind in (EffectKind.LOSE_LIFE, EffectKind.SACRIFICE, EffectKind.DISCARD, EffectKind.MILL)
+        and not effect.is_targeted
     )
 
 
@@ -1440,7 +1502,7 @@ class CostKindName:
         self.name = name
 
 
-def _payment_cost(stream: Stream):
+def _payment_cost(stream: Stream, said_pay: bool = False):
     """The "pays {2}" / "pays 3 life" / "sacrifices a creature" half.
 
     Read as a *cost* rather than as an effect, because that is what it is: the
@@ -1452,14 +1514,23 @@ def _payment_cost(stream: Stream):
     from ..rules.cr100_game_concepts.cr106_mana import ManaCost, UnknownManaSymbol
     from ..rules.cr100_game_concepts.cr118_costs import Cost, CostComponent, CostKind
 
+    from .payments import pay_instruction
+
     mark = stream.mark()
-    if not stream.accept("pays", "pay"):
+    if not stream.accept("pays", "pay") and not (said_pay and _an_amount_to_pay(stream)):
         # Not every cost is paid with the word "pay": "unless you sacrifice a
         # land" is a cost too, and returning here meant every upkeep-or-
         # sacrifice permanent failed to parse and then sat on the battlefield
         # for free.
         stream.reset(mark)
         return _action_cost(stream)
+
+    energy = pay_instruction(stream)  # "unless you pay {E}{E}" (CR 107.14)
+    if energy is not None:
+        if any(part.amount.kind is ValueKind.CHOSEN_AS_PAID for part in energy.pay_cost.components):
+            stream.reset(mark)
+            return None
+        return energy.pay_cost
 
     symbols: list[str] = []
     while stream.peek().kind is TokenKind.SYMBOL:
@@ -1500,6 +1571,11 @@ def _payment_cost(stream: Stream):
     return None
 
 
+def _an_amount_to_pay(stream: Stream) -> bool:
+    """The second amount of "unless they pay {B} *or {3}*", "pays {1} *or 1 life*"."""
+    return stream.peek().kind is TokenKind.SYMBOL or stream.peek(1).lower == "life"
+
+
 #: The verbs that can stand as a cost, and what paying them consumes.
 _ACTION_COSTS = {
     "sacrifice": CostKindName("SACRIFICE"),
@@ -1526,7 +1602,7 @@ def _either_cost(stream: Stream):
     look = stream.mark()
     if not stream.accept("or"):
         return first
-    second = _payment_cost(stream)
+    second = _payment_cost(stream, said_pay=stream.tokens[look - 1].kind is TokenKind.SYMBOL or stream.tokens[look - 1].lower == "life")
     if second is None:
         stream.reset(look)
         return first
@@ -1586,6 +1662,9 @@ def _action_cost(stream: Stream):
     if spec is None or chosen_count(spec):
         stream.reset(mark)
         return None
+    if word in ("sacrifice", "sacrifices"):
+        # "a nonland permanent *of their choice*": the payer's, chosen by them (CR 701.21a)
+        stream.accept_phrase("of their choice")
 
     kind = getattr(CostKind, _ACTION_COSTS[word].name)
     if kind is CostKind.EXILE_FROM_GRAVEYARD and spec.zones != {Zone.GRAVEYARD}:
@@ -2576,8 +2655,13 @@ def _counter_spell(stream: Stream) -> Effect | None:
 
 @clause("return-to-hand")
 def _return_to_hand(stream: Stream) -> Effect | None:
+    """"Return target creature to its owner's hand.", "each player returns all
+    creature cards from their graveyard to the battlefield" (each their own)."""
+    who, who_targeted = parse_player_filter(stream)
     if not stream.accept("return", "returns"):
         return None
+    if who is not None:
+        return None if who_targeted else _somebody_returns(stream, who)
     targets, targeted = parse_target(stream)
     if targets is None:
         return None
@@ -2633,6 +2717,27 @@ def _return_to_hand(stream: Stream) -> Effect | None:
 # ---------------------------------------------------------------------------
 
 
+def _somebody_returns(stream: Stream, who: PlayerFilter) -> Effect | None:
+    """After "each player returns": cards of their own graveyard."""
+    if who.scope is PlayerScope.YOU:
+        return None
+    start = stream.mark()
+    targets, targeted = parse_target(stream)
+    if targets is None or targeted or targets.zones != frozenset({Zone.GRAVEYARD}):
+        return None
+    if "from their graveyard" not in " ".join(token.lower for token in stream.tokens[start : stream.pos]):
+        return None
+    targets = replace(targets, owner=ControllerRelation.YOU)  # each one's own
+    if stream.accept_phrase("to their hand"):
+        return Effect(EffectKind.RETURN_TO_HAND, targets=targets, players=who, text="return to hand")
+    if not stream.accept_phrase("to the battlefield"):
+        return None
+    tapped = stream.accept("tapped")
+    return Effect(
+        EffectKind.PUT_ONTO_BATTLEFIELD, targets=targets, players=who, zone=Zone.BATTLEFIELD, keywords=("tapped",) if tapped else (), text="return"
+    )
+
+
 def _return_each(stream: Stream, specs: list[ObjectFilter]) -> Effect | None:
     """"Return target creature you control and target creature you don't
     control to their owners' hands." (Peel from Reality); "Return up to one
@@ -2664,7 +2769,16 @@ def _tap(stream: Stream) -> Effect | None:
     targets, targeted = parse_target(stream)
     if targets is None:
         return None
-    return Effect(kind, targets=targets, is_targeted=targeted, text="tap/untap")
+    first = Effect(kind, targets=targets, is_targeted=targeted, text="tap/untap")
+    look = stream.mark()
+    if not targeted and stream.accept("and") and not stream.at("target", "up"):
+        # "Untap it *and all Samurai you control*" (Godo, Bandit Warlord).
+        others = parse_object_filter(stream)
+        if others is not None and (stream.done or stream.at(".", ",", "and")):
+            also = Effect(kind, targets=others, text="tap/untap")
+            return Effect(EffectKind.SEQUENCE, children=(first, also), text="tap/untap each")
+    stream.reset(look)
+    return first
 
 
 @clause("add-counters")
@@ -5465,6 +5579,13 @@ def _you_may(stream: Stream) -> Effect | None:
     return Effect(EffectKind.SEQUENCE, children=(chosen, offer), text="may")
 
 
+def _pays_nothing_or_more(effect: Effect) -> bool:
+    return any(
+        part.amount.kind is ValueKind.CHOSEN_AS_PAID and part.amount.constant == 0
+        for part in effect.pay_cost.components
+    )
+
+
 #: On an ``OPTIONAL`` for a player other than you: "that player may *have you
 #: draw a card*". They choose, and the ability's controller carries it out.
 _HAVE = "have"
@@ -5495,6 +5616,9 @@ def _may_after(stream: Stream, mark: int, players: PlayerFilter) -> Effect | Non
     if inner is None:
         stream.reset(mark)
         return None
+    if inner.kind is EffectKind.PAY_COST and _pays_nothing_or_more(inner):
+        # "You may pay any amount of {E}": not paying is paying none of it.
+        return replace(inner, players=players)
     if players.scope is not PlayerScope.YOU and any(
         token.lower in ("you", "your", "yours", "you've", "you're")
         for token in stream.tokens[body : stream.mark()]
@@ -5853,7 +5977,10 @@ def _if_you_do(stream: Stream) -> Effect | None:
     """
     mark = stream.mark()
     blocked = stream.blocked
-    if stream.accept_phrase("if you do"):
+    if stream.accept_phrase("if you do") or (
+        # "You may pay eight {E}. *If you pay*, ..." (Lightning Runner).
+        stream.at_phrase("if you pay") and stream.peek(3).text == "," and stream.accept_phrase("if you pay")
+    ):
         kind, text = EffectKind.IF_YOU_DO, "if you do"
     elif stream.offer_to_another_player and (
         stream.accept_phrase("if they do")
@@ -7501,6 +7628,9 @@ def _single_condition(stream: Stream):
     resolved = _times_resolved(stream)
     if resolved is not None:
         return resolved
+    if stream.accept_phrase("it's attacking the player with the most life or tied for most life"):
+        # Scourge of the Throne; dethrone's question (CR 702.105a).
+        return Condition(kind=ConditionKind.ATTACKING_PLAYER_WITH_MOST_LIFE, text="it's attacking the player with the most life")
     if stream.accept_phrase("you cast this spell during your main phase"):
         # Addendum. The stack empties before a phase ends (CR 500.2), so a
         # spell cast in your main phase resolves in it; a copy isn't cast.
@@ -9711,6 +9841,12 @@ def _pay(stream: Stream) -> Effect | None:
 
     if not stream.accept("pay", "pays"):
         return None
+
+    from .payments import pay_instruction
+
+    chosen = pay_instruction(stream)
+    if chosen is not None:
+        return chosen
 
     symbols = _mana_run(stream)
     if symbols:
@@ -12212,7 +12348,10 @@ def _copy_exception(stream: Stream, found: dict) -> bool:
             return False
     if stream.accept("isn't", "aren't"):
         found["nonlegendary"] = True
-        return bool(stream.accept("legendary"))
+        if not stream.accept("legendary"):
+            return False
+        stream.accept_phrase("if the spell is legendary")  # only then is there anything to except
+        return True
     if stream.accept("is", "are"):
         return _copy_is(stream, found)
     if not stream.accept("has", "have"):
@@ -12852,10 +12991,14 @@ def _extra_phase(stream: Stream) -> Effect | None:
     from ..rules.kernel.enums import Phase
 
     mark = stream.mark()
-    stream.accept("after")
-    stream.accept("this")
-    stream.accept("main", "combat")
-    stream.accept("phase")
+    when = Value.of(0)
+    if stream.accept_phrase("after the second main phase this turn"):
+        when = Value.of(2)  # World at War
+    else:
+        stream.accept("after")
+        stream.accept("this")
+        stream.accept("main", "combat")
+        stream.accept("phase")
     stream.skip_punct(",")
 
     if not (
@@ -12904,12 +13047,19 @@ def _extra_phase(stream: Stream) -> Effect | None:
     stream.accept_phrase("after this main phase")
 
     effects = tuple(
-        Effect(EffectKind.EXTRA_PHASE, players=YOU, amount=Value.of(int(phase)), text="an additional phase")
+        Effect(EffectKind.EXTRA_PHASE, players=YOU, amount=Value.of(int(phase)), amount2=when, text="an additional phase")
         for phase in reversed(phases)
     )
     if len(effects) == 1:
         return effects[0]
     return Effect(EffectKind.SEQUENCE, children=effects, text="additional phases")
+
+
+@clause("in-that-combat")
+def _in_that_combat(stream: Stream) -> Effect | None:
+    from .extra_phases import in_that_combat
+
+    return in_that_combat(stream)
 
 
 @clause("who-cant")
@@ -13604,6 +13754,69 @@ def _of_their_choice(stream: Stream) -> Effect | None:
     return Effect(EffectKind.NOTHING, text="of their choice")
 
 
+@clause("planechase-only")
+def _planechase_only(stream: Stream) -> Effect | None:
+    """"Planeswalk.", "chaos ensues": a player may planeswalk only during a
+    Planechase game (CR 701.31a), and only plane cards say what happens as
+    chaos ensues (CR 311.7). In any other game these do nothing."""
+    if not (stream.accept("planeswalk", "planeswalks") or stream.accept_phrase("chaos ensues")):
+        return None
+    if not (stream.done or stream.at(".", ",")):
+        return None
+    return Effect(EffectKind.NOTHING, text="nothing outside Planechase")
+
+
+@clause("owners-put-on-library")
+def _owners_put_on_library(stream: Stream) -> Effect | None:
+    """"The owner of each card exiled with this Saga puts that card on the
+    bottom of their library." (Trial of a Time Lord): all of them, each into
+    its owner's library (CR 400.3)."""
+    if not stream.accept_phrase("the owner of") or not stream.at("each"):
+        return None
+    cards = parse_object_filter(stream)
+    if cards is None or not (stream.accept_phrase("puts that card on the") or stream.accept_phrase("puts it on the")):
+        return None
+    bottom = stream.at("bottom")
+    if not stream.accept("top", "bottom") or not stream.accept_phrase("of their library"):
+        return None
+    return Effect(EffectKind.PUT_ON_LIBRARY, targets=cards, keywords=("bottom",) if bottom else (), text="put on library")
+
+
+@clause("choose-an-opponent")
+def _choose_an_opponent(stream: Stream) -> Effect | None:
+    """"Choose an opponent (at random)." as an instruction on its own: "that
+    player" after it. Not "As this enters, choose an opponent", which the
+    permanent remembers."""
+    if not stream.accept_phrase("choose an opponent"):
+        return None
+    chance = stream.accept_phrase("at random")
+    if not (stream.at(".", ",") or stream.done) or "as" in (stream.tokens[0].lower, stream.peek(1).lower):
+        return None
+    return Effect(
+        EffectKind.CHOOSE_PLAYER, players=PlayerFilter(PlayerScope.EACH_OPPONENT), keywords=("at random",) if chance else (), text="choose an opponent"
+    )
+
+
+#: On an instruction every player carries out: the ability's controller first.
+STARTING_WITH_YOU = "starting with you"
+_ONE_AFTER_ANOTHER = frozenset({EffectKind.OPTIONAL, EffectKind.PAY_COST, EffectKind.PUT_ONTO_BATTLEFIELD})
+
+
+@clause("starting-with-you")
+def _starting_with_you(stream: Stream) -> Effect | None:
+    """"Starting with you, each player may pay any amount of mana." (Minds
+    Aglow): in turn order from you, not from the active player (CR 101.4)."""
+    if not stream.accept_phrase("starting with you"):
+        return None
+    stream.accept(",")
+    if not stream.at_phrase("each player"):
+        return None
+    inner = parse_effect(stream)
+    if inner is None or inner.kind not in _ONE_AFTER_ANOTHER or inner.players is None or inner.players.scope is not PlayerScope.EACH_PLAYER:
+        return None
+    return replace(inner, keywords=(*inner.keywords, STARTING_WITH_YOU))
+
+
 @clause("choose-target")
 def _choose_target(stream: Stream) -> Effect | None:
     """"Choose target creature. You lose 2 life. Until end of turn, that
@@ -13905,7 +14118,7 @@ def _player_counters(stream: Stream) -> Effect | None:
         return None
 
     def ends() -> bool:
-        return stream.done or stream.at(".")
+        return stream.done or stream.at(".") or (stream.at(",") and stream.peek(1).lower == "then")
 
     def energy_symbol() -> bool:
         token = stream.peek()
@@ -13920,7 +14133,7 @@ def _player_counters(stream: Stream) -> Effect | None:
             stream.reset(mark)
             return None
         return Effect(EffectKind.ADD_ENERGY, players=players, amount=amount, is_targeted=targeted, text="get energy")
-    if stream.at("that"):
+    if stream.at("that", "X"):
         amount = parse_value(stream)
     else:
         number = stream.accept_number()

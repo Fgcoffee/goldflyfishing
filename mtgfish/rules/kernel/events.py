@@ -231,6 +231,12 @@ class EventKind(IntEnum):
     #: creature with exploit, ``data`` its object as the ability resolved (it
     #: may have sacrificed itself).
     EXPLOITED = 702110
+    #: CR 107.14: ``player`` paid ``amount`` {E}.
+    ENERGY_PAID = 107014
+    #: "Whenever players finish voting" (CR 701.38).
+    VOTED = 701038
+    #: CR 701.43a: ``player`` exerted a permanent (``object_id``).
+    EXERTED = 701043
     #: CR 701.34: ``player`` proliferated, whatever got a counter.
     PROLIFERATED = 701034
     #: CR 706: ``player`` rolled ``amount`` dice at once.

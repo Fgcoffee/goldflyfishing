@@ -148,13 +148,8 @@ def _uncounted(spec) -> bool:
 
 
 def _exert(stream: Stream) -> CostComponent | None:
-    """"Exert this land" as a cost (CR 701.39).
-
-    Exerting is tapping plus a promise not to untap next turn. The promise is
-    not modelled, so this is charged as the tap it also is - which is the
-    conservative half: the ability still costs something, and nothing is made
-    cheaper than the card says.
-    """
+    """"Exert this land" as a cost (CR 701.43a): it won't untap during your
+    next untap step. Tapping it is a cost of its own, where there is one."""
     mark = stream.mark()
     if not stream.accept("exert"):
         return None
@@ -163,7 +158,7 @@ def _exert(stream: Stream) -> CostComponent | None:
         return None
     stream.accept(*_SELF_NOUNS)
     stream.accept("card")
-    return CostComponent(CostKind.TAP_SELF, text="exert this")
+    return CostComponent(CostKind.EXERT_SELF, text="exert this")
 
 
 def _tap_other(stream: Stream) -> CostComponent | None:

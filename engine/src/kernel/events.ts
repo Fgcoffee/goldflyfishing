@@ -123,6 +123,9 @@ export const EventKind = {
   /** CR 701.50a: a permanent connived (`objectId`), its controller `player`. */
   CONNIVED: 701050,
   EXPLOITED: 702110,
+  EXERTED: 701043,
+  VOTED: 701038,
+  ENERGY_PAID: 107014,
   PROLIFERATED: 701034,
   DICE_ROLLED: 706001,
 } as const;

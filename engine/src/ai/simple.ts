@@ -28,7 +28,11 @@ import { matchHooks } from "../kernel/hooks";
 import { project, type Projection } from "./lookahead";
 import { isContinuing, LOOP_REPETITIONS } from "../rules/loops";
 
+const PAY_LIFE = ir("CostKind.PAY_LIFE");
+/** Life the simple player keeps when it says how much to pay. */
+const SAFE_LIFE = 15;
 const DAMAGE: number = ir("EffectKind.DAMAGE");
+const REPEAT_PROCESS: number = ir("EffectKind.REPEAT_PROCESS");
 
 /** Python `kernel.loops.LOOP_REPETITIONS` (rules/loops.ts). */
 export { LOOP_REPETITIONS } from "../rules/loops";
@@ -248,7 +252,13 @@ export class SimpleAgent implements Agent, CombatAgent {
 
   // -- resolution choices -------------------------------------------------
 
-  chooseOptional(): boolean {
+  chooseOptional(game?: Game, playerId?: PlayerId, effect?: Effect): boolean {
+    if (game === undefined || playerId === undefined || effect === undefined) return true;
+    // "You may repeat this process any number of times" (Ad Nauseam): while it can be afforded.
+    if (list(effect.children).some((child) => num(child.kind) === REPEAT_PROCESS)) {
+      const p = player(game, playerId);
+      return p.life > SAFE_LIFE && p.library.length > 0;
+    }
     return true;
   }
 
@@ -303,6 +313,27 @@ export class SimpleAgent implements Agent, CombatAgent {
       this.lastAttack.delete(o);
       if (last.surplus > 0 && player(game, o).life >= last.life) this.futile.set(o, game.turn + SimpleAgent.FUTILE_TURNS);
     }
+  }
+
+  /** CR 701.38: for the best of what isn't its own; or, voting on one player's own things, that player the best and the others the worst. */
+  chooseObjectToVoteFor(game: Game, playerId: PlayerId, candidates: readonly ObjectId[], controller: PlayerId): ObjectId {
+    const worth = (id: ObjectId): number => charsManaValue(charsOf(game, game.objects.get(id)!));
+    const owners = new Set(candidates.map((id) => game.objects.get(id)!.controller));
+    const others = candidates.filter((id) => game.objects.get(id)!.controller !== playerId);
+    const among = owners.size > 1 && others.length > 0 ? others : candidates;
+    const best = owners.size > 1 || !owners.has(controller) || playerId === controller;
+    return among.reduce((a, b) => ((best ? worth(b) > worth(a) : worth(b) < worth(a)) ? b : a));
+  }
+
+  /** "Pay any amount of life" is paid down to a safe total; energy and mana, all of it. */
+  chooseAmountToPay(game: Game, playerId: PlayerId, what: number, least: number, most: number): number {
+    if (what !== PAY_LIFE) return most;
+    return Math.max(least, Math.min(most, player(game, playerId).life - SAFE_LIFE));
+  }
+
+  /** CR 701.43d: exert it for what comes of it, unless that gives nothing here. */
+  chooseExert(): boolean {
+    return true;
   }
 
   /** CR 702.154a: enlist the strongest creature staying home, if it has power to lend. */

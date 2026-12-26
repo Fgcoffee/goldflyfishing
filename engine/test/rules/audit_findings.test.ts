@@ -13,6 +13,7 @@ import { Board, CARDS, effect, filter } from "./board";
 const E = (kind: string, fields: Partial<Effect> = {}): Effect => effect({ kind: ir(`EffectKind.${kind}` as never), ...fields });
 const n = (v: number) => ({ $: "Value" as const, constant: v });
 const draw = (k: number) => E("DRAW", { amount: n(k) });
+const votes = (board: Board, word: string): number => [...board.game.lastVote.values()].flat().filter((v) => v === word).length;
 
 describe("F62: MOVE_ZONE to the library", () => {
   it("goes to the library, not the graveyard", () => {
@@ -37,14 +38,13 @@ describe("F62: MOVE_ZONE to the library", () => {
 });
 
 describe("F64: VOTE", () => {
-  it("runs from the next player in turn order without crashing, and the winner's child happens (CR 701.34)", () => {
+  it("starts with its controller, in turn order, one vote each for a word on the card (CR 701.38a-b)", () => {
     const board = new Board();
-    for (const name of ["Forest", "Forest"]) createObject(board.game, CARDS[name]!, 0, Zone.LIBRARY);
     const source = board.play("Glorious Anthem");
     const order: number[] = [];
     for (const pid of [0, 1]) board.game.agents.set(pid, { chooseVote: (_g: unknown, p: number) => (order.push(p), 1) } as never);
-    execute(newResolution(board.game, source.id, 0), [E("VOTE", { children: [draw(1), draw(2)] })]);
-    expect(order).toEqual([1, 0]);
-    expect(player(board.game, 0).hand).toHaveLength(2);
+    execute(newResolution(board.game, source.id, 0), [E("VOTE", { players: { $: "PlayerFilter", scope: ir("PlayerScope.EACH_PLAYER") }, keywords: ["grace", "condemnation"] })]);
+    expect(order).toEqual([0, 1]);
+    expect(votes(board, "condemnation")).toBe(2);
   });
 });

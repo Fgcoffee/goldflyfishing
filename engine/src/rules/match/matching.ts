@@ -31,6 +31,7 @@ import { asksForX } from "../cr100_game_concepts/costs";
 import { ControllerRelation, PlayerScope, ValueKind } from "./enums";
 import type { ExcludingFilter } from "./excluding";
 import { evaluate } from "./values";
+import { votedLike } from "./votes";
 
 /** Who is asking: the ability's source and its controller ("you"). */
 export interface MatchOptions {
@@ -73,6 +74,7 @@ export interface CombatView {
   readonly blocking: ReadonlyMap<ObjectId, readonly ObjectId[]>;
   readonly wasBlocked: ReadonlySet<ObjectId>;
   readonly blockersDeclared: boolean;
+  readonly declaredPower?: number;
 }
 
 export function combatOf(game: Game): CombatView | null {
@@ -827,6 +829,10 @@ export function resolvePlayers(
     return apnapOrder(game).filter((p) => p !== controller);
   }
   if (scope === PlayerScope.EACH_PLAYER) return apnapOrder(game);
+  if (scope === PlayerScope.OPPONENTS_VOTED_ALIKE || scope === PlayerScope.OPPONENTS_VOTED_OTHERWISE) {
+    const alike = scope === PlayerScope.OPPONENTS_VOTED_ALIKE;
+    return apnapOrder(game).filter((pid) => pid !== controller && votedLike(game, controller, pid, alike));
+  }
   if (scope === PlayerScope.CONTROLLER_OF || scope === PlayerScope.OWNER_OF) {
     const obj = game.objects.get(spec.reference ?? NO_OBJECT);
     if (obj === undefined) return [];

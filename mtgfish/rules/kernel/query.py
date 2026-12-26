@@ -210,6 +210,19 @@ class ValueKind(IntEnum):
     #: happened, under the control of one of ``players``. The per-turn tallies
     #: behind EVENT_COUNT_THIS_TURN know who and how many, not what.
     OBJECT_EVENTS_THIS_TURN = 22004
+    #: "The number of opponents you attacked this turn" (CR 508.6): of
+    #: ``players``, those the controller attacked with a creature - the
+    #: player, not a planeswalker or battle of theirs.
+    PLAYERS_ATTACKED_THIS_TURN = 22005
+    #: "Any amount of {E}", "one or more {E}" (CR 107.1c): chosen by whoever
+    #: pays, as they pay it, and at least ``constant``. Only in a PAY_COST.
+    CHOSEN_AS_PAID = 22006
+    #: "For each time it has attacked this turn": declared as an attacker, by
+    #: the one object spoken of (the source, or the one affected).
+    TIMES_ATTACKED_THIS_TURN = 22007
+    #: "The number of time votes" (CR 701.38): in the last vote, for the
+    #: choice ``counter_type`` names.
+    VOTES = 701380
     #: "If this is the second time this ability has resolved this turn" (Rumor
     #: Gatherer): how often the resolving ability has, this time included.
     TIMES_RESOLVED_THIS_TURN = 22006
@@ -514,6 +527,10 @@ class PlayerScope(IntEnum):
     #: "Whenever this deals combat damage to an opponent, it deals that much
     #: damage to *each other opponent*": every opponent but the event's.
     TRIGGER_OTHER_OPPONENTS = 13009
+    #: "Each opponent who voted for a choice you voted for", "... you didn't
+    #: vote for" (CR 701.38), in the last vote.
+    OPPONENTS_VOTED_ALIKE = 701381
+    OPPONENTS_VOTED_OTHERWISE = 701382
     #: CR 303.4b: "enchanted player" - the player the source Aura is
     #: attached to. Nobody when the source enchants no player.
     ENCHANTED_PLAYER = 14001
@@ -539,6 +556,8 @@ class PlayerFilter:
             PlayerScope.EACH_PLAYER,
             PlayerScope.EACH_OPPONENT,
             PlayerScope.TRIGGER_OTHER_OPPONENTS,
+            PlayerScope.OPPONENTS_VOTED_ALIKE,
+            PlayerScope.OPPONENTS_VOTED_OTHERWISE,
         )
 
     def __str__(self) -> str:
@@ -569,6 +588,8 @@ class PlayerFilter:
             PlayerScope.AFFECTED_CONTROLLER: "the player it acts on (or its controller)",
             PlayerScope.CHOSEN_PLAYER: "the player targeted earlier",
             PlayerScope.TRIGGER_OTHER_OPPONENTS: "each other opponent",
+            PlayerScope.OPPONENTS_VOTED_ALIKE: "each opponent who voted for a choice you voted for",
+            PlayerScope.OPPONENTS_VOTED_OTHERWISE: "each opponent who voted for a choice you didn't vote for",
             PlayerScope.ENCHANTED_PLAYER: "enchanted player",
             PlayerScope.ENCHANTED_PERMANENT_CONTROLLER: "enchanted permanent's controller",
         }
@@ -680,6 +701,9 @@ class ObjectFilter:
     #: revealing moves nothing), so the filter's ``zones`` say nothing here;
     #: the rest of it narrows which of the pile may be chosen.
     from_pile: bool = False
+    #: "An instant or sorcery card *at random* from your graveyard": ``count``
+    #: of them, and nobody chooses which.
+    at_random: bool = False
     #: "an instant or sorcery card *milled this way*": the participle, when a
     #: description picks among what this resolution did it to (CR 608.2c).
     #: With ``remembered`` alone the filter's words only name what is meant
@@ -1188,6 +1212,12 @@ class ConditionKind(IntEnum):
     IS_SADDLED = 86
     #: CR 702.95b: whether this creature is paired.
     IS_PAIRED = 87
+    #: "If it's the first combat phase of the turn" (CR 506.1, 500.8): in a
+    #: combat phase, and none has begun this turn before it.
+    FIRST_COMBAT_PHASE = 5001
+    #: Pack tactics' "if you attacked with creatures with total power 6 or
+    #: greater this combat": their power as they were declared as attackers.
+    ATTACKED_WITH_TOTAL_POWER = 5002
     #: "You have the most life or are tied for most life": no player still
     #: in the game has more life than you (Preacher of the Schism).
     YOU_HAVE_MOST_LIFE = 2201

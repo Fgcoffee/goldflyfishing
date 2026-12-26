@@ -56,6 +56,10 @@ export interface GameObject {
   protector: PlayerId;
   phasingScheduled: boolean;
   attackedThisTurn: boolean;
+  /** How many times it was declared as an attacker this turn (CR 508.1). */
+  attacksThisTurn: number;
+  /** CR 701.43: exerted this turn (Combat Celebrant asks). */
+  exertedThisTurn: boolean;
   /** `game.eventBatch` as it last entered the battlefield: what entered with it (CR 614.12). */
   enteredBatch: number;
   /** "Doesn't untap during its controller's next untap step" (CR 502.3): skipped once, then cleared. */
@@ -167,6 +171,8 @@ export function newGameObject(id: ObjectId, fields: Partial<GameObject> = {}): G
     protector: NO_PLAYER,
     phasingScheduled: false,
     attackedThisTurn: false,
+    attacksThisTurn: 0,
+    exertedThisTurn: false,
     enteredBatch: -1,
     skipsNextUntap: false,
     blockedThisTurn: false,

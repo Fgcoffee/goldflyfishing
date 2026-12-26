@@ -27,7 +27,7 @@ import {
 import { isPermanent, objectText, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
-import { dealDamage, removeFromCombat, tap } from "../cr100_game_concepts/actions";
+import { dealDamage, exert, removeFromCombat, tap } from "../cr100_game_concepts/actions";
 import { runPriority } from "../cr100_game_concepts/priority";
 import { protectedFrom } from "../cr100_game_concepts/protection";
 import { Rule, ruleIsSuspended } from "../cr100_game_concepts/rule_overrides";
@@ -66,6 +66,8 @@ export interface Combat {
   wasBlocked: Set<ObjectId>;
   /** CR 509.1h: blocked or unblocked only once blockers are declared. */
   blockersDeclared: boolean;
+  /** The attackers' total power as they were declared (pack tactics). */
+  declaredPower: number;
   /** Who controlled each permanent in combat when it joined (CR 506.4). */
   controllers: Map<ObjectId, PlayerId>;
   /** CR 702.49c: what each attacker that left combat was attacking: [player, permanent]. */
@@ -82,6 +84,7 @@ export function newCombat(): Combat {
     blocking: new Map(),
     wasBlocked: new Set(),
     blockersDeclared: false,
+    declaredPower: 0,
     controllers: new Map(),
     leftAttacking: new Map(),
     leftBlockers: new Map(),
@@ -131,6 +134,7 @@ function clearCombat(combat: Combat): void {
   combat.wasBlocked.clear();
   combat.controllers.clear();
   combat.blockersDeclared = false;
+  combat.declaredPower = 0;
 }
 
 function removeFirst(list: ObjectId[], id: ObjectId): void {
@@ -156,6 +160,8 @@ export interface CombatAgent {
   declareBlockers?(game: Game, player: PlayerId, combat: Combat, available: readonly GameObject[]): ReadonlyMap<ObjectId, readonly ObjectId[]> | null;
   /** A division keyed by index into `recipients`. */
   assignCombatDamage?(game: Game, chooser: PlayerId, source: ObjectId, recipients: readonly Recipient[], total: number): ReadonlyMap<number, number> | null;
+  /** "You may exert this creature as it attacks" (CR 508.1g, 701.43d). */
+  chooseExert?(game: Game, player: PlayerId, attacker: GameObject): boolean;
   chooseEnlist?(game: Game, player: PlayerId, attacker: GameObject, eligible: readonly GameObject[]): ObjectId | null;
 }
 
@@ -214,6 +220,7 @@ export function declareAttackers(game: Game): void {
       if (attacked !== undefined) combat.controllers.set(permanent, attacked.controller);
     }
     obj.attackedThisTurn = true;
+    obj.attacksThisTurn += 1;
     // CR 508.1f: attacking taps it, unless vigilance or the rule is off (CR 101.1).
     if (!hasKeyword(charsOf(game, obj), "Vigilance") && ruleIsSuspended(game, Rule.ATTACKING_TAPS, { obj }) === null) {
       if (!obj.tapped) tappedHere.push(obj);
@@ -236,13 +243,17 @@ export function declareAttackers(game: Game): void {
       combat.controllers.delete(attackerId);
       const obj = game.objects.get(attackerId);
       if (obj === undefined) continue;
-      obj.attackedThisTurn = false;
+      obj.attacksThisTurn -= 1;
+      obj.attackedThisTurn = obj.attacksThisTurn > 0;
       if (tappedHere.includes(obj)) obj.tapped = false;
       logRecord(game, `${textOf(game, obj)} does not attack: its cost was not paid`, { kind: "combat" });
     }
   }
 
+  payExertCosts(game, combat, active, agent);
+
   invalidateAllCharacteristics(game);
+  combat.declaredPower = [...combat.attacking.keys()].reduce((sum, id) => sum + (charsOf(game, game.objects.get(id)!).power ?? 0), 0);
   for (const attackerId of sortedIds(combat.attacking.keys())) {
     // CR 508.3a: data[0] is the planeswalker or battle it attacks, if any.
     emit(game, event(EventKind.ATTACKS, { objectId: attackerId, player: active, amount: combat.attacking.get(attackerId)!, data: [combat.attackingPermanent.get(attackerId) ?? NO_OBJECT] }));
@@ -334,6 +345,27 @@ function payEnlistCosts(
   }
   return paid;
 }
+
+/**
+ * CR 508.1g, 701.43d: "You may exert this creature as it attacks", an optional
+ * cost to attack. The linked "when you do" triggers on its being exerted
+ * (CR 607.2h). An agent without `chooseExert` never does.
+ */
+function payExertCosts(game: Game, combat: Combat, active: PlayerId, agent: CombatAgent | null | undefined): void {
+  if (agent?.chooseExert === undefined) return;
+  for (const attackerId of sortedIds(combat.attacking.keys())) {
+    const attacker = game.objects.get(attackerId);
+    if (attacker === undefined) continue;
+    const said = charsOf(game, attacker).abilities.map((a) => a.keyword ?? "").filter((k) => k === EXERT || k === EXERT_ONCE);
+    for (const keyword of said) {
+      if (keyword === EXERT_ONCE && attacker.exertedThisTurn) continue;
+      if (agent.chooseExert(game, active, attacker)) exert(game, attacker, active);
+    }
+  }
+}
+const EXERT = "Exert as it attacks";
+/** "If this creature hasn't been exerted this turn, you may exert it as it attacks" (Combat Celebrant). */
+const EXERT_ONCE = "Exert as it attacks, once each turn";
 
 /** CR 508.1a: the basic legality of one creature attacking. */
 export function canAttack(game: Game, obj: GameObject): boolean {

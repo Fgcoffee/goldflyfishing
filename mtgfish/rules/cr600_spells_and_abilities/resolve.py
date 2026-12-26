@@ -4623,28 +4623,23 @@ def _do_untap_step_skip(resolution: Resolution, effect: Effect) -> None:
 
 
 def _do_vote(resolution: Resolution, effect: Effect) -> None:
-    """CR 701.34: each player votes, starting with the player after the
-    controller and proceeding in turn order.
+    """CR 701.38: each player votes for one of the words on the card, starting
+    with the controller and proceeding in turn order (701.38a).
 
-    The tally is recorded on the game so a later sentence can ask who won. The
-    engine does not decide what winning means, because the card does.
+    The tally is recorded on the game, by word, so a later sentence can ask who
+    won; what winning means is the card's to say. Votes for objects are the
+    TypeScript engine's alone.
     """
     game = resolution.game
-    choices = tuple(range(max(2, len(effect.children))))
-    tally: dict[int, int] = dict.fromkeys(choices, 0)
-
-    for player_id in game.apnap_order(game.next_player(resolution.controller)):
-        agent = game.agent_for(player_id)
-        chooser = getattr(agent, "choose_vote", None)
-        pick = chooser(game, player_id, choices) if chooser else choices[0]
-        if pick not in tally:
-            pick = choices[0]
-        tally[pick] += 1
-
+    options = tuple(effect.keywords)
+    if not options:
+        return
+    tally: dict[str, int] = dict.fromkeys(options, 0)
+    for player_id in game.apnap_order(resolution.controller):
+        chooser = getattr(game.agent_for(player_id), "choose_vote", None)
+        pick = chooser(game, player_id, options) if chooser else options[0]
+        tally[pick if pick in tally else options[0]] += 1
     game.last_vote = tally
-    winner = max(tally, key=lambda choice: (tally[choice], -choice))
-    if 0 <= winner < len(effect.children):
-        execute_one(resolution, effect.children[winner])
 
 
 def _do_venture(resolution: Resolution, effect: Effect) -> None:

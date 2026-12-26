@@ -25,7 +25,7 @@ from ..rules.kernel.query import (
     ValueKind,
 )
 from .activation_triggers import activated
-from .nouns import parse_object_filter, parse_player_filter
+from .nouns import parse_comparison, parse_object_filter, parse_player_filter
 from .tokens import Stream, TokenKind
 
 SELF = ObjectFilter(source_only=True)
@@ -187,7 +187,20 @@ def _attack_a_player(stream: Stream) -> TriggerCondition | None:
 def _attack_with_several(stream: Stream) -> TriggerCondition | None:
     """"Whenever a player attacks with three or more creatures" (Aurelia, the
     Law Above): the declaration, when that many attack (CR 508.3d). The
-    attacking creatures are all that player's (CR 508.1a)."""
+    attacking creatures are all that player's (CR 508.1a). "Whenever you
+    attack with creatures with total power 12 or greater for the first time
+    each turn" (Desert Were-Worm)."""
+    if stream.accept_phrase("you attack with creatures with total power"):
+        power = parse_comparison(stream)
+        if power is None:
+            return None
+        return TriggerCondition(
+            event_kinds=frozenset({EventKind.ATTACKERS_DECLARED}),
+            players=YOU,
+            trigger_if=Condition(kind=ConditionKind.ATTACKED_WITH_TOTAL_POWER, constraint=power, text="with enough power"),
+            once_each_turn=bool(stream.accept_phrase("for the first time each turn")),
+            text="whenever you attack with enough power",
+        )
     if stream.accept_phrase("a player attacks with"):
         players = PlayerFilter(PlayerScope.EACH_PLAYER)
     elif stream.accept_phrase("an opponent attacks with") or stream.accept_phrase("another player attacks with"):
@@ -403,6 +416,30 @@ def _exploits(stream: Stream) -> TriggerCondition | None:
     )
 
 
+def _finish_voting(stream: Stream) -> TriggerCondition | None:
+    """"Whenever players finish voting" (CR 701.38)."""
+    if not stream.accept_phrase("players finish voting"):
+        return None
+    return TriggerCondition(event_kinds=frozenset({EventKind.VOTED}), text="players finish voting")
+
+
+def _exerts(stream: Stream) -> TriggerCondition | None:
+    """"Whenever you exert a creature" (CR 701.43a), and the "when you do"
+    linked to "you may exert this creature as it attacks" (``compile``)."""
+    if not stream.accept_phrase("you exert"):
+        return None
+    subject = SELF if stream.accept("this") else parse_object_filter(stream)
+    if subject is None or subject.remembered:
+        return None
+    stream.accept("creature")
+    return TriggerCondition(
+        event_kinds=frozenset({EventKind.EXERTED}),
+        subject=replace(subject, count=None),
+        players=YOU,
+        text="whenever you exert a creature",
+    )
+
+
 def _ring_tempts(stream: Stream) -> TriggerCondition | None:
     """CR 701.54d: "Whenever the Ring tempts you"."""
     if not stream.accept_phrase("the Ring tempts you"):
@@ -449,6 +486,8 @@ _READERS = (
     _made_to_discard,
     _milled,
     _exploits,
+    _exerts,
+    _finish_voting,
     _ring_tempts,
     _day_and_night,
     _unattached,

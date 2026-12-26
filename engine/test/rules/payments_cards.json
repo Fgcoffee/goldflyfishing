@@ -1,0 +1,2439 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 9708,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Wrath of the Skies",
+     "oracle_text": "You get X {E} (energy counters), then you may pay any amount of {E}. Destroy each artifact, creature, and enchantment with mana value less than or equal to the amount of {E} paid this way.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Wrath of the Skies",
+   "oracle_id": "21efa6f2-3e7c-4576-b5a3-0b75b2843442",
+   "scryfall_uri": "https://scryfall.com/card/mh3/49/wrath-of-the-skies?utm_source=api"
+  },
+  "card_hash": "1dd1bf5a920cff0d7cdeec2f268693d7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 1
+        },
+        "kind": 194,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "get energy"
+       },
+       {
+        "$": "Effect",
+        "kind": 200,
+        "pay_cost": {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "amount": {
+            "$": "Value",
+            "kind": 22006
+           },
+           "kind": 31,
+           "text": "pay an amount you choose"
+          }
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "pay an amount you choose"
+       },
+       {
+        "$": "Effect",
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "mana_value": {
+          "$": "NumericConstraint",
+          "comparison": 3,
+          "value": {
+           "$": "Value",
+           "event_kinds": [
+            107014
+           ],
+           "kind": 7001
+          }
+         },
+         "types_any": 13
+        },
+        "text": "destroy"
+       }
+      ],
+      "kind": 0,
+      "text": "You get X {E}, then you may pay any amount of {E}. Destroy each artifact, creature, and enchantment with mana value less than or equal to the amount of {E} paid this way."
+     }
+    ],
+    "card_hash": "1dd1bf5a920cff0d7cdeec2f268693d7",
+    "face": 0,
+    "face_name": "Wrath of the Skies",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Wrath of the Skies",
+    "oracle_id": "21efa6f2-3e7c-4576-b5a3-0b75b2843442"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Wrath of the Skies",
+  "oracle_id": "21efa6f2-3e7c-4576-b5a3-0b75b2843442"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 4469,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Necrodominance",
+     "oracle_text": "Skip your draw step.\nAt the beginning of your end step, you may pay any amount of life. If you do, draw that many cards.\nYour maximum hand size is five.\nIf a card or token would be put into your graveyard from anywhere, exile it instead.",
+     "type_line": {
+      "$": "TypeLine",
+      "supertypes": 2,
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Necrodominance",
+   "oracle_id": "a10b3e35-8cc4-450e-9e30-0fce8df0fea4",
+   "scryfall_uri": "https://scryfall.com/card/mh3/102/necrodominance?utm_source=api"
+  },
+  "card_hash": "a5c12ecd471fb6ed6e9eae39ce7d8a9e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 173,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "skip the draw step"
+       }
+      ],
+      "kind": 3,
+      "text": "Skip your draw step."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 200,
+        "pay_cost": {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "amount": {
+            "$": "Value",
+            "kind": 22006
+           },
+           "kind": 30,
+           "text": "pay an amount you choose"
+          }
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "pay an amount you choose"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 25
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         }
+        ],
+        "kind": 204,
+        "text": "if you do"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your end step, you may pay any amount of life. If you do, draw that many cards.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         129
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of end step"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "maximum-hand-size-change",
+        "text": "Your maximum hand size is five."
+       }
+      ],
+      "kind": 3,
+      "text": "Your maximum hand size is five."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "graveyard-replacement",
+        "text": "If a card or token would be put into your graveyard from anywhere, exile it instead."
+       }
+      ],
+      "kind": 3,
+      "text": "If a card or token would be put into your graveyard from anywhere, exile it instead."
+     }
+    ],
+    "card_hash": "a5c12ecd471fb6ed6e9eae39ce7d8a9e",
+    "face": 0,
+    "face_name": "Necrodominance",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Necrodominance",
+    "oracle_id": "a10b3e35-8cc4-450e-9e30-0fce8df0fea4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Necrodominance",
+  "oracle_id": "a10b3e35-8cc4-450e-9e30-0fce8df0fea4"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 3755,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Join forces"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Minds Aglow",
+     "oracle_text": "Join forces — Starting with you, each player may pay any amount of mana. Each player draws X cards, where X is the total amount of mana paid this way.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Minds Aglow",
+   "oracle_id": "b259f4e4-04a9-40e0-85e9-34b4b74ee388",
+   "scryfall_uri": "https://scryfall.com/card/cmm/105/minds-aglow?utm_source=api"
+  },
+  "card_hash": "0b433f5348b34257465b6315779af716",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "starting with you"
+        ],
+        "kind": 200,
+        "pay_cost": {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "amount": {
+            "$": "Value",
+            "kind": 22006
+           },
+           "kind": 0,
+           "mana": {
+            "$": "ManaCost",
+            "symbols": [
+             {
+              "$": "ManaSymbol",
+              "generic": 1,
+              "kind": 0,
+              "text": "{1}"
+             }
+            ]
+           },
+           "text": "pay an amount you choose"
+          }
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "pay an amount you choose"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "event_kinds": [
+          144
+         ],
+         "kind": 7001
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Starting with you, each player may pay any amount of mana. Each player draws X cards, where X is the total amount of mana paid this way."
+     }
+    ],
+    "card_hash": "0b433f5348b34257465b6315779af716",
+    "face": 0,
+    "face_name": "Minds Aglow",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Minds Aglow",
+    "oracle_id": "b259f4e4-04a9-40e0-85e9-34b4b74ee388"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Minds Aglow",
+  "oracle_id": "b259f4e4-04a9-40e0-85e9-34b4b74ee388"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 6630,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Galvanic Discharge",
+     "oracle_text": "Choose target creature or planeswalker. You get {E}{E}{E} (three energy counters), then you may pay any amount of {E}. Galvanic Discharge deals that much damage to that permanent.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Galvanic Discharge",
+   "oracle_id": "ef0f06f1-3991-4897-bf62-d4cab7ec79a0",
+   "scryfall_uri": "https://scryfall.com/card/mh3/122/galvanic-discharge?utm_source=api"
+  },
+  "card_hash": "0c5ee58ddb55415e194b4e208ff211a5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_any": 36
+        },
+        "text": "choose target"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "kind": 194,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "get 3 energy"
+       },
+       {
+        "$": "Effect",
+        "kind": 200,
+        "pay_cost": {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "amount": {
+            "$": "Value",
+            "kind": 22006
+           },
+           "kind": 31,
+           "text": "pay an amount you choose"
+          }
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "pay an amount you choose"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 25
+        },
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 0,
+      "text": "Choose target creature or planeswalker. You get {E}{E}{E}, then you may pay any amount of {E}. this deals that much damage to that permanent."
+     }
+    ],
+    "card_hash": "0c5ee58ddb55415e194b4e208ff211a5",
+    "face": 0,
+    "face_name": "Galvanic Discharge",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Galvanic Discharge",
+    "oracle_id": "ef0f06f1-3991-4897-bf62-d4cab7ec79a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Galvanic Discharge",
+  "oracle_id": "ef0f06f1-3991-4897-bf62-d4cab7ec79a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 12,
+   "commander_legal": true,
+   "edhrec_rank": 6473,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 12,
+     "has_mana_cost": true,
+     "keywords": [
+      "Raid",
+      "Deathtouch"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Perforating Artist",
+     "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nRaid — At the beginning of your end step, if you attacked this turn, each opponent loses 3 life unless that player sacrifices a nonland permanent of their choice or discards a card.",
+     "power": "3",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Devil"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Perforating Artist",
+   "oracle_id": "a3643f66-dfa2-4275-a093-23e162496354",
+   "scryfall_uri": "https://scryfall.com/card/fdn/124/perforating-artist?utm_source=api"
+  },
+  "card_hash": "cb135a4967e0c38b55a55adaa3c17a48",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Deathtouch",
+      "kind": 3,
+      "text": "Deathtouch"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "kind": 52,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 12
+          },
+          "text": "lose life"
+         }
+        ],
+        "kind": 6,
+        "pay_cost": {
+         "$": "Cost",
+         "choices": [
+          {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "filter": {
+              "$": "ObjectFilter",
+              "count": {
+               "$": "Value",
+               "constant": 1
+              },
+              "types_none": 16
+             },
+             "kind": 10,
+             "text": "sacrifices 1 nonland"
+            }
+           ]
+          },
+          {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "filter": {
+              "$": "ObjectFilter",
+              "count": {
+               "$": "Value",
+               "constant": 1
+              },
+              "zones": {
+               "$set": []
+              }
+             },
+             "kind": 11,
+             "text": "discards 1 object"
+            }
+           ]
+          }
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 3
+        },
+        "text": "unless each opponent pays {0}"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your end step, if you attacked this turn, each opponent loses 3 life unless that player sacrifices a nonland permanent of their choice or discards a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         129
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "counter_type": "count",
+        "event_kinds": [
+         {
+          "$int": 101
+         }
+        ],
+        "kind": 8,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "attacked ... this turn"
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of end step"
+      }
+     }
+    ],
+    "card_hash": "cb135a4967e0c38b55a55adaa3c17a48",
+    "face": 0,
+    "face_name": "Perforating Artist",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Perforating Artist",
+    "oracle_id": "a3643f66-dfa2-4275-a093-23e162496354"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Perforating Artist",
+  "oracle_id": "a3643f66-dfa2-4275-a093-23e162496354"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 12,
+   "commander_legal": true,
+   "edhrec_rank": 2574,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 12,
+     "has_mana_cost": true,
+     "keywords": [
+      "Indestructible"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Mogis, God of Slaughter",
+     "oracle_text": "Indestructible\nAs long as your devotion to black and red is less than seven, Mogis isn't a creature.\nAt the beginning of each opponent's upkeep, Mogis deals 2 damage to that player unless they sacrifice a creature of their choice.",
+     "power": "7",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "God"
+      ],
+      "supertypes": 2,
+      "types": 12
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Mogis, God of Slaughter",
+   "oracle_id": "e5912d21-e188-4b9e-8e92-a6e8196353c6",
+   "scryfall_uri": "https://scryfall.com/card/dsc/89/mogis-god-of-slaughter?utm_source=api"
+  },
+  "card_hash": "fd5733d471dd6225ef1295db804bcd95",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Indestructible",
+      "kind": 3,
+      "text": "Indestructible"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 147,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "isn't a all creature",
+        "types": 4
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 2,
+        "value": {
+         "$": "Value",
+         "constant": 7
+        }
+       },
+       "kind": 2003,
+       "text": "a value comparison",
+       "value": {
+        "$": "Value",
+        "colors": 12,
+        "kind": 22
+       }
+      },
+      "text": "As long as your devotion to black and red is less than seven, this isn't a creature."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "kind": 50,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 13002
+          },
+          "text": "deal damage"
+         }
+        ],
+        "kind": 6,
+        "pay_cost": {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "amount": {
+            "$": "Value",
+            "constant": 1
+           },
+           "filter": {
+            "$": "ObjectFilter",
+            "count": {
+             "$": "Value",
+             "constant": 1
+            },
+            "types_all": 4
+           },
+           "kind": 10,
+           "text": "sacrifice 1 creature"
+          }
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "unless that player (unresolved) pays sacrifice 1 creature"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of each opponent's upkeep, this deals 2 damage to that player unless they sacrifice a creature of their choice.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 3
+       },
+       "text": "at the beginning of upkeep"
+      }
+     }
+    ],
+    "card_hash": "fd5733d471dd6225ef1295db804bcd95",
+    "face": 0,
+    "face_name": "Mogis, God of Slaughter",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mogis, God of Slaughter",
+    "oracle_id": "e5912d21-e188-4b9e-8e92-a6e8196353c6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mogis, God of Slaughter",
+  "oracle_id": "e5912d21-e188-4b9e-8e92-a6e8196353c6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 5904,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Venture into the dungeon"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Acererak the Archlich",
+     "oracle_text": "When Acererak enters, if you haven't completed Tomb of Annihilation, return Acererak to its owner's hand and venture into the dungeon.\nWhenever Acererak attacks, for each opponent, you create a 2/2 black Zombie creature token unless that player sacrifices a creature of their choice.",
+     "power": "5",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Zombie",
+       "Wizard"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Acererak the Archlich",
+   "oracle_id": "31b4e85d-89fc-4712-8f05-7ec097b1d3b6",
+   "scryfall_uri": "https://scryfall.com/card/afr/87/acererak-the-archlich?utm_source=api"
+  },
+  "card_hash": "97d22d39fd3aaa774c68726312ea50a3",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 32,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "return to hand"
+       },
+       {
+        "$": "Effect",
+        "kind": 197,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "venture into the dungeon"
+       }
+      ],
+      "kind": 2,
+      "text": "When this enters, if you haven't completed Tomb of Annihilation, return this to its owner's hand and venture into the dungeon.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "kind": 22,
+        "operands": [
+         {
+          "$": "Condition",
+          "keyword": "Tomb of Annihilation",
+          "kind": 30,
+          "text": "you've completed Tomb of Annihilation"
+         }
+        ],
+        "text": "not you've completed Tomb of Annihilation"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 2,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 3
+         }
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 35,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "create token",
+            "token": {
+             "$": "TokenSpec",
+             "colors": 4,
+             "power": {
+              "$": "Value",
+              "constant": 2
+             },
+             "subtypes": [
+              "Zombie"
+             ],
+             "toughness": {
+              "$": "Value",
+              "constant": 2
+             }
+            }
+           }
+          ],
+          "kind": 6,
+          "pay_cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "filter": {
+              "$": "ObjectFilter",
+              "count": {
+               "$": "Value",
+               "constant": 1
+              },
+              "types_all": 4
+             },
+             "kind": 10,
+             "text": "sacrifices 1 creature"
+            }
+           ]
+          },
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 12
+          },
+          "text": "unless that player (unresolved) pays sacrifice 1 creature"
+         }
+        ],
+        "kind": 2,
+        "text": "for each ..."
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this attacks, for each opponent, you create a 2/2 black Zombie creature token unless that player sacrifices a creature of their choice.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     }
+    ],
+    "card_hash": "97d22d39fd3aaa774c68726312ea50a3",
+    "face": 0,
+    "face_name": "Acererak the Archlich",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Acererak the Archlich",
+    "oracle_id": "31b4e85d-89fc-4712-8f05-7ec097b1d3b6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Acererak the Archlich",
+  "oracle_id": "31b4e85d-89fc-4712-8f05-7ec097b1d3b6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 2571,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Court of Ambition",
+     "oracle_text": "When this enchantment enters, you become the monarch.\nAt the beginning of your upkeep, each opponent loses 3 life unless they discard a card. If you're the monarch, instead each opponent loses 6 life unless they discard two cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Court of Ambition",
+   "oracle_id": "652e71a9-e46f-41b3-8695-76b3606b1955",
+   "scryfall_uri": "https://scryfall.com/card/cmr/114/court-of-ambition?utm_source=api"
+  },
+  "card_hash": "c920f7b5ddcdba91102aa08584f8256f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 192,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "become the monarch"
+       }
+      ],
+      "kind": 2,
+      "text": "When this enchantment enters, you become the monarch.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 6
+            },
+            "kind": 52,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 12
+            },
+            "text": "lose life"
+           }
+          ],
+          "kind": 6,
+          "pay_cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "amount": {
+              "$": "Value",
+              "constant": 2
+             },
+             "filter": {
+              "$": "ObjectFilter",
+              "count": {
+               "$": "Value",
+               "constant": 2
+              },
+              "zones": {
+               "$set": []
+              }
+             },
+             "kind": 11,
+             "text": "discard 2 object"
+            }
+           ]
+          },
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 3
+          },
+          "text": "unless each opponent pays discard 2 object"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 22002,
+         "text": "you're the monarch"
+        },
+        "kind": 1,
+        "otherwise": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 3
+            },
+            "kind": 52,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 12
+            },
+            "text": "lose life"
+           }
+          ],
+          "kind": 6,
+          "pay_cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "filter": {
+              "$": "ObjectFilter",
+              "count": {
+               "$": "Value",
+               "constant": 1
+              },
+              "zones": {
+               "$set": []
+              }
+             },
+             "kind": 11,
+             "text": "discard 1 object"
+            }
+           ]
+          },
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 3
+          },
+          "text": "unless each opponent pays discard 1 object"
+         }
+        ],
+        "text": "if ... instead"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your upkeep, each opponent loses 3 life unless they discard a card. If you're the monarch, instead each opponent loses 6 life unless they discard two cards.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of upkeep"
+      }
+     }
+    ],
+    "card_hash": "c920f7b5ddcdba91102aa08584f8256f",
+    "face": 0,
+    "face_name": "Court of Ambition",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Court of Ambition",
+    "oracle_id": "652e71a9-e46f-41b3-8695-76b3606b1955"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Court of Ambition",
+  "oracle_id": "652e71a9-e46f-41b3-8695-76b3606b1955"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 22004,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Thrull Wizard",
+     "oracle_text": "{1}{B}: Counter target black spell unless that spell's controller pays {B} or {3}.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Thrull",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Thrull Wizard",
+   "oracle_id": "3cae0e4b-1827-4ed2-832f-98f8e79941a5",
+   "scryfall_uri": "https://scryfall.com/card/fem/46/thrull-wizard?utm_source=api"
+  },
+  "card_hash": "de554dfcd0d58308cf0033239a907fd5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 4,
+            "kind": 2,
+            "text": "{B}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "kind": 100,
+          "targets": {
+           "$": "ObjectFilter",
+           "colors_any": 4,
+           "is_ability": false,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          "text": "counter"
+         }
+        ],
+        "kind": 6,
+        "pay_cost": {
+         "$": "Cost",
+         "choices": [
+          {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "kind": 0,
+             "mana": {
+              "$": "ManaCost",
+              "symbols": [
+               {
+                "$": "ManaSymbol",
+                "colors": 4,
+                "kind": 2,
+                "text": "{B}"
+               }
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "kind": 0,
+             "mana": {
+              "$": "ManaCost",
+              "symbols": [
+               {
+                "$": "ManaSymbol",
+                "generic": 3,
+                "kind": 0,
+                "text": "{3}"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13007
+        },
+        "text": "unless its controller pays {0}"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}{B}: Counter target black spell unless that spell's controller pays {B} or {3}."
+     }
+    ],
+    "card_hash": "de554dfcd0d58308cf0033239a907fd5",
+    "face": 0,
+    "face_name": "Thrull Wizard",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Thrull Wizard",
+    "oracle_id": "3cae0e4b-1827-4ed2-832f-98f8e79941a5"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Thrull Wizard",
+  "oracle_id": "3cae0e4b-1827-4ed2-832f-98f8e79941a5"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 25221,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Die Young",
+     "oracle_text": "Choose target creature. You get {E}{E} (two energy counters), then you may pay any amount of {E}. The creature gets -1/-1 until end of turn for each {E} paid this way.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Die Young",
+   "oracle_id": "4bcc54d1-8ab6-4ad3-91b6-97fb02b88cc0",
+   "scryfall_uri": "https://scryfall.com/card/kld/76/die-young?utm_source=api"
+  },
+  "card_hash": "3a661cf9cbc7aa4f477aca287356a402",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "choose target"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 194,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "get 2 energy"
+       },
+       {
+        "$": "Effect",
+        "kind": 200,
+        "pay_cost": {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "amount": {
+            "$": "Value",
+            "kind": 22006
+           },
+           "kind": 31,
+           "text": "pay an amount you choose"
+          }
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "pay an amount you choose"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": -1
+          },
+          {
+           "$": "Value",
+           "event_kinds": [
+            107014
+           ],
+           "kind": 7001
+          }
+         ]
+        },
+        "amount2": {
+         "$": "Value",
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": -1
+          },
+          {
+           "$": "Value",
+           "event_kinds": [
+            107014
+           ],
+           "kind": 7001
+          }
+         ]
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "gets -1/-1"
+       }
+      ],
+      "kind": 0,
+      "text": "Choose target creature. You get {E}{E}, then you may pay any amount of {E}. The creature gets -1/-1 until end of turn for each {E} paid this way."
+     }
+    ],
+    "card_hash": "3a661cf9cbc7aa4f477aca287356a402",
+    "face": 0,
+    "face_name": "Die Young",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Die Young",
+    "oracle_id": "4bcc54d1-8ab6-4ad3-91b6-97fb02b88cc0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Die Young",
+  "oracle_id": "4bcc54d1-8ab6-4ad3-91b6-97fb02b88cc0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 7124,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Static Prison",
+     "oracle_text": "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield. You get {E}{E} (two energy counters).\nAt the beginning of your first main phase, sacrifice this enchantment unless you pay {E}.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Static Prison",
+   "oracle_id": "b1bc8e58-ea4f-46a9-b833-d780cf6758b3",
+   "scryfall_uri": "https://scryfall.com/card/mh3/44/static-prison?utm_source=api"
+  },
+  "card_hash": "d2a7a435e056886702d5846e7b7b70ce",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 5,
+        "is_targeted": true,
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 2,
+         "types_none": 16
+        },
+        "text": "exile until this leaves"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 194,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "get 2 energy"
+       }
+      ],
+      "kind": 2,
+      "text": "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield. You get {E}{E}.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "kind": 6,
+        "pay_cost": {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "amount": {
+            "$": "Value",
+            "constant": 1
+           },
+           "kind": 31,
+           "text": "pay energy"
+          }
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "unless you pays pay 1 {E}"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your first main phase, sacrifice this enchantment unless you pay {E}.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         121
+        ]
+       },
+       "phases": {
+        "$set": [
+         {
+          "$int": 1
+         }
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of first main phase"
+      }
+     }
+    ],
+    "card_hash": "d2a7a435e056886702d5846e7b7b70ce",
+    "face": 0,
+    "face_name": "Static Prison",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Static Prison",
+    "oracle_id": "b1bc8e58-ea4f-46a9-b833-d780cf6758b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Static Prison",
+  "oracle_id": "b1bc8e58-ea4f-46a9-b833-d780cf6758b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 7888,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Confiscation Coup",
+     "oracle_text": "Choose target artifact or creature. You get {E}{E}{E}{E} (four energy counters), then you may pay an amount of {E} equal to that permanent's mana value. If you do, gain control of it.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Confiscation Coup",
+   "oracle_id": "c246cdb4-2fd8-487e-944e-3e52fbd1bbaa",
+   "scryfall_uri": "https://scryfall.com/card/kld/41/confiscation-coup?utm_source=api"
+  },
+  "card_hash": "2e5d134837a9abfb343d9c2786f0df34",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_any": 5
+        },
+        "text": "choose target"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 4
+        },
+        "kind": 194,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "get 4 energy"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 200,
+          "pay_cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "amount": {
+              "$": "Value",
+              "filter": {
+               "$": "ObjectFilter",
+               "remembered": true
+              },
+              "kind": 5
+             },
+             "kind": 31,
+             "text": "pay energy"
+            }
+           ]
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "pay energy"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 0,
+          "kind": 77,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "gain control"
+         }
+        ],
+        "kind": 204,
+        "text": "if you do"
+       }
+      ],
+      "kind": 0,
+      "text": "Choose target artifact or creature. You get {E}{E}{E}{E}, then you may pay an amount of {E} equal to that permanent's mana value. If you do, gain control of it."
+     }
+    ],
+    "card_hash": "2e5d134837a9abfb343d9c2786f0df34",
+    "face": 0,
+    "face_name": "Confiscation Coup",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Confiscation Coup",
+    "oracle_id": "c246cdb4-2fd8-487e-944e-3e52fbd1bbaa"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Confiscation Coup",
+  "oracle_id": "c246cdb4-2fd8-487e-944e-3e52fbd1bbaa"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 11530,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Haste"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Territorial Aetherkite",
+     "oracle_text": "Flying, haste\nWhen this creature enters, you get {E}{E} (two energy counters). Then you may pay one or more {E}. When you do, this creature deals that much damage to each other creature.",
+     "power": "6",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Cat",
+       "Dragon"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Territorial Aetherkite",
+   "oracle_id": "4f63d306-cc14-405c-8424-d8990c670c74",
+   "scryfall_uri": "https://scryfall.com/card/drc/12/territorial-aetherkite?utm_source=api"
+  },
+  "card_hash": "fdddb244d11b9968ed35b2a27d10d4e0",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "haste",
+      "kind": 3,
+      "text": "haste"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 194,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "get 2 energy"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 200,
+          "pay_cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "amount": {
+              "$": "Value",
+              "constant": 1,
+              "kind": 22006
+             },
+             "kind": 31,
+             "text": "pay an amount you choose"
+            }
+           ]
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "pay an amount you choose"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 25
+          },
+          "kind": 50,
+          "targets": {
+           "$": "ObjectFilter",
+           "other_than_source": true,
+           "types_all": 4
+          },
+          "text": "deal damage"
+         }
+        ],
+        "kind": 219,
+        "text": "when you do"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, you get {E}{E}. Then you may pay one or more {E}. When you do, this creature deals that much damage to each other creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "fdddb244d11b9968ed35b2a27d10d4e0",
+    "face": 0,
+    "face_name": "Territorial Aetherkite",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Territorial Aetherkite",
+    "oracle_id": "4f63d306-cc14-405c-8424-d8990c670c74"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Territorial Aetherkite",
+  "oracle_id": "4f63d306-cc14-405c-8424-d8990c670c74"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 8778,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Torment of Scarabs",
+     "oracle_text": "Enchant player\nAt the beginning of enchanted player's upkeep, that player loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura",
+       "Curse"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Torment of Scarabs",
+   "oracle_id": "4ba5bcee-fc95-4d05-965e-b1762529ec5f",
+   "scryfall_uri": "https://scryfall.com/card/j25/495/torment-of-scarabs?utm_source=api"
+  },
+  "card_hash": "2c298750640806ce732ed7c5b146a270",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "PlayerFilter",
+       "scope": 2
+      },
+      "text": "Enchant player"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "kind": 52,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 13002
+          },
+          "text": "lose life"
+         }
+        ],
+        "kind": 6,
+        "pay_cost": {
+         "$": "Cost",
+         "choices": [
+          {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "filter": {
+              "$": "ObjectFilter",
+              "count": {
+               "$": "Value",
+               "constant": 1
+              },
+              "types_none": 16
+             },
+             "kind": 10,
+             "text": "sacrifice 1 nonland"
+            }
+           ]
+          },
+          {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "filter": {
+              "$": "ObjectFilter",
+              "count": {
+               "$": "Value",
+               "constant": 1
+              },
+              "zones": {
+               "$set": []
+              }
+             },
+             "kind": 11,
+             "text": "discard 1 object"
+            }
+           ]
+          }
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "unless that player (unresolved) pays {0}"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of enchanted player's upkeep, that player loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 14001
+       },
+       "text": "at the beginning of upkeep"
+      }
+     }
+    ],
+    "card_hash": "2c298750640806ce732ed7c5b146a270",
+    "face": 0,
+    "face_name": "Torment of Scarabs",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Torment of Scarabs",
+    "oracle_id": "4ba5bcee-fc95-4d05-965e-b1762529ec5f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Torment of Scarabs",
+  "oracle_id": "4ba5bcee-fc95-4d05-965e-b1762529ec5f"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 34,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Dark Ritual",
+     "oracle_text": "Add {B}{B}{B}.",
+     "produced_mana": [
+      "B"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Dark Ritual",
+   "oracle_id": "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+   "scryfall_uri": "https://scryfall.com/card/msc/793/dark-ritual?utm_source=api"
+  },
+  "card_hash": "00f1deff644c02b1c5a11cc0c9a7d2b2",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "colors": 4,
+        "kind": 120,
+        "mana_produced": [
+         "{B}",
+         "{B}",
+         "{B}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {B}{B}{B}"
+       }
+      ],
+      "kind": 0,
+      "text": "Add {B}{B}{B}."
+     }
+    ],
+    "card_hash": "00f1deff644c02b1c5a11cc0c9a7d2b2",
+    "face": 0,
+    "face_name": "Dark Ritual",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Dark Ritual",
+    "oracle_id": "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Dark Ritual",
+  "oracle_id": "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b"
+ }
+]

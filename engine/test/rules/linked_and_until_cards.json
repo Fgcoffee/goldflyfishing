@@ -8742,9 +8742,7 @@
   "oracle_id": "a07ceaca-9964-4c24-937e-090b6643b327"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 8,
@@ -8830,9 +8828,25 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-triggered-the-player-with",
-        "text": "the player with the most life or tied for most life , untap all attacking creatures . After this phase , there is an additional combat phase ."
+        "kind": 71,
+        "targets": {
+         "$": "ObjectFilter",
+         "attacking": true,
+         "types_all": 4
+        },
+        "text": "tap/untap"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 171,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "an additional phase"
        }
       ],
       "kind": 2,
@@ -8843,6 +8857,11 @@
         "$set": [
          101
         ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "kind": 85,
+        "text": "it's attacking the player with the most life"
        },
        "ordinal": 1,
        "subject": {
@@ -8856,46 +8875,8 @@
     "card_hash": "5d1f52d06d1dcf1681bf765b8e24b797",
     "face": 0,
     "face_name": "Scourge of the Throne",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 14,
-      "reason": "not fully consumed",
-      "remaining": [
-       "the",
-       "player",
-       "with",
-       "the",
-       "most",
-       "life",
-       "or",
-       "tied",
-       "for",
-       "most",
-       "life",
-       ",",
-       "untap",
-       "all",
-       "attacking",
-       "creatures",
-       ".",
-       "After",
-       "this",
-       "phase",
-       ",",
-       "there",
-       "is",
-       "an",
-       "additional",
-       "combat",
-       "phase",
-       "."
-      ],
-      "rule": "triggered",
-      "text": "Whenever this creature attacks for the first time each turn, if it's attacking the player with the most life or tied for most life, untap all attacking creatures. After this phase, there is an additional combat phase."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Scourge of the Throne",
     "oracle_id": "06496a05-7f1a-402c-9594-304cd82bfefd"

@@ -227,6 +227,15 @@ export function tap(game: Game, obj: GameObject, options: { source?: ObjectId } 
   return true;
 }
 
+/** Exert a permanent (CR 701.43a): it doesn't untap during its player's next untap step, tapped or not. */
+export function exert(game: Game, obj: GameObject, by: PlayerId): boolean {
+  if (obj.supersededBy !== NO_OBJECT || obj.zone !== Zone.BATTLEFIELD) return false; // CR 701.43c
+  obj.skipsNextUntap = true;
+  obj.exertedThisTurn = true;
+  emit(game, event(EventKind.EXERTED, { objectId: obj.id, player: by }));
+  return true;
+}
+
 /** Untap a permanent (CR 701.26b), unless something says it can't untap. */
 export function untap(game: Game, obj: GameObject, options: { source?: ObjectId } = {}): boolean {
   if (obj.supersededBy !== NO_OBJECT || obj.zone !== Zone.BATTLEFIELD || !obj.tapped) return false;

@@ -889,9 +889,7 @@
   "oracle_id": "1e7bddbd-e448-4aea-9d18-b44bd45837c5"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 0,
@@ -1028,12 +1026,60 @@
       "effects": [
        {
         "$": "Effect",
-        "keywords": [
-         "drawback"
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 200,
+          "pay_cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "kind": 31,
+             "text": "pay energy"
+            }
+           ]
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "pay energy"
+         }
         ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 71,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "tap/untap"
+         }
+        ],
+        "kind": 204,
+        "text": "if you do"
+       },
+       {
+        "$": "Effect",
         "kind": 998,
-        "rule": "unread-triggered-you-may-pay",
-        "text": "you may pay {E} . If you do , untap equipped creature , then put your choice of a menace , trample , or lifelink counter on it ."
+        "rule": "keyword-counter",
+        "text": "put your choice of a menace, trample, or lifelink counter on it."
        }
       ],
       "kind": 2,
@@ -1095,47 +1141,8 @@
     "card_hash": "995a0bd86c46b356d3fea587b786667f",
     "face": 0,
     "face_name": "T-45 Power Armor",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 7,
-      "reason": "not fully consumed",
-      "remaining": [
-       "you",
-       "may",
-       "pay",
-       "{E}",
-       ".",
-       "If",
-       "you",
-       "do",
-       ",",
-       "untap",
-       "equipped",
-       "creature",
-       ",",
-       "then",
-       "put",
-       "your",
-       "choice",
-       "of",
-       "a",
-       "menace",
-       ",",
-       "trample",
-       ",",
-       "or",
-       "lifelink",
-       "counter",
-       "on",
-       "it",
-       "."
-      ],
-      "rule": "triggered",
-      "text": "At the beginning of your upkeep, you may pay {E}. If you do, untap equipped creature, then put your choice of a menace, trample, or lifelink counter on it."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "T-45 Power Armor",
     "oracle_id": "370aced9-d8bc-4abe-b648-4c62b5aee5ba"

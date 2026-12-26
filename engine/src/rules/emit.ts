@@ -10,7 +10,7 @@
  */
 
 import { event, EventKind, eventText, type GameEvent } from "../kernel/events";
-import { BoardRead, boardStateChanged, logRecord, player, playerDamagedKey, targetedCountKey, turnHistoryCountKey, turnHistoryKey, type Game } from "../kernel/game";
+import { attackedPlayerKey, BoardRead, boardStateChanged, logRecord, player, playerDamagedKey, targetedCountKey, turnHistoryCountKey, turnHistoryKey, type Game } from "../kernel/game";
 import { NO_OBJECT, NO_PLAYER } from "../kernel/ids";
 import { increaseSpeed } from "./cr100_game_concepts/player";
 import { GENERAL_TERM_EVENTS, note } from "./cr700_additional_rules/general";
@@ -68,6 +68,7 @@ function recordThisTurn(game: Game, e: GameEvent): void {
     const dealt = playerDamagedKey(e.kind, e.player);
     history.set(dealt, (history.get(dealt) ?? 0) + 1);
   }
+  if (e.kind === EventKind.ATTACKS && e.data[0] === NO_OBJECT) history.set(attackedPlayerKey(e.player, e.amount), 1);
   if (e.kind === EventKind.TARGETED) {
     // Per object, by the targeting spell or ability's controller and by anyone (CR 603.2).
     for (const who of [e.sourceController, "any"] as const) {

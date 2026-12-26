@@ -168,7 +168,6 @@
    "Equipped creature gets +2/+0 and has protection from the last chosen color.",
    "Equipped creature gets +2/+1 and has \"{T}, Unattach this: Destroy target creature.\"",
    "Equipped creature gets +2/+2, has haste, can't attack you or planeswalkers you control, and can't be sacrificed.",
-   "Equipped creature gets +3/+0 and has \"Whenever this creature attacks, you may sacrifice an artifact other than this. When you do, this creature deals damage equal to its power to target creature.\"",
    "Equipped creature gets +3/+0 and is every creature type.",
    "Equipped creature gets +3/+1 and must be blocked by an Eldrazi if able.",
    "Equipped creature gets +X/+X, where X is this Equipment's intensity.",
@@ -376,25 +375,11 @@
   ]
  },
  "copy-spell": {
-  "accepted": [
-   "Copy target instant or sorcery spell twice. You may choose new targets for the copies.",
-   "Copy target permanent spell you control three times.",
-   "When you next cast an instant or sorcery spell this turn, copy it. You may choose new targets for the copy.",
-   "When you next cast an instant or sorcery spell this turn, copy that spell twice. You may choose new targets for the copies.",
-   "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.",
-   "When you next cast an instant or sorcery spell with mana value 3 or less this turn, copy that spell. You may choose new targets for the copy.",
-   "When you next cast an instant or sorcery spell with mana value 4 or less this turn, copy that spell. You may choose new targets for the copy."
-  ],
+  "accepted": [],
   "rejected": [
-   "Copy target creature spell you control, except it isn't legendary if the spell is legendary.",
    "Copy target instant or sorcery spell that targets you. You may choose new targets for the copy.",
    "Copy target instant or sorcery spell, except that the copy is red. You may choose new targets for the copy.",
-   "Copy target spell you control that wasn't cast. You may choose new targets for the copy.",
-   "When you next cast a creature spell this turn, copy it, except the copy isn't legendary.",
-   "When you next cast a spell with {X} in its mana cost or activate an ability with {X} in its activation cost this turn, copy that spell or ability. You may choose new targets for the copy.",
-   "When you next cast an instant or sorcery spell this turn, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies.",
-   "When you next cast an instant or sorcery spell this turn, copy that spell X times. You may choose new targets for the copies.",
-   "When you next cast an instant or sorcery spell with mana value less than or equal to this creature's power this turn, copy that spell. You may choose new targets for the copy."
+   "Copy target spell you control that wasn't cast. You may choose new targets for the copy."
   ]
  },
  "counter-placement-replacement": {
@@ -520,24 +505,11 @@
   "rejected": []
  },
  "delayed-trigger-for-duration": {
-  "accepted": [
-   "Until end of turn, whenever a player taps a Swamp for mana, that player adds an additional {B}.",
-   "Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}.",
-   "Until end of turn, whenever you tap a Mountain for mana, add an additional {R}."
-  ],
+  "accepted": [],
   "rejected": [
-   "Until end of turn, whenever a Kraken, Leviathan, Merfolk, Octopus, or Serpent attacks, draw a card.",
-   "Until end of turn, whenever a Salamander deals combat damage to a player, it deals that much damage to target creature that player controls.",
-   "Until end of turn, whenever a creature deals combat damage to you, destroy that creature and create a 2/1 red Klingon Warrior creature token with haste.",
-   "Until end of turn, whenever a creature you control deals combat damage to a player, put a loyalty counter on this.",
-   "Until end of turn, whenever a creature you control with power 2 or less deals combat damage to a player, draw a card.",
-   "Until end of turn, whenever a nontoken creature dies, it perpetually gains unearth {5}.",
-   "Until end of turn, whenever a player casts an instant or sorcery spell, that player copies it and may choose new targets for the copy.",
    "Until end of turn, whenever a player gains life, that player loses 2 life for each 1 life they gained.",
    "Until end of turn, whenever one or more Gorgons and or Snakes you control deal combat damage to a player, that player loses half their life, rounded up.",
    "Until end of turn, whenever target creature deals damage, you gain that much life.",
-   "Until end of turn, whenever this deals combat damage to a player, draw two cards.",
-   "Until end of turn, whenever you cast a black spell, put a +1/+1 counter on this creature.",
    "Until your next turn, whenever a creature an opponent controls attacks, it gets -1/-0 until end of turn.",
    "Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -1/-0 until end of turn.",
    "Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -2/-0 until end of turn.",
@@ -546,11 +518,7 @@
    "Until your next turn, whenever a creature deals combat damage to this, destroy that creature.",
    "Until your next turn, whenever either of those creatures deals combat damage, you draw a card.",
    "Until your next turn, whenever one or more creatures attack one of your opponents, those creatures get +2/+2 and gain trample until end of turn.",
-   "Until your next turn, whenever you cast an instant or sorcery spell, target player mills cards equal to that spell's mana value.",
-   "until end of turn, whenever a creature an opponent controls is dealt damage, destroy it.",
-   "until end of turn, whenever a creature you control deals combat damage to a player, investigate.",
-   "until end of turn, whenever a nontoken creature you control dies, create a number of 1/1 green Saproling creature tokens equal to that creature's power.",
-   "until end of turn, whenever another creature dies, this creature deals 1 damage to each non-Wall creature."
+   "Until your next turn, whenever you cast an instant or sorcery spell, target player mills cards equal to that spell's mana value."
   ]
  },
  "discards-counted-cards": {
@@ -672,10 +640,8 @@
    "This creature enters with your choice of a flying counter or a first strike counter on it.",
    "this enters with a +1/+1 counter on it for each mana spent to cast it.",
    "this enters with a +1/+1 counter on it for each other red creature you control and a +1/+1 counter on it for each other green creature you control.",
-   "this enters with a loyalty counter on it for each time you've cast a commander from the command zone this game.",
    "this enters with an additional loyalty counter on it for each instant and sorcery spell you've cast this turn.",
    "this enters with twice X +1/+1 counters on it.",
-   "this enters with two +1/+1 counters on it for each time you've cast your commander from the command zone this game.",
    "this enters with your choice of a +1/+1, first strike, or vigilance counter on it."
   ]
  },

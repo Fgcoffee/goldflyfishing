@@ -449,6 +449,7 @@ def parse_trigger(stream: Stream) -> TriggerCondition | None:
             return condition
     if condition is None:
         return None
+    condition = _first_time_for_this(stream, condition)
     condition = _while_it_has_counters(stream, condition)
     condition = _while_monarch(stream, condition)
 
@@ -499,6 +500,28 @@ def parse_trigger(stream: Stream) -> TriggerCondition | None:
             )
         condition = replace(condition, intervening_if=intervening)
     stream.skip_punct(",")
+    return condition
+
+
+def _first_time_for_this(stream: Stream, condition: TriggerCondition) -> TriggerCondition:
+    """"Whenever this deals combat damage to a player *for the first time each
+    turn*" (Raphael, Tag Team Tough): of what happens to this one object, the
+    first time is the only time it triggers (CR 603.2). Not with an "if"
+    after it, which the first time can fail and a later one meet, nor of a
+    player's events, which can have come before this did."""
+    from dataclasses import replace
+
+    if (
+        condition.ordinal
+        or condition.once_each_turn
+        or condition.alternatives
+        or not any(who is not None and who.source_only for who in (condition.subject, condition.source))
+    ):
+        return condition
+    mark = stream.mark()
+    if stream.accept_phrase("for the first time each turn") and stream.at(",") and stream.peek(1).lower != "if":
+        return replace(condition, once_each_turn=True)
+    stream.reset(mark)
     return condition
 
 
@@ -1419,7 +1442,23 @@ def _step_words(stream: Stream) -> TriggerCondition | None:
 def _step_trigger(stream: Stream) -> TriggerCondition | None:
     """"At the beginning of your upkeep" and friends."""
     mark = stream.mark()
-    if not stream.accept_phrase("the beginning of"):
+    if stream.accept_phrase("end of combat") or stream.accept_phrase("the end of combat"):
+        # The end of combat step (CR 511.1), yours or every one.
+        from ..rules.kernel.enums import Step
+
+        yours = stream.accept_phrase("on your turn")
+        if not stream.at(","):
+            stream.reset(mark)
+            return None
+
+        return TriggerCondition(
+            event_kinds=frozenset({EventKind.STEP_BEGAN}),
+            steps=frozenset({Step.END_OF_COMBAT}),
+            players=YOU if yours else None,
+            text="at end of combat",
+        )
+    if not stream.accept_phrase("the beginning of") or stream.at_phrase("each combat this turn"):
+        # (The latter is set up by a spell: ``delayed_abilities``.)
         stream.reset(mark)
         return None
 

@@ -1977,49 +1977,34 @@
         "children": [
          {
           "$": "Effect",
-          "is_targeted": true,
-          "players": {
-           "$": "PlayerFilter",
-           "scope": 5
+          "kind": 32,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
           },
-          "text": "choose target"
-         },
-         {
-          "$": "Effect",
-          "children": [
-           {
-            "$": "Effect",
-            "kind": 32,
-            "targets": {
-             "$": "ObjectFilter",
-             "remembered": true
-            },
-            "text": "return to hand"
-           }
-          ],
-          "kind": 6,
-          "pay_cost": {
-           "$": "Cost",
-           "components": [
-            {
-             "$": "CostComponent",
-             "amount": {
-              "$": "Value",
-              "constant": 3
-             },
-             "kind": 30,
-             "text": "pay life"
-            }
-           ]
-          },
-          "players": {
-           "$": "PlayerFilter",
-           "scope": 13008
-          },
-          "text": "unless target opponent pays pay 3 life"
+          "text": "return to hand"
          }
         ],
-        "kind": 0,
+        "is_targeted": true,
+        "kind": 6,
+        "pay_cost": {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "amount": {
+            "$": "Value",
+            "constant": 3
+           },
+           "kind": 30,
+           "text": "pay life"
+          }
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 5
+        },
         "text": "unless target opponent pays pay 3 life"
        }
       ],

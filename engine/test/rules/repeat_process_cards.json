@@ -1,0 +1,1644 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 628,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Torment of Hailfire",
+     "oracle_text": "Repeat the following process X times. Each opponent loses 3 life unless that player sacrifices a nonland permanent of their choice or discards a card.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Torment of Hailfire",
+   "oracle_id": "30a0a6c2-1fbb-4784-ab96-22611d57e62c",
+   "scryfall_uri": "https://scryfall.com/card/hou/77/torment-of-hailfire?utm_source=api"
+  },
+  "card_hash": "6f636af86cc694075c8ebef55a0e4a65",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 1
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 3
+            },
+            "kind": 52,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 12
+            },
+            "text": "lose life"
+           }
+          ],
+          "kind": 6,
+          "pay_cost": {
+           "$": "Cost",
+           "choices": [
+            {
+             "$": "Cost",
+             "components": [
+              {
+               "$": "CostComponent",
+               "amount": {
+                "$": "Value",
+                "constant": 1
+               },
+               "filter": {
+                "$": "ObjectFilter",
+                "count": {
+                 "$": "Value",
+                 "constant": 1
+                },
+                "types_none": 16
+               },
+               "kind": 10,
+               "text": "sacrifices 1 nonland"
+              }
+             ]
+            },
+            {
+             "$": "Cost",
+             "components": [
+              {
+               "$": "CostComponent",
+               "amount": {
+                "$": "Value",
+                "constant": 1
+               },
+               "filter": {
+                "$": "ObjectFilter",
+                "count": {
+                 "$": "Value",
+                 "constant": 1
+                },
+                "zones": {
+                 "$set": []
+                }
+               },
+               "kind": 11,
+               "text": "discards 1 object"
+              }
+             ]
+            }
+           ]
+          },
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 3
+          },
+          "text": "unless each opponent pays {0}"
+         }
+        ],
+        "kind": 2,
+        "text": "repeat that many times"
+       }
+      ],
+      "kind": 0,
+      "text": "Repeat the following process X times. Each opponent loses 3 life unless that player sacrifices a nonland permanent of their choice or discards a card."
+     }
+    ],
+    "card_hash": "6f636af86cc694075c8ebef55a0e4a65",
+    "face": 0,
+    "face_name": "Torment of Hailfire",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Torment of Hailfire",
+    "oracle_id": "30a0a6c2-1fbb-4784-ab96-22611d57e62c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Torment of Hailfire",
+  "oracle_id": "30a0a6c2-1fbb-4784-ab96-22611d57e62c"
+ },
+ {
+  "bracket": [
+   "game_changer"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 1364,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Ad Nauseam",
+     "oracle_text": "Reveal the top card of your library and put that card into your hand. You lose life equal to its mana value. You may repeat this process any number of times.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Ad Nauseam",
+   "oracle_id": "981b0e21-e5e6-4a1e-bfde-679d56623f7f",
+   "scryfall_uri": "https://scryfall.com/card/2xm/76/ad-nauseam?utm_source=api"
+  },
+  "card_hash": "892259290c2e4e124ba61e89996d3c1c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "keywords": [
+           "reveal"
+          ],
+          "kind": 10001,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "reveal the top"
+         },
+         {
+          "$": "Effect",
+          "kind": 28,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "put into a zone",
+          "zone": 1
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "remembered": true
+           },
+           "kind": 5
+          },
+          "kind": 52,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "lose life"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "keywords": [
+             "any number of times"
+            ],
+            "kind": 608202,
+            "text": "repeat this process"
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         }
+        ],
+        "kind": 608201,
+        "text": "a process that may be repeated"
+       }
+      ],
+      "kind": 0,
+      "text": "Reveal the top card of your library and put that card into your hand. You lose life equal to its mana value. You may repeat this process any number of times."
+     }
+    ],
+    "card_hash": "892259290c2e4e124ba61e89996d3c1c",
+    "face": 0,
+    "face_name": "Ad Nauseam",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ad Nauseam",
+    "oracle_id": "981b0e21-e5e6-4a1e-bfde-679d56623f7f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ad Nauseam",
+  "oracle_id": "981b0e21-e5e6-4a1e-bfde-679d56623f7f"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 1612,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Cultivator Colossus",
+     "oracle_text": "Trample\nCultivator Colossus's power and toughness are each equal to the number of lands you control.\nWhen this creature enters, you may put a land card from your hand onto the battlefield tapped. If you do, draw a card and repeat this process.",
+     "power": "*",
+     "toughness": "*",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Plant",
+       "Beast"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 7,
+   "name": "Cultivator Colossus",
+   "oracle_id": "4d8505d3-c8a1-4850-95d4-5ddb8ad49770",
+   "scryfall_uri": "https://scryfall.com/card/inr/190/cultivator-colossus?utm_source=api"
+  },
+  "card_hash": "e57b792f8d154541c296a82ab1b1a0d6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "types_all": 16
+         },
+         "kind": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "types_all": 16
+         },
+         "kind": 2
+        },
+        "duration": 0,
+        "kind": 141,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "cda: power and toughness equal to the number of all land you control"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      "is_characteristic_defining": true,
+      "kind": 3,
+      "text": "its power and toughness are each equal to the number of lands you control."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "keywords": [
+             "tapped"
+            ],
+            "kind": 33,
+            "targets": {
+             "$": "ObjectFilter",
+             "count": {
+              "$": "Value",
+              "constant": 1
+             },
+             "owner": 1,
+             "types_all": 16,
+             "zones": {
+              "$set": [
+               1
+              ]
+             }
+            },
+            "text": "put onto the battlefield",
+            "zone": 2
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 20,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "draw"
+           },
+           {
+            "$": "Effect",
+            "keywords": [
+             "any number of times"
+            ],
+            "kind": 608202,
+            "text": "repeat this process"
+           }
+          ],
+          "kind": 204,
+          "text": "if you do"
+         }
+        ],
+        "kind": 608201,
+        "text": "a process that may be repeated"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, you may put a land card from your hand onto the battlefield tapped. If you do, draw a card and repeat this process.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "e57b792f8d154541c296a82ab1b1a0d6",
+    "face": 0,
+    "face_name": "Cultivator Colossus",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Cultivator Colossus",
+    "oracle_id": "4d8505d3-c8a1-4850-95d4-5ddb8ad49770"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Cultivator Colossus",
+  "oracle_id": "4d8505d3-c8a1-4850-95d4-5ddb8ad49770"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1828,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Vigilance"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Claim Jumper",
+     "oracle_text": "Vigilance\nWhen this creature enters, if an opponent controls more lands than you, you may search your library for a Plains card and put it onto the battlefield tapped. Then if an opponent controls more lands than you, repeat this process once. If you search your library this way, shuffle.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Rabbit",
+       "Mercenary"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Claim Jumper",
+   "oracle_id": "18f0cd0b-3e4f-4637-a62e-75dd1b2f3fce",
+   "scryfall_uri": "https://scryfall.com/card/soc/140/claim-jumper?utm_source=api"
+  },
+  "card_hash": "a7794ab526e83e59bd5b11bb9d1fcc61",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Vigilance",
+      "kind": 3,
+      "text": "Vigilance"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "keywords": [
+             "tapped"
+            ],
+            "kind": 23,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "targets": {
+             "$": "ObjectFilter",
+             "count": {
+              "$": "Value",
+              "constant": 1
+             },
+             "subtypes_all": [
+              "Plains"
+             ],
+             "zones": {
+              "$set": []
+             }
+            },
+            "text": "search library",
+            "zone": 2
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 608202,
+            "text": "repeat this process once"
+           },
+           {
+            "$": "Effect",
+            "text": "the search shuffles"
+           }
+          ],
+          "condition": {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 4,
+            "value": {
+             "$": "Value",
+             "filter": {
+              "$": "ObjectFilter",
+              "controller": 1,
+              "types_all": 16
+             },
+             "kind": 2
+            }
+           },
+           "filter": {
+            "$": "ObjectFilter",
+            "types_all": 16
+           },
+           "kind": 19,
+           "players": {
+            "$": "PlayerFilter",
+            "scope": 1
+           },
+           "text": "an opponent controls more all land than you"
+          },
+          "kind": 1,
+          "text": "if"
+         }
+        ],
+        "kind": 608201,
+        "text": "a process that may be repeated"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, if an opponent controls more lands than you, you may search your library for a Plains card and put it onto the battlefield tapped. Then if an opponent controls more lands than you, repeat this process once. If you search your library this way, shuffle.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 4,
+         "value": {
+          "$": "Value",
+          "filter": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 16
+          },
+          "kind": 2
+         }
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "types_all": 16
+        },
+        "kind": 19,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 1
+        },
+        "text": "an opponent controls more all land than you"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "a7794ab526e83e59bd5b11bb9d1fcc61",
+    "face": 0,
+    "face_name": "Claim Jumper",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Claim Jumper",
+    "oracle_id": "18f0cd0b-3e4f-4637-a62e-75dd1b2f3fce"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Claim Jumper",
+  "oracle_id": "18f0cd0b-3e4f-4637-a62e-75dd1b2f3fce"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 3817,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       },
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Another Round",
+     "oracle_text": "Exile any number of creatures you control, then return them to the battlefield under their owner's control. Then repeat this process X more times.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Another Round",
+   "oracle_id": "8095ca78-db19-4724-a6ff-eacc85fa2274",
+   "scryfall_uri": "https://scryfall.com/card/otj/1/another-round?utm_source=api"
+  },
+  "card_hash": "ef4f8e28ece7c10310e8c86a636086d8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 30,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4,
+           "up_to": true
+          },
+          "text": "exile"
+         },
+         {
+          "$": "Effect",
+          "kind": 33,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "return",
+          "under_owners_control": true,
+          "zone": 2
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 1
+          },
+          "kind": 608202,
+          "text": "repeat this process"
+         }
+        ],
+        "kind": 608201,
+        "text": "a process that may be repeated"
+       }
+      ],
+      "kind": 0,
+      "text": "Exile any number of creatures you control, then return them to the battlefield under their owner's control. Then repeat this process X more times."
+     }
+    ],
+    "card_hash": "ef4f8e28ece7c10310e8c86a636086d8",
+    "face": 0,
+    "face_name": "Another Round",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Another Round",
+    "oracle_id": "8095ca78-db19-4724-a6ff-eacc85fa2274"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Another Round",
+  "oracle_id": "8095ca78-db19-4724-a6ff-eacc85fa2274"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8131,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 8,
+        "kind": 0,
+        "text": "{8}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Primal Surge",
+     "oracle_text": "Exile the top card of your library. If it's a permanent card, you may put it onto the battlefield. If you do, repeat this process.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 10,
+   "name": "Primal Surge",
+   "oracle_id": "44b12ccc-81cb-4ec1-891e-4bf706e53aa4",
+   "scryfall_uri": "https://scryfall.com/card/avr/189/primal-surge?utm_source=api"
+  },
+  "card_hash": "805e28990a528a5ee91d723a362e4ba0",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 30,
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "from_top": 1,
+           "owner": 1,
+           "zones": {
+            "$set": [
+             0
+            ]
+           }
+          },
+          "text": "exile"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "children": [
+             {
+              "$": "Effect",
+              "kind": 33,
+              "targets": {
+               "$": "ObjectFilter",
+               "remembered": true
+              },
+              "text": "put onto the battlefield",
+              "zone": 2
+             }
+            ],
+            "kind": 4,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "may"
+           },
+           {
+            "$": "Effect",
+            "children": [
+             {
+              "$": "Effect",
+              "keywords": [
+               "any number of times"
+              ],
+              "kind": 608202,
+              "text": "repeat this process"
+             }
+            ],
+            "kind": 204,
+            "text": "if you do"
+           }
+          ],
+          "condition": {
+           "$": "Condition",
+           "filter": {
+            "$": "ObjectFilter",
+            "remembered": true,
+            "types_any": 63,
+            "zones": {
+             "$set": []
+            }
+           },
+           "kind": 18,
+           "text": "it is ..."
+          },
+          "kind": 1,
+          "text": "if"
+         }
+        ],
+        "kind": 608201,
+        "text": "a process that may be repeated"
+       }
+      ],
+      "kind": 0,
+      "text": "Exile the top card of your library. If it's a permanent card, you may put it onto the battlefield. If you do, repeat this process."
+     }
+    ],
+    "card_hash": "805e28990a528a5ee91d723a362e4ba0",
+    "face": 0,
+    "face_name": "Primal Surge",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Primal Surge",
+    "oracle_id": "44b12ccc-81cb-4ec1-891e-4bf706e53aa4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Primal Surge",
+  "oracle_id": "44b12ccc-81cb-4ec1-891e-4bf706e53aa4"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 22,
+   "commander_legal": true,
+   "edhrec_rank": 10393,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 22,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Zimone and Dina",
+     "oracle_text": "Whenever you draw your second card each turn, target opponent loses 2 life and you gain 2 life.\n{T}, Sacrifice another creature: Draw a card. You may put a land card from your hand onto the battlefield tapped. If you control eight or more lands, repeat this process once.",
+     "power": "3",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Dryad"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Zimone and Dina",
+   "oracle_id": "5bc66b18-22ac-4138-b527-fa711116e298",
+   "scryfall_uri": "https://scryfall.com/card/mom/257/zimone-and-dina?utm_source=api"
+  },
+  "card_hash": "b48b121044a2b4a0afff3d6e5705627e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 52,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 5
+        },
+        "text": "lose life"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 51,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "gain life"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you draw your second card each turn, target opponent loses 2 life and you gain 2 life.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         80
+        ]
+       },
+       "ordinal": 2,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "whenever a player draws"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "other_than_source": true,
+          "types_all": 4
+         },
+         "kind": 10,
+         "text": "sacrifice"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "keywords": [
+             "tapped"
+            ],
+            "kind": 33,
+            "targets": {
+             "$": "ObjectFilter",
+             "count": {
+              "$": "Value",
+              "constant": 1
+             },
+             "owner": 1,
+             "types_all": 16,
+             "zones": {
+              "$set": [
+               1
+              ]
+             }
+            },
+            "text": "put onto the battlefield",
+            "zone": 2
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 608202,
+            "text": "repeat this process once"
+           }
+          ],
+          "condition": {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 8
+            }
+           },
+           "filter": {
+            "$": "ObjectFilter",
+            "controller": 1,
+            "types_all": 16
+           },
+           "kind": 5,
+           "text": "you control ..."
+          },
+          "kind": 1,
+          "text": "if"
+         }
+        ],
+        "kind": 608201,
+        "text": "a process that may be repeated"
+       }
+      ],
+      "kind": 1,
+      "text": "{T}, Sacrifice another creature: Draw a card. You may put a land card from your hand onto the battlefield tapped. If you control eight or more lands, repeat this process once."
+     }
+    ],
+    "card_hash": "b48b121044a2b4a0afff3d6e5705627e",
+    "face": 0,
+    "face_name": "Zimone and Dina",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Zimone and Dina",
+    "oracle_id": "5bc66b18-22ac-4138-b527-fa711116e298"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Zimone and Dina",
+  "oracle_id": "5bc66b18-22ac-4138-b527-fa711116e298"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 22045,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Countryside Crusher",
+     "oracle_text": "At the beginning of your upkeep, reveal the top card of your library. If it's a land card, put it into your graveyard and repeat this process.\nWhenever a land card is put into your graveyard from anywhere, put a +1/+1 counter on this creature.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant",
+       "Warrior"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Countryside Crusher",
+   "oracle_id": "1636c4d2-f699-4af7-8508-dbce2f0b7b52",
+   "scryfall_uri": "https://scryfall.com/card/mma/108/countryside-crusher?utm_source=api"
+  },
+  "card_hash": "09c98fff079cc4220207473507100658",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "keywords": [
+           "reveal"
+          ],
+          "kind": 10001,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "reveal the top"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 28,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "put into a zone",
+            "zone": 3
+           },
+           {
+            "$": "Effect",
+            "keywords": [
+             "any number of times"
+            ],
+            "kind": 608202,
+            "text": "repeat this process"
+           }
+          ],
+          "condition": {
+           "$": "Condition",
+           "filter": {
+            "$": "ObjectFilter",
+            "remembered": true,
+            "types_all": 16,
+            "zones": {
+             "$set": []
+            }
+           },
+           "kind": 18,
+           "text": "it is ..."
+          },
+          "kind": 1,
+          "text": "if"
+         }
+        ],
+        "kind": 608201,
+        "text": "a process that may be repeated"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your upkeep, reveal the top card of your library. If it's a land card, put it into your graveyard and repeat this process.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of upkeep"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a land card is put into your graveyard from anywhere, put a +1/+1 counter on this creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         4
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "owner": 1,
+        "types_all": 16,
+        "zones": {
+         "$set": []
+        }
+       },
+       "text": "whenever something is put into a graveyard",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "09c98fff079cc4220207473507100658",
+    "face": 0,
+    "face_name": "Countryside Crusher",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Countryside Crusher",
+    "oracle_id": "1636c4d2-f699-4af7-8508-dbce2f0b7b52"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Countryside Crusher",
+  "oracle_id": "1636c4d2-f699-4af7-8508-dbce2f0b7b52"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 22,
+   "commander_legal": true,
+   "edhrec_rank": 9348,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 22,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Sin, Spira's Punishment",
+     "oracle_text": "Flying\nWhenever Sin enters or attacks, exile a permanent card from your graveyard at random, then create a tapped token that's a copy of that card. If the exiled card is a land card, repeat this process.",
+     "power": "7",
+     "toughness": "7",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Leviathan",
+       "Avatar"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 7,
+   "name": "Sin, Spira's Punishment",
+   "oracle_id": "3bcc378c-4470-4757-a0d5-025a32c918ea",
+   "scryfall_uri": "https://scryfall.com/card/fin/242/sin-spiras-punishment?utm_source=api"
+  },
+  "card_hash": "d9814985867326c368d9f88ed9800a8a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 30,
+          "targets": {
+           "$": "ObjectFilter",
+           "at_random": true,
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "owner": 1,
+           "types_any": 63,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "text": "exile"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "create a token copy",
+          "token": {
+           "$": "TokenSpec",
+           "copy_of": {
+            "$": "ObjectFilter",
+            "remembered": true
+           },
+           "enters_tapped": true
+          }
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "keywords": [
+             "any number of times"
+            ],
+            "kind": 608202,
+            "text": "repeat this process"
+           }
+          ],
+          "condition": {
+           "$": "Condition",
+           "filter": {
+            "$": "ObjectFilter",
+            "remembered": true,
+            "types_all": 16,
+            "zones": {
+             "$set": []
+            }
+           },
+           "kind": 18,
+           "text": "a state condition"
+          },
+          "kind": 1,
+          "text": "if"
+         }
+        ],
+        "kind": 608201,
+        "text": "a process that may be repeated"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this enters or attacks, exile a permanent card from your graveyard at random, then create a tapped token that's a copy of that card. If the exiled card is a land card, repeat this process.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1,
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this does one of two things"
+      }
+     }
+    ],
+    "card_hash": "d9814985867326c368d9f88ed9800a8a",
+    "face": 0,
+    "face_name": "Sin, Spira's Punishment",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sin, Spira's Punishment",
+    "oracle_id": "3bcc378c-4470-4757-a0d5-025a32c918ea"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sin, Spira's Punishment",
+  "oracle_id": "3bcc378c-4470-4757-a0d5-025a32c918ea"
+ }
+]

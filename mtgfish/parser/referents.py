@@ -73,6 +73,7 @@ _ANSWERS_PLAYERS = frozenset(
         EffectKind.OPTIONAL,
         EffectKind.PAY_COST,
         EffectKind.PLAYER_LOSES,
+        EffectKind.RETURN_TO_HAND,
         EffectKind.PUT_ONTO_BATTLEFIELD,
         EffectKind.RESTRICTION,
         EffectKind.REVEAL,
@@ -786,7 +787,9 @@ def _advance(effect: Effect, state: _State) -> None:
         # "Deals 3 damage to target player or planeswalker. That player or
         # that planeswalker's controller discards two cards."
         state.player = PlayerFilter(PlayerScope.CHOSEN_PLAYER)
-    if players is not None:
+    if kind is EffectKind.CHOOSE_PLAYER:
+        state.player = PlayerFilter(PlayerScope.CHOSEN_PLAYER)
+    elif players is not None:
         scope = players.scope
         if scope in _SINGLE_BOUND:
             state.player = players

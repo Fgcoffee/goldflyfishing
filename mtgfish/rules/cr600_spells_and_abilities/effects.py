@@ -175,6 +175,12 @@ class EffectKind(IntEnum):
     EXTRA_TURN = 170
     EXTRA_PHASE = 171
     EXTRA_STEP = 172
+    #: "At the beginning of *that combat*, ...", "only land creatures can
+    #: attack during *that combat phase*": the children are carried out as
+    #: the extra combat phase this resolution just added begins (CR 500.8) -
+    #: a delayed trigger waiting for that beginning, or a restriction for
+    #: that phase only.
+    IN_EXTRA_PHASE = 5003
     SKIP_STEP = 173
     END_TURN = 174
     UNTAP_STEP_SKIP = 175
@@ -194,7 +200,22 @@ class EffectKind(IntEnum):
     #: of its own ("target player gets two rad counters"): ``counter_type`` is
     #: the kind, ``amount`` how many, ``players`` who.
     ADD_PLAYER_COUNTERS = 258
+    #: CR 701.38: each player votes, from the controller on, for one of the
+    #: ``keywords`` or one of the ``targets`` (the most voted for remembered).
     VOTE = 196
+    #: "For each money vote, ...": ``children`` once per vote for the choice
+    #: ``keywords`` names, the voter being "that player".
+    FOR_EACH_VOTE = 701383
+    #: "Repeat this process": ``children`` are the process, and the
+    #: ``REPEAT_PROCESS`` among them sends it back to the first of them, at
+    #: most ``amount`` times ("once", "six more times").
+    PROCESS = 608201
+    REPEAT_PROCESS = 608202
+    #: "Choose an opponent.": one of ``players``, whom the controller chooses
+    #: (at random, if ``keywords`` says so); "that player" from then on.
+    CHOOSE_PLAYER = 608203
+    #: Static: "While voting, you may vote an additional time" (CR 701.38d).
+    EXTRA_VOTE = 701384
     VENTURE = 197
     RING_TEMPTS = 198
     #: CR 702.179a: "Start your engines!" - if the player has no speed, it

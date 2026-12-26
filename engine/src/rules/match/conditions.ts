@@ -9,7 +9,7 @@
 import type { Condition, ObjectFilter, PlayerFilter } from "../../ir";
 import { CardType, Phase, Step, Zone } from "../../kernel/enums";
 import { EventKind, looksBackInTime, type GameEvent } from "../../kernel/events";
-import { BoardRead, drawStepStartKey, noteBoardRead, player as playerOf, turnHistoryCountKey, turnHistoryKey, type Game } from "../../kernel/game";
+import { BoardRead, COMBAT_PHASES_KEY, drawStepStartKey, noteBoardRead, player as playerOf, turnHistoryCountKey, turnHistoryKey, type Game } from "../../kernel/game";
 import { counterCount, type GameObject } from "../../kernel/gameobject";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { hasType } from "../cr200_parts_of_a_card/characteristics";
@@ -315,6 +315,10 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
       const e = options.event ?? null;
       return attackingTheMostLife(game, e !== null && e.kind === EventKind.ATTACKS ? e.objectId : source);
     }
+    case ConditionKind.FIRST_COMBAT_PHASE:
+      return game.phase === Phase.COMBAT && (game.turnHistory.get(COMBAT_PHASES_KEY) ?? 0) <= 1;
+    case ConditionKind.ATTACKED_WITH_TOTAL_POWER:
+      return constraint != null && controller === game.activePlayer && compare(constraint.comparison, (combatOf(game)?.declaredPower ?? 0), expectedValue());
     case ConditionKind.EVENT_PLAYERS_TURN: {
       // "during their turn": the trigger event's player is the active player (CR 102.1).
       const e = options.event ?? null;

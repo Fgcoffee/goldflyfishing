@@ -163,8 +163,8 @@ export interface Game {
   costPaidLastKnown: Map<ObjectId, unknown>;
   /** CR 702.192a: resolutions by "controller|lower-cased name". */
   spellResolutions: Map<string, number>;
-  /** CR 701.34: the last vote's tally, choice -> votes. */
-  lastVote: Map<number, number>;
+  /** CR 701.38: what each player voted for in the last vote: the words, or the ids of the objects. */
+  lastVote: ReadonlyMap<PlayerId, readonly string[]>;
   combat: unknown;
   commandersAwaitingZoneChoice: ObjectId[];
   dayNight: boolean | null;
@@ -174,7 +174,7 @@ export interface Game {
   skippedSteps: Set<Step>;
   extraTurns: PlayerId[];
   /** CR 500.8, 500.9: queued extra phases and steps; the latest goes first. */
-  extraPhases: Phase[];
+  extraPhases: (Phase | ExtraPhase)[];
   extraSteps: Step[];
   /** CR 727: a restart was requested, and who goes first in the new game. */
   restartRequested: boolean;
@@ -399,6 +399,22 @@ export function cloneGame(game: Game): Game {
     solvedPermanents: new Set(game.solvedPermanents),
   };
 }
+
+/** An extra phase with something said about it: when it comes, or what happens in it. */
+export interface ExtraPhase {
+  readonly phase: Phase;
+  /** "After the second main phase this turn" (World at War): the nth main phase, or 0 for the current phase. */
+  readonly afterMain: number;
+  /** "At the beginning of that combat, ...": carried out as the phase begins. */
+  readonly riders: readonly { readonly effects: readonly unknown[]; readonly source: ObjectId; readonly controller: PlayerId; readonly remembered: readonly ObjectId[] }[];
+}
+
+export const extraPhase = (e: Phase | ExtraPhase): ExtraPhase => (typeof e === "object" ? e : { phase: e, afterMain: 0, riders: [] });
+
+/** How many combat phases have begun this turn. */
+export const COMBAT_PHASES_KEY = "combat phases";
+/** Set when `by` attacked `player` with a creature this turn: the player, not a planeswalker of theirs (CR 508.6). */
+export const attackedPlayerKey = (by: PlayerId, player: PlayerId): string => `${by}|attacked|${player}`;
 
 export function turnHistoryKey(kind: number, player: PlayerId): string {
   return `${kind}|${player}`;
