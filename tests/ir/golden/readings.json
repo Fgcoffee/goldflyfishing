@@ -336,7 +336,7 @@
   },
   {
    "oracle": "{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type, and that spell can't be countered.",
-   "understood": "Pay {T} (mana ability - does not use the stack): you adds 1 mana of any color (spend only on 1 creature of the chosen type that is a spell in stack), then object (whatever was just referred to) in stack can't be_countered."
+   "understood": "Pay {T} (mana ability - does not use the stack): you adds 1 mana of any color (spend only to cast a creature spell of the chosen type), then object (whatever was just referred to) in stack can't be_countered."
   }
  ],
  "Caves of Koilos": [
@@ -528,7 +528,7 @@
   },
   {
    "oracle": "{T}: Add one mana of any color. Spend this mana only to cast a legendary spell, and that spell can't be countered.",
-   "understood": "Pay {T} (mana ability - does not use the stack): you adds 1 mana of any color (spend only on 1 legendary that is a spell in stack), then object (whatever was just referred to) in stack can't be_countered."
+   "understood": "Pay {T} (mana ability - does not use the stack): you adds 1 mana of any color (spend only to cast a legendary spell), then object (whatever was just referred to) in stack can't be_countered."
   }
  ],
  "Demonic Tutor": [
@@ -2182,7 +2182,7 @@
   },
   {
    "oracle": "{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type.",
-   "understood": "Pay {T} (mana ability - does not use the stack): you adds 1 mana of any color (spend only on 1 creature of the chosen type that is a spell in stack)."
+   "understood": "Pay {T} (mana ability - does not use the stack): you adds 1 mana of any color (spend only to cast a creature spell of the chosen type)."
   }
  ],
  "Underground River": [

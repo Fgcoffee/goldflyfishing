@@ -67,7 +67,7 @@
    "face": 0,
    "face_name": "Shang-Chi, Master of Kung Fu",
    "card_hash": "81c1f8a86cda70576b9eb7f079d6d7c1",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -88,9 +88,27 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-activated-of-creature-sources",
-       "text": "of creature sources ."
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "mana_restriction": {
+        "$": "SpendOnlyOn",
+        "key": "to activate abilities of creature sources",
+        "abilities": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "zones": {
+          "$set": []
+         }
+        }
+       },
+       "colors": 31,
+       "text": "add mana of any color"
       }
      ],
      "text": "{T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.",
@@ -103,27 +121,12 @@
         "text": "{T}"
        }
       ]
-     }
+     },
+     "is_mana_ability": true
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "{T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.",
-     "reason": "not fully consumed",
-     "consumed": 15,
-     "remaining": [
-      "of",
-      "creature",
-      "sources",
-      "."
-     ],
-     "rule": "activated"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

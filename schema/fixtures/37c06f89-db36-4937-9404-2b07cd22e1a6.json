@@ -55,7 +55,7 @@
    "face": 0,
    "face_name": "Dawn's Truce",
    "card_hash": "19da6f2dde58d8125d3f46e15713a504",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -130,45 +130,83 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-plain-if-the-gift",
-       "text": "If the gift was promised , permanents you control also gain indestructible until end of turn ."
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 143,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "duration": 1,
+         "granted_abilities": [
+          {
+           "$": "Ability",
+           "kind": 3,
+           "text": "hexproof",
+           "keyword": "hexproof"
+          }
+         ],
+         "text": "you gain hexproof"
+        },
+        {
+         "$": "Effect",
+         "kind": 143,
+         "targets": {
+          "$": "ObjectFilter",
+          "controller": 1
+         },
+         "duration": 1,
+         "granted_abilities": [
+          {
+           "$": "Ability",
+           "kind": 3,
+           "text": "hexproof",
+           "keyword": "hexproof"
+          }
+         ],
+         "text": "those permanents gain hexproof"
+        }
+       ],
+       "text": "you and your permanents gain hexproof"
+      },
+      {
+       "$": "Effect",
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 14,
+        "keyword": "gift",
+        "text": "the gift was promised"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 143,
+         "targets": {
+          "$": "ObjectFilter",
+          "controller": 1
+         },
+         "duration": 1,
+         "granted_abilities": [
+          {
+           "$": "Ability",
+           "kind": 3,
+           "text": "indestructible",
+           "keyword": "indestructible"
+          }
+         ],
+         "text": "gains indestructible"
+        }
+       ],
+       "text": "if"
       }
      ],
      "text": "You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you control also gain indestructible until end of turn."
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you control also gain indestructible until end of turn.",
-     "reason": "not fully consumed",
-     "consumed": 12,
-     "remaining": [
-      "If",
-      "the",
-      "gift",
-      "was",
-      "promised",
-      ",",
-      "permanents",
-      "you",
-      "control",
-      "also",
-      "gain",
-      "indestructible",
-      "until",
-      "end",
-      "of",
-      "turn",
-      "."
-     ],
-     "rule": "plain"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

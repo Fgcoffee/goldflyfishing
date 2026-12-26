@@ -49,7 +49,7 @@
    "face": 0,
    "face_name": "Into the Flood Maw",
    "card_hash": "96600a460f3bb7f24149a0985eaa0547",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -140,20 +140,40 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 32,
-       "targets": {
-        "$": "ObjectFilter",
-        "types_all": 4,
-        "controller": 2
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 14,
+        "keyword": "gift",
+        "text": "the gift was promised"
        },
-       "is_targeted": true,
-       "text": "return to hand"
-      },
-      {
-       "$": "Effect",
-       "kind": 998,
-       "rule": "unread-inert-if-would-instead",
-       "text": "if ... would ..., ... instead"
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 32,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_none": 16,
+          "controller": 2
+         },
+         "is_targeted": true,
+         "text": "return to hand"
+        }
+       ],
+       "otherwise": [
+        {
+         "$": "Effect",
+         "kind": 32,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "controller": 2
+         },
+         "is_targeted": true,
+         "text": "return to hand"
+        }
+       ],
+       "text": "if ... instead"
       }
      ],
      "text": "Return target creature an opponent controls to its owner's hand. If the gift was promised, instead return target nonland permanent an opponent controls to its owner's hand."
