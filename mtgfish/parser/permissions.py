@@ -145,7 +145,8 @@ def _read(stream: Stream) -> Effect | None:
         if not named or any(spec is None for _, spec in entries):
             return None
         named, entries = False, [(act, _from(spec, looked)) for act, spec in entries]
-    if named and uses == 0 and one and all(spec is not None for _, spec in entries):
+    one = one and uses == 0 and all(spec is not None for _, spec in entries)
+    if named and one:
         uses = 1  # "you may cast *a* spell from among those cards"
 
     free = _free(stream)
@@ -154,6 +155,10 @@ def _read(stream: Stream) -> Effect | None:
         duration = _duration(stream)
     free = free or _free(stream)
     any_mana = _any_mana(stream)
+    if named and all(spec is None for _, spec in entries):
+        only = _if_its(stream)
+        if only is not None:
+            entries = [(act, only) for act, _ in entries]
     if not _ends(stream):
         return None
     riders = _riders(stream)
@@ -177,6 +182,10 @@ def _read(stream: Stream) -> Effect | None:
         # something else that isn't read here.
         return None
 
+    if one and duration is not Duration.PERMANENT:
+        # "Until end of turn, you may cast a creature spell from among cards
+        # exiled with this artifact" (Idol of Endurance): that one.
+        uses = 1
     text = "may play from elsewhere"
     restrictions = tuple(
         Restriction(
@@ -246,6 +255,18 @@ def _may_look_at_them(stream: Stream) -> ObjectFilter | None:
         stream.skip_punct(",")
         if kept is not None and stream.accept("and"):
             return kept
+    stream.reset(mark)
+    return None
+
+
+def _if_its(stream: Stream) -> ObjectFilter | None:
+    """"(Until your next turn, you may cast it) if it's an instant or sorcery
+    spell" (Nivix, Aerie of the Firemind): which of those cards."""
+    mark = stream.mark()
+    if stream.accept("if") and stream.accept("it's"):
+        described = parse_object_filter(stream)
+        if described is not None and not described.up_to and described.controller is ControllerRelation.ANY:
+            return replace(described, count=None, zones=frozenset(), is_ability=None)
     stream.reset(mark)
     return None
 
@@ -449,6 +470,16 @@ def _allowed(stream: Stream):
         subject = ObjectFilter(source_only=True, zones=zones)
         return False, [(act, subject) for act in acts]
 
+    if stream.accept_phrase("one of those cards"):
+        return True, [(act, ObjectFilter(zones=frozenset())) for act in acts]
+
+    mark = stream.mark()
+    stream.accept("a")
+    kept = exiled_with_this(stream)
+    if kept is not None:
+        return False, [(act, kept) for act in acts]  # "you may play a card exiled with this"
+    stream.reset(mark)
+
     if verb == "play" and stream.accept_phrase("the top card of your library"):
         return False, [(act, _TOP) for act in acts]
 
@@ -574,13 +605,14 @@ def _wanted(stream: Stream, verb: str):
     """"Lands", "cards", "Desert lands"; "spells", "a permanent spell with mana
     value 2 or less". The count in "a creature spell" is the use the window
     already counts, so it isn't kept."""
-    if verb == "play" and stream.at("cards"):
-        mark = stream.mark()
+    mark = stream.mark()
+    if verb == "play" and stream.accept("a") and stream.at("card") or stream.at("cards"):
         cards = parse_object_filter(stream)
         if cards is not None and cards.has_counter and cards.zones == {Zone.EXILE}:
+            cards = replace(cards, count=None)
             return [(Act.PLAY_LAND, cards), (Act.CAST_SPELL, cards)]
-        stream.reset(mark)
-        stream.next()
+    stream.reset(mark)
+    if verb == "play" and stream.accept("cards"):
         return [(Act.PLAY_LAND, ObjectFilter()), (Act.CAST_SPELL, ObjectFilter())]
     spec = parse_object_filter(stream)
     if spec is None or spec.controller is not ControllerRelation.ANY:
