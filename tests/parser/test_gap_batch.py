@@ -847,15 +847,20 @@ def test_this_is_attached_to_a_creature_but_not_another_objects_host(card_db):
     assert _unread(next(a for a in hex_.abilities if "attached to" in a.text))
 
 
-def test_a_pile_reference_failure_keeps_the_outline(card_db):
-    """Chandra, Dressed to Kill's -7 lost its outline once its emblem read
-    and only the pile check failed."""
-    from mtgfish.parser.compile import parse_card
+def test_a_pile_cast_from_and_an_emblem_after_it(card_db):
+    """Chandra, Dressed to Kill's -7: the red spells are among the five
+    cards exiled, for this turn, and the emblem is its own instruction."""
+    from mtgfish.parser.compile import parse_card, working
+    from mtgfish.rules.kernel.enums import Color
 
     face = parse_card(card_db.lookup("Chandra, Dressed to Kill")).faces[0]
     ability = next(a for a in face.abilities if a.text.startswith("-7"))
-    assert not ability.unparsed
-    assert any(n.rule == "unread-activated-pile-reference" for e in ability.effects for n in e.walk())
+    assert working(ability)
+    exile, permission, emblem = ability.effects
+    assert (exile.kind, exile.targets.from_top) == (EffectKind.EXILE, 5)
+    assert permission.kind is EffectKind.PERMISSION and permission.targets.remembered
+    assert permission.restrictions[0].subject.colors_any == Color.RED
+    assert emblem.rule == "create-emblem"
 
 
 @pytest.mark.parametrize("noun", ["enchantment", "artifact", "creature", ""])

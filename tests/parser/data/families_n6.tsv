@@ -165,9 +165,6 @@ assigns-combat-damage-as-told	Loot, the Anomaly	If its power is negative, he ass
 assigns-combat-damage-as-told	Cunning Giant	If this creature is unblocked, you may have it assign its combat damage to a creature defending player controls.
 assigns-combat-damage-as-told	Butcher Orgg	You may assign this creature's combat damage divided as you choose among defending player and/or any number of creatures they control.
 becomes-saddled-or-crewed	Kolodin, Triumph Caster	it becomes saddled until end of turn.
-no-longer-suspected-or-goaded	Frantic Scapegoat	this creature is no longer suspected.
-no-longer-suspected-or-goaded	Serene Sleuth	Then each creature you control is no longer goaded.
-no-longer-suspected-or-goaded	Absolving Lammasu	all suspected creatures are no longer suspected.
 becomes-stated-characteristics	Vraska, Betrayal's Sting	Target creature becomes a Treasure artifact with "{T}, Sacrifice this artifact: Add one mana of any color" and loses all other card types and abilities.
 becomes-stated-characteristics	Kellan, Planar Trailblazer	If this is a Detective, it becomes a 3/2 Human Faerie Rogue and gains double strike.
 is-stated-type	Quicksilver Fountain	That land is an Island for as long as it has a flood counter on it.
@@ -401,7 +398,6 @@ is-stated-colour	Mycosynth Lattice	All cards that aren't on the battlefield, spe
 is-stated-type	Duplicant	It's still a Shapeshifter.
 landcycling-described	Hobbit Hole	Halflingcycling {4}
 group-is-goaded	The War Games	The tokens are goaded for as long as this Saga remains on the battlefield.
-group-is-goaded	Balefang the Unslayable	The token is goaded for the rest of the game.
 group-has-quoted-ability	Martyrdom	Until end of turn, target creature you control gains "{0}: The next 1 damage that would be dealt to target creature, planeswalker, or player this turn is dealt to this creature instead."
 group-has-quoted-ability	Balduvian Shaman	That enchantment gains "Cumulative upkeep {1}."
 group-has-quoted-ability	Smoke Spirits' Aid	Those tokens have enchant creature and "When enchanted creature dies, it deals 1 damage to its controller and you create a Treasure token."

@@ -1476,3 +1476,28 @@ Before each commit I compared the old parser's readings of every card that moved
 - Exploit sacrifices one creature, by choice, and triggers "when this exploits" only then (CR 702.110); it was off, as misbuilt.
 - "Whenever an opponent is attacked" and "whenever a player is attacked" trigger once for each player attacked (CR 508.3b), and "that player" is the one attacked.
 - An Aura or Equipment that becomes unattached is noted with what it was on (CR 701.3d): "whenever this becomes unattached, sacrifice that permanent" (Grafted Wargear).
+
+## 26 Dec (second part): whose card, which card, and keyword actions
+
+- F218 (fixed): "At the beginning of combat on your turn, **if** ..." was checked only as the ability resolved, so it went on the stack regardless (CR 603.4). About 50 cards.
+- F219 (fixed): "**their** hand / graveyard" after "each player / each opponent" was anybody's: Exhume, Show and Tell, Braids (Conjurer Adept), Hunted Wumpus, Tempting Wurm, Iwamori, Divine Gambit, Ill-Gotten Gains, Arcane Artisan, Web of Inertia and others (CR 101.4, 608.2d).
+- F220 (fixed): "**they** put it onto the battlefield" / "its controller puts ..." gave the permanent to the ability's controller: Chaos Warp's revealed card went to the caster (CR 110.2a).
+- F221 (fixed): uses of permissions given by different spells shared one count, and "cast **a** spell from among" had no limit.
+- F222 (fixed): "the exiled card" was whatever the resolution last remembered, not the card its linked ability exiled (CR 607.2a): Rabble Rousing, Fight Rigging and others. The same gave Gonti and Thief of Sanity the wrong cards.
+- F223 (fixed): cards exiled by delve weren't linked to the spell (CR 607.2a, 702.66).
+- F224 (fixed): "blocking **it**" and "attacking **you**" were dropped, so every blocker or attacker counted (CR 508.6, 509.1h): Elvish Berserker, General Marhault Elsdragon, Arachnogenesis, Jaheira's Respite, Snow Fortress; about 30 cards.
+- F225 (fixed): "you may play it **this turn**" was carried out as playing it at once (CR 608.2g): Norin, Skyclave Shade, Tavern Brawler, Capricious Sliver.
+- F226 (fixed): "each player / each opponent **may** ..." was asked of the ability's controller alone (CR 101.4, 608.2d): Show and Tell, Veteran Explorer, Weird Harvest, Hunted Wumpus; 30 cards.
+- F227 (fixed): riot did nothing (13 cards, and Rhythm of the Wild and others that give it), unleash gave no choice (14), tribute did nothing (11) (CR 702.136, 702.98, 702.104).
+- F228 (fixed): "that card" after "put the rest ..." was the rest (10 cards). F229 (fixed): "those cards" after "until they reveal a land card" was the land alone (5).
+- F230 (fixed): static "you may cast ... without paying" and "you may play cards ..." were read as something to carry out, which nothing did: Dracogenesis, Fires of Invention, Omnipresence, Scourge of Nel Toth.
+- F231 (fixed): "the number of lands you control from among them / from your hand" counted lands in the hand or pile (CR 109.4): Loot, Omnipresence and four more.
+- F232 (fixed): the number of targets given for an activated ability wasn't checked (CR 601.2c, 602.2b).
+- F233 (fixed): "reveal **a** card" and "manifest **a** card" lost the number, so every matching card was revealed: about 20 lands that ask to reveal a card, Infernal Tutor, Retraced Image, Assembly Hall, Scroll of Fate (CR 701.20).
+- F234 (fixed): **forage** exiled the whole graveyard, **collect evidence** N exiled the whole graveyard whatever its mana value, and **behold** was satisfied by anyone's permanent but not by a card in hand (CR 701.61a, 701.59a, 701.4a). They are paid now as the costs they are.
+- F235 (fixed): **learn** searched the library for any card (22 cards). In Commander there is no sideboard, so it is "you may discard a card. If you do, draw a card" (CR 701.48a).
+- F236 (fixed): **suspect** gave neither menace nor "can't block" and wasn't remembered (CR 701.60); **endure** ignored which permanent endures and who controls it (CR 701.63a); **fateseal** made each opponent scry (CR 701.29a); **time travel** left out suspended cards and made one choice for all (CR 701.56a).
+- F237 (fixed): "for each card **revealed this way**" counted every permanent on the battlefield (19 cards, among them Metalworker, the Scent cycle and Kamahl's Summons). A resolution now keeps what it revealed.
+- F238 (fixed): "that card" after "reveal a card from your hand" and "from among them" wasn't the revealed one, and a reveal "from among them" was judged impossible unless such a card was on the battlefield (CR 608.2d): Loot, Djeru and Hazoret, Midnight Tilling, Durnan, Keldon Flamesage, Infernal Tutor.
+- F239 (fixed): "unless you exile a card from your graveyard / mill two cards" could never be paid as an ability resolved (CR 118.12): Rotting Giant, Treacherous Vampire, Urza's Tome, Deep Spawn, Grip of Amnesia, Thought Lash.
+- New: clash (CR 701.30), goad for the rest of the game or for as long as a static ability says (CR 701.15), "goaded / suspected / renowned" as descriptions.

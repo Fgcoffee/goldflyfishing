@@ -139,7 +139,7 @@ def _copy_exception(name):
 )
 def test_copy_exceptions(card_db, name, fields):
     """CR 707.9."""
-    (found,) = _copy_exception(name)
+    (found,) = {repr(e): e for e in _copy_exception(name)}.values()  # each chapter of a Saga says the same
     assert {key: getattr(found, key) for key in fields} == fields
 
 

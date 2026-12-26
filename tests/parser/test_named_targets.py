@@ -128,7 +128,9 @@ def test_a_triggers_own_if_covers_all_of_it(card_db):
     from mtgfish.parser.compile import parse_card
 
     (ability,) = [a for a in parse_card(card_db.lookup("Loyal Unicorn")).faces[0].abilities if "combat" in a.text]
-    assert len(ability.effects) == 1  # CR 603.4
+    # CR 603.4: the "if" is the trigger's own, so both instructions wait on it.
+    assert not ability.trigger.intervening_if.is_always
+    assert [e.kind for e in ability.effects] == [EffectKind.PREVENT_DAMAGE, EffectKind.GRANT_ABILITY]
 
 
 def test_otherwise_after_two_questions_is_not_read(card_db):

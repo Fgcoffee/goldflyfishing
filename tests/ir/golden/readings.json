@@ -358,7 +358,7 @@
  "Choked Estuary": [
   {
    "oracle": "As this land enters, you may reveal an Island or Swamp card from your hand. If you don't, this land enters tapped.",
-   "understood": "Continuously: you may reveal all Island or Swamp you own in hand, then if that was not done, tap object (this permanent itself)."
+   "understood": "Continuously: you may reveal 1 Island or Swamp you own in hand, then if that was not done, tap object (this permanent itself)."
   },
   {
    "oracle": "{T}: Add {U} or {B}.",

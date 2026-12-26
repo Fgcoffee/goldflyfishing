@@ -25,7 +25,8 @@ import { Act, prohibited } from "../../src/rules/cr500_turn_structure/restrictio
 import { DEFAULT_TURN_OPTIONS, turnBasedActions } from "../../src/rules/cr500_turn_structure/turn";
 import { characteristicsOf } from "../../src/rules/cr600_spells_and_abilities/layers";
 import { manaOptions } from "../../src/rules/cr600_spells_and_abilities/mana_host";
-import { activeAbilities, attachedStaticOf, attacksOnlyAlone, blockCapacity, hasPlaceholder, IMPLEMENTED_DUMMIES, staticGoaders, understoodWording } from "../../src/rules/dummies";
+import { activeAbilities, attachedStaticOf, attacksOnlyAlone, blockCapacity, hasPlaceholder, IMPLEMENTED_DUMMIES, understoodWording } from "../../src/rules/dummies";
+import { goadersOf } from "../../src/rules/cr700_additional_rules/goad";
 import { legalActions } from "../../src/rules/legality";
 import DOCS from "./attached_object_static_cards.json";
 import { REAL_ABILITIES, realCard } from "./real_cards";
@@ -216,7 +217,7 @@ describe("attached-object-static", () => {
     const idle = t.play("Grizzly Bears", 1);
     t.attach("Shiny Impetus", bears, 0);
     expect([t.chars(bears).power, t.chars(bears).toughness]).toEqual([4, 4]);
-    expect(staticGoaders(t.game, bears)).toEqual([0]);
+    expect([...goadersOf(t.game, bears)]).toEqual([0]);
     t.game.phase = Phase.COMBAT;
     t.game.step = Step.DECLARE_ATTACKERS;
     declareAttackers(t.game);
@@ -237,7 +238,7 @@ describe("attached-object-static", () => {
     // Unattached, it is no longer goaded.
     detach(t.game, blade);
     t.game.epoch += 1;
-    expect(staticGoaders(t.game, bears)).toEqual([]);
+    expect([...goadersOf(t.game, bears)]).toEqual([]);
   });
 
   it("Ethereal Armor: +1/+1 for each enchantment you control, itself included, and first strike (parser's clause)", () => {
@@ -628,7 +629,7 @@ describe("attached-object-static", () => {
     expect(t.chars(bears).typeLine.subtypes).toEqual(["Dragon"]);
     expect(pt(t, bears)).toEqual([4, 2]);
     expect(new Set(kw(t, bears))).toEqual(new Set(["flying", "deathtouch"]));
-    expect(staticGoaders(t.game, bears)).toEqual([0]);
+    expect([...goadersOf(t.game, bears)]).toEqual([0]);
   });
 
   it("Unable to Scream: no abilities, and a 0/2 Toy artifact creature still a Bear (CR 205.1b)", () => {

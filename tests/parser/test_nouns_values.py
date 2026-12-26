@@ -75,7 +75,9 @@ def test_life_this_turn_is_an_amount(text, scope, kind):
     assert value.event_kinds == (int(kind),)
 
 
-def test_life_they_lost_this_turn_is_unread():
+def test_life_they_lost_this_turn_waits_for_who():
+    """"They" is whoever was named before: a marker the sentence's reader
+    settles, never you or every player."""
     stream = Stream.of("the amount of life they lost this turn")
     value = parse_value(stream)
-    assert value is None or not stream.done
+    assert stream.done and value.players.scope is PlayerScope.REFERRED_PLAYER
