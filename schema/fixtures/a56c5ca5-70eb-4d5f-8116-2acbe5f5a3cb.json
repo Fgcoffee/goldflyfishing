@@ -90,7 +90,7 @@
        },
        "mana_restriction": {
         "$": "SpendOnlyOn",
-        "key": "all instant or sorcery that is a spell in stack",
+        "key": "to cast instant or sorcery spells",
         "filter": {
          "$": "ObjectFilter",
          "types_any": 192,

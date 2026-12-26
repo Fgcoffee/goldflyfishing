@@ -68,7 +68,7 @@
        },
        "mana_restriction": {
         "$": "SpendOnlyOn",
-        "key": "all object you own commander in stack",
+        "key": "to cast your commander",
         "filter": {
          "$": "ObjectFilter",
          "zones": {
