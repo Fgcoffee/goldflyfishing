@@ -40,13 +40,16 @@ class SubtypeRegistry:
     do I split this subtype string into individual subtypes?".
     """
 
-    __slots__ = ("_by_type", "_all", "_multiword", "_max_words")
+    __slots__ = ("_by_type", "_all", "_multiword", "_max_words", "card_names")
 
     def __init__(self) -> None:
         self._by_type: dict[CardType, frozenset[str]] = {}
         self._all: set[str] = set()
         self._multiword: set[str] = set()
         self._max_words = 1
+        #: Every card name, by its letters and digits: where "a card named
+        #: Ajani, Inspiring Leader, reveal it" stops being the name.
+        self.card_names: dict[str, str] = {}
 
     def register(self, card_type: CardType, subtypes) -> None:
         names = frozenset(sys.intern(s) for s in subtypes)

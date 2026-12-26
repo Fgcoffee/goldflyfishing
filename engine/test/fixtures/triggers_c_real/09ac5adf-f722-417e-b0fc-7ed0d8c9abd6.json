@@ -52,7 +52,7 @@
    "face": 0,
    "face_name": "Apathy",
    "card_hash": "c25867e99cd5fcee8243945e48f6b5b5",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -110,63 +110,68 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "keywords": [
-        "drawback"
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13002
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 21,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "keywords": [
+          "at random"
+         ],
+         "text": "discard"
+        }
        ],
-       "rule": "unread-trigger-the-beginning-of",
-       "text": "At the beginning of the upkeep of enchanted creature's controller"
+       "text": "may"
+      },
+      {
+       "$": "Effect",
+       "kind": 204,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 71,
+         "targets": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "text": "tap/untap"
+        }
+       ],
+       "text": "if they do"
       }
      ],
      "text": "At the beginning of the upkeep of enchanted creature's controller, that player may discard a card at random. If the player does, untap that creature.",
      "trigger": {
       "$": "TriggerCondition",
-      "text": "At the beginning of the upkeep of enchanted creature's controller"
+      "event_kinds": {
+       "$set": [
+        127
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 14002
+      },
+      "text": "at the beginning of the upkeep of enchanted permanent's controller"
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "At the beginning of the upkeep of enchanted creature's controller, that player may discard a card at random. If the player does, untap that creature.",
-     "reason": "unreadable trigger condition",
-     "remaining": [
-      "At",
-      "the",
-      "beginning",
-      "of",
-      "the",
-      "upkeep",
-      "of",
-      "enchanted",
-      "creature's",
-      "controller",
-      ",",
-      "that",
-      "player",
-      "may",
-      "discard",
-      "a",
-      "card",
-      "at",
-      "random",
-      ".",
-      "If",
-      "the",
-      "player",
-      "does",
-      ",",
-      "untap",
-      "that",
-      "creature",
-      "."
-     ],
-     "rule": "trigger"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

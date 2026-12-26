@@ -70,7 +70,6 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Bird",
         "subtypes": [
          "Bird"
         ],
@@ -119,7 +118,7 @@
             "text": "can block only"
            }
           ],
-          "text": "This token can block only creatures with flying ."
+          "text": "This token can block only creatures with flying."
          }
         ]
        },

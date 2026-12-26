@@ -55,20 +55,41 @@
    "face": 0,
    "face_name": "The Akroan War",
    "card_hash": "8fbfb9c835d7375a0be26667f095e3b3",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 2,
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "gain-control",
-       "text": "Gain control of target creature for as long as this Saga remains on the battlefield."
+       "kind": 77,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "is_targeted": true,
+       "duration": 5,
+       "text": "gain control"
       }
      ],
-     "text": "Gain control of target creature for as long as this Saga remains on the battlefield."
+     "text": "Gain control of target creature for as long as this Saga remains on the battlefield.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        42
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "chapter": 1,
+      "counter_kind": "lore",
+      "text": "lore counters reach 1"
+     },
+     "chapter": 1
     },
     {
      "$": "Ability",
@@ -122,8 +143,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-chapter-each-tapped-creature",
-       "text": "Each tapped creature deals damage to itself equal to its power ."
+       "rule": "creatures-deal-damage-by-own-stat",
+       "text": "Each tapped creature deals damage to itself equal to its power."
       }
      ],
      "text": "Each tapped creature deals damage to itself equal to its power.",
@@ -145,31 +166,8 @@
      "chapter": 3
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Each tapped creature deals damage to itself equal to its power.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "Each",
-      "tapped",
-      "creature",
-      "deals",
-      "damage",
-      "to",
-      "itself",
-      "equal",
-      "to",
-      "its",
-      "power",
-      "."
-     ],
-     "rule": "chapter"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

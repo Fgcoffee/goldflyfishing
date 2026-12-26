@@ -239,6 +239,11 @@ class CardDatabase:
             grouped.setdefault(CardType.ARTIFACT, []).extend(("Lander", "Mutagen", "Vibranium"))
             for card_type, names in grouped.items():
                 registry.register(card_type, names)
+            registry.card_names = {
+                "".join(filter(str.isalnum, name)).lower(): name
+                for row in self._conn.execute("SELECT name FROM cards")
+                for name in (row["name"], *row["name"].split(" // "))
+            }
             self._registry = registry
             install_registry(registry)
         return self._registry

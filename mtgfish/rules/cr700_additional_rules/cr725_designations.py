@@ -231,17 +231,47 @@ def is_day(game: Game) -> bool | None:
 
 
 def become_day(game: Game) -> None:
-    if game.day_night is not True:
-        game.day_night = True
-        game.log.record(game, "It becomes day", kind="daynight")
-        game.emit(Event(EventKind.DAY_NIGHT_CHANGED, amount=1))
+    _becomes(game, True)
 
 
 def become_night(game: Game) -> None:
-    if game.day_night is not False:
-        game.day_night = False
-        game.log.record(game, "It becomes night", kind="daynight")
-        game.emit(Event(EventKind.DAY_NIGHT_CHANGED, amount=0))
+    _becomes(game, False)
+
+
+def _becomes(game: Game, day: bool) -> None:
+    before = game.day_night
+    if before is day:
+        return
+    game.day_night = day
+    game.invalidate_characteristics()
+    game.log.record(game, "It becomes day" if day else "It becomes night", kind="daynight")
+    settle_day_night(game)
+    # CR 731.1a: from neither, day doesn't "become night" nor night "day".
+    if before is not None:
+        game.emit(Event(EventKind.DAY_NIGHT_CHANGED, amount=int(day)))
+
+
+def settle_day_night(game: Game) -> None:
+    """CR 702.145c-d, 702.145f-g: with daybound about it becomes day (else,
+    with nightbound, night), and such a permanent showing the wrong face for
+    it transforms. At once, not a state-based action."""
+    from .cr707_faces import transform
+
+    def bound(name: str, face: int):
+        return [
+            obj
+            for obj in list(game.permanents())
+            if obj.face_index == face and len(getattr(obj.card, "faces", ())) > 1 and game.characteristics(obj).has_keyword(name)
+        ]
+
+    if game.day_night is None:
+        if bound("Daybound", 0):
+            become_day(game)
+        elif bound("Nightbound", 1):
+            become_night(game)
+        return
+    for obj in bound("Nightbound", 1) if game.day_night else bound("Daybound", 0):
+        transform(game, obj, bound=True)
 
 
 def check_day_night_transition(game: Game, previous_active: PlayerId) -> None:

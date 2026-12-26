@@ -22,6 +22,7 @@ import { newGameObject, ObjectKind, type GameObject } from "../../kernel/gameobj
 import { allocateObjectId, allocateTimestamp, NO_OBJECT, type PlayerId } from "../../kernel/ids";
 import { emit } from "../emit";
 import { ir } from "../ir_read";
+import { hasKeyword } from "../cr200_parts_of_a_card/characteristics";
 import { hasPrototypeLine } from "../cr300_card_types/card_types";
 import { characteristicsOf, copiableCharacteristics, layerFor, withCopyExceptions, type CopyEffect } from "../cr600_spells_and_abilities/layers";
 import {
@@ -112,8 +113,10 @@ export function canEnterTransformed(obj: GameObject): boolean {
  * CR 712.18 says it is not a new object, so attachments, counters and
  * effects carry straight over.
  */
-export function transform(game: Game, obj: GameObject): boolean {
+export function transform(game: Game, obj: GameObject, options: { bound?: boolean } = {}): boolean {
   if (!canTransform(game, obj)) return false;
+  // CR 702.145b, 702.145e: such a permanent transforms only due to that ability.
+  if (options.bound !== true && ["Daybound", "Nightbound"].some((k) => hasKeyword(characteristicsOf(game, obj), k))) return false;
   obj.faceIndex = 1 - obj.faceIndex;
   invalidateAllCharacteristics(game);
   logRecord(game, `${characteristicsOf(game, obj).name || `object ${obj.id}`} transforms`, { kind: "transform", player: obj.controller });

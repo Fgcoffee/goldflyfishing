@@ -9,7 +9,7 @@ no way to get a partially-parsed ability out of this module.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields, is_dataclass
 from dataclasses import replace as _dc_replace
 
 from ..rules.cr300_card_types.cr300_card_types import chapter_ability
@@ -1635,9 +1635,9 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
         and a.trigger.attacked
         and (
             _names_in(a.effects, lambda n: isinstance(n, ObjectFilter) and n.remembered)
-            # "... attack a player": the batch's amount is the player
-            # attacked, so "that many" has nothing to count.
-            or (a.trigger.attacked == 6 and _names_in(a.effects, _event_amount))
+            # An attack event's amount is the player attacked, so "that
+            # many" has nothing to count.
+            or _names_in(a.effects, _event_amount)
         )
         for a in abilities
     ):
@@ -1650,7 +1650,7 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
             abilities = _triggered_once(line, result, is_permanent=is_permanent)
         finally:
             _triggers.READ_BATCHED_ATTACKED = True
-    abilities = [_bind_enchanted_controller_step(a) for a in abilities]
+    abilities = [_count_the_milled(_bind_enchanted_controller_step(a)) for a in abilities]
     if any(
         a is not None
         and a.trigger is not None
@@ -1667,22 +1667,31 @@ def _triggered(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> 
             abilities = _triggered_once(line, result, is_permanent=is_permanent)
         finally:
             _triggers.READ_ENCHANTED_CONTROLLER_STEP = True
-    if any(
-        a.trigger is not None
-        and a.trigger.attacked == 6
-        and _names_in(a.effects, _specific_party)
-        for a in abilities
-    ):
-        # "Whenever one or more Warriors you control attack a player, target
-        # creature that player controls ..." (Gornog): "that player controls"
-        # isn't bound to the player attacked - the old (off) reading.
-        del result.failures[before:]
-        _triggers.READ_ATTACKS_A_PLAYER = False
-        try:
-            abilities = _triggered_once(line, result, is_permanent=is_permanent)
-        finally:
-            _triggers.READ_ATTACKS_A_PLAYER = True
     return abilities
+
+
+def _count_the_milled(ability):
+    """"Whenever one or more nonland cards are milled, ... the number of
+    nonland cards milled this way": as many as the event had."""
+    from ..rules.kernel.events import EventKind
+    from ..rules.kernel.query import Value, ValueKind
+
+    trigger = ability.trigger if ability is not None else None
+    if trigger is None or not trigger.batched or trigger.event_kinds != {EventKind.CARD_MILLED}:
+        return ability
+
+    def counted(node):
+        if isinstance(node, Value) and node.kind is ValueKind.COUNT and node.filter.this_way == "milled":
+            asked = _dc_replace(node.filter, this_way="", remembered=False)
+            return _dc_replace(node, kind=ValueKind.EVENT_AMOUNT, filter=None) if asked == trigger.subject else node
+        if isinstance(node, tuple):
+            return tuple(counted(n) for n in node)
+        if is_dataclass(node):
+            changed = {f.name: new for f in fields(node) if (new := counted(old := getattr(node, f.name))) != old}
+            return _dc_replace(node, **changed) if changed else node
+        return node
+
+    return _dc_replace(ability, effects=counted(ability.effects))
 
 
 def _bind_enchanted_controller_step(ability):
@@ -1718,14 +1727,6 @@ _REMEMBERED_PLAYERS = (
     PlayerScope.TRIGGER_OBJECT_CONTROLLER,
     PlayerScope.TRIGGER_OBJECT_OWNER,
 )
-
-
-def _specific_party(node) -> bool:
-    """An object filter bounded by a player named elsewhere ("that player
-    controls"): controller or owner SPECIFIC."""
-    from ..rules.kernel.query import ControllerRelation
-
-    return isinstance(node, ObjectFilter) and ControllerRelation.SPECIFIC in (node.controller, node.owner)
 
 
 def _event_amount(node) -> bool:
@@ -3722,7 +3723,7 @@ def _other_than_earlier_targets(effects):
     targets are meant:
 
     * inside a modal ability - which earlier targets exist depends on the
-      modes chosen;
+      modes chosen ("choose one" leaves only the mode's own);
     * under a condition - "if this spell was kicked, ... another target
       creature" is a target only a kicked spell has (CR 601.2c), and the
       engine asks for every target whether or not the condition holds.
@@ -3774,7 +3775,15 @@ def _other_than_earlier_targets(effects):
                         )
                         distinct_so_far = True
                 seen += 1
-        children = tuple(visit(child) for child in node.children)
+        if node.kind is EffectKind.CHOOSE_MODE and _chooses_one(node):
+            # Only one of them happens, so no other one's target is earlier.
+            earlier, children = seen, []
+            for child in node.children:
+                seen = earlier
+                children.append(visit(child))
+            children, seen = tuple(children), earlier + 1
+        else:
+            children = tuple(visit(child) for child in node.children)
         otherwise = tuple(visit(child) for child in node.otherwise)
         if any(a is not b for a, b in zip(children + otherwise, node.children + node.otherwise)):
             node = replace(node, children=children, otherwise=otherwise)
@@ -3782,6 +3791,11 @@ def _other_than_earlier_targets(effects):
 
     out = tuple(visit(effect) for effect in effects)
     return None if refused else out
+
+
+def _chooses_one(node) -> bool:
+    """"Choose one -": exactly one of the modes."""
+    return node.amount.is_constant and node.amount.constant in (0, 1) and not node.modes_may_repeat and not node.modes_instead
 
 
 def _actor_behind_a_condition(effects) -> bool:
@@ -3873,6 +3887,13 @@ def _bound(text: str, ability: Ability, result: ParsedFace, *, rule: str) -> Abi
         bound = bind_ability(settled)
     except Unbound as reason:
         result.failures.append(ParseFailure(text, str(reason), rule=rule))
+        return Ability.unreadable(text)
+    from .clauses import _targets_nothing, targets_said
+    from .tokens import Stream
+
+    if _targets_nothing(bound.effects) and targets_said(Stream.of(text).tokens):
+        # Read with nothing chosen, it would apply to all or to the wrong ones (F206).
+        result.failures.append(ParseFailure(text, "a target the reading lost", rule=rule))
         return Ability.unreadable(text)
     # "Can't attack you unless their controller pays {2}" is charged as
     # attackers are declared (CR 508.1h), and only in the shapes the combat

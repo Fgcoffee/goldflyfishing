@@ -119,15 +119,18 @@ export function discard(game: Game, obj: GameObject, options: { source?: ObjectI
 /** CR 701.17: mill cards. Returns how many. */
 export function mill(game: Game, playerId: PlayerId, count: number, options: { source?: ObjectId } = {}): number {
   const p = player(game, playerId);
-  let milled = 0;
+  const source = options.source ?? NO_OBJECT;
+  const cards: GameObject[] = [];
   for (let i = 0; i < count; i += 1) {
     const top = p.library[0];
     if (top === undefined) break;
-    moveObject(game, game.objects.get(top) as GameObject, Zone.GRAVEYARD, { toPlayer: playerId });
-    milled += 1;
+    cards.push(moveObject(game, game.objects.get(top) as GameObject, Zone.GRAVEYARD, { toPlayer: playerId }));
   }
-  if (milled > 0) emit(game, event(EventKind.MILLED, { player: playerId, amount: milled, source: options.source ?? NO_OBJECT }));
-  return milled;
+  if (cards.length === 0) return 0;
+  emit(game, event(EventKind.MILLED, { player: playerId, amount: cards.length, source }));
+  // CR 701.17c: each milled card, where it went.
+  for (const card of cards) emit(game, event(EventKind.CARD_MILLED, { objectId: card.id, player: playerId, source }));
+  return cards.length;
 }
 
 /** "You can't lose the game" (Platinum Angel): no way but conceding (CR 101.2, 104.3a). */
@@ -299,9 +302,10 @@ export function detach(game: Game, attachment: GameObject): boolean {
     const at = host.attachments.indexOf(attachment.id);
     if (at >= 0) host.attachments.splice(at, 1);
   }
+  const from = attachment.attachedTo;
   attachment.attachedTo = NO_OBJECT;
   invalidateAllCharacteristics(game);
-  emit(game, event(EventKind.UNATTACHED, { objectId: attachment.id }));
+  emit(game, event(EventKind.UNATTACHED, { objectId: attachment.id, source: from }));
   return true;
 }
 

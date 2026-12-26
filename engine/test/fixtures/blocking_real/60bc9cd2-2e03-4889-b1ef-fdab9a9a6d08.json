@@ -68,7 +68,7 @@
    "face": 0,
    "face_name": "Mirri, Weatherlight Duelist",
    "card_hash": "9c712f051b04e04eca25b36bb4584749",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -84,10 +84,10 @@
        "$": "Effect",
        "kind": 998,
        "keywords": [
-        "drawback"
+        "unchecked-context"
        ],
-       "rule": "unread-triggered-each-opponent-cant",
-       "text": "each opponent can't block with more than one creature this combat ."
+       "rule": "max-attackers-blockers",
+       "text": "each opponent can't block with more than one creature this combat."
       }
      ],
      "text": "Whenever this attacks, each opponent can't block with more than one creature this combat.",
@@ -119,32 +119,8 @@
      "text": "As long as this is tapped, no more than one creature can attack you each combat."
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Whenever this attacks, each opponent can't block with more than one creature this combat.",
-     "reason": "not fully consumed",
-     "consumed": 4,
-     "remaining": [
-      "each",
-      "opponent",
-      "can't",
-      "block",
-      "with",
-      "more",
-      "than",
-      "one",
-      "creature",
-      "this",
-      "combat",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

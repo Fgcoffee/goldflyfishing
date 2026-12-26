@@ -120,11 +120,11 @@ describe("\"instead\" replaces the instruction before it when its condition hold
     const b = board();
     cast(b, "Predator's Howl");
     resolveAll(b);
-    expect(tokens(b, "Wolf")).toBe(1);
+    expect(tokens(b, "Wolf Token")).toBe(1);
     destroy(b.game, b.play("Grizzly Bears", 1));
     cast(b, "Predator's Howl");
     resolveAll(b);
-    expect(tokens(b, "Wolf")).toBe(4);
+    expect(tokens(b, "Wolf Token")).toBe(4);
   });
 
   it("Court of Ire: 2 damage at upkeep, 7 instead while you're the monarch (a triggered ability's \"it deals 7 damage instead\")", () => {
@@ -179,11 +179,11 @@ describe("\"instead\", group 2: another destination, another kind, more of those
     const b = board();
     cast(b, "Gather the Townsfolk");
     resolveAll(b);
-    expect(tokens(b, "Human")).toBe(2);
+    expect(tokens(b, "Human Token")).toBe(2);
     player(b.game, 0).life = 5;
     cast(b, "Gather the Townsfolk");
     resolveAll(b);
-    expect(tokens(b, "Human")).toBe(7);
+    expect(tokens(b, "Human Token")).toBe(7);
   });
 });
 

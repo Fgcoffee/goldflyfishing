@@ -612,11 +612,6 @@ describe('"one or more ... you control attack a player": one trigger for each pl
     attack(b, [[demon, 2]]);
     expect(triggersFrom(b, covenant)).toBe(1);
   });
-
-  it("Gornog stays off: \"target creature that player controls\" isn't bound to the player attacked", () => {
-    const ability = extraDocument("Gornog, the Red Reaper").faces[0]!.abilities!.find((a) => (a.text ?? "").includes("attack a player"))!;
-    expect(JSON.stringify(ability.effects)).toContain("approximate-trigger");
-  });
 });
 
 describe('"if you control no Thopters other than this creature" (CR 603.4)', () => {
@@ -854,11 +849,6 @@ describe('"at the beginning of the upkeep of enchanted creature\'s controller"',
     expect(lands.map((l) => now(b.game, l).tapped)).toEqual([true, true, true]);
     expect(now(b.game, mine).tapped).toBe(false);
     expect(now(b.game, bears).tapped).toBe(false);
-  });
-
-  it("Apathy stays off: a discard from an empty hand would count as done for 'If the player does'", () => {
-    const ability = extraDocument("Apathy").faces[0]!.abilities!.find((a) => (a.text ?? "").startsWith("At the beginning"))!;
-    expect(JSON.stringify(ability.effects)).toContain("unread-trigger");
   });
 });
 

@@ -108,7 +108,6 @@
          },
          "token": {
           "$": "TokenSpec",
-          "name": "Wolf",
           "subtypes": [
            "Wolf"
           ],
@@ -138,7 +137,6 @@
          },
          "token": {
           "$": "TokenSpec",
-          "name": "Wolf",
           "subtypes": [
            "Wolf"
           ],

@@ -209,7 +209,7 @@ export interface Game {
   loopDraw: boolean;
   suppressTriggers: boolean;
   /** CR 603.8: state triggers whose condition is true and already triggered ("object|ability index"). */
-  armedStateTriggers: Set<string>;
+  armedStateTriggers: Map<string, number>;
   /** The triggers module's index of watching abilities, valid while `triggerIndexKey` matches. */
   triggerIndex: unknown;
   triggerIndexKey: string;
@@ -307,7 +307,7 @@ export function newGame(players: Player[], options: NewGameOptions = {}): Game {
     lastLoopTurn: -1,
     loopDraw: false,
     suppressTriggers: false,
-    armedStateTriggers: new Set(),
+    armedStateTriggers: new Map(),
     triggerIndex: null,
     triggerIndexKey: "",
   };
@@ -363,7 +363,7 @@ export function cloneGame(game: Game): Game {
     triggeredOnceThisTurn: new Set(game.triggeredOnceThisTurn),
     modesChosen: new Set(game.modesChosen),
     modesChosenThisTurn: new Set(game.modesChosenThisTurn),
-    armedStateTriggers: new Set(game.armedStateTriggers),
+    armedStateTriggers: new Map(game.armedStateTriggers),
     triggerIndex: null,
     triggerIndexKey: "",
     standingPermissions: cloneRecords(game.standingPermissions),

@@ -101,10 +101,10 @@
        "$": "Effect",
        "kind": 998,
        "rule": "unread-triggered-if-this-dealt",
-       "text": "if this dealt damage to another creature this turn , put a +1/+1 counter on him ."
+       "text": "if this dealt damage to another creature this turn , put a +1/+1 counter on this ."
       }
      ],
-     "text": "At the beginning of each end step, if this dealt damage to another creature this turn, put a +1/+1 counter on him.",
+     "text": "At the beginning of each end step, if this dealt damage to another creature this turn, put a +1/+1 counter on this.",
      "trigger": {
       "$": "TriggerCondition",
       "event_kinds": {
@@ -165,7 +165,7 @@
    "failures": [
     {
      "$": "ParseFailure",
-     "text": "At the beginning of each end step, if this dealt damage to another creature this turn, put a +1/+1 counter on him.",
+     "text": "At the beginning of each end step, if this dealt damage to another creature this turn, put a +1/+1 counter on this.",
      "reason": "not fully consumed",
      "consumed": 8,
      "remaining": [
@@ -184,7 +184,7 @@
       "+1/+1",
       "counter",
       "on",
-      "him",
+      "this",
       "."
      ],
      "rule": "triggered"

@@ -86,7 +86,9 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Token",
+        "subtypes": [
+         "Inkling"
+        ],
         "colors": 5,
         "power": {
          "$": "Value",

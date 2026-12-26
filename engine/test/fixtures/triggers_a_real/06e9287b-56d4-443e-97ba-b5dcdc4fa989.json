@@ -88,9 +88,50 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "attack-or-block-restriction-described",
-       "text": "Creatures with flying can't attack you or block creatures you control."
+       "kind": 150,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "has_keyword": [
+         "flying"
+        ]
+       },
+       "duration": 0,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 21,
+         "subject": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "has_keyword": [
+           "flying"
+          ]
+         },
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "text": "can't attack you"
+        },
+        {
+         "$": "Restriction",
+         "act": 23,
+         "subject": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "has_keyword": [
+           "flying"
+          ]
+         },
+         "counterpart": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "controller": 1
+         },
+         "text": "can't block"
+        }
+       ],
+       "text": "can't"
       }
      ],
      "text": "Creatures with flying can't attack you or block creatures you control."

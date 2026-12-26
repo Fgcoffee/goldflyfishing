@@ -1008,7 +1008,7 @@
  "Jeska's Will": [
   {
    "oracle": "Choose one. If you control a commander as you cast this spell, you may choose both instead.",
-   "understood": "Choose one (if you control at least 1 object commander as the modes are chosen: choose at least 1 and up to 2 instead) - you adds {R} the number of all object an opponent controls in hand time(s); or exile 3 object you own from the top 3 of your library, then object (whatever was just referred to) may may play from elsewhere, may play from elsewhere until end of turn."
+   "understood": "Choose one (if you control at least 1 object commander as the modes are chosen: choose at least 1 and up to 2 instead) - choose target opponent, then you adds {R} the number of all object in hand time(s); or exile 3 object you own from the top 3 of your library, then object (whatever was just referred to) may may play from elsewhere, may play from elsewhere until end of turn."
   }
  ],
  "Jet Medallion": [
@@ -2219,7 +2219,7 @@
  "Untimely Malfunction": [
   {
    "oracle": "Choose one -",
-   "understood": "Choose one - destroy target artifact; or change the targets of target object in stack; or up to 2 creature can't block until end of turn."
+   "understood": "Choose one - destroy target artifact; or change the targets of target object in stack; or target creature can't block until end of turn."
   }
  ],
  "Urborg, Tomb of Yawgmoth": [

@@ -93,9 +93,14 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "gain-control",
-       "text": "Gain control of target creature for as long as this creature remains on the battlefield."
+       "kind": 77,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "is_targeted": true,
+       "duration": 5,
+       "text": "gain control"
       }
      ],
      "text": "{T}: Gain control of target creature for as long as this creature remains on the battlefield.",

@@ -113,8 +113,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-triggered-choose-target-creature",
-       "text": "choose target creature card in your graveyard . If that card's mana value is less than or equal to the number of experience counters you have , return it to the battlefield . Otherwise , put it into your hand ."
+       "rule": "unread-triggered-if-that-cards",
+       "text": "If that card's mana value is less than or equal to the number of experience counters you have , return it to the battlefield . Otherwise , put it into your hand ."
       }
      ],
      "text": "At the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand.",
@@ -137,16 +137,8 @@
      "$": "ParseFailure",
      "text": "At the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand.",
      "reason": "not fully consumed",
-     "consumed": 8,
+     "consumed": 16,
      "remaining": [
-      "choose",
-      "target",
-      "creature",
-      "card",
-      "in",
-      "your",
-      "graveyard",
-      ".",
       "If",
       "that",
       "card's",

@@ -93,7 +93,6 @@
          },
          "token": {
           "$": "TokenSpec",
-          "name": "Human",
           "subtypes": [
            "Human"
           ],
@@ -123,7 +122,6 @@
          },
          "token": {
           "$": "TokenSpec",
-          "name": "Human",
           "subtypes": [
            "Human"
           ],

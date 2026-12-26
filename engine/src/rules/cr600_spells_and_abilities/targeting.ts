@@ -10,7 +10,7 @@
 import { PlayerScopeValues } from "../../ir";
 import type { Ability, Effect, PlayerFilter } from "../../ir";
 import { Zone } from "../../kernel/enums";
-import { EventKind, event } from "../../kernel/events";
+import { EventKind, event, playerNamedBy, type GameEvent } from "../../kernel/events";
 import { agentFor, livingPlayers, player, type Game } from "../../kernel/game";
 import type { GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
@@ -22,7 +22,7 @@ import { abilityKeyword, hasKeyword, hasSubtype, keywordAbilities, type Characte
 import { emit } from "../emit";
 import { flag, ir, list, num } from "../ir_read";
 import { CastError } from "./cast_error";
-import { constantOf, dividesDamage, includesPlayers, isTargeted, playerFilter, targetOptional, targetsAPlayer, targetsItsPlayer } from "./effect_props";
+import { constantOf, dividesAmongTargets, includesPlayers, isTargeted, playerFilter, targetOptional, targetsAPlayer, targetsItsPlayer } from "./effect_props";
 import { characteristicsOf } from "./layers";
 
 const CHOOSE_MODE: number = ir("EffectKind.CHOOSE_MODE");
@@ -141,7 +141,7 @@ function slotsOfEachSeat(whose: Announcer, seats: readonly PlayerId[], children:
     return matchHooks().find(game, slot.targets, { controller }).length > 0;
   });
   if (!available.includes(true)) return slots;
-  return slots.map((slot, i) => (available[i] ? slot : { ...slot, targets: { ...slot.targets!, up_to: true } }));
+  return slots.map((slot, i) => (available[i] ? slot : { ...slot, targets: { ...slot.targets!, up_to: true, fewest: 0 } }));
 }
 
 /** The effects of a spell's spell abilities (CR 113.6a), "each" for "target" if overloaded (CR 702.96b). */
@@ -218,7 +218,7 @@ export function candidatesFor(game: Game, source: GameObject, effect: Effect, pl
   // "Destroy target artifact that player controls": on a trigger, "that
   // player" is its event's (CR 603.3d: targets are chosen as it goes on the
   // stack), passed in by the trigger code or read off a stack object.
-  const thatPlayer = boundPlayer !== NO_PLAYER ? boundPlayer : ((source.triggerEvent as { player?: PlayerId } | null)?.player ?? NO_PLAYER);
+  const thatPlayer = boundPlayer !== NO_PLAYER ? boundPlayer : playerNamedBy(source.triggerEvent as GameEvent | null);
   const out = matchHooks()
     .find(game, effect.targets!, { source: source.id, controller: playerId, thatPlayer })
     // CR 115.5: a spell on the stack is an illegal target for itself.
@@ -297,24 +297,25 @@ export function distinctTargetsAvailable(effects: readonly Effect[], candidates:
 /**
  * How many targets one node takes (CR 601.2c, 115.1d). `source` is what a
  * divided instruction's amount and count are read from ("where X is its
- * power"); other instructions are read as before.
+ * power"); other instructions are read as before. A trigger's also says what
+ * its event counted ("up to that many target creatures").
  */
-export function targetBounds(game: Game, effect: Effect, controller: PlayerId = NO_PLAYER, xValue = 0, source?: number): Bounds {
-  if (!dividesDamage(effect)) return countBounds(game, effect, controller, xValue);
-  const scope = { controller, xValue, ...(source !== undefined ? { source } : {}) };
+export function targetBounds(game: Game, effect: Effect, controller: PlayerId = NO_PLAYER, xValue = 0, source?: number, trigger?: GameEvent | null): Bounds {
+  const scope = { controller, xValue, ...(source !== undefined ? { source } : {}), ...(trigger != null ? { eventAmount: trigger.amount } : {}) };
+  if (!dividesAmongTargets(effect)) return countBounds(game, effect, controller, xValue, trigger != null ? scope : undefined);
   const [fewest, most] = countBounds(game, effect, controller, xValue, scope);
   // CR 601.2d: each target receives at least one of what is divided, so no more targets
   // than the amount. "Among one or two (one, two, or three) targets" is read as that
-  // count without up_to: one at least. "Among up to N" and "among any number of"
-  // targets may take none (CR 107.1c, 115.6), as may anything with X = 0.
+  // count without up_to, or with `fewest`: one at least. "Among up to N" and "among any
+  // number of" targets may take none (CR 107.1c, 115.6), as may anything with X = 0.
   const amount = dividedTotal(game, effect, scope);
-  const least = flag(effect.targets?.up_to) ? 0 : Math.min(1, fewest);
+  const least = Math.min(1, fewest);
   const upTo = most === null ? amount : Math.min(most, amount);
   return [Math.min(least, upTo), upTo];
 }
 
 /** The amount a divided instruction divides, as it is announced (CR 601.2d, 608.2d). */
-export function dividedTotal(game: Game, effect: Effect, scope: { source?: number; controller: PlayerId; xValue?: number }): number {
+export function dividedTotal(game: Game, effect: Effect, scope: { source?: number; controller: PlayerId; xValue?: number; eventAmount?: number }): number {
   if (effect.amount == null) return 0;
   return Math.max(0, constantOf(effect.amount) ?? matchHooks().evaluate(game, effect.amount, scope));
 }
@@ -332,10 +333,10 @@ interface DivisionChooser {
  * replaced by an even split, the remainder to the earliest targets.
  */
 export function announceDivision(game: Game, source: GameObject, effects: readonly Effect[], targets: Targets, playerId: PlayerId): number[][] {
-  if (!effects.some(dividesDamage)) return [];
+  if (!effects.some(dividesAmongTargets)) return [];
   return effects.map((effect, index) => {
     const chosen = index < targets.length ? targets[index]! : [];
-    if (!dividesDamage(effect) || chosen.length === 0) return [];
+    if (!dividesAmongTargets(effect) || chosen.length === 0) return [];
     const amount = dividedTotal(game, effect, { source: source.id, controller: playerId, xValue: source.xValue });
     if (amount < chosen.length) throw new CastError("each target must receive at least one of what is divided");
     const agent = agentFor(game, playerId) as DivisionChooser | null;
@@ -353,16 +354,16 @@ export function isDivision(shares: readonly number[] | null | undefined, amount:
 }
 
 /** How many targets one node's words take, before any division (CR 601.2c, 115.1d). */
-function countBounds(game: Game, effect: Effect, controller: PlayerId, xValue: number, scope: { controller: PlayerId; xValue: number; source?: number } = { controller, xValue }): Bounds {
+function countBounds(game: Game, effect: Effect, controller: PlayerId, xValue: number, scope: { controller: PlayerId; xValue: number; source?: number; eventAmount?: number } = { controller, xValue }): Bounds {
   const spec = effect.targets;
   if (spec == null || targetsItsPlayer(effect)) return [1, 1];
-  if (spec.count == null) return flag(spec.up_to) ? [0, null] : [1, 1];
+  if (spec.count == null) return flag(spec.up_to) ? [num(spec.fewest), null] : [1, 1];
   const count = spec.count;
   const most = Math.max(
     0,
     typeof count === "number" ? count : (constantOf(count) ?? matchHooks().evaluate(game, count, scope)),
   );
-  return [flag(spec.up_to) ? 0 : most, most];
+  return [flag(spec.up_to) ? Math.min(num(spec.fewest), most) : most, most];
 }
 
 /**
@@ -502,7 +503,7 @@ export function targetStillLegal(game: Game, onStack: GameObject, effect: Effect
   const candidate = game.objects.get(id);
   if (candidate === undefined) return false;
   // "Target creature that player controls": the trigger event's player, as when it was chosen.
-  const thatPlayer = (onStack.triggerEvent as { player?: PlayerId } | null)?.player ?? NO_PLAYER;
+  const thatPlayer = playerNamedBy(onStack.triggerEvent as GameEvent | null);
   const scope = { source: onStack.source || onStack.id, controller: onStack.controller, thatPlayer };
   if (effect.targets != null && !matchHooks().matches(game, candidate, effect.targets, scope)) return false;
   return !hasProtectionFrom(game, candidate, source, onStack.controller);

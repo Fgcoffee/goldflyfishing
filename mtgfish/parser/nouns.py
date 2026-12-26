@@ -518,7 +518,7 @@ def parse_target(stream: Stream) -> tuple[ObjectFilter | None, bool]:
         if targeted:
             spec = _and_all_others(stream, spec)
         # "Up to two target creatures *each* get +1/+1": what all of them do.
-        if spec.count is not None and stream.at("each") and stream.peek(1).lower in _PLURAL_VERBS:
+        if (spec.count is not None or spec.up_to) and stream.at("each") and stream.peek(1).lower in _PLURAL_VERBS:
             stream.next()
         return spec, targeted
 
@@ -602,7 +602,8 @@ def _peek_targeted(stream: Stream) -> bool:
     # "up to one other target creature" - target is never deeper than this.
     # "each of up to four target creatures" (Arcade Cabinet) is one word
     # deeper, and "of" has to be skipped too, or the target is lost.
-    for _ in range(6):
+    # So has "each of up to two other target creatures".
+    for _ in range(9):
         token = stream.peek()
         if token.kind is TokenKind.END:
             break
@@ -611,7 +612,9 @@ def _peek_targeted(stream: Stream) -> bool:
             break
         # "any number of target creatures" (Phyrexian Purge, Scapegoat; F90):
         # "number" after "any" was not skipped, so they read untargeted.
-        if token.lower in ("up", "to", "another", "other", "each", "of", "all", "any") or (
+        # "X target creatures", "one or two target creatures", "one, two, or
+        # three target creatures", "one or more target creatures" (F206).
+        if token.lower in ("up", "to", "another", "other", "each", "of", "all", "any", "x", "or", "more", ",") or (
             token.lower in ("a", "third") and stream.tokens[mark].lower == "a" and stream.tokens[mark + 1].lower == "third"
         ) or (
             token.kind is TokenKind.NUMBER
@@ -661,6 +664,7 @@ def _quantifier(
     count: int | None = None
     up_to = False
     at_most = False
+    fewest = 0  # of a target: "one or two target creatures" takes one at least
 
     # "each of up to two target creatures", "each of those creatures" - the
     # quantifier that follows is the real one, so "each of" is read and then
@@ -716,20 +720,27 @@ def _quantifier(
             # The larger bound is what the chooser may take, and "up to" is
             # exactly that.
             look = stream.mark()
+            if stream.accept(",") and stream.accept_number() is not None:
+                stream.accept(",")  # "one, two, or three target creatures"
+            else:
+                stream.reset(look)
             if stream.accept("or"):
                 higher = stream.accept_number()
                 if higher is not None:
-                    count = max(count, higher)
+                    fewest, count = min(count, higher), max(count, higher)
                     up_to = True
                 else:
                     stream.reset(look)
+            else:
+                stream.reset(look)
             # "three or more artifacts": the count is a floor rather than an
             # exact number. Whether that floor is compared with >= or == is
             # the asking side's business - a condition counts permanents, a
             # target choice counts choices - so the quantifier only records
             # that the phrase was there and consumes it.
             if stream.accept_phrase("or more") or stream.accept_phrase("or greater"):
-                pass
+                if stream.at("target") or (stream.at("other") and stream.peek(1).lower == "target"):
+                    fewest, count, up_to = count, None, True
             elif stream.accept_phrase("or fewer") or stream.accept_phrase("or less"):
                 at_most = True
 
@@ -757,6 +768,8 @@ def _quantifier(
     # ``up_to`` and the count itself.
     if at_most:
         up_to = True
+    if targeted and fewest:
+        spec = replace(spec, fewest=fewest)
     return spec, targeted, count, up_to
 
 
@@ -1260,6 +1273,7 @@ def _alternatives(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
             other_than_source=entry.other_than_source,
             count=entry.count,
             up_to=entry.up_to,
+            fewest=entry.fewest,
         )
         if (
             spec != entry
@@ -1732,7 +1746,7 @@ def _shared_with(stream: Stream, quality: str, none: bool) -> dict | None:
             other = parse_object_filter(stream)
             if other is None or "their" in {t.lower for t in stream.tokens[start : stream.mark()]}:
                 return None  # "a card in their graveyard" is the caster's (``same_name_in_graveyard``)
-            others.append(replace(other, count=None, up_to=False))
+            others.append(replace(other, count=None, up_to=False, fewest=0))
             look = stream.mark()
             if not (stream.accept("or") and stream.at("a", "an", "another")):
                 stream.reset(look)
@@ -1935,10 +1949,33 @@ def _card_name(stream: Stream) -> str:
         stream.accept('"')
         return " ".join(words)
 
+    start = stream.mark()
+    known, end = _known_card_name(stream)
+    stream.reset(start)
     words = []
     while stream.peek().kind is TokenKind.WORD and stream.peek().text[:1].isupper():
         words.append(stream.next().text)
+    if known and end >= stream.mark():
+        # "a card named Halvar, God of Battle", "... named Ajani, Inspiring
+        # Leader, reveal it": commas and small words belong to the name.
+        stream.reset(end)
+        return known
     return " ".join(words)
+
+
+def _known_card_name(stream: Stream) -> tuple[str, int]:
+    """The longest printed card name the next words spell, and where it ends."""
+    if not stream.peek().text[:1].isupper():
+        return "", stream.mark()
+    names = active_registry().card_names
+    key, best, end = "", "", stream.mark()
+    for _ in range(14):
+        if not stream or stream.peek().text in (".", '"', ":"):
+            break
+        key += "".join(filter(str.isalnum, stream.next().lower))
+        if key in names:
+            best, end = names[key], stream.mark()
+    return best, end
 
 
 # ---------------------------------------------------------------------------
@@ -2486,7 +2523,7 @@ def _extreme(stream: Stream, spec: ObjectFilter) -> dict | None:
         stream.accept_phrase(f"or tied for the {word} {' '.join(said)}")
         # With no "among", of all that the words before it describe: "the
         # creature with the least power", "target creature you control with ...".
-        among = replace(spec, count=None, up_to=False)
+        among = replace(spec, count=None, up_to=False, fewest=0)
         if among != ObjectFilter(types_any=spec.types_any, types_all=spec.types_all, controller=spec.controller):
             return None
         value = Value(kind=kind, filter=among, operands=(Value(kind=inner, of_affected=True),))
@@ -2615,7 +2652,7 @@ def _any_of_halves(spec: ObjectFilter, other: ObjectFilter) -> ObjectFilter | No
     )
     if spec.controller not in (ControllerRelation.ANY, controller):
         return None
-    shared = {"controller": controller, "count": spec.count, "up_to": spec.up_to}
+    shared = {"controller": controller, "count": spec.count, "up_to": spec.up_to, "fewest": spec.fewest}
     if replace(rest_first, **shared) != replace(rest_second, **shared):
         return None
 
@@ -2735,7 +2772,7 @@ def _whole_phrase_disjunction(stream: Stream, spec: ObjectFilter) -> ObjectFilte
 #: The fields the pooled reading of two noun phrases puts together.
 _POOLED = frozenset({
     "types_any", "types_all", "types_none", "colors_any", "must_be_colorless", "subtypes_any", "subtypes_all",
-    "zones", "controller", "count", "up_to",
+    "zones", "controller", "count", "up_to", "fewest",
 })
 
 

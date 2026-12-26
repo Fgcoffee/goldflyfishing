@@ -53,7 +53,7 @@
    "face": 0,
    "face_name": "Elementalist's Palette",
    "card_hash": "c8cda68f7b859df5b5cef2babd6616c9",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -139,9 +139,30 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-activated-spend-this-mana",
-       "text": "Spend this mana only on costs that contain {X} ."
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "amount2": {
+        "$": "Value",
+        "kind": 10,
+        "counter_type": "charge"
+       },
+       "mana_restriction": {
+        "$": "SpendOnlyOn",
+        "key": "on costs that contain {X}",
+        "purposes": [
+         "{X}"
+        ]
+       },
+       "mana_produced": [
+        "{C}"
+       ],
+       "text": "add {C}"
       }
      ],
      "text": "{T}: Add {C} for each charge counter on this artifact. Spend this mana only on costs that contain {X}.",
@@ -154,33 +175,12 @@
         "text": "{T}"
        }
       ]
-     }
+     },
+     "is_mana_ability": true
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "{T}: Add {C} for each charge counter on this artifact. Spend this mana only on costs that contain {X}.",
-     "reason": "not fully consumed",
-     "consumed": 10,
-     "remaining": [
-      "Spend",
-      "this",
-      "mana",
-      "only",
-      "on",
-      "costs",
-      "that",
-      "contain",
-      "{X}",
-      "."
-     ],
-     "rule": "activated"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

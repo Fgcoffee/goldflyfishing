@@ -94,7 +94,6 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Powerstone",
         "types": 1,
         "subtypes": [
          "Powerstone"

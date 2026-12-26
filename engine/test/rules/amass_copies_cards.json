@@ -3140,9 +3140,7 @@
   "oracle_id": "98636623-bbc6-4935-a2bb-2234691eb6d8"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 16,
@@ -3263,15 +3261,6 @@
       "effects": [
        {
         "$": "Effect",
-        "keywords": [
-         "drawback"
-        ],
-        "kind": 998,
-        "rule": "unread-trigger-there-are-no",
-        "text": "When there are no creatures on the battlefield"
-       },
-       {
-        "$": "Effect",
         "kind": 31,
         "players": {
          "$": "PlayerFilter"
@@ -3287,37 +3276,32 @@
       "text": "When there are no creatures on the battlefield, sacrifice this enchantment.",
       "trigger": {
        "$": "TriggerCondition",
-       "text": "When there are no creatures on the battlefield"
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 0,
+         "value": {
+          "$": "Value"
+         }
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "kind": 2,
+        "text": "there are ..."
+       },
+       "is_state_trigger": true,
+       "text": "when there are ..."
       }
      }
     ],
     "card_hash": "2b0940e6e3f120609ae6733d31a83d4a",
     "face": 0,
     "face_name": "Drop of Honey",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "reason": "unreadable trigger condition",
-      "remaining": [
-       "When",
-       "there",
-       "are",
-       "no",
-       "creatures",
-       "on",
-       "the",
-       "battlefield",
-       ",",
-       "sacrifice",
-       "this",
-       "enchantment",
-       "."
-      ],
-      "rule": "trigger",
-      "text": "When there are no creatures on the battlefield, sacrifice this enchantment."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Drop of Honey",
     "oracle_id": "383e9005-5869-4d1d-917d-30e5f214fbd9"

@@ -57,7 +57,7 @@
    "face": 0,
    "face_name": "Battlegate Mimic",
    "card_hash": "4215ad7fd93a463e39d3578a960f2a0c",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -65,9 +65,39 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-triggered-gains-first-strike",
-       "text": "gains first strike until end of turn ."
+       "kind": 141,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 4
+       },
+       "amount2": {
+        "$": "Value",
+        "constant": 2
+       },
+       "duration": 1,
+       "text": "base power and toughness 4/2"
+      },
+      {
+       "$": "Effect",
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "duration": 1,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "text": "first strike",
+         "keyword": "first strike"
+        }
+       ],
+       "text": "gains first strike"
       }
      ],
      "text": "Whenever you cast a spell that's both red and white, this creature has base power and toughness 4/2 until end of turn and gains first strike until end of turn.",
@@ -99,28 +129,8 @@
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Whenever you cast a spell that's both red and white, this creature has base power and toughness 4/2 until end of turn and gains first strike until end of turn.",
-     "reason": "not fully consumed",
-     "consumed": 24,
-     "remaining": [
-      "gains",
-      "first",
-      "strike",
-      "until",
-      "end",
-      "of",
-      "turn",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

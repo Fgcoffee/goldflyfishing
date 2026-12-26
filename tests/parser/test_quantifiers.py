@@ -185,7 +185,10 @@ def test_where_x_is_reaches_every_x(text):
 
 
 def test_an_x_mana_symbol_it_cannot_reach_is_refused():
-    effects = _effects("Draw a card unless that player pays {X}, where X is this creature's power.")
+    """A cost of {X} alone is that amount (Esper Sentinel); one with more in it isn't read."""
+    alone = _effects("Draw a card unless that player pays {X}, where X is this creature's power.")
+    assert all(node.kind is not EffectKind.UNPARSED for effect in alone for node in effect.walk())
+    effects = _effects("Draw a card unless that player pays {X}{R}, where X is this creature's power.")
     assert any(node.kind is EffectKind.UNPARSED for effect in effects for node in effect.walk())
 
 

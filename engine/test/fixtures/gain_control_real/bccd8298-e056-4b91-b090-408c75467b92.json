@@ -99,13 +99,20 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "gain-control",
-       "text": "Gain control of target nonartifact, nonblack creature."
+       "kind": 77,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "types_none": 1,
+        "colors_none": 4
+       },
+       "is_targeted": true,
+       "duration": 0,
+       "text": "gain control"
       }
      ],
      "text": "Gain control of target nonartifact, nonblack creature."

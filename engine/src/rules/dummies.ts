@@ -1140,13 +1140,23 @@ export function othersEnteringCountersOf(text: string): OthersEnteringCounters |
 }
 
 /**
+ * CR 614.1c, 122.6a: counters something enters with, whatever gives them, go
+ * on together, by its controller: one placement for Hardened Scales to add
+ * to and for "whenever counters are put on" to see.
+ */
+let arriving: Map<string, number> | null = null;
+function giveAsItEnters(game: Game, obj: GameObject, kind: string, n: number): void {
+  if (arriving === null) addCountersReplaceable(game, obj, kind, n, { source: obj.id });
+  else arriving.set(kind, (arriving.get(kind) ?? 0) + n);
+}
+
+/**
  * CR 614.1c ("enters with" is a replacement): the additional counters each
  * such permanent of its controller gives the one entering (Metallic Mimic,
  * Grumgully). Put on in the enters hook, as enters-with-counters' are.
  */
 function othersEnterWithCounters(game: Game, obj: GameObject): void {
   const c = characteristicsOf(game, obj);
-  let changed = false;
   for (const giver of permanents(game, obj.controller)) {
     for (const effect of dummiesOf(game, giver, OTHERS_ENTER)) {
       const rule = othersEnteringCountersOf(String(effect.text ?? ""));
@@ -1159,11 +1169,9 @@ function othersEnterWithCounters(game: Game, obj: GameObject): void {
       if (rule.notSubtype !== "" && hasSubtype(c, rule.notSubtype)) continue;
       if (rule.nontoken && obj.kind === ObjectKind.TOKEN) continue;
       if (rule.chosenType && (giver.chosenType === "" || !hasSubtype(c, giver.chosenType))) continue;
-      addCounters(obj, rule.kind, rule.count);
-      changed = true;
+      giveAsItEnters(game, obj, rule.kind, rule.count);
     }
   }
-  if (changed) invalidateObjects(game, [obj.id]);
 }
 const OTHERS_ENTER: ReadonlySet<string> = new Set(["others-enter-with-additional-counters"]);
 
@@ -1210,16 +1218,13 @@ export function enteringCountersOf(text: string): EnteringCounters | null {
  * in the enters hook, as sunburst's are).
  */
 function entersWithCounters(game: Game, obj: GameObject): void {
-  let changed = false;
   for (const effect of dummiesOf(game, obj, ENTERS_WITH)) {
     const rule = enteringCountersOf(String(effect.text ?? ""));
     if (rule === null) continue;
     const n = rule.count(obj);
     if (n <= 0) continue;
-    addCounters(obj, rule.kind, n);
-    changed = true;
+    giveAsItEnters(game, obj, rule.kind, n);
   }
-  if (changed) invalidateObjects(game, [obj.id]);
 }
 const ENTERS_WITH: ReadonlySet<string> = new Set(["enters-with-counters"]);
 
@@ -1263,7 +1268,7 @@ function escapesWithCounters(game: Game, obj: GameObject): void {
   if (!escaped(obj)) return;
   for (const effect of dummiesOf(game, obj, ESCAPES_WITH)) {
     const rule = escapeCountersOf(String(effect.text ?? ""));
-    if (rule !== null) addCountersReplaceable(game, obj, rule.kind, rule.count, { source: obj.id });
+    if (rule !== null) giveAsItEnters(game, obj, rule.kind, rule.count);
   }
 }
 const ESCAPES_WITH: ReadonlySet<string> = new Set(["escapes-with-counters"]);
@@ -3968,12 +3973,17 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
   if (e.kind !== EventKind.ENTERS_BATTLEFIELD) return;
   const obj = game.objects.get(e.objectId);
   if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
+  const outer = arriving;
+  arriving = new Map();
   impendingEnters(game, obj);
   devourEnters(game, obj);
   sunburstEnters(game, obj);
   entersWithCounters(game, obj);
   escapesWithCounters(game, obj);
   othersEnterWithCounters(game, obj);
+  const given = arriving;
+  arriving = outer;
+  for (const [kind, n] of given) addCountersReplaceable(game, obj, kind, n, { source: obj.id });
   // CR 722.3a: "This creature enters prepared" (Studious First-Year).
   if (hasPlaceholder(game, obj, "prepared")) becomePrepared(game, obj);
   graftEnters(game, obj);
@@ -4062,8 +4072,7 @@ function evolve(game: Game, source: ObjectId, effect: Effect): boolean {
   const [p, t] = pt(game, newcomer);
   const [sp, st] = pt(game, self);
   if (p <= sp && t <= st) return true;
-  addCounters(self, "+1/+1", 1);
-  invalidateObjects(game, [self.id]);
+  addCountersReplaceable(game, self, "+1/+1", 1, { source: self.id });
   logRecord(game, `${characteristicsOf(game, self).name} evolves`, { kind: "effect", player: self.controller });
   return true;
 }
@@ -4077,8 +4086,7 @@ function fabricate(game: Game, source: ObjectId, controller: PlayerId, effect: E
   if (self === undefined || self.zone !== Zone.BATTLEFIELD) return true;
   const n = effect.amount == null ? 1 : Math.max(0, matchHooks().evaluate(game, effect.amount, { source, controller }));
   if (n <= 0) return true;
-  addCounters(self, "+1/+1", n);
-  invalidateObjects(game, [self.id]);
+  addCountersReplaceable(game, self, "+1/+1", n, { source: self.id });
   logRecord(game, `${characteristicsOf(game, self).name}: fabricate ${n} (counters)`, { kind: "effect", player: controller });
   return true;
 }
@@ -4232,8 +4240,7 @@ function putDethroneTriggers(game: Game, attacker: ObjectId): void {
 function dethrone(game: Game, source: ObjectId): boolean {
   const obj = game.objects.get(source);
   if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return true;
-  addCounters(obj, "+1/+1", 1);
-  invalidateObjects(game, [obj.id]);
+  addCountersReplaceable(game, obj, "+1/+1", 1, { source: obj.id });
   return true;
 }
 
@@ -4392,8 +4399,7 @@ function impendingEnters(game: Game, obj: GameObject): void {
   if (obj.alternativeCostPaid !== "Impending") return;
   const n = impendingN(game, obj);
   if (n <= 0) return;
-  addCounters(obj, "time", n);
-  invalidateObjects(game, [obj.id]);
+  giveAsItEnters(game, obj, "time", n);
 }
 
 /** "At the beginning of your end step, remove a time counter from it": each such permanent of the active player. */
@@ -4546,8 +4552,7 @@ function devourEnters(game: Game, obj: GameObject): void {
   let eaten = 0;
   for (const token of food) if (sacrifice(game, token, { source: obj.id })) eaten += 1;
   if (eaten > 0 && n > 0) {
-    addCounters(obj, "+1/+1", n * eaten);
-    invalidateObjects(game, [obj.id]);
+    giveAsItEnters(game, obj, "+1/+1", n * eaten);
     logRecord(game, `${characteristicsOf(game, obj).name} devours ${eaten}`, { kind: "effect", player: obj.controller });
   }
 }
@@ -4617,8 +4622,7 @@ function sunburstEnters(game: Game, obj: GameObject): void {
   if (dummiesOf(game, obj, new Set(["keyword-sunburst"])).length === 0 || !obj.wasCast) return;
   const colours = countBits(obj.manaSpentColors & ALL_COLOURS);
   if (colours === 0) return;
-  addCounters(obj, hasType(characteristicsOf(game, obj), CardType.CREATURE) ? "+1/+1" : "charge", colours);
-  invalidateObjects(game, [obj.id]);
+  giveAsItEnters(game, obj, hasType(characteristicsOf(game, obj), CardType.CREATURE) ? "+1/+1" : "charge", colours);
 }
 
 /** CR 702.149a: "Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on it." */
@@ -4672,10 +4676,7 @@ function graftEnters(game: Game, obj: GameObject): void {
   const own = dummiesOf(game, obj, new Set(["keyword-graft"]))[0];
   if (own !== undefined) {
     const n = own.amount == null ? 0 : Math.max(0, matchHooks().evaluate(game, own.amount, { source: obj.id, controller: obj.controller }));
-    if (n > 0) {
-      addCounters(obj, "+1/+1", n);
-      invalidateObjects(game, [obj.id]);
-    }
+    if (n > 0) addCountersReplaceable(game, obj, "+1/+1", n, { source: obj.id });
   }
   if (!hasType(characteristicsOf(game, obj), CardType.CREATURE)) return;
   for (const grafter of permanents(game)) {
@@ -4684,8 +4685,8 @@ function graftEnters(game: Game, obj: GameObject): void {
     const agent = agentFor(game, grafter.controller) as { chooseGraft?(g: Game, p: PlayerId, from: GameObject, to: GameObject): boolean } | null;
     if (agent?.chooseGraft === undefined || !agent.chooseGraft(game, grafter.controller, grafter, obj)) continue;
     removeCounters(grafter, "+1/+1", 1);
-    addCounters(obj, "+1/+1", 1);
-    invalidateObjects(game, [grafter.id, obj.id]);
+    invalidateObjects(game, [grafter.id]);
+    addCountersReplaceable(game, obj, "+1/+1", 1, { source: grafter.id });
   }
 }
 

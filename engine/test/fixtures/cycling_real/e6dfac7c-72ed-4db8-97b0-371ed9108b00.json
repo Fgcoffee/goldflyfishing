@@ -58,7 +58,7 @@
    "face": 0,
    "face_name": "Cunning Survivor",
    "card_hash": "017033bbdcac402b693db21f5cc85cb0",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -66,12 +66,38 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "keywords": [
-        "drawback"
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "duration": 1,
+       "text": "gets +1/+0"
+      },
+      {
+       "$": "Effect",
+       "kind": 150,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "duration": 1,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 24,
+         "subject": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "text": "can't be_blocked"
+        }
        ],
-       "rule": "unread-triggered-cant-be-blocked",
-       "text": "can't be blocked this turn ."
+       "text": "can't"
       }
      ],
      "text": "Whenever you cycle or discard a card, this creature gets +1/+0 until end of turn and can't be blocked this turn.",
@@ -99,26 +125,8 @@
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Whenever you cycle or discard a card, this creature gets +1/+0 until end of turn and can't be blocked this turn.",
-     "reason": "not fully consumed",
-     "consumed": 17,
-     "remaining": [
-      "can't",
-      "be",
-      "blocked",
-      "this",
-      "turn",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

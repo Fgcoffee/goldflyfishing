@@ -26,7 +26,7 @@ import { emit } from "../emit";
 import { strs } from "../ir_read";
 import { hasSubtype } from "../cr200_parts_of_a_card/characteristics";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
-import { rollDie } from "../cr600_spells_and_abilities/resolve";
+import { rollDice } from "../cr600_spells_and_abilities/resolve";
 import { moveObject } from "../zones";
 
 /** CR 717.2: the pile a player's face-down Attraction deck is kept in. */
@@ -128,7 +128,7 @@ export function openAttraction(game: Game, playerId: PlayerId): GameObject | nul
  * number lit up; each visit is its own event (CR 702.159a). Returns the roll.
  */
 export function rollToVisit(game: Game, playerId: PlayerId): number {
-  const result = rollDie(game, playerId, VISIT_DIE_SIDES);
+  const result = rollDice(game, playerId, 1, VISIT_DIE_SIDES)[0]!;
   emit(game, event(EventKind.ROLLED_TO_VISIT, { player: playerId, amount: result }));
   const visited = permanents(game, playerId).filter((o) => hasSubtype(characteristicsOf(game, o), "Attraction") && litNumbers(o).has(result));
   for (const obj of visited) {

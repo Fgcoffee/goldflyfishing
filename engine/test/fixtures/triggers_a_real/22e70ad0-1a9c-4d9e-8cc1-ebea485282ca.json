@@ -76,7 +76,6 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Spawn",
         "subtypes": [
          "Spawn"
         ],

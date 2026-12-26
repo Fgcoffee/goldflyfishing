@@ -92,16 +92,27 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Token",
+        "subtypes": [
+         "Fractal"
+        ],
         "colors": 18
        },
        "text": "create token"
       },
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "put-counters-counted",
-       "text": "Put a number of +1/+1 counters on it equal to the number of study counters on this enchantment."
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 10,
+        "counter_type": "study"
+       },
+       "counter_type": "+1/+1",
+       "text": "add counters"
       }
      ],
      "text": "When this enchantment enters and whenever you cast your first spell with {X} in its mana cost each turn, create a 0/0 green and blue Fractal creature token. Put a number of +1/+1 counters on it equal to the number of study counters on this enchantment.",

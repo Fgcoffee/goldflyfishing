@@ -110,7 +110,6 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Eldrazi",
         "subtypes": [
          "Eldrazi",
          "Spawn"
@@ -140,7 +139,7 @@
             "text": "add {C}"
            }
           ],
-          "text": "Sacrifice this token : Add {C} .",
+          "text": "Sacrifice this token: Add {C}.",
           "cost": {
            "$": "Cost",
            "components": [

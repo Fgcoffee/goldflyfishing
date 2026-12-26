@@ -113,9 +113,51 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "attached-object-static",
-       "text": "Enchanted creature gets +1/+1 and doesn't untap during its controller's untap step."
+       "kind": 140,
+       "targets": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "amount2": {
+        "$": "Value",
+        "constant": 1
+       },
+       "duration": 0,
+       "text": "gets +1/+1"
+      },
+      {
+       "$": "Effect",
+       "kind": 150,
+       "targets": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "duration": 0,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 99,
+         "subject": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "text": "doesn't untap during its controller's untap step"
+        }
+       ],
+       "text": "doesn't untap"
       }
      ],
      "text": "Enchanted creature gets +1/+1 and doesn't untap during its controller's untap step."

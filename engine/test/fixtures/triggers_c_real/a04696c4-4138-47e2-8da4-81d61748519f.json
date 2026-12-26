@@ -72,9 +72,36 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "is-stated-type",
-       "text": "Creatures you control have base power and toughness 6/6 and are Oozes in addition to their other types."
+       "kind": 141,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 6
+       },
+       "amount2": {
+        "$": "Value",
+        "constant": 6
+       },
+       "duration": 0,
+       "text": "base power and toughness 6/6"
+      },
+      {
+       "$": "Effect",
+       "kind": 146,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "duration": 0,
+       "keywords": [
+        "Ooze"
+       ],
+       "text": "is X in addition to its other types"
       }
      ],
      "text": "Creatures you control have base power and toughness 6/6 and are Oozes in addition to their other types."

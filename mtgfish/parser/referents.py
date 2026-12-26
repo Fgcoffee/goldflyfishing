@@ -265,6 +265,17 @@ def _static_prohibits_the_referred(ability: Ability) -> bool:
     return False
 
 
+def _attacker_is_you_or_unnamed(players: PlayerFilter | None) -> bool:
+    """"Whenever *you* attack a player, that player ...": the one attacked."""
+    return players is None or players.scope is PlayerScope.YOU
+
+
+def _only_whose(source: ObjectFilter) -> bool:
+    """A source that says only whose it is ("whenever *you* put a counter on
+    a creature", "a source *an opponent controls*"): nothing "it" could be."""
+    return source == ObjectFilter(zones=frozenset(), controller=source.controller)
+
+
 def _initial_state(ability: Ability) -> _State:
     state = _State()
     trigger = ability.trigger if ability.kind is AbilityKind.TRIGGERED else None
@@ -280,7 +291,7 @@ def _initial_state(ability: Ability) -> _State:
         # creature as the subject, two opponents are named.
         state.player = (
             PlayerFilter(PlayerScope.ATTACKED_PLAYER)
-            if players is None
+            if _attacker_is_you_or_unnamed(players)
             and (trigger.subject is None or trigger.subject.controller is ControllerRelation.ANY)
             else AMBIGUOUS
         )
@@ -289,13 +300,17 @@ def _initial_state(ability: Ability) -> _State:
         # that player" (Gornog): the player attacked, one trigger each.
         state.player = (
             PlayerFilter(PlayerScope.ATTACKED_PLAYER)
-            if players is None
+            if _attacker_is_you_or_unnamed(players)
             and (
                 trigger.subject is None
                 or trigger.subject.controller in (ControllerRelation.ANY, ControllerRelation.YOU)
             )
             else AMBIGUOUS
         )
+    elif getattr(trigger, "attacked", 0) == 7 and players is not None:
+        # "Whenever a player attacks enchanted player with one or more
+        # creatures, that *attacking* player ...": two players are named.
+        state.player = AMBIGUOUS
     elif players is not None and players.scope is not PlayerScope.YOU:
         # CR 603.2: the event matched the trigger's player filter, so the
         # event's player is the player the trigger names.
@@ -336,7 +351,7 @@ def _initial_state(ability: Ability) -> _State:
             if set(getattr(trigger, "event_kinds", ())) == {EventKind.TARGETED}
             else AMBIGUOUS
         )
-    elif trigger.subject is not None and trigger.source is not None:
+    elif trigger.subject is not None and trigger.source is not None and not _only_whose(trigger.source):
         state.obj = AMBIGUOUS
     elif trigger.subject is not None:
         state.obj = TRIGGER_OBJECT

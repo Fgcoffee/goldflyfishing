@@ -88,6 +88,9 @@ def _one_pass(game: Game) -> bool:
 
     _grant_enduring_stories(game)
     _grant_city_blessings(game)
+    from .cr725_designations import settle_day_night
+
+    settle_day_night(game)
     # CR 702.95e: a pair ends the moment either creature stops qualifying;
     # checked here, where the board is looked at before each priority.
     from .cr702_soulbond import end_broken_pairs

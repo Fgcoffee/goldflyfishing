@@ -1689,20 +1689,36 @@
       "effects": [
        {
         "$": "Effect",
-        "amount": {
-         "$": "Value",
-         "constant": -1
-        },
-        "damage_source": {
-         "$": "ObjectFilter",
-         "blocked": true,
-         "types_all": 4
-        },
-        "duration": 1,
-        "keywords": [
-         "combat"
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "targets": {
+           "$": "ObjectFilter",
+           "blocked": true,
+           "types_all": 4
+          },
+          "text": "choose target"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": -1
+          },
+          "damage_source": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "duration": 1,
+          "keywords": [
+           "combat"
+          ],
+          "kind": 55,
+          "text": "prevent damage"
+         }
         ],
-        "kind": 55,
+        "kind": 0,
         "text": "prevent damage"
        }
       ],
